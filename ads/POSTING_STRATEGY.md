@@ -1,0 +1,42 @@
+# Posting strategy (adopted 30 November 2026)
+
+Source: Amos's "Social Media Best Times: Findings" and "Content Posting Tracker" (30 Nov 2026), based on 2025–2026 studies from Sprout Social, Buffer, Hootsuite and Later.
+
+## Rules
+- **Post midweek.** Tue–Thu are best and Mon is fine. Avoid Saturday for promotional posts. Sunday is the weakest day except for YouTube long-form.
+- **Schedule in the audience's own local time.**
+  - US posts: America/New_York (ET).
+  - Nigerian posts: Africa/Lagos (WAT).
+  - Mountain Time (Amos) = ET − 2 h. WAT = ET + 6 h in US winter (to 14 Mar 2027), + 5 h in US summer.
+- **Dual-audience slot:** 14:00 ET = 12:00 MT = 20:00 WAT. Use it for posts that go to both US and Nigerian channels, for example Nigeria trip content.
+- **Consistency beats the exact minute.**
+- **Minimum viable version:** Facebook, Instagram, WhatsApp (Nigeria) and LinkedIn first, about 25 posts a week. TikTok, X, Threads, Pinterest and email come later.
+- **Teacher-facing posts miss school hours** (08:00–14:00 WAT).
+- **Drafts need Amos's approval** before scheduling.
+
+## Weekly slots for the channels we post through Posty (US winter times)
+
+| Day | US: Counting To Calculus FB, Learning Institute FB, IG @thelifellc | Nigeria: Nigerian School of Mathematics FB (+ IG) | LinkedIn |
+|---|---|---|---|
+| Mon | FB 19:30 ET (17:30 MT) · IG Story 07:30 and 20:30 ET | FB 19:30 WAT (11:30 MT) | — |
+| Tue | FB 11:00 ET (09:00 MT) · IG Reel 12:00 ET (10:00 MT) · IG Story 20:30 ET | FB 13:00 WAT (05:00 MT) · IG 20:00 WAT (12:00 MT) | 15:30 ET (13:30 MT) |
+| Wed | IG Carousel or Reel 19:30 ET (17:30 MT) · FB 20:00 ET (18:00 MT) · IG Story 07:30 and 20:30 ET | FB 20:00 WAT (12:00 MT) · IG Reel 13:00 WAT (05:00 MT) | 15:30 ET (13:30 MT) |
+| Thu | FB 10:00 ET (08:00 MT) · IG Reel 12:00 ET (10:00 MT) · IG Story 20:30 ET | FB 13:00 WAT (05:00 MT) · IG 20:00 WAT (12:00 MT) | 15:30 ET (13:30 MT) |
+| Fri | IG Story 07:30 ET · YouTube Short 16:00 ET (14:00 MT) | FB 19:30 WAT (11:30 MT) · YouTube Short 18:00 WAT | — |
+| Sat | YouTube Short (optional test) 15:00 ET. No promotional FB posts | YouTube long-form 10:00 WAT · FB 11:00 WAT (test) | — |
+| Sun | YouTube long-form 10:00 ET (08:00 MT) · IG Story 20:00 ET (week preview) | FB 17:30 WAT (test) | — |
+
+## Not yet in Posty
+- **WhatsApp Status and Channel** (Nigeria): daily at 07:30 and 20:00 WAT, plus a Channel post Tue, Thu and Sun at 19:30 WAT. These need to be posted by hand from the WhatsApp account.
+
+## Six-week slot test
+Starts 7 December 2026. Alternate slot A and slot B week by week, and compare reach and engagement after 48 hours:
+
+| Channel | Slot A | Slot B |
+|---|---|---|
+| Instagram | 12:00 | 20:00 |
+| LinkedIn | 10:00 | 15:30 |
+
+Promote the winner if it beats the other by about 15% or more.
+
+The tracker spreadsheet is in Amos's files: "Social-Media-Best-Times_Findings-and-Tracker.xlsx".
