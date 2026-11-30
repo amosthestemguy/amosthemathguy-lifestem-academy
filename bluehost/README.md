@@ -1,5 +1,7 @@
 # Upload to Bluehost: nigeria.countingtocalculus.org
 
+> **On hold (30 Nov 2026):** the subdomain does not work yet, so the pages no longer show this address. Follow these steps only when it's being set up again.
+
 The `nigeria/` folder is the whole "For Nigerian Schools" site:
 
 | File | What it is |

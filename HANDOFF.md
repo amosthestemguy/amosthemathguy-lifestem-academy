@@ -89,7 +89,9 @@ A scheduled task called **"Road to 100 – daily check-in"** runs at 9:21 a.m. M
 
 ---
 
-## 4. nigeria.countingtocalculus.org (Bluehost), in progress
+## 4. nigeria.countingtocalculus.org (Bluehost), ON HOLD
+
+> **On hold (30 Nov 2026):** the subdomain does not work yet. Do not show or share this address anywhere. It has been removed from every page. Use the Claude pages in section 3 until the subdomain is fixed.
 
 **Status:** the DNS record is done. Files are **not uploaded yet**.
 
