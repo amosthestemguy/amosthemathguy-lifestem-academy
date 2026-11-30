@@ -9,6 +9,8 @@ Source: Amos's "Social Media Best Times: Findings" and "Content Posting Tracker"
   - Nigerian posts: Africa/Lagos (WAT).
   - Mountain Time (Amos) = ET − 2 h. WAT = ET + 6 h in US winter (to 14 Mar 2027), + 5 h in US summer.
 - **Dual-audience slot:** 14:00 ET = 12:00 MT = 20:00 WAT. Use it for posts that go to both US and Nigerian channels, for example Nigeria trip content.
+- **At most 2 posts per day per channel** (Amos, 30 Nov 2026): each Facebook page, Instagram @thelifellc and LinkedIn. IG Stories don't count. YouTube stays at 1 a day per channel during the Posty trial. Count by the audience's local date.
+- **Spread content over more days.** Don't send the same clip to every channel on the same day. Post it to its main channel first, then to the other channels 1–4 days later, in each channel's own slot. Fill empty days before stacking busy ones.
 - **Consistency beats the exact minute.**
 - **Minimum viable version:** Facebook, Instagram, WhatsApp (Nigeria) and LinkedIn first, about 25 posts a week. TikTok, X, Threads, Pinterest and email come later.
 - **Teacher-facing posts miss school hours** (08:00–14:00 WAT).
