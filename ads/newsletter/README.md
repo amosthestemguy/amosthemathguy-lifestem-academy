@@ -7,7 +7,7 @@ Posty can't post to Substack or Medium, and neither offers a publishing API, so 
 
 ## Name and rhythm
 - **Name:** Tools for Mastering Mathematics & Science, from AmosTheMathGuy
-- **Substack:** every Sunday at 4:00 PM ET (2:00 PM MT / 10:00 PM WAT), ready for the school week. Medium on Monday.
+- **Substack:** every **Friday** (per the AmosTheMathGuy brand calendar), around 12:00 PM ET. Medium the next day.
 - **One issue = one week of flyers**, explained more fully:
   - an opening story from the history of mathematics
   - each tool with a worked example and why it works
@@ -23,9 +23,12 @@ Posty can't post to Substack or Medium, and neither offers a publishing API, so 
 - Draft-first, as with LinkedIn: Claude writes the issue in this folder; Amos reads it, then publishes.
 
 ## Files
-- `issues/2026-12-13_issue-01.md`: Issue 1, covering flyers #1–#5 (week of Dec 7). Publish Sun Dec 13.
-- One file per week from here on. The daily check-in drafts the next issue each Friday.
+- `issues/2026-12-04_issue-01_math-is-one-story.md`: #1 "Math Is One Story" (Fri Dec 4, from the brand calendar).
+- #2 "What Nigeria Taught Me This Week" (Fri Dec 11): Amos's field notes from Abuja. Claude drafts it from his notes and photos.
+- `issues/2026-12-18_issue-03_five-tools.md`: #3, five tools from flyers #1–#5 (Fri Dec 18).
+- One issue a week from here on. The check-in drafts each issue on Wednesday.
+- Every issue follows the brand formula: Story → Skill → Step (`ads/BRAND_PLATFORM.md`).
 
 ## How to publish (about 5 minutes)
-1. **Substack:** New post. Paste the title and subtitle, then the body (the Markdown formatting carries over). Drag in the flyer images where the article marks them. Schedule for Sunday 4:00 PM ET.
-2. **Medium:** on Monday, open your profile menu, choose **Import a story**, paste the Substack link and click **Import**. Add 5 tags (Mathematics, Education, Math, Parenting, Teaching) and publish.
+1. **Substack:** New post. Paste the title and subtitle, then the body (the Markdown formatting carries over). Drag in the flyer images where the article marks them. Publish on Friday.
+2. **Medium:** the next day, open your profile menu, choose **Import a story**, paste the Substack link and click **Import**. Add 5 tags (Mathematics, Education, Math, Parenting, Teaching) and publish.

@@ -3,6 +3,7 @@
 Source: Amos's "Social Media Best Times: Findings" and "Content Posting Tracker" (30 Nov 2026), based on 2025–2026 studies from Sprout Social, Buffer, Hootsuite and Later.
 
 ## Rules
+- **Follow the brand platform** (`ads/BRAND_PLATFORM.md`): Story → Skill → Step. Every post names a problem *and* gives a "Do this week" step a parent or teacher can act on tonight.
 - **Post midweek.** Tue–Thu are best and Mon is fine. Avoid Saturday for promotional posts. Sunday is the weakest day except for YouTube long-form.
 - **Schedule in the audience's own local time.**
   - US posts: America/New_York (ET).
@@ -20,7 +21,7 @@ Source: Amos's "Social Media Best Times: Findings" and "Content Posting Tracker"
   - **Prices:** none.
   - **Replies:** who-can-reply set to "everyone".
   - **Quota:** 60 posts a month (resets on the 24th). Keep to about 2 a day, and check the remaining quota in list_integrations before adding any.
-- **Substack and Medium** (Amos, 4 Dec 2026): one weekly long-form issue, "Tools for Mastering Mathematics & Science, from AmosTheMathGuy". It explains that week's flyers, adds a 10-minute plan for parents and teachers, and gives the answers to the "Try it" questions. Posty can't post to either, so each **Friday** the daily check-in writes the next issue in `ads/newsletter/issues/` and shows it to Amos. Amos publishes it on Substack on Sunday at 4 PM ET, then imports it into Medium on Monday. See `ads/newsletter/README.md`.
+- **Substack and Medium** (Amos, 4 Dec 2026): one weekly long-form issue, "Tools for Mastering Mathematics & Science, from AmosTheMathGuy". It explains that week's flyers, adds a 10-minute plan for parents and teachers, and gives the answers to the "Try it" questions. Posty can't post to either, so each **Wednesday** the daily check-in writes that Friday's issue in `ads/newsletter/issues/` and shows it to Amos. Amos publishes it on Substack on **Friday** (per the brand calendar), then imports it into Medium the next day. See `ads/newsletter/README.md`.
 - **Consistency beats the exact minute.**
 - **Minimum viable version:** Facebook, Instagram, WhatsApp (Nigeria) and LinkedIn first, about 25 posts a week. TikTok, X, Threads, Pinterest and email come later.
 - **Teacher-facing posts miss school hours** (08:00–14:00 WAT).
