@@ -20,6 +20,7 @@ Source: Amos's "Social Media Best Times: Findings" and "Content Posting Tracker"
   - **Prices:** none.
   - **Replies:** who-can-reply set to "everyone".
   - **Quota:** 60 posts a month (resets on the 24th). Keep to about 2 a day, and check the remaining quota in list_integrations before adding any.
+- **Substack and Medium** (Amos, 4 Dec 2026): one weekly long-form issue, "Tools for Mastering Mathematics & Science, from AmosTheMathGuy". It explains that week's flyers, adds a 10-minute plan for parents and teachers, and gives the answers to the "Try it" questions. Posty can't post to either, so each **Friday** the daily check-in writes the next issue in `ads/newsletter/issues/` and shows it to Amos. Amos publishes it on Substack on Sunday at 4 PM ET, then imports it into Medium on Monday. See `ads/newsletter/README.md`.
 - **Consistency beats the exact minute.**
 - **Minimum viable version:** Facebook, Instagram, WhatsApp (Nigeria) and LinkedIn first, about 25 posts a week. TikTok, X, Threads, Pinterest and email come later.
 - **Teacher-facing posts miss school hours** (08:00–14:00 WAT).
