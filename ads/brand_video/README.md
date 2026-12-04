@@ -1,0 +1,56 @@
+# AmosTheMathGuy brand video: demo cut (53 s, 16:9)
+
+**File:** `AmosTheMathGuy_Brand_Demo_16x9.mp4`
+
+**Built from:**
+- Your own footage:
+  - Woolsthorpe sign, Woolsthorpe Manor, your selfie there, and Trinity College Great Court. These come from "Sir. Isaac Newton - Birthplace & College Journey".
+  - Your Faraday whiteboard lesson.
+  - Your Maxwell talk.
+- Brand cards: royal blue, gold, and orange for the call to action.
+- Public-domain portraits from Wikimedia Commons, each with its licence checked as "Public domain":
+  - Newton: Kneller, 1689
+  - Maxwell: `James_Clerk_Maxwell.png`
+  - Euler: Handmann, 1753, `Leonhard_Euler.jpg`
+
+There is no footage of children. The audio is the natural sound from your clips at 60% volume; the title cards are silent.
+
+## Shot list
+
+| Time | Shot | On-screen text |
+|---|---|---|
+| 0:00 | Card | My name is Amos. |
+| 0:03.5 | Card | I travel the world to study the lives of the greatest mathematicians and scientists who ever lived. |
+| 0:07.5 | Woolsthorpe sign | Woolsthorpe, England |
+| 0:10.5 | Woolsthorpe Manor | Where Isaac Newton was born in 1642 |
+| 0:15 | Your selfie | Standing where Newton grew up |
+| 0:19 | Trinity Great Court | Where Newton studied and taught |
+| 0:25.5 | Faraday lesson | The great physicist without a college degree |
+| 0:31.5 | Maxwell talk | The man who united electricity, magnetism and light |
+| 0:37.5 | Portraits | Newton · Maxwell · Next: Euler |
+| 0:42 | Mission | Raise the next generation of scientists, mathematicians and thinkers who also know the history and philosophy of science, logic and theology. |
+| 0:48 | End card | One story. One path. From counting to calculus to AI. AmosTheMathGuy.com |
+
+## Voiceover to record (about 45 seconds, read at a relaxed pace)
+
+> My name is Amos.
+>
+> I travel the world to study the lives of the greatest mathematicians and scientists who have ever lived.
+>
+> I've stood in the village where Isaac Newton grew up, and walked the courts of Trinity College, where he studied and taught.
+>
+> I've followed Michael Faraday, the great physicist who never went to college, and James Clerk Maxwell, who united electricity, magnetism and light.
+>
+> And next, Leonhard Euler.
+>
+> Why? Because I want to raise the next generation of scientists, mathematicians and thinkers: young people who don't just solve problems, but know the story, the history and the philosophy of science, logic and theology behind them.
+>
+> One story. One path. From counting to calculus to AI.
+>
+> I'm Amos, AmosTheMathGuy. Come learn with me at AmosTheMathGuy.com.
+
+Record it on your phone in a quiet room. We'll lay it over the cut and lower the clip sound under your voice.
+
+## Still to add
+- Your photos from Maxwell's house, the Royal Institution (Faraday) and your Euler visit. The Cambridge photos in Drive don't allow direct download, so upload any photos you want in the video to a shared folder.
+- A 9:16 vertical version for Reels, Shorts and TikTok.
