@@ -34,3 +34,29 @@ One flyer a day that teaches something useful: a rule or formula, a worked examp
 | 12 | −2 |
 | 13 | 3 A |
 | 14 | ≈ 314 cm² |
+
+## January 2027 batch (flyers 15–34)
+Preview: `january_preview.jpg`. Flyers 11–14 are held in reserve.
+
+| Flyer | Topic | Answer |
+|---|---|---|
+| 15 | Place value | 6,000 |
+| 16 | Fractions → decimals → percents | 62.5% |
+| 17 | GCF and LCM | GCF 4, LCM 40 |
+| 18 | Adding negative numbers | −4 |
+| 19 | Ratios and proportions | 35 km |
+| 20 | Mean, median and mode | 5 |
+| 21 | Laws of exponents | 1,000 |
+| 22 | Scientific notation | 4.5 × 10⁴ |
+| 23 | Solving equations | x = 7 |
+| 24 | Distributive property | 918 |
+| 25 | Angles in a triangle | 55° |
+| 26 | Area of a triangle | 35 |
+| 27 | Circumference | ≈ 31.4 m |
+| 28 | Simple interest | ₦10,000 |
+| 29 | Probability | 13/52 = 1/4 |
+| 30 | Celsius to Fahrenheit (science) | 77 °F |
+| 31 | Work (science) | 60 J |
+| 32 | Wave equation (science) | 10 m/s |
+| 33 | Momentum (science) | 300 kg·m/s |
+| 34 | Pressure (science) | 200 Pa |
