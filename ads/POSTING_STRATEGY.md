@@ -11,6 +11,7 @@ Source: Amos's "Social Media Best Times: Findings" and "Content Posting Tracker"
 - **Dual-audience slot:** 14:00 ET = 12:00 MT = 20:00 WAT. Use it for posts that go to both US and Nigerian channels, for example Nigeria trip content.
 - **At most 2 posts per day per channel** (Amos, 30 Nov 2026): each Facebook page, Instagram @thelifellc and LinkedIn. IG Stories don't count. YouTube stays at 1 a day per channel during the Posty trial. Count by the audience's local date.
 - **Spread content over more days.** Don't send the same clip to every channel on the same day. Post it to its main channel first, then to the other channels 1–4 days later, in each channel's own slot. Fill empty days before stacking busy ones.
+- **Daily value flyer** (Amos, 4 Dec 2026): one "Tools for Mastering Mathematics & Science from AmosTheMathGuy" flyer a day, alongside the videos. Each flyer teaches one tool: a rule, a worked example, why it works, and a "Try it" question. It carries YouTube/Instagram/Facebook icons and AmosTheMathGuy.com. Math flyers go to Counting To Calculus FB + IG; science flyers go to Learning Institute FB + IG; a teacher-facing one goes to LinkedIn on Tuesdays. Flyers count toward the 2-per-day limit; see `ads/flyers/README.md`.
 - **Consistency beats the exact minute.**
 - **Minimum viable version:** Facebook, Instagram, WhatsApp (Nigeria) and LinkedIn first, about 25 posts a week. TikTok, X, Threads, Pinterest and email come later.
 - **Teacher-facing posts miss school hours** (08:00–14:00 WAT).
