@@ -91,7 +91,7 @@ This is the same idea behind the formula for the area of a triangle, and later b
 *I'm Amos Tarfa, AmosTheMathGuy. I teach mathematics by mastery, with the history behind every idea, from counting to calculus. Our students learn each topic until it's theirs, then move on.*
 
 - **Families:** take the free placement assessment to find exactly where your child should start: https://tinyurl.com/CountingToCalculus
-- **Schools and teachers:** we offer teacher training and books for every class. Write to support@countingtocalculus.org
+- **Schools and teachers:** we offer teacher training and books for every class. Write to Amos@learningforexcellence.com
 - **More:** AmosTheMathGuy.com · Amos@amosthemathguy.com
 
 *If this was useful, forward it to one parent or teacher who would enjoy it.*

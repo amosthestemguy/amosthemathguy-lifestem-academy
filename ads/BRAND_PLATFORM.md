@@ -50,6 +50,7 @@ These colours are proposed and should be confirmed against the logo.
 
 - **Type:** a clean sans-serif, with all maths typeset to LaTeX quality.
 - **Contacts on every asset:** AmosTheMathGuy.com · Amos@AmosTheMathGuy.com
+- **Schools, teacher training and partnerships** (Amos, 4 Dec 2026): Amos@learningforexcellence.com
 
 ## Proof points
 - MS Medical Physics; MS Medical Health Physics; practicing diagnostic medical physicist.

@@ -53,7 +53,7 @@ I'm writing this from Abuja, where I'll spend the coming days with school owners
 *I'm Amos Tarfa, AmosTheMathGuy: maths and science educator, medical physicist, and author of Counting to Calculus. One story. One path. From counting to calculus to AI.*
 
 - **Families:** find exactly where your child should start with the free placement assessment: https://tinyurl.com/CountingToCalculus
-- **Schools:** teacher training and books for every class: support@countingtocalculus.org
+- **Schools:** teacher training and books for every class: Amos@learningforexcellence.com
 - AmosTheMathGuy.com · Amos@AmosTheMathGuy.com
 
 *Forward this to one parent or teacher who would enjoy it.*
