@@ -60,3 +60,9 @@ Preview: `january_preview.jpg`. Flyers 11–14 are held in reserve.
 | 32 | Wave equation (science) | 10 m/s |
 | 33 | Momentum (science) | 300 kg·m/s |
 | 34 | Pressure (science) | 200 Pa |
+
+## Portraits from history
+Flyers about a person carry a public-domain portrait (or, for the Babylonians, a photo of a clay tablet) in the header, with the name and dates, and a credit line at the bottom: "Image: …, public domain, via Wikimedia Commons".
+- `portraits.json` maps each flyer to its Commons file and records the licence checked (all "Public domain").
+- The images themselves are in `portraits/`.
+- To add one, find the file on commons.wikimedia.org, confirm its licence reads "Public domain", and add an entry to `portraits.json`.
