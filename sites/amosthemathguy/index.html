@@ -1,0 +1,220 @@
+<title>AmosTheMathGuy</title>
+<meta name="description" content="Amos Tarfa, AmosTheMathGuy, travels the world to study the lives of the greatest mathematicians and scientists, and turns their stories into a path from counting to calculus to AI.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a personal brand site: warm, hopeful, story-led
+   IDEA a traveller's field journal of the lives behind maths and science: stops on a route, each with a photo and a note
+   PICTURE the brand video, large, in the first screen; then the route of stops from Woolsthorpe to Riehen
+   COLOUR royal blue ground, white, gold for highlights, orange only for actions
+   TYPE Libre Baskerville display + DM Sans text (the brand's own pair)
+   LAYOUT laptop: short title column left, video right; phone: title, video (vertical cut), buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1636);--ink:light-dark(#101a3a,#eef1fb);--soft:light-dark(#4b5675,#b9c2e0);--royal:#1F3A93;--deep:#142a6e;--gold:#C9962B;--orange:#E8761E;--card:light-dark(#ffffff,#132150);--line:light-dark(#e2e6f2,#24356e);--tint:light-dark(#f3f5fb,#101c45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(44px,6vw,92px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2,h3{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;line-height:1.12;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+h3{font-size:21px}
+p{margin:0 0 12px}
+.lead{font-size:19px;color:var(--soft);max-width:60ch}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid transparent}
+.go{background:var(--orange);color:#fff}.go:hover{background:#cf6511}
+.ghost{border-color:currentColor}.ghost:hover{background:rgba(255,255,255,.1)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--deep);z-index:6}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--deep);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{font-family:'Libre Baskerville',serif;font-weight:700;text-decoration:none;font-size:18px;margin-right:auto}
+.brand b{color:var(--gold)}
+.links{display:flex;gap:18px;font-size:15px}
+.links a{text-decoration:none;opacity:.9;white-space:nowrap;flex-shrink:0}.links a:hover{opacity:1;text-decoration:underline}
+.links .tmm{color:var(--gold);font-weight:700}
+@media(max-width:700px){nav .wrap{gap:6px}.links{overflow-x:auto;width:100%;gap:16px}}
+.hero{background:radial-gradient(circle at 70% 30%,#2a4bb0,var(--royal) 55%,var(--deep));color:#fff}
+.hero .wrap{display:grid;gap:clamp(24px,4vw,48px);align-items:center}
+@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+.hero h1{font-size:clamp(38px,5.4vw,64px)}
+.hero .sub{font-size:19px;margin:18px 0 8px;opacity:.95}
+.hero .tag{color:var(--gold);font-weight:700;font-size:18px;margin-bottom:24px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.vid{position:relative;border-radius:16px;overflow:hidden;background:#0b1a4a;box-shadow:0 0 0 6px rgba(201,150,43,.55)}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0b1a4a}
+@media(max-width:600px){.vid{max-width:420px;margin:0 auto}.vid video{aspect-ratio:9/16}.hero h1{font-size:36px}.hero .sub{font-size:17px}}
+.route{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:34px}
+.route::before{content:"";position:absolute;left:4%;right:4%;top:11px;border-top:3px dashed var(--gold)}
+.stop{position:relative;padding-top:38px}
+.stop::before{content:"";position:absolute;top:0;left:0;width:24px;height:24px;border-radius:50%;background:var(--royal);border:5px solid var(--gold)}
+.stop.next::before{background:var(--orange)}
+.stop img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block;margin-bottom:12px}
+.stop .when{font-size:14px;font-weight:700;color:var(--gold)}
+.stop h3{font-size:19px;margin:2px 0 6px}
+.stop p{font-size:15px;color:var(--soft);margin:0}
+.stop .who{font-weight:700;color:var(--ink)}
+@media(max-width:900px){.route{grid-template-columns:1fr;gap:26px}.route::before{left:11px;right:auto;top:0;bottom:0;border-top:0;border-left:3px dashed var(--gold)}.stop{padding:0 0 0 46px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start}.stop img{margin:0;aspect-ratio:1}}
+.credits{font-size:13px;color:var(--soft);margin-top:22px;max-width:100ch}
+.tinted{background:var(--tint)}
+.ssk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.ssk div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.ssk b{font-family:'Libre Baskerville',serif;font-size:26px;color:var(--royal);display:block;margin-bottom:6px}
+:root[data-theme=dark] .ssk b{color:#9fb6ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ssk b{color:#9fb6ff}}
+@media(max-width:700px){.ssk{grid-template-columns:1fr}}
+.quote{font-family:'Libre Baskerville',serif;font-size:clamp(22px,2.6vw,30px);line-height:1.4;max-width:34ch;margin:0 0 6px}
+.mission{display:grid;gap:36px;align-items:center}
+@media(min-width:900px){.mission{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.pairs{display:grid;gap:12px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+.pair p{margin:0}.pair small{display:block;font-size:13px;font-weight:700;color:var(--soft)}
+.pair .fix{border-left:4px solid var(--orange);padding-left:12px}
+@media(max-width:600px){.pair{grid-template-columns:1fr}}
+.week{background:var(--royal);color:#fff}
+.week .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
+@media(max-width:760px){.week .cols{grid-template-columns:1fr}}
+.week ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:10px}
+.week li{background:#fff;color:#101a3a;border-radius:12px;padding:14px 16px 14px 58px;position:relative}
+.week li::before{counter-increment:n;content:counter(n);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:grid;place-items:center}
+.week h3{color:var(--gold);margin-bottom:12px}
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.card p{color:var(--soft);font-size:15px;margin:0}
+.card a{margin-top:auto;font-weight:700;color:var(--orange);text-decoration:none}
+.card a:hover{text-decoration:underline}
+.card.feature{background:var(--deep);color:#fff;border-color:var(--deep)}
+.card.feature p{color:#d8e0ff}.card.feature h3{color:var(--gold)}
+.about{display:grid;gap:30px;align-items:center}
+@media(min-width:800px){.about{grid-template-columns:220px minmax(0,1fr)}}
+.about img{width:220px;height:220px}
+.proof{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 22px}
+.proof li{padding-left:22px;position:relative}
+.proof li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.follow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.follow a{border:2px solid var(--royal);color:var(--ink);border-radius:999px;padding:9px 16px;text-decoration:none;font-weight:700;font-size:15px}
+.follow a:hover{background:var(--royal);color:#fff}
+footer{background:var(--deep);color:#d8e0ff;font-size:15px}
+footer .wrap{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+footer b{color:#fff;display:block;margin-bottom:6px}
+footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{text-decoration:underline}
+</style>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top">Amos<b>TheMathGuy</b></a>
+  <div class="links"><a href="#journey">The journey</a><a href="#mission">Mission</a><a href="#week">Do this week</a><a href="#work">The work</a><a href="#about">About</a><a class="tmm" href="../toolsformasteringmath/index.html">Tools for Mastering Mathematics</a></div>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>My name is Amos.</h1>
+    <p class="sub">I travel the world to study the lives of the greatest mathematicians and scientists who ever lived, and I turn their stories into a path for your child.</p>
+    <p class="tag">One story. One path. From counting to calculus to AI.</p>
+    <div class="ctas"><a class="btn go" href="#week">Start this week</a><a class="btn ghost" href="#journey">See the journey</a></div>
+  </div>
+  <div class="vid"><video id="brandvid" controls playsinline preload="metadata" poster="assets/poster-16x9.jpg" aria-label="AmosTheMathGuy brand video, 76 seconds, with Amos's voiceover"><source src="assets/brand-16x9.mp4" type="video/mp4"></video></div>
+</div></header>
+
+<section class="band" id="journey"><div class="wrap">
+  <h2>The journey so far</h2>
+  <p class="lead">I go to the places where mathematics and science were made, so I can tell students the true story of the people behind what they learn.</p>
+  <div class="route" id="route"></div>
+  <p class="credits" id="credits"></p>
+</div></section>
+
+<section class="band tinted" id="mission"><div class="wrap mission">
+  <div>
+    <h2>Why I do it</h2>
+    <p class="quote">"I want to raise the next generation of scientists, mathematicians and thinkers who also know the history and philosophy of science, logic and theology."</p>
+    <p class="lead">Young people who don't just solve problems, but know the stories behind why those problems exist. In the age of AI, that is the rare skill.</p>
+  </div>
+  <div>
+    <h3 style="margin-bottom:12px">Every problem comes with a path</h3>
+    <div class="pairs" id="pairs"></div>
+  </div>
+</div>
+<div class="wrap"><div class="ssk">
+  <div><b>Story</b>Every idea starts with a person and a discovery: who they were, what puzzled them, and who they learned from.</div>
+  <div><b>Skill</b>The story leads into real mastery, step by step, through Counting to Calculus and Tools for Mastering Mathematics.</div>
+  <div><b>Step</b>Every lesson, video and letter ends with something a family or teacher can do this week.</div>
+</div></div></section>
+
+<section class="band week" id="week"><div class="wrap">
+  <h2>Do this week</h2>
+  <p class="lead" style="color:#dfe6ff">Pick one name from the journey above. Then:</p>
+  <div class="cols">
+    <div><h3>For parents</h3><ol>
+      <li>Read that person's story together for 10 minutes.</li>
+      <li>Ask your child: "What problem were they trying to solve?"</li>
+      <li>Work one problem from their mathematics together, then look up where that idea is used today.</li>
+    </ol></div>
+    <div><h3>For teachers</h3><ol>
+      <li>Open one lesson with a 3-minute story of the person behind the topic.</li>
+      <li>Ask the class what problem that person faced, before you show the method.</li>
+      <li>End by connecting the idea to today's technology, including machine learning.</li>
+    </ol></div>
+  </div>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+  <h2>The work</h2>
+  <p class="lead">One mission, carried by four programmes.</p>
+  <div class="work">
+    <div class="card feature"><h3>Tools for Mastering Mathematics</h3><p>Daily maths tools, textbooks for every class, and the Tools for Mastering Mathematics Workshop for schools.</p><a href="../toolsformasteringmath/index.html">Visit the site →</a></div>
+    <div class="card"><h3>Counting to Calculus®</h3><p>The curriculum: one path from first numbers to calculus and the mathematics of AI, plus the Classics Library of maths history.</p><a href="https://countingtocalculus.org">CountingToCalculus.org →</a></div>
+    <div class="card"><h3>Learning Institute For Excellence</h3><p>LIFE Academy: an AI-native school preparing students for education in the age of AI.</p><a href="https://www.youtube.com/@lifeacademyfuture">Watch LIFE Academy →</a></div>
+    <div class="card"><h3>Nigerian School of Mathematics</h3><p>A textbook and workbook for every class from Nursery 1 to SS 3, teacher training, and the Gauss-Euler-Newton (GEN) Math Competition.</p><a href="https://claude.ai/artifact/2VRYAydc7kQVrH24nBPrN7">Books for Nigerian schools →</a></div>
+  </div>
+</div></section>
+
+<section class="band tinted" id="about"><div class="wrap about">
+  <img src="assets/amos.png" alt="Amos Tarfa">
+  <div>
+    <h2>About Amos</h2>
+    <p class="lead">Amos Tarfa is a scientist, mathematician and curriculum writer. He has spent about 20 years working with students and founding schools and STEM programmes.</p>
+    <ul class="proof">
+      <li>MS Medical Physics and MS Medical Health Physics</li>
+      <li>Practising diagnostic medical physicist</li>
+      <li>Instructor, MIT Gateway to AI summer maths programme</li>
+      <li>Author of <i>Tools for Mastering Mathematics</i></li>
+      <li>Author of <i>An Introductory Comprehensive History of Mathematics, Science, Technology, Engineering &amp; Medicine</i></li>
+    </ul>
+    <div class="follow">
+      <a href="https://www.youtube.com/@countingtocalculus">YouTube</a>
+      <a href="https://www.youtube.com/@lifeacademyfuture">LIFE Academy on YouTube</a>
+      <a href="https://www.instagram.com/thelifellc/">Instagram</a>
+      <a href="https://x.com/AMOSTARFA">X</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap" style="display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center">
+  <div><h2>Bring the story to your school</h2><p class="lead">Talks, teacher training, the Tools for Mastering Mathematics Workshop and partnerships.</p></div>
+  <div><p style="margin:0 0 4px">Schools and partnerships: <b>Amos@learningforexcellence.com</b></p><p>Everything else: <b>Amos@AmosTheMathGuy.com</b></p><a class="btn go" href="mailto:Amos@learningforexcellence.com?subject=Bringing%20AmosTheMathGuy%20to%20our%20school">Email Amos</a></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b>AmosTheMathGuy</b>One story. One path. From counting to calculus to AI.</div>
+  <div><b>Contact</b><span>AmosTheMathGuy.com</span><span style="display:block">Amos@AmosTheMathGuy.com</span><span style="display:block">Schools: Amos@learningforexcellence.com</span></div>
+  <div><b>Explore</b><a href="../toolsformasteringmath/index.html">Tools for Mastering Mathematics</a><a href="https://countingtocalculus.org">Counting to Calculus</a><a href="https://www.youtube.com/@countingtocalculus">YouTube</a><a href="https://www.instagram.com/thelifellc/">Instagram</a></div>
+</div></footer>
+
+<script>
+{
+const stops=[
+ {img:"woolsthorpe",when:"August 2024",place:"Woolsthorpe, England",who:"Isaac Newton",note:"Standing in the village where Newton grew up."},
+ {img:"trinity",when:"August 2024",place:"Trinity College, Cambridge",who:"Isaac Newton",note:"Walking the courts where he studied and taught."},
+ {img:"royal_institution",when:"London",place:"The Royal Institution",who:"Michael Faraday",note:"Perhaps the greatest experimental physicist of all time, and he never went to college."},
+ {img:"maxwell_birthplace",when:"May 2023",place:"14 India Street, Edinburgh",who:"James Clerk Maxwell",note:"The birthplace of the man who united electricity, magnetism and light."},
+ {img:"riehen",when:"December 2026",place:"Basel and Riehen, Switzerland",who:"Leonhard Euler",note:"From Basel, where he was born, by bus to the village where he grew up.",next:1}];
+document.getElementById('route').innerHTML=stops.map(s=>`<article class="stop${s.next?' next':''}"><img src="assets/${s.img}.jpg" alt="${s.place}" loading="lazy"><div><span class="when">${s.when}</span><h3>${s.place}</h3><p><span class="who">${s.who}.</span> ${s.note}</p></div></article>`).join('');
+document.getElementById('credits').textContent="Photos: Woolsthorpe and Trinity College by Amos Tarfa. The Royal Institution library, Rowlandson and Pugin, 1809 (Cleveland Museum of Art, CC0). 14 India Street by Stephencdickson, Wikimedia Commons, CC BY-SA 4.0. Riehen, engraving by Emanuel Büchel, 1752 (Zentralbibliothek Zürich, public domain).";
+const pairs=[["Students memorise steps without knowing why they work.","Start with the story: the person, and the problem they faced."],
+["Gaps from early classes pile up for years.","One path from counting to calculus, each step built on the last."],
+["AI can produce any answer in seconds.","Teach the reasoning, the history and the mathematics behind AI itself."],
+["Teachers get little training in how to teach maths well.","Workshops that give teachers the tools and the order to teach them in."]];
+document.getElementById('pairs').innerHTML=pairs.map(p=>`<div class="pair"><p><small>The problem</small>${p[0]}</p><p class="fix"><small>The path</small>${p[1]}</p></div>`).join('');
+const v=document.getElementById('brandvid');
+if(window.matchMedia('(max-width:600px)').matches){v.poster='assets/poster-9x16.jpg';v.querySelector('source').src='assets/brand-9x16.mp4';v.load()}
+}
+</script>
