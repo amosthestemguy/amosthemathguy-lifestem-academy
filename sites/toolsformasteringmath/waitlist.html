@@ -77,6 +77,22 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .how{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:18px;counter-reset:s}
 .how div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 58px;position:relative;font-size:15px}
 .how div::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#0B2470;font-weight:800;display:grid;place-items:center}
+button.btn{font:600 16px Archivo,sans-serif;cursor:pointer}
+dialog{border:none;border-radius:16px;padding:0;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(5,12,40,.6)}
+.dlg{padding:22px 20px 20px;display:flex;flex-direction:column;gap:12px}
+.dlg h3{font-size:22px}.dlg>p{color:var(--soft);font-size:15px;margin:0}
+.dlg label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}
+.dlg label small{font-weight:400;color:var(--soft)}
+.dlg input,.dlg select{font:16px Archivo,sans-serif;min-height:46px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.dlg input:focus,.dlg select:focus{outline:2px solid var(--royal);outline-offset:1px}
+.dlg .row{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.dlg .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px}
+.dlg .ghost{color:var(--ink);background:none}
+.dlg .err{color:#c0392b;font-size:14px;margin:0}
+.dlg .ok{font-size:40px;line-height:1}
+.hp{position:absolute;left:-9999px}
+.dlg[hidden]{display:none}
 .note{font-size:14px;color:var(--soft);margin-top:30px}
 footer{background:var(--navy);color:#dfe6ff;font-size:15px}
 footer .wrap{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
@@ -92,7 +108,7 @@ footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{text-de
 
 <header class="band hero"><div class="wrap">
   <h1>New for exam year: <span>join the waitlist</span></h1>
-  <p>The Nigerian School of Mathematics textbooks for Primary 6 and JSS 3 are coming soon. Pre-order today to hold your copy from the first print run.</p>
+  <p>The Nigerian School of Mathematics textbooks for Primary 6 and JSS 3 are coming soon. Join the waitlist free today, and we will email you a link to hold your copies from the first print run.</p>
   <div class="ctas">
     <a class="btn go" href="#books">Choose your book</a>
     <a class="btn ghost" href="https://wa.me/2348108441317" target="_blank" rel="noopener">Questions? WhatsApp us</a>
@@ -109,8 +125,8 @@ footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{text-de
         <span class="fmt" style="font-size:12px;font-weight:600;color:var(--royal);text-transform:uppercase;letter-spacing:.04em">Primary 6 · Full year · Three terms</span>
         <h3>Mathematics for Primary 6</h3>
         <ul><li>Every lesson: Warm-Up, The Story, Discover, Key Ideas</li><li>Worked examples with the reason for every step</li><li>Module tests, term reviews and Common Entrance practice papers</li></ul>
-        <p class="price"><b>$25</b> per book · choose how many copies at checkout</p>
-        <a class="btn go" href="https://buy.stripe.com/cNifZh3SAdTLf7K1jR6EU0y" target="_blank" rel="noopener">Join the waitlist: Primary 6</a>
+        <p class="price"><b>$25</b> per book · order as many copies as you need</p>
+        <button type="button" class="btn go" data-book="P6">Join the waitlist: Primary 6</button>
       </div>
     </article>
     <article class="wlb">
@@ -119,22 +135,65 @@ footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{text-de
         <span class="fmt" style="font-size:12px;font-weight:600;color:var(--royal);text-transform:uppercase;letter-spacing:.04em">JSS 3 · Full year · with Machine Learning</span>
         <h3>Mathematics for JSS 3</h3>
         <ul><li>Every lesson: Warm-Up, The Story, Discover, Key Ideas</li><li>Worked and faded examples with the reason for every step</li><li>The Mathematics of Machine Learning and BECE (Junior WAEC) practice finals</li></ul>
-        <p class="price"><b>$25</b> per book · choose how many copies at checkout</p>
-        <a class="btn go" href="https://buy.stripe.com/9B6eVd0Gog1T0cQ1jR6EU0z" target="_blank" rel="noopener">Join the waitlist: JSS 3</a>
+        <p class="price"><b>$25</b> per book · order as many copies as you need</p>
+        <button type="button" class="btn go" data-book="JSS3">Join the waitlist: JSS 3</button>
       </div>
     </article>
   </div>
 
   <h2 style="margin-top:44px">How the waitlist works</h2>
   <div class="how">
-    <div><b>Choose your book, then choose how many copies</b> on the checkout page. $25 per book, so 4 copies is $100. Schools can order a copy for every learner at once.</div>
-    <div><b>Pay securely with Stripe.</b> Add your phone number and delivery address in Nigeria.</div>
-    <div><b>Your copies are held</b> from the first print run. We print to the waitlist, so nobody misses out.</div>
+    <div><b>Join with your name and email.</b> Tell us which book and roughly how many copies. It takes 30 seconds and costs nothing.</div>
+    <div><b>We email you a confirmation</b> with your secure Stripe payment link. $25 per book, so 4 copies is $100.</div>
+    <div><b>Pay when you're ready</b> and add your phone number and delivery address in Nigeria. Paying holds your copies from the first print run.</div>
     <div><b>We email you the delivery date</b> and confirm everything in writing.</div>
   </div>
 
   <p class="note">Ordering for a whole school, or need an invoice or a different payment method? Write to Support@CountingToCalculus.org or WhatsApp +234 810 844 1317. For the other classes, see the <a href="index.html#books">Books section</a>.</p>
 </div></section>
+
+<dialog id="wl" aria-labelledby="wlt">
+  <form class="dlg" id="wlf" novalidate>
+    <h3 id="wlt">Join the waitlist</h3>
+    <p>Free to join. We'll email you a confirmation with your secure payment link.</p>
+    <label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+    <div class="row">
+      <label>Book<select name="book" required><option value="P6">Primary 6</option><option value="JSS3">JSS 3</option></select></label>
+      <label>Copies<input name="copies" type="number" inputmode="numeric" min="1" max="5000" value="1" required></label>
+    </div>
+    <label>School <small>(optional)</small><input name="school" autocomplete="organization" maxlength="200"></label>
+    <label>Phone or WhatsApp <small>(optional)</small><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="err" id="wle" role="alert" hidden></p>
+    <div class="acts"><button type="button" class="btn ghost" id="wlc">Cancel</button><button class="btn go" id="wls">Join the waitlist</button></div>
+  </form>
+  <div class="dlg" id="wld" hidden>
+    <div class="ok" aria-hidden="true">✓</div>
+    <h3>You're on the waitlist</h3>
+    <p id="wldm">Check your email for your confirmation and payment link. If it's not there within a day, look in your spam folder or WhatsApp +234 810 844 1317.</p>
+    <div class="acts"><button type="button" class="btn go" id="wldc">Done</button></div>
+  </div>
+</dialog>
+<script>
+(()=>{const U="https://nwwaavrorxzeclqlelew.supabase.co/rest/v1/book_waitlist",K="sb_publishable_eyVFRNk3exOPTyhDrM17yw_HvFB5MRq";
+const d=document.getElementById("wl"),f=document.getElementById("wlf"),done=document.getElementById("wld"),e=document.getElementById("wle"),sb=document.getElementById("wls");
+const open=b=>{f.hidden=false;done.hidden=true;e.hidden=true;if(b)f.book.value=b;d.showModal();f.name.focus()};
+document.querySelectorAll("[data-book]").forEach(x=>x.addEventListener("click",()=>open(x.dataset.book)));
+document.getElementById("wlc").onclick=()=>d.close();document.getElementById("wldc").onclick=()=>d.close();
+d.addEventListener("click",ev=>{if(ev.target===d)d.close()});
+f.addEventListener("submit",async ev=>{ev.preventDefault();e.hidden=true;
+ const v=k=>f[k].value.trim(),name=v("name"),email=v("email"),copies=parseInt(v("copies"),10);
+ const bad=name.length<2?"Please enter your name.":!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?"Please enter a valid email address.":!(copies>=1&&copies<=5000)?"Copies must be between 1 and 5000.":"";
+ if(bad){e.textContent=bad;e.hidden=false;return}
+ if(v("website")){f.hidden=true;done.hidden=false;return}
+ sb.disabled=true;sb.textContent="Sending…";
+ try{const r=await fetch(U,{method:"POST",headers:{apikey:K,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({name,email,book:f.book.value,copies,school:v("school")||null,phone:v("phone")||null})});
+  if(!r.ok)throw 0;f.reset();f.hidden=true;done.hidden=false;
+ }catch(_){e.textContent="Something went wrong. Please try again, or WhatsApp +234 810 844 1317.";e.hidden=false}
+ finally{sb.disabled=false;sb.textContent="Join the waitlist"}});
+})();
+</script>
 
 <footer class="band"><div class="wrap">
   <div><b>Tools for Mastering Mathematics</b>A Counting to Calculus® product line by Amos Tarfa. Published by the Learning Institute For Excellence.</div>
