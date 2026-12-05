@@ -11,16 +11,23 @@ Cut to Amos's own recording ("Abuja.m4a", recorded Dec 2026), word-timed. Voice 
 | 0:05 | "I travel the world…" | Card |
 | 0:10 | "I've stood in the village where Isaac Newton grew up…" | Selfie at Woolsthorpe |
 | 0:13 | "…walked the courts of Trinity College" | Trinity Great Court |
-| 0:17 | "I have followed Michael Faraday…" | Faraday whiteboard lesson |
+| 0:17 | "I have followed Michael Faraday…" | The Royal Institution (Rowlandson print, 1809), then your Faraday whiteboard lesson |
 | 0:26 | "…James Clerk Maxwell…" | Maxwell talk |
-| 0:32 | "I've been to Leonhard Euler's childhood home" | Euler portrait (Handmann 1753, public domain) |
-| 0:37 | "I went to Basel… took a bus to his hometown" | Basel → Riehen route card |
+| 0:32 | "I've been to Leonhard Euler's childhood home" | Euler portrait (Handmann 1753), then Riehen engraving (1752) |
+| 0:37 | "I went to Basel… took a bus to his hometown" | Basel aerial photo (1931), then Basel → Riehen route card |
 | 0:42 | "Why? Because I want to raise the next generation…" | Mission card |
 | 0:54 | "Young people who don't just solve problems…" | Card |
 | 1:01 | "One story, one journey… mathematics of machine learning" | Card |
 | 1:08 | "I'm Amos, AmosTheMathGuy. Learn more at AmosTheMathGuy.com" | CTA card, held 2 s |
 
 **Vertical (9:16, 1080×1920):** `AmosTheMathGuy_Brand_Video_VO_9x16.mp4`. It has the same voice and timing, with cards re-laid out for vertical. Captions sit above the Reels/Shorts button area, and the Trinity and Faraday shots sit on a blurred fill.
+
+Place images (Wikimedia Commons, licence checked on each file page):
+- The Royal Institution library, Albemarle Street. Thomas Rowlandson and Augustus Pugin, 1809, Cleveland Museum of Art. **CC0**.
+- Riehen. Emanuel Büchel, 1752, Zentralbibliothek Zürich. **Public domain**.
+- Basel Münster and Mittlere Rheinbrücke from the air. Walter Mittelholzer, 5 Oct 1931, ETH-Bibliothek. **Public domain**.
+
+Maxwell's house: every Commons photo of 14 India Street, Edinburgh and Glenlair is CC BY-SA, which needs an on-screen credit, so none are used yet.
 
 No children appear in any frame.
 
