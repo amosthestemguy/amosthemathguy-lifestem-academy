@@ -1,4 +1,30 @@
-# AmosTheMathGuy brand video: demo cut (53 s, 16:9)
+# AmosTheMathGuy brand video
+
+## Version 2: with Amos's voiceover (76 s, 16:9), use this one
+**File:** `AmosTheMathGuy_Brand_Video_VO_16x9.mp4`
+
+Cut to Amos's own recording ("Abuja.m4a", recorded Dec 2026), word-timed. Voice cleaned (80 Hz high-pass) and levelled to about -17 LUFS; clip sound muted under the voice.
+
+| Time | Voice | Picture |
+|---|---|---|
+| 0:00 | "My name is Amos… Amos the Math Guy" | Title card |
+| 0:05 | "I travel the world…" | Card |
+| 0:10 | "I've stood in the village where Isaac Newton grew up…" | Selfie at Woolsthorpe |
+| 0:13 | "…walked the courts of Trinity College" | Trinity Great Court |
+| 0:17 | "I have followed Michael Faraday…" | Faraday whiteboard lesson |
+| 0:26 | "…James Clerk Maxwell…" | Maxwell talk |
+| 0:32 | "I've been to Leonhard Euler's childhood home" | Euler portrait (Handmann 1753, public domain) |
+| 0:37 | "I went to Basel… took a bus to his hometown" | Basel → Riehen route card |
+| 0:42 | "Why? Because I want to raise the next generation…" | Mission card |
+| 0:54 | "Young people who don't just solve problems…" | Card |
+| 1:01 | "One story, one journey… mathematics of machine learning" | Card |
+| 1:08 | "I'm Amos, AmosTheMathGuy. Learn more at AmosTheMathGuy.com" | CTA card, held 2 s |
+
+No children appear in any frame.
+
+---
+
+## Version 1: demo cut without voiceover (53 s, 16:9)
 
 **File:** `AmosTheMathGuy_Brand_Demo_16x9.mp4`
 
@@ -52,5 +78,5 @@ There is no footage of children. The audio is the natural sound from your clips 
 Record it on your phone in a quiet room. We'll lay it over the cut and lower the clip sound under your voice.
 
 ## Still to add
-- Your photos from Maxwell's house, the Royal Institution (Faraday) and your Euler visit. The Cambridge photos in Drive don't allow direct download, so upload any photos you want in the video to a shared folder.
+- Your photos from Maxwell's house (May 2023), the Royal Institution (Faraday) and your Euler visit (Basel and Riehen); they would replace the indoor Faraday/Maxwell shots and the Euler portrait in Version 2. The Cambridge photos in Drive don't allow direct download, so upload any photos you want in the video to a shared folder.
 - A 9:16 vertical version for Reels, Shorts and TikTok.
