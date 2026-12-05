@@ -20,6 +20,8 @@ Cut to Amos's own recording ("Abuja.m4a", recorded Dec 2026), word-timed. Voice 
 | 1:01 | "One story, one journey… mathematics of machine learning" | Card |
 | 1:08 | "I'm Amos, AmosTheMathGuy. Learn more at AmosTheMathGuy.com" | CTA card, held 2 s |
 
+**Vertical (9:16, 1080×1920):** `AmosTheMathGuy_Brand_Video_VO_9x16.mp4`. It has the same voice and timing, with cards re-laid out for vertical. Captions sit above the Reels/Shorts button area, and the Trinity and Faraday shots sit on a blurred fill.
+
 No children appear in any frame.
 
 ---
@@ -79,4 +81,3 @@ Record it on your phone in a quiet room. We'll lay it over the cut and lower the
 
 ## Still to add
 - Your photos from Maxwell's house (May 2023), the Royal Institution (Faraday) and your Euler visit (Basel and Riehen); they would replace the indoor Faraday/Maxwell shots and the Euler portrait in Version 2. The Cambridge photos in Drive don't allow direct download, so upload any photos you want in the video to a shared folder.
-- A 9:16 vertical version for Reels, Shorts and TikTok.
