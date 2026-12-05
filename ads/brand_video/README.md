@@ -12,7 +12,7 @@ Cut to Amos's own recording ("Abuja.m4a", recorded Dec 2026), word-timed. Voice 
 | 0:10 | "I've stood in the village where Isaac Newton grew up…" | Selfie at Woolsthorpe |
 | 0:13 | "…walked the courts of Trinity College" | Trinity Great Court |
 | 0:17 | "I have followed Michael Faraday…" | The Royal Institution (Rowlandson print, 1809), then your Faraday whiteboard lesson |
-| 0:26 | "…James Clerk Maxwell…" | Maxwell talk |
+| 0:26 | "…James Clerk Maxwell…" | 14 India Street, Edinburgh (Maxwell's birthplace, credited photo), then your Maxwell talk |
 | 0:32 | "I've been to Leonhard Euler's childhood home" | Euler portrait (Handmann 1753), then Riehen engraving (1752) |
 | 0:37 | "I went to Basel… took a bus to his hometown" | Basel aerial photo (1931), then Basel → Riehen route card |
 | 0:42 | "Why? Because I want to raise the next generation…" | Mission card |
@@ -27,7 +27,7 @@ Place images (Wikimedia Commons, licence checked on each file page):
 - Riehen. Emanuel Büchel, 1752, Zentralbibliothek Zürich. **Public domain**.
 - Basel Münster and Mittlere Rheinbrücke from the air. Walter Mittelholzer, 5 Oct 1931, ETH-Bibliothek. **Public domain**.
 
-Maxwell's house: every Commons photo of 14 India Street, Edinburgh and Glenlair is CC BY-SA, which needs an on-screen credit, so none are used yet.
+- Maxwell's birthplace, 14 India Street, Edinburgh. Photo by Stephencdickson, 17 April 2015, https://commons.wikimedia.org/wiki/File:James_Clerk_Maxwell%27s_birthplace_at_14_India_Street.jpg. **CC BY-SA 4.0** (https://creativecommons.org/licenses/by-sa/4.0/). Credited on screen; Amos approved credited photos for this shot on 5 Dec 2026. The photo was cropped and zoomed, and that adapted photo is shared under the same CC BY-SA 4.0 licence. Repeat this credit in any description where the video is posted.
 
 No children appear in any frame.
 
