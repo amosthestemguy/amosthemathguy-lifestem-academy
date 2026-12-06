@@ -110,7 +110,7 @@ footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{text-de
 
   <div class="group" id="more" data-g="more">
     <h2>More books by Amos</h2>
-    <p>Earlier editions, workbooks and books on character and purpose. These are not available to order right now. For a class set or an earlier title, write to Support@CountingToCalculus.org.</p>
+    <p>The Workbook For Everyone series, from calculus to economics, the earlier editions of the series, and books on character and purpose. Paperbacks are bought through Amazon's checkout, which takes card, gift card and the other payment methods Amazon offers in your country. The character books are Kindle e-books. For a class set, write to Support@CountingToCalculus.org.</p>
     <div class="grid" data-list="more"></div>
   </div>
 
@@ -125,6 +125,7 @@ footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{text-de
 
 <script>
 const AMZ='https://www.amazon.com/s?k=Amos+Tarfa';
+const KINDLE='https://www.amazon.com/Kindle-Store-Amos-Tarfa/s?rh=n:133140011,p_27:Amos+Tarfa';
 const BOOKS={
  order:[
   ['B0HMKLDMYY','PreAlgebra Textbook','Textbook','Whole numbers, fractions, decimals, percents and integers, ready for algebra.'],
@@ -136,24 +137,26 @@ const BOOKS={
   ['B0DPMHW85D','Counting To Calculus Journal','Journal','Keep your notes and reflections for the whole series in one place.'],
   ['B07L7YQSXK','Tools for Mastering Mathematics','Kindle · The book behind the tools','The problem in maths education, and the tools that solve it. By Amos Tarfa & Nathan Jersett.']],
  more:[
-  ['1732194211','Everything Elementary Math & PreAlgebra','Earlier edition'],
-  ['B0DP6LVWKG','Everything Algebra 1 & Algebra 2 with Chemistry','Earlier edition'],
-  ['B0DMS574MW','Geometry & Trigonometry','Earlier edition'],
-  ['B0DP6BCPF9','An Introduction to the Mathematical Sciences','Earlier edition'],
-  ['B0DRJLZXR9','Calculus Workbook For Everyone','Workbook'],
-  ['B0DT9WGGPZ','Calculus 2 Workbook For Everyone','Workbook'],
-  ['B0DTLFDXSF','Calculus 3 Workbook For Everyone','Workbook'],
-  ['B0DTGJ87QD','Differential Equations Workbook For Everyone','Workbook'],
-  ['B0DTGJTWK8','Linear Algebra Workbook For Everyone','Workbook'],
-  ['B0DTGJ3CDW','Discrete Math Workbook For Everyone','Workbook'],
-  ['B0DS8W6YB6','Statistics Workbook For Everyone','Workbook'],
-  ['B0DRP2532K','Physics Workbook For Everyone','Workbook'],
-  ['B0DRNVSNN7','Chemistry Workbook For Everyone','Workbook'],
-  ['B0DSK8D1T8','Economics Workbook For Everyone','Workbook'],
-  ['1935265296','Christianity 201: The Pursuit of Excellence','Character & purpose'],
-  [null,'Principles for Academic Excellence','Character & purpose'],
-  [null,'Pursuing Excellence in Character','Character & purpose'],
-  [null,'Why Do I Exist? Living a Life of Purpose','Character & purpose']]
+  ['B0DRJLZXR9','Calculus Workbook For Everyone','Workbook · Paperback'],
+  ['B0DT9WGGPZ','Calculus 2 Workbook For Everyone','Workbook · Paperback'],
+  ['B0DTLFDXSF','Calculus 3 Workbook For Everyone','Workbook · Paperback'],
+  ['B0DTGJ87QD','Differential Equations Workbook For Everyone','Workbook · Paperback'],
+  ['B0DTGJTWK8','Linear Algebra Workbook For Everyone','Workbook · Paperback'],
+  ['B0DTGJ3CDW','Discrete Math Workbook For Everyone','Workbook · Paperback'],
+  ['B0DS8W6YB6','Statistics Workbook For Everyone','Workbook · Paperback'],
+  ['B0DZXQVYJX','PreCalculus Workbook For Everyone (OpenStax)','Workbook · Paperback'],
+  ['B0DZXW5D7T','Intermediate Algebra Workbook For Everyone (OpenStax)','Workbook · Paperback'],
+  ['B0DRP2532K','Physics Workbook For Everyone','Workbook · Paperback'],
+  ['B0DRNVSNN7','Chemistry Workbook For Everyone','Workbook · Paperback'],
+  ['B0DSK8D1T8','Economics Workbook For Everyone','Workbook · Paperback'],
+  ['1732194211','Everything Elementary Math & PreAlgebra','Earlier edition · Paperback'],
+  ['B0DP6LVWKG','Everything Algebra 1 & Algebra 2 with Chemistry','Earlier edition · Paperback'],
+  ['B0DMS574MW','Geometry & Trigonometry','Earlier edition · Paperback'],
+  ['B0DP6BCPF9','An Introduction to the Mathematical Sciences','Earlier edition · Paperback'],
+  ['1935265296','Christianity 201: The Pursuit of Excellence','Character & purpose · Paperback'],
+  [null,'Principles for Academic Excellence','Character & purpose · Kindle'],
+  [null,'Pursuing Excellence in Character','Character & purpose · Kindle'],
+  [null,'Why Do I Exist? Living a Life of Purpose','Character & purpose · Kindle']]
 };
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const tile=t=>`<span class="tc"><small>Counting to Calculus</small>${esc(t)}</span>`;
@@ -163,8 +166,9 @@ document.querySelector('[data-list=order]').innerHTML=BOOKS.order.map(([a,t,f,d,
   return `<article class="book" id="b-${a}"><a class="cv" href="${url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${cover}</a><div class="body"><span class="fmt">${f}</span><h3>${esc(t)}</h3><p class="d">${esc(d)}</p><a class="btn go" href="${url}" target="_blank" rel="noopener">${link?'Find on Amazon':'Order on Amazon'}</a></div></article>`;
 }).join('');
 document.querySelector('[data-list=more]').innerHTML=BOOKS.more.map(([a,t,f])=>{
-  const cover=a?`<img src="assets/amz/${a}.jpg" alt="Cover of ${esc(t)}" loading="lazy">`:`<span class="tc"><small>Amos Tarfa</small>${esc(t)}</span>`;
-  return `<article class="book off"><span class="cv">${cover}</span><div class="body"><span class="fmt">${esc(f)}</span><h3>${esc(t)}</h3><span class="na">Not available to order</span></div></article>`;
+  const url=a?`https://www.amazon.com/dp/${a}`:KINDLE;
+  const cover=a?`<img src="assets/amz/${a}.jpg" alt="Cover of ${esc(t)}" loading="lazy">`:`<span class="tc"><small>Amos Tarfa · Kindle</small>${esc(t)}</span>`;
+  return `<article class="book" id="b-${a||t.replace(/\W+/g,'-')}"><a class="cv" href="${url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${cover}</a><div class="body"><span class="fmt">${esc(f)}</span><h3>${esc(t)}</h3><a class="btn go" href="${url}" target="_blank" rel="noopener">${a?'Order on Amazon':'Find on Kindle'}</a></div></article>`;
 }).join('');
 const chips=document.querySelectorAll('.chips button');
 chips.forEach(b=>b.addEventListener('click',()=>{
