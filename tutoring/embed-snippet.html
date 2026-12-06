@@ -1,0 +1,114 @@
+<!-- Counting to Calculus · Pay Tuition block
+     Paste everything from here to the END comment into a "Custom HTML", "Embed code" or "HTML" block on your website.
+     No scripts, no outside files. Every button opens the secure Stripe checkout in a new tab.
+     Prices and links must match tutoring/STRIPE_LINKS.md. -->
+<div class="ctc-pay">
+<style>
+.ctc-pay { --navy:#0B2470; --gold:#F5B70A; --orange:#E8762B; --cream:#F7F4EC; --ink2:#44507A; --line:#E2DCCB;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; color: var(--navy); background: var(--cream);
+  padding: 24px 16px; border-radius: 18px; line-height: 1.5; max-width: 1000px; margin: 0 auto; box-sizing: border-box; }
+.ctc-pay *, .ctc-pay *::before, .ctc-pay *::after { box-sizing: border-box; }
+.ctc-pay h2, .ctc-pay h3 { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; font-weight: 900; color: var(--navy); margin: 0; line-height: 1.15; }
+.ctc-pay h2 { font-size: clamp(1.7rem, 5vw, 2.4rem); }
+.ctc-pay p { margin: 0; }
+.ctc-pay .ctc-kick { color: var(--orange); font-weight: 800; letter-spacing: .16em; font-size: .75rem; text-transform: uppercase; }
+.ctc-pay .ctc-lede { color: var(--ink2); margin: 8px 0 20px; max-width: 60ch; }
+.ctc-pay .ctc-special { background: var(--gold); border-radius: 16px; padding: 20px; display: grid; gap: 12px; margin-bottom: 18px; }
+.ctc-pay .ctc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.ctc-pay .ctc-card { background: #fff; border: 1px solid var(--line); border-top: 6px solid var(--orange); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.ctc-pay .ctc-card.ctc-group { border-top-color: var(--gold); }
+.ctc-pay .ctc-price { font-size: 2.1rem; font-weight: 800; line-height: 1.1; }
+.ctc-pay .ctc-price small { font-size: .95rem; font-weight: 600; color: var(--ink2); }
+.ctc-pay .ctc-special .ctc-price small { color: var(--navy); }
+.ctc-pay ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: .95rem; }
+.ctc-pay .ctc-note { font-size: .88rem; color: var(--ink2); }
+.ctc-pay .ctc-btns { margin-top: auto; display: grid; gap: 8px; }
+.ctc-pay a.ctc-btn { display: block; text-align: center; text-decoration: none; font-weight: 800; border-radius: 12px; padding: 14px 16px; min-height: 44px;
+  background: var(--navy); color: #fff !important; }
+.ctc-pay a.ctc-btn.ctc-alt { background: #fff; color: var(--navy) !important; border: 2px solid var(--navy); }
+.ctc-pay a.ctc-btn:hover { opacity: .92; }
+.ctc-pay a.ctc-btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.ctc-pay .ctc-foot { margin-top: 18px; font-size: .9rem; color: var(--ink2); text-align: center; }
+.ctc-pay .ctc-foot a { color: var(--navy); font-weight: 700; }
+
+.ctc-tg { background: #0B2470; color: #fff; border-radius: 18px; padding: 24px 20px; margin-top: 8px; }
+.ctc-tg h2, .ctc-tg h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; color: #fff; font-size: clamp(1.5rem, 4.5vw, 2rem); margin: .4rem 0 .5rem; line-height: 1.15; }
+.ctc-tg-badge { display: inline-block; background: #F5B70A; color: #0B2470; font-weight: 800; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; padding: .35rem .8rem; border-radius: 999px; }
+.ctc-tg-lede { margin: 0 0 1.1rem; opacity: .92; max-width: 65ch; }
+.ctc-tg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.ctc-tg-card { background: #FFFBEB; color: #0B2470; border: 3px solid #F5B70A; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ctc-tg-plan { font-weight: 800; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: #E8762B; }
+.ctc-tg-span { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; font-size: 1.15rem; }
+.ctc-tg-price { font-size: 1.9rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ctc-tg-price s { font-size: 1.05rem; color: #8A92B2; font-weight: 700; margin-right: .2rem; }
+.ctc-tg-save { align-self: flex-start; background: #E8762B; color: #fff; font-weight: 800; font-size: .85rem; padding: .3rem .7rem; border-radius: 999px; }
+.ctc-tg-cov { margin: 0; font-size: .86rem; color: #44507A; }
+.ctc-tg-btn { margin-top: auto; display: block; text-align: center; text-decoration: none; font-weight: 800; color: #0B2470 !important; background: linear-gradient(90deg, #F5B70A, #E8762B); border-radius: 10px; padding: 12px; min-height: 44px; }
+.ctc-tg-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.ctc-tg-fine { margin: 1rem 0 0; font-size: .85rem; opacity: .85; }
+</style>
+
+  <div class="ctc-kick">Counting to Calculus · Tuition</div>
+  <h2>Pay tuition</h2>
+  <p class="ctc-lede">Choose your program. Checkout is secure through Stripe and takes about a minute. Summer is included and there's no long-term contract. Monthly plans are charged today, then every month until you cancel.</p>
+
+  <div class="ctc-special">
+    <div class="ctc-kick" style="color:#0B2470">Limited offer</div>
+    <h3>2026 Special: Live Class</h3>
+    <div class="ctc-price">$200 <small>a month, per subject</small></div>
+    <p>Live online class at your child's level, placement assessment, progress reports and Saturday family webinars. Billed $200 today, then monthly. Cancel anytime.</p>
+    <a class="ctc-btn" href="https://buy.stripe.com/3cI8wPcp6eXP2kYe6D6EU0r" target="_blank" rel="noopener">Pay $200 a month: 2026 Special</a>
+  </div>
+
+  <div class="ctc-grid">
+    <div class="ctc-card">
+      <div class="ctc-kick" style="color:#44507A">One subject</div>
+      <h3>Live Class</h3>
+      <div class="ctc-price">$300 <small>a month, per subject</small></div>
+      <ul>
+        <li>Live online class at your child's level</li>
+        <li>Placement assessment and progress reports</li>
+        <li>Saturday family webinars</li>
+      </ul>
+      <p class="ctc-note">Or prepay the year: $3,300 (one month free), renews yearly.</p>
+      <div class="ctc-btns">
+        <a class="ctc-btn" href="https://buy.stripe.com/dRmaEX4WE16ZcZC0fN6EU0n" target="_blank" rel="noopener">Pay $300 a month</a>
+        <a class="ctc-btn ctc-alt" href="https://buy.stripe.com/00wbJ160I2b32kY5A76EU0p" target="_blank" rel="noopener">Prepay the year: $3,300</a>
+      </div>
+    </div>
+    <div class="ctc-card ctc-group">
+      <div class="ctc-kick" style="color:#44507A">Mathematics + a science · 4–6 students</div>
+      <h3>Small Group</h3>
+      <div class="ctc-price">$750 <small>a month</small></div>
+      <ul>
+        <li>Same tutor every week, two subjects live</li>
+        <li>Personal learning plan and termly family meeting</li>
+        <li>Monthly mentor check-in and Top-University Plan</li>
+      </ul>
+      <p class="ctc-note">Or prepay the year: $8,750, renews yearly.</p>
+      <div class="ctc-btns">
+        <a class="ctc-btn" href="https://buy.stripe.com/3cI3cv88Q6rj0cQgeL6EU0o" target="_blank" rel="noopener">Pay $750 a month</a>
+        <a class="ctc-btn ctc-alt" href="https://buy.stripe.com/4gMcN5exe4jb1gU1jR6EU0q" target="_blank" rel="noopener">Prepay the year: $8,750</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- THANKSGIVING OFFER START: delete from here to THANKSGIVING OFFER END after Cyber Monday, 30 November 2026 -->
+  <section class="ctc-tg" aria-labelledby="ctc-tg-h">
+    <div class="ctc-tg-badge">Ends Cyber Monday · 30 November</div>
+    <h3 id="ctc-tg-h">Thanksgiving offer: pay up front and save</h3>
+    <p class="ctc-tg-lede">For current families. Cover the rest of the school year to 30 June in one payment instead of monthly: the same classes, materials, tutor support and Saturday classes, for less. Choose the card that matches your current monthly plan.</p>
+    <div class="ctc-tg-grid">
+      <div class="ctc-tg-card"><div class="ctc-tg-plan">If you pay $200 a month</div><div class="ctc-tg-span">January to June, paid once</div><div class="ctc-tg-price"><s>$1,200</s> $1,050</div><span class="ctc-tg-save">You save $150</span><p class="ctc-tg-cov">Covers January to 30 June. December is already paid.</p><a class="ctc-tg-btn" href="https://buy.stripe.com/28E3cv4WE02VbVybYv6EU0s" target="_blank" rel="noopener">One payment · $1,050</a></div>
+      <div class="ctc-tg-card"><div class="ctc-tg-plan">If you pay $300 a month</div><div class="ctc-tg-span">December to June, paid once</div><div class="ctc-tg-price"><s>$1,950</s> $1,700</div><span class="ctc-tg-save">You save $250</span><p class="ctc-tg-cov">Covers now to 30 June.</p><a class="ctc-tg-btn" href="https://buy.stripe.com/9B63cv3SA7vn3p22nV6EU0t" target="_blank" rel="noopener">One payment · $1,700</a></div>
+      <div class="ctc-tg-card"><div class="ctc-tg-plan">If you pay $350 a month</div><div class="ctc-tg-span">December to June, paid once</div><div class="ctc-tg-price"><s>$2,275</s> $1,975</div><span class="ctc-tg-save">You save $300</span><p class="ctc-tg-cov">Covers now to 30 June.</p><a class="ctc-tg-btn" href="https://buy.stripe.com/7sY3cvfBiaHz0cQd2z6EU0u" target="_blank" rel="noopener">One payment · $1,975</a></div>
+      <div class="ctc-tg-card"><div class="ctc-tg-plan">If you pay $400 a month</div><div class="ctc-tg-span">December to June, paid once</div><div class="ctc-tg-price"><s>$2,600</s> $2,250</div><span class="ctc-tg-save">You save $350</span><p class="ctc-tg-cov">Covers now to 30 June.</p><a class="ctc-tg-btn" href="https://buy.stripe.com/6oUdR90GocPHaRu6Eb6EU0v" target="_blank" rel="noopener">One payment · $2,250</a></div>
+    </div>
+    <p class="ctc-tg-fine">This is a one-time payment, not a subscription. If you currently pay monthly, we will stop your monthly payments once your up-front payment arrives. Questions: support@countingtocalculus.org · 612-616-9899 (call or WhatsApp).</p>
+  </section>
+  <!-- THANKSGIVING OFFER END -->
+
+  <p class="ctc-foot">🔒 Secure card payment by Stripe. After paying, we email you within one business day to book the free placement assessment.<br>
+  More than one child or subject? Ask about family scholarships. Questions: <a href="mailto:Amos@countingtocalculus.org">Amos@countingtocalculus.org</a> · 612-616-9899 (call or WhatsApp)</p>
+</div>
+<!-- END Counting to Calculus · Pay Tuition block -->

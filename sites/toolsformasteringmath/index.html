@@ -1,0 +1,296 @@
+<title>Tools for Mastering Mathematics</title>
+<meta name="description" content="Tools for Mastering Mathematics by Amos Tarfa (AmosTheMathGuy): daily maths tools, textbooks for every class and teacher workshops, from Pre-K to calculus.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, for parents, teachers and school owners
+   IDEA a maths workbook: graph-paper ground, tool cards like the daily flyers
+   PICTURE a staircase from Pre-K to Calculus, each step a stage of the path
+   COLOUR navy ground, white, royal blue, gold highlight, orange only for actions
+   TYPE Archivo 800 display + Archivo text, STIX Two for maths
+   LAYOUT laptop: title left, staircase right in the navy hero; phone: title, staircase as rising bars, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1230);--ink:light-dark(#0b1533,#eef2ff);--soft:light-dark(#4a5578,#b8c2e6);--navy:#0B2470;--royal:#1F45C8;--gold:#F5B70A;--orange:#F28C28;--card:light-dark(#ffffff,#111c45);--line:light-dark(#dfe5f5,#233066);--grid:light-dark(#eef2fb,#0e1838)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+h3{font-size:20px}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:var(--soft);max-width:62ch}
+.m{font-family:'STIX Two Text',Georgia,serif}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid transparent}
+.go{background:var(--orange);color:#fff}.go:hover{background:#d9741a}
+.ghost{border-color:currentColor}.ghost:hover{background:rgba(255,255,255,.1)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--navy);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{font-weight:800;text-decoration:none;font-size:17px;margin-right:auto}
+.brand b{color:var(--gold)}
+nav .links{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+nav .links a{text-decoration:none;opacity:.9;white-space:nowrap;flex-shrink:0}
+@media(max-width:600px){nav .wrap{gap:6px}nav .links{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:16px;padding-bottom:2px}.hero h1{font-size:34px}.hero p{font-size:17px;margin:12px 0 18px}.hero .wrap{gap:24px}.by{display:none}}nav .links a:hover{opacity:1;text-decoration:underline}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:6}
+.hero{background-color:var(--navy);background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:28px 28px;color:#fff}
+.hero .wrap{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.hero h1{font-size:clamp(40px,6vw,68px)}
+.hero h1 span{display:block;color:var(--gold)}
+.hero p{font-size:19px;opacity:.92;margin:18px 0 26px;max-width:46ch}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.by{margin-top:22px;font-size:15px;opacity:.85}
+.stairs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;gap:6px;height:380px}
+.step{border-radius:8px 8px 0 0;padding:12px 8px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.step b{font-size:15px}.step .m{font-size:26px;line-height:1}
+.step small{font-size:13px;opacity:.85}
+@media(max-width:600px){.stairs{grid-template-columns:1fr;height:auto;gap:5px}.step{border-radius:0 8px 8px 0;flex-direction:row;align-items:center;gap:12px;padding:10px 12px;height:auto!important}.step b{flex:1}}
+.paper{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.rowhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.arrows{display:flex;gap:8px}.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--royal);background:var(--card);color:var(--royal);font-size:20px;cursor:pointer}
+.arrows button:hover{background:var(--royal);color:#fff}
+.tools{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.tool{flex:0 0 min(300px,82vw);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.tool img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#0B2470}
+.tool div{padding:14px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tool .kind{font-size:13px;font-weight:600;color:var(--royal)}
+.tool .q{font-size:15px;color:var(--soft)}
+.tool button{margin-top:auto;align-self:flex-start;min-height:44px;padding:8px 14px;border-radius:8px;border:1.5px solid var(--royal);background:none;color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
+.tool .ans{font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--gold) 25%,transparent);padding:8px 10px;border-radius:8px}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.stage h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.stage h3 .m{color:var(--royal);font-size:24px}
+.stage ul{margin:10px 0 0;padding:0;list-style:none}
+.stage li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.stage li b{white-space:nowrap}
+.books{display:grid;gap:36px}
+@media(min-width:900px){.books{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.covers{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin:16px 0}
+.covers img{flex:0 0 118px;width:118px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;scroll-snap-align:start;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:10px;margin:14px 0 18px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.facts b{display:block;font-size:28px;color:var(--royal);line-height:1.1}
+.facts span{font-size:14px;color:var(--soft)}
+.blue{background:var(--royal);color:#fff}
+.blue .lead{color:#dfe6ff}
+.split{display:grid;gap:32px}
+@media(min-width:900px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.wins{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.wins li{padding:12px 14px;background:rgba(255,255,255,.1);border-radius:10px}
+.wins li b{color:var(--gold)}
+.steps{counter-reset:s;display:grid;gap:12px}
+.steps div{background:#fff;color:#0b1533;border-radius:12px;padding:16px 18px 16px 64px;position:relative}
+.steps div::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#0B2470;font-weight:800;display:grid;place-items:center}
+.contact{margin-top:18px;font-size:16px}
+.contact b{color:var(--gold)}
+.pairs{display:grid;gap:14px}
+.pair{display:grid;gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.pair p{margin:0;font-size:15px}
+.pair .fix{border-left:4px solid var(--orange);padding-left:12px}
+.pair small{display:block;font-weight:600;font-size:13px;color:var(--soft);margin-bottom:2px}
+@media(max-width:600px){.pair{grid-template-columns:1fr}}
+.author{display:grid;gap:24px;align-items:center}
+@media(min-width:760px){.author{grid-template-columns:180px minmax(0,1fr)}}
+.author img{width:180px;height:180px}
+footer{background:var(--navy);color:#dfe6ff;font-size:15px}
+footer .wrap{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+footer b{color:#fff;display:block;margin-bottom:6px}
+footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{text-decoration:underline}
+.amzbar{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:14px;padding:20px 22px;margin-bottom:40px}
+.tmmbook{display:grid;gap:28px;align-items:center}
+@media(min-width:760px){.tmmbook{grid-template-columns:minmax(0,300px) minmax(0,1fr)}}
+.tmmbook .cvr{display:block;max-width:300px;width:100%;margin:0 auto;border-radius:8px;box-shadow:0 14px 40px rgba(11,36,112,.28)}
+.tmmbook .cvr img{display:block;width:100%;height:auto;border-radius:8px}
+.tmmbook .tag{font-size:13px;font-weight:600;color:var(--royal);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.tmmbook .pv{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:18px 0 20px}
+.tmmbook .pv div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.tmmbook .pv b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.tmmbook .pv .p b{color:#c0392b}.tmmbook .pv .s b{color:#1e8e5a}
+.tmmbook .who{font-size:15px;color:var(--soft);margin:0 0 18px}
+.tmmbook .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.series{grid-column:1/-1;margin-top:8px}
+.series h3{font-size:22px;margin-bottom:4px}.series>p{color:var(--soft);margin:0 0 14px}
+.sgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.sbk{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.sbk img{display:block;width:96px;height:auto;border-radius:4px;box-shadow:0 4px 12px rgba(11,36,112,.2)}
+.sbk .fmt{font-size:12px;font-weight:600;color:var(--royal);text-transform:uppercase;letter-spacing:.04em}
+.sbk h4{margin:2px 0 4px;font-size:16px;line-height:1.25}.sbk p{font-size:14px;color:var(--soft);margin:0 0 10px}
+.sbk .btn{min-height:42px;padding:8px 14px;font-size:14px}
+</style>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top">Tools for <b>Mastering Mathematics</b></a>
+  <div class="links"><a href="#tools">Daily tools</a><a href="skills.html"><b style="color:var(--gold)">Skill by Skill</b></a><a href="#path">The path</a><a href="#thebook">The book</a><a href="#books">Books</a><a href="extra-resources.html"><b style="color:var(--gold)">Extra Resources</b></a><a href="amazon.html"><b style="color:var(--gold)">Order on Amazon</b></a><a href="waitlist.html">Join the waitlist</a><a href="#schools">For schools</a><a href="https://amosthemathguy.vercel.app/">AmosTheMathGuy</a></div>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>Tools for Mastering Mathematics<span>from Pre-K to calculus</span></h1>
+    <p>A proven framework to transform mathematics learning: one clear tool at a time, in the right order, with the story of the people who discovered it.</p>
+    <div class="ctas">
+      <a class="btn go" href="#schools">Book a free Maths Health Check</a>
+      <a class="btn ghost" href="#tools">See the daily tools</a>
+    </div>
+    <p class="by">By Amos Tarfa, AmosTheMathGuy · Counting to Calculus®</p>
+  </div>
+  <div class="stairs" id="stairs" aria-label="The path from Pre-K to calculus"></div>
+</div></header>
+
+<section class="band paper" id="tools"><div class="wrap">
+  <div class="rowhead">
+    <div><h2>One tool a day</h2><p class="lead">Each tool is a rule, a worked example, why it works and a "Try it" question. Save one for homework time, then check your answer here.</p></div>
+    <div class="arrows"><button id="prev" aria-label="Previous tool">‹</button><button id="next" aria-label="Next tool">›</button></div>
+  </div>
+  <div class="tools" id="toolrow" tabindex="0"></div>
+</div></section>
+
+<section class="band" id="path"><div class="wrap">
+  <h2>The path, class by class</h2>
+  <p class="lead">Every gap in calculus started as a gap in counting. So the path builds each idea on the one before it, from first numbers to the mathematics behind machine learning.</p>
+  <div class="path" id="pathgrid"></div>
+</div></section>
+
+<section class="band paper" id="why"><div class="wrap">
+  <h2>Every problem comes with a path</h2>
+  <p class="lead">What we see in classrooms, and what Tools for Mastering Mathematics does about it.</p>
+  <div class="pairs" id="pairs"></div>
+</div></section>
+
+<section class="band" id="thebook"><div class="wrap tmmbook">
+  <a class="cvr" href="https://www.amazon.com/dp/B0HTD1RXJS" target="_blank" rel="noopener"><img src="assets/amz/B0HTD1RXJS.jpg" alt="Cover of Tools for Mastering Mathematics, Second Edition Workbook, by Amos Tarfa and Nathan Jersett" width="387" height="500" loading="lazy"></a>
+  <div>
+    <p class="tag">The book behind the tools · by Amos Tarfa &amp; Nathan Jersett</p>
+    <h2>Tools for Mastering Mathematics</h2>
+    <p class="lead">Where this whole site began. The book names the problem in mathematics education and lays out the solution, tool by tool, so any child can climb from counting to calculus.</p>
+    <div class="pv">
+      <div class="p"><b>The problem</b>Students memorise steps without the reasons, gaps open early, and by secondary school many decide they are "not a maths person".</div>
+      <div class="s"><b>The solution</b>A small set of tools taught in the right order, each with its reason, practised daily, so every new topic stands on solid ground.</div>
+    </div>
+    <p class="who">For teachers, students, curriculum writers, school leaders and parents helping children excel in mathematics and beyond. </p>
+    <p class="who"><b style="color:var(--ink)">New: the Second Edition Workbook.</b> 33 lessons and 1,211 problems, each with a box to show your working, aligned lesson by lesson with the textbook, plus the full Mathematics Reference Book at the back. The first edition is also on Kindle.</p>
+    <div class="ctas">
+      <a class="btn go" href="https://www.amazon.com/dp/B0HTD1RXJS" target="_blank" rel="noopener">Order the Workbook on Amazon</a>
+      <a class="btn ghost" style="color:var(--royal)" href="https://www.amazon.com/dp/B07L7YQSXK" target="_blank" rel="noopener">Kindle edition</a>
+      <a class="btn ghost" style="color:var(--royal)" href="mailto:Support@CountingToCalculus.org?subject=Class%20set%3A%20Tools%20for%20Mastering%20Mathematics%20Workbook">Class sets for schools</a>
+    </div>
+  </div>
+  <div class="series">
+    <div class="amzbar" style="margin:0 0 14px"><div><h3 style="margin:0">Free for every learner: the whole book, skill by skill.</h3><p class="lead" style="margin:6px 0 0;font-size:16px">For every skill, in book order: 10 worked examples, a 10-problem worksheet with answer key, and the definition, history and application. Printable PDFs for homes and schools.</p></div><a class="btn go" href="skills.html">Open Skill by Skill</a></div>
+    <div class="amzbar" style="margin:0 0 22px"><div><h3 style="margin:0">Got the book? Get five more examples for every skill.</h3><p class="lead" style="margin:6px 0 0;font-size:16px">The Extra Resources tab follows the textbook lesson by lesson: try each problem, then show the working with a reason for every step.</p></div><a class="btn go" href="extra-resources.html">Open Extra Resources</a></div>
+    <h3>The series: textbooks and workbook</h3>
+    <p>Learn it in the textbook, practise it in the workbook. Each topic starts with the idea in plain words, then worked examples that climb from the routine case to the one that decides whether the idea has landed.</p>
+    <div class="sgrid">
+      <article class="sbk"><img src="assets/amz/B0HSL1FGJM.jpg" alt="Cover of Fundamentals of Arithmetic and Number Theory" width="387" height="500" loading="lazy"><div><span class="fmt">Textbook</span><h4>Fundamentals of Arithmetic and Number Theory</h4><p>41 topics · 287 worked examples · 410 practice problems, with an Answer Key.</p><a class="btn go" href="https://www.amazon.com/dp/B0HSL1FGJM" target="_blank" rel="noopener">Order on Amazon</a></div></article>
+      <article class="sbk"><img src="assets/amz/B0HSL2J3QQ.jpg" alt="Cover of Fractions, Complex Fractions, Percent, Decimals" width="387" height="500" loading="lazy"><div><span class="fmt">Textbook</span><h4>Fractions, Complex Fractions, Percent, Decimals</h4><p>55 topics · 365 worked examples · 550 practice problems, with an Answer Key.</p><a class="btn go" href="https://www.amazon.com/dp/B0HSL2J3QQ" target="_blank" rel="noopener">Order on Amazon</a></div></article>
+      <article class="sbk"><img src="assets/amz/B0HSLB81YM.jpg" alt="Cover of Polynomials 1" width="387" height="500" loading="lazy"><div><span class="fmt">Textbook · Lesson 45</span><h4>Polynomials 1</h4><p>Polynomial functions, operations, factoring, graphs and end behaviour, roots and solving, division, and the theorems about roots.</p><a class="btn go" href="https://www.amazon.com/dp/B0HSLB81YM" target="_blank" rel="noopener">Order on Amazon</a></div></article>
+      <article class="sbk"><img src="assets/amz/B0HTD1RXJS.jpg" alt="Cover of Tools for Mastering Mathematics Workbook, Second Edition" width="387" height="500" loading="lazy"><div><span class="fmt">Workbook · Second Edition</span><h4>Tools for Mastering Mathematics Workbook</h4><p>33 lessons · 1,211 problems, each with a box for the working.</p><a class="btn go" href="https://www.amazon.com/dp/B0HTD1RXJS" target="_blank" rel="noopener">Order on Amazon</a></div></article>
+      <article class="sbk"><img src="assets/amz/B07L7YQSXK.jpg" alt="Cover of Tools for Mastering Mathematics, first edition" width="388" height="500" loading="lazy"><div><span class="fmt">Kindle · First Edition</span><h4>Tools for Mastering Mathematics</h4><p>The original book: the problem in maths education and the tools that solve it.</p><a class="btn go" href="https://www.amazon.com/dp/B07L7YQSXK" target="_blank" rel="noopener">Order on Kindle</a></div></article>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="books"><div class="wrap"><div class="amzbar"><div><h2 style="margin:0">Order the books on Amazon</h2><p class="lead" style="margin:6px 0 0">The Counting to Calculus textbooks and workbooks: PreAlgebra, Algebra 1 &amp; 2, and Precalculus &amp; Geometry.</p></div><a class="btn go" href="amazon.html">Order on Amazon</a></div></div><div class="wrap books">
+  <div>
+    <h2>A book for every class</h2>
+    <p class="lead">Nigerian School of Mathematics textbooks and workbooks, Nursery 1 to SS 3. Aligned to the NERDC National Curriculum, and going beyond it, with step-by-step worked examples and the story of mathematics in every lesson.</p>
+    <div class="covers" id="ngcovers"></div>
+    <a class="btn go" href="https://claude.ai/artifact/2VRYAydc7kQVrH24nBPrN7">Order for your school</a> <a class="btn ghost" style="color:var(--royal)" href="waitlist.html">Join the P6 &amp; JSS 3 waitlist</a>
+  </div>
+  <div>
+    <h2>The Classics Library</h2>
+    <p class="lead">The history of mathematics and science for Grades 5–12. Every edition follows three steps: read their lives, read their words, work their mathematics.</p>
+    <div class="facts"><div><b>4</b><span>volumes, Babylon to 2026</span></div><div><b>116</b><span>companion editions</span></div><div><b>1,319</b><span>lessons</span></div></div>
+    <div class="covers" id="clcovers"></div>
+    <a class="btn go" href="https://claude.ai/artifact/3QMnQt4UB6LCN2tcr9ihW8">Visit the book store</a>
+  </div>
+</div></section>
+
+<section class="band blue" id="schools"><div class="wrap split">
+  <div>
+    <h2>The Tools for Mastering Mathematics Workshop</h2>
+    <p class="lead">For school owners, heads and maths teachers. Your school will:</p>
+    <ul class="wins">
+      <li><b>Build</b> strong mathematical foundations.</li>
+      <li><b>Grow</b> students' confidence and problem-solving skills.</li>
+      <li><b>Progress</b> from basic maths to advanced topics like calculus.</li>
+      <li><b>Improve</b> overall results, including WAEC, NECO and JAMB.</li>
+    </ul>
+  </div>
+  <div>
+    <h3 style="margin-bottom:14px">How to start</h3>
+    <div class="steps">
+      <div><b>Free Maths Health Check.</b> We look at one class's work and show you exactly where the gaps begin.</div>
+      <div><b>Launch Workshop.</b> Your teachers learn the tools and the order to teach them in, with lessons they can use the next morning.</div>
+      <div><b>Books and support.</b> A textbook and workbook for every class, and follow-up as your teachers put it into practice.</div>
+    </div>
+    <p class="contact">Schools, teacher training and partnerships:<br><b>Amos@learningforexcellence.com</b><br>Nigeria: WhatsApp <b>+234 810 844 1317</b></p>
+    <a class="btn go" href="mailto:Amos@learningforexcellence.com?subject=Free%20Maths%20Health%20Check">Email to book a Health Check</a>
+  </div>
+</div></section>
+
+<section class="band paper" id="newsletter"><div class="wrap split">
+  <div>
+    <h2>The weekly letter</h2>
+    <p class="lead"><b>Tools for Mastering Mathematics &amp; Science, from AmosTheMathGuy.</b> Every Friday: the week's tools explained, a 10-minute plan for parents and teachers, and the answers to every "Try it" question.</p>
+  </div>
+  <div class="author">
+    <img src="assets/amos.png" alt="Amos Tarfa">
+    <div>
+      <h3>About the author</h3>
+      <p>Amos Tarfa is a scientist, mathematician and maths and science curriculum writer with about 20 years of teaching experience. He is an instructor for the MIT Gateway to AI summer maths programme. His mission is to raise the next generation of outstanding mathematicians and scientists who also know the history and philosophy of science.</p>
+      <a class="btn ghost" style="color:var(--royal)" href="https://amosthemathguy.vercel.app/">Meet AmosTheMathGuy</a>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b>Tools for Mastering Mathematics</b>A Counting to Calculus® product line by Amos Tarfa. Published by the Learning Institute For Excellence.</div>
+  <div><b>Contact</b><span>Amos@AmosTheMathGuy.com</span><span style="display:block">Schools: Amos@learningforexcellence.com</span><span style="display:block">Books: Support@CountingToCalculus.org</span></div>
+  <div><b>Elsewhere</b><a href="https://amosthemathguy.vercel.app/">AmosTheMathGuy.com</a><a href="https://countingtocalculus.org">CountingToCalculus.org</a><a href="https://www.youtube.com/@countingtocalculus">YouTube</a><a href="https://www.instagram.com/thelifellc/">Instagram</a></div>
+</div></footer>
+
+<script>
+{
+const stages=[["Pre-K","•••","Counting"],["Nursery","△○","Shapes"],["Primary","½","Fractions"],["JSS","x","Algebra"],["SS","sin θ","Functions"],["Calculus","∫","Change"]];
+const shades=["#2E5BE0","#2A52CF","#2449BD","#1F45C8","#3A2F9E","#C98F00"];
+document.getElementById('stairs').innerHTML=stages.map((s,i)=>`<div class="step" style="height:${28+i*14.4}%;background:${shades[i]}"><span class="m">${s[1]}</span><b>${s[0]}</b><small>${s[2]}</small></div>`).join('');
+
+const tools=[["01","Math tool","Divisibility rules in 10 seconds","Is 123,456 divisible by 9?","No. The digit sum is 21, which is not a multiple of 9."],
+["02","Math tool","Dividing fractions: Keep · Change · Flip","2/3 ÷ 1/6 = ?","4"],
+["03","Math tool","Add 1 to 100 like young Gauss","Add every number from 1 to 50.","1,275"],
+["04","Math tool","The percent swap trick","4% of 75 = ?","3"],
+["05","Math tool","Square any number ending in 5","65² = ?","4,225"],
+["06","Math tool","Speed, distance and time","How long does 240 km take at 60 km/h?","4 hours"],
+["07","Math tool","The Pythagorean theorem","Legs 6 and 8: c = ?","10"],
+["08","Science tool","Why ice floats: density","A 200 g stone has volume 80 cm³. Will it float?","Density is 2.5 g/cm³, more than water's 1 g/cm³, so it sinks."],
+["09","Math tool","Order of operations","20 − 4 × 3 + 2 = ?","10"],
+["10","Math tool","Why a circle has 360°","How many degrees in one-eighth of a circle?","45°"]];
+const row=document.getElementById('toolrow');
+row.innerHTML=tools.map(t=>`<article class="tool"><img src="assets/flyer-${t[0]}.jpg" alt="${t[2]}" loading="lazy"><div><span class="kind">${t[1]} ${t[0]}</span><h3>${t[2]}</h3><p class="q">Try it: ${t[3]}</p><button type="button" data-a="${t[4]}">Show the answer</button></div></article>`).join('');
+row.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=document.createElement('p');p.className='ans';p.textContent=b.dataset.a;b.replaceWith(p)});
+const go=d=>{const w=row.querySelector('.tool').getBoundingClientRect().width+18;row.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
+row.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);e.preventDefault()}if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});
+
+const path=[["Early years","123",[["Pre-K","Counting, sorting and patterns"],["Nursery 1","First counting, shapes and patterns"],["Nursery 2","Numbers to 10, shapes and measuring"]]],
+["Lower primary","+ −",[["Primary 1","Numbers to 100, adding, subtracting and time"],["Primary 2","Numbers to 500, multiplication and fractions"],["Primary 3","Tables, division, money and measure"]]],
+["Upper primary","½ %",[["Primary 4","Numbers to a million, fractions and decimals"],["Primary 5","Long multiplication, percentages and scale"],["Primary 6","Common Entrance preparation"]]],
+["Junior secondary","x = ?",[["JSS 1","Number, algebra, geometry and statistics"],["JSS 2","Equations, graphs, Pythagoras and probability"],["JSS 3","BECE preparation"]]],
+["Senior secondary","f(x)",[["SS 1","Number, algebra and geometry"],["SS 2","Functions, trigonometry and statistics"],["SS 3","WAEC, NECO, JAMB, SAT and ACT preparation"]]],
+["Calculus and beyond","∫ dx",[["Calculus","Rates of change and accumulation"],["Beyond","The mathematics of machine learning"]]]];
+document.getElementById('pathgrid').innerHTML=path.map(p=>`<div class="stage"><h3>${p[0]}<span class="m">${p[1]}</span></h3><ul>${p[2].map(c=>`<li><b>${c[0]}</b><span>${c[1]}</span></li>`).join('')}</ul></div>`).join('');
+
+const pairs=[["Students memorise steps without knowing why they work.","Every tool comes with \"why it works\" and the story of the person who found it."],
+["Gaps from early classes pile up until students say \"I'm not a maths person.\"","A single path from Pre-K to calculus, so each class builds on the one before."],
+["Teachers get little training in how to teach maths well.","The Launch Workshop gives teachers the tools and the order to teach them in."],
+["AI can produce any answer in seconds.","We teach the reasoning behind the answer, all the way to the mathematics of machine learning."]];
+document.getElementById('pairs').innerHTML=pairs.map(p=>`<div class="pair"><p><small>The problem</small>${p[0]}</p><p class="fix"><small>What we do</small>${p[1]}</p></div>`).join('');
+
+const ng=["n1","n2","p1","p2","p3","p4","p5","p6","jss1","jss2","jss3","ss1","ss2","ss3"];
+document.getElementById('ngcovers').innerHTML=ng.map(c=>`<img src="assets/ng-${c}.jpg" alt="${c.toUpperCase()} mathematics textbook cover" loading="lazy">`).join('');
+document.getElementById('clcovers').innerHTML=[1,2,3,4].map(v=>`<img src="assets/cl_v${v}.jpg" alt="Classics Library Volume ${v} cover" loading="lazy">`).join('');
+}
+</script>
