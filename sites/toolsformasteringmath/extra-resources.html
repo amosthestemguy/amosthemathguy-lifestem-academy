@@ -80,7 +80,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .ex.open .work{display:block}
 .ex table{width:100%;border-collapse:collapse;font-size:15px}
 .ex th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);padding:4px 8px;border-bottom:1px solid var(--line)}
-.ex td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.ex td{padding:9px 8px;line-height:1.9;border-bottom:1px solid var(--line);vertical-align:top}
 .ex td:first-child{font-weight:600;width:48%}
 .ex td:last-child{color:var(--soft)}
 @media(max-width:560px){.ex thead{display:none}.ex tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}.ex td{display:block;border:none;padding:2px 4px;width:auto!important}}
@@ -137,9 +137,10 @@ function nav(cur){
   $("#llist").innerHTML=groups.map(([p,h])=>`<h4>${h}</h4>`+IDX.filter(l=>l.part===p).map(l=>`<a href="#L${pad(l.n)}" class="${l.ready?"":"soon"}" aria-current="${l.n===cur}"><span class="num">${l.n}</span><span>${esc(l.title)}</span>${l.ready?'<span class="dot">● ready</span>':""}</a>`).join("")).join("");
   $("#lsel").innerHTML=IDX.map(l=>`<option value="${l.n}" ${l.n===cur?"selected":""}>Lesson ${l.n} · ${esc(l.title)}${l.ready?"":" (coming soon)"}</option>`).join("");
 }
+const big=s=>esc(s).replace(/\\frac/g,"\\dfrac");
 function exHTML(e,i){
-  const rows=(e.steps||[]).map(([w,r])=>`<tr><td>${esc(w)}</td><td>${esc(r)}</td></tr>`).join("");
-  return `<div class="ex" data-l="${esc(e.level)}"><span class="lv">Example ${i+1} · ${esc(e.level)}</span><p class="pb"><b>Problem.</b> ${esc(e.problem)}</p><button type="button" class="show" aria-expanded="false">Show the working</button><div class="work"><table><thead><tr><th>Working</th><th>Reason</th></tr></thead><tbody>${rows}</tbody></table><p class="ans">Answer. ${esc(e.answer)}</p>${e.check?`<p class="chk">Check. ${esc(e.check)}</p>`:""}</div></div>`;
+  const rows=(e.steps||[]).map(([w,r])=>`<tr><td>${big(w)}</td><td>${esc(r)}</td></tr>`).join("");
+  return `<div class="ex" data-l="${esc(e.level)}"><span class="lv">Example ${i+1} · ${esc(e.level)}</span><p class="pb"><b>Problem.</b> ${big(e.problem)}</p><button type="button" class="show" aria-expanded="false">Show the working</button><div class="work"><table><thead><tr><th>Working</th><th>Reason</th></tr></thead><tbody>${rows}</tbody></table><p class="ans">Answer. ${big(e.answer)}</p>${e.check?`<p class="chk">Check. ${esc(e.check)}</p>`:""}</div></div>`;
 }
 async function show(n){
   const l=IDX.find(x=>x.n===n)||IDX[0];n=l.n;nav(n);
