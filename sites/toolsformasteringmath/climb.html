@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Climb · Counting to Calculus</title>
+<meta name="description" content="A free learning trail from counting to calculus. Climb camp by camp through every skill in Tools for Mastering Mathematics: see worked examples, answer questions, earn coins and seals.">
+<meta name="theme-color" content="#0B2470">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{color-scheme:light dark;--navy:#0B2470;--royal:#1F45C8;--gold:#F5B70A;--orange:#F28C28;--green:#1f9d55;--red:#d64545;
+--bg:light-dark(#f4f1ea,#0a1230);--ink:light-dark(#0b1533,#eef2ff);--soft:light-dark(#4a5578,#b8c2e6);--card:light-dark(#ffffff,#111c45);--line:light-dark(#dfe5f5,#233066);--chip:light-dark(#eef2fb,#18245a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+/* top bar */
+.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left))}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:900;font-size:18px;margin-right:auto;letter-spacing:-.01em}
+.brand .logo{width:34px;height:34px;border-radius:9px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:15px;font-weight:900}
+.brand b{color:var(--gold)}
+.menu-btn{border:0;background:rgba(255,255,255,.12);border-radius:10px;padding:8px 14px;font-weight:800;display:flex;gap:8px;align-items:center;min-height:42px}
+/* HUD */
+.hud{background:linear-gradient(180deg,#132f8a,#0B2470);color:#fff;padding:10px 14px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:10px 12px;align-items:center;border-bottom:3px solid var(--gold)}
+.av{width:46px;height:46px;border-radius:14px;background:var(--royal);border:2px solid #fff;display:grid;place-items:center;font-weight:900;font-size:22px}
+.who b{display:block;font-size:19px;line-height:1.1}.who span{font-size:13.5px;opacity:.85}
+.pack{border:0;background:rgba(255,255,255,.12);border-radius:12px;width:52px;height:48px;position:relative;font-size:24px}
+.pack i{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;font-style:normal;font-size:12px;font-weight:800;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 5px;border:2px solid #fff}
+.camp-btn{grid-column:1/-1;border:0;background:#f3e6c4;color:#3b2a10;border-radius:12px;padding:7px 12px;text-align:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.camp-btn small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;opacity:.75}
+.camp-btn strong{font-size:17px}
+.stats{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:flex;align-items:center;gap:7px;background:rgba(0,0,0,.25);border-radius:99px;padding:5px 12px 5px 6px;font-weight:800;font-size:15px}
+.pill .c{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe48a,#d9a400);border:2px solid #b88a00}
+.pill .s{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9fd3ff,#1F45C8);border:2px solid #0d2a8a}
+.pill span{font-weight:600;opacity:.85}
+@media(min-width:760px){.hud{grid-template-columns:auto auto 1fr auto auto}.camp-btn{grid-column:auto;justify-self:center;min-width:280px}.stats{grid-column:auto;order:4}}
+/* map */
+main{flex:1;overflow:auto;position:relative;overscroll-behavior:contain}
+.mapwrap{position:relative;max-width:560px;margin:0 auto}
+.mapwrap svg{display:block;width:100%;height:auto}
+.node{position:absolute;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:4px solid #fff;background:radial-gradient(circle at 35% 30%,#fff7e2,#d8c39a);color:#4a3412;font-weight:900;font-size:22px;box-shadow:0 5px 0 rgba(0,0,0,.25),0 8px 18px rgba(0,0,0,.25);display:grid;place-items:center}
+.node.done{background:radial-gradient(circle at 35% 30%,#fff1a8,#e0a800);color:#5a3d00}
+.node.part{background:radial-gradient(circle at 35% 30%,#e8f1ff,#8fb2f2);color:#0d2a8a}
+.node.soon{background:#cfcfcf;color:#777;border-color:#e6e6e6;font-size:18px}
+.node.read{background:radial-gradient(circle at 35% 30%,#f2e6ff,#b799e0);color:#3d1d6b}
+.node:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.node .ring{position:absolute;inset:-9px;border-radius:50%;pointer-events:none}
+.flag{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#0b1533;border-radius:99px;padding:5px 12px 5px 5px;font-weight:800;font-size:14.5px;display:flex;gap:7px;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,.25);white-space:nowrap;pointer-events:none}
+.flag::after{content:"";position:absolute;left:50%;bottom:-10px;width:2px;height:10px;background:#fff}
+.flag b{width:26px;height:26px;border-radius:50%;background:var(--royal);color:#fff;display:grid;place-items:center;font-size:13px}
+.lbl{position:absolute;transform:translate(-50%,0);font-size:12.5px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);text-align:center;width:150px;line-height:1.2;pointer-events:none}
+.zoom{position:fixed;right:12px;bottom:calc(120px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;z-index:3}
+.zoom button{width:46px;height:46px;border-radius:12px;border:0;background:var(--royal);color:#fff;font-size:24px;font-weight:900;box-shadow:0 4px 0 #0d2a8a}
+/* list view */
+.list{max-width:760px;margin:0 auto;padding:14px}
+.list h3{margin:18px 0 8px;font-size:15px;text-transform:uppercase;letter-spacing:.1em;color:var(--soft)}
+.lrow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.lrow .num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-weight:900}
+.lrow .t{flex:1}.lrow .t small{display:block;color:var(--soft)}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--gold)}
+/* bottom CTA */
+.cta{background:#3a2a17;padding:10px max(12px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px}
+.listbtn{flex:none;width:72px;border:0;border-radius:16px;background:linear-gradient(#4f8bff,#1F45C8);color:#fff;font-weight:800;font-size:13px;box-shadow:0 4px 0 #0d2a8a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.listbtn span{font-size:24px;line-height:1}
+.go{flex:1;border:0;border-radius:16px;background:linear-gradient(#62d36f,#22a33a);color:#fff;text-align:left;padding:10px 14px;box-shadow:0 4px 0 #14762a;display:flex;gap:12px;align-items:center}
+.go .orb{flex:none;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7aa2ff,#0d2a8a);border:3px solid #f5b70a}
+.go b{display:block;font-size:19px;font-weight:900;line-height:1.15;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.go small{display:block;font-size:14px;opacity:.95;line-height:1.3}
+/* sheet dialog */
+dialog{border:0;padding:0;border-radius:20px 20px 0 0;width:min(720px,100%);max-height:92dvh;margin:auto auto 0;background:var(--card);color:var(--ink);box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+@media(min-width:760px){dialog{border-radius:20px;margin:auto}}
+dialog::backdrop{background:rgba(5,10,30,.55)}
+.sh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:1}
+.sh h2{font-size:18px;margin:0;flex:1;line-height:1.2}.sh h2 small{display:block;font-size:12.5px;color:var(--soft);font-weight:600;letter-spacing:.04em}
+.x{border:0;background:var(--chip);width:40px;height:40px;border-radius:50%;font-size:20px;flex:none}
+.sb{padding:16px;overflow:auto}
+.skrow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--chip);border:0;border-radius:12px;padding:11px 12px;margin-bottom:8px}
+.skrow .seal{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px;background:var(--line);color:var(--soft);font-weight:900}
+.skrow .seal.on{background:radial-gradient(circle at 35% 35%,#9fd3ff,#1F45C8);color:#fff}
+.skrow .t{flex:1}.skrow .t small{color:var(--soft);display:block;font-size:13px}
+.stars{color:var(--gold);letter-spacing:1px;font-size:14px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;background:var(--chip);padding:5px;border-radius:12px}
+.tabs button{flex:1;border:0;background:none;border-radius:9px;padding:9px 6px;font-weight:800}
+.tabs button[aria-selected=true]{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.def{background:light-dark(#eef2fb,#18245a);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.def b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--royal);margin-bottom:4px}
+:root .def b{color:light-dark(#1F45C8,#9fb8ff)}
+.ex{border:2px solid var(--line);border-radius:14px;padding:14px}
+.ex .k{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.ex .q{font-weight:700;font-size:17px;margin:4px 0 10px}
+.ex ol{margin:0 0 10px;padding-left:22px}.ex li{margin-bottom:6px;font-size:16.5px}
+.ans{background:light-dark(#e9f8ee,#123a24);border-radius:10px;padding:8px 12px;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:800;min-height:46px}
+.b1{background:var(--royal);color:#fff;box-shadow:0 3px 0 #0d2a8a}
+.b2{background:var(--chip);color:var(--ink)}
+.b3{background:var(--green);color:#fff;box-shadow:0 3px 0 #136b37}
+.qhead{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--soft);font-size:14px;margin-bottom:8px}
+.dots{display:flex;gap:5px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.ok{background:var(--green)}.dots i.no{background:var(--red)}.dots i.now{background:var(--gold)}
+.qtext{font-size:18px;font-weight:700;margin:6px 0 14px}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:9px;font-size:17px;min-height:52px}
+.opt:hover{border-color:var(--royal)}
+.opt.ok{border-color:var(--green);background:light-dark(#e9f8ee,#123a24)}
+.opt.no{border-color:var(--red);background:light-dark(#fdecec,#3a1616)}
+.opt[disabled]{cursor:default}
+.fb{min-height:24px;font-weight:700;margin:6px 0}
+.big{text-align:center;padding:10px 0}
+.big .medal{font-size:62px;line-height:1}
+.big h3{font-size:24px;margin:6px 0}
+.dl a{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;background:var(--chip);text-decoration:none;font-weight:700;margin-bottom:8px}
+.camps .skrow .seal{border-radius:10px;width:42px;height:42px;font-size:18px}
+.note{font-size:14px;color:var(--soft)}
+input[type=text]{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
+.katex{font-size:1.05em}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="brand" href="index.html"><span class="logo">∫</span><span>The <b>Climb</b></span></a>
+  <button class="menu-btn" id="menuBtn" aria-haspopup="dialog">☰ Menu</button>
+</div>
+<section class="hud">
+  <div class="av" id="av">?</div>
+  <div class="who"><b id="who">Climber</b><span id="where">Before Lesson 1</span></div>
+  <button class="pack" id="packBtn" aria-label="Backpack">🎒<i id="packN">0</i></button>
+  <button class="camp-btn" id="campBtn"><small id="campNo">Camp 1 of 10 ▾</small><strong id="campName">Ishango</strong></button>
+  <div class="stats"><div class="pill"><i class="c"></i><b id="coins">0</b><span>coins</span></div><div class="pill"><i class="s"></i><b id="seals">0</b><span id="sealsOf">/ 0 seals here</span></div></div>
+</section>
+<main id="main"></main>
+<div class="zoom" id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+<div class="cta">
+  <button class="listbtn" id="viewBtn"><span>☰</span>List</button>
+  <button class="go" id="goBtn"><i class="orb"></i><div><b id="goT">Start the Placement Check</b><small id="goS">A short check finds where your climb starts. It's OK not to know some answers.</small></div></button>
+</div>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="sh"><h2 id="dlgT"></h2><button class="x" id="dlgX" aria-label="Close">✕</button></div><div class="sb" id="dlgB"></div></dialog>
+
+<script>
+(() => {
+const CAMPS = [
+  {name:'Ishango', theme:'Counting and Number', from:1, to:4, hist:'The Ishango bone from the Congo, about 20,000 years old, carries some of the oldest known tally marks.', pal:['#f6d7a0','#f9ecd0','#9cbf5a','#6f9a3c','#e8cf96'], glyph:['|||','||||','1','2','3','½','%']},
+  {name:'Timbuktu', theme:'Ratio, Money and Measure', from:5, to:8, hist:'Timbuktu\'s scholars and traders kept accounts, shares and inheritances with careful arithmetic.', pal:['#f4c68a','#fbe3be','#d9a45c','#b47a37','#f2d9a6'], glyph:['3:4','₦','%','×','≈']},
+  {name:'House of Wisdom', theme:'Algebra I', from:9, to:12, hist:'In 9th-century Baghdad, al-Khwarizmi wrote the book that gave algebra its name.', pal:['#9fd0e8','#e2f3fb','#7fb88f','#4f8f63','#e6d9b5'], glyph:['x','y','=','√','x²']},
+  {name:'Ujjain', theme:'Algebra II', from:13, to:18, hist:'Brahmagupta, working in 7th-century India, gave rules for zero, negatives and quadratic equations.', pal:['#f7b58a','#fde0c8','#a8b86a','#748a3e','#ecd7a8'], glyph:['x³','0','log','aₙ','Σ']},
+  {name:'Nine Chapters', theme:'Matrices, Complex Numbers and Counting', from:19, to:24, hist:'China\'s Nine Chapters on the Mathematical Art solved systems of equations with counting-rod arrays, an early form of matrices.', pal:['#c9b6e8','#efe6fb','#8fbf9c','#5c9470','#e4d8bd'], glyph:['i','[ ]','nCr','∑','!']},
+  {name:'Data Harbour', theme:'Statistics and Data', from:25, to:27, hist:'John Graunt studied London\'s death records in 1662; Florence Nightingale used data to save soldiers\' lives.', pal:['#8fc6e6','#dcf0fb','#6fb3c9','#3f8aa6','#e0e6d0'], glyph:['x̄','σ','%','P','n']},
+  {name:'Alexandria', theme:'Geometry and Trigonometry', from:28, to:35, hist:'Euclid taught geometry in Alexandria around 300 BC; his Elements was studied for 2,000 years.', pal:['#9ec9f0','#e8f3fd','#d8c28a','#b39752','#eadfc0'], glyph:['△','○','θ','π','∠']},
+  {name:'Samarkand', theme:'Vectors, 3-D and the Earth', from:36, to:40, hist:'Ulugh Beg\'s observatory in Samarkand measured the stars and the year with remarkable accuracy in the 1400s.', pal:['#7fb0e0','#d6e8fa','#c4a77a','#9c7d4f','#e5d6b8'], glyph:['→','N','°','3D','λ']},
+  {name:'Kerala and Cambridge', theme:'Calculus', from:41, to:49, hist:'Madhava\'s school in Kerala found infinite series in the 1300s–1500s; Newton and Leibniz built calculus in the 1600s.', pal:['#a7d8b8','#e3f6ea','#5fae76','#3a8455','#dfe9c8'], glyph:['∫','dy/dx','lim','∞','Σ']},
+  {name:'The Lab', theme:'Vectors, Probability, Mechanics and Machine Learning', from:50, to:59, hist:'Today the same mathematics guides rockets, medicine, finance and the machines that learn from data.', pal:['#9aa8e6','#e1e6fb','#7c8fd6','#4b5fb0','#d9def5'], glyph:['F=ma','∇','P(A)','w·x','σ']}
+];
+const $ = (s, r = document) => r.querySelector(s);
+const pad = (n) => String(n).padStart(2, '0');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY = 'tmm-climb-v1';
+let S = {name:'', coins:0, sk:{}, placed:0, camp:0, view:'map', zoom:1};
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+let IDX = null; const DATA = {};
+const lesson = (n) => IDX.find((l) => l.n === n);
+const campOf = (n) => Math.max(0, CAMPS.findIndex((c) => n >= c.from && n <= c.to));
+const playable = (l) => l && l.sheets && l.skills.length;
+const sealed = (n, k) => !!(S.sk[n + '.' + k] && S.sk[n + '.' + k].seal);
+const lessonSeals = (l) => l.skills.reduce((a, _, i) => a + (sealed(l.n, i + 1) ? 1 : 0), 0);
+const allSeals = () => Object.values(S.sk).filter((v) => v.seal).length;
+const typeset = (el) => { if (window.renderMathInElement) renderMathInElement(el, {delimiters:[{left:'\\(', right:'\\)', display:false}], throwOnError:false}); else setTimeout(() => typeset(el), 300); };
+async function getL(n) {
+  if (DATA[n]) return DATA[n];
+  const r = await fetch('data/skills/L' + pad(n) + '.json'); if (!r.ok) throw new Error('load');
+  return (DATA[n] = await r.json());
+}
+function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40); }
+function pdf(n, k, kind) { return 'sheets/L' + pad(n) + '/L' + pad(n) + '-S' + pad(k) + '-' + kind + '.pdf'; }
+
+/* ---------- where am I ---------- */
+function current() {
+  const start = S.placed || 1;
+  for (const l of IDX) if (l.n >= start && playable(l)) { for (let k = 1; k <= l.skills.length; k++) if (!sealed(l.n, k)) return {n:l.n, k}; }
+  const f = IDX.find(playable); return {n:f.n, k:1};
+}
+
+/* ---------- HUD ---------- */
+function hud() {
+  const c = CAMPS[S.camp];
+  $('#av').textContent = (S.name || '?').trim().charAt(0).toUpperCase() || '?';
+  $('#who').textContent = S.name || 'Climber';
+  const cur = current();
+  $('#where').textContent = S.placed ? 'Lesson ' + cur.n + ' · Skill ' + cur.k : 'Before Lesson 1';
+  $('#campNo').textContent = 'Camp ' + (S.camp + 1) + ' of ' + CAMPS.length + ' ▾';
+  $('#campName').textContent = c.name + ' · ' + c.theme;
+  $('#coins').textContent = S.coins;
+  const ls = IDX.filter((l) => l.n >= c.from && l.n <= c.to);
+  const tot = ls.reduce((a, l) => a + (playable(l) ? l.skills.length : 0), 0);
+  $('#seals').textContent = ls.reduce((a, l) => a + lessonSeals(l), 0);
+  $('#sealsOf').textContent = '/ ' + tot + ' seals in this camp';
+  $('#packN').textContent = allSeals();
+  if (!S.placed) { $('#goT').textContent = 'Start the Placement Check'; $('#goS').textContent = 'A short check finds where your climb starts. It\'s OK not to know some answers.'; }
+  else { const l = lesson(cur.n); $('#goT').textContent = 'Continue: Lesson ' + cur.n + ', Skill ' + cur.k; $('#goS').textContent = l.skills[cur.k - 1]; }
+  $('#viewBtn').innerHTML = S.view === 'map' ? '<span>☰</span>List' : '<span>⛰</span>Map';
+  $('#zoom').style.display = S.view === 'map' ? 'flex' : 'none';
+}
+
+/* ---------- MAP ---------- */
+function rnd(seed) { let x = seed * 9301 + 49297; return () => ((x = (x * 9301 + 49297) % 233280) / 233280); }
+function renderMap() {
+  const c = CAMPS[S.camp], P = c.pal;
+  const ls = IDX.filter((l) => l.n >= c.from && l.n <= c.to);
+  const W = 400, gap = 150, top = 200, H = top + gap * ls.length + 90;
+  const pts = ls.map((l, i) => ({x: W / 2 + Math.sin(i * 1.25 + S.camp) * 110, y: H - 90 - i * gap, l}));
+  let d = 'M ' + pts[0].x + ' ' + (H + 10) + ' L ' + pts[0].x + ' ' + pts[0].y;
+  for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], my = (a.y + b.y) / 2; d += ' C ' + a.x + ' ' + my + ', ' + b.x + ' ' + my + ', ' + b.x + ' ' + b.y; }
+  const last = pts[pts.length - 1]; d += ' L ' + W / 2 + ' ' + (top - 60);
+  const r = rnd(S.camp + 3); let deco = '';
+  for (let i = 0; i < 14; i++) { const x = 20 + r() * 360, y = top + r() * (H - top - 40); if (pts.some((p) => Math.hypot(p.x - x, p.y - y) < 70)) continue; const s = 0.7 + r() * 0.8;
+    deco += '<g transform="translate(' + x.toFixed(0) + ' ' + y.toFixed(0) + ') scale(' + s.toFixed(2) + ')"><rect x="-3" y="0" width="6" height="18" fill="#6b4a2b"/><circle r="16" cy="-6" fill="' + P[3] + '"/><circle r="11" cx="-8" cy="2" fill="' + P[2] + '"/></g>'; }
+  let gl = '';
+  for (let i = 0; i < 9; i++) { const x = 30 + r() * 340, y = top + 40 + r() * (H - top - 120); if (pts.some((p) => Math.hypot(p.x - x, p.y - y) < 60)) continue;
+    gl += '<text x="' + x.toFixed(0) + '" y="' + y.toFixed(0) + '" font-size="' + (20 + r() * 14).toFixed(0) + '" font-family="Georgia,serif" fill="#fff" opacity=".45" text-anchor="middle">' + esc(c.glyph[i % c.glyph.length]) + '</text>'; }
+  const svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Trail map for camp ' + esc(c.name) + '"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + P[1] + '"/><stop offset="1" stop-color="' + P[0] + '"/></linearGradient><linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + P[2] + '"/><stop offset="1" stop-color="' + P[3] + '"/></linearGradient></defs>' +
+    '<rect width="' + W + '" height="' + H + '" fill="url(#land)"/><rect width="' + W + '" height="' + (top + 10) + '" fill="url(#sky)"/>' +
+    '<path d="M0 ' + (top - 20) + ' L70 ' + (top - 110) + ' L130 ' + (top - 50) + ' L210 ' + (top - 150) + ' L290 ' + (top - 60) + ' L350 ' + (top - 120) + ' L400 ' + (top - 40) + ' L400 ' + (top + 20) + ' L0 ' + (top + 20) + 'Z" fill="' + P[3] + '" opacity=".55"/>' +
+    '<path d="M210 ' + (top - 150) + ' L232 ' + (top - 122) + ' L190 ' + (top - 122) + 'Z" fill="#fff" opacity=".85"/>' +
+    '<path d="M0 ' + (top + 5) + ' Q100 ' + (top - 30) + ' 200 ' + (top + 2) + ' T400 ' + (top - 8) + ' L400 ' + (top + 40) + ' L0 ' + (top + 40) + 'Z" fill="' + P[2] + '"/>' +
+    '<path d="M-20 ' + (H * 0.55) + ' C 80 ' + (H * 0.5) + ', 120 ' + (H * 0.62) + ', 230 ' + (H * 0.58) + ' S 380 ' + (H * 0.5) + ', 430 ' + (H * 0.54) + '" stroke="#6fb7e0" stroke-width="26" fill="none" opacity=".55" stroke-linecap="round"/>' +
+    gl + deco +
+    '<path d="' + d + '" stroke="' + P[4] + '" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="' + d + '" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="2 12" stroke-linecap="round" opacity=".8"/>' +
+    '<g transform="translate(' + W / 2 + ' ' + (top - 62) + ')"><path d="M-34 0 L0 -46 L34 0Z" fill="#c0392b"/><path d="M-10 0 L0 -18 L10 0Z" fill="#5a1d15"/><rect x="-1.5" y="-70" width="3" height="26" fill="#3a2a17"/><path d="M1.5 -70 L26 -63 L1.5 -56Z" fill="' + (S.camp < CAMPS.length - 1 ? '#F5B70A' : '#1F45C8') + '"/></g>' +
+    '<text x="' + W / 2 + '" y="' + (top - 4) + '" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="15" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width="3" paint-order="stroke">' + (S.camp < CAMPS.length - 1 ? 'Next camp: ' + esc(CAMPS[S.camp + 1].name) + ' ↑' : 'Summit: Counting to Calculus') + '</text></svg>';
+  const cur = current();
+  let html = '<div class="mapwrap" id="mw" style="max-width:' + (560 * S.zoom) + 'px">' + svg;
+  pts.forEach((p) => {
+    const l = p.l, x = (p.x / W * 100) + '%', y = (p.y / H * 100) + '%';
+    let cls = 'node', label = l.n, sub = '';
+    if (!l.skills.length) { cls += ' read'; label = '📖'; sub = 'Reading lesson'; }
+    else if (!playable(l)) { cls += ' soon'; label = '🔒'; sub = 'Coming soon'; }
+    else { const s = lessonSeals(l); if (s === l.skills.length) cls += ' done'; else if (s) cls += ' part'; sub = s + '/' + l.skills.length + ' seals'; }
+    const pct = playable(l) ? lessonSeals(l) / l.skills.length : 0;
+    const ring = pct ? '<span class="ring" style="background:conic-gradient(#F5B70A ' + (pct * 360) + 'deg, transparent 0);-webkit-mask:radial-gradient(circle,transparent 38px,#000 39px);mask:radial-gradient(circle,transparent 38px,#000 39px)"></span>' : '';
+    html += '<button class="' + cls + '" style="left:' + x + ';top:' + y + '" data-n="' + l.n + '" aria-label="Lesson ' + l.n + ': ' + esc(l.title) + ', ' + sub + '">' + ring + label + '</button>';
+    html += '<div class="lbl" style="left:' + x + ';top:calc(' + y + ' + 40px)">' + esc(l.title.length > 44 ? l.title.slice(0, 42) + '…' : l.title) + '</div>';
+    if (l.n === cur.n) html += '<div class="flag" style="left:' + x + ';top:calc(' + y + ' - 42px)"><b>' + esc((S.name || '?').charAt(0).toUpperCase()) + '</b>' + (S.placed ? 'You are here' : 'Start here') + '</div>';
+  });
+  html += '</div>';
+  const m = $('#main'); m.innerHTML = html;
+  m.querySelectorAll('.node').forEach((b) => b.onclick = () => openLesson(+b.dataset.n));
+  const here = m.querySelector('.node[data-n="' + cur.n + '"]') || m.querySelector('.node');
+  requestAnimationFrame(() => { const h = here.getBoundingClientRect(), mr = m.getBoundingClientRect(); m.scrollTop += h.top - mr.top - m.clientHeight / 2; });
+}
+
+/* ---------- LIST ---------- */
+function renderList() {
+  let html = '<div class="list">';
+  CAMPS.forEach((c, ci) => {
+    html += '<h3>Camp ' + (ci + 1) + ' · ' + esc(c.name) + ' — ' + esc(c.theme) + '</h3>';
+    IDX.filter((l) => l.n >= c.from && l.n <= c.to).forEach((l) => {
+      const p = playable(l), s = p ? lessonSeals(l) : 0;
+      html += '<button class="lrow" data-n="' + l.n + '"><span class="num">' + l.n + '</span><span class="t">' + esc(l.title) + '<small>' + (!l.skills.length ? 'Reading lesson' : p ? s + ' of ' + l.skills.length + ' skills sealed' : 'Coming soon') + '</small>' + (p ? '<span class="bar"><i style="width:' + (s / l.skills.length * 100) + '%"></i></span>' : '') + '</span></button>';
+    });
+  });
+  html += '<p class="note" style="margin-top:18px">Your progress is saved in this browser on this device.</p></div>';
+  const m = $('#main'); m.innerHTML = html; m.scrollTop = 0;
+  m.querySelectorAll('.lrow').forEach((b) => b.onclick = () => openLesson(+b.dataset.n));
+}
+function render() { hud(); S.view === 'map' ? renderMap() : renderList(); }
+
+/* ---------- dialog ---------- */
+const dlg = $('#dlg');
+function sheet(title, sub, body) { $('#dlgT').innerHTML = (sub ? '<small>' + esc(sub) + '</small>' : '') + esc(title); $('#dlgB').innerHTML = body; if (!dlg.open) dlg.showModal(); $('#dlgB').scrollTop = 0; typeset($('#dlgB')); }
+$('#dlgX').onclick = () => dlg.close();
+dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener('close', render);
+
+/* ---------- lesson ---------- */
+function openLesson(n) {
+  const l = lesson(n);
+  if (!l.skills.length) return sheet(l.title, 'Lesson ' + n, '<p>This is a reading lesson about the people and ideas behind mathematics, and how to study well. It has no questions. Read it in the book, then carry on up the trail.</p><div class="row"><button class="btn b1" id="nx">Next lesson</button></div>'), ($('#nx').onclick = () => openLesson(n + 1));
+  if (!playable(l)) return sheet(l.title, 'Lesson ' + n, '<p>This part of the trail is being built. The skills for this lesson are coming soon.</p><p class="note">In the meantime, the book covers every skill in this lesson.</p>');
+  let h = '<p class="note" style="margin-top:0">Pick a skill. See worked examples, then answer 5 questions. Get 4 right to earn its seal.</p>';
+  l.skills.forEach((t, i) => {
+    const k = i + 1, st = S.sk[n + '.' + k] || {};
+    h += '<button class="skrow" data-k="' + k + '"><span class="seal' + (st.seal ? ' on' : '') + '">' + (st.seal ? '✓' : k) + '</span><span class="t">' + esc(t) + '<small>Skill ' + k + (st.best != null ? ' · best ' + st.best + '/5' : '') + '</small></span>' + (st.best != null ? '<span class="stars">' + '★'.repeat(st.best >= 5 ? 3 : st.best >= 4 ? 2 : st.best >= 2 ? 1 : 0) + '</span>' : '') + '</button>';
+  });
+  sheet(l.title, 'Lesson ' + n + ' · ' + lessonSeals(l) + ' of ' + l.skills.length + ' seals', h);
+  $('#dlgB').querySelectorAll('.skrow').forEach((b) => b.onclick = () => openSkill(n, +b.dataset.k, 'see'));
+}
+
+/* ---------- skill ---------- */
+async function openSkill(n, k, tab) {
+  const l = lesson(n);
+  let D;
+  try { D = (await getL(n)).skills[k - 1]; } catch (e) { return sheet(l.skills[k - 1], 'Lesson ' + n, '<p>Could not load this skill. Check your connection and try again.</p>'); }
+  const title = l.skills[k - 1], sub = 'Lesson ' + n + ' · Skill ' + k;
+  const tabs = (t) => '<div class="tabs" role="tablist"><button role="tab" aria-selected="' + (t === 'see') + '" data-t="see">See it</button><button role="tab" aria-selected="' + (t === 'try') + '" data-t="try">Try it</button><button role="tab" aria-selected="' + (t === 'learn') + '" data-t="learn">Learn more</button></div>';
+  const wire = () => $('#dlgB').querySelectorAll('[role=tab]').forEach((b) => b.onclick = () => openSkill(n, k, b.dataset.t));
+  if (tab === 'see') {
+    let i = 0, step = 0;
+    const draw = () => {
+      const e = D.examples[i];
+      let h = tabs('see') + (i === 0 ? '<div class="def"><b>The idea</b>' + esc(D.notes.definition) + '</div>' : '');
+      h += '<div class="ex"><div class="k">Example ' + (i + 1) + ' of ' + D.examples.length + '</div><div class="q">' + esc(e.problem) + '</div><ol>' + e.steps.slice(0, step).map((s) => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (step >= e.steps.length ? '<div class="ans pop">Answer: ' + esc(e.answer) + '</div>' : '') + '</div><div class="row">';
+      if (step < e.steps.length) h += '<button class="btn b1" id="st">Show next step</button><button class="btn b2" id="all">Show all</button>';
+      else { if (i < D.examples.length - 1) h += '<button class="btn b2" id="ne">Next example</button>'; h += '<button class="btn b3" id="go">I\'m ready: try it</button>'; }
+      h += '</div>';
+      sheet(title, sub, h); wire();
+      const b = (id, f) => { const x = $('#' + id); if (x) x.onclick = f; };
+      b('st', () => { step++; draw(); }); b('all', () => { step = e.steps.length; draw(); });
+      b('ne', () => { i++; step = 0; draw(); }); b('go', () => openSkill(n, k, 'try'));
+    };
+    return draw();
+  }
+  if (tab === 'learn') {
+    const N = D.notes, base = 'TMM-Lesson' + n + '-Skill' + k + '-' + slug(title);
+    let h = tabs('learn') + '<div class="def"><b>Definition</b>' + esc(N.definition) + '</div><h3 style="margin:0 0 6px">Key points</h3><ul>' + N.key_points.map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul><h3 style="margin:14px 0 6px">History</h3><p>' + esc(N.history) + '</p><h3 style="margin:14px 0 6px">Where it is used</h3><p>' + esc(N.application) + '</p>' +
+      '<h3 style="margin:18px 0 8px">Printable sheets</h3><div class="dl"><a href="' + pdf(n, k, 'examples') + '" download="' + base + '-Examples.pdf">10 worked examples <span>PDF ↓</span></a><a href="' + pdf(n, k, 'practice') + '" download="' + base + '-Worksheet.pdf">Worksheet with answer key <span>PDF ↓</span></a><a href="' + pdf(n, k, 'notes') + '" download="' + base + '-LearnIt.pdf">Definition, history, application <span>PDF ↓</span></a></div>';
+    sheet(title, sub, h); return wire();
+  }
+  // try it
+  const Q = pickQ(D);
+  let qi = 0, score = 0; const marks = [];
+  const drawQ = () => {
+    const q = Q[qi];
+    let h = tabs('try') + '<div class="qhead"><span>Question ' + (qi + 1) + ' of ' + Q.length + '</span><span class="dots">' + Q.map((_, j) => '<i class="' + (marks[j] === 1 ? 'ok' : marks[j] === 0 ? 'no' : j === qi ? 'now' : '') + '"></i>').join('') + '</span></div><div class="qtext">' + esc(q.problem) + '</div>';
+    h += q.opts.map((o, j) => '<button class="opt" data-j="' + j + '">' + esc(o) + '</button>').join('') + '<div class="fb" id="fb" aria-live="polite"></div><div class="row" id="nx"></div>';
+    sheet(title, sub, h); wire();
+    $('#dlgB').querySelectorAll('.opt').forEach((b) => b.onclick = () => {
+      const j = +b.dataset.j, ok = q.opts[j] === q.answer;
+      $('#dlgB').querySelectorAll('.opt').forEach((x) => { x.disabled = true; if (q.opts[+x.dataset.j] === q.answer) x.classList.add('ok'); });
+      if (!ok) b.classList.add('no');
+      marks[qi] = ok ? 1 : 0; if (ok) { score++; S.coins++; save(); hud(); }
+      $('#fb').innerHTML = ok ? '✓ Correct! +1 coin' : 'Not quite. The answer is highlighted in green.';
+      $('#nx').innerHTML = (!ok ? '<button class="btn b2" id="sx">See a worked example</button>' : '') + '<button class="btn b1" id="nq">' + (qi < Q.length - 1 ? 'Next question' : 'See my result') + '</button>';
+      $('#nq').onclick = () => { qi++; qi < Q.length ? drawQ() : done(); };
+      const sx = $('#sx'); if (sx) sx.onclick = () => openSkill(n, k, 'see');
+      $('#nq').focus();
+    });
+  };
+  const done = () => {
+    const key = n + '.' + k, st = S.sk[key] || {}, had = st.seal;
+    st.best = Math.max(st.best || 0, score); if (score >= 4) st.seal = true; S.sk[key] = st;
+    if (!S.placed) S.placed = n; S.camp = campOf(n); save();
+    const won = score >= 4;
+    let h = tabs('try') + '<div class="big"><div class="medal pop">' + (won ? '🏅' : '🧗') + '</div><h3>' + score + ' out of ' + Q.length + '</h3><p>' + (won ? (had ? 'Seal kept. Well done.' : 'You earned the seal for this skill!') : 'Close. Study two examples, then try again. Every climber slips sometimes.') + '</p></div><div class="row" style="justify-content:center">';
+    if (!won) h += '<button class="btn b2" id="ex">See examples</button><button class="btn b1" id="ag">Try again</button>';
+    else { const nk = k < l.skills.length ? [n, k + 1] : nextLesson(n); h += '<button class="btn b2" id="ag">Practise again</button>' + (nk ? '<button class="btn b3" id="nk">Next skill →</button>' : ''); }
+    h += '</div>'; sheet(title, sub, h); wire();
+    const b = (id, f) => { const x = $('#' + id); if (x) x.onclick = f; };
+    b('ex', () => openSkill(n, k, 'see')); b('ag', () => openSkill(n, k, 'try'));
+    b('nk', () => { const nk = k < l.skills.length ? [n, k + 1] : nextLesson(n); openSkill(nk[0], nk[1], 'see'); });
+  };
+  drawQ();
+}
+function nextLesson(n) { const l = IDX.find((x) => x.n > n && playable(x)); return l ? [l.n, 1] : null; }
+
+/* ---------- questions ---------- */
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function perturb(ans) {
+  // change one number in the answer to make plausible wrong options
+  const out = new Set(), re = /\d+(?:\.\d+)?/g, nums = [...ans.matchAll(re)];
+  if (!nums.length) return [];
+  for (let t = 0; t < 12 && out.size < 4; t++) {
+    const m = nums[Math.floor(Math.random() * nums.length)], v = parseFloat(m[0].replace(/,/g, '')), dec = (m[0].split('.')[1] || '').length;
+    const ch = [v + 1, v - 1, v * 2, v + 2, v / 2, v + 10, v - 2][Math.floor(Math.random() * 7)];
+    if (ch < 0 || ch === v || (!dec && ch % 1)) continue;
+    const s = ans.slice(0, m.index) + (dec ? ch.toFixed(dec) : String(ch)) + ans.slice(m.index + m[0].length);
+    if (s !== ans) out.add(s);
+  }
+  return [...out];
+}
+function makeQ(D, p) {
+  const others = [...new Set(D.practice.concat(D.examples).map((x) => x.answer).filter((a) => a !== p.answer))];
+  const pool = shuffle(perturb(p.answer)).slice(0, 2).concat(shuffle(others));
+  const opts = [p.answer];
+  for (const o of pool) { if (opts.length >= 4) break; if (!opts.includes(o)) opts.push(o); }
+  return {problem:p.problem, answer:p.answer, opts:shuffle(opts)};
+}
+function pickQ(D) {
+  const P = D.practice, g = [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9]];
+  const idx = shuffle(g[0].slice()).slice(0, 2).concat(shuffle(g[1].slice()).slice(0, 2), shuffle(g[2].slice()).slice(0, 1));
+  return idx.filter((i) => P[i]).map((i) => makeQ(D, P[i]));
+}
+
+/* ---------- placement check ---------- */
+async function placement() {
+  const probes = IDX.filter((l) => playable(l) && l.n <= 42).map((l) => l.n).filter((n, i) => i % 3 === 0);
+  let pi = 0, misses = 0, lastGood = 0;
+  sheet('Placement Check', 'Find where your climb starts', '<p>You will see one question from different points on the trail, starting with counting. Answer what you can. When questions get too hard, we stop and place you at the right camp.</p><p class="note">It\'s OK not to know some answers. That is the point: we find the edge of what you know.</p><label for="nm" style="font-weight:800">Your first name</label><input type="text" id="nm" maxlength="24" value="' + esc(S.name) + '" autocomplete="given-name"><div class="row"><button class="btn b3" id="go">Begin</button><button class="btn b2" id="sk">Skip: start at Lesson 1</button></div>');
+  $('#sk').onclick = () => { S.name = $('#nm').value.trim() || S.name; S.placed = 1; S.camp = 0; save(); dlg.close(); };
+  $('#go').onclick = () => { S.name = $('#nm').value.trim() || S.name; save(); hud(); ask(); };
+  const finish = () => {
+    const start = probes[Math.min(probes.length - 1, probes.indexOf(lastGood) + 1)] || probes[0];
+    const target = misses >= 2 ? (lastGood ? start : 1) : probes[probes.length - 1];
+    const L = lesson(target); S.placed = target; S.camp = campOf(target); save();
+    sheet('Your climb starts here', 'Placement Check', '<div class="big"><div class="medal pop">⛺</div><h3>Camp ' + (S.camp + 1) + ': ' + esc(CAMPS[S.camp].name) + '</h3><p>Start with <b>Lesson ' + target + ': ' + esc(L.title) + '</b>.</p><p class="note">' + esc(CAMPS[S.camp].hist) + '</p></div><div class="row" style="justify-content:center"><button class="btn b3" id="st">Start Lesson ' + target + '</button></div><p class="note" style="text-align:center">Want an easier start? Earlier camps stay open: tap any stop on the map.</p>');
+    $('#st').onclick = () => openSkill(target, 1, 'see');
+  };
+  const ask = async () => {
+    if (pi >= probes.length || misses >= 2) return finish();
+    const n = probes[pi]; let D;
+    try { D = await getL(n); } catch (e) { pi++; return ask(); }
+    const s = D.skills[Math.floor(Math.random() * Math.min(D.skills.length, 6))], p = s.practice[Math.floor(Math.random() * 6)], q = makeQ(s, p);
+    sheet('Placement Check', 'Question ' + (pi + 1) + ' · from Lesson ' + n, '<div class="qtext">' + esc(q.problem) + '</div>' + q.opts.map((o, j) => '<button class="opt" data-j="' + j + '">' + esc(o) + '</button>').join('') + '<button class="opt" data-j="-1" style="text-align:center;color:var(--soft)">I don\'t know this yet</button>');
+    $('#dlgB').querySelectorAll('.opt').forEach((b) => b.onclick = () => { const j = +b.dataset.j; if (j >= 0 && q.opts[j] === q.answer) { lastGood = n; misses = 0; } else misses++; pi++; ask(); });
+  };
+}
+
+/* ---------- menus ---------- */
+function campPicker() {
+  let h = '<div class="camps">';
+  CAMPS.forEach((c, i) => {
+    const ls = IDX.filter((l) => l.n >= c.from && l.n <= c.to), tot = ls.reduce((a, l) => a + (playable(l) ? l.skills.length : 0), 0), got = ls.reduce((a, l) => a + lessonSeals(l), 0);
+    h += '<button class="skrow" data-c="' + i + '"><span class="seal' + (tot && got === tot ? ' on' : '') + '">' + (i + 1) + '</span><span class="t"><b>' + esc(c.name) + '</b> · ' + esc(c.theme) + '<small>Lessons ' + c.from + '–' + c.to + ' · ' + (tot ? got + ' of ' + tot + ' seals' : 'Coming soon') + '</small></span></button>';
+  });
+  sheet('Choose a camp', 'The trail from counting to calculus', h + '</div>');
+  $('#dlgB').querySelectorAll('[data-c]').forEach((b) => b.onclick = () => { S.camp = +b.dataset.c; S.view = 'map'; save(); dlg.close(); });
+}
+function backpack() {
+  const n = allSeals();
+  let h = '<div class="big"><div class="medal">🎒</div><h3>' + n + ' seal' + (n === 1 ? '' : 's') + ' · ' + S.coins + ' coins</h3></div>';
+  CAMPS.forEach((c) => {
+    const got = IDX.filter((l) => l.n >= c.from && l.n <= c.to).flatMap((l) => l.skills.map((t, i) => sealed(l.n, i + 1) ? {n:l.n, k:i + 1, t} : null).filter(Boolean));
+    if (got.length) h += '<h3 style="margin:14px 0 6px">' + esc(c.name) + '</h3>' + got.map((g) => '<button class="skrow" data-n="' + g.n + '" data-k="' + g.k + '"><span class="seal on">✓</span><span class="t">' + esc(g.t) + '<small>Lesson ' + g.n + ' · Skill ' + g.k + '</small></span></button>').join('');
+  });
+  if (!n) h += '<p style="text-align:center">Your backpack is empty. Earn a seal by getting 4 of 5 questions right on any skill.</p>';
+  sheet('Backpack', 'Your seals', h);
+  $('#dlgB').querySelectorAll('[data-k]').forEach((b) => b.onclick = () => openSkill(+b.dataset.n, +b.dataset.k, 'learn'));
+}
+function menu() {
+  sheet('Menu', 'The Climb', '<button class="skrow" id="m1"><span class="seal">⛺</span><span class="t">Choose a camp</span></button><button class="skrow" id="m2"><span class="seal">🎒</span><span class="t">Backpack</span></button><button class="skrow" id="m3"><span class="seal">🧭</span><span class="t">Retake the Placement Check</span></button><a class="skrow" href="skills.html" style="text-decoration:none"><span class="seal">📄</span><span class="t">Printable sheets for every skill</span></a><a class="skrow" href="guide.html" style="text-decoration:none"><span class="seal">🧑‍🏫</span><span class="t">Guide for families and teachers</span></a><a class="skrow" href="index.html" style="text-decoration:none"><span class="seal">🏠</span><span class="t">Tools for Mastering Mathematics home</span></a><button class="skrow" id="m4"><span class="seal">↺</span><span class="t">Start over<small>Clears your progress on this device</small></span></button>' +
+    '<p class="note" style="margin-top:14px">The Climb follows <i>Tools for Mastering Mathematics</i> by Amos Tarfa, skill by skill. Progress is saved in this browser. Parents and teachers: the printable sheets for every skill are free to copy for classroom use.</p>');
+  $('#m1').onclick = campPicker; $('#m2').onclick = backpack; $('#m3').onclick = placement;
+  $('#m4').onclick = () => { if (confirm('Clear all progress on this device?')) { S = {name:'', coins:0, sk:{}, placed:0, camp:0, view:'map', zoom:1}; save(); dlg.close(); } };
+}
+$('#menuBtn').onclick = menu; $('#campBtn').onclick = campPicker; $('#packBtn').onclick = backpack;
+$('#viewBtn').onclick = () => { S.view = S.view === 'map' ? 'list' : 'map'; save(); render(); };
+$('#goBtn').onclick = () => { if (!S.placed) return placement(); const c = current(); S.camp = campOf(c.n); save(); render(); openSkill(c.n, c.k, 'see'); };
+$('#zin').onclick = () => { S.zoom = Math.min(1.8, S.zoom + 0.2); save(); renderMap(); };
+$('#zout').onclick = () => { S.zoom = Math.max(0.6, S.zoom - 0.2); save(); renderMap(); };
+
+fetch('data/extra/index.json').then((r) => r.json()).then((d) => { IDX = d.lessons; if (S.camp >= CAMPS.length) S.camp = 0; render(); })
+  .catch(() => { $('#main').innerHTML = '<p style="padding:20px">Could not load the trail. Check your connection and refresh.</p>'; });
+})();
+</script>
+</body>
+</html>
