@@ -8,6 +8,19 @@
 3. Keep the photo credit at the bottom: the Maxwell birthplace photo is CC BY-SA 4.0, and its licence requires the credit wherever the video is posted.
 4. Send it to subscribers, or publish to the web only, whichever you prefer for an introduction.
 
+## Medium (the day after Substack)
+Medium can't take an uploaded video file; it plays YouTube links instead. The video is already on YouTube:
+**https://www.youtube.com/watch?v=tAfXWTnFK5Y** (Counting To Calculus channel).
+
+1. In Medium, click **Write**.
+2. Paste the title and subtitle.
+3. On the next line, paste the YouTube link by itself and press **Enter**: Medium turns it into a playable video.
+4. Paste the text below the video, including the image credits.
+5. Open **⋯ → More settings → Advanced settings → Customize canonical link** and paste your Substack post's link, so search engines treat Substack as the original.
+6. Click **Publish**, add 5 tags (Mathematics, Education, Math, Parenting, Teaching) and publish.
+
+(Medium's **Import a story** tool brings over the text but usually drops a Substack-uploaded video, so the steps above are more reliable for this post.)
+
 ---
 
 **Title:** My name is Amos. Here's why I travel to where mathematics was born.
