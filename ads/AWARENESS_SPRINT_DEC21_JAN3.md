@@ -70,3 +70,9 @@ To post one long-form lesson every day, Amos needs to record about **3 long less
 
 LinkedIn is still draft-first, weekdays only, with no prices, following `ads/LINKEDIN_B2B_STRATEGY.md`.
 - **Frequency:** 1 a day on working weekdays, skipping 24–25 Dec and 1 Jan. That makes about 7 posts in the sprint. Return to 3 a week (Tue–Thu) from 5 Jan.
+
+## Booked (20 Dec 2026)
+
+- **Week one (21–27 Dec):** IG 16, LIFE FB 9 (+1 existing), Nigerian School FB 9 (+2 existing), Counting To Calculus FB full through 26 Dec, YouTube drafts.
+- **Week two (28 Dec – 3 Jan):** Counting To Calculus FB 15 (long-forms on 28 and 29 Dec), IG 13, LIFE FB 9, Nigerian School FB 10. 31 Dec and 1 Jan: one gentle post per channel, no prices. 2 Jan: educational only on Facebook; IG prices without the 2026 Special. 3 Jan: Nigerian test slot only.
+- **Gap:** no new long-form lessons after 29 Dec until Amos records more.
