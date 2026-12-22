@@ -1,6 +1,6 @@
 # Posting plan: lessons 4 and 5 plus the two awareness videos
 
-New posts only, on top of what is already booked. Times are US Eastern / Lagos.
+All 108 posts were booked on 22 December (YouTube as drafts). Times are US Eastern / Lagos.
 
 
 ## Wednesday 23 December
