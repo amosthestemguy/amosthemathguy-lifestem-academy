@@ -252,3 +252,10 @@ The order pages and pledge emails use these same IDs. Pledge emails list one boo
   - check at phone width (375px) for sideways scrolling
   - check for JavaScript errors
   - confirm every Stripe link still matches `ads/order/STRIPE_LINKS.md`
+
+## January recording slides (made 22 Dec 2026)
+
+- Deck: https://claude.ai/artifact/GecXMdkK8AAPYCLHQQdL86 (private; 38 slides for 11 videos, due Fri 8 Jan 2027)
+- Record videos 5 and 7 first: they go out 12 and 14 January.
+- Speaker notes hold opening lines, answers and bracketed gaps for Amos's own details.
+- Lesson 5 video, about 9:34 to 9:50: Amos adds 7 to both sides but says "subtraction property of equality". It should be the addition property. Not yet corrected; due out 29 Dec.
