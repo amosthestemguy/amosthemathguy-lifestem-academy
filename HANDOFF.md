@@ -20,6 +20,7 @@ These are the owner's standing instructions. Do not break them.
 4. **Caption style:**
    - Start with a hook.
    - Never use the phrase "keep it simple".
+   - For video clips, always build the caption around something said in the video (Amos, 22 Dec 2026). Quote only the exact words.
    - On Instagram, write links as plain text.
 5. **Contact lines:**
    - **Facebook and Instagram: no website and no email in captions** (Amos, 22 Dec 2026). Keep the placement assessment link, class times and prices. For schools, write "message us"; the Nigerian School page keeps its WhatsApp number.
