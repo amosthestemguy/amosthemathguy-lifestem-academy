@@ -35,7 +35,7 @@ Open the link, check the video, press **Schedule**. Times are US Eastern.
 
 ## Tuesday 29 December
 
-- [ ] 10 AM: **LESSON 5 FULL: Order of Operations** · [open in Posty](https://posty.hu/studio?group=eb083cef-4892-4369-aa6a-1c1bd968f026)
+- [ ] 10 AM: **LESSON 5 FULL: Order of Operations** · [open in Posty](https://posty.hu/studio?group=21cd399c-ba74-42e3-898f-772dc0ba0dfa)
 - [ ] 12 PM: How far to learn times tables · [open in Posty](https://posty.hu/studio?group=afb8fa15-1d43-4047-b6b3-c924d869dbc7)
 - [ ] 4 PM: Know your squares · [open in Posty](https://posty.hu/studio?group=541fe864-eae2-4c5f-8bb8-0779c18967b8)
 
