@@ -71,7 +71,7 @@ New lessons every week on the Counting To Calculus channel.
 
 "If time is the issue..." what if the whole maths journey were in one book? 📖
 
-Teachers tell us the same thing everywhere: there isn't enough time to cover it all. So we put everything students need to cover in six years in one place. And look what happens: "We realize, oh, we have time! We're only on year one, and we're already here."
+Professor Po-Shen Loh raised a real problem for schools: "we don't have time." So I asked, what if I gave you everything you need to cover in six years, all in one book? Then something changes: "We realize, oh, we have time! We're only on year one, and we're already here."
 
 When you can see the whole road, you can slow down and teach for understanding.
 
@@ -89,7 +89,7 @@ Try it this week: write the maths topics for this term on one page. Tick what's 
 
 "If time is the issue..." what if the whole maths journey were in one book? 📖
 
-Teachers tell us the same thing everywhere: there isn't enough time to cover it all. So we put everything students need to cover in six years in one place. And look what happens: "We realize, oh, we have time! We're only on year one, and we're already here."
+Professor Po-Shen Loh raised a real problem for schools: "we don't have time." So I asked, what if I gave you everything you need to cover in six years, all in one book? Then something changes: "We realize, oh, we have time! We're only on year one, and we're already here."
 
 When you can see the whole road, you can slow down and teach for understanding.
 
@@ -107,7 +107,7 @@ One step this week: put the year's maths topics on one page with your teachers. 
 
 "If time is the issue..." what if the whole maths journey were in one book? 📖
 
-Teachers tell us the same thing everywhere: there isn't enough time to cover it all. So we put everything students need to cover in six years in one place. And look what happens: "We realize, oh, we have time! We're only on year one, and we're already here."
+Professor Po-Shen Loh raised a real problem for schools: "we don't have time." So I asked, what if I gave you everything you need to cover in six years, all in one book? Then something changes: "We realize, oh, we have time! We're only on year one, and we're already here."
 
 When you can see the whole road, you can slow down and teach for understanding.
 
@@ -123,7 +123,7 @@ New lessons every week on the Counting To Calculus channel.
 
 "No, I wanna do more math!" Imagine your child saying that at home time. 😄
 
-In this clip I ask teachers to "imagine math classes like that every day", where parents are begging their kids: "Please come home." And "you can get to that point."
+In this clip I say, "imagine math classes like that every day", with parents begging their kids: "Please come home." And "you can get to that point."
 
 It starts when a child understands what they're doing and feels themselves getting better.
 
@@ -141,7 +141,7 @@ Try it today: stop maths practice while it's still fun. Five good minutes, one w
 
 "No, I wanna do more math!" Imagine your child saying that at home time. 😄
 
-In this clip I ask teachers to "imagine math classes like that every day", where parents are begging their kids: "Please come home." And "you can get to that point."
+In this clip I say, "imagine math classes like that every day", with parents begging their kids: "Please come home." And "you can get to that point."
 
 It starts when a child understands what they're doing and feels themselves getting better.
 
@@ -159,7 +159,7 @@ One step this week: end one maths lesson with a puzzle students can finish at ho
 
 "No, I wanna do more math!" Imagine your child saying that at home time. 😄
 
-In this clip I ask teachers to "imagine math classes like that every day", where parents are begging their kids: "Please come home." And "you can get to that point."
+In this clip I say, "imagine math classes like that every day", with parents begging their kids: "Please come home." And "you can get to that point."
 
 It starts when a child understands what they're doing and feels themselves getting better.
 
