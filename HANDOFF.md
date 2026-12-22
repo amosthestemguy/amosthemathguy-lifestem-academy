@@ -258,4 +258,4 @@ The order pages and pledge emails use these same IDs. Pledge emails list one boo
 - Deck: https://claude.ai/artifact/GecXMdkK8AAPYCLHQQdL86 (private; 38 slides for 11 videos, due Fri 8 Jan 2027)
 - Record videos 5 and 7 first: they go out 12 and 14 January.
 - Speaker notes hold opening lines, answers and bracketed gaps for Amos's own details.
-- Lesson 5 video, about 9:34 to 9:50: Amos adds 7 to both sides but says "subtraction property of equality". It should be the addition property. Not yet corrected; due out 29 Dec.
+- Lesson 5 needs no wording fix. The "subtraction property" slip after n − 7 = 14 is only in the raw recording; the first edit cut it. Checked by transcribing the finished 1080p, 720p and Short files on 22 Dec.
