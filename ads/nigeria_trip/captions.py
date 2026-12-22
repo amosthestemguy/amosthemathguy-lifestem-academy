@@ -1,7 +1,7 @@
 import json
 CTC,LIFE,IG,NSM="cmwv4uheo01fdmi86t5tsijm9","cmwv4tf7l01f5mi86y1jeo2qy","cmwv4u4ob01f9mi86xmixlmn4","cmwv9jfad03ermi863gb8w0ta"
-US=["🗓 Live classes Mon–Thu 5, 6, 7 or 8 PM ET · Sat 12, 1, 2 or 3 PM ET","👉 Free placement assessment: {link}","📩 AmosTheMathGuy.com · Amos@amosthemathguy.com","💲 Live Class $300/month · 2026 Special $200/month · Small Group (Math + Science) $750/month"]
-NG=["🏫 Schools: books for every class from Nursery 1 to SS 3, teacher training and free demos","📩 support@countingtocalculus.org · WhatsApp +234 810 844 1317"]
+US=["🗓 Live classes Mon–Thu 5, 6, 7 or 8 PM ET · Sat 12, 1, 2 or 3 PM ET","👉 Free placement assessment: {link}","💲 Live Class $300/month · 2026 Special $200/month · Small Group (Math + Science) $750/month"]
+NG=["🏫 Schools: books for every class from Nursery 1 to SS 3, teacher training and free demos","📩 WhatsApp +234 810 844 1317"]
 S=[
  ("NG01","https://media.posty.hu/v28Ba81nf6.mp4","2026-12-02T01:05:00Z",[CTC,NSM,IG],
   ["I met one of the best math students I've ever taught, in Yola. 🇳🇬","On Usaku FM 90.5, I shared what happened at the GEN Math competition: 33 schools, and a champion who answered 1 + 2 + 3 + … + 100 in seconds.","Talent is everywhere. Our job is to build the foundation so it can shine."],"#CountingToCalculus #Yola #Adamawa #MathTalent"),

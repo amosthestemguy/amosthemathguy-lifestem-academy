@@ -22,8 +22,9 @@ These are the owner's standing instructions. Do not break them.
    - Never use the phrase "keep it simple".
    - On Instagram, write links as plain text.
 5. **Contact lines:**
-   - General posts: `AmosTheMathGuy.com · Amos@amosthemathguy.com`
-   - Classics Library and book posts: `countingtocalculus.org · Support@CountingToCalculus.org`
+   - **Facebook and Instagram: no website and no email in captions** (Amos, 22 Dec 2026). Keep the placement assessment link, class times and prices. For schools, write "message us"; the Nigerian School page keeps its WhatsApp number.
+   - Other channels, general posts: `AmosTheMathGuy.com · Amos@amosthemathguy.com`
+   - Other channels, Classics Library and book posts: `countingtocalculus.org · Support@CountingToCalculus.org`
 6. **Video clips start at the start of a problem or a key idea**, never mid-thought.
 7. **No secrets in the repository.** No API keys, passwords or `.env` files.
 8. **Pair problems with solutions.** When writing for families and teachers, always give concrete steps, not just a description of the problem in math education.

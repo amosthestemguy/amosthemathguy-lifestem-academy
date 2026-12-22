@@ -1,6 +1,6 @@
 # Posting plan: lessons 4 and 5 plus the two awareness videos
 
-All 108 posts were booked on 22 December (YouTube as drafts). Times are US Eastern / Lagos.
+All 108 posts were booked on 22 December (YouTube as drafts). Later that day Amos asked for the website and email to come off all Facebook and Instagram captions. Times are US Eastern / Lagos.
 
 
 ## Wednesday 23 December
@@ -185,8 +185,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 
 👉 Free placement assessment: https://tinyurl.com/CountingToCalculus
 
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
-
 💲 Live Class $300/month · Small Group (Math + Science) $750/month
 
 #PrimeFactorization #AmosTheMathGuy #CountingToCalculus
@@ -204,8 +202,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 🗓 Classes are running now: join any week. Live classes Mon–Thu 5, 6, 7 or 8 PM ET · Sat 12–3 PM ET
 
 👉 Free placement assessment: https://tinyurl.com/CountingToCalculus
-
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
 
 💲 Live Class $300/month · Small Group (Math + Science) $750/month
 
@@ -225,8 +221,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 
 👉 Free placement assessment: https://tinyurl.com/CountingToCalculus
 
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
-
 💲 Live Class $300/month · Small Group (Math + Science) $750/month
 
 #Addition #AmosTheMathGuy #CountingToCalculus
@@ -245,8 +239,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 
 👉 Free placement assessment: https://tinyurl.com/CountingToCalculus
 
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
-
 💲 Live Class $300/month · Small Group (Math + Science) $750/month
 
 #Multiplication #AmosTheMathGuy #CountingToCalculus
@@ -264,8 +256,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 🗓 Classes are running now: join any week. Live classes Mon–Thu 5, 6, 7 or 8 PM ET · Sat 12–3 PM ET
 
 👉 Free placement assessment: https://tinyurl.com/CountingToCalculus
-
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
 
 💲 Live Class $300/month · Small Group (Math + Science) $750/month
 
@@ -287,8 +277,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 
 👉 Free placement assessment: https://tinyurl.com/CountingToCalculus
 
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
-
 💲 Live Class $300/month · Small Group (Math + Science) $750/month
 
 #Factors #AmosTheMathGuy #CountingToCalculus
@@ -306,8 +294,6 @@ Many students decide early that they're "not a math person". Here's how we help 
 ✅ Regular meetings with your teachers: what's working, what isn't, and what to do next
 
 👉 One step this week: tag a teacher or principal, or email us to set up a call.
-
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
 
 🌐 CountingToCalculus.org
 
@@ -329,8 +315,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 
 👉 Free placement assessment: https://tinyurl.com/CountingToCalculus
 
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
-
 💲 Live Class $300/month · Small Group (Math + Science) $750/month
 
 #PrimeFactorization #AmosTheMathGuy #CountingToCalculus
@@ -350,8 +334,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 🗓 Classes are running now: join any week. Live classes Mon–Thu 5, 6, 7 or 8 PM ET · Sat 12–3 PM ET
 
 👉 Free placement assessment: https://tinyurl.com/CountingToCalculus
-
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
 
 💲 Live Class $300/month · Small Group (Math + Science) $750/month
 
@@ -373,8 +355,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 
 👉 Free placement assessment: https://tinyurl.com/CountingToCalculus
 
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
-
 💲 Live Class $300/month · Small Group (Math + Science) $750/month
 
 #RiemannHypothesis #AmosTheMathGuy #CountingToCalculus
@@ -393,8 +373,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 
 👉 Free placement assessment: https://tinyurl.com/CountingToCalculus
 
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
-
 💲 Live Class $300/month · Small Group (Math + Science) $750/month
 
 #MathHistory #AmosTheMathGuy #CountingToCalculus
@@ -411,8 +389,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 
 🎥 Full lesson on YouTube: Counting To Calculus
 
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
-
 #PrimeFactorization #AmosTheMathGuy #CountingToCalculus
 
 ### L4 What gives me permission? · Facebook / Instagram
@@ -427,8 +403,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 
 🎥 Full lesson on YouTube: Counting To Calculus
 
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
-
 #MathThinking #AmosTheMathGuy #CountingToCalculus
 
 ### L5 6 + 3 × 4 · Facebook / Instagram
@@ -442,8 +416,6 @@ Try it: 5 + 2 × 10 = ?
 We teach every topic step by step, with the why and the history behind it, so it sticks.
 
 🎥 Full lesson on YouTube: Counting To Calculus
-
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
 
 #OrderOfOperations #AmosTheMathGuy #CountingToCalculus
 
@@ -462,8 +434,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 🗓 Classes are running now: join any week. Live classes Mon–Thu 5, 6, 7 or 8 PM ET · Sat 12–3 PM ET
 
 👉 Free placement assessment: https://tinyurl.com/CountingToCalculus
-
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
 
 💲 Live Class $300/month · Small Group (Math + Science) $750/month
 
@@ -485,8 +455,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 
 👉 Free placement assessment: https://tinyurl.com/CountingToCalculus
 
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
-
 💲 Live Class $300/month · Small Group (Math + Science) $750/month
 
 #LCM #AmosTheMathGuy #CountingToCalculus
@@ -506,8 +474,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 🗓 Classes are running now: join any week. Live classes Mon–Thu 5, 6, 7 or 8 PM ET · Sat 12–3 PM ET
 
 👉 Free placement assessment: https://tinyurl.com/CountingToCalculus
-
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
 
 💲 Live Class $300/month · Small Group (Math + Science) $750/month
 
@@ -529,8 +495,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 
 👉 Free placement assessment: https://tinyurl.com/CountingToCalculus
 
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
-
 💲 Live Class $300/month · Small Group (Math + Science) $750/month
 
 #PrimeNumbers #AmosTheMathGuy #CountingToCalculus
@@ -550,8 +514,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 🗓 Classes are running now: join any week. Live classes Mon–Thu 5, 6, 7 or 8 PM ET · Sat 12–3 PM ET
 
 👉 Free placement assessment: https://tinyurl.com/CountingToCalculus
-
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
 
 💲 Live Class $300/month · Small Group (Math + Science) $750/month
 
@@ -573,8 +535,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 
 👉 Free placement assessment: https://tinyurl.com/CountingToCalculus
 
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
-
 💲 Live Class $300/month · Small Group (Math + Science) $750/month
 
 #Algebra #AmosTheMathGuy #CountingToCalculus
@@ -594,8 +554,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 🗓 Classes are running now: join any week. Live classes Mon–Thu 5, 6, 7 or 8 PM ET · Sat 12–3 PM ET
 
 👉 Free placement assessment: https://tinyurl.com/CountingToCalculus
-
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
 
 💲 Live Class $300/month · Small Group (Math + Science) $750/month
 
@@ -617,8 +575,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 
 👉 Free placement assessment: https://tinyurl.com/CountingToCalculus
 
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
-
 💲 Live Class $300/month · Small Group (Math + Science) $750/month
 
 #MathVocabulary #AmosTheMathGuy #CountingToCalculus
@@ -638,8 +594,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 🗓 Classes are running now: join any week. Live classes Mon–Thu 5, 6, 7 or 8 PM ET · Sat 12–3 PM ET
 
 👉 Free placement assessment: https://tinyurl.com/CountingToCalculus
-
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
 
 💲 Live Class $300/month · Small Group (Math + Science) $750/month
 
@@ -661,8 +615,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 
 👉 Free placement assessment: https://tinyurl.com/CountingToCalculus
 
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
-
 💲 Live Class $300/month · Small Group (Math + Science) $750/month
 
 #Algebra #AmosTheMathGuy #CountingToCalculus
@@ -679,8 +631,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 
 🎥 Full lesson on YouTube: Counting To Calculus
 
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
-
 #Algebra #AmosTheMathGuy #CountingToCalculus
 
 ### L5 Algebra is balance · Facebook / Instagram
@@ -694,8 +644,6 @@ Try it: ask your child to explain why, using a real balance or a coat hanger.
 We teach every topic step by step, with the why and the history behind it, so it sticks.
 
 🎥 Full lesson on YouTube: Counting To Calculus
-
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
 
 #Algebra #AmosTheMathGuy #CountingToCalculus
 
@@ -715,8 +663,6 @@ We teach every topic step by step, with the why and the history behind it, so it
 
 👉 Free placement assessment: https://tinyurl.com/CountingToCalculus
 
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
-
 💲 Live Class $300/month · Small Group (Math + Science) $750/month
 
 #MathThinking #AmosTheMathGuy #LIFEAcademy
@@ -734,8 +680,6 @@ Many students decide early that they're "not a math person". Here's how we help 
 ✅ Regular meetings with your teachers: what's working, what isn't, and what to do next
 
 👉 One step this week: tag a teacher or principal, or email us to set up a call.
-
-📩 AmosTheMathGuy.com · Amos@amosthemathguy.com
 
 🌐 CountingToCalculus.org
 
@@ -755,7 +699,7 @@ We work with Nigerian schools side by side with your teachers:
 
 👉 One step this week: message us for a free Maths Health Check for your school.
 
-📩 support@countingtocalculus.org · WhatsApp +234 810 844 1317
+📩 WhatsApp +234 810 844 1317
 
 #NigerianSchoolOfMathematics #STEM #MathsEducation
 
@@ -767,7 +711,7 @@ In the US it's PEMDAS. In Nigeria it's BODMAS. Brackets first, then exponents, t
 
 👉 Teachers, try this tomorrow: write 10 − 2 × 3 on the board, let students argue for the answer, then ask them to prove it.
 
-📩 support@countingtocalculus.org · WhatsApp +234 810 844 1317
+📩 WhatsApp +234 810 844 1317
 
 #NigerianSchoolOfMathematics #STEM #MathsEducation
 
@@ -779,7 +723,7 @@ In Nigeria we mostly learn the ladder. In America they mostly use the tree. Both
 
 👉 Teachers, try this tomorrow: teach both side by side, and let each student choose and explain.
 
-📩 support@countingtocalculus.org · WhatsApp +234 810 844 1317
+📩 WhatsApp +234 810 844 1317
 
 #NigerianSchoolOfMathematics #STEM #MathsEducation
 
@@ -791,7 +735,7 @@ When students know where an idea came from, they have a better chance of underst
 
 👉 Teachers, try this tomorrow: open one lesson with a two-minute story about who first needed the idea.
 
-📩 support@countingtocalculus.org · WhatsApp +234 810 844 1317
+📩 WhatsApp +234 810 844 1317
 
 #NigerianSchoolOfMathematics #STEM #MathsEducation
 
@@ -803,7 +747,7 @@ The Sieve of Eratosthenes: circle 2, cross out every multiple of 2. Circle 3, cr
 
 👉 Teachers, try this: give each group a 1 to 100 grid and let them discover the primes themselves.
 
-📩 support@countingtocalculus.org · WhatsApp +234 810 844 1317
+📩 WhatsApp +234 810 844 1317
 
 #NigerianSchoolOfMathematics #STEM #MathsEducation
 
@@ -815,7 +759,7 @@ Multiplication ranks higher than addition, so do 3 × 4 = 12 first, then add 6. 
 
 Try it at home: 5 + 2 × 10 = ?
 
-📩 support@countingtocalculus.org · WhatsApp +234 810 844 1317
+📩 WhatsApp +234 810 844 1317
 
 #NigerianSchoolOfMathematics #STEM #MathsEducation
 
@@ -833,7 +777,7 @@ If results are low, the fix usually starts with the foundations. We can help:
 
 👉 One step this week: message us to set up a call.
 
-📩 support@countingtocalculus.org · WhatsApp +234 810 844 1317
+📩 WhatsApp +234 810 844 1317
 
 #NigerianSchoolOfMathematics #STEM #MathsEducation
 

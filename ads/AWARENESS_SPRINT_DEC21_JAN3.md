@@ -63,8 +63,8 @@ To post one long-form lesson every day, Amos needs to record about **3 long less
 ## Calls to action (rotate them)
 
 - **Families:** free placement assessment (tinyurl.com/CountingToCalculus); classes start the week of 4 Jan.
-- **Schools (US):** book a free 30-minute Maths Health Check at Amos@amosthemathguy.com.
-- **Schools (Nigeria):** support@countingtocalculus.org · WhatsApp +234 810 844 1317.
+- **Schools (US):** book a free 30-minute Maths Health Check: "message us" on Facebook and Instagram (no email or website there); Amos@amosthemathguy.com elsewhere.
+- **Schools (Nigeria):** WhatsApp +234 810 844 1317.
 
 ## LinkedIn during the sprint
 
