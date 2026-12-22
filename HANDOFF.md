@@ -39,7 +39,7 @@ These are the owner's standing instructions. Do not break them.
 | `index.html`, `CNAME` | LIFE STEM Academy website (GitHub Pages, from `main`). `CNAME` says `lifestemacademy.org`, but **that domain is not registered right now**, so the site has no working custom address. |
 | `bluehost/` | The site for **nigeria.countingtocalculus.org** (see section 4). |
 | `nigeria/index.html` | "For Nigerian Schools" order page. It is the source of a public Claude page (see section 3). |
-| `sites/toolsformasteringmathandscience/` | Family landing page: Math History, Science History, Bookstore by class, Amazon shelf. Edit text in `build.py`, books in `books.js`, then run `python3 build.py`. Private preview: https://claude.ai/artifact/JsXCCNGQQpcY6XKSesCZ81. Not on a public address yet. |
+| `sites/toolsformasteringmathandscience/` | Family landing page: Math History, Science History, Bookstore by class, Amazon shelf. Edit text in `build.py`, books in `books.js`, then run `python3 build.py`. **Live at https://toolsformasteringmathandscience.vercel.app** (Vercel project `toolsformasteringmathandscience`; pushes to this branch do not update it, a production deployment has to be created). Private preview: https://claude.ai/artifact/JsXCCNGQQpcY6XKSesCZ81. |
 | `ads/order/` | Public book store page and `STRIPE_LINKS.md` (all 13 live Stripe payment links). |
 | `ads/print-tracker/` | Print Tracker: book catalog (`catalog.json`, 39 items) and its page. |
 | `ads/dashboard/` | Social media dashboard (posts, channel stats, leads). |

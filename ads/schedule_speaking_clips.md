@@ -1,17 +1,17 @@
 # Posts for the four speaking clips
 
-Not booked yet: waiting for Amos's approval. Every caption is built around something Amos says in the clip; words in quotation marks are from the clip.
+Booked on 22 December 2026, on the calendar in `JANUARY_SCHEDULE_DRAFT.md`. Every caption is built around something Amos says in the clip; words in quotation marks are from the clip.
 
-## Proposed times
+## Booked times
 
-| Page | Days | Time |
-|---|---|---|
-| LIFE Facebook | Tue 12 – Fri 15 Jan | 12 PM ET |
-| Nigerian School of Maths Facebook | Tue 12 – Fri 15 Jan | 1 PM Lagos |
-| YouTube Shorts (drafts Amos schedules) | Wed 13 – Sat 16 Jan | 12 PM ET |
-| Counting To Calculus Facebook and Instagram | Mon 18 – Thu 21 Jan | 12 PM ET |
+| Clip | Facebook (one page each) | YouTube Short (draft: Amos presses Schedule) | Instagram |
+|---|---|---|---|
+| 1 Isaac Newton | NSM, Thu 7 Jan, 1 PM Lagos | Wed 13 Jan | Mon 18 Jan |
+| 2 Time is the issue | NSM, Thu 14 Jan, 1 PM Lagos | Thu 14 Jan | Tue 19 Jan |
+| 3 More math | Counting To Calculus, Tue 5 Jan | Fri 15 Jan | Wed 20 Jan |
+| 4 Next generation | LIFE, Tue 5 Jan | Sat 16 Jan | Thu 21 Jan |
 
-One clip a day on each page, in the order below. 20 posts in all.
+All 12 PM ET unless it says otherwise. 12 posts. Videos: `shorts/speaking/`. Captions written below for other pages are spare. On Instagram the link has no https://.
 
 ## Clip 1 · An Isaac Newton (19 s)
 

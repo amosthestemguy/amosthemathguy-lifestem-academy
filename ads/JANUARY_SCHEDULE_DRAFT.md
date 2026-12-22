@@ -1,13 +1,13 @@
-# January schedule, reworked for traction (draft, 22 December 2026)
+# January schedule, reworked for traction (approved by Amos, 22 December 2026)
 
-**Status: draft. Nothing has been changed in Posty.** Built on `TRACTION_STRATEGY.md`.
+**Status: in place in Posty since 22 December 2026.** The 85 posts are out and their full captions, media links and times are in `january_removed_posts.json`. The four speaking clips are booked (YouTube ones are drafts for Amos to schedule). The videos marked *New* are still to record. Built on `TRACTION_STRATEGY.md`.
 
 ## What changes
 
 - Each clip runs once on Facebook (one page only) and once on Instagram.
-- **45 booked posts stay** at their current times.
-- **85 come out:** 40 flyers and 45 repeats. Their captions get saved first, so any post can be rebuilt.
-- **The four speaking clips go in,** each starting on a different Facebook page.
+- **45 booked posts stayed** at their current times.
+- **85 came out:** 40 flyers and 45 repeats. Any of them can be rebuilt from `january_removed_posts.json`.
+- **The four speaking clips went in,** each starting on a different Facebook page.
 - **10 new videos** fill mid to late January. They need recording by **Friday 8 January**.
 - X, LinkedIn drafts and YouTube drafts stay as they are.
 
@@ -48,7 +48,7 @@
 
 Speaking clips and new videos: 12 PM ET (NSM: 1 PM Lagos).
 
-## Posts that would come out
+## Posts that came out
 
 <details><summary>Counting To Calculus (38)</summary>
 
