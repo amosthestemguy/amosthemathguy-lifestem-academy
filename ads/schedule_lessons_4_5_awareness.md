@@ -915,7 +915,7 @@ Counting to Calculus teaches mathematics as one connected story, from counting a
 
 👉 Free placement assessment: https://tinyurl.com/CountingToCalculus
 
-#CountingToCalculus #PrimeFactorization #GCF #LCM #AmosTheMathGuy
+#CountingToCalculus #OrderOfOperations #PEMDAS #BODMAS #Algebra #AmosTheMathGuy
 
 ### Math history (49 s) · YouTube
 
