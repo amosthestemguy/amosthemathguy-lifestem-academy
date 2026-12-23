@@ -47,7 +47,7 @@ Open the link, check the video, press **Schedule**. Times are US Eastern.
 ## Thursday 31 December
 
 - [ ] 12 PM: Math history: the Babylonians · [open in Posty](https://posty.hu/studio?group=83e710a8-c3d6-452f-acd4-cf799af8b7c0)
-- [ ] 4 PM: Riemann hypothesis · [open in Posty](https://posty.hu/studio?group=27ffaecb-99af-4f25-87d9-16b6f8d8ce86)
+- [ ] 4 PM: Riemann hypothesis · [open in Posty](https://posty.hu/studio?group=f12bcd36-5684-49f8-b536-dc46d2c552cc)
 
 ## Friday 1 January
 
