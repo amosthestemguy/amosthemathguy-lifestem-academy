@@ -23,7 +23,7 @@ These are the owner's standing instructions. Do not break them.
    - For video clips, always build the caption around something said in the video (Amos, 22 Dec 2026). Quote only the exact words.
    - On Instagram, write links as plain text.
 5. **Contact lines:**
-   - **Facebook and Instagram: no website and no email in captions** (Amos, 22 Dec 2026). Keep the placement assessment link, class times and prices. For schools, write "message us"; the Nigerian School page keeps its WhatsApp number.
+   - **Facebook and Instagram: no website and no email in captions** (Amos, 22 Dec 2026). **No free placement assessment link either** (Amos, 23 Dec 2026). Keep class times and prices. For schools, write "message us"; the Nigerian School page keeps its WhatsApp number.
    - Other channels, general posts: `AmosTheMathGuy.com · Amos@amosthemathguy.com`
    - Other channels, Classics Library and book posts: `countingtocalculus.org · Support@CountingToCalculus.org`
 6. **Video clips start at the start of a problem or a key idea**, never mid-thought.
