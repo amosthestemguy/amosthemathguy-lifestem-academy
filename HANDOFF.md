@@ -273,4 +273,5 @@ The order pages and pledge emails use these same IDs. Pledge emails list one boo
 - Worksheet PDFs are served from https://toolsformasteringmath.vercel.app/sheets/.
 - OpenStax books are CC BY-NC-SA 4.0 (non-commercial). Link to them freely; don't turn them into paid videos, audio or books.
 - "The Scholar's Library" is a working name. Public address (Vercel project `scholarslibrary`, root `sites/library`): https://amosthemathguy-library.vercel.app/ (scholarslibrary.vercel.app and thescholarslibrary.vercel.app belong to other people). Redeploy from this branch after each push.
+- SAT Math practice exam: `src/sat_math.py` (needs sympy) writes `data/exam-sat.json`: 66 original questions, Module 1 plus an easier or harder Module 2 (14 right in Module 1 opens the harder one; that cutoff is ours, College Board doesn't publish theirs). Every answer is recomputed by the script. To add another exam, add it to `FULL` in `app.js`.
 - Books to order: `src/shelf.txt` (`+` marks a book we added; the rest Amos named). Grade 5-12 plan: `src/years.txt`. Run the build after editing either. ISBNs were checked on Open Library. No prices and no commission links.
