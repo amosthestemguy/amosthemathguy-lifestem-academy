@@ -1,10 +1,13 @@
 # Turns a lesson.json into: video (mp4), captions (srt), thumbnail (png), editable PowerPoint (pptx, script in the notes).
 # Usage: VOICE=/path/en_US-joe-medium.onnx python build.py 001-factoring-quadratics
+# Own voice: AUDIO=/path/recording.m4a python build.py 001-factoring-quadratics lesson-amos.json
+#   each item then has "clip":[start,end] in seconds of the recording ("room" is a silent stretch used for pauses). Cut only in quiet gaps.
+#   "pre" on a slide is spoken before its first item appears. Output files end in the part after "lesson" (-amos).
 # Needs piper-tts, playwright's node package, ffmpeg, python-pptx. Voice "joe" is CC0, so it may be used on YouTube.
 # "say" is what the voice reads ("eigh" makes it say the letter a). "t" is what the slide shows.
 import sys,os,json,re,html,subprocess,wave,tempfile
 from pathlib import Path
-H=Path(__file__).resolve().parent;D=H/sys.argv[1];J=json.load(open(D/'lesson.json'));W=Path(os.environ.get('WORK') or tempfile.mkdtemp());W.mkdir(exist_ok=True)
+H=Path(__file__).resolve().parent;D=H/sys.argv[1];F=sys.argv[2] if len(sys.argv)>2 else 'lesson.json';SUF=F[6:-5];J=json.load(open(D/F));W=Path(os.environ.get('WORK') or tempfile.mkdtemp());W.mkdir(exist_ok=True)
 COL=dict(a='#FF9E5E',b='#7CC4FF',c='#7BE0A8',g='#F5B70A')
 def runs(s):
     out=[];math=False;col=[];i=0;buf=''
@@ -53,31 +56,48 @@ const p=await b.newPage({viewport:{width:1920,height:1080}});fs.writeFileSync(P.
 for(let n=0;n<P.pages.length;n++){await p.setContent('<style>'+P.css+'</style>'+P.pages[n]);await p.evaluate(()=>document.fonts.ready);
 const g=await p.evaluate(()=>({t:[...document.querySelectorAll('[data-t]')].map(e=>{const r=e.getBoundingClientRect(),it=e.closest('.it');return{f:e.dataset.t,i:it?+it.dataset.i:-1,x:r.x,y:r.y,w:r.width,h:r.height,sw:e.scrollWidth,z:parseFloat(getComputedStyle(e).fontSize)}}),c:[...document.querySelectorAll('.card')].map(e=>{const r=e.getBoundingClientRect();return[r.x,r.y,r.width,r.height]}),bad:[...document.querySelectorAll('.it,[data-t]')].filter(e=>{const r=e.getBoundingClientRect(),M=e.closest('.card')?.getBoundingClientRect();return r.bottom>1010&&e.dataset.t!=='brand'||r.right>1801||(M&&e.dataset.t&&e.scrollWidth>e.clientWidth+1)}).map(e=>e.textContent)}));
 if(g.bad.length)throw Error('slide '+(n+1)+' does not fit: '+g.bad);geo.push(g);
-for(let k=1;k<=P.counts[n];k++){await p.evaluate(k=>document.querySelectorAll('.it').forEach(e=>e.classList.toggle('off',+e.dataset.i>=k)),k);await p.screenshot({path:`${P.out}/s${n}_${k-1}.png`})}}
+for(let k=0;k<=P.counts[n];k++){await p.evaluate(k=>document.querySelectorAll('.it').forEach(e=>e.classList.toggle('off',+e.dataset.i>=k)),k);await p.screenshot({path:`${P.out}/s${n}_${k}.png`})}}
 await p.setContent('<style>'+P.css+'</style>'+P.thumb);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:P.out+'/thumb.png'});fs.writeFileSync(P.out+'/geo.json',JSON.stringify(geo));await b.close()})().catch(e=>{console.error(e.message);process.exit(1)})''')
 subprocess.run(['node',str(W/'r.js'),str(W/'p.json')],check=True)
 subprocess.run(['ffmpeg','-y','-v','error','-i',str(W/'thumb.png'),'-vf','scale=1280:720:flags=lanczos',str(D/'thumbnail.png')],check=True)
 # ---- narration ----
-from piper import PiperVoice,SynthesisConfig
-V=PiperVoice.load(os.environ['VOICE']);sr=V.config.sample_rate;cfg=SynthesisConfig(length_scale=1.12,noise_scale=.5,noise_w_scale=.333)
-pcm=bytearray();sil=lambda s:bytes(2*int(sr*s));cues=[];con=''
-for n,s in enumerate(J['slides']):
-    for k,it in enumerate(s['items']):
-        st=len(pcm)/2/sr;pcm+=sil(.35 if k==0 else .1);a=len(pcm)/2/sr
-        if it['say']:
-            for ch in V.synthesize(it['say'],cfg):pcm+=ch.audio_int16_bytes+sil(.12)
-            cues.append((a,len(pcm)/2/sr,it['say'].replace('eigh','a')))
-        pcm+=sil(it.get('wait',0)+(.7 if k==len(s['items'])-1 else .45));con+=f"file 's{n}_{k}.png'\nduration {len(pcm)/2/sr-st:.4f}\n"
+steps=[(n,k,it,k==len(s['items'])) for n,s in enumerate(J['slides']) for k,it in enumerate([s.get('pre')]+s['items']) if it]
+pcm=bytearray();cues=[];con='';OWN=os.environ.get('AUDIO') if any('clip' in x[2] for x in steps) else None
+if OWN:
+    import array
+    sr=48000;subprocess.run(['ffmpeg','-y','-v','error','-i',OWN,'-af','highpass=f=75,afftdn=nr=10:nf=-50','-ac','1','-ar','48000','-f','s16le',str(W/'own.pcm')],check=True)
+    src=array.array('h',(W/'own.pcm').read_bytes());room=src[int(J.get('room',[61.9,62.6])[0]*sr):int(J.get('room',[61.9,62.6])[1]*sr)];loop=room+room[::-1]
+    def sil(t):n=int(sr*t);return (loop*(n//len(loop)+1))[:n].tobytes()
+    clips=[x[2].get('clip') for x in steps]
+    def cut(j):
+        a,b=clips[j];x=src[int(a*sr):int(b*sr)];m=int(.012*sr)
+        if j==0 or clips[j-1] is None or clips[j-1][1]!=a or steps[j-1][2].get('wait'):
+            for i in range(m):x[i]=x[i]*i//m
+        if j+1==len(clips) or clips[j+1] is None or clips[j+1][0]!=b or steps[j][2].get('wait'):
+            for i in range(m):x[-1-i]=x[-1-i]*i//m
+        return x.tobytes()
+else:
+    from piper import PiperVoice,SynthesisConfig
+    V=PiperVoice.load(os.environ['VOICE']);sr=V.config.sample_rate;cfg=SynthesisConfig(length_scale=1.12,noise_scale=.5,noise_w_scale=.333);sil=lambda s:bytes(2*int(sr*s))
+for j,(n,k,it,last) in enumerate(steps):
+    st=len(pcm)/2/sr
+    if not OWN:pcm+=sil(.35 if k<2 else .1)
+    a=len(pcm)/2/sr
+    if OWN and it.get('clip'):pcm+=cut(j)
+    elif not OWN and it['say']:
+        for ch in V.synthesize(it['say'],cfg):pcm+=ch.audio_int16_bytes+sil(.12)
+    if it['say']:cues.append((a,len(pcm)/2/sr,it['say'].replace('eigh','a')))
+    pcm+=sil(it.get('wait',0)+(0 if OWN else .7 if last else .45));con+=f"file 's{n}_{k}.png'\nduration {len(pcm)/2/sr-st:.4f}\n"
 con+=f"file 's{n}_{k}.png'\n";(W/'c.txt').write_text(con)
 with wave.open(str(W/'v.wav'),'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes(bytes(pcm))
-name=D.name
+name=D.name+SUF
 subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-i',str(W/'c.txt'),'-i',str(W/'v.wav'),'-vf','fps=30,format=yuv420p','-af','loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000','-c:v','libx264','-preset','veryfast','-crf','18','-tune','stillimage','-c:a','aac','-b:a','160k','-t',f'{len(pcm)/2/sr:.3f}','-movflags','+faststart',str(D/f'{name}.mp4')],check=True)
 def ts(t):return f'{int(t//3600):02}:{int(t//60)%60:02}:{int(t)%60:02},{int(t*1000)%1000:03}'
 srt=[]
 for a,b,t in cues:
     parts=re.findall(r'[^.?!]+[.?!,]?',t);tot=sum(map(len,parts));u=a
     for p in parts:v=u+(b-a)*len(p)/tot;srt.append((u,v,p.strip()));u=v
-(D/'captions.srt').write_text('\n'.join(f'{i+1}\n{ts(a)} --> {ts(b)}\n{t}\n' for i,(a,b,t) in enumerate(srt)))
+(D/f'captions{SUF}.srt').write_text('\n'.join(f'{i+1}\n{ts(a)} --> {ts(b)}\n{t}\n' for i,(a,b,t) in enumerate(srt)))
 # ---- PowerPoint, placed exactly like the video ----
 from pptx import Presentation
 from pptx.util import Emu,Pt
@@ -96,5 +116,5 @@ for s,g in zip(J['slides'],geo):
             for seg in (re.findall(r'[a-z]+|[^a-z]+',tx) if m else [tx]):
                 r=p.add_run();r.text=seg;r.font.size=Pt(t['z']*.5*(1.0 if m else .95));r.font.name='Cambria' if m else 'Arial';r.font.bold=f=='title';r.font.italic=bool(m and len(seg)==1 and seg.isalpha());r.font.color.rgb=rgb(COL[c] if c else '#dbe3ff' if f in('h','s','brand') or (it and it.get('k')=='note') else '#ffffff')
                 if sup:r.font._element.set('baseline','30000')
-    S.notes_slide.notes_text_frame.text='\n'.join(i['say'].replace('eigh','a') for i in s['items'] if i['say'])
+    S.notes_slide.notes_text_frame.text='\n'.join(i['say'].replace('eigh','a') for i in [s.get('pre')]+s['items'] if i and i['say'])
 P.save(D/f'{name}.pptx');print(f'{name}: {len(pcm)/2/sr:.0f} seconds, {len(J["slides"])} slides')
