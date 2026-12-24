@@ -59,6 +59,10 @@ Open the link, check the video, press **Schedule**. Times are US Eastern.
 - [ ] 12 PM: Factors of 36 · [open in Posty](https://posty.hu/studio?group=808d4b1e-c923-4d78-bee1-1041333ee5cc)
 - [ ] 4 PM: Euclid, primes and your bank card · [open in Posty](https://posty.hu/studio?group=e9858cfc-fc72-4f22-80ae-22d1cbf66a2a)
 
+## Sunday 3 January
+
+- [ ] 10 AM: **Factoring Quadratics When a = 1** (dictated lesson 1) · [open in Posty](https://posty.hu/studio?group=07a5ec09-aec4-4652-be96-2e27904e596a)
+
 ## Monday 4 January
 
 - [ ] 12 PM: Factor tree vs ladder · [open in Posty](https://posty.hu/studio?group=5205cc57-4eb5-4da2-b325-4aa8c36d650c)
