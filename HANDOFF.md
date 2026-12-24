@@ -259,3 +259,11 @@ The order pages and pledge emails use these same IDs. Pledge emails list one boo
 - Record videos 5 and 7 first: they go out 12 and 14 January.
 - Speaker notes hold opening lines, answers and bracketed gaps for Amos's own details.
 - Lesson 5 needs no wording fix. The "subtraction property" slip after n − 7 = 14 is only in the raw recording; the first edit cut it. Checked by transcribing the finished 1080p, 720p and Short files on 22 Dec.
+
+## The Scholar's Library (first version, 24 Dec 2026)
+
+- Folder: `sites/library/`. 195 courses, Grade 5 to college year 4, including all 42 AP subjects and all 34 CLEP exams (lists read from College Board on 24 Dec 2026).
+- Edit `catalog.js` to add a course or resource; the format is explained at the top. `python3 build.py` refreshes the OpenStax book list and the worksheet topics.
+- Worksheet PDFs are served from https://toolsformasteringmath.vercel.app/sheets/.
+- OpenStax books are CC BY-NC-SA 4.0 (non-commercial). Link to them freely; don't turn them into paid videos, audio or books.
+- "The Scholar's Library" is a working name. Not on a public address yet.
