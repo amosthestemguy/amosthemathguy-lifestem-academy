@@ -260,10 +260,16 @@ The order pages and pledge emails use these same IDs. Pledge emails list one boo
 - Speaker notes hold opening lines, answers and bracketed gaps for Amos's own details.
 - Lesson 5 needs no wording fix. The "subtraction property" slip after n − 7 = 14 is only in the raw recording; the first edit cut it. Checked by transcribing the finished 1080p, 720p and Short files on 22 Dec.
 
-## The Scholar's Library (first version, 24 Dec 2026)
+## The Scholar's Library (course portal, 24 Dec 2026)
 
-- Folder: `sites/library/`. 195 courses, Grade 5 to college year 4, including all 42 AP subjects and all 34 CLEP exams (lists read from College Board on 24 Dec 2026).
+- Page: https://claude.ai/artifact/B3L8bcataBd5odNXnXML5F (private until Amos shares it).
+- Folder: `sites/library/`. 207 courses, preschool parents to college year 4, including all 42 AP subjects and all 34 CLEP exams (lists read from College Board on 24 Dec 2026).
 - Edit `catalog.js` to add a course or resource; the format is explained at the top. `python3 build.py` refreshes the OpenStax book list and the worksheet topics.
+- Every course has a study list. Sources are in `sites/library/src/`: `exams.txt` (AP, CLEP, SAT, ACT), `units.txt` (history cycle, Great Books, classics, Lennox, Sowell, parents), `outlines.txt` (other courses), `greatbooks.txt`, `classics.txt`, `degrees.txt`. After editing, run `node sites/library/src/build_portal.mjs`; it stops and names any bad reference.
+- Only CLEP College Algebra has a full original practice exam (`clep_college_algebra.py`, 60 questions, answers checked by sympy). Others link to official practice and use the worksheet question bank. Never copy official questions.
+- Progress, plans and scores stay in the visitor's browser. There are no accounts yet.
+- MIT gender-studies listings and titles on critical theory, critical race theory and similar are left out of the degree lists, as Amos asked. AP African American Studies stays, because he asked for every AP exam.
+- 2027 AP dates and exam formats were read from College Board in December 2026; refresh them each summer.
 - Worksheet PDFs are served from https://toolsformasteringmath.vercel.app/sheets/.
 - OpenStax books are CC BY-NC-SA 4.0 (non-commercial). Link to them freely; don't turn them into paid videos, audio or books.
 - "The Scholar's Library" is a working name. Not on a public address yet.

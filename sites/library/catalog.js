@@ -2,12 +2,12 @@
 // To add a resource: put a line in RES, then add its key to a course.
 // To add a course: add a line to COURSES. Fields, split by |
 //   id | title | stage | grades | subject | interests | what it is about | resource keys
-// Stages: ms (Grades 5-8), hs (9-12), ap, clep, col (college). Grades 13-16 mean college years 1-4.
+// Stages: par (parents, preschool to Grade 4), test (SAT and ACT), ms (Grades 5-8), hs (9-12), ap, clep, col (college). Grades 13-16 mean college years 1-4.
 // Resource keys: "os:slug" = OpenStax textbook (see openstax.js) · "w:1,2" = our worksheets for those lessons · others are in RES.
 
-const SUBJECTS={math:'Mathematics',sci:'Science',comp:'Computing and engineering',eng:'English and writing',hist:'History and society',bus:'Business and money',lang:'Languages',art:'Art and music',think:'Thinking and research'};
+const SUBJECTS={math:'Mathematics',sci:'Science',comp:'Computing and engineering',eng:'English and writing',hist:'History and society',bus:'Business and money',lang:'Languages',art:'Art and music',think:'Thinking, faith and research'};
 const INTERESTS={space:'Space and the universe',body:'Medicine and the body',ai:'AI and computers',build:'Building and engineering',money:'Money and business',law:'Law and government',nature:'Nature and climate',mind:'How people think',past:'People of the past',stories:'Stories and writing',art:'Art and music',cultures:'Languages and cultures',puzzles:'Puzzles and proof'};
-const STAGES={ms:'Grades 5–8',hs:'Grades 9–12',ap:'AP',clep:'CLEP',col:'College'};
+const STAGES={par:'Parents of young children',ms:'Grades 5–8',hs:'Grades 9–12',test:'SAT and ACT',ap:'AP',clep:'CLEP',col:'College'};
 
 // type: book (free textbook) · ours (a book by Amos Tarfa) · course (full free course) · video · read (original works) · practice · lab (simulations, tools, collections)
 const G='Project Gutenberg',M='MIT OpenCourseWare',Y='Open Yale Courses',ocw=s=>'https://ocw.mit.edu/courses/'+s+'/',gut=n=>'https://www.gutenberg.org/ebooks/'+n;
@@ -87,7 +87,7 @@ caesar:['read','De Bello Gallico I–IV, Julius Caesar',G,gut(218)],
 quijote:['course',"Cervantes' Don Quixote",Y,'https://oyc.yale.edu/spanish-and-portuguese/span-300'],
 // original works
 euclid:['read','The First Six Books of the Elements, Euclid',G,gut(21076)],
-principia:['read','Principia, Isaac Newton (in Latin)',G,gut(28233)],opticks:['read','Opticks, Isaac Newton',G,gut(33504)],
+principia:['read','Principia, Isaac Newton (in Latin)',G,gut(28233)],principiae:['read','Principia, Isaac Newton (in English)',G,gut(76404)],opticks:['read','Opticks, Isaac Newton',G,gut(33504)],
 candle:['read','The Chemical History of a Candle, Michael Faraday',G,gut(14474)],
 darwin:['read','On the Origin of Species, Charles Darwin',G,gut(1228)],einstein:['read','Relativity, Albert Einstein',G,gut(30155)],
 garden:['read','The Secret Garden, Frances Hodgson Burnett',G,gut(113)],sawyer:['read','The Adventures of Tom Sawyer, Mark Twain',G,gut(74)],
@@ -131,9 +131,39 @@ pol:['course','Introduction to Political Philosophy',Y,'https://oyc.yale.edu/pol
 revo:['course','The American Revolution',Y,'https://oyc.yale.edu/history/hist-116'],civil:['course','The Civil War and Reconstruction Era',Y,'https://oyc.yale.edu/history/hist-119'],
 euro:['course','European Civilization, 1648–1945',Y,'https://oyc.yale.edu/history/hist-202'],early:['course','The Early Middle Ages, 284–1000',Y,'https://oyc.yale.edu/history/hist-210'],
 greek:['course','Introduction to Ancient Greek History',Y,'https://oyc.yale.edu/classics/clcv-205'],
-lit:['course','Introduction to Theory of Literature',Y,'https://oyc.yale.edu/english/engl-300'],phil:['course','Problems of Philosophy',M,ocw('24-00-problems-of-philosophy-fall-2019')]
+lit:['course','Introduction to Theory of Literature',Y,'https://oyc.yale.edu/english/engl-300'],phil:['course','Problems of Philosophy',M,ocw('24-00-problems-of-philosophy-fall-2019')],
+// more original works
+bible:['read','The Bible (King James Version)',G,gut(10)],iliad:['read','The Iliad, Homer',G,gut(2199)],iliadm:['read','The Iliad, Homer',G,gut(2199)],plutarchm:['read',"Parallel Lives, Plutarch",G,gut(674)],
+aesop:['read','The Aesop for Children, with pictures',G,gut(19994)],aesopm:['read',"Aesop's Fables",G,gut(11339)],garden25:['read',"A Child's Garden of Verses, Robert Louis Stevenson",G,gut(25609)],
+augustine:['read','Confessions, Augustine',G,gut(3296)],beowulf:['read','Beowulf',G,gut(16328)],chaucer:['read','The Canterbury Tales, Geoffrey Chaucer',G,gut(2383)],pensees:['read','Pensées, Blaise Pascal',G,gut(18269)],
+scarlet:['read','The Scarlet Letter, Nathaniel Hawthorne',G,gut(25344)],walden:['read','Walden, Henry David Thoreau',G,gut(205)],huck:['read','Adventures of Huckleberry Finn, Mark Twain',G,gut(76)],washington:['read','Up from Slavery, Booker T. Washington',G,gut(2376)],
+orthodoxy:['read','Orthodoxy, G. K. Chesterton',G,gut(130)],everlasting:['read','The Everlasting Man, G. K. Chesterton',G,gut(65688)],
+tns:['read','Dialogues Concerning Two New Sciences, Galileo Galilei','Internet Archive','https://archive.org/details/dialoguesconcern00galiuoft'],
+eulerarch:['read',"The Euler Archive: Euler's collected writings",'University of the Pacific','https://scholarlycommons.pacific.edu/euler/'],
+librivox:['read','LibriVox: free audiobooks of classic books','LibriVox','https://librivox.org/'],
+// history sources
+fanc:['read','Ancient History Sourcebook','Fordham University','https://sourcebooks.fordham.edu/ancient/asbook.asp'],fmed:['read','Medieval Sourcebook','Fordham University','https://sourcebooks.fordham.edu/sbook.asp'],
+fisl:['read','Islamic History Sourcebook','Fordham University','https://sourcebooks.fordham.edu/islam/islamsbook.asp'],fmod:['read','Modern History Sourcebook','Fordham University','https://sourcebooks.fordham.edu/mod/modsbook.asp'],
+hstate:['read','Milestones in U.S. foreign relations','Office of the Historian','https://history.state.gov/milestones'],ckhist:['book','History and geography books for children','Core Knowledge Foundation','https://www.coreknowledge.org/history-geography/'],
+// great thinkers of our time
+lennox:['video','John Lennox: talks, debates and books','JohnLennox.org','https://johnlennox.org/videos/'],lennoxb:['video','The Best of John Lennox: a free film series','JohnLennox.org','https://johnlennox.org/the-best-of-john-lennox/'],
+lennox1:['video','Why this Oxford mathematician is confident God exists','JohnLennox.org','https://johnlennox.org/video/why-this-oxford-mathematician-is-confident-god-exists/'],lennox2:['video','God, science and black holes, with Heino Falcke','JohnLennox.org','https://johnlennox.org/video/god-science-and-black-holes-professors-john-lennox-and-heino-falcke/'],
+lennox3:['video','God: fact or fiction?','JohnLennox.org','https://johnlennox.org/video/god-fact-or-fiction/'],lennoxw:['video','Pascal Lectures by John Lennox','University of Waterloo','https://uwaterloo.ca/pascal-lectures/previous-pascal-lectures/john-lennox-2015'],
+rf:['read','Reasonable Faith, William Lane Craig','Reasonable Faith','https://www.reasonablefaith.org/'],cslewis:['read','C. S. Lewis Institute: articles and study guides','C. S. Lewis Institute','https://www.cslewisinstitute.org/'],
+sowell1:['video','Thomas Sowell: my life','Hoover Institution','https://www.hoover.org/research/thomas-sowell-my-life'],sowell2:['read','The Thomas Sowell legacy page','Hoover Institution','https://www.hoover.org/thomas-sowell-legacy'],
+sowell3:['video','Thomas Sowell brings the world into focus through an economics lens','Hoover Institution','https://www.hoover.org/research/thomas-sowell-brings-world-focus-through-economics-lens'],sowell4:['video','Facts against rhetoric: capitalism, culture and tariffs','Hoover Institution','https://www.hoover.org/research/thomas-sowell-facts-against-rhetoric-capitalism-culture-and-yes-tariffs'],
+// for parents of young children
+ies18:['read','Teaching math to young children: a research guide','Institute of Education Sciences','https://ies.ed.gov/ncee/wwc/PracticeGuide/18'],ies21:['read','Foundational skills for reading, Kindergarten to Grade 3','Institute of Education Sciences','https://ies.ed.gov/ncee/wwc/PracticeGuide/21'],
+ies16:['read','Improving problem solving, Grades 4 to 8','Institute of Education Sciences','https://ies.ed.gov/ncee/wwc/PracticeGuide/16'],rrp:['course','Reading 101: a guide for parents','Reading Rockets','https://www.readingrockets.org/reading-101-guide-parents'],
+rrd:['read','Helping all readers','Reading Rockets','https://www.readingrockets.org/helping-all-readers'],bedtime:['practice','Bedtime Math: a playful problem a day','Bedtime Math','https://bedtimemath.org/'],starfall:['practice','Starfall: letters, sounds and first books','Starfall','https://www.starfall.com/'],
+ufl:['practice','Phonics lesson toolbox','University of Florida','https://ufli.education.ufl.edu/foundations/toolbox/'],story:['read','StoryWeaver: free storybooks in many languages','Pratham Books','https://storyweaver.org.in/'],child:['read','Unite for Literacy: free picture books with narration','Unite for Literacy','https://www.uniteforliteracy.com/'],
+lv:['read','LibriVox: free audiobooks','LibriVox','https://librivox.org/'],ccm:['read','Math standards, Kindergarten to Grade 4','Common Core State Standards','https://www.corestandards.org/Math/'],ose:['course','OpenSciEd elementary science','OpenSciEd','https://openscied.org/curriculum/elementary-school/'],pbs:['read','PBS Kids for Parents','PBS','https://www.pbs.org/parents'],
+// SAT and ACT
+satp:['practice','Official SAT practice','College Board','https://satsuite.collegeboard.org/practice'],bluebook:['practice','Bluebook: full SAT practice tests on screen','College Board','https://bluebook.collegeboard.org/'],khan:['course','Official digital SAT prep','Khan Academy','https://www.khanacademy.org/digital-sat'],
+actfree:['practice','Free official ACT practice tests','ACT','https://www.act.org/content/act/en/products-and-services/the-act/test-preparation/free-act-test-prep.html'],actprep:['book','Preparing for the ACT (free official guide)','ACT','https://www.act.org/content/dam/act/unsecured/documents/Preparing-for-the-ACT.pdf']
 };
 const COURSES=`
+parent-education|Parent Education: Preschool to Grade 4|par|0-4|think|mind,stories|For parents: how to give your child a solid foundation, so they arrive at Grade 5 ready.|rrp ies21 ies18 ies16 ck bedtime starfall ufl child story aesop garden25 ose ccm lv guide yt1 yt3 pbs
 math-5|Grade 5 Math|ms|5|math|puzzles,money|Whole numbers, fractions, decimals, time and money, with reasons behind every rule.|w:1,2,3,4,35 a7 a8 a10 yt1 yt3 yt4 nrich guide
 math-6|Grade 6 Math|ms|6|math|puzzles,money|Percent, ratio, negative numbers and the first look at data.|w:1,2,5,7,26 a8 a7 yt4 yt5 imm nrich
 math-7|Grade 7 Math|ms|7|math|puzzles,money|Integers, exponents, expressions, shapes and chance.|w:5,7,9,10,25,31 a1 a2 os:prealgebra-2e imm nrich
@@ -146,10 +176,11 @@ english-5|Grade 5 Reading and Writing|ms|5|eng|stories|Read whole books, then wr
 english-6|Grade 6 English|ms|6|eng|stories|Stories, poems and well-built paragraphs.|cl sawyer
 english-7|Grade 7 English|ms|7|eng|stories|Close reading, argument and the first real essays.|cl owl sawyer
 english-8|Grade 8 English|ms|8|eng|stories|Longer essays, speeches and classic novels.|cl owl douglass
-history-5|Grade 5 History and Geography|ms|5|hist|past,cultures|Early civilizations of the Americas, Europe's Renaissance and maps of the world.|ck
-history-6|Grade 6 World History|ms|6|hist|past,cultures|The ancient world and the ideas it left us.|ck perseus
-history-7|Grade 7 History|ms|7|hist|past,law|How nations, empires and world wars shaped the modern world.|ck avalon
-history-8|Grade 8 History and Civics|ms|8|hist|past,law|Rights, government and the people who widened them.|ck avalon douglass
+history-5|Grade 5 History: The Ancient World|ms|5|hist|past,cultures|Mesopotamia, Egypt, Israel, Africa, Greece and Rome: the first turn of the four-year cycle.|ckhist ck fanc iliadm mhist
+history-6|Grade 6 History: The Middle Ages|ms|6|hist|past,cultures|Monks, caliphs, knights, Mali, the Mongols and the first universities.|ckhist ck fmed beowulf mhist
+history-7|Grade 7 History: The Early Modern World|ms|7|hist|past,law|Renaissance, Reformation, voyages, Newton and the age of revolutions.|ckhist ck fmod equiano shist
+history-8|Grade 8 History: The Modern World|ms|8|hist|past,law|Factories, empires, two world wars, independence, civil rights and our own time.|ckhist ck fmod avalon douglass
+history-cycle|The Four-Year History Cycle|ms|5-12|hist|past,cultures|Our plan for history: ancient, medieval, early modern and modern in Grades 5 to 8, then again and deeper in Grades 9 to 12.|ckhist os:world-history-volume-1 os:world-history-volume-2 fanc fmed fisl fmod avalon hstate mactutor
 coding-ms|First Coding|ms|5-8|comp|ai,build|Make games and animations, then move into Python.|scratch cs50p
 art-ms|Drawing and Looking|ms|5-8|art|art|Train your hand and your eye. Scientists have always drawn.|draw getty
 music-ms|Reading Music|ms|5-8|art|art|Rhythm, pitch and notation, with free sheet music to play.|omt mutopia
@@ -171,6 +202,10 @@ english-9|English 9|hs|9|eng|stories|Epic, drama and the paragraph that proves i
 english-10|English 10: World Literature|hs|10|eng|stories,cultures|Voices from many countries, compared.|cl equiano kafka owl
 english-11|English 11: American Literature|hs|11|eng|stories,past|American voices from Douglass to Du Bois.|cl douglass dubois moby os:writing-guide
 english-12|English 12: British Literature|hs|12|eng|stories|Shakespeare, Austen, Shelley and the research paper.|hamlet pride frank os:writing-guide
+history-9|Grade 9 History: The Ancient World|hs|9|hist|past,cultures|The second turn of the cycle: Thucydides, Plato, Scripture and Rome in their own words.|os:world-history-volume-1 greek fanc bible perseus
+history-10|Grade 10 History: The Middle Ages|hs|10|hist|past,cultures|Augustine to Chaucer, Baghdad to Timbuktu, through the sources.|os:world-history-volume-1 early fmed fisl augustine chaucer
+history-11|Grade 11 History: The Early Modern World|hs|11|hist|past,law|Reformation, science, slavery, constitutions and revolutions, argued from evidence.|os:world-history-volume-2 os:us-history euro fmod fed equiano
+history-12|Grade 12 History: The Modern World|hs|12|hist|past,law|Industry, empire, world wars, independence and the world you are inheriting.|os:world-history-volume-2 os:us-history civil avalon hstate douglass
 world-history|World History|hs|9-10|hist|past,cultures|From first cities to the present, on every continent.|os:world-history-volume-1 os:world-history-volume-2 avalon
 us-history|U.S. History|hs|10-11|hist|past,law|From first peoples to today, using original documents.|os:us-history avalon douglass
 government|Government and Civics|hs|11-12|hist|law|How power is shared, checked and changed.|os:american-government-4e fed avalon
@@ -189,17 +224,19 @@ art-hs|Art and Design|hs|9-12|art|art|Drawing, design and learning from the mast
 music-hs|Music Theory and Listening|hs|9-12|art|art|How music is built, and how to hear it.|omt mutopia music
 research-hs|Research and Inquiry|hs|10-12|think|mind,puzzles|Ask a question nobody has handed you, then answer it properly.|owl os:preparing-for-college-success quanta nobel
 `+
-`ap-2-d-art-and-design|AP 2-D Art and Design|ap|10-12|art|art|Build a portfolio of design, photography or collage around one inquiry.|x draw getty
+`sat|SAT Prep|test|10-12|think|mind,puzzles|Reading, writing and math on the digital SAT, topic by topic.|bluebook satp khan owl cl w:5,10,11,12,13,15,16,25,26,28,29,32,33 a3 a5 os:college-algebra-2e
+act|ACT Prep|test|10-12|think|mind,puzzles|English, math and reading, with science and writing if you choose them.|actprep actfree owl cl w:2,5,9,10,11,12,13,15,17,24,25,28,29,32,33 a3 a5 os:college-algebra-2e os:precalculus-2e
+ap-2-d-art-and-design|AP 2-D Art and Design|ap|10-12|art|art|Build a portfolio of design, photography or collage around one inquiry.|x draw getty
 ap-3-d-art-and-design|AP 3-D Art and Design|ap|10-12|art|art,build|A portfolio of sculpture, ceramics or models around one inquiry.|x getty gettyb
 ap-drawing|AP Drawing|ap|10-12|art|art|A portfolio of drawing and painting around one inquiry.|x draw getty
 ap-art-history|AP Art History|ap|10-12|art|art,past,cultures|Art and architecture across the world and across time.|x gettyb getty modart
 ap-music-theory|AP Music Theory|ap|10-12|art|art|Hear it, write it, explain it.|x omt harm mutopia
 ap-english-language-and-composition|AP English Language and Composition|ap|11-12|eng|stories,law|How writers persuade, and how to do it yourself.|x os:writing-guide owl swift douglass
-ap-english-literature-and-composition|AP English Literature and Composition|ap|11-12|eng|stories|Fiction, poetry and drama read closely.|x hamlet pride frank lit
+ap-english-literature-and-composition|AP English Literature and Composition|ap|11-12|eng|stories|Fiction, poetry and drama read closely.|x hamlet pride frank os:writing-guide
 ap-african-american-studies|AP African American Studies|ap|10-12|hist|past,cultures|From African kingdoms to the present day.|x equiano douglass dubois
 ap-comparative-government-and-politics|AP Comparative Government and Politics|ap|10-12|hist|law,cultures|Compare how countries, Nigeria among them, are governed.|x os:introduction-political-science
 ap-european-history|AP European History|ap|10-12|hist|past|From the Renaissance to now.|x euro os:world-history-volume-2 avalon
-ap-human-geography|AP Human Geography|ap|9-12|hist|cultures,nature|People, places, cities and farming.|x geolib soclib
+ap-human-geography|AP Human Geography|ap|9-12|hist|cultures,nature|People, places, cities and farming.|x geolib soclib os:introduction-sociology-3e os:introduction-anthropology
 ap-macroeconomics|AP Macroeconomics|ap|10-12|bus|money|Growth, jobs, prices and policy.|x os:principles-macroeconomics-3e a24 macro
 ap-microeconomics|AP Microeconomics|ap|10-12|bus|money|How people and firms choose.|x os:principles-microeconomics-3e a24 micro
 ap-psychology|AP Psychology|ap|10-12|hist|mind,body|The science of mind and behavior.|x os:psychology-2e psy
@@ -244,7 +281,7 @@ social-sciences-history|CLEP Social Sciences and History|clep|11-13|hist|past,la
 western-civilization-1|CLEP Western Civilization I|clep|10-13|hist|past|Ancient Near East to 1648.|x greek early os:world-history-volume-1
 western-civilization-2|CLEP Western Civilization II|clep|10-13|hist|past|1648 to the present.|x euro os:world-history-volume-2
 american-literature|CLEP American Literature|clep|11-13|eng|stories|American writing from the colonies on.|x moby douglass dubois
-analyzing-interpreting-literature|CLEP Analyzing and Interpreting Literature|clep|11-13|eng|stories|Read a passage well, whoever wrote it.|x lit hamlet
+analyzing-interpreting-literature|CLEP Analyzing and Interpreting Literature|clep|11-13|eng|stories|Read a passage well, whoever wrote it.|x hamlet pride moby os:writing-guide
 college-composition|CLEP College Composition|clep|11-13|eng|stories|First-year college writing.|x os:writing-guide owl
 college-composition-modular|CLEP College Composition Modular|clep|11-13|eng|stories|College writing skills, with the essay set by your college.|x os:writing-guide owl
 english-literature|CLEP English Literature|clep|11-13|eng|stories|British writing from its beginnings.|x shake pride frank
@@ -317,7 +354,11 @@ finance|Finance|col|14-15|bus|money|What money is worth over time and under risk
 entrepreneurship|Entrepreneurship|col|13-16|bus|money,build|Turn an idea into something people need.|os:entrepreneurship os:introduction-business-2e os:introduction-intellectual-property
 management|Management and Leadership|col|14-15|bus|money,mind|Lead people well.|os:principles-management os:organizational-behavior os:business-ethics
 writing|College Writing|col|13|eng|stories|Write to think, then rewrite to be understood.|os:writing-guide owl
-lit-theory|Literature and Theory|col|14-15|eng|stories|How to read, and how readers have argued about it.|lit moby kafka
+great-books|The Great Books of Western Civilization|hs|9-16|eng|stories,past,mind|Homer to Einstein: the books that made the West, free to read, in order.|librivox iliad odyssey bible plato augustine hamlet pensees moby greek early
+math-classics|Classics of Mathematics|hs|9-16|math|past,puzzles|Euclid, al-Khwarizmi, Euler, Newton and Gauss in their own words, and the lives behind the ideas.|mactutor mhist eulerarch euclid principiae
+science-classics|Classics of Science|hs|9-16|sci|past,space,body|Galileo, Harvey, Newton, Faraday, Mendel, Curie and Einstein in their own words.|shist nobel principiae opticks candle darwin einstein
+lennox|John Lennox: Science, Reason and Faith|hs|10-16|think|mind,space|An Oxford mathematician on why science and faith in God belong together.|lennoxb lennox lennox1 lennox2 lennox3 lennoxw rf cslewis orthodoxy pensees
+sowell|Thomas Sowell: Evidence and Economics|hs|10-16|bus|money,mind,law|Prices, knowledge, culture and schools, tested against the facts.|sowell1 sowell2 sowell3 sowell4 os:principles-economics-3e smith
 shakespeare|Shakespeare|col|14|eng|stories|The plays themselves.|shake hamlet
 classics|Greece and Rome|col|13-14|hist|past,cultures|History and literature of the ancient world.|greek odyssey perseus dcc
 world-hist-col|World Civilizations|col|13|hist|past,cultures|A year of world history.|os:world-history-volume-1 os:world-history-volume-2
@@ -334,21 +375,21 @@ research-col|Undergraduate Research|col|15-16|think|puzzles,mind|Find an open qu
 `;
 // Roads: a sequence of course ids for a kind of future
 const ROADS=[
-['Mathematician','math-5 math-6 mathhist prealgebra algebra-1 geometry contest algebra-2 precalculus ap-calculus-bc calc-3 linear-algebra real-analysis abstract-algebra number-theory complex-analysis topology research-col'],
+['Mathematician','math-5 math-6 mathhist prealgebra algebra-1 geometry math-classics contest algebra-2 precalculus ap-calculus-bc calc-3 linear-algebra real-analysis abstract-algebra number-theory complex-analysis topology research-col'],
 ['Physicist or astronomer','math-6 science-6 science-8 algebra-1 geometry physics precalculus ap-calculus-bc ap-physics-c-mechanics ap-physics-c-electricity-and-magnetism calc-3 linear-algebra diff-eq physics-3 relativity quantum stat-phys astronomy research-col'],
 ['Doctor or medical researcher','science-5 science-7 biology chemistry statistics ap-biology ap-chemistry ap-psychology gen-chem organic genetics microbiology anatomy biochem neuro research-col'],
 ['Chemist','science-7 algebra-1 chemistry physics ap-chemistry ap-calculus-bc gen-chem organic calc-3 physical-chem biochem materials research-col'],
 ['Computer scientist or AI builder','coding-ms algebra-1 cs-hs ap-computer-science-a ai-hs ap-calculus-bc ap-statistics cs-1 discrete linear-algebra probability algorithms machine-learning ai-col software research-col'],
 ['Engineer','coding-ms art-ms algebra-1 geometry physics chemistry ap-calculus-bc ap-physics-c-mechanics calc-3 diff-eq materials circuits dynamics engineering entrepreneurship'],
 ['Economist','math-7 finance-hs algebra-1 economics world-history ap-microeconomics ap-macroeconomics ap-calculus-bc ap-statistics micro-col macro-col linear-algebra probability game-theory econometrics research-col'],
-['Writer','english-5 english-6 english-7 english-8 latin english-10 ap-english-language-and-composition ap-english-literature-and-composition philosophy-hs writing shakespeare lit-theory classics philosophy'],
-['Lawyer, diplomat or peacemaker','history-5 history-8 english-8 world-history government philosophy-hs french ap-comparative-government-and-politics ap-united-states-government-and-politics ap-seminar polisci polphil sociology economics']
+['Writer','english-5 english-6 english-7 english-8 latin english-10 ap-english-language-and-composition ap-english-literature-and-composition philosophy-hs writing shakespeare great-books classics philosophy'],
+['Lawyer, diplomat or peacemaker','history-5 history-6 history-7 history-8 english-8 history-9 government philosophy-hs french ap-comparative-government-and-politics ap-united-states-government-and-politics ap-seminar polisci polphil sociology economics']
 ];
 // Extra words people might search for, by course id
-const EXTRA={anatomy:'heart lungs brain bones muscles blood kidney medicine doctor','ap-biology':'heart cells dna evolution medicine',biology:'heart cells dna animals plants evolution',"science-7":'heart lungs body cells animals plants',"science-5":'animals plants stars moon',"science-6":'weather animals plants microscope',"science-8":'planets moon stars sound magnets dna gravity',
+const EXTRA={'parent-education':'kindergarten preschool phonics toddler grade 1 2 3 4 family mother father reading times tables',sat:'college admission test prep exam digital',act:'college admission test prep exam','great-books':'adler harvard classics homer iliad odyssey plato aristotle dante shakespeare tolstoy pdf','math-classics':'euler elements of algebra euclid elements of geometry newton principia gauss archimedes history','science-classics':'newton principia galileo darwin faraday curie history',lennox:'christian god bible apologetics creation',sowell:'capitalism economics culture race basic economics','history-cycle':'ancient medieval middle ages early modern modern','history-5':'egypt rome greece africa bible','history-7':'columbus luther slavery','history-8':'world wars nigeria africa','history-9':'egypt rome greece africa bible','history-10':'crusades islam mali','history-11':'slavery luther columbus','history-12':'world wars nigeria africa',anatomy:'heart lungs brain bones muscles blood kidney medicine doctor','ap-biology':'heart cells dna evolution medicine',biology:'heart cells dna animals plants evolution',"science-7":'heart lungs body cells animals plants',"science-5":'animals plants stars moon',"science-6":'weather animals plants microscope',"science-8":'planets moon stars sound magnets dna gravity',
 "coding-ms":'robots games programming code app',"ai-hs":'robots chatgpt neural networks deep learning programming',"ai-col":'robots chatgpt',"machine-learning":'robots chatgpt neural networks deep learning',circuits:'robots electronics',dynamics:'robots machines cars rockets',"cs-hs":'programming code app',"cs-1":'programming code app',engineering:'robots bridges cars planes 3d printing',
 physics:'gravity rockets magnets light sound',"physics-1":'gravity rockets','ap-physics-1-algebra-based':'gravity rockets',astronomy:'space planets black holes telescope big bang',"earth-space":'black holes planets volcanoes earthquakes telescope big bang',relativity:'black holes gravity time travel',quantum:'atoms particles',geology:'volcanoes earthquakes dinosaurs fossils',climate:'weather environment',
 microbiology:'germs vaccines disease medicine',genetics:'dna cancer crispr medicine',biochem:'cancer medicine drugs',organic:'medicine drugs',nursing:'medicine hospital',neuro:'brain medicine memory',psychology:'brain memory',
 "english-6":'poetry poems',"english-7":'poetry poems',"english-9":'poetry poems greek myths',shakespeare:'poetry poems plays drama',"complex-analysis":'riemann hypothesis zeta',"number-theory":'riemann hypothesis primes fermat cryptography codes',"mathhist":'euler gauss newton archimedes ramanujan',
-"finance-hs":'investing stocks budget credit taxes',finance:'investing stocks',accounting:'bookkeeping tax',polisci:'nigeria africa',"world-history":'africa nigeria egypt rome',"ap-world-history-modern":'africa nigeria world wars',"us-history":'world wars civil war','ap-african-american-studies':'africa','ap-european-history':'world wars',"history-6":'egypt rome greece','western-civilization-2':'world wars',
+"finance-hs":'investing stocks budget credit taxes',finance:'investing stocks',accounting:'bookkeeping tax',polisci:'nigeria africa',"world-history":'africa nigeria egypt rome',"ap-world-history-modern":'africa nigeria world wars',"us-history":'world wars civil war','ap-african-american-studies':'africa','ap-european-history':'world wars',"history-6":'crusades islam mali vikings','western-civilization-2':'world wars',
 spanish:'espanol',french:'francais',german:'deutsch',chinese:'mandarin',classics:'greek myths rome'};
