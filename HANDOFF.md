@@ -272,4 +272,5 @@ The order pages and pledge emails use these same IDs. Pledge emails list one boo
 - 2027 AP dates and exam formats were read from College Board in December 2026; refresh them each summer.
 - Worksheet PDFs are served from https://toolsformasteringmath.vercel.app/sheets/.
 - OpenStax books are CC BY-NC-SA 4.0 (non-commercial). Link to them freely; don't turn them into paid videos, audio or books.
-- "The Scholar's Library" is a working name. Not on a public address yet.
+- "The Scholar's Library" is a working name. Public address (Vercel project `scholarslibrary`, root `sites/library`): https://scholarslibrary.vercel.app/ . Redeploy from this branch after each push.
+- Books to order: `src/shelf.txt` (`+` marks a book we added; the rest Amos named). Grade 5-12 plan: `src/years.txt`. Run the build after editing either. ISBNs were checked on Open Library. No prices and no commission links.

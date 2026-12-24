@@ -58,6 +58,10 @@ for(const [n,r] of ROADS)for(const i of r.split(' '))if(!C[i])err.push('road '+n
 // great books
 let era;const gb=[];for(const l of rd('greatbooks.txt').split('\n')){if(l[0]==='#'){if(ERAS.includes(l.slice(1)))era=l.slice(1);continue}if(!l)continue;const [a,d,t,g,p,s]=l.split('|');gb.push({e:era,a,d,t,g:g?+g:0,p:pdf(p),x:s==='A'?1:0})}
 const cl=Object.values(classics).map(c=>({...c,g:c.g?(/^\d/.test(c.g)?'https://www.gutenberg.org/ebooks/'+c.g:c.g):'',p:pdf(c.p),bio:c.bio.startsWith('http')?c.bio:`https://mathshistory.st-andrews.ac.uk/Biographies/${c.bio}/`}));
+// books to order, and the grade 5-12 program
+const shelf=lines('shelf.txt').map(l=>{const [k,t,a,i,g,f,c,w,d,u]=l.split('|'),o={k:k.replace('+',''),t,a,i,g,f,c:c?c.split(' '):[],w,d};if(u)o.u=u;for(const x of o.c)if(!C[x])err.push('shelf '+k+': '+x);if(!d||!['math','sci','bio','faith','econ'].includes(f))err.push('shelf line '+k);
+ if(i&&[...i].reduce((s,n,j)=>s+n*(j%2?3:1),0)%10)err.push('bad ISBN '+k);return o});
+const years=lines('years.txt').map(l=>{const [g,w,c,b]=l.split('|');for(const x of c.split(' '))if(!C[x])err.push('year '+g+': '+x);for(const x of b.split(' '))if(!shelf.some(o=>o.k===x))err.push('year '+g+' book '+x);return{g:+g,w,c:c.split(' '),b:b.split(' ')}});
 // degrees
 const bad=/critical theory|critical race|feminis|queer|gender|sexualit|LGBT|post-?coloni|whiteness|intersectional|marxis/i,rows=raw.ocwrows.filter(r=>!r.d.includes('WGS')&&!bad.test(r.t));
 const score=r=>(/SC/.test(r.n)?3:0)+[...r.f].reduce((a,f)=>a+({v:4,n:2,p:2,e:1,s:1}[f]||0),0)+((+r.y||2000)-2000)/40,miss=[],keep=new Map,ix=r=>{if(!keep.has(r))keep.set(r,keep.size);return keep.get(r)};
@@ -82,6 +86,6 @@ let nq=0;for(const T of lessons){const f=here+'/../../toolsformasteringmath/data
  save('bank/L'+String(T.n).padStart(2,'0')+'.json',o)}
 if(err.length){console.error(err.join('\n'));process.exit(1)}
 for(const id in X)save(`course/${id}.json`,X[id]);
-console.log('index.json',save('index.json',Object.fromEntries(Object.entries(X).map(([k,v])=>[k,[v.topics.length,v.topics.map(t=>t.t+' '+(t.s||[]).join(' ')).join(' ')]]))),'books.json',save('books.json',{gb,cl,hc:HC.map((t,i)=>[i+1,t,pdf('hc'+(i+1))])}),'degrees.json',save('degrees.json',{courses,deg}));
+console.log('shelf.json',save('shelf.json',{shelf,years}),'index.json',save('index.json',Object.fromEntries(Object.entries(X).map(([k,v])=>[k,[v.topics.length,v.topics.map(t=>t.t+' '+(t.s||[]).join(' ')).join(' ')]]))),'books.json',save('books.json',{gb,cl,hc:HC.map((t,i)=>[i+1,t,pdf('hc'+(i+1))])}),'degrees.json',save('degrees.json',{courses,deg}));
 console.log(Object.keys(X).length,'mapped courses,',Object.values(X).reduce((a,x)=>a+x.topics.length,0),'topics,',gb.length,'great books,',cl.length,'classics,',courses.length,'MIT courses,',books.size,'chapter lists,',nq,'bank questions. Not at MIT OCW:',miss.join(' '));
 for(const b in packs)save(b+'.json',packs[b]);

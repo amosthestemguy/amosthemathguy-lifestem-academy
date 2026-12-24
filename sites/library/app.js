@@ -15,7 +15,7 @@ for(const c of C){c.lessons=[];c.res=[];for(const k of c.keys)k.startsWith('w:')
  c.ready=c.types.has('book')||c.types.has('course')}
 const lvl=n=>n>12?'college year '+(n-12):'Grade '+n;
 const when=c=>c.stage==='par'?'For parents of children aged 3 to 10':c.stage==='clep'?'Any age, when ready':c.b===16&&c.a<13?`Grade ${c.a} to the end of college`:c.a>12?(c.a===c.b?'College year '+(c.a-12):`College years ${c.a-12}–${c.b-12}`):c.b>12?'Grade 12 to college':c.a===c.b?lvl(c.a):`Grades ${c.a}–${c.b}`;
-let T=[],IX={},topicErr=false;                                  // worksheet lessons
+let SH={shelf:[],years:[]},T=[],IX={},topicErr=false;                                  // worksheet lessons
 const S={q:'',g:'',sub:'',int:'',typ:'',tab:'c',n:24,road:0};
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('lib-'+k));localStorage.setItem('lib-'+k,JSON.stringify(v))}catch{return null}};
 Object.assign(S,store('view')||{},{n:24});if(!ROADS[S.road])S.road=0;
@@ -26,7 +26,7 @@ const words=(q=S.q)=>norm(q).split(/[^a-z0-9]+/).filter(Boolean);
 const stem=w=>w.length>4?w.replace(/(ies|es|s|y)$/,''):w;
 const hit=(txt,ws)=>{const t=' '+txt.replace(/[^a-z0-9]+/g,' ');return ws.every(w=>t.includes(' '+stem(w)))};  // matches the start of words
 const topicText=c=>c.lessons.map(n=>{const l=T.find(t=>t.n===n);return l?l.title+' '+l.skills.join(' '):''}).join(' ');
-function index(){for(const c of C){c.head=norm(c.title);c.txt=norm([c.title,c.desc,STAGES[c.stage],SUBJECTS[c.sub],c.ints.map(i=>INTERESTS[i]).join(' '),c.res.map(r=>r.title+' '+r.from).join(' '),EXTRA[c.id]||'',IX[c.id]||'',topicText(c)].join(' '))}}
+function index(){for(const c of C){c.head=norm(c.title);c.txt=norm([c.title,c.desc,STAGES[c.stage],SUBJECTS[c.sub],c.ints.map(i=>INTERESTS[i]).join(' '),c.res.map(r=>r.title+' '+r.from).join(' '),EXTRA[c.id]||'',IX[c.id]||'',SH.shelf.filter(b=>b.c.includes(c.id)).map(b=>b.t+' '+b.a).join(' '),topicText(c)].join(' '))}}
 const inG=c=>!S.g||(STAGES[S.g]?c.stage===S.g:c.stage!=='clep'&&c.stage!=='par'&&c.a<=+S.g&&c.b>=+S.g);
 const facets=c=>inG(c)&&(!S.sub||c.sub===S.sub)&&(!S.int||c.ints.includes(S.int));
 function found(){const ws=words();return C.filter(c=>facets(c)&&(!S.typ||c.types.has(S.typ))&&hit(c.txt,ws)).map((c,i)=>[ws.length&&hit(c.head,ws)?0:1,i,c]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>x[2])}
@@ -75,6 +75,8 @@ const ERA={anc:'Ancient',med:'Medieval',ren:'Renaissance',enl:'Enlightenment',mo
 const ERAH={anc:'Ancient world, to about AD 400',med:'Middle Ages, about 400 to 1450',ren:'Renaissance and Reformation, about 1450 to 1650',enl:'Enlightenment, about 1650 to 1800',mod:'Modern world, 1800 to today'};
 const gbLine=b=>`<li><div><b>${esc(b.t)}</b><small>${esc(b.a)}, ${esc(b.d)}</small></div><div class="g">${b.g?a('Read online','https://www.gutenberg.org/ebooks/'+b.g):''}${b.p?a('PDF',b.p):''}</div></li>`;
 const clLine=c=>`<li class="cl"><div><b>${esc(c.t)}</b><small>${esc(c.a)}, ${esc(c.d)}</small><p>${esc(c.who)} <b>We still use:</b> ${esc(c.what)}.</p></div><div class="g">${c.g?a('Read online',c.g):''}${c.p?a('PDF',c.p):''}${a('Their life',c.bio)}</div></li>`;
+const qs=b=>encodeURIComponent(b.t.replace(/ \(.*/,'')+' '+b.a.split(/ and |,/)[0]);
+const shLine=b=>`<li class="cl"><div><b>${esc(b.t)}</b><small>${esc(b.a)}. Grades ${esc(b.g)}</small><p>${esc(b.w)} <b>Try this:</b> ${esc(b.d)}</p>${b.i?`<small>ISBN ${b.i}</small>`:''}</div><div class="g">${b.u?a('Read free',b.u):''}${a('Order','https://www.amazon.com/s?i=stripbooks&k='+qs(b))}${a('Find in a library','https://search.worldcat.org/search?q='+qs(b))}</div></li>`.replace('Grades Parents','For parents');
 let cur=null,view='course';const dlg=$('#dlg');
 const w=x=>!x?'':/^Not/.test(x)?'Not on the AP exam':/section/.test(x)?x.replace(' of section','% of its section'):/^Under/.test(x)?'Under 5% of the exam':x+'% of the exam';
 const head=(c,sub)=>{dlg.style.setProperty('--c',`var(--${c.sub})`);return`<div class="dh"><div><h2 id="dt" style="margin:0">${esc(c.title)}</h2><p>${sub||esc(c.desc)}</p>${sub?'':`<p>${SUBJECTS[c.sub]} · ${when(c)}</p>`}</div><button data-x>Close</button></div>`};
@@ -104,7 +106,7 @@ async function open(id){const c=byId[id];if(!c)return;cur=id;view='course';X=nul
  const groups=['book','course','ours','video','read','practice','lab','exam'].map(t=>[t,c.res.filter(r=>r.type===t)]).filter(g=>g[1].length);
  const next=[...new Set(ROADS.map(r=>r[1].split(' ')).filter(r=>r.includes(id)).map(r=>r[r.indexOf(id)+1]).filter(Boolean))].slice(0,5);
  const h={book:'Free textbooks',course:'Full free courses',ours:'Books by Amos Tarfa',video:'Videos',read:'Original works and reading',practice:'More practice',lab:'Simulations, tools and collections',exam:'About the exam'};
- const cls=B?B.cl.filter(x=>x.cs.includes(id)):[],bk=bankFor(c);
+ const ord=SH.shelf.filter(b=>b.c.includes(id)),cls=B?B.cl.filter(x=>x.cs.includes(id)):[],bk=bankFor(c);
  let last='';const list=X?X.topics.map((u,i)=>(u.b&&u.b!==last?`<li class="bk">${esc(last=u.b)}</li>`:'')+unit(u,i,id,B)).join(''):'';
  const full=id==='college-algebra',q=store('quiz');
  dlg.innerHTML=`${head(c)}<div class="db"><div class="row"><button class="btn" data-add="${id}">${plan.includes(id)?'Remove from my plan':'Add to my plan'}</button>${X?.topics.length?'<button class="btn b2" data-share>Copy my progress for my mentor</button>':''}<span id="sh" role="status"></span></div><div id="pb">${bar(id)}</div>${fail}
@@ -115,6 +117,7 @@ async function open(id){const c=byId[id];if(!c)return;cur=id;view='course';X=nul
  ${bk.length?`<div class="todo pr"><b>Mixed math practice</b><p>A new set every time, drawn from our worksheets for this course.${c.sub!=='math'&&c.stage!=='test'?' These cover the math in it.':''}</p><div class="row"><button class="btn" data-drill="10">10 questions</button><button class="btn b2" data-drill="25">25 questions</button></div></div>`:''}
  ${X?.o?`<ul class="list">${X.o.map(o=>li(o[0],'',o[1],a('Open',o[1])+(o[2]?a('Answers',o[2]):''))).join('')}</ul>`:''}
  ${groups.filter(([t])=>!(t==='exam'&&X?.src)).map(([t,rs])=>`<h3>${h[t]}</h3><ul class="list">${rs.map(r=>line(r)).join('')}</ul>`).join('')}
+ ${ord.length?`<h3>Books to order and keep</h3><ul class="list">${ord.map(shLine).join('')}</ul>`:''}
  ${cls.length?`<h3>Where these ideas came from</h3><p>Read the people who worked it out first, and the lives behind their work.</p><ul class="list">${cls.map(clLine).join('')}</ul>`:''}
  ${next.length?`<h3>Where it leads</h3><div class="row">${next.map(i=>`<button class="btn b2" data-c="${i}">${esc(byId[i].title)}</button>`).join('')}</div>`:''}<div class="todo"><b>Still to come for this course</b><p>${c.ready||UN[id]?'':'A complete textbook. '}Our own slide deck, workbook, and video and audio lessons.</p></div></div>`;
  dlg.scrollTop=0}
@@ -208,6 +211,19 @@ $('#be').innerHTML=Object.entries(ERA).map(([k,v])=>`<button type="button" data-
 $('#bt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){bt=b.dataset.b;store('bt',bt);drawBooks()}});$('#be').addEventListener('click',e=>{const b=e.target.closest('button');if(b){be=b.dataset.e;$('#bq').value='';drawBooks()}});
 $('#bq').addEventListener('input',drawBooks);drawBooks();get('books.json').then(b=>{BK=b;drawBooks()}).catch(()=>$('#bl').innerHTML='<li>The book list didn’t load. Refresh the page.</li>');
 
+// ---------- books to order, and the grade 5-12 program ----------
+const SG={'':'All',math:'Mathematics',sci:'Science',bio:'Lives and stories',faith:'Faith and character',econ:'Economics',amos:'By Amos Tarfa'};let sg='',yr=store('yr')||5;
+$('#sg').innerHTML=Object.entries(SG).map(([k,v])=>`<button type="button" data-sg="${k}">${v}</button>`).join('');
+function drawShelf(){document.querySelectorAll('#sg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sg===sg));const q=words($('#sq').value);
+ const mine=sg===''&&!q.length?[]:Object.keys(RES).filter(k=>RES[k][0]==='ours'&&hit(norm(RES[k][1]+' '+RES[k][2]),q)).map(k=>line(item(k)));
+ const L=sg==='amos'?mine:[...SH.shelf.filter(b=>(!sg||b.f===sg)&&hit(norm([b.t,b.a,b.w,b.g].join(' ')),q)).map(shLine),...(sg?[]:mine)];
+ $('#sl').innerHTML=L.join('')||'<li>No book here matches. Try a shorter word or another group.</li>'}
+$('#sg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sg=b.dataset.sg;drawShelf()}});$('#sq').addEventListener('input',drawShelf);
+function drawYear(){const Y=SH.years.find(y=>y.g===+yr);if(!Y)return;$('#yc').innerHTML=SH.years.map(y=>`<button type="button" data-y="${y.g}" aria-pressed="${y===Y}">Grade ${y.g}</button>`).join('');
+ $('#yo').innerHTML=`<p class="lead">${esc(Y.w)}</p><h3>Courses</h3><ul class="list">${Y.c.map(i=>`<li><div><b>${esc(byId[i].title)}</b><small>${esc(byId[i].desc)}${prog(i)?'<br>'+prog(i):''}</small></div><div class="g"><button class="btn b2" type="button" data-c="${i}">Open</button></div></li>`).join('')}</ul><h3>Books to read, one a term</h3><ul class="list">${Y.b.map(k=>shLine(SH.shelf.find(b=>b.k===k))).join('')}</ul><button class="btn" type="button" id="ya">Add Grade ${Y.g} to my plan</button> <span id="ys" role="status"></span>`}
+$('#yc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){yr=+b.dataset.y;store('yr',yr);drawYear()}});
+$('#yo').addEventListener('click',e=>{if(e.target.id==='ya'){plan=[...new Set([...plan,...SH.years.find(y=>y.g===+yr).c])];drawPlan();$('#ys').textContent='Added. Your plan is at the bottom of the page.'}});
+
 // ---------- degrees ----------
 let DG=null,di=store('di')||0;const FL={v:'video lectures',n:'notes',p:'problem sets',e:'exams',s:'exam answers',b:'free textbook'};
 const oc=r=>li(`${r[1]}`,`MIT ${esc(r[0])}${r[3]?', '+r[3]:''}${r[4]?'<br>With '+[...r[4]].map(f=>FL[f]).filter(Boolean).join(', '):''}`,'https://ocw.mit.edu/courses/'+r[2]+'/');
@@ -219,5 +235,5 @@ new IntersectionObserver((v,o)=>{if(v.some(x=>x.isIntersecting)){o.disconnect();
 
 
 index();sync();draw();drawPlan();drawRoad();drawBars();
-Promise.all([fetch('topics.json').then(r=>r.json()),get('index.json')]).then(([t,x])=>{T=t;IX=Object.fromEntries(Object.entries(x).map(([k,v])=>[k,v[1]]));UN=Object.fromEntries(Object.entries(x).map(([k,v])=>[k,v[0]]));index();draw();drawBars();const h=location.hash.slice(1);if(byId[h])open(h)}).catch(()=>{topicErr=true;draw()});
+Promise.all([fetch('topics.json').then(r=>r.json()),get('index.json'),get('shelf.json')]).then(([t,x,sh])=>{T=t;SH=sh;IX=Object.fromEntries(Object.entries(x).map(([k,v])=>[k,v[1]]));UN=Object.fromEntries(Object.entries(x).map(([k,v])=>[k,v[0]]));index();draw();drawBars();drawShelf();drawYear();const h=location.hash.slice(1);if(byId[h])open(h)}).catch(()=>{topicErr=true;draw()});
 }
