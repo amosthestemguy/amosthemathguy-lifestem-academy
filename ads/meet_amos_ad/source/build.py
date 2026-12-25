@@ -28,14 +28,14 @@ with ThreadPoolExecutor(3) as ex:list(ex.map(shot,jobs))
 # Amos's own voice, and the music dips while he speaks
 st=0;V=[]
 for s,t,d,*r in D['shots']:
-    if s=='sch' and t>40:V.append((st,t,50.2-t))
-    if s=='nxt':V.append((st,t,4.32-t+.05))
-    if s=='sch' and t<40:V+= [(st,17.92,1.12),(st+1.2,20.25,2.1)]
+    if s=='sch' and t>40:V.append((st,t,50.2-t,s))
+    if s=='nxt':V.append((st,t,4.68-t,s))
+    if s=='sch' and t<40:V.append((st,t,22.7-t,s))
     st+=d
-vf=[('nxt' if 1<a[1]<2 else 'sch') for a in V];q=' '.join(f'-ss {a[1]} -t {a[2]} -i {S[k]}' for a,k in zip(V,vf))
-g=''.join(f"[{i+1}:a]aresample=48000,highpass=f=90,loudnorm=I=-15:TP=-2,aresample=48000,afade=t=in:d=0.03,afade=t=out:st={a[2]-.08}:d=0.08,adelay={round((a[0]+.1)*1000)}:all=1,aformat=channel_layouts=stereo[a{i}];" for i,a in enumerate(V))
-duck='*'.join(f"(1-0.72*between(t,{a[0]-.05},{a[0]+a[2]+.2}))" for a in V)
-run(f'ffmpeg -v error -y -i work/music.wav {q} -filter_complex "[0:a]volume=\'{duck}\':eval=frame[m];{g}[m]'+''.join(f'[a{i}]' for i in range(len(V)))+f'amix=inputs={len(V)+1}:normalize=0,alimiter=limit=0.89,loudnorm=I=-14:TP=-1.5[a]" -map "[a]" -t {tot} -ar 48000 work/mix.wav')
+q=' '.join(f'-ss {a[1]} -t {a[2]} -i {S[a[3]]}' for a in V)
+g=''.join(f"[{i+1}:a]aresample=48000,highpass=f=90,deesser=i=0.5:m=0.6:f=0.5,loudnorm=I=-15:TP=-2,aresample=48000,afade=t=in:d=0.05,afade=t=out:st={a[2]-.12}:d=0.12,adelay={round(a[0]*1000)}:all=1,aformat=channel_layouts=stereo[a{i}];" for i,a in enumerate(V))
+duck='*'.join(f"(1-0.75*clip(min((t-{a[0]-.25})/0.25,({a[0]+a[2]+.35}-t)/0.35),0,1))" for a in V)   # smooth dip, no jumps
+run(f'ffmpeg -v error -y -i work/music.wav {q} -filter_complex "[0:a]asetnsamples=256,volume=\'{duck}\':eval=frame[m];{g}[m]'+''.join(f'[a{i}]' for i in range(len(V)))+f'amix=inputs={len(V)+1}:normalize=0,alimiter=limit=0.89,loudnorm=I=-14:TP=-1.5[a]" -map "[a]" -t {tot} -ar 48000 work/mix.wav')
 for n,*_,nm in F:
     open(f'work/{n}.txt','w').write(''.join(f"file '{n}_{i:02d}.mp4'\n" for i in range(len(D['shots']))))
     run(f'ffmpeg -v error -y -f concat -i work/{n}.txt -i work/mix.wav -c:v copy -c:a aac -b:a 192k -movflags +faststart -shortest ../Meet_AmosTheMathGuy_{nm}.mp4')

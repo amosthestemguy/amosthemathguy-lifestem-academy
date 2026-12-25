@@ -6,6 +6,7 @@
 #   layout "grid": each item has "cells" (text, or {t,s}); slide has "cols", optional "rows" (fill down first) and "fs" (font size).
 # Needs piper-tts, playwright's node package, ffmpeg, python-pptx. Voice "joe" is CC0, so it may be used on YouTube.
 # "say" is what the voice reads ("eigh" makes it say the letter a). "t" is what the slide shows.
+# Then run wrap.py with the same two arguments to add the intro and outro (needs "wrap" in the json).
 import sys,os,json,re,html,subprocess,wave,tempfile
 from pathlib import Path
 H=Path(__file__).resolve().parent;D=H/sys.argv[1];F=sys.argv[2] if len(sys.argv)>2 else 'lesson.json';SUF=F[6:-5];J=json.load(open(D/F));W=Path(os.environ.get('WORK') or tempfile.mkdtemp());W.mkdir(exist_ok=True)

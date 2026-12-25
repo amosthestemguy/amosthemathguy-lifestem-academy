@@ -1,4 +1,4 @@
-# "Meet AmosTheMathGuy" ad, 38 seconds
+# "Meet AmosTheMathGuy" ad, 40 seconds
 
 - `Meet_AmosTheMathGuy_9x16.mp4`: Reels, Stories, Shorts (1080x1920)
 - `Meet_AmosTheMathGuy_4x5.mp4`: Facebook and Instagram feed (1080x1350)
