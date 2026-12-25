@@ -1,3 +1,5 @@
+SUPERSEDED: Amos recorded this lesson on 25 December 2026. See dictation.md and lesson-amos.json.
+
 DRAFT for Amos to record. Lesson 1.2: Adding and Subtracting Whole Numbers. About 6 to 7 minutes.
 Built from your book, Whole Numbers to First Equations (Lessons 6, 7, 8 and 10), and Volume 1, Topic 1.2.
 Stop for a second at each blank line. Say it your own way. The slides will follow what you say.

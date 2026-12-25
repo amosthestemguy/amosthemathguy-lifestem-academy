@@ -3,6 +3,8 @@
 # Own voice: AUDIO=/path/recording.m4a python build.py 001-factoring-quadratics lesson-amos.json
 #   each item then has "clip":[start,end] in seconds of the recording ("room" is a silent stretch used for pauses). Cut only in quiet gaps.
 #   "pre" on a slide is spoken before its first item appears. Output files end in the part after "lesson" (-amos).
+#   Write \\$ for a dollar sign ($ alone switches maths on and off).
+#   "col":1 on a grid slide stacks sums: each cell gives "r" (row), "c" (column), "w" (columns it spans), "z" (font size of a note beside the sum).
 #   layout "grid": each item has "cells" (text, or {t,s}); slide has "cols", optional "rows" (fill down first) and "fs" (font size).
 # Needs piper-tts, playwright's node package, ffmpeg, python-pptx. Voice "joe" is CC0, so it may be used on YouTube.
 # "say" is what the voice reads ("eigh" makes it say the letter a). "t" is what the slide shows.
@@ -17,6 +19,7 @@ def runs(s):
         nonlocal buf
         if buf:out.append((buf,math,col[-1] if col else None,sup));buf=''
     while i<len(s):
+        if s[i:i+2]=='\\$':buf+='$';i+=2;continue
         m=re.match(r'\{([abcg]):',s[i:])
         if m:flush();col.append(m[1]);i+=3;continue
         ch=s[i]
@@ -43,6 +46,9 @@ main{{position:absolute;left:120px;right:120px;top:220px;bottom:130px;display:fl
 main.cards{{flex-direction:row;align-items:center;gap:60px}}.card{{flex:1;background:#16317f;border-radius:20px;padding:56px;height:520px;display:flex;flex-direction:column;justify-content:center;gap:28px}}.card h2{{font-size:46px;color:#dbe3ff;font-weight:600}}.card .v{{font-size:140px;line-height:1.15;white-space:nowrap}}.card p{{font-size:42px;color:#dbe3ff;font-weight:500}}.card .v.long{{font-size:92px}}
 main.grid{{display:grid;align-content:center;gap:26px 56px}}.cell p{{font-size:.62em;color:#dbe3ff;font-weight:500}}
 .title h1{{position:static;font-size:132px}}.title main{{top:120px}}.off{{visibility:hidden}}'''
+def place(x):
+    if 'r' not in x:return ''
+    return f' style="grid-row:{x["r"]};grid-column:{x["c"]}'+(f'/span {x["w"]}' if 'w' in x else '')+(f';font-size:{x["z"]}px;padding-left:70px;justify-self:start' if 'z' in x else f';justify-self:{x.get("j","center")};padding-left:{x.get("p",0)}px')+(';line-height:.35' if x['t'][0]=='—' else ';line-height:1.15')+'"'
 def page(s,n):
     items=''
     for i,it in enumerate(s['items']):
@@ -51,10 +57,10 @@ def page(s,n):
             items+=f'<div class="card it" data-i="{i}"><h2 data-t="h">{html.escape(it["h"])}</h2><div class="v{" long" if long else ""}" data-t="t">{hx(it["t"])}</div>{"<p data-t=s>"+html.escape(it["s"])+"</p>" if it.get("s") else ""}</div>'
         elif s.get('layout')=='grid':
             for c,x in enumerate(it['cells']):
-                x=x if isinstance(x,dict) else {'t':x};items+=f'<div class="it cell" data-i="{i}"><div data-t="c{c}">{hx(x["t"])}</div>'+(f'<p data-t="n{c}">{hx(x["s"])}</p>' if x.get('s') else '')+'</div>'
+                x=x if isinstance(x,dict) else {'t':x};items+=f'<div class="it cell" data-i="{i}"{place(x)}><div data-t="c{c}">{hx(x["t"])}</div>'+(f'<p data-t="n{c}">{hx(x["s"])}</p>' if x.get('s') else '')+'</div>'
         else:items+=f'<div class="it {it.get("k","mid")}" data-i="{i}" data-t="t">{hx(it["t"])}</div>'
     gs=''
-    if s.get('layout')=='grid':gs=f' style="grid-template-columns:repeat({s["cols"]},auto);font-size:{s.get("fs",60)}px'+(f';grid-template-rows:repeat({s["rows"]},auto);grid-auto-flow:column;gap:14px 40px' if s.get('rows') else '')+'"'
+    if s.get('layout')=='grid':gs=f' style="grid-template-columns:repeat({s["cols"]},auto);font-size:{s.get("fs",60)}px'+(';justify-content:start;gap:6px 34px' if s.get('col') else '')+(f';grid-template-rows:repeat({s["rows"]},auto);grid-auto-flow:column;gap:14px 40px' if s.get('rows') else '')+'"'
     lay=s.get('layout','');h=f'<h1 data-t="title">{html.escape(s["title"])}</h1>'
     return f'<body class="{lay if lay=="title" else ""}">{h if lay!="title" else ""}{"<div class=top data-t=top>"+hx(s["top"])+"</div>" if s.get("top") else ""}<main class="{lay}"{gs}>{h if lay=="title" else ""}{items}</main><div class="brand" data-t="brand">Counting to Calculus</div><div class="bar" style="width:{100*n/len(J["slides"])}%"></div></body>'
 th=J['thumb'];thumb=f'<body><div style="padding:110px 120px"><div style="font-size:120px;font-weight:900;color:#F5B70A;line-height:1">{th[0]}</div><div style="font-size:300px;line-height:1.35;white-space:nowrap;margin-top:60px">{hx(th[1])}</div><div style="font-size:104px;font-weight:800;margin-top:50px">{th[2]}</div></div></body>'
