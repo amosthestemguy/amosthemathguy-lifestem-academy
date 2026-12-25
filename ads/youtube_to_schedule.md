@@ -61,7 +61,7 @@ Open the link, check the video, press **Schedule**. Times are US Eastern.
 
 ## Sunday 3 January
 
-- [ ] 10 AM: **Factoring Quadratics When a = 1** (dictated lesson 1) · [open in Posty](https://posty.hu/studio?group=07a5ec09-aec4-4652-be96-2e27904e596a)
+- [x] 10 AM: **Factoring Quadratics When a = 1** (dictated lesson 1) · went out early, on 25 December: https://www.youtube.com/watch?v=ENzTjP0bq3c. This Sunday slot is open again.
 
 ## Monday 4 January
 
