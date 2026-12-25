@@ -16,9 +16,12 @@ Amos sent this book on 25 December 2026. Its "In Amos's Words" sections are edit
 ## Checked
 All 290 answers in the key, the 20 × 20 table, the 168 primes to 1,000 and the prime counts to 20,000 (2,262) are right.
 
-## Suggested fixes before printing
-1. Lesson 15: "Mathematicians are still working to understand why it is true" should read "Mathematicians are still working through it" (the wording Amos agreed for the Riemann posts).
-2. Lesson 6 says al-Khwarizmi's algebra book is from "around 825"; Lesson 22 says "about 820". Use "about 820" in both.
-3. Example 9.1 counts by 5s six times for 5 × 6. By the book's own definition (3 × 4 = 4 + 4 + 4) that is 6 × 5. Count by 6s five times: 6, 12, 18, 24, 30.
-4. Lesson 6 has two headings in a row: "Practice: A Sample Appetizer" and "Practice". Keep the first.
-5. The page before Lesson 1 is blank. ISBN still to be assigned.
+## Fixed in the Word file on 25 December 2026
+The PDF still has the old text. Save a new one from Word.
+1. Lesson 15, Riemann hypothesis: "Mathematicians are still working through it."
+2. Lesson 6: al-Khwarizmi's algebra book is now "about 820", as in Lesson 22.
+3. Example 9.1: 5 × 6 is five 6s, so count 6, 12, 18, 24, 30.
+4. Lesson 6: the second "Practice" heading is gone.
+
+## Still to do
+ISBN to be assigned. The page before Lesson 1 is blank in the PDF.
