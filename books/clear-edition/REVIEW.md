@@ -12,7 +12,7 @@ These are the points that need a person's decision.
 | Vol 2, 8, 14, 21, 103 | A few problems use a skill from a later lesson | Side notes help |
 | Vol 2, 106 and 107 | x-bar is used beside sigma; many books use mu for a population | Left as is |
 | Vol 3, 8 | Domains use sign charts before lessons 9 and 10 | Left as is |
-| Vol 3, chapter 2 (geometry 6), 114, 125 | Impossible numbers were replaced (satellite; triangle with area 54; solids with volumes 64 and 54) | New numbers are in |
+| Vol 3, Precalculus Chapter 7 word problems, 114, 125 | Impossible numbers were replaced (satellite; triangle with area 54; solids with volumes 64 and 54) | New numbers are in |
 | All | Trapezoid means exactly one pair of parallel sides; quartiles leave out the median | Left as is |
 
 ## 2. Mistakes found in the OLD books
