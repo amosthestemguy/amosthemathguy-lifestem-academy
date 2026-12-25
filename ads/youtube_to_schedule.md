@@ -62,7 +62,8 @@ Open the link, check the video, press **Schedule**. Times are US Eastern.
 ## Sunday 3 January
 
 - [x] 10 AM: **Factoring Quadratics When a = 1** (dictated lesson 1) · went out early, on 25 December: https://www.youtube.com/watch?v=ENzTjP0bq3c. 
-- [x] 10 AM: **Whole Numbers, Lesson 1.1** · went out early, on 25 December, without the intro and outro: https://www.youtube.com/watch?v=9-UjXzjNbNo. This Sunday slot is open again.
+- [x] 10 AM: **Whole Numbers, Lesson 1.1** · went out early, on 25 December, without the intro and outro: https://www.youtube.com/watch?v=9-UjXzjNbNo
+- [ ] 10 AM: **Whole Numbers, Lesson 1.1, with intro and outro** · [open in Posty](https://posty.hu/studio?group=7f0206f5-d27f-4714-a212-a467c92890ff). When it is live, set the 25 December copy to Unlisted.
 
 ## Monday 4 January
 
