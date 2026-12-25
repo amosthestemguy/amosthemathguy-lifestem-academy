@@ -55,3 +55,15 @@
 \newcommand{\ans}[2]{\mbox{\sffamily\bfseries\scriptsize\color{navy}#1.}~#2\hspace{1.1em plus 1em}\allowbreak\ignorespaces}
 \newcommand{\printanswers}{\clearpage\immediate\closeout\ansfile\renewcommand{\topicname}{Answers}\renewcommand{\chapname}{}\phantomsection\addcontentsline{toc}{section}{Answers}{\sffamily\bfseries\LARGE\color{navy}Answers\par}\vspace{3pt}{\color{navy}\hrule height 1.2pt}\vspace{6pt}{\small\raggedright\lineskiplimit=3pt\lineskip=4pt\input{\jobname.ans}\par}}
 \newcommand{\blank}{\underline{\hspace{2em}}}
+% ---- history note: \note{story}{used today}; \story{vol1/01-01} shows the note kept in history/vol1/01-01.note.tex ----
+\newcommand{\hbref}{}
+\newcommand{\note}[2]{\par\vspace{8pt}\noindent\begin{minipage}{\linewidth}\begin{tcolorbox}[enhanced,colback=tint,colframe=tint,sharp corners,boxrule=0pt,borderline north={.8pt}{0pt}{navy},left=10pt,right=10pt,top=5pt,bottom=5pt,before skip=0pt,after skip=0pt]\small\setlength{\parskip}{3pt}{\sffamily\bfseries\footnotesize\color{navy}THE STORY}\enspace #1\par{\sffamily\bfseries\footnotesize\color{orange}USED TODAY}\enspace #2\par{\footnotesize\color{side}Go deeper: \emph{Handbook of the History and Applications of Mathematics}, \hbref}\end{tcolorbox}\end{minipage}\par}
+\newcommand{\story}[2]{\IfFileExists{history/#1.note.tex}{\renewcommand{\hbref}{#2}\input{history/#1.note.tex}}{}}
+% ---- Handbook entry: \entry{number}{title} then \hist \people \used \trythis \sources ----
+\newcommand{\entry}[2]{\room{16\baselineskip}\renewcommand{\topicname}{#1\quad #2}\phantomsection\addcontentsline{toc}{subsection}{#1\quad #2}\vspace{14pt}{\sffamily\bfseries\Large\color{navy}\raggedright{\color{orange}#1}\enspace #2\par}\nobreak\vspace{2pt}{\color{navy}\hrule height 1pt}\nobreak\vspace{6pt}}
+\newcommand{\hlabel}[2]{\par\vspace{5pt}{\sffamily\bfseries\small\color{#1}#2\par}\nobreak\vspace{-1pt}}
+\newenvironment{hist}{\hlabel{navy}{The story}}{\par}
+\newenvironment{people}{\hlabel{navy}{People to know}\begin{description}[leftmargin=1.2em,itemsep=2pt,topsep=1pt,font=\normalfont\bfseries\color{navy}]}{\end{description}}
+\newenvironment{used}{\hlabel{orange}{Where it is used}\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=1pt]}{\end{itemize}}
+\newcommand{\trythis}[1]{\hlabel{orange}{Try this}#1\par}
+\newcommand{\sources}[1]{\par\vspace{4pt}{\footnotesize\color{side}\raggedright\textbf{Sources:} #1\par}}
