@@ -1,0 +1,109 @@
+\topic{8}{Inverses and Radical Functions}
+
+\begin{definitions}
+\defn{Inverse}{``The inverse of a function is the correspondence from the function's range back to its domain.''}{Archimedes Standards}
+\plain{the inverse undoes the function. If $f(3)=11$, then $f^{-1}(11)=3$. \; $f^{-1}$ does not mean $\frac1f$.}
+\defn{Range}{``The set of outputs produced by a function.''}{Archimedes Standards}
+\defn{One-to-one}{Two different inputs never give the same output. No horizontal line meets the graph more than once. Only a one-to-one function has an inverse function.}{}
+\defn{Radical function}{A function with the variable under a root, such as $f(x)=\sqrt{x-4}$.}{}
+\end{definitions}
+
+\key{To find the inverse: \textbf{1.} Write $y=f(x)$. \; \textbf{2.} Swap $x$ and $y$. \; \textbf{3.} Solve for $y$. \; The domain of $f^{-1}$ is the range of $f$.}
+
+\skill{Find the inverse}
+\ex{Find the inverse of $f(x)=5x-1$.}{
+y=5x-1 & Write $y$ for $f(x)$.\\
+x=5y-1 & Swap $x$ and $y$.\\
+x+1=5y & Add 1.\\
+\rule[-1.05em]{0pt}{2.8em}\frac{x+1}{5}=y & Divide by 5.\\
+\rule[-1.05em]{0pt}{2.8em}f^{-1}(x)=\frac{x+1}{5} & Check: $f(2)=9$ and $f^{-1}(9)=2$.}
+\ex{Find the inverse of $f(x)=x^3$.}{
+x=y^3,\quad y=\sqrt[3]{x} & Swap. Take the cube root.\\
+f^{-1}(x)=\sqrt[3]{x} & }
+\ex{Find the inverse of $f(x)=\sqrt[3]{x+5}-1$.}{
+x=\sqrt[3]{y+5}-1 & Swap.\\
+(x+1)^3=y+5 & Add 1. Cube both sides.\\
+f^{-1}(x)=(x+1)^3-5 & Subtract 5.}
+\ex{Find the inverse of $f(x)=\dfrac{2x-1}{x+4}$.}{
+\rule[-1.05em]{0pt}{2.8em}x=\frac{2y-1}{y+4} & Swap.\\
+xy+4x=2y-1 & Multiply by $y+4$.\\
+xy-2y=-4x-1 & All $y$ terms on the left.\\
+y(x-2)=-4x-1 & Factor out $y$.\\
+\rule[-1.05em]{0pt}{2.8em}f^{-1}(x)=\frac{-4x-1}{x-2}=\frac{4x+1}{2-x} & Divide by $x-2$.}
+
+\skill{Inverses with squares and square roots}
+\key{$f(x)=x^2$ is not one-to-one: $f(3)=9$ and $f(-3)=9$. Keep only one side of the parabola. Then it has an inverse.}
+\exfig{Find the inverse of $f(x)=(x-2)^2$ for $x\geq 2$. State its domain.}{
+x=(y-2)^2 & Swap.\\
+\sqrt{x}=y-2 & Here $y\geq2$, so use the positive root.\\
+f^{-1}(x)=2+\sqrt{x} & Add 2.\\
+\text{domain } x\geq0 & The range of $f$ is $y\geq0$.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.4cm,xmin=-1,xmax=7,ymin=-1,ymax=7]
+\draw[orange,dashed,thick] (axis cs:-1,-1)--(axis cs:7,7);
+\addplot[domain=2:4.65]{(x-2)^2};
+\addplot[domain=0:7]{2+sqrt(x)};
+\node[right=1pt,font=\scriptsize,black,fill=white,inner sep=1pt] at (axis cs:4.55,6.2) {$f$}; \node[below=1pt,font=\scriptsize,black,fill=white,inner sep=1pt] at (axis cs:6.2,4.4) {$f^{-1}$}; \node[below right=0pt,font=\scriptsize,black,fill=white,inner sep=1pt] at (axis cs:1.2,1.2) {$y=x$};\end{axis}\end{tikzpicture}}
+\ex{Find the inverse of $f(x)=x^2+4$ for $x\geq 0$. State its domain.}{
+x=y^2+4,\quad y^2=x-4 & Swap. Subtract 4.\\
+f^{-1}(x)=\sqrt{x-4},\quad \text{domain } x\geq4 & $y\geq0$: positive root. Range of $f$: $y\geq4$.}
+\ex{Find the inverse of $f(x)=\sqrt{x+3}-1$. State its domain.}{
+x=\sqrt{y+3}-1 & Swap.\\
+(x+1)^2=y+3 & Add 1. Square both sides.\\
+f^{-1}(x)=(x+1)^2-3,\quad \text{domain } x\geq-1 & A square root is $\geq0$, so $f(x)\geq-1$.}
+\ex{Find the inverse of $f(x)=x^2-6x+5$ for $x\geq 3$. State its domain.}{
+f(x)=(x-3)^2-4 & Complete the square.\\
+x=(y-3)^2-4,\quad (y-3)^2=x+4 & Swap. Add 4.\\
+f^{-1}(x)=3+\sqrt{x+4},\quad \text{domain } x\geq-4 & $y\geq3$: positive root.}
+
+\skill{Domain and range of radical functions}
+\key{Under a square root, the expression must be $\geq 0$.}
+\ex{Find the domain and range of $f(x)=\sqrt{x-4}$.}{
+x-4\geq0,\quad x\geq4 & Domain: $[4,\infty)$.\\
+\sqrt{x-4}\geq0 & Range: $[0,\infty)$.}
+\ex{Find the domain and range of $f(x)=\sqrt{x}+2$.}{
+x\geq0,\quad \sqrt{x}+2\geq2 & Domain: $[0,\infty)$. Range: $[2,\infty)$.}
+\exfig{Find the domain of $f(x)=\sqrt{x^2-9}$.}{
+x^2-9\geq0 & Under the root: $\geq0$.\\
+(x-3)(x+3)\geq0 & Zeros $-3$ and 3.\\
+x\leq-3 \text{ or } x\geq3 & $x=-4$: 7. \; $x=0$: $-9$. \; $x=4$: 7.}{
+\begin{tikzpicture}[x=0.4667cm]
+\draw[navy,Stealth-Stealth] (-6,0)--(6,0);
+\draw[orange,line width=2.6pt,Stealth-] (-6,0)--(-3,0);
+\draw[orange,line width=2.6pt,-Stealth] (3,0)--(6,0);\draw[side] (-5,.06)--(-5,-.06);\draw[side] (-4,.06)--(-4,-.06);\draw[side] (-3,.06)--(-3,-.06);\draw[side] (-2,.06)--(-2,-.06);\draw[side] (-1,.06)--(-1,-.06);\draw[side] (0,.06)--(0,-.06);\draw[side] (1,.06)--(1,-.06);\draw[side] (2,.06)--(2,-.06);\draw[side] (3,.06)--(3,-.06);\draw[side] (4,.06)--(4,-.06);\draw[side] (5,.06)--(5,-.06);
+\draw[orange,thick,fill=orange] (-3,0) circle[radius=2.4pt] node[below=4pt,black,font=\small] {$-3$};
+\draw[orange,thick,fill=orange] (3,0) circle[radius=2.4pt] node[below=4pt,black,font=\small] {$3$};
+\node[navy,font=\bfseries] at (-4.5,.42) {$+$};
+\node[navy,font=\bfseries] at (0,.42) {$-$};
+\node[navy,font=\bfseries] at (4.5,.42) {$+$};
+\end{tikzpicture}}
+\exfig{Find the domain of $f(x)=\sqrt{\dfrac{x+3}{x-1}}$.}{
+\tfrac{x+3}{x-1}\geq0,\quad x\neq1 & The bottom cannot be 0.\\
+x\leq-3 \text{ or } x>1 & Test $-4$, 0 and 2.}{
+\begin{tikzpicture}[x=0.5600cm]
+\draw[navy,Stealth-Stealth] (-6,0)--(4,0);
+\draw[orange,line width=2.6pt,Stealth-] (-6,0)--(-3,0);
+\draw[orange,line width=2.6pt,-Stealth] (1,0)--(4,0);\draw[side] (-5,.06)--(-5,-.06);\draw[side] (-4,.06)--(-4,-.06);\draw[side] (-3,.06)--(-3,-.06);\draw[side] (-2,.06)--(-2,-.06);\draw[side] (-1,.06)--(-1,-.06);\draw[side] (0,.06)--(0,-.06);\draw[side] (1,.06)--(1,-.06);\draw[side] (2,.06)--(2,-.06);\draw[side] (3,.06)--(3,-.06);
+\draw[orange,thick,fill=orange] (-3,0) circle[radius=2.4pt] node[below=4pt,black,font=\small] {$-3$};
+\draw[orange,thick,fill=white] (1,0) circle[radius=2.4pt] node[below=4pt,black,font=\small] {$1$};
+\node[navy,font=\bfseries] at (-4.5,.42) {$+$};
+\node[navy,font=\bfseries] at (-1,.42) {$-$};
+\node[navy,font=\bfseries] at (2.5,.42) {$+$};
+\end{tikzpicture}}
+
+\begin{practice}
+\pr{\raggedright $f^{-1}(5)=2$. Find $f(2)$.}{5}
+\pr{\raggedright Find the inverse: \mbox{$f(x)=3x-7$}}{$f^{-1}(x)=\frac{x+7}{3}$}
+\pr{\raggedright Find the inverse: \mbox{$f(x)=\dfrac{x-4}{5}$}}{$f^{-1}(x)=5x+4$}
+\pr{\raggedright Find the inverse: \mbox{$f(x)=(x+1)^3-2$}}{$f^{-1}(x)=\sqrt[3]{x+2}-1$}
+\pr{\raggedright Find the inverse: \mbox{$f(x)=\sqrt[3]{x-6}+4$}}{$f^{-1}(x)=(x-4)^3+6$}
+\pr{\raggedright Find the inverse: \mbox{$f(x)=\dfrac{2x+1}{x-3}$}}{$f^{-1}(x)=\frac{3x+1}{x-2}$}
+\pr{\raggedright Is \mbox{$f(x)=x^2$} with $x\geq0$ one-to-one?}{yes}
+\pr{\raggedright Find the inverse and its domain: \mbox{$f(x)=x^2-1$} for $x\geq0$}{$f^{-1}(x)=\sqrt{x+1}$, $x\geq-1$}
+\pr{\raggedright Find the inverse and its domain: \mbox{$f(x)=(x+5)^2$} for $x\geq-5$}{$f^{-1}(x)=\sqrt{x}-5$, $x\geq0$}
+\pr{\raggedright Find the inverse and its domain: \mbox{$f(x)=\sqrt{x-2}+5$}}{$f^{-1}(x)=(x-5)^2+2$, $x\geq5$}
+\pr{\raggedright Find the inverse and its domain: \mbox{$f(x)=x^2+2x-3$} for $x\geq-1$}{$f^{-1}(x)=-1+\sqrt{x+4}$, $x\geq-4$}
+\pr{\raggedright Find the domain: \mbox{$f(x)=\sqrt{2x+10}$}}{$[-5,\infty)$}
+\pr{\raggedright Find the domain and range: \mbox{$f(x)=\sqrt{x+1}-3$}}{domain $[-1,\infty)$; range $[-3,\infty)$}
+\pr{\raggedright Find the domain: \mbox{$f(x)=\sqrt{16-x^2}$}}{$[-4,4]$}
+\pr{\raggedright Find the domain: \mbox{$f(x)=\sqrt{\dfrac{x-2}{x+4}}$}}{$(-\infty,-4)\cup[2,\infty)$}
+\end{practice}

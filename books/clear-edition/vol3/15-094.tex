@@ -1,0 +1,167 @@
+\topic{94}{Show that a Quadrilateral is a Parallelogram}
+
+\begin{definitions}
+\defn{Parallel}{``Lines in the same plane that never intersect.''}{Archimedes Standards}
+\plain{on a grid, parallel lines have the same slope.}
+\defn{Congruent}{``Figures or objects that have the same size and shape.''}{Archimedes Standards}
+\end{definitions}
+
+\key{A quadrilateral is a parallelogram if \textbf{any one} of these is true:
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}*{5}{>{\centering\arraybackslash}p{.185\linewidth}}@{}}
+\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(2.011,0)--(2.5,1.048)--(0.489,1.048)--cycle;
+\draw[side,semithick,-{Stealth[length=5pt]}] (0.724,0)--(0.814,0);
+\draw[side,semithick,-{Stealth[length=5pt]}] (1.213,1.048)--(1.303,1.048);
+\draw[side,semithick,-{Stealth[length=5pt]}] (2.187,0.377)--(2.225,0.459);
+\draw[side,semithick,-{Stealth[length=5pt]}] (2.246,0.504)--(2.284,0.586);
+\draw[side,semithick,-{Stealth[length=5pt]}] (0.176,0.377)--(0.214,0.459);
+\draw[side,semithick,-{Stealth[length=5pt]}] (0.235,0.504)--(0.273,0.586);
+\end{tikzpicture}&\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(2.011,0)--(2.5,1.048)--(0.489,1.048)--cycle;
+\draw[orange,semithick] (1.006,0.1)--(1.006,-0.1);
+\draw[orange,semithick] (1.494,0.948)--(1.494,1.148);
+\draw[orange,semithick] (2.146,0.526)--(2.327,0.441);
+\draw[orange,semithick] (2.184,0.607)--(2.365,0.523);
+\draw[orange,semithick] (0.135,0.526)--(0.316,0.441);
+\draw[orange,semithick] (0.173,0.607)--(0.354,0.523);
+\end{tikzpicture}&\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(2.011,0)--(2.5,1.048)--(0.489,1.048)--cycle;
+\draw[orange,semithick] (1.006,0.1)--(1.006,-0.1);
+\draw[orange,semithick] (1.494,0.948)--(1.494,1.148);
+\draw[side,semithick,-{Stealth[length=5pt]}] (0.724,0)--(0.814,0);
+\draw[side,semithick,-{Stealth[length=5pt]}] (1.213,1.048)--(1.303,1.048);
+\end{tikzpicture}&\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(2.011,0)--(2.5,1.048)--(0.489,1.048)--cycle;
+\draw[orange] (0.136,0.292) arc[start angle=65,end angle=0,radius=0.323];
+\draw[orange] (2.364,0.756) arc[start angle=-115,end angle=-180,radius=0.323];
+\draw[orange] (1.751,0) arc[start angle=180,end angle=65,radius=0.26];
+\draw[orange] (0.749,1.048) arc[start angle=0,end angle=-115,radius=0.26];
+\end{tikzpicture}&\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(2.011,0)--(2.5,1.048)--(0.489,1.048)--cycle;
+\draw[navy,semithick] (0,0)--(2.5,1.048);
+\draw[navy,semithick] (2.011,0)--(0.489,1.048);
+\draw[orange,semithick] (0.586,0.354)--(0.664,0.17);
+\draw[orange,semithick] (1.836,0.878)--(1.914,0.694);
+\draw[orange,semithick] (1.611,0.154)--(1.724,0.319);
+\draw[orange,semithick] (1.537,0.205)--(1.65,0.37);
+\draw[orange,semithick] (0.85,0.678)--(0.963,0.843);
+\draw[orange,semithick] (0.776,0.729)--(0.889,0.894);
+\end{tikzpicture}\\[2pt]
+\textbf{1.} both pairs of opposite sides parallel&\textbf{2.} both pairs of opposite sides equal&\textbf{3.} one pair of sides parallel \textbf{and} equal&\textbf{4.} both pairs of opposite angles equal&\textbf{5.} diagonals cut each other in half
+\end{tabular}\end{center}}
+
+\skill{Is it a parallelogram? Give the reason.}
+\ex{In $ABCD$, $AB=8$, $BC=5$, $CD=8$ and $DA=5$.}{
+AB=CD=8,\quad BC=DA=5 & Match the \textbf{opposite} sides.\\
+\text{Yes.} & Reason 2: both pairs of opposite sides are equal.}
+\ex{In $ABCD$, $AB=8$, $BC=8$, $CD=5$ and $DA=5$.}{
+AB\neq CD & Opposite sides are 8 and 5.\\
+\text{No.} & The equal sides are next to each other. It is a kite.}
+\ex{In $ABCD$, $\overline{AB}\parallel\overline{DC}$ and $AB=DC=6$.}{
+\text{Yes.} & Reason 3: one pair is parallel and equal.}
+\ex{The diagonals of $ABCD$ are equal: $AC=BD=10$.}{
+\text{Not enough information.} & Equal diagonals do not mean they cut each other in half.}
+
+\skill{Find the values that make a parallelogram}
+\exfig{Find $x$ and $y$.}{
+2x+3=5x-9 & Opposite sides must be equal.\\
+12=3x \;\longrightarrow\; x=4 & Subtract $2x$. Add 9.\\
+3y=y+8 & The other pair.\\
+2y=8 \;\longrightarrow\; y=4 & Subtract $y$. Divide by 2.}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(2.811,0)--(3.9,2.335)--(1.089,2.335)--cycle;
+\node[anchor=north,inner sep=3pt] at (1.406,0) {$2x+3$};
+\node[anchor=south,inner sep=3pt] at (2.494,2.335) {$5x-9$};
+\node[anchor=north west,inner sep=2pt] at (3.356,1.168) {$3y$};
+\node[anchor=south east,inner sep=2pt] at (0.544,1.168) {$y+8$};
+\end{tikzpicture}}
+\exfig{Find $x$ and $y$.}{
+x+5=2x-1 \;\longrightarrow\; x=6 & The halves of $\overline{AC}$ are equal.\\
+3y=y+8 \;\longrightarrow\; y=4 & The halves of $\overline{BD}$ are equal.}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,1.9)--(2.312,0)--(3.606,1.9)--(1.294,3.8)--cycle;
+\draw[navy,semithick] (0,1.9)--(3.606,1.9);
+\draw[navy,semithick] (2.312,0)--(1.294,3.8);
+\node[anchor=south,inner sep=3pt] at (0.902,1.9) {$x+5$};
+\node[anchor=south,inner sep=3pt] at (2.705,1.9) {$2x-1$};
+\node[anchor=west,inner sep=3pt] at (2.058,0.95) {$3y$};
+\node[anchor=west,inner sep=3pt] at (1.549,2.85) {$y+8$};
+\node[anchor=0,inner sep=2.5pt] at (0,1.9) {$A$};
+\node[anchor=180,inner sep=2.5pt] at (3.606,1.9) {$C$};
+\node[anchor=105,inner sep=2.5pt] at (2.312,0) {$B$};
+\node[anchor=285,inner sep=2.5pt] at (1.294,3.8) {$D$};
+\node[anchor=52,inner sep=2.5pt] at (1.803,1.9) {$E$};
+\end{tikzpicture}}
+\exfig{Find $x$ and $y$.}{
+3x=x+50 \;\longrightarrow\; x=25 & Opposite angles are equal.\\
+3x=75 & $\angle A=75^\circ$\\
+y=180-75=105 & Next to $\angle A$: adds to $180^\circ$.}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(3.982,0)--(4.6,2.308)--(0.618,2.308)--cycle;
+\draw[orange] (0.129,0.483) arc[start angle=75,end angle=0,radius=0.5];
+\node[font=\scriptsize,inner sep=0pt] at (0.714,0.548) {$(3x)^\circ$};
+\draw[orange] (4.471,1.825) arc[start angle=-105,end angle=-180,radius=0.5];
+\node[font=\scriptsize,inner sep=0pt] at (3.727,1.638) {$(x+50)^\circ$};
+\draw[orange] (3.722,0) arc[start angle=180,end angle=75,radius=0.26];
+\node[font=\scriptsize,inner sep=0pt] at (3.647,0.436) {$y^\circ$};
+\node[anchor=27,inner sep=2.5pt] at (0,0) {$A$};
+\node[anchor=146,inner sep=2.5pt] at (3.982,0) {$B$};
+\node[anchor=207,inner sep=2.5pt] at (4.6,2.308) {$C$};
+\node[anchor=326,inner sep=2.5pt] at (0.618,2.308) {$D$};
+\end{tikzpicture}}
+
+\skill{Show it on a grid}
+\key{These three formulas do the work.\[\text{Slope}=\frac{y_2-y_1}{x_2-x_1}\qquad \text{Midpoint}=\left(\frac{x_1+x_2}{2},\frac{y_1+y_2}{2}\right)\qquad \text{Distance}=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\]}
+\exfig{Show that $A(0,0)$, $B(5,1)$, $C(7,5)$, $D(2,4)$ form a parallelogram.}{
+\text{slope } AB=\tfrac{1-0}{5-0}=\tfrac15 & Up 1, right 5.\\
+\text{slope } DC=\tfrac{5-4}{7-2}=\tfrac15 & Same slope: parallel.\\
+AB=\sqrt{5^2+1^2}=\sqrt{26} & \\
+DC=\sqrt{5^2+1^2}=\sqrt{26} & Same length: equal.\\
+\text{Parallelogram.} & Reason 3.}{\begin{tikzpicture}[baseline=(current bounding box.center)]\begin{axis}[ctc,axis equal image,width=6cm,height=6cm,xmin=-1,xmax=8,ymin=-1,ymax=7,xtick={1,2,3,4,5,6,7},ytick={1,2,3,4,5,6},clip=false]\draw[navy,thick,fill=navy,fill opacity=.08,draw opacity=1] (axis cs:0,0)--(axis cs:5,1)--(axis cs:7,5)--(axis cs:2,4)--cycle;\fill[navy] (axis cs:0,0) circle(1.6pt) node[anchor=36,inner sep=3pt,font=\small,text=navy]{$A$};\fill[navy] (axis cs:5,1) circle(1.6pt) node[anchor=135,inner sep=3pt,font=\small,text=navy]{$B$};\fill[navy] (axis cs:7,5) circle(1.6pt) node[anchor=216,inner sep=3pt,font=\small,text=navy]{$C$};\fill[navy] (axis cs:2,4) circle(1.6pt) node[anchor=315,inner sep=3pt,font=\small,text=navy]{$D$};\end{axis}\end{tikzpicture}}
+\exfig{Do $P(-3,2)$, $Q(1,4)$, $R(3,-1)$, $S(-1,-3)$ form a parallelogram? Use midpoints.}{
+PR:\ \left(\tfrac{-3+3}{2},\tfrac{2-1}{2}\right)=\left(0,\tfrac12\right) & Midpoint of one diagonal.\\
+QS:\ \left(\tfrac{1-1}{2},\tfrac{4-3}{2}\right)=\left(0,\tfrac12\right) & Midpoint of the other.\\
+\text{Yes.} & Same midpoint: Reason 5.}{\begin{tikzpicture}[baseline=(current bounding box.center)]\begin{axis}[ctc,axis equal image,width=6cm,height=6cm,xmin=-4,xmax=4,ymin=-4,ymax=5,xtick={-4,-3,-2,-1,1,2,3},ytick={-4,-3,-2,-1,1,2,3,4},clip=false]\draw[navy,thick,fill=navy,fill opacity=.08,draw opacity=1] (axis cs:-3,2)--(axis cs:1,4)--(axis cs:3,-1)--(axis cs:-1,-3)--cycle;\draw[orange,densely dashed,semithick] (axis cs:-3,2)--(axis cs:3,-1);\draw[orange,densely dashed,semithick] (axis cs:1,4)--(axis cs:-1,-3);\fill[navy] (axis cs:-3,2) circle(1.6pt) node[anchor=333,inner sep=3pt,font=\small,text=navy]{$P$};\fill[navy] (axis cs:1,4) circle(1.6pt) node[anchor=200,inner sep=3pt,font=\small,text=navy]{$Q$};\fill[navy] (axis cs:3,-1) circle(1.6pt) node[anchor=153,inner sep=3pt,font=\small,text=navy]{$R$};\fill[navy] (axis cs:-1,-3) circle(1.6pt) node[anchor=20,inner sep=3pt,font=\small,text=navy]{$S$};\end{axis}\end{tikzpicture}}
+\exfig{Do $A(0,0)$, $B(5,0)$, $C(6,3)$, $D(2,3)$ form a parallelogram?}{
+AC:\ \left(\tfrac{0+6}{2},\tfrac{0+3}{2}\right)=(3,\,1.5) & \\
+BD:\ \left(\tfrac{5+2}{2},\tfrac{0+3}{2}\right)=(3.5,\,1.5) & \\
+\text{No.} & Different midpoints.}{\begin{tikzpicture}[baseline=(current bounding box.center)]\begin{axis}[ctc,axis equal image,width=6cm,height=6cm,xmin=-1,xmax=7,ymin=-1,ymax=5,xtick={1,2,3,4,5,6},ytick={1,2,3,4},clip=false]\draw[navy,thick,fill=navy,fill opacity=.08,draw opacity=1] (axis cs:0,0)--(axis cs:5,0)--(axis cs:6,3)--(axis cs:2,3)--cycle;\draw[orange,densely dashed,semithick] (axis cs:0,0)--(axis cs:6,3);\draw[orange,densely dashed,semithick] (axis cs:5,0)--(axis cs:2,3);\fill[navy] (axis cs:0,0) circle(1.6pt) node[anchor=25,inner sep=3pt,font=\small,text=navy]{$A$};\fill[navy] (axis cs:5,0) circle(1.6pt) node[anchor=139,inner sep=3pt,font=\small,text=navy]{$B$};\fill[navy] (axis cs:6,3) circle(1.6pt) node[anchor=209,inner sep=3pt,font=\small,text=navy]{$C$};\fill[navy] (axis cs:2,3) circle(1.6pt) node[anchor=310,inner sep=3pt,font=\small,text=navy]{$D$};\end{axis}\end{tikzpicture}}
+
+\skill{Why Reason 3 works: a proof}
+\exfig{\textbf{Given:} $\overline{AB}\parallel\overline{DC}$ and $\overline{AB}\cong\overline{DC}$. \; \textbf{Prove:} $ABCD$ is a parallelogram.}{
+\angle BAC\cong\angle DCA & Alternate interior angles.\\
+\overline{AC}\cong\overline{AC} & Shared side.\\
+\triangle ABC\cong\triangle CDA & SAS: $\overline{AB}\cong\overline{CD}$ is given.\\
+\overline{BC}\cong\overline{DA} & Matching parts (CPCTC).\\
+\text{$ABCD$ is a parallelogram.} & Reason 2: both pairs of opposite sides are equal.}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(3.701,0)--(4.6,1.929)--(0.899,1.929)--cycle;
+\draw[navy,semithick] (0,0)--(4.6,1.929);
+\draw[orange] (0.5,0) arc[start angle=0,end angle=22.746,radius=0.5];
+\draw[orange] (4.1,1.929) arc[start angle=180,end angle=202.746,radius=0.5];
+\draw[orange,semithick] (1.85,0.1)--(1.85,-0.1);
+\draw[orange,semithick] (2.75,1.829)--(2.75,2.029);
+\draw[side,semithick,-{Stealth[length=5pt]}] (1.332,0)--(1.422,0);
+\draw[side,semithick,-{Stealth[length=5pt]}] (2.232,1.929)--(2.322,1.929);
+\node[anchor=23,inner sep=2.5pt] at (0,0) {$A$};
+\node[anchor=145,inner sep=2.5pt] at (3.701,0) {$B$};
+\node[anchor=203,inner sep=2.5pt] at (4.6,1.929) {$C$};
+\node[anchor=325,inner sep=2.5pt] at (0.899,1.929) {$D$};
+\end{tikzpicture}}
+
+\begin{practice}
+\pr{$ABCD$ has $AB=12$, $BC=7$, $CD=12$, $DA=7$. Is it a parallelogram? Why?}{yes; both pairs of opposite sides are equal}
+\pr{The diagonals of $ABCD$ meet at $M$. $AM=9$, $MC=9$, $BM=5$, $MD=6$. Is it a parallelogram? Why?}{no; $BM\neq MD$, so $\overline{BD}$ is not cut in half}
+\pr{The angles of $ABCD$, in order, are $80^\circ$, $100^\circ$, $80^\circ$, $100^\circ$. Is it a parallelogram? Why?}{yes; both pairs of opposite angles are equal}
+\pr{One pair of opposite sides is parallel. The \textbf{other} pair is equal. Must it be a parallelogram?}{no; it can be an isosceles trapezoid}
+\pr{Find $x$ and $y$ that make a parallelogram.\par\smallskip\hspace*{1.9em} \begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(2.915,0)--(3.6,1.468)--(0.685,1.468)--cycle;
+\node[anchor=north,inner sep=3pt] at (1.458,0) {$2x$};
+\node[anchor=south,inner sep=3pt] at (2.142,1.468) {$x+9$};
+\node[anchor=north west,inner sep=2pt] at (3.258,0.734) {$3y-2$};
+\node[anchor=south east,inner sep=2pt] at (0.342,0.734) {$y+6$};
+\end{tikzpicture}}{$x=9$, $y=4$}
+\pr{Opposite sides are $3x-5$ and $x+7$, and $2y$ and $y+9$. Find $x$ and $y$ that make a parallelogram.}{$x=6$, $y=9$}
+\pr{The diagonals meet at $E$. $AE=4x$, $EC=x+12$, $BE=2y-3$, $ED=y+5$. Find $x$ and $y$ that make a parallelogram.}{$x=4$, $y=8$}
+\pr{Show that $A(-1,0)$, $B(3,1)$, $C(5,5)$, $D(1,4)$ form a parallelogram. Use slope and distance.}{$\overline{AB}$ and $\overline{DC}$: slope $\frac14$, length $\sqrt{17}$; one pair is parallel and equal}
+\pr{Do $(0,0)$, $(4,1)$, $(6,5)$, $(2,4)$ form a parallelogram? Use midpoints.}{yes; both midpoints are $(3, 2.5)$}
+\pr{Do $(0,0)$, $(4,1)$, $(6,5)$, $(2,3)$ form a parallelogram? Use midpoints.}{no; the midpoints are $(3, 2.5)$ and $(3, 2)$}
+\pr{Do $(-2,-1)$, $(2,1)$, $(1,4)$, $(-3,2)$ form a parallelogram? Use slopes of all four sides.}{yes; slopes $\frac12, -3, \frac12, -3$}
+\pr{\textbf{Prove:} if the diagonals of $ABCD$ cut each other in half at $E$, then $\overline{AB}\cong\overline{CD}$.}{$AE=CE$, $BE=DE$ (given); $\angle AEB\cong\angle CED$ (vertical angles); $\triangle AEB\cong\triangle CED$ (SAS); $\overline{AB}\cong\overline{CD}$ (CPCTC)}
+\end{practice}

@@ -1,0 +1,177 @@
+\topic{24}{Graphs of the Other Trigonometric Functions}
+
+\begin{definitions}
+\defn{The other four functions}{\rule[-10pt]{0pt}{25pt}$\tan x=\dfrac{\sin x}{\cos x},\quad \cot x=\dfrac{\cos x}{\sin x},\quad \sec x=\dfrac{1}{\cos x},\quad \csc x=\dfrac{1}{\sin x}$}{}
+\defn{Vertical asymptote}{A vertical line $x=a$ where the graph goes up or down without end.}{}
+\plain{the graph gets as close as we like to the line. Here it happens where a denominator is 0.}
+\end{definitions}
+
+\begin{center}
+\begin{minipage}{.48\linewidth}\centering $y=\tan x$\\ \begin{tikzpicture}\begin{axis}[ctc,trig format plots=rad,width=7.4cm,height=4.8cm,axis x line=bottom,axis y line=left,axis line style={-},
+ xmin=-1.5708,xmax=4.7124,ymin=-4,ymax=4,xtick={-1.5708,0,1.5708,3.1416,4.7124},xticklabels={{$-\dfrac{\pi}{2}$},{$0$},{$\dfrac{\pi}{2}$},{$\pi$},{$\dfrac{3\pi}{2}$}},ytick={-1,0,1},
+ xlabel style={at={(axis description cs:1,0)},anchor=west},ylabel style={at={(axis description cs:0,1)},anchor=south},clip=false]
+\draw[black!70,line width=.6pt] (axis cs:-1.5708,0)--(axis cs:4.7124,0);
+\draw[black!70,line width=.6pt] (axis cs:0,-4)--(axis cs:0,4);
+\draw[orange,dashed,thick] (axis cs:-1.5708,-4)--(axis cs:-1.5708,4);
+\draw[orange,dashed,thick] (axis cs:1.5708,-4)--(axis cs:1.5708,4);
+\draw[orange,dashed,thick] (axis cs:4.7124,-4)--(axis cs:4.7124,4);
+\addplot[domain=-1.3258:1.3258] {tan(x)};
+\addplot[domain=1.8158:4.4674] {tan(x)};
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(-0.7854,-1) (0,0) (0.7854,1) (2.3562,-1) (3.1416,0) (3.927,1)};
+\end{axis}\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}{.48\linewidth}\centering $y=\cot x$\\ \begin{tikzpicture}\begin{axis}[ctc,trig format plots=rad,width=7.4cm,height=4.8cm,axis x line=bottom,axis y line=left,axis line style={-},
+ xmin=0,xmax=6.2832,ymin=-4,ymax=4,xtick={0,1.5708,3.1416,4.7124,6.2832},xticklabels={{$0$},{$\dfrac{\pi}{2}$},{$\pi$},{$\dfrac{3\pi}{2}$},{$2\pi$}},ytick={-1,0,1},
+ xlabel style={at={(axis description cs:1,0)},anchor=west},ylabel style={at={(axis description cs:0,1)},anchor=south},clip=false]
+\draw[black!70,line width=.6pt] (axis cs:0,0)--(axis cs:6.2832,0);
+\draw[orange,dashed,thick] (axis cs:0,-4)--(axis cs:0,4);
+\draw[orange,dashed,thick] (axis cs:3.1416,-4)--(axis cs:3.1416,4);
+\draw[orange,dashed,thick] (axis cs:6.2832,-4)--(axis cs:6.2832,4);
+\addplot[domain=0.245:2.8966] {cos(x)/sin(x)};
+\addplot[domain=3.3866:6.0382] {cos(x)/sin(x)};
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0.7854,1) (1.5708,0) (2.3562,-1) (3.927,1) (4.7124,0) (5.4978,-1)};
+\end{axis}\end{tikzpicture}\end{minipage}
+
+\medskip
+\begin{minipage}{.48\linewidth}\centering $y=\sec x$\\ \begin{tikzpicture}\begin{axis}[ctc,trig format plots=rad,width=7.4cm,height=4.8cm,axis x line=bottom,axis y line=left,axis line style={-},
+ xmin=-1.5708,xmax=4.7124,ymin=-4,ymax=4,xtick={-1.5708,0,1.5708,3.1416,4.7124},xticklabels={{$-\dfrac{\pi}{2}$},{$0$},{$\dfrac{\pi}{2}$},{$\pi$},{$\dfrac{3\pi}{2}$}},ytick={-1,0,1},
+ xlabel style={at={(axis description cs:1,0)},anchor=west},ylabel style={at={(axis description cs:0,1)},anchor=south},clip=false]
+\draw[black!70,line width=.6pt] (axis cs:-1.5708,0)--(axis cs:4.7124,0);
+\draw[black!70,line width=.6pt] (axis cs:0,-4)--(axis cs:0,4);
+\draw[orange,dashed,thick] (axis cs:-1.5708,-4)--(axis cs:-1.5708,4);
+\draw[orange,dashed,thick] (axis cs:1.5708,-4)--(axis cs:1.5708,4);
+\draw[orange,dashed,thick] (axis cs:4.7124,-4)--(axis cs:4.7124,4);
+\addplot[domain=-1.3181:1.3181] {1/cos(x)};
+\addplot[domain=1.8235:4.4597] {1/cos(x)};
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0,1) (3.1416,-1)};
+\end{axis}\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}{.48\linewidth}\centering $y=\csc x$\\ \begin{tikzpicture}\begin{axis}[ctc,trig format plots=rad,width=7.4cm,height=4.8cm,axis x line=bottom,axis y line=left,axis line style={-},
+ xmin=0,xmax=6.2832,ymin=-4,ymax=4,xtick={0,1.5708,3.1416,4.7124,6.2832},xticklabels={{$0$},{$\dfrac{\pi}{2}$},{$\pi$},{$\dfrac{3\pi}{2}$},{$2\pi$}},ytick={-1,0,1},
+ xlabel style={at={(axis description cs:1,0)},anchor=west},ylabel style={at={(axis description cs:0,1)},anchor=south},clip=false]
+\draw[black!70,line width=.6pt] (axis cs:0,0)--(axis cs:6.2832,0);
+\draw[orange,dashed,thick] (axis cs:0,-4)--(axis cs:0,4);
+\draw[orange,dashed,thick] (axis cs:3.1416,-4)--(axis cs:3.1416,4);
+\draw[orange,dashed,thick] (axis cs:6.2832,-4)--(axis cs:6.2832,4);
+\addplot[domain=0.2527:2.8889] {1/sin(x)};
+\addplot[domain=3.3943:6.0305] {1/sin(x)};
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(1.5708,1) (4.7124,-1)};
+\end{axis}\end{tikzpicture}\end{minipage}
+\end{center}
+
+\begin{center}\small\renewcommand{\arraystretch}{2.5}
+\begin{tabular}{|l|c|l|l|}\hline
+\rowcolor{tint}\textbf{Function}&\textbf{Period}&\textbf{Asymptotes} ($k$ is any integer)&\textbf{Range}\\\hline
+$y=\tan x$&$\pi$&$x=\dfrac{\pi}{2}+k\pi$ \quad(where $\cos x=0$)&all real numbers\\\hline
+$y=\cot x$&$\pi$&$x=k\pi$ \quad(where $\sin x=0$)&all real numbers\\\hline
+$y=\sec x$&$2\pi$&$x=\dfrac{\pi}{2}+k\pi$ \quad(where $\cos x=0$)&$(-\infty,-1]\cup[1,\infty)$\\\hline
+$y=\csc x$&$2\pi$&$x=k\pi$ \quad(where $\sin x=0$)&$(-\infty,-1]\cup[1,\infty)$\\\hline
+\end{tabular}\end{center}
+
+\key{Period with $bx$ inside ($b>0$): tangent and cotangent $\dfrac{\pi}{b}$, secant and cosecant $\dfrac{2\pi}{b}$.
+To find the asymptotes, set the inside equal to $\dfrac{\pi}{2}+k\pi$ (tan, sec) or $k\pi$ (cot, csc). Solve for $x$.}
+
+\skill{Tangent and cotangent}
+\exfig{Find the period and asymptotes of $y=\tan 2x$.}{
+\rule{0pt}{17pt}\text{period}=\dfrac{\pi}{b}=\dfrac{\pi}{2} & Tangent uses $\pi$, not $2\pi$.\\[4pt]
+\rule{0pt}{17pt}2x=\dfrac{\pi}{2}+k\pi & Set the inside equal to $\dfrac{\pi}{2}+k\pi$.\\[4pt]
+\rule{0pt}{17pt}x=\dfrac{\pi}{4}+\dfrac{k\pi}{2} & Divide every term by 2.}{\begin{tikzpicture}\begin{axis}[ctc,trig format plots=rad,width=5.9cm,height=5cm,axis x line=bottom,axis y line=left,axis line style={-},
+ xmin=-0.7854,xmax=2.3562,ymin=-4,ymax=4,xtick={-0.7854,0,0.7854,1.5708,2.3562},xticklabels={{$-\dfrac{\pi}{4}$},{$0$},{$\dfrac{\pi}{4}$},{$\dfrac{\pi}{2}$},{$\dfrac{3\pi}{4}$}},ytick={-1,0,1},
+ xlabel style={at={(axis description cs:1,0)},anchor=west},ylabel style={at={(axis description cs:0,1)},anchor=south},clip=false]
+\draw[black!70,line width=.6pt] (axis cs:-0.7854,0)--(axis cs:2.3562,0);
+\draw[black!70,line width=.6pt] (axis cs:0,-4)--(axis cs:0,4);
+\draw[orange,dashed,thick] (axis cs:-0.7854,-4)--(axis cs:-0.7854,4);
+\draw[orange,dashed,thick] (axis cs:0.7854,-4)--(axis cs:0.7854,4);
+\draw[orange,dashed,thick] (axis cs:2.3562,-4)--(axis cs:2.3562,4);
+\addplot[domain=-0.6629:0.6629] {tan(2*x)};
+\addplot[domain=0.9079:2.2337] {tan(2*x)};
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(-0.3927,-1) (0,0) (0.3927,1) (1.5708,0)};
+\end{axis}\end{tikzpicture}}
+\ex{Find the period and asymptotes of $y=\tan\dfrac{x}{3}\rule[-11pt]{0pt}{22pt}$.}{
+\rule{0pt}{17pt}\text{period}=\pi\div\dfrac{1}{3}=3\pi & $b=\dfrac{1}{3}$\\[4pt]
+\rule{0pt}{17pt}\dfrac{x}{3}=\dfrac{\pi}{2}+k\pi \;\longrightarrow\; x=\dfrac{3\pi}{2}+3k\pi & Multiply every term by 3.}
+\exfig{Find the period and asymptotes of $y=2\tan\left(x-\dfrac{\pi}{4}\right)\rule[-11pt]{0pt}{22pt}$. Graph one period.}{
+\text{period}=\pi & $b=1$\\
+\rule{0pt}{17pt}x-\dfrac{\pi}{4}=\dfrac{\pi}{2}+k\pi & Set the inside.\\[4pt]
+\rule{0pt}{17pt}x=\dfrac{3\pi}{4}+k\pi & Add $\dfrac{\pi}{4}$.\\[4pt]
+\rule{0pt}{17pt}\left(\dfrac{\pi}{4},0\right),\ \left(\dfrac{\pi}{2},2\right),\ (0,-2) & The 2 stretches the graph up and down.}{\begin{tikzpicture}\begin{axis}[ctc,trig format plots=rad,width=5.9cm,height=5cm,axis x line=bottom,axis y line=left,axis line style={-},
+ xmin=-0.7854,xmax=2.3562,ymin=-6,ymax=6,xtick={-0.7854,0,0.7854,1.5708,2.3562},xticklabels={{$-\dfrac{\pi}{4}$},{$0$},{$\dfrac{\pi}{4}$},{$\dfrac{\pi}{2}$},{$\dfrac{3\pi}{4}$}},ytick={-2,0,2},
+ xlabel style={at={(axis description cs:1,0)},anchor=west},ylabel style={at={(axis description cs:0,1)},anchor=south},clip=false]
+\draw[black!70,line width=.6pt] (axis cs:-0.7854,0)--(axis cs:2.3562,0);
+\draw[black!70,line width=.6pt] (axis cs:0,-6)--(axis cs:0,6);
+\draw[orange,dashed,thick] (axis cs:-0.7854,-6)--(axis cs:-0.7854,6);
+\draw[orange,dashed,thick] (axis cs:2.3562,-6)--(axis cs:2.3562,6);
+\addplot[domain=-0.4636:2.0344] {2*tan(x-pi/4)};
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0,-2) (0.7854,0) (1.5708,2)};
+\end{axis}\end{tikzpicture}}
+\ex{Find the period and asymptotes of $y=\cot\left(x-\dfrac{\pi}{4}\right)\rule[-11pt]{0pt}{22pt}$.}{
+\text{period}=\pi & $b=1$\\
+\rule{0pt}{17pt}x-\dfrac{\pi}{4}=k\pi \;\longrightarrow\; x=\dfrac{\pi}{4}+k\pi & Cotangent: set the inside equal to $k\pi$.}
+\ex{Find the period and asymptotes of $y=3\cot 4x$.}{
+\rule{0pt}{17pt}\text{period}=\dfrac{\pi}{4} & $b=4$. The 3 does not change the period.\\[4pt]
+\rule{0pt}{17pt}4x=k\pi \;\longrightarrow\; x=\dfrac{k\pi}{4} & Divide by 4.}
+\ex{Write a function $y=a\tan bx$ with period $\dfrac{\pi}{4}\rule[-11pt]{0pt}{22pt}$ that passes through $\left(\dfrac{\pi}{16},5\right)\rule[-11pt]{0pt}{22pt}$.}{
+\rule{0pt}{17pt}\dfrac{\pi}{b}=\dfrac{\pi}{4} \;\longrightarrow\; b=4 & The period gives $b$.\\[4pt]
+\rule{0pt}{17pt}5=a\tan\left(4\cdot\dfrac{\pi}{16}\right)=a\tan\dfrac{\pi}{4}=a & The point gives $a$. $\tan\dfrac{\pi}{4}=1$\\[4pt]
+y=5\tan 4x & }
+
+\skill{Secant and cosecant}
+\key{Range of $y=a\sec(bx-c)+d$ or $y=a\csc(bx-c)+d$: \; $\left(-\infty,\ d-|a|\,\right]\cup\left[\,d+|a|,\ \infty\right)$.}
+\exfig{Find the period, asymptotes, and range of $y=2\sec x$.}{
+\text{period}=2\pi & Secant uses $2\pi$. $b=1$\\
+\rule{0pt}{17pt}x=\dfrac{\pi}{2}+k\pi & where $\cos x=0$\\[4pt]
+(-\infty,-2]\cup[2,\infty) & $\sec x\geq 1$ or $\sec x\leq -1$. Multiply by 2.}{\begin{tikzpicture}\begin{axis}[ctc,trig format plots=rad,width=5.9cm,height=5cm,axis x line=bottom,axis y line=left,axis line style={-},
+ xmin=-1.5708,xmax=4.7124,ymin=-6,ymax=6,xtick={-1.5708,0,1.5708,3.1416,4.7124},xticklabels={{$-\dfrac{\pi}{2}$},{$0$},{$\dfrac{\pi}{2}$},{$\pi$},{$\dfrac{3\pi}{2}$}},ytick={-2,0,2},
+ xlabel style={at={(axis description cs:1,0)},anchor=west},ylabel style={at={(axis description cs:0,1)},anchor=south},clip=false]
+\draw[black!70,line width=.6pt] (axis cs:-1.5708,0)--(axis cs:4.7124,0);
+\draw[black!70,line width=.6pt] (axis cs:0,-6)--(axis cs:0,6);
+\draw[orange,dashed,thick] (axis cs:-1.5708,-6)--(axis cs:-1.5708,6);
+\draw[orange,dashed,thick] (axis cs:1.5708,-6)--(axis cs:1.5708,6);
+\draw[orange,dashed,thick] (axis cs:4.7124,-6)--(axis cs:4.7124,6);
+\addplot[domain=-1.231:1.231] {2/cos(x)};
+\addplot[domain=1.9106:4.3726] {2/cos(x)};
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0,2) (3.1416,-2)};
+\end{axis}\end{tikzpicture}}
+\exfig{Find the period, asymptotes, and range of $y=\csc 2x$.}{
+\rule{0pt}{17pt}\text{period}=\dfrac{2\pi}{2}=\pi & $b=2$\\[4pt]
+2x=k\pi & Cosecant: set the inside equal to $k\pi$.\\
+\rule{0pt}{17pt}x=\dfrac{k\pi}{2} & Divide by 2.\\[4pt]
+(-\infty,-1]\cup[1,\infty) & $a=1$, $d=0$}{\begin{tikzpicture}\begin{axis}[ctc,trig format plots=rad,width=5.9cm,height=5cm,axis x line=bottom,axis y line=left,axis line style={-},
+ xmin=0,xmax=3.1416,ymin=-4,ymax=4,xtick={0,0.7854,1.5708,2.3562,3.1416},xticklabels={{$0$},{$\dfrac{\pi}{4}$},{$\dfrac{\pi}{2}$},{$\dfrac{3\pi}{4}$},{$\pi$}},ytick={-1,0,1},
+ xlabel style={at={(axis description cs:1,0)},anchor=west},ylabel style={at={(axis description cs:0,1)},anchor=south},clip=false]
+\draw[black!70,line width=.6pt] (axis cs:0,0)--(axis cs:3.1416,0);
+\draw[orange,dashed,thick] (axis cs:0,-4)--(axis cs:0,4);
+\draw[orange,dashed,thick] (axis cs:1.5708,-4)--(axis cs:1.5708,4);
+\draw[orange,dashed,thick] (axis cs:3.1416,-4)--(axis cs:3.1416,4);
+\addplot[domain=0.1263:1.4445] {1/sin(2*x)};
+\addplot[domain=1.6971:3.0153] {1/sin(2*x)};
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0.7854,1) (2.3562,-1)};
+\end{axis}\end{tikzpicture}}
+\ex{Find the period and asymptotes of $y=\sec 2x$.}{
+\rule{0pt}{17pt}\text{period}=\dfrac{2\pi}{2}=\pi & $b=2$\\[4pt]
+\rule{0pt}{17pt}2x=\dfrac{\pi}{2}+k\pi \;\longrightarrow\; x=\dfrac{\pi}{4}+\dfrac{k\pi}{2} & where $\cos 2x=0$}
+\ex{Find the period, asymptotes, and range of $y=\csc\left(x-\dfrac{\pi}{4}\right)\rule[-11pt]{0pt}{22pt}$.}{
+\text{period}=2\pi & $b=1$\\
+\rule{0pt}{17pt}x-\dfrac{\pi}{4}=k\pi \;\longrightarrow\; x=\dfrac{\pi}{4}+k\pi & where the sine is 0\\[4pt]
+(-\infty,-1]\cup[1,\infty) & A shift right does not change the range.}
+\ex{Find the period, asymptotes, and range of $y=2\sec(3x-\pi)+1$.}{
+\rule{0pt}{17pt}\text{period}=\dfrac{2\pi}{3} & $b=3$\\[4pt]
+\rule{0pt}{17pt}3x-\pi=\dfrac{\pi}{2}+k\pi \;\longrightarrow\; x=\dfrac{\pi}{2}+\dfrac{k\pi}{3} & Add $\pi$, then divide by 3.\\[4pt]
+(-\infty,-1]\cup[3,\infty) & $1-2=-1$ and $1+2=3$}
+
+\begin{practice}
+\pr{Period and asymptotes: $y=\tan x$}{$\pi$; $x=\frac{\pi}{2}+k\pi$}
+\pr{Period and asymptotes: $y=\cot x$}{$\pi$; $x=k\pi$}
+\pr{Period: $y=\tan 3x$}{$\frac{\pi}{3}$}
+\pr{Period: $y=\sec 4x$}{$\frac{\pi}{2}$}
+\pr{Range: $y=\csc x$}{$(-\infty,-1]\cup[1,\infty)$}
+\pr{Range: $y=3\sec x$}{$(-\infty,-3]\cup[3,\infty)$}
+\pr{Period and asymptotes: $y=\tan\dfrac{x}{2}\rule[-11pt]{0pt}{22pt}$}{$2\pi$; $x=\pi+2k\pi$}
+\pr{Period and asymptotes: $y=\cot 2x$}{$\frac{\pi}{2}$; $x=\frac{k\pi}{2}$}
+\pr{Period and asymptotes: $y=\tan\left(x-\dfrac{\pi}{3}\right)\rule[-11pt]{0pt}{22pt}$}{$\pi$; $x=\frac{5\pi}{6}+k\pi$}
+\pr{Period and asymptotes: $y=\cot\left(x+\dfrac{\pi}{6}\right)\rule[-11pt]{0pt}{22pt}$}{$\pi$; $x=-\frac{\pi}{6}+k\pi$}
+\pr{Period and asymptotes: $y=\sec 3x$}{$\frac{2\pi}{3}$; $x=\frac{\pi}{6}+\frac{k\pi}{3}$}
+\pr{Period, asymptotes, and range: $y=4\csc 2x$}{$\pi$; $x=\frac{k\pi}{2}$; $(-\infty,-4]\cup[4,\infty)$}
+\pr{Period, asymptotes, and range: $y=2\csc x-3$}{$2\pi$; $x=k\pi$; $(-\infty,-5]\cup[-1,\infty)$}
+\pr{Write $y=a\tan bx$ with period $\dfrac{\pi}{2}\rule[-11pt]{0pt}{22pt}$ through $\left(\dfrac{\pi}{8},3\right)\rule[-11pt]{0pt}{22pt}$.}{$y=3\tan 2x$}
+\pr{Graph $y=\tan x$ from $-\dfrac{\pi}{2}\rule[-11pt]{0pt}{22pt}$ to $\dfrac{\pi}{2}\rule[-11pt]{0pt}{22pt}$. Mark 3 points and 2 asymptotes.}{points $(-\frac{\pi}{4},-1),(0,0),(\frac{\pi}{4},1)$; asymptotes $x=\pm\frac{\pi}{2}$}
+\pr{Why does $y=\csc x$ have an asymptote wherever $\sin x=0$?}{$\csc x=\frac{1}{\sin x}$, and we cannot divide by 0; near these points the fraction grows without end}
+\end{practice}

@@ -1,0 +1,101 @@
+\chap{4}{Fractions}
+\topic{4.1}{Equivalent Fractions}
+\setlength{\extrarowheight}{6pt}
+\begin{definitions}
+\defn{Fraction}{``A part of a whole, expressed as a number divided by another number.''}{Archimedes Standards}
+\plain{$\frac{3}{4}$ means $3\div 4$. It can also be more than one whole, like $\frac{7}{3}$.}
+\defn{Numerator}{``The number on the top of a fraction representing the number of selected equal-sized parts.''}{Archimedes Standards}
+\defn{Denominator}{``The number on the bottom of a fraction representing the number of equal-sized parts the whole is broken into.'' It is never 0.}{Archimedes Standards}
+\defn{Equivalent fractions}{Fractions with the same value. ``\ldots a fraction still preserves its value, when we multiply both its terms, or its numerator and denominator, by the same number.''}{Euler, \emph{Elements of Algebra}, Part I, Art.~89}
+\defn{Lowest terms}{A fraction is in lowest terms when 1 is the only number that divides both the numerator and the denominator.}{}
+\end{definitions}
+
+\key{Multiply or divide the top \textbf{and} the bottom by the same number (not 0). The value stays the same.}
+
+\begin{center}
+\begin{tikzpicture}[xscale=.95,yscale=.5]
+\fill[navy!25](0,0)rectangle(4,1);\draw[thick,navy](0,0)rectangle(6,1);\foreach \x in {2,4}\draw[navy](\x,0)--(\x,1);\node[right] at(6.1,.5){$\dfrac{2}{3}$};
+\fill[navy!25](0,-2.6)rectangle(4,-1.6);\draw[thick,navy](0,-2.6)rectangle(6,-1.6);\foreach \x in {1,2,3,4,5}\draw[navy](\x,-2.6)--(\x,-1.6);\node[right] at(6.1,-2.1){$\dfrac{4}{6}$};
+\node[right] at(7.6,-.8){$\dfrac{2}{3}=\dfrac{2\times 2}{3\times 2}=\dfrac{4}{6}$};
+\end{tikzpicture}\end{center}
+
+\skill{Simplifying to lowest terms}
+\ex{Simplify $\dfrac{12}{18}$.}{
+\text{GCF of 12 and 18 is 6} & Greatest number that divides both.\\
+\dfrac{12\div 6}{18\div 6}=\dfrac{2}{3} & Divide top and bottom by 6.}
+\ex{Simplify $\dfrac{25}{100}$.}{
+\dfrac{25\div 25}{100\div 25}=\dfrac{1}{4} & GCF is 25.}
+\ex{Simplify $\dfrac{45}{60}$.}{
+\dfrac{45\div 15}{60\div 15}=\dfrac{3}{4} & GCF is 15.}
+\ex{Simplify $\dfrac{84}{126}$.}{
+\dfrac{84\div 2}{126\div 2}=\dfrac{42\div 21}{63\div 21}=\dfrac{2}{3} & You can divide more than once: by 2, then by 21.}
+
+\skill{Finding a missing number}
+\ex{Find the missing number: $\dfrac{2}{5}=\dfrac{?}{20}$}{
+5\times 4=20 & The bottom was multiplied by 4.\\
+\dfrac{2\times 4}{5\times 4}=\dfrac{8}{20} & Multiply the top by 4. The missing number is 8.}
+\ex{Find the missing number: $\dfrac{3}{7}=\dfrac{18}{?}$}{
+\dfrac{3\times 6}{7\times 6}=\dfrac{18}{42} & Top: $3\times 6=18$. The missing number is 42.}
+\ex{Find the missing number: $\dfrac{24}{44}=\dfrac{6}{?}$}{
+\dfrac{24\div 4}{44\div 4}=\dfrac{6}{11} & Top: $24\div 4=6$. The missing number is 11.}
+
+\skill{Are the fractions equivalent?}
+\key{\textbf{Cross multiply.} $\dfrac{a}{b}=\dfrac{c}{d}$ when $a\times d=b\times c$.}
+\ex{Is $\dfrac{3}{4}=\dfrac{9}{12}$?}{
+3\times 12=36 & Top left times bottom right.\\
+4\times 9=36 & Bottom left times top right.\\
+\text{Yes} & The products are equal.}
+\ex{Is $\dfrac{4}{6}=\dfrac{6}{8}$?}{
+4\times 8=32 \qquad 6\times 6=36 & Different products.\\
+\text{No} &}
+\ex{Is $\dfrac{8}{12}=\dfrac{14}{21}$?}{
+8\times 21=168 \qquad 12\times 14=168 & Equal products.\\
+\text{Yes} &}
+
+\skill{Improper fractions and mixed numbers}
+\begin{definitions}
+\defn{Improper fraction}{The numerator is greater than or equal to the denominator. Its value is 1 or more. Example: $\frac{7}{3}$.}{}
+\defn{Mixed number}{A whole number and a proper fraction added together. Example: $2\frac{1}{3}$ means $2+\frac{1}{3}$.}{}
+\end{definitions}
+\exfig{Write $\dfrac{7}{3}$ as a mixed number.}{
+7\div 3=2\text{ R }1 & Divide top by bottom.\\
+\dfrac{7}{3}=2\dfrac{1}{3} & Quotient, then remainder over 3.}{\begin{tikzpicture}[scale=.62]\foreach \c/\n in {0/3,2.1/3,4.2/1}{\foreach \k in {1,2,3}{\ifnum\k>\n\else\fill[navy!25](\c,0)--++(90-120*\k+120:0.9) arc(90-120*\k+120:90-120*\k:0.9)--cycle;\fi}\draw[thick,navy](\c,0)circle(.9);\foreach \a in {90,-30,210}\draw[navy](\c,0)--++(\a:.9);}\end{tikzpicture}}
+\ex{Write $\dfrac{29}{6}$ as a mixed number.}{
+\dfrac{29}{6}=4\dfrac{5}{6} & $29\div 6=4$ R 5}
+\ex{Write $3\dfrac{3}{4}$ as an improper fraction.}{
+3\times 4+3=15 & Whole number times bottom, plus top.\\
+3\dfrac{3}{4}=\dfrac{15}{4} & Keep the denominator 4.}
+\ex{Write $5\dfrac{2}{7}$ as an improper fraction.}{
+5\dfrac{2}{7}=\dfrac{5\times 7+2}{7}=\dfrac{37}{7} & $35+2=37$}
+
+\skill{Comparing and ordering}
+\key{Write the fractions with the same denominator. Use the LCM of the denominators. Then compare the numerators.}
+\ex{Which is greater, $\dfrac{5}{8}$ or $\dfrac{3}{5}$?}{
+\dfrac{5}{8}=\dfrac{25}{40} \qquad \dfrac{3}{5}=\dfrac{24}{40} & LCM of 8 and 5 is 40.\\
+\dfrac{5}{8}>\dfrac{3}{5} & $25>24$}
+\ex{Which is greater, $\dfrac{4}{9}$ or $\dfrac{5}{11}$?}{
+\dfrac{4}{9}=\dfrac{44}{99} \qquad \dfrac{5}{11}=\dfrac{45}{99} & LCM of 9 and 11 is 99.\\
+\dfrac{5}{11}>\dfrac{4}{9} & $45>44$}
+\ex{Order from least to greatest: \; $\dfrac{3}{4},\; \dfrac{5}{6},\; \dfrac{7}{12}$}{
+\dfrac{3}{4}=\dfrac{9}{12} \qquad \dfrac{5}{6}=\dfrac{10}{12} \qquad \dfrac{7}{12} & LCM of 4, 6, and 12 is 12.\\
+\dfrac{7}{12}<\dfrac{3}{4}<\dfrac{5}{6} & $7<9<10$}
+
+\begin{practice}
+\pr{Simplify $\dfrac{36}{48}$}{$\dfrac{3}{4}$}
+\pr{Simplify $\dfrac{14}{35}$}{$\dfrac{2}{5}$}
+\pr{Simplify $\dfrac{54}{90}$}{$\dfrac{3}{5}$}
+\pr{Find the missing number: $\dfrac{5}{8}=\dfrac{?}{56}$}{35}
+\pr{Find the missing number: $\dfrac{4}{9}=\dfrac{?}{45}$}{20}
+\pr{Find the missing number: $\dfrac{6}{11}=\dfrac{24}{?}$}{44}
+\pr{Is $\dfrac{2}{3}=\dfrac{10}{15}$?}{yes ($30=30$)}
+\pr{Is $\dfrac{5}{7}=\dfrac{15}{20}$?}{no ($100\neq 105$)}
+\pr{Write $\dfrac{17}{5}$ as a mixed number.}{$3\dfrac{2}{5}$}
+\pr{Write $\dfrac{47}{6}$ as a mixed number.}{$7\dfrac{5}{6}$}
+\pr{Write $2\dfrac{5}{8}$ as an improper fraction.}{$\dfrac{21}{8}$}
+\pr{Write $6\dfrac{2}{3}$ as an improper fraction.}{$\dfrac{20}{3}$}
+\pr{Which is greater, $\dfrac{3}{8}$ or $\dfrac{2}{5}$?}{$\dfrac{2}{5}$}
+\pr{Which is greater, $\dfrac{7}{9}$ or $\dfrac{3}{4}$?}{$\dfrac{7}{9}$}
+\pr{Order least to greatest: $\dfrac{3}{5},\; \dfrac{7}{10},\; \dfrac{2}{3}$}{$\dfrac{3}{5},\; \dfrac{2}{3},\; \dfrac{7}{10}$}
+\pr{Order least to greatest: $\dfrac{1}{2},\; \dfrac{3}{8},\; \dfrac{5}{12}$}{$\dfrac{3}{8},\; \dfrac{5}{12},\; \dfrac{1}{2}$}
+\end{practice}
+\setlength{\extrarowheight}{0pt}

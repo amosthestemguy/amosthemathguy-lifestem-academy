@@ -1,0 +1,82 @@
+\topic{81}{The Number \texorpdfstring{$e$}{e} and Natural Exponential Functions}
+
+\begin{definitions}
+\defn{The number $e$}{The number that $\left(1+\frac1n\right)^n$ gets closer and closer to as $n$ grows. It is irrational: $e=2.71828\ldots$ Leonhard Euler gave it the name $e$.}{}
+\defn{Natural exponential function}{$f(x)=e^x$. Its base is $e$. Because $e>1$, it shows growth.}{}
+\defn{Continuous growth}{Growth that happens at every instant: \; $A=Pe^{rt}$. If $r$ is negative, it is continuous decay.}{}
+\end{definitions}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|*{6}{>{\centering\arraybackslash}p{.105\linewidth}|}}\hline
+\rowcolor{tint}$n$&1&10&100&1,000&10,000&100,000\\\hline
+$\left(1+\frac1n\right)^n$&2&2.59374&2.70481&2.71692&2.71815&2.71827\\\hline
+\end{tabular}\end{center}
+
+\key{Treat $e$ like any other base: $e^0=1$, $e^1=e$, $e^{-x}=\dfrac{1}{e^x}$. Use the $e^x$ key on the calculator for decimals.}
+
+\skill{Powers of $e$}
+\ex{Evaluate $e^0$, $e^2$ and $e^{-1}$. Round to 3 decimals.}{
+e^0=1 & Exact. Any base to the power 0 is 1.\\
+e^2\approx 7.389 & Use the $e^x$ key.\\
+e^{-1}=\frac1e\approx 0.368 & Reciprocal. Small, but still positive.}
+\ex{For $f(x)=4e^x$, find $f(0)$ and $f(1)$. Round to 3 decimals.}{
+f(0)=4e^0=4 & Power first, then multiply by 4.\\
+f(1)=4e\approx 10.873 & $4\times 2.71828$}
+\ex{For $f(x)=10e^{-0.5x}$, find $f(4)$. Round to 3 decimals.}{
+f(4)=10e^{-0.5(4)}=10e^{-2}\approx 1.353 & Work out the exponent first.}
+\ex{Simplify $\dfrac{e^5\cdot e^2}{e^3}$.}{
+\frac{e^{5+2}}{e^3}=e^{7-3}=e^4 & Same exponent rules as any base.}
+
+\skill{Graphs}
+\exfig{Graph $y=e^x$ and $y=e^{-x}$ together.}{
+\begin{array}{r|cc}x&e^x&e^{-x}\\\hline -2&0.14&7.39\\ -1&0.37&2.72\\ 0&1&1\\ 1&2.72&0.37\\ 2&7.39&0.14\end{array} & $e^x$ is growth.\newline $e^{-x}$ is decay.\\
+(0,1) & They cross here.\\
+y=0 & Both have this asymptote.}{%
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6.2cm,xmin=-4,xmax=4,ymin=-1,ymax=9,xtick={-3,-1,1,3},ytick={2,4,6,8}]
+\addplot[domain=-3.8:2.1]{exp(x)};\addplot[orange,domain=-2.1:3.8]{exp(-x)};
+\node[font=\scriptsize,navy] at (axis cs:2.75,7) {$e^x$};\node[font=\scriptsize,orange] at (axis cs:-2.8,7) {$e^{-x}$};
+\addplot[only marks,mark size=1.6pt] coordinates{(0,1)};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y=e^x+2$. Give the asymptote and $y$-intercept.}{
+y=2 & The graph of $e^x$ moves up 2, and so does its asymptote.\\
+(0,3) & $e^0+2=1+2=3$\\
+y>2 & Range}{%
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.4cm,xmin=-4,xmax=4,ymin=-1,ymax=9,xtick={-3,-1,1,3},ytick={2,4,6,8}]
+\addplot[domain=-3.8:1.9]{exp(x)+2};\addplot[orange,dashed,domain=-3.8:3.7]{2};
+\addplot[only marks,mark size=1.6pt] coordinates{(0,3)};\end{axis}\end{tikzpicture}}
+\ex{Give the asymptote and $y$-intercept of $y=5e^{-x}-1$. Is it growth or decay?}{
+y=-1 & $5e^{-x}$ gets close to 0, so $y$ gets close to $-1$.\\
+(0,4),\quad\text{decay} & $5e^0-1=4$. The exponent is $-x$, so the graph falls.}
+
+\skill{Continuous growth and decay}
+\ex{\$2,000 is invested at 4.5\% compounded continuously. Find the value after 6 years.}{
+A=Pe^{rt} & Continuous growth formula.\\
+A=2{,}000e^{0.045(6)} & $P=2{,}000$, $r=0.045$, $t=6$\\
+A=2{,}000e^{0.27} & Multiply the exponent first.\\
+A\approx \$2{,}619.93 & Use the $e^x$ key, then multiply.}
+\ex{A culture of 150 bacteria grows continuously at 35\% per hour. Find the number after 8 hours.}{
+A=150e^{0.35(8)}=150e^{2.8}\approx 2{,}466.7 & $r=0.35$, $t=8$\\
+\text{about 2,467 bacteria} & Round to a whole number.}
+\ex{A 90 mg dose decays continuously at 12\% per hour. How much is left after 5 hours?}{
+A=90e^{-0.12(5)}=90e^{-0.6}\approx 49.39\text{ mg} & Decay: $r=-0.12$}
+\ex{Coffee cools so that $T=70+120e^{-0.05t}$ (${}^\circ$F, $t$ in minutes). Find $T$ when $t=0$ and when $t=15$.}{
+T(0)=70+120e^0=190\,{}^\circ\text{F} & Starting temperature.\\
+T(15)=70+120e^{-0.75}\approx 126.68\,{}^\circ\text{F} & $-0.05(15)=-0.75$}
+
+\begin{practice}
+\pr{Write $e$ to 3 decimal places.}{2.718}
+\pr{Evaluate $e^3$ to 3 decimals.}{20.086}
+\pr{Evaluate $e^{0.5}$ to 4 decimals.}{1.6487}
+\pr{Evaluate $e^{-2}$ to 3 decimals.}{0.135}
+\pr{$f(x)=6e^x$. Find $f(0)$.}{6}
+\pr{$f(x)=20e^{-0.1x}$. Find $f(10)$ to 3 decimals.}{7.358}
+\pr{Simplify $\dfrac{e^6}{e^2\cdot e}$.}{$e^3$}
+\pr{Is $y=3e^{-x}$ growth or decay?}{decay}
+\pr{Asymptote of $y=e^x-4$}{$y=-4$}
+\pr{$y$-intercept of $y=2e^x+3$}{$(0,5)$}
+\pr{\$800 at 3\% compounded continuously. Find the value after 5 years.}{\$929.47}
+\pr{\$1,500 at 4\% compounded continuously. Find the value after 6 years.}{\$1,906.87}
+\pr{A culture of 200 cells grows continuously at 30\% per hour. Find the number after 6 hours.}{about 1,210 cells}
+\pr{A 50 g sample decays continuously at 8\% per year. How much is left after 10 years? Round to 2 decimals.}{22.47 g}
+\pr{Soup cools so that $T=68+110e^{-0.04t}$ (${}^\circ$F, $t$ in minutes). Find $T$ when $t=20$, to 2 decimals.}{$117.43\,{}^\circ$F}
+\pr{Which is greater after 10 years: \$5,000 at 6\% compounded continuously, or \$5,000 at 6\% compounded once a year? By how much?}{continuous, by \$156.35}
+\end{practice}

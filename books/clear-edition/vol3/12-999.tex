@@ -1,0 +1,66 @@
+\topic{}{Word Problems}
+
+\exfig{A triangular park has a straight path that joins the midpoints of two sides. The third side is 340 m. How long is the path?}{
+\text{path}=\tfrac12\,(\text{third side}) & The path is a midsegment.\\
+\tfrac12(340)=170 & \\
+170\text{ m} & }{
+\begin{tikzpicture}
+\draw[thick,navy] (1.86,2.6)--(0,0)--(4.53,0)--cycle;
+\draw[thick,orange] (0.93,1.3)--(3.19,1.3);
+\draw[orange,thick] (1.47,1.89)--(1.31,2.01);
+\draw[orange,thick] (0.55,0.59)--(0.38,0.71);
+\draw[orange,thick] (2.56,2.05)--(2.42,1.91);
+\draw[orange,thick] (2.62,1.99)--(2.48,1.85);
+\draw[orange,thick] (3.9,0.75)--(3.76,0.61);
+\draw[orange,thick] (3.96,0.69)--(3.82,0.55);
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (2.26,0) {$340\text{ m}$};
+\node[font=\footnotesize,anchor=south,inner sep=2.5pt] at (2.06,1.3) {$?$};
+\end{tikzpicture}}
+\exfig{Three towns are at $A(0,0)$, $B(8,0)$ and $C(0,6)$ on a map in kilometers. A tower must be the same distance from all three. Where does it go? How far is it from each town?}{
+\text{\ensuremath{\overline{AB}}: }x=4,\quad \text{\ensuremath{\overline{AC}}: }y=3 & Perpendicular bisectors\\
+(4,3) & Circumcenter\\
+\sqrt{4^2+3^2}=5 & Distance to $(0,0)$\\
+\text{at }(4,3),\ 5\text{ km from each} & }{
+\begin{tikzpicture}\begin{axis}[ctc,axis equal image,width=5.2cm,height=5.2cm,xmin=-1,xmax=9,ymin=-1,ymax=7,xtick distance=2,ytick distance=2,clip=false,xlabel style={anchor=west},ylabel style={anchor=south}]
+\draw[thick,navy] (axis cs:0,0)--(axis cs:8,0)--(axis cs:0,6)--cycle;
+\draw[dashed,orange,thick] (axis cs:4,-0.6)--(axis cs:4,6.5);
+\draw[dashed,orange,thick] (axis cs:-0.6,3)--(axis cs:8.5,3);
+\fill[navy] (axis cs:0,0) circle(1.6pt);
+\node[font=\scriptsize,anchor=45,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:0,0) {$A$};
+\fill[navy] (axis cs:8,0) circle(1.6pt);
+\node[font=\scriptsize,anchor=225,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:8,0) {$B$};
+\fill[navy] (axis cs:0,6) circle(1.6pt);
+\node[font=\scriptsize,anchor=225,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:0,6) {$C$};
+\fill[navy] (axis cs:4,3) circle(1.6pt);
+\node[font=\scriptsize,anchor=225,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:4,3) {$T$};
+\end{axis}\end{tikzpicture}}
+\exfig{A courtyard is a right triangle with sides 9 m, 12 m and 15 m. The largest possible circular fountain is built in it. Where is the center? What is the radius?}{
+\text{center: the incenter} & Same distance from all three walls\\
+r=\tfrac{9+12-15}{2} & Right triangle: $r=\frac{a+b-c}{2}$\\
+r=3\text{ m} & }{
+\begin{tikzpicture}
+\draw[thick,navy] (0,2.8)--(0,0)--(3.73,0)--cycle;
+\draw[thick,navy] (0.93,0.93)--(0.93,0);
+\draw[orange,thick] (0.93,0.93) circle(0.93);
+\draw[side] (0,0.2)--(0.2,0.2)--(0.2,0);
+\draw[side] (0.93,0.2)--(1.13,0.2)--(1.13,0);
+\node[font=\footnotesize,anchor=east,inner sep=2.5pt] at (0,1.4) {$9\text{ m}$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (1.87,0) {$12\text{ m}$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (1.87,1.4) {$15\text{ m}$};
+\node[font=\footnotesize,anchor=east,inner sep=2.5pt] at (0.93,0.47) {$r$};
+\fill[navy] (0.93,0.93) circle(1.5pt);
+\node[font=\footnotesize,anchor=240,inner sep=2.5pt] at (0.93,0.93) {$I$};
+\end{tikzpicture}}
+
+\begin{practice}
+\pr{A path in a triangular garden joins the midpoints of two sides. It is 112 m long. How long is the side it is parallel to?}{224 m}
+\pr{A roof frame is a triangle with base 36 ft. A beam joins the midpoints of the two sloping sides. How long is the beam?}{18 ft}
+\pr{Three farms are at $(0,0)$, $(10,0)$ and $(0,24)$, in kilometers. A well must be the same distance from all three. Where does it go, and how far is it from each farm?}{$(5,12)$; 13 km}
+\pr{A lawn is a right triangle with sides 8 m, 15 m and 17 m. A sprinkler stands at the same distance from all three sides. Find that distance.}{3 m}
+\pr{A metal triangle has corners $(0,0)$, $(12,0)$ and $(6,9)$, in centimeters. It balances on a pin at its centroid. Where does the pin go?}{$(6,3)$}
+\pr{A cardboard triangle has a median 18 cm long. The triangle balances at its centroid. How far from the vertex, along the median, is that point?}{12 cm}
+\pr{Two straight paths leave the same corner of a park. One is 40 ft long and one is 65 ft long. A third straight path joins their far ends. Find its possible lengths $x$. Can it be 24 ft?}{$25\text{ ft}<x<105\text{ ft}$; no}
+\pr{A plane flies 300 miles, turns, and flies 120 miles more. Its path and the line back to the start make a triangle. Find the possible distances $d$ from the start.}{$180\text{ mi}<d<420\text{ mi}$}
+\pr{Two groups leave the same camp. Each walks 6 km, turns, and walks 4 km. The angle between the two parts of the walk is $140^\circ$ for group 1 and $125^\circ$ for group 2. Which group ends farther from camp?}{group 1 (Hinge Theorem)}
+\pr{A clock has an hour hand 3 in long and a minute hand 4 in long. The angle between the hands is $60^\circ$ at 2:00 and $150^\circ$ at 5:00. At which time are the tips farther apart?}{5:00 (Hinge Theorem)}
+\end{practice}

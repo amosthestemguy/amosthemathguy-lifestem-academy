@@ -1,0 +1,94 @@
+\topic{5.7}{Introduction to Square Roots}
+
+\begin{definitions}
+\defn{Square root}{``The square root of a given number is that number whose square is equal to the given number.''}{Euler, \emph{Elements of Algebra}, Part I, Art.~123}
+\plain{$5^2=25$, so 5 is a square root of 25. So is $-5$, because $(-5)^2=25$.}
+\defn{Radical sign $\sqrt{\phantom{a}}$}{$\sqrt{a}$ means the square root of $a$ that is not negative. $\sqrt{25}=5$, not $-5$.}{}
+\defn{Radicand}{``The number or expression under the radical symbol.''}{Archimedes Standards}
+\defn{Perfect square}{The square of a whole number.}{}
+\end{definitions}
+
+\key{To find $\sqrt{a}$, ask: which number times itself is $a$? \; Learn these squares.}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{|>{\columncolor{tint}}c|*{15}{c|}}\hline
+$n$&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\\hline
+$n^2$&1&4&9&16&25&36&49&64&81&100&121&144&169&196&225\\\hline
+\end{tabular}\end{center}
+
+\skill{Square roots of perfect squares}
+\exfig{Find $\sqrt{25}$.}{
+?\times ?=25 & Which number times itself is 25?\\
+5\times 5=25 & 5 works.\\
+\sqrt{25}=5 & A square with area 25 has side 5.}{
+\begin{tikzpicture}[scale=.44,font=\small]\fill[tint](0,0)rectangle(5,5);\draw[rulec,step=1](0,0)grid(5,5);\draw[thick,navy](0,0)rectangle(5,5);\node[below,navy]at(2.5,0){5};\node[left,navy]at(0,2.5){5};\node[navy]at(2.5,2.5){Area 25};\end{tikzpicture}}
+\ex{Find $\sqrt{81}$.}{
+\sqrt{81}=9 & $9\times 9=81$}
+\ex{Find $\sqrt{196}$.}{
+\sqrt{196}=14 & $14\times 14=196$}
+\ex{Find $\sqrt{0}$.}{
+\sqrt{0}=0 & $0\times 0=0$}
+
+\skill{Negatives, fractions and decimals}
+\ex{Find $-\sqrt{25}$.}{
+-\sqrt{25}=-(5)=-5 & Find the root first. Then write the negative sign.}
+\ex{Find $\sqrt{-25}$.}{
+\text{not a real number} & $5^2=25$ and $(-5)^2=25$. No real number squared gives $-25$.}
+\ex{Find $\sqrt{\frac{49}{100}}$.}{
+\rule[-2.7ex]{0pt}{6.6ex}\sqrt{\dfrac{49}{100}}=\dfrac{\sqrt{49}}{\sqrt{100}}=\dfrac{7}{10} & Take the root of the top and of the bottom.}
+\ex{Find $\sqrt{0.64}$.}{
+\sqrt{0.64}=0.8 & $0.8\times 0.8=0.64$}
+\ex{Find $\sqrt{0.0004}$.}{
+\sqrt{0.0004}=0.02 & $0.02\times 0.02=0.0004$}
+
+\skill{Estimating square roots}
+\key{If the radicand is not a perfect square, find the perfect squares just below it and just above it.}
+\exfig{Between which two whole numbers is $\sqrt{58}$?}{
+49<58<64 & Perfect squares on each side of 58.\\
+\sqrt{49}<\sqrt{58}<\sqrt{64} & Take the square roots.\\
+7<\sqrt{58}<8 & Between 7 and 8.}{
+\begin{tikzpicture}[scale=1.7,font=\scriptsize]\draw[navy,thick,Stealth-Stealth](6.6,0)--(8.4,0);\foreach\x/\l in{7/49,8/64}{\draw[navy,thick](\x,.07)--(\x,-.07);\node[below,navy]at(\x,-.07){$\x=\sqrt{\l}$};}\fill[orange](7.6158,0)circle(1.1pt);\node[above,orange]at(7.6158,.05){$\sqrt{58}$};\end{tikzpicture}}
+\ex{Estimate $\sqrt{58}$ to the nearest tenth.}{
+7.6^2=57.76 \qquad 7.7^2=59.29 & Try tenths. 58 is between them.\\
+7.65^2=58.5225>58 & Try halfway. It is too big, so $\sqrt{58}$ is closer to 7.6.\\
+\sqrt{58}\approx 7.6 & $\approx$ means ``is about.''}
+\ex{Between which two whole numbers is $\sqrt{90}$?}{
+81<90<100 \quad\Rightarrow\quad 9<\sqrt{90}<10 & $9^2=81$ and $10^2=100$}
+\ex{Estimate $\sqrt{20}$ to the nearest whole number.}{
+4<\sqrt{20}<5 & $16<20<25$\\
+4.5^2=20.25>20 \quad\Rightarrow\quad \sqrt{20}\approx 4 & Halfway is too big, so round down.}
+\ex{Estimate $\sqrt{45}$ to the nearest whole number.}{
+6<\sqrt{45}<7 & $36<45<49$\\
+6.5^2=42.25<45 \quad\Rightarrow\quad \sqrt{45}\approx 7 & Halfway is too small, so round up.}
+
+\skill{Expressions with square roots}
+\key{The radical sign is a grouping symbol. Do the work under it first.}
+\ex{Evaluate: \; $\sqrt{36+64}$}{
+\sqrt{36+64}=\sqrt{100}=10 & Add under the radical first.}
+\ex{Evaluate: \; $\sqrt{36}+\sqrt{64}$}{
+\sqrt{36}+\sqrt{64}=6+8=14 & Two radicals: find each root, then add.\newline 14 is not 10, so $\sqrt{a+b}\neq\sqrt{a}+\sqrt{b}$.}
+\ex{Evaluate: \; $\sqrt{100-36}$}{
+\sqrt{100-36}=\sqrt{64}=8 & Subtract first.}
+\ex{Evaluate: \; $3\sqrt{49}-2$}{
+3(7)-2=21-2=19 & Root, then multiply, then subtract.}
+\ex{Evaluate: \; $\left(\sqrt{13}\right)^2$}{
+\left(\sqrt{13}\right)^2=13 & Squaring undoes the square root.}
+
+\begin{practice}
+\pr{$\sqrt{144}$}{12}
+\pr{$\sqrt{225}$}{15}
+\pr{$-\sqrt{81}$}{$-9$}
+\pr{$\sqrt{-16}$}{not a real number}
+\pr{$\sqrt{\dfrac{1}{9}}$}{$\dfrac{1}{3}$}
+\pr{$\sqrt{\dfrac{25}{64}}$}{$\dfrac{5}{8}$}
+\pr{$\sqrt{0.49}$}{0.7}
+\pr{$\sqrt{2.25}$}{1.5}
+\pr{Between which two whole numbers is $\sqrt{130}$?}{11 and 12}
+\pr{Estimate $\sqrt{40}$ to the nearest whole number.}{6}
+\pr{Estimate $\sqrt{50}$ to the nearest tenth.}{7.1}
+\pr{$\sqrt{9+16}$}{5}
+\pr{$\sqrt{9}+\sqrt{16}$}{7}
+\pr{$\sqrt{9}\cdot\sqrt{16}$}{12}
+\pr{$5\sqrt{4}-3$}{7}
+\pr{$\left(\sqrt{21}\right)^2$}{21}
+\end{practice}

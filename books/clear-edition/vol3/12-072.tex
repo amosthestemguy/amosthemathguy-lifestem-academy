@@ -1,0 +1,237 @@
+\chap[Geometry]{5}{Relationships Within Triangles}
+\topic{72}{Midsegment Theorem and Coordinate Proof}
+
+\begin{definitions}
+\defn{Parallel lines}{``Parallel straight lines are straight lines which, being in the same plane and being produced indefinitely in both directions, do not meet one another in either direction.''}{Euclid, \emph{Elements}, Book I, Def.~23}
+\plain{lines in the same plane that never meet. The symbol is $\parallel$. Parallel lines have equal slopes.}
+\defn{Midpoint}{The point that divides a segment into two equal parts.}{}
+\defn{Midsegment}{A segment that joins the midpoints of two sides of a triangle. Every triangle has three.}{}
+\defn{Coordinate proof}{A proof that puts the figure on the coordinate plane and uses the midpoint, slope and distance formulas.}{}
+\end{definitions}
+
+\key{\textbf{Midsegment Theorem.} A midsegment is parallel to the third side and half as long.
+\[\text{midsegment}=\tfrac12\,(\text{third side})\qquad\qquad \text{third side}=2\,(\text{midsegment})\]}
+
+\skill{Lengths}
+\exfig{$D$ and $E$ are midpoints and $BC=18$. Find $DE$.}{
+\text{\ensuremath{\overline{DE}} is a midsegment} & It joins two midpoints.\\
+\text{third side}=BC & $D$ and $E$ are not on \ensuremath{\overline{BC}}.\\
+DE=\tfrac12\,BC & Midsegment Theorem\\
+DE=\tfrac12(18)=9 & }{
+\begin{tikzpicture}
+\draw[thick,navy] (1.9,2.72)--(0,0)--(4.6,0)--cycle;
+\draw[thick,orange] (0.95,1.36)--(3.25,1.36);
+\draw[orange,thick] (1.51,1.99)--(1.34,2.1);
+\draw[orange,thick] (0.56,0.62)--(0.39,0.74);
+\draw[orange,thick] (2.62,2.14)--(2.48,2);
+\draw[orange,thick] (2.68,2.08)--(2.53,1.94);
+\draw[orange,thick] (3.97,0.78)--(3.83,0.64);
+\draw[orange,thick] (4.02,0.72)--(3.88,0.58);
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (2.3,0) {$18$};
+\node[font=\footnotesize,anchor=south,inner sep=2.5pt] at (2.1,1.36) {$?$};
+\node[font=\footnotesize,anchor=278.3,inner sep=2.5pt] at (1.9,2.72) {$A$};
+\node[font=\footnotesize,anchor=22.73,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=159.53,inner sep=2.5pt] at (4.6,0) {$C$};
+\node[font=\footnotesize,anchor=0,inner sep=2.5pt] at (0.95,1.36) {$D$};
+\node[font=\footnotesize,anchor=180,inner sep=2.5pt] at (3.25,1.36) {$E$};
+\end{tikzpicture}}
+\ex{$D$ and $E$ are the midpoints of \ensuremath{\overline{AB}} and \ensuremath{\overline{AC}}, and $DE=7$. Find $BC$.}{
+BC=2\cdot DE=2(7)=14 & The third side is twice the midsegment.}
+\exfig{$D$ and $E$ are midpoints, $DE=3x+1$ and $BC=5x+16$. Find $DE$ and $BC$.}{
+2(3x+1)=5x+16 & $2\cdot DE=BC$\\
+6x+2=5x+16 & Multiply.\\
+x=14 & Subtract $5x$. Subtract 2.\\
+DE=3(14)+1=43 & \\
+BC=5(14)+16=86 & Check: $2(43)=86$}{
+\begin{tikzpicture}
+\draw[thick,navy] (2.13,2.81)--(0,0)--(4.6,0)--cycle;
+\draw[thick,orange] (1.07,1.41)--(3.37,1.41);
+\draw[orange,thick] (1.68,2.05)--(1.52,2.17);
+\draw[orange,thick] (0.61,0.64)--(0.45,0.76);
+\draw[orange,thick] (2.8,2.21)--(2.65,2.08);
+\draw[orange,thick] (2.85,2.15)--(2.7,2.01);
+\draw[orange,thick] (4.03,0.8)--(3.88,0.67);
+\draw[orange,thick] (4.08,0.74)--(3.93,0.61);
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (2.3,0) {$5x+16$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (2.22,1.41) {$3x+1$};
+\node[font=\footnotesize,anchor=273.44,inner sep=2.5pt] at (2.13,2.81) {$A$};
+\node[font=\footnotesize,anchor=22.69,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=158.29,inner sep=2.5pt] at (4.6,0) {$C$};
+\node[font=\footnotesize,anchor=0,inner sep=2.5pt] at (1.07,1.41) {$D$};
+\node[font=\footnotesize,anchor=180,inner sep=2.5pt] at (3.37,1.41) {$E$};
+\end{tikzpicture}}
+\ex{A midsegment is $3x-2$ and the side parallel to it is $2x+14$. Find both lengths.}{
+2(3x-2)=2x+14 & $2\cdot\text{midsegment}=\text{third side}$\\
+4x=18,\quad x=4.5 & $6x-4=2x+14$\\
+3(4.5)-2=11.5\quad\text{and}\quad 2(4.5)+14=23 & Check: $2(11.5)=23$}
+\exfig{$D$, $E$, $F$ are midpoints. $AB=10$, $BC=16$, $AC=12$. Find the perimeter of $\triangle DEF$.}{
+DE=\tfrac12(16)=8 & Half of $BC$\\
+EF=\tfrac12(10)=5 & Half of $AB$\\
+DF=\tfrac12(12)=6 & Half of $AC$\\
+8+5+6=19 & Half of the perimeter 38}{
+\begin{tikzpicture}
+\draw[thick,navy] (1.9,2.15)--(0,0)--(4.6,0)--cycle;
+\draw[thick,orange] (0.95,1.08)--(3.25,1.08)--(2.3,0)--(0.95,1.08);
+\node[font=\footnotesize,anchor=280.4,inner sep=2.5pt] at (1.9,2.15) {$A$};
+\node[font=\footnotesize,anchor=18.32,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=163.55,inner sep=2.5pt] at (4.6,0) {$C$};
+\node[font=\footnotesize,anchor=0,inner sep=2.5pt] at (0.95,1.08) {$D$};
+\node[font=\footnotesize,anchor=180,inner sep=2.5pt] at (3.25,1.08) {$E$};
+\node[font=\footnotesize,anchor=90,inner sep=2.5pt] at (2.3,0) {$F$};
+\end{tikzpicture}}
+
+\skill{Checking the theorem with coordinates}
+\key{Three formulas for two points $(x_1,y_1)$ and $(x_2,y_2)$:
+\[\text{midpoint}=\left(\frac{x_1+x_2}{2},\frac{y_1+y_2}{2}\right)\qquad \text{slope}=\frac{y_2-y_1}{x_2-x_1}\qquad \text{distance}=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\]}
+\exfig{$A(0,0)$, $B(8,0)$, $C(2,6)$. $M$ is the midpoint of \ensuremath{\overline{AC}} and $N$ is the midpoint of \ensuremath{\overline{BC}}. Show that $\ensuremath{\overline{MN}}\parallel \ensuremath{\overline{AB}}$ and $MN=\frac12AB$.}{
+M=\left(\tfrac{0+2}{2},\tfrac{0+6}{2}\right)=(1,3) & Average the $x$'s and the $y$'s.\\
+N=\left(\tfrac{8+2}{2},\tfrac{0+6}{2}\right)=(5,3) & \\
+\text{slope of }\ensuremath{\overline{MN}}=0 & Same $y$: horizontal\\
+\text{slope of }\ensuremath{\overline{AB}}=0 & Equal slopes: parallel\\
+MN=5-1=4 & \\
+AB=8-0=8 & $4=\frac12(8)$ \checkmark}{
+\begin{tikzpicture}\begin{axis}[ctc,axis equal image,width=5.8cm,height=5.8cm,xmin=-1,xmax=9,ymin=-1,ymax=7,xtick distance=2,ytick distance=2,clip=false,xlabel style={anchor=west},ylabel style={anchor=south}]
+\draw[thick,navy] (axis cs:0,0)--(axis cs:8,0)--(axis cs:2,6)--cycle;
+\draw[thick,orange] (axis cs:1,3)--(axis cs:5,3);
+\fill[navy] (axis cs:0,0) circle(1.6pt);
+\node[font=\scriptsize,anchor=45,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:0,0) {$A$};
+\fill[navy] (axis cs:8,0) circle(1.6pt);
+\node[font=\scriptsize,anchor=225,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:8,0) {$B$};
+\fill[navy] (axis cs:2,6) circle(1.6pt);
+\node[font=\scriptsize,anchor=225,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:2,6) {$C$};
+\fill[navy] (axis cs:1,3) circle(1.6pt);
+\node[font=\scriptsize,anchor=0,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:1,3) {$M$};
+\fill[navy] (axis cs:5,3) circle(1.6pt);
+\node[font=\scriptsize,anchor=225,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:5,3) {$N$};
+\end{axis}\end{tikzpicture}}
+\exfig{$A(0,0)$, $B(8,0)$, $C(4,6)$. Do the same for the midpoints of \ensuremath{\overline{AC}} and \ensuremath{\overline{BC}}.}{
+M=\left(\tfrac{0+4}{2},\tfrac{0+6}{2}\right)=(2,3) & \\
+N=\left(\tfrac{8+4}{2},\tfrac{0+6}{2}\right)=(6,3) & \\
+\text{both slopes}=0 & Parallel\\
+MN=4,\quad AB=8 & $4=\frac12(8)$ \checkmark}{
+\begin{tikzpicture}\begin{axis}[ctc,axis equal image,width=5.2cm,height=5.2cm,xmin=-1,xmax=9,ymin=-1,ymax=7,xtick distance=2,ytick distance=2,clip=false,xlabel style={anchor=west},ylabel style={anchor=south}]
+\draw[thick,navy] (axis cs:0,0)--(axis cs:8,0)--(axis cs:4,6)--cycle;
+\draw[thick,orange] (axis cs:2,3)--(axis cs:6,3);
+\fill[navy] (axis cs:0,0) circle(1.6pt);
+\node[font=\scriptsize,anchor=45,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:0,0) {$A$};
+\fill[navy] (axis cs:8,0) circle(1.6pt);
+\node[font=\scriptsize,anchor=225,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:8,0) {$B$};
+\fill[navy] (axis cs:4,6) circle(1.6pt);
+\node[font=\scriptsize,anchor=225,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:4,6) {$C$};
+\fill[navy] (axis cs:2,3) circle(1.6pt);
+\node[font=\scriptsize,anchor=0,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:2,3) {$M$};
+\fill[navy] (axis cs:6,3) circle(1.6pt);
+\node[font=\scriptsize,anchor=225,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:6,3) {$N$};
+\end{axis}\end{tikzpicture}}
+\exfig{$A(0,0)$, $B(2,6)$, $C(8,2)$. $M$ is the midpoint of \ensuremath{\overline{AB}} and $N$ is the midpoint of \ensuremath{\overline{BC}}. Compare \ensuremath{\overline{MN}} and \ensuremath{\overline{AC}}.}{
+M=(1,3),\quad N=(5,4) & Midpoints\\
+\text{slope }\ensuremath{\overline{MN}}=\tfrac{4-3}{5-1}=\tfrac14 & \\
+\text{slope }\ensuremath{\overline{AC}}=\tfrac{2-0}{8-0}=\tfrac14 & Equal: parallel\\
+MN=\sqrt{4^2+1^2}=\sqrt{17} & \\
+AC=\sqrt{8^2+2^2}=\sqrt{68} & \\ \phantom{AC}=2\sqrt{17} & Twice $MN$ \checkmark}{
+\begin{tikzpicture}\begin{axis}[ctc,axis equal image,width=5.2cm,height=5.2cm,xmin=-1,xmax=9,ymin=-1,ymax=7,xtick distance=2,ytick distance=2,clip=false,xlabel style={anchor=west},ylabel style={anchor=south}]
+\draw[thick,navy] (axis cs:0,0)--(axis cs:2,6)--(axis cs:8,2)--cycle;
+\draw[thick,orange] (axis cs:1,3)--(axis cs:5,4);
+\fill[navy] (axis cs:0,0) circle(1.6pt);
+\node[font=\scriptsize,anchor=45,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:0,0) {$A$};
+\fill[navy] (axis cs:2,6) circle(1.6pt);
+\node[font=\scriptsize,anchor=225,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:2,6) {$B$};
+\fill[navy] (axis cs:8,2) circle(1.6pt);
+\node[font=\scriptsize,anchor=225,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:8,2) {$C$};
+\fill[navy] (axis cs:1,3) circle(1.6pt);
+\node[font=\scriptsize,anchor=0,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:1,3) {$M$};
+\fill[navy] (axis cs:5,4) circle(1.6pt);
+\node[font=\scriptsize,anchor=225,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:5,4) {$N$};
+\end{axis}\end{tikzpicture}}
+
+\skill{Coordinate proof}
+\key{Put one corner at $(0,0)$ and one side on the $x$-axis. A right angle goes at $(0,0)$. If you need midpoints, use $2a$ and $2b$ so there are no fractions.}
+\exfig{A right triangle has vertices $(0,0)$, $(6,0)$, $(0,8)$. Show that the midpoint of the hypotenuse is the same distance from all three vertices.}{
+M=\left(\tfrac{6+0}{2},\tfrac{0+8}{2}\right)=(3,4) & Midpoint\\
+\text{to }(0,0):\ \sqrt{3^2+4^2}=5 & \\
+\text{to }(6,0):\ \sqrt{3^2+4^2}=5 & \\
+\text{to }(0,8):\ \sqrt{3^2+4^2}=5 & All three are 5.}{
+\begin{tikzpicture}\begin{axis}[ctc,axis equal image,width=5cm,height=5cm,xmin=-1,xmax=7,ymin=-1,ymax=9,xtick distance=2,ytick distance=2,clip=false,xlabel style={anchor=west},ylabel style={anchor=south}]
+\draw[thick,navy] (axis cs:0,0)--(axis cs:6,0)--(axis cs:0,8)--cycle;
+\draw[thick,orange] (axis cs:0,0)--(axis cs:3,4);
+\fill[navy] (axis cs:0,0) circle(1.6pt);
+\node[font=\scriptsize,anchor=45,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:0,0) {$A$};
+\fill[navy] (axis cs:6,0) circle(1.6pt);
+\node[font=\scriptsize,anchor=240,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:6,0) {$(6,0)$};
+\fill[navy] (axis cs:0,8) circle(1.6pt);
+\node[font=\scriptsize,anchor=200,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:0,8) {$(0,8)$};
+\fill[navy] (axis cs:3,4) circle(1.6pt);
+\node[font=\scriptsize,anchor=225,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:3,4) {$M$};
+\end{axis}\end{tikzpicture}}
+\exfig{\textbf{Prove:} in \emph{every} right triangle, the midpoint of the hypotenuse is the same distance from all three vertices.}{
+\textbf{Statement} & \textbf{Reason}\\
+A(0,0),\ B(2a,0),\ C(0,2b) & Right angle at $(0,0)$, legs $2a$ and $2b$\\
+M=(a,b) & Midpoint formula\\
+MA=\sqrt{a^2+b^2} & Distance formula\\
+MB=\sqrt{(2a-a)^2+(0-b)^2} & Distance formula\\
+\phantom{MB}=\sqrt{a^2+b^2} & \\
+MC=\sqrt{(0-a)^2+(2b-b)^2} & Distance formula\\
+\phantom{MC}=\sqrt{a^2+b^2} & \\
+MA=MB=MC & All equal $\sqrt{a^2+b^2}$}{
+\begin{tikzpicture}
+\draw[thick,navy] (0,0)--(4,0)--(0,3.33)--cycle;
+\draw[thick,orange] (0,0)--(2,1.67);
+\draw[side] (0.2,0)--(0.2,0.2)--(0,0.2);
+\node[font=\footnotesize,anchor=90,inner sep=2.5pt] at (0,0) {$A(0,0)$};
+\node[font=\footnotesize,anchor=90,inner sep=2.5pt] at (4,0) {$B(2a,0)$};
+\node[font=\footnotesize,anchor=230,inner sep=2.5pt] at (0,3.33) {$C(0,2b)$};
+\node[font=\footnotesize,anchor=210,inner sep=2.5pt] at (2,1.67) {$M(a,b)$};
+\end{tikzpicture}}
+\exfig{\textbf{Prove} the Midsegment Theorem.}{
+\textbf{Statement} & \textbf{Reason}\\
+A(0,0),\ B(2a,0),\ C(2b,2c) & One side on the $x$-axis\\
+M=(b,c) & Midpoint of \ensuremath{\overline{AC}}\\
+N=(a+b,c) & Midpoint of \ensuremath{\overline{BC}}\\
+\text{slopes of }\ensuremath{\overline{MN}},\ \ensuremath{\overline{AB}}=0 & Slope formula\\
+\ensuremath{\overline{MN}}\parallel \ensuremath{\overline{AB}} & Equal slopes\\
+MN=(a+b)-b=a & Horizontal length\\
+AB=2a & Horizontal length\\
+MN=\tfrac12\,AB & $a=\frac12(2a)$}{
+\begin{tikzpicture}
+\draw[thick,navy] (0,0)--(4,0)--(1.33,3.33)--cycle;
+\draw[thick,orange] (0.67,1.67)--(2.67,1.67);
+\node[font=\footnotesize,anchor=90,inner sep=2.5pt] at (0,0) {$A(0,0)$};
+\node[font=\footnotesize,anchor=90,inner sep=2.5pt] at (4,0) {$B(2a,0)$};
+\node[font=\footnotesize,anchor=270,inner sep=2.5pt] at (1.33,3.33) {$C(2b,2c)$};
+\node[font=\footnotesize,anchor=0,inner sep=2.5pt] at (0.67,1.67) {$M$};
+\node[font=\footnotesize,anchor=200,inner sep=2.5pt] at (2.67,1.67) {$N$};
+\end{tikzpicture}}
+
+\begin{practice}
+\pr{A midsegment is parallel to a side of length 26. Find the midsegment.}{13}
+\pr{A midsegment is 9 cm. Find the side parallel to it.}{18 cm}
+\pr{$D$ and $E$ are midpoints. Find $x$.\par\smallskip{\centering
+\begin{tikzpicture}
+\draw[thick,navy] (1.93,2.22)--(0,0)--(3.6,0)--cycle;
+\draw[thick,orange] (0.97,1.11)--(2.77,1.11);
+\draw[orange,thick] (1.52,1.6)--(1.37,1.73);
+\draw[orange,thick] (0.56,0.49)--(0.41,0.62);
+\draw[orange,thick] (2.4,1.76)--(2.24,1.64);
+\draw[orange,thick] (2.45,1.7)--(2.29,1.58);
+\draw[orange,thick] (3.24,0.65)--(3.08,0.53);
+\draw[orange,thick] (3.29,0.58)--(3.13,0.46);
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (1.8,0) {$22$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (1.87,1.11) {$x$};
+\node[font=\footnotesize,anchor=266.65,inner sep=2.5pt] at (1.93,2.22) {$A$};
+\node[font=\footnotesize,anchor=21.92,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=157.11,inner sep=2.5pt] at (3.6,0) {$C$};
+\node[font=\footnotesize,anchor=0,inner sep=2.5pt] at (0.97,1.11) {$D$};
+\node[font=\footnotesize,anchor=180,inner sep=2.5pt] at (2.77,1.11) {$E$};
+\end{tikzpicture}\par}}{11}
+\pr{A midsegment is $2x+3$ and the third side is $5x-1$. Find $x$ and both lengths.}{$x=7$; 17 and 34}
+\pr{A midsegment is $x+4$ and the third side is $3x-5$. Find $x$ and both lengths.}{$x=13$; 17 and 34}
+\pr{A triangle has sides 14, 18 and 20. Find the sides of the triangle made by its three midsegments.}{7, 9, 10}
+\pr{A triangle has perimeter 46 cm. Find the perimeter of the triangle made by its midsegments.}{23 cm}
+\pr{Find the midpoint of the segment from $(-3,7)$ to $(5,-1)$.}{$(1,3)$}
+\pr{Find the midpoint of the segment from $(0,0)$ to $(6,4)$.}{$(3,2)$}
+\pr{$A(0,0)$, $B(10,0)$, $C(4,8)$. Find the midpoints $M$ of \ensuremath{\overline{AC}} and $N$ of \ensuremath{\overline{BC}}, then $MN$ and $AB$.}{$M(2,4)$, $N(7,4)$; $MN=5$, $AB=10$}
+\pr{$A(-4,-2)$, $B(0,4)$, $C(4,-2)$. $M$ and $N$ are the midpoints of \ensuremath{\overline{AB}} and \ensuremath{\overline{BC}}. Find $MN$ and $AC$.}{$M(-2,1)$, $N(2,1)$; $MN=4$, $AC=8$}
+\pr{$A(0,0)$, $B(4,6)$, $C(10,2)$. $M$ and $N$ are the midpoints of \ensuremath{\overline{AB}} and \ensuremath{\overline{BC}}. Find the slopes of \ensuremath{\overline{MN}} and \ensuremath{\overline{AC}}.}{both $\frac15$, so $\ensuremath{\overline{MN}}\parallel \ensuremath{\overline{AC}}$}
+\pr{A right triangle has vertices $(0,0)$, $(10,0)$, $(0,24)$. Find the midpoint of the hypotenuse and its distance to each vertex.}{$(5,12)$; 13}
+\pr{A right triangle has two equal legs of length $a$: vertices $(0,0)$, $(a,0)$, $(0,a)$. Prove that the midpoint of the hypotenuse is the same distance from all three vertices.}{$M=\left(\frac a2,\frac a2\right)$; each distance is $\frac{a\sqrt2}{2}$}
+\end{practice}

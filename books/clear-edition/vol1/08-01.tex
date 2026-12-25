@@ -1,0 +1,146 @@
+\chap{8}{Graphing}
+\pgfplotsset{plane/.style={ctc,width=5.9cm,height=5.9cm,xmin=-6.8,xmax=6.8,ymin=-6.8,ymax=6.8,xtick={-6,-4,-2,2,4,6},ytick={-6,-4,-2,2,4,6},minor xtick={-5,-3,-1,1,3,5},minor ytick={-5,-3,-1,1,3,5},tick label style={font=\tiny},every axis plot/.append style={samples=2}}}
+\topic{8.1}{The Cartesian Coordinate System}
+
+\begin{definitions}
+\defn{Coordinate plane}{``A diagram for graphing two related pieces of information with two perpendicular number lines.''}{Archimedes Standards}
+\defn{Axes and origin}{The horizontal number line is the \textbf{$x$-axis}. The vertical number line is the \textbf{$y$-axis}. They cross at the \textbf{origin}, $(0,0)$.}{}
+\defn{Ordered pair}{``A pair of numbers $(x, y)$ where the order is significant, often used to represent a point on a coordinate plane.''}{Archimedes Standards}
+\defn{Quadrants}{``The four regions of the coordinate plane, numbered counterclockwise starting from the top right.''}{Archimedes Standards}
+\end{definitions}
+
+\key{In $(x,y)$, $x$ comes first. Start at the origin. \; $x$: right if positive, left if negative. \; $y$: up if positive, down if negative.}
+
+\begin{center}\begin{tikzpicture}[scale=.42]
+\fill[tint] (-5.2,-3.2) rectangle (5.2,3.2);
+\draw[-Stealth,thick] (-5.6,0)--(5.8,0) node[right]{\small$x$};\draw[-Stealth,thick] (0,-3.5)--(0,3.7) node[above]{\small$y$};
+\foreach \x/\y/\q/\s in {2.7/1.6/I/{(+,+)},-2.7/1.6/II/{(-,+)},-2.7/-1.6/III/{(-,-)},2.7/-1.6/IV/{(+,-)}}{\node[align=center,font=\small] at (\x,\y){\textbf{\color{navy}Quadrant \q}\\$\s$};}
+\end{tikzpicture}
+
+\small A point on an axis is not in any quadrant.\end{center}
+
+\skill{Quadrants and axes}
+\ex{Which quadrant is $(3,-4)$ in?}{
+x=3 & Positive: go right.\\
+y=-4 & Negative: go down.\\
+\text{Quadrant IV} & Right and down: $(+,-)$}
+\ex{Which quadrant is $(-7,2)$ in?}{
+(-,+) \;\longrightarrow\; \text{Quadrant II} & Left and up}
+\ex{Which quadrant is $(-2,-5)$ in?}{
+(-,-) \;\longrightarrow\; \text{Quadrant III} & Left and down}
+\ex{Where is $(0,6)$?}{
+x=0 \;\longrightarrow\; \text{on the } y\text{-axis} & No move left or right. Not in a quadrant.}
+\ex{Where is $(5,0)$?}{
+y=0 \;\longrightarrow\; \text{on the } x\text{-axis} & No move up or down. Not in a quadrant.}
+
+\skill{Plotting points}
+\exfig{Plot $A(3,-2)$.}{
+\text{Start at } (0,0). & The origin\\
+x=3 & Move 3 right.\\
+y=-2 & Move 2 down.\\
+\text{Draw the point } A. & Quadrant IV}{%
+\begin{tikzpicture}\begin{axis}[plane]
+\draw[orange,very thick,-Stealth] (axis cs:0,0)--(axis cs:3,0);\draw[orange,very thick,-Stealth] (axis cs:3,0)--(axis cs:3,-1.8);
+\addplot[only marks,mark=*,mark size=2pt] coordinates{(3,-2)} node[right,font=\small]{$A$};\end{axis}\end{tikzpicture}}
+\exfig{Plot $B(-4,5)$.}{
+x=-4 & Move 4 left.\\
+y=5 & Move 5 up.\\
+\text{Draw the point } B. & Quadrant II}{%
+\begin{tikzpicture}\begin{axis}[plane]
+\draw[orange,very thick,-Stealth] (axis cs:0,0)--(axis cs:-4,0);\draw[orange,very thick,-Stealth] (axis cs:-4,0)--(axis cs:-4,4.8);
+\addplot[only marks,mark=*,mark size=2pt] coordinates{(-4,5)} node[left,font=\small]{$B$};\end{axis}\end{tikzpicture}}
+\exfig{Plot $C(0,-3)$, $D(-5,-1)$, and $E(4,0)$.}{
+C: \; 0,\ \text{then } 3 \text{ down} & On the $y$-axis\\
+D: \; 5 \text{ left},\ 1 \text{ down} & Quadrant III\\
+E: \; 4 \text{ right},\ \text{then } 0 & On the $x$-axis}{%
+\begin{tikzpicture}\begin{axis}[plane]
+\addplot[only marks,mark=*,mark size=2pt] coordinates{(0,-3)} node[right,font=\small]{$C$};
+\addplot[only marks,mark=*,mark size=2pt] coordinates{(-5,-1)} node[below,font=\small]{$D$};
+\addplot[only marks,mark=*,mark size=2pt] coordinates{(4,0)} node[above,font=\small]{$E$};\end{axis}\end{tikzpicture}}
+\exfig{Write the coordinates of $P$, $Q$, and $R$.}{
+P=(2,4) & 2 right, 4 up\\
+Q=(-3,1) & 3 left, 1 up\\
+R=(5,-5) & 5 right, 5 down}{%
+\begin{tikzpicture}\begin{axis}[plane]
+\addplot[only marks,mark=*,mark size=2pt] coordinates{(2,4)} node[right,font=\small]{$P$};
+\addplot[only marks,mark=*,mark size=2pt] coordinates{(-3,1)} node[above,font=\small]{$Q$};
+\addplot[only marks,mark=*,mark size=2pt] coordinates{(5,-5)} node[above,font=\small]{$R$};\end{axis}\end{tikzpicture}}
+
+\skill{Moves and reflections}
+\key{Left or right changes $x$. Up or down changes $y$.\\[2pt]
+Reflect over the $x$-axis: $(x,y)\rightarrow(x,-y)$. \qquad Reflect over the $y$-axis: $(x,y)\rightarrow(-x,y)$.}
+\ex{Start at $(1,1)$. Move 3 right and 2 down. Where are you?}{
+x: \; 1+3=4 & Right: add to $x$.\\
+y: \; 1-2=-1 & Down: subtract from $y$.\\
+(4,-1) & The new point}
+\ex{Start at $(3,4)$. Move 5 left. Where are you?}{
+(3-5,\;4)=(-2,4) & Left: subtract from $x$. $y$ stays.}
+\exfig{Reflect $(2,3)$ over the $x$-axis.}{
+(x,y)\rightarrow(x,-y) & The $x$-axis is the mirror.\\
+(2,3)\rightarrow(2,-3) & $x$ stays. The sign of $y$ changes.}{%
+\begin{tikzpicture}\begin{axis}[plane]
+\addplot[orange,thick,dashed] coordinates{(2,3)(2,-3)};
+\addplot[only marks,mark=*,mark size=2pt] coordinates{(2,3)} node[right,font=\scriptsize]{$(2,3)$};
+\addplot[only marks,mark=*,mark size=2pt] coordinates{(2,-3)} node[right,font=\scriptsize]{$(2,-3)$};\end{axis}\end{tikzpicture}}
+\ex{Reflect $(-5,1)$ over the $y$-axis.}{
+(-5,1)\rightarrow(5,1) & The sign of $x$ changes. $y$ stays.}
+
+\skill{Distance and shapes}
+\key{Same $y$: subtract the $x$ values. \; Same $x$: subtract the $y$ values. \; Distance is never negative.}
+\ex{Find the distance between $(-3,4)$ and $(5,4)$.}{
+5-(-3)=8\text{ units} & Same $y$. Larger $x$ minus smaller $x$.}
+\exfig{Plot and connect $(-3,2)$, $(4,2)$, $(4,-2)$, $(-3,-2)$. Find the perimeter and the area.}{
+\text{length}=4-(-3)=7 & Top side: same $y$\\
+\text{width}=2-(-2)=4 & Right side: same $x$\\
+P=2(7+4)=22\text{ units} & Perimeter\\
+A=7\times 4=28 & Area\\
+28\text{ square units} & }{%
+\begin{tikzpicture}\begin{axis}[plane]\addplot[fill=navy!12,mark=*,mark size=1.6pt,mark options={fill=navy}] coordinates{(-3,2)(4,2)(4,-2)(-3,-2)(-3,2)};\end{axis}\end{tikzpicture}}
+\exfig{Plot and connect $(-2,-1)$, $(2,-1)$, $(2,4)$. Find the area.}{
+b=2-(-2)=4 & Bottom side: same $y$\\
+h=4-(-1)=5 & Right side: same $x$\\
+A=\tfrac12\times 4\times 5=10 & Area of a triangle\\
+10\text{ square units} & }{%
+\begin{tikzpicture}\begin{axis}[plane]\addplot[fill=navy!12,mark=*,mark size=1.6pt,mark options={fill=navy}] coordinates{(-2,-1)(2,-1)(2,4)(-2,-1)};\end{axis}\end{tikzpicture}}
+\exfig{Three vertices of a rectangle are $(-2,1)$, $(4,1)$, $(4,-2)$. Find the fourth vertex.}{
+x=-2 & Directly below $(-2,1)$\\
+y=-2 & Level with $(4,-2)$\\
+(-2,-2) & The fourth vertex}{%
+\begin{tikzpicture}\begin{axis}[plane]\addplot[mark=*,mark size=1.6pt] coordinates{(-2,1)(4,1)(4,-2)};\addplot[orange,dashed] coordinates{(4,-2)(-2,-2)(-2,1)};
+\addplot[only marks,mark=*,mark size=2pt,orange] coordinates{(-2,-2)};\end{axis}\end{tikzpicture}}
+
+\skill{Checking solutions of equations}
+\key{A point is a solution when its $x$ and $y$ make the equation true.}
+\ex{Is $(2,5)$ a solution of $y=3x-1$?}{
+5\overset{?}{=}3(2)-1 & Put in $x=2$ and $y=5$.\\
+5=5 & True\\
+\text{Yes} & $(2,5)$ is a solution.}
+\ex{Is $(2,-5)$ a solution of $y=-3x+1$?}{
+-3(2)+1=-6+1=-5 & Equal to $y$. \textbf{Yes.}}
+\ex{Is $(-1,2)$ a solution of $y=-3x+1$?}{
+-3(-1)+1=3+1=4 & $4\neq 2$. \textbf{No.}}
+
+\begin{practice}
+\pr{Which quadrant is $(-6,-1)$ in?}{III}
+\pr{Which quadrant is $(5,-2)$ in?}{IV}
+\pr{Where is $(-4,0)$?}{on the $x$-axis}
+\pr{Write the coordinates of $J$, $K$, $L$, and $M$.
+
+\smallskip\centering\begin{tikzpicture}\begin{axis}[plane]
+\addplot[only marks,mark=*,mark size=2pt] coordinates{(3,5)} node[right,font=\small]{$J$};
+\addplot[only marks,mark=*,mark size=2pt] coordinates{(-5,2)} node[above,font=\small]{$K$};
+\addplot[only marks,mark=*,mark size=2pt] coordinates{(-2,-4)} node[left,font=\small]{$L$};
+\addplot[only marks,mark=*,mark size=2pt] coordinates{(0,-6)} node[right,font=\small]{$M$};\end{axis}\end{tikzpicture}}{$J(3,5)$, $K(-5,2)$, $L(-2,-4)$, $M(0,-6)$}
+\pr{Start at $(-2,3)$. Move 4 right and 5 down. Where are you?}{$(2,-2)$}
+\pr{Reflect $(-4,-3)$ over the $x$-axis.}{$(-4,3)$}
+\pr{Reflect $(6,-2)$ over the $y$-axis.}{$(-6,-2)$}
+\pr{Find the distance from the origin to $(0,-4)$.}{4 units}
+\pr{Find the distance between $(2,-3)$ and $(2,5)$.}{8 units}
+\pr{Plot and connect $(-4,2)$, $(1,2)$, $(1,-3)$, $(-4,-3)$. Find the area of the square.}{25 square units}
+\pr{Plot and connect $(0,0)$, $(4,0)$, $(0,3)$. Find the area of the triangle.}{6 square units}
+\pr{Three vertices of a rectangle are $(-1,4)$, $(5,4)$, $(5,-1)$. Find the fourth vertex and the perimeter.}{$(-1,-1)$; 22 units}
+\pr{Is $(1,3)$ a solution of $y=2x+1$?}{yes}
+\pr{Is $(0,-4)$ a solution of $y=x-4$?}{yes}
+\pr{Is $(3,1)$ a solution of $y=-x+5$?}{no}
+\pr{The point $(a,-3)$ is 5 units from the $y$-axis, and $a<0$. Find $a$.}{$a=-5$}
+\end{practice}

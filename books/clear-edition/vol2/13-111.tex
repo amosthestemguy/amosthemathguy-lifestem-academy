@@ -1,0 +1,93 @@
+\providecommand{\fr}[2]{\vcenter{\vskip2pt\hbox{$\dfrac{#1}{#2}$}\vskip2pt}}% fraction with space above and below
+\providecommand{\scat}[2][]{\begin{tikzpicture}\begin{axis}[ctc,width=5.6cm,height=4.5cm,xmin=0,ymin=0,only marks,mark size=1.6pt,tick label style={font=\tiny},#1]\addplot[only marks,navy]coordinates{#2};\end{axis}\end{tikzpicture}}% scatter plot: [axis options]{points}
+\providecommand{\bars}[5]{\begin{tikzpicture}\begin{axis}[ybar,bar width=12pt,axis lines=left,width=3.9cm,height=3.8cm,ymin=#1,ymax=#2,ytick distance=#3,xmin=.4,xmax=2.6,xtick={1,2},xticklabels={#4},tick label style={font=\tiny},ymajorgrids,grid style={rulec},axis line style={-}]\addplot[fill=navy!25,draw=navy,thick]coordinates{#5};\end{axis}\end{tikzpicture}}% two-bar graph: ymin, ymax, step, labels, points
+\topic{111}{Scatter Plots, Line of Best Fit, and Misleading Graphs}
+
+\begin{definitions}
+\defn{Bivariate data}{``\ldots information about two potentially related variables''}{Archimedes Standards}
+\defn{Scatter plot}{A graph of bivariate data. Each pair $(x,y)$ is one point.}{}
+\defn{Correlation coefficient $r$}{A number from $-1$ to $1$. The sign tells the direction. The size tells how close the points are to a line.}{}
+\defn{Line of best fit}{The line that is closest to all the points.}{}
+\end{definitions}
+
+\key{Points go up from left to right: \textbf{positive} correlation, $r>0$. Points go down: \textbf{negative} correlation, $r<0$. No direction: \textbf{no correlation}, $r$ near 0.}
+
+\skill{Direction}
+\begin{center}
+\begin{minipage}{.32\linewidth}\centering\scat[xmax=8,ymax=8,xtick=\empty,ytick=\empty]{(1,1.2)(2,2.4)(2.8,2.5)(3.6,4)(4.7,4.3)(5.5,5.8)(6.8,6.5)}\\\small Positive, $r$ near 1\end{minipage}\hfill
+\begin{minipage}{.32\linewidth}\centering\scat[xmax=8,ymax=8,xtick=\empty,ytick=\empty]{(1,6.6)(2,5.9)(2.8,4.7)(3.6,4.6)(4.7,3)(5.5,2.6)(6.8,1.1)}\\\small Negative, $r$ near $-1$\end{minipage}\hfill
+\begin{minipage}{.32\linewidth}\centering\scat[xmax=8,ymax=8,xtick=\empty,ytick=\empty]{(1,5)(1.8,1.6)(2.8,6.3)(3.7,3)(4.6,6)(5.5,1.5)(6.7,4.6)}\\\small None, $r$ near 0\end{minipage}
+\end{center}
+\exfig{Draw a scatter plot. Describe the correlation: \; $(1,3)$, $(2,5)$, $(3,6)$, $(4,9)$, $(5,10)$}{
+(1,3): 1\text{ right, }3\text{ up} & Plot each pair.\\
+\text{positive} & The points go up from left to right.}{\scat[xmax=6.5,ymax=12,xtick={1,...,6},ytick={2,4,...,10}]{(1,3)(2,5)(3,6)(4,9)(5,10)}}
+\exfig{Draw a scatter plot. Describe the correlation: \; $(1,9)$, $(2,8)$, $(3,5)$, $(4,4)$, $(5,2)$}{
+\text{negative} & The points go down from left to right.}{\scat[xmax=6.5,ymax=12,xtick={1,...,6},ytick={2,4,...,10}]{(1,9)(2,8)(3,5)(4,4)(5,2)}}
+\ex{Describe $r=-0.92$.}{
+\text{strong negative correlation} & The sign is negative. The size is near 1.}
+\ex{Describe $r=0.05$.}{
+\text{almost no correlation} & The size is near 0.}
+\ex{Which is stronger, $r=0.7$ or $r=-0.9$?}{
+|{-0.9}|=0.9>0.7\;\longrightarrow\; r=-0.9 & Compare the sizes. The sign is only the direction.}
+
+\skill{Using a line of best fit}
+\ex{$y=2.4x+5$, where $x$ is hours studied and $y$ is points on a quiz. Predict the score for 6 hours.}{
+y=2.4(6)+5 & Substitute $x=6$.\\
+y=14.4+5=19.4\text{ points} & }
+\ex{Use the same line. How many hours give a predicted score of 29?}{
+2.4x+5=29 & Substitute $y=29$.\\
+2.4x=24 & Subtract 5.\\
+x=10\text{ hours} & Divide by 2.4.}
+\ex{Use the same line. What does the slope mean? What does the 5 mean?}{
+\text{slope }2.4 & 2.4 more points for each extra hour.\\
+\text{intercept }5 & Predicted score for 0 hours.}
+
+\skill{Finding a line from two points}
+\key{Pick two points on the line. Slope: $m=\dfrac{y_2-y_1}{x_2-x_1}$. Then use $y=mx+b$ to find $b$.}
+\exfig{The line passes through $(1,4)$ and $(5,14)$. Find its equation. Predict $y$ when $x=3$.}{
+m=\fr{14-4}{5-1}=\fr{10}{4}=2.5 & Slope.\\
+4=2.5(1)+b & Use $(1,4)$.\\
+b=1.5 & \\
+y=2.5x+1.5 & \\
+y=2.5(3)+1.5=9 & $x=3$ is inside the data.}{\begin{tikzpicture}\begin{axis}[ctc,width=5.6cm,height=5cm,xmin=0,xmax=6.5,ymin=0,ymax=17,xtick={1,...,6},ytick={2,4,...,16},tick label style={font=\tiny}]\addplot[orange,domain=0:6]{2.5*x+1.5};\addplot[only marks,mark size=1.6pt,navy]coordinates{(1,4)(2,7)(3,9)(4,12)(5,14)};\end{axis}\end{tikzpicture}}
+\ex{Use the same line. Predict $y$ when $x=8$. Can we trust it?}{
+y=2.5(8)+1.5=21.5 & \\
+\text{less reliable} & The data stops at $x=5$. Predicting outside the data is \emph{extrapolation}. Inside is \emph{interpolation}.}
+\ex{The line passes through $(2,20)$ and $(6,12)$. Find its equation. Predict $y$ when $x=5$.}{
+m=\fr{12-20}{6-2}=\fr{-8}{4}=-2 & Negative slope.\\
+20=-2(2)+b\;\longrightarrow\; b=24 & Add 4.\\
+y=-2x+24 & \\
+y=-2(5)+24=14 & }
+\ex{The line passes through $(1,10)$ and $(9,50)$. Find its equation. Predict $y$ when $x=4$.}{
+m=\fr{50-10}{9-1}=\fr{40}{8}=5 & \\
+10=5(1)+b\;\longrightarrow\; b=5 & \\
+y=5x+5,\qquad y=5(4)+5=25 & }
+
+\skill{Misleading graphs and conclusions}
+\key{Look at where the vertical axis starts. If it does not start at 0, a small change looks big. Find the real percent change: $\dfrac{\text{change}}{\text{old}}\times 100\%$.}
+\begin{center}\begin{minipage}{.4\linewidth}\centering\bars{90}{97}{2}{Year 1,Year 2}{(1,92)(2,96)}\\\small Axis starts at 90\end{minipage}\begin{minipage}{.4\linewidth}\centering\bars{0}{110}{20}{Year 1,Year 2}{(1,92)(2,96)}\\\small Same data. Axis starts at 0\end{minipage}\end{center}
+\ex{Use the graphs above. The bars show 92 and 96. Find the real percent increase.}{
+96-92=4 & Change.\\
+\fr{4}{92}\approx 0.0435=4.35\% & The left graph makes it look 3 times as big.}
+\ex{A graph starts at 40. It shows sales of 45, then 50. The second bar is twice as tall. Did sales double?}{
+\fr{50-45}{45}=\fr{5}{45}\approx 0.1111=11.11\% & No. Sales went up about 11.11\%.}
+\ex{Ice cream sales and sunburns have $r=0.9$. Does ice cream cause sunburns?}{
+\text{No} & Correlation is not causation. Hot, sunny days raise both.}
+
+\begin{practice}
+\pr{Describe the correlation: \; $(1,2)$, $(2,3)$, $(3,5)$, $(4,5)$, $(5,8)$}{positive}
+\pr{Describe the correlation: \; $(1,10)$, $(2,7)$, $(3,6)$, $(4,3)$, $(5,1)$}{negative}
+\pr{Describe $r=0.96$.}{strong positive correlation}
+\pr{Describe $r=-0.03$.}{almost no correlation}
+\pr{Which is stronger, $r=-0.8$ or $r=0.6$?}{$r=-0.8$}
+\pr{Can $r$ equal 1.3?}{No, $r$ is from $-1$ to 1.}
+\pr{$y=3x+12$. Predict $y$ when $x=7$.}{33}
+\pr{$y=-1.5x+40$. Predict $y$ when $x=10$.}{25}
+\pr{$y=3x+12$. Find $x$ when $y=45$.}{11}
+\pr{$y=1.8x+3$, where $x$ is weeks and $y$ is height in cm. What does the slope mean?}{The height grows 1.8 cm each week.}
+\pr{Find the line through $(2,7)$ and $(6,19)$.}{$y=3x+1$}
+\pr{Find the line through $(1,30)$ and $(5,10)$. Predict $y$ when $x=3$.}{$y=-5x+35$; 20}
+\pr{Data has $x$ from 1 to 10. A line predicts $y$ at $x=25$. Interpolation or extrapolation?}{extrapolation}
+\pr{A graph starts at 190. It shows 200, then 210. Find the real percent increase.}{5\%}
+\pr{Shoe size and reading level of children have $r=0.8$. Do big shoes cause better reading?}{No. Older children have bigger feet and read better.}
+\end{practice}

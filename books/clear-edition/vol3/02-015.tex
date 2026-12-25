@@ -1,0 +1,96 @@
+\topic{15}{Logarithmic Properties}
+
+\begin{definitions}
+\defn{Product rule}{``The logarithm of a product, as $cd$, is found by adding together the logarithms of the factors.''}{Euler, \emph{Elements of Algebra}, Part I, Art.~226}
+\defn{Quotient rule}{``The logarithm of a fraction may be determined by subtracting the logarithm of the denominator from that of the numerator.''}{Euler, Part I, Art.~226}
+\defn{Power rule}{The logarithm of a power is the exponent times the logarithm.}{Euler, Part I, Art.~228}
+\defn{Expand}{Write one logarithm as several logarithms.}{}
+\defn{Condense}{Write several logarithms as one logarithm.}{}
+\end{definitions}
+
+\key{These rules work for every base $b$. All arguments are positive.
+\begin{center}\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}l@{\hspace{1.6em}}l@{\hspace{3em}}l@{\hspace{1.6em}}l@{}}
+Product:&$\log_b(MN)=\log_b M+\log_b N$&Power:&$\log_b(M^p)=p\log_b M$\\
+Quotient:&$\log_b\dfrac MN=\log_b M-\log_b N$&Change of base:&$\log_b x=\dfrac{\ln x}{\ln b}$
+\end{tabular}\end{center}}
+
+\skill{Evaluating}
+\ex{$\log 2+\log 5$}{
+\log 2+\log 5=\log(2\cdot 5) & Adding logs: multiply the arguments.\\
+=\log 10 & \\
+=1 & $10^1=10$}
+\ex{$\log_2 16-\log_2 4$}{
+=\log_2\frac{16}{4}=\log_2 4=2 & Subtracting logs: divide the arguments.}
+\ex{$\log_5 25^3$}{
+=3\log_5 25=3\cdot 2=6 & Bring the exponent down.}
+\ex{$\log_6 4+\log_6 9$}{
+=\log_6 36=2 & $4\cdot 9=36=6^2$}
+
+\skill{Expanding}
+\key{Quotient first, then products, then powers.}
+\ex{Expand $\log_2\dfrac{8x^3}{y}$.}{
+=\log_2(8x^3)-\log_2 y & Quotient rule.\\
+=\log_2 8+\log_2 x^3-\log_2 y & Product rule.\\
+=\log_2 8+3\log_2 x-\log_2 y & Power rule.\\
+=3+3\log_2 x-\log_2 y & $\log_2 8=3$}
+\ex{Expand $\ln\dfrac ab$.}{
+=\ln a-\ln b & Quotient rule.}
+\ex{Expand $\log_3(9x^2)$.}{
+=\log_3 9+\log_3 x^2=2+2\log_3 x & Product, then power. $\log_3 9=2$}
+\ex{Expand $\log_2\dfrac{8x^3}{\sqrt y}$.}{
+=\log_2 8+\log_2 x^3-\log_2 y^{1/2} & $\sqrt y=y^{1/2}$\\
+=3+3\log_2 x-\tfrac12\log_2 y & Power rule.}
+\ex{Expand $\ln\dfrac{x^2\sqrt y}{z^3}$.}{
+=\ln x^2+\ln y^{1/2}-\ln z^3 & Top: add. Bottom: subtract.\\
+=2\ln x+\tfrac12\ln y-3\ln z & Power rule.}
+\ex{Expand $\log_5\sqrt[3]{x^2y}$.}{
+=\tfrac13\log_5(x^2y) & Cube root: exponent $\frac13$.\\
+=\tfrac23\log_5 x+\tfrac13\log_5 y & The $\frac13$ multiplies both terms.}
+
+\skill{Mistakes to avoid}
+\begin{center}\small\renewcommand{\arraystretch}{1.9}\begin{tabular}{@{}l@{\hspace{3em}}l@{}}
+$\log(x+3)\neq\log x+\log 3$ & A log of a \emph{sum} does not split. The sum $\log x+\log 3$ is $\log 3x$.\\
+$\dfrac{\ln 40}{\ln 5}\neq\ln 40-\ln 5$ & Divide the two logs. The difference $\ln 40-\ln 5$ is $\ln 8$.
+\end{tabular}\end{center}
+
+\skill{Condensing}
+\key{Move the numbers in front up to be exponents. Then plus means multiply, and minus means divide.}
+\ex{Condense $2\log x+\log 3-\log y$.}{
+=\log x^2+\log 3-\log y & Power rule: move the 2 up.\\
+=\log(3x^2)-\log y & Plus: multiply.\\
+=\log\frac{3x^2}{y} & Minus: divide.}
+\ex{Condense $\log 5+3\log 2$.}{
+=\log 5+\log 2^3=\log(5\cdot 8)=\log 40 & }
+\ex{Condense $2\ln x+3\ln y-\ln z$.}{
+=\ln x^2+\ln y^3-\ln z=\ln\frac{x^2y^3}{z} & Move up, then multiply, then divide.}
+\ex{Condense $\tfrac12\log x+3\log y-2\log z$.}{
+=\log\sqrt x+\log y^3-\log z^2=\log\frac{y^3\sqrt x}{z^2} & Exponent $\frac12$ is a square root.}
+
+\skill{Change of base}
+\ex{Evaluate $\log_5 40$ to three decimal places.}{
+\log_5 40=\frac{\ln 40}{\ln 5} & Argument on top, base on the bottom.\\
+\approx 2.292 & It is between 2 and 3: $5^2=25$, $5^3=125$.}
+\ex{Evaluate $\log_7 100$ to three decimal places.}{
+\log_7 100=\frac{\ln 100}{\ln 7}\approx 2.367 & }
+\ex{Evaluate $\log_2 10$ to three decimal places.}{
+\log_2 10=\frac{\log 10}{\log 2}=\frac{1}{\log 2}\approx 3.322 & Base 10 works too.}
+
+\begin{practice}[3]
+\pr{Evaluate $\log 4+\log 25$.}{2}
+\pr{Evaluate $\log_3 54-\log_3 2$.}{3}
+\pr{Evaluate $\log_2 8^5$.}{15}
+\pr{Evaluate $\log_{12} 9+\log_{12} 16$.}{2}
+\pr{Expand $\log x^4$.}{$4\log x$}
+\pr{Expand $\ln(5x)$.}{$\ln 5+\ln x$}
+\pr{Expand $\log_2\dfrac{x^5}{16}$.}{$5\log_2 x-4$}
+\pr{Expand $\log\dfrac{100\sqrt x}{y^2}$.}{$2+\frac12\log x-2\log y$}
+\pr{Expand $\ln\sqrt[4]{x^3y}$.}{$\frac34\ln x+\frac14\ln y$}
+\pr{Condense $5\log x$.}{$\log x^5$}
+\pr{Condense $\ln 6+2\ln x$.}{$\ln(6x^2)$}
+\pr{Condense $\log_3 x-4\log_3 y$.}{$\log_3\frac{x}{y^4}$}
+\pr{Condense $3\ln x+\frac12\ln y-2\ln z$.}{$\ln\frac{x^3\sqrt y}{z^2}$}
+\pr{Three decimals: $\log_3 20$}{2.727}
+\pr{Three decimals: $\log_6 50$}{2.183}
+\pr{Three decimals: $\log_4 9$}{1.585}
+\end{practice}

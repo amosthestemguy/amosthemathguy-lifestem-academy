@@ -1,0 +1,39 @@
+\wordproblems{}
+
+\key{Write the function or the inequality. Solve it. Then keep only the answers that make sense: times, lengths and numbers of items cannot be negative.}
+
+\exfig{A ball's height is $h(t)=-16t^2+64t+5$ feet after $t$ seconds. When is it highest, and how high is it?}{
+\rule[-1.05em]{0pt}{2.8em}t=-\frac{b}{2a}=-\frac{64}{2(-16)}=2 & The highest point is the vertex.\\
+h(2)=-64+128+5=69 & Put $t=2$ into $h$.\\
+\text{2 seconds, 69 feet} & Vertex $(2,69)$.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.4cm,xmin=0,xmax=5,ymin=0,ymax=80,xlabel={$t$},ylabel={$h$}]
+\addplot[domain=0:4.08]{-16*x^2+64*x+5};
+\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(2,69)}; \node[below=2pt,font=\scriptsize,black,fill=white,inner sep=1pt] at (axis cs:2,66) {$(2,69)$};\end{axis}\end{tikzpicture}}
+
+\ex{A crate is 2 m wider than it is high, and 3 m longer than it is high. Its volume is 90 m$^3$. Find its height.}{
+x(x+2)(x+3)=90 & Height $x$, width $x+2$, length $x+3$.\\
+x^3+5x^2+6x-90=0 & Multiply out. Subtract 90.\\
+27+45+18-90=0 & Test $x=3$: it is a zero.\\
+\begin{array}{r|rrrr}3&1&5&6&-90\\&&3&24&90\\\cline{2-5}&1&8&30&\mathbf 0\end{array} & Divide by $x-3$.\\
+x^2+8x+30=0:\quad 64-120<0 & No other real zeros.\\
+\text{3 m} & Check: $3\cdot5\cdot6=90$}
+
+\ex{Making $x$ units costs $2400+5x$ dollars. For what $x$ is the average cost at most \$9 per unit?}{
+\rule[-1.05em]{0pt}{2.8em}\frac{2400+5x}{x}\leq9 & Average cost is total cost over units.\\
+\rule[-1.05em]{0pt}{2.8em}\frac{2400+5x-9x}{x}\leq0 & Subtract 9. One fraction.\\
+\rule[-1.05em]{0pt}{2.8em}\frac{2400-4x}{x}\leq0 & Critical values 600 and 0.\\
+x>0 & A number of units is positive.\\
+\text{at least 600 units} & $x=100$: 20, too big. $x=1000$: $-1.6$, works.}
+
+\begin{practice}
+\pr{\raggedright A farmer has 200 m of fence for a rectangular pen beside a river. The river side needs no fence. What dimensions give the largest area? What is that area?}{50 m by 100 m (100 m along the river); 5,000 m$^2$}
+\pr{\raggedright A ball's height is $h(t)=-16t^2+48t$ feet after $t$ seconds. During what times is it above 32 feet?}{between 1 and 2 seconds: $1<t<2$}
+\pr{\raggedright Tickets cost $p$ dollars each. The money taken in is $R(p)=-20p^2+600p$ dollars. What price brings in the most money? How much money is that?}{\$15; \$4,500}
+\pr{\raggedright Squares of side $x$ cm are cut from the corners of a 10 cm by 16 cm card. The sides are folded up to make an open box. Write the volume $V(x)$. Find $V(2)$.}{$V(x)=x(10-2x)(16-2x)$; 144 cm$^3$}
+\pr{\raggedright A box has volume $x^3+6x^2+11x+6$ cm$^3$ and height $x+1$ cm. Find the length and the width of the base.}{$x+2$ cm and $x+3$ cm}
+\pr{\raggedright A box is 1 ft longer than it is wide, and 4 ft higher than it is wide. Its volume is 36 ft$^3$. Find its width.}{2 ft}
+\pr{\raggedright Printing $x$ shirts costs $1200+4x$ dollars. Write the average cost $A(x)$. What does it get close to when $x$ is very large?}{$A(x)=\frac{1200+4x}{x}$; \$4 per shirt}
+\pr{\raggedright The amount of a drug in the blood is $C(t)=\dfrac{20t}{t^2+4}$ mg/L after $t$ hours. For how long is it at least 4 mg/L?}{3 hours: $1\leq t\leq4$}
+\pr{\raggedright The volume of a sphere is $V=\frac43\pi r^3$. Solve for $r$. Then find $r$ when $V=36\pi$ cm$^3$.}{$r=\sqrt[3]{\frac{3V}{4\pi}}$; 3 cm}
+\pr{\raggedright In an electric circuit, voltage is $V=I\cdot Z$. Find $V$ when $I=2+3i$ amps and $Z=4-i$ ohms.}{$11+10i$ volts}
+\end{practice}

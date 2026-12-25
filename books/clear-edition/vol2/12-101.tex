@@ -1,0 +1,82 @@
+\topic{101}{Binomial Theorem}
+
+\begin{definitions}
+\defn{Binomial}{An expression with two terms, such as $x+2$ or $2a-3$.}{}
+\defn{Combination}{``The selection of a group of objects from a larger group without regard to order.''}{Archimedes Standards}
+\defn{Binomial coefficient}{$\dbinom nk=\dfrac{n!}{k!\,(n-k)!}$. Read ``$n$ choose $k$.'' It is the number of ways to choose $k$ things from $n$ things.}{}
+\defn{Pascal's triangle}{Rows of binomial coefficients. Each row starts and ends with 1. Every other number is the sum of the two numbers above it.}{}
+\end{definitions}
+
+\begin{center}\begin{tikzpicture}[x=.95cm,y=.56cm,font=\small]
+\foreach \n/\row in {0/{1},1/{1,1},2/{1,2,1},3/{1,3,3,1},4/{1,4,6,4,1},5/{1,5,10,10,5,1},6/{1,6,15,20,15,6,1}}{
+\node[side,font=\footnotesize,anchor=west] at (-6.4,-\n) {$n=\n$};
+\foreach \v [count=\k from 0] in \row {\node[navy] (p\n-\k) at (\k-\n/2,-\n) {\v};}}
+\draw[orange,thick] (p4-1)--(p5-2)--(p4-2);\node[orange,font=\footnotesize,anchor=west] at (3.6,-4.5) {$4+6=10$};
+\end{tikzpicture}\end{center}
+
+\key{$(a+b)^n$ has $n+1$ terms. The coefficients are row $n$ of Pascal's triangle. The powers of $a$ go down from $n$ to 0. The powers of $b$ go up from 0 to $n$. \; The term with $b^k$ is $\dbinom nk a^{n-k}b^k$.}
+
+\skill{Binomial coefficients}
+\ex{Evaluate $\dbinom52$.}{
+\frac{5!}{2!\,3!} & $n=5$, $k=2$, $n-k=3$\\[8pt]
+\frac{5\cdot4\cdot3!}{2!\,3!}=\frac{5\cdot4}{2\cdot1} & Cancel $3!$.\\[8pt]
+\frac{20}{2}=10 & Check: row 5 of the triangle is $1,5,\mathbf{10},10,5,1$.}
+\ex{Evaluate $\dbinom83$.}{
+\frac{8\cdot7\cdot6}{3\cdot2\cdot1}=\frac{336}{6}=56 & 3 numbers on top, 3 on the bottom.}
+\ex{Evaluate $\dbinom74$.}{
+\frac{7\cdot6\cdot5\cdot4}{4\cdot3\cdot2\cdot1}=\frac{840}{24}=35 & 4 numbers on top, 4 on the bottom.}
+\ex{Evaluate $\dbinom40$ and $\dbinom44$.}{
+\binom40=\frac{4!}{0!\,4!}=1,\qquad\binom44=\frac{4!}{4!\,0!}=1 & $0!=1$. Every row starts and ends with 1.}
+
+\skill{Expanding}
+\ex{Expand $(x+y)^3$.}{
+1\quad 3\quad 3\quad 1 & Row 3 of Pascal's triangle.\\
+x^3+3x^2y+3xy^2+y^3 & $x$ goes down. $y$ goes up.}
+\ex{Expand $(x+2)^4$.}{
+1\quad 4\quad 6\quad 4\quad 1 & Row 4.\\
+x^4+4x^3(2)+6x^2(2)^2+4x(2)^3+(2)^4 & Powers of $x$ go down. Powers of 2 go up.\\
+x^4+8x^3+24x^2+32x+16 & Multiply each term.}
+\ex{Expand $(x+1)^5$.}{
+x^5+5x^4+10x^3+10x^2+5x+1 & Row 5. Every power of 1 is 1.}
+\ex{Expand $(x-3)^3$.}{
+x^3+3x^2(-3)+3x(-3)^2+(-3)^3 & Row 3. Use $b=-3$.\\
+x^3-9x^2+27x-27 & The signs alternate.}
+\ex{Expand $(2a-3)^3$.}{
+(2a)^3+3(2a)^2(-3)+3(2a)(-3)^2+(-3)^3 & Keep $2a$ in parentheses.\\
+8a^3-36a^2+54a-27 & $(2a)^3=8a^3$ and $(2a)^2=4a^2$}
+
+\skill{Finding one term}
+\ex{Find the term with $x^3$ in $(2x-3)^5$.}{
+5-k=3,\quad k=2 & The power of $2x$ is $n-k$.\\
+\binom52(2x)^3(-3)^2 & Use $\binom nk a^{n-k}b^k$.\\
+10\cdot 8x^3\cdot 9=720x^3 & Multiply.}
+\ex{Find the coefficient of $x^5$ in $(x+3)^8$.}{
+8-k=5,\quad k=3 & Find $k$ first.\\
+\binom83x^5(3)^3=56\cdot27x^5=1{,}512x^5 & The coefficient is 1,512.}
+\ex{Find the coefficient of $x^2$ in $(2x-1)^6$.}{
+\binom64(2x)^2(-1)^4=15\cdot4x^2=60x^2 & $6-k=2$, so $k=4$. The coefficient is 60.}
+\ex{Find the 4th term of $(x+2)^7$.}{
+k=3 & The 1st term has $k=0$, so the 4th has $k=3$.\\
+\binom73x^4(2)^3=35\cdot8x^4=280x^4 & Use the term formula.}
+\ex{Find the constant term of $\left(x+\dfrac2x\right)^4$.}{
+\binom4k x^{4-k}\left(\frac2x\right)^k & The powers of $x$ cancel when $4-k=k$.\\[8pt]
+k=2:\quad 6\cdot x^2\cdot\frac{4}{x^2}=24 & $\binom42=6$}
+
+\begin{practice}
+\pr{Evaluate $\dbinom63$.}{20}
+\pr{Evaluate $\dbinom{9}{2}$.}{36}
+\pr{Evaluate $\dbinom{10}{7}$.}{120}
+\pr{Write row 7 of Pascal's triangle.}{$1,7,21,35,35,21,7,1$}
+\pr{How many terms does $(x+y)^7$ have?}{8}
+\pr{Expand $(x+y)^4$.}{$x^4+4x^3y+6x^2y^2+4xy^3+y^4$}
+\pr{Expand $(x+3)^3$.}{$x^3+9x^2+27x+27$}
+\pr{Expand $(x-1)^4$.}{$x^4-4x^3+6x^2-4x+1$}
+\pr{Expand $(x-2)^5$.}{$x^5-10x^4+40x^3-80x^2+80x-32$}
+\pr{Expand $(3x+1)^3$.}{$27x^3+27x^2+9x+1$}
+\pr{Expand $(2x-y)^4$.}{$16x^4-32x^3y+24x^2y^2-8xy^3+y^4$}
+\pr{Find the term with $x^4$ in $(x+2)^6$.}{$60x^4$}
+\pr{Find the coefficient of $x^3$ in $(3x-2)^5$.}{1,080}
+\pr{Find the 3rd term of $(x-4)^6$.}{$240x^4$}
+\pr{Find the coefficient of $x^7$ in $(x+1)^{10}$.}{120}
+\pr{Find the constant term of $\left(x+\dfrac3x\right)^4$.}{54}
+\end{practice}

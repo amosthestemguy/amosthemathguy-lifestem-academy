@@ -1,0 +1,85 @@
+\topic{12}{Point-Slope Form}
+
+\begin{definitions}
+\defn{Point-slope form}{$y-y_1=m(x-x_1)$. \; $m$ is the slope. $(x_1,y_1)$ is a known point on the line.}{}
+\defn{Standard form}{$Ax+By=C$, where $A$, $B$, and $C$ are integers and $A$ is not negative.}{}
+\end{definitions}
+
+\key{To write the equation of a line you need the \textbf{slope} and \textbf{one point}. If you have two points, find the slope first.}
+
+\skill{One point and the slope}
+\ex{Write the equation of the line through $(2,5)$ with slope 3. Use point-slope form, then slope-intercept form.}{
+y-y_1=m(x-x_1) & Write the form.\\
+y-5=3(x-2) & Put in $m=3$, $x_1=2$, $y_1=5$. This is point-slope form.\\
+y-5=3x-6 & Distribute.\\
+y=3x-1 & Add 5. This is slope-intercept form.}
+\ex{Write the equation of the line through $(2,-3)$ with slope 4.}{
+y+3=4(x-2) & $y-(-3)$ is $y+3$.\\
+y+3=4x-8 & Distribute.\\
+y=4x-11 & Subtract 3.}
+\ex{Write the equation of the line through $(-1,4)$ with slope $-2$.}{
+y-4=-2(x+1) & $x-(-1)$ is $x+1$.\\
+y-4=-2x-2 & Distribute.\\
+y=-2x+2 & Add 4.}
+\exfig{Write the equation of the line through $(-4,5)$ with slope $-\dfrac{1}{2}$.}{
+y-5=-\dfrac{1}{2}(x+4)\rule[-11pt]{0pt}{31pt} & Point-slope form.\\
+y-5=-\dfrac{1}{2}x-2\rule[-11pt]{0pt}{31pt} & Distribute.\\
+y=-\dfrac{1}{2}x+3\rule[-11pt]{0pt}{31pt} & Add 5.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6cm,axis equal image,xmin=-6,xmax=4,ymin=-2,ymax=8,xtick={-5,-4,-3,-2,-1,0,1,2,3},xticklabels={{},$-4$,{},$-2$,{},{},{},$2$,{}},ytick={-1,0,1,2,3,4,5,6,7},yticklabels={{},{},{},$2$,{},$4$,{},$6$,{}}]\addplot[domain=-5.7:3.7]{3-x/2};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(-4,5)};\node[above right,font=\scriptsize] at (axis cs:-4.2,5){$(-4,5)$};\end{axis}\end{tikzpicture}}
+
+\skill{Two points}
+\ex{Write the equation of the line through $(1,2)$ and $(4,11)$.}{
+m=\dfrac{11-2}{4-1}=\dfrac{9}{3}=3\rule[-11pt]{0pt}{31pt} & Step 1: find the slope.\\
+y-2=3(x-1) & Step 2: use one of the points. Here, $(1,2)$.\\
+y=3x-1 & Distribute. Add 2.\\
+\text{Check: }3(4)-1=11 & The other point works too.}
+\ex{Write the equation of the line through $(-1,6)$ and $(3,-2)$.}{
+m=\dfrac{-2-6}{3-(-1)}=\dfrac{-8}{4}=-2\rule[-11pt]{0pt}{31pt} & Find the slope.\\
+y-6=-2(x+1) & Use $(-1,6)$.\\
+y=-2x+4 & Distribute. Add 6.}
+\ex{Write the equation of the line through $(3,1)$ and $(9,5)$.}{
+m=\dfrac{5-1}{9-3}=\dfrac{4}{6}=\dfrac{2}{3}\rule[-11pt]{0pt}{31pt} & Find the slope.\\
+y-1=\dfrac{2}{3}(x-3)\rule[-11pt]{0pt}{31pt} & Use $(3,1)$.\\
+y=\dfrac{2}{3}x-1\rule[-11pt]{0pt}{31pt} & Distribute. Add 1.}
+
+\skill{Horizontal and vertical lines}
+\ex{Write the equation of the horizontal line through $(3,-2)$.}{
+y=-2 & Every point on it has $y=-2$.}
+\ex{Write the equation of the vertical line through $(3,-2)$.}{
+x=3 & Every point on it has $x=3$.}
+\ex{Write the equation of the line through $(5,1)$ and $(5,8)$.}{
+m=\dfrac{8-1}{5-5}=\dfrac{7}{0}\rule[-11pt]{0pt}{31pt} & The slope is undefined. The line is vertical.\\
+x=5 & }
+
+\skill{Standard form}
+\key{Clear the fractions. Then put the $x$ and $y$ terms on the left and the constant on the right.}
+\ex{Write the line through $(-4,1)$ with slope $-\dfrac{1}{2}$ in standard form.}{
+y-1=-\dfrac{1}{2}(x+4)\rule[-11pt]{0pt}{31pt} & Point-slope form.\\
+2y-2=-(x+4) & Multiply both sides by 2.\\
+2y-2=-x-4 & Distribute.\\
+x+2y=-2 & Add $x$. Add 2.}
+\ex{Write $y=3x-7$ in standard form.}{
+-3x+y=-7 & Subtract $3x$.\\
+3x-y=7 & Multiply by $-1$, so that $A$ is positive.}
+\ex{Write the line through $(2,-3)$ and $(-4,6)$ in standard form.}{
+m=\dfrac{6-(-3)}{-4-2}=\dfrac{9}{-6}=-\dfrac{3}{2}\rule[-11pt]{0pt}{31pt} & Find the slope.\\
+y+3=-\dfrac{3}{2}(x-2)\rule[-11pt]{0pt}{31pt} & Use $(2,-3)$.\\
+2y+6=-3x+6 & Multiply by 2 and distribute.\\
+3x+2y=0 & Add $3x$. Subtract 6.}
+
+\begin{practice}
+\pr{Write in point-slope form: slope $-4$ through $(1,6)$.}{$y-6=-4(x-1)$}
+\pr{Write in point-slope form: slope 2 through $(-3,-5)$.}{$y+5=2(x+3)$}
+\pr{Write in slope-intercept form: slope 3 through $(2,-1)$.}{$y=3x-7$}
+\pr{Write in slope-intercept form: slope $-5$ through $(-1,2)$.}{$y=-5x-3$}
+\pr{Write in slope-intercept form: slope $\dfrac{3}{4}$ through $(8,1)$.}{$y=\dfrac{3}{4}x-5$}
+\pr{Write in slope-intercept form: the line through $(2,5)$ and $(6,13)$.}{$y=2x+1$}
+\pr{Write in slope-intercept form: the line through $(-3,4)$ and $(2,-6)$.}{$y=-2x-2$}
+\pr{Write in slope-intercept form: the line through $(-2,0)$ and $(4,3)$.}{$y=\dfrac{1}{2}x+1$}
+\pr{Write the equation of the horizontal line through $(-7,4)$.}{$y=4$}
+\pr{Write the equation of the vertical line through $(-7,4)$.}{$x=-7$}
+\pr{Write in standard form: $y=-2x+9$.}{$2x+y=9$}
+\pr{Write in standard form: $y=\dfrac{1}{3}x-2$.}{$x-3y=6$}
+\pr{Write in standard form: slope $\dfrac{2}{3}$ through $(3,5)$.}{$2x-3y=-9$}
+\pr{A line passes through $(1,5)$ and has the same slope as $3x+y=7$. Write its equation in slope-intercept form.}{$y=-3x+8$}
+\end{practice}

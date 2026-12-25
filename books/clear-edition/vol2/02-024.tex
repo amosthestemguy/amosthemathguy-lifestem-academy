@@ -1,0 +1,77 @@
+\providecommand{\gph}[2][]{\begin{tikzpicture}\begin{axis}[ctc,width=5.7cm,height=5.7cm,xmin=-6.5,xmax=6.5,ymin=-6.5,ymax=6.5,xtick={-6,-4,...,6},ytick={-6,-4,...,6},minor tick num=1,#1]#2\end{axis}\end{tikzpicture}}
+\providecommand{\pt}[1]{\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates {#1};}
+\providecommand{\opt}[1]{\addplot[only marks,mark=*,mark size=1.7pt,mark options={fill=white,draw=orange,thick}] coordinates {#1};}
+\topic{24}{Fitting Linear Models to Data}
+
+\begin{definitions}
+\defn{Scatter plot}{A graph of paired data. Each pair is one point.}{}
+\defn{Association}{``A relationship between two variables where knowing the value of one variable helps predict the value of the other.''}{Archimedes Standards}
+\plain{\textbf{positive}: $y$ goes up as $x$ goes up. \textbf{Negative}: $y$ goes down as $x$ goes up.}
+\defn{Line of best fit}{The line that is closest to all the points. It is also called the least-squares line or the regression line.}{}
+\defn{Residual}{Actual $y$ minus predicted $y$.}{}
+\defn{Correlation $r$}{A number from $-1$ to 1. Near 1: strong positive. Near $-1$: strong negative. Near 0: no linear pattern.}{}
+\end{definitions}
+
+\skill{Describe the association}
+\begin{center}
+\newcommand{\sct}[2]{\begin{minipage}{.31\linewidth}\centering\gph[width=4.6cm,height=3.8cm,xmin=0,xmax=7,ymin=0,ymax=7,xtick=\empty,ytick=\empty,minor tick num=0,xlabel=,ylabel=]{\pt{#2}}\\[2pt]\small #1\end{minipage}}
+\sct{Positive, $r$ near 1}{(1,1.2) (1.7,1.9) (2.4,2.2) (3,3.3) (3.8,3.6) (4.5,4.7) (5.2,4.9) (6,6.1)}
+\sct{Negative, $r$ near $-1$}{(1,6) (1.7,5.6) (2.4,4.6) (3,4.3) (3.8,3.1) (4.5,2.9) (5.2,1.8) (6,1.2)}
+\sct{No association, $r$ near 0}{(1,3) (1.6,5.6) (2.2,1.4) (3,4.1) (3.6,2) (4.3,5.7) (5.1,3.6) (5.8,1.6) (6,5)}
+\end{center}
+\ex{The price of a used car goes down as its age goes up. What kind of association?}{\text{negative} & One goes up, the other goes down.}
+\ex{$r=0.95$. What kind of fit?}{\text{strong positive} & 0.95 is close to 1.}
+\ex{$r=-0.98$. What kind of fit?}{\text{strong negative} & $-0.98$ is close to $-1$.}
+
+\skill{Use a model}
+\key{The slope is the change in $y$ for each 1 more $x$. The $y$-intercept is the prediction when $x=0$. To predict $y$, put in $x$.}
+\ex{A test score after $h$ hours of study is $s=6.5h+52$. What does 6.5 mean? What does 52 mean? Predict the score for 4 hours.}{
+6.5 & About 6.5 more points for each extra hour.\\
+52 & Predicted score with 0 hours of study.\\
+s=6.5(4)+52=78\text{ points} & $26+52$}
+\ex{A model is $y=-4x+15$. Predict $y$ when $x=0$ and when $x=2$.}{
+y=15,\qquad y=-4(2)+15=7 & $y$ goes down 4 for each 1 more $x$.}
+\ex{A model is $y=5.5x+58$. The data go from $x=1$ to $x=8$. Predict $y$ at $x=6$. Can we trust a prediction at $x=30$?}{
+y=5.5(6)+58=91 & 6 is inside the data. This is good.\\
+\text{not at }x=30 & 30 is far outside the data. Do not trust it.}
+
+\skill{Residuals}
+\key{residual $=$ actual $-$ predicted. \; Positive: the point is above the line. \; Negative: the point is below the line.}
+\ex{The actual value is 20. The predicted value is 18. Find the residual.}{20-18=2 & The point is 2 above the line.}
+\ex{Use $y=2.3x+1.5$. Find the residual for the point $(3,9)$.}{
+y=2.3(3)+1.5=8.4 & Predicted.\\
+9-8.4=0.6 & Actual minus predicted. Above the line.}
+\ex{Use $y=-2x+20$. Find the residual for the point $(6,7)$.}{
+y=-2(6)+20=8,\qquad 7-8=-1 & The point is 1 below the line.}
+
+\skill{Find the line of best fit}
+\key{$\bar x$ and $\bar y$ are the means. \quad $m=\dfrac{\text{sum of }(x-\bar x)(y-\bar y)}{\text{sum of }(x-\bar x)^2}$ \quad $b=\bar y-m\bar x$
+\par\smallskip On a graphing calculator: STAT, Edit, put $x$ in L1 and $y$ in L2. Then STAT, CALC, LinReg$(ax+b)$.}
+\ex{Find the line of best fit for $(1,3)$, $(2,5)$, $(3,6)$, $(4,9)$, $(5,10)$.}{
+\bar x=\tfrac{15}{5}=3,\qquad\bar y=\tfrac{33}{5}=6.6 & Find the means.\\[4pt]
+\begin{array}{r|r|r|r}x-\bar x&y-\bar y&\text{product}&(x-\bar x)^2\\\hline -2&-3.6&7.2&4\\-1&-1.6&1.6&1\\0&-0.6&0&0\\1&2.4&2.4&1\\2&3.4&6.8&4\\\hline&\text{sums:}&18&10\end{array} & \begin{minipage}[c]{\linewidth}\centering\gph[width=5.4cm,height=4.8cm,xmin=0,xmax=6.5,ymin=0,ymax=12.5,xtick={1,...,6},ytick={2,4,...,12},minor tick num=0]{\addplot[domain=0:6] {1.8*x+1.2};\pt{(1,3) (2,5) (3,6) (4,9) (5,10)}}\end{minipage}\\[4pt]
+m=\tfrac{18}{10}=1.8 & Divide the sums.\\
+b=6.6-1.8(3)=1.2 & $b=\bar y-m\bar x$\\
+y=1.8x+1.2 & The calculator gives the same line.}
+\ex{Use a calculator to find the line of best fit. Describe the association.
+\quad\small$\begin{array}{c|cccc}x&2&4&6&8\\\hline y&20&16&11&7\end{array}$}{
+y=-2.2x+24.5 & $\bar x=5$, $\bar y=13.5$, $m=\frac{-44}{20}$\\
+\text{negative} & The slope is negative.}
+\ex{Find the line of best fit for $(1,4)$, $(2,5)$, $(3,9)$, $(4,10)$.}{
+\bar x=2.5,\quad\bar y=7,\quad m=\tfrac{11}{5}=2.2 & Products: $4.5+1+1+4.5=11$. Squares: 5.\\
+b=7-2.2(2.5)=1.5\;\longrightarrow\;y=2.2x+1.5 & }
+
+\begin{practice}
+\pr{As $x$ goes up, $y$ goes up. What kind of association?}{positive}
+\pr{$r=-0.91$. What kind of fit?}{strong negative}
+\pr{$r=0.04$. What does it tell you?}{There is almost no linear pattern.}
+\pr{$y=2.5x+3$. What does the slope tell you?}{$y$ goes up about 2.5 for each 1 more $x$.}
+\pr{$y=2.5x+3$. Predict $y$ when $x=6$.}{18}
+\pr{$y=-1.9x+23.4$ is the price, in thousands of dollars, of a car $x$ years old. Predict the price of a 4-year-old car.}{\$15,800}
+\pr{In problem 6, what does $-1.9$ mean?}{The car loses about \$1,900 each year.}
+\pr{Actual 41, predicted 45. Find the residual.}{$-4$}
+\pr{$y=1.8x+1.2$. Find the residual for $(4,9)$.}{0.6}
+\pr{$y=3x-2$. Find the residual for $(5,12)$. Is the point above or below the line?}{$-1$; below}
+\pr{Find the line of best fit:\\ $(1,2)$, $(2,4)$, $(3,5)$, $(4,9)$.}{$y=2.2x-0.5$}
+\pr{Find the line of best fit:\\ $(0,10)$, $(1,8)$, $(2,7)$, $(3,3)$.}{$y=-2.2x+10.3$}
+\end{practice}

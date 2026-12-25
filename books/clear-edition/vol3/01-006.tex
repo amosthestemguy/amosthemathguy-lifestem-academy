@@ -1,0 +1,93 @@
+\topic{6}{Zeros of Polynomial Functions}
+
+\begin{definitions}
+\defn{Zero}{A number $c$ with $f(c)=0$. It is also called a \textbf{root} of $f(x)=0$.}{}
+\defn{Fundamental Theorem of Algebra}{``A polynomial of degree $n$ will have exactly $n$ complex roots.''}{Archimedes Standards}
+\plain{count a zero of multiplicity 2 as two zeros. Real zeros also count, because every real number is a complex number.}
+\defn{Rational Zero Theorem}{If a polynomial has integer coefficients, every rational zero has the form $\pm\tfrac{p}{q}$, where $p$ divides the constant term and $q$ divides the leading coefficient.}{}
+\defn{Conjugate Zeros Theorem}{If the coefficients are real and $a+bi$ is a zero, then $a-bi$ is also a zero.}{}
+\end{definitions}
+
+\key{List the possible zeros $\pm\tfrac pq$. Test them until one gives 0. Divide by that factor. Then solve what is left.}
+
+\skill{List the possible rational zeros}
+\ex{List the possible rational zeros of $f(x)=2x^3-3x^2-11x+6$.}{
+p:\ 1,\,2,\,3,\,6 & Factors of the constant term 6.\\
+q:\ 1,\,2 & Factors of the leading coefficient 2.\\
+\rule[-1.05em]{0pt}{2.8em}\frac pq:\ \pm1,\ \pm2,\ \pm3,\ \pm6,\ \pm\frac12,\ \pm\frac32 & Every $p$ over every $q$, with no repeats.}
+\ex{List the possible rational zeros of $f(x)=x^3+2x^2-x-4$.}{
+\pm1,\ \pm2,\ \pm4 & $q=1$, so only the factors of 4.}
+\ex{List the possible rational zeros of $f(x)=3x^3-x+5$.}{
+\pm1,\ \pm5,\ \pm\tfrac13,\ \pm\tfrac53 & $p:\ 1,\,5$ \quad $q:\ 1,\,3$}
+
+\skill{Find all the zeros}
+\ex{Find all zeros of $f(x)=x^3-4x^2+x+6$.}{
+\text{possible: } \pm1,\ \pm2,\ \pm3,\ \pm6 & List them.\\
+f(-1)=-1-4-1+6=0 & $-1$ is a zero, so $x+1$ is a factor.\\
+\begin{array}{r|rrrr}-1&1&-4&1&6\\&&-1&5&-6\\\cline{2-5}&1&-5&6&\mathbf 0\end{array} & Divide by $x+1$.\\
+x^2-5x+6=0 & Solve the quotient.\\
+(x-2)(x-3)=0 & Factor.\\
+x=-1,\ 2,\ 3 & Degree 3: three zeros.}
+\ex{Find all zeros of $f(x)=2x^3-3x^2-11x+6$.}{
+f(3)=54-27-33+6=0 & 3 is a zero.\\
+\begin{array}{r|rrrr}3&2&-3&-11&6\\&&6&9&-6\\\cline{2-5}&2&3&-2&\mathbf 0\end{array} & Divide by $x-3$.\\
+2x^2+3x-2=(2x-1)(x+2)=0 & Factor the quotient.\\
+x=3,\ \tfrac12,\ -2 & Three zeros.}
+\ex{Find all zeros of $f(x)=x^3-3x^2+4x-2$.}{
+f(1)=1-3+4-2=0 & 1 is a zero.\\
+\begin{array}{r|rrrr}1&1&-3&4&-2\\&&1&-2&2\\\cline{2-5}&1&-2&2&\mathbf 0\end{array} & Divide by $x-1$.\\
+\rule[-1.05em]{0pt}{2.8em}\rule[-1.05em]{0pt}{3em}x^2-2x+2=0:\quad x=\frac{2\pm\sqrt{4-8}}{2}=1\pm i & Does not factor. Use the quadratic formula.\\
+x=1,\ 1+i,\ 1-i & One real zero, two complex zeros.}
+\ex{Find all zeros of $f(x)=x^4-5x^2+4$.}{
+(x^2-1)(x^2-4)=0 & Factor like a quadratic in $x^2$.\\
+x=\pm1,\ \pm2 & Degree 4: four zeros.}
+\ex{Find all zeros of $f(x)=x^4-16$.}{
+(x^2-4)(x^2+4)=0 & Difference of two squares.\\
+x=\pm2,\ \pm2i & $x^2=4$ or $x^2=-4$}
+
+\skill{Use a given complex zero}
+\ex{$3+i$ is a zero of $f(x)=x^3-7x^2+16x-10$. Find all zeros.}{
+3-i \text{ is also a zero} & Real coefficients: conjugate zeros.\\
+(x-3-i)(x-3+i)=(x-3)^2-i^2 & Multiply the two factors.\\
+=x^2-6x+10 & $9+1=10$\\
+f(x)=(x^2-6x+10)(x-1) & Divide: $x^3\div x^2=x$ and $-10\div 10=-1$.\\
+x=3+i,\ 3-i,\ 1 & Three zeros.}
+\ex{$2i$ is a zero of $f(x)=x^3-5x^2+4x-20$. Find all zeros.}{
+(x-2i)(x+2i)=x^2+4 & $-2i$ is also a zero.\\
+f(x)=(x^2+4)(x-5) & $-20\div 4=-5$\\
+x=2i,\ -2i,\ 5 & }
+\ex{$1-i$ is a zero of $f(x)=x^3-4x^2+6x-4$. Find all zeros.}{
+(x-1+i)(x-1-i)=x^2-2x+2 & $1+i$ is also a zero.\\
+f(x)=(x^2-2x+2)(x-2) & $-4\div 2=-2$\\
+x=1-i,\ 1+i,\ 2 & }
+
+\skill{Write a polynomial with real coefficients from its zeros}
+\ex{Degree 3, zeros 2 and $i$, $f(0)=-4$. Find $f(x)$.}{
+\text{zeros } 2,\ i,\ -i & The conjugate $-i$ is also a zero.\\
+f(x)=a(x-2)(x^2+1) & $(x-i)(x+i)=x^2+1$\\
+-4=a(-2)(1),\quad a=2 & Put in $x=0$.\\
+f(x)=2(x-2)(x^2+1) & $=2x^3-4x^2+2x-4$}
+\ex{Degree 3, zeros 1 and $3i$, leading coefficient 1. Find $f(x)$.}{
+f(x)=(x-1)(x^2+9) & $(x-3i)(x+3i)=x^2+9$}
+\ex{Least degree, zeros $-1$ (multiplicity 2) and $2i$, $f(0)=8$. Find $f(x)$.}{
+f(x)=a(x+1)^2(x^2+4) & Zeros: $-1,\,-1,\,2i,\,-2i$.\\
+8=a(1)(4),\quad a=2 & Put in $x=0$.\\
+f(x)=2(x+1)^2(x^2+4) & Degree 4.}
+
+\begin{practice}
+\pr{\raggedright List the possible rational zeros: \mbox{$f(x)=x^2-4$}}{$\pm1,\ \pm2,\ \pm4$}
+\pr{\raggedright List the possible rational zeros: \mbox{$f(x)=2x^3+x-3$}}{$\pm1,\ \pm3,\ \pm\frac12,\ \pm\frac32$}
+\pr{\raggedright $f(3)=0$. Name a factor of $f(x)$.}{$x-3$}
+\pr{\raggedright How many zeros, counted with multiplicity? \; \mbox{$f(x)=(x-5)^3(x^2+1)$}}{5}
+\pr{\raggedright $2+i$ is a zero of a polynomial with real coefficients. Name another zero.}{$2-i$}
+\pr{\raggedright Find all zeros: \mbox{$f(x)=x^2-x-6$}}{$3,\ -2$}
+\pr{\raggedright Find all zeros: \mbox{$f(x)=x^3-x^2-4x+4$}}{$1,\ 2,\ -2$}
+\pr{\raggedright Find all zeros: \mbox{$f(x)=2x^3+x^2-13x+6$}}{$2,\ \frac12,\ -3$}
+\pr{\raggedright Find all zeros: \mbox{$f(x)=x^3-7x-6$}}{$-1,\ -2,\ 3$}
+\pr{\raggedright Find all zeros: \mbox{$f(x)=x^3-x^2+x-1$}}{$1,\ i,\ -i$}
+\pr{\raggedright Find all zeros: \mbox{$f(x)=x^4-10x^2+9$}}{$\pm1,\ \pm3$}
+\pr{\raggedright Find all zeros: \mbox{$f(x)=x^4-81$}}{$\pm3,\ \pm3i$}
+\pr{\raggedright $2-i$ is a zero of \mbox{$f(x)=x^3-x^2-7x+15$}. Find all zeros.}{$2-i,\ 2+i,\ -3$}
+\pr{\raggedright Degree 3, real coefficients, zeros 4 and $2i$, leading coefficient 1. Find $f(x)$.}{$(x-4)(x^2+4)$}
+\pr{\raggedright Degree 3, real coefficients, zeros $-1$ and $1+i$, $f(0)=6$. Find $f(x)$.}{$3(x+1)(x^2-2x+2)$}
+\end{practice}

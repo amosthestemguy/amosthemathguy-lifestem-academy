@@ -1,0 +1,44 @@
+\topic{}{Word Problems}
+
+\key{Something that goes up and down again and again can be written as $y=a\cos bx+d$.
+\quad $d=$ the middle value, \quad $|a|=$ half the distance from low to high, \quad $b=\dfrac{2\pi}{\text{period}}$.
+\quad Start at the top: $+\cos$. \quad Start at the bottom: $-\cos$. \quad Start in the middle going up: $+\sin$.}
+
+\exfig{A Ferris wheel has radius 20 m. Its center is 22 m above the ground. It turns once every 40 s. A rider gets on at the lowest point. Write the height $h$ after $t$ seconds. Find the height at $t=10$ and at $t=20$.}{
+d=22 & height of the center\\
+|a|=20 & the radius\\
+\rule{0pt}{17pt}b=\dfrac{2\pi}{40}=\dfrac{\pi}{20} & period 40 s\\[4pt]
+\rule{0pt}{17pt}h=22-20\cos\dfrac{\pi t}{20} & Starts at the bottom: $-\cos$\\[4pt]
+\rule{0pt}{17pt}h(10)=22-20\cos\dfrac{\pi}{2} & \\[4pt]
+\rule{0pt}{17pt}\phantom{h(10)}=22\text{ m} & $\cos\dfrac{\pi}{2}=0$\\[4pt]
+h(20)=22-20\cos\pi & \\
+\phantom{h(20)}=42\text{ m} & $\cos\pi=-1$. The top.}{\begin{tikzpicture}\begin{axis}[ctc,trig format plots=rad,width=5.9cm,height=5cm,axis x line=bottom,axis y line=left,axis line style={-},
+ xmin=0,xmax=40,ymin=0,ymax=46,xtick={0,10,20,30,40},xticklabels={{$0$},{$10$},{$20$},{$30$},{$40$}},ytick={2,22,42},
+ xlabel style={at={(axis description cs:1,0)},anchor=west},xlabel={$t$},ylabel={$h$},ylabel style={at={(axis description cs:0,1)},anchor=south},clip=false]
+\draw[orange,dashed,thick] (axis cs:0,22)--(axis cs:40,22);
+\addplot[domain=0:40] {22-20*cos(pi*x/20)};
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0,2) (10,22) (20,42) (30,22) (40,2)};
+\end{axis}\end{tikzpicture}}
+\ex{The water at a dock is deepest, 9 m, at midnight. It is shallowest, 3 m, at 6 a.m. Write the depth $D$, $t$ hours after midnight. Find the depth at 2 a.m.}{
+\rule{0pt}{17pt}d=\dfrac{9+3}{2}=6,\quad a=\dfrac{9-3}{2}=3 & middle, then half the distance\\[4pt]
+\rule{0pt}{17pt}\text{period}=2(6)=12\text{ h},\quad b=\dfrac{2\pi}{12}=\dfrac{\pi}{6} & High to low is half a period.\\[4pt]
+\rule{0pt}{17pt}D=6+3\cos\dfrac{\pi t}{6} & Starts at the top: $+\cos$\\[4pt]
+\rule{0pt}{17pt}D(2)=6+3\cos\dfrac{\pi}{3}=6+3\left(\dfrac{1}{2}\right)=7.5\text{ m} & 2 a.m. is $t=2$.}
+\exfig{A ramp rises 3 ft over a horizontal distance of 20 ft. Find the angle it makes with the ground, to the nearest tenth of a degree.}{
+\rule{0pt}{17pt}\tan\theta=\dfrac{3}{20}=0.15 & opposite over adjacent\\[4pt]
+\theta=\tan^{-1}(0.15) & Inverse tangent gives the angle.\\
+\theta\approx 8.5^\circ & Calculator in degree mode}{\begin{tikzpicture}[scale=.27]\draw[navy,thick] (0,0)--(20,0)--(20,3)--cycle;\draw[navy] (19.2,0)--(19.2,.8)--(20,.8);
+\node[below] at (10,0) {\small 20 ft};\node[left] at (22.9,1.6) {\small 3 ft};\draw[orange] (9,0) arc[start angle=0,end angle=8.53,radius=9];\node[orange] at (11,.85) {\small$\theta$};\end{tikzpicture}}
+
+\begin{practice}
+\pr{A Ferris wheel has radius 15 m. Its center is 18 m above the ground. It turns once every 60 s. A rider starts at the lowest point. Write the height $h$ after $t$ seconds. Find $h$ at $t=20$.}{$h=18-15\cos\frac{\pi t}{30}$; 25.5 m}
+\pr{A weight on a spring moves up and down. It starts at its highest point, 10 cm above its middle position, and takes 4 s for one full move. Write its position $y$ after $t$ seconds. Find $y$ at $t=2$.}{$y=10\cos\frac{\pi t}{2}$; $-10$ cm}
+\pr{A city has 9.5 hours of daylight on its shortest day and 14.5 hours on its longest day. Use a period of 365 days. Write the hours of daylight $L$, $t$ days after the shortest day.}{$L=12-2.5\cos\frac{2\pi t}{365}$}
+\pr{The temperature is lowest, $12^\circ$C, at 4 a.m. and highest, $24^\circ$C, at 4 p.m. Write the temperature $T$, $x$ hours after 4 a.m. Find the temperature at 8 a.m.}{$T=18-6\cos\frac{\pi x}{12}$; $15^\circ$C}
+\pr{The voltage in a wall outlet is $V=170\sin(120\pi t)$, with $t$ in seconds. Find the highest voltage, the period, and the number of waves in 1 second.}{170 volts; $\frac{1}{60}$ s; 60 waves}
+\pr{Blood pressure is modeled by $P=100+20\sin(2\pi t)$, with $t$ in seconds and $P$ in mmHg. Find the highest pressure, the lowest pressure, and the number of heartbeats in 1 minute.}{120 mmHg; 80 mmHg; 60 beats}
+\pr{A lighthouse stands 2 km from a straight shore. Its light hits the shore $d=2\tan\theta$ km from the nearest point. Find $d$ when $\theta=\dfrac{\pi}{4}\rule[-11pt]{0pt}{22pt}$ and when $\theta=\dfrac{\pi}{3}\rule[-11pt]{0pt}{22pt}$. What happens as $\theta$ gets close to $\dfrac{\pi}{2}\rule[-11pt]{0pt}{22pt}$?}{2 km; $2\sqrt3\approx 3.46$ km; $d$ grows without end}
+\pr{A 10 ft ladder leans on a wall. Its foot is 4 ft from the wall. Find the angle it makes with the ground, to the nearest tenth of a degree.}{$66.4^\circ$}
+\pr{A kite is 60 ft high. The point on the ground under it is 45 ft from you. Find the angle of elevation from the ground at your feet, to the nearest tenth of a degree.}{$53.1^\circ$}
+\pr{A plane drops 3{,}000 ft while it moves 50{,}000 ft forward along the ground. Find its angle of descent, to the nearest tenth of a degree.}{$3.4^\circ$}
+\end{practice}

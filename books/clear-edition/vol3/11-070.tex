@@ -1,0 +1,88 @@
+\input{vol3/geotools}
+\topic{70}{Use Isosceles and Equilateral Triangles}
+
+\begin{definitions}
+\defn{Isosceles triangle}{A triangle ``which has two of its sides alone equal.''}{Euclid, \emph{Elements}, Book I, Def.~20}
+\plain{two equal sides. Today we say \emph{at least} two, so an equilateral triangle is also isosceles.}
+\defn{Parts of an isosceles triangle}{The equal sides are the \emph{legs}. The third side is the \emph{base}. The angle between the legs is the \emph{vertex angle}. The two angles on the base are the \emph{base angles}.}{}
+\defn{Equilateral triangle}{A triangle ``which has its three sides equal.''}{Euclid, \emph{Elements}, Book I, Def.~20}
+\end{definitions}
+
+\key{\textbf{Base Angles Theorem:} equal sides have equal angles opposite them. (Euclid, \emph{Elements}, Book I, Prop.~5) \textbf{Converse:} equal angles have equal sides opposite them. (Prop.~6) \textbf{Equilateral triangle:} every angle is $60^\circ$.}
+
+\skill{Find the angles}
+\exfig{$\qs{AB}\cong\qs{AC}$ and $\qm A=40^\circ$. Find $\qm B$ and $\qm C$.}{
+\qm B=\qm C=x & Base angles are congruent.\\
+40+x+x=180 & Triangle Sum Theorem\\
+2x=140 & Subtract 40.\\
+x=70 & Each base angle is $70^\circ$.}{\begin{tikzpicture}[qpic]\qtri{1.8}{70}{70}{B}{C}{A}\path[qt1](A)--(B);\path[qt1](A)--(C);\qlab{B}{A}{C}{.8}{$40^\circ$}\qlab{A}{B}{C}{.5}{$x^\circ$}\qlab{A}{C}{B}{.5}{$x^\circ$}\end{tikzpicture}}
+\exfig{$\qs{AB}\cong\qs{AC}$ and $\qm B=65^\circ$. Find $\qm A$.}{
+\qm C=65^\circ & Base angles are congruent.\\
+\qm A=180^\circ-130^\circ=50^\circ & $65+65=130$}{\begin{tikzpicture}[qpic]\qtri{2}{65}{65}{B}{C}{A}\path[qt1](A)--(B);\path[qt1](A)--(C);\qlab{A}{B}{C}{.5}{$65^\circ$}\end{tikzpicture}}
+\exfig{$\qs{AB}\cong\qs{AC}$. Find $x$ and all three angles.}{
+5x-10=3x+20 & Base angles are equal.\\
+2x=30,\quad x=15 & Subtract $3x$. Add 10.\\
+\qm B=\qm C=65^\circ & $5(15)-10=65$, $3(15)+20=65$\\
+\qm A=180^\circ-130^\circ=50^\circ & Triangle Sum Theorem}{\begin{tikzpicture}[qpic]\qtri{3.4}{65}{65}{B}{C}{A}\path[qt1](A)--(B);\path[qt1](A)--(C);\node[font=\footnotesize]at(1,.25){$(5x-10)^\circ$};\node[font=\footnotesize]at(2.2,.72){$(3x+20)^\circ$};\end{tikzpicture}}
+\ex{The vertex angle of an isosceles triangle is twice a base angle. Find all three angles.}{
+2x+x+x=180 & Base angles $x$ and $x$, vertex angle $2x$.\\
+4x=180,\quad x=45 & Add. Divide by 4.\\
+45^\circ,\ 45^\circ,\ 90^\circ & An isosceles right triangle.}
+
+\skill{Find the sides}
+\exfig{Find $x$ and $AB$.}{
+AB=AC & Converse: $\angle B\cong\angle C$, so the opposite sides are equal.\\
+2x+5=4x-7 & Substitute.\\
+12=2x,\quad x=6 & Subtract $2x$. Add 7.\\
+AB=2(6)+5=17 & Check: $4(6)-7=17$.}{\begin{tikzpicture}[qpic]\qtri{2.4}{55}{55}{B}{C}{A}\qarc{A}{B}{C}\qarc{A}{C}{B}\path(A)--(B)node[midway,left]{$2x+5$};\path(A)--(C)node[midway,right]{$4x-7$};\end{tikzpicture}}
+\exfig{The triangle is equilateral. Find $x$ and the perimeter.}{
+4x-3=2x+9 & All sides are equal.\\
+2x=12,\quad x=6 & Subtract $2x$. Add 3.\\
+4(6)-3=21 & Each side is 21.\\
+P=3(21)=63 & Three equal sides.}{\begin{tikzpicture}[qpic]\qtri{2.3}{60}{60}{A}{B}{C}\path[qt1](A)--(B)node[midway,below=2pt]{$2x+9$};\path[qt1](B)--(C);\path[qt1](C)--(A)node[midway,left=2pt]{$4x-3$};\end{tikzpicture}}
+\exfig{An isosceles triangle has perimeter 50 cm and base 14 cm. Find the legs and the height.}{
+50-14=36,\ \ 36\div2=18 & The two legs share what is left. Each leg is 18 cm.\\
+14\div2=7 & The height cuts the base in half.\\
+h^2+7^2=18^2 & Pythagorean Theorem\\
+h=\sqrt{324-49}=\sqrt{275} & Subtract.\\
+h=5\sqrt{11}\text{ cm} & $275=25\cdot11$}{\begin{tikzpicture}[qpic]\qtris{14}{18}{18}{.17}{B}{C}{A}\coordinate(D)at($(B)!.5!(C)$);\draw[orange,dashed](A)--(D)node[midway,right,black]{$h$};\qright{A}{D}{C}\path(A)--(B)node[midway,left]{18};\path(A)--(C)node[midway,right]{18};\path(B)--(D)node[midway,below]{7};\path(D)--(C)node[midway,below]{7};\end{tikzpicture}}
+
+\skill{Prove it}
+\exfig{Given: $\qs{AB}\cong\qs{AC}$. Prove: $\angle B\cong\angle C$.\newline(Base Angles Theorem)}{\qhead
+1.\ \qs{AB}\cong\qs{AC} & Given\\
+2.\ \text{Draw }\qs{AD}\text{, bisector of }\angle A & Every angle has a bisector.\\
+3.\ \angle BAD\cong\angle CAD & Definition of bisect\\
+4.\ \qs{AD}\cong\qs{AD} & Reflexive property\\
+5.\ \qt{ABD}\cong\qt{ACD} & SAS\\
+6.\ \angle B\cong\angle C & CPCTC}{\qiso{\path[qt1](A)--(B);\path[qt1](A)--(C);\qarc{B}{A}{D}\qgeo{D}{A}{C}\draw[orange]($(A)+(\qS:.4)$)arc[start angle=\qS,delta angle=\qD,radius=.4];}}
+\exfig{Given: $\angle B\cong\angle C$. Prove: $\qs{AB}\cong\qs{AC}$.\newline(Converse of the Base Angles Theorem)}{\qhead
+1.\ \angle B\cong\angle C & Given\\
+2.\ \text{Draw }\qs{AD}\text{, bisector of }\angle A & Every angle has a bisector.\\
+3.\ \angle BAD\cong\angle CAD & Definition of bisect\\
+4.\ \qs{AD}\cong\qs{AD} & Reflexive property\\
+5.\ \qt{ABD}\cong\qt{ACD} & AAS\\
+6.\ \qs{AB}\cong\qs{AC} & CPCTC}{\qiso{\qarc{A}{B}{D}\qarc{A}{C}{D}\qarc[2]{B}{A}{D}\qarc[2]{D}{A}{C}}}
+\exfig{Given: $\qt{ABC}$ is equilateral. Prove: each angle is $60^\circ$.}{\qhead
+1.\ \qs{AB}\cong\qs{BC}\cong\qs{AC} & Given\\
+2.\ \angle A\cong\angle B,\ \angle B\cong\angle C & Base Angles Theorem\\
+3.\ \qm A+\qm B+\qm C=180^\circ & Triangle Sum Theorem\\
+4.\ 3(\qm A)=180^\circ & Substitution\\
+5.\ \qm A=60^\circ & Divide by 3.}{\begin{tikzpicture}[qpic]\qtri{2.3}{60}{60}{A}{B}{C}\path[qt1](A)--(B);\path[qt1](B)--(C);\path[qt1](C)--(A);\end{tikzpicture}}
+
+\begin{practice}
+\pr{The vertex angle is $80^\circ$. Find each base angle.}{$50^\circ$}
+\pr{A base angle is $72^\circ$. Find the vertex angle.}{$36^\circ$}
+\pr{The vertex angle is $110^\circ$. Find each base angle.}{$35^\circ$}
+\pr{$\qs{AB}\cong\qs{AC}$, $\qm B=(4x+10)^\circ$, $\qm C=(6x-10)^\circ$. Find all three angles.}{$m\angle B=m\angle C=50^\circ$, $m\angle A=80^\circ$}
+\pr{$\qs{AB}\cong\qs{AC}$, $\qm B=(3x+4)^\circ$, $\qm A=(4x+12)^\circ$. Find $x$ and $\qm A$.}{$x=16$; $76^\circ$}
+\pr{A base angle is 4 times the vertex angle. Find all three angles.}{$20^\circ$, $80^\circ$, $80^\circ$}
+\pr{$\angle B\cong\angle C$, $AB=5x-2$, $AC=3x+12$. Find $x$ and $AB$.}{$x=7$; $AB=33$}
+\pr{An equilateral triangle has sides $3x+4$ and $5x-8$. Find $x$ and the perimeter.}{$x=6$; 66}
+\pr{An equilateral triangle has perimeter 45 cm. Find each side and each angle.}{15 cm; $60^\circ$}
+\pr{Each angle of an equilateral triangle is $(5x+10)^\circ$. Find $x$.}{$x=10$}
+\pr{An isosceles triangle has perimeter 32 cm and base 12 cm. Find the legs and the height.}{legs 10 cm; height 8 cm}
+\pr{An isosceles triangle has legs 9 cm and base 10 cm. Find the height.}{$2\sqrt{14}$ cm}
+\pr{In $\qt{ABC}$, $\qm A=50^\circ$ and $\qm B=80^\circ$. Which two sides are congruent?}{$m\angle C=50^\circ$, so $\qs{BC}\cong\qs{AB}$.}
+\pr{Given: $\qs{AB}\cong\qs{AC}$, $\angle ACD$ is the exterior angle at $C$. Prove: $\qm B+\qm{ACD}=180^\circ$.}{(1)~$\qs{AB}\cong\qs{AC}$ (Given) (2)~$m\angle B=m\angle ACB$ (Base Angles Theorem) (3)~$m\angle ACB+m\angle ACD=180^\circ$ (Linear pair) (4)~$m\angle B+m\angle ACD=180^\circ$ (Substitution)}
+\end{practice}
+\qend

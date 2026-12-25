@@ -1,0 +1,100 @@
+\topic{17}{Exponential and Logarithmic Models}
+
+\begin{definitions}
+\defn{Exponential model}{$A=A_0e^{kt}$. \; $A_0$ is the starting amount, $t$ is time, and $k$ is the continuous rate. Growth: $k>0$. Decay: $k<0$.}{}
+\defn{Doubling time}{The time it takes a growing amount to become 2 times as large.}{}
+\defn{Half-life}{The time it takes a decaying amount to become half as large.}{}
+\defn{Carrying capacity}{The largest value a population can approach.}{}
+\end{definitions}
+
+\key{Doubles every $d$: \; $A=A_0\cdot 2^{\,t/d}$ \\ Half-life $h$: \; $A=A_0\left(\tfrac12\right)^{t/h}$ \\ Continuous: \; $A=A_0e^{kt}$\\
+To find a time, solve for the exponent with $\ln$.}
+
+\skill{Doubling and half-life}
+\ex{500 bacteria double every 3 hours. Write a model. Find the number after 12 hours.}{
+A=500\cdot 2^{t/3} & $A_0=500$, $d=3$\\
+A=500\cdot 2^{12/3} & Put $t=12$.\\
+A=500\cdot 2^4 & It doubles 4 times.\\
+A=500\cdot 16=8{,}000\text{ bacteria} & }
+\ex{400 bacteria double every 90 minutes. Find the number after 6 hours.}{
+A=400\cdot 2^{360/90}=400\cdot 2^4=6{,}400\text{ bacteria} & Same units: 6 hours is 360 minutes.}
+\ex{The half-life is 3 hours. Start with 80 g. Find the mass after 6 hours.}{
+A=80\left(\tfrac12\right)^{6/3}=80\cdot\tfrac14=20\text{ g} & 2 half-lives.}
+\ex{The half-life is 6 days. Start with 80 mg. Find the mass after 18 days.}{
+A=80\left(\tfrac12\right)^{18/6}=80\cdot\tfrac18=10\text{ mg} & 3 half-lives.}
+
+\skill{Finding the time}
+\ex{Carbon-14 has a half-life of 5,730 years. A sample has 30\% of its carbon-14 left. How old is it?}{
+\left(\tfrac12\right)^{t/5730}=0.30 & $A\div A_0=0.30$\\
+\tfrac{t}{5730}\ln 0.5=\ln 0.30 & Take $\ln$. Bring the exponent down.\\
+t=5730\cdot\frac{\ln 0.30}{\ln 0.5} & Multiply by 5,730. Divide by $\ln 0.5$.\\
+t\approx 9{,}953\text{ years} & }
+\ex{A sample has 62\% of its carbon-14 left. How old is it?}{
+t=5730\cdot\frac{\ln 0.62}{\ln 0.5}\approx 3{,}952\text{ years} & More than half is left, so it is less than 5,730 years.}
+\ex{A population of 20,000 grows continuously at 2.5\% per year. When will it reach 30,000?}{
+20{,}000e^{0.025t}=30{,}000 & $k=0.025$\\
+e^{0.025t}=1.5 & Divide by 20,000.\\
+t=\frac{\ln 1.5}{0.025}\approx 16.2\text{ years} & Take $\ln$. Divide by 0.025.}
+\ex{A population grows continuously at 4.5\% per year. Find its doubling time.}{
+e^{0.045t}=2 \;\longrightarrow\; t=\frac{\ln 2}{0.045}\approx 15.4\text{ years} & $A\div A_0=2$. The start does not matter.}
+
+\skill{Finding $k$}
+\ex{A culture grows from 200 to 500 bacteria in 3 hours. Find $k$.}{
+500=200e^{3k} & $A=500$, $A_0=200$, $t=3$\\
+e^{3k}=2.5 & Divide by 200.\\
+3k=\ln 2.5 & Take $\ln$.\\
+k=\frac{\ln 2.5}{3}\approx 0.305\text{ per hour} & Positive: growth.}
+\ex{A substance has a half-life of 12 days. Find $k$.}{
+e^{12k}=\tfrac12 \;\longrightarrow\; 12k=\ln\tfrac12 & Half is left at $t=12$.\\
+k=\frac{\ln 0.5}{12}\approx -0.0578\text{ per day} & Negative: decay.}
+\ex{A town grows from 5,000 to 8,000 people in 4 years. Find $k$.}{
+e^{4k}=\frac{8000}{5000}=1.6 \;\longrightarrow\; k=\frac{\ln 1.6}{4}\approx 0.118\text{ per year} & }
+
+\skill{Cooling}
+\key{Newton's law of cooling: \; $T=T_s+(T_0-T_s)e^{-kt}$. \; $T_s$ is the room temperature and $T_0$ is the starting temperature.}
+\exfig{Coffee cools by $T=20+70e^{-0.05t}$ ($t$ in minutes). When does it reach $50\degree$C?}{
+50=20+70e^{-0.05t} & Put $T=50$.\\
+30=70e^{-0.05t} & Subtract 20.\\
+e^{-0.05t}=\tfrac37 & Divide by 70.\\
+t=\frac{\ln(3/7)}{-0.05} & Take $\ln$. Divide.\\
+t\approx 16.9\text{ min} & }{
+\begin{tikzpicture}\begin{axis}[ctc,width=5.9cm,xmin=0,xmax=65,ymin=0,ymax=100,xtick={20,40,60},ytick={20,50,90},xlabel={$t$},ylabel={$T$}]
+\addplot[domain=0:62]{20+70*exp(-.05*x)};\addplot[orange,dashed,domain=0:62]{20};\addplot[only marks,mark size=1.5pt]coordinates{(0,90)(16.946,50)};\end{axis}\end{tikzpicture}}
+\ex{Use $T=20+70e^{-0.05t}$. Find the temperature after 10 minutes.}{
+T=20+70e^{-0.5}\approx 62.5\degree\text{C} & $0.05\cdot 10=0.5$}
+\ex{Coffee at $200\degree$F is in a $70\degree$F room. After 10 minutes it is $150\degree$F. Find $k$.}{
+150=70+130e^{-10k} & $T_0-T_s=200-70=130$\\
+e^{-10k}=\tfrac{80}{130} \;\longrightarrow\; k=\frac{\ln(80/130)}{-10}\approx 0.0486 & Subtract 70. Divide by 130. Take $\ln$.}
+
+\skill{Logistic growth}
+\key{Logistic model: \; $P=\dfrac{c}{1+ae^{-bt}}$. \; It grows fast at first, then levels off at the carrying capacity $c$.}
+\exfig{$P=\dfrac{12{,}000}{1+9e^{-0.3t}}$ gives a town's population after $t$ years. Find the starting population.}{
+t=0 & The start.\\
+P=\frac{12{,}000}{1+9} & $e^0=1$\\
+P=1{,}200\text{ people} & }{
+\begin{tikzpicture}\begin{axis}[ctc,width=5.9cm,height=4.7cm,xmin=0,xmax=26,ymin=0,ymax=15,xtick={5,10,...,25},ytick={6,12},xlabel={$t$},ylabel={$P$ (thousands)},ylabel style={font=\scriptsize,right},xlabel style={right}]
+\addplot[domain=0:25]{12/(1+9*exp(-.3*x))};\addplot[orange,dashed,domain=0:25]{12};\addplot[only marks,mark size=1.5pt]coordinates{(0,1.2)(7.324,6)};\end{axis}\end{tikzpicture}}
+\ex{Find the carrying capacity of the town in the last example.}{
+c=12{,}000\text{ people} & The number on top.}
+\ex{When does the town reach 6,000 people?}{
+6{,}000=\frac{12{,}000}{1+9e^{-0.3t}} \;\longrightarrow\; 1+9e^{-0.3t}=2 & Swap $P$ and the bottom: $12{,}000\div 6{,}000=2$.\\
+e^{-0.3t}=\tfrac19 \;\longrightarrow\; t=\frac{\ln(1/9)}{-0.3}\approx 7.3\text{ years} & Subtract 1. Divide by 9. Take $\ln$.}
+
+\begin{practice}
+\pr{100 cells double every 5 years. How many are there after 10 years?}{400 cells}
+\pr{$P=50\cdot 2^{t/4}$. Find $P$ when $t=8$.}{200}
+\pr{300 bacteria double every 4 hours. Write a model.}{$A=300\cdot 2^{t/4}$}
+\pr{The half-life is 5 days. Start with 160 g. Find the mass after 15 days.}{20 g}
+\pr{What fraction is left after 4 half-lives?}{$\frac{1}{16}$}
+\pr{Find the yearly continuous rate in $P=P_0e^{0.04t}$. Write it as a percent.}{4\%}
+\pr{Find the doubling time of $A=80e^{0.04t}$, with $t$ in years.}{$\frac{\ln 2}{0.04}\approx 17.3$ years}
+\pr{A drug has a half-life of 6 hours. When is 20\% left?}{about 13.9 hours}
+\pr{A sample has 80\% of its carbon-14 left. How old is it? (Half-life 5,730 years)}{about 1,845 years}
+\pr{A population grows continuously at 5\% per year. When will it be 3 times as large?}{about 22.0 years}
+\pr{A substance has a half-life of 8 days. Find $k$.}{$k\approx -0.0866$ per day}
+\pr{A culture grows from 300 to 900 cells in 5 hours. Find $k$.}{$k\approx 0.220$ per hour}
+\pr{$T=20+60e^{-0.1t}$, with $t$ in minutes and $T$ in $\degree$C. Find $T$ when $t=4$.}{about $60.2\degree$C}
+\pr{For the same model, when is $T=40\degree$C?}{about 11.0 minutes}
+\pr{$P=\dfrac{800}{1+7e^{-0.2t}}$. Find the starting population and the carrying capacity.}{100; 800}
+\pr{For the same model, find $t$ when $P=400$.}{$\frac{\ln 7}{0.2}\approx 9.7$}
+\end{practice}

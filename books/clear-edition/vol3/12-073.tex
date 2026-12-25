@@ -1,0 +1,196 @@
+\topic{73}{Use Perpendicular Bisectors}
+
+\begin{definitions}
+\defn{Perpendicular lines}{``Lines that intersect at a right angle (90 degrees).''}{Archimedes Standards}
+\plain{the symbol is $\perp$. Their slopes are negative reciprocals: $2$ and $-\frac12$.}
+\defn{Perpendicular bisector}{The line that is perpendicular to a segment and passes through its midpoint.}{}
+\defn{Equidistant}{The same distance.}{}
+\defn{Circumscribed circle}{``A circle is said to be circumscribed about a figure when the circumference of the circle passes through each angle of the figure about which it is circumscribed.''}{Euclid, \emph{Elements}, Book IV, Def.~6}
+\plain{the circle goes through every vertex.}
+\defn{Circumcenter}{The point where the three perpendicular bisectors of the sides of a triangle meet. It is the center of the circumscribed circle.}{}
+\end{definitions}
+
+\key{\textbf{Perpendicular Bisector Theorem.} If $P$ is on the perpendicular bisector of \ensuremath{\overline{AB}}, then $PA=PB$.\\
+\textbf{Converse.} If $PA=PB$, then $P$ is on the perpendicular bisector of \ensuremath{\overline{AB}}.}
+
+\skill{Using the theorem}
+\exfig{$P$ is on the perpendicular bisector of \ensuremath{\overline{AB}}. $PA=3x$ and $PB=12$. Find $x$.}{
+PA=PB & $P$ is on the bisector.\\
+3x=12 & Substitute.\\
+x=4 & Divide by 3.}{
+\begin{tikzpicture}
+\draw[thick,navy] (0,0.58)--(2.78,0.58)--(1.39,2.52)--cycle;
+\draw[thick,orange] (1.39,3.2)--(1.39,0);
+\draw[side] (1.59,0.58)--(1.59,0.78)--(1.39,0.78);
+\draw[orange,thick] (0.7,0.68)--(0.7,0.48);
+\draw[orange,thick] (2.09,0.68)--(2.09,0.48);
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (0.7,1.55) {$3x$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (2.09,1.55) {$12$};
+\node[font=\footnotesize,anchor=24.9,inner sep=2.5pt] at (0,0.58) {$A$};
+\node[font=\footnotesize,anchor=155.1,inner sep=2.5pt] at (2.78,0.58) {$B$};
+\node[font=\footnotesize,anchor=200,inner sep=2.5pt] at (1.39,2.52) {$P$};
+\end{tikzpicture}}
+\exfig{$P$ is on the perpendicular bisector of \ensuremath{\overline{AB}}. $PA=4x-5$ and $PB=2x+9$. Find $PA$.}{
+4x-5=2x+9 & $PA=PB$\\
+2x=14 & Subtract $2x$. Add 5.\\
+x=7 & \\
+PA=4(7)-5=23 & Check: $2(7)+9=23$}{
+\begin{tikzpicture}
+\draw[thick,navy] (0,0.58)--(3.76,0.58)--(1.88,2.52)--cycle;
+\draw[thick,orange] (1.88,3.2)--(1.88,0);
+\draw[side] (2.08,0.58)--(2.08,0.78)--(1.88,0.78);
+\draw[orange,thick] (0.94,0.68)--(0.94,0.48);
+\draw[orange,thick] (2.82,0.68)--(2.82,0.48);
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (0.94,1.55) {$4x-5$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (2.82,1.55) {$2x+9$};
+\node[font=\footnotesize,anchor=18.97,inner sep=2.5pt] at (0,0.58) {$A$};
+\node[font=\footnotesize,anchor=161.03,inner sep=2.5pt] at (3.76,0.58) {$B$};
+\node[font=\footnotesize,anchor=200,inner sep=2.5pt] at (1.88,2.52) {$P$};
+\end{tikzpicture}}
+\ex{$P$ is on the perpendicular bisector of \ensuremath{\overline{AB}}. $PA=5x-3$ and $PB=3x+11$. Find $PA$.}{
+5x-3=3x+11,\quad x=7 & $PA=PB$\\
+PA=5(7)-3=32 & Check: $3(7)+11=32$}
+\ex{$QA=17$ and $QB=17$. Is $Q$ on the perpendicular bisector of \ensuremath{\overline{AB}}?}{
+QA=QB\;\longrightarrow\;\text{yes} & Converse: equidistant from $A$ and $B$.}
+\exfig{\textbf{Prove} the theorem. \textbf{Given:} line $PM$ is the perpendicular bisector of \ensuremath{\overline{AB}}. \textbf{Prove:} $PA=PB$.}{
+\textbf{Statement} & \textbf{Reason}\\
+1.\ \ensuremath{\overline{AM}}\cong \ensuremath{\overline{MB}} & $M$ is the midpoint.\\
+2.\ \angle PMA\cong\angle PMB & Both are right angles.\\
+3.\ \ensuremath{\overline{PM}}\cong \ensuremath{\overline{PM}} & Shared side\\
+4.\ \triangle PMA\cong\triangle PMB & SAS\\
+5.\ PA=PB & Matching parts of congruent triangles}{
+\begin{tikzpicture}
+\draw[thick,navy] (0,0.62)--(3.21,0.62)--(1.6,2.68)--cycle;
+\draw[thick,orange] (1.6,3.4)--(1.6,0);
+\draw[side] (1.8,0.62)--(1.8,0.82)--(1.6,0.82);
+\draw[orange,thick] (0.8,0.72)--(0.8,0.52);
+\draw[orange,thick] (2.4,0.72)--(2.4,0.52);
+\node[font=\footnotesize,anchor=23.2,inner sep=2.5pt] at (0,0.62) {$A$};
+\node[font=\footnotesize,anchor=156.8,inner sep=2.5pt] at (3.21,0.62) {$B$};
+\node[font=\footnotesize,anchor=200,inner sep=2.5pt] at (1.6,2.68) {$P$};
+\node[font=\footnotesize,anchor=45,inner sep=2.5pt] at (1.6,0.62) {$M$};
+\end{tikzpicture}}
+
+\skill{Equation of a perpendicular bisector}
+\key{\textbf{1.} Find the midpoint. \textbf{2.} Find the slope of the segment. \textbf{3.} Take the negative reciprocal. \textbf{4.} Write $y-y_1=m(x-x_1)$ with the midpoint.}
+\exfig{Write the equation of the perpendicular bisector of the segment from $(-2,3)$ to $(4,7)$.}{
+\left(\tfrac{-2+4}{2},\tfrac{3+7}{2}\right)=(1,5) & Midpoint\\
+\text{slope}=\tfrac{7-3}{4-(-2)}=\tfrac46=\tfrac23 & Slope of the segment\\
+\text{new slope}=-\tfrac32 & Flip it. Change the sign.\\
+y-5=-\tfrac32(x-1) & Point $(1,5)$, slope $-\frac32$\\
+y=-\tfrac32x+\tfrac{13}{2} & $\frac32+5=\frac{13}{2}$}{
+\begin{tikzpicture}\begin{axis}[ctc,axis equal image,width=5.8cm,height=5.8cm,xmin=-3,xmax=7,ymin=-1,ymax=9,xtick distance=2,ytick distance=2,clip=false,xlabel style={anchor=west},ylabel style={anchor=south}]
+\draw[thick,orange] (axis cs:-2,3)--(axis cs:4,7);
+\draw[thick,navy] (axis cs:-1,8)--(axis cs:5,-1);
+\fill[navy] (axis cs:-2,3) circle(1.6pt);
+\node[font=\scriptsize,anchor=70,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:-2,3) {$(-2,3)$};
+\fill[navy] (axis cs:4,7) circle(1.6pt);
+\node[font=\scriptsize,anchor=225,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:4,7) {$(4,7)$};
+\fill[navy] (axis cs:1,5) circle(1.6pt);
+\node[font=\scriptsize,anchor=175,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:1,5) {$(1,5)$};
+\end{axis}\end{tikzpicture}}
+\ex{Write the equation of the perpendicular bisector of the segment from $(-1,2)$ to $(5,6)$.}{
+\text{midpoint }(2,4),\quad\text{slope }\tfrac{6-2}{5-(-1)}=\tfrac23 & New slope: $-\frac32$\\
+y-4=-\tfrac32(x-2)\;\longrightarrow\;y=-\tfrac32x+7 & }
+\ex{Write the equation of the perpendicular bisector of the segment from $(0,1)$ to $(8,5)$.}{
+\text{midpoint }(4,3),\quad\text{slope }\tfrac{5-1}{8-0}=\tfrac12 & New slope: $-2$\\
+y-3=-2(x-4)\;\longrightarrow\;y=-2x+11 & }
+\ex{Write the equation of the perpendicular bisector of the segment from $(2,1)$ to $(2,9)$.}{
+\text{midpoint }(2,5)\;\longrightarrow\;y=5 & The segment is vertical, so the bisector is horizontal.}
+
+\skill{The circumcenter}
+\key{Find where two of the perpendicular bisectors cross. That point is equidistant from all three vertices. The distance is the radius of the circumscribed circle.}
+\begin{center}\begin{tabular}{@{}c@{\hspace{1.4em}}c@{\hspace{1.4em}}c@{}}
+\begin{tikzpicture}
+\draw[thick,navy] (0.94,2.55)--(0.11,0.77)--(2.49,0.77)--cycle;
+\draw[orange,thick] (1.3,1.3) circle(1.3);
+\fill[navy] (1.3,1.3) circle(1.5pt);
+\node[font=\footnotesize,anchor=90,inner sep=2.5pt] at (1.3,1.3) {$O$};
+\end{tikzpicture}&
+\begin{tikzpicture}
+\draw[thick,navy] (0.26,2.08)--(0.26,0.52)--(2.34,0.52)--cycle;
+\draw[orange,thick] (1.3,1.3) circle(1.3);
+\draw[side] (0.26,0.72)--(0.46,0.72)--(0.46,0.52);
+\fill[navy] (1.3,1.3) circle(1.5pt);
+\node[font=\footnotesize,anchor=225,inner sep=2.5pt] at (1.3,1.3) {$O$};
+\end{tikzpicture}&
+\begin{tikzpicture}
+\draw[thick,navy] (0.85,2.52)--(0.18,1.96)--(2.42,1.96)--cycle;
+\draw[orange,thick] (1.3,1.3) circle(1.3);
+\fill[navy] (1.3,1.3) circle(1.5pt);
+\node[font=\footnotesize,anchor=90,inner sep=2.5pt] at (1.3,1.3) {$O$};
+\end{tikzpicture}\\
+\small Acute triangle: inside&\small Right triangle: midpoint of the hypotenuse&\small Obtuse triangle: outside
+\end{tabular}\end{center}
+\exfig{Find the circumcenter and radius for $A(0,0)$, $B(8,0)$, $C(0,6)$.}{
+\ensuremath{\overline{AB}}:\ x=4 & Midpoint $(4,0)$\\
+\ensuremath{\overline{AC}}:\ y=3 & Midpoint $(0,3)$\\
+\text{circumcenter}=(4,3) & Where $x=4$ meets $y=3$\\
+r=\sqrt{4^2+3^2}=5 & Distance to $A(0,0)$}{
+\begin{tikzpicture}\begin{axis}[ctc,axis equal image,width=5.8cm,height=5.8cm,xmin=-3,xmax=11,ymin=-3,ymax=9,xtick distance=2,ytick distance=2,clip=false,xlabel style={anchor=west},ylabel style={anchor=south}]
+\draw[thick,navy] (axis cs:0,0)--(axis cs:8,0)--(axis cs:0,6)--cycle;
+\draw[dashed,orange,thick] (axis cs:4,-2.5)--(axis cs:4,8.5);
+\draw[dashed,orange,thick] (axis cs:-2,3)--(axis cs:9.5,3);
+\addplot[orange,thick,domain=0:360,samples=80,forget plot] ({4+5.0000*cos(x)},{3+5.0000*sin(x)});
+\fill[navy] (axis cs:0,0) circle(1.6pt);
+\node[font=\scriptsize,anchor=45,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:0,0) {$A$};
+\fill[navy] (axis cs:8,0) circle(1.6pt);
+\node[font=\scriptsize,anchor=135,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:8,0) {$B$};
+\fill[navy] (axis cs:0,6) circle(1.6pt);
+\node[font=\scriptsize,anchor=315,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:0,6) {$C$};
+\fill[navy] (axis cs:4,3) circle(1.6pt);
+\node[font=\scriptsize,anchor=220,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:4,3) {$(4,3)$};
+\end{axis}\end{tikzpicture}}
+\ex{Find the circumcenter and radius for $(0,0)$, $(6,0)$, $(0,8)$.}{
+x=3,\quad y=4\;\longrightarrow\;(3,4) & Bisectors of the two legs\\
+r=\sqrt{3^2+4^2}=5 & The point is the midpoint of the hypotenuse.}
+\exfig{Find the circumcenter and radius for $A(0,0)$, $B(8,0)$, $C(2,6)$.}{
+\ensuremath{\overline{AB}}:\ x=4 & Midpoint $(4,0)$\\
+\ensuremath{\overline{AC}}:\text{ midpoint }(1,3) & \\ \text{slope }\tfrac{6-0}{2-0}=3 & New slope: $-\frac13$\\
+y-3=-\tfrac13(x-1) & Bisector of \ensuremath{\overline{AC}}\\
+y-3=-\tfrac13(4-1)=-1 & Put in $x=4$.\\
+y=2\;\longrightarrow\;(4,2) & Circumcenter\\
+r=\sqrt{4^2+2^2}=\sqrt{20} & Distance to $A$\\ \phantom{r}=2\sqrt5 & }{
+\begin{tikzpicture}\begin{axis}[ctc,axis equal image,width=5.8cm,height=5.8cm,xmin=-1.5,xmax=9.5,ymin=-3.5,ymax=7.5,xtick distance=2,ytick distance=2,clip=false,xlabel style={anchor=west},ylabel style={anchor=south}]
+\draw[thick,navy] (axis cs:0,0)--(axis cs:8,0)--(axis cs:2,6)--cycle;
+\draw[dashed,orange,thick] (axis cs:4,-3)--(axis cs:4,7);
+\draw[dashed,orange,thick] (axis cs:-1,3.67)--(axis cs:7,1);
+\addplot[orange,thick,domain=0:360,samples=80,forget plot] ({4+4.4721*cos(x)},{2+4.4721*sin(x)});
+\fill[navy] (axis cs:0,0) circle(1.6pt);
+\node[font=\scriptsize,anchor=45,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:0,0) {$A$};
+\fill[navy] (axis cs:8,0) circle(1.6pt);
+\node[font=\scriptsize,anchor=135,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:8,0) {$B$};
+\fill[navy] (axis cs:2,6) circle(1.6pt);
+\node[font=\scriptsize,anchor=315,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:2,6) {$C$};
+\fill[navy] (axis cs:4,2) circle(1.6pt);
+\node[font=\scriptsize,anchor=220,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:4,2) {$(4,2)$};
+\end{axis}\end{tikzpicture}}
+
+\begin{practice}
+\pr{$P$ is on the perpendicular bisector of \ensuremath{\overline{AB}} and $PA=13$. Find $PB$.}{13}
+\pr{$P$ is on the perpendicular bisector of \ensuremath{\overline{AB}}. Find $x$.\par\smallskip{\centering
+\begin{tikzpicture}
+\draw[thick,navy] (0,0.53)--(2.21,0.53)--(1.1,2.28)--cycle;
+\draw[thick,orange] (1.1,2.9)--(1.1,0);
+\draw[side] (1.3,0.53)--(1.3,0.73)--(1.1,0.73);
+\draw[orange,thick] (0.55,0.63)--(0.55,0.43);
+\draw[orange,thick] (1.66,0.63)--(1.66,0.43);
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (0.55,1.41) {$6x-4$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (1.66,1.41) {$4x+4$};
+\node[font=\footnotesize,anchor=27.94,inner sep=2.5pt] at (0,0.53) {$A$};
+\node[font=\footnotesize,anchor=152.06,inner sep=2.5pt] at (2.21,0.53) {$B$};
+\node[font=\footnotesize,anchor=200,inner sep=2.5pt] at (1.1,2.28) {$P$};
+\end{tikzpicture}\par}}{$x=4$}
+\pr{$P$ is on the perpendicular bisector of \ensuremath{\overline{AB}}. $PA=3x+8$, $PB=5x-2$. Find $x$ and $PA$.}{$x=5$; $PA=23$}
+\pr{$PA=9$ and $PB=10$. Is $P$ on the perpendicular bisector of \ensuremath{\overline{AB}}?}{no, $PA\ne PB$}
+\pr{What is the slope of a line perpendicular to a line with slope 2?}{$-\frac12$}
+\pr{Perpendicular bisector of the segment from $(0,0)$ to $(4,4)$}{$y=-x+4$}
+\pr{Perpendicular bisector of the segment from $(1,1)$ to $(7,3)$}{$y=-3x+14$}
+\pr{Perpendicular bisector of the segment from $(3,4)$ to $(9,4)$}{$x=6$}
+\pr{Perpendicular bisector of the segment from $(-3,1)$ to $(1,-7)$}{$y=\frac12x-\frac52$}
+\pr{$S$ is the circumcenter of $\triangle ABC$ and $SA=12$. Find $SB$ and $SC$.}{12 and 12}
+\pr{Circumcenter and radius: $(0,0)$, $(12,0)$, $(0,16)$}{$(6,8)$; 10}
+\pr{Circumcenter and radius: $(-3,1)$, $(5,1)$, $(5,7)$}{$(1,4)$; 5}
+\pr{Circumcenter and radius: $(0,0)$, $(6,0)$, $(2,4)$}{$(3,1)$; $\sqrt{10}$}
+\pr{Where is the circumcenter of an obtuse triangle?}{outside the triangle}
+\end{practice}

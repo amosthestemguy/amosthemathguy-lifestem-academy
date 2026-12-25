@@ -1,0 +1,89 @@
+\topic{34}{Polar Graphs}
+
+\begin{definitions}
+\defn{Polar graph}{All points $(r,\theta)$ that make a polar equation true.}{}
+\defn{Lima\c con}{The graph of $r=a\pm b\cos\theta$ or $r=a\pm b\sin\theta$. When $a=b$ it is a heart shape called a \textbf{cardioid}.}{}
+\defn{Rose}{The graph of $r=a\cos n\theta$ or $r=a\sin n\theta$, for a whole number $n\ge2$. It is made of petals of length $|a|$.}{}
+\defn{Spiral of Archimedes}{The graph of $r=a\theta$. The distance from the pole grows at a constant rate as the angle turns.}{Archimedes, \emph{On Spirals}}
+\end{definitions}
+
+\key{Use $x=r\cos\theta$, $y=r\sin\theta$, $r^2=x^2+y^2$ to name the curve, or make a table of $\theta$ and $r$.}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|l|}\hline
+\rowcolor{tint}\textbf{Equation}&\textbf{Graph}\\\hline
+$r=a$&circle, center at the pole, radius $|a|$\\\hline
+$\theta=\alpha$&line through the pole\\\hline
+$r=a\cos\theta$ \; or \; $r=a\sin\theta$&circle through the pole, diameter $|a|$\\\hline
+$r=a\pm b\cos\theta$ \; or \; $r=a\pm b\sin\theta$ \; $(a,b>0)$&lima\c con: \; $a<b$ inner loop; \; $a=b$ cardioid; \; $a>b$ no loop\\\hline
+$r=a\cos n\theta$ \; or \; $r=a\sin n\theta$&rose: \; $n$ odd, $n$ petals; \; $n$ even, $2n$ petals\\\hline
+$r=a\theta$&spiral of Archimedes\\\hline
+\end{tabular}\end{center}
+
+\skill{Lines and circles}
+\exfig{Convert $r=6\sin\theta$ to rectangular form. Identify the graph.}{
+r^2=6r\sin\theta & Multiply by $r$.\\
+x^2+y^2=6y & Substitute.\\
+x^2+y^2-6y+9=9 & Complete the square.\\
+x^2+(y-3)^2=9 & Circle, center $(0,3)$, radius 3.}{\begin{tikzpicture}[scale=0.325,font=\tiny]\draw[rulec] (0,0) circle (2);\draw[rulec] (0,0) circle (4);\draw[rulec] (0,0) circle (6);\draw[rulec] (0,0)--(0:6);\draw[rulec] (0,0)--(30:6);\draw[rulec] (0,0)--(60:6);\draw[rulec] (0,0)--(90:6);\draw[rulec] (0,0)--(120:6);\draw[rulec] (0,0)--(150:6);\draw[rulec] (0,0)--(180:6);\draw[rulec] (0,0)--(210:6);\draw[rulec] (0,0)--(240:6);\draw[rulec] (0,0)--(270:6);\draw[rulec] (0,0)--(300:6);\draw[rulec] (0,0)--(330:6);\draw[->,black!70] (0,0)--(6.6,0);\draw[black!70] (0,-6)--(0,6);\node[below,inner sep=2pt] at (2,0) {2};\node[below,inner sep=2pt] at (4,0) {4};\node[below,inner sep=2pt] at (6,0) {6};\node[font=\scriptsize] at (90:6.9846) {$\frac{\pi}{2}$};\node[font=\scriptsize] at (180:6.6154) {$\pi$};\node[font=\scriptsize] at (270:6.9846) {$\frac{3\pi}{2}$};\draw[navy,thick,smooth] plot[domain=0:180,samples=221,variable=\t] ({(6*sin(\t))*cos(\t)},{(6*sin(\t))*sin(\t)});\end{tikzpicture}}
+\ex{Convert $r=4\cos\theta$ to rectangular form. Identify the graph.}{
+r^2=4r\cos\theta \;\longrightarrow\; x^2+y^2=4x & Multiply by $r$. Substitute.\\
+(x-2)^2+y^2=4 & Circle, center $(2,0)$, radius 2.}
+\ex{Convert $r=4\sec\theta$ to rectangular form. Identify the graph.}{
+r=\dfrac{4}{\cos\theta} \;\longrightarrow\; r\cos\theta=4 \rule[-11pt]{0pt}{28pt}& Multiply by $\cos\theta$.\\
+x=4 & A vertical line.}
+\ex{Identify the graphs of $r=3$ and $\theta=\frac{\pi}{4}$.}{
+r=3 \;\longrightarrow\; x^2+y^2=9 & Circle, center $(0,0)$, radius 3.\\
+\theta=\dfrac{\pi}{4} \;\longrightarrow\; y=x \rule[-11pt]{0pt}{28pt}& $\tan\frac{\pi}{4}=1$. A line through the pole.}
+
+\skill{Lima\c cons and cardioids}
+\exfig{Graph $r=3+3\cos\theta$.}{
+\arraycolsep=4pt\begin{array}{c|ccccc}\theta&0&\frac{\pi}{3}&\frac{\pi}{2}&\frac{2\pi}{3}&\pi\\\hline r&6&\frac92&3&\frac32&0\end{array} & Table from $0$ to $\pi$.\\
+a=b=3 & A \textbf{cardioid}.\\
+\text{Largest } r=6 \text{ at } \theta=0 & Here $\cos\theta=1$.\\
+r=0 \text{ at } \theta=\pi & Cosine graphs match above and below the axis.}{\begin{tikzpicture}[scale=0.3833,font=\tiny]\draw[rulec] (0,0) circle (2);\draw[rulec] (0,0) circle (4);\draw[rulec] (0,0) circle (6);\draw[rulec] (0,0)--(0:6);\draw[rulec] (0,0)--(30:6);\draw[rulec] (0,0)--(60:6);\draw[rulec] (0,0)--(90:6);\draw[rulec] (0,0)--(120:6);\draw[rulec] (0,0)--(150:6);\draw[rulec] (0,0)--(180:6);\draw[rulec] (0,0)--(210:6);\draw[rulec] (0,0)--(240:6);\draw[rulec] (0,0)--(270:6);\draw[rulec] (0,0)--(300:6);\draw[rulec] (0,0)--(330:6);\draw[->,black!70] (0,0)--(6.6,0);\draw[black!70] (0,-6)--(0,6);\node[below,inner sep=2pt] at (2,0) {2};\node[below,inner sep=2pt] at (4,0) {4};\node[below,inner sep=2pt] at (6,0) {6};\node[font=\scriptsize] at (90:6.8348) {$\frac{\pi}{2}$};\node[font=\scriptsize] at (180:6.5217) {$\pi$};\node[font=\scriptsize] at (270:6.8348) {$\frac{3\pi}{2}$};\draw[navy,thick,smooth] plot[domain=0:360,samples=221,variable=\t] ({(3+3*cos(\t))*cos(\t)},{(3+3*cos(\t))*sin(\t)});\end{tikzpicture}}
+\exfig{Graph $r=2+4\cos\theta$.}{
+a=2<b=4 & Lima\c con with an \textbf{inner loop}.\\
+\text{Largest } r=6 \text{ at } \theta=0 & $2+4=6$\\
+2+4\cos\theta=0 & The loop starts and ends where $r=0$.\\
+\cos\theta=-\dfrac12 \rule[-11pt]{0pt}{28pt}& Solve.\\
+\theta=\dfrac{2\pi}{3},\;\dfrac{4\pi}{3} \rule[-11pt]{0pt}{28pt}& Between these, $r$ is negative.}{\begin{tikzpicture}[scale=0.3833,font=\tiny]\draw[rulec] (0,0) circle (2);\draw[rulec] (0,0) circle (4);\draw[rulec] (0,0) circle (6);\draw[rulec] (0,0)--(0:6);\draw[rulec] (0,0)--(30:6);\draw[rulec] (0,0)--(60:6);\draw[rulec] (0,0)--(90:6);\draw[rulec] (0,0)--(120:6);\draw[rulec] (0,0)--(150:6);\draw[rulec] (0,0)--(180:6);\draw[rulec] (0,0)--(210:6);\draw[rulec] (0,0)--(240:6);\draw[rulec] (0,0)--(270:6);\draw[rulec] (0,0)--(300:6);\draw[rulec] (0,0)--(330:6);\draw[->,black!70] (0,0)--(6.6,0);\draw[black!70] (0,-6)--(0,6);\node[below,inner sep=2pt] at (2,0) {2};\node[below,inner sep=2pt] at (4,0) {4};\node[below,inner sep=2pt] at (6,0) {6};\node[font=\scriptsize] at (90:6.8348) {$\frac{\pi}{2}$};\node[font=\scriptsize] at (180:6.5217) {$\pi$};\node[font=\scriptsize] at (270:6.8348) {$\frac{3\pi}{2}$};\draw[navy,thick,smooth] plot[domain=0:360,samples=221,variable=\t] ({(2+4*cos(\t))*cos(\t)},{(2+4*cos(\t))*sin(\t)});\end{tikzpicture}}
+\exfig{Graph $r=3+2\sin\theta$.}{
+a=3>b=2 & Lima\c con with \textbf{no loop}.\\
+\text{Largest } r=5 \text{ at } \theta=\dfrac{\pi}{2} \rule[-11pt]{0pt}{28pt}& $3+2=5$\\
+\text{Smallest } r=1 \text{ at } \theta=\dfrac{3\pi}{2} \rule[-11pt]{0pt}{28pt}& $3-2=1$}{\begin{tikzpicture}[scale=0.41,font=\tiny]\draw[rulec] (0,0) circle (1);\draw[rulec] (0,0) circle (2);\draw[rulec] (0,0) circle (3);\draw[rulec] (0,0) circle (4);\draw[rulec] (0,0) circle (5);\draw[rulec] (0,0)--(0:5);\draw[rulec] (0,0)--(30:5);\draw[rulec] (0,0)--(60:5);\draw[rulec] (0,0)--(90:5);\draw[rulec] (0,0)--(120:5);\draw[rulec] (0,0)--(150:5);\draw[rulec] (0,0)--(180:5);\draw[rulec] (0,0)--(210:5);\draw[rulec] (0,0)--(240:5);\draw[rulec] (0,0)--(270:5);\draw[rulec] (0,0)--(300:5);\draw[rulec] (0,0)--(330:5);\draw[->,black!70] (0,0)--(5.5,0);\draw[black!70] (0,-5)--(0,5);\node[below,inner sep=2pt] at (1,0) {1};\node[below,inner sep=2pt] at (2,0) {2};\node[below,inner sep=2pt] at (3,0) {3};\node[below,inner sep=2pt] at (4,0) {4};\node[below,inner sep=2pt] at (5,0) {5};\node[font=\scriptsize] at (90:5.7805) {$\frac{\pi}{2}$};\node[font=\scriptsize] at (180:5.4878) {$\pi$};\node[font=\scriptsize] at (270:5.7805) {$\frac{3\pi}{2}$};\draw[navy,thick,smooth] plot[domain=0:360,samples=221,variable=\t] ({(3+2*sin(\t))*cos(\t)},{(3+2*sin(\t))*sin(\t)});\end{tikzpicture}}
+
+\skill{Roses and spirals}
+\exfig{Graph $r=4\cos3\theta$.}{
+n=3 \text{ is odd} & \textbf{3 petals}.\\
+\text{petal length } 4 & $|a|=4$\\
+3\theta=0,\,2\pi,\,4\pi & A tip is where $\cos3\theta=1$.\\
+\theta=0,\;\dfrac{2\pi}{3},\;\dfrac{4\pi}{3} \rule[-11pt]{0pt}{28pt}& Directions of the petals.}{\begin{tikzpicture}[scale=0.5,font=\tiny]\draw[rulec] (0,0) circle (1);\draw[rulec] (0,0) circle (2);\draw[rulec] (0,0) circle (3);\draw[rulec] (0,0) circle (4);\draw[rulec] (0,0)--(0:4);\draw[rulec] (0,0)--(30:4);\draw[rulec] (0,0)--(60:4);\draw[rulec] (0,0)--(90:4);\draw[rulec] (0,0)--(120:4);\draw[rulec] (0,0)--(150:4);\draw[rulec] (0,0)--(180:4);\draw[rulec] (0,0)--(210:4);\draw[rulec] (0,0)--(240:4);\draw[rulec] (0,0)--(270:4);\draw[rulec] (0,0)--(300:4);\draw[rulec] (0,0)--(330:4);\draw[->,black!70] (0,0)--(4.4,0);\draw[black!70] (0,-4)--(0,4);\node[below,inner sep=2pt] at (1,0) {1};\node[below,inner sep=2pt] at (2,0) {2};\node[below,inner sep=2pt] at (3,0) {3};\node[below,inner sep=2pt] at (4,0) {4};\node[font=\scriptsize] at (90:4.64) {$\frac{\pi}{2}$};\node[font=\scriptsize] at (180:4.4) {$\pi$};\node[font=\scriptsize] at (270:4.64) {$\frac{3\pi}{2}$};\draw[navy,thick,smooth] plot[domain=0:180,samples=221,variable=\t] ({(4*cos(3*\t))*cos(\t)},{(4*cos(3*\t))*sin(\t)});\end{tikzpicture}}
+\exfig{Graph $r=3\sin2\theta$.}{
+n=2 \text{ is even} & $2n=$ \textbf{4 petals}.\\
+\text{petal length } 3 & \\
+\theta=\dfrac{\pi}{4},\;\dfrac{3\pi}{4},\;\dfrac{5\pi}{4},\;\dfrac{7\pi}{4} \rule[-11pt]{0pt}{28pt}& Directions of the petals.}{\begin{tikzpicture}[scale=0.6333,font=\tiny]\draw[rulec] (0,0) circle (1);\draw[rulec] (0,0) circle (2);\draw[rulec] (0,0) circle (3);\draw[rulec] (0,0)--(0:3);\draw[rulec] (0,0)--(45:3);\draw[rulec] (0,0)--(90:3);\draw[rulec] (0,0)--(135:3);\draw[rulec] (0,0)--(180:3);\draw[rulec] (0,0)--(225:3);\draw[rulec] (0,0)--(270:3);\draw[rulec] (0,0)--(315:3);\draw[->,black!70] (0,0)--(3.3,0);\draw[black!70] (0,-3)--(0,3);\node[below,inner sep=2pt] at (1,0) {1};\node[below,inner sep=2pt] at (2,0) {2};\node[below,inner sep=2pt] at (3,0) {3};\node[font=\scriptsize] at (90:3.5053) {$\frac{\pi}{2}$};\node[font=\scriptsize] at (180:3.3158) {$\pi$};\node[font=\scriptsize] at (270:3.5053) {$\frac{3\pi}{2}$};\draw[navy,thick,smooth] plot[domain=0:360,samples=221,variable=\t] ({(3*sin(2*\t))*cos(\t)},{(3*sin(2*\t))*sin(\t)});\end{tikzpicture}}
+\ex{How many petals does $r=3\cos4\theta$ have? How long is each?}{
+n=4 \text{ is even} \;\longrightarrow\; 2(4)=8 \text{ petals} & Each petal is 3 long.}
+\exfig{Graph $r=\theta$ for $0\le\theta\le4\pi$.}{
+\arraycolsep=4pt\begin{array}{c|ccccc}\theta&0&\pi&2\pi&3\pi&4\pi\\\hline r&0&3.1&6.3&9.4&12.6\end{array} & $r$ and $\theta$ are equal (radians).\\
+\text{gap between turns}=2\pi & A \textbf{spiral of Archimedes}.}{\begin{tikzpicture}[scale=0.1615,font=\tiny]\draw[rulec] (0,0) circle (4);\draw[rulec] (0,0) circle (8);\draw[rulec] (0,0) circle (12);\draw[rulec] (0,0)--(0:13);\draw[rulec] (0,0)--(30:13);\draw[rulec] (0,0)--(60:13);\draw[rulec] (0,0)--(90:13);\draw[rulec] (0,0)--(120:13);\draw[rulec] (0,0)--(150:13);\draw[rulec] (0,0)--(180:13);\draw[rulec] (0,0)--(210:13);\draw[rulec] (0,0)--(240:13);\draw[rulec] (0,0)--(270:13);\draw[rulec] (0,0)--(300:13);\draw[rulec] (0,0)--(330:13);\draw[->,black!70] (0,0)--(14.3,0);\draw[black!70] (0,-13)--(0,13);\node[below,inner sep=2pt] at (4,0) {4};\node[below,inner sep=2pt] at (8,0) {8};\node[below,inner sep=2pt] at (12,0) {12};\node[font=\scriptsize] at (90:14.981) {$\frac{\pi}{2}$};\node[font=\scriptsize] at (180:14.2381) {$\pi$};\node[font=\scriptsize] at (270:14.981) {$\frac{3\pi}{2}$};\draw[navy,thick,smooth] plot[domain=0:720,samples=221,variable=\t] ({(\t*pi/180)*cos(\t)},{(\t*pi/180)*sin(\t)});\end{tikzpicture}}
+
+\begin{practice}
+\pr{Identify: $r=5$}{circle, center at the pole, radius 5}
+\pr{Identify: $\theta=\frac{\pi}{3}$}{line through the pole, $y=\sqrt3\,x$}
+\pr{Rectangular form: $r=8\cos\theta$}{$(x-4)^2+y^2=16$}
+\pr{Rectangular form: $r=2\sin\theta$}{$x^2+(y-1)^2=1$}
+\pr{Rectangular form: $r=5\csc\theta$}{$y=5$}
+\pr{Rectangular form: $r=-2\sec\theta$}{$x=-2$}
+\pr{Name the shape: $r=1+\cos\theta$}{cardioid}
+\pr{Name the shape: $r=5+2\cos\theta$}{lima\c con, no loop}
+\pr{Name the shape: $r=1+3\sin\theta$}{lima\c con with an inner loop}
+\pr{$r=2+2\sin\theta$: find the largest $r$ and where it happens.}{$r=4$ at $\theta=\frac{\pi}{2}$}
+\pr{$r=2+4\sin\theta$: find every $\theta$ in $[0,2\pi)$ where $r=0$.}{$\frac{7\pi}{6}$, $\frac{11\pi}{6}$}
+\pr{How many petals? $r=\sin3\theta$}{3}
+\pr{How many petals, and how long? $r=5\sin4\theta$}{8 petals, length 5}
+\pr{How many petals, and how long? $r=2\cos5\theta$}{5 petals, length 2}
+\pr{$r=2\theta$: find $r$ at $\theta=\pi$.}{$2\pi$}
+\pr{Write an equation for this graph.\par\centering \begin{tikzpicture}[scale=0.45,font=\tiny]\draw[rulec] (0,0) circle (1);\draw[rulec] (0,0) circle (2);\draw[rulec] (0,0) circle (3);\draw[rulec] (0,0) circle (4);\draw[rulec] (0,0)--(0:4);\draw[rulec] (0,0)--(45:4);\draw[rulec] (0,0)--(90:4);\draw[rulec] (0,0)--(135:4);\draw[rulec] (0,0)--(180:4);\draw[rulec] (0,0)--(225:4);\draw[rulec] (0,0)--(270:4);\draw[rulec] (0,0)--(315:4);\draw[->,black!70] (0,0)--(4.4,0);\draw[black!70] (0,-4)--(0,4);\node[below,inner sep=2pt] at (1,0) {1};\node[below,inner sep=2pt] at (2,0) {2};\node[below,inner sep=2pt] at (3,0) {3};\node[below,inner sep=2pt] at (4,0) {4};\node[font=\scriptsize] at (90:4.7111) {$\frac{\pi}{2}$};\node[font=\scriptsize] at (180:4.4444) {$\pi$};\node[font=\scriptsize] at (270:4.7111) {$\frac{3\pi}{2}$};\draw[navy,thick,smooth] plot[domain=0:360,samples=221,variable=\t] ({(4*cos(2*\t))*cos(\t)},{(4*cos(2*\t))*sin(\t)});\end{tikzpicture}}{$r=4\cos2\theta$}
+\end{practice}

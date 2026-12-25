@@ -1,0 +1,88 @@
+\topic{34}{Systems of Linear Inequalities}
+
+\begin{definitions}
+\defn{System of linear inequalities}{Two or more linear inequalities to be solved together.}{}
+\defn{Solution}{A point that makes \textbf{every} inequality in the system true.}{}
+\defn{Solution region}{All the solutions. It is the \textbf{overlap}: the part of the plane shaded by every inequality.}{}
+\end{definitions}
+
+\key{Graph each inequality on the same axes. Shade lightly. The solution is the part that is shaded by \textbf{all} of them. Test one point in that part.}
+
+\skill{Is the point a solution?}
+\ex{Is $(3,4)$ a solution? $\begin{cases}2x+y\le 12\\ y\ge x\end{cases}$}{
+2(3)+4=10 \qquad 10\le 12 \;\checkmark & Test the first inequality. True.\\
+4\ge 3 \;\checkmark & Test the second inequality. True.\\
+\text{Yes} & Both are true.}
+\ex{Is $(3,-1)$ a solution? $\begin{cases}2x-y>5\\ x+y\le 3\end{cases}$}{
+2(3)-(-1)=7 \qquad 7>5 \;\checkmark & \\
+3+(-1)=2 \qquad 2\le 3 \;\checkmark & \\
+\text{Yes} & }
+\ex{Is $(0,0)$ a solution? $\begin{cases}y<x+2\\ y>-x\end{cases}$}{
+0<2 \;\checkmark & True.\\
+0>0 & False.\\
+\text{No} & One false inequality is enough.}
+
+\skill{Graph the system}
+\exfig{Graph: $\begin{cases}y>x\\ y<4\end{cases}$}{
+y>x & Dashed line. Shade above.\\
+y<4 & Dashed line. Shade below.\\
+\text{overlap} & Above $y=x$ and below $y=4$.\\
+(0,2) & Test: $2>0$ \checkmark{} and $2<4$ \checkmark}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.10] (-5,-5)--(5,5)--(-5,5)--cycle;\fill[orange,opacity=.10] (-5,-5)--(5,-5)--(5,4)--(-5,4)--cycle;\fill[navy,opacity=.28] (-5,-5)--(4,4)--(-5,4)--cycle;\addplot[navy,dashed,very thick] coordinates{(-5,-5)(5,5)};\addlegendentry{$y>x$}\addplot[orange,dashed,very thick] coordinates{(-5,4)(5,4)};\addlegendentry{$y<4$}\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,2)} node[left,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,2)$};\end{axis}\end{tikzpicture}}
+\exfig{Graph: $\begin{cases}y\le 2x+1\\ y\ge -x-2\end{cases}$}{
+y\le 2x+1 & Solid. Shade below.\\
+y\ge -x-2 & Solid. Shade above.\\
+(-1,-1) & The lines cross here.\\
+(0,0) & Test: $0\leq 1$ \checkmark{} and $0\geq -2$ \checkmark}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.10] (-3,-5)--(5,-5)--(5,5)--(2,5)--cycle;\fill[orange,opacity=.10] (3,-5)--(5,-5)--(5,5)--(-5,5)--(-5,3)--cycle;\fill[navy,opacity=.28] (3,-5)--(5,-5)--(5,5)--(2,5)--(-1,-1)--cycle;\addplot[navy,very thick] coordinates{(-3,-5)(2,5)};\addlegendentry{$y\le 2x+1$}\addplot[orange,very thick] coordinates{(-5,3)(3,-5)};\addlegendentry{$y\ge -x-2$}\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(-1,-1)} node[left=3pt,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(-1,-1)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,0)} node[below right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,0)$};\end{axis}\end{tikzpicture}}
+\exfig{Graph: $\begin{cases}y>-x\\ y\le 3\end{cases}$}{
+y>-x & Dashed. Shade above.\\
+y\le 3 & Solid. Shade below.\\
+(1,1) & Test: $1>-1$ \checkmark{} and $1\leq 3$ \checkmark}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.10] (5,-5)--(5,5)--(-5,5)--cycle;\fill[orange,opacity=.10] (-5,-5)--(5,-5)--(5,3)--(-5,3)--cycle;\fill[navy,opacity=.28] (5,-5)--(5,3)--(-3,3)--cycle;\addplot[navy,dashed,very thick] coordinates{(-5,5)(5,-5)};\addlegendentry{$y>-x$}\addplot[orange,very thick] coordinates{(-5,3)(5,3)};\addlegendentry{$y\le 3$}\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(1,1)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(1,1)$};\end{axis}\end{tikzpicture}}
+\exfig{Graph: $\begin{cases}y<\tfrac{1}{2}x+1\\ y\ge -2x+1\end{cases}$}{
+y<\tfrac12x+1 & Dashed. Shade below.\\
+y\ge -2x+1 & Solid. Shade above.\\
+(0,1) & The lines cross here. It is on the dashed line, so it is not a solution.\\
+(2,0) & Test: $0<2$ \checkmark{} and $0\geq -3$ \checkmark}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.10] (-5,-5)--(5,-5)--(5,3.5)--(-5,-1.5)--cycle;\fill[orange,opacity=.10] (3,-5)--(5,-5)--(5,5)--(-2,5)--cycle;\fill[navy,opacity=.28] (3,-5)--(5,-5)--(5,3.5)--(0,1)--cycle;\addplot[navy,dashed,very thick] coordinates{(-5,-1.5)(5,3.5)};\addlegendentry{$y<\tfrac{1}{2}x+1$}\addplot[orange,very thick] coordinates{(-2,5)(3,-5)};\addlegendentry{$y\ge -2x+1$}\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(2,0)} node[below right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(2,0)$};\end{axis}\end{tikzpicture}}
+\exfig{Graph: $\begin{cases}2x-y<4\\ -3y\ge 6x-9\end{cases}$}{
+y>2x-4 & Divide by $-1$. Turn the sign.\\
+y\le -2x+3 & Divide by $-3$. Turn the sign.\\
+(0,0) & Test in the first form: $0<4$ \checkmark{} and $0\geq -9$ \checkmark}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.10] (-5,-5)--(-0.5,-5)--(4.5,5)--(-5,5)--cycle;\fill[orange,opacity=.10] (-5,-5)--(4,-5)--(-1,5)--(-5,5)--cycle;\fill[navy,opacity=.28] (-5,-5)--(-0.5,-5)--(1.75,-0.5)--(-1,5)--(-5,5)--cycle;\addplot[navy,dashed,very thick] coordinates{(-0.5,-5)(4.5,5)};\addlegendentry{$2x-y<4$}\addplot[orange,very thick] coordinates{(-1,5)(4,-5)};\addlegendentry{$-3y\ge 6x-9$}\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,0)} node[above left,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,0)$};\end{axis}\end{tikzpicture}}
+
+\skill{Three or more inequalities}
+\exfig{Graph: $\begin{cases}x\ge 0\\ y\ge 0\\ x+y\le 5\end{cases}$}{
+x\ge 0,\; y\ge 0 & Quadrant~I and its edges.\\
+x+y\le 5 & Solid line through $(5,0)$ and $(0,5)$. Shade below.\\
+\text{a triangle} & Corners $(0,0)$, $(5,0)$, $(0,5)$.\\
+(1,1) & Test: $1+1\leq 5$ \checkmark}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-1,xmax=7,ymin=-1,ymax=7,xtick={2,4,6},ytick={2,4,6},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.28] (0,5)--(0,0)--(5,0)--cycle;\addplot[navy,very thick,forget plot] coordinates{(0,-1)(0,7)};\addplot[orange,very thick,forget plot] coordinates{(-1,0)(7,0)};\addplot[teal!70!black,very thick] coordinates{(-1,6)(6,-1)};\addlegendentry{$x+y\le 5$}\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,0)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,0)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(5,0)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(5,0)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,5)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,5)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(1,1)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(1,1)$};\end{axis}\end{tikzpicture}}
+\exfig{Graph: $\begin{cases}x\ge 0\\ y\ge 0\\ y\le -x+6\\ y\ge x-2\end{cases}$}{
+y\le -x+6 & Solid. Shade below.\\
+y\ge x-2 & Solid. Shade above.\\
+-x+6=x-2 & Where do they cross?\\
+x=4,\; y=2 & $8=2x$\\
+\text{four corners} & $(0,0)$, $(2,0)$, $(4,2)$, $(0,6)$}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-1,xmax=8,ymin=-1,ymax=8,xtick={2,4,6},ytick={2,4,6},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.28] (0,6)--(0,0)--(2,0)--(4,2)--cycle;\addplot[navy,very thick,forget plot] coordinates{(0,-1)(0,8)};\addplot[orange,very thick,forget plot] coordinates{(-1,0)(8,0)};\addplot[teal!70!black,very thick] coordinates{(-1,7)(7,-1)};\addlegendentry{$y\le -x+6$}\addplot[violet,very thick] coordinates{(1,-1)(8,6)};\addlegendentry{$y\ge x-2$}\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,0)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,0)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(2,0)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(2,0)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(4,2)} node[right=3pt,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(4,2)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,6)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,6)$};\end{axis}\end{tikzpicture}}
+
+\skill{Write the system from the graph}
+\exfig{Write the system.}{
+y\ge x-1 & Solid line, $b=-1$, $m=1$. Shaded above.\\
+y<2 & Dashed line at 2. Shaded below.\\
+(0,0) & Test: $0\geq -1$ \checkmark{} and $0<2$ \checkmark}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.10] (-5,-5)--(-4,-5)--(5,4)--(5,5)--(-5,5)--cycle;\fill[orange,opacity=.10] (-5,-5)--(5,-5)--(5,2)--(-5,2)--cycle;\fill[navy,opacity=.28] (-5,-5)--(-4,-5)--(3,2)--(-5,2)--cycle;\addplot[navy,very thick,forget plot] coordinates{(-4,-5)(5,4)};\addplot[orange,dashed,very thick,forget plot] coordinates{(-5,2)(5,2)};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,0)} node[below left,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,0)$};\end{axis}\end{tikzpicture}}
+\exfig{Write the system.}{
+x\ge 0,\; y\ge 0 & The region stays in Quadrant~I.\\
+m=-\tfrac12,\; b=3 & From $(0,3)$ to $(6,0)$: down 3, right 6.\\
+y\le -\tfrac12x+3 & Solid. Shaded below.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-1,xmax=8,ymin=-1,ymax=8,xtick={2,4,6},ytick={2,4,6},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.28] (0,3)--(0,0)--(6,0)--cycle;\addplot[navy,very thick,forget plot] coordinates{(0,-1)(0,8)};\addplot[orange,very thick,forget plot] coordinates{(-1,0)(8,0)};\addplot[teal!70!black,very thick,forget plot] coordinates{(-1,3.5)(8,-1)};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,3)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,3)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(6,0)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(6,0)$};\end{axis}\end{tikzpicture}}
+
+\begin{practice}\relpenalty=10000 \binoppenalty=10000
+\pr{Is $(1,1)$ a solution? $\begin{cases}y\ge 0\\ y\le x\end{cases}$}{yes}
+\pr{Is $(2,3)$ a solution? $\begin{cases}y<x\\ y>0\end{cases}$}{no}
+\pr{Is $(4,2)$ a solution? $\begin{cases}x+y\le 8\\ y\ge 0\end{cases}$}{yes}
+\pr{Is $(-1,2)$ a solution? $\begin{cases}y>2x+3\\ y<4\end{cases}$}{yes}
+\pr{Graph: $\begin{cases}y\ge x\\ y\le 3\end{cases}$}{on or above $y=x$ and on or below $y=3$; the lines cross at $(3,3)$}
+\pr{Graph: $\begin{cases}y<x+2\\ y\ge -x\end{cases}$}{below dashed $y=x+2$ and on or above solid $y=-x$; the lines cross at $(-1,1)$}
+\pr{Graph: $\begin{cases}y>x-1\\ y<-x+3\end{cases}$}{above dashed $y=x-1$ and below dashed $y=-x+3$; the lines cross at $(2,1)$}
+\pr{Graph: $\begin{cases}x\ge -2\\ y<x+1\end{cases}$}{on or right of solid $x=-2$ and below dashed $y=x+1$; the lines cross at $(-2,-1)$}
+\pr{Graph: $\begin{cases}x+y\le 4\\ x-y\le 2\end{cases}$}{on or below $x+y=4$ and on or above $x-y=2$; the lines cross at $(3,1)$}
+\pr{Graph: $\begin{cases}2x+y>2\\ y\le 2\end{cases}$}{above dashed $2x+y=2$ and on or below solid $y=2$; the lines cross at $(0,2)$}
+\pr{Graph. Name the corners. $\begin{cases}x\ge 0\\ y\ge 0\\ x+2y\le 6\end{cases}$}{$(0,0)$, $(6,0)$, $(0,3)$}
+\pr{Graph. Name the corners. $\begin{cases}x\ge 0\\ x\le 3\\ y\ge x\\ y\le x+4\end{cases}$}{$(0,0)$, $(3,3)$, $(3,7)$, $(0,4)$}
+\pr{Write the system.\\ \begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.1cm,height=4.1cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.10] (-5,-5)--(5,-5)--(5,5)--(4,5)--(-5,-4)--cycle;\fill[orange,opacity=.10] (5,-4)--(5,5)--(-4,5)--cycle;\fill[navy,opacity=.28] (5,-4)--(5,5)--(4,5)--(0,1)--cycle;\addplot[navy,very thick,forget plot] coordinates{(-5,-4)(4,5)};\addplot[orange,very thick,forget plot] coordinates{(-4,5)(5,-4)};\end{axis}\end{tikzpicture}}{$y\le x+1$ and $y\ge -x+1$}
+\pr{Write the system.\\ \begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.1cm,height=4.1cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.10] (-3,-5)--(5,-5)--(5,5)--(-3,5)--cycle;\fill[orange,opacity=.10] (-5,-5)--(5,-5)--(5,-2.5)--(-5,2.5)--cycle;\fill[navy,opacity=.28] (-3,-5)--(5,-5)--(5,-2.5)--(-3,1.5)--cycle;\addplot[navy,dashed,very thick,forget plot] coordinates{(-3,-5)(-3,5)};\addplot[orange,very thick,forget plot] coordinates{(-5,2.5)(5,-2.5)};\end{axis}\end{tikzpicture}}{$x>-3$ and $y\le -\tfrac12x$}
+\end{practice}

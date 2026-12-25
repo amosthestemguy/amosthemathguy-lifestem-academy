@@ -1,0 +1,104 @@
+\topic{1.8}{Mean, Median, and Mode}
+
+\begin{definitions}
+\defn{Data}{``Information gathered by counting, measuring, questioning, or observing.''}{Archimedes Standards}
+\defn{Mean}{``The average of a set of numbers.''}{Archimedes Standards}
+\defn{Median}{``The middle value in a set of numbers ordered from least to greatest.''}{Archimedes Standards}
+\defn{Mode}{``The value or values that occur most often in a list (or set) of data.''}{Archimedes Standards}
+\defn{Range}{``The difference between the highest and lowest values in a data set.''}{Archimedes Standards}
+\end{definitions}
+
+\skill{Mean}
+\key{$\text{Mean}=\dfrac{\text{sum of the values}}{\text{number of values}}$}
+\exfig{Find the mean: \; $7, 4, 9, 6, 4$}{
+7+4+9+6+4=30 & Add the values.\\
+\rule[-13pt]{0pt}{32pt}\dfrac{30}{5}=6 & There are 5 values. Divide by 5.\\
+\text{mean}=6 & If every bar had the same height, the height would be 6.}{\begin{tikzpicture}[x=.75cm,y=.24cm]
+\draw[navy](.3,0)--(5.7,0);
+\foreach \i/\h in {1/7,2/4,3/9,4/6,5/4}{\fill[side!45](\i-.3,0) rectangle (\i+.3,\h);\node[above,font=\scriptsize,inner sep=1.5pt] at (\i,\h){$\h$};}
+\draw[orange,thick,dashed](.3,6)--(5.8,6) node[right,font=\scriptsize,inner sep=2pt]{6};\end{tikzpicture}}
+\ex{Find the mean: \; $4, 8, 9, 7, 12$}{
+4+8+9+7+12=40 & Add.\\
+\rule[-13pt]{0pt}{32pt}\dfrac{40}{5}=8 & 5 values}
+\ex{Find the mean: \; $23, 31, 18, 27, 40, 35$}{
+23+31+18+27+40+35=174 & Add.\\
+\rule[-13pt]{0pt}{32pt}\dfrac{174}{6}=29 & 6 values}
+\ex{Find the mean: \; $15, 20, 25, 30, 35, 40$}{
+15+20+25+30+35+40=165 & Add.\\
+\rule[-13pt]{0pt}{32pt}\dfrac{165}{6}=27.5 & 6 values. The mean can be a decimal.}
+
+\skill{Median}
+\key{Write the numbers in order from least to greatest. The median is in the middle.\\
+If there are \textbf{two} middle numbers, add them and divide by 2.}
+\ex{Find the median: \; $14, 2, 9, 21, 7$}{
+2,\; 7,\; 9,\; 14,\; 21 & Write the numbers in order.\\
+\cancel{2},\; \cancel{7},\; \boxed{9},\; \cancel{14},\; \cancel{21} & Cross off one from each end until you reach the middle.\\
+\text{median}=9 & }
+\ex{Find the median: \; $3, 9, 5$}{
+3,\; \boxed{5},\; 9 & In order. The middle number is 5.\\
+\text{median}=5 & }
+\ex{Find the median: \; $23, 31, 18, 27, 40, 35$}{
+18,\; 23,\; \boxed{27,\; 31},\; 35,\; 40 & In order. There are two middle numbers.\\
+\rule[-13pt]{0pt}{32pt}\dfrac{27+31}{2}=\dfrac{58}{2}=29 & Add them and divide by 2.}
+\ex{Find the median: \; $12, 5, 8, 20, 17, 3$}{
+3,\; 5,\; \boxed{8,\; 12},\; 17,\; 20 & In order. Two middle numbers.\\
+\rule[-13pt]{0pt}{32pt}\dfrac{8+12}{2}=\dfrac{20}{2}=10 & }
+
+\skill{Mode and range}
+\key{\textbf{Mode:} the number that appears most often. There can be one mode, more than one, or none.\\
+\textbf{Range:} greatest number minus least number.}
+\ex{Find the mode and the range: \; $10, 12, 12, 15, 10, 12, 18$}{
+\text{mode}=12 & 12 appears 3 times. 10 appears 2 times.\\
+\text{range}=18-10=8 & Greatest is 18. Least is 10.}
+\ex{Find the mode and the range: \; $45, 62, 38, 71, 50$}{
+\text{no mode} & No number repeats.\\
+\text{range}=71-38=33 & }
+\ex{Find the mode and the range: \; $6, 3, 8, 3, 6, 1$}{
+\text{modes}=3\text{ and }6 & Each appears 2 times.\\
+\text{range}=8-1=7 & }
+
+\skill{All four together}
+\ex{Find the mean, median, mode and range: \; $12, 7, 9, 12, 15, 8, 14$}{
+7,\; 8,\; 9,\; \boxed{12},\; 12,\; 14,\; 15 & Put the numbers in order first.\\
+\rule[-13pt]{0pt}{32pt}\text{mean}=\dfrac{77}{7}=11 & The sum is 77. There are 7 values.\\
+\text{median}=12 & Middle number\\
+\text{mode}=12 & Appears 2 times\\
+\text{range}=15-7=8 & Greatest minus least}
+\ex{Find the mean, median, mode and range: \; $8, 10, 7, 9, 10, 6, 10, 4$}{
+4,\; 6,\; 7,\; \boxed{8,\; 9},\; 10,\; 10,\; 10 & In order\\
+\rule[-13pt]{0pt}{32pt}\text{mean}=\dfrac{64}{8}=8,\qquad \text{median}=\dfrac{8+9}{2}=8.5 & 8 values, so two middle numbers\\
+\text{mode}=10,\qquad \text{range}=10-4=6 & }
+
+\skill{Finding a missing value}
+\key{$\text{sum}=\text{mean}\times\text{number of values}$. \; Find the sum. Then subtract the values you know.}
+\ex{The mean of four numbers is 15. Three of them are 12, 18 and 11. Find the fourth.}{
+15\times 4=60 & The four numbers must add to 60.\\
+12+18+11=41 & Add the three you know.\\
+60-41=19 & The fourth number is 19.}
+\ex{The mean of 5 numbers is 20. Four of them are 18, 25, 14 and 22. Find the fifth.}{
+20\times 5=100 & Sum of all five\\
+18+25+14+22=79 & Sum of the four you know\\
+100-79=21 & The fifth number is 21.}
+\ex{Test scores are 84, 91, 76 and 88. What fifth score gives a mean of 85?}{
+85\times 5=425 & Sum needed\\
+84+91+76+88=339 & Sum so far\\
+425-339=86 & The fifth score must be 86.}
+
+\begin{practice}
+\pr{Mean: \; $6, 6, 9, 11, 13$}{9}
+\pr{Mean: \; $18, 25, 31, 22$}{24}
+\pr{Mean: \; $14, 9, 20, 11, 17, 25$}{16}
+\pr{Median: \; $16, 4, 11, 9, 20$}{11}
+\pr{Median: \; $4, 6, 8, 10$}{7}
+\pr{Median: \; $30, 12, 27, 18, 41, 22$}{24.5}
+\pr{Mode: \; $3, 8, 3, 9, 8, 3$}{3}
+\pr{Mode: \; $5, 2, 7, 5, 2, 9$}{2 and 5}
+\pr{Range: \; $12, 5, 20, 9$}{15}
+\pr{Range: \; $105, 98, 121, 87, 110$}{34}
+\pr{Mean, median and mode: \\ $5, 9, 4, 9, 8, 7$}{mean 7, median 7.5, mode 9}
+\pr{Mean, median, mode and range: \\ $30, 45, 30, 50, 25$}{mean 36, median 30, mode 30, range 25}
+\pr{The mean of three numbers is 14. Two of them are 10 and 17. Find the third.}{15}
+\pr{The mean of 4 numbers is 25. Three of them are 21, 30 and 19. Find the fourth.}{30}
+\pr{A player scored 12, 18 and 15 points. How many points in game 4 give a mean of 16?}{19 points}
+\pr{The mean of six ages is 11. A seventh person joins, and the mean becomes 12. How old is the seventh person?}{18 years old}
+\end{practice}

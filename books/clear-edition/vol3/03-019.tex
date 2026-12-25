@@ -1,0 +1,111 @@
+% \angpic{angle in degrees}{its label}{side of the x-axis nearest: 0, 180, 360}{reference label}
+\providecommand{\angpic}[4]{\begin{tikzpicture}[scale=1.25,font=\scriptsize]\draw[rulec](0,0)circle(1);
+\draw[-Stealth](-1.3,0)--(1.4,0)node[right]{$x$};\draw[-Stealth](0,-1.2)--(0,1.3)node[above]{$y$};
+\draw[side,line width=1.6pt](#3:.62)arc(#3:#1:.62);\node[side]at({(#1+#3)/2}:.84){#4};
+\draw[navy,thick,-Stealth](0,0)--(#1:1.3);\draw[orange,thick,-Stealth](.3,0)arc(0:#1:.3);\node[orange,fill=white,inner sep=.5pt]at({#1/2}:.53){#2};\end{tikzpicture}}
+\topic{19}{Angles}
+
+\begin{definitions}
+\defn{Angle}{``A geometrical figure formed by two rays (sides) with the same endpoint (vertex).''}{Archimedes Standards}
+\defn{Standard position}{The vertex is at the origin and the first side is on the positive $x$-axis. The second side is the \textbf{terminal side}. Counterclockwise is positive. Clockwise is negative.}{}
+\defn{Radian}{``A unit of measure equal to the measure of the central angle of a circle that subtends an arc which is equal in length to the radius of that circle ($\sim 57.3\degree$).''}{Archimedes Standards}
+\plain{on a circle with radius $r$, an angle of 1 radian cuts off an arc of length $r$.}
+\defn{Coterminal angles}{Angles in standard position with the same terminal side.}{}
+\defn{Reference angle}{The acute angle between the terminal side and the $x$-axis.}{}
+\end{definitions}
+
+\key{Half a turn is $180\degree=\pi$ radians. A full turn is $360\degree=2\pi$ radians.\\
+\textbf{Degrees to radians:} multiply by $\dfrac{\pi}{180\degree}$. \qquad \textbf{Radians to degrees:} multiply by $\dfrac{180\degree}{\pi}$.}
+
+\skill{Degrees and radians}
+\ex{Change $150\degree$ to radians.}{
+150\degree\cdot\frac{\pi}{180\degree} & Multiply by $\pi$ over 180.\\[7pt]
+=\frac{150\pi}{180}=\frac{5\pi}{6} & Divide top and bottom by 30.}
+\ex{Change $90\degree$ to radians.}{
+90\degree\cdot\frac{\pi}{180\degree}=\frac{\pi}{2} & }
+\ex{Change $-300\degree$ to radians.}{
+-300\degree\cdot\frac{\pi}{180\degree}=-\frac{5\pi}{3} & Divide top and bottom by 60. Keep the sign.}
+\ex{Change $\dfrac{7\pi}{4}$ to degrees.}{
+\frac{7\pi}{4}\cdot\frac{180\degree}{\pi}=\frac{7\cdot 180\degree}{4}=315\degree & Multiply by 180 over $\pi$. The $\pi$ cancels.}
+\ex{Change $\dfrac{\pi}{6}$ to degrees.}{
+\frac{\pi}{6}\cdot\frac{180\degree}{\pi}=30\degree & }
+\ex{Change 3 radians to degrees.}{
+3\cdot\frac{180\degree}{\pi}=\frac{540\degree}{\pi}\approx 171.9\degree & No $\pi$ to cancel. Use a calculator.}
+
+\skill{Coterminal angles}
+\key{Add or subtract full turns: $360\degree$ or $2\pi$.}
+\ex{Find one positive and one negative angle coterminal with $-100\degree$.}{
+-100\degree+360\degree=260\degree & Add a full turn.\\
+-100\degree-360\degree=-460\degree & Subtract a full turn.}
+\ex{Find one positive and one negative angle coterminal with $30\degree$.}{
+30\degree+360\degree=390\degree \qquad 30\degree-360\degree=-330\degree & }
+\ex{Find the angle between $0$ and $2\pi$ that is coterminal with $\dfrac{19\pi}{4}$.}{
+\frac{19\pi}{4}-\frac{8\pi}{4}=\frac{11\pi}{4} & $2\pi=\frac{8\pi}{4}$. Still more than $2\pi$.\\[7pt]
+\frac{11\pi}{4}-\frac{8\pi}{4}=\frac{3\pi}{4} & Subtract again. Now it is in range.}
+
+\skill{Reference angles}
+\key{Use $\theta$ between $0$ and $360\degree$. \; The reference angle is:\\[2pt]
+Quadrant I: $\theta$ \qquad II: $180\degree-\theta$ \qquad III: $\theta-180\degree$ \qquad IV: $360\degree-\theta$\\[2pt]
+In radians, use $\pi$ for $180\degree$ and $2\pi$ for $360\degree$.}
+\exfig{Find the reference angle of $210\degree$.}{
+180\degree<210\degree<270\degree & Quadrant III.\\
+210\degree-180\degree & Distance to the $x$-axis.\\
+=30\degree & }{\angpic{210}{$210\degree$}{180}{$30\degree$}}
+\exfig{Find the reference angle of $135\degree$.}{
+90\degree<135\degree<180\degree & Quadrant II.\\
+180\degree-135\degree=45\degree & }{\angpic{135}{$135\degree$}{180}{$45\degree$}}
+\exfig{Find the reference angle of $\dfrac{5\pi}{3}$.}{
+\tfrac{3\pi}{2}<\tfrac{5\pi}{3}<2\pi & Quadrant IV.\\
+2\pi-\tfrac{5\pi}{3}=\tfrac{6\pi}{3}-\tfrac{5\pi}{3} & \\
+=\tfrac{\pi}{3} & }{\angpic{300}{$\frac{5\pi}{3}$}{360}{$\frac{\pi}{3}$}}
+\exfig{Find the quadrant and reference angle of $\dfrac{11\pi}{6}$.}{
+\tfrac{3\pi}{2}<\tfrac{11\pi}{6}<2\pi & Quadrant IV.\\
+\tfrac{12\pi}{6}-\tfrac{11\pi}{6}=\tfrac{\pi}{6} & $2\pi=\frac{12\pi}{6}$}{\angpic{330}{$\frac{11\pi}{6}$}{360}{$\frac{\pi}{6}$}}
+
+\skill{Arc length and sector area}
+\key{With $\theta$ in \textbf{radians}: \quad arc length $s=r\theta$ \qquad sector area $A=\dfrac12 r^2\theta$}
+\exfig{A central angle is $135\degree$ and the radius is 8 cm. Find the arc length.}{
+135\degree=\tfrac{3\pi}{4} & Change to radians first.\\
+s=8\cdot\tfrac{3\pi}{4} & $s=r\theta$\\
+s=6\pi\text{ cm} & Exact.\\
+s\approx 18.85\text{ cm} & }{
+\begin{tikzpicture}[scale=1.35,font=\scriptsize]\draw[rulec](0,0)circle(1);\fill[tint](0,0)--(1,0)arc(0:135:1)--cycle;\draw[navy,thick](135:1)--(0,0)--node[below]{8 cm}(1,0);\draw[orange,very thick](1,0)arc(0:135:1);\draw(.25,0)arc(0:135:.25);\node at(67.5:.5){$135\degree$};\node[orange]at(60:1.15){$s$};\end{tikzpicture}}
+\ex{Find the arc length when $r=5$ ft and $\theta=2$ radians.}{
+s=5\cdot 2=10\text{ ft} & Already in radians.}
+\ex{A circle has radius 9 cm. Find the arc length and the sector area for a central angle of $120\degree$.}{
+120\degree=\frac{2\pi}{3} & Change to radians.\\[7pt]
+s=9\cdot\frac{2\pi}{3}=6\pi\text{ cm} & \\[7pt]
+A=\frac12\cdot 9^2\cdot\frac{2\pi}{3}=27\pi\text{ cm}^2 & Area uses square units.}
+\ex{An arc is 15 cm long on a circle of radius 6 cm. Find the angle in radians.}{
+\theta=\frac{s}{r}=\frac{15}{6}=2.5\text{ radians} & Divide $s=r\theta$ by $r$.}
+
+\skill{Angular speed and linear speed}
+\key{Angular speed: $\omega=\dfrac{\theta}{t}$ (radians per unit of time). \quad Linear speed: $v=r\omega$. \quad 1 revolution $=2\pi$ radians.}
+\ex{A wheel of radius 30 cm turns 5 times per second. Find the speed of a point on its rim in m/s.}{
+\omega=5\cdot 2\pi=10\pi\text{ radians per second} & Turns times $2\pi$.\\
+r=0.3\text{ m} & Change cm to m.\\
+v=0.3\cdot 10\pi=3\pi\approx 9.42\text{ m/s} & $v=r\omega$}
+\ex{Find the angular speed of the minute hand of a clock in radians per minute.}{
+\omega=\frac{2\pi}{60}=\frac{\pi}{30}\text{ radians per minute} & One turn in 60 minutes.}
+\ex{A bicycle wheel is 26 inches across and turns 200 times per minute. Find the speed in inches per minute.}{
+\omega=200\cdot 2\pi=400\pi\text{ radians per minute} & \\
+v=13\cdot 400\pi=5{,}200\pi\approx 16{,}336\text{ in./min} & The radius is half of 26: 13 inches.}
+
+\begin{practice}
+\pr{Change $270\degree$ to radians.}{$\frac{3\pi}{2}$}
+\pr{Change $225\degree$ to radians.}{$\frac{5\pi}{4}$}
+\pr{Change $-60\degree$ to radians.}{$-\frac{\pi}{3}$}
+\pr{Change $\frac{2\pi}{3}$ to degrees.}{$120\degree$}
+\pr{Change $\frac{7\pi}{6}$ to degrees.}{$210\degree$}
+\pr{Change 2 radians to degrees, to one decimal place.}{$114.6\degree$}
+\pr{Find one positive and one negative angle coterminal with $75\degree$.}{$435\degree$ and $-285\degree$ (others are possible)}
+\pr{Find the angle between 0 and $2\pi$ coterminal with $\frac{17\pi}{3}$.}{$\frac{5\pi}{3}$}
+\pr{Find the reference angle of $240\degree$.}{$60\degree$}
+\pr{Find the reference angle of $\frac{5\pi}{6}$.}{$\frac{\pi}{6}$}
+\pr{Find the quadrant and reference angle of $\frac{7\pi}{4}$.}{Quadrant IV; $\frac{\pi}{4}$}
+\pr{Find the arc length: $r=12$ in., $\theta=60\degree$.}{$4\pi\approx 12.57$ in.}
+\pr{Find the sector area: $r=6$ m, $\theta=\frac{\pi}{3}$.}{$6\pi\approx 18.85$ m$^2$}
+\pr{Find the angle in radians: $s=28$ cm, $r=8$ cm.}{3.5 radians}
+\pr{A fan turns 90 times per minute. Find its angular speed in radians per second.}{$3\pi$ radians per second}
+\pr{A wheel of radius 0.5 m turns 4 times per second. Find the speed of its rim.}{$4\pi\approx 12.57$ m/s}
+\end{practice}

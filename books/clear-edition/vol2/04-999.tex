@@ -1,0 +1,45 @@
+\topic{}{Word Problems}
+
+\key{\textbf{1.}~Name the two unknowns. \textbf{2.}~Write one equation or inequality for each fact. \textbf{3.}~Solve the system. \textbf{4.}~Answer the question with units.}
+
+\ex{A theater sold 200 tickets for \$1,480. Adult tickets cost \$9 and child tickets cost \$5. How many of each were sold?}{
+a=\text{adult tickets},\quad c=\text{child tickets} & Name the unknowns.\\
+a+c=200 & Fact 1: the number of tickets.\\
+9a+5c=1{,}480 & Fact 2: the money.\\
+c=200-a & Get $c$ alone in equation 1.\\
+9a+5(200-a)=1{,}480 & Substitute into equation 2.\\
+4a+1{,}000=1{,}480 & Distribute and combine.\\
+4a=480 \;\longrightarrow\; a=120 & \\
+c=200-120=80 & \\
+\text{120 adult tickets, 80 child tickets} & Check: $9(120)+5(80)=1{,}480$ \checkmark}
+\ex{A canoe goes 14 km/h downstream and 10 km/h upstream. Find the speed of the canoe in still water and the speed of the current.}{
+b=\text{canoe speed},\quad c=\text{current speed} & Name the unknowns.\\
+b+c=14 & Downstream: the current helps.\\
+b-c=10 & Upstream: the current slows it down.\\
+2b=24 \;\longrightarrow\; b=12 & Add the equations.\\
+12+c=14 \;\longrightarrow\; c=2 & \\
+\text{canoe: 12 km/h, current: 2 km/h} & Check: $12-2=10$ \checkmark}
+\exfig{Gym A charges \$20 to join and \$3 per class. Gym B charges \$5 to join and \$6 per class. When do they cost the same? When is each one cheaper?}{
+y=3x+20 & Gym A. $x$ is the number of classes, $y$ is the cost.\\
+y=6x+5 & Gym B.\\
+3x+20=6x+5 & Same cost.\\
+15=3x & \\
+x=5 & \\
+y=3(5)+20=35 & \\
+\text{5 classes, \$35} & The lines cross at $(5,35)$.\\
+\text{under 5: Gym B} & Its line is lower.\\
+\text{over 5: Gym A} & Its line is lower.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=0,xmax=10,ymin=0,ymax=60,xtick={},ytick={10,20,30,40,50},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}},xlabel={classes},ylabel={cost (\$)},xtick={2,4,6,8},ylabel style={anchor=south},xlabel style={at={(axis description cs:.5,-.09)},anchor=north},legend style={at={(.5,-.2)}}]\addplot[navy,very thick] coordinates{(0,20)(10,50)};\addlegendentry{$y=3x+20$}\addplot[orange,very thick] coordinates{(0,5)(9.1667,60)};\addlegendentry{$y=6x+5$}\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(5,35)} node[above left,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(5,35)$};\end{axis}\end{tikzpicture}}
+
+\begin{practice}\relpenalty=10000 \binoppenalty=10000
+\pr{Find ``two numbers, whose sum may be 15, and difference 7.'' {\footnotesize\color{side}(Euler, \emph{Elements of Algebra}, Part I, Art.~609)}}{11 and 4}
+\pr{The sum of two numbers is 52. One number is 4 more than 3 times the other. Find the numbers.}{12 and 40}
+\pr{A theater sold 200 tickets for \$1,900. Adult tickets cost \$12 and child tickets cost \$7. How many of each were sold?}{100 adult tickets, 100 child tickets}
+\pr{The length of a rectangle is 3 cm more than its width. The perimeter is 38 cm. Find the length and the width.}{length 11 cm, width 8 cm}
+\pr{Three notebooks and two pens cost \$16. Two notebooks and five pens cost \$18. Find the price of each.}{notebook \$4, pen \$2}
+\pr{A plane flies 550 mph with the wind and 450 mph against the wind. Find the speed of the plane in still air and the speed of the wind.}{plane 500 mph, wind 50 mph}
+\pr{A jar has 30 coins. All are nickels and dimes. They are worth \$2.10. How many of each are there?}{18 nickels, 12 dimes}
+\pr{Van A costs \$40 plus \$0.50 per mile. Van B costs \$25 plus \$0.75 per mile. For how many miles do they cost the same? What is the cost?}{60 miles, \$70}
+\pr{Notebooks cost \$4 and pens cost \$2. A student has \$40. Write an inequality for $x$ notebooks and $y$ pens. Can the student buy 6 notebooks and 9 pens?}{$4x+2y\le 40$; no, that costs \$42}
+\pr{A cafe makes $x$ liters of coffee and $y$ liters of tea. It makes at most 50 liters in all and at least 10 liters of coffee. Write the system and name the corners of the region.}{$x+y\le 50$, $x\ge 10$, $y\ge 0$; corners $(10,0)$, $(50,0)$, $(10,40)$}
+\pr{A farmer plants $x$ acres of corn and $y$ acres of beans on at most 40 acres. Corn needs 2 hours of work per acre and beans need 1 hour. The farmer has 60 hours. The profit is \$50 per acre of corn and \$30 per acre of beans. Find the maximum profit.}{\$1,600, with 20 acres of corn and 20 acres of beans}
+\end{practice}

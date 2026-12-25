@@ -1,0 +1,135 @@
+\topic{25}{Inverse Trigonometric Functions}
+
+\begin{definitions}
+\defn{Inverse operations}{``Operations that `undo' each other.''}{Archimedes Standards}
+\defn{Inverse sine}{\rule[-10pt]{0pt}{25pt}$\sin^{-1}x$ (also written $\arcsin x$) is the angle in $\left[-\dfrac{\pi}{2},\dfrac{\pi}{2}\right]$ whose sine is $x$.}{}
+\defn{Inverse cosine}{$\cos^{-1}x$ (also written $\arccos x$) is the angle in $[0,\pi]$ whose cosine is $x$.}{}
+\defn{Inverse tangent}{\rule[-10pt]{0pt}{25pt}$\tan^{-1}x$ (also written $\arctan x$) is the angle in $\left(-\dfrac{\pi}{2},\dfrac{\pi}{2}\right)$ whose tangent is $x$.}{}
+\end{definitions}
+
+\begin{center}
+\begin{minipage}{.32\linewidth}\centering $y=\sin^{-1}x$\\ \begin{tikzpicture}\begin{axis}[ctc,trig format plots=rad,width=5.4cm,height=5.4cm,xmin=-1.5,xmax=1.5,ymin=-2.042,ymax=2.042,xtick={-1,1},ytick={-1.5708,1.5708},yticklabels={{$-\dfrac{\pi}{2}$},{$\dfrac{\pi}{2}$}},yticklabel style={fill=white,inner sep=1pt},clip=false]
+\addplot[variable=\t,domain=-1.5708:1.5708] ({sin(t)},{t});
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(-1,-1.5708) (0,0) (1,1.5708)};
+\end{axis}\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}{.32\linewidth}\centering $y=\cos^{-1}x$\\ \begin{tikzpicture}\begin{axis}[ctc,trig format plots=rad,width=5.4cm,height=5.4cm,xmin=-1.5,xmax=1.5,ymin=-0.4712,ymax=3.6128,xtick={-1,1},ytick={1.5708,3.1416},yticklabels={{$\dfrac{\pi}{2}$},{$\pi$}},yticklabel style={fill=white,inner sep=1pt},clip=false]
+\addplot[variable=\t,domain=0:3.1416] ({cos(t)},{t});
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(-1,3.1416) (0,1.5708) (1,0)};
+\end{axis}\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}{.32\linewidth}\centering $y=\tan^{-1}x$\\ \begin{tikzpicture}\begin{axis}[ctc,trig format plots=rad,width=5.4cm,height=5.4cm,xmin=-4,xmax=4,ymin=-2.042,ymax=2.042,xtick={-1,1},ytick={-1.5708,1.5708},yticklabels={{$-\dfrac{\pi}{2}$},{$\dfrac{\pi}{2}$}},yticklabel style={fill=white,inner sep=1pt},clip=false]
+\draw[orange,dashed,thick] (axis cs:-4,-1.5708)--(axis cs:4,-1.5708);\draw[orange,dashed,thick] (axis cs:-4,1.5708)--(axis cs:4,1.5708);
+\addplot[variable=\t,domain=-4:4] ({t},{atan(t)});
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(-1,-0.7854) (0,0) (1,0.7854)};
+\end{axis}\end{tikzpicture}\end{minipage}
+\end{center}
+
+\key{An inverse function takes a number and gives back \textbf{one angle}. The angle must be in the allowed interval.
+\begin{center}\small\renewcommand{\arraystretch}{2.5}
+\begin{tabular}{|c|c|c|c|}\hline
+\rowcolor{tint}\textbf{Function}&\textbf{Angles allowed}&\textbf{If $x$ is positive}&\textbf{If $x$ is negative}\\\hline
+$\sin^{-1}x$&$\left[-\dfrac{\pi}{2},\dfrac{\pi}{2}\right]$&Quadrant I&Quadrant IV, a negative angle\\\hline
+$\cos^{-1}x$&$[0,\pi]$&Quadrant I&Quadrant II\\\hline
+$\tan^{-1}x$&$\left(-\dfrac{\pi}{2},\dfrac{\pi}{2}\right)$&Quadrant I&Quadrant IV, a negative angle\\\hline
+\end{tabular}\end{center}
+\textbf{Watch out:} $\sin^{-1}x$ does \textbf{not} mean $\dfrac{1}{\sin x}$.}
+
+\skill{Exact values}
+\ex{Find $\sin^{-1}\dfrac{1}{2}\rule[-11pt]{0pt}{22pt}$.}{
+\rule{0pt}{17pt}\sin\theta=\dfrac{1}{2} & Ask: which angle has sine $\dfrac{1}{2}$?\\[4pt]
+\rule{0pt}{17pt}\sin\dfrac{\pi}{6}=\dfrac{1}{2} & Unit circle\\[4pt]
+\rule{0pt}{17pt}\sin^{-1}\dfrac{1}{2}=\dfrac{\pi}{6} & $\dfrac{\pi}{6}$ is in $\left[-\dfrac{\pi}{2},\dfrac{\pi}{2}\right]$.}
+\ex{Find $\cos^{-1}\dfrac{1}{2}\rule[-11pt]{0pt}{22pt}$.}{
+\rule{0pt}{17pt}\cos^{-1}\dfrac{1}{2}=\dfrac{\pi}{3} & $\cos\dfrac{\pi}{3}=\dfrac{1}{2}$}
+\ex{Find $\tan^{-1}1$.}{
+\rule{0pt}{17pt}\tan^{-1}1=\dfrac{\pi}{4} & $\tan\dfrac{\pi}{4}=1$}
+\ex{Find $\sin^{-1}\left(-\dfrac{\sqrt3}{2}\right)\rule[-11pt]{0pt}{22pt}$.}{
+\rule{0pt}{17pt}\sin^{-1}\left(-\dfrac{\sqrt3}{2}\right)=-\dfrac{\pi}{3} & $\sin\dfrac{\pi}{3}=\dfrac{\sqrt3}{2}$. Negative input: Quadrant IV.}
+\ex{Find $\cos^{-1}\left(-\dfrac{1}{2}\right)\rule[-11pt]{0pt}{22pt}$.}{
+\rule{0pt}{17pt}\cos^{-1}\left(-\dfrac{1}{2}\right)=\pi-\dfrac{\pi}{3}=\dfrac{2\pi}{3} & $\cos\dfrac{\pi}{3}=\dfrac{1}{2}$. Negative input: Quadrant II, so subtract from $\pi$.}
+\ex{Find $\tan^{-1}\left(-\sqrt3\right)$.}{
+\rule{0pt}{17pt}\tan^{-1}\left(-\sqrt3\right)=-\dfrac{\pi}{3} & $\tan\dfrac{\pi}{3}=\sqrt3$. Negative input: Quadrant IV.}
+\ex{Find $\cos^{-1}0$ and $\sin^{-1}2$.}{
+\rule{0pt}{17pt}\cos^{-1}0=\dfrac{\pi}{2} & $\cos\dfrac{\pi}{2}=0$\\[4pt]
+\sin^{-1}2 \text{ does not exist} & A sine is never more than 1.}
+
+\skill{Inverse of a function of an angle}
+\key{Work from the inside out. $\sin^{-1}(\sin\theta)=\theta$ only when $\theta$ is in the allowed interval.}
+\ex{Find $\sin^{-1}\left(\sin\dfrac{5\pi}{6}\right)\rule[-11pt]{0pt}{22pt}$.}{
+\rule{0pt}{17pt}\sin\dfrac{5\pi}{6}=\dfrac{1}{2} & Inside first.\\[4pt]
+\rule{0pt}{17pt}\sin^{-1}\dfrac{1}{2}=\dfrac{\pi}{6} & The answer is not $\dfrac{5\pi}{6}$. That angle is not in $\left[-\dfrac{\pi}{2},\dfrac{\pi}{2}\right]$.}
+\ex{Find $\cos^{-1}\left(\cos\dfrac{5\pi}{3}\right)\rule[-11pt]{0pt}{22pt}$.}{
+\rule{0pt}{17pt}\cos\dfrac{5\pi}{3}=\dfrac{1}{2},\qquad \cos^{-1}\dfrac{1}{2}=\dfrac{\pi}{3} & $\dfrac{5\pi}{3}$ is not in $[0,\pi]$.}
+\ex{Find $\cos^{-1}\left(\cos\dfrac{3\pi}{4}\right)\rule[-11pt]{0pt}{22pt}$.}{
+\rule{0pt}{17pt}\cos^{-1}\left(\cos\dfrac{3\pi}{4}\right)=\dfrac{3\pi}{4} & $\dfrac{3\pi}{4}$ is in $[0,\pi]$, so it comes back.}
+\ex{Find $\tan^{-1}\left(\tan\dfrac{3\pi}{4}\right)\rule[-11pt]{0pt}{22pt}$.}{
+\rule{0pt}{17pt}\tan\dfrac{3\pi}{4}=-1,\qquad \tan^{-1}(-1)=-\dfrac{\pi}{4} & $\dfrac{3\pi}{4}$ is not in $\left(-\dfrac{\pi}{2},\dfrac{\pi}{2}\right)$.}
+
+\skill{A function of an inverse: draw a right triangle}
+\exfig{Find $\sin\left(\cos^{-1}\dfrac{3}{5}\right)\rule[-11pt]{0pt}{22pt}$.}{
+\rule{0pt}{17pt}\theta=\cos^{-1}\dfrac{3}{5} & Name the angle.\\[4pt]
+\rule{0pt}{17pt}\cos\theta=\dfrac{3}{5} & adjacent 3, hypotenuse 5\\[4pt]
+\sqrt{5^2-3^2}=4 & opposite side\\[4pt]
+\rule{0pt}{17pt}\sin\theta=\dfrac{4}{5} & opposite over hypotenuse}{\begin{tikzpicture}
+\draw[rulec,-Stealth] (-0.4,0)--(2.95,0);\draw[rulec,-Stealth] (0,-0.3)--(0,3.5);
+\draw[navy,thick] (0,0)--(2.25,3)--(2.25,0)--cycle;
+\draw[navy] (2.05,0)--(2.05,0.2)--(2.25,0.2);
+\draw[orange,-Stealth] (0.53,0) arc[start angle=0,end angle=53.1301,radius=0.53];
+\node[orange] at (26.5651:0.8) {\small$\theta$};
+\node[below] at (1.125,0) {\small$3$};\node[right] at (2.25,1.5) {\small$4$};
+\node[left] at (1.125,1.5) {\small$5$};
+\end{tikzpicture}}
+\exfig{Find $\cos\left(\sin^{-1}\dfrac{5}{13}\right)\rule[-11pt]{0pt}{22pt}$.}{
+\rule{0pt}{17pt}\sin\theta=\dfrac{5}{13} & opposite 5, hypotenuse 13\\[4pt]
+\sqrt{13^2-5^2}=12 & adjacent side\\[4pt]
+\rule{0pt}{17pt}\cos\theta=\dfrac{12}{13} & adjacent over hypotenuse}{\begin{tikzpicture}
+\draw[rulec,-Stealth] (-0.4,0)--(3.9,0);\draw[rulec,-Stealth] (0,-0.3)--(0,1.8333);
+\draw[navy,thick] (0,0)--(3.2,1.3333)--(3.2,0)--cycle;
+\draw[navy] (3,0)--(3,0.2)--(3.2,0.2);
+\draw[orange,-Stealth] (0.5968333173107735,0) arc[start angle=0,end angle=22.6199,radius=0.5968333173107735];
+\node[orange] at (11.3099:0.8668) {\small$\theta$};
+\node[below] at (1.6,0) {\small$12$};\node[right] at (3.2,0.6667) {\small$5$};
+\node[above left] at (1.6,0.6667) {\small$13$};
+\end{tikzpicture}}
+\exfig{Find $\tan\left(\sin^{-1}\left(-\dfrac{5}{13}\right)\right)\rule[-11pt]{0pt}{22pt}$.}{
+\rule{0pt}{17pt}\sin\theta=\dfrac{-5}{13} & Quadrant IV: go down 5.\\[4pt]
+\sqrt{13^2-5^2}=12 & adjacent side\\[4pt]
+\rule{0pt}{17pt}\tan\theta=-\dfrac{5}{12} & Tangent is negative in Quadrant IV.}{\begin{tikzpicture}
+\draw[rulec,-Stealth] (-0.4,0)--(3.7,0);\draw[rulec,-Stealth] (0,-1.55)--(0,0.5);
+\draw[navy,thick] (0,0)--(3,-1.25)--(3,0)--cycle;
+\draw[navy] (2.8,0)--(2.8,-0.2)--(3,-0.2);
+\draw[orange,-Stealth] (0.5968333173107735,0) arc[start angle=0,end angle=-22.6199,radius=0.5968333173107735];
+\node[orange] at (-11.3099:0.8668) {\small$\theta$};
+\node[above] at (1.5,0) {\small$12$};\node[right] at (3,-0.625) {\small$-5$};
+\node[below left] at (1.5,-0.625) {\small$13$};
+\end{tikzpicture}}
+\exfig{Write $\tan\left(\cos^{-1}x\right)$ without trigonometric functions. $0<x<1$}{
+\rule{0pt}{17pt}\cos\theta=\dfrac{x}{1} & adjacent $x$, hypotenuse 1\\[4pt]
+\sqrt{1^2-x^2} & opposite side\\[4pt]
+\rule{0pt}{17pt}\tan\theta=\dfrac{\sqrt{1-x^2}}{x} & opposite over adjacent}{\begin{tikzpicture}
+\draw[rulec,-Stealth] (-0.4,0)--(2.95,0);\draw[rulec,-Stealth] (0,-0.3)--(0,3.5);
+\draw[navy,thick] (0,0)--(2.25,3)--(2.25,0)--cycle;
+\draw[navy] (2.05,0)--(2.05,0.2)--(2.25,0.2);
+\draw[orange,-Stealth] (0.53,0) arc[start angle=0,end angle=53.1301,radius=0.53];
+\node[orange] at (26.5651:0.8) {\small$\theta$};
+\node[below] at (1.125,0) {\small$x$};\node[right] at (2.25,1.5) {\small$\sqrt{1-x^2}$};
+\node[left] at (1.125,1.5) {\small$1$};
+\end{tikzpicture}}
+
+\begin{practice}
+\pr{$\sin^{-1}0$}{0}
+\pr{$\cos^{-1}1$}{0}
+\pr{$\sin^{-1}\dfrac{\sqrt2}{2}\rule[-11pt]{0pt}{22pt}$}{$\frac{\pi}{4}$}
+\pr{$\cos^{-1}\dfrac{\sqrt3}{2}\rule[-11pt]{0pt}{22pt}$}{$\frac{\pi}{6}$}
+\pr{$\tan^{-1}(-1)$}{$-\frac{\pi}{4}$}
+\pr{$\sin^{-1}\left(-\dfrac{1}{2}\right)\rule[-11pt]{0pt}{22pt}$}{$-\frac{\pi}{6}$}
+\pr{$\cos^{-1}\left(-\dfrac{\sqrt2}{2}\right)\rule[-11pt]{0pt}{22pt}$}{$\frac{3\pi}{4}$}
+\pr{$\cos^{-1}(-1)$}{$\pi$}
+\pr{$\sin^{-1}\left(\sin\dfrac{3\pi}{4}\right)\rule[-11pt]{0pt}{22pt}$}{$\frac{\pi}{4}$}
+\pr{$\cos^{-1}\left(\cos\dfrac{7\pi}{6}\right)\rule[-11pt]{0pt}{22pt}$}{$\frac{5\pi}{6}$}
+\pr{$\tan^{-1}\left(\tan\dfrac{\pi}{5}\right)\rule[-11pt]{0pt}{22pt}$}{$\frac{\pi}{5}$}
+\pr{$\cos\left(\sin^{-1}\dfrac{3}{5}\right)\rule[-11pt]{0pt}{22pt}$}{$\frac45$}
+\pr{$\tan\left(\cos^{-1}\dfrac{5}{13}\right)\rule[-11pt]{0pt}{22pt}$}{$\frac{12}{5}$}
+\pr{$\sin\left(\cos^{-1}\left(-\dfrac{1}{3}\right)\right)\rule[-11pt]{0pt}{22pt}$}{$\frac{2\sqrt2}{3}$}
+\pr{$\sin\left(\tan^{-1}\left(-\dfrac{3}{4}\right)\right)\rule[-11pt]{0pt}{22pt}$}{$-\frac35$}
+\pr{Write $\cos\left(\sin^{-1}x\right)$ without trigonometric functions. $-1\leq x\leq 1$}{$\sqrt{1-x^2}$}
+\end{practice}

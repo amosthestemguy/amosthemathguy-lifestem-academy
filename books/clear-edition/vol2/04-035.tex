@@ -1,0 +1,84 @@
+\topic{35}{Systems with Parallel or Special Boundary Lines}
+
+\begin{definitions}
+\defn{Parallel lines}{``Lines in the same plane that never intersect.''}{Archimedes Standards}
+\plain{parallel lines have the same slope and different $y$-intercepts.}
+\defn{Strip}{The part of the plane between two parallel lines.}{}
+\end{definitions}
+
+\key{When the boundaries are parallel, look at the overlap. There are three cases: a \textbf{strip}, \textbf{one half-plane}, or \textbf{no solution}.}
+
+\skill{Horizontal and vertical boundaries}
+\exfig{Graph: $\begin{cases}y>2\\ y<5\end{cases}$}{
+y>2 & Dashed. Shade above.\\
+y<5 & Dashed. Shade below.\\
+2<y<5 & A horizontal strip.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-4,xmax=4,ymin=-1,ymax=7,xtick={-2,2},ytick={2,4,6},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.10] (4,2)--(4,7)--(-4,7)--(-4,2)--cycle;\fill[orange,opacity=.10] (-4,-1)--(4,-1)--(4,5)--(-4,5)--cycle;\fill[navy,opacity=.28] (4,2)--(4,5)--(-4,5)--(-4,2)--cycle;\addplot[navy,dashed,very thick] coordinates{(-4,2)(4,2)};\addlegendentry{$y>2$}\addplot[orange,dashed,very thick] coordinates{(-4,5)(4,5)};\addlegendentry{$y<5$}\end{axis}\end{tikzpicture}}
+\exfig{Graph: $\begin{cases}x\ge 1\\ x\ge 3\end{cases}$}{
+x\ge 1 & Shade right of 1.\\
+x\ge 3 & Shade right of 3.\\
+x\ge 3 & Overlap: every $x\geq 3$ is also $\geq 1$.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.10] (1,-5)--(5,-5)--(5,5)--(1,5)--cycle;\fill[orange,opacity=.10] (3,-5)--(5,-5)--(5,5)--(3,5)--cycle;\fill[navy,opacity=.28] (3,-5)--(5,-5)--(5,5)--(3,5)--cycle;\addplot[navy,very thick] coordinates{(1,-5)(1,5)};\addlegendentry{$x\ge 1$}\addplot[orange,very thick] coordinates{(3,-5)(3,5)};\addlegendentry{$x\ge 3$}\end{axis}\end{tikzpicture}}
+\exfig{Graph: $\begin{cases}y>3\\ y<-1\end{cases}$}{
+y>3 & Shade above 3.\\
+y<-1 & Shade below $-1$.\\
+\text{no solution} & No number is above 3 and below $-1$.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.10] (5,3)--(5,5)--(-5,5)--(-5,3)--cycle;\fill[orange,opacity=.10] (-5,-5)--(5,-5)--(5,-1)--(-5,-1)--cycle;\addplot[navy,dashed,very thick] coordinates{(-5,3)(5,3)};\addlegendentry{$y>3$}\addplot[orange,dashed,very thick] coordinates{(-5,-1)(5,-1)};\addlegendentry{$y<-1$}\end{axis}\end{tikzpicture}}
+\exfig{Graph $1\le x\le 5$ and $2\le y\le 6$. Name the corners.}{
+1\le x\le 5 & A vertical strip.\\
+2\le y\le 6 & A horizontal strip.\\
+\text{a square} & The overlap is 4 by 4.\\
+(1,2),\;(5,2) & Pair each $x$ with each $y$.\\
+(5,6),\;(1,6) &}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-1,xmax=8,ymin=-1,ymax=8,xtick={2,4,6},ytick={2,4,6},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.28] (5,2)--(5,6)--(1,6)--(1,2)--cycle;\addplot[navy,very thick,forget plot] coordinates{(1,-1)(1,8)};\addplot[orange,very thick,forget plot] coordinates{(5,-1)(5,8)};\addplot[teal!70!black,very thick,forget plot] coordinates{(-1,2)(8,2)};\addplot[violet,very thick,forget plot] coordinates{(-1,6)(8,6)};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(1,2)} node[below right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(1,2)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(5,2)} node[below right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(5,2)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(5,6)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(5,6)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(1,6)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(1,6)$};\end{axis}\end{tikzpicture}}
+
+\skill{Slanted parallel boundaries}
+\exfig{Graph: $\begin{cases}y\ge 2x-3\\ y\le 2x+1\end{cases}$}{
+m=2,\; m=2 & Same slope, so parallel.\\
+y\ge 2x-3 & Shade above the lower line.\\
+y\le 2x+1 & Shade below the upper line.\\
+\text{a strip} & Shadings face each other.\\
+(0,0) & Test: $0\geq -3$ \checkmark{} and $0\leq 1$ \checkmark}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.10] (-5,-5)--(-1,-5)--(4,5)--(-5,5)--cycle;\fill[orange,opacity=.10] (-3,-5)--(5,-5)--(5,5)--(2,5)--cycle;\fill[navy,opacity=.28] (-3,-5)--(-1,-5)--(4,5)--(2,5)--cycle;\addplot[navy,very thick] coordinates{(-1,-5)(4,5)};\addlegendentry{$y\ge 2x-3$}\addplot[orange,very thick] coordinates{(-3,-5)(2,5)};\addlegendentry{$y\le 2x+1$}\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,0)} node[below right=0pt and 1pt,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,0)$};\end{axis}\end{tikzpicture}}
+\exfig{Graph: $\begin{cases}y\le x+1\\ y\le x+4\end{cases}$}{
+m=1,\; m=1 & Parallel.\\
+\text{both below} & Shadings go the same way.\\
+y\le x+1 & Overlap: the smaller half-plane.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.10] (-5,-5)--(5,-5)--(5,5)--(4,5)--(-5,-4)--cycle;\fill[orange,opacity=.10] (-5,-5)--(5,-5)--(5,5)--(1,5)--(-5,-1)--cycle;\fill[navy,opacity=.28] (-5,-5)--(5,-5)--(5,5)--(4,5)--(-5,-4)--cycle;\addplot[navy,very thick] coordinates{(-5,-4)(4,5)};\addlegendentry{$y\le x+1$}\addplot[orange,very thick] coordinates{(-5,-1)(1,5)};\addlegendentry{$y\le x+4$}\end{axis}\end{tikzpicture}}
+\exfig{Graph: $\begin{cases}y\ge 2x+3\\ y\le 2x-1\end{cases}$}{
+m=2,\; m=2 & Parallel.\\
+y\ge 2x+3 & Shade above the upper line.\\
+y\le 2x-1 & Shade below the lower line.\\
+\text{no solution} & Shadings face away from each other.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.10] (-5,-5)--(-4,-5)--(1,5)--(-5,5)--cycle;\fill[orange,opacity=.10] (-2,-5)--(5,-5)--(5,5)--(3,5)--cycle;\addplot[navy,very thick] coordinates{(-4,-5)(1,5)};\addlegendentry{$y\ge 2x+3$}\addplot[orange,very thick] coordinates{(-2,-5)(3,5)};\addlegendentry{$y\le 2x-1$}\end{axis}\end{tikzpicture}}
+\exfig{Graph: $\begin{cases}2x+y\ge 4\\ 4x+2y\le 6\end{cases}$}{
+y\ge -2x+4 & Get $y$ alone.\\
+y\le -2x+3 & Get $y$ alone. Same slope, so parallel.\\
+\text{no solution} & Above the upper line and below the lower line.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.10] (4.5,-5)--(5,-5)--(5,5)--(-0.5,5)--cycle;\fill[orange,opacity=.10] (-5,-5)--(4,-5)--(-1,5)--(-5,5)--cycle;\addplot[navy,very thick] coordinates{(-0.5,5)(4.5,-5)};\addlegendentry{$2x+y\ge 4$}\addplot[orange,very thick] coordinates{(-1,5)(4,-5)};\addlegendentry{$4x+2y\le 6$}\end{axis}\end{tikzpicture}}
+
+\skill{Special shapes}
+\exfig{Graph $x\ge 0$, $y\ge 0$, $x+y\le 6$, $x+y\ge 2$. Name the corners.}{
+x+y\le 6 & Below the line through $(6,0)$ and $(0,6)$.\\
+x+y\ge 2 & Above the line through $(2,0)$ and $(0,2)$. Parallel.\\
+\text{a trapezoid} & Corners $(2,0)$, $(6,0)$, $(0,6)$, $(0,2)$.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-1,xmax=9,ymin=-1,ymax=9,xtick={2,4,6,8},ytick={2,4,6,8},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.28] (0,6)--(0,2)--(2,0)--(6,0)--cycle;\addplot[navy,very thick,forget plot] coordinates{(0,-1)(0,9)};\addplot[orange,very thick,forget plot] coordinates{(-1,0)(9,0)};\addplot[teal!70!black,very thick] coordinates{(-1,7)(7,-1)};\addlegendentry{$x+y\le 6$}\addplot[violet,very thick] coordinates{(-1,3)(3,-1)};\addlegendentry{$x+y\ge 2$}\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(2,0)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(2,0)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(6,0)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(6,0)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,6)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,6)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,2)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,2)$};\end{axis}\end{tikzpicture}}
+\exfig{Write the system for the strip.}{
+y=x+3 & Upper line. Solid.\\
+y=x-2 & Lower line. Dashed.\\
+y\le x+3 & Shaded below the upper line.\\
+y> x-2 & Shaded above the lower line.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.10] (-5,-5)--(5,-5)--(5,5)--(2,5)--(-5,-2)--cycle;\fill[orange,opacity=.10] (-5,-5)--(-3,-5)--(5,3)--(5,5)--(-5,5)--cycle;\fill[navy,opacity=.28] (-5,-5)--(-3,-5)--(5,3)--(5,5)--(2,5)--(-5,-2)--cycle;\addplot[navy,very thick,forget plot] coordinates{(-5,-2)(2,5)};\addplot[orange,dashed,very thick,forget plot] coordinates{(-3,-5)(5,3)};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,3)} node[left=3pt,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,3)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,-2)} node[right=3pt,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,-2)$};\end{axis}\end{tikzpicture}}
+\ex{For which values of $c$ does this system have a solution? $\begin{cases}y\ge x+3\\ y\le x+c\end{cases}$}{
+x+3\le y\le x+c & $y$ is between the two lines.\\
+3\le c & The upper line cannot be below the lower line.\\
+c\ge 3 & At $c=3$, the solution is the line $y=x+3$.}
+
+\begin{practice}\relpenalty=10000 \binoppenalty=10000
+\pr{Graph: $\begin{cases}y\ge -1\\ y\le 3\end{cases}$}{horizontal strip $-1\le y\le 3$, solid lines}
+\pr{Graph: $\begin{cases}x>2\\ x<-1\end{cases}$}{no solution}
+\pr{Graph: $\begin{cases}x\le 4\\ x\le 1\end{cases}$}{$x\le 1$}
+\pr{Graph $0\le x\le 4$ and $0\le y\le 3$. Name the corners.}{$(0,0)$, $(4,0)$, $(4,3)$, $(0,3)$}
+\pr{Graph $-2\le x\le 3$ and $1\le y\le 4$. Name the corners.}{$(-2,1)$, $(3,1)$, $(3,4)$, $(-2,4)$}
+\pr{Find the area of the region $-1\le x\le 4$ and $2\le y\le 5$.}{15 square units}
+\pr{Are the boundaries parallel? $\begin{cases}y\le 3x+1\\ 6x-2y\le 5\end{cases}$}{yes; both slopes are 3}
+\pr{Graph: $\begin{cases}y>x-2\\ y<x+2\end{cases}$}{strip between dashed $y=x-2$ and dashed $y=x+2$}
+\pr{Graph: $\begin{cases}y\ge -x+1\\ y\ge -x+3\end{cases}$}{$y\ge -x+3$}
+\pr{Graph: $\begin{cases}y>x+2\\ y<x-1\end{cases}$}{no solution}
+\pr{Graph: $\begin{cases}x+y\le 5\\ 2x+2y\ge 4\end{cases}$}{strip between solid $x+y=2$ and solid $x+y=5$}
+\pr{Graph: $\begin{cases}3x-y\ge 4\\ 6x-2y\le 2\end{cases}$}{no solution}
+\pr{Graph $x\ge 0$, $y\ge 0$, $x+y\le 5$, $x+y\ge 3$. Name the corners.}{$(3,0)$, $(5,0)$, $(0,5)$, $(0,3)$}
+\pr{For which values of $c$ does this system have a solution? $\begin{cases}y>2x+1\\ y<2x+c\end{cases}$}{$c>1$}
+\pr{Write the system.\\ \begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.1cm,height=4.1cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.10] (-5,-5)--(5,-5)--(5,-2)--(-2,5)--(-5,5)--cycle;\fill[orange,opacity=.10] (4,-5)--(5,-5)--(5,5)--(-5,5)--(-5,4)--cycle;\fill[navy,opacity=.28] (4,-5)--(5,-5)--(5,-2)--(-2,5)--(-5,5)--(-5,4)--cycle;\addplot[navy,dashed,very thick,forget plot] coordinates{(-2,5)(5,-2)};\addplot[orange,very thick,forget plot] coordinates{(-5,4)(4,-5)};\end{axis}\end{tikzpicture}}{$y<-x+3$ and $y\ge -x-1$}
+\pr{Write the system.\\ \begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.1cm,height=4.1cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.10] (-5,-5)--(5,-5)--(5,4.5)--(-5,-0.5)--cycle;\fill[orange,opacity=.10] (5,0.5)--(5,5)--(-5,5)--(-5,-4.5)--cycle;\fill[navy,opacity=.28] (5,0.5)--(5,4.5)--(-5,-0.5)--(-5,-4.5)--cycle;\addplot[navy,very thick,forget plot] coordinates{(-5,-0.5)(5,4.5)};\addplot[orange,dashed,very thick,forget plot] coordinates{(-5,-4.5)(5,0.5)};\end{axis}\end{tikzpicture}}{$y\le \tfrac12x+2$ and $y>\tfrac12x-2$}
+\end{practice}

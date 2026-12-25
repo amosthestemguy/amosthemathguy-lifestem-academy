@@ -1,0 +1,103 @@
+\topic{1.4}{Prime Factorization}
+
+\begin{definitions}
+\defn{Factor}{A whole number that divides another whole number with no remainder. 3 is a factor of 12.}{}
+\defn{Prime number}{``A prime number is that which is measured by a unit alone.''}{Euclid, \emph{Elements}, Book VII, Def.~11}
+\plain{a prime has exactly two factors, 1 and itself. The number 1 has only one factor, so 1 is not prime.}
+\defn{Composite number}{``A number that is divisible by a number other than 1 and the number itself (not prime).''}{Archimedes Standards}
+\defn{Prime factorization}{``Expressing a composite number as a product of its prime factors.'' \; $12=2\cdot 2\cdot 3$}{Archimedes Standards}
+\defn{Greatest common factor (GCF)}{``The largest number that divides two or more numbers without leaving a remainder.''}{Archimedes Standards}
+\defn{Least common multiple (LCM)}{``The smallest number that is a multiple of two or more numbers.'' Multiples of 4 are $4, 8, 12, 16, \ldots$ (0 is not used).}{Archimedes Standards}
+\end{definitions}
+
+\skill{Factors and primes}
+\key{The primes less than 40 are $2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37$.\\
+To test a number, divide it by each prime in order. Stop when the prime times itself is greater than the number.}
+\ex{List all the factors of 36.}{
+1\times 36,\;\; 2\times 18,\;\; 3\times 12,\;\; 4\times 9,\;\; 6\times 6 & Find the pairs that multiply to 36. Start with 1.\\
+1, 2, 3, 4, 6, 9, 12, 18, 36 & Write them in order. Write 6 once.}
+\ex{List all the factors of 48.}{
+1\times 48,\;\; 2\times 24,\;\; 3\times 16,\;\; 4\times 12,\;\; 6\times 8 & The pairs\\
+1, 2, 3, 4, 6, 8, 12, 16, 24, 48 & In order}
+\ex{Is 51 prime or composite?}{
+51=3\times 17 & 2 does not divide 51. 3 does.\\
+\text{composite} & It has a factor other than 1 and 51.}
+\ex{Is 97 prime or composite?}{
+2,\; 3,\; 5,\; 7\;\text{ do not divide }97 & Stop at 7, because $11\times 11=121$ and $121>97$\\
+\text{prime} & The only factors are 1 and 97.}
+\ex{Is 221 prime or composite?}{
+221=13\times 17 & 2, 3, 5, 7 and 11 do not divide 221. 13 does.\\
+\text{composite} & }
+
+\skill{Prime factorization}
+\key{Draw a factor tree. Split the number into two factors. Keep splitting until every branch ends in a prime. Circle the primes and multiply them.}
+\exfig{Write the prime factorization of 84.}{
+84=4\times 21 & Split 84.\\
+4=2\times 2 & Both are prime.\\
+21=3\times 7 & Both are prime.\\
+84=2\cdot 2\cdot 3\cdot 7 & Multiply the circles.\\
+84=2^2\cdot 3\cdot 7 & Two 2s is $2^2$.}{\begin{tikzpicture}\node[inner sep=1.5pt,font=\small](n0) at (0.00,0.00){$84$};\node[inner sep=1.5pt,font=\small](n1) at (-0.62,-0.72){$4$};\node[draw=orange,circle,minimum size=13pt,inner sep=1.5pt,font=\small\bfseries](n2) at (-0.93,-1.44){$2$};\draw[navy](n1)--(n2);\node[draw=orange,circle,minimum size=13pt,inner sep=1.5pt,font=\small\bfseries](n4) at (-0.31,-1.44){$2$};\draw[navy](n1)--(n4);\draw[navy](n0)--(n1);\node[inner sep=1.5pt,font=\small](n7) at (0.62,-0.72){$21$};\node[draw=orange,circle,minimum size=13pt,inner sep=1.5pt,font=\small\bfseries](n8) at (0.31,-1.44){$3$};\draw[navy](n7)--(n8);\node[draw=orange,circle,minimum size=13pt,inner sep=1.5pt,font=\small\bfseries](n10) at (0.93,-1.44){$7$};\draw[navy](n7)--(n10);\draw[navy](n0)--(n7);\end{tikzpicture}}
+\exfig{Write the prime factorization of 100.}{
+100=10\times 10 & Split 100.\\
+100=2\cdot 5\cdot 2\cdot 5 & Each 10 is $2\times 5$.\\
+100=2^2\cdot 5^2 & }{\begin{tikzpicture}\node[inner sep=1.5pt,font=\small](n0) at (0.00,0.00){$100$};\node[inner sep=1.5pt,font=\small](n1) at (-0.62,-0.72){$10$};\node[draw=orange,circle,minimum size=13pt,inner sep=1.5pt,font=\small\bfseries](n2) at (-0.93,-1.44){$2$};\draw[navy](n1)--(n2);\node[draw=orange,circle,minimum size=13pt,inner sep=1.5pt,font=\small\bfseries](n4) at (-0.31,-1.44){$5$};\draw[navy](n1)--(n4);\draw[navy](n0)--(n1);\node[inner sep=1.5pt,font=\small](n7) at (0.62,-0.72){$10$};\node[draw=orange,circle,minimum size=13pt,inner sep=1.5pt,font=\small\bfseries](n8) at (0.31,-1.44){$2$};\draw[navy](n7)--(n8);\node[draw=orange,circle,minimum size=13pt,inner sep=1.5pt,font=\small\bfseries](n10) at (0.93,-1.44){$5$};\draw[navy](n7)--(n10);\draw[navy](n0)--(n7);\end{tikzpicture}}
+\exfig{Write the prime factorization of 126.}{
+126=2\times 63 & 2 is prime.\\
+126=2\cdot 3\cdot 3\cdot 7 & $63=9\times 7$\\
+126=2\cdot 3^2\cdot 7 & }{\begin{tikzpicture}\node[inner sep=1.5pt,font=\small](n0) at (0.00,0.00){$126$};\node[draw=orange,circle,minimum size=13pt,inner sep=1.5pt,font=\small\bfseries](n1) at (-0.93,-0.72){$2$};\draw[navy](n0)--(n1);\node[inner sep=1.5pt,font=\small](n3) at (0.31,-0.72){$63$};\node[inner sep=1.5pt,font=\small](n4) at (0.00,-1.44){$9$};\node[draw=orange,circle,minimum size=13pt,inner sep=1.5pt,font=\small\bfseries](n5) at (-0.31,-2.16){$3$};\draw[navy](n4)--(n5);\node[draw=orange,circle,minimum size=13pt,inner sep=1.5pt,font=\small\bfseries](n7) at (0.31,-2.16){$3$};\draw[navy](n4)--(n7);\draw[navy](n3)--(n4);\node[draw=orange,circle,minimum size=13pt,inner sep=1.5pt,font=\small\bfseries](n10) at (0.93,-1.44){$7$};\draw[navy](n3)--(n10);\draw[navy](n0)--(n3);\end{tikzpicture}}
+\exfig{Write the prime factorization of 360.}{
+360=36\times 10 & Split 360.\\
+360=2^3\cdot 3^2\cdot 5 & Three 2s, two 3s, one 5.}{\begin{tikzpicture}\node[inner sep=1.5pt,font=\small](n0) at (0.00,0.00){$360$};\node[inner sep=1.5pt,font=\small](n1) at (-0.62,-0.72){$36$};\node[inner sep=1.5pt,font=\small](n2) at (-1.24,-1.44){$6$};\node[draw=orange,circle,minimum size=13pt,inner sep=1.5pt,font=\small\bfseries](n3) at (-1.55,-2.16){$2$};\draw[navy](n2)--(n3);\node[draw=orange,circle,minimum size=13pt,inner sep=1.5pt,font=\small\bfseries](n5) at (-0.93,-2.16){$3$};\draw[navy](n2)--(n5);\draw[navy](n1)--(n2);\node[inner sep=1.5pt,font=\small](n8) at (0.00,-1.44){$6$};\node[draw=orange,circle,minimum size=13pt,inner sep=1.5pt,font=\small\bfseries](n9) at (-0.31,-2.16){$2$};\draw[navy](n8)--(n9);\node[draw=orange,circle,minimum size=13pt,inner sep=1.5pt,font=\small\bfseries](n11) at (0.31,-2.16){$3$};\draw[navy](n8)--(n11);\draw[navy](n1)--(n8);\draw[navy](n0)--(n1);\node[inner sep=1.5pt,font=\small](n15) at (1.24,-0.72){$10$};\node[draw=orange,circle,minimum size=13pt,inner sep=1.5pt,font=\small\bfseries](n16) at (0.93,-1.44){$2$};\draw[navy](n15)--(n16);\node[draw=orange,circle,minimum size=13pt,inner sep=1.5pt,font=\small\bfseries](n18) at (1.55,-1.44){$5$};\draw[navy](n15)--(n18);\draw[navy](n0)--(n15);\end{tikzpicture}}
+
+\skill{Greatest common factor}
+\key{Write each prime factorization. Multiply the primes they \textbf{share}. Use the \textbf{smaller} exponent.}
+\ex{Find the GCF of 18 and 24.}{
+18=2\cdot 3^2 & Factor each number.\\
+24=2^3\cdot 3 & \\
+2\cdot 3 & Both have a 2 and a 3. Smaller exponents: $2^1$ and $3^1$.\\
+\text{GCF}=6 & 6 divides 18 and 24.}
+\ex{Find the GCF of 45 and 75.}{
+45=3^2\cdot 5,\qquad 75=3\cdot 5^2 & \\
+\text{GCF}=3\cdot 5=15 & Shared primes: 3 and 5}
+\ex{Find the GCF of 84 and 126.}{
+84=2^2\cdot 3\cdot 7,\qquad 126=2\cdot 3^2\cdot 7 & \\
+\text{GCF}=2\cdot 3\cdot 7=42 & Shared primes: 2, 3 and 7}
+\ex{Find the GCF of 24, 40 and 56.}{
+24=2^3\cdot 3,\quad 40=2^3\cdot 5,\quad 56=2^3\cdot 7 & \\
+\text{GCF}=2^3=8 & All three share only $2^3$.}
+
+\skill{Least common multiple}
+\key{Write each prime factorization. Multiply \textbf{every} prime you see. Use the \textbf{larger} exponent.}
+\ex{Find the LCM of 6 and 8.}{
+6=2\cdot 3 & Factor each number.\\
+8=2^3 & \\
+2^3\cdot 3 & Every prime: 2 and 3. Larger exponents: $2^3$ and $3^1$.\\
+\text{LCM}=24 & $24\div 6=4$ and $24\div 8=3$}
+\ex{Find the LCM of 4 and 10.}{
+4=2^2,\qquad 10=2\cdot 5 & \\
+\text{LCM}=2^2\cdot 5=20 & }
+\ex{Find the LCM of 84 and 126.}{
+84=2^2\cdot 3\cdot 7,\qquad 126=2\cdot 3^2\cdot 7 & \\
+\text{LCM}=2^2\cdot 3^2\cdot 7=252 & }
+\ex{Find the LCM of 4, 6 and 15.}{
+4=2^2,\qquad 6=2\cdot 3,\qquad 15=3\cdot 5 & \\
+\text{LCM}=2^2\cdot 3\cdot 5=60 & }
+
+\begin{practice}
+\pr{List all the factors of 20.}{1, 2, 4, 5, 10, 20}
+\pr{List all the factors of 60.}{1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60}
+\pr{Is 57 prime or composite?}{composite, $57=3\times 19$}
+\pr{Is 83 prime or composite?}{prime}
+\pr{List the primes between 20 and 40.}{23, 29, 31, 37}
+\pr{Prime factorization of 60}{$2^2\cdot 3\cdot 5$}
+\pr{Prime factorization of 72}{$2^3\cdot 3^2$}
+\pr{Prime factorization of 450}{$2\cdot 3^2\cdot 5^2$}
+\pr{GCF of 12 and 20}{4}
+\pr{GCF of 36 and 60}{12}
+\pr{GCF of 54 and 90}{18}
+\pr{GCF of 30, 45 and 75}{15}
+\pr{LCM of 12 and 18}{36}
+\pr{LCM of 9 and 15}{45}
+\pr{LCM of 20 and 24}{120}
+\pr{LCM of 3, 8 and 10}{120}
+\end{practice}

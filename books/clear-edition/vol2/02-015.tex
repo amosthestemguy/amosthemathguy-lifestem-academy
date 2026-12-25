@@ -1,0 +1,85 @@
+\providecommand{\gph}[2][]{\begin{tikzpicture}\begin{axis}[ctc,width=5.7cm,height=5.7cm,xmin=-6.5,xmax=6.5,ymin=-6.5,ymax=6.5,xtick={-6,-4,...,6},ytick={-6,-4,...,6},minor tick num=1,#1]#2\end{axis}\end{tikzpicture}}
+\providecommand{\pt}[1]{\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates {#1};}
+\providecommand{\opt}[1]{\addplot[only marks,mark=*,mark size=1.7pt,mark options={fill=white,draw=orange,thick}] coordinates {#1};}
+\topic{15}{Functions and Function Notation}
+
+\begin{definitions}
+\defn{Relation}{``A collection of ordered pairs determined by an expression, rule, law, or mapping.''}{Archimedes Standards}
+\defn{Function}{``An equation, rule, or law that assigns to each input (independent value) exactly one output (dependent value).''}{Archimedes Standards}
+\plain{one input gives one output. Never two.}
+\defn{Function notation}{$f(x)$ means the output of the function $f$ when the input is $x$. Read it ``$f$ of $x$''. Euler gave us this notation.}{}
+\defn{Vertical line test}{A graph is a function if no vertical line meets it more than once.}{}
+\end{definitions}
+
+\key{Check the inputs. If one input has two different outputs, it is \textbf{not} a function. Outputs may repeat.}
+
+\skill{Is it a function?}
+\ex{Is $\{(1,4),\,(2,-3),\,(1,6),\,(5,0)\}$ a function?}{
+\text{Inputs: } 1,\;2,\;1,\;5 & The input is the first number in each pair.\\
+1\to 4 \quad\text{and}\quad 1\to 6 & The input 1 has two outputs.\\
+\text{not a function} & One input must give one output.}
+\ex{Is $\{(1,2),\,(2,4),\,(3,6)\}$ a function?}{
+\text{Inputs: } 1,\;2,\;3 \;\longrightarrow\; \text{function} & Each input appears once.}
+\ex{Is $\{(1,2),\,(3,2),\,(5,2)\}$ a function?}{
+\text{Inputs: } 1,\;3,\;5 \;\longrightarrow\; \text{function} & Each input appears once. The output 2 may repeat.}
+\exfig{Is this graph a function?}{
+\text{function} & Every vertical line meets the graph once.}{%
+\gph[height=4.6cm,ymin=-2.5,ymax=6.5,ytick={-2,0,...,6}]{\addplot[domain=-2.7:2.7] {x^2-1};\addplot[orange,dashed] coordinates {(2,-2.5) (2,6.5)};\pt{(2,3)}}}
+\exfig{Is this graph a function?}{
+\text{not a function} & The line $x=3$ meets the circle twice.\\
+3\to 4 \quad\text{and}\quad 3\to -4 & One input, two outputs.}{%
+\gph[width=5.4cm,height=5.4cm]{\addplot[domain=0:360] ({5*cos(x)},{5*sin(x)});\addplot[orange,dashed] coordinates {(3,-6.5) (3,6.5)};\pt{(3,4) (3,-4)}}}
+
+\skill{Find the output}
+\key{To find $f(a)$, replace every $x$ with $(a)$. Keep the parentheses. Then use PEMDAS. $f(4)$ does \textbf{not} mean $f$ times 4.}
+\ex{$f(x)=3x-2$. Find $f(4)$.}{
+f(4)=3(4)-2 & Replace $x$ with 4.\\
+f(4)=12-2 & Multiply first.\\
+f(4)=10 & Input 4, output 10.}
+\ex{$f(x)=x^2+1$. Find $f(-3)$.}{
+f(-3)=(-3)^2+1=9+1=10 & $(-3)^2=9$. Use parentheses.}
+\ex{$f(x)=2x^2-3x+1$. Find $f(-2)$.}{
+f(-2)=2(-2)^2-3(-2)+1 & Replace both $x$'s.\\
+f(-2)=8+6+1=15 & $2\cdot4=8$, \; $-3(-2)=6$}
+\ex{$g(x)=5$. Find $g(100)$.}{
+g(100)=5 & There is no $x$. The output is always 5.}
+\ex{$f(x)=x^2-2x$. Find $f(a+1)$.}{
+f(a+1)=(a+1)^2-2(a+1) & Replace $x$ with $(a+1)$.\\
+=a^2+2a+1-2a-2 & Expand.\\
+=a^2-1 & Combine like terms.}
+\ex{$f(x)=2x^2-3x+1$. Find $f(a+1)$.}{
+f(a+1)=2(a+1)^2-3(a+1)+1 & Replace $x$ with $(a+1)$.\\
+=2a^2+4a+2-3a-3+1 & Expand.\\
+=2a^2+a & Combine like terms.}
+
+\skill{Find the input}
+\key{When the output is given, set the rule equal to the output and solve for $x$.}
+\ex{$f(x)=2x$. Solve $f(x)=14$.}{
+2x=14 & Set the rule equal to 14.\\
+x=7 & Divide by 2. Check: $f(7)=14$}
+\ex{$g(x)=5-4x$. Solve $g(x)=-11$.}{
+5-4x=-11 & Set the rule equal to $-11$.\\
+-4x=-16 & Subtract 5.\\
+x=4 & Divide by $-4$.}
+\ex{$h(x)=x^2-5$. Solve $h(x)=11$.}{
+x^2-5=11\;\longrightarrow\;x^2=16 & Add 5.\\
+x=4\;\text{ or }\;x=-4 & Two inputs, same output.}
+
+\begin{practice}
+\pr{Is $\{(1,2),(1,3)\}$ a function?}{no}
+\pr{Is $\{(0,5),(2,5),(4,7)\}$ a function?}{yes}
+\pr{Is $\{(-1,3),(2,0),(-1,-3)\}$ a function?}{no}
+\pr{Is a vertical line a function?}{no}
+\pr{$f(x)=5x-7$. Find $f(3)$.}{8}
+\pr{$f(x)=5x-7$. Find $f(-2)$.}{$-17$}
+\pr{$g(x)=x^2-2x$. Find $g(-3)$.}{15}
+\pr{$h(x)=-x^2+4$. Find $h(-1)$.}{3}
+\pr{$p(x)=-8$. Find $p(12)$.}{$-8$}
+\pr{$f(x)=4x+3$. Find $f(a+2)$.}{$4a+11$}
+\pr{$f(x)=x^2+x$. Find $f(a-1)$.}{$a^2-a$}
+\pr{$f(x)=3x-5$. Solve $f(x)=16$.}{$x=7$}
+\pr{$g(x)=8-3x$. Solve $g(x)=20$.}{$x=-4$}
+\pr{$h(x)=x^2+2$. Solve $h(x)=27$.}{$x=5$ or $x=-5$}
+\pr{$C(n)=12n+5$. Find $C(6)$. Solve $C(n)=89$.}{$C(6)=77$; $n=7$}
+\pr{$f(x)=3x+1$. Find $\dfrac{f(5)-f(2)}{5-2}$.}{3}
+\end{practice}

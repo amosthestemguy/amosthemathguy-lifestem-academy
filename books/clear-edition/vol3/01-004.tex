@@ -1,0 +1,102 @@
+\topic{4}{Graphs of Polynomial Functions}
+
+\begin{definitions}
+\defn{Zero}{A number $c$ with $f(c)=0$. A real zero is an $x$-intercept of the graph. The factor for the zero $c$ is $(x-c)$.}{}
+\defn{$x$-intercept}{``The point(s) where the graph of an equation crosses the $x$-axis.''}{Archimedes Standards}
+\plain{a point where the graph meets the $x$-axis. It may cross the axis or only touch it.}
+\defn{Multiplicity}{The number of times a factor appears. In $(x-3)^2$, the zero 3 has multiplicity 2.}{}
+\defn{Intermediate Value Theorem}{If a polynomial is negative at one number and positive at another, it has a zero between them.}{}
+\end{definitions}
+
+\key{\textbf{Odd} multiplicity: the graph \textbf{crosses} the $x$-axis. \; \textbf{Even} multiplicity: the graph \textbf{touches} the $x$-axis and turns back.}
+
+\skill{Zeros and multiplicity}
+\ex{Find the zeros of $f(x)=x^2(x-3)^3(x+2)$. Does the graph cross or touch at each one?}{
+x^2=0:\; x=0,\ \text{multiplicity } 2 & Even, so it touches.\\
+(x-3)^3=0:\; x=3,\ \text{multiplicity } 3 & Odd, so it crosses.\\
+x+2=0:\; x=-2,\ \text{multiplicity } 1 & Odd, so it crosses.\\
+2+3+1=6 & The multiplicities add up to the degree.}
+\ex{Find the zeros of $f(x)=(x+3)^2(x-1)^3$. Cross or touch?}{
+x=-3,\ \text{multiplicity } 2;\quad x=1,\ \text{multiplicity } 3 & Touches at $-3$. Crosses at 1.}
+\ex{Find the zeros of $f(x)=x^3-6x^2+9x$. Cross or touch?}{
+x(x^2-6x+9)=x(x-3)^2 & Factor first.\\
+x=0,\ \text{multiplicity } 1;\quad x=3,\ \text{multiplicity } 2 & Crosses at 0. Touches at 3.}
+
+\skill{Sketch the graph}
+\key{\textbf{1.} Factor and mark the zeros. \; \textbf{2.} Find the $y$-intercept $f(0)$. \; \textbf{3.} Use the leading term for the ends. \; \textbf{4.} Draw one smooth curve: cross or touch at each zero.}
+\exfig{Sketch $f(x)=x^3-x^2-6x$.}{
+x(x^2-x-6) & Take out $x$.\\
+=x(x-3)(x+2) & Factor.\\
+\text{zeros } {-2},\,0,\,3 & Multiplicity 1: cross at each.\\
+f(0)=0 & $y$-intercept 0.\\
+\text{leading term } x^3 & Left down, right up.\\
+f(-1)=4,\ f(2)=-8 & Two points for the height.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.4cm,xmin=-4,xmax=5,ymin=-10,ymax=8]
+\addplot[domain=-3:4]{x^3-x^2-6*x};
+\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(-2,0)}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(0,0)}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(3,0)}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(-1,4)}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(2,-8)};\end{axis}\end{tikzpicture}}
+\exfig{Sketch $f(x)=(x+1)(x-2)^2$.}{
+\text{zeros } {-1},\,2 & Crosses at $-1$. Touches at 2.\\
+f(0)=(1)(4)=4 & $y$-intercept 4.\\
+\text{leading term } x^3 & Left down, right up.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.4cm,xmin=-3,xmax=5,ymin=-5,ymax=8]
+\addplot[domain=-2:4]{(x+1)*(x-2)^2};
+\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(-1,0)}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(2,0)}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(0,4)};\end{axis}\end{tikzpicture}}
+\exfig{Sketch $f(x)=-(x+2)(x-1)^2$.}{
+\text{zeros } {-2},\,1 & Crosses at $-2$. Touches at 1.\\
+f(0)=-(2)(1)=-2 & $y$-intercept $-2$.\\
+\text{leading term } {-x^3} & Left up, right down.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.4cm,xmin=-4,xmax=4,ymin=-7,ymax=5]
+\addplot[domain=-3:3]{-(x+2)*(x-1)^2};
+\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(-2,0)}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(1,0)}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(0,-2)};\end{axis}\end{tikzpicture}}
+\exfig{Sketch $f(x)=x^4-4x^2$.}{
+x^2(x-2)(x+2) & Factor.\\
+\text{zeros } {-2},\,0,\,2 & Touches at 0. Crosses at $\pm2$.\\
+f(0)=0 & $y$-intercept 0.\\
+\text{leading term } x^4 & Both ends up.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.4cm,xmin=-4,xmax=4,ymin=-6,ymax=8]
+\addplot[domain=-3:3]{x^4-4*x^2};
+\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(-2,0)}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(0,0)}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(2,0)};\end{axis}\end{tikzpicture}}
+
+\skill{Write the polynomial from its zeros}
+\ex{Write a polynomial of least degree with zeros $-3$, 0, 2 and leading coefficient 2.}{
+(x+3),\quad x,\quad (x-2) & A zero $c$ gives the factor $(x-c)$.\\
+f(x)=2x(x+3)(x-2) & Put the leading coefficient in front.}
+\ex{Write a polynomial of least degree with leading coefficient 1 and zeros $-2$, 3, and 0 (multiplicity 2).}{
+f(x)=x^2(x+2)(x-3) & Multiplicity 2: square that factor.}
+\ex{A cubic has zeros $-1$ and 2 (multiplicity 2). Its graph passes through $(0,8)$. Find $f(x)$.}{
+f(x)=a(x+1)(x-2)^2 & Write $a$ in front.\\
+8=a(1)(-2)^2=4a,\quad a=2 & Put in $x=0$, $f(x)=8$.\\
+f(x)=2(x+1)(x-2)^2 & Write the function.}
+
+\skill{Show that there is a zero between two numbers}
+\ex{Show that $f(x)=x^3-4x+1$ has a zero between 1 and 2.}{
+f(1)=1-4+1=-2 & Negative: below the $x$-axis.\\
+f(2)=8-8+1=1 & Positive: above the $x$-axis.\\
+-2<0<1 & A polynomial graph has no breaks, so it must cross 0 between 1 and 2.}
+\ex{Show that $f(x)=x^3-2x-5$ has a zero between 2 and 3.}{
+f(2)=-1<0,\quad f(3)=16>0 & The sign changes, so there is a zero between.}
+\ex{Show that $f(x)=x^5+2x-1$ has a zero between 0 and 1.}{
+f(0)=-1<0,\quad f(1)=2>0 & The sign changes, so there is a zero between.}
+
+\begin{practice}
+\pr{\raggedright Find the zeros: \mbox{$f(x)=x(x-4)$}}{0, 4}
+\pr{\raggedright What is the multiplicity of the zero 2 in \mbox{$f(x)=(x-2)^3(x+1)$}?}{3}
+\pr{\raggedright Find the zeros. Cross or touch? \; \mbox{$f(x)=(x-5)^2(x+4)$}}{5 touches; $-4$ crosses}
+\pr{\raggedright Find the zeros. Cross or touch? \; \mbox{$f(x)=x^3(x-4)^2(x+1)$}}{0 crosses; 4 touches; $-1$ crosses}
+\pr{\raggedright Find the zeros. Cross or touch? \; \mbox{$f(x)=x^4-2x^3+x^2$}}{0 touches; 1 touches}
+\pr{\raggedright Find the $y$-intercept: \mbox{$f(x)=(x-3)(x+1)^2$}}{$(0,-3)$}
+\pr{\raggedright Sketch \mbox{$f(x)=(x-1)(x+2)(x-3)$}. Give the zeros, the $y$-intercept and the ends.}{zeros 1, $-2$, 3 (cross); $(0,6)$; left down, right up}
+\pr{\raggedright Sketch \mbox{$f(x)=-x(x-3)^2$}. Give the zeros, the $y$-intercept and the ends.}{0 crosses, 3 touches; $(0,0)$; left up, right down}
+\pr{\raggedright Sketch \mbox{$f(x)=x^4-5x^2+4$}. Give the zeros, the $y$-intercept and the ends.}{zeros $\pm1$, $\pm2$ (cross); $(0,4)$; both up}
+\pr{\raggedright Write a polynomial of least degree: zeros $-4$, 1, 5; leading coefficient 1.}{$(x+4)(x-1)(x-5)$}
+\pr{\raggedright Write a polynomial of least degree: zeros 0 and $-2$ (multiplicity 2); leading coefficient $-3$.}{$-3x(x+2)^2$}
+\pr{\raggedright A cubic has zeros $-2$, 1, 3 and $y$-intercept 12. Find $f(x)$.}{$2(x+2)(x-1)(x-3)$}
+\pr{\raggedright Find $f(0)$ and $f(1)$ for \mbox{$f(x)=x^3+3x-2$}. Is there a zero between 0 and 1?}{$-2$ and $2$; yes}
+\pr{\raggedright Show that \mbox{$f(x)=x^3-x-4$} has a zero between 1 and 2.}{$f(1)=-4<0$, $f(2)=2>0$; the sign changes}
+\pr{\raggedright This cubic has leading coefficient 1. Read the zeros and write $f(x)$.\par
+\centerline{\scalebox{.8}{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.4cm,xmin=-4,xmax=4,ymin=-5,ymax=6]
+\addplot[domain=-3:3]{(x+2)*(x-1)^2}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(-2,0)}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(1,0)}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(0,2)};\end{axis}\end{tikzpicture}}}}{$-2$ (crosses), 1 (touches); $(x+2)(x-1)^2$}
+\pr{\raggedright This cubic has zeros $-1$, 0, 2. Find the leading coefficient $a$.\par
+\centerline{\scalebox{.8}{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.4cm,xmin=-3,xmax=4,ymin=-5,ymax=6]
+\addplot[domain=-2:3]{-x*(x+1)*(x-2)}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(-1,0)}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(0,0)}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(2,0)}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(1,2)}; \node[above right=1pt,font=\scriptsize,black,fill=white,inner sep=1pt] at (axis cs:1,2) {$(1,2)$};\end{axis}\end{tikzpicture}}}}{$a=-1$}
+\end{practice}

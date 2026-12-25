@@ -1,0 +1,148 @@
+\topic{84}{Perform Similarity Transformations}
+
+\begin{definitions}
+\defn{Dilation}{``A transformation that changes the size of a figure but not its shape, by multiplying all distances from a center point by a scale factor.''}{Archimedes Standards}
+\defn{Preimage and image}{The preimage is the original figure. The image is the new figure. The image of $A$ is $A'$.}{}
+\defn{Enlargement and reduction}{If $k>1$, the image is larger: an enlargement. If $0<k<1$, the image is smaller: a reduction.}{}
+\defn{Similarity transformation}{A dilation, or a dilation combined with translations, reflections or rotations. The image is similar to the preimage.}{}
+\end{definitions}
+
+\key{Center $(0,0)$, scale factor $k$: \quad $(x,y)\longrightarrow(kx,ky)$. \\ Lengths are multiplied by $k$. Areas are multiplied by $k^2$. Angles stay the same.}
+
+\skill{Dilations with center $(0,0)$}
+\exfig{Dilate $\triangle ABC$ with $A(1,-1)$, $B(2,1)$, $C(-1,1)$. Center $(0,0)$, $k=3$.}{
+(x,y)\longrightarrow(3x,3y) & Multiply both coordinates by 3.\\
+A(1,-1)\longrightarrow A'(3,-3) & \\
+B(2,1)\longrightarrow B'(6,3) & \\
+C(-1,1)\longrightarrow C'(-3,3) & }{
+\begin{tikzpicture}\begin{axis}[ctc,axis equal image,width=5.8cm,height=5.8cm,xmin=-4,xmax=7,ymin=-4,ymax=4,xtick distance=2,ytick distance=2,clip=false,xlabel style={anchor=west},ylabel style={anchor=south}]
+\draw[thick,navy] (axis cs:1,-1)--(axis cs:2,1)--(axis cs:-1,1)--cycle;
+\draw[thick,orange] (axis cs:3,-3)--(axis cs:6,3)--(axis cs:-3,3)--cycle;
+\fill[navy] (axis cs:1,-1) circle(1.6pt);
+\node[font=\scriptsize,anchor=20,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:1,-1) {$A$};
+\fill[navy] (axis cs:2,1) circle(1.6pt);
+\node[font=\scriptsize,anchor=240,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:2,1) {$B$};
+\fill[navy] (axis cs:-1,1) circle(1.6pt);
+\node[font=\scriptsize,anchor=300,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:-1,1) {$C$};
+\fill[navy] (axis cs:3,-3) circle(1.6pt);
+\node[font=\scriptsize,anchor=135,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:3,-3) {$A'$};
+\fill[navy] (axis cs:6,3) circle(1.6pt);
+\node[font=\scriptsize,anchor=240,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:6,3) {$B'$};
+\fill[navy] (axis cs:-3,3) circle(1.6pt);
+\node[font=\scriptsize,anchor=300,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:-3,3) {$C'$};
+\end{axis}\end{tikzpicture}}
+\ex{Dilate $(4,-6)$ with center $(0,0)$ and $k=\frac12$.}{
+\left(\tfrac12\cdot4,\ \tfrac12\cdot(-6)\right)=(2,-3) & Reduction, because $\frac12<1$}
+\exfig{Dilate the segment from $A(2,3)$ to $B(4,1)$ with center $(0,0)$ and $k=2$.}{
+A(2,3)\longrightarrow A'(4,6) & \\
+B(4,1)\longrightarrow B'(8,2) & $A'$ is on the line from the center through $A$, twice as far.}{
+\begin{tikzpicture}\begin{axis}[ctc,axis equal image,width=5.2cm,height=5.2cm,xmin=-1,xmax=9,ymin=-1,ymax=7,xtick distance=2,ytick distance=2,clip=false,xlabel style={anchor=west},ylabel style={anchor=south}]
+\draw[thick,navy] (axis cs:2,3)--(axis cs:4,1);
+\draw[thick,orange] (axis cs:4,6)--(axis cs:8,2);
+\draw[dashed,side] (axis cs:0,0)--(axis cs:4,6);
+\draw[dashed,side] (axis cs:0,0)--(axis cs:8,2);
+\fill[navy] (axis cs:2,3) circle(1.6pt);
+\node[font=\scriptsize,anchor=310,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:2,3) {$A$};
+\fill[navy] (axis cs:4,1) circle(1.6pt);
+\node[font=\scriptsize,anchor=120,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:4,1) {$B$};
+\fill[navy] (axis cs:4,6) circle(1.6pt);
+\node[font=\scriptsize,anchor=240,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:4,6) {$A'$};
+\fill[navy] (axis cs:8,2) circle(1.6pt);
+\node[font=\scriptsize,anchor=240,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:8,2) {$B'$};
+\end{axis}\end{tikzpicture}}
+\exfig{Dilate $A(1,1)$, $B(3,1)$, $C(1,2)$ with center $(0,0)$ and $k=-2$.}{
+A(1,1)\longrightarrow A'(-2,-2) & \\
+B(3,1)\longrightarrow B'(-6,-2) & \\
+C(1,2)\longrightarrow C'(-2,-4) & Negative $k$: the image is twice as large, on the opposite side of the center.}{
+\begin{tikzpicture}\begin{axis}[ctc,axis equal image,width=5.8cm,height=5.8cm,xmin=-7,xmax=4,ymin=-5,ymax=3,xtick distance=2,ytick distance=2,clip=false,xlabel style={anchor=west},ylabel style={anchor=south}]
+\draw[thick,navy] (axis cs:1,1)--(axis cs:3,1)--(axis cs:1,2)--cycle;
+\draw[thick,orange] (axis cs:-2,-2)--(axis cs:-6,-2)--(axis cs:-2,-4)--cycle;
+\fill[navy] (axis cs:1,1) circle(1.6pt);
+\node[font=\scriptsize,anchor=45,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:1,1) {$A$};
+\fill[navy] (axis cs:3,1) circle(1.6pt);
+\node[font=\scriptsize,anchor=180,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:3,1) {$B$};
+\fill[navy] (axis cs:1,2) circle(1.6pt);
+\node[font=\scriptsize,anchor=240,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:1,2) {$C$};
+\fill[navy] (axis cs:-2,-2) circle(1.6pt);
+\node[font=\scriptsize,anchor=225,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:-2,-2) {$A'$};
+\fill[navy] (axis cs:-6,-2) circle(1.6pt);
+\node[font=\scriptsize,anchor=330,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:-6,-2) {$B'$};
+\fill[navy] (axis cs:-2,-4) circle(1.6pt);
+\node[font=\scriptsize,anchor=120,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:-2,-4) {$C'$};
+\end{axis}\end{tikzpicture}}
+
+\skill{Finding the scale factor}
+\key{$k=\dfrac{\text{image length}}{\text{preimage length}}$ \quad With center $(0,0)$: $k=\dfrac{\text{image coordinate}}{\text{preimage coordinate}}$}
+\ex{A dilation with center $(0,0)$ sends $(4,6)$ to $(2,3)$. Find $k$. Enlargement or reduction?}{
+\rule[-10pt]{0pt}{27pt}k=\frac24=\frac12 & Check: $\frac36=\frac12$\\
+\text{reduction} & $\frac12<1$}
+\ex{A dilation with center $(0,0)$ sends $(3,5)$ to $(12,20)$. Find $k$. Enlargement or reduction?}{
+\rule[-10pt]{0pt}{27pt}k=\frac{12}{3}=4,\quad\text{enlargement} & Check: $\frac{20}{5}=4$}
+\ex{A dilation sends a segment of length 12 to a segment of length 18. Find $k$ and the ratio of the areas.}{
+\rule[-10pt]{0pt}{27pt}k=\frac{18}{12}=\frac32 & Image over preimage\\
+\text{image area}:\text{preimage area}=9:4 & $k^2=\frac94$}
+
+\skill{Lengths and areas}
+\exfig{A triangle has vertices $(0,0)$, $(4,0)$, $(0,2)$. Dilate it with center $(0,0)$ and $k=2.5$. Find both areas.}{
+(4,0)\to(10,0),\ (0,2)\to(0,5) & \\
+\text{preimage: }\tfrac12(4)(2)=4 & square units\\
+\text{image: }\tfrac12(10)(5)=25 & square units\\
+4(2.5)^2=25 & Check with $k^2$.}{
+\begin{tikzpicture}\begin{axis}[ctc,axis equal image,width=5.8cm,height=5.8cm,xmin=-1,xmax=11,ymin=-1,ymax=6,xtick distance=2,ytick distance=2,clip=false,xlabel style={anchor=west},ylabel style={anchor=south}]
+\draw[thick,orange] (axis cs:0,0)--(axis cs:10,0)--(axis cs:0,5)--cycle;
+\draw[thick,navy] (axis cs:0,0)--(axis cs:4,0)--(axis cs:0,2)--cycle;
+\fill[navy] (axis cs:4,0) circle(1.6pt);
+\fill[navy] (axis cs:0,2) circle(1.6pt);
+\fill[navy] (axis cs:10,0) circle(1.6pt);
+\fill[navy] (axis cs:0,5) circle(1.6pt);
+\end{axis}\end{tikzpicture}}
+\ex{A segment is 5 cm long. Find the length of its image when $k=4$.}{
+4(5)=20\text{ cm} & Lengths are multiplied by $k$.}
+\ex{A photo is 3 in by 5 in. It is enlarged with $k=2.4$. Find the new size. How many times the area is it?}{
+3(2.4)=7.2\text{ in},\quad 5(2.4)=12\text{ in} & \\
+k^2=2.4^2=5.76\text{ times the area} & }
+
+\skill{Other centers and combinations}
+\key{Center $(a,b)$: subtract the center, multiply by $k$, add the center back.}
+\exfig{Dilate $(4,5)$ with center $C(2,2)$ and $k=3$.}{
+(4-2,\ 5-2)=(2,3) & Subtract the center.\\
+(3\cdot2,\ 3\cdot3)=(6,9) & Multiply by 3.\\
+(6+2,\ 9+2)=(8,11) & Add the center.}{
+\begin{tikzpicture}\begin{axis}[ctc,axis equal image,width=5cm,height=5cm,xmin=-1,xmax=9,ymin=-1,ymax=12,xtick distance=2,ytick distance=2,clip=false,xlabel style={anchor=west},ylabel style={anchor=south}]
+\draw[dashed,side] (axis cs:2,2)--(axis cs:8,11);
+\fill[navy] (axis cs:2,2) circle(1.6pt);
+\node[font=\scriptsize,anchor=120,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:2,2) {$C$};
+\fill[navy] (axis cs:4,5) circle(1.6pt);
+\node[font=\scriptsize,anchor=150,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:4,5) {$(4,5)$};
+\fill[navy] (axis cs:8,11) circle(1.6pt);
+\node[font=\scriptsize,anchor=20,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:8,11) {$(8,11)$};
+\end{axis}\end{tikzpicture}}
+\ex{Dilate $(0,4)$ with center $(2,2)$ and $k=3$.}{
+(-2,2)\longrightarrow(-6,6)\longrightarrow(-4,8) & Subtract $(2,2)$. Multiply by 3. Add $(2,2)$.}
+\ex{Dilate $(1,3)$ with center $(0,0)$ and $k=2$. Then translate 5 right and 1 down.}{
+(1,3)\longrightarrow(2,6)\longrightarrow(7,5) & Multiply by 2. Then add 5 to $x$ and subtract 1 from $y$.}
+
+\begin{practice}
+\pr{Dilate $(2,3)$, center $(0,0)$, $k=3$.}{$(6,9)$}
+\pr{Dilate $(-3,5)$, center $(0,0)$, $k=4$.}{$(-12,20)$}
+\pr{Dilate $(6,-8)$, center $(0,0)$, $k=\frac12$.}{$(3,-4)$}
+\pr{Dilate $(1,1)$, center $(0,0)$, $k=-2$.}{$(-2,-2)$}
+\pr{Dilate $A(0,0)$, $B(3,0)$, $C(0,4)$, center $(0,0)$, $k=2.5$.}{$A'(0,0)$, $B'(7.5,0)$, $C'(0,10)$}
+\pr{Is a dilation with $k=1.5$ an enlargement or a reduction?}{enlargement}
+\pr{Find $k$. Center $(0,0)$.\par\smallskip{\centering
+\begin{tikzpicture}\begin{axis}[ctc,axis equal image,width=4.4cm,height=4.4cm,xmin=-1,xmax=7,ymin=-1,ymax=7,xtick distance=2,ytick distance=2,clip=false,xlabel style={anchor=west},ylabel style={anchor=south}]
+\draw[thick,navy] (axis cs:1,1)--(axis cs:2,1)--(axis cs:1,2)--cycle;
+\draw[thick,orange] (axis cs:3,3)--(axis cs:6,3)--(axis cs:3,6)--cycle;
+\fill[navy] (axis cs:1,1) circle(1.6pt);
+\node[font=\scriptsize,anchor=20,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:1,1) {$A$};
+\fill[navy] (axis cs:3,3) circle(1.6pt);
+\node[font=\scriptsize,anchor=45,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:3,3) {$A'$};
+\end{axis}\end{tikzpicture}\par}}{$k=3$}
+\pr{Center $(0,0)$: $(6,9)$ goes to $(4,6)$. Find $k$.}{$k=\frac23$}
+\pr{A 6 cm side goes to a 9 cm side. Find $k$ and the ratio of the image area to the preimage area.}{$k=\frac32$; $9:4$}
+\pr{$k=3$. The preimage has area $5\text{ cm}^2$. Find the area of the image.}{$45\text{ cm}^2$}
+\pr{A 14 cm side goes to a 21 cm side. The preimage has area $84\text{ cm}^2$. Find the area of the image.}{$189\text{ cm}^2$}
+\pr{Dilate $(4,6)$, center $(2,2)$, $k=3$.}{$(8,14)$}
+\pr{Dilate $(5,1)$, center $(1,3)$, $k=\frac12$.}{$(3,2)$}
+\pr{Dilate $(2,-1)$, center $(0,0)$, $k=3$. Then reflect across the $x$-axis.}{$(6,3)$}
+\end{practice}

@@ -1,0 +1,101 @@
+\input{vol3/geotools}
+\chap[Geometry]{4}{Congruent Triangles}
+\topic{64}{Apply Triangle Sum Properties}
+
+\begin{definitions}
+\defn{Triangle}{``A 2-dimensional polygon with three sides.''}{Archimedes Standards}
+\defn{Names by sides}{``Of trilateral figures, an equilateral triangle is that which has its three sides equal, an isosceles triangle that which has two of its sides alone equal, and a scalene triangle that which has its three sides unequal.''}{Euclid, \emph{Elements}, Book I, Def.~20}
+\plain{today \emph{isosceles} means at least two equal sides, so an equilateral triangle is also isosceles.}
+\defn{Names by angles}{``Further, of trilateral figures, a right-angled triangle is that which has a right angle, an obtuse-angled triangle that which has an obtuse angle, and an acute-angled triangle that which has its three angles acute.''}{Euclid, \emph{Elements}, Book I, Def.~21}
+\defn{Exterior angle}{Make one side longer. The angle outside the triangle, next to the inside angle, is an exterior angle. The two inside angles far from it are the \emph{remote interior angles}.}{}
+\end{definitions}
+
+\key{\textbf{Triangle Sum Theorem:} the three angles add to $180^\circ$. \textbf{Exterior Angle Theorem:} an exterior angle equals the sum of the two remote interior angles. (Euclid, \emph{Elements}, Book I, Prop.~32)}
+
+\skill{Name the triangle}
+\exfig{Name the triangle by its sides and its angles.}{
+5=5\neq8 & Two equal sides: isosceles.\\
+\text{One angle is more than }90^\circ & Obtuse.\\
+\text{obtuse isosceles} & }{\begin{tikzpicture}[qpic]\qtris{8}{5}{5}{.5}{A}{B}{C}\path[qt1](A)--(C)node[midway,above left]{5};\path[qt1](C)--(B)node[midway,above right]{5};\path(A)--(B)node[midway,below]{8};\end{tikzpicture}}
+\exfig{Name the triangle by its sides and its angles.}{
+90^\circ & One right angle: right.\\
+3,\ 4,\ 5 & No equal sides: scalene.\\
+\text{right scalene} & }{\begin{tikzpicture}[qpic]\qtris{4}{3}{5}{.65}{A}{B}{C}\qright{C}{A}{B}\path(A)--(C)node[midway,left]{3};\path(C)--(B)node[midway,above right]{5};\path(A)--(B)node[midway,below]{4};\end{tikzpicture}}
+\exfig{Name the triangle by its sides and its angles.}{
+\text{Three equal sides} & Equilateral.\\
+180^\circ\div3=60^\circ\text{ each} & All angles are less than $90^\circ$: acute.\\
+\text{acute equilateral} & }{\begin{tikzpicture}[qpic]\qtri{2.3}{60}{60}{A}{B}{C}\path[qt1](A)--(C);\path[qt1](C)--(B);\path[qt1](A)--(B);\end{tikzpicture}}
+
+\skill{Find the missing angle}
+\exfig{Find $x$.}{
+x+50+60=180 & Triangle Sum Theorem\\
+x+110=180 & Add.\\
+x=70 & Subtract 110. The angle is $70^\circ$.}{\begin{tikzpicture}[qpic]\qtri{3}{50}{60}{A}{B}{C}\qlab{B}{A}{C}{.55}{$50^\circ$}\qlab{A}{B}{C}{.55}{$60^\circ$}\qlab{A}{C}{B}{.6}{$x^\circ$}\end{tikzpicture}}
+\exfig{Find $x$.}{
+x+35=90 & The acute angles of a right triangle add to $90^\circ$.\\
+x=55 & Subtract 35.}{\begin{tikzpicture}[qpic]\qtri{3}{90}{35}{A}{B}{C}\qright{B}{A}{C}\qlab{A}{B}{C}{.85}{$35^\circ$}\qlab{A}{C}{B}{.6}{$x^\circ$}\end{tikzpicture}}
+\exfig{Find $x$ and all three angles.}{
+2x+3x+10+x+20=180 & The angles add to 180.\\
+6x+30=180 & Add like terms.\\
+x=25 & Subtract 30. Divide by 6.\\
+50^\circ,\ 85^\circ,\ 45^\circ & Check: $50+85+45=180$.}{\begin{tikzpicture}[qpic]\qtri{4.6}{50}{45}{A}{B}{C}\qlab{B}{A}{C}{.65}{$2x^\circ$}\node at($(B)+(-1.2,.23)$){$(x+20)^\circ$};\node at($(C)+(0,-.98)$){$(3x+10)^\circ$};\end{tikzpicture}}
+\ex{The acute angles of a right triangle are in the ratio $2:3$. Find them.}{
+2x+3x=90 & Call them $2x$ and $3x$.\\
+5x=90,\quad x=18 & Divide by 5.\\
+36^\circ\text{ and }54^\circ & $2(18)=36$, $3(18)=54$}
+\ex{The angles of a triangle are $x^\circ$, $(2x)^\circ$ and $(3x)^\circ$. Find them.}{
+6x=180,\quad x=30 & Add. Divide by 6.\\
+30^\circ,\ 60^\circ,\ 90^\circ & A right triangle.}
+
+\skill{Exterior angles}
+\exfig{Find $x$.}{
+x=48+70 & Exterior angle equals the sum of the two remote interior angles.\\
+x=118 & The angle is $118^\circ$.}{\begin{tikzpicture}[qpic]\qtri{2.7}{48}{62}{A}{B}{C}\draw[navy,-Stealth](B)--+(1.4,0)coordinate(D)node[right]{$D$};\qlab{B}{A}{C}{.55}{$48^\circ$}\qlab{A}{C}{B}{.55}{$70^\circ$}\qlab{D}{B}{C}{.35}{$x^\circ$}\end{tikzpicture}}
+\exfig{Find $x$.}{
+x+45=110 & Exterior Angle Theorem\\
+x=65 & Subtract 45.}{\begin{tikzpicture}[qpic]\qtri{2.7}{45}{70}{A}{B}{C}\draw[navy,-Stealth](B)--+(1.4,0)coordinate(D)node[right]{$D$};\qlab{B}{A}{C}{.6}{$45^\circ$}\qlab{A}{C}{B}{.55}{$x^\circ$}\qlab{D}{B}{C}{.52}{$110^\circ$}\end{tikzpicture}}
+\ex{An exterior angle is $125^\circ$. The remote interior angles are $(2x+9)^\circ$ and $(3x-4)^\circ$. Find $x$ and both angles.}{
+(2x+9)+(3x-4)=125 & Exterior Angle Theorem\\
+5x+5=125,\quad x=24 & Subtract 5. Divide by 5.\\
+57^\circ\text{ and }68^\circ & Check: $57+68=125$.}
+\ex{An exterior angle is $(5x)^\circ$. The remote interior angles are $(2x+10)^\circ$ and $(x+40)^\circ$. Find the exterior angle.}{
+5x=(2x+10)+(x+40) & Exterior Angle Theorem\\
+2x=50,\quad x=25 & Subtract $3x$. Divide by 2.\\
+5(25)=125^\circ & Check: $60+65=125$.}
+
+\skill{Prove it}
+\exfig{Prove: $\qm1+\qm2+\qm3=180^\circ$.\newline(Triangle Sum Theorem)}{\qhead
+1.\ \text{Draw }\ell\parallel\qs{AB}\text{ through }C & Parallel Postulate\\
+2.\ \qm4+\qm3+\qm5=180^\circ & They form a straight line.\\
+3.\ \qm4=\qm1 & Alternate interior angles\\
+4.\ \qm5=\qm2 & Alternate interior angles\\
+5.\ \qm1+\qm3+\qm2=180^\circ & Substitution}{\begin{tikzpicture}[qpic]\coordinate(A)at(0,0);\coordinate(B)at(3,0);\coordinate(C)at(1.2,1.8);\draw[navy](A)--(B)--(C)--cycle;\draw[orange,Stealth-Stealth](-.6,1.8)--(3.4,1.8)node[right]{$\ell$};\node[below]at(A){$A$};\node[below]at(B){$B$};\node[above]at(C){$C$};
+\qlab{B}{A}{C}{.5}{1}\qlab{A}{B}{C}{.6}{2}\qlab{A}{C}{B}{.5}{3}\node at(.6,1.55){4};\node at(1.9,1.55){5};\end{tikzpicture}}
+\exfig{Prove: $\qm4=\qm1+\qm3$.\newline(Exterior Angle Theorem)}{\qhead
+1.\ \qm1+\qm2+\qm3=180^\circ & Triangle Sum Theorem\\
+2.\ \qm4+\qm2=180^\circ & Linear pair\\
+3.\ \qm4+\qm2\newline\hspace*{1.4em}=\qm1+\qm2+\qm3 & Both equal $180^\circ$.\\
+4.\ \qm4=\qm1+\qm3 & Subtract $\qm2$.}{\begin{tikzpicture}[qpic]\qtri{2.5}{50}{65}{A}{B}{C}\draw[navy,-Stealth](B)--+(1.4,0)coordinate(D)node[right]{$D$};\qlab{B}{A}{C}{.5}{1}\qlab{A}{B}{C}{.4}{2}\qlab{A}{C}{B}{.5}{3}\qlab{D}{B}{C}{.35}{4}\end{tikzpicture}}
+\exfig{Given: $\angle C$ is a right angle. Prove: $\qm A+\qm B=90^\circ$.}{\qhead
+1.\ \qm C=90^\circ & Given\\
+2.\ \qm A+\qm B+\qm C=180^\circ & Triangle Sum Theorem\\
+3.\ \qm A+\qm B+90^\circ=180^\circ & Substitution\\
+4.\ \qm A+\qm B=90^\circ & Subtract $90^\circ$.}{\begin{tikzpicture}[qpic]\coordinate(C)at(0,0);\coordinate(A)at(0,1.8);\coordinate(B)at(2.7,0);\draw[navy](A)--(B)--(C)--cycle;\qright{A}{C}{B}\node[above]at(A){$A$};\node[below]at(B){$B$};\node[below]at(C){$C$};\end{tikzpicture}}
+
+\begin{practice}
+\pr{Sides 6 cm, 6 cm, 6 cm. Name the triangle by its sides.}{equilateral}
+\pr{Angles $25^\circ$, $35^\circ$, $120^\circ$. Name the triangle by its angles.}{obtuse}
+\pr{Two angles are $42^\circ$ and $73^\circ$. Find the third.}{$65^\circ$}
+\pr{One acute angle of a right triangle is $28^\circ$. Find the other.}{$62^\circ$}
+\pr{The angles are $(2x+5)^\circ$, $(3x-10)^\circ$ and $(x+5)^\circ$. Find all three.}{$65^\circ$, $80^\circ$, $35^\circ$}
+\pr{The angles are $(4x)^\circ$, $(5x)^\circ$ and $(6x)^\circ$. Find all three.}{$48^\circ$, $60^\circ$, $72^\circ$}
+\pr{In a right triangle, one acute angle is twice the other. Find both.}{$30^\circ$ and $60^\circ$}
+\pr{The acute angles of a right triangle are in the ratio $1:4$. Find them.}{$18^\circ$ and $72^\circ$}
+\pr{The remote interior angles are $39^\circ$ and $84^\circ$. Find the exterior angle.}{$123^\circ$}
+\pr{An exterior angle is $131^\circ$. One remote interior angle is $77^\circ$. Find the other.}{$54^\circ$}
+\pr{An exterior angle is $115^\circ$. The remote interior angles are $(3x+1)^\circ$ and $(4x+2)^\circ$. Find $x$.}{$x=16$}
+\pr{An exterior angle is $(6x)^\circ$. The remote interior angles are $(2x+15)^\circ$ and $(3x+5)^\circ$. Find the exterior angle.}{$120^\circ$}
+\pr{Can a triangle have two right angles? Why?}{No; $90+90=180$, so the third angle would be $0^\circ$.}
+\pr{Prove: each angle of an equiangular triangle is $60^\circ$.}{(1)~$m\angle A=m\angle B=m\angle C$ (Given) (2)~$m\angle A+m\angle B+m\angle C=180^\circ$ (Triangle Sum) (3)~$3(m\angle A)=180^\circ$ (Substitution) (4)~$m\angle A=60^\circ$ (Divide by 3)}
+\end{practice}
+\qend

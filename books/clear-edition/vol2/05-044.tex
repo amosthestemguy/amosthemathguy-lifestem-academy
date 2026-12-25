@@ -1,0 +1,76 @@
+\topic{44}{Dividing Polynomials}
+
+\begin{definitions}
+\defn{Dividend}{``In a division expression, the number that is being divided.''}{Archimedes Standards} The \textbf{\color{navy}divisor} is what you divide by. The \textbf{\color{navy}quotient} is the answer.\par
+\defn{Remainder}{``A leftover of the dividend after the process of division.''}{Archimedes Standards}
+\end{definitions}
+
+\key{To divide by a monomial, ``we divide each term separately.'' {\footnotesize\color{side}(Euler, \emph{Elements of Algebra}, Part I, Art.~283)} \; To divide by a binomial, use long division, or synthetic division when the divisor is $x-c$.}
+
+\skill{Dividing by a monomial}
+\ex{Divide $\dfrac{x^2+3x}{x}$.}{
+=\dfrac{x^2}{x}+\dfrac{3x}{x} & Divide each term by $x$.\\[9pt]
+=x+3 & Subtract the exponents.}
+\ex{Divide $\dfrac{10x^4-5x^2}{5x^2}$.}{
+=\dfrac{10x^4}{5x^2}-\dfrac{5x^2}{5x^2}=2x^2-1 & The last term is 1, not 0.}
+\ex{Divide $\dfrac{12x^4-8x^3+20x^2}{4x^2}$.}{
+=3x^2-2x+5 & Three terms on top, so three terms in the answer.}
+\ex{Divide $\dfrac{15a^4b^2-10a^2b^3}{5a^2b^2}$.}{
+=3a^2-2b & Do each letter by itself.}
+
+\skill{Long division}
+\key{Repeat four steps: \textbf{divide} the first terms, \textbf{multiply}, \textbf{subtract}, \textbf{bring down}.}
+\ex{Divide $(x^2+5x+6)\div(x+2)$.}{
+\begin{array}[t]{@{}r@{\;}r@{\;}r@{\;}r@{}}&&x&+3\\\cline{2-4}x+2\;\big)&x^2&+5x&+6\\&-(x^2&+2x)&\\\cline{2-3}&&3x&+6\\&&-(3x&+6)\\\cline{3-4}&&&0\end{array} & Divide: $x^2\div x=x$. Write $x$ on top.\newline Multiply: $x(x+2)=x^2+2x$.\newline Subtract: $5x-2x=3x$. Bring down 6.\newline Divide: $3x\div x=3$. Write $+3$ on top.\newline Multiply: $3(x+2)=3x+6$.\newline Subtract. The remainder is 0.\\
+=x+3 & Read the answer on top.}
+\ex{Divide $(2x^2+x-10)\div(x-2)$.}{
+\begin{array}[t]{@{}r@{\;}r@{\;}r@{\;}r@{}}&&2x&+5\\\cline{2-4}x-2\;\big)&2x^2&+x&-10\\&-(2x^2&-4x)&\\\cline{2-3}&&5x&-10\\&&-(5x&-10)\\\cline{3-4}&&&0\end{array} & $2x^2\div x=2x$\newline $2x(x-2)=2x^2-4x$\newline Subtract: $x-(-4x)=5x$.\newline $5x\div x=5$\newline $5(x-2)=5x-10$\\
+=2x+5}
+\ex{Divide $(x^2+5x+9)\div(x+2)$.}{
+\begin{array}[t]{@{}r@{\;}r@{\;}r@{\;}r@{}}&&x&+3\\\cline{2-4}x+2\;\big)&x^2&+5x&+9\\&-(x^2&+2x)&\\\cline{2-3}&&3x&+9\\&&-(3x&+6)\\\cline{3-4}&&&3\end{array} & Same steps as before.\newline\newline The remainder is 3. Its degree is less than the degree of $x+2$, so stop.\\
+=x+3+\dfrac{3}{x+2} & Write the remainder over the divisor.}
+\ex{Divide $(x^3-27)\div(x-3)$.}{
+\begin{array}[t]{@{}r@{\;}r@{\;}r@{\;}r@{\;}r@{}}&&x^2&+3x&+9\\\cline{2-5}x-3\;\big)&x^3&+0x^2&+0x&-27\\&-(x^3&-3x^2)&&\\\cline{2-3}&&3x^2&+0x&\\&&-(3x^2&-9x)&\\\cline{3-4}&&&9x&-27\\&&&-(9x&-27)\\\cline{4-5}&&&&0\end{array} & Write $0x^2$ and $0x$ for the missing terms.\newline $x^3\div x=x^2$\newline $0x^2-(-3x^2)=3x^2$\newline $3x^2\div x=3x$\newline $0x-(-9x)=9x$\newline $9x\div x=9$\\
+=x^2+3x+9}
+
+\skill{Synthetic division}
+\key{When the divisor is $x-c$, use only $c$ and the coefficients. \textbf{Bring down, multiply by $c$, add}, and repeat. The last number is the remainder.}
+\ex{Divide $(2x^3-3x^2+4x-5)\div(x-2)$.}{
+\begin{array}[t]{@{}r|rrrr@{}}2&2&-3&4&-5\\&&4&2&12\\\hline&2&1&6&7\end{array} & $c=2$. Write the coefficients.\newline Multiply: $2\cdot 2=4$. Add: $-3+4=1$.\newline Then $2\cdot 1=2$, \; $4+2=6$, \; $2\cdot 6=12$.\newline Add: $-5+12=7$.\\
+=2x^2+x+6+\dfrac{7}{x-2} & The quotient starts one degree lower. Remainder 7.}
+\ex{Divide $(x^3+2x^2-5x-6)\div(x+3)$.}{
+\begin{array}[t]{@{}r|rrrr@{}}-3&1&2&-5&-6\\&&-3&3&6\\\hline&1&-1&-2&0\end{array} & $x+3=x-(-3)$, so $c=-3$.\\
+=x^2-x-2 & Remainder 0.}
+\ex{Divide $(2x^3-x+4)\div(x-1)$.}{
+\begin{array}[t]{@{}r|rrrr@{}}1&2&0&-1&4\\&&2&2&1\\\hline&2&2&1&5\end{array} & There is no $x^2$ term, so write 0.\\
+=2x^2+2x+1+\dfrac{5}{x-1} & Remainder 5.}
+
+\skill{Remainder and factor theorems}
+\key{When $P(x)$ is divided by $x-c$, the remainder is $P(c)$. If $P(c)=0$, then $x-c$ is a factor of $P(x)$.}
+\ex{Find the remainder when $P(x)=x^3-4x+1$ is divided by $x-3$.}{
+P(3)=3^3-4(3)+1 & $c=3$. Put 3 in place of $x$.\\
+P(3)=27-12+1=16 & The remainder is 16.}
+\ex{Is $x+1$ a factor of $P(x)=x^3+2x^2-5x-6$?}{
+P(-1)=-1+2+5-6=0 & $c=-1$. The remainder is 0.\\
+\text{Yes, } x+1 \text{ is a factor.}}
+\ex{For what value of $k$ is $x-2$ a factor of $x^3-3x^2+kx-4$?}{
+2^3-3(2)^2+2k-4=0 & A factor means $P(2)=0$.\\
+2k-8=0 & $8-12-4=-8$\\
+k=4 & Add 8. Divide by 2.}
+
+\begin{practice}
+\pr{$\dfrac{6x^3+9x}{3x}$}{$2x^2+3$}
+\pr{$\dfrac{12x^5-8x^3+4x^2}{4x^2}$}{$3x^3-2x+1$}
+\pr{$\dfrac{14a^3b^2-21ab^4}{7ab^2}$}{$2a^2-3b^2$}
+\pr{$(x^2+7x+12)\div(x+3)$}{$x+4$}
+\pr{$(x^2-4)\div(x-2)$}{$x+2$}
+\pr{$(6x^2+11x-10)\div(2x+5)$}{$3x-2$}
+\pr{$(x^2+4x+7)\div(x+1)$}{$x+3+\dfrac{4}{x+1}$}
+\pr{$(x^3-8)\div(x-2)$}{$x^2+2x+4$}
+\pr{$(x^3-6x^2+11x-6)\div(x-1)$}{$x^2-5x+6$}
+\pr{$(2x^3+5x^2-x-6)\div(x+2)$}{$2x^2+x-3$}
+\pr{$(3x^3-10x+2)\div(x-2)$}{$3x^2+6x+2+\dfrac{6}{x-2}$}
+\pr{Find the remainder when $x^3+2x-5$ is divided by $x-2$.}{7}
+\pr{Is $x-4$ a factor of $x^3-5x^2+3x+4$?}{Yes. $P(4)=64-80+12+4=0$}
+\pr{For what value of $k$ is $x-3$ a factor of $x^2+kx-12$?}{$k=1$}
+\end{practice}

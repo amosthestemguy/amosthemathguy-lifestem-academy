@@ -1,0 +1,140 @@
+\topic{76}{Use Inequalities in a Triangle}
+
+\begin{definitions}
+\defn{Inequality}{``A mathematical sentence that relates two unequal expressions with the signs $>$, $<$, $\geq$, or $\leq$.''}{Archimedes Standards}
+\defn{Opposite side}{The side that does not touch the angle. In $\triangle ABC$, \ensuremath{\overline{BC}} is opposite $\angle A$, \ensuremath{\overline{AC}} is opposite $\angle B$, and \ensuremath{\overline{AB}} is opposite $\angle C$.}{}
+\end{definitions}
+
+\key{\textbf{1.} The longest side is opposite the largest angle. The shortest side is opposite the smallest angle. {\footnotesize\color{side}(Euclid, Book I, Prop.~18 and 19)}\\
+\textbf{2. Triangle Inequality.} Any two sides together are longer than the third side. {\footnotesize\color{side}(Euclid, Book I, Prop.~20)}}
+
+\skill{Ordering angles and sides}
+\exfig{$AB=7$, $BC=10$, $AC=15$. List the angles from smallest to largest.}{
+7<10<15 & Order the sides.\\
+AB<BC<AC & Name them.\\
+\angle C,\ \angle A,\ \angle B & Write the letter that is \emph{not} in each side.\\
+\angle C<\angle A<\angle B & Same order as the sides}{
+\begin{tikzpicture}
+\draw[thick,navy] (0,1.96)--(1.27,0)--(4.6,0)--cycle;
+\node[font=\footnotesize,anchor=north east,inner sep=1.5pt] at (0.63,0.98) {$7$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (2.93,0) {$10$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (2.3,0.98) {$15$};
+\node[font=\footnotesize,anchor=326.26,inner sep=2.5pt] at (0,1.96) {$A$};
+\node[font=\footnotesize,anchor=43.48,inner sep=2.5pt] at (1.27,0) {$B$};
+\node[font=\footnotesize,anchor=166.13,inner sep=2.5pt] at (4.6,0) {$C$};
+\end{tikzpicture}}
+\exfig{$AB=12$, $BC=9$, $AC=15$. List the angles from smallest to largest.}{
+9<12<15 & $BC<AB<AC$\\
+\angle A<\angle C<\angle B & Opposite angles}{
+\begin{tikzpicture}
+\draw[thick,navy] (0,2.8)--(0,0)--(2.1,0)--cycle;
+\node[font=\footnotesize,anchor=east,inner sep=2.5pt] at (0,1.4) {$12$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (1.05,0) {$9$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (1.05,1.4) {$15$};
+\node[font=\footnotesize,anchor=290.56,inner sep=2.5pt] at (0,2.8) {$A$};
+\node[font=\footnotesize,anchor=53.13,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=146.31,inner sep=2.5pt] at (2.1,0) {$C$};
+\end{tikzpicture}}
+\exfig{$m\angle A=40^\circ$, $m\angle B=75^\circ$, $m\angle C=65^\circ$. List the sides from shortest to longest.}{
+40^\circ<65^\circ<75^\circ & Order the angles: $A$, $C$, $B$.\\
+BC<AB<AC & Opposite sides}{
+\begin{tikzpicture}
+\draw[thick,navy] (0.8,3)--(0,0)--(2.2,0)--cycle;
+\draw[orange] (0.8,3)++(-105:0.42) arc(-105:-65:0.42);
+\node[font=\scriptsize,anchor=95,inner sep=1.5pt] at (0.8,3) [shift={(-85:0.7)}] {$40^\circ$};
+\draw[orange] (0,0)++(0:0.42) arc(0:75:0.42);
+\node[font=\scriptsize,anchor=217.5,inner sep=1.5pt] at (0,0) [shift={(37.5:0.42)}] {$75^\circ$};
+\draw[orange] (2.2,0)++(115:0.42) arc(115:180:0.42);
+\node[font=\scriptsize,anchor=327.5,inner sep=1.5pt] at (2.2,0) [shift={(147.5:0.42)}] {$65^\circ$};
+\node[font=\footnotesize,anchor=275.66,inner sep=2.5pt] at (0.8,3) {$A$};
+\node[font=\footnotesize,anchor=44.94,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=140.21,inner sep=2.5pt] at (2.2,0) {$C$};
+\end{tikzpicture}}
+\ex{$m\angle A=50^\circ$ and $m\angle B=60^\circ$. Which side of $\triangle ABC$ is longest?}{
+m\angle C=180^\circ-50^\circ-60^\circ=70^\circ & Find the third angle first.\\
+\angle C\text{ is largest}\;\longrightarrow\;\ensuremath{\overline{AB}}\text{ is longest} & \ensuremath{\overline{AB}} is opposite $\angle C$.}
+
+\skill{Can these lengths make a triangle?}
+\key{Add the two shorter lengths. If the sum is \emph{greater} than the longest length, they make a triangle. If the sum is equal or less, they do not.}
+\exfig{Can 5, 9 and 13 be the sides of a triangle?}{
+5+9=14 & Add the two shorter lengths.\\
+14>13 & Compare with the longest.\\
+\text{yes} & }{
+\begin{tikzpicture}
+\draw[thick,navy] (1.54,0.87)--(0,0)--(4.6,0)--cycle;
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (0.77,0.44) {$5$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (2.3,0) {$13$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (3.07,0.44) {$9$};
+\end{tikzpicture}}
+\ex{Can 4, 9 and 13 be the sides of a triangle?}{
+4+9=13 & Equal, not greater\\
+\text{no} & The sides lie flat on one line.}
+\exfig{Can 3, 4 and 8 be the sides of a triangle?}{
+3+4=7<8 & \\
+\text{no} & The short sides do not meet.}{
+\begin{tikzpicture}
+\draw[thick,navy] (0,0)--(4.6,0);
+\draw[thick,navy] (0,0)--(1.62,0.59);
+\draw[thick,navy] (4.6,0)--(2.37,0.57);
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (2.3,0) {$8$};
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (0.81,0.3) {$3$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (3.49,0.28) {$4$};
+\end{tikzpicture}}
+
+\skill{Possible lengths of the third side}
+\key{The third side $x$ is between the difference and the sum of the other two sides $a$ and $b$ (with $a\geq b$): \mbox{$a-b<x<a+b$.}}
+\exfig{Two sides are 8 and 13. Find the possible lengths $x$ of the third side.}{
+13-8=5 & Difference\\
+13+8=21 & Sum\\
+5<x<21 & }{
+\begin{tikzpicture}
+\draw[thick,navy] (1.52,2.39)--(0,0)--(4.6,0)--cycle;
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (0.76,1.19) {$8$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (2.3,0) {$13$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (3.06,1.19) {$x$};
+\end{tikzpicture}}
+\ex{Two sides are 5 and 9. Find the possible lengths $x$ of the third side.}{
+9-5<x<9+5\;\longrightarrow\;4<x<14 & Difference 4, sum 14}
+\ex{Two sides are 10 and 4. The third side is a whole number. How many triangles are possible?}{
+10-4<x<10+4\;\longrightarrow\;6<x<14 & 6 and 14 are not allowed.\\
+7,8,9,10,11,12,13\;\longrightarrow\;7\text{ triangles} & }
+\ex{Two sides are $x$ and $2x$. The third side is 12. Find the possible values of $x$.}{
+2x-x<12\;\longrightarrow\;x<12 & Difference less than 12\\
+x+2x>12\;\longrightarrow\;x>4 & Sum greater than 12\\
+4<x<12 & }
+
+\skill{A proof}
+\exfig{\textbf{Prove:} the shortest segment from a point to a line is the perpendicular segment. \textbf{Given:} $\ensuremath{\overline{PM}}\perp$ line $\ell$, and $Q$ is any other point on $\ell$. \textbf{Prove:} $PM<PQ$.}{
+\textbf{Statement} & \textbf{Reason}\\
+1.\ m\angle PMQ=90^\circ & $\ensuremath{\overline{PM}}\perp\ell$\\
+2.\ m\angle PQM<90^\circ & The angles of $\triangle PMQ$ add to $180^\circ$.\\
+3.\ \angle PQM<\angle PMQ & Steps 1 and 2\\
+4.\ PM<PQ & The longer side is opposite the larger angle.}{
+\begin{tikzpicture}
+\draw[thick,side,Stealth-Stealth] (0,0)--(4.6,0);
+\draw[thick,orange] (1.31,2.63)--(1.31,0);
+\draw[thick,navy] (1.31,2.63)--(3.29,0);
+\draw[side] (1.31,0.2)--(1.51,0.2)--(1.51,0);
+\node[font=\footnotesize,anchor=270,inner sep=2.5pt] at (1.31,2.63) {$P$};
+\node[font=\footnotesize,anchor=90,inner sep=2.5pt] at (1.31,0) {$M$};
+\node[font=\footnotesize,anchor=90,inner sep=2.5pt] at (3.29,0) {$Q$};
+\node[font=\footnotesize,anchor=14.04,inner sep=2.5pt] at (0,0) {$$};
+\node[font=\footnotesize,anchor=270,inner sep=2.5pt] at (4.6,0) {$\ell$};
+\end{tikzpicture}}
+
+\begin{practice}
+\pr{$AB=8$, $BC=6$, $AC=11$. List the angles from smallest to largest.}{$\angle A$, $\angle C$, $\angle B$}
+\pr{$DE=8$, $EF=11$, $DF=6$. List the angles from smallest to largest.}{$\angle E$, $\angle F$, $\angle D$}
+\pr{$m\angle A=35^\circ$, $m\angle B=95^\circ$, $m\angle C=50^\circ$. List the sides from shortest to longest.}{\ensuremath{\overline{BC}}, \ensuremath{\overline{AB}}, \ensuremath{\overline{AC}}}
+\pr{In $\triangle PQR$, $PQ=15$, $QR=9$, $PR=12$. Which angle is largest?}{$\angle R$}
+\pr{$m\angle A=48^\circ$ and $m\angle B=70^\circ$. Which side of $\triangle ABC$ is shortest?}{\ensuremath{\overline{BC}}}
+\pr{Can 6, 8, 13 be the sides of a triangle?}{yes, $14>13$}
+\pr{Can 5, 7, 13 be the sides of a triangle?}{no, $12<13$}
+\pr{Can 7, 7, 14 be the sides of a triangle?}{no, $14=14$}
+\pr{Two sides are 7 m and 11 m. Find the possible lengths $x$ of the third side.}{$4\text{ m}<x<18\text{ m}$}
+\pr{Two sides are 9 cm and 14 cm. Find the possible lengths $x$ of the third side.}{$5\text{ cm}<x<23\text{ cm}$}
+\pr{Two sides are 6 and 6. Find the possible lengths $x$ of the third side.}{$0<x<12$}
+\pr{Two sides are 3 and 9. The third side is a whole number. List every possible length.}{7, 8, 9, 10, 11}
+\pr{Two sides are $x$ and $3x$. The third side is 20. Find the possible values of $x$.}{$5<x<10$}
+\pr{$m\angle A=(2x)^\circ$, $m\angle B=(3x-10)^\circ$, $m\angle C=(x+40)^\circ$. Find the angles. Then compare the sides.}{$x=25$; $50^\circ$, $65^\circ$, $65^\circ$; $BC<AB=AC$}
+\end{practice}

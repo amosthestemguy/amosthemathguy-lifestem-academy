@@ -1,0 +1,103 @@
+\topic{74}{Rectangles}
+
+\begin{definitions}
+\defn{Rectangle}{``A 2-dimensional polygon with four sides and L-shaped corners.''}{Archimedes Standards}
+\plain{four sides and four right angles.}
+\defn{Area}{``The amount of space inside a 2-dimensional shape.''}{Archimedes Standards} 
+\plain{for a rectangle, $A=\ell w$. The unit is square, like cm$^2$.}
+\defn{Perimeter}{``The distance around a 2-dimensional shape.''}{Archimedes Standards}
+\plain{for a rectangle, $P=2\ell+2w$.}
+\defn{Diagonal}{A segment that joins opposite corners. By the Pythagorean Theorem, $\ell^2+w^2=d^2$.}{}
+\end{definitions}
+
+\key{\textbf{1.}~Name one side $w$. Write the other side with $w$. \textbf{2.}~Write the equation. \textbf{3.}~Set it equal to 0 and solve. \textbf{4.}~Reject any length that is negative or 0. Give both dimensions with units.}
+
+\skill{Area is given}
+\exfig{A rectangle is 3 cm longer than it is wide. Its area is $54\text{ cm}^2$. Find its dimensions.}{
+w(w+3)=54 & Width $w$, length $w+3$.\\
+w^2+3w-54=0 & Multiply. Set equal to 0.\\
+(w+9)(w-6)=0 & Factor.\\
+w=-9 \text{ or } w=6 & Reject $-9$.\\
+w+3=9 & Find the length.\\
+6\text{ cm by }9\text{ cm} & $6\times9=54$ \checkmark}{
+\begin{tikzpicture}[scale=.36]\draw[navy,thick,fill=tint] (0,0) rectangle (9,6);\node at (4.5,3){$54\text{ cm}^2$};\node[below] at (4.5,0){$w+3$};\node[left] at (0,3){$w$};\end{tikzpicture}}
+\ex{A rectangle is 3 units longer than it is wide. Its area is 108 square units. Find its dimensions.}{
+w(w+3)=108 & Width $w$, length $w+3$.\\
+w^2+3w-108=(w+12)(w-9)=0 & Set equal to 0. Factor.\\
+9\text{ units by }12\text{ units} & $w=9$. Reject $-12$.}
+\ex{A rectangle is 5 cm longer than it is wide. Its area is $84\text{ cm}^2$. Find its dimensions.}{
+w^2+5w-84=(w+12)(w-7)=0 & $w(w+5)=84$\\
+7\text{ cm by }12\text{ cm} & $w=7$. Reject $-12$.}
+\ex{The length of a rectangle is 1 ft less than twice its width. Its area is $45\text{ ft}^2$. Find its dimensions.}{
+w(2w-1)=45 & Width $w$, length $2w-1$.\\
+2w^2-w-45=(2w+9)(w-5)=0 & Set equal to 0. Factor.\\
+5\text{ ft by }9\text{ ft} & $w=5$, $2(5)-1=9$. Reject $-\frac92$.}
+\ex{A rectangle is 2 in.\ longer than it is wide. Its area is $20\text{ in}^2$. Find its exact dimensions.}{
+w^2+2w-20=0 & $w(w+2)=20$. It does not factor.\\
+\rule[-14pt]{0pt}{34pt}w=\dfrac{-2\pm\sqrt{4+80}}{2}=-1\pm\sqrt{21} & Quadratic formula. $\sqrt{84}=2\sqrt{21}$\\
+(\sqrt{21}-1)\text{ in. by }(\sqrt{21}+1)\text{ in.} & Reject $-1-\sqrt{21}$. About 3.58 by 5.58.}
+
+\skill{Perimeter and area are given}
+\ex{A rectangle has perimeter 34 m and area $66\text{ m}^2$. Find its dimensions.}{
+\ell+w=17,\ \text{ so } \ell=17-w & Half of the perimeter is $\ell+w$.\\
+w(17-w)=66 & Area.\\
+w^2-17w+66=(w-6)(w-11)=0 & Set equal to 0. Factor.\\
+6\text{ m by }11\text{ m} & $w=6$ or $w=11$: the same rectangle.}
+\ex{A rectangle has perimeter 28 ft and area $48\text{ ft}^2$. Find its dimensions.}{
+w(14-w)=48 & $\ell+w=14$\\
+w^2-14w+48=(w-6)(w-8)=0 & Set equal to 0. Factor.\\
+6\text{ ft by }8\text{ ft} & $2(6)+2(8)=28$ \checkmark}
+
+\skill{A border all around: add $x$ on both sides, so add $2x$}
+\exfig{A 10 ft by 15 ft garden has a walkway of the same width all around. The total area is $336\text{ ft}^2$. How wide is the walkway?}{
+(10+2x)(15+2x)=336 & Outside: $10+2x$ and $15+2x$.\\
+4x^2+50x+150=336 & Multiply.\\
+2x^2+25x-93=0 & Subtract 336. Divide by 2.\\
+(2x+31)(x-3)=0 & Factor.\\
+x=3\text{ ft} & Reject $-\frac{31}{2}$. \mbox{$16\times21=336$ \checkmark}}{
+\begin{tikzpicture}[scale=.19]\draw[navy,thick,fill=tint] (0,0) rectangle (21,16);\draw[navy,thick,fill=white] (3,3) rectangle (18,13);\node at (10.5,5){15};\node at (5,8){10};
+\draw[orange,thick,<->] (0,8)--(3,8) node[midway,above]{$x$};\draw[orange,thick,<->] (18,8)--(21,8) node[midway,above]{$x$};\draw[orange,thick,<->] (10.5,0)--(10.5,3) node[midway,right]{$x$};\draw[orange,thick,<->] (10.5,13)--(10.5,16) node[midway,right]{$x$};
+\node[below] at (10.5,0){$15+2x$};\end{tikzpicture}}
+\ex{A 6 m by 8 m garden has a path of the same width all around. The total area is $120\text{ m}^2$. How wide is the path?}{
+(6+2x)(8+2x)=120 & Outside: $6+2x$ and $8+2x$.\\
+4x^2+28x-72=0 & Multiply. Subtract 120.\\
+x^2+7x-18=(x+9)(x-2)=0 & Divide by 4. Factor.\\
+x=2\text{ m} & Reject $-9$. \; $10\times12=120$ \checkmark}
+\ex{An 8 in.\ by 10 in.\ photo has a frame of the same width all around. The total area is $143\text{ in}^2$. How wide is the frame?}{
+(8+2x)(10+2x)=143 & Outside: $8+2x$ and $10+2x$.\\
+4x^2+36x-63=(2x-3)(2x+21)=0 & Multiply. Subtract 143. Factor.\\
+x=1.5\text{ in.} & Reject $-\frac{21}{2}$. \; $11\times13=143$ \checkmark}
+
+\skill{The diagonal is given}
+\exfig{The diagonal of a rectangle is 13 cm. The length is 7 cm more than the width. Find the dimensions.}{
+w^2+(w+7)^2=13^2 & Pythagorean Theorem.\\
+2w^2+14w+49=169 & Square $w+7$. Add.\\
+w^2+7w-60=0 & Subtract 169. Divide by 2.\\
+(w+12)(w-5)=0 & Factor.\\
+5\text{ cm by }12\text{ cm} & $w=5$. Reject $-12$.}{
+\begin{tikzpicture}[scale=.3]\draw[navy,thick,fill=tint] (0,0) rectangle (12,5);\draw[orange,thick] (0,0)--(12,5) node[midway,above,sloped,black]{13 cm};\node[below] at (6,0){$w+7$};\node[right] at (12,2.5){$w$};\end{tikzpicture}}
+\ex{The diagonal of a rectangle is 25 cm. The length is 5 cm more than the width. Find the dimensions.}{
+w^2+(w+5)^2=625 & Pythagorean Theorem.\\
+w^2+5w-300=(w+20)(w-15)=0 & Multiply. Subtract 625. Divide by 2. Factor.\\
+15\text{ cm by }20\text{ cm} & $w=15$. Reject $-20$.}
+\ex{The diagonal of a rectangle is 10 in. The length is 2 in.\ more than the width. Find the dimensions.}{
+w^2+(w+2)^2=100 & Pythagorean Theorem.\\
+w^2+2w-48=(w+8)(w-6)=0 & Subtract 100. Divide by 2. Factor.\\
+6\text{ in. by }8\text{ in.} & $w=6$. Reject $-8$.}
+
+\begin{practice}
+\pr{Write the area of a rectangle that is $w$ by $w+2$.}{$w^2+2w$}
+\pr{Write the perimeter of a rectangle that is $w$ by $w+2$.}{$4w+4$}
+\pr{Length is 2 m more than width. Area is $24\text{ m}^2$. Find the dimensions.}{4 m by 6 m}
+\pr{Length is 4 cm more than width. Area is $60\text{ cm}^2$. Find the dimensions.}{6 cm by 10 cm}
+\pr{Length is twice the width. Area is $72\text{ ft}^2$. Find the dimensions.}{6 ft by 12 ft}
+\pr{Length is 3 in.\ more than twice the width. Area is $65\text{ in}^2$. Find the dimensions.}{5 in.\ by 13 in.}
+\pr{Length is 4 ft more than width. Area is $9\text{ ft}^2$. Find the exact dimensions.}{$(\sqrt{13}-2)$ ft by $(\sqrt{13}+2)$ ft}
+\pr{Perimeter is 26 cm. Area is $40\text{ cm}^2$. Find the dimensions.}{5 cm by 8 cm}
+\pr{Perimeter is 40 m. Area is $96\text{ m}^2$. Find the dimensions.}{8 m by 12 m}
+\pr{A 6 in.\ by 8 in.\ photo has a frame of the same width all around. The total area is $80\text{ in}^2$. How wide is the frame?}{1 in.}
+\pr{A 9 ft by 12 ft rug has a bare floor strip of the same width all around. The room is $180\text{ ft}^2$. How wide is the strip?}{1.5 ft}
+\pr{A 20 m by 30 m pool has a deck of the same width all around. The total area is $1{,}200\text{ m}^2$. How wide is the deck?}{5 m}
+\pr{The diagonal is 15 m. The length is 3 m more than the width. Find the dimensions.}{9 m by 12 m}
+\pr{The diagonal is 17 cm. The length is 7 cm more than the width. Find the dimensions.}{8 cm by 15 cm}
+\end{practice}

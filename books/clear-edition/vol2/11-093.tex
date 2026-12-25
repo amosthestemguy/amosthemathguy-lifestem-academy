@@ -1,0 +1,72 @@
+\providecommand{\mx}[1]{\vcenter{\vskip2pt\hbox{$\begin{bmatrix}#1\end{bmatrix}$}\vskip2pt}}% matrix
+\providecommand{\dtm}[1]{\vcenter{\vskip2pt\hbox{$\begin{vmatrix}#1\end{vmatrix}$}\vskip2pt}}% determinant
+\providecommand{\amx}[2]{\vcenter{\vskip2pt\hbox{$\left[\begin{array}{#1}#2\end{array}\right]$}\vskip2pt}}% augmented matrix
+\topic{93}{The Inverse of a Matrix}
+
+\begin{definitions}
+\defn{Identity matrix}{The square matrix $I$ with 1s on the main diagonal and 0s everywhere else. $AI=IA=A$. For $2\times 2$: $I=\mx{1&0\\0&1}$}{}
+\defn{Inverse matrix}{The matrix $A^{-1}$ with $AA^{-1}=A^{-1}A=I$.}{}
+\plain{$A^{-1}$ undoes $A$, the way $\frac15$ undoes 5: $5\cdot\frac15=1$.}
+\end{definitions}
+
+\key{If $A=\mx{a&b\\c&d}$ and $ad-bc\neq 0$, then $A^{-1}=\dfrac{1}{ad-bc}\mx{d&-b\\-c&a}$.\\
+\textbf{1.} Find the determinant. \; \textbf{2.} Swap $a$ and $d$. Change the signs of $b$ and $c$. \; \textbf{3.} Divide every entry by the determinant.}
+
+\skill{Finding the inverse}
+\ex{Find the inverse of $A=\mx{2&1\\1&1}$.}{
+\det A=2\cdot 1-1\cdot 1=1 & Step 1: the determinant.\\
+\mx{1&-1\\-1&2} & Step 2: swap 2 and 1. Change the signs of 1 and 1.\\
+A^{-1}=\frac11\mx{1&-1\\-1&2}=\mx{1&-1\\-1&2} & Step 3: divide by 1.\\
+\mx{2&1\\1&1}\mx{1&-1\\-1&2}=\mx{1&0\\0&1} & Check: the product is $I$.}
+\ex{Find the inverse of $A=\mx{3&2\\1&1}$.}{
+\det A=3-2=1 & \\
+A^{-1}=\mx{1&-2\\-1&3} & Swap 3 and 1. Change signs of 2 and 1.}
+\ex{Find the inverse of $A=\mx{1&2\\2&5}$.}{
+\det A=5-4=1 & \\
+A^{-1}=\mx{5&-2\\-2&1} & Swap, change signs, divide by 1.}
+\ex{Find the inverse of $A=\mx{4&7\\2&6}$.}{
+\det A=24-14=10 & \\
+A^{-1}=\frac{1}{10}\mx{6&-7\\-2&4} & Swap and change signs.\\
+A^{-1}=\mx{\frac{3}{5}&-\frac{7}{10}\\[3pt]-\frac{1}{5}&\frac{2}{5}} & Divide every entry by 10. Simplify.}
+\ex{Find the inverse of $A=\mx{5&0\\0&2}$.}{
+\det A=10-0=10 & \\
+A^{-1}=\frac{1}{10}\mx{2&0\\0&5}=\mx{\frac{1}{5}&0\\[3pt]0&\frac{1}{2}} & Each diagonal entry became its reciprocal.}
+\ex{Find the inverse of $A=\mx{1&3\\2&4}$.}{
+\det A=4-6=-2 & The determinant can be negative.\\
+A^{-1}=-\frac{1}{2}\mx{4&-3\\-2&1}=\mx{-2&\frac{3}{2}\\[3pt]1&-\frac{1}{2}} & Divide every entry by $-2$.}
+
+\skill{Checking an inverse}
+\key{Multiply the two matrices. If the product is $I$, they are inverses.}
+\ex{Are $\mx{2&3\\1&2}$ and $\mx{2&-3\\-1&2}$ inverses?}{
+\mx{4-3&-6+6\\2-2&-3+4}=\mx{1&0\\0&1} & The product is $I$. Yes.}
+\ex{Are $\mx{2&0\\0&3}$ and $\mx{3&0\\0&2}$ inverses?}{
+\mx{6+0&0+0\\0+0&0+6}=\mx{6&0\\0&6} & The product is not $I$. No.}
+\ex{Are $\mx{-1&4\\1&-3}$ and $\mx{3&4\\1&1}$ inverses?}{
+\mx{-3+4&-4+4\\3-3&4-3}=\mx{1&0\\0&1} & The product is $I$. Yes.}
+
+\skill{Matrices with no inverse}
+\key{If $\det A=0$, then $A$ has no inverse. We cannot divide by 0.}
+\ex{Find the inverse of $\mx{2&4\\1&2}$, if it exists.}{
+\det A=4-4=0 \;\longrightarrow\;\text{no inverse} & Row 1 is 2 times row 2.}
+\ex{Find the inverse of $\mx{3&-6\\-2&4}$, if it exists.}{
+\det A=12-12=0 \;\longrightarrow\;\text{no inverse} & $(-6)\cdot(-2)=12$}
+\ex{For what $k$ does $\mx{k&3\\4&6}$ have no inverse?}{
+6k-12=0 & Set the determinant equal to 0.\\
+k=2 & Add 12. Divide by 6.}
+
+\begin{practice}
+\pr{Find the inverse: $\mx{3&1\\5&2}$}{$\mx{2&-1\\-5&3}$}
+\pr{Find the inverse: $\mx{4&3\\1&1}$}{$\mx{1&-3\\-1&4}$}
+\pr{Find the inverse: $\mx{1&-2\\0&1}$}{$\mx{1&2\\0&1}$}
+\pr{Find the inverse: $\mx{7&5\\4&3}$}{$\mx{3&-5\\-4&7}$}
+\pr{Find the inverse: $\mx{0&1\\1&0}$}{$\mx{0&1\\1&0}$ (itself)}
+\pr{Find the inverse: $\mx{2&0\\0&3}$}{$\mx{\frac{1}{2}&0\\0&\frac{1}{3}}$}
+\pr{Find the inverse: $\mx{2&1\\4&3}$}{$\mx{\frac{3}{2}&-\frac{1}{2}\\-2&1}$}
+\pr{Find the inverse: $\mx{1&2\\3&1}$}{$\mx{-\frac{1}{5}&\frac{2}{5}\\\frac{3}{5}&-\frac{1}{5}}$}
+\pr{Find the inverse: $\mx{-3&2\\-4&2}$}{$\mx{1&-1\\2&-\frac{3}{2}}$}
+\pr{Find the inverse, if it exists: $\mx{6&4\\9&6}$}{no inverse (determinant 0)}
+\pr{Find the inverse, if it exists: $\mx{5&-10\\-1&2}$}{no inverse (determinant 0)}
+\pr{Are $\mx{5&3\\3&2}$ and $\mx{2&-3\\-3&5}$ inverses?}{Yes, the product is $I$.}
+\pr{Are $\mx{1&2\\0&1}$ and $\mx{1&0\\2&1}$ inverses?}{No, the product is $\mx{5&2\\2&1}$.}
+\pr{For what $k$ does $\mx{k&5\\2&10}$ have no inverse?}{$k=1$}
+\end{practice}

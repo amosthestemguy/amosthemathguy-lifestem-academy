@@ -1,0 +1,82 @@
+\providecommand{\mx}[1]{\vcenter{\vskip2pt\hbox{$\begin{bmatrix}#1\end{bmatrix}$}\vskip2pt}}% matrix
+\providecommand{\dtm}[1]{\vcenter{\vskip2pt\hbox{$\begin{vmatrix}#1\end{vmatrix}$}\vskip2pt}}% determinant
+\providecommand{\amx}[2]{\vcenter{\vskip2pt\hbox{$\left[\begin{array}{#1}#2\end{array}\right]$}\vskip2pt}}% augmented matrix
+\topic{91}{Matrix Multiplication}
+
+\begin{definitions}
+\defn{Product of a row and a column}{Multiply matching entries, then add the products.}{}
+\defn{Matrix product $AB$}{The entry in row $i$, column $j$ of $AB$ is row $i$ of $A$ times column $j$ of $B$.}{}
+\end{definitions}
+
+\key{Row times column. The columns of $A$ must equal the rows of $B$. \; $(m\times \mathbf{n})(\mathbf{n}\times p)$ gives an $m\times p$ matrix.}
+\[\mx{a&b\\c&d}\mx{e&f\\g&h}=\mx{ae+bg&af+bh\\ce+dg&cf+dh}\]
+
+\skill{Is the product defined?}
+\ex{A $3\times 2$ matrix times a $2\times 4$ matrix. Is it defined? Give the dimensions.}{
+(3\times\mathbf{2})(\mathbf{2}\times 4) & The inside numbers match: defined.\\
+3\times 4 & The outside numbers are the dimensions.}
+\ex{A $2\times 3$ matrix times a $2\times 3$ matrix. Is it defined?}{
+(2\times\mathbf{3})(\mathbf{2}\times 3)\;\longrightarrow\;\text{not defined} & Inside numbers: $3\neq 2$.}
+\ex{A $1\times 5$ matrix times a $5\times 1$ matrix. Is it defined? Give the dimensions.}{
+(1\times\mathbf{5})(\mathbf{5}\times 1)\;\longrightarrow\;1\times 1 & Inside match. The answer is one number.}
+
+\skill{Row times column}
+\ex{Multiply: \; $\mx{2&1}\mx{3\\5}$}{
+2\cdot 3+1\cdot 5 & First times first, second times second. Add.\\
+6+5=11 & \\
+\mx{11} & $(1\times 2)(2\times 1)$ gives $1\times 1$.}
+\ex{Multiply: \; $\mx{4&-1&2}\mx{1\\6\\3}$}{
+4\cdot 1+(-1)\cdot 6+2\cdot 3=4-6+6=4 & Three products, then add.\\
+\mx{4} & }
+\ex{Multiply: \; $\mx{1&2\\3&4}\mx{1\\-1}$}{
+1\cdot 1+2\cdot(-1)=-1 & Row 1 times the column.\\
+3\cdot 1+4\cdot(-1)=-1 & Row 2 times the column.\\
+\mx{-1\\-1} & $(2\times 2)(2\times 1)$ gives $2\times 1$.}
+
+\skill{Multiplying two matrices}
+\ex{Multiply: \; $\mx{2&3\\4&1}\mx{5&6\\2&1}$}{
+2\cdot 5+3\cdot 2=16 & Row 1, column 1.\\
+2\cdot 6+3\cdot 1=15 & Row 1, column 2.\\
+4\cdot 5+1\cdot 2=22 & Row 2, column 1.\\
+4\cdot 6+1\cdot 1=25 & Row 2, column 2.\\
+\mx{16&15\\22&25} & Put each answer in its place.}
+\ex{Multiply: \; $\mx{1&2\\0&3}\mx{4&-1\\1&5}$}{
+\mx{1\cdot 4+2\cdot 1&1\cdot(-1)+2\cdot 5\\0\cdot 4+3\cdot 1&0\cdot(-1)+3\cdot 5} & Row times column, four times.\\
+\mx{6&9\\3&15} & }
+\ex{Multiply: \; $\mx{3&0\\0&3}\mx{2\\-5}$}{
+\mx{3\cdot 2+0\cdot(-5)\\0\cdot 2+3\cdot(-5)}=\mx{6\\-15} & Each entry became 3 times as large.}
+\ex{Multiply: \; $\mx{1&0&2\\-1&3&1}\mx{3&1\\2&1\\1&0}$}{
+\mx{1\cdot 3+0\cdot 2+2\cdot 1&1\cdot 1+0\cdot 1+2\cdot 0\\-1\cdot 3+3\cdot 2+1\cdot 1&-1\cdot 1+3\cdot 1+1\cdot 0} & $(2\times 3)(3\times 2)$ gives $2\times 2$.\\
+\mx{5&1\\4&2} & }
+\ex{$A=\mx{2&1\\-1&3}$. Find $A^2$.}{
+A^2=\mx{2&1\\-1&3}\mx{2&1\\-1&3} & $A^2$ means $A$ times $A$.\\
+\mx{4-1&2+3\\-2-3&-1+9}=\mx{3&5\\-5&8} & Do not square each entry.}
+
+\skill{Order matters: $AB$ and $BA$}
+\key{In general $AB\neq BA$. Keep the matrices in the order you are given.}
+\ex{$A=\mx{1&2\\0&1}$, $B=\mx{1&0\\3&1}$. Find $AB$ and $BA$.}{
+AB=\mx{1+6&0+2\\0+3&0+1}=\mx{7&2\\3&1} & Rows of $A$, columns of $B$.\\
+BA=\mx{1+0&2+0\\3+0&6+1}=\mx{1&2\\3&7} & Rows of $B$, columns of $A$. Not equal.}
+\ex{$A=\mx{0&1\\1&0}$, $B=\mx{2&5\\3&4}$. Find $AB$ and $BA$.}{
+AB=\mx{0+3&0+4\\2+0&5+0}=\mx{3&4\\2&5} & The rows of $B$ traded places.\\
+BA=\mx{0+5&2+0\\0+4&3+0}=\mx{5&2\\4&3} & The columns of $B$ traded places.}
+\ex{$A=\mx{1&2}$, $B=\mx{3\\4}$. Find $AB$ and $BA$.}{
+AB=\mx{3+8}=\mx{11} & $(1\times 2)(2\times 1)$ gives $1\times 1$.\\
+BA=\mx{3\cdot 1&3\cdot 2\\4\cdot 1&4\cdot 2}=\mx{3&6\\4&8} & $(2\times 1)(1\times 2)$ gives $2\times 2$.}
+
+\begin{practice}
+\pr{Give the dimensions: a $4\times 3$ matrix times a $3\times 2$ matrix.}{$4\times 2$}
+\pr{Is a $3\times 2$ matrix times a $3\times 2$ matrix defined?}{No, $2\neq 3$.}
+\pr{$\mx{3&4}\mx{2\\1}$}{$\mx{10}$}
+\pr{$\mx{1&-2&5}\mx{4\\3\\1}$}{$\mx{3}$}
+\pr{$\mx{2&0\\1&5}\mx{3\\2}$}{$\mx{6\\13}$}
+\pr{$\mx{4&-1\\-2&3}\mx{1\\2}$}{$\mx{2\\4}$}
+\pr{$\mx{1&2\\3&4}\mx{2&0\\1&3}$}{$\mx{4&6\\10&12}$}
+\pr{$\mx{5&-1\\0&2}\mx{1&3\\4&-2}$}{$\mx{1&17\\8&-4}$}
+\pr{$\mx{1&0\\0&1}\mx{7&-4\\6&9}$}{$\mx{7&-4\\6&9}$}
+\pr{$\mx{1&2&0\\3&-1&2}\mx{2&1\\0&4\\1&-1}$}{$\mx{2&9\\8&-3}$}
+\pr{$\mx{2\\-3}\mx{4&1}$}{$\mx{8&2\\-12&-3}$}
+\pr{$A=\mx{1&3\\2&0}$. Find $A^2$.}{$\mx{7&3\\2&6}$}
+\pr{$A=\mx{1&1\\0&2}$, $B=\mx{3&0\\1&4}$. Find $AB$.}{$\mx{4&4\\2&8}$}
+\pr{Use the same $A$ and $B$. Find $BA$. Is $AB=BA$?}{$\mx{3&3\\1&9}$. No.}
+\end{practice}

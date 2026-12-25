@@ -1,0 +1,97 @@
+\topic{111}{Write and Graph Equations of Circles}
+
+\begin{definitions}
+\defn{Circle}{``A 2-dimensional shape that is perfectly round made up of the set of all points equidistant from a fixed point called the center.''}{Archimedes Standards}
+\plain{every point $(x,y)$ on the circle is $r$ units from the center $(h,k)$. The distance formula gives the equation below.}
+\defn{Standard form}{$(x-h)^2+(y-k)^2=r^2$ \quad The center is $(h,k)$. The radius is $r$.}{}
+\end{definitions}
+
+\key{To \textbf{write} the equation, find the center and the radius. Then put them in \mbox{$(x-h)^2+(y-k)^2=r^2$}. The right side is $r^2$, not $r$.}
+
+\Needspace{6.3cm}\skill{Write the equation}
+\exfig{Write the equation of the circle with center $(3,-2)$ and radius 6.}{
+h=3,\;k=-2,\;r=6 & Read the center and radius.\\
+(x-3)^2+(y-(-2))^2=6^2 & Put them in.\\
+(x-3)^2+(y+2)^2=36 & $-(-2)=+2$ and $6^2=36$}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.3cm,y=0.3cm,xmin=-5,xmax=11,ymin=-9,ymax=6,xtick distance=2,ytick distance=2,minor tick num=1,minor grid style={rulec!60},tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[thick,navy](3,-2) circle[radius=6];
+\fill[navy](3,-2) circle[radius=1.7pt];\node[font=\scriptsize,text=navy,inner sep=2.5pt,anchor=90] at (3,-2) {$(3,-2)$};
+\draw[thick,orange,-Stealth](3,-2)--(9,-2) node[midway,above,font=\scriptsize,inner sep=2pt]{6};
+\end{axis}\end{tikzpicture}}
+\ex{Write the equation of the circle with center $(0,0)$ and radius 4.}{
+x^2+y^2=16 & Center at the origin: $x^2+y^2=r^2$}
+\ex{Write the equation of the circle with center $(-3,4)$ that passes through the origin.}{
+r^2=(0-(-3))^2+(0-4)^2=9+16=25 & Distance from center to point, squared.\\
+(x+3)^2+(y-4)^2=25 & The radius is 5.}
+\ex{A diameter has endpoints $(2,3)$ and $(8,11)$. Write the equation of the circle.}{
+\rule[-9pt]{0pt}{26pt}\left(\dfrac{2+8}{2},\;\dfrac{3+11}{2}\right)=(5,7) & The center is the midpoint.\\
+r^2=(8-5)^2+(11-7)^2=9+16=25 & Center to an endpoint.\\
+(x-5)^2+(y-7)^2=25}
+
+\Needspace{7.6cm}\skill{Find the center and radius. Graph the circle.}
+\key{The signs in the parentheses change: $x-h$ gives $h$. Take the square root of the right side to get $r$. To graph, plot the center and go $r$ units right, left, up, and down.}
+\exfig{Find the center and radius of $(x-2)^2+(y-5)^2=9$. Graph it.}{
+\text{center }(2,5) & Change the signs: $-2\to2$, $-5\to5$.\\
+r=\sqrt9=3 & Square root of the right side.\\
+(5,5),\,(-1,5),\,(2,8),\,(2,2) & 3 right, left, up, down.}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.44cm,y=0.44cm,xmin=-3,xmax=7,ymin=-1,ymax=9,xtick distance=2,ytick distance=2,minor tick num=1,minor grid style={rulec!60},tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[thick,navy](2,5) circle[radius=3];
+\fill[orange](2,5) circle[radius=1.7pt];\node[font=\scriptsize,text=orange,inner sep=2.5pt,anchor=90] at (2,5) {$(2,5)$};
+\fill[navy](5,5) circle[radius=1.7pt];\node[font=\scriptsize,text=navy,inner sep=2.5pt,anchor=225] at (5,5) {};
+\fill[navy](-1,5) circle[radius=1.7pt];\node[font=\scriptsize,text=navy,inner sep=2.5pt,anchor=225] at (-1,5) {};
+\fill[navy](2,8) circle[radius=1.7pt];\node[font=\scriptsize,text=navy,inner sep=2.5pt,anchor=225] at (2,8) {};
+\fill[navy](2,2) circle[radius=1.7pt];\node[font=\scriptsize,text=navy,inner sep=2.5pt,anchor=225] at (2,2) {};
+\end{axis}\end{tikzpicture}}
+\exfig{Find the center and radius of $(x+1)^2+(y-4)^2=20$. Graph it.}{
+\text{center }(-1,4) & $+1\to-1$, $-4\to4$\\
+r=\sqrt{20}=2\sqrt5 & $2\sqrt5\approx4.47$}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.367cm,y=0.367cm,xmin=-7,xmax=5,ymin=-2,ymax=10,xtick distance=2,ytick distance=2,minor tick num=1,minor grid style={rulec!60},tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[thick,navy](-1,4) circle[radius=4.472];
+\fill[orange](-1,4) circle[radius=1.7pt];\node[font=\scriptsize,text=orange,inner sep=2.5pt,anchor=360] at (-1,4) {$(-1,4)$};
+\end{axis}\end{tikzpicture}}
+\ex{Find the center and radius of $x^2+y^2=50$.}{
+\text{center }(0,0),\quad r=\sqrt{50}=5\sqrt2 & $50=25\cdot2$}
+\ex{Find the center and radius of $x^2+y^2-8x+2y+8=0$.}{
+(x^2-8x)+(y^2+2y)=-8 & Group $x$ and $y$. Move the number.\\
+(x^2-8x+16)+(y^2+2y+1)=-8+16+1 & Complete the squares: half of $-8$ is $-4$, $(-4)^2=16$. Half of 2 is 1, $1^2=1$.\\
+(x-4)^2+(y+1)^2=9 & Factor.\\
+\text{center }(4,-1),\quad r=3}
+
+\skill{Points on the circle and tangent lines}
+\key{A point is on the circle if its coordinates make the equation true. The tangent at that point is perpendicular to the radius, so its slope is the negative reciprocal.}
+\ex{Is $(6,8)$ on the circle $x^2+y^2=100$?}{
+6^2+8^2=36+64=100 \;\longrightarrow\; \text{yes} & Put in $x=6$, $y=8$. It is true.}
+\ex{Is $(5,1)$ on, inside, or outside the circle $(x-2)^2+(y+1)^2=16$?}{
+(5-2)^2+(1+1)^2=9+4=13 & Put in $x=5$, $y=1$.\\
+13<16 \;\longrightarrow\; \text{inside} & Less than $r^2$: inside. More than $r^2$: outside.}
+\exfig{Write the equation of the tangent to $x^2+y^2=25$ at $(3,4)$.}{
+\text{radius slope}=\tfrac43 & From $(0,0)$ to $(3,4)$.\\
+\text{tangent slope}=-\tfrac34 & Negative reciprocal.\\
+y-4=-\tfrac34(x-3) & Point-slope form.}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.32cm,y=0.32cm,xmin=-6,xmax=9,ymin=-6,ymax=8,xtick distance=2,ytick distance=2,minor tick num=1,minor grid style={rulec!60},tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[thick,navy](0,0) circle[radius=5];
+\draw[side,thick](0,0)--(3,4);
+\draw[orange,thick](-1.5,7.375)--(8.5,-.125);
+\fill[navy](3,4) circle[radius=1.7pt];\node[font=\scriptsize,text=navy,inner sep=2.5pt,anchor=220] at (3,4) {$(3,4)$};
+\end{axis}\end{tikzpicture}}
+\ex{Write the equation of the tangent to $x^2+y^2=29$ at $(5,2)$.}{
+5^2+2^2=29 & The point is on the circle.\\
+\text{radius slope}=\tfrac25,\quad\text{tangent slope}=-\tfrac52 & Negative reciprocal.\\
+y-2=-\tfrac52(x-5) & Point-slope form.}
+
+\begin{practice}
+\pr{\raggedright{}Write the equation: center $(0,0)$, radius 9.}{\mbox{$x^2+y^2=81$}}
+\pr{\raggedright{}Write the equation: center $(4,-7)$, radius 5.}{\mbox{$(x-4)^2+(y+7)^2=25$}}
+\pr{\raggedright{}Write the equation: center $(-2,-1)$, radius $\sqrt{3}$.}{\mbox{$(x+2)^2+(y+1)^2=3$}}
+\pr{\raggedright{}Write the equation of the circle.\par\smallskip{\centering \begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.422cm,y=0.422cm,xmin=-3,xmax=6,ymin=-2,ymax=6,xtick distance=1,ytick distance=1,tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[thick,navy](2,2) circle[radius=3];
+\fill[orange](2,2) circle[radius=1.7pt];\node[font=\scriptsize,text=orange,inner sep=2.5pt,anchor=90] at (2,2) {$(2,2)$};
+\end{axis}\end{tikzpicture}\par}}{$(x-2)^2+(y-2)^2=9$}
+\pr{\raggedright{}Write the equation: center $(1,-2)$, passes through $(4,2)$.}{\mbox{$(x-1)^2+(y+2)^2=25$}}
+\pr{\raggedright{}A diameter has endpoints $(0,0)$ and $(6,8)$. Write the equation.}{\mbox{$(x-3)^2+(y-4)^2=25$}}
+\pr{\raggedright{}Find the center and radius: \mbox{$(x+7)^2+(y-1)^2=1$}}{$(-7,1)$; $r=1$}
+\pr{\raggedright{}Find the center and radius: \mbox{$(x-6)^2+(y+3)^2=49$}}{$(6,-3)$; $r=7$}
+\pr{\raggedright{}Find the center and radius: \mbox{$x^2+(y-5)^2=12$}}{$(0,5)$; $r=2\sqrt3$}
+\pr{\raggedright{}Find the center and radius: \mbox{$x^2+y^2-6x+8y-11=0$}}{$(3,-4)$; $r=6$}
+\pr{\raggedright{}Find the center and radius: \mbox{$x^2+y^2+10x-4y+20=0$}}{$(-5,2)$; $r=3$}
+\pr{\raggedright{}Is $(-5,12)$ on the circle \mbox{$x^2+y^2=169$}?}{yes}
+\pr{\raggedright{}Is $(3,6)$ on, inside, or outside the circle \mbox{$(x-1)^2+(y-2)^2=16$}?}{outside}
+\pr{\raggedright{}Write the equation of the tangent to \mbox{$x^2+y^2=10$} at $(1,3)$.}{$y-3=-\frac13(x-1)$}
+\pr{\raggedright{}Write the equation of the tangent to \mbox{$x^2+y^2=100$} at $(-6,8)$.}{$y-8=\frac34(x+6)$}
+\end{practice}

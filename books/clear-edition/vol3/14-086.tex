@@ -1,0 +1,110 @@
+\topic{86}{Use the Converse of the Pythagorean Theorem}
+
+\begin{definitions}
+\defn{Converse}{The statement you get when you switch the ``if'' part and the ``then'' part.}{}
+\defn{Right, obtuse, acute}{``\ldots a right-angled triangle is that which has a right angle, an obtuse-angled triangle that which has an obtuse angle, and an acute-angled triangle that which has its three angles acute.''}{Euclid, \emph{Elements}, Book I, Def.~21}
+\end{definitions}
+
+\key{\textbf{Converse of the Pythagorean Theorem:} if $a^2+b^2=c^2$, then the triangle is a right triangle. Let $c$ be the \textbf{longest} side. Compare $a^2+b^2$ with $c^2$.
+\begin{center}\small
+\begin{tabular}{@{}c@{\hspace{1.4em}}c@{\hspace{1.4em}}c@{}}
+\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(2.739,0)--(0.95,1.9)--cycle;
+\node[anchor=north,inner sep=3pt] at (1.37,0) {$b$};
+\node[anchor=south east,inner sep=2pt] at (0.475,0.95) {$a$};
+\node[anchor=south west,inner sep=2pt] at (1.845,0.95) {$c$};
+\end{tikzpicture}&
+\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(2.375,0)--(0,1.9)--cycle;
+\draw[navy,thin] (0,0.2)--(0.2,0.2)--(0.2,0);
+\node[anchor=north,inner sep=3pt] at (1.188,0) {$b$};
+\node[anchor=east,inner sep=3pt] at (0,0.95) {$a$};
+\node[anchor=south west,inner sep=2pt] at (1.188,0.95) {$c$};
+\end{tikzpicture}&
+\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (1.133,0)--(3.4,0)--(0,1.889)--cycle;
+\node[anchor=north,inner sep=3pt] at (2.267,0) {$b$};
+\node[anchor=north east,inner sep=2pt] at (0.567,0.944) {$a$};
+\node[anchor=south west,inner sep=2pt] at (1.7,0.944) {$c$};
+\end{tikzpicture}\\
+$a^2+b^2>c^2$&$a^2+b^2=c^2$&$a^2+b^2<c^2$\\
+\textbf{acute}&\textbf{right}&\textbf{obtuse}
+\end{tabular}\end{center}
+The three lengths must first make a triangle: the two shorter sides must add to more than the longest side.}
+
+\skill{Is it a right triangle?}
+\ex{The sides are 8, 15 and 17. Is it a right triangle?}{
+c=17 & The longest side is $c$.\\
+a^2+b^2=8^2+15^2=64+225=289 & Square the two shorter sides. Add.\\
+c^2=17^2=289 & Square the longest side.\\
+289=289 & Equal.\\
+\text{Yes. It is a right triangle.} & The right angle is opposite the side 17.}
+\ex{The sides are 4, 5 and 6. Is it a right triangle?}{
+4^2+5^2=16+25=41 & The two shorter sides.\\
+6^2=36 & The longest side.\\
+41\neq 36 \;\longrightarrow\; \text{No.} & Not equal.}
+\ex{The sides are 9, 40 and 41. Is it a right triangle?}{
+9^2+40^2=81+1600=1681 & \\
+41^2=1681 & \\
+1681=1681 \;\longrightarrow\; \text{Yes.} & Equal.}
+\ex{The sides are 2, 3 and $\sqrt{13}$. Is it a right triangle?}{
+2^2+3^2=4+9=13 & $\sqrt{13}\approx 3.6$, so it is the longest.\\
+\left(\sqrt{13}\right)^2=13 & \\
+13=13 \;\longrightarrow\; \text{Yes.} & Equal.}
+
+\skill{Acute, right, or obtuse?}
+\ex{Classify the triangle with sides 7, 8 and 12.}{
+7+8=15>12 & The lengths make a triangle.\\
+7^2+8^2=49+64=113 & The two shorter sides.\\
+12^2=144 & The longest side.\\
+113<144 \;\longrightarrow\; \text{obtuse} & Less than means obtuse.}
+\ex{Classify the triangle with sides 10, 11 and 13.}{
+10^2+11^2=100+121=221 & $10+11>13$, so it is a triangle.\\
+13^2=169 & \\
+221>169 \;\longrightarrow\; \text{acute} & Greater than means acute.}
+\ex{Classify the triangle with sides 5, 7 and 9.}{
+5^2+7^2=25+49=74 & $5+7>9$\\
+9^2=81 & \\
+74<81 \;\longrightarrow\; \text{obtuse} & }
+\ex{Classify the triangle with sides 8, 11 and 13.}{
+8^2+11^2=64+121=185 & $8+11>13$\\
+13^2=169 & \\
+185>169 \;\longrightarrow\; \text{acute} & }
+\ex{Classify the triangle with sides 4, 5 and 10.}{
+4+5=9<10 & The short sides do not reach.\\
+\text{not a triangle} & Always check this first.}
+
+\skill{Find the missing side; triangles on a grid}
+\ex{A triangle has sides 6, 8 and $x$. The longest side is $x$, a whole number. For which $x$ is the triangle obtuse?}{
+6^2+8^2<x^2 & Obtuse means less than.\\
+100<x^2 \;\longrightarrow\; x>10 & Take the square root.\\
+x<6+8=14 & The lengths must make a triangle.\\
+x=11,\ 12,\ 13 & Whole numbers between 10 and 14.}
+\ex{The sides 9, 12 and $x$ make a right triangle. Find every value of $x$.}{
+9^2+12^2=x^2 \;\longrightarrow\; x=\sqrt{225}=15 & Case 1: $x$ is the hypotenuse.\\
+9^2+x^2=12^2 \;\longrightarrow\; x=\sqrt{63}=3\sqrt7 & Case 2: 12 is the hypotenuse.\\
+x=15 \ \text{ or } \ x=3\sqrt7 & }
+\exfig{The vertices are $A(1,1)$, $B(5,3)$, $C(3,7)$. Is $\triangle ABC$ a right triangle?}{
+AB^2=4^2+2^2=20 & Right 4, up 2.\\
+BC^2=2^2+4^2=20 & Left 2, up 4.\\
+AC^2=2^2+6^2=40 & Right 2, up 6.\\
+20+20=40 & $AB^2+BC^2=AC^2$\\
+\text{Yes.} & The right angle is at $B$.}{\begin{tikzpicture}[baseline=(current bounding box.center)]\begin{axis}[ctc,axis equal image,width=6cm,height=6cm,xmin=0,xmax=7,ymin=0,ymax=8,xtick={1,2,3,4,5,6},ytick={1,2,3,4,5,6,7},clip=false]\draw[navy,thick,fill=navy,fill opacity=.08,draw opacity=1] (axis cs:1,1)--(axis cs:5,3)--(axis cs:3,7)--cycle;\fill[navy] (axis cs:1,1) circle(1.6pt) node[anchor=53,inner sep=3pt,font=\small,text=navy]{$A$};\fill[navy] (axis cs:5,3) circle(1.6pt) node[anchor=162,inner sep=3pt,font=\small,text=navy]{$B$};\fill[navy] (axis cs:3,7) circle(1.6pt) node[anchor=270,inner sep=3pt,font=\small,text=navy]{$C$};\end{axis}\end{tikzpicture}}
+
+\begin{practice}
+\pr{Is it a right triangle? \; 6, 8, 10}{yes ($100=100$)}
+\pr{Is it a right triangle? \; 7, 9, 12}{no ($130\neq144$)}
+\pr{Is it a right triangle? \; 20, 21, 29}{yes ($841=841$)}
+\pr{Is it a right triangle? \; 3, $\sqrt7$, 4}{yes ($16=16$)}
+\pr{Classify: \; 5, 6, 10}{obtuse ($61<100$)}
+\pr{Classify: \; 9, 12, 14}{acute ($225>196$)}
+\pr{Classify: \; 12, 16, 20}{right ($400=400$)}
+\pr{Classify: \; 11, 13, 17}{acute ($290>289$)}
+\pr{Classify: \; 3, 5, 9}{not a triangle ($3+5<9$)}
+\pr{Classify: \; 6, 6, 8}{acute ($72>64$)}
+\pr{Sides 8, 15, $x$. The longest side is $x$, a whole number. For which $x$ is the triangle obtuse?}{$18, 19, 20, 21, 22$}
+\pr{Sides 8, 10, $x$ make a right triangle. Find every value of $x$.}{$x=6$ or $x=2\sqrt{41}$}
+\pr{Show that $(0,0)$, $(5,0)$, $(5,12)$ are the vertices of a right triangle. Find its area.}{$25+144=169$, so it is right; area 30 square units}
+\pr{Is the triangle with vertices $(0,0)$, $(4,2)$, $(1,8)$ a right triangle?}{yes ($20+45=65$)}
+\pr{Classify the triangle with vertices $(0,0)$, $(6,0)$, $(2,5)$.}{acute ($29+36=65>41$)}
+\end{practice}

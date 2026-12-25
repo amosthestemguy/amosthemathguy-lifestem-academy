@@ -1,0 +1,78 @@
+\topic{99}{Use Properties of Matrices}
+
+\begin{definitions}
+\defn{Matrix}{``A rectangular array of numbers enclosed by brackets or parentheses.''}{Archimedes Standards}
+\defn{Dimensions}{The number of rows, then the number of columns. A matrix with 2 rows and 3 columns is a $2\times3$ matrix (read ``2 by 3'').}{}
+\defn{Element}{One number in the matrix.}{}
+\defn{Identity matrix}{The matrix $I=\begin{bmatrix}1&0\\0&1\end{bmatrix}$. Multiplying by $I$ changes nothing.}{}
+\end{definitions}
+
+\skill{Add and subtract}
+\key{Add or subtract the numbers in the same position. The dimensions must be the same.}
+\ex{$\begin{bmatrix}2&-1\\0&3\end{bmatrix}+\begin{bmatrix}-4&5\\6&-2\end{bmatrix}$}{
+\begin{bmatrix}2+(-4)&-1+5\\0+6&3+(-2)\end{bmatrix} & Same dimensions, $2\times2$. Add matching positions.\\[14pt]
+\begin{bmatrix}-2&4\\6&1\end{bmatrix} & Simplify.}
+\ex{$\begin{bmatrix}1&2\end{bmatrix}+\begin{bmatrix}3&4\end{bmatrix}$}{
+\begin{bmatrix}1+3&2+4\end{bmatrix}=\begin{bmatrix}4&6\end{bmatrix} & $1\times2$ plus $1\times2$.}
+\ex{$\begin{bmatrix}5&3\\-1&7\end{bmatrix}-\begin{bmatrix}2&4\\-6&0\end{bmatrix}$}{
+\begin{bmatrix}5-2&3-4\\-1-(-6)&7-0\end{bmatrix}=\begin{bmatrix}3&-1\\5&7\end{bmatrix} & Subtract matching positions.}
+\ex{$2\begin{bmatrix}2&1&-3\end{bmatrix}$}{
+\begin{bmatrix}4&2&-6\end{bmatrix} & A number in front multiplies every element.}
+
+\Needspace{7.6cm}\skill{Translate a polygon with matrix addition}
+\key{Put each vertex in its own column: $x$ on top, $y$ below. To translate by $\langle a,b\rangle$, add a matrix with $a$ in every top spot and $b$ in every bottom spot.}
+\exfig{Translate $A(1,2)$, $B(4,-1)$, $C(3,3)$ by $\langle 2,-3\rangle$.}{
+\begin{array}{c}\;\,A\;\;\;\;B\;\;\;\;C\\\begin{bmatrix}1&4&3\\2&-1&3\end{bmatrix}\end{array} & Vertices in columns.\\[22pt]
+{}+\begin{bmatrix}2&2&2\\-3&-3&-3\end{bmatrix} & Add the translation matrix.\\[14pt]
+{}=\begin{bmatrix}3&6&5\\-1&-4&0\end{bmatrix} & Read the columns.\\[14pt]
+A'(3,-1),\,B'(6,-4),\,C'(5,0)}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.556cm,y=0.556cm,xmin=-1,xmax=7,ymin=-5,ymax=4,xtick distance=1,ytick distance=1,tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[thick,navy,fill=navy,fill opacity=.13](1,2)--(4,-1)--(3,3)--cycle;\fill[navy](1,2) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=338.199] at (1,2) {$A$};\fill[navy](4,-1) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=119.745] at (4,-1) {$B$};\fill[navy](3,3) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=258.69] at (3,3) {$C$};
+\draw[thick,orange,fill=orange,fill opacity=.13](3,-1)--(6,-4)--(5,0)--cycle;\fill[orange](3,-1) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=338.199] at (3,-1) {$A'$};\fill[orange](6,-4) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=119.745] at (6,-4) {$B'$};\fill[orange](5,0) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=258.69] at (5,0) {$C'$};
+\end{axis}\end{tikzpicture}}
+\ex{Translate $A(2,1)$, $B(5,1)$, $C(5,4)$ by $\langle -2,3\rangle$.}{
+\begin{bmatrix}2&5&5\\1&1&4\end{bmatrix}+\begin{bmatrix}-2&-2&-2\\3&3&3\end{bmatrix}=\begin{bmatrix}0&3&3\\4&4&7\end{bmatrix} & $A'(0,4)$, $B'(3,4)$, $C'(3,7)$}
+\ex{Translate $D(-1,0)$, $E(2,6)$ by $\langle 4,-5\rangle$.}{
+\begin{bmatrix}-1&2\\0&6\end{bmatrix}+\begin{bmatrix}4&4\\-5&-5\end{bmatrix}=\begin{bmatrix}3&6\\-5&1\end{bmatrix} & $D'(3,-5)$, $E'(6,1)$}
+
+\skill{Multiply matrices}
+\key{\textbf{Row times column.} Go across a row of the first matrix and down a column of the second. Multiply the pairs, then add. The columns of the first must equal the rows of the second: $(m\times n)(n\times p)=m\times p$.}
+\ex{$\begin{bmatrix}1&2\\3&-1\end{bmatrix}\begin{bmatrix}4&0\\-2&5\end{bmatrix}$}{
+\text{row 1, column 1: } 1(4)+2(-2)=0 & Top left.\\
+\text{row 1, column 2: } 1(0)+2(5)=10 & Top right.\\
+\text{row 2, column 1: } 3(4)+(-1)(-2)=14 & Bottom left.\\
+\text{row 2, column 2: } 3(0)+(-1)(5)=-5 & Bottom right.\\
+\begin{bmatrix}0&10\\14&-5\end{bmatrix} & Put each answer in its place.}
+\ex{$\begin{bmatrix}2&3\\1&4\end{bmatrix}\begin{bmatrix}5&1\\0&2\end{bmatrix}$}{
+\begin{bmatrix}2(5)+3(0)&2(1)+3(2)\\1(5)+4(0)&1(1)+4(2)\end{bmatrix}=\begin{bmatrix}10&8\\5&9\end{bmatrix} & Row times column, four times.}
+\ex{$\begin{bmatrix}0&-1\\1&0\end{bmatrix}\begin{bmatrix}3\\5\end{bmatrix}$}{
+\begin{bmatrix}0(3)+(-1)(5)\\1(3)+0(5)\end{bmatrix}=\begin{bmatrix}-5\\3\end{bmatrix} & $(2\times2)(2\times1)=2\times1$. The point $(3,5)$ moves to $(-5,3)$.}
+\ex{Can you multiply a $2\times3$ matrix by a $2\times2$ matrix?}{
+\text{No} & 3 columns, but 2 rows. $3\neq2$}
+
+\skill{Determinant of a $2\times2$ matrix}
+\key{$\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc$. \; If the determinant is 0, the matrix has no inverse.}
+\ex{$\det\begin{bmatrix}2&1\\3&4\end{bmatrix}$}{
+2(4)-1(3) & Down the diagonal, minus the other diagonal.\\
+5 & $8-3$}
+\ex{$\det\begin{bmatrix}5&-2\\1&3\end{bmatrix}$}{
+5(3)-(-2)(1)=15+2=17 & Watch the signs.}
+\ex{$\det\begin{bmatrix}4&2\\6&3\end{bmatrix}$}{
+4(3)-2(6)=0 & Determinant 0: this matrix has no inverse.}
+
+\begin{practice}
+\pr{\raggedright{}$\begin{bmatrix}1&2\end{bmatrix}+\begin{bmatrix}5&-6\end{bmatrix}$}{$\begin{bmatrix}6&-4\end{bmatrix}$}
+\pr{\raggedright{}$\begin{bmatrix}3&0\\-2&4\end{bmatrix}+\begin{bmatrix}1&7\\5&-4\end{bmatrix}$}{$\begin{bmatrix}4&7\\3&0\end{bmatrix}$}
+\pr{\raggedright{}$\begin{bmatrix}6&1\\2&-3\end{bmatrix}-\begin{bmatrix}4&5\\-1&-3\end{bmatrix}$}{$\begin{bmatrix}2&-4\\3&0\end{bmatrix}$}
+\pr{\raggedright{}$-3\begin{bmatrix}2&-1\\0&4\end{bmatrix}$}{$\begin{bmatrix}-6&3\\0&-12\end{bmatrix}$}
+\pr{\raggedright{}Give the dimensions of $\begin{bmatrix}1&0&5\\2&2&9\end{bmatrix}$.}{$2\times3$}
+\pr{\raggedright{}Can you add a $2\times2$ matrix and a $2\times3$ matrix?}{no}
+\pr{\raggedright{}Use matrix addition to translate $A(0,1)$, $B(4,2)$, $C(-1,5)$ by $\langle 3,-2\rangle$.}{$\begin{bmatrix}3&7&2\\-1&0&3\end{bmatrix}$: $A'(3,-1)$, $B'(7,0)$, $C'(2,3)$}
+\pr{\raggedright{}Use matrix addition to translate $P(-3,-3)$, $Q(2,4)$ by $\langle -1,6\rangle$.}{$\begin{bmatrix}-4&1\\3&10\end{bmatrix}$: $P'(-4,3)$, $Q'(1,10)$}
+\pr{\raggedright{}$\begin{bmatrix}1&3\\2&0\end{bmatrix}\begin{bmatrix}2&1\\4&-1\end{bmatrix}$}{$\begin{bmatrix}14&-2\\4&2\end{bmatrix}$}
+\pr{\raggedright{}$\begin{bmatrix}-1&2\\5&1\end{bmatrix}\begin{bmatrix}3&0\\1&6\end{bmatrix}$}{$\begin{bmatrix}-1&12\\16&6\end{bmatrix}$}
+\pr{\raggedright{}$\begin{bmatrix}1&0\\0&1\end{bmatrix}\begin{bmatrix}7&-2\\3&8\end{bmatrix}$}{$\begin{bmatrix}7&-2\\3&8\end{bmatrix}$}
+\pr{\raggedright{}$\begin{bmatrix}1&0\\0&-1\end{bmatrix}\begin{bmatrix}4\\6\end{bmatrix}$}{$\begin{bmatrix}4\\-6\end{bmatrix}$}
+\pr{\raggedright{}$\det\begin{bmatrix}6&2\\5&3\end{bmatrix}$}{8}
+\pr{\raggedright{}$\det\begin{bmatrix}-1&4\\2&-7\end{bmatrix}$}{$-1$}
+\pr{\raggedright{}$\det\begin{bmatrix}9&6\\3&2\end{bmatrix}$. Does the matrix have an inverse?}{0; no}
+\end{practice}

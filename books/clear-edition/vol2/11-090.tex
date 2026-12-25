@@ -1,0 +1,73 @@
+\providecommand{\mx}[1]{\vcenter{\vskip2pt\hbox{$\begin{bmatrix}#1\end{bmatrix}$}\vskip2pt}}% matrix
+\providecommand{\dtm}[1]{\vcenter{\vskip2pt\hbox{$\begin{vmatrix}#1\end{vmatrix}$}\vskip2pt}}% determinant
+\providecommand{\amx}[2]{\vcenter{\vskip2pt\hbox{$\left[\begin{array}{#1}#2\end{array}\right]$}\vskip2pt}}% augmented matrix
+\topic{90}{Scalar Multiplication and Matrix Properties}
+
+\begin{definitions}
+\defn{Scalar}{A single number that multiplies a matrix.}{}
+\defn{Scalar multiple}{The matrix $kA$: every entry of $A$ is multiplied by the number $k$.}{}
+\defn{Zero matrix}{A matrix in which every entry is 0. We write it $O$.}{}
+\end{definitions}
+
+\key{Multiply every entry by the number in front. \quad $k\mx{a&b\\c&d}=\mx{ka&kb\\kc&kd}$}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|l|}\hline
+\rowcolor{tint}\textbf{Property} ($A$, $B$, $C$ have the same dimensions)&\textbf{Rule}\\\hline
+Commutative property of addition&$A+B=B+A$\\\hline
+Associative property of addition&$(A+B)+C=A+(B+C)$\\\hline
+Zero matrix (additive identity)&$A+O=A$\\\hline
+Distributive property&$k(A+B)=kA+kB$\\\hline
+\end{tabular}\end{center}
+
+\skill{Multiplying by a scalar}
+\ex{Multiply: \; $3\mx{1&-2\\0&4}$}{
+\mx{3\cdot 1&3\cdot(-2)\\3\cdot 0&3\cdot 4} & Multiply every entry by 3.\\
+\mx{3&-6\\0&12} & Simplify each entry.}
+\ex{Multiply: \; $-2\mx{5&0\\-3&1}$}{
+\mx{-2\cdot 5&-2\cdot 0\\-2\cdot(-3)&-2\cdot 1}=\mx{-10&0\\6&-2} & Every sign changes.}
+\ex{Multiply: \; $\dfrac12\mx{6&-4\\8&10}$}{
+\mx{3&-2\\4&5} & Half of every entry.}
+\ex{Multiply: \; $0\mx{4&-7\\2&9}$}{
+\mx{0&0\\0&0} & 0 times any matrix is the zero matrix.}
+
+\skill{Multiply first, then add or subtract}
+\ex{Simplify: \; $2\mx{1&3\\4&0}+\mx{0&-2\\1&5}$}{
+\mx{2&6\\8&0}+\mx{0&-2\\1&5} & Multiply by 2 first (PEMDAS).\\
+\mx{2&4\\9&5} & Add position by position.}
+\ex{$A=\mx{1&2\\3&0}$, $B=\mx{0&-1\\2&4}$. Find $2A+3B$.}{
+\mx{2&4\\6&0}+\mx{0&-3\\6&12} & $2A$ and $3B$\\
+\mx{2&1\\12&12} & Add.}
+\ex{Use the same $A$ and $B$. Find $4A-B$.}{
+\mx{4&8\\12&0}-\mx{0&-1\\2&4}=\mx{4&9\\10&-4} & $8-(-1)=9$}
+
+\skill{Solving for a matrix}
+\ex{Solve for $X$: \; $3X=\mx{9&-6\\0&12}$}{
+X=\dfrac13\mx{9&-6\\0&12} & Undo ``times 3'': multiply by $\frac13$.\\
+X=\mx{3&-2\\0&4} & Divide every entry by 3.}
+\ex{Solve for $X$: \; $2X+\mx{1&3\\0&-2}=\mx{7&1\\4&6}$}{
+2X=\mx{7&1\\4&6}-\mx{1&3\\0&-2} & SADMEP: undo the addition first.\\
+2X=\mx{6&-2\\4&8} & Subtract.\\
+X=\mx{3&-1\\2&4} & Divide every entry by 2.}
+\ex{Solve for $X$: \; $5X-\mx{2&1\\-4&3}=\mx{8&-1\\9&12}$}{
+5X=\mx{8&-1\\9&12}+\mx{2&1\\-4&3}=\mx{10&0\\5&15} & Add to undo the subtraction.\\
+X=\mx{2&0\\1&3} & Divide every entry by 5.}
+
+\begin{practice}
+\pr{$4\mx{2&-1\\3&0}$}{$\mx{8&-4\\12&0}$}
+\pr{$-3\mx{1&4\\-2&-5}$}{$\mx{-3&-12\\6&15}$}
+\pr{$\dfrac14\mx{12&-8\\0&20}$}{$\mx{3&-2\\0&5}$}
+\pr{$0\mx{4&-7\\2&9}$}{$\mx{0&0\\0&0}$}
+\pr{$-1\mx{6&-2&0\\-9&1&5}$}{$\mx{-6&2&0\\9&-1&-5}$}
+\pr{$2\mx{1&3}+\mx{0&-2}$}{$\mx{2&4}$}
+\pr{$3\mx{2&0\\1&-1}-\mx{4&5\\-2&3}$}{$\mx{2&-5\\5&-6}$}
+\pr{$5\mx{1&2\\0&-1}+2\mx{-1&3\\4&0}$}{$\mx{3&16\\8&-5}$}
+\pr{$A=\mx{2&-3\\1&5}$, $B=\mx{0&4\\-2&1}$. Find $3A+2B$.}{$\mx{6&-1\\-1&17}$}
+\pr{Use the same $A$ and $B$. Find $A-4B$.}{$\mx{2&-19\\9&1}$}
+\pr{Name the property: \; $6(A+B)=6A+6B$}{distributive property}
+\pr{Name the property: \; $A+B=B+A$}{commutative property of addition}
+\pr{Solve for $X$: \; $4X=\mx{8&-4\\0&16}$}{$X=\mx{2&-1\\0&4}$}
+\pr{Solve for $X$: \; $-2X=\mx{10&6\\-8&0}$}{$X=\mx{-5&-3\\4&0}$}
+\pr{Solve for $X$: \; $2X+\mx{3&1\\-1&5}=\mx{9&1\\5&-3}$}{$X=\mx{3&0\\3&-4}$}
+\pr{Solve for $X$: \; $3X-\mx{1&2\\6&0}=\mx{5&-8\\0&12}$}{$X=\mx{2&-2\\2&4}$}
+\end{practice}

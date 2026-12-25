@@ -1,0 +1,162 @@
+\topic{75}{Use Medians and Altitudes}
+
+\begin{definitions}
+\defn{Median}{``A line segment that connects a vertex of a triangle to the midpoint of the opposite side, dividing that side into two equal parts.''}{Archimedes Standards}
+\defn{Centroid}{``The intersection point of the three medians of a triangle (sometimes referred to as the center of mass).''}{Archimedes Standards}
+\defn{Altitude (height)}{``The height of any figure is the perpendicular drawn from the vertex to the base.''}{Euclid, \emph{Elements}, Book VI, Def.~4}
+\plain{the perpendicular segment from a vertex to the line that contains the opposite side.}
+\defn{Orthocenter}{The point where the lines containing the three altitudes of a triangle meet.}{}
+\end{definitions}
+
+\key{The centroid $G$ is $\frac23$ of the way from each vertex to the opposite midpoint. On median \ensuremath{\overline{AD}}:
+\[AG=\tfrac23AD\qquad GD=\tfrac13AD\qquad AG=2\cdot GD\]}
+
+\skill{The centroid on a median}
+\exfig{$G$ is the centroid of $\triangle ABC$ and $AG=12$. Find $GD$ and $AD$.}{
+AG=2\cdot GD & The long part is at the vertex.\\
+12=2\cdot GD & \\
+GD=6 & Divide by 2.\\
+AD=12+6=18 & Whole median}{
+\begin{tikzpicture}
+\draw[thick,navy] (2.15,3.03)--(0,0)--(4.6,0)--cycle;
+\draw[thick,orange] (2.15,3.03)--(2.3,0);
+\draw[side] (0,0)--(3.38,1.51);
+\draw[side] (4.6,0)--(1.08,1.51);
+\draw[orange,thick] (1.15,0.1)--(1.15,-0.1);
+\draw[orange,thick] (3.45,0.1)--(3.45,-0.1);
+\node[font=\footnotesize,anchor=west,inner sep=2.5pt] at (2.2,2.02) {$12$};
+\fill[navy] (2.25,1.01) circle(1.5pt);
+\node[font=\footnotesize,anchor=272.77,inner sep=2.5pt] at (2.15,3.03) {$A$};
+\node[font=\footnotesize,anchor=24.15,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=156.75,inner sep=2.5pt] at (4.6,0) {$C$};
+\node[font=\footnotesize,anchor=92.77,inner sep=2.5pt] at (2.3,0) {$D$};
+\node[font=\footnotesize,anchor=200,inner sep=2.5pt] at (3.38,1.51) {$E$};
+\node[font=\footnotesize,anchor=340,inner sep=2.5pt] at (1.08,1.51) {$F$};
+\node[font=\footnotesize,anchor=155,inner sep=2.5pt] at (2.25,1.01) {$G$};
+\end{tikzpicture}}
+\ex{$AD$ is a median, $G$ is the centroid and $AD=21$. Find $AG$ and $GD$.}{
+AG=\tfrac23(21)=14 & \\
+GD=\tfrac13(21)=7 & Check: $14+7=21$}
+\ex{$AD$ is a median, $G$ is the centroid and $GD=4.5$. Find $AG$ and $AD$.}{
+AG=2(4.5)=9 & Twice the short part\\
+AD=3(4.5)=13.5 & Check: $9+4.5=13.5$}
+\ex{$AD$ is a median and $G$ is the centroid. $AG=4x$ and $GD=x+3$. Find $AD$.}{
+4x=2(x+3) & $AG=2\cdot GD$\\
+4x=2x+6,\quad x=3 & \\
+AD=4(3)+(3+3)=18 & $AG=12$ and $GD=6$}
+
+\skill{The centroid from coordinates}
+\key{Average the three $x$'s. Average the three $y$'s. \quad $G=\left(\dfrac{x_1+x_2+x_3}{3},\dfrac{y_1+y_2+y_3}{3}\right)$}
+\exfig{Find the centroid of $A(-2,1)$, $B(4,7)$, $C(7,-2)$.}{
+x=\tfrac{-2+4+7}{3}=\tfrac93=3 & Average the $x$'s.\\
+y=\tfrac{1+7+(-2)}{3}=\tfrac63=2 & Average the $y$'s.\\
+G=(3,2) & }{
+\begin{tikzpicture}\begin{axis}[ctc,axis equal image,width=5.4cm,height=5.4cm,xmin=-3,xmax=9,ymin=-3,ymax=8,xtick distance=2,ytick distance=2,clip=false,xlabel style={anchor=west},ylabel style={anchor=south}]
+\draw[thick,navy] (axis cs:-2,1)--(axis cs:4,7)--(axis cs:7,-2)--cycle;
+\draw[orange,thick] (axis cs:-2,1)--(axis cs:5.5,2.5);
+\draw[orange,thick] (axis cs:4,7)--(axis cs:2.5,-0.5);
+\draw[orange,thick] (axis cs:7,-2)--(axis cs:1,4);
+\fill[navy] (axis cs:-2,1) circle(1.6pt);
+\node[font=\scriptsize,anchor=340,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:-2,1) {$A$};
+\fill[navy] (axis cs:4,7) circle(1.6pt);
+\node[font=\scriptsize,anchor=225,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:4,7) {$B$};
+\fill[navy] (axis cs:7,-2) circle(1.6pt);
+\node[font=\scriptsize,anchor=180,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:7,-2) {$C$};
+\fill[navy] (axis cs:3,2) circle(1.6pt);
+\node[font=\scriptsize,anchor=230,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:3,2) {$G$};
+\end{axis}\end{tikzpicture}}
+\ex{Find the centroid of $(2,1)$, $(8,3)$, $(5,11)$.}{
+G=\left(\tfrac{2+8+5}{3},\tfrac{1+3+11}{3}\right)=(5,5) & $\frac{15}{3}$ and $\frac{15}{3}$}
+\ex{The centroid is $(3,4)$. Two vertices are $(1,2)$ and $(6,3)$. Find the third vertex $(x,y)$.}{
+1+6+x=3(3)\;\longrightarrow\;x=2 & The three $x$'s add to $3\times 3=9$.\\
+2+3+y=3(4)\;\longrightarrow\;y=7 & The three $y$'s add to $3\times 4=12$.\\
+(2,7) & }
+
+\skill{Altitudes and the orthocenter}
+\key{Find the equations of two altitudes. The slope of an altitude is the negative reciprocal of the slope of the side. The orthocenter is where the two lines cross.}
+\exfig{Find the orthocenter of $A(0,0)$, $B(6,0)$, $C(2,4)$.}{
+\text{from }C:\ x=2 & \ensuremath{\overline{AB}} is horizontal, so this altitude is vertical.\\
+\text{slope }\ensuremath{\overline{BC}}=\tfrac{4-0}{2-6}=-1 & New slope: 1\\
+\text{from }A:\ y=x & Through $(0,0)$, slope 1\\
+x=2,\ y=2 & Put $x=2$ in $y=x$.\\
+H=(2,2) & }{
+\begin{tikzpicture}\begin{axis}[ctc,axis equal image,width=5.8cm,height=5.8cm,xmin=-1,xmax=7,ymin=-1,ymax=5,xtick distance=2,ytick distance=2,clip=false,xlabel style={anchor=west},ylabel style={anchor=south}]
+\draw[thick,navy] (axis cs:0,0)--(axis cs:6,0)--(axis cs:2,4)--cycle;
+\draw[orange,thick] (axis cs:2,0)--(axis cs:2,4);
+\draw[orange,thick] (axis cs:0,0)--(axis cs:3,3);
+\fill[navy] (axis cs:0,0) circle(1.6pt);
+\node[font=\scriptsize,anchor=45,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:0,0) {$A$};
+\fill[navy] (axis cs:6,0) circle(1.6pt);
+\node[font=\scriptsize,anchor=225,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:6,0) {$B$};
+\fill[navy] (axis cs:2,4) circle(1.6pt);
+\node[font=\scriptsize,anchor=225,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:2,4) {$C$};
+\fill[navy] (axis cs:2,2) circle(1.6pt);
+\node[font=\scriptsize,anchor=170,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:2,2) {$H$};
+\end{axis}\end{tikzpicture}}
+\ex{Find the orthocenter of $A(0,0)$, $B(4,0)$, $C(1,3)$.}{
+\text{from }C:\ x=1 & Vertical line through $(1,3)$\\
+\text{slope }\ensuremath{\overline{BC}}=\tfrac{3-0}{1-4}=-1,\quad\text{from }A:\ y=x & New slope: 1\\
+H=(1,1) & }
+\exfig{Find the orthocenter of $A(0,0)$, $B(8,0)$, $C(2,3)$.}{
+\text{from }C:\ x=2 & \\
+\text{slope }\ensuremath{\overline{BC}}=\tfrac{3-0}{2-8}=-\tfrac12 & New slope: 2\\
+\text{from }A:\ y=2x & \\
+H=(2,4) & Outside, because the triangle is obtuse.}{
+\begin{tikzpicture}\begin{axis}[ctc,axis equal image,width=5.8cm,height=5.8cm,xmin=-1,xmax=9,ymin=-1,ymax=6,xtick distance=2,ytick distance=2,clip=false,xlabel style={anchor=west},ylabel style={anchor=south}]
+\draw[thick,navy] (axis cs:0,0)--(axis cs:8,0)--(axis cs:2,3)--cycle;
+\draw[orange,thick] (axis cs:2,0)--(axis cs:2,5);
+\draw[orange,thick] (axis cs:0,0)--(axis cs:2.5,5);
+\fill[navy] (axis cs:0,0) circle(1.6pt);
+\node[font=\scriptsize,anchor=45,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:0,0) {$A$};
+\fill[navy] (axis cs:8,0) circle(1.6pt);
+\node[font=\scriptsize,anchor=225,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:8,0) {$B$};
+\fill[navy] (axis cs:2,3) circle(1.6pt);
+\node[font=\scriptsize,anchor=200,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:2,3) {$C$};
+\fill[navy] (axis cs:2,4) circle(1.6pt);
+\node[font=\scriptsize,anchor=180,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:2,4) {$H$};
+\end{axis}\end{tikzpicture}}
+\exfig{A right triangle has legs 9 and 12 and hypotenuse 15. Find the altitude $h$ to the hypotenuse.}{
+\text{area}=\tfrac12(9)(12)=54 & Legs as base and height\\
+\tfrac12(15)h=54 & Hypotenuse as base\\
+h=\tfrac{108}{15}=7.2 & Multiply by 2. Divide by 15.}{
+\begin{tikzpicture}
+\draw[thick,navy] (1.66,2.21)--(0,0)--(4.6,0)--cycle;
+\draw[thick,orange] (1.66,2.21)--(1.66,0);
+\draw[side] (1.54,2.05)--(1.7,1.93)--(1.82,2.09);
+\draw[side] (1.66,0.2)--(1.86,0.2)--(1.86,0);
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (0.83,1.1) {$9$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (3.13,1.1) {$12$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (2.3,0) {$15$};
+\node[font=\footnotesize,anchor=west,inner sep=2.5pt] at (1.66,1.1) {$h$};
+\end{tikzpicture}}
+
+\begin{practice}
+\pr{$G$ is the centroid on median \ensuremath{\overline{AD}}, and $AG=10$. Find $GD$.}{5}
+\pr{$G$ is the centroid on median \ensuremath{\overline{AD}}, and $AD=33$. Find $AG$ and $GD$.}{22 and 11}
+\pr{$G$ is the centroid. Find $x$.\par\smallskip{\centering
+\begin{tikzpicture}
+\draw[thick,navy] (1.59,2.24)--(0,0)--(3.4,0)--cycle;
+\draw[thick,orange] (1.59,2.24)--(1.7,0);
+\draw[orange,thick] (0.85,0.1)--(0.85,-0.1);
+\draw[orange,thick] (2.55,0.1)--(2.55,-0.1);
+\node[font=\footnotesize,anchor=west,inner sep=2.5pt] at (1.63,1.49) {$x$};
+\node[font=\footnotesize,anchor=west,inner sep=2.5pt] at (1.68,0.37) {$8$};
+\fill[navy] (1.66,0.75) circle(1.5pt);
+\node[font=\footnotesize,anchor=272.77,inner sep=2.5pt] at (1.59,2.24) {$A$};
+\node[font=\footnotesize,anchor=24.15,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=156.75,inner sep=2.5pt] at (3.4,0) {$C$};
+\node[font=\footnotesize,anchor=92.77,inner sep=2.5pt] at (1.7,0) {$D$};
+\node[font=\footnotesize,anchor=180,inner sep=2.5pt] at (1.66,0.75) {$G$};
+\end{tikzpicture}\par}}{16}
+\pr{$G$ is the centroid on median \ensuremath{\overline{AD}}. $AG=6x$ and $GD=2x+5$. Find $x$ and $AD$.}{$x=5$; 45}
+\pr{Find the centroid of $(-2,1)$, $(4,5)$, $(1,-3)$.}{$(1,1)$}
+\pr{Find the centroid of $(2,5)$, $(-4,1)$, $(8,0)$.}{$(2,2)$}
+\pr{Find the centroid of $(0,0)$, $(12,0)$, $(6,9)$.}{$(6,3)$}
+\pr{The centroid is $(2,3)$. Two vertices are $(0,0)$ and $(5,1)$. Find the third.}{$(1,8)$}
+\pr{Find the orthocenter of $(0,0)$, $(10,0)$, $(4,6)$.}{$(4,4)$}
+\pr{Find the orthocenter of $(0,0)$, $(6,0)$, $(3,9)$.}{$(3,1)$}
+\pr{Find the orthocenter of the right triangle $(0,0)$, $(5,0)$, $(0,7)$.}{$(0,0)$, the vertex of the right angle}
+\pr{Find the orthocenter of $(0,0)$, $(9,0)$, $(3,2)$.}{$(3,9)$}
+\pr{A right triangle has legs 6 and 8. Find the altitude to the hypotenuse.}{4.8}
+\pr{A triangle has area $40\text{ cm}^2$ and base 16 cm. Find the altitude to that base.}{5 cm}
+\end{practice}

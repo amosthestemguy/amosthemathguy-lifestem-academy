@@ -1,0 +1,88 @@
+\topic{43}{General Form: Identifying Conics}
+
+\begin{definitions}
+\defn{General form}{$Ax^2+Bxy+Cy^2+Dx+Ey+F=0$. Every conic section can be written this way.}{}
+\defn{Discriminant}{The number $B^2-4AC$. It tells which conic you have.}{}
+\end{definitions}
+
+\key{No $xy$ term: look at $A$ and $C$, the numbers in front of $x^2$ and $y^2$. \; With an $xy$ term: find $B^2-4AC$.}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|l|l|}\hline
+\rowcolor{tint}\textbf{Conic}&\textbf{No $xy$ term}&\textbf{Discriminant}\\\hline
+Circle&$A=C$&$B^2-4AC<0$ (with $B=0$ and $A=C$)\\\hline
+Ellipse&$A\ne C$, same sign&$B^2-4AC<0$\\\hline
+Parabola&only one squared term&$B^2-4AC=0$\\\hline
+Hyperbola&$A$ and $C$ have opposite signs&$B^2-4AC>0$\\\hline
+\end{tabular}
+
+\smallskip In special cases the graph is only a point, one or two lines, or nothing. Completing the square shows this.\end{center}
+
+\skill{No $xy$ term}
+\ex{Identify the conic: $3x^2+3y^2-6x+12y=0$}{
+A=3,\quad C=3 & Read the numbers in front of $x^2$ and $y^2$.\\
+A=C & They are equal.\\
+\text{Circle} & Check: $(x-1)^2+(y+2)^2=5$}
+\ex{Identify the conic: $x^2+4y^2-2x+16y+1=0$}{
+A=1,\quad C=4 \;\longrightarrow\; \text{ellipse} & Same sign, not equal.}
+\ex{Identify the conic: $x^2-4y+8=0$}{
+A=1,\quad C=0 \;\longrightarrow\; \text{parabola} & Only $x$ is squared.}
+\ex{Identify the conic: $4x^2-y^2+8x+2y-1=0$}{
+A=4,\quad C=-1 \;\longrightarrow\; \text{hyperbola} & Opposite signs.}
+\ex{Identify the conic: $y^2=16-x^2$}{
+x^2+y^2-16=0 & Move everything to one side first.\\
+A=1,\quad C=1 \;\longrightarrow\; \text{circle} & Equal.}
+
+\skill{With an $xy$ term: the discriminant}
+\ex{Identify the conic: $x^2+4xy+4y^2+x-3=0$}{
+A=1,\quad B=4,\quad C=4 & $B$ is in front of $xy$.\\
+B^2-4AC=16-4(1)(4)=0 & \\
+\text{Parabola} & The discriminant is 0.}
+\ex{Identify the conic: $2x^2+xy+3y^2-5=0$}{
+B^2-4AC=1-4(2)(3)=-23 \;\longrightarrow\; \text{ellipse} & Less than 0.}
+\ex{Identify the conic: $xy=1$}{
+B^2-4AC=1-4(0)(0)=1 \;\longrightarrow\; \text{hyperbola} & $A=0$, $B=1$, $C=0$. Greater than 0.}
+\ex{Identify the conic: $2x^2+3xy+2y^2-5=0$}{
+B^2-4AC=9-4(2)(2)=-7 \;\longrightarrow\; \text{ellipse} & $A=C$, but there is an $xy$ term. Not a circle.}
+
+\skill{Identify and describe}
+\exfig{Identify and describe $9x^2+4y^2-18x+16y-11=0$.}{
+A=9,\quad C=4 & Same sign, not equal: \textbf{ellipse}.\\
+9(x-1)^2+4(y+2)^2=36 & Added $9\cdot1$ and $4\cdot4$ to 11.\\
+\dfrac{(x-1)^2}{4}+\dfrac{(y+2)^2}{9}=1 \rule[-11pt]{0pt}{28pt}& Divide by 36.\\
+\text{Center }(1,-2) & $a=3$, $b=2$, tall.}{\begin{tikzpicture}\begin{axis}[ctc,axis equal image,scale only axis,width=3.5cm,height=3.5cm,xmin=-2.4,xmax=4.4,ymin=-5.6,ymax=2.4,xtick distance=1,ytick distance=1,clip mode=individual,tick label style={font=\tiny}]\addplot[,domain=0:360,samples=140,variable=t]({1+2*cos(t)},{-2+3*sin(t)});\addplot[only marks,mark=*,mark size=1.6pt,orange,mark options={fill=orange}] coordinates{(1,-2)};\end{axis}\end{tikzpicture}}
+\exfig{Identify and describe $4x^2-y^2+8x+2y-1=0$.}{
+A=4,\quad C=-1 & Opposite signs: \textbf{hyperbola}.\\
+4(x+1)^2-(y-1)^2=4 & Added $4\cdot1$, subtracted 1.\\
+(x+1)^2-\dfrac{(y-1)^2}{4}=1 \rule[-11pt]{0pt}{28pt}& Divide by 4.\\
+\text{Center }(-1,1) & $a=1$, opens left and right.\\
+(0,1),\;(-2,1) & Vertices.}{\begin{tikzpicture}\begin{axis}[ctc,axis equal image,scale only axis,width=3.7cm,height=3.7cm,xmin=-5,xmax=3,ymin=-4,ymax=6,xtick distance=1,ytick distance=2,clip mode=individual,tick label style={font=\tiny}]\addplot[dashed,orange,thin] coordinates{(-3.5,-4)(1.5,6)};\addplot[dashed,orange,thin] coordinates{(-3.5,6)(1.5,-4)};\addplot[navy,thick] coordinates{(1.6926,-4)(1.4956,-3.5729)(1.3155,-3.1769)(1.1512,-2.8092)(1.0014,-2.4674)(0.8653,-2.1491)(0.7418,-1.8522)(0.6301,-1.5747)(0.5295,-1.3146)(0.4392,-1.0702)(0.3588,-0.8399)(0.2875,-0.622)(0.225,-0.4152)(0.1708,-0.218)(0.1246,-0.0291)(0.086,0.1529)(0.0548,0.3291)(0.0307,0.5008)(0.0136,0.6691)(0.0034,0.8351)(0,1)(0.0034,1.1649)(0.0136,1.3309)(0.0307,1.4992)(0.0548,1.6709)(0.086,1.8471)(0.1246,2.0291)(0.1708,2.218)(0.225,2.4152)(0.2875,2.622)(0.3588,2.8399)(0.4392,3.0702)(0.5295,3.3146)(0.6301,3.5747)(0.7418,3.8522)(0.8653,4.1491)(1.0014,4.4674)(1.1512,4.8092)(1.3155,5.1769)(1.4956,5.5729)(1.6926,6)};\addplot[navy,thick] coordinates{(-3.6926,-4)(-3.4956,-3.5729)(-3.3155,-3.1769)(-3.1512,-2.8092)(-3.0014,-2.4674)(-2.8653,-2.1491)(-2.7418,-1.8522)(-2.6301,-1.5747)(-2.5295,-1.3146)(-2.4392,-1.0702)(-2.3588,-0.8399)(-2.2875,-0.622)(-2.225,-0.4152)(-2.1708,-0.218)(-2.1246,-0.0291)(-2.086,0.1529)(-2.0548,0.3291)(-2.0307,0.5008)(-2.0136,0.6691)(-2.0034,0.8351)(-2,1)(-2.0034,1.1649)(-2.0136,1.3309)(-2.0307,1.4992)(-2.0548,1.6709)(-2.086,1.8471)(-2.1246,2.0291)(-2.1708,2.218)(-2.225,2.4152)(-2.2875,2.622)(-2.3588,2.8399)(-2.4392,3.0702)(-2.5295,3.3146)(-2.6301,3.5747)(-2.7418,3.8522)(-2.8653,4.1491)(-3.0014,4.4674)(-3.1512,4.8092)(-3.3155,5.1769)(-3.4956,5.5729)(-3.6926,6)};\addplot[only marks,mark=*,mark size=1.6pt,orange,mark options={fill=orange}] coordinates{(-1,1)};\addplot[only marks,mark=*,mark size=1.6pt,orange,mark options={fill=orange}] coordinates{(0,1)};\addplot[only marks,mark=*,mark size=1.6pt,orange,mark options={fill=orange}] coordinates{(-2,1)};\end{axis}\end{tikzpicture}}
+\exfig{Identify and describe $y^2-8x+6y+1=0$.}{
+A=0,\quad C=1 & Only $y$ is squared: \textbf{parabola}.\\
+y^2+6y+9=8x-1+9 & Add 9 to both sides.\\
+(y+3)^2=8(x+1) & Factor out 8.\\
+\text{Vertex }(-1,-3),\;p=2 & Opens right.\\
+\text{Focus }(1,-3) & $-1+2=1$}{\begin{tikzpicture}\begin{axis}[ctc,axis equal image,scale only axis,width=3.8cm,height=3.8cm,xmin=-4,xmax=6,ymin=-10,ymax=4.4,xtick distance=2,ytick distance=2,clip mode=individual,tick label style={font=\tiny}]\addplot[navy,thick] coordinates{(5,-9.9282)(4.415,-9.5818)(3.86,-9.2354)(3.335,-8.889)(2.84,-8.5426)(2.375,-8.1962)(1.94,-7.8497)(1.535,-7.5033)(1.16,-7.1569)(0.815,-6.8105)(0.5,-6.4641)(0.215,-6.1177)(-0.04,-5.7713)(-0.265,-5.4249)(-0.46,-5.0785)(-0.625,-4.7321)(-0.76,-4.3856)(-0.865,-4.0392)(-0.94,-3.6928)(-0.985,-3.3464)(-1,-3)(-0.985,-2.6536)(-0.94,-2.3072)(-0.865,-1.9608)(-0.76,-1.6144)(-0.625,-1.2679)(-0.46,-0.9215)(-0.265,-0.5751)(-0.04,-0.2287)(0.215,0.1177)(0.5,0.4641)(0.815,0.8105)(1.16,1.1569)(1.535,1.5033)(1.94,1.8497)(2.375,2.1962)(2.84,2.5426)(3.335,2.889)(3.86,3.2354)(4.415,3.5818)(5,3.9282)};\addplot[dashed,orange] coordinates{(-3,-10)(-3,4)};\addplot[only marks,mark=*,mark size=1.6pt,orange,mark options={fill=orange}] coordinates{(-1,-3)};\addplot[only marks,mark=*,mark size=1.6pt,orange,mark options={fill=orange}] coordinates{(1,-3)};\node[right=2pt,font=\scriptsize,inner sep=2.5pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:1,-3) {$F$};\end{axis}\end{tikzpicture}}
+\ex{Describe the graph of $4x^2+9y^2-16x+18y+25=0$.}{
+4(x-2)^2+9(y+1)^2=-25+16+9=0 & Complete the squares.\\
+x=2,\quad y=-1 & Both squares must be 0.\\
+\text{One point: }(2,-1) & A special case, not an ellipse.}
+
+\begin{practice}
+\pr{Identify: $x^2+y^2=16$}{circle}
+\pr{Identify: $\dfrac{x^2}{9}+\dfrac{y^2}{4}=1$}{ellipse}
+\pr{Identify: $y=x^2$}{parabola}
+\pr{Identify: $x^2-y^2=1$}{hyperbola}
+\pr{Identify: $3x^2+3y^2-12=0$}{circle}
+\pr{Identify: $4x^2-y^2=16$}{hyperbola}
+\pr{Identify: $2x^2+5y^2-8x+10y-7=0$}{ellipse}
+\pr{Identify: $y^2+3x-2y+7=0$}{parabola}
+\pr{Find $B^2-4AC$ and identify:\newline $x^2+2xy+y^2-4x=0$}{0; parabola}
+\pr{Find $B^2-4AC$ and identify:\newline $x^2+5xy+2y^2-9=0$}{17; hyperbola}
+\pr{Find $B^2-4AC$ and identify:\newline $5x^2+6xy+5y^2-8=0$}{$-64$; ellipse}
+\pr{Identify and write in standard form:\newline $x^2+y^2-4x+6y-12=0$}{circle; $(x-2)^2+(y+3)^2=25$}
+\pr{Identify and write in standard form:\newline $x^2+9y^2+4x-18y+4=0$}{ellipse; $\frac{(x+2)^2}{9}+(y-1)^2=1$}
+\pr{Identify and write in standard form:\newline $9x^2-4y^2+36x-8y-4=0$}{hyperbola; $\frac{(x+2)^2}{4}-\frac{(y+1)^2}{9}=1$}
+\pr{Identify and write in standard form:\newline $x^2-6x-4y+1=0$}{parabola; $(x-3)^2=4(y+2)$}
+\pr{Describe the graph:\newline $x^2+y^2+4x-10y+29=0$}{one point: $(-2,5)$}
+\end{practice}

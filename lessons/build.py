@@ -3,6 +3,7 @@
 # Own voice: AUDIO=/path/recording.m4a python build.py 001-factoring-quadratics lesson-amos.json
 #   each item then has "clip":[start,end] in seconds of the recording ("room" is a silent stretch used for pauses). Cut only in quiet gaps.
 #   "pre" on a slide is spoken before its first item appears. Output files end in the part after "lesson" (-amos).
+#   layout "grid": each item has "cells" (text, or {t,s}); slide has "cols", optional "rows" (fill down first) and "fs" (font size).
 # Needs piper-tts, playwright's node package, ffmpeg, python-pptx. Voice "joe" is CC0, so it may be used on YouTube.
 # "say" is what the voice reads ("eigh" makes it say the letter a). "t" is what the slide shows.
 import sys,os,json,re,html,subprocess,wave,tempfile
@@ -39,6 +40,7 @@ h1{{position:absolute;left:120px;top:84px;font-size:76px;line-height:1.1;font-we
 main{{position:absolute;left:120px;right:120px;top:220px;bottom:130px;display:flex;flex-direction:column;justify-content:center;gap:44px}}.top{{position:absolute;right:120px;top:90px;font-size:60px}}
 .huge{{font-size:190px;line-height:1.2}}.big{{font-size:112px}}.mid{{font-size:76px}}.step{{font-size:72px}}.note{{font-size:46px;color:#dbe3ff}}
 main.cards{{flex-direction:row;align-items:center;gap:60px}}.card{{flex:1;background:#16317f;border-radius:20px;padding:56px;height:520px;display:flex;flex-direction:column;justify-content:center;gap:28px}}.card h2{{font-size:46px;color:#dbe3ff;font-weight:600}}.card .v{{font-size:140px;line-height:1.15;white-space:nowrap}}.card p{{font-size:42px;color:#dbe3ff;font-weight:500}}.card .v.long{{font-size:92px}}
+main.grid{{display:grid;align-content:center;gap:26px 56px}}.cell p{{font-size:.62em;color:#dbe3ff;font-weight:500}}
 .title h1{{position:static;font-size:132px}}.title main{{top:120px}}.off{{visibility:hidden}}'''
 def page(s,n):
     items=''
@@ -46,9 +48,14 @@ def page(s,n):
         if s.get('layout')=='cards':
             long=len(re.sub(r'[{}$^]|[abcg]:','',it['t']))>12
             items+=f'<div class="card it" data-i="{i}"><h2 data-t="h">{html.escape(it["h"])}</h2><div class="v{" long" if long else ""}" data-t="t">{hx(it["t"])}</div>{"<p data-t=s>"+html.escape(it["s"])+"</p>" if it.get("s") else ""}</div>'
+        elif s.get('layout')=='grid':
+            for c,x in enumerate(it['cells']):
+                x=x if isinstance(x,dict) else {'t':x};items+=f'<div class="it cell" data-i="{i}"><div data-t="c{c}">{hx(x["t"])}</div>'+(f'<p data-t="n{c}">{hx(x["s"])}</p>' if x.get('s') else '')+'</div>'
         else:items+=f'<div class="it {it.get("k","mid")}" data-i="{i}" data-t="t">{hx(it["t"])}</div>'
+    gs=''
+    if s.get('layout')=='grid':gs=f' style="grid-template-columns:repeat({s["cols"]},auto);font-size:{s.get("fs",60)}px'+(f';grid-template-rows:repeat({s["rows"]},auto);grid-auto-flow:column;gap:14px 40px' if s.get('rows') else '')+'"'
     lay=s.get('layout','');h=f'<h1 data-t="title">{html.escape(s["title"])}</h1>'
-    return f'<body class="{lay if lay=="title" else ""}">{h if lay!="title" else ""}{"<div class=top data-t=top>"+hx(s["top"])+"</div>" if s.get("top") else ""}<main class="{lay}">{h if lay=="title" else ""}{items}</main><div class="brand" data-t="brand">Counting to Calculus</div><div class="bar" style="width:{100*n/len(J["slides"])}%"></div></body>'
+    return f'<body class="{lay if lay=="title" else ""}">{h if lay!="title" else ""}{"<div class=top data-t=top>"+hx(s["top"])+"</div>" if s.get("top") else ""}<main class="{lay}"{gs}>{h if lay=="title" else ""}{items}</main><div class="brand" data-t="brand">Counting to Calculus</div><div class="bar" style="width:{100*n/len(J["slides"])}%"></div></body>'
 th=J['thumb'];thumb=f'<body><div style="padding:110px 120px"><div style="font-size:120px;font-weight:900;color:#F5B70A;line-height:1">{th[0]}</div><div style="font-size:300px;line-height:1.35;white-space:nowrap;margin-top:60px">{hx(th[1])}</div><div style="font-size:104px;font-weight:800;margin-top:50px">{th[2]}</div></div></body>'
 json.dump(dict(css=CSS,pages=[page(s,n+1) for n,s in enumerate(J['slides'])],counts=[len(s['items']) for s in J['slides']],thumb=thumb,out=str(W),thumbOut=str(D/'thumbnail.png')),open(W/'p.json','w'))
 (W/'r.js').write_text('''const{chromium}=require('playwright'),fs=require('fs');(async()=>{const P=JSON.parse(fs.readFileSync(process.argv[2])),b=await chromium.launch(),geo=[];
@@ -91,7 +98,7 @@ for j,(n,k,it,last) in enumerate(steps):
 con+=f"file 's{n}_{k}.png'\n";(W/'c.txt').write_text(con)
 with wave.open(str(W/'v.wav'),'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes(bytes(pcm))
 name=D.name+SUF
-subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-i',str(W/'c.txt'),'-i',str(W/'v.wav'),'-vf','fps=30,format=yuv420p','-af','loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000','-c:v','libx264','-preset','veryfast','-crf','18','-tune','stillimage','-c:a','aac','-b:a','160k','-t',f'{len(pcm)/2/sr:.3f}','-movflags','+faststart',str(D/f'{name}.mp4')],check=True)
+subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-i',str(W/'c.txt'),'-i',str(W/'v.wav'),'-vf','fps=10,format=yuv420p','-af','loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000','-c:v','libx264','-preset','veryfast','-crf','18','-tune','stillimage','-c:a','aac','-b:a','160k','-t',f'{len(pcm)/2/sr:.3f}','-movflags','+faststart',str(D/f'{name}.mp4')],check=True)
 def ts(t):return f'{int(t//3600):02}:{int(t//60)%60:02}:{int(t)%60:02},{int(t*1000)%1000:03}'
 srt=[]
 for a,b,t in cues:
@@ -103,16 +110,16 @@ from pptx import Presentation
 from pptx.util import Emu,Pt
 from pptx.dml.color import RGBColor
 from pptx.enum.text import MSO_ANCHOR
-E=6350;P=Presentation();P.slide_width=Emu(1920*E);P.slide_height=Emu(1080*E);geo=json.load(open(W/'geo.json'));rgb=lambda h:RGBColor.from_string(h.lstrip('#'))
+E=6350;P=Presentation();P.slide_width=Emu(1920*E);P.slide_height=Emu(1080*E);geo=json.load(open(W/'geo.json'));cell=lambda it,f:(lambda x:(x if isinstance(x,dict) else {'t':x})['t' if f[0]=='c' else 's'])(it['cells'][int(f[1:])]);rgb=lambda h:RGBColor.from_string(h.lstrip('#'))
 for s,g in zip(J['slides'],geo):
     S=P.slides.add_slide(P.slide_layouts[5]);S.background.fill.solid();S.background.fill.fore_color.rgb=rgb('#0B2470')
     for c in g['c']:
         b=S.shapes.add_shape(5,*[Emu(int(v*E)) for v in c]);b.adjustments[0]=.05;b.fill.solid();b.fill.fore_color.rgb=rgb('#16317f');b.line.fill.background()
     for t in g['t']:
-        f=t['f'];it=s['items'][t['i']] if t['i']>=0 else None;src=s['title'] if f=='title' else 'Counting to Calculus' if f=='brand' else s['top'] if f=='top' else it[f]
+        f=t['f'];it=s['items'][t['i']] if t['i']>=0 else None;src=s['title'] if f=='title' else 'Counting to Calculus' if f=='brand' else s['top'] if f=='top' else cell(it,f) if f[0] in 'cn' and f[1:].isdigit() else it[f];f='t' if f[0]=='c' and f[1:].isdigit() else 's' if f[0]=='n' and f[1:].isdigit() else f
         box=S.shapes.title if f=='title' else S.shapes.add_textbox(0,0,0,0);box.left,box.top,box.width,box.height=[Emu(int(v*E)) for v in(t['x'],t['y'],max(t['w'],t['sw'])+(60 if f in('t','top') else 0),t['h'])]
         F=box.text_frame;F.margin_left=F.margin_right=F.margin_top=F.margin_bottom=0;F.word_wrap=True;F.vertical_anchor=MSO_ANCHOR.MIDDLE;p=F.paragraphs[0];p.alignment=1
-        for tx,m,c,sup in (runs(src) if f in('t','top') else [(src,0,None,False)]):
+        for tx,m,c,sup in (runs(src) if f in('t','top') or (it and 'cells' in it) else [(src,0,None,False)]):
             for seg in (re.findall(r'[a-z]+|[^a-z]+',tx) if m else [tx]):
                 r=p.add_run();r.text=seg;r.font.size=Pt(t['z']*.5*(1.0 if m else .95));r.font.name='Cambria' if m else 'Arial';r.font.bold=f=='title';r.font.italic=bool(m and len(seg)==1 and seg.isalpha());r.font.color.rgb=rgb(COL[c] if c else '#dbe3ff' if f in('h','s','brand') or (it and it.get('k')=='note') else '#ffffff')
                 if sup:r.font._element.set('baseline','30000')

@@ -1,0 +1,98 @@
+\chap[Precalculus]{5}{Trigonometric Equations and Identities}
+\topic{26}{Solving Trigonometric Equations with Identities}
+
+\begin{definitions}
+\defn{Equation}{``A mathematical sentence that relates two equal expressions with an equal sign.''}{Archimedes Standards}
+\defn{Identity}{An equation that is true for every value of the variable where both sides are defined.}{}
+\plain{an identity is always true, like $\sin^2x+\cos^2x=1$. An ordinary equation is true only for some angles.}
+\defn{Verify an identity}{Change one side, one step at a time, until it is the same as the other side.}{}
+\end{definitions}
+
+\begin{center}\small\renewcommand{\arraystretch}{2.5}
+\begin{tabular}{|l|l|}\hline
+\textbf{Reciprocal}&$\sec x=\dfrac{1}{\cos x}\qquad \csc x=\dfrac{1}{\sin x}\qquad \cot x=\dfrac{1}{\tan x}$\\\hline
+\textbf{Quotient}&$\tan x=\dfrac{\sin x}{\cos x}\qquad \cot x=\dfrac{\cos x}{\sin x}$\\\hline
+\textbf{Pythagorean}&$\sin^2x+\cos^2x=1\qquad 1+\tan^2x=\sec^2x\qquad 1+\cot^2x=\csc^2x$\\\hline
+\textbf{Negative angle}&$\sin(-x)=-\sin x\qquad \cos(-x)=\cos x\qquad \tan(-x)=-\tan x$\\\hline
+\textbf{Cofunction}&$\sin\left(\dfrac{\pi}{2}-x\right)=\cos x\qquad \cos\left(\dfrac{\pi}{2}-x\right)=\sin x\qquad \tan\left(\dfrac{\pi}{2}-x\right)=\cot x$\\\hline
+\end{tabular}\end{center}
+
+\key{Write everything with sine and cosine. Combine fractions. Then use $\sin^2x+\cos^2x=1$, or one of its other forms:
+\[1-\cos^2x=\sin^2x\qquad\qquad 1-\sin^2x=\cos^2x\]}
+
+\skill{Simplify}
+\ex{Simplify $\dfrac{1-\cos^2x}{\sin x}\rule[-11pt]{0pt}{22pt}$.}{
+1-\cos^2x=\sin^2x & Pythagorean identity\\
+\rule{0pt}{17pt}\dfrac{\sin^2x}{\sin x} & Replace the top.\\[4pt]
+\sin x & Cancel one $\sin x$.}
+\ex{Simplify $\sin x\cot x$.}{
+\rule{0pt}{17pt}\sin x\cdot\dfrac{\cos x}{\sin x}=\cos x & Write $\cot x$ with sine and cosine. Cancel.}
+\ex{Simplify $\dfrac{\sin^2x-1}{\cos x}\rule[-11pt]{0pt}{22pt}$.}{
+\rule{0pt}{17pt}\dfrac{-(1-\sin^2x)}{\cos x}=\dfrac{-\cos^2x}{\cos x}=-\cos x & $1-\sin^2x=\cos^2x$, so $\sin^2x-1=-\cos^2x$}
+\ex{Simplify $\sec x-\sec x\sin^2x$.}{
+\sec x\,(1-\sin^2x) & Factor out $\sec x$.\\
+\rule{0pt}{17pt}\dfrac{1}{\cos x}\cdot\cos^2x=\cos x & Pythagorean identity, then cancel}
+\ex{Simplify $\dfrac{\cot x+\tan x}{\csc x}\rule[-11pt]{0pt}{22pt}$.}{
+\rule{0pt}{17pt}\cot x+\tan x=\dfrac{\cos x}{\sin x}+\dfrac{\sin x}{\cos x} & Start with the top.\\[4pt]
+\rule{0pt}{17pt}=\dfrac{\cos^2x+\sin^2x}{\sin x\cos x}=\dfrac{1}{\sin x\cos x} & Add the fractions.\\[4pt]
+\rule{0pt}{17pt}\dfrac{1}{\sin x\cos x}\div\dfrac{1}{\sin x}=\dfrac{1}{\sin x\cos x}\cdot\sin x=\dfrac{1}{\cos x}=\sec x & Then divide by $\csc x=\dfrac{1}{\sin x}$.}
+
+\skill{Verify an identity}
+\key{Work on \textbf{one side only}. Start with the harder side. Stop when it matches the other side.}
+\ex{Verify $\sec x-\cos x=\sin x\tan x$.}{
+\rule{0pt}{17pt}\sec x-\cos x=\dfrac{1}{\cos x}-\cos x & Start on the left. Use sine and cosine.\\[4pt]
+\rule{0pt}{17pt}=\dfrac{1-\cos^2x}{\cos x} & common denominator $\cos x$\\[4pt]
+\rule{0pt}{17pt}=\dfrac{\sin^2x}{\cos x} & $1-\cos^2x=\sin^2x$\\[4pt]
+\rule{0pt}{17pt}=\sin x\cdot\dfrac{\sin x}{\cos x}=\sin x\tan x\;\checkmark & This is the right side.}
+\ex{Verify $\tan x+\cot x=\sec x\csc x$.}{
+\rule{0pt}{17pt}\tan x+\cot x=\dfrac{\sin x}{\cos x}+\dfrac{\cos x}{\sin x}=\dfrac{\sin^2x+\cos^2x}{\sin x\cos x} & common denominator\\[4pt]
+\rule{0pt}{17pt}=\dfrac{1}{\sin x\cos x}=\sec x\csc x\;\checkmark & The top is 1.}
+\ex{Verify $\dfrac{\sin x}{1-\cos x}=\dfrac{1+\cos x}{\sin x}\rule[-11pt]{0pt}{22pt}$.}{
+\rule{0pt}{17pt}\dfrac{\sin x}{1-\cos x}\cdot\dfrac{1+\cos x}{1+\cos x}=\dfrac{\sin x(1+\cos x)}{1-\cos^2x} & Multiply by $1+\cos x$, top and bottom.\\[4pt]
+\rule{0pt}{17pt}=\dfrac{\sin x(1+\cos x)}{\sin^2x}=\dfrac{1+\cos x}{\sin x}\;\checkmark & Cancel one $\sin x$.}
+\ex{Verify $\dfrac{\cos x}{1-\sin x}=\sec x+\tan x\rule[-11pt]{0pt}{22pt}$.}{
+\rule{0pt}{17pt}\dfrac{\cos x}{1-\sin x}\cdot\dfrac{1+\sin x}{1+\sin x}=\dfrac{\cos x(1+\sin x)}{\cos^2x} & $(1-\sin x)(1+\sin x)=\cos^2x$\\[4pt]
+\rule{0pt}{17pt}=\dfrac{1+\sin x}{\cos x}=\dfrac{1}{\cos x}+\dfrac{\sin x}{\cos x}=\sec x+\tan x\;\checkmark & Cancel, then split the fraction.}
+
+\skill{Solve an equation with an identity}
+\key{If two different functions appear, use an identity to leave only \textbf{one}. Then solve. $[0,2\pi)$ means one full turn: 0 is included and $2\pi$ is not.}
+\ex{Solve $2\sin^2x+3\cos x=3$ on $[0,2\pi)$.}{
+2(1-\cos^2x)+3\cos x=3 & Replace $\sin^2x$ with $1-\cos^2x$.\\
+2-2\cos^2x+3\cos x-3=0 & Multiply. Move everything to one side.\\
+2\cos^2x-3\cos x+1=0 & Combine. Multiply by $-1$.\\
+(2\cos x-1)(\cos x-1)=0 & Factor.\\
+\rule{0pt}{17pt}\cos x=\dfrac{1}{2}\quad\text{or}\quad\cos x=1 & Set each factor equal to 0.\\[4pt]
+\rule{0pt}{17pt}x=\dfrac{\pi}{3},\ \dfrac{5\pi}{3}\quad\text{or}\quad x=0 & Unit circle}
+\ex{Solve $\cos^2x=1+\sin x$ on $[0,2\pi)$.}{
+1-\sin^2x=1+\sin x & Replace $\cos^2x$ with $1-\sin^2x$.\\
+\sin^2x+\sin x=0\;\longrightarrow\;\sin x(\sin x+1)=0 & Move to one side. Factor.\\
+\rule{0pt}{17pt}\sin x=0\text{ or }\sin x=-1\;\longrightarrow\;x=0,\ \pi,\ \dfrac{3\pi}{2} & }
+\ex{Solve $\sec^2x=2\tan x$ on $[0,2\pi)$.}{
+1+\tan^2x=2\tan x & Replace $\sec^2x$ with $1+\tan^2x$.\\
+\tan^2x-2\tan x+1=0\;\longrightarrow\;(\tan x-1)^2=0 & Move to one side. Factor.\\
+\rule{0pt}{17pt}\tan x=1\;\longrightarrow\;x=\dfrac{\pi}{4},\ \dfrac{5\pi}{4} & }
+\ex{Solve $\sin x+1=\cos x$ on $[0,2\pi)$.}{
+\sin^2x+2\sin x+1=\cos^2x=1-\sin^2x & Square both sides.\\
+2\sin^2x+2\sin x=0\;\longrightarrow\;2\sin x(\sin x+1)=0 & Move to one side. Factor.\\
+\rule{0pt}{17pt}x=0,\ \pi,\ \dfrac{3\pi}{2} & Squaring can add false answers. Check each one.\\[4pt]
+\rule{0pt}{17pt}x=\pi:\quad 0+1=1,\ \text{but } \cos\pi=-1 & $\pi$ fails. 0 and $\dfrac{3\pi}{2}$ work.\\[4pt]
+\rule{0pt}{17pt}x=0,\ \dfrac{3\pi}{2} & }
+
+\begin{practice}
+\pr{Simplify $\cot x\tan x$.}{1}
+\pr{Simplify $\cos x\tan x$.}{$\sin x$}
+\pr{Simplify $\dfrac{1-\sin^2x}{\cos x}\rule[-11pt]{0pt}{22pt}$.}{$\cos x$}
+\pr{Simplify $\dfrac{\sec x}{\csc x}\rule[-11pt]{0pt}{22pt}$.}{$\tan x$}
+\pr{Simplify $\cos(-x)\tan(-x)$.}{$-\sin x$}
+\pr{Simplify $\csc x-\csc x\cos^2x$.}{$\sin x$}
+\pr{Simplify $\dfrac{1+\tan^2x}{\tan^2x}\rule[-11pt]{0pt}{22pt}$.}{$\csc^2x$}
+\pr{Verify $\csc x-\sin x=\cos x\cot x$.}{$\frac{1}{\sin x}-\sin x=\frac{1-\sin^2x}{\sin x}=\frac{\cos^2x}{\sin x}=\cos x\cot x$}
+\pr{Verify $(\sin x+\cos x)^2=1+2\sin x\cos x$.}{$\sin^2x+2\sin x\cos x+\cos^2x=1+2\sin x\cos x$}
+\pr{Verify $\dfrac{\sin x}{1+\cos x}=\dfrac{1-\cos x}{\sin x}\rule[-11pt]{0pt}{22pt}$.}{multiply top and bottom by $1-\cos x$: $\frac{\sin x(1-\cos x)}{\sin^2x}=\frac{1-\cos x}{\sin x}$}
+\pr{Verify $\cos^2x-\sin^2x=1-2\sin^2x$.}{$(1-\sin^2x)-\sin^2x=1-2\sin^2x$}
+\pr{Solve $\sin^2x=1-\cos x$ on $[0,2\pi)$.}{$0,\frac{\pi}{2},\frac{3\pi}{2}$}
+\pr{Solve $2\cos^2x+\sin x=1$ on $[0,2\pi)$.}{$\frac{\pi}{2},\frac{7\pi}{6},\frac{11\pi}{6}$}
+\pr{Solve $\sin x=\cos x$ on $[0,2\pi)$. Hint: divide both sides by $\cos x$, which is not 0 here.}{$\frac{\pi}{4},\frac{5\pi}{4}$}
+\pr{Solve $\tan^2x=\sec x+1$ on $[0,2\pi)$.}{$\frac{\pi}{3},\pi,\frac{5\pi}{3}$}
+\pr{Solve $\cos x+1=\sin x$ on $[0,2\pi)$. Check for false answers.}{$\frac{\pi}{2},\pi$}
+\end{practice}

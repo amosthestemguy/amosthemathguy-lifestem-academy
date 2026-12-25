@@ -1,0 +1,72 @@
+\topic{32}{Non-right Triangles: Law of Cosines}
+
+\begin{definitions}
+\defn{Law of Cosines}{In any triangle, the square of one side equals the sum of the squares of the other two sides, minus twice their product times the cosine of the angle between them. Euclid proved it with areas.}{Euclid, \emph{Elements}, Book II, Props.~12 and 13}
+\defn{Pythagorean Theorem}{The case $C=90^\circ$. Then $\cos C=0$, and the law becomes $c^2=a^2+b^2$.}{}
+\defn{Semi-perimeter}{Half the distance around the triangle: $s=\dfrac{a+b+c}{2}$.}{}
+\end{definitions}
+
+\key{\textbf{Two sides and the angle between them (SAS):} \; $c^2=a^2+b^2-2ab\cos C$\\[2pt]
+\textbf{Three sides (SSS):} \; $\cos C=\dfrac{a^2+b^2-c^2}{2ab}$ \qquad The largest angle is across from the longest side.}
+
+\skill{Two sides and the angle between them (SAS)}
+\exfig{In $\triangle ABC$, $a=5$, $b=8$, $C=60^\circ$. Find $c$.}{
+c^2=a^2+b^2-2ab\cos C & $C$ is between $a$ and $b$.\\
+c^2=5^2+8^2-2(5)(8)\cos 60^\circ & Substitute.\\
+c^2=25+64-40=49 & $80\cdot\tfrac12=40$\\
+c=7 & Take the square root.}{\begin{tikzpicture}[font=\footnotesize,line join=round]\coordinate (A) at (0,0);\coordinate (B) at (4.5264,0);\coordinate (C) at (4.0645,3.2);\pic["$60^\circ$"{text=orange,font=\scriptsize},draw=orange,angle radius=4.2mm,angle eccentricity=1.9]{angle=A--C--B};\draw[navy,thick] (A)--(B)--(C)--cycle;\node at (-0.2249,-0.0838) {$A$};\node at (4.7284,-0.1296) {$B$};\node at (4.1823,3.4091) {$C$};\node[anchor=west,inner sep=2pt] at (4.3252,1.6043) {$5$};\node[anchor=south east,inner sep=2pt] at (2.0137,1.6236) {$8$};\node[anchor=north,inner sep=2pt] at (2.2632,-0.03) {$c$};\end{tikzpicture}}
+\ex{In $\triangle ABC$, $a=6$, $b=10$, $C=45^\circ$. Find $c$.}{
+c^2=6^2+10^2-2(6)(10)\cos 45^\circ\approx 51.15 & $36+100-120\cos 45^\circ$\\
+c\approx 7.15 & Round at the end.}
+\exfig{In $\triangle ABC$, $b=6$, $c=9$, $A=110^\circ$. Find $a$.}{
+a^2=b^2+c^2-2bc\cos A & $A$ is between $b$ and $c$.\\
+a^2=36+81-108\cos 110^\circ & $\cos 110^\circ$ is negative.\\
+a^2\approx 153.94 & So the last part adds.\\
+a\approx 12.41 & The longest side is across from $110^\circ$.}{\begin{tikzpicture}[font=\footnotesize,line join=round]\coordinate (A) at (0,0);\coordinate (B) at (3.746,0);\coordinate (C) at (-0.854,2.3467);\pic["$110^\circ$"{text=orange,font=\scriptsize},draw=orange,angle radius=4.2mm,angle eccentricity=1.9]{angle=B--A--C};\draw[navy,thick] (A)--(B)--(C)--cycle;\node at (-0.1864,-0.1512) {$A$};\node at (3.977,-0.065) {$B$};\node at (-1.0359,2.5033) {$C$};\node[anchor=south west,inner sep=2pt] at (1.4596,1.2001) {$a$};\node[anchor=east,inner sep=2pt] at (-0.4552,1.1631) {$6$};\node[anchor=north,inner sep=2pt] at (1.873,-0.03) {$9$};\end{tikzpicture}}
+\ex{In $\triangle ABC$, $a=7$, $b=10$, $C=80^\circ$. Solve the triangle.}{
+c^2=49+100-140\cos 80^\circ\approx 124.69 & Law of Cosines first.\\
+c\approx 11.17 & \\
+\sin A=\dfrac{7\sin 80^\circ}{11.17} \;\longrightarrow\; A\approx 38.1^\circ \rule[-11pt]{0pt}{28pt}& Law of Sines, for the smaller angle.\\
+B\approx 180^\circ-80^\circ-38.1^\circ=61.9^\circ & The angles add to $180^\circ$.}
+
+\skill{Three sides (SSS)}
+\exfig{A triangle has sides 7, 9 and 12. Find its largest angle to the nearest tenth of a degree.}{
+\cos C=\dfrac{7^2+9^2-12^2}{2(7)(9)} \rule[-11pt]{0pt}{28pt}& The largest angle is across from 12.\\
+\cos C=\dfrac{-14}{126}=-\dfrac19 \rule[-11pt]{0pt}{28pt}& Negative: $C$ is obtuse.\\
+C\approx 96.4^\circ & Use $\cos^{-1}$.}{\begin{tikzpicture}[font=\footnotesize,line join=round]\coordinate (A) at (0,0);\coordinate (B) at (4.6,0);\coordinate (C) at (2.8111,2);\pic["$C$"{text=orange,font=\scriptsize},draw=orange,angle radius=4.2mm,angle eccentricity=1.9]{angle=A--C--B};\draw[navy,thick] (A)--(B)--(C)--cycle;\node at (-0.2317,-0.0625) {$A$};\node at (4.829,-0.0717) {$B$};\node at (2.8705,2.2326) {$C$};\node[anchor=south west,inner sep=2pt] at (3.7279,1.02) {$7$};\node[anchor=south east,inner sep=2pt] at (1.3882,1.0245) {$9$};\node[anchor=north,inner sep=2pt] at (2.3,-0.03) {$12$};\end{tikzpicture}}
+\ex{A triangle has sides 4, 5 and 6. Find its smallest angle.}{
+\cos A=\dfrac{5^2+6^2-4^2}{2(5)(6)}=\dfrac{45}{60}=0.75 \rule[-11pt]{0pt}{28pt}& The smallest angle is across from 4.\\
+A\approx 41.4^\circ & Positive cosine: acute.}
+\exfig{A triangle has sides 3, 5 and 7. Find its largest angle.}{
+\cos C=\dfrac{3^2+5^2-7^2}{2(3)(5)}=-\dfrac12 \rule[-11pt]{0pt}{28pt}& Across from 7.\\
+C=120^\circ & Exact angle.}{\begin{tikzpicture}[font=\footnotesize,line join=round]\coordinate (A) at (0,0);\coordinate (B) at (4.6,0);\coordinate (C) at (3.051,1.2195);\pic["$C$"{text=orange,font=\scriptsize},draw=orange,angle radius=4.2mm,angle eccentricity=1.9]{angle=A--C--B};\draw[navy,thick] (A)--(B)--(C)--cycle;\node at (-0.237,-0.0378) {$A$};\node at (4.8354,-0.0467) {$B$};\node at (3.1769,1.4239) {$C$};\node[anchor=south west,inner sep=2pt] at (3.8441,0.6333) {$3$};\node[anchor=south east,inner sep=2pt] at (1.5144,0.6376) {$5$};\node[anchor=north,inner sep=2pt] at (2.3,-0.03) {$7$};\end{tikzpicture}}
+
+\skill{Area from three sides}
+\key{\textbf{Heron's formula} (Heron of Alexandria): \; $\text{Area}=\sqrt{s(s-a)(s-b)(s-c)}$\\[2pt] Find $s=\dfrac{a+b+c}{2}$ first.}
+\exfig{Find the area of a triangle with sides 13, 14 and 15.}{
+s=\dfrac{13+14+15}{2}=21 \rule[-11pt]{0pt}{28pt}& Half the perimeter.\\
+\sqrt{21\cdot 8\cdot 7\cdot 6} & $21-13$, $21-14$, $21-15$\\
+\sqrt{7056}=84 & 84 square units}{\begin{tikzpicture}[font=\footnotesize,line join=round]\coordinate (A) at (0,0);\coordinate (B) at (3.4821,0);\coordinate (C) at (1.5321,2.6);\draw[navy,thick] (A)--(B)--(C)--cycle;\node at (-0.2131,-0.1105) {$A$};\node at (3.6986,-0.1036) {$B$};\node at (1.5129,2.8392) {$C$};\node[anchor=south west,inner sep=2pt] at (2.5311,1.318) {$14$};\node[anchor=south east,inner sep=2pt] at (0.7402,1.3152) {$13$};\node[anchor=north,inner sep=2pt] at (1.7411,-0.03) {$15$};\end{tikzpicture}}
+\ex{Find the area of a triangle with sides 5, 6 and 7.}{
+s=\dfrac{5+6+7}{2}=9 \rule[-11pt]{0pt}{28pt}& \\
+\text{Area}=\sqrt{9\cdot 4\cdot 3\cdot 2}=\sqrt{216}=6\sqrt6\approx 14.70 & square units}
+\ex{Find the area of a triangle with sides 7, 9 and 12.}{
+s=\dfrac{7+9+12}{2}=14 \rule[-11pt]{0pt}{28pt}& \\
+\text{Area}=\sqrt{14\cdot 7\cdot 5\cdot 2}=\sqrt{980}=14\sqrt5\approx 31.30 & square units}
+
+\begin{practice}
+\pr{$a=3$, $b=4$, $C=90^\circ$. Find $c$.}{5}
+\pr{$a=5$, $b=3$, $C=120^\circ$. Find $c$.}{7}
+\pr{$a=8$, $b=11$, $C=72^\circ$. Find $c$.}{11.43}
+\pr{$b=7$, $c=12$, $A=40^\circ$. Find $a$.}{8.02}
+\pr{$a=9$, $b=12$, $C=50^\circ$. Solve the triangle. Round to tenths.}{$c\approx9.3$, $A\approx48.0^\circ$, $B\approx82.0^\circ$}
+\pr{$a=5$, $b=6$, $c=7$. Find $\cos C$ and $C$.}{$\cos C=\frac15$, $C\approx78.5^\circ$}
+\pr{Sides 7, 8, 13. Find the largest angle.}{$120^\circ$}
+\pr{Sides 9, 10, 17. Find the largest angle.}{$126.9^\circ$}
+\pr{Sides 6, 7, 8. Find the smallest angle.}{$46.6^\circ$}
+\pr{Sides 5, 12, 13. Find the largest angle.}{$90^\circ$}
+\pr{Find the area: sides 3, 4, 5.}{6 square units}
+\pr{Find the area: sides 9, 10, 17.}{36 square units}
+\pr{Find the area: sides 10, 13, 13.}{60 square units}
+\pr{Find the exact area: sides 8, 8, 8.}{$16\sqrt3$ square units}
+\end{practice}

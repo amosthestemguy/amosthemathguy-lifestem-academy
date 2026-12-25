@@ -1,0 +1,93 @@
+\input{vol3/geotools}
+\topic{71}{Perform Congruence Transformations}
+
+\begin{definitions}
+\defn{Rigid transformation}{``A change in a shape that generates a congruent shape by preserving distances between vertices.''}{Archimedes Standards}
+\plain{move the figure. Its size and shape stay the same.}
+\defn{Image}{The figure after the move. The image of $A$ is $A'$ (say ``A prime'').}{}
+\defn{Translation}{A slide. Every point moves the same distance in the same direction. $\langle a,b\rangle$ means $a$ across and $b$ up.}{}
+\defn{Reflection}{A flip over a line.}{}
+\defn{Rotation}{A turn about a point. Counterclockwise is the positive direction.}{}
+\end{definitions}
+
+\key{Use the rule on each vertex. Then connect the new points in the same order.}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|l||l|l|}\hline
+\rowcolor{tint}\textbf{Move}&\textbf{Rule}&\textbf{Turn about the origin}&\textbf{Rule}\\\hline
+Translate $\langle a,b\rangle$&$(x,y)\to(x+a,\ y+b)$&$90^\circ$ counterclockwise&$(x,y)\to(-y,x)$\\\hline
+Reflect in the $x$-axis&$(x,y)\to(x,-y)$&$180^\circ$&$(x,y)\to(-x,-y)$\\\hline
+Reflect in the $y$-axis&$(x,y)\to(-x,y)$&$270^\circ$ counterclockwise&$(x,y)\to(y,-x)$\\\hline
+Reflect in $y=x$&$(x,y)\to(y,x)$&$90^\circ$ clockwise&$(x,y)\to(y,-x)$\\\hline
+\end{tabular}\end{center}
+
+\skill{Translate}
+\exfig{Translate $A(1,2)$, $B(4,2)$, $C(1,5)$ by $(x,y)\to(x-5,\ y+1)$.}{
+A(1,2)\to(1-5,\ 2+1) & Subtract 5 from $x$. Add 1 to $y$.\\
+A'(-4,3) & \\
+B(4,2)\to B'(-1,3) & Same rule.\\
+C(1,5)\to C'(-4,6) & Left 5, up 1.}{\begin{tikzpicture}\begin{axis}[qax,xmin=-6,xmax=6,ymin=-1,ymax=7]
+\addplot[sharp plot]coordinates{(1,2)(4,2)(1,5)(1,2)};\addplot[sharp plot,orange]coordinates{(-4,3)(-1,3)(-4,6)(-4,3)};\qpt{1}{2}{below}{$A$}\qpt{4}{2}{below}{$B$}\qpt{1}{5}{above right}{$C$}\qpt{-4}{3}{below}{$A'$}\qpt{-1}{3}{below}{$B'$}\qpt{-4}{6}{left}{$C'$}\end{axis}\end{tikzpicture}}
+\ex{Translate $(3,5)$ by $\langle-2,4\rangle$.}{
+(3-2,\ 5+4)=(1,9) & Left 2, up 4.}
+\ex{A translation moves $(2,-3)$ to $(-1,4)$. Write the rule. Apply it to $(0,0)$.}{
+-1-2=-3,\qquad 4-(-3)=7 & New minus old.\\
+(x,y)\to(x-3,\ y+7) & The rule.\\
+(0,0)\to(-3,7) & Apply it.}
+
+\skill{Reflect}
+\exfig{Reflect $A(2,-3)$, $B(5,-1)$, $C(3,4)$ in the $y$-axis.}{
+(x,y)\to(-x,y) & Change the sign of $x$.\\
+A(2,-3)\to A'(-2,-3) & \\
+B(5,-1)\to B'(-5,-1) & \\
+C(3,4)\to C'(-3,4) & The $y$'s stay the same.}{\begin{tikzpicture}\begin{axis}[qax,xmin=-6,xmax=6,ymin=-4,ymax=5]
+\addplot[sharp plot]coordinates{(2,-3)(5,-1)(3,4)(2,-3)};\addplot[sharp plot,orange]coordinates{(-2,-3)(-5,-1)(-3,4)(-2,-3)};\qpt{2}{-3}{below}{$A$}\qpt{5}{-1}{below}{$B$}\qpt{3}{4}{above}{$C$}\qpt{-2}{-3}{below}{$A'$}\qpt{-5}{-1}{below}{$B'$}\qpt{-3}{4}{above}{$C'$}\end{axis}\end{tikzpicture}}
+\ex{Reflect $(4,-1)$ in the $x$-axis.}{
+(x,y)\to(x,-y):\quad (4,-1)\to(4,1) & Change the sign of $y$.}
+\ex{Reflect $(2,5)$ in the line $y=x$.}{
+(x,y)\to(y,x):\quad (2,5)\to(5,2) & Trade $x$ and $y$.}
+
+\skill{Rotate about the origin}
+\exfig{Rotate $A(1,1)$, $B(4,1)$, $C(4,3)$ by $90^\circ$ counterclockwise.}{
+(x,y)\to(-y,x) & Trade $x$ and $y$. Then change the first sign.\\
+A(1,1)\to A'(-1,1) & \\
+B(4,1)\to B'(-1,4) & \\
+C(4,3)\to C'(-3,4) &}{\begin{tikzpicture}\begin{axis}[qax,xmin=-5,xmax=6,ymin=-2,ymax=6]
+\addplot[sharp plot]coordinates{(1,1)(4,1)(4,3)(1,1)};\addplot[sharp plot,orange]coordinates{(-1,1)(-1,4)(-3,4)(-1,1)};\qpt{1}{1}{below}{$A$}\qpt{4}{1}{right}{$B$}\qpt{4}{3}{above}{$C$}\qpt{-1}{1}{below}{$A'$}\qpt{-1}{4}{above}{$B'$}\qpt{-3}{4}{above}{$C'$}\end{axis}\end{tikzpicture}}
+\ex{Rotate $(3,1)$ by $90^\circ$ counterclockwise.}{
+(x,y)\to(-y,x):\quad (3,1)\to(-1,3) &}
+\ex{Rotate $(2,3)$ by $180^\circ$.}{
+(x,y)\to(-x,-y):\quad (2,3)\to(-2,-3) & Change both signs.}
+\ex{Rotate $(5,-2)$ by $270^\circ$ counterclockwise.}{
+(x,y)\to(y,-x):\quad (5,-2)\to(-2,-5) & Trade. Then change the second sign.}
+
+\skill{Two moves}
+\ex{Translate $A(1,1)$, $B(4,1)$, $C(4,5)$ by $\langle-3,2\rangle$. Then reflect in the $y$-axis.}{
+A(1,1)\to(-2,3)\to A''(2,3) & Move 1: left 3, up 2.\\
+B(4,1)\to(1,3)\to B''(-1,3) & Move 2: change the sign of $x$.\\
+C(4,5)\to(1,7)\to C''(-1,7) & Do the moves in order.}
+\ex{Reflect $(x,y)$ in the $x$-axis, then in the $y$-axis. Which single move is the same?}{
+(x,y)\to(x,-y)\to(-x,-y) & Both signs change.\\
+\text{rotation of }180^\circ\text{ about the origin} & Same rule.}
+\ex{Rotate $A(1,1)$, $B(4,5)$ by $90^\circ$ counterclockwise. Show that the length does not change.}{
+A'(-1,1),\quad B'(-5,4) & $(x,y)\to(-y,x)$\\
+AB=\sqrt{(4-1)^2+(5-1)^2}=\sqrt{25}=5 & Length before.\\
+A'B'=\sqrt{(-5+1)^2+(4-1)^2}=\sqrt{25}=5 & Length after. $\qs{AB}\cong\qs{A'B'}$}
+
+\begin{practice}
+\pr{Translate $(6,-2)$ by $\langle-4,5\rangle$.}{$(2,3)$}
+\pr{Translate $(-3,7)$ by $(x,y)\to(x+8,\ y-9)$.}{$(5,-2)$}
+\pr{A translation moves $(1,5)$ to $(4,3)$. Write the rule.}{$(x,y)\to(x+3,\ y-2)$}
+\pr{Reflect $(-6,2)$ in the $x$-axis.}{$(-6,-2)$}
+\pr{Reflect $(4,-1)$ in the $y$-axis.}{$(-4,-1)$}
+\pr{Reflect $(7,-3)$ in the line $y=x$.}{$(-3,7)$}
+\pr{Rotate $(1,0)$ by $90^\circ$ counterclockwise about the origin.}{$(0,1)$}
+\pr{Rotate $(-4,6)$ by $180^\circ$ about the origin.}{$(4,-6)$}
+\pr{Rotate $(2,5)$ by $90^\circ$ clockwise about the origin.}{$(5,-2)$}
+\pr{Translate $A(0,1)$, $B(3,1)$, $C(2,4)$ by $\langle2,-5\rangle$.}{$A'(2,-4)$, $B'(5,-4)$, $C'(4,-1)$}
+\pr{Reflect $A(1,2)$, $B(5,2)$, $C(4,6)$ in the $x$-axis.}{$A'(1,-2)$, $B'(5,-2)$, $C'(4,-6)$}
+\pr{Rotate $A(2,1)$, $B(5,1)$, $C(5,4)$ by $90^\circ$ counterclockwise about the origin.}{$A'(-1,2)$, $B'(-1,5)$, $C'(-4,5)$}
+\pr{Translate $(3,-2)$ by $\langle1,6\rangle$. Then reflect in the $y$-axis.}{$(-4,4)$}
+\pr{Which single move is the same as two $90^\circ$ counterclockwise rotations about the origin?}{rotation of $180^\circ$ about the origin}
+\end{practice}
+\qend

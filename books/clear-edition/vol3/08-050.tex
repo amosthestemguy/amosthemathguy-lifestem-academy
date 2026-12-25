@@ -1,0 +1,95 @@
+\input{vol3/geo-08-09}%
+\topic{50}{Find Perimeter, Circumference, and Area}
+
+\begin{definitions}
+\defn{Perimeter}{``The distance around a 2-dimensional shape.''}{Archimedes Standards}
+\defn{Area}{``The amount of space inside a 2-dimensional shape.''}{Archimedes Standards}
+\defn{Circle}{``A circle is a plane figure contained by one line such that all the straight lines falling upon it from one point among those lying within the figure equal one another.''}{Euclid, \emph{Elements}, Book I, Def.~15}
+\plain{every point of the circle is the same distance from the center. That distance is the radius $r$. The diameter is $d=2r$.}
+\defn{Circumference}{The distance around a circle.}{}
+\defn{Pi ($\pi$)}{``The constant ratio of a circle's circumference to its diameter.''}{Archimedes Standards}
+\end{definitions}
+\begin{center}\small\begin{tabular}{@{}c@{\hspace{2.2em}}c@{\hspace{2.2em}}c@{\hspace{2.2em}}c@{}}
+\begin{tikzpicture}[gfig]\draw[fill=tint](0,0)rectangle(2.2,1.2);\node[below]at(1.1,0){$\ell$};\node[right]at(2.2,.6){$w$};\end{tikzpicture}&
+\begin{tikzpicture}[gfig]\draw[fill=tint](0,0)rectangle(1.2,1.2);\node[below]at(.6,0){$s$};\end{tikzpicture}&
+\begin{tikzpicture}[gfig]\draw[fill=tint](0,0)--(2.4,0)--(1.5,1.3)--cycle;\draw[orange,dashed](1.5,0)--(1.5,1.3);\draw[orange](1.5,.17)-|(1.33,0);\node[below]at(1.2,0){$b$};\node[left]at(1.55,.6){$h$};\end{tikzpicture}&
+\begin{tikzpicture}[gfig]\draw[fill=tint](0,0)circle(.75);\draw[orange](0,0)--node[above]{$r$}(.75,0);\fill(0,0)circle(1.4pt);\end{tikzpicture}\\
+\textbf{Rectangle}&\textbf{Square}&\textbf{Triangle}&\textbf{Circle}\\
+$P=2\ell+2w$&$P=4s$&$P=a+b+c$&$C=2\pi r=\pi d$\\
+$A=\ell w$&$A=s^2$&$A=\frac12 bh$&$A=\pi r^2$
+\end{tabular}\end{center}
+\key{Perimeter and circumference are lengths: use cm, m, ft. Area fills the inside: use cm$^2$, m$^2$, ft$^2$.}
+
+\skill{Rectangles, squares, and triangles}
+\exfig{Find the perimeter and the area.}{
+P=2(9)+2(5) & Two lengths, two widths.\\
+P=18+10=28\text{ cm} & Units: cm\\
+A=9\times 5=45\text{ cm}^2 & Units: square cm}{\begin{tikzpicture}[gfig]\draw[fill=tint](0,0)rectangle(3.06,1.7);\node[below,black]at(1.53,0){9 cm};\node[right,black]at(3.06,.85){5 cm};\end{tikzpicture}}
+\ex{A rectangle is 12 m long and 7.5 m wide. Find the perimeter and the area.}{
+P=2(12)+2(7.5)=24+15=39\text{ m} & \\
+A=12\times 7.5=90\text{ m}^2 & }
+\ex{A square has side 7 in. Find the perimeter and the area.}{
+P=4(7)=28\text{ in.} & 4 equal sides\\
+A=7^2=49\text{ in.}^2 & }
+\exfig{Find the area of the triangle.}{
+\up A=\dfrac12 bh & \\
+\up A=\dfrac12(10)(6) & Base 10, height 6.\\
+A=30\text{ cm}^2 & Half of 60.}{\begin{tikzpicture}[gfig,scale=.34]\draw[fill=tint](0,0)--(10,0)--(3.5,6)--cycle;\draw[orange,dashed](3.5,0)--(3.5,6);\draw[orange](3.5,.6)-|(4.1,0);\node[below,black]at(5,0){10 cm};\node[right,black]at(3.5,2.2){6 cm};\end{tikzpicture}}
+\exfig{Find the area and the perimeter of $\triangle ABC$.}{
+\text{base }AB=6,\;\text{height}=5 & Count on the graph.\\
+\up A=\dfrac12(6)(5)=15 & square units\\
+AC=\sqrt{3^2+5^2}=\sqrt{34} & Distance formula\\
+BC=\sqrt{3^2+5^2}=\sqrt{34} & \\
+P=6+2\sqrt{34} & units, about 17.66}{\gplot{-3}{5}{-1}{7}{\gsg{-2,1}{4,1}\gsg{4,1}{1,6}\gsg{-2,1}{1,6}\draw[orange,dashed](axis cs:1,1)--(axis cs:1,6);\gpt{-2}{1}{below}{A}\gpt{4}{1}{below}{B}\gpt{1}{6}{right}{C}}}
+
+\skill{Circles}
+\exfig{Find the circumference and the area.}{
+C=2\pi r=2\pi(5) & Put in $r=5$.\\
+C=10\pi\approx 31.42\text{ in.} & \\
+A=\pi r^2=\pi(5)^2 & Square the 5 first.\\
+A=25\pi\approx 78.54\text{ in.}^2 & }{\begin{tikzpicture}[gfig]\draw[fill=tint](0,0)circle(1);\draw[orange](0,0)--(1,0);\fill(0,0)circle(1.5pt);\node[black,font=\scriptsize,above] at (.5,0){5 in.};\end{tikzpicture}}
+\exfig{Find the circumference and the area.}{
+r=14\div 2=7\text{ cm} & The radius is half of the diameter.\\
+C=2\pi(7)=14\pi\approx 43.98\text{ cm} & \\
+A=\pi(7)^2=49\pi & \\
+A\approx 153.94\text{ cm}^2 & }{\begin{tikzpicture}[gfig]\draw[fill=tint](0,0)circle(1);\draw[orange](-1,0)--(1,0);\fill(0,0)circle(1.5pt);\node[black,font=\scriptsize,above] at (0,0){14 cm};\end{tikzpicture}}
+\ex{A circle has circumference $20\pi$ m. Find the radius and the area.}{
+2\pi r=20\pi & Work backward.\\
+r=10\text{ m} & Divide by $2\pi$.\\
+A=\pi(10)^2=100\pi\text{ m}^2 & }
+\ex{A circle has area $81\pi$ ft$^2$. Find the circumference.}{
+\pi r^2=81\pi & Work backward.\\
+r^2=81,\quad r=9\text{ ft} & Divide by $\pi$. Square root.\\
+C=2\pi(9)=18\pi\text{ ft} & }
+
+\skill{Find a missing side, and combine areas}
+\ex{A rectangle has area 60 cm$^2$ and length 12 cm. Find the width and the perimeter.}{
+12w=60 & $\ell w=A$\\
+w=5\text{ cm} & Divide by 12.\\
+P=2(12)+2(5)=34\text{ cm} & }
+\ex{A rectangle has perimeter 44 cm. The length is 3 cm more than the width. Find the area.}{
+2(w+3)+2w=44 & $\ell=w+3$\\
+4w+6=44,\quad w=9.5 & \\
+\ell=12.5 & \\
+A=(12.5)(9.5)=118.75\text{ cm}^2 & }
+\exfig{A 10 m by 6 m garden has a path 1 m wide around it. Find the area of the path.}{
+\text{big: }12\times 8=96 & Add 1 m on every side.\\
+\text{garden: }10\times 6=60 & \\
+96-60=36\text{ m}^2 & Big $-$ small}{\begin{tikzpicture}[gfig,scale=.3]\draw[fill=rulec](0,0)rectangle(12,8);\draw[fill=white](1,1)rectangle(11,7);\node[black]at(6,1.8){10 m};\node[black]at(9.7,4.4){6 m};\end{tikzpicture}}
+
+\begin{practice}
+\pr{A rectangle is 8 m by 5 m. Find $P$ and $A$.}{$P=26$ m; $A=40$ m$^2$}
+\pr{A square has side 11 ft. Find $P$ and $A$.}{$P=44$ ft; $A=121$ ft$^2$}
+\pr{A triangle has base 12 m and height 7.5 m. Find the area.}{45 m$^2$}
+\pr{Find the area and the perimeter.\prfig{\begin{tikzpicture}[gfig,scale=.33]\draw[fill=tint](0,0)--(8,0)--(0,6)--cycle;\draw[orange](.6,0)|-(0,.6);\node[black,below]at(4,0){8 cm};\node[black,left]at(0,3){6 cm};\node[black,above right]at(4,3){10 cm};\end{tikzpicture}}}{$A=24$ cm$^2$; $P=24$ cm}
+\pr{A circle has radius 3 cm. Find $C$ and $A$ exactly.}{$C=6\pi$ cm; $A=9\pi$ cm$^2$}
+\pr{A circle has diameter 18 m. Find $C$ and $A$, exactly and to two decimals.}{$C=18\pi\approx 56.55$ m; $A=81\pi\approx 254.47$ m$^2$}
+\pr{A circle has circumference $16\pi$ in. Find the radius and the area.}{$r=8$ in.; $A=64\pi$ in.$^2$}
+\pr{A circle has area $36\pi$ m$^2$. Find the circumference.}{$12\pi$ m}
+\pr{A rectangle has area 91 ft$^2$ and width 7 ft. Find the length and the perimeter.}{13 ft; 40 ft}
+\pr{A triangle has area 54 cm$^2$ and base 12 cm. Find the height.}{9 cm}
+\pr{A rectangle has perimeter 34 cm and area 60 cm$^2$. Find the length and the width.}{12 cm and 5 cm}
+\pr{The points $(-3,-1)$, $(5,-1)$, $(5,5)$ make a right triangle. Find its area and perimeter.}{$A=24$ square units; $P=24$ units}
+\pr{Find the shaded area.\prfig{\begin{tikzpicture}[gfig]\draw[fill=rulec](0,0)rectangle(2.2,2.2);\draw[fill=white](1.1,1.1)circle(1.1);\node[black,below]at(1.1,0){10 cm};\end{tikzpicture}}}{$100-25\pi\approx 21.46$ cm$^2$}
+\pr{A half circle has diameter 12 in. Find its area.}{$18\pi$ in.$^2$}
+\end{practice}

@@ -1,0 +1,37 @@
+\topic{}{Word Problems}
+
+\key{Name the figure first. Then use its properties: equal sides, equal angles, diagonals.}
+
+\exfig{A garden is a trapezoid. The parallel sides are 14 ft and 22 ft. They are 9 ft apart. A path joins the midpoints of the other two sides. Find the area of the garden and the length of the path.}{
+A=\tfrac12(9)(14+22)=162\text{ ft}^2 & Area of a trapezoid.\\
+m=\tfrac12(14+22)=18\text{ ft} & The path is the midsegment.\\
+18\cdot 9=162 & Check: midsegment $\times$ height = area.}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(4.4,0)--(3.6,1.8)--(0.8,1.8)--cycle;
+\draw[navy,densely dashed] (0.4,0.9)--(4,0.9);
+\draw[side,semithick,-{Stealth[length=5pt]}] (1.584,0)--(1.674,0);
+\draw[side,semithick,-{Stealth[length=5pt]}] (1.808,1.8)--(1.898,1.8);
+\node[anchor=north,inner sep=3pt] at (2.2,0) {$22\text{ ft}$};
+\node[anchor=south,inner sep=3pt] at (2.2,1.8) {$14\text{ ft}$};
+\node[anchor=south,inner sep=3pt] at (2.2,0.9) {$\color{orange}\boldsymbol{m}$};
+\end{tikzpicture}}
+\ex{A door frame is 36 in. wide and 80 in. tall. Opposite sides are equal. One diagonal is 88.5 in. and the other is 86.9 in. Is the frame a rectangle?}{
+\text{opposite sides equal} \to \text{parallelogram} & \\
+88.5\neq 86.9 & A rectangle has equal diagonals.\\
+\text{No. The corners are not right angles.} & In a rectangle, both are $\sqrt{36^2+80^2}\approx 87.7$ in.}
+\exfig{Regular hexagon tiles cover a floor. How many tiles meet at each corner point?}{
+\rule[-1.2em]{0pt}{2.95em}\dfrac{(6-2)\cdot 180^\circ}{6}=120^\circ & Each interior angle.\\
+360^\circ\div 120^\circ=3 & The angles around a point add to $360^\circ$.\\
+\text{3 tiles} & }{\begin{tikzpicture}[baseline=(current bounding box.center)]\draw[navy,thick,fill=tint] (1.645,0.95)--(0.823,1.425)--(0,0.95)--(0,0)--(0.823,-0.475)--(1.645,0)--cycle;\node[font=\scriptsize] at (0.364,0.21) {$120^\circ$};\draw[navy,thick,fill=tint] (0,0.95)--(-0.823,1.425)--(-1.645,0.95)--(-1.645,0)--(-0.823,-0.475)--(0,0)--cycle;\node[font=\scriptsize] at (-0.364,0.21) {$120^\circ$};\draw[navy,thick,fill=tint] (0.823,-0.475)--(0,0)--(-0.823,-0.475)--(-0.823,-1.425)--(0,-1.9)--(0.823,-1.425)--cycle;\node[font=\scriptsize] at (0,-0.42) {$120^\circ$};\fill[orange] (0,0) circle(1.8pt);\end{tikzpicture}}
+
+\begin{practice}
+\pr{A stop sign is a regular octagon. Find each interior angle.}{$135^\circ$}
+\pr{Can regular pentagon tiles cover a floor with no gaps? Why?}{no; $360\div 108$ is not a whole number}
+\pr{A picture frame is a parallelogram with one angle of $90^\circ$. It is 18 in. by 24 in. Find both diagonals.}{30 in. each}
+\pr{A kite has two crossing sticks, 18 in. and 30 in. long. How much paper covers the kite?}{270 in.$^2$}
+\pr{A parallelogram field has a perimeter of 340~m. One side is 95 m. Find the other side.}{75 m}
+\pr{A rhombus floor tile has diagonals 12 cm and 16 cm. Find its area and its perimeter.}{96 cm$^2$; 40 cm}
+\pr{A parking space is a parallelogram. One angle is $60^\circ$. Find the other three angles.}{$60^\circ$, $120^\circ$, $120^\circ$}
+\pr{A table top is an isosceles trapezoid. The bases are 30 in. and 60 in. The legs are 25 in. Find its height and area.}{20 in.; 900 in.$^2$}
+\pr{A gazebo floor is a regular polygon. Each interior angle is $144^\circ$. Each side is 4 ft. Find the perimeter.}{40 ft}
+\pr{A map has a school at $(1,2)$, a park at $(6,3)$ and a store at $(8,7)$. A library completes parallelogram school-park-store-library. Find its coordinates.}{$(3,6)$}
+\end{practice}

@@ -1,0 +1,212 @@
+\topic{95}{Properties of Rhombuses, Rectangles, and Squares}
+
+\begin{definitions}
+\defn{Rhombus}{A quadrilateral with four equal sides. Euclid: ``a rhombus that which is equilateral but not right-angled''.}{Euclid, \emph{Elements}, Book I, Def.~22}
+\plain{today a square also counts as a rhombus, because it has four equal sides.}
+\defn{Rectangle}{A quadrilateral with four right angles.}{}
+\defn{Square}{``A rectangle where all the sides are the same length.''}{Archimedes Standards}
+\end{definitions}
+
+\key{All three are parallelograms, so the diagonals cut each other in half. Each one also has more:
+\begin{center}\small\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}*{3}{>{\centering\arraybackslash}p{.3\linewidth}}@{}}
+\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (1.6,0)--(3.2,1)--(1.6,2)--(0,1)--cycle;
+\draw[navy,semithick] (1.6,0)--(1.6,2);
+\draw[navy,semithick] (3.2,1)--(0,1);
+\draw[navy,thin] (1.8,1)--(1.8,1.2)--(1.6,1.2);
+\draw[orange,semithick] (2.347,0.585)--(2.453,0.415);
+\draw[orange,semithick] (2.347,1.415)--(2.453,1.585);
+\draw[orange,semithick] (0.853,1.415)--(0.747,1.585);
+\draw[orange,semithick] (0.853,0.585)--(0.747,0.415);
+\end{tikzpicture}&\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(3,0)--(3,1.9)--(0,1.9)--cycle;
+\draw[navy,semithick] (0,0)--(3,1.9);
+\draw[navy,semithick] (3,0)--(0,1.9);
+\draw[navy,thin] (0,0.2)--(0.2,0.2)--(0.2,0);
+\draw[navy,thin] (2.8,0)--(2.8,0.2)--(3,0.2);
+\draw[navy,thin] (3,1.7)--(2.8,1.7)--(2.8,1.9);
+\draw[navy,thin] (0.2,1.9)--(0.2,1.7)--(0,1.7);
+\draw[orange,semithick] (0.696,0.559)--(0.804,0.391);
+\draw[orange,semithick] (2.196,1.509)--(2.304,1.341);
+\draw[orange,semithick] (2.196,0.391)--(2.304,0.559);
+\draw[orange,semithick] (0.696,1.341)--(0.804,1.509);
+\end{tikzpicture}&\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(2,0)--(2,2)--(0,2)--cycle;
+\draw[navy,semithick] (0,0)--(2,2);
+\draw[navy,semithick] (2,0)--(0,2);
+\draw[navy,thin] (0,0.2)--(0.2,0.2)--(0.2,0);
+\draw[navy,thin] (1.8,0)--(1.8,0.2)--(2,0.2);
+\draw[navy,thin] (2,1.8)--(1.8,1.8)--(1.8,2);
+\draw[navy,thin] (0.2,2)--(0.2,1.8)--(0,1.8);
+\draw[navy,thin] (1.141,0.859)--(1.283,1)--(1.141,1.141);
+\draw[orange,semithick] (1,0.1)--(1,-0.1);
+\draw[orange,semithick] (1.9,1)--(2.1,1);
+\draw[orange,semithick] (1,1.9)--(1,2.1);
+\draw[orange,semithick] (0.1,1)--(-0.1,1);
+\end{tikzpicture}\\
+\textbf{Rhombus}&\textbf{Rectangle}&\textbf{Square}\\
+4 equal sides&4 right angles&4 equal sides, 4 right angles\\
+diagonals are perpendicular&diagonals are equal&diagonals are equal \textbf{and} perpendicular\\
+diagonals cut the angles in half&diagonal $=\sqrt{l^2+w^2}$&diagonal $=s\sqrt2$\\
+area $=\frac12 d_1d_2$&area $=lw$&area $=s^2$
+\end{tabular}\end{center}}
+
+\skill{Rhombus}
+\exfig{The diagonals are 10 and 24. Find the side and the area.}{
+10\div 2=5,\quad 24\div 2=12 & The diagonals cut each other in half.\\
+s^2=5^2+12^2=169 & The diagonals are perpendicular: right triangle.\\
+s=13 & Square root.\\
+A=\tfrac12(10)(24)=120 & $A=\frac12 d_1d_2$, in square units.}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (2.3,0)--(4.6,0.958)--(2.3,1.917)--(0,0.958)--cycle;
+\draw[navy,semithick] (2.3,0)--(2.3,1.917);
+\draw[navy,semithick] (4.6,0.958)--(0,0.958);
+\draw[navy,thin] (2.5,0.958)--(2.5,1.158)--(2.3,1.158);
+\node[anchor=south west,inner sep=2pt] at (3.45,1.438) {$\color{orange}\boldsymbol{s}$};
+\node[anchor=west,inner sep=3pt] at (2.3,1.438) {$5$};
+\node[anchor=south,inner sep=3pt] at (3.45,0.958) {$12$};
+\end{tikzpicture}}
+\exfig{The side is 17 and one diagonal is 16. Find the other diagonal and the area.}{
+16\div 2=8 & Half of the known diagonal.\\
+8^2+h^2=17^2 & The side is the hypotenuse.\\
+h^2=289-64=225,\; h=15 & Half of the other diagonal.\\
+d=2(15)=30 & \\
+A=\tfrac12(16)(30)=240 & Square units.}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (2.3,0)--(4.6,1.227)--(2.3,2.453)--(0,1.227)--cycle;
+\draw[navy,semithick] (2.3,0)--(2.3,2.453);
+\draw[navy,semithick] (4.6,1.227)--(0,1.227);
+\draw[navy,thin] (2.5,1.227)--(2.5,1.427)--(2.3,1.427);
+\node[anchor=south west,inner sep=2pt] at (3.45,1.84) {$17$};
+\node[anchor=west,inner sep=3pt] at (2.3,1.84) {$8$};
+\node[anchor=south,inner sep=3pt] at (3.45,1.227) {$\color{orange}\boldsymbol{h}$};
+\end{tikzpicture}}
+\exfig{In rhombus $ABCD$, $m\angle ABC=118^\circ$. Find $m\angle ABE$, $m\angle BAE$ and $m\angle BCD$.}{
+m\angle ABE=118^\circ\div 2=59^\circ & The diagonal cuts $\angle B$ in half.\\
+m\angle AEB=90^\circ & Perpendicular diagonals.\\
+m\angle BAE=90^\circ-59^\circ=31^\circ & Acute angles of a right triangle.\\
+m\angle BCD=180^\circ-118^\circ=62^\circ & Next to $\angle ABC$: adds to $180^\circ$.}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,1.322)--(2.2,0)--(4.4,1.322)--(2.2,2.644)--cycle;
+\draw[navy,semithick] (0,1.322)--(4.4,1.322);
+\draw[navy,semithick] (2.2,0)--(2.2,2.644);
+\draw[navy,thin] (2.4,1.322)--(2.4,1.522)--(2.2,1.522);
+\node[anchor=0,inner sep=2.5pt] at (0,1.322) {$A$};
+\node[anchor=90,inner sep=2.5pt] at (2.2,0) {$B$};
+\node[anchor=180,inner sep=2.5pt] at (4.4,1.322) {$C$};
+\node[anchor=270,inner sep=2.5pt] at (2.2,2.644) {$D$};
+\node[anchor=315,inner sep=2.5pt] at (2.2,1.322) {$E$};
+\end{tikzpicture}}
+
+\skill{Rectangle}
+\exfig{$AC=4x+2$ and $BD=6x-14$. Find $x$ and $AC$.}{
+4x+2=6x-14 & The diagonals are equal.\\
+16=2x & Subtract $4x$. Add 14.\\
+x=8 & \\
+AC=4(8)+2=34 & Check: $6(8)-14=34$}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(4.2,0)--(4.2,2.38)--(0,2.38)--cycle;
+\draw[navy,semithick] (0,0)--(4.2,2.38);
+\draw[navy,semithick] (4.2,0)--(0,2.38);
+\draw[navy,thin] (0,0.2)--(0.2,0.2)--(0.2,0);
+\draw[navy,thin] (4,0)--(4,0.2)--(4.2,0.2);
+\draw[navy,thin] (4.2,2.18)--(4,2.18)--(4,2.38);
+\draw[navy,thin] (0.2,2.38)--(0.2,2.18)--(0,2.18);
+\node[anchor=30,inner sep=2.5pt] at (0,0) {$A$};
+\node[anchor=150,inner sep=2.5pt] at (4.2,0) {$B$};
+\node[anchor=210,inner sep=2.5pt] at (4.2,2.38) {$C$};
+\node[anchor=330,inner sep=2.5pt] at (0,2.38) {$D$};
+\end{tikzpicture}}
+\exfig{A rectangle is 12 by 9. Its diagonals meet at $E$. Find $AC$ and $AE$.}{
+AC=\sqrt{12^2+9^2}=15 & Right triangle $ABC$.\\
+AE=15\div 2=7.5 & Half of the diagonal.}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(3.467,0)--(3.467,2.6)--(0,2.6)--cycle;
+\draw[navy,semithick] (0,0)--(3.467,2.6);
+\draw[navy,semithick] (3.467,0)--(0,2.6);
+\draw[navy,thin] (3.267,0)--(3.267,0.2)--(3.467,0.2);
+\node[anchor=north,inner sep=3pt] at (1.733,0) {$12$};
+\node[anchor=west,inner sep=3pt] at (3.467,1.3) {$9$};
+\node[anchor=37,inner sep=2.5pt] at (0,0) {$A$};
+\node[anchor=143,inner sep=2.5pt] at (3.467,0) {$B$};
+\node[anchor=217,inner sep=2.5pt] at (3.467,2.6) {$C$};
+\node[anchor=323,inner sep=2.5pt] at (0,2.6) {$D$};
+\node[anchor=90,inner sep=2.5pt] at (1.733,1.3) {$E$};
+\end{tikzpicture}}
+\exfig{In rectangle $ABCD$, $m\angle CAB=28^\circ$. Find $m\angle CAD$ and $m\angle ACB$.}{
+m\angle CAD=90^\circ-28^\circ=62^\circ & $\angle A$ is a right angle.\\
+m\angle ACB=90^\circ-28^\circ=62^\circ & $\angle B$ is a right angle.}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(4.2,0)--(4.2,2.233)--(0,2.233)--cycle;
+\draw[navy,semithick] (0,0)--(4.2,2.233);
+\draw[navy,thin] (4,0)--(4,0.2)--(4.2,0.2);
+\draw[orange] (0.53,0.282) arc[start angle=28,end angle=0,radius=0.6];
+\node[font=\scriptsize,inner sep=0pt] at (1.199,0.299) {$28^\circ$};
+\node[anchor=28,inner sep=2.5pt] at (0,0) {$A$};
+\node[anchor=152,inner sep=2.5pt] at (4.2,0) {$B$};
+\node[anchor=208,inner sep=2.5pt] at (4.2,2.233) {$C$};
+\node[anchor=332,inner sep=2.5pt] at (0,2.233) {$D$};
+\end{tikzpicture}}
+
+\skill{Square}
+\exfig{A square has side 5. Find the diagonal and the area.}{
+d=5\sqrt2 & Diagonal = side $\cdot\sqrt2$\\
+A=5^2=25 & Square units.}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(2.2,0)--(2.2,2.2)--(0,2.2)--cycle;
+\draw[navy,semithick] (0,0)--(2.2,2.2);
+\draw[navy,thin] (0,0.2)--(0.2,0.2)--(0.2,0);
+\draw[navy,thin] (2,0)--(2,0.2)--(2.2,0.2);
+\draw[navy,thin] (2.2,2)--(2,2)--(2,2.2);
+\draw[navy,thin] (0.2,2.2)--(0.2,2)--(0,2);
+\node[anchor=north,inner sep=3pt] at (1.1,0) {$5$};
+\node[anchor=north west,inner sep=2pt] at (1.1,1.1) {$\color{orange}\boldsymbol{d}$};
+\end{tikzpicture}}
+\ex{A square has diagonal 12. Find the area and the side.}{
+A=\tfrac12(12)(12)=72 & A square is a rhombus: $A=\frac12 d_1d_2$\\
+s=\sqrt{72}=6\sqrt2 & $s^2=72$}
+\ex{In square $ABCD$, find $m\angle BAC$.}{
+90^\circ\div 2=45^\circ & The diagonal cuts the right angle in half.}
+
+\skill{Classify a figure on a grid}
+\key{Find the four sides. Then find the two diagonals.\par
+4 equal sides: \textbf{rhombus}. \; Parallelogram with equal diagonals: \textbf{rectangle}. \; Both: \textbf{square}.}
+\exfig{$A(0,0)$, $B(3,4)$, $C(8,4)$, $D(5,0)$}{
+AB=CD=\sqrt{3^2+4^2}=5 & \\
+BC=DA=\sqrt{5^2+0^2}=5 & 4 equal sides.\\
+AC=\sqrt{8^2+4^2}=\sqrt{80} & \\
+BD=\sqrt{2^2+4^2}=\sqrt{20} & Diagonals are not equal.\\
+\text{Rhombus, not a square.} & }{\begin{tikzpicture}[baseline=(current bounding box.center)]\begin{axis}[ctc,axis equal image,width=6cm,height=6cm,xmin=0,xmax=9,ymin=0,ymax=6,xtick={1,2,3,4,5,6,7,8},ytick={1,2,3,4,5},clip=false]\draw[navy,thick,fill=navy,fill opacity=.08,draw opacity=1] (axis cs:0,0)--(axis cs:3,4)--(axis cs:8,4)--(axis cs:5,0)--cycle;\draw[orange,densely dashed,semithick] (axis cs:0,0)--(axis cs:8,4);\draw[orange,densely dashed,semithick] (axis cs:3,4)--(axis cs:5,0);\fill[navy] (axis cs:0,0) circle(1.6pt) node[anchor=20,inner sep=3pt,font=\small,text=navy]{$A$};\fill[navy] (axis cs:3,4) circle(1.6pt) node[anchor=297,inner sep=3pt,font=\small,text=navy]{$B$};\fill[navy] (axis cs:8,4) circle(1.6pt) node[anchor=207,inner sep=3pt,font=\small,text=navy]{$C$};\fill[navy] (axis cs:5,0) circle(1.6pt) node[anchor=260,inner sep=3pt,font=\small,text=navy]{$D$};\end{axis}\end{tikzpicture}}
+\exfig{$A(0,0)$, $B(4,2)$, $C(3,4)$, $D(-1,2)$}{
+AB=CD=\sqrt{4^2+2^2}=\sqrt{20} & Opposite sides are equal,\\
+BC=DA=\sqrt{1^2+2^2}=\sqrt{5} & so it is a parallelogram.\\
+AC=\sqrt{3^2+4^2}=5 & \\
+BD=\sqrt{5^2+0^2}=5 & Diagonals are equal.\\
+\text{Rectangle, not a square.} & The sides are not all equal.}{\begin{tikzpicture}[baseline=(current bounding box.center)]\begin{axis}[ctc,axis equal image,width=6cm,height=6cm,xmin=-2,xmax=5,ymin=0,ymax=5,xtick={-2,-1,1,2,3,4},ytick={1,2,3,4},clip=false]\draw[navy,thick,fill=navy,fill opacity=.08,draw opacity=1] (axis cs:0,0)--(axis cs:4,2)--(axis cs:3,4)--(axis cs:-1,2)--cycle;\draw[orange,densely dashed,semithick] (axis cs:0,0)--(axis cs:3,4);\draw[orange,densely dashed,semithick] (axis cs:4,2)--(axis cs:-1,2);\fill[navy] (axis cs:0,0) circle(1.6pt) node[anchor=210,inner sep=3pt,font=\small,text=navy]{$A$};\fill[navy] (axis cs:4,2) circle(1.6pt) node[anchor=180,inner sep=3pt,font=\small,text=navy]{$B$};\fill[navy] (axis cs:3,4) circle(1.6pt) node[anchor=233,inner sep=3pt,font=\small,text=navy]{$C$};\fill[navy] (axis cs:-1,2) circle(1.6pt) node[anchor=0,inner sep=3pt,font=\small,text=navy]{$D$};\end{axis}\end{tikzpicture}}
+\exfig{$A(1,0)$, $B(4,1)$, $C(3,4)$, $D(0,3)$}{
+AB=CD=\sqrt{3^2+1^2}=\sqrt{10} & \\
+BC=DA=\sqrt{1^2+3^2}=\sqrt{10} & 4 equal sides.\\
+AC=\sqrt{2^2+4^2}=\sqrt{20} & \\
+BD=\sqrt{4^2+2^2}=\sqrt{20} & Diagonals are equal.\\
+\text{Square.} & Rhombus and rectangle.}{\begin{tikzpicture}[baseline=(current bounding box.center)]\begin{axis}[ctc,axis equal image,width=5.6cm,height=5.6cm,xmin=0,xmax=6,ymin=0,ymax=5,xtick={1,2,3,4,5},ytick={1,2,3,4},clip=false]\draw[navy,thick,fill=navy,fill opacity=.08,draw opacity=1] (axis cs:1,0)--(axis cs:4,1)--(axis cs:3,4)--(axis cs:0,3)--cycle;\draw[orange,densely dashed,semithick] (axis cs:1,0)--(axis cs:3,4);\draw[orange,densely dashed,semithick] (axis cs:4,1)--(axis cs:0,3);\fill[navy] (axis cs:1,0) circle(1.6pt) node[anchor=230,inner sep=3pt,font=\small,text=navy]{$A$};\fill[navy] (axis cs:4,1) circle(1.6pt) node[anchor=153,inner sep=3pt,font=\small,text=navy]{$B$};\fill[navy] (axis cs:3,4) circle(1.6pt) node[anchor=243,inner sep=3pt,font=\small,text=navy]{$C$};\fill[navy] (axis cs:0,3) circle(1.6pt) node[anchor=240,inner sep=3pt,font=\small,text=navy]{$D$};\end{axis}\end{tikzpicture}}
+
+\begin{practice}
+\pr{A rhombus has diagonals 6 and 8. Find its side and area.}{side 5; area 24 square units}
+\pr{A rhombus has diagonals 16 cm and 30 cm. Find its side, perimeter and area.}{17 cm; 68 cm; 240 cm$^2$}
+\pr{A rhombus has side 13 and one diagonal 24. Find the other diagonal.}{10}
+\pr{In rhombus $ABCD$, $m\angle BAE=35^\circ$.\\ Find $m\angle ABE$ and $m\angle BAD$.\par\smallskip\hspace*{1.9em} \begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,1.2)--(1.714,0)--(3.428,1.2)--(1.714,2.4)--cycle;
+\draw[navy,semithick] (0,1.2)--(3.428,1.2);
+\draw[navy,semithick] (1.714,0)--(1.714,2.4);
+\draw[orange] (0.41,0.913) arc[start angle=-35,end angle=0,radius=0.5];
+\node[font=\scriptsize,inner sep=0pt] at (0.971,0.894) {$35^\circ$};
+\node[anchor=0,inner sep=2.5pt] at (0,1.2) {$A$};
+\node[anchor=90,inner sep=2.5pt] at (1.714,0) {$B$};
+\node[anchor=180,inner sep=2.5pt] at (3.428,1.2) {$C$};
+\node[anchor=270,inner sep=2.5pt] at (1.714,2.4) {$D$};
+\node[anchor=315,inner sep=2.5pt] at (1.714,1.2) {$E$};
+\end{tikzpicture}}{$55^\circ$ and $70^\circ$}
+\pr{In rectangle $ABCD$, $AC=12$. Find $BD$.}{12}
+\pr{In rectangle $ABCD$, $AC=5x-9$ and $BD=2x+12$. Find $x$ and $AC$.}{$x=7$; $AC=26$}
+\pr{A rectangle is 8 by 15. Its diagonals meet at $E$. Find $AE$.}{8.5}
+\pr{In rectangle $ABCD$, $m\angle CAB=33^\circ$. Find $m\angle CAD$.}{$57^\circ$}
+\pr{A square has side 11. Find its diagonal.}{$11\sqrt2$}
+\pr{A square has diagonal 18. Find its area and side.}{162 square units; $9\sqrt2$}
+\pr{In rhombus $ABCD$, $AB=3x+2$ and $BC=5x-10$. Find the perimeter.}{80}
+\pr{Classify $A(0,0)$, $B(4,3)$, $C(8,0)$, $D(4,-3)$.}{rhombus, not a square (sides 5; diagonals 8 and 6)}
+\pr{Classify $A(0,0)$, $B(6,2)$, $C(5,5)$, $D(-1,3)$.}{rectangle, not a square (sides $\sqrt{40}$, $\sqrt{10}$; both diagonals $\sqrt{50}$)}
+\pr{Classify $A(0,2)$, $B(5,0)$, $C(7,5)$, $D(2,7)$.}{square (sides $\sqrt{29}$; both diagonals $\sqrt{58}$)}
+\end{practice}

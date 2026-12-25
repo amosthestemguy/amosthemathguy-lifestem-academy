@@ -1,0 +1,89 @@
+\input{vol3/geo-08-09}%
+\topic{47}{Measure and Classify Angles}
+
+\begin{definitions}
+\defn{Angle}{``A geometrical figure formed by two rays (sides) with the same endpoint (vertex).''}{Archimedes Standards}
+\defn{Right angle}{``When a straight line standing on a straight line makes the adjacent angles equal to one another, each of the equal angles is right \ldots''}{Euclid, \emph{Elements}, Book I, Def.~10}
+\plain{a right angle measures exactly $90\degree$. A small square marks it.}
+\defn{Acute angle}{``An acute angle is an angle less than a right angle.''}{Euclid, \emph{Elements}, Book I, Def.~12}
+\defn{Obtuse angle}{``An obtuse angle is an angle greater than a right angle.''}{Euclid, \emph{Elements}, Book I, Def.~11}
+\plain{more than $90\degree$ and less than $180\degree$.}
+\defn{Straight angle}{An angle of $180\degree$. Its sides are opposite rays.}{}
+\end{definitions}
+\begin{center}\small\begin{tabular}{@{}c@{\hspace{2.6em}}c@{\hspace{2.6em}}c@{\hspace{2.6em}}c@{}}
+\begin{tikzpicture}[gfig]\coordinate(A)at(1.7,0);\coordinate(B)at(0,0);\coordinate(C)at(47:1.6);\draw[<->](A)--(B)--(C);\pic[garc]{angle=A--B--C};\end{tikzpicture}&
+\begin{tikzpicture}[gfig]\coordinate(A)at(1.7,0);\coordinate(B)at(0,0);\coordinate(C)at(90:1.4);\draw[<->](A)--(B)--(C);\pic[gsq]{right angle=A--B--C};\end{tikzpicture}&
+\begin{tikzpicture}[gfig]\coordinate(A)at(1.7,0);\coordinate(B)at(0,0);\coordinate(C)at(125:1.5);\draw[<->](A)--(B)--(C);\pic[garc]{angle=A--B--C};\end{tikzpicture}&
+\begin{tikzpicture}[gfig]\coordinate(A)at(1.4,0);\coordinate(B)at(0,0);\coordinate(C)at(180:1.4);\draw[<->](A)--(B)--(C);\pic[garc]{angle=A--B--C};\fill(B)circle(1.7pt);\end{tikzpicture}\\
+\textbf{acute}: less than $90\degree$&\textbf{right}: $90\degree$&\textbf{obtuse}: $90\degree$ to $180\degree$&\textbf{straight}: $180\degree$
+\end{tabular}\end{center}
+
+\skill{Name and classify angles}
+\key{Name an angle with three letters. The vertex is always the \textbf{middle} letter. $\ma{ABC}$ means ``the measure of angle $ABC$.''}
+\exfig{Name the angle in three ways. Then classify it.}{
+\angle ABC,\;\angle CBA & The vertex $B$ is in the middle.\\
+\angle B & Only one angle has vertex $B$.\\
+47\degree<90\degree & Compare with $90\degree$.\\
+\text{acute} & }{\begin{tikzpicture}[gfig]\coordinate(C)at(2.6,0);\coordinate(B)at(0,0);\coordinate(A)at(47:2.3);\draw[<->](A)--(B)--(C);\pic[garc]{angle=C--B--A};\node[black] at (23:1.05){$47\degree$};\gdot{(B)}{left}{B}\gdot{(2,0)}{below}{C}\gdot{(47:1.8)}{above left}{A}\end{tikzpicture}}
+\ex{Classify an angle of $115\degree$.}{
+90\degree<115\degree<180\degree \;\longrightarrow\; \text{obtuse} & More than right, less than straight.}
+\ex{Classify an angle of $90\degree$.}{
+90\degree \;\longrightarrow\; \text{right} & Exactly $90\degree$.}
+\ex{Classify an angle of $180\degree$.}{
+180\degree \;\longrightarrow\; \text{straight} & It looks like a line.}
+
+\skill{Angle Addition Postulate}
+\key{If $D$ is inside $\angle ABC$, then \; $\ma{ABD}+\ma{DBC}=\ma{ABC}$. \; Part $+$ part $=$ whole.}
+\exfig{Find $\ma{ABC}$.}{
+\ma{ABC}=25\degree+40\degree & Whole $=$ part $+$ part.\\
+\ma{ABC}=65\degree & Add.}{\gang{65}{40}{40\degree}{25\degree}}
+\exfig{$\ma{ABC}=115\degree$. Find $\ma{ABD}$.}{
+\ma{ABD}+68\degree=115\degree & The whole is $115\degree$.\\
+\ma{ABD}=115\degree-68\degree & Whole $-$ part $=$ part.\\
+\ma{ABD}=47\degree & }{\gang{115}{68}{68\degree}{?}}
+\exfig{$\ma{ABC}=80\degree$, $\ma{ABD}=(3x+7)\degree$, $\ma{DBC}=(2x-2)\degree$. Find both parts.}{
+(3x+7)+(2x-2)=80 & Part $+$ part $=$ whole.\\
+5x+5=80 & \\
+x=15 & \\
+\ma{ABD}=3(15)+7=52\degree & \\
+\ma{DBC}=2(15)-2=28\degree & Check: $52+28=80$}{\gang{80}{28}{}{}}
+\ex{$D$ is inside $\angle ABC$. $\ma{ABC}=100\degree$, $\ma{ABD}=(2x+5)\degree$, $\ma{DBC}=(3x-10)\degree$. Find both parts.}{
+(2x+5)+(3x-10)=100 & Part $+$ part $=$ whole.\\
+5x-5=100,\quad x=21 & \\
+\ma{ABD}=47\degree,\quad \ma{DBC}=53\degree & Check: $47+53=100$}
+
+\skill{Angle bisectors}
+\begin{definitions}
+\defn{Bisection}{``A process that divides a figure into two congruent halves.''}{Archimedes Standards}
+\defn{Angle bisector}{A ray that divides an angle into two congruent angles.}{}
+\end{definitions}
+\exfig{$\ray{BD}$ bisects $\angle ABC$. $\ma{ABC}=70\degree$. Find each part.}{
+70\degree\div 2=35\degree & Two equal halves.\\
+\ma{ABD}=\ma{DBC}=35\degree & }{\gang{70}{35}{35\degree}{35\degree}}
+\exfig{$\ray{BD}$ bisects $\angle ABC$. $\ma{ABD}=(5x-12)\degree$, $\ma{DBC}=(3x+10)\degree$. Find $\ma{ABC}$.}{
+5x-12=3x+10 & The halves are equal.\\
+2x=22,\quad x=11 & \\
+5(11)-12=43 & Check: $3(11)+10=43$\\
+\ma{ABC}=43\degree+43\degree=86\degree & Add the two halves.}{\gang{86}{43}{}{}}
+\ex{$\ray{BD}$ bisects $\angle ABC$. $\ma{ABD}=(4x+3)\degree$, $\ma{DBC}=(6x-11)\degree$. Find $\ma{ABC}$.}{
+4x+3=6x-11 & The halves are equal.\\
+14=2x,\quad x=7 & \\
+4(7)+3=31 & Each half is $31\degree$.\\
+\ma{ABC}=62\degree & $31\degree+31\degree$}
+
+\begin{practice}
+\pr{Classify: $35\degree$}{acute}
+\pr{Classify: $128\degree$}{obtuse}
+\pr{Classify: $180\degree$}{straight}
+\pr{What is half of a right angle?}{$45\degree$}
+\pr{Name the angle in three ways. Then classify it.\prfig{\begin{tikzpicture}[gfig]\coordinate(C)at(2.2,0);\coordinate(B)at(0,0);\coordinate(A)at(118:1.6);\draw[<->](A)--(B)--(C);\pic[garc]{angle=C--B--A};\node[black] at (50:.95){$118\degree$};\gdot{(B)}{below}{Q}\gdot{(1.6,0)}{below}{R}\gdot{(118:1.2)}{left}{P}\end{tikzpicture}}}{$\angle PQR$, $\angle RQP$, $\angle Q$; obtuse}
+\pr{\raggedright $D$ is inside $\angle ABC$. $\ma{ABD}=34\degree$ and $\ma{DBC}=52\degree$. Find $\ma{ABC}$.}{$86\degree$}
+\pr{\raggedright $D$ is inside $\angle ABC$. $\ma{ABC}=91\degree$ and $\ma{ABD}=29\degree$. Find $\ma{DBC}$.}{$62\degree$}
+\pr{\raggedright $D$ is inside $\angle ABC$. $\ma{ABC}=140\degree$, $\ma{ABD}=(2x+10)\degree$, $\ma{DBC}=3x\degree$. Find both parts.}{$x=26$; $62\degree$ and $78\degree$}
+\pr{\raggedright $D$ is inside $\angle ABC$. $\ma{ABC}=75\degree$, $\ma{ABD}=(4x+1)\degree$, $\ma{DBC}=(2x+8)\degree$. Find both parts.}{$x=11$; $45\degree$ and $30\degree$}
+\pr{$\ray{BD}$ bisects a $124\degree$ angle. Find each part.}{$62\degree$}
+\pr{\raggedright $\ray{QS}$ bisects $\angle PQR$. $\ma{PQS}=(3x+5)\degree$, $\ma{SQR}=(5x-11)\degree$. Find $\ma{PQR}$.}{$x=8$; $58\degree$}
+\pr{\raggedright $\ray{BD}$ bisects $\angle ABC$. $\ma{ABD}=(7x-6)\degree$, $\ma{DBC}=(4x+18)\degree$. Find $\ma{ABC}$.}{$x=8$; $100\degree$}
+\pr{\raggedright $\angle ABC$ is a straight angle. $D$ is inside it, and $\ma{ABD}=112\degree$. Find $\ma{DBC}$.}{$68\degree$}
+\pr{\raggedright $\angle ABC$ is a straight angle. $\ma{EBC}=84\degree$, and $\ray{BD}$ bisects $\angle ABE$. Find $\ma{ABD}$.\prfig{\begin{tikzpicture}[gfig]\draw[<->](-2.1,0)--(2.1,0);\draw[->](0,0)--(84:1.7);\draw[->](0,0)--(132:1.8);\gdot{(0,0)}{below}{B}\gdot{(-1.6,0)}{below}{A}\gdot{(1.6,0)}{below}{C}\gdot{(84:1.35)}{right}{E}\gdot{(132:1.4)}{left}{D}\node[black] at (42:.75){$84\degree$};\end{tikzpicture}}}{$\ma{ABE}=96\degree$, so $\ma{ABD}=48\degree$}
+\end{practice}

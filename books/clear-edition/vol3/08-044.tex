@@ -1,0 +1,88 @@
+\input{vol3/geo-08-09}%
+\chap[Geometry]{1}{Essentials of Geometry}
+\topic{44}{Identify Points, Lines, and Planes}
+
+\begin{definitions}
+\defn{Point}{``A point is that which has no part.''}{Euclid, \emph{Elements}, Book I, Def.~1}
+\plain{a point is a position. It has no size. Name it with one capital letter.}
+\defn{Line}{``A one-dimensional object with length but no width or height, extending indefinitely in opposite directions.''}{Archimedes Standards}
+\plain{a line is straight and goes on forever both ways. In a picture, the arrowheads mean ``goes on forever.''}
+\defn{Plane}{``A two-dimensional object with length and width but no height, extending indefinitely in both dimensions.''}{Archimedes Standards}
+\plain{a flat surface that goes on forever.}
+\defn{Collinear points}{Points on the same line.}{}
+\defn{Coplanar points}{Points in the same plane.}{}
+\end{definitions}
+
+\skill{Points, lines, and planes}
+\key{Name a line with any two of its points, or with one small letter. Name a plane with three points that are not on one line, or with one capital letter.}
+\exfig{Name the line in three ways.}{
+\lin{AB} & Use two points on the line.\\
+\lin{BC} & Any two points work.\\
+\ell & The small letter names the whole line.}{\begin{tikzpicture}[gfig]\draw[<->](0,0)--(4.4,1.1)node[right,black]{$\ell$};\gdot{(.8,.2)}{above}{A}\gdot{(2,.5)}{above}{B}\gdot{(3.4,.85)}{above}{C}\end{tikzpicture}}
+\exfig{Name the plane in two ways.}{
+\text{plane }PQR & Three points, not on one line.\\
+\text{plane }M & The capital letter in the corner.}{\begin{tikzpicture}[gfig]\draw[fill=tint](0,0)--(3.3,0)--(4.3,1.5)--(1,1.5)--cycle;\gdot{(1.2,.5)}{right}{P}\gdot{(2.6,.35)}{right}{Q}\gdot{(2.4,1.1)}{right}{R}\node[black] at (3.75,1.27){$M$};\end{tikzpicture}}
+\exfig{Name three collinear points. Then name three points that are not collinear.}{
+A,\;B,\;C \text{ are collinear} & All three are on one line.\\
+A,\;B,\;D \text{ are not} & $D$ is off line $AB$.}{\begin{tikzpicture}[gfig]\draw[<->](0,0)--(4.4,0);\gdot{(.7,0)}{below}{A}\gdot{(2,0)}{below}{B}\gdot{(3.6,0)}{below}{C}\gdot{(2.7,1)}{right}{D}\end{tikzpicture}}
+
+\skill{Segments and rays}
+\begin{definitions}
+\defn{Segment}{``A part of a line between two endpoints.''}{Archimedes Standards}
+\defn{Ray}{``A part of a line with one endpoint that continues indefinitely in one direction.''}{Archimedes Standards}
+\defn{Opposite rays}{Two rays with the same endpoint that together make a line.}{}
+\end{definitions}
+\begin{center}\small\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}c@{\hspace{3em}}c@{\hspace{3em}}c@{}}
+\begin{tikzpicture}[gfig]\draw[<->](0,0)--(3,0);\gdot{(.8,0)}{above}{A}\gdot{(2.2,0)}{above}{B}\end{tikzpicture}&
+\begin{tikzpicture}[gfig]\draw(0,0)--(2,0);\gdot{(0,0)}{above}{A}\gdot{(2,0)}{above}{B}\end{tikzpicture}&
+\begin{tikzpicture}[gfig]\draw[->](0,0)--(2.8,0);\gdot{(0,0)}{above}{A}\gdot{(2,0)}{above}{B}\end{tikzpicture}\\
+line: $\lin{AB}$ or $\lin{BA}$&segment: $\seg{AB}$ or $\seg{BA}$&ray: $\ray{AB}$ (endpoint first)
+\end{tabular}\end{center}
+\exfig{Name three segments in the picture.}{
+\seg{AB},\quad \seg{BC},\quad \seg{AC} & Pick two endpoints each time.}{\begin{tikzpicture}[gfig]\draw[<->](0,0)--(4.4,0);\gdot{(.7,0)}{above}{A}\gdot{(2,0)}{above}{B}\gdot{(3.6,0)}{above}{C}\end{tikzpicture}}
+\exfig{Name the opposite rays with endpoint $B$.}{
+\ray{BA} \text{ and } \ray{BC} & Both start at $B$. They go opposite ways and make line $AC$.}{\begin{tikzpicture}[gfig]\draw[<->](0,0)--(4.4,0);\gdot{(.7,0)}{above}{A}\gdot{(2,0)}{above}{B}\gdot{(3.6,0)}{above}{C}\end{tikzpicture}}
+\exfig{Is $\ray{AB}$ the same as $\ray{BA}$?}{
+\text{No.} & Different endpoints.\\
+\ray{AB}\text{ starts at }A & The first letter is the endpoint.\\
+\ray{BA}\text{ starts at }B & It goes the other way.}{\begin{tikzpicture}[gfig]\draw[->](.7,0)--(4.2,0);\gdot{(.7,0)}{above}{A}\gdot{(3,0)}{above}{B}\begin{scope}[yshift=-1cm]\draw[->](3,0)--(-.4,0);\gdot{(.7,0)}{above}{A}\gdot{(3,0)}{above}{B}\end{scope}\end{tikzpicture}}
+\exfig{Is $\ray{PQ}$ the same as $\ray{PR}$?}{
+\text{Yes.} & Same endpoint $P$, same direction.}{\begin{tikzpicture}[gfig]\draw[->](0,0)--(4.2,0);\gdot{(0,0)}{above}{P}\gdot{(1.6,0)}{above}{Q}\gdot{(3.2,0)}{above}{R}\end{tikzpicture}}
+
+\skill{Where figures meet}
+\key{Two points make exactly one line. Three noncollinear points make exactly one plane. Two different lines that meet, meet in one \textbf{point}. Two different planes that meet, meet in one \textbf{line}.}
+\exfig{Planes $M$ and $N$ intersect. What is the intersection?}{
+\lin{AB} & Two planes meet in a line. $A$ and $B$ are in both planes.}{\begin{tikzpicture}[gfig]
+\draw[fill=rulec](1.5,-.9)--(2.5,.5)--(2.5,1.4)--(1.5,0)--cycle;\draw[fill=tint](0,0)--(1.5,0)--(2.5,1.4)--(1,1.4)--cycle;
+\draw[fill=rulec](1.5,0)--(2.5,1.4)--(2.5,2.3)--(1.5,.9)--cycle;\draw[fill=tint](1.5,0)--(3.2,0)--(4.2,1.4)--(2.5,1.4)--cycle;
+\draw[orange,line width=1.4pt](1.5,0)--(2.5,1.4);\gdot{(1.75,.35)}{right}{A}\gdot{(2.25,1.05)}{right}{B}\node[black] at (3.6,1.15){$M$};\node[black] at (2.3,1.75){$N$};\end{tikzpicture}}
+\exfig{Line $\ell$ is not in plane $P$. What is the intersection?}{
+\text{point }A & A line that is not in a plane meets it in at most one point.}{\begin{tikzpicture}[gfig]
+\draw[->](2,.7)--(1.45,-.75);\draw[fill=tint](0,0)--(3.2,0)--(4.2,1.4)--(1,1.4)--cycle;\draw[dashed](2,.7)--(1.735,0);\draw[->](2,.7)--(2.6,2.28)node[right,black]{$\ell$};\gdot{(2,.7)}{right}{A}\node[black] at (3.6,1.15){$P$};\end{tikzpicture}}
+\exfig{$A$, $B$, $C$ are not collinear. How many lines go through two of them?}{
+\lin{AB},\;\lin{BC},\;\lin{AC} & One line for each pair.\\
+3\text{ lines} & }{\begin{tikzpicture}[gfig]\coordinate(A)at(0,0);\coordinate(B)at(2.4,0);\coordinate(C)at(1.5,1.3);\draw[<->,shorten <=-12pt,shorten >=-12pt](A)--(B);\draw[<->,shorten <=-12pt,shorten >=-12pt](B)--(C);\draw[<->,shorten <=-12pt,shorten >=-12pt](A)--(C);\gdot{(A)}{above left}{A}\gdot{(B)}{above right}{B}\gdot{(C)}{right=5pt}{C}\end{tikzpicture}}
+\exfig{Four points, no three collinear. How many lines go through two of them?}{
+AB,\,AC,\,AD & Pairs with $A$: 3\\
+BC,\,BD & New pairs with $B$: 2\\
+CD & New pair with $C$: 1\\
+3+2+1=6\text{ lines} & }{\begin{tikzpicture}[gfig]\coordinate(A)at(0,0);\coordinate(B)at(2.6,.1);\coordinate(C)at(2.1,1.6);\coordinate(D)at(.5,1.4);\foreach \p/\q in {A/B,A/C,A/D,B/C,B/D,C/D}{\draw[<->,shorten <=-10pt,shorten >=-10pt](\p)--(\q);}\gdot{(A)}{above left}{A}\gdot{(B)}{above right}{B}\gdot{(C)}{below right}{C}\gdot{(D)}{below left}{D}\end{tikzpicture}}
+
+\begin{practice}
+\pr{How many points determine a line?}{2}
+\pr{What do you call points on one line?}{collinear points}
+\pr{What do you call points in one plane?}{coplanar points}
+\pr{How many endpoints does a ray have?}{1}
+\pr{Write the symbol for segment $AB$.}{$\seg{AB}$}
+\pr{Use the picture. Name the line in three ways.\prfig{\begin{tikzpicture}[gfig]\draw[<->](0,0)--(4.4,0)node[right,black]{$k$};\gdot{(.7,0)}{above}{D}\gdot{(1.9,0)}{above}{E}\gdot{(3.6,0)}{above}{F}\end{tikzpicture}}}{Any three of $\lin{DE}$, $\lin{EF}$, $\lin{DF}$, $k$ (letters in either order)}
+\pr{Use the picture in Problem 6. Name three segments.}{$\seg{DE}$, $\seg{EF}$, $\seg{DF}$}
+\pr{Use the picture in Problem 6. Name the opposite rays with endpoint $E$.}{$\ray{ED}$ and $\ray{EF}$}
+\pr{Use the picture in Problem 6. Is $\ray{DE}$ the same as $\ray{DF}$?}{yes: same endpoint, same direction}
+\pr{Points $X$, $Y$, $Z$ are collinear in that order. Is $\ray{YX}$ the same as $\ray{YZ}$?}{no: they are opposite rays}
+\pr{Two different planes intersect. What is the intersection?}{a line}
+\pr{How many planes contain three noncollinear points?}{exactly 1}
+\pr{Three lines in a plane cross each other. What is the greatest number of intersection points?}{3}
+\pr{Can two planes intersect in exactly one point? Explain.}{No. If two different planes meet, they meet in a line.}
+\pr{Five points, no three collinear. How many lines go through two of them?}{$4+3+2+1=10$}
+\end{practice}

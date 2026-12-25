@@ -1,0 +1,89 @@
+\topic{88}{Applications: Compound Interest, Half-Life, and pH}
+
+\begin{definitions}
+\defn{Principal}{The amount of money at the start. We write $P$.}{}
+\defn{Compound interest}{Interest paid on the principal and on the interest already earned.}{}
+\defn{Half-life}{The time it takes until half of a substance is left.}{}
+\defn{pH}{A number for acidity: $\text{pH}=-\log[\text{H}^+]$, where $[\text{H}^+]$ is the hydrogen ion concentration in moles per liter (M). Below 7 is acidic, 7 is neutral, above 7 is basic.}{}
+\end{definitions}
+
+\key{Choose the formula, put in the numbers, and solve for the letter you need.}
+\begin{center}\renewcommand{\arraystretch}{1.9}\begin{tabular}{@{}l@{\hspace{1.2em}}l@{\hspace{3em}}l@{\hspace{1.2em}}l@{}}
+Compounded $n$ times a year & $A=P\left(1+\dfrac rn\right)^{nt}$ & Half-life $h$ & $A=P\left(\dfrac12\right)^{t/h}$\\
+Compounded continuously & $A=Pe^{rt}$ & Acidity & $\text{pH}=-\log[\text{H}^+]$
+\end{tabular}
+
+\smallskip\small Yearly $n=1$ \quad Quarterly $n=4$ \quad Monthly $n=12$ \quad Daily $n=365$\end{center}
+
+\skill{Compound interest: finding the amount}
+\ex{\$3,500 is invested at 4.2\% compounded quarterly. Find the value after 7 years.}{
+A=P\left(1+\frac rn\right)^{nt} & Quarterly: $n=4$\\[8pt]
+A=3{,}500\left(1+\frac{0.042}{4}\right)^{4(7)} & $P=3{,}500$, $r=0.042$, $t=7$\\
+A=3{,}500(1.0105)^{28} & $0.042\div4=0.0105$\\
+A\approx \$4{,}689.05 & Power first, then multiply.}
+\ex{\$1,000 is invested at 5\% compounded yearly. Find the value after 2 years.}{
+A=1{,}000(1.05)^2=\$1{,}102.50 & Yearly: $n=1$}
+\ex{\$6,000 is invested at 6\% compounded monthly. Find the value after 5 years.}{
+A=6{,}000\left(1+\frac{0.06}{12}\right)^{12(5)}=6{,}000(1.005)^{60} & Monthly: $n=12$\\
+A\approx \$8{,}093.10 & Round to the cent.}
+\ex{\$8,000 is invested at 3.8\% compounded continuously. Find the value after 12 years.}{
+A=8{,}000e^{0.038(12)}=8{,}000e^{0.456}\approx \$12{,}622.00 & Continuous: use $Pe^{rt}$}
+
+\skill{Compound interest: finding the time or rate}
+\ex{How long does \$2,000 take to double at 5\% compounded continuously?}{
+4{,}000=2{,}000e^{0.05t} & Double 2,000 is 4,000.\\
+2=e^{0.05t} & Divide by 2,000.\\
+\ln 2=0.05t & Take $\ln$ of both sides.\\
+t=\frac{\ln 2}{0.05}\approx 13.86\text{ years} & Divide by 0.05.}
+\ex{How long does \$3,000 take to grow to \$5,000 at 6\% compounded monthly?}{
+5{,}000=3{,}000(1.005)^{12t} & $0.06\div12=0.005$\\
+\ln\frac53=12t\ln 1.005 & Divide by 3,000. Take $\ln$.\\[8pt]
+t=\frac{\ln\frac53}{12\ln 1.005}\approx 8.54\text{ years} & Divide.}
+\ex{\$5,000 grows to \$8,000 in 7 years, compounded continuously. Find the rate.}{
+1.6=e^{7r} & Divide by 5,000.\\
+r=\frac{\ln 1.6}{7}\approx 0.0671=6.71\% & Take $\ln$. Divide by 7.}
+
+\skill{Half-life}
+\ex{A 64 g sample has a half-life of 5 years. How much is left after 15 years?}{
+A=64\left(\frac12\right)^{15/5}=64\cdot\frac18=8\text{ g} & 3 half-lives.}
+\ex{Carbon-14 has a half-life of 5,730 years. A bone has 30\% of its carbon-14 left. How old is it?}{
+0.30=\left(\frac12\right)^{t/5{,}730} & 30\% of the start is left.\\[8pt]
+\ln 0.30=\frac{t}{5{,}730}\ln 0.5 & Take $\ln$ of both sides.\\[8pt]
+t=5{,}730\cdot\frac{\ln 0.30}{\ln 0.5} & Solve for $t$.\\
+t\approx 9{,}953\text{ years} & Round to the nearest year.}
+\ex{A 100 mg sample decays to 40 mg in 12 days. Find the half-life.}{
+0.40=\left(\frac12\right)^{12/h} & Divide by 100.\\[8pt]
+\ln 0.40=\frac{12}{h}\ln 0.5 & Take $\ln$ of both sides.\\[8pt]
+h=\frac{12\ln 0.5}{\ln 0.40}\approx 9.08\text{ days} & Solve for $h$.}
+
+\skill{pH}
+\ex{Find the pH when $[\text{H}^+]=10^{-3}$ M. Is it acidic or basic?}{
+\text{pH}=-\log 10^{-3}=-(-3)=3 & $\log 10^{-3}=-3$\\
+\text{acidic} & $3<7$}
+\ex{Orange juice has $[\text{H}^+]=2.9\times10^{-4}$ M. Find its pH.}{
+\text{pH}=-\log(2.9\times10^{-4})\approx 3.54 & Use the $\log$ key. Change the sign.}
+\ex{A solution has pH 8.3. Find $[\text{H}^+]$.}{
+\log[\text{H}^+]=-8.3 & Multiply both sides by $-1$.\\
+{}[\text{H}^+]=10^{-8.3}\approx 5.01\times10^{-9}\text{ M} & Write in exponential form.}
+\ex{Solution A has pH 3. Solution B has pH 6. Compare their $[\text{H}^+]$.}{
+\frac{10^{-3}}{10^{-6}}=10^{3}=1{,}000 & Divide the concentrations.\\
+\text{A has 1,000 times as much} & Each step of 1 in pH is a factor of 10.}
+
+\begin{practice}
+\pr{What is $n$ for monthly compounding?}{12}
+\pr{\$2,500 at 4\% compounded quarterly for 3 years. Find the value.}{\$2,817.06}
+\pr{\$900 at 6\% compounded monthly for 10 years. Find the value.}{\$1,637.46}
+\pr{\$4,000 at 5\% compounded continuously for 8 years. Find the value.}{\$5,967.30}
+\pr{How long does any amount take to double at 6.5\% compounded monthly? Round to 2 decimals.}{10.69 years}
+\pr{How long does \$1,200 take to reach \$2,000 at 5.5\% compounded monthly? Round to 2 decimals.}{9.31 years}
+\pr{How long does \$1,000 take to double at 4\% compounded continuously? Round to 2 decimals.}{17.33 years}
+\pr{\$3,000 grows to \$4,500 in 6 years, compounded continuously. Find the rate to the nearest 0.01\%.}{6.76\%}
+\pr{How many half-lives pass until $\frac{1}{16}$ of a sample is left?}{4}
+\pr{A 120 mg dose has a half-life of 8 hours. How much is left after 24 hours?}{15 mg}
+\pr{A bone has 22\% of its carbon-14 left (half-life 5,730 years). Find its age to the nearest year.}{12,517 years}
+\pr{A 50 g sample decays to 20 g in 10 years. Find the half-life. Round to 2 decimals.}{7.56 years}
+\pr{Find the pH when $[\text{H}^+]=10^{-9}$ M. Acidic or basic?}{9; basic}
+\pr{Find the pH when $[\text{H}^+]=4.0\times10^{-5}$ M. Round to 2 decimals.}{4.40}
+\pr{A solution has pH 5.6. Find $[\text{H}^+]$.}{$2.51\times10^{-6}$ M}
+\pr{Lemon juice has pH 2.3. Milk has pH 6.6. How many times as much $[\text{H}^+]$ does lemon juice have?}{$10^{4.3}\approx20{,}000$ times}
+\end{practice}

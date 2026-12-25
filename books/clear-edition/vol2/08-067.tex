@@ -1,0 +1,102 @@
+\topic{67}{Circles}
+
+\begin{definitions}
+\defn{Circle}{``A 2-dimensional shape that is perfectly round made up of the set of all points equidistant from a fixed point called the center.''}{Archimedes Standards}
+\plain{every point on the circle is the same distance from the center.}
+\defn{Radius}{The distance from the center to any point on the circle. We write it $r$, and $r>0$.}{}
+\defn{Diameter}{``A diameter of the circle is any straight line drawn through the center and terminated in both directions by the circumference of the circle.''}{Euclid, \emph{Elements}, Book I, Def.~17}
+\end{definitions}
+
+\key{The circle with center $(h,k)$ and radius $r$ has the equation \[(x-h)^2+(y-k)^2=r^2.\] Change the sign of each number in the parentheses to get the center. Take the square root of the right side to get the radius.}
+
+\skill{Read the center and the radius}
+\exfig{Find the center and radius of $(x-1)^2+(y-2)^2=9$.}{
+h=1,\; k=2 & Change the signs of $-1$ and $-2$.\\
+r^2=9 & The right side is $r^2$.\\
+r=3 & $r=\sqrt{9}$\\
+\text{center } (1,2),\; r=3 & Count 3 from the center.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=5.4cm,height=5.4cm,axis equal image,xmin=-3,xmax=5,ymin=-2,ymax=6,xtick distance=2,ytick distance=2]
+\draw[navy,thick] (axis cs:1,2) circle[radius=3];
+\draw[orange,thick] (axis cs:1,2)--(axis cs:4,2) node[midway,below,font=\scriptsize]{$3$};\fill[orange] (axis cs:1,2) circle[radius=1.6pt] node[above,font=\scriptsize,fill=white,inner sep=1pt,yshift=2pt]{$(1,2)$};
+\end{axis}\end{tikzpicture}}
+\ex{Find the center and radius of $x^2+y^2=49$.}{
+\text{center } (0,0),\; r=7 & $x^2=(x-0)^2$ and $\sqrt{49}=7$}
+\ex{Find the center and radius of $(x+3)^2+y^2=4$.}{
+\text{center } (-3,0),\; r=2 & $x+3=x-(-3)$}
+\ex{Find the center and radius of $(x-4)^2+(y+1)^2=12$.}{
+\text{center } (4,-1),\; r=2\sqrt{3} & $\sqrt{12}=2\sqrt{3}$}
+
+\skill{Write the equation}
+\exfig{Write the equation of the circle with center $(-2,5)$ and radius 4.}{
+(x-h)^2+(y-k)^2=r^2 & Write the formula.\\
+(x-(-2))^2+(y-5)^2=4^2 & Put in $h=-2$, $k=5$, $r=4$.\\
+(x+2)^2+(y-5)^2=16 & Simplify.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=5.4cm,height=5.4cm,axis equal image,xmin=-7,xmax=3,ymin=-1,ymax=10,xtick distance=2,ytick distance=2]
+\draw[navy,thick] (axis cs:-2,5) circle[radius=4];
+\draw[orange,thick] (axis cs:-2,5)--(axis cs:2,5) node[midway,below,font=\scriptsize]{$4$};\fill[orange] (axis cs:-2,5) circle[radius=1.6pt] node[above,font=\scriptsize,fill=white,inner sep=1pt,yshift=2pt]{$(-2,5)$};
+\end{axis}\end{tikzpicture}}
+\ex{Write the equation of the circle with center $(0,0)$ and radius 5.}{
+x^2+y^2=25 & $5^2=25$}
+\ex{Is $(3,4)$ on the circle $x^2+y^2=25$?}{
+3^2+4^2=9+16=25\;\checkmark & Put in $x=3$, $y=4$. True, so yes.}
+\ex{Write the equation of the circle with center $(-1,4)$ that passes through $(2,0)$.}{
+r^2=(2-(-1))^2+(0-4)^2 & $r$ is the distance from center to point.\\
+r^2=9+16=25 & $r=5$\\
+(x+1)^2+(y-4)^2=25 & Put in the center and $r^2$.}
+\exfig{A diameter has endpoints $(1,-2)$ and $(7,6)$. Write the equation of the circle.}{
+\rule[-12pt]{0pt}{30pt}\left(\dfrac{1+7}{2},\dfrac{-2+6}{2}\right)=(4,2) & The center is the midpoint.\\
+r^2=(7-4)^2+(6-2)^2 & Distance from $(4,2)$ to $(7,6)$.\\
+r^2=9+16=25 & $r=5$\\
+(x-4)^2+(y-2)^2=25 & Put in the center and $r^2$.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=5.4cm,height=5.4cm,axis equal image,xmin=-2,xmax=10,ymin=-4,ymax=8,xtick distance=2,ytick distance=2]
+\draw[navy,thick] (axis cs:4,2) circle[radius=5];
+\draw[orange,thick] (axis cs:1,-2)--(axis cs:7,6);
+\fill[orange] (axis cs:4,2) circle[radius=1.6pt] node[right,font=\scriptsize,fill=white,inner sep=1pt,xshift=3pt]{$(4,2)$};
+\fill[navy] (axis cs:1,-2) circle[radius=1.6pt] node[right,font=\scriptsize,fill=white,inner sep=1pt,xshift=3pt]{$(1,-2)$};
+\fill[navy] (axis cs:7,6) circle[radius=1.6pt] node[left,font=\scriptsize,fill=white,inner sep=1pt,xshift=-3pt]{$(7,6)$};
+\end{axis}\end{tikzpicture}}
+
+\skill{Complete the square}
+\key{\textbf{1.} Group the $x$ terms and the $y$ terms. Move the number to the right. \textbf{2.} Take half of each middle number and square it. Add it to \emph{both} sides. \textbf{3.} Write each group as a square.}
+\ex{Complete the square: $x^2+6x$.}{
+\rule[-12pt]{0pt}{30pt}\left(\dfrac{6}{2}\right)^2=9 & Half of 6 is 3. $3^2=9$\\
+x^2+6x+9=(x+3)^2 & Add 9 to make a perfect square.}
+\exfig{Find the center and radius of $x^2+y^2-6x+8y-11=0$.}{
+x^2-6x+y^2+8y=11 & Group. Add 11.\\
+x^2-6x+9+y^2+8y+16 & Half of $-6$: $(-3)^2=9$. Half of 8: $4^2=16$.\\
+\quad{}=11+9+16 & Add 9 and 16 on the right too.\\
+(x-3)^2+(y+4)^2=36 & Write as squares.\\
+\text{center } (3,-4),\; r=6 & $\sqrt{36}=6$}{
+\begin{tikzpicture}\begin{axis}[ctc,width=5.4cm,height=5.4cm,axis equal image,xmin=-4,xmax=10,ymin=-11,ymax=3,xtick distance=2,ytick distance=2]
+\draw[navy,thick] (axis cs:3,-4) circle[radius=6];
+\draw[orange,thick] (axis cs:3,-4)--(axis cs:9,-4) node[midway,below,font=\scriptsize]{$6$};\fill[orange] (axis cs:3,-4) circle[radius=1.6pt] node[above,font=\scriptsize,fill=white,inner sep=1pt,yshift=2pt]{$(3,-4)$};
+\end{axis}\end{tikzpicture}}
+\ex{Find the center and radius of $x^2+y^2-4x+2y-4=0$.}{
+x^2-4x+4+y^2+2y+1=4+4+1 & Add 4 and 1 to both sides.\\
+(x-2)^2+(y+1)^2=9 & Write as squares.\\
+\text{center } (2,-1),\; r=3 & $\sqrt{9}=3$}
+\ex{Find the center and radius of $2x^2+2y^2-8x+12y=6$.}{
+x^2+y^2-4x+6y=3 & Divide every term by 2 first.\\
+x^2-4x+4+y^2+6y+9=3+4+9 & Add 4 and 9 to both sides.\\
+(x-2)^2+(y+3)^2=16 & Write as squares.\\
+\text{center } (2,-3),\; r=4 & $\sqrt{16}=4$}
+
+\begin{practice}
+\textbf{Find the center and the radius.}\par
+\pr{$(x-6)^2+(y-1)^2=25$}{$(6,1)$, $r=5$}
+\pr{$x^2+(y+4)^2=81$}{$(0,-4)$, $r=9$}
+\pr{$(x+5)^2+(y-2)^2=20$}{$(-5,2)$, $r=2\sqrt{5}$}
+\pr{$x^2+y^2+10x-2y+10=0$}{$(-5,1)$, $r=4$}
+\pr{$x^2+y^2-8x-9=0$}{$(4,0)$, $r=5$}
+\pr{$x^2+y^2+2x-6y+3=0$}{$(-1,3)$, $r=\sqrt{7}$}
+\pr{$3x^2+3y^2-6x+12y=12$}{$(1,-2)$, $r=3$}
+\columnbreak\textbf{Write the equation of the circle.}\par
+\pr{Center $(0,0)$, radius 8}{$x^2+y^2=64$}
+\pr{Center $(3,-7)$, radius 2}{$(x-3)^2+(y+7)^2=4$}
+\pr{Center $(-4,-1)$, radius $\sqrt{11}$}{$(x+4)^2+(y+1)^2=11$}
+\pr{Center $(2,3)$, passes through $(8,11)$}{$(x-2)^2+(y-3)^2=100$}
+\pr{Diameter with endpoints $(-3,4)$ and $(5,-2)$}{$(x-1)^2+(y-1)^2=25$}
+\par\medskip\textbf{Is the point on the circle $x^2+y^2=100$?}\par
+\pr{$(-6,8)$}{Yes: $36+64=100$}
+\pr{$(5,9)$}{No: $25+81=106$}
+\end{practice}

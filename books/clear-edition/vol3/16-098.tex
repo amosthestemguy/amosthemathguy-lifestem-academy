@@ -1,0 +1,91 @@
+\chap[Geometry]{9}{Properties of Transformations}
+\topic{98}{Translate Figures and Use Vectors}
+
+\begin{definitions}
+\defn{Transformation}{A rule that moves every point of a figure to a new point. The original figure is the \textbf{preimage}. The new figure is the \textbf{image}. The image of $A$ is written $A'$ (read ``$A$ prime'').}{}
+\defn{Isometry}{``A transformation in which every segment in the pre-image is mapped to a congruent segment in the image.''}{Archimedes Standards}
+\plain{the size and shape stay the same. It is also called a rigid transformation.}
+\defn{Translation}{A transformation that slides every point the same distance in the same direction.}{}
+\defn{Vector}{``A directed line segment with a magnitude and direction that is independent of the coordinate system.''}{Archimedes Standards}
+\plain{an arrow. The \textbf{component form} $\langle a,b\rangle$ means $a$ units across and $b$ units up. A negative $a$ means left. A negative $b$ means down.}
+\end{definitions}
+
+\key{To translate by $\langle a,b\rangle$, add $a$ to every $x$ and add $b$ to every $y$: \; $(x,y)\to(x+a,\;y+b)$. The size and shape do not change.}
+
+\Needspace{6.3cm}\skill{Translate points and figures}
+\exfig{Translate $(2,5)$ by $\langle 3,-2\rangle$.}{
+(x,y)\to(x+3,\;y-2) & Write the rule.\\
+(2+3,\;5-2) & Add 3 to $x$. Add $-2$ to $y$.\\
+(5,3) & 3 right, 2 down.}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.62cm,y=0.62cm,xmin=-1,xmax=7,ymin=-1,ymax=6,xtick distance=1,ytick distance=1,tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[side,dashed](2,5)--(5,5);
+\draw[side,dashed](5,5)--(5,3);
+\draw[thick,orange,-Stealth](2,5)--(5,3);
+\fill[navy](2,5) circle[radius=1.7pt];\node[font=\scriptsize,text=navy,inner sep=2.5pt,anchor=360] at (2,5) {$(2,5)$};
+\fill[orange](5,3) circle[radius=1.7pt];\node[font=\scriptsize,text=orange,inner sep=2.5pt,anchor=90] at (5,3) {$(5,3)$};
+\end{axis}\end{tikzpicture}}
+\ex{Translate $(-3,4)$ by $\langle 0,5\rangle$.}{
+(-3+0,\;4+5)=(-3,9) & 0 across, 5 up.}
+\ex{Find the image of $(4,-1)$ under $(x,y)\to(x-6,\;y+3)$.}{
+(4-6,\;-1+3)=(-2,2) & 6 left, 3 up.}
+\exfig{Translate $\triangle ABC$ with $A(1,2)$, $B(4,2)$, $C(1,5)$ by $\langle -3,-4\rangle$.}{
+A(1,2)\to A'(-2,-2) & Subtract 3 from $x$.\\
+B(4,2)\to B'(1,-2) & Subtract 4 from $y$.\\
+C(1,5)\to C'(-2,1) & Then join the vertices.}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.5cm,y=0.5cm,xmin=-4,xmax=6,ymin=-4,ymax=6,xtick distance=2,ytick distance=2,minor tick num=1,minor grid style={rulec!60},tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[thick,navy,fill=navy,fill opacity=.13](1,2)--(4,2)--(1,5)--cycle;\fill[navy](1,2) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=45] at (1,2) {$A$};\fill[navy](4,2) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=153.435] at (4,2) {$B$};\fill[navy](1,5) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=296.565] at (1,5) {$C$};
+\draw[thick,orange,fill=orange,fill opacity=.13](-2,-2)--(1,-2)--(-2,1)--cycle;\fill[orange](-2,-2) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=45] at (-2,-2) {$A'$};\fill[orange](1,-2) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=153.435] at (1,-2) {$B'$};\fill[orange](-2,1) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=296.565] at (-2,1) {$C'$};
+\draw[thick,side,-Stealth](4,2)--(1,-2);
+\end{axis}\end{tikzpicture}}
+\exfig{Translate $\triangle ABC$ with $A(-1,2)$, $B(3,4)$, $C(2,-1)$ by $\langle -4,3\rangle$.}{
+A(-1,2)\to A'(-5,5) & 4 left, 3 up each time.\\
+B(3,4)\to B'(-1,7)\\
+C(2,-1)\to C'(-2,2)}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.5cm,y=0.5cm,xmin=-6,xmax=4,ymin=-2,ymax=8,xtick distance=2,ytick distance=2,minor tick num=1,minor grid style={rulec!60},tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[thick,navy,fill=navy,fill opacity=.13](-1,2)--(3,4)--(2,-1)--cycle;\fill[navy](-1,2) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=351.87] at (-1,2) {$A$};\fill[navy](3,4) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=234.462] at (3,4) {$B$};\fill[navy](2,-1) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=104.036] at (2,-1) {$C$};
+\draw[thick,orange,fill=orange,fill opacity=.13](-5,5)--(-1,7)--(-2,2)--cycle;\fill[orange](-5,5) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=351.87] at (-5,5) {$A'$};\fill[orange](-1,7) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=234.462] at (-1,7) {$B'$};\fill[orange](-2,2) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=104.036] at (-2,2) {$C'$};
+\end{axis}\end{tikzpicture}}
+
+\Needspace{7.6cm}\skill{Find the vector}
+\key{Vector from $P(x_1,y_1)$ to $Q(x_2,y_2)$: \; $\overrightarrow{PQ}=\langle x_2-x_1,\;y_2-y_1\rangle$. \textbf{End minus start.} \;
+Its length (magnitude) is $\sqrt{a^2+b^2}$.}
+\exfig{Find the component form of the vector from $P(1,2)$ to $Q(4,7)$.}{
+\langle 4-1,\;7-2\rangle & End minus start.\\
+\langle 3,5\rangle & 3 right, 5 up.}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.5cm,y=0.5cm,xmin=-1,xmax=7,ymin=-1,ymax=8,xtick distance=1,ytick distance=1,tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[side,dashed](1,2)--(4,2);
+\draw[side,dashed](4,2)--(4,7);
+\draw[thick,orange,-Stealth](1,2)--(4,7);
+\fill[navy](1,2) circle[radius=1.7pt];\node[font=\scriptsize,text=navy,inner sep=2.5pt,anchor=380] at (1,2) {$P$};
+\fill[navy](4,7) circle[radius=1.7pt];\node[font=\scriptsize,text=navy,inner sep=2.5pt,anchor=200] at (4,7) {$Q$};
+\node[font=\scriptsize,anchor=north] at (2.5,2) {$3$};\node[font=\scriptsize,anchor=west] at (4,4.5) {$5$};
+\end{axis}\end{tikzpicture}}
+\ex{Find the component form of the vector from $P(2,-5)$ to $Q(-3,1)$.}{
+\langle -3-2,\;1-(-5)\rangle=\langle -5,6\rangle & 5 left, 6 up.}
+\ex{A translation maps $(4,-2)$ to $(1,3)$. Write the rule. Then find the image of $(-2,0)$.}{
+\langle 1-4,\;3-(-2)\rangle=\langle -3,5\rangle & First find the vector.\\
+(x,y)\to(x-3,\;y+5) & Write the rule.\\
+(-2,0)\to(-5,5) & Use the rule.}
+\ex{A translation by $\langle 5,-2\rangle$ gives the image $A'(0,4)$. Find $A$.}{
+A=(0-5,\;4-(-2))=(-5,6) & Go backward: subtract the vector.}
+\ex{How far does the translation $\langle 4,-3\rangle$ move each point?}{
+\sqrt{4^2+(-3)^2}=\sqrt{25}=5 \text{ units} & Magnitude of the vector.}
+\ex{Translate by $\langle 2,3\rangle$, then by $\langle -1,4\rangle$. Write the single translation.}{
+\langle 2+(-1),\;3+4\rangle=\langle 1,7\rangle & Add the vectors.}
+
+\begin{practice}
+\pr{\raggedright{}Translate $(1,6)$ by $\langle 4,-5\rangle$.}{$(5,1)$}
+\pr{\raggedright{}Translate $(-2,-3)$ by $\langle -1,8\rangle$.}{$(-3,5)$}
+\pr{\raggedright{}Find the image of $(0,0)$ under $(x,y)\to(x+6,\;y-1)$.}{$(6,-1)$}
+\pr{\raggedright{}Write the rule for ``4 left, 3 up.''}{$(x,y)\to(x-4,\;y+3)$}
+\pr{\raggedright{}Find the vector from $(2,1)$ to $(7,9)$.}{$\langle 5,8\rangle$}
+\pr{\raggedright{}Find the vector from $(3,-4)$ to $(-2,-6)$.}{$\langle -5,-2\rangle$}
+\pr{\raggedright{}Find the vector that moves $\triangle ABC$ to $\triangle A'B'C'$.\par\smallskip{\centering \begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.467cm,y=0.467cm,xmin=-4,xmax=5,ymin=-3,ymax=5,xtick distance=1,ytick distance=1,tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[thick,navy,fill=navy,fill opacity=.13](-3,1)--(-1,1)--(-3,4)--cycle;\fill[navy](-3,1) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=56.31] at (-3,1) {$A$};\fill[navy](-1,1) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=143.13] at (-1,1) {$B$};\fill[navy](-3,4) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=288.435] at (-3,4) {$C$};
+\draw[thick,orange,fill=orange,fill opacity=.13](1,-2)--(3,-2)--(1,1)--cycle;\fill[orange](1,-2) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=56.31] at (1,-2) {$A'$};\fill[orange](3,-2) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=143.13] at (3,-2) {$B'$};\fill[orange](1,1) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=288.435] at (1,1) {$C'$};
+\end{axis}\end{tikzpicture}\par}}{$\langle 4,-3\rangle$}
+\pr{\raggedright{}Translate $A(1,2)$, $B(4,2)$, $C(4,6)$ by $\langle -5,3\rangle$.}{$A'(-4,5)$, $B'(-1,5)$, $C'(-1,9)$}
+\pr{\raggedright{}Which vector moves the image in problem 8 back to $\triangle ABC$?}{$\langle 5,-3\rangle$}
+\pr{\raggedright{}A translation maps $(3,-1)$ to $(-2,4)$. Find the image of $(6,6)$.}{$(1,11)$}
+\pr{\raggedright{}A translation by $\langle -3,7\rangle$ gives the image $P'(2,2)$. Find $P$.}{$(5,-5)$}
+\pr{\raggedright{}Find the magnitude of $\langle -6,8\rangle$.}{10}
+\pr{\raggedright{}Find the magnitude of $\langle 2,4\rangle$.}{$2\sqrt5$}
+\pr{\raggedright{}Translate by $\langle 5,-2\rangle$, then by $\langle -8,6\rangle$. Write the single translation.}{$\langle -3,4\rangle$}
+\pr{\raggedright{}$AB=7$. Segment $AB$ is translated by $\langle 10,-4\rangle$. Find $A'B'$.}{7}
+\end{practice}

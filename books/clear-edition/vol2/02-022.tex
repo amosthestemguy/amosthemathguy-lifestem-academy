@@ -1,0 +1,86 @@
+\providecommand{\gph}[2][]{\begin{tikzpicture}\begin{axis}[ctc,width=5.7cm,height=5.7cm,xmin=-6.5,xmax=6.5,ymin=-6.5,ymax=6.5,xtick={-6,-4,...,6},ytick={-6,-4,...,6},minor tick num=1,#1]#2\end{axis}\end{tikzpicture}}
+\providecommand{\pt}[1]{\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates {#1};}
+\providecommand{\opt}[1]{\addplot[only marks,mark=*,mark size=1.7pt,mark options={fill=white,draw=orange,thick}] coordinates {#1};}
+\chap{2B}{Linear Functions}
+\topic{22}{Linear Functions}
+
+\begin{definitions}
+\defn{Linear function}{``A relationship between two variables with a constant rate of change whose graph is a straight line on the coordinate plane.''}{Archimedes Standards}
+\defn{Slope}{``The constant rate of change for a line that is calculated by the vertical change of a line (rise) divided by its horizontal change (run).''}{Archimedes Standards}
+\defn{Zero of a function}{The input that makes the output 0. On the graph it is the $x$-intercept.}{}
+\end{definitions}
+
+\key{$f(x)=mx+b$. \; $m$ is the slope. \; $b$ is the starting value, $f(0)$. \; $m>0$: increasing. \; $m<0$: decreasing. \; $m=0$: constant (horizontal line).}
+
+\skill{Read a linear function}
+\ex{$f(x)=2x-5$. Find the slope, $f(0)$, $f(4)$ and the zero.}{
+m=2 & The number times $x$.\\
+f(0)=-5 & $b=-5$. The $y$-intercept is $(0,-5)$.\\
+f(4)=2(4)-5=3 & Put in 4.\\
+2x-5=0\;\longrightarrow\;x=\tfrac52 & Zero: set the output equal to 0.}
+\ex{$f(x)=-\frac35x+2$. Is it increasing or decreasing? Find the zero.}{
+m=-\tfrac35<0\;\longrightarrow\;\text{decreasing} & Negative slope goes down.\\
+-\tfrac35x=-2\;\longrightarrow\;x=\tfrac{10}{3} & Subtract 2. Multiply by $-\frac53$.}
+\ex{$f(x)=-x+3$. Find the slope, the $y$-intercept and the zero.}{
+m=-1,\qquad(0,3),\qquad x=3 & $-x$ means $-1x$.}
+\ex{Write $2x+3y=12$ as a function $f(x)$.}{
+3y=-2x+12 & Get $y$ alone. Subtract $2x$.\\
+f(x)=-\tfrac23x+4 & Divide every term by 3.}
+\ex{Is it linear? \quad\small$\begin{array}{c|cccc}x&0&2&4&6\\\hline f(x)&1&7&13&19\end{array}$}{
++6,\;+6,\;+6\text{ for every }+2 & Same change each time: linear.\\
+m=\tfrac62=3,\quad b=1\;\longrightarrow\;f(x)=3x+1 & $b=f(0)=1$}
+\ex{Is it linear? \quad\small$\begin{array}{c|cccc}x&0&1&2&3\\\hline f(x)&2&4&8&16\end{array}$}{
++2,\;+4,\;+8\;\longrightarrow\;\text{not linear} & The change is not constant.}
+
+\skill{Write a linear function}
+\key{1. Find $m=\dfrac{y_2-y_1}{x_2-x_1}$. \; 2. Put $m$ and one point into $f(x)=mx+b$ and solve for $b$. \; 3. Check the other point.}
+\ex{Write the linear function through $(-2,7)$ and $(4,-5)$.}{
+\rule{0pt}{21pt}m=\frac{-5-7}{4-(-2)}=\frac{-12}{6}=-2 & Slope.\\[6pt]
+7=-2(-2)+b & Put in $m=-2$ and $(-2,7)$.\\
+7=4+b\;\longrightarrow\;b=3 & Solve for $b$.\\
+f(x)=-2x+3 & Check: $f(4)=-8+3=-5$}
+\ex{Write the linear function with slope $-2$ through $(0,6)$.}{
+f(x)=-2x+6 & $(0,6)$ is the $y$-intercept, so $b=6$.}
+\ex{$f$ is linear, $f(1)=4$ and $f(5)=16$. Find $f(x)$ and $f(10)$.}{
+\rule{0pt}{21pt}m=\frac{16-4}{5-1}=3 & $f(1)=4$ is the point $(1,4)$.\\[6pt]
+4=3(1)+b\;\longrightarrow\;b=1 & \\
+f(x)=3x+1,\qquad f(10)=31 & Check: $f(5)=16$}
+\ex{$f$ is linear, $f(-1)=4$ and $f(3)=-4$. Find $f(x)$ and its zero.}{
+\rule{0pt}{21pt}m=\frac{-4-4}{3-(-1)}=-2,\quad 4=2+b\;\longrightarrow\;b=2 & $-2(-1)=2$\\[6pt]
+f(x)=-2x+2,\qquad\text{zero: }x=1 & $-2x+2=0$}
+
+\skill{Graph a linear function}
+\key{Plot $(0,b)$. Then use the slope: $\dfrac{\text{rise}}{\text{run}}$. Draw the line.}
+\exfig{Graph $f(x)=\frac32x-1$.}{
+(0,-1) & Start at $b=-1$.\\
+\text{right }2,\text{ up }3\to(2,2) & $m=\frac32$\\
+\text{right }2,\text{ up }3\to(4,5) & Do it again. Draw the line.}{%
+\gph{\addplot[domain=-3.6:4.9] {1.5*x-1};\addplot[side,dashed] coordinates {(0,-1) (2,-1) (2,2) (4,2) (4,5)};\pt{(0,-1) (2,2) (4,5)}}}
+\exfig{Graph $f(x)=-2x+4$. Label the zero.}{
+(0,4) & Start at $b=4$.\\
+\text{right }1,\text{ down }2\to(1,2) & $m=\frac{-2}{1}$\\
+\text{right }1,\text{ down }2\to(2,0) & The zero is $x=2$.}{%
+\gph{\addplot[domain=-1.2:5.2] {-2*x+4};\pt{(0,4) (1,2) (2,0)}\node[font=\scriptsize,above right] at (axis cs:2,0) {$(2,0)$};}}
+\exfig{Write the function for this graph.}{
+b=2 & The line crosses the $y$-axis at 2.\\
+(0,2)\to(3,1) & Right 3, down 1.\\
+m=-\tfrac13 & Rise over run.\\
+f(x)=-\tfrac13x+2 & }{%
+\gph{\addplot[domain=-6.4:6.4] {2-x/3};\pt{(0,2) (3,1) (6,0)}}}
+
+\begin{practice}
+\pr{$f(x)=4x-3$. Find the slope and $f(5)$.}{4; 17}
+\pr{$f(x)=-3x+8$. Is it increasing or decreasing? Find $f(4)$.}{decreasing; $-4$}
+\pr{Find the zero of $f(x)=6x+9$.}{$x=-\frac32$}
+\pr{Find the zero of $f(x)=\frac34x-6$.}{$x=8$}
+\pr{Write $5x-2y=10$ as a function $f(x)$.}{$f(x)=\frac52x-5$}
+\pr{Is it linear? If so, write $f(x)$.\\[3pt]\small$\begin{array}{c|cccc}x&0&1&2&3\\\hline f(x)&9&5&1&-3\end{array}$}{yes; $f(x)=-4x+9$}
+\pr{Is it linear? If so, write $f(x)$.\\[3pt]\small$\begin{array}{c|cccc}x&0&1&2&3\\\hline f(x)&0&1&4&9\end{array}$}{no}
+\pr{Write the linear function through $(0,1)$ and $(2,9)$.}{$f(x)=4x+1$}
+\pr{Write the linear function through $(3,2)$ and $(6,-7)$.}{$f(x)=-3x+11$}
+\pr{$f$ is linear, $f(2)=11$ and $f(6)=23$. Find $f(x)$ and $f(10)$.}{$f(x)=3x+5$; 35}
+\pr{$f$ is linear, $f(-4)=1$ and $f(2)=4$. Find $f(x)$ and its zero.}{$f(x)=\frac12x+3$; $x=-6$}
+\pr{$f$ is linear, $f(0)=7$, and the slope is $-\frac25$. Solve $f(x)=1$.}{$x=15$}
+\pr{Graph $f(x)=\frac23x-2$. Find the zero.}{line through $(0,-2)$ and $(3,0)$; zero $x=3$}
+\pr{Write the function for this graph.\\[2pt]\gph[width=5cm,height=5cm]{\addplot[domain=-3.8:2.7] {2*x+1};\pt{(0,1) (1,3) (-2,-3)}}}{$f(x)=2x+1$}
+\end{practice}

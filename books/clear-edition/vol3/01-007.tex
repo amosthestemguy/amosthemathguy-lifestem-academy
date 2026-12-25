@@ -1,0 +1,111 @@
+\topic{7}{Rational Functions}
+
+\begin{definitions}
+\defn{Rational function}{A fraction with a polynomial on the top and a polynomial on the bottom. The bottom is not the zero polynomial.}{}
+\defn{Domain}{``The set of inputs accepted by a function.''}{Archimedes Standards}
+\plain{for a rational function, every real number except where the bottom is 0.}
+\defn{Asymptote}{A line that the graph gets closer and closer to. It can be vertical (VA), horizontal (HA), or slant.}{}
+\defn{Hole}{One missing point in the graph. It comes from a factor that cancels.}{}
+\end{definitions}
+
+\key{Factor the top and the bottom first. \; A factor of the bottom that \textbf{cancels} gives a \textbf{hole}. \; A factor that \textbf{stays} on the bottom gives a \textbf{vertical asymptote}.}
+
+\skill{Holes and vertical asymptotes}
+\ex{Find the holes and vertical asymptotes of $f(x)=\dfrac{x^2-4}{x^2-x-2}$.}{
+\rule[-1.05em]{0pt}{2.8em}\frac{(x-2)(x+2)}{(x-2)(x+1)} & Factor the top and the bottom.\\
+\rule[-1.05em]{0pt}{2.8em}=\frac{x+2}{x+1},\quad x\neq 2 & $x-2$ cancels: hole at $x=2$.\\
+\rule[-1.05em]{0pt}{2.8em}\frac{2+2}{2+1}=\frac43 & Put $x=2$ into the new fraction for the height.\\
+\text{hole } \left(2,\tfrac43\right);\quad \text{VA } x=-1 & $x+1$ stays on the bottom: $x+1=0$.}
+\ex{Find the holes and vertical asymptotes of $f(x)=\dfrac{x^2-x-6}{x^2-9}$.}{
+\rule[-1.05em]{0pt}{2.8em}\frac{(x-3)(x+2)}{(x-3)(x+3)}=\frac{x+2}{x+3} & $x-3$ cancels. Height: $\frac{3+2}{3+3}=\frac56$.\\
+\text{hole } \left(3,\tfrac56\right);\quad \text{VA } x=-3 & }
+\ex{Find the holes and vertical asymptotes of $f(x)=\dfrac{(x-1)(x+2)}{x-1}$.}{
+x+2,\quad x\neq 1 & Nothing stays on the bottom.\\
+\text{hole } (1,3);\quad \text{no VA} & Height: $1+2=3$.}
+\ex{Find the holes and vertical asymptotes of $f(x)=\dfrac{x+1}{x^2-9}$.}{
+\rule[-1.05em]{0pt}{2.8em}\frac{x+1}{(x-3)(x+3)} & Nothing cancels.\\
+\text{no holes};\quad \text{VA } x=3 \text{ and } x=-3 & }
+
+\skill{Horizontal and slant asymptotes}
+\key{Compare the degree of the top with the degree of the bottom.}
+\begin{center}\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}l@{\hspace{2em}}l@{}}
+\textbf{top $<$ bottom} & HA: $y=0$\\[5pt]
+\textbf{top $=$ bottom} & HA: $y=\dfrac{\text{leading coefficient of the top}}{\text{leading coefficient of the bottom}}$\\[8pt]
+\textbf{top is 1 more than bottom} & No HA. Slant asymptote: divide and keep the quotient.\\
+\textbf{top is 2 or more above bottom} & No HA and no slant asymptote.
+\end{tabular}\end{center}
+\ex{Find the horizontal asymptote of $f(x)=\dfrac{2}{x^2}$.}{
+\text{degree } 0<2 \;\longrightarrow\; y=0 & Top $<$ bottom.}
+\ex{Find the horizontal asymptote of $f(x)=\dfrac{3x}{x+1}$.}{
+\rule[-1.05em]{0pt}{2.8em}\text{degree } 1=1 \;\longrightarrow\; y=\frac31=3 & Top $=$ bottom: use the leading coefficients.}
+\ex{Find the horizontal asymptote of $f(x)=\dfrac{4x^3+1}{2x^3-x}$.}{
+\rule[-1.05em]{0pt}{2.8em}\text{degree } 3=3 \;\longrightarrow\; y=\frac42=2 & Top $=$ bottom.}
+\ex{Find the slant asymptote of $f(x)=\dfrac{2x^2+3x-1}{x-1}$.}{
+\text{degree } 2 \text{ is 1 more than degree } 1 & Divide.\\
+\begin{array}{r|rrr}1&2&3&-1\\&&2&5\\\cline{2-4}&2&5&\mathbf 4\end{array} & Synthetic division with $c=1$.\\
+y=2x+5 & Keep the quotient. Drop the remainder.}
+
+\skill{Intercepts and graphs}
+\key{\textbf{$x$-intercept:} set the top equal to 0. \; \textbf{$y$-intercept:} find $f(0)$. \; Draw the asymptotes as dashed lines first.}
+\exfig{Find the asymptotes and intercepts of $f(x)=\dfrac{2x-1}{x+3}$. Graph.}{
+x+3=0:\ x=-3 & Vertical asymptote.\\
+y=\tfrac21=2 & HA: equal degrees.\\
+2x-1=0:\ x=\tfrac12 & $x$-intercept $\frac12$.\\
+f(0)=-\tfrac13 & $y$-intercept $-\frac13$.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.4cm,xmin=-12,xmax=8,ymin=-8,ymax=15,xlabel style={anchor=north},yticklabel style={anchor=west}]
+\draw[orange,dashed,thick] (axis cs:-3,-8)--(axis cs:-3,15); \draw[orange,dashed,thick] (axis cs:-12,2)--(axis cs:8,2);
+\addplot[domain=-12:-3.54]{(2*x-1)/(x+3)};
+\addplot[domain=-2.35:8]{(2*x-1)/(x+3)};
+\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(0.5,0)}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(0,-0.333)};\end{axis}\end{tikzpicture}}
+\exfig{Find the asymptotes and intercepts of $f(x)=\dfrac{1}{x-2}$. Graph.}{
+x-2=0:\ x=2 & Vertical asymptote.\\
+y=0 & HA: top $<$ bottom.\\
+1\neq 0 & No $x$-intercept.\\
+f(0)=-\tfrac12 & $y$-intercept $-\frac12$.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.4cm,xmin=-4,xmax=8,ymin=-5,ymax=5,xlabel style={anchor=north}]
+\draw[orange,dashed,thick] (axis cs:2,-5)--(axis cs:2,5); \draw[orange,dashed,thick] (axis cs:-4,0)--(axis cs:8,0);
+\addplot[domain=-4:1.8]{1/(x-2)};
+\addplot[domain=2.2:8]{1/(x-2)};
+\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(0,-0.5)};\end{axis}\end{tikzpicture}}
+\exfig{Find the asymptotes and intercepts of $f(x)=\dfrac{x^2+1}{x-1}$. Graph.}{
+x-1=0:\ x=1 & Vertical asymptote.\\
+\begin{array}{r|rrr}1&1&0&1\\&&1&1\\\cline{2-4}&1&1&\mathbf 2\end{array} & Top is 1 more: divide.\\
+y=x+1 & Slant asymptote.\\
+x^2+1\neq 0 & No $x$-intercept.\\
+f(0)=-1 & $y$-intercept $-1$.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.4cm,xmin=-6,xmax=8,ymin=-8,ymax=12]
+\draw[orange,dashed,thick] (axis cs:1,-8)--(axis cs:1,12); \draw[orange,dashed,thick] (axis cs:-6,-5)--(axis cs:8,9);
+\addplot[domain=-6:0.77]{(x^2+1)/(x-1)};
+\addplot[domain=1.2:8]{(x^2+1)/(x-1)};
+\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(0,-1)};\end{axis}\end{tikzpicture}}
+\exfig{Find the asymptotes, holes and intercepts of $f(x)=\dfrac{x^2-1}{x^2-x-6}$. Graph.}{
+\rule[-1.05em]{0pt}{2.8em}\frac{(x-1)(x+1)}{(x-3)(x+2)} & Nothing cancels: no holes.\\
+x=3,\ x=-2 & Vertical asymptotes.\\
+y=1 & HA: equal degrees.\\
+x=\pm1 & $x$-intercepts.\\
+f(0)=\tfrac16 & $y$-intercept $\frac16$.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.4cm,xmin=-8,xmax=8,ymin=-6,ymax=8,xlabel style={anchor=north},yticklabel style={anchor=west}]
+\draw[orange,dashed,thick] (axis cs:3,-6)--(axis cs:3,8); \draw[orange,dashed,thick] (axis cs:-2,-6)--(axis cs:-2,8); \draw[orange,dashed,thick] (axis cs:-8,1)--(axis cs:8,1);
+\addplot[domain=-8:-2.08]{(x^2-1)/(x^2-x-6)};
+\addplot[domain=-1.9:2.78]{(x^2-1)/(x^2-x-6)};
+\addplot[domain=3.2:8]{(x^2-1)/(x^2-x-6)};
+\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(1,0)}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(-1,0)}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(0,0.1667)};\end{axis}\end{tikzpicture}}
+
+\begin{practice}
+\pr{\raggedright Find the domain: \mbox{$f(x)=\dfrac{5}{x+4}$}}{all real numbers except $-4$}
+\pr{\raggedright Find the hole and the vertical asymptote: \mbox{$f(x)=\dfrac{x^2-1}{x^2-x-2}$}}{hole $\left(-1,\frac23\right)$; VA $x=2$}
+\pr{\raggedright Find the hole and the vertical asymptote: \mbox{$f(x)=\dfrac{x-5}{x^2-25}$}}{hole $\left(5,\frac1{10}\right)$; VA $x=-5$}
+\pr{\raggedright Find the vertical asymptotes: \mbox{$f(x)=\dfrac{x+7}{x^2-3x}$}}{$x=0$, $x=3$}
+\pr{\raggedright Find the horizontal asymptote: \mbox{$f(x)=\dfrac{x-4}{x^2+1}$}}{$y=0$}
+\pr{\raggedright Find the horizontal asymptote: \mbox{$f(x)=\dfrac{3x^2-2}{x^2+4}$}}{$y=3$}
+\pr{\raggedright Find the horizontal asymptote: \mbox{$f(x)=\dfrac{5-6x}{2x+1}$}}{$y=-3$}
+\pr{\raggedright Find the slant asymptote: \mbox{$f(x)=\dfrac{x^2+3x+2}{x-1}$}}{$y=x+4$}
+\pr{\raggedright Find the slant asymptote: \mbox{$f(x)=\dfrac{3x^2-x+4}{x+2}$}}{$y=3x-7$}
+\pr{\raggedright Find the intercepts: \mbox{$f(x)=\dfrac{x-4}{x+1}$}}{$(4,0)$, $(0,-4)$}
+\pr{\raggedright Find the intercepts: \mbox{$f(x)=\dfrac{x^2-9}{x+2}$}}{$(\pm3,0)$, $\left(0,-\frac92\right)$}
+\pr{\raggedright Find the asymptotes and intercepts, then graph: \mbox{$f(x)=\dfrac{x+2}{x-1}$}}{VA $x=1$; HA $y=1$; $(-2,0)$, $(0,-2)$}
+\pr{\raggedright Find the asymptotes and intercepts, then graph: \mbox{$f(x)=\dfrac{4}{x^2-4}$}}{VA $x=\pm2$; HA $y=0$; no $x$-intercept; $(0,-1)$}
+\pr{\raggedright Write a rational function with vertical asymptotes $x=\pm2$ and horizontal asymptote $y=3$.}{$\frac{3x^2}{x^2-4}$ (one answer)}
+\pr{\raggedright Write a rational function with a hole at $x=1$, vertical asymptote $x=-4$ and horizontal asymptote $y=2$.}{$\frac{2x(x-1)}{(x-1)(x+4)}$ (one answer)}
+\end{practice}
