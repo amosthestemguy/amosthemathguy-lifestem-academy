@@ -7,5 +7,5 @@ for t in '12':
     q=[x for x in open(D+b+f'-{t}m.tex').read().strip().split('\n\n') if x.strip()];random.Random(b+t).shuffle(q)
     o+=[f'\\backpart{{Practice Test {t}}}',r'\fsub{Section 1: Multiple Choice}42 questions. 85 minutes. Calculator allowed. Choose A, B, C or D.'+(r' Use $g=10$ m/s\textsuperscript{2}.' if 'mech' in b else r' The constants are on the formula pages.')+r'\par\vspace{6pt}',f'\\startexam{{t{t}}}',r'\begin{multicols}{2}\raggedcolumns','\n'.join(q),r'\end{multicols}',
     r'\clearpage\fsub{Section 2: Written Questions}4 questions. 95 minutes. Calculator allowed. Show every step. Begin with a law, then use letters, then numbers.\par\vspace{6pt}',open(D+b+f'-{t}w.tex').read().strip(),
-    f'\\backsub{{Answers: Practice Test {t}}}The colored number is the topic to study again. For a written question, use the scoring list: give yourself a point only for what is on your paper.\\par\\vspace{{6pt}}\\showanswers{{t{t}}}']
+    f'\\backsub{{Answers: Practice Test {t}}}The colored number is the topic to study again. For a written question, use the scoring list: give yourself a point only for what is on your paper.\\par\\vspace{{1pt}}\\showanswers{{t{t}}}']
 open(f'exams/books/{b}/tests.tex','w').write('\n'.join(o)+'\n')
