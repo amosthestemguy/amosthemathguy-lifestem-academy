@@ -2,7 +2,7 @@
 const db=supabase.createClient('https://nwwaavrorxzeclqlelew.supabase.co','sb_publishable_eyVFRNk3exOPTyhDrM17yw_HvFB5MRq',{auth:{flowType:'implicit'}});
 const $=s=>document.querySelector(s),main=$('#main'),out=$('#out'),nav=$('#nav'),PASS=9;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let H={},user=null,T=null,M={},P={},resetting=/type=recovery/.test(location.hash),linkError=/error_code=/.test(location.hash);
+let H={},user=null,T=null,C=[],V=new Set(),P={},resetting=/type=recovery/.test(location.hash),linkError=/error_code=/.test(location.hash);
 
 const words=e=>{const c=e?.code||'',m=e?.message||'';
  if(c==='invalid_credentials')return'That email and password don’t match. Check both, or reset your password.';
@@ -50,42 +50,61 @@ function door(k,note){const F=FORMS[k];nav.hidden=true;document.title='Counting 
 
 const ok=t=>(P[t.id]?.score??-1)>=PASS;
 const embed=u=>{const m=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m&&`https://www.youtube-nocookie.com/embed/${m[1]}?rel=0`};
-async function load(){const r=await Promise.all([db.from('portal_topics').select('*').order('pos'),db.from('portal_materials').select('topic_id,kind,title,url').order('pos'),db.from('portal_progress').select('topic_id,watched,score,updated_at'),db.storage.from('portal').download('text/history.json')]);
+async function load(){const r=await Promise.all([db.from('portal_topics').select('*').order('pos'),db.from('portal_materials').select('topic_id').eq('kind','video'),db.from('portal_progress').select('topic_id,watched,score,updated_at'),db.storage.from('portal').download('text/history.json'),db.from('portal_courses').select('*').order('pos')]);
  const bad=r.find(x=>x.error);if(bad)throw bad.error;
- T=r[0].data;M={};P={};r[1].data.forEach(m=>(M[m.topic_id]??=[]).push(m));r[2].data.forEach(p=>P[p.topic_id]=p);H=JSON.parse(await r[3].data.text())}
+ T=r[0].data;V=new Set(r[1].data.map(m=>m.topic_id));P={};C=r[4].data.filter(c=>T.some(t=>t.course===c.id));r[2].data.forEach(p=>P[p.topic_id]=p);H=JSON.parse(await r[3].data.text())}
 function nextUp(){const last=Object.values(P).sort((a,b)=>b.updated_at.localeCompare(a.updated_at))[0];
  let i=T.findIndex(t=>t.id===(last?.topic_id||'1.1'));if(last)while(i<T.length-1&&ok(T[i]))i++;return T[Math.max(i,0)]}
-const state=t=>ok(t)?'<small class="done">Mastered</small>':P[t.id]?.score!=null?`<small>${P[t.id].score} of 10</small>`:P[t.id]?.watched?'<small>Watched</small>':(M[t.id]||[]).some(m=>m.kind==='video')?'<small>Video</small>':'';
-const li=t=>`<li><a href="#t=${t.id}"><b>${t.id}</b><span>${esc(t.title)}</span>${state(t)}</a></li>`;
+const state=t=>ok(t)?'<small class="done">Mastered</small>':P[t.id]?.score!=null?`<small>${P[t.id].score} of 10</small>`:P[t.id]?.watched?'<small>Watched</small>':V.has(t.id)?'<small>Video</small>':'';
+const li=(t,where)=>`<li><a href="#t=${t.id}"><b>${esc(t.label)}</b><span>${esc(t.title)}${where?`<small>${esc(vol(t))}</small>`:''}</span>${state(t)}</a></li>`;
+// a course's short name, such as Volume 2, and its chapters
+const course=t=>C.find(c=>c.id===t.course),vol=t=>course(t).title.split(':')[0],full=t=>`${vol(t)}, ${t.label}`;
+const chapters=ts=>[...new Set(ts.map(t=>t.chapter))].map(c=>ts.filter(t=>t.chapter===c));
 // 2 mastered, 1 started, 0 not started
 const stage=t=>ok(t)?2:P[t.id]&&(P[t.id].watched||P[t.id].score!=null)?1:0;
 const bar=ts=>{const n=k=>100*ts.filter(t=>stage(t)===k).length/ts.length;return`<div class="bar" aria-hidden="true"><i style="width:${n(2)}%"></i><i style="width:${n(1)}%"></i></div>`};
-function progress(){document.title='My progress · Counting to Calculus';const chs=[...new Set(T.map(t=>t.chapter))],n=k=>T.filter(t=>stage(t)===k).length,x=nextUp(),whole=chs.filter(c=>T.filter(t=>t.chapter===c).every(ok)).length;
- main.innerHTML=`<h1>My progress</h1><div class="big"><b>${n(2)}</b><p>of ${T.length} topics mastered<br>${whole} of ${chs.length} chapters complete</p></div>${bar(T)}
+function progress(){document.title='My progress · Counting to Calculus';const n=k=>T.filter(t=>stage(t)===k).length,x=nextUp(),chs=C.flatMap(c=>chapters(T.filter(t=>t.course===c.id)));
+ main.innerHTML=`<h1>My progress</h1><div class="big"><b>${n(2)}</b><p>of ${T.length} topics mastered<br>${chs.filter(ts=>ts.every(ok)).length} of ${chs.length} chapters complete</p></div>${bar(T)}
  <div class="key"><span><i class="s2"></i>Mastered: ${n(2)}</span><span><i class="s1"></i>Started: ${n(1)}</span><span><i></i>To do: ${n(0)}</span></div>
- <p><a class="btn" href="#t=${x.id}">Continue with ${x.id}</a></p>
- ${chs.map(c=>{const ts=T.filter(t=>t.chapter===c);return`<section class="chap"><header><h2>Chapter ${c}: ${esc(ts[0].chapter_title)}</h2><small>${ts.filter(ok).length} of ${ts.length} mastered</small></header><div class="tiles">${ts.map(t=>`<a class="s${stage(t)}" href="#t=${t.id}" title="${esc(t.title)}" aria-label="${t.id} ${esc(t.title)}, ${['not started','started','mastered'][stage(t)]}">${t.id}</a>`).join('')}</div></section>`}).join('')}`}
-function home(){document.title='Your lessons · Counting to Calculus';const n=nextUp(),chs=[...new Set(T.map(t=>t.chapter))],d=T.filter(ok).length;
- main.innerHTML=`<section class="next"><div><p>${Object.keys(P).length?'Continue with':'Start here'}</p><h1>${n.id} ${esc(n.title)}</h1>${bar(T)}</div><a class="btn" href="#t=${n.id}">Open lesson</a></section>
+ <p><a class="btn" href="#t=${x.id}">Continue with ${esc(full(x))}</a></p>
+ ${C.map(c=>{const cs=T.filter(t=>t.course===c.id);return`<details class="course"${c.id===x.course?' open':''}><summary><b>${esc(c.title)}</b><small>${cs.filter(ok).length} of ${cs.length} mastered</small></summary>${bar(cs)}${chapters(cs).map(ts=>`<section class="chap"><header><h3>${esc(ts[0].chapter_label)}: ${esc(ts[0].chapter_title)}</h3><small>${ts.filter(ok).length} of ${ts.length} mastered</small></header><div class="tiles">${ts.map(t=>`<a class="s${stage(t)}" href="#t=${t.id}" title="${esc(t.title)}" aria-label="${esc(t.label)} ${esc(t.title)}, ${['not started','started','mastered'][stage(t)]}">${esc(t.label)}</a>`).join('')}</div></section>`).join('')}</details>`}).join('')}`}
+function home(){document.title='Your lessons · Counting to Calculus';const n=nextUp(),d=T.filter(ok).length;
+ main.innerHTML=`<section class="next"><div><p>${Object.keys(P).length?'Continue with':'Start here'}: ${esc(vol(n))}</p><h1>${esc(n.label)} ${esc(n.title)}</h1>${bar(T)}</div><a class="btn" href="#t=${n.id}">Open lesson</a></section>
  <label class="find">Find a topic<input id="q" type="search" placeholder="fractions" autocomplete="off"></label>
  <p id="count">${d} of ${T.length} topics mastered. <a href="#progress">See my progress</a></p><div id="list"></div>`;
- const list=$('#list'),all=()=>chs.map(c=>{const x=T.filter(t=>t.chapter===c);return`<details${c===n.chapter?' open':''}><summary><b>Chapter ${c}: ${esc(x[0].chapter_title)}</b><small>${x.filter(ok).length} of ${x.length}</small></summary><ul class="topics">${x.map(li).join('')}</ul></details>`}).join('');
+ const list=$('#list'),all=()=>C.map(c=>{const cs=T.filter(t=>t.course===c.id);return`<details class="course"${c.id===n.course?' open':''}><summary><b>${esc(c.title)}</b><small>${cs.filter(ok).length} of ${cs.length}</small></summary>${chapters(cs).map(x=>`<details${x.includes(n)?' open':''}><summary><b>${esc(x[0].chapter_label)}: ${esc(x[0].chapter_title)}</b><small>${x.filter(ok).length} of ${x.length}</small></summary><ul class="topics">${x.map(t=>li(t)).join('')}</ul></details>`).join('')}</details>`}).join('');
  list.innerHTML=all();
- $('#q').oninput=e=>{const q=e.target.value.trim().toLowerCase();if(!q)return list.innerHTML=all();const x=T.filter(t=>(t.id+' '+t.title+' '+t.chapter_title).toLowerCase().includes(q));
-  list.innerHTML=x.length?`<ul class="topics">${x.map(li).join('')}</ul>`:'<p>No topic matches. Try a shorter word.</p>'}}
-function topic(id){const i=T.findIndex(t=>t.id===id),t=T[i];if(!t){location.hash='';return}
- document.title=`${t.id} ${t.title} · Counting to Calculus`;const m=M[id]||[],vids=m.filter(x=>x.kind==='video'&&embed(x.url)),p=P[id]||{};
+ $('#q').oninput=e=>{const q=e.target.value.trim().toLowerCase();if(!q)return list.innerHTML=all();const x=T.filter(t=>(t.label+' '+t.title+' '+t.chapter_title).toLowerCase().includes(q));
+  list.innerHTML=x.length?`<ul class="topics">${x.map(t=>li(t,true)).join('')}</ul>`:'<p>No topic matches. Try a shorter word.</p>'}}
+// Group tutoring and live classes. PAY[n] is the Stripe payment link for n spots; payment happens on Stripe's page.
+const SPOT=200,MAX=10,PAY={};
+function join(){document.title='Join a class · Counting to Calculus';let n=1;
+ main.innerHTML=`<h1>Join group tutoring or a live class</h1><p>Learn with Amos Tarfa and other students, live. Reserve one spot for each student.</p>
+ <div class="join"><h2>How many spots?</h2><div class="score" role="group" aria-label="Number of spots">${[1,2,3,4,5].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div>
+ <label class="num">Or type a number<input id="n" type="number" inputmode="numeric" min="1" max="${MAX}" step="1" placeholder="6"></label>
+ <p class="sum" id="sum" role="status"></p><a class="btn" id="pay" rel="noopener"></a><p class="msg bad" id="jerr" role="status"></p><small>You pay on Stripe’s secure page. Choose group tutoring or a live class there.</small></div>`;
+ const num=$('#n'),pay=$('#pay'),err=$('#jerr'),draw=()=>{main.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===n));const good=n>=1&&n<=MAX;
+  $('#sum').innerHTML=good?`${n} ${n===1?'spot':'spots'} × $${SPOT} = <b>$${(n*SPOT).toLocaleString('en-US')}</b>`:'';
+  err.textContent=good?'':`Type a whole number from 1 to ${MAX}. For more spots, message us.`;
+  const u=good&&PAY[n];pay.textContent=good&&!u?'Payment opens soon':'Reserve and pay';if(u){pay.href=`${u}?client_reference_id=${user.id}&prefilled_email=${encodeURIComponent(user.email)}`;pay.removeAttribute('aria-disabled')}else{pay.removeAttribute('href');pay.setAttribute('aria-disabled','true')}};
+ main.querySelector('.score').onclick=e=>{const b=e.target.closest('[data-k]');if(b){n=+b.dataset.k;num.value='';draw()}};
+ num.oninput=()=>{n=num.value===''&&!num.validity.badInput?1:Number.isInteger(+num.value)&&num.value!==''?+num.value:0;draw()};draw()}
+async function topic(id){const i=T.findIndex(t=>t.id===id),t=T[i];if(!t){location.hash='';return}
+ document.title=`${t.label} ${t.title} · Counting to Calculus`;main.innerHTML='<p class="wait">Opening the lesson…</p>';
+ const at=location.hash,{data:m,error:me}=await db.from('portal_materials').select('kind,title,url').eq('topic_id',id).order('pos').then(r=>r,e=>({error:e}));if(location.hash!==at||!T)return;
+ if(me){main.innerHTML='<h1>We can’t open this lesson</h1><p>Check your internet, then try again.</p><button class="btn" id="again">Try again</button>';$('#again').onclick=()=>topic(id);return}
+ const name=o=>o.course===t.course?o.label:full(o),vids=m.filter(x=>x.kind==='video'&&embed(x.url)),p=P[id]||{};
  const sec=(h,k)=>{const x=m.filter(y=>k.includes(y.kind));return x.length?`${h&&`<h2>${h}</h2>`}<ul class="files">${x.map(y=>`<li><a ${y.url.startsWith('portal:')?`data-f="${esc(y.url.slice(7))}" href="#"`:`href="${esc(y.url)}"`} target="_blank" rel="noopener">${esc(y.title)}<small>${/\.pdf$/.test(y.url)?'PDF':/\.pptx$/.test(y.url)?'PowerPoint':'Open'}</small></a></li>`).join('')}</ul>`:''};
  // The text in H comes from our own textbook, through a private file only we can write.
  const x=H[id],hist=x?`<h2>Math history and applications</h2><div class="hist"><div><h3>The story</h3>${x.story}</div><div><h3>Used today</h3>${x.used}</div></div>
- <div class="world"><h3>Out in the world: ${x.place}</h3>${x.ask}<details><summary>Show the solution</summary>${x.solve}</details></div>${sec('',['summary'])}`:'';
- main.innerHTML=`<a href="#">All lessons</a><h1>${t.id} ${esc(t.title)}</h1><p>Chapter ${t.chapter}: ${esc(t.chapter_title)}. In the book: page ${t.page}.</p>
+ ${x.place?`<div class="world"><h3>Out in the world: ${x.place}</h3>${x.ask}<details><summary>Show the solution</summary>${x.solve}</details></div>`:''}${sec('',['summary'])}`:'';
+ main.innerHTML=`<a href="#">All lessons</a><h1>${esc(t.label)} ${esc(t.title)}</h1><p>${esc(course(t).title)}. ${esc(t.chapter_label)}: ${esc(t.chapter_title)}. In the book: page ${t.page}.</p>
  ${vids.map(v=>`<iframe class="film" src="${embed(v.url)}" title="${esc(v.title)}" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`).join('')||`<div class="soon"><p>${m.some(x=>x.kind==='slides')?'The video for this topic is coming. Start with the textbook section and the slides below.':'The video and slide deck for this topic are coming. Start with the textbook section below.'}</p></div>`}
  ${vids.length?`<label class="tick"><input type="checkbox" id="w"${p.watched?' checked':''}>I watched this lesson</label>`:''}
  ${sec('Textbook and slides',['book','slides'])}${hist}${sec('More notes and examples',['notes','examples'])}${sec('Practice it',['practice','review','answers'])}${sec('Extra resources',['tool','short','link'])}<p class="msg bad" id="ferr" role="status"></p>
  <h2>My score</h2><p>Do 10 practice questions on your own, then check the answers. Press the number you got right. 9 or 10 means you’re ready to move on.</p>
  <div class="score" role="group" aria-label="My score out of 10">${[...Array(11).keys()].map(n=>`<button aria-pressed="${p.score===n}" data-n="${n}">${n}</button>`).join('')}</div><p class="msg" id="said" role="status"></p>
- <div class="turn">${i?`<a href="#t=${T[i-1].id}">Previous: ${T[i-1].id}</a>`:'<span></span>'}${T[i+1]?`<a class="btn" href="#t=${T[i+1].id}">Next: ${T[i+1].id}</a>`:''}</div>`;
+ <div class="turn">${i?`<a href="#t=${T[i-1].id}">Previous: ${esc(name(T[i-1]))}</a>`:'<span></span>'}${T[i+1]?`<a class="btn" href="#t=${T[i+1].id}">Next: ${esc(name(T[i+1]))}</a>`:''}</div>`;
  links();
  const said=$('#said'),save=async ch=>{const row={user_id:user.id,topic_id:id,watched:false,score:null,...P[id],...ch,updated_at:new Date().toISOString()};
   const{error}=await db.from('portal_progress').upsert(row).then(r=>r,e=>({error:e}));
@@ -99,7 +118,7 @@ async function links(){const as=[...main.querySelectorAll('[data-f]')];as.forEac
  if(error){const f=$('#ferr');if(f&&as[0]?.isConnected)f.textContent='The files didn’t load. Check your internet and refresh the page.';return}
  as.forEach((a,i)=>{const u=data[i]?.signedUrl;if(!u)return;a.href=/\.pptx$/.test(a.dataset.f)?u+'&download=Lesson-'+a.dataset.f.split('/').pop():u;a.dataset.ready='1'});
  if(as[0]?.isConnected)$('#ferr').textContent=''}
-function show(){if(!user||!T||resetting)return;nav.querySelectorAll('a').forEach(a=>{const here=location.hash==='#progress'?'progress':location.hash?'':'home';a.dataset.p===here?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});const m=location.hash.match(/^#t=(\d+\.\d+)$/);m?topic(m[1]):location.hash==='#progress'?progress():home();scrollTo(0,0);main.focus({preventScroll:true})}
+function show(){if(!user||!T||resetting)return;nav.querySelectorAll('a').forEach(a=>{const here=location.hash==='#progress'?'progress':location.hash==='#join'?'join':location.hash?'':'home';a.dataset.p===here?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});const m=location.hash.match(/^#t=([\w.-]+)$/);m?topic(m[1]):location.hash==='#progress'?progress():location.hash==='#join'?join():home();scrollTo(0,0);main.focus({preventScroll:true})}
 async function start(){const{data:{session}}=await db.auth.getSession();
  if(resetting&&session)return door('newpass');
  if(!session){user=T=null;const n=linkError?['That link has expired. Log in, or ask for a new one.']:undefined;linkError=false;return door('login',n)}
