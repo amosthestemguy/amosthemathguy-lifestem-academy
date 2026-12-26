@@ -1,5 +1,7 @@
 # YouTube: press Schedule on each of these
 
+**Lessons 1.1 to 1.6 are already scheduled, three a day (10 AM, 2 PM, 6 PM Eastern). Nothing to press for them.** The Shorts below are still drafts.
+
 Open the link, check the video, press **Schedule**. Times are US Eastern.
 
 
@@ -21,21 +23,28 @@ Open the link, check the video, press **Schedule**. Times are US Eastern.
 
 ## Saturday 26 December
 
+- [x] 10 AM: **Lesson 1.1, Introduction to Whole Numbers** · scheduled
+- [x] 2 PM: **Lesson 1.2, Adding and Subtracting** · scheduled
+- [x] 6 PM: **Lesson 1.3, Multiplying and Dividing** · scheduled
+- [ ] After 10 AM: set the 25 December copy of Lesson 1.1 (https://www.youtube.com/watch?v=9-UjXzjNbNo) to Unlisted
 - [ ] 12 PM: Three-course study meal · [open in Posty](https://posty.hu/studio?group=24e311ba-b059-46ae-95ee-98ea1f17773f)
 - [ ] 4 PM: Which times tables first? · [open in Posty](https://posty.hu/studio?group=cd610950-1831-4cf8-bf46-215e48e8017d)
 
 ## Sunday 27 December
 
-- [ ] 10 AM: **LESSON 2 FULL: Addition and Subtraction** · [open in Posty](https://posty.hu/studio?group=8fd879d2-899b-498b-a770-fdc9ab1bf795)
+- [x] 10 AM: **Lesson 1.4, Prime Factorization, with Amos on camera** · scheduled
+- [x] 2 PM: **Lesson 1.5, Order of Operations** · scheduled
+- [x] 6 PM: **Lesson 1.6, Equations: Add and Subtract** · scheduled
 
 ## Monday 28 December
 
+- [ ] 10 AM: **LESSON 2 FULL: Addition and Subtraction** · [open in Posty](https://posty.hu/studio?group=8fd879d2-899b-498b-a770-fdc9ab1bf795)
 - [ ] 12 PM: Times-table grid · [open in Posty](https://posty.hu/studio?group=d7dd300e-bad4-4f18-88f0-24558e22f99f)
 - [ ] 4 PM: Dividend, divisor, quotient · [open in Posty](https://posty.hu/studio?group=797ca72e-162f-4f21-b07a-279570c99a97)
 
 ## Tuesday 29 December
 
-- [ ] 10 AM: **LESSON 5 FULL: Order of Operations** · [open in Posty](https://posty.hu/studio?group=21cd399c-ba74-42e3-898f-772dc0ba0dfa)
+- [x] 10 AM: **LESSON 5 FULL: Order of Operations** · went out on 23 December: https://www.youtube.com/watch?v=zLB3pUyXkQU
 - [ ] 12 PM: How far to learn times tables · [open in Posty](https://posty.hu/studio?group=afb8fa15-1d43-4047-b6b3-c924d869dbc7)
 - [ ] 4 PM: Know your squares · [open in Posty](https://posty.hu/studio?group=541fe864-eae2-4c5f-8bb8-0779c18967b8)
 
@@ -63,29 +72,24 @@ Open the link, check the video, press **Schedule**. Times are US Eastern.
 
 - [x] 10 AM: **Factoring Quadratics When a = 1** (dictated lesson 1) · went out early, on 25 December: https://www.youtube.com/watch?v=ENzTjP0bq3c. 
 - [x] 10 AM: **Whole Numbers, Lesson 1.1** · went out early, on 25 December, without the intro and outro: https://www.youtube.com/watch?v=9-UjXzjNbNo
-- [ ] 10 AM: **Whole Numbers, Lesson 1.1, with intro and outro** · [open in Posty](https://posty.hu/studio?group=7f0206f5-d27f-4714-a212-a467c92890ff). When it is live, set the 25 December copy to Unlisted.
 
 ## Monday 4 January
 
-- [ ] 10 AM: **Whole Numbers, Lesson 1.2, Adding and Subtracting** · [open in Posty](https://posty.hu/studio?group=5f627057-1aa1-4c87-8e8d-f72d2136510b)
 - [ ] 12 PM: Factor tree vs ladder · [open in Posty](https://posty.hu/studio?group=5205cc57-4eb5-4da2-b325-4aa8c36d650c)
 - [ ] 4 PM: Schools invitation · [open in Posty](https://posty.hu/studio?group=c1132f50-1bff-4226-a268-2d5b511065e6)
 
 ## Tuesday 5 January
 
-- [ ] 10 AM: **Whole Numbers, Lesson 1.3, Multiplying and Dividing** · [open in Posty](https://posty.hu/studio?group=64ea72e6-8fda-4be0-a460-13c491a94f7a)
 - [ ] 12 PM: Prime factorize 100 · [open in Posty](https://posty.hu/studio?group=bbedbb03-534e-4942-87c4-066350d4363b)
 - [ ] 4 PM: GCF of 18 and 24 · [open in Posty](https://posty.hu/studio?group=c9f77686-3f71-4a0b-8e54-5de9d86da2a6)
 
 ## Wednesday 6 January
 
-- [ ] 10 AM: **Whole Numbers, Lesson 1.4, Prime Factorization** · [open in Posty](https://posty.hu/studio?group=92d34608-87da-4e2b-acc7-31481cb38866)
 - [ ] 12 PM: LCM of 18 and 24 · [open in Posty](https://posty.hu/studio?group=c46fa4a2-8fb5-4c08-a225-acd89a443c84)
 - [ ] 4 PM: What gives me permission? · [open in Posty](https://posty.hu/studio?group=ee54e09e-ebf7-4856-837f-7b8b011ff64b)
 
 ## Thursday 7 January
 
-- [ ] 10 AM: **Whole Numbers, Lesson 1.5, Order of Operations** · [open in Posty](https://posty.hu/studio?group=efabd7bb-df9a-4a48-864f-ebcf13468f0d)
 - [ ] 12 PM: PEMDAS vs BODMAS · [open in Posty](https://posty.hu/studio?group=a9934405-16e3-4dae-b4d2-b6a2cbb33933)
 - [ ] 4 PM: 6 + 3 × 4 · [open in Posty](https://posty.hu/studio?group=440c5550-bad1-43eb-b439-c0de904054a5)
 
