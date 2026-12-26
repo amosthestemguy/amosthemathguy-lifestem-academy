@@ -41,6 +41,12 @@ To test a number, divide it by each prime in order. Stop when the prime times it
 100=10\times 10 & Split 100.\\
 100=2\cdot 5\cdot 2\cdot 5 & Each 10 is $2\times 5$.\\
 100=2^2\cdot 5^2 & }{\begin{tikzpicture}\node[inner sep=1.5pt,font=\small](n0) at (0.00,0.00){$100$};\node[inner sep=1.5pt,font=\small](n1) at (-0.62,-0.72){$10$};\node[draw=orange,circle,minimum size=13pt,inner sep=1.5pt,font=\small\bfseries](n2) at (-0.93,-1.44){$2$};\draw[navy](n1)--(n2);\node[draw=orange,circle,minimum size=13pt,inner sep=1.5pt,font=\small\bfseries](n4) at (-0.31,-1.44){$5$};\draw[navy](n1)--(n4);\draw[navy](n0)--(n1);\node[inner sep=1.5pt,font=\small](n7) at (0.62,-0.72){$10$};\node[draw=orange,circle,minimum size=13pt,inner sep=1.5pt,font=\small\bfseries](n8) at (0.31,-1.44){$2$};\draw[navy](n7)--(n8);\node[draw=orange,circle,minimum size=13pt,inner sep=1.5pt,font=\small\bfseries](n10) at (0.93,-1.44){$5$};\draw[navy](n7)--(n10);\draw[navy](n0)--(n7);\end{tikzpicture}}
+\exfig{Write the prime factorization of 100 with a factor ladder.}{
+100\div 2=50 & Divide by the smallest prime that works.\\
+50\div 2=25 & 2 works again.\\
+25\div 5=5 & 3 does not divide 25. 5 does.\\
+5\div 5=1 & Stop at 1.\\
+100=2\cdot 2\cdot 5\cdot 5=2^2\cdot 5^2 & Multiply the primes on the left. The tree and the ladder give the same answer.}{\begin{tikzpicture}[font=\small]\node at (0,0.00){$\textcolor{orange}{\mathbf{2}}$};\node at (.75,0.00){$100$};\node at (0,-0.48){$\textcolor{orange}{\mathbf{2}}$};\node at (.75,-0.48){$50$};\node at (0,-0.96){$\textcolor{orange}{\mathbf{5}}$};\node at (.75,-0.96){$25$};\node at (0,-1.44){$\textcolor{orange}{\mathbf{5}}$};\node at (.75,-1.44){$5$};\node at (0,-1.92){$$};\node at (.75,-1.92){$1$};\draw[navy](.32,.24)--(.32,-1.72);\draw[navy](.32,-0.24)--(1.15,-0.24);\draw[navy](.32,-0.72)--(1.15,-0.72);\draw[navy](.32,-1.20)--(1.15,-1.20);\draw[navy](.32,-1.68)--(1.15,-1.68);\end{tikzpicture}}
 \exfig{Write the prime factorization of 126.}{
 126=2\times 63 & 2 is prime.\\
 126=2\cdot 3\cdot 3\cdot 7 & $63=9\times 7$\\
@@ -83,6 +89,16 @@ To test a number, divide it by each prime in order. Stop when the prime times it
 4=2^2,\qquad 6=2\cdot 3,\qquad 15=3\cdot 5 & \\
 \text{LCM}=2^2\cdot 3\cdot 5=60 & }
 
+\skill{GCF or LCM? Know the difference}
+\begin{center}\renewcommand{\arraystretch}{1.35}\begin{tabular}{|l|l|l|}\hline\rowcolor{tint}&\textbf{GCF}&\textbf{LCM}\\\hline
+What it is&The biggest number that divides both&The smallest number that both divide\\\hline
+Which primes&Only the primes they share&Every prime you see\\\hline
+Which exponent&The smaller&The larger\\\hline
+How big&Never bigger than the smaller number&Never smaller than the bigger number\\\hline
+6 and 12&6&12\\\hline
+18 and 24&6&72\\\hline
+\end{tabular}\end{center}
+
 \story{vol1/01-04}{Volume 1, entry 1.4}
 \begin{practice}
 \pr{List all the factors of 20.}{1, 2, 4, 5, 10, 20}
@@ -102,3 +118,27 @@ To test a number, divide it by each prime in order. Stop when the prime times it
 \pr{LCM of 20 and 24}{120}
 \pr{LCM of 3, 8 and 10}{120}
 \end{practice}
+\clearpage\skill{Activity: the sieve of Eratosthenes}
+A sieve is a strainer. This one lets the primes stay and takes out the other numbers.
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item Cross out 1. It is not prime.
+\item Circle 2. Cross out every other multiple of 2.
+\item Circle the next number that is not crossed out. Cross out all its other multiples.
+\item Do this for 2, 3, 5 and 7. Circle every number that is left. How many primes did you find?
+\end{enumerate}
+\begin{center}\renewcommand{\arraystretch}{1.5}\begin{tabular}{|*{10}{>{\centering\arraybackslash}p{.62cm}|}}\hline 1&2&3&4&5&6&7&8&9&10\\\hline
+11&12&13&14&15&16&17&18&19&20\\\hline
+21&22&23&24&25&26&27&28&29&30\\\hline
+31&32&33&34&35&36&37&38&39&40\\\hline
+41&42&43&44&45&46&47&48&49&50\\\hline
+51&52&53&54&55&56&57&58&59&60\\\hline
+61&62&63&64&65&66&67&68&69&70\\\hline
+71&72&73&74&75&76&77&78&79&80\\\hline
+81&82&83&84&85&86&87&88&89&90\\\hline
+91&92&93&94&95&96&97&98&99&100\\\hline\end{tabular}\end{center}
+\textbf{Twin primes} are two primes that differ by 2, such as 11 and 13. Find all the twin primes up to 100. Nobody has yet proved that the list of twin primes never ends.
+
+\textbf{Look for a pattern.} Here is how many primes there are in each hundred.
+\begin{center}\small\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{4pt}\begin{tabular}{|l|*{10}{c|}}\hline\rowcolor{tint}From&1&101&201&301&401&501&601&701&801&901\\\hline To&100&200&300&400&500&600&700&800&900&1000\\\hline Primes&25&21&16&16&17&14&16&14&15&14\\\hline\end{tabular}\end{center}
+Are the primes getting rarer? Does the number always go down? Mathematicians have studied this question for more than 200 years.
+\pr{Sieve: how many primes are there up to 100? List the twin primes up to 100.}{25 primes; 3 and 5, 5 and 7, 11 and 13, 17 and 19, 29 and 31, 41 and 43, 59 and 61, 71 and 73}
