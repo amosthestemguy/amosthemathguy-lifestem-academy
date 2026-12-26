@@ -1,0 +1,76 @@
+\input{exams/calculus/tools}\topic{1.7}{Limits at Infinity and Horizontal Asymptotes}
+
+\begin{definitions}
+\defn{Limit at infinity}{$\lm x\infty f(x)=L$ means that $f(x)$ gets as close as we like to $L$ when $x$ is large enough.}{}
+\defn{Horizontal asymptote}{The line $y=L$, when $\lm x\infty f(x)=L$ or $\lm x{-\infty}f(x)=L$.}{}
+\defn{Dominant term}{The term that grows fastest. For very large $x$ it decides the size of the whole expression.}{}
+\end{definitions}
+
+\key{Keep only the fastest term on the top and on the bottom. For large $x$ the order of growth is: $\ln x$, then powers of $x$, then $e^x$. $\quad\dfrac{1}{x^n}\to0$ for every $n>0$.\tall}
+
+\skill{Fractions with powers of $x$}
+\exfig{Find $\lm x\infty\dfrac{2x^2+3}{x^2+1}$.\tall}{
+\fr{2+\frac3{x^2}}{1+\frac1{x^2}} & Divide every term by $x^2$, the largest power in the bottom. \\
+\fr{2+0}{1+0}=2 & $\frac3{x^2}$ and $\frac1{x^2}$ go to 0. \\
+y=2 & A horizontal asymptote}{\gr{-6.4}{6.4}{-.7}{3.6}{\addplot{(2*x^2+3)/(x^2+1)};\addplot[dashed,orange]{2};}}
+\ex{Find $\lm x\infty\dfrac{5x+1}{x^2-4}$.\tall}{
+\fr{\frac5x+\frac1{x^2}}{1-\frac4{x^2}} & Divide every term by $x^2$. \\
+\fr01=0 & The bottom grows faster. The asymptote is $y=0$.}
+\ex{Find $\lm x\infty\dfrac{x^3-2x}{4x^2+7}$.\tall}{
+\fr{x^3}{4x^2}=\fr x4 & Keep the dominant terms. \\
+\infty & The top grows faster. There is no horizontal asymptote.}
+\ex{Find $\lm x{-\infty}\dfrac{6-7x^3}{2x^3+x}$.\tall}{
+\fr{-7x^3}{2x^3}=-\fr72 & Same power: divide the leading coefficients.}
+
+\skill{Roots: be careful when $x\to-\infty$}
+\ex{Find $\lm x\infty\dfrac{\sqrt{9x^2+5}}{x+2}$.\tall}{
+\sqrt{9x^2}=3|x|=3x & For large $x$, 5 does not matter. $x$ is positive. \\
+\fr{3x}{x}=3 & }
+\exfig{Find $\lm x{-\infty}\dfrac{\sqrt{9x^2+5}}{x+2}$.\tall}{
+\sqrt{9x^2}=3|x|=-3x & $x$ is negative, so $|x|=-x$. \\
+\fr{-3x}{x}=-3 & A root is positive and $x+2$ is negative. \\
+y=3\text{ and }y=-3 & Two horizontal asymptotes}{\gr[ytick={-3,3}]{-22}{22}{-8.4}{8.4}{\addplot[domain=-22:-2.3,samples=200]{sqrt(9*x^2+5)/(x+2)};\addplot[domain=-1.7:22,samples=200]{sqrt(9*x^2+5)/(x+2)};\addplot[dashed,orange]{3};\addplot[dashed,orange]{-3};}}
+
+\skill{Exponentials, logarithms and inverse tangent}
+\ex{Find $\lm x\infty\dfrac{4e^x+1}{2e^x-3}$ and $\lm x{-\infty}\dfrac{4e^x+1}{2e^x-3}$.\tall}{
+x\to\infty:\ \fr{4e^x}{2e^x}=2 & $e^x$ is dominant. \\
+x\to-\infty:\ \fr{0+1}{0-3}=-\fr13 & $e^x\to0$ when $x\to-\infty$.}
+\ex{Find $\lm x\infty\dfrac{x^{10}}{e^x}$ and $\lm x\infty\dfrac{\ln x}{x}$.\tall}{
+0\text{ and }0 & $e^x$ beats every power. Every power of $x$ beats $\ln x$.}
+\ex{Find $\lm x\infty\arctan x$ and $\lm x{-\infty}\arctan x$.}{
+\fr\pi2\text{ and }-\fr\pi2 & $\arctan x$ is the angle whose tangent is $x$.}
+\ex{Find $\lm x\infty\dfrac{\sin x}{x}$.\tall}{
+-\fr1x\le\fr{\sin x}{x}\le\fr1x & Squeeze. Here $x>0$. \\
+0 & The top stays small while the bottom grows.}
+
+\skill{Put it together}
+\ex{(Exam style) $f(x)=\dfrac{ax^2+x}{3x^2-12}$ has the horizontal asymptote $y=2$. Find $a$ and the vertical asymptotes.\tall}{
+\fr a3=2,\quad a=6 & Leading coefficients \\
+3(x-2)(x+2)=0,\quad x=\pm2 & The top $6x^2+x$ is not 0 there.}
+\say{``$\lm x\infty f(x)=2$, so $y=2$ is a horizontal asymptote.'' An asymptote is a line, so write an equation. The curve may cross it.}
+\world{A fish farm}{fish}{The number of fish in a pond after $t$ months is $N(t)=\dfrac{6000}{1+5e^{-0.4t}}$. How many fish are there after a long time?}{As $t\to\infty$, $e^{-0.4t}\to0$, so $N(t)\to6000$. The pond can hold about 6000 fish.}
+\storynote{The Greek mathematician Apollonius of Perga, about 200~BC, studied the asymptotes of the hyperbola in his book \emph{Conics}. The word means ``not falling together''.}{Doctors use the long-run limit of a dose to choose how often to give a medicine.}
+
+\begin{practice}
+\pr{Find $\lm x{\infty}\dfrac{3x-1}{x+4}$.}{$3$}
+\pr{Find $\lm x{\infty}\dfrac{x^2}{x^3+1}$.}{$0$}
+\pr{Find $\lm x{\infty}\dfrac{5-2x^2}{8x^2+x}$.}{$- \frac{1}{4}$}
+\pr{Find $\lm x{\infty}\dfrac{x^4+1}{x^2-6}$.}{$\infty$}
+\pr{Find $\lm x{-\infty}\dfrac{x^3}{2x^2+1}$.}{$-\infty$}
+\pr{Find $\lm x{\infty}\dfrac{\sqrt{4x^2+1}}{3x}$.}{$\frac{2}{3}$}
+\pr{Find $\lm x{-\infty}\dfrac{\sqrt{x^2+6}}{x-1}$.}{$-1$}
+\pr{Find $\lm x{\infty}e^{-x}$.}{$0$}
+\pr{Find $\lm x{-\infty}\dfrac{3e^x+2}{e^x+5}$.}{$\frac{2}{5}$}
+\pr{Find $\lm x{\infty}\dfrac{x^2+\ln x}{4x^2}$.}{$\frac{1}{4}$}
+\pr{Find $\lm x{\infty}\dfrac{\cos x}{x^2}$.}{$0$}
+\pr{Find all horizontal asymptotes of $y=\dfrac{6}{1+e^{-x}}$.}{$y=6$ and $y=0$}
+\pr{Find the horizontal and vertical asymptotes of $y=\dfrac{4x}{2x-6}$.}{$y=2$; $x=3$}
+\pr{$\lm x{\infty}\dfrac{7x^2-x}{2-5x^2}$ is \opts{$- \dfrac{7}{5}$}{$0$}{$\dfrac75$}{$\dfrac72$}}{A}
+\pr{$\lm x{\infty}\dfrac{\sqrt{16x^4+x}}{x^2+3}$ is \opts{$16$}{$\infty$}{$2$}{$4$}}{D}
+\pr{$\lm x{-\infty}\dfrac{\sqrt{25x^2+1}}{2x}$ is \opts{$\dfrac{25}{2}$}{$\dfrac52$}{$- \dfrac{5}{2}$}{$0$}}{C}
+\pr{$\lm x{\infty}\dfrac{x^5}{e^{x}}$ is \opts{$1$}{$0$}{$5$}{$\infty$}}{B}
+\pr{$\lm x{\infty}\dfrac{(2x+1)(x-3)}{(x+4)(5x-1)}$ is \opts{$1$}{$-\dfrac34$}{$\dfrac{2}{5}$}{$\dfrac34$}}{C}
+\pr{$y=\dfrac{kx^3+1}{4x^3-x}$ has the horizontal asymptote $y=-3$. Then $k$ is \opts{$-12$}{$12$}{$-\dfrac34$}{$-3$}}{A}
+\pr{How many horizontal asymptotes does $y=\arctan x$ have? \opts{$1$}{$2$}{$3$}{$0$}}{B}
+\pr{Which goes to $\infty$ fastest as $x\to\infty$? \opts{$x\ln x$}{$1000x^2$}{$x^{100}$}{$e^{x}$}}{D}
+\end{practice}

@@ -1,0 +1,88 @@
+\providecommand{\fs}{\rule[-10pt]{0pt}{27pt}}
+\topic{9.4}{Conditional Probability}
+
+\begin{definitions}
+\defn{Conditional probability}{``The probability that an event ($B$) will happen, given the knowledge that another event ($A$) has already happened.''}{Archimedes Standards}
+\defn{$P(B\mid A)$}{Read ``the probability of $B$, given $A$.'' The event after the bar is the one we know.}{}
+\defn{Two-way table}{A table that counts people or things by two facts at once.}{}
+\end{definitions}
+
+\key{$P(B\mid A)=\dfrac{P(A\cap B)}{P(A)}=\dfrac{n(A\cap B)}{n(A)}$\\[2pt]
+The word \emph{given} makes the group smaller. Put the \textbf{given group} on the bottom.}
+
+\skill{Read a two-way table}
+\begin{center}\renewcommand{\arraystretch}{1.2}\begin{tabular}{|l|c|c|c|}\hline\rowcolor{tint}&\textbf{Bus}&\textbf{Walk}&\textbf{Total}\\\hline Grade 9&30&20&50\\\hline Grade 10&45&25&70\\\hline Total&75&45&120\\\hline\end{tabular}\end{center}
+Examples 1 to 5 use this table. One student is chosen at random.
+\ex{Find $P(\text{bus}\mid\text{Grade 9})$.}{
+\text{given Grade 9: 50 students} & Look only at the Grade 9 row. Its total goes on the bottom.\\
+\text{bus in that row: 30} & Count the bus students inside the row.\\
+\fs P=\frac{30}{50}=\frac35 & Part over the given group}
+\ex{Find $P(\text{Grade 9}\mid\text{bus})$.}{
+\text{given bus: 75 students} & Now look only at the Bus column.\\
+\fs P=\frac{30}{75}=\frac25 & The top is the same, 30. The bottom changed.}
+\ex{Find $P(\text{Grade 9 and bus})$.}{
+\fs P=\frac{30}{120}=\frac14 & No ``given'': divide by everyone.}
+\ex{Find $P(\text{walk}\mid\text{Grade 10})$.}{
+\fs P=\frac{25}{70}=\frac{5}{14} & Grade 10 row}
+\ex{Are ``bus'' and ``Grade 9'' independent?}{
+\fs P(\text{bus})=\frac{75}{120}=0.625 & For everyone\\
+\fs P(\text{bus}\mid\text{Grade 9})=\frac{30}{50}=0.6 & For Grade 9 only\\
+\text{no} & Independent would mean that the two are equal.}
+
+\skill{Use the formula}
+\ex{$P(A)=0.5$ and $P(A\cap B)=0.2$. Find $P(B\mid A)$.}{
+\fs P(B\mid A)=\frac{P(A\cap B)}{P(A)} & $A$ is given, so $P(A)$ goes on the bottom.\\
+\fs =\frac{0.2}{0.5}=0.4 & Divide.}
+\ex{60\% of homes have a garden. 15\% have a garden and a pool. A home has a garden. Find the probability that it has a pool.}{
+\fs \frac{0.15}{0.60}=0.25 & We know about the garden: divide by $0.60$.}
+\ex{$P(A)=0.3$ and $P(B\mid A)=0.8$. Find $P(A\cap B)$.}{
+0.3\times0.8=0.24 & Multiply both sides by $P(A)$: \; $P(A\cap B)=P(A)\cdot P(B\mid A)$.}
+\ex{A number from 1 to 20 is chosen at random. It is even. Find the probability that it is a multiple of 5.}{
+\{2,4,6,\ldots,20\}:\;10\text{ numbers} & The given group\\
+10\text{ and }20:\;2\text{ numbers} & Even multiples of 5\\
+\fs P=\frac{2}{10}=\frac15 & }
+
+\skill{Tree diagrams}
+\exfig{A box has 5 good and 3 weak batteries. Two are taken without putting the first one back. Find the probability that both are good.}{
+\fs P(\text{1st good})=\frac58 & 5 of the 8 are good.\\
+\fs P(\text{2nd good}\mid\text{1st good})=\frac47 & 4 good ones are left in 7.\\
+\fs \frac58\cdot\frac47=\frac{20}{56}=\frac{5}{14} & Multiply along the branches.}{
+\begin{tikzpicture}[font=\footnotesize,x=1cm,y=.78cm]\draw[navy](0,0)--node[above,sloped]{$\frac58$}(1.7,1.4)(0,0)--node[below,sloped]{$\frac38$}(1.7,-1.4);\node[right]at(1.7,1.4){G};\node[right]at(1.7,-1.4){W};
+\draw[navy](2.2,1.4)--node[above,sloped]{$\frac47$}(3.7,2.1)(2.2,1.4)--node[below,sloped]{$\frac37$}(3.7,.7)(2.2,-1.4)--node[above,sloped]{$\frac57$}(3.7,-.7)(2.2,-1.4)--node[below,sloped]{$\frac27$}(3.7,-2.1);\foreach \y/\t in{2.1/G,.7/W,-.7/G,-2.1/W}\node[right]at(3.7,\y){\t};\end{tikzpicture}}
+\ex{Use the same box. Find the probability that the second one is good.}{
+\fs \frac58\cdot\frac47+\frac38\cdot\frac57=\frac{20}{56}+\frac{15}{56} & Two paths end in ``2nd good.'' Add them.\\
+\fs =\frac{35}{56}=\frac58 & }
+\ex{(Exam style) 40\% of a store's lamps come from factory X. 5\% of X's lamps are faulty. 2\% of the other lamps are faulty. A lamp is faulty. Find the probability that it came from X.}{
+0.40\times0.05=0.020 & From X and faulty\\
+0.60\times0.02=0.012 & Not from X and faulty\\
+\fs \frac{0.020}{0.020+0.012}=\frac{0.020}{0.032}=0.625 & Given faulty: divide by all the faulty lamps.}
+
+\world{A medical test}{syringe}{1,000 people take a test. 20 have an illness, and the test finds 19 of them. Of the 980 healthy people, 49 also get a positive result. A person has a positive result. What is the probability that this person is ill?}{Positive results: $19+49=68$. $P(\text{ill}\mid\text{positive})=\frac{19}{68}\approx0.28$. This is why doctors do a second test.}
+\storynote{Thomas Bayes, a minister in England, wrote about finding a cause from what we see. His work was printed in 1763, after his death.}{Email programs use conditional probability to decide which messages are junk.}
+
+\prhead{Practice}
+Problems 1 to 7 use this table. One person is chosen at random.
+\begin{center}\renewcommand{\arraystretch}{1.15}\begin{tabular}{|l|c|c|c|}\hline\rowcolor{tint}&\textbf{Plays sport}&\textbf{No sport}&\textbf{Total}\\\hline Adult&24&36&60\\\hline Teen&56&24&80\\\hline Total&80&60&140\\\hline\end{tabular}\end{center}
+\begin{multicols}{2}\raggedcolumns
+\pr{Find $P(\text{sport}\mid\text{teen})$.}{$\frac{7}{10}$}
+\pr{Find $P(\text{sport}\mid\text{adult})$.}{$\frac{2}{5}$}
+\pr{Find $P(\text{teen}\mid\text{sport})$.}{$\frac{7}{10}$}
+\pr{Find $P(\text{adult}\mid\text{no sport})$.}{$\frac{3}{5}$}
+\pr{Find $P(\text{teen and no sport})$.}{$\frac{6}{35}$}
+\pr{Find $P(\text{sport})$.}{$\frac{4}{7}$}
+\pr{Are ``teen'' and ``sport'' independent?}{no, because $\frac{7}{10}\ne\frac47$}
+\pr{$P(A)=0.8$, $P(A\cap B)=0.6$. Find $P(B\mid A)$.}{0.75}
+\pr{$P(A)=0.45$, $P(B\mid A)=0.2$. Find $P(A\cap B)$.}{0.09}
+\pr{A number from 1 to 30 is chosen. It is a multiple of 3. Find the probability that it is odd.}{$\frac{1}{2}$}
+\pr{A box has 6 red and 4 blue pens. Two are taken without replacement. Find $P(\text{both blue})$.}{$\frac{2}{15}$}
+\pr{In problem 11, find $P(\text{2nd is red}\mid\text{1st is blue})$.}{$\frac{2}{3}$}
+\pr{$P(B\mid A)=P(B)$ means that $A$ and $B$ are \opts{disjoint}{equal}{independent}{impossible}}{C}
+\pr{70\% pass math. 42\% pass math and science. Given a pass in math, $P(\text{science})$ is \opts{0.42}{0.60}{0.28}{0.294}}{B}
+\pr{$A$ and $B$ are disjoint, and $P(A)$ is not 0. Then $P(B\mid A)$ is \opts{0}{1}{$P(B)$}{$P(A)$}}{A}
+\pr{In $P(\text{rain}\mid\text{cloudy})$, the group on the bottom is \opts{cloudy days}{rainy days}{all days}{dry days}}{A}
+\pr{A whole number from 1 to 10 is greater than 6. The probability that it is prime is \opts{$\frac{1}{10}$}{$\frac14$}{$\frac{4}{10}$}{$\frac34$}}{B. Of 7, 8, 9 and 10 only 7 is prime.}
+\pr{4 of 9 cards are green. Two are drawn without replacement. $P(\text{both green})$ is \opts{$\frac{16}{81}$}{$\frac49$}{$\frac{4}{27}$}{$\frac16$}}{D}
+\pr{$P(A\cap B)=0.1$, $P(A)=0.4$, $P(B)=0.2$. Then $P(A\mid B)$ is \opts{0.25}{0.08}{0.5}{0.02}}{C}
+\pr{Of 50 cars, 20 are red and 8 are red vans. A red car is chosen. The probability that it is a van is \opts{$\frac25$}{$\frac{4}{25}$}{$\frac{8}{50}$}{$\frac12$}}{A}
+\pr{90\% of seeds are good. 80\% of good seeds grow. No bad seed grows. $P(\text{a seed grows})$ is \opts{0.80}{0.90}{0.10}{0.72}}{D}
+\end{multicols}

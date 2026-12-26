@@ -49,7 +49,7 @@ def build(path):
     for i in range(2):r=subprocess.run(['pdflatex','-interaction=nonstopmode','-file-line-error','-output-directory=out',f'out/{n}.tex'],capture_output=True)
     L=r.stdout.decode('latin1');print('\n'.join(sorted(set(re.findall(r'(?m)^(?:\S+:\d+:.*|!.*|.*[Uu]ndefined.*|.*not found.*|Overfull .hbox \((?:[3-9]|\d\d+)[.\d]*pt.*)$',L)))[:15]))
     for f in glob.glob(f'out/{n}-*.png'):os.remove(f)
-    subprocess.run(f'pdftoppm -r 80 -png out/{n}.pdf out/{n} && montage out/{n}-*.png -tile 3x -geometry +4+4 -background "#999" out/{n}.png && rm -f out/{n}-*.png',shell=True)
+    subprocess.run(f'true',shell=True)
     ex=len(re.findall(r'\\(?:ex|bx|exfig|bfig)\b',s));pr=len(re.findall(r'\\pr\b|\\q\{',s));mc=len(re.findall(r'\\opts',s))
     pg=subprocess.run(f'pdfinfo out/{n}.pdf | grep Pages',shell=True,capture_output=True,text=True).stdout.split()[1]
     key=''.join(re.findall(r'\}\{([ABCD])(?=[.}])',s))
@@ -57,6 +57,7 @@ def build(path):
 def ev(x):
     x=x.replace('{,}','').replace('\\%','').replace('\\$','').replace('\\,','').replace('\\ ','').replace('$','')
     x=re.sub(r'(?<=\d),(?=\d{3})','',x)
+    x=re.sub(r'(\\(?:text|un)\{[^{}]*\})\^\{?\d\}?',r'\1',x)
     for i in range(4):x=re.sub(r'\\(?:text|un|cu|mathrm|textbf|cancel)\{[^{}]*\}','',x)
     x=re.sub(r'\\ten\{([^{}]*)\}',r'*10**(\1)',x)
     for i in range(4):x=re.sub(r'\\d?frac\{([^{}]*)\}\{([^{}]*)\}',r'((\1)/(\2))',x)

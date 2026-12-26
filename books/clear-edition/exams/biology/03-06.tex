@@ -1,0 +1,90 @@
+\input{exams/biology/bio}
+\topic{3.6}{Fermentation and Respiration Rates}
+
+\begin{definitions}
+\defn{Fermentation}{A way to keep glycolysis going without oxygen. It turns NADH back into \ce{NAD+}.}{}
+\defn{Lactic acid fermentation}{Pyruvate becomes lactate. Muscle cells and yogurt bacteria do this.}{}
+\defn{Alcoholic fermentation}{Pyruvate becomes ethanol and \ce{CO2}. Yeast does this.}{}
+\defn{Respirometer}{A tool that measures how much oxygen a living thing uses.}{}
+\end{definitions}
+
+\key{Glycolysis needs \ce{NAD+}. With no oxygen, only fermentation gives \ce{NAD+} back. It makes no extra ATP: the cell gets 2 ATP from each glucose.}
+
+\skill{Why cells ferment}
+\bfig[.46]{Follow the \ce{NAD+} in a muscle with too little oxygen.}{
+Glycolysis turns \ce{NAD+} into NADH. & It makes 2 ATP.\\
+Pyruvate takes the electrons back. & Pyruvate becomes lactate.\\
+\ce{NAD+} is free again. & Glycolysis can go on.\\
+Gain: 2 ATP for each glucose & Small, but fast}{\begin{tikzpicture}[scale=.9]
+\node[bx](g) at (0,0){glucose};\node[bx](p) at (3.6,0){2 pyruvate};\node[bx,fill=orange!25](l) at (3.6,-2.2){2 lactate};\draw[ar](g)--node[above,lb]{2 ATP}(p);\draw[ar](p)--(l);
+\node[lb](n) at (1.2,-1.75){\ce{NAD+}};\node[lb](h) at (2.35,-.75){NADH};\draw[ar,side](n.north west)..controls(.75,-.6)and(1.2,-.35)..(1.75,-.68);\draw[ar,side](h.south)..controls(2.75,-1.3)and(2.4,-1.75)..(n.east);\draw[side,thick,dotted](2.6,-1.35)--(3.55,-1.35);\end{tikzpicture}}
+\bx{Yeast is mixed into bread dough. Why does the dough rise? Where does the ethanol go?}{
+Yeast uses up the oxygen, then ferments sugar. & \ce{C6H12O6 -> 2C2H5OH + 2CO2}\\
+\ce{CO2} makes bubbles. & The dough swells.\\
+Ethanol leaves as a gas in the hot oven. & }
+\bx{Yeast in a sealed jar uses glucose much faster than yeast in open air. Why?}{
+Without oxygen: 2 ATP for each glucose & Fermentation\\
+With oxygen: about 30 ATP for each glucose & Aerobic respiration\\
+To get the same ATP it needs about 15 times the glucose. & $30\div2=15$}
+
+\skill{Compare the paths}
+\bx{Fill in the table.}{
+\begin{tabular}{@{}lccc@{}}&\textbf{Aerobic}&\textbf{Lactic}&\textbf{Alcoholic}\\\ce{O2} used&yes&no&no\\\ce{CO2} given off&6&0&2\\ATP&30--32&2&2\\end product&\ce{H2O}&lactate&ethanol\end{tabular} & The numbers are for one glucose. All three begin with glycolysis.}
+\bx{A runner sprints for 20 seconds. The muscles make lactate. What happens to it later?}{
+Blood takes it to the liver and heart. & \\
+With oxygen it is turned back into pyruvate or glucose. & The runner breathes hard after the race. This helps pay for it.}
+\bx{A living thing grows well with oxygen and also without it. What is it called? Give an example.}{
+A facultative anaerobe & It can do either.\\
+Yeast; the gut bacterium \emph{E. coli} & Some bacteria are \emph{obligate} anaerobes: oxygen kills them.}
+
+\skill{Measure respiration}
+\bfig[.48]{A respirometer holds sprouting peas and a solid that soaks up \ce{CO2}. Why does the water move toward the peas?}{
+Peas use \ce{O2} and give off \ce{CO2}. & Equal volumes, when the fuel is sugar\\
+KOH takes the \ce{CO2} out of the air. & \ce{CO2} turns into a solid salt.\\
+So the gas volume falls by the \ce{O2} used. & Water moves in to fill the space.}{\begin{tikzpicture}[scale=.85]
+\draw[thick,navy,fill=c2!7](0,0)--(1.9,0)--(1.9,.75)--(2.25,.75)--(2.25,.95)--(1.9,.95)--(1.9,1.7)--(0,1.7)--cycle;\draw[thick,navy](2.25,.78)--(5,.78)(2.25,.92)--(5,.92);\fill[c2!60](3.7,.79)rectangle(5,.91);\draw[ar](4.8,1.25)--(3.9,1.25);\node[lb] at (4.4,1.5){water moves in};
+\foreach \x/\y in {.3/.2,.65/.2,1/.2,.45/.5,.85/.5,1.3/.25}\draw[thick,c6,fill=c6!35](\x,\y)circle(.17);\fill[side!35](.3,1.15)rectangle(1.5,1.4);\node[lb] at (.9,1.28){KOH};\foreach \x in {2.6,2.9,...,4.8}\draw[side](\x,.78)--(\x,.68);\node[lb] at (.95,-.25){peas};\node[lb] at (3.7,.42){scale in mL};\end{tikzpicture}}
+\bfig[.44]{The graph shows oxygen used by peas at 20$^\circ$C. Find each rate.}{
+Sprouting: $\dfrac{1.6-0}{20-0}=0.08$ mL/min & Slope of the top line\\
+Dry: $\dfrac{0.2-0}{20-0}=0.01$ mL/min & Slope of the bottom line\\
+Sprouting peas use 8 times as much. & $0.08\div0.01=8$. Growing cells need ATP.}{\begin{tikzpicture}\begin{axis}[bio,width=6.4cm,height=4.8cm,xmin=0,xmax=22,ymin=0,ymax=1.9,xtick={0,5,...,20},ytick={0,.4,.8,1.2,1.6},grid=major,grid style={rulec},xlabel={time (min)},ylabel={\ce{O2} used (mL)}]\addplot[navy,mark=*,mark size=1.3pt] coordinates{(0,0)(5,.4)(10,.8)(15,1.2)(20,1.6)};\addplot[orange,mark=*,mark size=1.3pt] coordinates{(0,0)(5,.05)(10,.1)(15,.15)(20,.2)};\node[lb] at (axis cs:9.5,1.25){sprouting};\node[lb] at (axis cs:15,.35){dry};\end{axis}\end{tikzpicture}}
+\bx{One tube holds glass beads and no peas. Its water moves 0.1 mL in 20 minutes. What is this tube for? Correct the sprouting result.}{
+It is a control. & It shows changes from air pressure or room temperature.\\
+$1.6-0.1=1.5$ mL & Take away what was not caused by the peas.\\
+$1.5\div20=0.075$ mL/min & }
+\bx{Predict the rates of these at 10$^\circ$C and at 20$^\circ$C: a cricket and a mouse of the same mass.}{
+Cricket: slower at 10$^\circ$C & It is an ectotherm. Its body is about as warm as the air, so its enzymes slow down.\\
+Mouse: \emph{faster} at 10$^\circ$C & It is an endotherm. It burns more food to stay warm.}
+\bx{A 25 g mouse uses 50 mL of \ce{O2} in an hour. A 5000 g cat uses 3500 mL in an hour. Compare them for each gram.}{
+Mouse: $50\div25=2.0$ mL per g & \\
+Cat: $3500\div5000=0.7$ mL per g & A small body has more surface for its volume and loses heat faster.}
+\bx{(Exam style) Yeast in sugar water at 5, 25 and 45$^\circ$C gives 0.2, 2.4 and 3.0 mL of \ce{CO2} a minute. At 70$^\circ$C it gives 0. Explain the last two.}{
+At 45$^\circ$C enzymes are fast. & Molecules meet more often.\\
+At 70$^\circ$C enzymes are denatured. & The yeast dies.}
+
+\world{Seoul, South Korea}{carrot}{Kimchi is made by packing salted cabbage in a jar with little air. Bacteria turn its sugar into lactic acid. Why does kimchi keep for months?}{The acid lowers the pH. Most germs that spoil food cannot grow in acid. The salt also draws water out of them.}
+\storynote{In 1857 Louis Pasteur showed that living microbes cause lactic acid fermentation. In 1922 Archibald Hill and Otto Meyerhof won the Nobel Prize for work on heat, oxygen and lactic acid in muscle.}{Yogurt, cheese, bread and pickles are all made with fermentation.}
+
+\begin{practice}
+\pr{How many ATP does a cell get from one glucose by fermentation?}{2}
+\pr{What does fermentation give back to glycolysis?}{\ce{NAD+}}
+\pr{Name the two products of alcoholic fermentation.}{ethanol and \ce{CO2}}
+\pr{What does pyruvate become in a tired muscle?}{lactate (lactic acid)}
+\pr{Which gas makes bread rise?}{\ce{CO2}}
+\pr{Peas use 1.2 mL of \ce{O2} in 15 minutes. Find the rate.}{0.08 mL/min}
+\pr{What does KOH remove from the air in a respirometer?}{\ce{CO2}}
+\pr{A 40 g mouse uses 72 mL of \ce{O2} in an hour. Find the rate for each gram.}{1.8 mL per g per hour}
+\pr{Is a lizard an ectotherm or an endotherm?}{ectotherm}
+\pr{How many glucose must a cell ferment to make 60 ATP?}{30}
+\pr{Does lactic acid fermentation give off \ce{CO2}?}{no}
+\pr{A tube with peas shows 0.9 mL and the control shows 0.15 mL. Find the corrected volume.}{0.75 mL}
+\pr{Fermentation is useful to a cell because it \opts{runs the Krebs cycle}{makes 30 ATP}{makes oxygen}{lets glycolysis go on}}{D}
+\pr{Which gives off \ce{CO2}? \opts{yeast without oxygen}{a muscle making lactate}{glycolysis alone}{yogurt bacteria making lactic acid}}{A}
+\pr{Yeast is moved from open air to a sealed bottle. To stay alive it must \opts{make more mitochondria}{use less glucose}{use more glucose}{take in more \ce{O2}}}{C}
+\pr{Why are glass beads used in a respirometer control tube? \opts{They use oxygen.}{They fill the same space but do not respire.}{They keep the peas warm.}{They give off \ce{CO2}.}}{B}
+\pr{If KOH is left out of a respirometer with peas burning sugar, the water will \opts{move twice as far}{hardly move}{boil}{move the same as before}}{B. \ce{CO2} given off replaces the \ce{O2} used.}
+\pr{As the air cools from 30 to 10$^\circ$C, a frog's oxygen use \opts{rises}{doubles}{falls}{stays the same}}{C}
+\pr{Which animal uses the most oxygen for each gram of its body? \opts{a dog}{an elephant}{a horse}{a shrew}}{D}
+\pr{Red blood cells of people have no mitochondria. They make ATP by \opts{glycolysis and lactic acid fermentation}{the Krebs cycle}{photosynthesis}{electron transport}}{A}
+\pr{Peas at 10$^\circ$C use 0.5 mL in 20 min. At 20$^\circ$C they use 1.2 mL in 20 min. The rate at 20$^\circ$C is \opts{0.025 mL/min}{0.06 mL/min}{0.6 mL/min}{24 mL/min}}{B}
+\end{practice}

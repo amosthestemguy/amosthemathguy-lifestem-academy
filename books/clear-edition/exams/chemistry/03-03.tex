@@ -1,0 +1,81 @@
+\input{exams/chemistry/macros}
+\topic{3.3}{The Gas Laws}
+
+\begin{definitions}
+\defn{Pressure ($P$)}{Force on each unit of area. $1\un{atm}=760\un{torr}=760\un{mm Hg}=101.3\un{kPa}$.}{}
+\defn{Kelvin temperature ($T$)}{$T=\text{degrees Celsius}+273$. Zero kelvin is the coldest possible.}{}
+\defn{Ideal gas}{A model gas. Its particles have no volume and do not attract each other.}{}
+\defn{STP}{Standard temperature and pressure: 273 K and 1 atm. One mole of ideal gas then fills 22.4 L.}{}
+\end{definitions}
+
+\key{$PV=nRT$ \quad with $R=0.08206\,\dfrac{\text{L}\cdot\text{atm}}{\text{mol}\cdot\text{K}}$. \quad For one sample that changes: $\dfrac{P_1V_1}{T_1}=\dfrac{P_2V_2}{T_2}$.\\[3pt]
+\textbf{Always use kelvins.} With this $R$, use liters and atmospheres.}
+
+\skill{One sample that changes}
+\ex{A gas fills 4.00 L at 1.50 atm. It is squeezed to 2.50 L at the same temperature. Find the new pressure.}{
+P_1V_1=P_2V_2 & $T$ and $n$ do not change, so they cancel. This is Boyle's law.\\
+(1.50\un{atm})(4.00\un{L})=P_2(2.50\un{L}) & Put in the numbers.\\
+P_2=\cf{(1.50\un{atm})(4.00\cu{L})}{2.50\cu{L}} & Divide by 2.50 L. Liters cancel.\\
+P_2=2.40\un{atm} & Less room, more pressure. It makes sense.}
+\ex{A balloon holds 3.00 L at 27 degrees Celsius. It is cooled to $-73$ degrees Celsius at the same pressure. Find its volume.}{
+T_1=27+273=300.\un{K},\;\; T_2=-73+273=200.\un{K} & Change to kelvins first.\\
+\cf{V_1}{T_1}=\cf{V_2}{T_2} & $P$ and $n$ do not change. This is Charles's law.\\
+V_2=3.00\un{L}\times\cf{200.\cu{K}}{300.\cu{K}}=2.00\un{L} & Colder gas takes less room.}
+\ex{A tire is at 2.20 atm and 20. degrees Celsius. After driving it is at 50. degrees Celsius. Find the pressure if the volume stays the same.}{
+\cf{P_1}{T_1}=\cf{P_2}{T_2} & $V$ and $n$ do not change.\\
+P_2=2.20\un{atm}\times\cf{323\cu{K}}{293\cu{K}}=2.43\un{atm} & $20+273=293$ and $50+273=323$}
+\ex{A gas is 2.00 L at 1.00 atm and 300. K. Find its volume at 0.500 atm and 450. K.}{
+V_2=V_1\times\cf{P_1}{P_2}\times\cf{T_2}{T_1} & Solve $\frac{P_1V_1}{T_1}=\frac{P_2V_2}{T_2}$ for $V_2$.\\
+=2.00\un{L}\times\cf{1.00\cu{atm}}{0.500\cu{atm}}\times\cf{450.\cu{K}}{300.\cu{K}}=6.00\un{L} & Half the pressure doubles it. The heat makes it 1.5 times as large.}
+
+\skill{The ideal gas law}
+\ex{How many moles of gas are in a 10.0 L tank at 2.50 atm and 27 degrees Celsius?}{
+T=27+273=300.\un{K} & List: $P=2.50$ atm, $V=10.0$ L, $n=\,$?\\
+n=\cf{PV}{RT} & Divide $PV=nRT$ by $RT$.\\
+n=\cf{(2.50\cu{atm})(10.0\cu{L})}{\left(0.08206\,\frac{\cancel{\text{L}}\cdot\cancel{\text{atm}}}{\text{mol}\cdot\cancel{\text{K}}}\right)(300.\cu{K})} & Every unit cancels but moles.\\
+n=1.02\un{mol} & }
+\ex{Find the volume of 0.500 mol of gas at 1.00 atm and 298 K.}{
+V=\cf{nRT}{P}=\cf{(0.500)(0.08206)(298)}{1.00}=12.2\un{L} & Divide by $P$.}
+\ex{What pressure does 8.00 g of \ce{O2} make in a 5.00 L flask at 25 degrees Celsius?}{
+n=8.00\cu{g}\times\cf{1\un{mol}}{32.00\cu{g}}=0.250\un{mol} & Change grams to moles.\\
+P=\cf{nRT}{V}=\cf{(0.250)(0.08206)(298)}{5.00}=1.22\un{atm} & $25+273=298$ K}
+\ex{What volume does 0.250 mol of gas fill at STP?}{
+0.250\cu{mol}\times\cf{22.4\un{L}}{1\cu{mol}}=5.60\un{L} & 22.4 L per mole works only at 273 K and 1 atm.}
+
+\skill{Read graphs of gases}
+\exwfig{Match each graph to a relation: $P$ and $V$ at constant $T$, or $V$ and $T$ at constant $P$.}{
+Left: $P$ against $V$ & One doubles, the other halves. The curve bends down.\\
+Right: $V$ against $T$ & A straight line. In kelvins it points to the origin.}{\begin{tikzpicture}[font=\scriptsize,scale=.75]\draw[-Stealth] (0,0)--(0,2.4) node[left]{$P$};\draw[-Stealth] (0,0)--(2.4,0) node[below]{$V$};\draw[navy,thick,domain=.3:2.2,samples=40] plot(\x,{.65/\x});\begin{scope}[shift={(3.3,0)}]\draw[-Stealth] (0,0)--(0,2.4) node[left]{$V$};\draw[-Stealth] (0,0)--(2.4,0) node[below]{$T$ (K)};\draw[navy,thick] (.6,.5)--(2.2,1.85);\draw[navy,dashed] (0,0)--(.6,.5);\end{scope}\end{tikzpicture}}
+\exw{(Exam style) Flask A holds 1.0 mol of \ce{He}. Flask B holds 1.0 mol of \ce{SF6}. Both are 10. L at 300 K. Compare the pressures.}{
+Equal & $P=\frac{nRT}{V}$ has no place for the kind of gas. Equal moles, volume and temperature give equal pressure.}
+\exw{(Exam style) A student doubles the temperature of a sealed steel tank from 20 to 40 degrees Celsius and expects the pressure to double. What is wrong?}{
+In kelvins: 293 to 313 & $313\div293=1.07$\\
+The pressure rises by only 7\%. & The law works with kelvins, never with Celsius.}
+
+\world{Mount Everest, Nepal}{snow-capped-mountain}{Near the top the air is about 0.330 atm and 240. K. A climber breathes in 0.500 L of air. How many moles is that? Compare with sea level: 1.00 atm and 298 K.}{Top: $n=\cf{(0.330)(0.500)}{(0.08206)(240.)}=0.00838$ mol. Sea level: $\cf{(1.00)(0.500)}{(0.08206)(298)}=0.0204$ mol. The climber gets about 41\% as much.}
+\storynote{Robert Boyle published his law in 1662 with help from Robert Hooke. Jacques Charles studied heated gases about 1787, soon after the first balloon flights in France.}{Divers, pilots, doctors and car makers use the gas laws every day. An airbag is filled by a gas made in a fraction of a second.}
+
+\begin{practice}
+\pr{Change 380. torr to atm.}{0.500 atm}
+\pr{Change $-40.$ degrees Celsius to kelvins.}{233 K}
+\pr{A gas is 6.00 L at 1.00 atm. Find its volume at 3.00 atm and the same temperature.}{2.00 L}
+\pr{A gas is 500. mL at 250. K. Find its volume at 400. K and the same pressure.}{800. mL}
+\pr{A can is at 1.20 atm and 300. K. Find the pressure at 600. K.}{2.40 atm}
+\pr{A gas is 10.0 L at 2.00 atm and 400. K. Find its volume at 1.00 atm and 300. K.}{15.0 L}
+\pr{How many moles are in 5.60 L of gas at STP?}{0.250 mol}
+\pr{Find the volume of 2.00 mol of gas at 1.50 atm and 300. K.}{32.8 L}
+\pr{Find the pressure of 0.100 mol of gas in 1.00 L at 373 K.}{3.06 atm}
+\pr{A 3.00 L flask holds gas at 0.950 atm and 22 degrees Celsius. How many moles is it?}{0.118 mol}
+\pr{What mass of \ce{N2} fills 12.0 L at 1.00 atm and 293 K?}{14.0 g}
+\pr{0.200 mol of gas fills 4.00 L at 1.23 atm. Find the temperature.}{300. K}
+\pr{A bubble is 2.0 mL at the bottom of a lake at 3.0 atm. Find its volume at the surface at 1.0 atm, at the same temperature.}{6.0 mL}
+\pr{A fixed amount of gas at constant temperature is squeezed to one third of its volume. Its pressure \opts{stays the same}{becomes 3 times as large}{becomes one third}{becomes 9 times as large}}{B}
+\pr{A graph of $V$ against $T$ in kelvins at constant pressure is \optsl{a straight line toward the origin}{a curve that falls}{a horizontal line}{a circle}}{A}
+\pr{Two flasks of equal size hold \ce{H2} and \ce{O2} at the same $T$ and $P$. They have the same \opts{number of protons}{mass}{density}{number of molecules}}{D}
+\pr{In which case does the pressure of a gas become 4 times as large? \optsl{$V$ is doubled and $T$ is doubled}{$V$ is halved and $n$ is halved}{$V$ is halved and $T$ is doubled}{$T$ is halved and $n$ is doubled}}{C: $T$ in kelvins}
+\pr{1.00 mol of gas at 1.00 atm and 298 K fills \opts{0.0409 L}{2.05 L}{22.4 L}{24.5 L}}{D: 22.4 L is only for 273 K}
+\pr{A sealed rigid tank is heated from 27 to 327 degrees Celsius. The pressure is multiplied by \opts{0.500}{1.10}{2.00}{12.1}}{C: 300 K to 600 K}
+\pr{A piston holds gas at constant $T$ and $P$. The moles double. The volume \opts{doubles}{stays the same}{halves}{is 4 times as large}}{A}
+\pr{Which flask has the highest pressure at the same temperature and volume? \opts{28 g of \ce{N2}}{4.0 g of \ce{H2}}{32 g of \ce{O2}}{4.0 g of \ce{He}}}{B: 2.0 mol of \ce{H2}; the others are 1.0 mol}
+\pr{To find $n$ from $PV=nRT$ with $R=0.08206$, the volume must be in \opts{any unit}{cubic meters}{liters}{milliliters}}{C}
+\end{practice}

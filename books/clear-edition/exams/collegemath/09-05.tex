@@ -1,0 +1,79 @@
+\providecommand{\fs}{\rule[-10pt]{0pt}{27pt}}
+\topic{9.5}{Expected Value}
+
+\begin{definitions}
+\defn{Expected value}{``The sum of the value of each outcome of an event weighted by the probability of that outcome (weighted average).''}{Archimedes Standards}
+\plain{the average result, if we do it many, many times.}
+\defn{Outcome}{One possible result.}{}
+\defn{Fair}{A game or a trade is fair when the expected gain is 0.}{}
+\end{definitions}
+
+\key{$E=x_1p_1+x_2p_2+x_3p_3+\cdots$\\
+Multiply each value by its probability. Then add. The probabilities must add to 1. A loss is a negative value.}
+
+\skill{Find the expected value}
+\ex{A quiz question gives 4 points for a right answer and 0 for a wrong one. Ben is right 70\% of the time. Find his expected points.}{
+\text{values: }4\text{ and }0 & List what can happen.\\
+\text{probabilities: }0.7\text{ and }0.3 & They must add to 1.\\
+E=4(0.7)+0(0.3) & Multiply each value by its probability.\\
+E=2.8\text{ points} & Add. This is his average for one question.}
+\ex{A shop sells 0, 1, 2 or 3 pianos a week with probabilities 0.2, 0.4, 0.3 and 0.1. Find the expected number.}{
+0(0.2)+1(0.4)+2(0.3)+3(0.1) & Value times probability, four times\\
+=0+0.4+0.6+0.3 & Work out each product.\\
+=1.3\text{ pianos} & No week has 1.3 pianos. It is the average over many weeks.}
+\ex{A number cube has the faces 1 to 6. Find the expected value of one roll.}{
+\fs \frac{1+2+3+4+5+6}{6}=\frac{21}{6}=3.5 & Each face has probability $\frac16$, so it is the ordinary mean.}
+\ex{A spinner lands on 10 with probability $\frac12$, on 20 with $\frac14$ and on 40 with $\frac14$. Find the expected value.}{
+\fs 10\cdot\frac12+20\cdot\frac14+40\cdot\frac14=5+5+10=20 & }
+
+\skill{Gains and losses}
+\ex{In a school archery game, a hit wins 5 points and a miss loses 2 points. Mia hits 40\% of the time. Find her expected score.}{
+5(0.4)+(-2)(0.6) & A loss is negative. $1-0.4=0.6$\\
+=2-1.2=0.8 & She gains 0.8 points for each shot, on average.}
+\ex{A company insures a phone for one year for \$60. With probability 0.03 it must pay \$900. Find its expected gain on one phone.}{
+\text{expected payment}=900(0.03)=\$27 & The rest of the time it pays \$0.\\
+60-27=\$33 & Money in minus the expected payment}
+\ex{A machine makes parts. A good part earns \$8. A bad part costs \$20. 5\% are bad. Find the expected earnings for 1,000 parts.}{
+8(0.95)+(-20)(0.05)=7.60-1.00=\$6.60 & For one part\\
+1{,}000\times6.60=\$6{,}600 & For 1,000 parts}
+
+\skill{Choose and compare}
+\ex{Job A pays \$500. Job B pays \$900 with probability 0.6 and \$0 with probability 0.4. Which has the larger expected pay?}{
+\text{B: }900(0.6)+0(0.4)=\$540 & Expected value of B\\
+540>500 & B is larger on average. A is certain.}
+\ex{A test has 4 choices for each question. A right answer earns 1 point and a wrong one earns 0. What does a guess earn on average?}{
+\fs 1\cdot\frac14+0\cdot\frac34=\frac14\text{ point} & More than a blank, which earns 0. So answer every question.}
+\ex{(Exam style) A wrong answer costs $\frac14$ point and a right one earns 1. There are 5 choices. Is a guess fair?}{
+\fs 1\cdot\frac15-\frac14\cdot\frac45=\frac15-\frac15=0 & Expected gain 0\\
+\text{yes, it is fair} & }
+\ex{(Exam style) The values are 2, 5 and $k$ with probabilities 0.5, 0.3 and 0.2. The expected value is 4.5. Find $k$.}{
+2(0.5)+5(0.3)+0.2k=4.5 & Use the rule.\\
+2.5+0.2k=4.5 & \\
+0.2k=2\;\longrightarrow\;k=10 & }
+
+\world{Planting before the rain}{farmer}{A farmer can plant now. If the rain is good (probability 0.7) the crop earns \$4,000. If it is poor, the farmer loses \$1,500. What is the expected result?}{$4{,}000(0.7)-1{,}500(0.3)=2{,}800-450=\$2{,}350$.}
+\storynote{Christiaan Huygens of the Netherlands printed one of the first books on expected value in 1657. He built on letters between Blaise Pascal and Pierre de Fermat.}{Insurance companies, farmers and hospitals use expected value to plan for things that they cannot know.}
+
+\begin{practice}
+\pr{The values 1, 2 and 3 have probabilities 0.5, 0.3 and 0.2. Find $E$.}{1.7}
+\pr{The values 0, 10 and 50 have probabilities 0.6, 0.3 and 0.1. Find $E$.}{8}
+\pr{The values $-4$ and 6 each have probability $\frac12$. Find $E$.}{1}
+\pr{A player makes 80\% of her free throws. Each one is worth 1 point. Find her expected points for 15 throws.}{12}
+\pr{A store has 0, 1 or 2 returns a day with probabilities 0.5, 0.35 and 0.15. Find the expected number.}{0.65}
+\pr{A spinner has 8 equal parts: three show 2, four show 5 and one shows 10. Find $E$.}{4.5}
+\pr{Insurance costs \$120. It pays \$2,000 with probability 0.04. Find the company's expected gain.}{\$40}
+\pr{A good toy earns \$6 and a bad toy loses \$10. 10\% are bad. Find the expected earnings for one toy.}{\$4.40}
+\pr{Use problem 8. Find the expected earnings for 500 toys.}{\$2,200}
+\pr{A quiz game gives 10 points for a right answer and takes 5 for a wrong one. Leo is right half of the time. Find his expected points.}{2.5}
+\pr{The values 3 and $k$ have probabilities 0.4 and 0.6. $E=9$. Find $k$.}{13}
+\pr{The probabilities of 1, 2 and 3 are 0.2, $p$ and 0.5. Find $p$ and $E$.}{$p=0.3$, $E=2.3$}
+\pr{A hit scores 3 and a miss scores 0. $P(\text{hit})=0.35$. Then $E$ is \opts{3}{1.05}{0.35}{1.95}}{B}
+\pr{$E=2.4$ children for each family in a town means \opts{each family has 2.4}{most have 2.4}{no family has 2}{the average is 2.4}}{D}
+\pr{A game is fair when the expected gain is \opts{1}{$\frac12$}{0}{more than 0}}{C}
+\pr{A win of 8 points has probability $\frac14$. A loss of $x$ points has probability $\frac34$. The game is fair when $x$ is \opts{$\frac83$}{8}{2}{6}}{A}
+\pr{A guess on a true or false question earns 2 points if it is right and 0 if it is wrong. Its expected value is \opts{2}{1}{0}{0.5}}{B}
+\pr{Plan A: \$200 for sure. Plan B: \$1,000 with probability 0.25, else \$0. The larger expected value is \opts{A, \$200}{B, \$1,000}{they are equal}{B, \$250}}{D}
+\pr{A bag has cards 2, 4, 6 and 12. One is drawn at random. $E$ is \opts{5}{24}{6}{12}}{C}
+\pr{Which could be a list of all the probabilities? \opts{0.5, 0.5, 0.5}{0.9, 0.2, $-0.1$}{0.1, 0.6, 0.3}{0.4, 0.4}}{C}
+\pr{A repair costs \$300 with probability 0.1 each year. The expected cost for 5 years is \opts{\$150}{\$30}{\$1,500}{\$300}}{A}
+\end{practice}

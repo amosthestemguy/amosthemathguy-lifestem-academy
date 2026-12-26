@@ -11,7 +11,7 @@
 % what the graders want to read
 \providecommand{\say}[1]{\par\vspace{5pt}\noindent\begin{minipage}{\linewidth}\begin{tcolorbox}[enhanced,colback=navy!5,colframe=navy!5,arc=3pt,boxrule=0pt,left=8pt,right=8pt,top=4pt,bottom=4pt,before skip=0pt,after skip=0pt]{\sffamily\bfseries\footnotesize\color{navy}WRITE IT LIKE THIS}\enspace #1\end{tcolorbox}\end{minipage}\par}
 % graph: \gr[options]{xmin}{xmax}{ymin}{ymax}{plots}
-\providecommand{\gr}[6][]{\begin{tikzpicture}\begin{axis}[ctc,width=5.9cm,height=5.2cm,xmin=#2,xmax=#3,ymin=#4,ymax=#5,trig format plots=rad,no markers,clip=true,unbounded coords=jump,#1]#6\end{axis}\end{tikzpicture}}
+\providecommand{\gr}[6][]{\begin{tikzpicture}\begin{axis}[ctc,width=5.9cm,height=5.2cm,xmin=#2,xmax=#3,ymin=#4,ymax=#5,trig format plots=rad,cycle list={{navy}},no markers,clip=true,unbounded coords=jump,#1]#6\end{axis}\end{tikzpicture}}
 \providecommand{\dotc}[1]{\addplot[only marks,mark=*,mark size=1.8pt,orange,forget plot] coordinates {#1};}
 \providecommand{\holec}[1]{\addplot[only marks,mark=*,mark size=1.9pt,mark options={fill=white,draw=navy,thick},forget plot] coordinates {#1};}
 \providecommand{\lab}[3][]{\node[font=\scriptsize,#1] at (axis cs:#2) {#3};}
@@ -24,6 +24,6 @@
 \foreach\x in{#2,...,#3}\foreach\y in{#4,...,#5}{\pgfmathsetmacro\sl{#6}\pgfmathsetmacro\ux{.32/sqrt(1+\sl*\sl)}\pgfmathsetmacro\uy{\ux*\sl}\draw[navy,semithick](\x-\ux,\y-\uy)--(\x+\ux,\y+\uy);}#7\end{tikzpicture}}
 \providecommand{\slopev}[7][.62]{\begin{tikzpicture}[scale=#1,font=\scriptsize]\draw[rulec,thin](#2-.4,#4-.4)grid(#3+.4,#5+.4);\draw[-Stealth](#2-.5,0)--(#3+.7,0)node[right]{$x$};\draw[-Stealth](0,#4-.5)--(0,#5+.7)node[above]{$y$};
 \foreach\x in{#2,...,#3}\foreach\y in{#4,...,#5}{\pgfmathsetmacro\d{#6}\ifdim\d pt=0pt \draw[navy,semithick](\x,\y-.32)--(\x,\y+.32);\fi}#7\end{tikzpicture}}
-\providecommand{\tb}[2]{{\renewcommand{\arraystretch}{1.25}\small\setlength{\arraycolsep}{4.5pt}$\begin{array}{|c|*{#1}{c|}}\hline #2\\\hline\end{array}$}}
+\providecommand{\tb}[2]{\leavevmode\begingroup\renewcommand{\arraystretch}{1.25}\small\setlength{\arraycolsep}{4.5pt}\setbox0\hbox{$\begin{array}{|c|*{#1}{c|}}\hline #2\\\hline\end{array}$}\dp0=\dimexpr\dp0+6pt\relax\ht0=\dimexpr\ht0+3pt\relax\box0\endgroup}
 \providecommand{\optr}[2]{\par\noindent\hangindent=1.35em\hangafter=1\makebox[1.35em][l]{\textsf{#1}}\ignorespaces#2}
 \providecommand{\optl}[4]{\par\vspace{2pt}\hspace*{1.9em}\begin{minipage}{\dimexpr\linewidth-1.9em}\raggedright\setlength{\parskip}{1.5pt}\linespread{1.12}\selectfont\optr{A}{#1}\optr{B}{#2}\optr{C}{#3}\optr{D}{#4}\end{minipage}}

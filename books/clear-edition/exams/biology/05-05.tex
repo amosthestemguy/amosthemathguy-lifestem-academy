@@ -1,0 +1,92 @@
+\input{exams/biology/bio}
+\topic{5.5}{Sex-Linked Genes and Pedigrees}
+
+\begin{definitions}
+\defn{Sex chromosomes}{X and Y in people. Females are XX. Males are XY. The other 22 pairs are \emph{autosomes}.}{}
+\defn{X-linked gene}{A gene on the X chromosome.}{}
+\defn{Carrier}{A person with one hidden recessive allele.}{}
+\defn{Pedigree}{A chart of a family that shows who has a trait.}{}
+\defn{Mitochondrial DNA}{DNA in the mitochondria. It comes only from the mother.}{}
+\end{definitions}
+
+\key{A male has one X, so one recessive allele on it shows. A son gets his X from his mother. A daughter gets one X from each parent.}
+
+\skill{X-linked crosses}
+\bfig[.32]{Color blindness ($c$) is X-linked and recessive. The mother is a carrier, $X^CX^c$. The father has normal vision, $X^CY$. Find the chances for their children.}{
+Daughters: $X^CX^C$, $X^CX^c$ & All have normal vision. Half are carriers.\\
+Sons: $X^CY$, $X^cY$ & Half are color blind.\\
+Any child color blind: $\frac14$ & 1 box of 4\\
+A son color blind: $\frac12$ & Look only at the sons.}{\punn{X^C}{X^c}{X^C}{Y}{X^CX^C}{X^CX^c}{X^CY}{X^cY}}
+\bx{A color blind man and a woman with two normal alleles have children. Who is affected?}{
+Daughters: all $X^CX^c$ & Each gets the father's $X^c$. All are carriers.\\
+Sons: all $X^CY$ & A father gives his son Y, not X. No son is affected.}
+\bx{A color blind woman and a man with normal vision have children.}{
+Sons: all $X^cY$, color blind & The mother has only $X^c$ to give.\\
+Daughters: all carriers & They get $X^C$ from the father.}
+\bx{In fruit flies red eyes ($R$) are dominant to white, and the gene is on X. A white-eyed female is crossed with a red-eyed male. Give the young.}{
+$X^rX^r\times X^RY$ & \\
+Females: $X^RX^r$, all red & Males: $X^rY$, all white\\
+The sexes differ. & This is the sign of a sex-linked gene.}
+
+\skill{Read a pedigree}
+\bfig[.46]{Is this trait dominant or recessive? Is it on an autosome or on X?}{
+Squares are males. Circles are females. Filled means affected. & Learn the signs first.\\
+Healthy parents have an affected daughter. & A hidden allele: the trait is recessive.\\
+If it were on X, her father would have it. & She needs an $X^a$ from him, and he has only one X.\\
+Autosomal recessive & Both parents are $Aa$.}{\begin{tikzpicture}[scale=.85]
+\tikzset{m/.style={draw=navy,thick,minimum size=.48cm,inner sep=0pt},f/.style={draw=navy,thick,circle,minimum size=.5cm,inner sep=0pt}}
+\node[m](a) at (0,0){};\node[f](b) at (1.6,0){};\draw[thick,navy](a)--(b)(.8,0)--(.8,-.7)(-.6,-.7)--(2.2,-.7);\foreach \x/\s/\n in {-.6/m/c,.8/f/d,2.2/m/e}{\draw[thick,navy](\x,-.7)--(\x,-1.1);}
+\node[m] at (-.6,-1.35){};\node[f,fill=orange] at (.8,-1.36){};\node[m] at (2.2,-1.35){};\node[lb] at (-1.2,0){I};\node[lb] at (-1.2,-1.35){II};\node[lb] at (.8,-1.95){affected\\daughter};\end{tikzpicture}}
+\bfig[.48]{What kind of inheritance fits this family?}{
+Only males have the trait. & A clue for X-linked recessive\\
+It skips generation II. & The daughters are carriers.\\
+Grandfather $\to$ daughter $\to$ grandson & His X goes to all his daughters and to none of his sons.\\
+X-linked recessive & }{\begin{tikzpicture}[scale=.8]
+\tikzset{m/.style={draw=navy,thick,minimum size=.46cm,inner sep=0pt},f/.style={draw=navy,thick,circle,minimum size=.48cm,inner sep=0pt}}
+\node[m,fill=orange](a) at (1.2,0){};\node[f](b) at (2.8,0){};\draw[thick,navy](a)--(b)(2,0)--(2,-.65)(0,-.65)--(3.6,-.65)(0,-.65)--(0,-1)(1.9,-.65)--(1.9,-1)(3.6,-.65)--(3.6,-1);
+\node[f](c) at (0,-1.25){};\node[m] at (1.9,-1.25){};\node[f](d) at (3.6,-1.25){};\node[m](e) at (-1.2,-1.25){};\node[m](g) at (4.8,-1.25){};\draw[thick,navy](e)--(c)(d)--(g)(-.6,-1.25)--(-.6,-1.9)(-1.2,-1.9)--(0,-1.9)(-1.2,-1.9)--(-1.2,-2.2)(0,-1.9)--(0,-2.2)(4.2,-1.25)--(4.2,-1.9)(3.6,-1.9)--(4.8,-1.9)(3.6,-1.9)--(3.6,-2.2)(4.8,-1.9)--(4.8,-2.2);
+\node[m,fill=orange] at (-1.2,-2.45){};\node[f] at (0,-2.45){};\node[f] at (3.6,-2.45){};\node[m,fill=orange] at (4.8,-2.45){};\foreach \y/\t in {0/I,-1.25/II,-2.45/III}\node[lb] at (-2,\y){\t};\end{tikzpicture}}
+\bx{How would a dominant trait look in a pedigree?}{
+Every affected child has an affected parent. & It does not skip generations.\\
+Two affected parents can have a healthy child. & Then both parents are $Aa$.}
+\bx{Use the first pedigree. Find the chance that a healthy brother is a carrier.}{
+Parents $Aa\times Aa$ & \\
+Healthy: $AA$, $Aa$, $Aa$, so $\frac23$ & $aa$ is ruled out, because he is healthy.}
+\bx{A trait passes from an affected mother to all her children. Affected fathers pass it to none. Where is the gene?}{
+In mitochondrial DNA & The egg gives the mitochondria. The sperm's are not passed on.}
+
+\skill{Two X chromosomes}
+\bx{A female has two X and a male has one. How do cells even this out?}{
+One X in each female cell is turned off early in life. & It coils into a small dark body, the \emph{Barr body}.\\
+Which one is off is a matter of chance. & A calico cat has orange and black patches for this reason.}
+\bx{(Exam style) Hemophilia is X-linked and recessive. A healthy couple has a son with hemophilia. The woman's brother also has it. Find the chance that their next child is (a)~a son with hemophilia, (b)~an affected daughter.}{
+Mother $X^HX^h$, father $X^HY$ & The son's $X^h$ came from his mother.\\
+(a) $\frac14$ & $\frac12$ for a son, times $\frac12$ for $X^h$\\
+(b) 0 & Every daughter gets $X^H$ from the father.}
+
+\world{Windsor, England}{crown}{Queen Victoria was a carrier of hemophilia. One of her sons, Leopold, had it. Could Leopold pass it to a son? To a grandson?}{Not to a son, because he gives a son his Y. All his daughters would be carriers, so a daughter's son could have it. This did happen: his daughter Alice had a son with hemophilia.}
+\storynote{In 1910 Thomas Hunt Morgan at Columbia University in New York found a white-eyed male fly among red-eyed flies. His crosses showed that the gene was on the X chromosome. It was the first gene tied to a certain chromosome.}{About 1 in 12 men of northern European families, but only about 1 in 200 women, have red-green color blindness.}
+
+\begin{practice}
+\pr{From which parent does a son get his X chromosome?}{his mother}
+\pr{What are the sex chromosomes of a human male?}{X and Y}
+\pr{Cross $X^AX^a\times X^AY$. What fraction of the sons are affected by the recessive trait?}{$\frac12$}
+\pr{Cross $X^AX^a\times X^AY$. What fraction of all the children are affected?}{$\frac14$}
+\pr{Cross $X^AX^a\times X^aY$. What fraction of the daughters are affected?}{$\frac12$}
+\pr{Cross $X^aX^a\times X^AY$. What fraction of the sons are affected?}{all}
+\pr{In a pedigree, what does a filled square mean?}{an affected male}
+\pr{Healthy parents have an affected daughter. Is the trait dominant or recessive?}{recessive}
+\pr{How many autosomes does a human body cell have?}{44}
+\pr{Who passes mitochondrial DNA to a child?}{the mother}
+\pr{How many Barr bodies does the cell of a female (XX) have?}{one}
+\pr{A color blind woman has a son. What is the chance that he is color blind?}{1 (certain)}
+\pr{X-linked recessive traits are more common in males because males \opts{have two X}{have only one X}{get X from their fathers}{have no autosomes}}{B}
+\pr{A man with an X-linked recessive trait passes the allele to \opts{none of his children}{all his sons}{all his daughters}{half his sons}}{C}
+\pr{A color blind daughter must have \opts{a color blind father}{a color blind brother}{a color blind mother}{no brothers}}{A. Her father gave her $X^c$, and it shows in him.}
+\pr{A trait shows in every generation, in both sexes, and affected fathers have affected sons. It is most likely \opts{X-linked recessive}{autosomal recessive}{mitochondrial}{autosomal dominant}}{D}
+\pr{Why can a trait that passes from father to son not be X-linked? \opts{Fathers have no X.}{A son gets Y from his father.}{Sons have two X.}{X has no genes.}}{B}
+\pr{A woman whose father had hemophilia marries a man without it. The chance that their first son has it is \opts{$\frac14$}{$1$}{$0$}{$\frac12$}}{D. She must be a carrier.}
+\pr{In flies a cross gives all red-eyed females and all white-eyed males. The mother was \opts{red-eyed, with two red alleles}{red-eyed, with one white allele}{white-eyed}{without an X}}{C}
+\pr{In a pedigree two affected parents have a healthy child. The trait is \opts{dominant}{X-linked recessive}{mitochondrial}{recessive}}{A}
+\pr{A calico cat's patches show that \opts{the cat has three X always}{fur color is polygenic}{different cells turned off different X chromosomes}{the cat is male}}{C}
+\end{practice}

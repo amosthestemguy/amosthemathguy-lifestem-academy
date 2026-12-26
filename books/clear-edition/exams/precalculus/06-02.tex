@@ -1,0 +1,68 @@
+\input{exams/precalculus/tools}
+\topic{6.2}{Written Question 2: Modeling Without a Repeating Pattern}
+
+\begin{definitions}
+\defn{Average rate of change over an interval}{The slope of the secant line between the two ends of the interval.}{}
+\defn{Underestimate, overestimate}{An estimate that is less than the model's value; an estimate that is greater.}{}
+\end{definitions}
+
+\key{This question gives facts from a real situation and the type of model: linear, quadratic, exponential, logarithmic or piecewise. A graphing calculator is allowed. You write equations for the unknown numbers, solve them, find and use an average rate of change, and explain a limit of the model. It is worth 6 points.}
+
+\skill{How to write the answers}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item Write the equations before you solve them. The equations earn a point by themselves.
+\item An average rate needs units, such as ``dollars per month.''
+\item For ``greater or less,'' use the bending of the graph and the place of the secant line.
+\item For ``explain,'' use the words of the situation: people, days, liters.
+\end{itemize}
+
+\skill{One situation, step by step}
+A new library had 120 members when it opened ($t=0$) and 300 members after 4 months. The number is modeled by $M(t)=ab^t$.
+\ex{Write two equations for $a$ and $b$.}{
+ab^0=120 & Put in $t=0$, $M=120$.\\
+ab^4=300 & Put in $t=4$, $M=300$. This line earns the point.}
+\ex{Find $a$ and $b$.}{
+a=120 & $b^0=1$\\
+b^4=2.5\ \longrightarrow\ b=2.5^{1/4}\approx1.257 & Keep more digits in the calculator.}
+\ex{Find the average rate of change of $M$ from $t=0$ to $t=4$.}{
+\pfs\frac{300-120}{4-0}=45 & Show the quotient.\\
+45\text{ members per month} & Units.}
+\ex{Use this rate to estimate $M(3)$.}{
+120+45(3)=255 & Start plus rate times time.}
+\ex{Is 255 less than or greater than $M(3)$? Give a reason.}{
+M\text{ is concave up} & $a>0$ and $b>1$: growing exponential.\\
+\text{the secant line lies above }M & Between $t=0$ and $t=4$.\\
+\text{greater} & $M(3)\approx238.6$ shows the same.}
+\ex{If you use the secant line for $t=6$, is the estimate too high or too low?}{
+120+45(6)=390 & \\
+M(6)\approx474.3 & Outside the interval the curve is above the line.\\
+\text{too low} & For concave up: line above inside, below outside.}
+\ex{Why should the model not be used for $t=60$?}{
+M(60)\approx1.1\times10^8 & More than 100 million members.\\
+\text{more than all the people in the town} & Say what the number means and why it cannot be.}
+
+\skill{Other types of model}
+\ex{$H(t)=a+b\ln(t+1)$, $H(0)=5$ and $H(3)=11$. Find $a$ and $b$.}{
+a+b\ln1=5 & First equation: $a=5$.\\
+a+b\ln4=11 & Second equation.\\
+\pfs b=\frac{6}{\ln4}\approx4.328 & }
+\ex{$Q(t)=at^2+bt+c$, $Q(0)=2$, $Q(1)=9$, $Q(3)=11$. Find $a$, $b$, $c$.}{
+c=2 & \\
+a+b=7,\quad 9a+3b=9 & From $Q(1)$ and $Q(3)$.\\
+6a=-12\ \longrightarrow\ a=-2,\ b=9 & Subtract 3 times the first.}
+\ex{For $H$, is the average rate of change on $[3,6]$ greater or less than on $[0,3]$? Give a reason.}{
+H\text{ is concave down} & A logarithm with $b>0$.\\
+\text{less} & The rate of change of $H$ is decreasing.}
+
+\storynote{In 1838 Pierre Fran\c cois Verhulst of Belgium changed the exponential model of population. He added a largest possible population. His curve grows fast at first and then levels off.}{Water companies, schools and hospitals plan with such models, and they check them again every year.}
+
+\begin{practice}[1]
+\pr{A plant is 4 cm tall at $t=0$ weeks and 13.5 cm tall at $t=3$. Its height is $H(t)=ab^t$. (a)~(i)~Write two equations for $a$ and $b$. (ii)~Find $a$ and $b$. (b)~(i)~Find the average rate of change of $H$ from $t=0$ to $t=3$. (ii)~Use it to estimate $H(2)$. (iii)~Is the estimate greater or less than $H(2)$? Give a reason. (c)~Why can the model not be right for $t=52$?}{(a)(i) $ab^0=4$, $ab^3=13.5$; (ii) $a=4$, $b=1.5$; (b)(i) $\frac{9.5}3\approx3.167$ cm per week; (ii) $4+2(3.167)\approx10.333$ cm; (iii) greater: $H$ is concave up, so the secant line is above it on $[0,3]$; (c) $H(52)$ is billions of centimeters, and no plant is so tall. One point each.}
+\pr{A phone's charge in percent is $C(t)=a+b\ln t$ after $t$ minutes, $t\ge1$. $C(1)=10$ and $C(20)=64$. (a)~(i)~Write two equations. (ii)~Find $a$ and $b$. (b)~(i)~Find the average rate of change from $t=1$ to $t=20$. (ii)~Use it to estimate $C(10)$. (iii)~Greater or less than $C(10)$? Give a reason. (c)~Find the largest $t$ for which the model makes sense.}{(a)(i) $a+b\ln1=10$, $a+b\ln20=64$; (ii) $a=10$, $b=\frac{54}{\ln20}\approx18.026$; (b)(i) $\frac{54}{19}\approx2.842$ percent per minute; (ii) $10+9(2.842)\approx35.579$; (iii) less: $C$ is concave down, so the secant line is below it; (c) $C=100$ at $t=e^{90/b}\approx147.4$ minutes. One point each.}
+\pr{A shop sold 50 bags in week 0, 74 in week 2 and 66 in week 4. The model is $S(t)=at^2+bt+c$. (a)~Write three equations. (b)~Find $a$, $b$, $c$. (c)~Find the average rate of change from week 0 to week 4. (d)~When does the model say that sales are 0? Why may this be wrong?}{(a) $c=50$, $4a+2b+c=74$, $16a+4b+c=66$; (b) $a=-4$, $b=20$, $c=50$; (c) 4 bags per week; (d) $t\approx6.830$ weeks; real sales may level off and not fall in a parabola.}
+\pr{A tank has 900 liters at $t=0$ and 580 liters at $t=8$ minutes. Model 1 is linear. Model 2 is $V=ab^t$. (a)~Find both models. (b)~Which model gives a smaller $V(4)$? Give a reason.}{(a) $V=900-40t$; $V=900(0.94656)^t$; (b) Model 2: it is concave up, so it is below its secant line, which is Model 1. ($722.5<740$)}
+\pr{A model is concave down on $[2,8]$. The secant line from 2 to 8 is used to estimate the value at 5. The estimate is \optl{negative}{less than the model's value}{greater than the model's value}{equal to the model's value}}{B. A cap stands above its secant line.}
+\pr{Which answer gives the rate in full? \opts{12 liters per hour}{12 liters}{12}{12 hours}}{A. Output unit per input unit.}
+\pr{$P(t)=ab^t$, $P(0)=80$, $P(5)=20$. Then $b=$ \opts{$\frac1{20}$}{$\frac14$}{$-12$}{$\left(\frac14\right)^{1/5}$}}{D. $80b^5=20$}
+\pr{Which sentence explains a limit of the model best? \optl{Exponential functions are hard.}{The model is bad.}{For $t>30$ the model gives more students than the school can hold.}{$t$ cannot be a fraction.}}{C. It uses the situation and the inputs.}
+\end{practice}

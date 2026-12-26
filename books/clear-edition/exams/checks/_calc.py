@@ -61,7 +61,7 @@ def show(v):
     if isinstance(v,F):return str(v)
     if not isinstance(v,str):o='$'+lt(v)+'$';AUTO.append(o);return o
     if '$' in v or '~' in v:return v
-    if re.search(r'(?<![\\a-zA-Z{])[a-zA-Z]{2,}',re.sub(r'\\(?:text|mathrm)\{[^}]*\}|dx|dy|dt|du','',v)):return v
+    if re.search(r'(?<![\\a-zA-Z{])(?:[a-zA-Z]{3,}|is|no|at|in|of|an|to|up|or|by|it|if|as)(?![a-zA-Z])',re.sub(r'\\(?:text|mathrm)\{[^}]*\}|dx|dy|dt|du','',v)):return v
     return '$'+v+'$'
 class No(Exception):pass
 FN={'sin':sin,'cos':cos,'tan':tan,'sec':sec,'csc':csc,'cot':cot,'arcsin':asin,'arccos':acos,'arctan':atan,'ln':log,'log':log,'exp':exp}
@@ -202,7 +202,7 @@ def chk(q,s_,v,wrong=()):
         except No as ee:return say('no test',ee,q)
     vs=[]
     for z_ in (s_,)+tuple(wrong):
-        try:vs.append(None if '=' in z_ else val(z_))
+        try:vs.append(None if '=' in z_ or re.search('[a-zA-Z]',re.sub(r'\$[^$]*\$','',z_)) else val(z_))
         except Exception:vs.append(None)
     for i in range(len(vs)):
         for j in range(i):
@@ -263,4 +263,4 @@ def finish(name,seed=None):
     z_=open(ROOT+f).read();blk='\\begin{practice}\n'+o+'\n\\end{practice}'
     put(f,re.sub(r'\\begin\{practice\}.*?\\end\{practice\}|%PRACTICE',lambda m_:blk,z_,flags=re.S))
     nq=len(re.findall(r'\\ex(?:fig)?\{',z_));nm=sum(1 for q in L if q[2])
-    print(name,nq,'examples,',len(L),'problems,',nm,'four-choice,',f'{bad} PROBLEMS' if bad else 'all right',' '.join(AUTO) if sys.argv[1:]==['write'] else '');sys.exit(bool(bad))
+    print(name,nq,'examples,',len(L),'problems,',nm,'four-choice,',f'{bad} PROBLEMS' if bad else 'all right');sys.exit(bool(bad))

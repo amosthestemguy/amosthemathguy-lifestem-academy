@@ -107,7 +107,8 @@ def _yax(top,ystep,h,lab,w=0,dec='4z'):
     o=[f'\\draw[side](0,0)--(0,{h+.1:.2f});'];t=0
     while t<=top+1e-9:
         y=t*h/top;o.append((f'\\draw[rulec](0,{y:.3f})--({w},{y:.3f});' if t else '')+f'\\node[left=1pt,font=\\scriptsize] at (0,{y:.3f}) {{{show(t,dec)}}};');t+=ystep
-    if lab:o.append(f'\\node[font=\\scriptsize,rotate=90] at (-.72,{h/2}) {{{lab}}};')
+    L=max(len(show(i*ystep,dec).replace('{,}',',')) for i in range(int(top/ystep+1.001)))
+    if lab:o.append(f'\\node[font=\\scriptsize,rotate=90] at ({-.4-.15*L:.2f},{h/2}) {{{lab}}};')
     return ''.join(o)
 def hist(lo,width,counts,top,ystep,lab='',ylab='Frequency',w=5,h=2.5,every=1):
     n=len(counts);k=w/n;o=[_yax(top,ystep,h,ylab,w)]

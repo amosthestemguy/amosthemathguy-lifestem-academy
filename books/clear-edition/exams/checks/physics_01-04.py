@@ -1,7 +1,7 @@
 from _phys import *
 c(.5*10*9,45,'45')  # A stone is dropped from a bridge and hits the water 3.0 [s] later. Fin
-c(30,30,'30')  # How fast is the stone moving when it hits the water? v_0=0,/ t=3.0,/ g
-c(sqrt(900),30,'30')  # How fast is the stone moving when it hits the water? v_0=0,/ t=3.0,/ g
+c(30,30,'30')  # How fast is the stone moving when it hits the water? v_0=0,/ t=3.0 [s]
+c(sqrt(900),30,'30')  # How fast is the stone moving when it hits the water? v_0=0,/ t=3.0 [s]
 c(sqrt(10/10),1.0,'1.0')  # A bowling ball and a tennis ball are dropped together from 5.0 [m]. Wh
 c(-20/-10,2.0,'2.0')  # A ball is thrown up at 20 [m/s]. How long does it take to reach the to
 c(400/20,20,'20')  # A ball is thrown up at 20 [m/s]. How long does it take to reach the to

@@ -1,0 +1,97 @@
+\input{exams/physicsc/pc}
+\topic{3.1}{Kinetic Energy and Work}
+
+\begin{definitions}
+\defn{Energy}{A number that a system keeps, moves or changes in form. Its unit is the joule (J). $1\un{J}=1\un{N\,m}$.}{}
+\defn{Kinetic energy}{The energy of motion: $K=\frac12mv^2$. It is a scalar and is never negative.}{}
+\defn{Work}{Energy moved into or out of a system by a force that acts through a distance.}{}
+\defn{Net work}{The sum of the work of all the forces on an object.}{}
+\end{definitions}
+
+\key{For a constant force: $W=\V F\cdot\V d=Fd\cos\theta$, where $\theta$ is the angle between the force and the displacement. Work is $+$ when the force helps the motion, $-$ when it fights it, and 0 when the angle is $90^\circ$. The work-energy theorem: $W\inb{net}=\Delta K$.}
+
+\skill{Kinetic energy}
+\ex{Find the kinetic energy of a 1500~kg car at 20~m/s. How does it change if the speed doubles?}{
+m=1500\un{kg},\ v=20\un{m/s} & \kn\\
+K=\tfrac12mv^2 & \lw Square only the speed.\\
+=\tfrac12(1500)(400)=3.0\ten5\un{J} & \nm\\
+K'=\tfrac12m(2v)^2=4K & Four times as much, not twice\\
+v=0:\ K=0 & \ck}
+%! 3.0e5 ~ .5*1500*400
+\ex{A 0.50~kg ball has $\V v=3\ih-4\jh$ (m/s). Find $K$.}{
+v^2=3^2+(-4)^2=25 & Kinetic energy has no direction and no components.\\
+K=\tfrac12(0.50)(25)=6.3\un{J} & 6.25~J before rounding}
+%! 6.3 ~~ 6.25
+
+\skill{Work by a constant force}
+\fx{A 10~kg box is pulled 4.0~m along a floor by a 50~N rope at $37^\circ$ above the floor ($\cos37^\circ=0.80$). Friction is 15~N. Find the work of each force.}{
+W=Fd\cos\theta & \lw \dr Find the angle between each force and the motion.\\
+W_T=50(4.0)(0.80)=160\un{J} & Angle $37^\circ$: positive\\
+W_f=15(4.0)\cos180^\circ=-60\un{J} & Against the motion: negative\\
+W_N=0,\ W_g=0 & Both make $90^\circ$ with the motion.\\
+W\inb{net}=160-60=100\un{J} & \ck $\sum F_xd=(40-15)(4.0)=100$ J}{\begin{tikzpicture}[scale=.9]\grd{0}{4}{0}\draw[bk](.8,0)rectangle(1.7,.7);\draw[F](1.7,.4)--++(37:1.2)node[lb,right]{50 N};\draw[F](.8,.15)--(.15,.15)node[lb,above]{15 N};\draw[dm](1.25,-.45)--(3.8,-.45);\node[lb] at (2.5,-.7){4.0 m};\end{tikzpicture}}
+%! 160 ~ 50*4*.8; 100 ~ 25*4
+\ex{Find the final speed of that box if it starts from rest.}{
+W\inb{net}=\Delta K=\tfrac12mv^2-0 & Work-energy theorem\\
+v=\sqrt{\frac{2(100)}{10}}=4.5\un{m/s} & }
+%! 4.5 ~ sqrt(20)
+\ex{A force $\V F=4\ih-2\jh$ (N) moves a particle from $(1,1)$ to $(6,3)$ (m). Find the work.}{
+\V d=5\ih+2\jh & End minus start\\
+W=\V F\cdot\V d=4(5)+(-2)(2) & Multiply matching parts, then add.\\
+=16\un{J} & }
+%! 16 ~ 20-4
+\ex{You lift a 6.0~kg bag 1.5~m at constant speed. Find your work, the work of gravity and the net work.}{
+W\inb{you}=mgh=+90\un{J} & Force up, motion up\\
+W_g=-mgh=-90\un{J} & Force down, motion up\\
+W\inb{net}=0 & Constant speed: $\Delta K=0$}
+%! 90 ~ 60*1.5
+
+\skill{Use the work-energy theorem}
+\ex{Derive $W\inb{net}=\Delta K$ for a constant net force along a line.}{
+W=F d=ma\,d & Second law\\
+v^2-v_0^2=2ad\ \Rightarrow\ ad=\frac{v^2-v_0^2}{2} & Constant acceleration\\
+W=\tfrac12mv^2-\tfrac12mv_0^2 & Put it in.}
+\fx{A 2.0~kg block slides 5.0~m down a rough $30^\circ$ slope from rest. $\mu_k=0.20$. Find its speed at the bottom.}{
+W_g=mg\,d\sin\theta=20(2.5)=50\un{J} & Gravity works through the height, 2.5~m.\\
+f_k=\mu_kmg\cos\theta=3.46\un{N} & \\
+W_f=-f_kd=-17.3\un{J} & \\
+\tfrac12mv^2=50-17.3 & \\
+v=5.7\un{m/s} & \ck Without friction it is 7.1 m/s.}{\slp{\draw[F](c)--++(0,-1.5)node[lb,below]{$mg$};\draw[F](c)--++(120:1.25)node[lb,above]{$N$};\draw[F](c)--++(30:.8)node[lb,above]{$f_k$};\draw[vv]([shift={(-.35,.8)}]c)--++(210:.8)node[lb,left]{$d$};}}
+%! 3.46 ~ .2*20*cos(pi/6); 17.3 ~ .2*20*cos(pi/6)*5; 5.7 ~ sqrt(50-20*.2*cos(pi/6)*5); 7.1 ~ sqrt(50)
+\ex{A car needs 20~m to stop from 15~m/s. How far does it need from 45~m/s with the same brakes?}{
+fd=\tfrac12mv^2 & The brakes take away all of $K$.\\
+d\propto v^2 & Same $f$ and $m$\\
+d=20(3^2)=180\un{m} & Three times the speed, nine times the distance}
+%! 180 ~ 20*9
+\wx{(Exam style) A satellite moves in a circle at constant speed. How much work does gravity do on it?}{
+The force points to the center. & Gravity\\
+The motion is along the circle. & At $90^\circ$ to the force, at every moment\\
+Work is 0, so $K$ is constant. & A force at $90^\circ$ turns the velocity but does not change the speed.}
+
+\world{Baseball, New York}{baseball}{A pitcher speeds up a 0.145~kg ball from rest to 40~m/s while the hand moves 1.6~m. Find the average force.}{$\Delta K=\frac12(0.145)(1600)=116$ J. $F=\frac{116}{1.6}=72.5$ N.}
+%! 116 ~ .5*.145*1600; 72.5 ~ 116/1.6
+\storynote{About 1740 \'Emilie du Ch\^atelet of France explained from experiments with falling balls that the energy of motion grows with $v^2$, not with $v$. She also translated Newton's \emph{Principia} into French.}{Car makers design the front of a car to do negative work on it over as long a distance as possible in a crash.}
+
+\begin{practice}
+\pr{Find $K$ of an 8.0~kg ball at 5.0~m/s.}{100~J}
+\pr{A 2.0~kg object has $K=36$ J. Find its speed.}{6.0~m/s}
+\pr{A 30~N force moves a box 6.0~m in its own direction. Find the work.}{180~J}
+\pr{A 40~N force at $60^\circ$ to the motion acts for 3.0~m. Find the work.}{60~J}
+\pr{$\V F=3\ih+5\jh$ N and $\V d=2\ih-\jh$ m. Find $W$.}{1~J}
+\pr{A 5.0~kg stone falls 4.0~m. Find the work of gravity.}{200~J}
+\pr{A net work of 75~J acts on a 6.0~kg cart at rest. Find its speed.}{5.0~m/s}
+\pr{A 0.010~kg bullet at 300~m/s stops in 0.15~m of wood. Find the average force.}{3000~N}
+\pr{A 4.0~kg block at 6.0~m/s slides to rest in 9.0~m on a level floor. Find the friction.}{8.0~N}
+\pr{Find $\mu_k$ for that block.}{0.20}
+\pr{A 70~kg person walks 100~m on level ground with a 10~kg bag held still. Find the work done on the bag by the upward force of the hand.}{0}
+%! 100 ~ 4*25; 6.0 ~ sqrt(36); 180 ~ 180; 60 ~ 40*3*.5; 1 ~ 6-5; 200 ~ 50*4; 5.0 ~ sqrt(25); 3000 ~ .005*90000/.15; 8.0 ~ 72/9; 0.20 ~ 8/40
+\pr{Work by friction on a box that slides on a floor at rest is \opts{positive if the box speeds up}{always zero}{always negative}{always positive}}{C}
+\pr{Two objects have the same $K$. Object $A$ has 4 times the mass of $B$. The speed of $B$ is \opts{twice the speed of $A$}{4 times the speed of $A$}{the same as $A$}{half the speed of $A$}}{A}
+\pr{The net work on an object is negative. Its speed \opts{stays the same}{increases}{is zero}{decreases}}{D}
+\pr{The same net force pushes $m$ and $2m$ from rest through the same distance. Which has more kinetic energy at the end? \opts{$2m$}{they are equal}{it depends on the time}{$m$}}{B. $W=Fd$ is the same.}
+\pr{The same net force pushes $m$ and $2m$ from rest for the same \emph{time}. Which has more kinetic energy? \opts{neither moves}{$2m$}{$m$}{they are equal}}{C. $m$ goes faster and farther.}
+\pr{A box moves at constant velocity up a rough slope, pulled by a rope. The net work is \opts{0}{negative}{equal to $mgh$}{positive}}{A}
+\pr{A graph of $K$ against $v^2$ is a straight line with slope \opts{$v$}{$\frac m2$}{$m$}{$2m$}}{B}
+\pr{A car speeds up from 0 to 10~m/s, then from 10 to 20~m/s. The second change needs \opts{the same energy}{2 times the energy}{4 times the energy}{3 times the energy of the first}}{D. $400-100=3(100)$.}
+\pr{The unit J in basic units is \opts{kg\,m\textsuperscript{2}/s\textsuperscript{2}}{kg\,m/s}{kg\,m\textsuperscript{2}/s\textsuperscript{3}}{kg\,m/s\textsuperscript{2}}}{A}
+\end{practice}

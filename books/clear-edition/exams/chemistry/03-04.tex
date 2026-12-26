@@ -1,0 +1,79 @@
+\input{exams/chemistry/macros}
+\topic{3.4}{Mixtures of Gases and Gas Density}
+
+\begin{definitions}
+\defn{Partial pressure}{The pressure that one gas in a mixture would make if it were alone in the container.}{}
+\defn{Mole fraction ($X$)}{Moles of one substance divided by the total moles.}{}
+\defn{Density of a gas}{Mass divided by volume, in grams per liter.}{}
+\end{definitions}
+
+\key{$P\inb{total}=P_A+P_B+\cdots$ \quad and \quad $P_A=X_A\,P\inb{total}$ \quad (Dalton's law).\\[3pt]
+Molar mass of a gas from its density $d$: \quad $M=\dfrac{dRT}{P}$.}
+
+\skill{Partial pressures}
+\ex{A tank holds \ce{N2} at 0.60 atm, \ce{O2} at 0.30 atm and \ce{Ar} at 0.10 atm. Find the total pressure.}{
+P\inb{total}=0.60+0.30+0.10 & Each gas pushes on the walls as if it were alone.\\
+=1.00\un{atm} & Add them.}
+\ex{A flask holds 2.00 mol of \ce{He} and 3.00 mol of \ce{Ne}. The total pressure is 4.00 atm. Find the partial pressure of each gas.}{
+n\inb{total}=2.00+3.00=5.00\un{mol} & First find the total moles.\\
+X_{\ce{He}}=\cf{2.00\cu{mol}}{5.00\cu{mol}}=0.400 & A fraction has no unit.\\
+P_{\ce{He}}=0.400\times4.00\un{atm}=1.60\un{atm} & Its share of the moles is its share of the pressure.\\
+P_{\ce{Ne}}=4.00-1.60=2.40\un{atm} & The rest belongs to neon.}
+\ex{Dry air is 21\% oxygen by moles. Find the partial pressure of oxygen at 0.80 atm.}{
+P_{\ce{O2}}=0.21\times0.80\un{atm}=0.17\un{atm} & This is a town about 1900 m above the sea.}
+\ex{4.00 g of \ce{He} and 16.0 g of \ce{O2} are in a tank at 3.00 atm. Find $P_{\ce{O2}}$.}{
+n_{\ce{He}}=\cf{4.00}{4.00}=1.00,\quad n_{\ce{O2}}=\cf{16.0}{32.00}=0.500 & Use moles, never grams.\\
+P_{\ce{O2}}=\cf{0.500}{1.50}\times3.00\un{atm}=1.00\un{atm} & }
+\exwfig{A 2.0 L flask of \ce{H2} at 3.0 atm is joined to a 4.0 L flask of \ce{N2} at 1.5 atm. The valve opens. Find the total pressure at the same temperature.}{
+\ce{H2}: $3.0\times\frac{2.0}{6.0}=1.0$ atm & Each gas spreads into 6.0 L. Use $P_1V_1=P_2V_2$ for each.\\
+\ce{N2}: $1.5\times\frac{4.0}{6.0}=1.0$ atm & \\
+Total: 2.0 atm & Add the partial pressures.}{\begin{tikzpicture}[font=\scriptsize]\draw[navy,thick,fill=tint] (0,0) circle(.62);\draw[navy,thick,fill=tint] (2.5,0) circle(.85);\draw[navy,thick] (.62,.08)--(1.65,.08) (.62,-.08)--(1.65,-.08);\draw[orange,very thick] (1.12,-.25)--(1.12,.25);\node[orange,above] at (1.12,.25){valve};\node[align=center] at (0,0){\ce{H2}\\2.0 L};\node[align=center] at (2.5,0){\ce{N2}\\4.0 L};\end{tikzpicture}}
+
+\skill{Collect a gas over water}
+\exwfig{Hydrogen is collected over water at 25 degrees Celsius. The total pressure is 750. torr. The vapor pressure of water is 24 torr. Find the pressure of the dry hydrogen.}{
+Two gases are in the tube. & \ce{H2} and water vapor\\
+$P_{\ce{H2}}=750.-24$ & Take the water away.\\
+$=726$ torr & }{\begin{tikzpicture}[font=\scriptsize]\fill[navy!15] (0,0) rectangle (3.4,1);\draw[navy,thick] (0,1.3)--(0,0)--(3.4,0)--(3.4,1.3);\fill[navy!15] (2,.4) rectangle (2.6,1.2);\draw[navy,thick,fill=white] (2,1.2) rectangle (2.6,2.3);\fill[orange!15] (2.02,1.2) rectangle (2.58,2.28);\draw[navy,thick] (2,.4)--(2,2.3)--(2.6,2.3)--(2.6,.4);\draw[orange,thick] (-.5,1.9)--(-.2,1.9)--(-.2,1.55) .. controls (.5,1.4) and (.8,.2) .. (2.3,.25)--(2.3,.45);\foreach \y in {.6,.85,1.05} \draw (2.3,\y) circle(.05);\node[right] at (2.65,1.8){\ce{H2} and \ce{H2O}};\end{tikzpicture}}
+\ex{The volume of that gas is 0.250 L. How many moles of \ce{H2} are there?}{
+P=726\cu{torr}\times\cf{1\un{atm}}{760\cu{torr}}=0.955\un{atm} & Change torr to atm.\\
+n=\cf{PV}{RT}=\cf{(0.955)(0.250)}{(0.08206)(298)}=0.00976\un{mol} & Use the dry pressure, not the total.}
+
+\skill{Density and molar mass}
+\ex{Find the density of \ce{CO2} (44.01 g/mol) at 1.00 atm and 298 K.}{
+d=\cf{PM}{RT}=\cf{(1.00)(44.01)}{(0.08206)(298)} & From $PV=nRT$ and $n=\frac{m}{M}$\\
+=1.80\un{g/L} & Air is about 1.18 g/L. So \ce{CO2} sinks, and it can cover a fire.}
+\ex{A gas has density 1.96 g/L at STP. Find its molar mass.}{
+1.96\cf{\text{g}}{\cancel{\text{L}}}\times22.4\cf{\cancel{\text{L}}}{\text{mol}}=43.9\un{g/mol} & At STP one mole is 22.4 L.}
+\ex{(Exam style) 0.495 g of a gas fills 0.250 L at 0.980 atm and 373 K. Find its molar mass.}{
+n=\cf{(0.980)(0.250)}{(0.08206)(373)}=0.00800\un{mol} & First find the moles.\\
+M=\cf{0.495\un{g}}{0.00800\un{mol}}=61.9\un{g/mol} & Then divide grams by moles.}
+\exw{(Exam style) Gas is collected over water, but a student forgets the water vapor. Is the calculated amount of gas too high or too low?}{
+Too high & The student uses the total pressure. It is larger than the pressure of the dry gas, so $n$ comes out too large.}
+
+\world{Divers in the Red Sea, Egypt}{person-swimming}{At 40 m deep the pressure is about 5.0 atm. Air is 21\% oxygen. Find the partial pressure of oxygen. Oxygen above about 1.4 atm can harm a diver. Is this safe?}{$0.21\times5.0=1.05$ atm. This is below 1.4 atm. At much greater depths divers must breathe a mixture with less oxygen.}
+\storynote{John Dalton of England studied the weather every day for more than 50 years. About 1801 he found that each gas in the air pushes on its own.}{Doctors watch the partial pressure of oxygen in the blood. Divers and astronauts depend on the right mixture.}
+
+\begin{practice}
+\pr{Three gases have pressures 0.25, 0.50 and 0.75 atm. Find the total.}{1.50 atm}
+\pr{A mixture is at 2.00 atm. The mole fraction of \ce{N2} is 0.30. Find its partial pressure.}{0.60 atm}
+\pr{A tank has 1.0 mol \ce{CO2}, 2.0 mol \ce{N2} and 5.0 mol \ce{Ar}. Find the mole fraction of \ce{Ar}.}{0.625, about 0.63}
+\pr{The mixture in problem 3 is at 4.0 atm. Find the partial pressure of \ce{CO2}.}{0.50 atm}
+\pr{A tank has 14.0 g \ce{N2} and 14.2 g \ce{Cl2} at 7.00 atm. Find the partial pressure of \ce{Cl2}.}{2.00 atm}
+\pr{\ce{O2} is collected over water. The total is 742 torr and water's vapor pressure is 18 torr. Find the pressure of \ce{O2}.}{724 torr}
+\pr{Find the density of \ce{CH4} at STP.}{0.716 g/L}
+\pr{Find the density of \ce{SO2} (64.06 g/mol) at 1.20 atm and 300. K.}{3.12 g/L}
+\pr{A gas is 1.25 g/L at STP. Find its molar mass.}{28.0 g/mol}
+\pr{0.560 g of a gas fills 0.448 L at STP. Find its molar mass.}{28.0 g/mol}
+\pr{0.100 mol of \ce{H2} at 300. K is in 2.00 L with 0.200 mol of \ce{N2}. Find the total pressure.}{3.69 atm}
+\pr{A 1.0 L flask at 6.0 atm opens into an empty 2.0 L flask. Find the final pressure.}{2.0 atm}
+\pr{A mixture holds equal \textbf{masses} of \ce{He} and \ce{Ar}. Which has the larger partial pressure? \opts{they are equal}{\ce{Ar}}{\ce{He}}{it depends on the volume}}{C: the lighter gas has more moles}
+\pr{In a mixture, the partial pressure of a gas depends on its \opts{mole fraction}{molar mass}{density}{color}}{A}
+\pr{Which gas is densest at the same $T$ and $P$? \opts{\ce{O2}}{\ce{CO2}}{\ce{NH3}}{\ce{SO2}}}{D: the largest molar mass}
+\pr{A gas is heated at constant pressure. Its density \opts{becomes zero}{decreases}{stays the same}{increases}}{B: the volume grows}
+\pr{Argon is added to a rigid tank of \ce{O2} at constant temperature. The partial pressure of \ce{O2} \optsl{becomes equal to that of argon}{decreases}{stays the same}{increases}}{C: its moles, volume and temperature do not change}
+\pr{Air at 1.0 atm is 78\% \ce{N2}. The partial pressure of \ce{N2} is \opts{0.22 atm}{0.78 atm}{1.0 atm}{78 atm}}{B}
+\pr{A gas has twice the density of \ce{O2} at the same $T$ and $P$. Its molar mass is about \opts{64 g/mol}{32 g/mol}{128 g/mol}{16 g/mol}}{A}
+\pr{2.0 mol \ce{H2} and 1.0 mol \ce{O2} are at 3.0 atm. A spark makes water, and it all condenses. The pressure of gas left is about \opts{3.0 atm}{2.0 atm}{1.0 atm}{0 atm}}{D: both gases are used up; only a little water vapor is left}
+\pr{Which measurements give the molar mass of an unknown gas? \optsl{pressure and volume only}{volume and temperature only}{mass and temperature only}{mass, volume, pressure, temperature}}{D}
+\pr{A balloon rises in air if its gas has \optsl{a higher density than air}{a lower temperature than air}{a lower density than air}{more moles than air}}{C}
+\end{practice}

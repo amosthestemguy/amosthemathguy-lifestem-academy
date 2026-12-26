@@ -1,0 +1,85 @@
+\input{exams/natsci/ns}
+\topic{6.3}{Populations and Communities}
+
+\begin{definitions}
+\defn{Carrying capacity}{The largest population that a place can support for a long time. Written $K$.}{}
+\defn{Limiting factor}{Something that keeps a population from growing, such as food or disease.}{}
+\defn{Community}{All the populations that live and interact in one place.}{}
+\defn{Niche}{The role of a species: where it lives, what it eats, when it is active.}{}
+\defn{Symbiosis}{A close life together of two species.}{}
+\defn{Succession}{The step-by-step change of a community over time.}{}
+\end{definitions}
+
+\key{Growth is fast at first and then slows near the carrying capacity. Species shape one another: they eat, compete and help.}
+
+\skill{How populations grow}
+\bfig[.42]{Compare the two curves.}{
+J curve: no limit & \emph{Exponential}. It doubles again and again.\\
+S curve: flat at the top & \emph{Logistic}. It levels off at $K$.\\
+Real populations feel limits. & Food, space, disease, waste}{\begin{tikzpicture}\begin{axis}[ns,width=6.4cm,height=4.5cm,xmin=0,xmax=11,ymin=0,ymax=130,xtick=\empty,ytick=\empty,xlabel={Time},ylabel={Number}]\addplot[hotr,domain=0:5.6,samples=60]{4*exp(.6*x)};\addplot[navy,domain=0:10.5,samples=80]{90/(1+21.5*exp(-.75*x))};\draw[side,dashed](axis cs:0,90)--(axis cs:10.8,90);\node[lb]at(axis cs:9.9,98){$K$};\node[lb]at(axis cs:4.0,112){J};\node[lb]at(axis cs:7.3,66){S};\end{axis}\end{tikzpicture}}
+\bx{Bacteria double every 20 minutes. Start with 100. How many after 2 hours?}{
+2 hours = 120 minutes. $120\div 20=6$ doublings & Count the doublings first.\\
+$100\times 2^6=100\times 64=6400$ & Then multiply by 2, six times.}
+\bx{A town of deer has 200 births, 150 deaths, 30 move in and 20 move out. Find the change.}{
+$(200+30)-(150+20)=60$ & What adds minus what takes away\\
+The herd grows by 60. & At zero change it is \emph{stable}.}
+\bx{Which limits depend on crowding?}{
+Disease, food, competition: they get worse in a crowd & \emph{Density-dependent}\\
+Storm, frost, fire: the same for few or many & \emph{Density-independent}}
+\bx{Compare a dandelion and an elephant.}{
+Dandelion: many small young, no care, short life & \emph{r-selected}. It fills open ground fast.\\
+Elephant: few young, much care, long life & \emph{K-selected}. It lives near $K$.}
+\bfig[.42]{Lynx eat hares. Read the graph.}{
+Hares rise first. & Then lynx have more food.\\
+Lynx rise after them. & More lynx, fewer hares\\
+Hares fall, then lynx fall. & The cycle repeats about every 10 years.}{\begin{tikzpicture}\begin{axis}[ns,width=6.4cm,height=4.2cm,xmin=0,xmax=31,ymin=0,ymax=100,xlabel={Years},ylabel={Number (thousands)},xtick={0,10,20,30}]\addplot[navy,domain=0:30,samples=100]{45+35*sin(deg(2*pi*x/10))};\addplot[orange,domain=0:30,samples=100]{25+15*sin(deg(2*pi*(x-2)/10))};\node[lb]at(axis cs:4.6,88){hares};\node[lb]at(axis cs:26,8){lynx};\end{axis}\end{tikzpicture}}
+\skill{Living together}
+\bx{Name each close life together.}{
+Bee and flower: both gain & \emph{Mutualism} $(+,+)$\\
+Barnacle on a whale: one gains, one hardly notices & \emph{Commensalism} $(+,0)$\\
+Tick on a dog: one gains, one is harmed & \emph{Parasitism} $(+,-)$}
+\bx{Two kinds of tiny animals eat the same food in one jar. One kind always dies out. Why?}{
+They need the same niche. & One uses the food a little better.\\
+It wins in the end. & \emph{Competitive exclusion}\\
+In nature species often split the niche. & Birds feed at different heights in one tree.}
+\bx{Sea stars were taken from a rocky shore. Mussels covered everything, and most other species left. What does this show?}{
+Sea stars eat mussels and leave room for others. & Few in number, large in effect\\
+The sea star is a \emph{keystone species}. & Like the top stone of an arch}
+\skill{Change and behavior}
+\bx{Bare rock is left by a glacier. How does a forest come?}{
+Lichens and mosses begin to make soil. & \emph{Pioneer species}\\
+Grasses, then shrubs, then trees & Each group changes the place for the next.\\
+No soil at the start: \emph{primary} succession & After a fire, soil is there: \emph{secondary}. It is faster.}
+\bx{Sort these behaviors: (1) a spider spins its first web, (2) ducklings follow the first thing that moves, (3) a dog runs when it hears a can opener.}{
+(1) \emph{Instinct}: no learning & It is in the genes.\\
+(2) \emph{Imprinting}: learned once, early in life & Konrad Lorenz was followed by geese.\\
+(3) \emph{Conditioning}: two things are linked & Pavlov's dogs drooled at a sound.}
+\bx{(Exam style) A worker bee dies when it stings to save the hive. How can such behavior spread by selection?}{
+The bees in the hive are close relatives. & They share many genes.\\
+Helping relatives passes on the same genes. & \emph{Kin selection}, a cause of \emph{altruism}}
+
+\world{A fishing port}{fishing-pole}{A lake can hold 1000 fish. The population grows fastest when it is about half full, near 500. Why do fishing rules try to keep about that many?}{Near 500 there are many parents and still enough food, so the most new fish are added each year. If people take only the yearly growth, the fishing can go on for a long time.}
+\storynote{In 1935 the Russian biologist G.~F.\ Gause had shown with tiny water animals that two species with the same needs cannot share one place for long.}{Farmers use natural enemies of pests in place of poison.}
+
+\begin{practice}
+\pr{What letter stands for the carrying capacity?}{$K$}
+\pr{Which growth curve levels off?}{the S curve (logistic)}
+\pr{Fifty cells double 3 times. How many are there?}{400}
+\pr{A herd has 40 births, 25 deaths, and none move. How much does it grow?}{15}
+\pr{Name the close life together in which both species gain.}{mutualism}
+\pr{Name the close life together in which one gains and one is harmed.}{parasitism}
+\pr{Is a hurricane density-dependent or density-independent?}{density-independent}
+\pr{Which living things come first on bare rock?}{lichens (and mosses)}
+\pr{Is regrowth after a forest fire primary or secondary succession?}{secondary}
+\pr{What is the role of a species in its community called?}{its niche}
+\pr{What is behavior that needs no learning called?}{instinct}
+\pr{Rabbits are set free in a land with much food and no predators. At first their number will follow \opts{a J curve}{no change}{an S curve that is already flat}{a straight line down}}{A}
+\pr{At the carrying capacity \opts{there are no deaths}{food is unlimited}{growth is fastest}{births and deaths are about equal}}{D}
+\pr{Clownfish live among the arms of sea anemones. The fish are safe, and the anemone is cleaned and fed. This is \opts{commensalism}{predation}{mutualism}{parasitism}}{C}
+\pr{Three warblers feed in one tree: one at the top, one in the middle, one near the ground. They \opts{are one species}{divide the niche}{are parasites}{compete until two die out}}{B}
+\pr{Which is most typical of a K-selected species? \opts{fast spread over open ground}{thousands of eggs}{a life of a few weeks}{few young and long care}}{D}
+\pr{A keystone species is one that \opts{has a very large effect for its number}{comes first on bare rock}{is the largest plant}{is the most common}}{A}
+\pr{A bird stops flying away from a scarecrow after some days. This learning is \opts{kin selection}{instinct}{habituation}{imprinting}}{C}
+\pr{A disease spreads faster when a herd is crowded. The disease is \opts{a density-independent factor}{a density-dependent factor}{a pioneer}{a producer}}{B}
+\pr{In which place would primary succession begin? \opts{cooled lava}{a cut forest}{a burned meadow}{a farm field left alone}}{A}
+\end{practice}

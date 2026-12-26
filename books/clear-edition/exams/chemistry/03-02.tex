@@ -1,0 +1,84 @@
+\input{exams/chemistry/macros}
+\topic{3.2}{Phase Diagrams}
+
+\begin{definitions}
+\defn{Phase diagram}{A graph of pressure against temperature. It shows whether a substance is solid, liquid or gas.}{}
+\defn{Triple point}{The one temperature and pressure at which solid, liquid and gas are all in balance.}{}
+\defn{Critical point}{The end of the liquid-gas line. Above it, the substance is a \emph{supercritical fluid}: liquid and gas are no longer different.}{}
+\defn{Sublimation}{A change from solid straight to gas. The reverse is deposition.}{}
+\end{definitions}
+
+\key{A point inside a region is one phase. A point on a line is two phases in balance.\\
+Heating at constant pressure moves to the right. Raising the pressure moves up.}
+
+\begin{center}\begin{tikzpicture}[font=\scriptsize\sffamily]
+\begin{scope}\draw[-Stealth] (0,0)--(0,4.4) node[midway,above,rotate=90]{pressure (atm)};\draw[-Stealth] (0,0)--(5.4,0) node[midway,below=9pt]{temperature (\textdegree C)};
+\draw[thick,navy] (.3,.15) .. controls (1,.4) and (1.4,.7) .. (1.8,1.1);\draw[thick,navy] (1.8,1.1)--(1.45,4.1);\draw[thick,navy] (1.8,1.1) .. controls (3,1.5) and (3.9,2.3) .. (4.5,3.6);\fill[orange] (1.8,1.1) circle(.07) (4.5,3.6) circle(.07);
+\node at (.75,2.4){solid};\node at (2.6,3){liquid};\node at (3.7,.8){gas};\draw[dashed,side] (0,2.05)--(3.42,2.05)--(3.42,0) node[below]{100} (1.69,2.05)--(1.69,0) node[below]{0};\node[left] at (0,2.05){1};\node[right] at (1.85,1.0){0.01, 0.006 atm};\node[above] at (4.4,3.7){374, 218 atm};\node[navy] at (2.6,4.6){\textbf{Water}};\end{scope}
+\begin{scope}[shift={(8,0)}]\draw[-Stealth] (0,0)--(0,4.4) node[midway,above,rotate=90]{pressure (atm)};\draw[-Stealth] (0,0)--(5.4,0) node[midway,below=9pt]{temperature (\textdegree C)};
+\draw[thick,navy] (.3,.15) .. controls (1,.5) and (1.5,.95) .. (2,1.9);\draw[thick,navy] (2,1.9)--(2.45,4.1);\draw[thick,navy] (2,1.9) .. controls (3,2.2) and (3.9,2.8) .. (4.4,3.6);\fill[orange] (2,1.9) circle(.07) (4.4,3.6) circle(.07);
+\node at (.9,2.6){solid};\node at (3,3.2){liquid};\node at (3.5,1){gas};\draw[dashed,side] (0,.8)--(1.33,.8)--(1.33,0) node[below]{$-78$};\node[left] at (0,.8){1};\node[right] at (2.1,1.75){$-57$, 5.1 atm};\node[above] at (4.4,3.7){31, 73 atm};\node[navy] at (2.6,4.6){\textbf{Carbon dioxide}};\end{scope}
+\end{tikzpicture}
+
+{\footnotesize The axes are not to scale.}\end{center}
+
+\skill{Read the diagram}
+\exw{Use the diagram of water. What happens at 1 atm when ice at $-20$ is heated to 120 degrees Celsius?}{
+Start in the solid region. & Find 1 atm on the left. Move right along the dashed line.\\
+At 0 it crosses the solid-liquid line: ice melts. & This is the normal melting point.\\
+At 100 it crosses the liquid-gas line: water boils. & This is the normal boiling point.\\
+At 120 it is a gas. & }
+\exw{Use the diagram of carbon dioxide. What happens to dry ice at 1 atm when it warms?}{
+At $-78$ it crosses the solid-gas line. & At 1 atm the dashed line never enters the liquid region.\\
+It sublimes: solid to gas. & So dry ice leaves no puddle.}
+\exw{At which pressures can \ce{CO2} be a liquid?}{
+Above 5.1 atm & The liquid region begins at the triple point. A fire extinguisher holds liquid \ce{CO2} under high pressure.}
+\exw{Which phases are present at the triple point of water, 0.01 degrees Celsius and 0.006 atm?}{
+Solid, liquid and gas together & All three lines meet there.}
+
+\skill{The slope of the solid-liquid line}
+\exw{In water's diagram the solid-liquid line leans to the left. What happens to ice at $-1$ degree Celsius under high pressure?}{
+Moving up crosses into the liquid region. & High pressure favors the denser phase.\\
+Ice melts. & Liquid water is denser than ice. This is why ice floats.}
+\exw{In the \ce{CO2} diagram this line leans to the right. Which is denser, solid or liquid \ce{CO2}?}{
+Solid & Raising the pressure on the liquid makes it freeze. Most substances behave like \ce{CO2}. Water is the unusual one.}
+
+\skill{Boiling point and pressure}
+\exw{In a pressure cooker the pressure is about 2 atm. Does water boil above or below 100 degrees Celsius?}{
+Above, at about 120 & Follow the liquid-gas line up and to the right. Food cooks faster in hotter water.}
+\exwfig{Read the vapor pressure graph. What is the normal boiling point of liquid X? At which temperature does X boil when the pressure is 400 torr?}{
+Normal: 760 torr & 1 atm is 760 torr. Go across to the curve, then down.\\
+About 80 degrees Celsius & \\
+At 400 torr: about 62 & A lower pressure gives a lower boiling point.}{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.4cm,xmin=0,xmax=95,ymin=0,ymax=1000,xtick={20,40,60,80},ytick={200,400,600,760},xlabel={\textdegree C},ylabel={torr},xlabel style={at={(axis cs:95,0)},anchor=south east,font=\scriptsize},ylabel style={font=\scriptsize}]\addplot[domain=5:87]{760*exp(4320*(1/353.15-1/(x+273.15)))};\addplot[orange,dashed] coordinates{(0,760)(80,760)(80,0)};\end{axis}\end{tikzpicture}}
+\exw{(Exam style) A closed bottle holds liquid and vapor of water at 25 degrees Celsius. More liquid is added at the same temperature. What happens to the vapor pressure?}{
+Nothing & Vapor pressure depends only on the substance and the temperature, not on the amount of liquid.}
+\exw{(Exam style) A substance has its triple point at 40 degrees Celsius and 2.0 atm. Can you melt it in an open dish at 1.0 atm?}{
+No. It sublimes. & 1.0 atm is below the triple point, so no liquid can exist.}
+
+\world{Coffee from Ethiopia}{red-apple}{Some factories take caffeine out of coffee beans with supercritical \ce{CO2}. The \ce{CO2} is at 60 degrees Celsius and 200 atm. Is this above the critical point?}{Yes. The critical point is 31 degrees Celsius and 73 atm. The fluid passes through beans like a gas and dissolves caffeine like a liquid. Later it becomes a gas and leaves nothing behind.}
+\storynote{In 1822 Charles Cagniard de la Tour of France heated liquids in closed tubes and saw the line between liquid and gas vanish. In 1869 Thomas Andrews of Ireland named the critical point.}{Freeze-drying uses sublimation: food is frozen, then the pressure is lowered below the triple point, and the ice leaves as gas.}
+
+\begin{practice}
+\pr{What phase is water at 50 degrees Celsius and 1 atm?}{liquid}
+\pr{What phase is \ce{CO2} at 25 degrees Celsius and 1 atm?}{gas}
+\pr{What is the normal boiling point?}{the temperature at which a liquid boils at 1 atm}
+\pr{How many phases are in balance at a point on a line?}{2}
+\pr{Name the change from gas straight to solid.}{deposition}
+\pr{Water is at 0.003 atm. It is heated from $-20$ to 20 degrees Celsius. Which change happens?}{Ice sublimes to gas.}
+\pr{\ce{CO2} gas at 0 degrees Celsius is squeezed from 1 atm to 60 atm. Which change happens?}{It becomes a liquid.}
+\pr{Can \ce{CO2} gas at 40 degrees Celsius become a liquid by pressure alone? Why?}{No. It is above the critical temperature, 31 degrees Celsius.}
+\pr{Ice floats on water. What does this tell you about the densities of ice and water?}{Ice is less dense than liquid water.}
+\pr{Iodine's triple point is at 0.12 atm. Can iodine melt at 1 atm?}{Yes. 1 atm is above the triple point.}
+\pr{What are the phases on each side of the line that ends at the critical point?}{liquid and gas}
+\pr{Water boils at 95 degrees Celsius in a mountain town. Is the air pressure above or below 1 atm?}{below}
+\pr{At the triple point, \optsl{the liquid boils away at once}{the solid is densest}{only gas exists}{three phases are in balance}}{D}
+\pr{Above the critical temperature a gas \optsl{cannot be made liquid by pressure}{turns to liquid at once}{turns to solid}{has no pressure}}{A}
+\pr{In a phase diagram, moving straight up from the gas region into the liquid region is \optsl{melting by heating}{condensation by higher pressure}{sublimation}{boiling by heating}}{B}
+\pr{The solid-liquid line of a substance leans to the right. So \optsl{the solid cannot melt}{the substance has no triple point}{the solid is denser than the liquid}{the liquid is denser than the solid}}{C}
+\pr{Which substance can be a liquid at 1 atm? \optsl{one with triple point pressure 5 atm}{one with triple point pressure 1.5 atm}{one with triple point pressure 0.01 atm}{one with triple point pressure 2 atm}}{C}
+\pr{Raising the pressure on boiling water makes the boiling point \opts{equal to the triple point}{higher}{the same}{lower}}{B}
+\pr{Freeze-drying removes water as \opts{ice that turns to gas}{gas that condenses}{water that boils}{ice that melts}}{A}
+\pr{Where is a substance a supercritical fluid? \optsl{on the liquid-gas line}{below its melting point}{at its triple point}{above its critical temperature and critical pressure}}{D}
+\pr{The vapor pressure of a liquid at 60 degrees Celsius is 400 torr. In a room at 400 torr the liquid boils at \opts{below 60 degrees}{no temperature}{60 degrees}{100 degrees}}{C}
+\pr{The liquid-gas line slopes up to the right because \optsl{vapor pressure rises with temperature}{gases have no mass}{pressure lowers the boiling point}{liquids are denser than gases}}{A}
+\end{practice}

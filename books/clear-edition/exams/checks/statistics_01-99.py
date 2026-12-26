@@ -1,0 +1,32 @@
+# Checks exams/statistics/01-99.tex: every number is computed again from the data in the problem, then compared with the printed text.
+# Letters of the right choices, in order: BDCAADBCBADCDBACADBC. Idea questions (no number) were solved again by hand.
+from _apstat import *
+topic('exams/statistics/01-99.tex')
+A=[42,28,20,10]
+chk(350*.48,'','168')
+chk(350*.28,'','98')
+chk(350*.7,'','245')
+chk(.35*360,'','126')
+chk(.35*180,'','63')
+chk(.65*360,'','234')
+chk(18/40,'2','0.45')
+chk(56/160,'2','0.35')
+chk(98/92,'2','1.07')
+H=[4,9,12,8,5,2];N=sum(H)
+# picture or table drawn from the data: hist(0,2,H,15,5,'Age (years)','Cars',w=4.6,h=2)
+chk(13/N,'3','0.325')
+chk(9/N,'3','0.225')
+chk(25/N,'3','0.625')
+chk(13/100,'2','0.13')
+# picture or table drawn from the data: dot([0,0,1,1,1,1,2,2,3,3,4,9],0,10,1,'Errors')
+T=[12,15,16,18,18,20,21,21,22,24,25,27,30,34,52];b=bins(T,10,10,5)
+chk(lst(T),'','12, 15, 16, 18, 18, 20, 21, 21, 22, 24, 25, 27, 30, 34, 52')
+chk(', '.join(map(str,b)),'','5, 7, 2, 0, 1')
+chk(med(T),'','21')
+chk(max(T)-min(T),'','40')
+chk(12/15,'0%','80\\%')
+a=[60,90,30,20];b2=[45,81,99,75]
+# picture or table drawn from the data: tab(['Work','Vacation','Family','Other'],['Hotel P','Hotel Q'],[[x,y] for x,y in zip(a,b2)])
+chk(', '.join(show(x/sum(a),'2') for x in a),'','0.30, 0.45, 0.15, 0.10')
+chk(', '.join(show(x/sum(b2),'2') for x in b2),'','0.15, 0.27, 0.33, 0.25')
+print('ok')

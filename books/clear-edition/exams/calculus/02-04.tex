@@ -1,0 +1,73 @@
+\input{exams/calculus/tools}\topic{2.4}{Differentiability and Continuity}
+
+\begin{definitions}
+\defn{Differentiable at $a$}{$f'(a)$ exists: the graph has one tangent line at $a$, and it is not vertical.}{}
+\defn{Corner}{A point where the left slope and the right slope are different numbers.}{}
+\defn{Cusp}{A sharp point where the slopes go to $\infty$ on one side and $-\infty$ on the other.}{}
+\defn{Vertical tangent}{A tangent line that goes straight up. Its slope is not a number.}{}
+\end{definitions}
+
+\key{Differentiable $\Rightarrow$ continuous. The reverse is false: a continuous graph can have a corner. So a function is not differentiable at a break, a corner, a cusp or a vertical tangent.}
+
+\skill{Where is $f$ not differentiable?}
+\exfig{Show that $f(x)=|x|$ is continuous but not differentiable at 0.}{
+\lm x0|x|=0=f(0) & So $f$ is continuous at 0. \\
+\lm h{0^-}\fr{|h|-0}{h}=-1 & Slope from the left \\
+\lm h{0^+}\fr{|h|-0}{h}=1 & Slope from the right \\
+-1\ne1 & $f'(0)$ does not exist. The graph has a corner.}{\gr{-3.4}{3.4}{-.9}{3.9}{\addplot{abs(x)};\dotc{(0,0)}}}
+\exfig{Where is $f$ not differentiable? Give each reason.}{
+x=-3 & A jump: not continuous \\
+x=-1 & A corner: the slope changes suddenly. \\
+x=2 & A vertical tangent}{\gr[xtick={-3,-1,2,4}]{-5.4}{5.4}{-2.4}{5}{\addplot[domain=-5.4:-3]{1};\holec{(-3,1)}\dotc{(-3,-1)}\addplot[domain=-3:-1]{x+2};\addplot[domain=-1:2,samples=300]{2.44-(2-x)^(1/3)*1};\addplot[domain=2:5.4,samples=300]{2.44+(x-2)^(1/3)};}}
+\exfig{Is $f(x)=x^{2/3}$ differentiable at 0?}{
+f(x)=\sqrt[3]{x^2} & Continuous everywhere \\
+\fr{h^{2/3}}{h}=\fr1{h^{1/3}} & Difference quotient at 0 \\
+-\infty\text{ and }\infty & Left and right limits. It is a cusp: not differentiable.}{\gr{-3.4}{3.4}{-.9}{3.4}{\addplot[samples=401]{(x^2)^(1/3)};\dotc{(0,0)}}}
+
+\skill{Test a piecewise function}
+\ex{Is $f(x)=\begin{cases}x^2&x\le1\\2x-1&x>1\end{cases}$ differentiable at 1?}{
+\text{values: }1\text{ and }2-1=1 & Step 1: is $f$ continuous? Yes. \\
+\text{slopes: }2x=2\text{ and }2 & Step 2: compare the slopes at $x=1$. From Topic 2.2, $x^2$ has the derivative $2x$. \\
+\text{yes},\ f'(1)=2 & The pieces join smoothly.}
+\ex{Is $g(x)=\begin{cases}x^2+3&x\le1\\2x&x>1\end{cases}$ differentiable at 1?}{
+\text{values: }4\text{ and }2 & Not continuous at 1. \\
+\text{no} & Equal slopes do not help. Always test continuity first.}
+\ex{Find $a$ and $b$ so that $f(x)=\begin{cases}x^2&x\le3\\ax+b&x>3\end{cases}$ is differentiable at 3.}{
+\text{slopes: }6=a & $2x=6$ at $x=3$ \\
+\text{values: }9=3a+b & Continuous \\
+a=6,\ b=-9 & }
+
+\skill{What follows from what?}
+\ex{$f'(4)=2$ and $f(4)=7$. Find $\lm x4f(x)$.}{
+f\text{ is differentiable at 4} & So $f$ is continuous at 4. \\
+\lm x4f(x)=f(4)=7 & }
+\ex{(Exam style) $f$ is continuous at $x=2$, and $\lm h{0^-}\dfrac{f(2+h)-f(2)}{h}=3$, $\lm h{0^+}\dfrac{f(2+h)-f(2)}{h}=-1$. Which are true? I.~$\lm x2f(x)=f(2)$ \quad II.~$f'(2)=1$ \quad III.~The graph has a corner at $x=2$.}{
+\text{I is true} & This is the meaning of continuous. \\
+\text{II is false} & $f'(2)$ is not the average of the two slopes. It does not exist. \\
+\text{III is true} & Two different slopes}
+\say{``$f$ is differentiable at $x=4$, so $f$ is continuous at $x=4$.'' This sentence is often needed before you use the IVT or the Mean Value Theorem.}
+\world{A train track}{locomotive}{Two pieces of track meet at $x=0$. For $x\le0$ the track is $y=0$. For $x>0$ a designer tries $y=0.01x^2$. Do the pieces join smoothly?}{Values: 0 and 0. Slopes: 0 and $0.02(0)=0$. Yes. If the slopes were different, the train would be thrown to one side.}
+\storynote{In 1872 Karl Weierstrass showed a function that is continuous everywhere and differentiable nowhere. Its graph has corners at every scale. Many mathematicians were surprised.}{Stock prices and coastlines look like such graphs: jagged, however close you look.}
+
+\begin{practice}
+\pr{Is $f(x)=|x-5|$ continuous at 5? Differentiable at 5?}{continuous; not differentiable (corner)}
+\pr{Where is $f(x)=|x^2-4|$ not differentiable?}{$x=2$ and $x=-2$}
+\pr{Is $f(x)=\sqrt[3]x$ differentiable at 0? Give the reason.}{no; vertical tangent}
+\pr{Is $f(x)=\begin{cases}x^2+1&x\le2\\4x-3&x>2\end{cases}$ differentiable at 2?}{yes; the values are 5 and the slopes are 4}
+\pr{Is $f(x)=\begin{cases}x^2&x\le2\\x+2&x>2\end{cases}$ differentiable at 2?}{no; the slopes are 4 and 1}
+\pr{Is $f(x)=\begin{cases}x^2&x\le0\\5&x>0\end{cases}$ differentiable at 0?}{no; not continuous}
+\pr{Find $a$ and $b$ so that $f(x)=\begin{cases}x^2&x\le2\\ax+b&x>2\end{cases}$ is differentiable at 2.}{$a=4$, $b=-4$}
+\pr{Find $a$ and $b$ so that $f(x)=\begin{cases}ax^2&x\le1\\6x+b&x>1\end{cases}$ is differentiable at 1.}{$a=3$, $b=-3$}
+\pr{$f'(3)=8$ and $f(3)=-1$. Find $\lm x3f(x)$.}{$-1$}
+\pr{Name four ways that a function can fail to be differentiable at a point.}{a break, a corner, a cusp, a vertical tangent}
+\pr{Problems 11 and 12 use this graph of $f$.\\ \gr{-4.4}{5.4}{-1.4}{4.4}{\addplot[domain=-4.4:-2]{-x-1};\addplot[domain=-2:1]{x+3-0};\addplot[domain=1:3]{4-(x-1)^2/2};\addplot[domain=3:5.4]{1};\holec{(3,2)}\dotc{(3,1)}}\\ For which $x$ is $f$ not continuous?}{$x=3$}
+\pr{For which $x$ is $f$ continuous but not differentiable?}{$x=-2$ and $x=1$}
+\pr{$f$ is differentiable at $x=a$. Which must be true? \opts{$f(a)>0$}{$f$ is continuous at $a$.}{$f'(a)=0$}{$f$ has a corner at $a$.}}{B}
+\pr{Which function is continuous but not differentiable at $x=1$? \opts{$\dfrac{1}{x-1}$}{$x^2-1$}{$|x-1|$}{$(x-1)^2$}}{C}
+\pr{$f(x)=\begin{cases}kx&x\le1\\x^2+1&x>1\end{cases}$. For $k=2$, $f$ is \optl{continuous and differentiable at 1}{continuous but not differentiable at 1}{neither at 1}{differentiable but not continuous at 1}}{A}
+\pr{The left slope of $f$ at 0 is 2 and the right slope is 5. Then $f'(0)$ \opts{is 5}{is 3.5}{is 2}{does not exist}}{D}
+\pr{$f(x)=(x-4)^{1/3}$ has at $x=4$ \opts{a vertical tangent}{a flat tangent line}{a jump}{a corner}}{A}
+\pr{Which statement can be true? \optl{$f$ is differentiable at 2 and not continuous at 2.}{$f'(2)$ exists and $\lm x2f(x)$ does not.}{$f$ is continuous at 2 and not differentiable at 2.}{$f$ has a jump at 2 and is differentiable at 2.}}{C}
+\pr{$f$ is differentiable, $f(1)=3$ and $f(5)=-2$. Which must be true? \optl{$f$ is a line.}{$f'(x)<0$ for all $x$ in $(1,5)$}{$f'(1)=3$}{$f$ has a zero in $(1,5)$.}}{D. Differentiable gives continuous. Then use the IVT.}
+\pr{How many points in $[-3,3]$ make $f(x)=\big|\,|x|-1\,\big|$ not differentiable? \opts{$4$}{$3$}{$2$}{$1$}}{B. $x=-1,0,1$}
+\end{practice}

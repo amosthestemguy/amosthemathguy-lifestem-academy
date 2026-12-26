@@ -1,0 +1,98 @@
+\input{exams/physicsc/pc}
+\topic{2.3}{Newton's First and Second Laws}
+
+\begin{definitions}
+\defn{Net force}{The vector sum of all the forces on an object, $\sum\V F$.}{}
+\defn{Equilibrium}{The state of an object whose net force is zero. It is at rest or moves at constant velocity.}{}
+\defn{Inertia}{The way every object keeps its velocity unless a net force acts. Mass measures it.}{}
+\end{definitions}
+
+\key{First law: if $\sum\V F=0$, then $\V v$ is constant. Second law: $\displaystyle\V a=\frac{\sum\V F}{m}$. Use it once for each axis: $\sum F_x=ma_x$ and $\sum F_y=ma_y$. Turn the axes so that one points along the acceleration.}
+
+\skill{Equilibrium: the forces add to zero}
+\fx{A 6.0~kg sign hangs from two ropes. Each makes $30^\circ$ with the horizontal. Find the tension.}{
+m=6.0\un{kg},\ \theta=30^\circ & \dr Two equal tensions up, $mg$ down\\
+\sum F_y=2T\sin\theta-mg=0 & \lw Equilibrium. Only the $y$ parts lift.\\
+T=\frac{mg}{2\sin\theta} & \sv\\
+=\frac{60}{2(0.50)}=60\un{N} & \nm\\
+\theta\to0:\ T\to\infty & \ck A flat rope cannot hold any weight.}{\fbd{30/1.35/$T$,150/1.35/$T$,270/1.35/$mg$}}
+%! 60 ~ 60/(2*sin(pi/6))
+\fx{A 10~kg lamp hangs from rope 1, at $37^\circ$ above the horizontal on the left, and from rope 2, which is horizontal to the right. Find both tensions ($\sin37^\circ=0.60$, $\cos37^\circ=0.80$).}{
+\sum F_y:\ T_1(0.60)=100 & Start with the axis that has one unknown.\\
+T_1=167\un{N} & \\
+\sum F_x:\ T_2=T_1(0.80) & Left part equals right part.\\
+T_2=133\un{N} & \ck $\sqrt{133^2+100^2}=167$}{\fbd{143/1.65/$T_1$,0/1.3/$T_2$,270/1/$mg$}}
+%! 167 ~ 100/.6; 133 ~ 80/.6
+\ex{A 2.0~kg block moves at a constant 5.0~m/s on a smooth surface. What force keeps it moving?}{
+a=0\Rightarrow\sum F=0 & Constant velocity means no net force.\\
+\text{none} & First law: it needs a force only to \emph{change} its velocity.}
+
+\skill{Net force and acceleration}
+\fx{A 4.0~kg box is pulled along a smooth floor by a 20~N rope at $37^\circ$ above the horizontal ($\cos37^\circ=0.80$, $\sin37^\circ=0.60$). Find $a$ and $N$.}{
+\sum F_x=T\cos\theta=ma & \lw Along the motion\\
+a=\frac{T\cos\theta}{m}=\frac{16}{4.0}=4.0\un{m/s^2} & \sv and \nm\\
+\sum F_y=N+T\sin\theta-mg=0 & It does not move up or down.\\
+N=40-12=28\un{N} & Less than $mg$: the rope lifts a little.\\
+\theta=0:\ N=mg & \ck A flat rope lifts nothing.}{\fbd{37/1.5/$T$,90/.9/$N$,270/1.2/$mg$}}
+%! 4.0 ~ 16/4; 28 ~ 40-12
+\fx{A block slides down a smooth slope of angle $\theta$. Find $a$ and $N$.}{
+x\text{ down the slope},\ y\text{ out of it} & Turn the axes: $a$ is along $x$ only.\\
+\sum F_x=mg\sin\theta=ma & \\
+a=g\sin\theta & The mass cancels.\\
+\sum F_y=N-mg\cos\theta=0 & \\
+N=mg\cos\theta & Not $mg$\\
+\theta=90^\circ:\ a=g,\ N=0 & \ck A vertical slope is free fall.}{\slp{\draw[F](c)--++(0,-1.5)node[lb,below]{$mg$};\draw[F](c)--++(120:1.3)node[lb,above]{$N$};\draw[vv]([shift={(-.35,.75)}]c)--++(210:.9)node[lb,left]{$a$};}}
+\ex{A 1200~kg car goes from 0 to 24~m/s in 8.0~s. Find the net force.}{
+a=\frac{24}{8.0}=3.0\un{m/s^2} & Motion gives the acceleration.\\
+\sum F=ma=3600\un{N} & Acceleration gives the force.}
+%! 3600 ~ 1200*3
+\ex{Two forces act on a 2.0~kg puck: $\V F_1=6\ih+2\jh$ and $\V F_2=-2\ih+4\jh$ (N). Find $\V a$.}{
+\sum\V F=4\ih+6\jh\un{N} & Add the parts.\\
+\V a=2\ih+3\jh\un{m/s^2} & Divide each part by 2.0~kg.}
+
+\skill{Forces that change}
+\ex{A force $F=12-4t$ (N, s) acts on a 2.0~kg cart at rest. Find its velocity at $t=3.0$ s.}{
+a=\frac Fm=6-2t & \kn $F$ changes, so $a$ is not constant.\\
+v=\int_0^t(6-2t)\,dt=6t-t^2 & \lw $a=\frac{dv}{dt}$. Do not use $v=v_0+at$.\\
+v(3.0)=18-9=9.0\un{m/s} & \nm\\
+F(3.0)=0 & \ck The speed is greatest at that moment.}
+%! 9.0 ~ quad(lambda t:6-2*t,[0,3])
+\ex{The position of a 0.50~kg particle is $x=2t^3-t^2$ (m). Find the net force at $t=2.0$ s.}{
+a=\frac{d^2x}{dt^2}=12t-2 & Two derivatives\\
+F=ma=0.50(22)=11\un{N} & }
+%! 11 ~ .5*(24-2)
+\ex{A force $F=F_0e^{-bt}$ acts on a mass $m$ at rest. Find the speed after a very long time.}{
+v=\int_0^{\infty}\frac{F_0}{m}e^{-bt}dt & \\
+=\frac{F_0}{mb} & It is not infinite, because the force dies away.}
+\wx{(Exam style) A graph of $a$ against net force $F$ for a cart is a straight line through the origin. How do you find the mass?}{
+$a=\frac1mF$ & Compare with $y=mx$.\\
+Slope $=\frac1m$ & So the mass is 1 over the slope.\\
+A line that crosses the $F$ axis at $F>0$ means friction. & The cart needs that much force before it moves.}
+
+\world{Rocket launch, Cape Canaveral}{rocket}{A rocket of mass 500\,000~kg has a thrust (upward push) of 7.5 million N. Find its acceleration at launch.}{$\sum F=7.5\ten6-5.0\ten6=2.5\ten6$ N. $a=\frac{2.5\ten6}{5.0\ten5}=5.0$ m/s\textsuperscript{2}.}
+%! 5.0 ~ 2.5e6/5e5
+\storynote{Aristotle taught that a moving object needs a constant push. Galileo argued that a ball on a smooth level surface would roll on forever. Newton made that idea his first law.}{Seat belts exist because of the first law: when the car stops, your body keeps moving.}
+
+\begin{practice}
+\pr{A net force of 18~N acts on 6.0~kg. Find $a$.}{3.0~m/s\textsuperscript{2}}
+\pr{A 0.20~kg ball accelerates at 50~m/s\textsuperscript{2}. Find the net force.}{10~N}
+\pr{Forces of 7~N east and 24~N north act on a 5.0~kg object. Find the size of $a$.}{5.0~m/s\textsuperscript{2}}
+\pr{A 3.0~kg block is pulled up by a rope with 45~N. Find $a$.}{5.0~m/s\textsuperscript{2} up}
+\pr{A block slides down a smooth $30^\circ$ slope. Find $a$.}{5.0~m/s\textsuperscript{2}}
+\pr{Find $N$ on a 4.0~kg block on a smooth $60^\circ$ slope.}{20~N}
+\pr{An 8.0~kg lamp hangs from two ropes, each at $53^\circ$ to the horizontal ($\sin53^\circ=0.80$). Find the tension.}{50~N}
+\pr{What horizontal force holds a 10~kg block at rest on a smooth $45^\circ$ slope?}{100~N}
+\pr{$F=6t$ acts on 3.0~kg at rest. Find $v$ at $t=4.0$ s.}{16~m/s}
+\pr{A 2.0~kg particle has $x=t^4$ (m). Find the net force at $t=1.0$ s.}{24~N}
+\pr{A 1500~kg car at 20~m/s stops in 40~m. Find the net force.}{7500~N, against the motion}
+%! 3.0 ~ 18/6; 10 ~ .2*50; 5.0 ~ 25/5; 5.0 ~ 15/3; 5.0 ~ g*.5; 20 ~ 40*.5; 50 ~ 80/1.6; 100 ~ 100*tan(pi/4); 16 ~ quad(lambda t:2*t,[0,4]); 24 ~ 2*12; 7500 ~ 1500*400/80
+\pr{An object moves at constant velocity. Which must be true? \opts{no forces act}{the object has no mass}{the net force points forward}{the net force is 0}}{D}
+\pr{The same net force acts on $m$ and on $3m$. The ratio of the acceleration of $m$ to that of $3m$ is \opts{3}{1}{$\frac13$}{9}}{A}
+\pr{A block slides up a smooth slope and back down. Its acceleration on the way up, compared with the way down, is \opts{smaller}{the same in size and direction}{the same size, opposite direction}{greater}}{B. Always $g\sin\theta$ down the slope.}
+\pr{A rope pulls a box at angle $\theta$ above the floor. The normal force is \opts{$mg$}{$mg+T\sin\theta$}{$mg-T\sin\theta$}{$mg-T\cos\theta$}}{C}
+\pr{A person pushes \emph{down} on a box at angle $\theta$ below the horizontal with force $P$. The normal force is \opts{$P\cos\theta$}{$mg+P\sin\theta$}{$mg$}{$mg-P\sin\theta$}}{B}
+\pr{A net force $F=kt$ acts on a mass at rest. Its speed grows as \opts{$t$}{$t^3$}{$\sqrt t$}{$t^2$}}{D. $v=\frac{kt^2}{2m}$.}
+\pr{Two ropes hold a picture. To make the tension smaller, make the ropes \opts{steeper}{longer at the same angle}{flatter}{thinner}}{A. $T=\frac{mg}{2\sin\theta}$.}
+\pr{The slope of a graph of net force against acceleration is \opts{the speed}{1 over the mass}{the mass}{the weight}}{C}
+\pr{A ball hangs from a string in a car. The string makes angle $\theta$ with the vertical while the car speeds up. The acceleration of the car is \opts{$\frac{g}{\tan\theta}$}{$g\tan\theta$}{$g\sin\theta$}{$g\cos\theta$}}{B. $T\sin\theta=ma$ and $T\cos\theta=mg$.}
+\end{practice}

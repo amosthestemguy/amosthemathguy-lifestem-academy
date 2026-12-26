@@ -1,0 +1,79 @@
+\input{exams/calculus/tools}\topic{3.2}{The Chain Rule with Other Rules, Tables and Graphs}
+
+\begin{definitions}
+\defn{Combined rules}{Many functions need the Chain Rule inside the Product Rule or the Quotient Rule.}{}
+\defn{$f'(g(x))$}{The derivative of $f$, at the input $g(x)$. It is not $f'(x)$.}{}
+\end{definitions}
+
+\key{First ask what the \textbf{last} operation is. A product? Start with the Product Rule. A function of a function? Start with the Chain Rule. For values: $\ h'(a)=f'(g(a))\cdot g'(a)$.}
+
+\skill{Product or quotient outside, chain inside}
+\ex{Find $\Dydx$ for $y=x^2e^{3x}$.}{
+\text{last step: multiply} & So begin with the Product Rule. \\
+u=x^2,\ u'=2x &  \\
+v=e^{3x},\ v'=3e^{3x} & Here the Chain Rule is needed. \\
+\Dydx=2xe^{3x}+3x^2e^{3x} & $u'v+uv'$ \\
+=xe^{3x}(2+3x) & }
+\ex{Find $f'(x)$ for $f(x)=\dfrac{\sin2x}{x}$.\tall}{
+\text{last step: divide} & Quotient Rule first \\
+\fr{(2\cos2x)x-\sin2x\cdot1}{x^2} & The derivative of $\sin2x$ is $2\cos2x$.}
+\ex{Find $\Dydx$ for $y=x\sqrt{4-x^2}$.}{
+\sqrt{4-x^2}+x\cdot\fr{-2x}{2\sqrt{4-x^2}} &  \\
+=\fr{4-x^2-x^2}{\sqrt{4-x^2}}=\fr{4-2x^2}{\sqrt{4-x^2}} & Common denominator}
+
+\skill{Chain outside, product or quotient inside}
+\ex{Find $\Dydx$ for $y=\sin(xe^x)$.}{
+\text{last step: sine} & Chain Rule first \\
+\cos(xe^x)\cdot(e^x+xe^x) & The inside needs the Product Rule.}
+\ex{Find $\Dydx$ for $y=\ln\dfrac{x^2}{x+1}$, $x>0$.\tall}{
+y=2\ln x-\ln(x+1) & Log rules first. Much shorter. \\
+\Dydx=\fr2x-\fr1{x+1} & }
+
+\skill{Values from a table}
+\ex{$h(x)=f(g(x))$. Find $h'(1)$. \quad\tb{5}{x&f(x)&f'(x)&g(x)&g'(x)\\\hline1&4&6&3&-2\\2&1&5&1&7\\3&8&-3&2&4}}{
+h'(1)=f'(g(1))\cdot g'(1) & Write this first. \\
+g(1)=3 & Row 1. This is the input for $f'$. \\
+f'(3)\cdot g'(1)=(-3)(-2)=6 & $f'$ from row 3, $g'$ from row 1}
+\ex{Use the table. $k(x)=\big(f(x)\big)^3$. Find $k'(2)$.}{
+3\big(f(2)\big)^2f'(2) &  \\
+3\cdot1^2\cdot5=15 & }
+\ex{Use the table. $m(x)=g(x^2+2)$. Find $m'(1)$.}{
+g'(x^2+2)\cdot2x & The inside is $x^2+2$. \\
+g'(3)\cdot2=4\cdot2=8 & At $x=1$ the inside is 3.}
+
+\skill{Values from a graph}
+\exfig{$h(x)=f(f(x))$. Find $h'(1)$.}{
+f(1)=3 & Read the height. \\
+f'(3)=-1 & The slope at $x=3$: from $(2,4)$ to $(5,1)$ \\
+f'(1)=1 & The slope at $x=1$: from $(0,2)$ to $(2,4)$ \\
+h'(1)=f'(3)\cdot f'(1)=-1 & }{\gr{-.6}{5.6}{-.6}{5.4}{\addplot coordinates{(0,2)(2,4)(5,1)};\dotc{(0,2)(2,4)(5,1)}}}
+\ex{(Exam style) $g(x)=e^{f(x)}$, $f(0)=\ln2$, $f'(0)=5$. Find $g'(0)$.}{
+g'(x)=e^{f(x)}f'(x) &  \\
+e^{\ln2}\cdot5=10 & }
+\say{$h'(1)=f'(g(1))\cdot g'(1)=f'(3)\cdot(-2)=(-3)(-2)=6$. Show the rule and the numbers. A bare ``6'' can lose points in a written answer.}
+\world{Air pressure}{mountain}{At a height of $x$ km the air pressure is $P(x)$. A hiker's height is $x(t)$. At noon the hiker is at 2 km and climbs 0.4 km per hour. $P'(2)=-9.5$ kilopascals per km. How fast does the pressure change?}{$\frac{d}{dt}P(x(t))=P'(2)\cdot x'(t)=-9.5\cdot0.4=-3.8$ kilopascals per hour.}
+\storynote{The first calculus book was printed in 1696. The Marquis de l'Hospital wrote it from lessons by Johann Bernoulli. Its rules for products, quotients and powers are the ones you use here.}{A map program changes your position into your time of arrival. A change in one becomes a change in the other through the chain rule.}
+
+\begin{practice}
+\pr{Differentiate $y=x^3e^{2x}$.}{$x^2e^{2x}(3+2x)$}
+\pr{Differentiate $y=x\sin4x$.}{$\sin(4x)+4x\cos(4x)$}
+\pr{Differentiate $y=\dfrac{e^{3x}}{x}$.}{$\frac{e^{3x}(3x-1)}{x^2}$}
+\pr{Differentiate $y=(x+1)(2x-3)^4$.}{$(2x-3)^3(10x+5)$}
+\pr{Differentiate $y=x\ln(x^2+1)$.}{$\ln(x^2+1)+\frac{2x^2}{x^2+1}$}
+\pr{Differentiate $y=e^{x\cos x}$.}{$e^{x\cos x}(\cos x-x\sin x)$}
+\pr{Differentiate $y=\ln(x\sqrt{x+1})$.}{$\frac1x+\frac{1}{2(x+1)}$}
+\pr{Problems 8 to 13 use this table.\\ \tb{5}{x&f(x)&f^{\prime}(x)&g(x)&g^{\prime}(x)\\\hline1&2&3&4&-1\\2&5&-2&1&6\\4&1&7&2&3}\\ $h(x)=f(g(x))$. Find $h'(1)$.}{$-7$}
+\pr{$h(x)=g(f(x))$. Find $h'(1)$.}{$18$}
+\pr{$h(x)=f(g(x))$. Find $h'(4)$.}{$-6$}
+\pr{$h(x)=\big(g(x)\big)^2$. Find $h'(4)$.}{$12$}
+\pr{$h(x)=f(2x)$. Find $h'(2)$.}{$14$}
+\pr{$h(x)=x\,g(x^2)$. Find $h'(2)$.}{$26$}
+\pr{$h(x)=f(x^3)$ and $f'(8)=5$. Then $h'(2)$ is \opts{$40$}{$5$}{$60$}{$15$}}{C}
+\pr{$h(x)=\sqrt{f(x)}$, $f(3)=16$, $f'(3)=-4$. Then $h'(3)$ is \opts{$- \dfrac{1}{2}$}{$\dfrac12$}{$-2$}{$4$}}{A}
+\pr{$h(x)=f(\sin x)$ and $f'(0)=9$. Then $h'(0)$ is \opts{$1$}{$9$}{$0$}{$-9$}}{B}
+\pr{$\Ddx\left(xe^{-x}\right)$ is \opts{$-e^{-x}$}{$e^{-x}(1+x)$}{$-xe^{-x}$}{$e^{-x}(1-x)$}}{D}
+\pr{$g(x)=\ln(f(x))$, $f(2)=3$, $f'(2)=12$. Then $g'(2)$ is \opts{$4$}{$12$}{$\dfrac{1}{3}$}{$36$}}{A}
+\pr{$f$ is a line through $(0,1)$ and $(2,7)$. $h(x)=f(f(x))$. Then $h'(5)$ is \opts{$6$}{$3$}{$16$}{$9$}}{D}
+\pr{$\Ddx\dfrac{x}{\sqrt{x^2+1}}$ at $x=0$ is \opts{$0$}{$-1$}{$1$}{$\dfrac12$}}{C}
+\pr{$h(x)=x^2f(3x)$, $f(3)=4$, $f'(3)=-1$. Then $h'(1)$ is \opts{$7$}{$5$}{$-6$}{$-2$}}{B}
+\end{practice}

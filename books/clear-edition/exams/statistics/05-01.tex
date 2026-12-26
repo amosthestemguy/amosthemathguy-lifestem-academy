@@ -1,0 +1,77 @@
+\input{exams/statistics/stat}
+\topic{5.1}{Discrete Random Variables}
+
+\begin{definitions}
+\defn{Random variable}{A variable whose value is a number that comes from a random process. We write $X$ for the variable and $x$ for one value.}{}
+\defn{Discrete random variable}{A random variable whose possible values can be listed, such as $0, 1, 2, 3$.}{}
+\defn{Probability distribution}{A table, graph, or formula that gives every value of $X$ and its probability.}{}
+\defn{Cumulative probability}{$P(X\le x)$: the probability of the value $x$ \textbf{or less}.}{}
+\end{definitions}
+
+\key{In a probability distribution, every probability is from 0 to 1, and all of them add to 1.}
+
+\skill{Read a distribution}
+\extfig{$X$ is the number of pets in a home chosen at random from a town. Find $P(X=2)$ and say what it means.}{
+$P(X=2)=0.30$ & Read the table under 2.\\
+30\% of the homes have exactly 2 pets. & Interpret it in context.}{{\footnotesize\setlength{\tabcolsep}{3pt}{\renewcommand{\arraystretch}{1.2}\begin{tabular}{|c|c|c|c|c|c|}\hline\rowcolor{tint}$x$&0&1&2&3&4\\\hline$P(X=x)$&0.10&0.25&0.30&0.20&0.15\\\hline\end{tabular}}}}
+\ext{Show that the table is a probability distribution.}{
+$0.10+0.25+0.30+0.20+0.15=1.00$ & The sum is 1, and each probability is from 0 to 1.}
+\ext{Find the probability that a home has \textbf{at least} 3 pets.}{
+$P(X\ge 3)=P(X=3)+P(X=4)$ & ``At least 3'' includes 3.\\
+$=0.20+0.15=0.35$ & }
+\ext{Find the probability that a home has \textbf{more than} 1 pet.}{
+$P(X>1)=1-P(X\le 1)$ & ``More than 1'' does not include 1.\\
+$=1-(0.10+0.25)=0.65$ & The complement is shorter here.}
+\ext{Find $P(X\ge 3\mid X\ge 1)$ and interpret it.}{
+$\frac{P(X\ge 3)}{P(X\ge 1)}=\frac{0.35}{0.90}\approx 0.389$ & We know that the home has at least 1 pet.\\
+Of the homes with a pet, about 39\% have at least 3. & }
+
+\skill{Make a distribution}
+\ext{$P(X=0)=0.2$, $P(X=1)=0.45$, $P(X=2)=k$, $P(X=3)=0.1$. These are all the values. Find $k$.}{
+$0.2+0.45+0.1=0.75$ & \\
+$k=1-0.75=0.25$ & The probabilities add to 1.}
+\ext{Of 80 days, a shop had 0 complaints on 32 days, 1 on 28 days, and 2 on 20 days. Make an estimated distribution for the number of complaints on a day.}{
+$P(0)=\frac{32}{80}=0.40$ & Use relative frequencies.\\
+$P(1)=\frac{28}{80}=0.35$, \; $P(2)=\frac{20}{80}=0.25$ & Check: they add to 1.}
+\extfig{Two seeds are planted. Each grows with probability 0.8, independently. $X$ is the number that grow. Find the distribution.}{
+$P(X=2)=0.8(0.8)=0.64$ & Both grow.\\
+$P(X=0)=0.2(0.2)=0.04$ & Neither grows.\\
+$P(X=1)=1-0.64-0.04=0.32$ & Or $2(0.8)(0.2)$}{\begin{tikzpicture}\draw[side](0,0)--(0,2.30);\node[left=1pt,font=\scriptsize] at (0,0.000) {0};\draw[rulec](0,0.550)--(3.6,0.550);\node[left=1pt,font=\scriptsize] at (0,0.550) {0.2};\draw[rulec](0,1.100)--(3.6,1.100);\node[left=1pt,font=\scriptsize] at (0,1.100) {0.4};\draw[rulec](0,1.650)--(3.6,1.650);\node[left=1pt,font=\scriptsize] at (0,1.650) {0.6};\draw[rulec](0,2.200)--(3.6,2.200);\node[left=1pt,font=\scriptsize] at (0,2.200) {0.8};\node[font=\scriptsize,rotate=90] at (-0.85,1.1) {Probability};\filldraw[fill=navy!45,draw=navy](0.240,0) rectangle (0.960,0.110);\node[font=\scriptsize,anchor=north] at (0.600,-.04) {\strut 0};\filldraw[fill=navy!45,draw=navy](1.440,0) rectangle (2.160,0.880);\node[font=\scriptsize,anchor=north] at (1.800,-.04) {\strut 1};\filldraw[fill=navy!45,draw=navy](2.640,0) rectangle (3.360,1.760);\node[font=\scriptsize,anchor=north] at (3.000,-.04) {\strut 2};\draw[side](0,0)--(3.6,0);\node[font=\scriptsize] at (1.8,-.62) {Number that grow};\end{tikzpicture}}
+
+\skill{Describe the graph}
+\extfig{Describe the shape of the distribution of the number of pets.}{
+One peak at 2, about symmetric & Use the words for shape from Topic 1.4.\\
+Values from 0 to 4 & }{\begin{tikzpicture}\draw[side](0,0)--(0,2.30);\node[left=1pt,font=\scriptsize] at (0,0.000) {0};\draw[rulec](0,0.550)--(4.4,0.550);\node[left=1pt,font=\scriptsize] at (0,0.550) {0.1};\draw[rulec](0,1.100)--(4.4,1.100);\node[left=1pt,font=\scriptsize] at (0,1.100) {0.2};\draw[rulec](0,1.650)--(4.4,1.650);\node[left=1pt,font=\scriptsize] at (0,1.650) {0.3};\draw[rulec](0,2.200)--(4.4,2.200);\node[left=1pt,font=\scriptsize] at (0,2.200) {0.4};\node[font=\scriptsize,rotate=90] at (-0.85,1.1) {Probability};\filldraw[fill=navy!45,draw=navy](0.176,0) rectangle (0.704,0.550);\node[font=\scriptsize,anchor=north] at (0.440,-.04) {\strut 0};\filldraw[fill=navy!45,draw=navy](1.056,0) rectangle (1.584,1.375);\node[font=\scriptsize,anchor=north] at (1.320,-.04) {\strut 1};\filldraw[fill=navy!45,draw=navy](1.936,0) rectangle (2.464,1.650);\node[font=\scriptsize,anchor=north] at (2.200,-.04) {\strut 2};\filldraw[fill=navy!45,draw=navy](2.816,0) rectangle (3.344,1.100);\node[font=\scriptsize,anchor=north] at (3.080,-.04) {\strut 3};\filldraw[fill=navy!45,draw=navy](3.696,0) rectangle (4.224,0.825);\node[font=\scriptsize,anchor=north] at (3.960,-.04) {\strut 4};\draw[side](0,0)--(4.4,0);\node[font=\scriptsize] at (2.2,-.62) {Number of pets};\end{tikzpicture}}
+
+\skill{Cumulative probability}
+\ext{Make a cumulative table for the number of pets.}{
+$P(X\le 0)=0.10$, \; $P(X\le 1)=0.35$, & Add from the left.\\
+$P(X\le 2)=0.65$, \; $P(X\le 3)=0.85$, \; $P(X\le 4)=1.00$ & The last value is always 1.}
+\ext{A cumulative table gives $P(X\le 5)=0.72$ and $P(X\le 4)=0.58$. Find $P(X=5)$.}{
+$0.72-0.58=0.14$ & Subtract to get one value.}
+
+\world{Bicycle repair, Denmark}{person-biking}{$X$ is the number of bicycles that a shop repairs in an hour: $P(0)=0.15$, $P(1)=0.35$, $P(2)=0.30$, $P(3)=0.20$. Find the probability that the shop repairs at least one bicycle in an hour. Then find it for two hours in a row if the hours are independent.}{$P(X\ge 1)=1-0.15=0.85$. For both hours: $0.85^2\approx 0.723$.}
+\storynote{In 1657 the Dutch scientist Christiaan Huygens printed one of the first books on probability. He showed how to find a fair average value for a process with an unknown result. This average is the subject of the next topic.}{Hospitals use the distribution of the number of patients in an hour to decide how many nurses to have.}
+
+\begin{practice}
+\pr{Use this table for problems 1 to 7. $X$ is the number of phone calls in a minute. Find $k$. \par\smallskip{\centering\footnotesize {\renewcommand{\arraystretch}{1.2}\begin{tabular}{|c|c|c|c|c|c|}\hline\rowcolor{tint}$x$&0&1&2&3&4\\\hline$P(X=x)$&0.24&0.34&$k$&0.12&0.05\\\hline\end{tabular}}\par}}{$k=0.25$}
+\pr{Find $P(X\ge 3)$.}{0.17}
+\pr{Find $P(X<2)$.}{0.58}
+\pr{Find $P(X\le 2)$.}{0.83}
+\pr{Find $P(1\le X\le 3)$.}{0.71}
+\pr{Find $P(X=4\mid X\ge 3)$.}{$\frac{0.05}{0.17}\approx 0.294$}
+\pr{Interpret $P(X=0)$ in context.}{In 24\% of the minutes, there are no calls.}
+\pr{Can $0.5, 0.3, 0.3$ be the probabilities of a distribution with three values?}{No. The sum is 1.1.}
+\pr{Is the time that a runner needs for a race a discrete random variable?}{no; it can be any value in an interval (continuous)}
+\pr{$P(X\le 2)=0.64$ and $P(X\le 3)=0.89$. Find $P(X=3)$.}{0.25}
+\pr{$P(X\le 6)=0.93$. Find $P(X>6)$.}{0.07}
+\pr{$X$ takes the values 1, 2, 3, and 4 with $P(X=x)=\frac{x}{10}$. What is $P(X\ge 3)$? \opts{0.6}{0.7}{0.4}{0.3}}{B. $\frac{3}{10}+\frac{4}{10}$}
+\pr{Which is a discrete random variable? \optsl{the time until a bus comes}{the exact weight of a puppy}{the number of students absent tomorrow}{the color of the next car}}{C. It can be counted. A color is not a number.}
+\pr{Which expression is the probability of ``at most 5''? \opts{$P(X\ge 5)$}{$1-P(X\le 5)$}{$P(X<5)$}{$P(X\le 5)$}}{D. At most 5 means 5 or less.}
+\pr{A light works with probability 0.9. Two lights are independent, and $X$ is the number that work. What is $P(X=1)$? \opts{0.18}{0.81}{0.09}{0.90}}{A. $2(0.9)(0.1)$}
+\pr{$P(X=0)=0.3$, $P(X=1)=0.5$, $P(X=2)=0.2$. $X$ is recorded on two independent days. What is the probability that both values are 1 or more? \opts{0.91}{0.49}{0.25}{0.70}}{B. $0.7^2$}
+\pr{The graph shows the distribution of $X$. What is $P(X>2)$? \par\smallskip{\centering\begin{tikzpicture}\draw[side](0,0)--(0,2.10);\node[left=1pt,font=\scriptsize] at (0,0.000) {0};\draw[rulec](0,0.500)--(4.2,0.500);\node[left=1pt,font=\scriptsize] at (0,0.500) {0.1};\draw[rulec](0,1.000)--(4.2,1.000);\node[left=1pt,font=\scriptsize] at (0,1.000) {0.2};\draw[rulec](0,1.500)--(4.2,1.500);\node[left=1pt,font=\scriptsize] at (0,1.500) {0.3};\draw[rulec](0,2.000)--(4.2,2.000);\node[left=1pt,font=\scriptsize] at (0,2.000) {0.4};\node[font=\scriptsize,rotate=90] at (-0.85,1.0) {Probability};\filldraw[fill=navy!45,draw=navy](0.168,0) rectangle (0.672,1.750);\node[font=\scriptsize,anchor=north] at (0.420,-.04) {\strut 0};\filldraw[fill=navy!45,draw=navy](1.008,0) rectangle (1.512,1.500);\node[font=\scriptsize,anchor=north] at (1.260,-.04) {\strut 1};\filldraw[fill=navy!45,draw=navy](1.848,0) rectangle (2.352,1.000);\node[font=\scriptsize,anchor=north] at (2.100,-.04) {\strut 2};\filldraw[fill=navy!45,draw=navy](2.688,0) rectangle (3.192,0.500);\node[font=\scriptsize,anchor=north] at (2.940,-.04) {\strut 3};\filldraw[fill=navy!45,draw=navy](3.528,0) rectangle (4.032,0.250);\node[font=\scriptsize,anchor=north] at (3.780,-.04) {\strut 4};\draw[side](0,0)--(4.2,0);\node[font=\scriptsize] at (2.1,-.62) {$x$};\end{tikzpicture}\par} \opts{0.15}{0.85}{0.20}{0.35}}{A. $0.10+0.05$}
+\pr{What is the shape of the distribution in question 17? \opts{uniform}{symmetric}{skewed left}{skewed right}}{D. The tail is on the right.}
+\pr{$P(X=1)=c$, $P(X=2)=2c$, $P(X=3)=5c$. These are all the values. What is $c$? \opts{0.333}{8}{0.125}{0.2}}{C. $8c=1$}
+\pr{A taxi can carry 1 to 4 riders. The probabilities for 1, 2, and 3 riders are 0.48, 0.27, and 0.15. (a) Find $P(X=4)$. (b) Find the probability of at least 2 riders. (c) There are at least 2 riders. Find the probability that there are 4. (d) Interpret your answer to (c).}{(a) 0.10. (b) 0.52. (c) $\frac{0.10}{0.52}\approx 0.192$. (d) Of the trips with at least 2 riders, about 19\% have 4 riders.}
+\end{practice}

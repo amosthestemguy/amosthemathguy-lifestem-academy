@@ -1,0 +1,92 @@
+\input{exams/physicsc/pc}
+\topic{3.3}{Potential Energy}
+
+\begin{definitions}
+\defn{Potential energy}{$U$: energy stored in a \emph{system} because of the positions of its parts.}{}
+\defn{Conservative force}{A force whose work does not depend on the path, such as gravity or a spring force. Friction is not conservative.}{}
+\defn{Equilibrium point}{A position where the force is 0. There the slope of $U$ is 0.}{}
+\defn{Turning point}{A position where $K=0$, so $U=E$. The object turns back there.}{}
+\end{definitions}
+
+\key{$\displaystyle\Delta U=-\int_a^b F\,dx$ and $\displaystyle F=-\frac{dU}{dx}$: the force pushes toward lower $U$. Three to know: near the Earth $\Delta U=mg\,\Delta y$; spring $U=\frac12kx^2$; two masses $U=-\dfrac{Gm_1m_2}{r}$, with $U=0$ very far away.}
+
+\skill{Find potential energy}
+\ex{A 3.0 kg book is lifted from the floor to a shelf 2.0 m high. Find $\Delta U$. Does it matter where $U=0$ is?}{
+\Delta U=mg\,\Delta y & \lw Near the ground $mg$ is constant.\\
+=3.0(10)(2.0)=60\un{J} & \nm\\
+\text{no} & Only the \emph{change} matters. You choose the zero.\\
+W_g=-60\un{J} & \ck Gravity did $-60$ J of work: $\Delta U=-W_g$.}
+%! 60 ~ 30*2
+\fx{Derive $U=\frac12kx^2$ for a spring.}{
+F=-kx & \lw Hooke's law\\
+\Delta U=-\int_0^x(-kx')\,dx' & Two minus signs\\
+U=\tfrac12kx^2 & \sv with $U=0$ at the relaxed length\\
+-\frac{dU}{dx}=-kx & \ck The derivative gives the force back.}{\gr[xmin=-1.25,xmax=1.35,ymin=0,ymax=1.4,xtick={-1,1},ytick=\empty,axis x line=bottom,axis y line=middle,height=4cm,width=5.4cm]{$x$}{$U$}{\addplot[navy,domain=-1.15:1.15]{x^2};}}
+\ex{Derive $U=-\dfrac{GMm}{r}$ for two masses, with $U=0$ at $r=\infty$.}{
+F=-\frac{GMm}{r^2} & Toward the center\\
+U(r)-0=-\int_\infty^r\left(-\frac{GMm}{r'^2}\right)dr' & Start where $U=0$.\\
+=GMm\left[-\frac1{r'}\right]_\infty^r=-\frac{GMm}{r} & Negative: you must add energy to pull them apart.}
+\ex{A force is $F=-4x^3$ (N, m). Find $U(x)$ with $U(0)=0$.}{
+U=-\int_0^x(-4x'^3)\,dx'=x^4 & \ck $-\frac{dU}{dx}=-4x^3$}
+
+\skill{Find the force from $U$}
+\ex{$U=2x^3-9x^2+12x$ (J, m). Find the force at $x=3$ m and the equilibrium points.}{
+F=-\frac{dU}{dx}=-6x^2+18x-12 & \lw Do not forget the minus sign.\\
+F(3)=-54+54-12=-12\un{N} & \nm It pushes toward smaller $x$.\\
+-6(x-1)(x-2)=0 & Equilibrium: $F=0$\\
+x=1\un{m},\ x=2\un{m} & \\
+\frac{d^2U}{dx^2}=12x-18 & At 1: $-6$, a maximum of $U$: \emph{unstable}. At 2: $+6$, a minimum: \emph{stable}.}
+%! x=sp.Symbol('x'); U=2*x**3-9*x**2+12*x; -12 ~ -diff(U,x).subs(x,3); assert sp.solve(diff(U,x),x)==[1,2]; assert diff(U,x,2).subs(x,1)==-6 and diff(U,x,2).subs(x,2)==6
+\ex{In two dimensions $U=3x^2y$ (J). Find $\V F$ at $(1,2)$.}{
+F_x=-\frac{\partial U}{\partial x}=-6xy=-12\un{N} & Hold $y$ constant.\\
+F_y=-\frac{\partial U}{\partial y}=-3x^2=-3\un{N} & Hold $x$ constant.\\
+\V F=-12\ih-3\jh\un{N} & }
+
+\skill{Read an energy graph}
+\fx{The graph shows $U$ for a 2.0 kg particle with total energy $E=6$ J (dashed). Describe its motion.}{
+K=E-U & $K$ is the gap between the dashed line and the curve.\\
+\text{turning points: }x=1,\ x=5 & Where the curve meets the line, $K=0$.\\
+\text{fastest at }x=3 & Lowest $U$\\
+K=6-2=4\un{J},\ v=2.0\un{m/s} & \\
+F=-\text{slope} & Left of 3 the slope is negative, so $F$ is to the right. It moves back and forth.}{\gr[xmin=0,xmax=6.4,ymin=0,ymax=9,xtick={1,3,5},ytick={2,6}]{$x$ (m)}{$U$ (J)}{\addplot[navy,domain=.5:5.5]{2+(x-3)^2};\addplot[orange,dashed,thick,domain=0:6]{6};\node[lb] at (axis cs:3,6.8){$E$};\draw[dm](axis cs:3,2)--(axis cs:3,6);\node[lb,right] at (axis cs:3.05,4.2){$K$};}}
+%! 2.0 ~ sqrt(4)
+\fx{Between two atoms, $U=\dfrac{A}{r^2}-\dfrac Br$. Find the distance where the force is zero.}{
+F=-\frac{dU}{dr}=\frac{2A}{r^3}-\frac{B}{r^2} & Close: push. Far: pull.\\
+\frac{2A}{r^3}=\frac{B}{r^2} & Set $F=0$.\\
+r_0=\frac{2A}{B} & The lowest point of the curve: stable}{\gr[xmin=0,xmax=6,ymin=-.4,ymax=.5,xtick={2},xticklabels={$r_0$},ytick={0},axis x line=middle,height=4.2cm]{}{$U$}{\addplot[navy,domain=.82:5.7]{1/x^2-1/x};\node[lb] at (axis cs:5.6,.07){$r$};}}
+\ex{Find $U$ at $r_0$, and the energy needed to pull the atoms apart.}{
+U(r_0)=\frac{AB^2}{4A^2}-\frac{B^2}{2A}=-\frac{B^2}{4A} & Put $r_0=\frac{2A}{B}$ in.\\
+0-U(r_0)=\frac{B^2}{4A} & Far apart $U=0$.}
+%! A,B=symbols('A B',positive=True); assert simplify((A/(2*A/B)**2-B/(2*A/B))+B**2/(4*A))==0
+\wx{(Exam style) A graph of $U$ has a flat top at $x=4$ m. A particle is placed there at rest. What happens to it?}{
+The slope is 0, so the force is 0. & Equilibrium\\
+A small push to either side leads to lower $U$. & The force then points away from $x=4$.\\
+It is unstable. & Like a ball on top of a hill}
+
+\world{A dam in Nevada}{water-wave}{Water falls 180 m through a dam. How much potential energy does each kilogram of water give up? How much for 1000 kg?}{$\Delta U=mgh=1(10)(180)=1800$ J for each kilogram. For 1000 kg: 1.8 million J.}
+%! 1800 ~ 1800
+\storynote{In 1853 William Rankine of Scotland gave us the name \emph{potential energy}. Joseph-Louis Lagrange had used the same idea in his mechanics about 80 years before.}{Chemists use graphs like the one for two atoms to predict how long and how strong a bond is.}
+
+\begin{practice}
+\pr{Find $\Delta U$ when a 50 kg climber rises 30 m.}{15\,000 J}
+\pr{A spring ($k=400$ N/m) is pressed 0.10 m. Find $U$.}{2.0 J}
+\pr{$U=5x^2$. Find $F$ at $x=2$ m.}{$-20$ N}
+\pr{$U=x^4-8x^2$. Find the equilibrium points.}{$x=0$ and $x=\pm2$}
+\pr{Which of those points are stable?}{$x=\pm2$}
+\pr{$F=6x$ (N). Find $U$ with $U(0)=0$.}{$-3x^2$}
+\pr{$U=\frac{8}{x}$ (J). Find $F$ at $x=2$ m.}{2 N}
+\pr{$U=4xy^2$. Find $F_x$ and $F_y$ at $(1,1)$.}{$-4$ N and $-8$ N}
+\pr{A 1.0 kg particle has $E=20$ J where $U=2$ J. Find its speed.}{6.0 m/s}
+\pr{Find $U$ of a 500 kg satellite at $r=1.0\ten7$ m from the Earth's center.}{$-2.0\ten{10}$ J}
+\pr{$U=3x^2$ (J) and $E=12$ J. Find the turning points.}{$x=\pm2$ m}
+%! x=sp.Symbol('x'); 15000 ~ 50*300; 2.0 ~ 200*.01; -20 ~ -10*2; assert set(sp.solve(4*x**3-16*x,x))=={0,2,-2}; 2 ~ 8/4; 6.0 ~ sqrt(36); -2.0e10 ~ -G*ME*500/1e7
+\mc{The force from $U(x)$ is}{$-\frac{dU}{dx}$}{$\frac{dU}{dx}$}{$\int U\,dx$}{$-\frac Ux$}{}
+\mc{Where a graph of $U$ slopes down to the right, the force is}{to the right}{to the left}{zero}{downward}{}
+\mc{Which force is not conservative?}{friction}{gravity}{the ideal spring force}{gravity between two stars}{}
+\mc{Gravity does $+30$ J of work on a ball. The potential energy of the system}{falls by 30 J}{grows by 30 J}{does not change}{becomes 30 J}{$\Delta U=-W$.}
+\mc{At a stable equilibrium point, $U$ has}{a minimum}{a maximum}{the value 0}{a steep slope}{}
+\mc{A spring is stretched by $x$ and then by $3x$. $U$ becomes}{9 times as great}{3 times as great}{6 times as great}{27 times as great}{}
+\mc{Two masses are moved from $r$ to $2r$. The potential energy of the pair}{increases}{decreases}{stays the same}{becomes 0}{$-\frac{1}{2r}$ is greater than $-\frac1r$.}
+\mc{$U=ax^2-bx$ with $a,b>0$. The equilibrium point is}{$x=\frac{b}{2a}$}{$x=\frac ba$}{$x=0$}{$x=\frac{2a}{b}$}{$2ax-b=0$.}
+\mc{A particle with energy $E$ cannot be found where}{$U>E$}{$U<E$}{$U=0$}{$U$ is negative}{$K$ would be negative.}
+\end{practice}

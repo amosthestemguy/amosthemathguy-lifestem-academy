@@ -1,0 +1,81 @@
+\input{exams/calculus/tools}\topic{2.7}{The Product Rule}
+
+\begin{definitions}
+\defn{Factor}{One of the parts that are multiplied. In $x^2\sin x$ the factors are $x^2$ and $\sin x$.}{}
+\defn{Product Rule}{$(uv)'=u'v+uv'$}{}
+\end{definitions}
+
+\key{Derivative of the first times the second, \textbf{plus} the first times the derivative of the second. The derivative of a product is \textbf{not} the product of the derivatives.}
+
+\skill{Use the rule}
+\ex{Find $\Dydx$ for $y=x^2\sin x$.}{
+u=x^2,\quad v=\sin x & Name the two factors. \\
+u'=2x,\quad v'=\cos x & Differentiate each one. \\
+u'v+uv' & Write the rule. \\
+\Dydx=2x\sin x+x^2\cos x & Put the parts in.}
+\ex{Find $\Dydx$ for $y=x^3e^x$.}{
+u'=3x^2,\quad v'=e^x & $u=x^3$, $v=e^x$ \\
+3x^2e^x+x^3e^x & $u'v+uv'$ \\
+=x^2e^x(3+x) & Factor out $x^2e^x$. This form is good for finding zeros.}
+\ex{Find $f'(x)$ for $f(x)=x\ln x$.}{
+1\cdot\ln x+x\cdot\fr1x &  \\
+=\ln x+1 & }
+\ex{Find $f'(x)$ for $f(x)=\sin x\cos x$.}{
+\cos x\cos x+\sin x(-\sin x) &  \\
+=\cos^2x-\sin^2x=\cos2x & A trig identity}
+\exfig{Why does the rule have two parts?}{
+\text{area}=uv & A rectangle with sides $u$ and $v$ \\
+v\,\Delta u & A strip on the right, because $u$ grows \\
+u\,\Delta v & A strip on top, because $v$ grows \\
+\Delta u\,\Delta v\approx0 & The small corner vanishes in the limit.}{\begin{tikzpicture}[font=\scriptsize]\filldraw[fill=tint,draw=navy](0,0)rectangle(3,2);\filldraw[fill=orange!25,draw=navy](3,0)rectangle(3.5,2);\filldraw[fill=orange!25,draw=navy](0,2)rectangle(3,2.4);\filldraw[fill=orange!55,draw=navy](3,2)rectangle(3.5,2.4);\node at(1.5,1){$uv$};\node[rotate=90]at(3.25,1){$v\,\Delta u$};\node at(1.5,2.2){$u\,\Delta v$};\node[below]at(1.5,0){$u$};\node[below]at(3.25,0){$\Delta u$};\node[left]at(0,1){$v$};\node[left]at(0,2.2){$\Delta v$};\end{tikzpicture}}
+
+\skill{Values from a table}
+\ex{$f(2)=3$, $f'(2)=-1$, $g(2)=5$, $g'(2)=4$. $h(x)=f(x)g(x)$. Find $h'(2)$.}{
+h'(2)=f'(2)g(2)+f(2)g'(2) & Write the rule with letters first. \\
+=(-1)(5)+(3)(4)=7 & Put in the numbers.}
+\ex{With the same $f$, find $k'(2)$ for $k(x)=x^2f(x)$.}{
+k'(2)=2(2)f(2)+2^2f'(2) & $u=x^2$, $u'=2x$ \\
+=12-4=8 & }
+
+\skill{Values from a graph}
+\exfig{$h(x)=f(x)g(x)$. Find $h'(1)$ from the graphs.}{
+f(1)=2,\ f'(1)=1 & $f$ (navy) is a line with slope 1. \\
+g(1)=3,\ g'(1)=-1 & $g$ (orange) is a line with slope $-1$. \\
+h'(1)=1\cdot3+2(-1)=1 & }{\gr{-1.4}{4.4}{-.9}{5.4}{\addplot{x+1};\addplot[orange]{4-x};\dotc{(1,2)(1,3)}\lab{3.2,4.7}{$f$}\lab[orange]{3.3,1.2}{$g$}}}
+
+\skill{Horizontal tangents and three factors}
+\ex{Where does $y=xe^x$ have a horizontal tangent line?}{
+e^x+xe^x=e^x(1+x)=0 & $e^x$ is never 0. \\
+x=-1 & The point is $\left(-1,-\frac1e\right)$.}
+\ex{Differentiate $y=x\,e^x\sin x$.}{
+(xe^x)'\sin x+xe^x\cos x & Take $xe^x$ as the first factor. \\
+=e^x\big((1+x)\sin x+x\cos x\big) & }
+\ex{(Exam style) $f$ is differentiable, $f(1)=4$, and $g(x)=\sqrt x\,f(x)$ has $g'(1)=5$. Find $f'(1)$.}{
+\fr1{2\sqrt1}f(1)+\sqrt1f'(1)=5 & Product Rule at $x=1$ \\
+2+f'(1)=5,\quad f'(1)=3 & }
+\world{A ticket price}{ticket}{A theater sells $N(p)$ tickets at $p$ dollars. At \$20 it sells 300, and $N'(20)=-12$ tickets per dollar. Is income $R=pN(p)$ rising or falling with price at \$20?}{$R'(20)=N(20)+20N'(20)=300-240=60$. Income rises by about \$60 for each dollar added to the price.}
+\storynote{Leibniz wrote this rule in his notes in 1675 after first trying the wrong rule, the product of the derivatives. He printed his calculus in 1684.}{Income is price times number sold. Power is voltage times current. When both change, this rule gives the rate.}
+
+\begin{practice}
+\pr{Differentiate $y=x\cos x$.}{$\cos x-x\sin x$}
+\pr{Differentiate $y=x^4e^x$.}{$x^3e^x(4+x)$}
+\pr{Differentiate $y=x^2\ln x$.}{$2x\ln x+x$}
+\pr{Differentiate $y=e^x\sin x$.}{$e^x(\sin x+\cos x)$}
+\pr{Differentiate $y=\sqrt x\,e^x$.}{$e^x(\frac{1}{2\sqrt x}+\sqrt x)$}
+\pr{Differentiate $y=(x^2+1)\ln x$.}{$2x\ln x+\frac{x^2+1}{x}$}
+\pr{Differentiate $y=(3x+1)\cos x$.}{$3\cos x-(3x+1)\sin x$}
+\pr{$f(3)=2$, $f'(3)=5$, $g(3)=-4$, $g'(3)=1$. Find $(fg)'(3)$.}{$-18$}
+\pr{$f(3)=2$, $f'(3)=5$, $g(3)=-4$, $g'(3)=1$. Find $h'(3)$ for $h(x)=xf(x)$.}{$17$}
+\pr{$f(3)=2$, $f'(3)=5$, $g(3)=-4$, $g'(3)=1$. Find $k'(3)$ for $k(x)=g(x)^2$.}{$-8$}
+\pr{Where does $y=x^2e^x$ have horizontal tangent lines?}{$0$ or $-2$}
+\pr{Where does $y=x\ln x$ have a horizontal tangent line?}{$x=\frac1e$}
+\pr{Differentiate $y=x^2e^x\cos x$.}{$xe^x(2\cos x+x\cos x-x\sin x)$}
+\pr{$f(x)=x^3\sin x$. Then $f'(x)$ is \opts{$3x^2+\cos x$}{$x^2(3\sin x-x\cos x)$}{$3x^2\cos x$}{$x^2(3\sin x+x\cos x)$}}{D}
+\pr{$f(x)=e^x\cos x$. Then $f'(0)$ is \opts{$1$}{$-1$}{$2$}{$0$}}{A}
+\pr{$u(1)=2$, $u'(1)=3$, $v(1)=6$, $v'(1)=-1$. Then $(uv)'(1)$ is \opts{$-3$}{$9$}{$16$}{$20$}}{C}
+\pr{$h(x)=x^2g(x)$, $g(-1)=4$, $g'(-1)=3$. Then $h'(-1)$ is \opts{$-6$}{$-5$}{$-24$}{$11$}}{B}
+\pr{$f$ and $g$ are positive and increasing. Then $fg$ is \optl{not possible to know}{constant}{decreasing}{increasing}}{D. $f'g+fg'>0$}
+\pr{$f(x)=(x-2)g(x)$ and $g(2)=7$. Then $f'(2)$ is \opts{$7+g'(2)$}{$7$}{$0$}{$14$}}{B. $f'(2)=g(2)+0\cdot g'(2)$}
+\pr{The slope of $y=x\ln x$ at $x=e$ is \opts{$1+e$}{$e$}{$2$}{$1$}}{C}
+\pr{$(fg)'(a)=0$, $f(a)=2$, $g(a)=3$, $f'(a)=6$. Then $g'(a)$ is \opts{$-9$}{$0$}{$9$}{$-4$}}{A}
+\end{practice}

@@ -30,6 +30,11 @@ def make(src,out,check=None):
         return (f'\\q{{{tp}}}{{{body}}}{{{a}}}\n' if tp and 'tests' in out else f'\\pr{{{body}}}{{{a}'+(f' ({tp})' if tp else '')+'}\n')
     o=re.sub(r'(?ms)^\?\?(\d+\.\d+)? (.*?)\n((?:^[=\-!] .*?\n)+)',mc,o)
     o=re.sub(r'(?ms)^>> (.*?) \|\| (.*?)\n(?=>>|\?\?|\\|\n|%|$)',lambda m:f'\\pr{{{m[1].strip()}}}{{{m[2].strip()}}}\n',o)
+    for ic in re.findall(r'\\world\{[^}]*\}\{([^}]*)\}',o):assert os.path.exists(f'foundations/icons/{ic}.pdf'),ic
+    if '-99' in out:
+        o=re.sub(r'\n\(([a-h])\)~',lambda m:'\n\\par\\vspace{3pt}('+m[1]+')~',o)
+        o=re.sub(r'(?m)^\\textbf\{((?:Multiple choice|Written questions))\.\} (.*)$',r'\\skill{\1} \2',o)
+        o=o.replace('\\begin{practice}','\\begingroup\\renewcommand{\\prhead}[1]{}\\begin{practice}').replace('\\end{practice}','\\end{practice}\\endgroup')
     assert '<<' not in o.replace('\\ll','') and '\n>> ' not in o,re.findall(r'(?m)^>> .*',o)[:2]
     open(out,'w').write(o)
     check=check or f'{H}/statistics_{os.path.basename(out)[:-4]}.py'

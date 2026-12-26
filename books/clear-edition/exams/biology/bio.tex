@@ -21,3 +21,5 @@
 \pgfplotsset{bio/.style={axis lines=left,width=6.4cm,height=4.9cm,tick label style={font=\scriptsize},label style={font=\scriptsize},legend style={font=\scriptsize,draw=none,fill=none},every axis plot/.append style={thick},axis line style={-Stealth}}}
 % \dt{tabular}: a small data table inside a question
 \providecommand{\dt}{}\renewcommand{\dt}[1]{\par\vspace{5pt}\hspace*{1.4em}{\small\renewcommand{\arraystretch}{1.12}#1}\par\vspace{5pt}}
+% \punn{gamete}{gamete}{gamete}{gamete}{box 1}{box 2}{box 3}{box 4}: a 2 by 2 Punnett square (across, across, down, down, then row by row)
+\providecommand{\punn}{}\renewcommand{\punn}[8]{\begin{tikzpicture}[scale=.85]\fill[orange!12](0,0)rectangle(2,2);\draw[thick,navy](0,0)grid(2,2);\foreach \x/\y/\t in {.5/2.3/#1,1.5/2.3/#2,-.35/1.5/#3,-.35/.5/#4}\node[font=\small\bfseries,text=orange] at (\x,\y){$\t$};\foreach \x/\y/\t in {.5/1.5/#5,1.5/1.5/#6,.5/.5/#7,1.5/.5/#8}\node[font=\small] at (\x,\y){$\t$};\end{tikzpicture}}

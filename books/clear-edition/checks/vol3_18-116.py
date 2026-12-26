@@ -3,7 +3,7 @@ from geo_helper import Topic
 from sympy import *
 R=Rational;para=lambda b,h:b*h;tri=lambda b,h:R(1,2)*b*h
 T=Topic('vol3/18-116.tex');K=lambda r:pi*r**2;S=lambda n,r:R(n,360)*K(r);seg=lambda r:S(90,r)-tri(r,r)
-ADDED=(3, 5, 6)  # examples added later: T.ex below counts without them, ADD counts only them
+ADDED=(3, 8, 12)  # examples added later: T.ex below counts without them, ADD counts only them
 ALL=T.E;T.E=[e for i,e in enumerate(ALL,1) if i not in ADDED]
 def ADD(i,*v):
     for q in v:T.has(ALL[ADDED[i-1]-1][1],q,'added%d'%i)
@@ -13,4 +13,4 @@ for i,a in enumerate(A,1):T.pr(i,a)
 T.pr(3,round(N(K(5)),2));T.pr(12,R(60,360)*2*pi*12)
 T.done()
 # Added examples (numbers above are from before they were added):
-ADD(1,11,K(11));ADD(3,K(4),round(N(K(4)),2));ADD(2,S(180,10))
+ADD(1,11,K(11));ADD(2,S(45,8));ADD(3,5,K(5)-K(4))

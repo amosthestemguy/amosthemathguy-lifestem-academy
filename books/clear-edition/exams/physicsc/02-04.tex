@@ -1,0 +1,99 @@
+\input{exams/physicsc/pc}
+\topic{2.4}{Connected Objects}
+
+\begin{definitions}
+\defn{Ideal string}{A string with no mass that does not stretch. Its tension is the same everywhere, and both ends move the same distance.}{}
+\defn{Ideal pulley}{A wheel with no mass and no friction. It only turns the direction of the string.}{}
+\defn{Atwood machine}{Two masses that hang from one string over a pulley.}{}
+\end{definitions}
+
+\key{Write $\sum F=ma$ for each object, with $+$ in its own direction of motion. Then \textbf{add the equations}: the tension drops out. Put $a$ back into one equation to find $T$.}
+
+\skill{Two objects, one string}
+\fx{An Atwood machine has $m_1=3.0$ kg and $m_2=2.0$ kg. Find the acceleration and the tension.}{
+\text{$m_1$ moves down, $m_2$ moves up} & \dr One diagram for each mass\\
+m_1:\ m_1g-T=m_1a & \lw Down is $+$ for $m_1$.\\
+m_2:\ T-m_2g=m_2a & Up is $+$ for $m_2$.\\
+a=\frac{m_1-m_2}{m_1+m_2}\,g & \sv Add the two lines. $T$ cancels.\\
+a=\tfrac{1.0}{5.0}(10)=2.0\un{m/s^2} & \nm\\
+T=m_2(g+a)=24\un{N} & Between 20~N and 30~N\\
+m_1=m_2:\ a=0 & \ck Equal masses balance.}{\begin{tikzpicture}[scale=.85]\grd{0}{0}{0}\fill[pattern=north east lines,pattern color=side](-1,2.5)rectangle(1,2.65);\draw[ln](-1,2.5)--(1,2.5);\draw[ln](0,2.5)--(0,1.9);\draw[bk](0,1.9)circle(.5);\fill[navy](0,1.9)circle(.05);\draw[ln](-.5,1.9)--(-.5,-.2);\draw[ln](.5,1.9)--(.5,.6);\draw[bk](-.85,-.8)rectangle(-.15,-.2)node[pos=.5]{$m_1$};\draw[bk](.2,.1)rectangle(.8,.6)node[pos=.5]{$m_2$};\draw[vv](-1.15,-.1)--(-1.15,-.8)node[lb,left]{$a$};\draw[vv](1.1,.1)--(1.1,.8)node[lb,right]{$a$};\end{tikzpicture}}
+%! 2.0 ~ g/5; 24 ~ 2*12
+\fx{Block $m_1=4.0$ kg is on a smooth table. A string over a pulley joins it to $m_2=1.0$ kg, which hangs. Find $a$ and $T$.}{
+m_1:\ T=m_1a & Only the string pulls it along the table.\\
+m_2:\ m_2g-T=m_2a & Down is $+$.\\
+a=\frac{m_2g}{m_1+m_2} & Add. The weight of $m_2$ pulls both masses.\\
+=\frac{10}{5.0}=2.0\un{m/s^2} & \nm\\
+T=4.0(2.0)=8.0\un{N} & \ck Less than $m_2g=10$ N. If they were equal, $m_2$ would not speed up.}{\begin{tikzpicture}[scale=.85]\draw[ln](0,0)--(2.6,0)--(2.6,-1.8);\fill[pattern=north east lines,pattern color=side](0,-.15)rectangle(2.45,0);\draw[bk](.5,0)rectangle(1.4,.65)node[pos=.5]{$m_1$};\draw[bk](2.75,.12)circle(.22);\draw[ln](1.4,.34)--(2.75,.34);\draw[ln](2.97,.12)--(2.97,-.9);\draw[bk](2.7,-1.45)rectangle(3.25,-.9)node[pos=.5]{$m_2$};\draw[vv](1.5,.75)--(2.2,.75)node[lb,above]{$a$};\end{tikzpicture}}
+%! 2.0 ~ 10/5; 8.0 ~ 4*2
+\fx{Mass $m_1=5.0$ kg on a smooth $30^\circ$ slope is joined over a pulley to a hanging mass $m_2=3.0$ kg. Which way does it move, and with what acceleration?}{
+m_1g\sin\theta=25\un{N} & Pull of gravity on $m_1$ along the slope\\
+m_2g=30\un{N} & Pull of gravity on $m_2$\\
+30>25:\ m_2\text{ goes down} & Compare the two pulls first.\\
+a=\frac{m_2g-m_1g\sin\theta}{m_1+m_2} & Net pull over total mass\\
+=\frac{5.0}{8.0}=0.63\un{m/s^2} & \\
+T=30-3.0(0.625)=28\un{N} & \ck Between 25 N and 30 N}{\begin{tikzpicture}[scale=.8]\draw[ln,fill=tint](0,0)--(3.4,0)--(3.4,1.96)--cycle;\begin{scope}[rotate=30]\draw[bk,fill=white](1.7,0)rectangle(2.6,.6)node[pos=.5,rotate=30]{$m_1$};\draw[ln](2.6,.35)--(3.95,.35);\end{scope}\draw[bk](3.45,2.15)circle(.2);\draw[ln](3.65,2.15)--(3.65,1.2);\draw[bk](3.4,.65)rectangle(3.95,1.2)node[pos=.5]{$m_2$};\node[lb] at (.85,.2){$30^\circ$};\end{tikzpicture}}
+%! 0.63 ~~ 5/8; 28 ~~ 30-3*.625
+\ex{Three carts of 1.0, 2.0 and 3.0~kg are in a row, joined by strings. A 12~N force pulls the 3.0~kg cart at the front. Find the tension in each string.}{
+a=\frac{12}{6.0}=2.0\un{m/s^2} & The whole system first\\
+T_1=1.0(2.0)=2.0\un{N} & Back string pulls only the last cart.\\
+T_2=(1.0+2.0)(2.0)=6.0\un{N} & Front string pulls two carts.\\
+12-6.0=3.0(2.0) & \ck The front cart fits.}
+%! 6.0 ~ 3*2
+
+\skill{Ropes with mass and moving pulleys}
+\ex{A rope of mass $M$ and length $L$ is pulled along a smooth floor by a force $F$ at one end. Find the tension at a distance $x$ from the free end.}{
+a=\frac FM & The whole rope\\
+m_x=\frac{M}{L}x & Mass of the part behind the point\\
+T(x)=m_xa=F\,\frac xL & The tension only has to pull what is behind it.\\
+x=0:\ T=0,\quad x=L:\ T=F & \ck}
+\ex{A rope of mass $M$ and length $L$ hangs from a ceiling. Find the tension at height $y$ above its lower end.}{
+T(y)=\frac ML\,y\,g & The rope holds up everything below the point.\\
+y=L:\ T=Mg & \ck Greatest at the ceiling}
+\fx{A box of mass $m$ hangs from a moving pulley, as shown. A person pulls the free end with force $F$. Find $F$ if the box rises at constant speed. How do the speeds compare?}{
+2F-mg=0 & Two parts of the rope pull the pulley up.\\
+F=\frac{mg}{2} & Half of the weight\\
+v\inb{rope end}=2v\inb{box} & If the box rises 1 m, both parts shorten by 1 m, so 2 m of rope comes out.}{\begin{tikzpicture}[scale=.8]\fill[pattern=north east lines,pattern color=side](-1,2.6)rectangle(1.6,2.75);\draw[ln](-1,2.6)--(1.6,2.6);\draw[ln](-.4,2.6)--(-.4,.9);\draw[bk](0,.9)circle(.4);\draw[ln](.4,.9)--(.4,1.6);\draw[F](.4,1.5)--(.4,2.2)node[lb,right]{$F$};\draw[ln](0,.9)--(0,.1);\draw[bk](-.45,-.6)rectangle(.45,.1)node[pos=.5]{$m$};\end{tikzpicture}}
+
+\skill{Use an Atwood machine to measure}
+\wx{Design an experiment with an Atwood machine to find $g$.}{
+Change: the difference $\Delta m=m_1-m_2$ & Move small masses from one side to the other.\\
+Keep the same: the total $M=m_1+m_2$ & That is why you move masses and do not add them.\\
+Measure: the time $t$ to fall a height $h$ from rest & Then $a=\frac{2h}{t^2}$.\\
+Plot $a$ against $\Delta m$. & $a=\frac{g}{M}\Delta m$: a straight line\\
+Slope $=\frac gM$, so $g=M(\text{slope})$ & Friction makes the line cross the $\Delta m$ axis to the right of 0.}
+\ex{In that experiment $M=0.50$ kg and the slope is 19.2~m/s\textsuperscript{2} for each kg. Find $g$ and the percent error (accepted 9.8).}{
+g=0.50(19.2)=9.6\un{m/s^2} & \\
+\frac{9.8-9.6}{9.8}=2.0\% & A small value fits a pulley that has some mass.}
+%! 9.6 ~ .5*19.2; 2.0 ~ 20/9.8
+\ex{(Exam style) An Atwood machine has masses $M$ and $M+m$, where $m$ is very small. Estimate $a$ and $T$.}{
+a=\frac{m}{2M+m}g\approx\frac{m}{2M}g & Leave out a small number that is added to a large one.\\
+T\approx Mg & Nearly balanced}
+
+\world{An elevator in New York}{cityscape}{An elevator car of 1000~kg is joined over a pulley to a counterweight of 800~kg. What tension difference must the motor give to lift the car at 1.0~m/s\textsuperscript{2}?}{Car: $T_1=1000(11)=11\,000$ N. Counterweight: $T_2=800(9)=7200$ N. Difference: 3800~N. Without the counterweight it would be 11\,000~N.}
+%! 3800 ~ 11000-7200
+\storynote{George Atwood of Cambridge, England, wrote about his machine in 1784. It makes a fall slow enough to time with a clock.}{Every tall elevator uses a counterweight, so the motor lifts only the difference.}
+
+\begin{practice}
+\pr{An Atwood machine has 6.0~kg and 4.0~kg. Find $a$.}{2.0~m/s\textsuperscript{2}}
+\pr{Find the tension in that string.}{48~N}
+\pr{A 7.0~kg block on a smooth table is joined to a hanging 3.0~kg block. Find $a$.}{3.0~m/s\textsuperscript{2}}
+\pr{Find the tension in that string.}{21~N}
+\pr{Two boxes, 2.0~kg and 6.0~kg, are joined by a string on a smooth floor. A 16~N force pulls the 6.0~kg box. Find the tension.}{4.0~N}
+\pr{The 16~N force pulls the 2.0~kg box instead. Find the tension.}{12~N}
+\pr{A 0.50~kg rope, 4.0~m long, hangs from a hook. Find the tension 1.0~m above its lower end.}{1.25~N}
+\pr{A box of 24~kg hangs from a moving pulley held by two parts of one rope. What force lifts it slowly?}{120~N}
+\pr{A 4.0~kg block on a smooth $30^\circ$ slope is joined to a hanging block. What hanging mass keeps it at rest?}{2.0~kg}
+\pr{A 2.0~kg and a 3.0~kg block hang one below the other from a ceiling. Find the tension in the upper string.}{50~N}
+\pr{The two blocks are pulled up at 2.0~m/s\textsuperscript{2}. The 3.0~kg block is at the bottom. Find the tension between them.}{36~N}
+%! 2.0 ~ 20/10; 48 ~ 4*12; 3.0 ~ 30/10; 21 ~ 7*3; 4.0 ~ 2*2; 12 ~ 6*2; 1.25 ~ .5*g/4; 120 ~ 240/2; 2.0 ~ 4*.5; 50 ~ 50; 36 ~ 3*12
+\pr{In an Atwood machine with $m_1>m_2$, the tension is \opts{equal to $(m_1+m_2)g$}{less than $m_2g$}{between $m_2g$ and $m_1g$}{equal to $m_1g$}}{C. $m_2$ speeds up upward and $m_1$ downward.}
+\pr{A block on a smooth table is pulled by a hanging mass $m$. If you pull the string with a force $mg$ instead, the acceleration of the block is \opts{zero}{greater}{the same}{smaller}}{B. A hanging mass must also accelerate itself.}
+\pr{An Atwood machine has masses $2m$ and $m$. Its acceleration is \opts{$\frac{2g}{3}$}{$\frac g2$}{$g$}{$\frac g3$}}{D}
+\pr{Two blocks are joined by a string and pulled along a smooth floor. The string breaks. The back block then \opts{moves at constant velocity}{stops at once}{speeds up}{slows down}}{A. No horizontal force acts on it.}
+\pr{A heavy rope is pulled at one end along a smooth floor. The tension is \opts{the same everywhere}{greatest at the pulled end}{greatest at the free end}{greatest in the middle}}{B}
+\pr{The free end of a rope moves 2~m. The rope passes around one moving pulley with one end fixed. The load moves \opts{0.5~m}{4~m}{2~m}{1~m}}{D}
+\pr{A train engine pulls 10 equal cars with acceleration $a$. Each car has mass $m$. The force on the last car is \opts{0}{$10ma$}{$ma$}{$9ma$}}{C}
+\pr{Two masses on a string over a pulley move with the same \opts{speed}{velocity}{net force}{weight}}{A. Their directions differ.}
+\pr{To find $g$ with an Atwood machine, a student adds mass to one side only. The problem is that \opts{the pulley stops}{gravity changes}{the total mass also changes}{the string becomes longer}}{C. Then a graph of $a$ against $\Delta m$ is not straight.}
+\end{practice}

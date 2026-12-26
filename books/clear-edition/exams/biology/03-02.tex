@@ -1,0 +1,98 @@
+\input{exams/biology/bio}
+\topic{3.2}{How Enzymes Work}
+
+\begin{definitions}
+\defn{Enzyme}{A protein that speeds up a reaction and is not used up.}{}
+\defn{Substrate}{The molecule an enzyme acts on.}{}
+\defn{Active site}{The pocket of the enzyme where the substrate fits.}{}
+\defn{Activation energy ($E_a$)}{The energy needed to start a reaction.}{}
+\defn{Coenzyme}{A small carbon-based helper that some enzymes need. Many come from vitamins.}{}
+\defn{Inhibitor}{A molecule that slows an enzyme.}{}
+\end{definitions}
+
+\key{An enzyme lowers the activation energy. It does not change $\Delta G$. Its shape decides which substrate fits.}
+
+\skill{Lock and shape}
+\bfig[.46]{Follow the enzyme sucrase as it splits sucrose.}{
+1. Sucrose fits into the active site. & The shapes and charges match.\\
+2. The enzyme closes a little around it. & This is \emph{induced fit}. It strains the bond.\\
+3. The bond breaks. Two sugars leave. & Glucose and fructose\\
+4. The enzyme is free again. & It is not used up. It can work again at once.}{\begin{tikzpicture}[scale=.78]
+\def\enz#1{\draw[thick,navy,fill=orange!25](#1,0)..controls(#1,1.1)and(#1+.2,1.2)..(#1+.45,1.2)--(#1+.45,.75)--(#1+1.35,.75)--(#1+1.35,1.2)..controls(#1+1.6,1.2)and(#1+1.8,1.1)..(#1+1.8,0)..controls(#1+1.8,-.5)and(#1,-.5)..cycle;}
+\enz{0}\draw[thick,c4,fill=c4!30](.47,1.65)rectangle(.9,2.05)(.92,1.65)rectangle(1.35,2.05);\draw[ar](.9,1.6)--(.9,1.2);
+\draw[ar](1.95,.3)--(2.4,.3);\enz{2.5}\draw[thick,c4,fill=c4!30](2.97,.78)rectangle(3.39,1.18)(3.41,.78)rectangle(3.83,1.18);
+\draw[ar](4.45,.3)--(4.9,.3);\enz{5}\draw[thick,c4,fill=c4!30](5.1,1.7)rectangle(5.52,2.1)(6.2,1.7)rectangle(6.62,2.1);
+\node[lb] at (.9,2.3){substrate};\node[lb] at (.9,.2){enzyme};\node[lb] at (3.4,1.5){bound};\node[lb] at (5.85,2.35){products};\end{tikzpicture}}
+\bx{Sucrase splits sucrose. Will it split lactose?}{
+No. & Lactose has another shape. It does not fit the active site.\\
+Lactose needs lactase. & Many enzyme names end in \emph{-ase}.}
+
+\skill{Activation energy}
+\bfig[.44]{Read the graph. Find the activation energy with and without the enzyme, and $\Delta G$.}{
+Without: $90-50=40$ & Top of the hill minus the start\\
+With: $65-50=15$ & The enzyme makes the hill lower.\\
+$\Delta G=20-50=-30$ & End minus start. It is the same on both paths.}{\begin{tikzpicture}\begin{axis}[bio,width=6.6cm,height=5cm,xmin=0,xmax=10,ymin=0,ymax=105,xtick=\empty,ytick={20,50,65,90},xlabel={progress of the reaction},ylabel={free energy (kJ/mol)}]\addplot[navy,smooth,tension=.55] coordinates{(0,50)(2,50)(3.2,70)(4.5,90)(5.8,68)(7.4,22)(8.3,20)(9.6,20)};\addplot[orange,smooth,tension=.55] coordinates{(0,50)(2,50)(3.2,57)(4.5,65)(5.8,50)(7.4,22)(8.3,20)(9.6,20)};\node[lb,anchor=south west] at (axis cs:5.4,82){no enzyme};\node[lb] at (axis cs:3.8,43){with enzyme};\draw[dotted,side](axis cs:0,90)--(axis cs:4.5,90)(axis cs:0,65)--(axis cs:4.5,65);\end{axis}\end{tikzpicture}}
+\bx{Hydrogen peroxide breaks down slowly by itself. Drop it on a cut potato and it foams at once. Why?}{
+Potato cells hold the enzyme catalase. & \ce{2H2O2 -> 2H2O + O2}\\
+Catalase lowers the activation energy. & Many more molecules can react each second.\\
+The foam is oxygen gas. & }
+\bx{Can an enzyme make a reaction with $\Delta G=+20$ go by itself?}{
+No. & An enzyme changes the speed only. It does not change $\Delta G$.\\
+It must be coupled to ATP or another downhill reaction. & }
+
+\skill{Helpers}
+\bx{What is the difference between a cofactor and a coenzyme?}{
+Cofactor: any helper that is not a protein & Example: zinc or iron ions\\
+Coenzyme: a carbon-based cofactor & Example: \ce{NAD+}, which is built from vitamin B3}
+\bx{\ce{NAD+} takes electrons from sugar and becomes NADH. Why does the cell need only a little of it?}{
+NADH gives the electrons away. & Then it is \ce{NAD+} again.\\
+It is used over and over. & Vitamins are needed only in small amounts for the same reason.}
+
+\skill{Inhibitors}
+\bfig[.42]{Compare the two kinds of inhibitor.}{
+Competitive: sits in the active site & It looks like the substrate and takes its place.\\
+Add more substrate and it loses. & The substrate wins the race more often.\\
+Noncompetitive: sits somewhere else & It changes the enzyme's shape.\\
+More substrate does not help. & The changed enzymes cannot work well.}{\begin{tikzpicture}[scale=.82]
+\def\enz#1{\draw[thick,navy,fill=orange!25](#1,0)..controls(#1,1.1)and(#1+.2,1.2)..(#1+.45,1.2)--(#1+.45,.75)--(#1+1.35,.75)--(#1+1.35,1.2)..controls(#1+1.6,1.2)and(#1+1.8,1.1)..(#1+1.8,0)..controls(#1+1.8,-.5)and(#1,-.5)..cycle;}
+\enz{0}\draw[thick,c3,fill=c3!35](.47,.78)rectangle(1.33,1.2);\node[lb] at (.9,1.55){inhibitor};\node[lb] at (.9,-.8){competitive};
+\enz{2.8}\draw[thick,c3,fill=c3!35](4.55,.15)circle(.25);\node[lb] at (5.05,.85){inhibitor};\node[lb] at (3.7,-.8){noncompetitive};\end{tikzpicture}}
+\bx{In a pathway $A\to B\to C\to D$, product D blocks the first enzyme. What is this called, and why is it useful?}{
+Feedback inhibition & The product turns off its own making.\\
+Much D: the path slows. & No waste of energy\\
+Little D: the path speeds up. & The block comes off.}
+\bx{An \emph{allosteric} site is a place on an enzyme that is not the active site. What can bind there?}{
+An activator: the enzyme works faster. & It holds the working shape.\\
+An inhibitor: the enzyme works slower. & It holds the resting shape.}
+\bfig[.42]{(Exam style) The graph shows an enzyme alone (1) and with two inhibitors (2 and 3). Which line shows the competitive inhibitor?}{
+Line 2 reaches the same top speed as line 1. & It only needs more substrate.\\
+Line 3 never reaches it. & More substrate does not help.\\
+Line 2 is competitive. Line 3 is noncompetitive. & Look at the far right of the graph.}{\begin{tikzpicture}\begin{axis}[bio,width=6.2cm,height=4.9cm,xmin=0,xmax=42,ymin=0,ymax=11,xtick=\empty,ytick=\empty,xlabel={substrate concentration},ylabel={reaction rate}]\addplot[navy,domain=0:38,samples=80]{10*x/(1+x)};\addplot[orange,domain=0:38,samples=80]{10*x/(4+x)};\addplot[c4,domain=0:38,samples=80]{5*x/(1+x)};\node[lb] at (axis cs:39.8,10.1){1};\node[lb] at (axis cs:39.8,8.8){2};\node[lb] at (axis cs:39.8,4.9){3};\end{axis}\end{tikzpicture}}
+
+\world{Zurich, Switzerland}{cow}{Many adults make little lactase, so milk upsets their stomachs. How can a dairy make milk that they can drink?}{It adds the enzyme lactase to the milk. Lactose is split into glucose and galactose before anyone drinks it. The milk tastes a little sweeter, because these sugars taste sweeter than lactose.}
+\storynote{In 1897 Eduard Buchner of Germany ground up yeast cells and pressed out the juice. The juice still turned sugar into carbon dioxide with no living cell in it. This showed that chemicals in the cell do the work.}{Enzymes in laundry soap cut up stains of protein, starch and fat.}
+
+\begin{practice}
+\pr{What is the molecule that an enzyme acts on called?}{substrate}
+\pr{Where on the enzyme does the substrate fit?}{the active site}
+\pr{Does an enzyme change $\Delta G$?}{no}
+\pr{A reaction starts at 40 kJ/mol. The top of the hill is at 95. Find the activation energy.}{55 kJ/mol}
+\pr{With an enzyme the top is at 60 kJ/mol and the start is at 40. Find the activation energy.}{20 kJ/mol}
+\pr{Which enzyme breaks down hydrogen peroxide?}{catalase}
+\pr{Which kind of inhibitor sits in the active site?}{competitive}
+\pr{Which kind of inhibitor is beaten by adding more substrate?}{competitive}
+\pr{What do many coenzymes come from in the diet?}{vitamins}
+\pr{The last product of a pathway blocks its first enzyme. Name this control.}{feedback inhibition}
+\pr{Is an enzyme used up in the reaction?}{no}
+\pr{What do we call a site on an enzyme that is not the active site?}{allosteric site}
+\pr{An enzyme speeds up a reaction by \opts{lowering the activation energy}{adding energy to the products}{raising the temperature}{making $\Delta G$ more negative}}{A}
+\pr{Which graph feature stays the same when an enzyme is added? \opts{the time to finish}{the activation energy}{the height of start and end}{the height of the hill}}{C}
+\pr{A drug has nearly the same shape as an enzyme's substrate. It is most likely \opts{an allosteric activator}{a coenzyme}{a product}{a competitive inhibitor}}{D}
+\pr{Heavy metal ions bind an enzyme away from its active site and slow it. More substrate does not help. This is \opts{induced fit}{noncompetitive inhibition}{feedback activation}{competitive inhibition}}{B}
+\pr{Lipase breaks down fat but not starch. The best reason is that \opts{starch has no bonds}{starch is too small}{starch does not fit its active site}{lipase is a lipid}}{C}
+\pr{\ce{NAD+} in respiration acts as \opts{an inhibitor}{a coenzyme that carries electrons}{a substrate that is thrown away}{an enzyme}}{B}
+\pr{A person lacks vitamin B3. Which will be low in the cells? \opts{\ce{NAD+}}{water}{lactase}{glucose}}{A}
+\pr{In a cell with plenty of ATP, ATP binds to an early enzyme of glucose breakdown and slows it. This is an example of \opts{hydrolysis}{denaturing}{induced fit}{feedback inhibition}}{D}
+\pr{Induced fit means that \opts{any substrate can fit}{the enzyme breaks apart}{the enzyme changes shape a little when the substrate binds}{the substrate becomes an enzyme}}{C}
+\pr{Reaction 1 has $\Delta G=-30$ with no enzyme. With an enzyme its $\Delta G$ is \opts{$0$}{$+30$}{$-60$}{$-30$}}{D}
+\end{practice}

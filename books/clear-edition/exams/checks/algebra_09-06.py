@@ -3,12 +3,12 @@ def pw(*q):return lambda u:next(sympify(e).subs(x,u) for e,cd in q if cd(u))
 f=pw((2*x+1,lambda u:u<3),(x**2-4,lambda u:u>=3));g=pw((4,lambda u:u<=-2),(Abs(x),lambda u:u<2),(6-x,lambda u:1));H=pw((x+6,lambda u:u<0),(3*x,lambda u:u>=0))
 assert [f(u) for u in(-1,3,5)]==[-1,5,21] and g(-2)+g(-1)+g(4)==7 and H(3)==9 and H(-3)==H(1)==3 and 80+5*15==155 and 60+3.5*12==102
 R=pw((5-x,lambda u:u<1),(x**2+2,lambda u:u>=1));r1=r'$f(x)=\begin{cases}5-x&\text{if }x<1\\x^2+2&\text{if }x\geq1\end{cases}$'
-P(r1+'\\\\[3pt] Find $f(-2)$ and $f(1)$.','7 and 3',R(-2)==7 and R(1)==3)
+P('Find $f(-2)$ and $f(1)$. \\; '+r1,'7 and 3',R(-2)==7 and R(1)==3)
 P('For the $f$ in problem 1, find $f(0)+f(4)$.','23',R(0)+R(4))
 P('For the $f$ in problem 1, solve $f(x)=11$.','$x=-6$ or $x=3$',R(-6)==11==R(3))
 P('For the $f$ in problem 1, solve $f(x)=2$.','no solution','hand')
 S=pw((-3,lambda u:u<=0),(2*x,lambda u:u<4),(10,lambda u:1));r2=r'$g(x)=\begin{cases}-3&\text{if }x\leq0\\2x&\text{if }0<x<4\\10&\text{if }x\geq4\end{cases}$'
-P(r2+'\\\\[3pt] Find $g(0)$, $g(3)$ and $g(4)$.','$-3$, 6, 10',[S(u) for u in(0,3,4)]==[-3,6,10])
+P('Find $g(0)$, $g(3)$, $g(4)$. \\; '+r2,'$-3$, 6, 10',[S(u) for u in(0,3,4)]==[-3,6,10])
 P('What is the range of the $g$ in problem 5?','$y=-3$, $0<y<8$, or $y=10$','hand')
 P('Write $|x+3|$ as a piecewise function.',r'$-x-3$ if $x<-3$; \; $x+3$ if $x\geq-3$','hand')
 P(r'Graph $f(x)=\begin{cases}2&\text{if }x<1\\x-1&\text{if }x\geq1\end{cases}$',r'flat line at height 2 with an open dot at $(1,2)$; line from the filled dot $(1,0)$ through $(3,2)$','hand')

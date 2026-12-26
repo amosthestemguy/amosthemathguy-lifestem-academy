@@ -1,0 +1,87 @@
+\input{exams/chemistry/macros}
+\topic{2.2}{Solids: Ionic, Metallic, Network and Molecular}
+
+\begin{definitions}
+\defn{Crystal lattice}{A pattern of particles that repeats in three dimensions.}{}
+\defn{Ionic solid}{Cations and anions by turns, held by ionic bonds.}{}
+\defn{Metallic solid}{Metal cations in a sea of free electrons.}{}
+\defn{Covalent network solid}{Atoms joined by covalent bonds through the whole crystal, such as diamond.}{}
+\defn{Molecular solid}{Separate molecules, held to each other by weak forces.}{}
+\defn{Alloy}{A mixture that contains a metal and at least one other element, and that has metallic bonds.}{}
+\end{definitions}
+
+\key{Ask two questions. What are the particles? What holds them together?\\
+Strong forces everywhere give a hard solid with a high melting point.}
+
+{\small\begin{center}\renewcommand{\arraystretch}{1.12}\begin{tabular}{|l|l|l|l|l|}\hline
+\textbf{Solid} & \textbf{Particles} & \textbf{Melting point} & \textbf{Conducts?} & \textbf{Examples}\\\hline
+ionic & ions & high & only melted or dissolved & \ce{NaCl}, \ce{MgO}\\
+metallic & cations, free electrons & low to very high & yes & \ce{Cu}, \ce{Fe}, brass\\
+network & atoms & very high & no (graphite: yes) & diamond, \ce{SiO2}, \ce{SiC}\\
+molecular & molecules & low & no & ice, \ce{I2}, sugar, \ce{CO2}\\\hline\end{tabular}\end{center}}
+
+\skill{Pictures of solids}
+\exwfig{The picture shows a crystal of \ce{NaCl}. Which spheres are the chloride ions? Why do the ions stand by turns?}{
+The large spheres & \ce{Cl-} has one more shell than \ce{Na+}, so it is larger.\\
+Each ion touches ions of the other charge. & This gives the most attraction and the least repulsion.}{\begin{tikzpicture}[scale=.72]\foreach \i in {0,...,3} \foreach \j in {0,...,3} {\pgfmathtruncatemacro\p{mod(\i+\j,2)}\ifnum\p=0 \draw[navy,fill=navy!20] (\i,\j) circle(.56) node[font=\scriptsize]{$-$};\fi}\foreach \i in {0,...,3} \foreach \j in {0,...,3} {\pgfmathtruncatemacro\p{mod(\i+\j,2)}\ifnum\p=1 \draw[orange,fill=orange!35] (\i,\j) circle(.35) node[font=\scriptsize,text=black]{$+$};\fi}\end{tikzpicture}}
+\exwfig{The picture shows a metal. What do the parts mean? Why does it conduct?}{
+Circles with $+$: metal cations & Each atom gave its valence electrons to the whole crystal.\\
+Small dots: free electrons & They belong to no single atom.\\
+The dots move when a voltage is applied. & Moving charge is a current.}{\begin{tikzpicture}[scale=.8]\foreach \i in {0,...,3} \foreach \j in {0,1,2} \draw[navy,fill=navy!15] (\i,\j) circle(.32) node[font=\scriptsize]{$+$};\foreach \x/\y in {.5/.45,1.5/.6,2.55/.4,.45/1.55,1.5/1.45,2.5/1.6,3.5/1.1,-.5/.8,.6/2.5,2.4/2.45,1.5/-.45,3.4/-.3} \fill[orange] (\x,\y) circle(.08);\end{tikzpicture}}
+
+\skill{Ionic, network and molecular solids}
+\exw{Classify each solid: \ce{KBr}, \ce{SiO2}, \ce{CO2} (dry ice), \ce{Ag}.}{
+\ce{KBr}: ionic & A metal and a nonmetal\\
+\ce{SiO2}: network & Quartz sand. It is one of the few network solids. Remember it.\\
+\ce{CO2}: molecular & Small molecules of nonmetals\\
+\ce{Ag}: metallic & A metal alone}
+\exw{\ce{SiO2} melts near 1700 degrees Celsius. \ce{CO2} turns to gas at $-78$. Both are oxides of group 14. Why are they so different?}{
+\ce{SiO2}: covalent bonds must break & Every atom is bonded to its neighbors, through the whole crystal.\\
+\ce{CO2}: only weak forces between molecules must be overcome & The bonds inside each \ce{CO2} do not break.}
+\exwfig{Diamond and graphite are both pure carbon. Diamond is very hard. Graphite is soft and conducts. Why?}{
+Diamond: 4 bonds in 3 dimensions & Every direction is strong. All electrons are held in bonds.\\
+Graphite: 3 bonds in flat sheets & Only weak forces hold the sheets together. They slide, so graphite marks paper.\\
+Graphite has electrons that move along the sheets. & So it conducts.}{\begin{tikzpicture}[scale=.5,font=\scriptsize]\foreach \s in {0,1.7,3.4} {\begin{scope}[shift={(0,\s)},yscale=.4]\foreach \i in {0,1,2} \draw[navy,thick,shift={(\i*1.732,0)}] (90:1)--(150:1)--(210:1)--(270:1)--(330:1)--(30:1)--cycle;\foreach \i in {0,1,2} \foreach \a in {30,90,...,330} \fill[navy,shift={(\i*1.732,0)}] (\a:1) circle(.09 and .22);\end{scope}}\draw[dashed,orange] (0,.4)--(0,1.3) (3.4,.4)--(3.4,1.3) (0,2.1)--(0,3) (3.4,2.1)--(3.4,3);\node at (1.8,-.9){sheets of graphite};\end{tikzpicture}}
+\exw{An unknown white solid melts at 186 degrees Celsius, dissolves in water, and its solution does not conduct. What kind of solid is it?}{
+Molecular & Low melting point, and no ions in the solution. Sugar is like this. An ionic solid would conduct when dissolved.}
+
+\skill{Alloys}
+\exwfig{Which picture shows brass (copper and zinc)? Which shows steel (iron and carbon)?}{
+P: brass & \ce{Cu} and \ce{Zn} atoms are about the same size. Zinc takes the place of copper atoms (substitutional).\\
+Q: steel & Carbon atoms are small. They fit in the gaps between iron atoms (interstitial).}{\begin{tikzpicture}[scale=.42,font=\scriptsize]\foreach \i in {0,...,3} \foreach \j in {0,...,3} \draw[navy,fill=navy!15] (\i,\j) circle(.48);\foreach \p in {(1,2),(3,1),(0,0),(2,3)} \draw[navy,fill=orange!60] \p circle(.46);\node at (1.5,-1.2){P};
+\begin{scope}[shift={(5.6,0)}]\foreach \i in {0,...,3} \foreach \j in {0,...,3} \draw[navy,fill=navy!15] (\i,\j) circle(.48);\foreach \p in {(.5,.5),(1.5,2.5),(2.5,1.5)} \draw[fill=black] \p circle(.17);\node at (1.5,-1.2){Q};\end{scope}\end{tikzpicture}}
+\exw{Why is steel harder than pure iron?}{
+Carbon atoms sit between the iron atoms. & They get in the way.\\
+Layers of iron cannot slide so easily. & Pure metals are softer because their layers slide.}
+\exw{(Exam style) Rank by melting point, lowest first: \ce{I2}, \ce{NaCl}, \ce{MgO}, and explain.}{
+\ce{I2} (114) & Molecular: weak forces\\
+\ce{NaCl} (801) & Ionic, charges $1+$ and $1-$\\
+\ce{MgO} (about 2850) & Ionic, charges $2+$ and $2-$, smaller ions}
+
+\world{A coin workshop in Ghana}{coin}{Pure gold is soft. A jeweler melts 18.0 g of gold with 6.0 g of copper to make a ring. What percent of the alloy is gold by mass? Why is the ring harder than pure gold?}{$\dfrac{18.0}{24.0}\times100\%=75.0\%$, called 18-karat gold. Copper atoms are smaller than gold atoms. They disturb the layers, so the layers slide less.}
+\storynote{In 1912 and 1913 Max von Laue in Germany and William and Lawrence Bragg in Britain used X-rays to see the pattern of atoms inside crystals. Table salt was one of the first crystals solved.}{Engineers design steels, computer chips of silicon, and drill tips of diamond from these patterns.}
+
+\begin{practice}
+\pr{Classify: \ce{Fe}.}{metallic}
+\pr{Classify: \ce{CaF2}.}{ionic}
+\pr{Classify: ice.}{molecular}
+\pr{Classify: silicon carbide, \ce{SiC}, which melts near 2700 degrees Celsius and does not dissolve.}{covalent network}
+\pr{What are the particles in solid \ce{Na2SO4}?}{\ce{Na+} and \ce{SO4^2-} ions}
+\pr{What must be overcome to melt solid \ce{I2}: bonds in the molecules or forces between them?}{forces between the molecules}
+\pr{Which has the higher melting point, \ce{C} (diamond) or \ce{P4}?}{diamond}
+\pr{Why does graphite conduct electricity?}{It has electrons that move along its sheets.}
+\pr{Bronze is copper and tin. The atoms have similar sizes. What kind of alloy is it?}{substitutional}
+\pr{A 50.0 g piece of steel is 0.80\% carbon. Find the mass of carbon.}{0.40 g}
+\pr{A solid conducts in water but not when dry. What kind of solid is it?}{ionic}
+\pr{Why can copper be hammered into a sheet?}{Its layers of cations slide, and the electron sea still holds them.}
+\pr{Which substance is a network solid? \opts{\ce{SO2}}{\ce{CO2}}{\ce{NaCl}}{\ce{SiO2}}}{D}
+\pr{A solid is very hard, melts above 3000 degrees Celsius and does not conduct in any state. It is most likely \opts{covalent network}{metallic}{ionic}{molecular}}{A}
+\pr{In an interstitial alloy the added atoms are \optsl{negative ions}{much smaller than the metal atoms}{about the same size}{much larger}}{B}
+\pr{Which solid has free electrons? \opts{\ce{Al2O3}}{\ce{S8}}{\ce{Al}}{\ce{AlF3}}}{C}
+\pr{Which has the lowest melting point? \opts{\ce{W}}{\ce{NaBr}}{\ce{CH4}}{\ce{SiO2}}}{C: small nonpolar molecules}
+\pr{In a picture of \ce{MgO}, the larger spheres are \ce{O^2-} because \optsl{it has more protons}{it lost electrons}{it has a larger atomic mass}{it has fewer protons for the same number of electrons}}{D: 10 electrons each; 8 protons and 12 protons}
+\pr{Which best describes solid \ce{KCl}? \optsl{a lattice of ions with no separate molecules}{molecules of \ce{KCl} held by weak forces}{cations in a sea of electrons}{atoms joined by shared electrons}}{A}
+\pr{Adding 4\% copper to aluminum makes it stronger because the copper atoms \optsl{fill the nuclei}{stop the layers from sliding easily}{remove the free electrons}{turn the metal into an ionic solid}}{B}
+\pr{Solid A conducts. Solid B conducts only when melted. Solid C never conducts and melts at 60 degrees Celsius. A, B and C are \opts{metallic, ionic, molecular}{metallic, molecular, ionic}{network, ionic, metallic}{ionic, metallic, molecular}}{A}
+\pr{A pure metal and its alloy have different \optsl{kinds of particles that conduct}{kinds of bonding}{hardness}{ability to be solid}}{C: both have metallic bonds and free electrons}
+\end{practice}

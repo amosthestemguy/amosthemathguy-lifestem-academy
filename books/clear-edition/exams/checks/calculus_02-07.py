@@ -1,0 +1,18 @@
+from _calc import *
+E(D(x**2*sin(x),x)==2*x*sin(x)+x**2*cos(x),simplify(D(x*log(x),x)-log(x)-1)==0,simplify(D(sin(x)*cos(x),x)-cos(2*x))==0,-5+12==7,2*2*3-4==8,D((x+1)*(4-x),x).subs(x,1)==1,solve(D(x*exp(x),x))==[-1],simplify(D(x*exp(x)*sin(x),x)-exp(x)*((1+x)*sin(x)+x*cos(x)))==0,300-240==60)
+d=lambda q,s_,f:P(f'Differentiate ${q}$.',s_,D(f,x))
+d(r'y=x\cos x',r'\cos x-x\sin x',x*cos(x));d('y=x^4e^x','x^3e^x(4+x)',x**4*exp(x));d(r'y=x^2\ln x',r'2x\ln x+x',x**2*log(x));d(r'y=e^x\sin x',r'e^x(\sin x+\cos x)',exp(x)*sin(x));d(r'y=\sqrt x\,e^x',r'e^x(\frac{1}{2\sqrt x}+\sqrt x)',sqrt(x)*exp(x));d(r'y=(x^2+1)\ln x',r'2x\ln x+\frac{x^2+1}{x}',(x**2+1)*log(x));d(r'y=(3x+1)\cos x',r'3\cos x-(3x+1)\sin x',(3*x+1)*cos(x))
+q=r"$f(3)=2$, $f'(3)=5$, $g(3)=-4$, $g'(3)=1$. "
+P(q+r"Find $(fg)'(3)$.",5*-4+2*1);P(q+r"Find $h'(3)$ for $h(x)=xf(x)$.",2+15);P(q+r"Find $k'(3)$ for $k(x)=g(x)^2$.",2*-4*1)
+P(r'Where does $y=x^2e^x$ have horizontal tangent lines?','$0$ or $-2$',set(solve(x**2+2*x)))
+P(r'Where does $y=x\ln x$ have a horizontal tangent line?',r'x=\frac1e',1/e)
+P(r'Differentiate $y=x^2e^x\cos x$.',r'xe^x(2\cos x+x\cos x-x\sin x)',D(x**2*exp(x)*cos(x),x))
+M(r"$f(x)=x^3\sin x$. Then $f'(x)$ is",r'x^2(3\sin x+x\cos x)',[r'3x^2\cos x',r'x^2(3\sin x-x\cos x)',r'3x^2+\cos x'],D(x**3*sin(x),x))
+M(r"$f(x)=e^x\cos x$. Then $f'(0)$ is",D(exp(x)*cos(x),x).subs(x,0),['0','-1','2'])
+M(r"$u(1)=2$, $u'(1)=3$, $v(1)=6$, $v'(1)=-1$. Then $(uv)'(1)$ is",18-2,['-3','20','9'])
+M(r"$h(x)=x^2g(x)$, $g(-1)=4$, $g'(-1)=3$. Then $h'(-1)$ is",-2*4+3,['11','-6','-24'])
+M(r"$f$ and $g$ are positive and increasing. Then $fg$ is",'increasing',['decreasing','constant','not possible to know'],'hand',r"$f'g+fg'>0$")
+M(r"$f(x)=(x-2)g(x)$ and $g(2)=7$. Then $f'(2)$ is",7,["$7+g'(2)$",'0','14'],7,r"$f'(2)=g(2)+0\cdot g'(2)$")
+M(r'The slope of $y=x\ln x$ at $x=e$ is',2,['1','e','1+e'],D(x*log(x),x).subs(x,e))
+M(r"$(fg)'(a)=0$, $f(a)=2$, $g(a)=3$, $f'(a)=6$. Then $g'(a)$ is",-9,['9','-4','0'],solve(18+2*k)[0])
+finish('02-07')

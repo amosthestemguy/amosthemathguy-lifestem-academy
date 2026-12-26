@@ -1,0 +1,105 @@
+\input{exams/physicsc/pc}
+\topic{1.6}{Motion in Two and Three Dimensions}
+
+\begin{definitions}
+\defn{Position vector}{$\V r=x\ih+y\jh+z\kh$, an arrow from the origin to the object.}{}
+\defn{Projectile}{An object that moves with gravity as the only force on it.}{}
+\defn{Range}{The horizontal distance a projectile covers.}{}
+\defn{Trajectory}{The path of an object.}{}
+\end{definitions}
+
+\key{Each direction has its own motion. They share only the time $t$. For a projectile: $a_x=0$ and $a_y=-g$, so $x=v_{0x}t$ and $y=y_0+v_{0y}t-\frac12gt^2$.}
+
+\skill{Vector calculus: one direction at a time}
+\ex{A drone has $\V r=(3t^2)\ih+(4t-t^3)\jh$ (m, s). Find its velocity, speed and acceleration at $t=1$ s.}{
+\V r=(3t^2)\ih+(4t-t^3)\jh & \kn Position. The unit vectors never change.\\
+\V v=\frac{d\V r}{dt}=6t\,\ih+(4-3t^2)\jh & \lw Take the derivative of each part.\\
+\V a=\frac{d\V v}{dt}=6\ih-6t\,\jh & And again\\
+\V v(1)=6\ih+\jh\un{m/s} & \nm\\
+v=\sqrt{6^2+1^2}=6.1\un{m/s} & Speed is the size of $\V v$.\\
+\V a(1)=6\ih-6\jh\un{m/s^2} & Do not take the derivative of the speed. That is not $\V a$.}
+%! 6.1 ~ hypot(6,1)
+\ex{A particle has $\V a=2\ih+6t\,\jh$ and starts from rest at the origin. Find $\V r$ at $t=2$ s.}{
+\V v=\int_0^t\V a\,dt=2t\,\ih+3t^2\jh & Integrate each part. Starting from rest: no constant.\\
+\V r=\int_0^t\V v\,dt=t^2\ih+t^3\jh & \\
+\V r(2)=4\ih+8\jh\un{m} & \ck Two derivatives of $\V r$ give $\V a$.}
+\ex{In three dimensions, $\V r=2t\,\ih+3\,\jh+t^2\kh$. Find the speed at $t=\frac32$ s.}{
+\V v=2\ih+0\jh+2t\,\kh & The $y$ position is constant.\\
+v=\sqrt{2^2+0+3^2}=3.6\un{m/s} & Add the squares of all three parts.}
+%! 3.6 ~ sqrt(13)
+
+\skill{A projectile thrown sideways}
+\fx{A ball rolls off a table 0.80~m high at 3.0~m/s. Where does it land, and how fast is it moving there?}{
+v_{0x}=3.0,\ v_{0y}=0,\ y_0=0.80 & \kn Two lists: one for $x$, one for $y$\\
+0=y_0-\tfrac12gt^2 & \lw The $y$ motion gives the time.\\
+t=\sqrt{\frac{2y_0}{g}} & \sv The time does not depend on $v_{0x}$.\\
+t=\sqrt{\frac{2(0.80)}{10}}=0.40\un{s} & \nm\\
+x=v_{0x}t=1.2\un{m} & Now use $x$.\\
+v_y=-gt=-4.0\un{m/s} & \\
+v=\sqrt{3.0^2+4.0^2}=5.0\un{m/s} & \ck $v_{0x}=0$ would give $x=0$: straight down.}{\gr[xmin=0,xmax=1.4,ymin=0,ymax=.95,xtick={.6,1.2},ytick={.4,.8},height=4.6cm]{$x$ (m)}{$y$ (m)}{\addplot[navy,domain=0:1.2]{.8-5*(x/3)^2};\addplot[only marks,mark=*,mark size=1.4pt,orange]coordinates{(0,.8)(.3,.75)(.6,.6)(.9,.35)(1.2,0)};\draw[F](axis cs:.01,.8)--(axis cs:.45,.8);}}
+%! 0.40 ~ sqrt(1.6/g); 1.2 ~ 3*.4; 5.0 ~ hypot(3,4)
+
+\skill{A projectile thrown at an angle}
+\fx{A ball is kicked at 20~m/s at $37^\circ$ above level ground ($\sin37^\circ=0.60$, $\cos37^\circ=0.80$). Find the time in the air, the range and the greatest height.}{
+v_{0x}=20(0.80)=16\un{m/s} & \kn Break the velocity into parts.\\
+v_{0y}=20(0.60)=12\un{m/s} & \\
+y=v_{0y}t-\tfrac12gt^2=0 & \lw It lands when $y=0$ again.\\
+t=\frac{2v_{0y}}{g}=2.4\un{s} & \sv and \nm\\
+R=v_{0x}t=16(2.4)=38.4\un{m} & \\
+0=v_{0y}^2-2gH & At the top $v_y=0$, but $v_x$ is still 16.\\
+H=\frac{12^2}{2(10)}=7.2\un{m} & \ck It takes 1.2 s to rise and 1.2 s to fall.}{\gr[xmin=0,xmax=44,ymin=0,ymax=11,xtick={19.2,38.4},ytick={7.2},width=5.9cm,height=4cm]{$x$ (m)}{$y$ (m)}{\addplot[navy,domain=0:38.4]{.75*x-5*(x/16)^2};\draw[F](axis cs:0,0)--(axis cs:9,6.75);\draw[vv](axis cs:19.2,7.2)--(axis cs:29,7.2)node[lb,above]{$v_x$};}}
+%! 2.4 ~ 24/g; 38.4 ~ 16*2.4; 7.2 ~ 144/20
+\ex{Show that on level ground the range is $R=\dfrac{v_0^2\sin2\theta}{g}$. Which angle gives the greatest range?}{
+t=\frac{2v_0\sin\theta}{g},\quad R=v_0\cos\theta\cdot t & Use letters in the same two steps.\\
+R=\frac{v_0^2(2\sin\theta\cos\theta)}{g}=\frac{v_0^2\sin2\theta}{g} & $2\sin\theta\cos\theta=\sin2\theta$\\
+\sin2\theta=1\Rightarrow\theta=45^\circ & \\
+\theta=90^\circ:\ R=0 & \ck Straight up lands where it began.}
+\ex{A ball is thrown at 10~m/s at $30^\circ$ above the horizontal from a wall 10~m high. When does it land?}{
+0=10+5.0t-5t^2 & $v_{0y}=10\sin30^\circ=5.0$ m/s\\
+t^2-t-2=0 & Divide by $-5$.\\
+t=2.0\un{s} & Throw away $t=-1$.\\
+x=10\cos30^\circ(2.0)=17\un{m} & }
+%! 0 ~ 10+5*2-20; 17 ~~ 20*cos(pi/6)
+\ex{Two balls leave a 20~m roof at 15~m/s. One is thrown straight up and the other sideways. Which hits the ground faster?}{
+\text{up: }v^2=15^2+2(10)(20)=625 & Rising and falling back does not change the speed at roof level.\\
+\text{sideways: }v_y^2=2(10)(20)=400,\ v_x=15 & Here $v^2=v_x^2+v_y^2$.\\
+v^2=225+400=625 & \\
+\text{both }25\un{m/s} & Same speed, but different directions}
+%! 25 ~ sqrt(225+400)
+\ex{Remove $t$ to find the equation of the path of a projectile from the origin.}{
+t=\frac{x}{v_0\cos\theta} & From the $x$ equation\\
+y=x\tan\theta-\frac{g\,x^2}{2v_0^2\cos^2\theta} & Put it into the $y$ equation.\\
+y=Ax-Bx^2 & It is a parabola.}
+\ex{(Exam style) A ball is thrown at 15~m/s at $53^\circ$ toward a wall 9.0~m away ($\sin53^\circ=0.80$, $\cos53^\circ=0.60$). How high on the wall does it hit? Is it rising or falling?}{
+t=\frac{9.0}{15(0.60)}=1.0\un{s} & Time to reach the wall\\
+y=15(0.80)(1.0)-5(1.0)^2=7.0\un{m} & Height at that time\\
+v_y=12-10(1.0)=+2\un{m/s} & Positive: still rising}
+%! 7.0 ~ 12-5; 2 ~ 12-10
+
+\world{Water from a fire hose, Chicago}{firefighter}{Water leaves a hose at 25~m/s at $53^\circ$ ($\sin53^\circ=0.80$). How high can it reach, without air resistance?}{$v_{0y}=20$ m/s. $H=\frac{20^2}{2(10)}=20$ m, about 6 floors.}
+%! 20 ~ 400/20
+\storynote{Galileo showed in 1638 that a projectile without air resistance follows a parabola. He joined steady motion sideways with falling motion down.}{Basketball tracking systems fit a parabola to each shot.}
+
+\begin{practice}
+\pr{$\V r=t^2\ih+5t\,\jh$. Find $\V v$ at $t=3$ s.}{$6\ih+5\jh$ m/s}
+\pr{$\V v=4t\,\ih-3\jh$. Find $\V a$.}{$4\ih$ m/s\textsuperscript{2}}
+\pr{$\V v=3\ih+4t\,\jh$. Find the speed at $t=1$ s.}{5~m/s}
+\pr{$\V v=2t\,\ih+3t^2\jh$, starting at the origin. Find $\V r$ at $t=2$ s.}{$4\ih+8\jh$ m}
+\pr{A stone is thrown sideways at 12~m/s from a cliff 45~m high. Find the time to fall.}{3.0~s}
+\pr{How far from the foot of the cliff does that stone land?}{36~m}
+\pr{A ball has $v_{0x}=9$ m/s and $v_{0y}=14$ m/s. Find its range on level ground.}{25.2~m}
+\pr{Find the greatest height of that ball.}{9.8~m}
+\pr{A ball is kicked at 30~m/s at $30^\circ$. Find its range on level ground.}{78~m}
+\pr{Find the speed of that ball at the top of its path.}{26~m/s}
+\pr{A long jumper leaves the ground at 9.0~m/s at $20^\circ$. How far is the jump? (Treat the jumper as a point.)}{5.2~m}
+%! 5 ~ hypot(3,4); 3.0 ~ sqrt(9); 36 ~ 12*3; 25.2 ~ 9*2.8; 9.8 ~ 196/20; 78 ~~ 90*sin(pi/3); 26 ~~ 30*cos(pi/6); 5.2 ~ 8.1*sin(radians(40))
+\pr{A ball is thrown at an angle. At its highest point \opts{its velocity is horizontal and its acceleration is 0}{its velocity is 0 and its acceleration is down}{its velocity and acceleration are both 0}{its velocity is horizontal and its acceleration is down}}{D}
+\pr{One ball is dropped. Another is thrown sideways from the same height at the same time. Which lands first? \opts{the thrown ball}{it depends on the masses}{they land together}{the dropped ball}}{C. The $y$ motions are the same.}
+\pr{Two launches at the same speed have the same range on level ground. One angle is $25^\circ$. The other is \opts{$65^\circ$}{$45^\circ$}{$50^\circ$}{$75^\circ$}}{A. $\sin2\theta$ is equal for angles that add to $90^\circ$.}
+\pr{The launch speed doubles at the same angle. The range becomes \opts{the same}{4 times as great}{8 times as great}{2 times as great}}{B. $R\propto v_0^2$.}
+\pr{$\V r=R\cos(\omega t)\ih+R\sin(\omega t)\jh$. The speed is \opts{$R$}{$\omega Rt$}{$\omega^2R$}{$\omega R$}}{D. $\V v=\omega R(-\sin\omega t\,\ih+\cos\omega t\,\jh)$.}
+\pr{A projectile lands at the height from which it was launched. Its speed when it lands is \opts{equal to the launch speed}{less than the launch speed}{greater than the launch speed}{zero}}{A}
+\pr{Which graph is a straight line for a projectile? \opts{$y$ against $t$}{speed against $t$}{$v_y$ against $t$}{$y$ against $x$}}{C. $v_y=v_{0y}-gt$.}
+\pr{A car rolls off a cliff at speed $v$ and lands a distance $D$ from the foot. At speed $2v$ it would land at \opts{$4D$}{$2D$}{$\sqrt2D$}{$D$}}{B. The time to fall is the same.}
+\pr{$x=4t$ and $y=t^2$. The equation of the path is \opts{$y=16x^2$}{$y=4x$}{$y=\frac{x^2}{4}$}{$y=\frac{x^2}{16}$}}{D. $t=\frac x4$.}
+\end{practice}

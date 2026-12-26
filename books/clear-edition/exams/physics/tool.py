@@ -100,7 +100,8 @@ def conv(name):
         elif t=='W':a=sp(r,4);o.append(f'\n\\world{{{a[0]}}}{{{a[1]}}}{{{a[2]}}}{{{a[3]}}}')
         elif t=='H':a=sp(r,2);o.append(f'\\storynote{{{a[0]}}}{{{a[1]}}}')
         elif t in 'QMXF':
-            if not tst and not inp:o.append('\n\\begin{practice}'+('[1]' if t=='F' or name.endswith('99') else ''));inp=True
+            if not tst and not inp:o.append('\n\\begin{practice}');inp=True
+            if not tst and t=='F' and inp!='F':o.append('\\end{practice}\n\n\\skill{Written questions}');inp='F'
             p,w=getpic();pp=(f'\\par\\vspace{{3pt}}{{\\centering {p}\\par}}\\vspace{{2pt}}') if p else ''
             pr+=1;nx=i<len(L) and L[i][0]=='='
             if t in 'MX':
@@ -125,7 +126,7 @@ def conv(name):
                 if not ok and '(' not in v and '#' not in v:print('  VALUE NOT PRINTED',name,v,'|',last[:90])
         elif t=='P':o.append('\\pic{'+r+'}')
         else:raise SystemExit(f'{name}: bad tag {t} {r[:60]}')
-    if inp:o.append('\\end{practice}')
+    if inp and inp!='F':o.append('\\end{practice}')
     out=f'exams/books/{name}.tex' if tst else f'exams/physics/{name}.tex'
     open(out,'w').write('\n'.join(o)+'\n')
     cf=f'exams/checks/physics_{name.replace("/","_")}.py'

@@ -1,0 +1,76 @@
+\input{exams/calculus/tools}\topic{1.6}{Infinite Limits and Vertical Asymptotes}
+
+\begin{definitions}
+\defn{Infinite limit}{$\lm xaf(x)=\infty$ means that $f(x)$ grows larger than every number as $x$ gets close to $a$. The limit is not a number, so it does not exist.}{}
+\defn{Vertical asymptote}{The line $x=a$, when $f(x)$ goes to $\infty$ or $-\infty$ from at least one side of $a$.}{}
+\end{definitions}
+
+\key{If the bottom goes to 0 and the top does \textbf{not} go to 0, the fraction goes to $\infty$ or $-\infty$. Find the sign on each side of $a$ to see which one.}
+
+\skill{Find the sign on each side}
+\exfig{Find both one-sided limits of $\dfrac{1}{x-2}$ at $x=2$.\tall}{
+\text{top}=1,\ \text{bottom}\to0 & The size of the fraction grows without end. \\
+x=2.01:\ \fr{1}{+0.01}=+ & Right of 2 the bottom is positive. \\
+\lm x{2^+}\fr1{x-2}=\infty &  \\
+x=1.99:\ \fr{1}{-0.01}=- & Left of 2 the bottom is negative. \\
+\lm x{2^-}\fr1{x-2}=-\infty & The line $x=2$ is a vertical asymptote.}{\gr{-1.4}{5.4}{-5.4}{5.4}{\addplot[domain=-1.4:1.95]{1/(x-2)};\addplot[domain=2.05:5.4]{1/(x-2)};\addplot[dashed,side,thin]coordinates{(2,-5.4)(2,5.4)};}}
+\exfig{Find $\lm x{-1}\dfrac{3}{(x+1)^2}$.\tall}{
+\text{top}=3,\ \text{bottom}\to0 & It goes to $\infty$ or $-\infty$. \\
+(x+1)^2>0\text{ on both sides} & A square is never negative. \\
+\lm x{-1}\fr3{(x+1)^2}=\infty & Both sides go up.}{\gr{-4.4}{2.4}{-.9}{9.4}{\addplot[domain=-4.4:-1.4]{3/(x+1)^2};\addplot[domain=-.6:2.4]{3/(x+1)^2};\addplot[dashed,side,thin]coordinates{(-1,-.9)(-1,9.4)};}}
+\ex{Find $\lm x{3^-}\dfrac{x+1}{x-3}$.\tall}{
+\text{top}\to4,\ \text{bottom}\to0^- & At $x=2.99$ the bottom is $-0.01$. \\
+\fr{+}{-}:\ -\infty & Positive over negative is negative.}
+\ex{Find $\lm x{0^+}\dfrac{x-5}{x^2+2x}$.\tall}{
+\fr{x-5}{x(x+2)}:\ \fr{-5}{0^+\cdot2} & Factor. Put $x=0.01$ in each factor to see its sign. \\
+-\infty & Negative over positive}
+
+\skill{Vertical asymptotes and holes}
+\ex{Find the vertical asymptotes and holes of $f(x)=\dfrac{x^2-x-2}{x^2-4}$.\tall}{
+\fr{(x-2)(x+1)}{(x-2)(x+2)} & Factor first. The bottom is 0 at $x=2$ and $x=-2$. \\
+x=2:\ \text{hole, height }\fr34 & $x-2$ cancels. $\frac{x+1}{x+2}=\frac34$ at 2. \\
+x=-2:\ \text{asymptote} & $x+2$ stays. The top is $-1$, not 0.}
+\ex{Is $x=0$ a vertical asymptote of $y=\dfrac{\sin x}{x}$?\tall}{
+\lm x0\fr{\sin x}{x}=1 & The top goes to 0 too, and the limit is a number. \\
+\text{no, a hole at }(0,1) & A zero in the bottom is not enough.}
+
+\skill{Logarithms and trig functions}
+\ex{Find $\lm x{0^+}\ln x$ and $\lm x{4^+}\ln(x-4)$.}{
+\lm x{0^+}\ln x=-\infty & $\ln0.001\approx-6.9$, $\ln0.000001\approx-13.8$ \\
+\lm x{4^+}\ln(x-4)=-\infty & $x-4\to0^+$. The asymptote is $x=4$.}
+\exfig{Find both one-sided limits of $\tan x$ at $x=\dfrac\pi2$.\tall}{
+\tan x=\fr{\sin x}{\cos x} & The top goes to 1. The bottom goes to 0. \\
+x<\fr\pi2:\ \infty & $\cos x>0$ just before $\frac\pi2$ \\
+x>\fr\pi2:\ -\infty & $\cos x<0$ just after $\frac\pi2$}{\gr[xtick={1.5708,3.1416},xticklabels={$\frac\pi2$,$\pi$},ytick={-4,4}]{-.7}{3.9}{-6}{6}{\addplot[domain=-.7:1.4]{tan(x)};\addplot[domain=1.75:3.9]{tan(x)};\addplot[dashed,side,thin]coordinates{(1.5708,-6)(1.5708,6)};}}
+
+\skill{Put it together}
+\ex{(Exam style) $f(x)=\dfrac{x+k}{x^2-x-6}$ has only one vertical asymptote. Find each possible $k$.\tall}{
+x^2-x-6=(x-3)(x+2) & Two zeros. One factor must cancel. \\
+k=-3\text{ or }k=2 & The top is $x-3$ or $x+2$.}
+\say{``$x=-2$ is a vertical asymptote because $\lm x{-2^+}f(x)=-\infty$.'' Use a limit in the reason. Do not say only ``the bottom is 0''.}
+\world{A camera lens}{telescope}{A lens has focal length 50 mm. For an object $d$ mm away, the image forms at $I=\dfrac{50d}{d-50}$ mm behind the lens. What happens as $d\to50^+$?}{The top goes to 2500 and the bottom goes to $0^+$, so $I\to\infty$. An object at 50 mm gives no image on any screen. That is why a lens cannot focus too close.}
+\storynote{John Wallis of England first printed the sign $\infty$ for infinity in 1655.}{Computers show ``divide by zero'' errors. Programmers test the bottom before they divide.}
+
+\begin{practice}
+\pr{Find $\lm x{5^+}\dfrac{1}{x-5}$.}{$\infty$}
+\pr{Find $\lm x{5^-}\dfrac{1}{x-5}$.}{$-\infty$}
+\pr{Find $\lm x{-4^+}\dfrac{-2}{x+4}$.}{$-\infty$}
+\pr{Find $\lm x{1^-}\dfrac{x}{x-1}$.}{$-\infty$}
+\pr{Find $\lm x{3^+}\dfrac{x-6}{x^2-9}$.}{$-\infty$}
+\pr{Find $\lm x7\dfrac{1}{(x-7)^2}$.}{$\infty$}
+\pr{Find $\lm x0\dfrac{-4}{x^4}$.}{$-\infty$}
+\pr{Find $\lm x{-2^+}\ln(x+2)$.}{$-\infty$}
+\pr{Find $\lm x{\pi^-}\csc x$.}{$\infty$}
+\pr{Find the vertical asymptotes of $\dfrac{x+1}{x^2-5x+6}$.}{$x=2$ and $x=3$}
+\pr{Find the vertical asymptotes and holes of $\dfrac{x^2-9}{x^2-2x-3}$.}{asymptote $x=-1$; hole $(3,\frac32)$}
+\pr{Is $x=0$ a vertical asymptote of $\dfrac{1-\cos x}{x}$? Give the reason.}{no; the limit at 0 is 0}
+\pr{Find the vertical asymptotes of $\sec x$ for $0<x<2\pi$.}{$x=\frac\pi2$ and $x=\frac{3\pi}2$}
+\pr{$\lm x{2^-}\dfrac{x+2}{x-2}$ is \opts{$1$}{$0$}{$-\infty$}{$\infty$}}{C}
+\pr{$\lm x{-3^+}\dfrac{x^2-1}{x+3}$ is \opts{$-\infty$}{$\infty$}{$0$}{$8$}}{B}
+\pr{Which line is a vertical asymptote of $y=\dfrac{x-1}{x^2-1}$? \opts{$x=-1$}{$x=1$}{$y=1$}{$y=0$}}{A}
+\pr{Which function has no vertical asymptote? \opts{$\ln x$}{$\dfrac{x}{x^2-1}$}{$\tan x$}{$\dfrac{x}{x^2+1}$}}{D}
+\pr{$\lm x3\dfrac{2-x}{(x-3)^2}$ is \opts{$\infty$}{$0$}{$-\infty$}{$-1$}}{C}
+\pr{$\lm xaf(x)=\infty$. Which is true? \optl{$f(a)$ must be 0.}{$f$ has a hole at $x=a$.}{The line $y=a$ is a horizontal asymptote.}{The line $x=a$ is a vertical asymptote.}}{D}
+\pr{$f(x)=\dfrac{x^2-kx}{x-4}$ has a hole at $x=4$. Then $k$ is \opts{$-4$}{$4$}{$0$}{$16$}}{B}
+\pr{As $x\to0^+$, which goes to $-\infty$? \opts{$\ln x$}{$\dfrac{1}{x^2}$}{$e^x$}{$\dfrac1x$}}{A}
+\end{practice}

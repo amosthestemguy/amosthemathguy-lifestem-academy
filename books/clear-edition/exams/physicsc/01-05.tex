@@ -1,0 +1,97 @@
+\input{exams/physicsc/pc}
+\topic{1.5}{Relative Motion}
+
+\begin{definitions}
+\defn{Reference frame}{The place from which motion is measured, with its own origin and axes.}{}
+\defn{Relative velocity}{The velocity of one object as seen from another.}{}
+\defn{Inertial frame}{A frame that does not accelerate. Newton's laws work in it.}{}
+\end{definitions}
+
+\key{$\V v_{AC}=\V v_{AB}+\V v_{BC}$. Read $\V v_{AB}$ as ``the velocity of $A$ measured by $B$.'' The inside letters match and drop out. Also $\V v_{BA}=-\V v_{AB}$.}
+
+\skill{One dimension}
+\fx{A train moves east at 20~m/s. A passenger walks west inside it at 1.5~m/s. Find the velocity of the passenger measured from the ground.}{
+v_{PT}=-1.5,\ v_{TG}=+20 & \kn $P$ passenger, $T$ train, $G$ ground. East is $+$.\\
+v_{PG}=v_{PT}+v_{TG} & \lw The inside letter $T$ drops out.\\
+=-1.5+20=18.5\un{m/s} & \nm\\
+18.5\un{m/s}\text{ east} & \\
+v_{PT}=0:\ v_{PG}=20 & \ck A seated passenger moves with the train.}{\begin{tikzpicture}[scale=.8]\grd{0}{4.3}{0}\draw[bk](.3,.12)rectangle(3.7,1.35);\draw[ln](.8,.1)circle(.1)(3.2,.1)circle(.1);\fill[navy](2.1,.85)circle(.1);\draw[navy,thick](2.1,.75)--(2.1,.35);\draw[F](2,.6)--(1.2,.6)node[lb,above right]{1.5};\draw[vv](1.2,1.7)--(3.4,1.7)node[lb,above left]{20 m/s};\end{tikzpicture}}
+%! 18.5 ~ 20-1.5
+\ex{Car $A$ moves at $+30$ m/s and car $B$ at $+22$ m/s. Find the velocity of $B$ as seen from $A$.}{
+v_{BA}=v_{BG}+v_{GA} & The letters $G$ drop out.\\
+v_{GA}=-v_{AG}=-30 & Turning the letters around changes the sign.\\
+v_{BA}=22-30=-8\un{m/s} & From $A$, car $B$ seems to move backward.\\
+v_{AB}=+8\un{m/s} & \ck The opposite view has the opposite sign.}
+%! -8 ~ 22-30
+\ex{Two trains 1.2~km apart move toward each other at 25~m/s and 35~m/s. When do they meet?}{
+v\inb{rel}=25+35=60\un{m/s} & Seen from one train, the other comes at 60~m/s.\\
+t=\frac{1200}{60}=20\un{s} & One moving object is easier than two.}
+%! 20 ~ 1200/60
+
+\skill{Two dimensions: boats and planes}
+\fx{A river 120~m wide flows east at 3.0~m/s. A boat points straight north. Its speed in still water is 4.0~m/s. Find its velocity from the shore, and how far downstream it lands.}{
+\V v_{BS}=\V v_{BW}+\V v_{WS} & \lw $B$ boat, $W$ water, $S$ shore\\
+=3.0\ih+4.0\jh & \kn The water carries it east.\\
+v=\sqrt{3.0^2+4.0^2}=5.0\un{m/s} & \nm\\
+\theta=\tan^{-1}\tfrac{4.0}{3.0}=53^\circ & North of east\\
+t=\frac{120}{4.0}=30\un{s} & Only the north part crosses the river.\\
+3.0(30)=90\un{m} & \ck With no current it would land straight across.}{\begin{tikzpicture}[scale=.8]\fill[c2!10](0,0)rectangle(4,2.9);\draw[ln](0,0)--(4,0)(0,2.9)--(4,2.9);\draw[vv](.7,0)--(.7,2.9);\draw[vv](.7,2.9)--(2.87,2.9);\draw[F](.7,0)--(2.87,2.9);\node[lb,left] at (.68,1.5){4.0};\node[lb,above] at (1.8,2.95){3.0};\node[lb,right] at (1.9,1.4){$\V v_{BS}$};\node[lb] at (3.3,.35){water $\to$};\end{tikzpicture}}
+%! 5.0 ~ hypot(3,4); 53 ~~ degrees(atan(4/3)); 30 ~ 120/4; 90 ~ 3*30
+\fx{The same boat wants to land straight across. In which direction must it point, and how long does it take?}{
+4.0\sin\phi=3.0 & The west part of the boat's velocity must cancel the current.\\
+\phi=\sin^{-1}0.75=48.6^\circ & West of north (upstream)\\
+v_y=\sqrt{4.0^2-3.0^2}=2.65\un{m/s} & What is left to cross with\\
+t=\frac{120}{2.65}=45\un{s} & Longer than 30~s\\
+v_W\ge4.0:\ \text{impossible} & \ck If the current is as fast as the boat, it cannot go straight across.}{\begin{tikzpicture}[scale=.8]\fill[c2!10](-2.6,0)rectangle(1.4,2.4);\draw[ln](-2.6,0)--(1.4,0)(-2.6,2.4)--(1.4,2.4);\draw[vv](0,0)--(-2.25,1.98)node[lb,above right]{4.0};\draw[vv](-2.25,1.98)--(0,1.98)node[lb,right]{3.0};\draw[F](0,0)--(0,1.98);\draw[ld](0,.6)arc(90:138.6:.6);\node[lb] at (-.32,.8){$\phi$};\node[lb,right] at (.05,.9){$v_y$};\end{tikzpicture}}
+%! 48.6 ~ degrees(asin(.75)); 2.65 ~ sqrt(7); 45 ~~ 120/sqrt(7)
+\ex{A plane flies at 200~m/s relative to the air, pointing east. The wind blows north at 40~m/s. Find the ground speed and direction.}{
+v=\sqrt{200^2+40^2}=204\un{m/s} & The two parts make a right angle.\\
+\tan^{-1}\frac{40}{200}=11.3^\circ\text{ north of east} & }
+%! 204 ~ hypot(200,40); 11.3 ~ degrees(atan(.2))
+\ex{Object $A$ moves at $(5\ih+2\jh)$ m/s and object $B$ at $(\ih-4\jh)$ m/s. Find the velocity of $A$ as seen from $B$.}{
+\V v_{AB}=\V v_{AG}-\V v_{BG} & ``Seen from $B$'': subtract $\V v_B$.\\
+=(5-1)\ih+(2+4)\jh=4\ih+6\jh & Subtract each part.}
+
+\skill{Which quantities change with the frame?}
+\wx{A ball is thrown straight up inside a bus that moves at constant velocity. Compare what a rider and a person on the street see.}{
+Rider: straight up and down & The ball has no sideways velocity in the bus frame.\\
+Street: a parabola & It also moves forward with the bus.\\
+Both measure the same acceleration, $g$ down. & The bus velocity is constant. Its derivative is 0.\\
+Both use Newton's laws correctly. & Both frames are inertial.}
+\ex{Prove that acceleration is the same in frames $B$ and $C$ if $\V v_{BC}$ is constant.}{
+\V v_{AC}=\V v_{AB}+\V v_{BC} & Start with the rule for velocity.\\
+\frac{d\V v_{AC}}{dt}=\frac{d\V v_{AB}}{dt}+0 & Take the derivative. A constant has derivative 0.\\
+\V a_{AC}=\V a_{AB} & }
+\ex{(Exam style) A bolt falls from the ceiling of an elevator 2.7~m high. The elevator accelerates up at 2.0~m/s\textsuperscript{2}. How long does the bolt take to reach the floor?}{
+a_{BE}=a_{BG}-a_{EG} & $B$ bolt, $E$ elevator, $G$ ground. Up is $+$.\\
+=-10-2.0=-12\un{m/s^2} & Seen from the elevator, the bolt falls faster.\\
+t=\sqrt{\frac{2(2.7)}{12}}=0.67\un{s} & At the start, the bolt is at rest in the elevator frame.}
+%! 0.67 ~ sqrt(5.4/12)
+
+\world{Moving walkway, Atlanta airport}{running-shoe}{A walkway moves at 0.80~m/s. You walk on it at 1.4~m/s in the same direction. How long do you need for 110~m?}{$v=1.4+0.80=2.2$ m/s. $t=\frac{110}{2.2}=50$ s. Without the walkway you need 79~s.}
+%! 50 ~ 110/2.2; 79 ~~ 110/1.4
+\storynote{In his book of 1632, Galileo described butterflies and dripping water inside the closed cabin of a ship. Nothing they do can tell you whether the ship is at rest or sailing smoothly.}{Air traffic control uses ground speed. Pilots watch air speed, because the wings feel only the air.}
+
+\begin{practice}
+\pr{A truck moves at 18~m/s east. A dog in it runs east at 3~m/s relative to the truck. Find its velocity from the ground.}{21~m/s east}
+\pr{$v_{AG}=12$ m/s and $v_{BG}=-7$ m/s. Find $v_{AB}$.}{19~m/s}
+\pr{Two runners 300~m apart run toward each other at 5~m/s and 7~m/s. When do they meet?}{25~s}
+\pr{A police car at 40~m/s follows a car at 32~m/s that is 160~m ahead. How long does it need to catch it?}{20~s}
+\pr{A boat points north at 6.0~m/s in still water. The current is 2.5~m/s east. Find its speed from the shore.}{6.5~m/s}
+\pr{That river is 90~m wide. How long does the crossing take?}{15~s}
+\pr{How far downstream does the boat land?}{37.5~m}
+\pr{A swimmer moves at 1.3~m/s in still water. The current is 0.50~m/s. She swims so that she goes straight across. Find her speed from the shore.}{1.2~m/s}
+\pr{Rain falls straight down at 8.0~m/s. A bus moves at 15~m/s. Find the angle of the rain from the vertical, as seen from the bus.}{$62^\circ$}
+\pr{$\V v_{AG}=3\ih$ and $\V v_{BG}=4\jh$ in m/s. Find the speed of $A$ seen from $B$.}{5~m/s}
+\pr{A person walks up a stopped escalator in 60~s. Standing still, the moving escalator takes 30~s. How long does walking on the moving escalator take?}{20~s}
+%! 21 ~ 18+3; 19 ~ 12+7; 25 ~ 300/12; 20 ~ 160/8; 6.5 ~ hypot(6,2.5); 15 ~ 90/6; 37.5 ~ 2.5*15; 1.2 ~ sqrt(1.3**2-.25); 62 ~~ degrees(atan(15/8)); 5 ~ hypot(3,4); 20 ~ 1/(1/60+1/30)
+\pr{Which equation is right? \opts{$\V v_{AC}=\V v_{AB}+\V v_{BC}$}{$\V v_{AC}=\V v_{AB}\times\V v_{BC}$}{$\V v_{AC}=\V v_{BA}+\V v_{BC}$}{$\V v_{AC}=\V v_{AB}-\V v_{BC}$}}{A. The inside letters match.}
+\pr{A boat always points straight across a river. If the current becomes faster, the crossing time \opts{increases}{decreases}{becomes 0}{stays the same}}{D. The current has no part across the river.}
+\pr{Two cars have the same velocity. Seen from one, the other \opts{moves at twice the speed}{is at rest}{speeds up}{moves backward}}{B}
+\pr{Which measure is the same in every inertial frame? \opts{kinetic energy}{velocity}{acceleration}{displacement}}{C}
+\pr{A plane must fly due north. The wind blows from the west. The pilot must point the plane \opts{east of north}{west of north}{due north}{due west}}{B. The wind pushes it east, so it must point partly west.}
+\pr{A ball is dropped from the mast of a ship that moves at constant velocity. Without air resistance it lands \opts{at the foot of the mast}{in the sea}{in front of the mast}{behind the mast}}{A. The ball keeps the forward velocity of the ship.}
+\pr{A river flows at 5~m/s. A boat can do 4~m/s in still water. The boat \opts{lands straight across if it points north}{cannot reach the other side}{cannot land straight across}{lands straight across if it points upstream}}{C. It can still cross, but it drifts.}
+\pr{Two bikes leave one point at right angles, at 6~m/s and 8~m/s. Their distance apart grows at \opts{14~m/s}{7~m/s}{2~m/s}{10~m/s}}{D. The relative speed is $\sqrt{6^2+8^2}$.}
+\pr{An elevator goes up at a constant 3~m/s. A ball dropped inside has an acceleration, seen from the elevator, of \opts{7~m/s\textsuperscript{2} down}{0}{13~m/s\textsuperscript{2} down}{10~m/s\textsuperscript{2} down}}{D. Constant velocity does not change acceleration.}
+\end{practice}

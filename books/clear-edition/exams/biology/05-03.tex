@@ -1,0 +1,87 @@
+\input{exams/biology/bio}
+\topic{5.3}{Two Traits and Probability}
+
+\begin{definitions}
+\defn{Dihybrid cross}{A cross that follows two genes at once, such as $RrYy\times RrYy$.}{}
+\defn{Law of independent assortment}{Genes on different chromosomes go into gametes independently of each other.}{}
+\defn{Independent events}{Events where one does not change the chance of the other.}{}
+\defn{$\text{F}_1$ and $\text{F}_2$}{$\text{F}_1$ is the first generation of young from a cross. $\text{F}_2$ comes from crossing the $\text{F}_1$ with each other.}{}
+\end{definitions}
+
+\key{Do one gene at a time. Then multiply. \ \textbf{And} means multiply. \ \textbf{Or} (one or the other, not both) means add.}
+
+\skill{Find the gametes}
+\bx{List the gametes of $RrYy$.}{
+$R$ with $Y$, $R$ with $y$, $r$ with $Y$, $r$ with $y$ & Take one letter from each pair.\\
+$RY,\ Ry,\ rY,\ ry$ & $2\times2=4$ kinds, each $\frac14$}
+\bx{List the gametes of $RRYy$.}{
+$RY,\ Ry$ & $RR$ gives only $R$: $1\times2=2$ kinds}
+\bx{How many kinds of gametes does $AaBbCCDd$ make?}{
+$2\times2\times1\times2=8$ & Multiply. A homozygous pair counts as 1.}
+
+\skill{The 9 : 3 : 3 : 1 ratio}
+\bfig[.44]{Round ($R$) is dominant to wrinkled. Yellow ($Y$) is dominant to green. Cross $RrYy\times RrYy$.}{
+Round, yellow ($R\_Y\_$): 9 & The blank means either allele.\\
+Round, green ($R\_yy$): 3 & \\
+Wrinkled, yellow ($rrY\_$): 3 & \\
+Wrinkled, green ($rryy$): 1 & Total 16. Count the shades in the picture.}{\begin{tikzpicture}[scale=.76]
+\foreach \a [count=\i from 0] in {RY,Ry,rY,ry}{\node[font=\scriptsize\bfseries,text=orange] at (\i+.5,4.25){$\a$};\node[font=\scriptsize\bfseries,text=orange] at (-.35,3.5-\i){$\a$};}
+\foreach \r/\c in {0/0,0/1,0/2,0/3,1/0,1/2,2/0,2/1,3/0}\fill[c7!35](\c,3-\r)rectangle++(1,1);\foreach \r/\c in {1/1,1/3,3/1}\fill[c6!35](\c,3-\r)rectangle++(1,1);\foreach \r/\c in {2/2,2/3,3/2}\fill[c2!22](\c,3-\r)rectangle++(1,1);
+\foreach \t [count=\n from 0] in {RRYY,RRYy,RrYY,RrYy,RRYy,RRyy,RrYy,Rryy,RrYY,RrYy,rrYY,rrYy,RrYy,Rryy,rrYy,rryy}{\pgfmathtruncatemacro\r{\n/4}\pgfmathtruncatemacro\c{mod(\n,4)}\node[font=\fontsize{5.6}{6}\selectfont] at (\c+.5,3.5-\r){$\t$};}
+\draw[navy](0,0)grid(4,4);\end{tikzpicture}}
+\bx{Get the same numbers by multiplying.}{
+Round: $\frac34$. Yellow: $\frac34$. & $Rr\times Rr$ and $Yy\times Yy$, one at a time\\
+Round and yellow: $\frac34\cdot\frac34=\frac9{16}$ & And: multiply.\\
+Round and green: $\frac34\cdot\frac14=\frac3{16}$ & \\
+Wrinkled and green: $\frac14\cdot\frac14=\frac1{16}$ & No big square is needed.}
+
+\skill{Multiply your way through}
+\bx{Cross $AaBb\times Aabb$. Find the chance of $aabb$.}{
+$Aa\times Aa$: $aa=\frac14$ & First gene\\
+$Bb\times bb$: $bb=\frac12$ & Second gene\\
+$\frac14\cdot\frac12=\frac18$ & Multiply.}
+\bx{Cross $AaBbCc\times AaBbCc$. Find the chance of $AABbcc$.}{
+$\frac14\cdot\frac12\cdot\frac14=\frac1{32}$ & $AA=\frac14$, $Bb=\frac12$, $cc=\frac14$}
+\bx{Cross $AaBb\times aabb$ (a test cross). Find the phenotype ratio.}{
+$A$ or not: $1:1$. $B$ or not: $1:1$. & \\
+$1:1:1:1$ & Four kinds, each $\frac14$}
+
+\skill{Or, at least one}
+\bx{Cross $Aa\times Aa$. Find the chance that a child is $AA$ or $aa$.}{
+$\frac14+\frac14=\frac12$ & Or: add. A child cannot be both.}
+\bx{Two $Aa$ parents have 3 children. Find the chance that at least one is $aa$.}{
+None is $aa$: $\frac34\cdot\frac34\cdot\frac34=\frac{27}{64}$ & First find the opposite.\\
+At least one: $1-\frac{27}{64}=\frac{37}{64}$ & Take it from 1. About 58\%}
+\bx{Two $Aa$ parents have 3 children. Find the chance that exactly one is $aa$.}{
+One order: $\frac14\cdot\frac34\cdot\frac34=\frac9{64}$ & Affected child first\\
+There are 3 orders: $3\cdot\frac9{64}=\frac{27}{64}$ & It could be the 1st, 2nd or 3rd child.}
+\bx{(Exam style) $\text{F}_1$ plants, all purple and tall, are crossed with each other. The $\text{F}_2$ are 272 purple tall, 91 purple short, 89 white tall, 28 white short. Are the genes on different chromosomes?}{
+Total 480. Expected $9:3:3:1$ gives $270,\,90,\,90,\,30$. & $480\div16=30$. Then $30\times9$, $30\times3$, $30\times3$, 30\\
+The counts are close. & \\
+Yes, they assort independently. & If they were linked, the parent types would be too many.}
+
+\world{Lima, Peru}{farmer}{A farmer has potatoes that are heterozygous for two traits, $DdEe$: $D$ gives resistance to a disease, and $E$ gives good size. The farmer crosses two of them and grows 800 seeds. About how many plants are both resistant and large?}{$\frac9{16}\times800=450$ plants.}
+\storynote{Mendel studied seven traits of peas. He first made sure that each kind of plant bred true, which took him two years. Then he crossed them and followed two traits at a time.}{Plant breeders plan crosses this way to bring several good traits into one crop.}
+
+\begin{practice}
+\pr{How many kinds of gametes does $AaBB$ make?}{2}
+\pr{How many kinds of gametes does $AaBbCc$ make?}{8}
+\pr{List the gametes of $aaBb$.}{$aB$ and $ab$}
+\pr{Cross $AaBb\times AaBb$. Find the chance of $aabb$.}{$\frac1{16}$}
+\pr{Cross $AaBb\times AaBb$. Find the chance of $AaBb$.}{$\frac14$}
+\pr{Cross $AaBb\times AaBb$. Find the chance of both dominant traits.}{$\frac9{16}$}
+\pr{Cross $AaBb\times aaBb$. Find the chance of $aabb$.}{$\frac18$}
+\pr{Cross $AABb\times aaBb$. Find the chance of both dominant traits.}{$\frac34$}
+\pr{Cross $AaBbCc\times aabbcc$. Find the chance of $aabbcc$.}{$\frac18$}
+\pr{Cross $AaBb\times AaBb$ gives 320 young. About how many show both recessive traits?}{20}
+\pr{Two $Aa$ parents have 2 children. Find the chance that at least one is $aa$.}{$\frac7{16}$}
+\pr{A chance of $\frac12$ and an independent chance of $\frac13$ must both happen. Find the chance.}{$\frac16$}
+\pr{In $RrYy\times RrYy$, the chance of a plant that is $R\_yy$ is \opts{$\frac9{16}$}{$\frac3{16}$}{$\frac1{16}$}{$\frac14$}}{B}
+\pr{Independent assortment happens because \opts{pairs line up in random order in metaphase I}{sister chromatids are the same}{DNA is copied twice}{gametes are diploid}}{A}
+\pr{A cross gives $1:1:1:1$. The parents could be \opts{$AABb\times AABb$}{$AABB\times aabb$}{$AaBb\times AaBb$}{$AaBb\times aabb$}}{D}
+\pr{$AaBbCcDd$ is crossed with itself. The chance of $aabbccdd$ is \opts{$\frac1{16}$}{$\frac18$}{$\frac1{256}$}{$\frac1{64}$}}{C}
+\pr{The $\text{F}_1$ of $AABB\times aabb$ is \opts{all $AABb$}{half $AABB$, half $aabb$}{all $AaBb$}{$9:3:3:1$}}{C}
+\pr{A couple's chance of a child with condition 1 is $\frac14$, and with condition 2 is $\frac12$. The genes are independent. The chance of neither is \opts{$\frac38$}{$\frac34$}{$\frac18$}{$\frac14$}}{A. $\frac34\cdot\frac12$}
+\pr{In which case would $9:3:3:1$ \emph{not} be expected from $AaBb\times AaBb$? \opts{both traits have full dominance}{the genes are on chromosomes 1 and 2}{there are many young}{the genes sit close together on one chromosome}}{D}
+\pr{A gene for color and a gene for shape are independent. $\frac34$ of the young are red and $\frac34$ are round. Of 160 young, about how many are red and round? \opts{10}{30}{90}{120}}{C}
+\end{practice}

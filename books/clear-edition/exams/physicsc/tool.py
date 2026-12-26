@@ -47,7 +47,9 @@ def expand(path):
         L='ABCD'[p.index(o[0])];body=q+' \\opts'+''.join('{'+x+'}' for x in p);ans=L+(f'. {why}' if why else '')
         s=s[:m.start()]+(f'\\q{{{T[tp]}}}{{{body}}}{{{ans}}}' if k else f'\\pr{{{body}}}{{{ans}}}')+s[e:];n+=1
     s=re.sub(r'\\tp\{(\d\d-\d\d)\}',lambda m:T.get(m[1],m[0]),s)
-    if n:open(path,'w').write(s)
+    U=r'(?:km|cm|mm|nm|m|s|ms|kg|g|N|J|kJ|W|kW|V|A|mA|C|T|H|F|Pa|rad|rev|Hz|h|min|L|N/m|m/s|rad/s|kg/m)'
+    z='\n'.join(l if l.lstrip().startswith('%') or 'draw' in l else re.sub(r'(?<=\d) (?='+U+r'(?![A-Za-z]))','~',l) for l in s.split('\n'))
+    if n or z!=s:open(path,'w').write(z)
 H='''# Made by exams/physicsc/tool.py from the %%! lines in %s. Each near(printed, computed) recomputes a printed number.
 from math import *
 import sympy as sp
@@ -86,7 +88,7 @@ def build(path):
     L=r.stdout.decode('latin1');e='\n'.join(sorted(set(re.findall(r'(?m)^(?:\S+:\d+:.*|!.*|.*Undefined.*|.*not found.*|Overfull .hbox \((?:[5-9]|\d\d+)[.\d]*pt.*)$',L)))[:12])
     if e:print(e)
     for f in glob.glob(f'out/{n}-*.png'):os.remove(f)
-    subprocess.run(f'pdftoppm -r 72 -png out/{n}.pdf out/{n}',shell=True)
+    subprocess.run(f'pdftoppm -r 64 -png out/{n}.pdf out/{n}',shell=True)
     ex=len(re.findall(r'\\(?:ex|fx|wx|wf)\b',s));pr=len(re.findall(r'\\pr\b|\\q\{',s));mc=len(re.findall(r'\\opts',s))
     pg=len(glob.glob(f'out/{n}-*.png'));key=''.join(re.findall(r'\}\{([ABCD])(?=[.}])',s))
     fl=' '.join(x for x,y in((f'FEW EX',ex<10),('FEW PR',pr<20),('FEW MC',mc<8)) if y and '-99' not in path and 'books' not in path)
@@ -96,6 +98,6 @@ if __name__=='__main__':
         p=a if a.endswith('.tex') else f'exams/physicsc/{a}.tex'
         try:expand(p);build(p)
         except AssertionError as x:print(p,'ERROR',x)
-    P=[x for a in sys.argv[1:] for x in sorted(glob.glob('out/pc_'+name(a if a.endswith('.tex') else a+'.tex')+'-*.png'))]
+    P=[x for a in sys.argv[1:] for x in sorted(glob.glob('out/pc_'+name(a if a.endswith('.tex') else a+'.tex')+'-*.png'))[:None if '-99' in a or 'books' in a else -1]]
     for f in glob.glob('out/pcm_*.png'):os.remove(f)
-    for i in range(0,len(P),6):subprocess.run(['montage']+P[i:i+6]+['-tile','3x','-geometry','+3+3','-background','#999',f'out/pcm_{i//6}.png'])
+    for i in range(0,len(P),8):subprocess.run(['montage']+P[i:i+8]+['-tile','4x','-geometry','+3+3','-background','#999',f'out/pcm_{i//8}.png'])

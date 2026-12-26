@@ -52,3 +52,13 @@ They rest on weaker sources or on general knowledge.
 - **Wording to approve:** Vol 1 1.8, Vol 2 106 and 111 each say in one sentence that Galton or Pearson promoted eugenics.
 - **Links:** a few museum, Census Bureau, BLS and Cambridge links refused our automatic check. Click each once.
 - **Euler quotations** were taken from a scan of the 1822 translation. Compare the longer ones with the printed page.
+
+## 26 December 2026: Primary 1 to 6, SS 1 to SS 3, Volumes 2 and 3 (draft)
+
+For a person to review:
+- **History and world facts (Primary, SS):** 114 claims checked, 5 corrected; sources are in `ss/FACTS.md`. Many links are Wikipedia because some museum and encyclopedia pages were blocked. Still disputed: Harrison's 5 seconds, who first used the word "integral", the shoreline in the Dido story. General "used today" lines were not checked one by one.
+- **SS tax, withholding and duty rates** are practice rates, not current law. Exchange rates and prices in Primary are practice values.
+- **Practice paper times** (NECO style, JAMB style, Common Entrance style) are suggestions. Check them against this year's instructions.
+- **SS papers judged by hand, not by code:** A10, B12, B39, theory B5 (c) and (d).
+- **Volume 3 stories used in SS** keep some American spelling.
+- **Mistakes found in the older books and not carried over:** Primary lesson 99 Extra 11 and lesson 98 Extra 14 describe shapes that cannot exist; Primary lesson 65 Problem 12, lesson 126 Practice 5 and lesson 128 Practice 5 point to the wrong problem; SS lesson 6 should say log 4 = 0.6021.

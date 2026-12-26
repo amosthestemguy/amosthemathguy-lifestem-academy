@@ -1,0 +1,102 @@
+\input{exams/physicsc/pc}
+\topic{2.2}{Forces, Free-Body Diagrams, and Newton's Third Law}
+
+\begin{definitions}
+\defn{Force}{A push or a pull of one object on another. It is a vector, measured in newtons (N).}{}
+\defn{Free-body diagram}{A dot for the object, with one arrow for each force that acts on it. The arrows start on the dot.}{}
+\defn{Normal force}{$N$: the push of a surface, at a right angle to the surface.}{}
+\defn{Tension}{$T$: the pull of a rope or string, along the rope.}{}
+\defn{Third-law pair}{Two forces of the same kind that two objects put on each other.}{}
+\end{definitions}
+
+\key{Every force needs two objects: \textbf{the force on $A$ by $B$}. Newton's third law: $\V F\inb{on A by B}=-\V F\inb{on B by A}$. The two forces are equal and opposite, and they act on \emph{different} objects.}
+
+\skill{Draw a free-body diagram}
+\wf{A book rests on a table. Draw its free-body diagram.}{
+Choose the object: the book & Draw it as a dot.\\
+What touches it? The table. & Touching gives a \emph{contact} force: the normal force $N$, up.\\
+What pulls from far away? The Earth. & Gravity $mg$, down\\
+Two arrows of equal length & The book does not accelerate.\\
+Every arrow has a name and a source. & \ck If you cannot say which object makes a force, the force is not real.}{\fbd{90/1.15/$N$,270/1.15/$mg$}}
+\wf{A box is pulled to the right by a rope along a rough floor. Draw its free-body diagram.}{
+Rope: $T$ to the right & Along the rope\\
+Floor: $N$ up & At a right angle to the floor\\
+Floor: friction $f$ to the left & Along the floor, against the sliding\\
+Earth: $mg$ down & \\
+No arrow for ``the motion'' & Velocity is not a force.}{\fbd{0/1.4/$T$,90/1.05/$N$,180/.75/$f$,270/1.05/$mg$}}
+\wf{A box slides down a rough slope. Draw its free-body diagram.}{
+Earth: $mg$ straight down & Not into the slope\\
+Slope: $N$ at a right angle to the slope & Not straight up\\
+Slope: $f$ up along the slope & It slides down, so friction points up the slope.\\
+On the exam, do not draw the components of $mg$ on the diagram. & Components are not extra forces. Draw them in a second picture.}{\slp{\draw[F](c)--++(0,-1.5)node[lb,below]{$mg$};\draw[F](c)--++(120:1.3)node[lb,above]{$N$};\draw[F](c)--++(30:.95)node[lb,above]{$f$};}}
+\wf{A lamp hangs from two ropes. Draw the free-body diagram of the knot.}{
+$T_1$ up and left, along rope 1 & One arrow for each rope\\
+$T_2$ up and right, along rope 2 & The steeper rope has the greater tension.\\
+$T_3$ down & Lamp cord. It equals the weight of the lamp.}{\fbd{150/1.05/$T_1$,60/1.5/$T_2$,270/1.4/$T_3$}}
+\wf{A ball is in the air after a kick. Draw its free-body diagram without air resistance.}{
+Earth: $mg$ down & The only force\\
+No force from the foot & The foot no longer touches the ball.\\
+The velocity can point anywhere. & Force shows the change in velocity, not the velocity.}{\fbd{270/1.2/$mg$}}
+
+\skill{Third-law pairs}
+\wx{A book rests on a table. Find the pair of each force on the book.}{
+$N$: force on the book by the table & Say it in full.\\
+Its pair: force on the table by the book & Swap the two objects. The kind of force stays the same.\\
+$mg$: force on the book by the Earth & \\
+Its pair: force on the Earth by the book & The book pulls the Earth up.\\
+$N$ and $mg$ are \emph{not} a pair. & \ck Both act on the book. A pair never acts on the same object.}
+\wx{A truck of mass 4000~kg hits a car of mass 1000~kg. Compare the forces and the accelerations.}{
+Forces: equal in size & Third law. It is always true, even in a crash.\\
+Directions: opposite & \\
+Accelerations: the car has 4 times as much & Same force, one fourth of the mass\\
+People in the car are hurt more. & That comes from acceleration, not from a larger force.}
+\wx{A horse pulls a cart. The cart pulls the horse back with an equal force. Why does the cart move?}{
+Look only at forces on the cart. & Free-body diagram of the cart alone\\
+Horse pulls it forward. Friction pulls it back. & These two are not a pair. They need not be equal.\\
+It speeds up if the pull is greater than the friction. & The backward force of the cart acts on the horse, not on the cart.}
+\fx{Blocks $A$ (3.0~kg) and $B$ (2.0~kg) touch on a smooth floor. A force $F=20$ N pushes $A$. Find the force of $A$ on $B$ and of $B$ on $A$.}{
+a=\frac{F}{m_A+m_B} & Both blocks as one system\\
+a=\frac{20}{5.0}=4.0\un{m/s^2} & \\
+F\inb{on B by A}=m_Ba=8.0\un{N} & It is the only horizontal force on $B$.\\
+F\inb{on A by B}=8.0\un{N}\text{, left} & Third law\\
+20-8.0=12=3.0(4.0) & \ck The forces on $A$ fit too.}{\begin{tikzpicture}[scale=.9]\grd{0}{4}{0}\draw[bk](1,0)rectangle(2.2,.9)node[pos=.5]{$A$};\draw[bk](2.2,0)rectangle(3,.7)node[pos=.5]{$B$};\draw[F](.1,.45)--(1,.45);\node[lb] at (.5,.72){20 N};\end{tikzpicture}}
+%! 4.0 ~ 20/5; 8.0 ~ 2*4; 12 ~ 3*4
+\fx{A 60~kg person stands on a scale in an elevator that accelerates up at 2.0~m/s\textsuperscript{2}. What does the scale read?}{
+\text{scale reads }N & By the third law, the person pushes the scale with the same size of force.\\
+N-mg=ma & Up is $+$.\\
+N=m(g+a) & \sv\\
+=60(12)=720\un{N} & \nm The weight is 600~N.\\
+a=-g:\ N=0 & \ck In free fall the scale reads 0.}{\fbd{90/1.35/$N$,270/1.1/$mg$}\quad\begin{tikzpicture}\draw[vv](0,-.6)--(0,.6);\node[lb,right] at (.05,0){$a$};\end{tikzpicture}}
+%! 720 ~ 60*12
+\wx{(Exam style) A student says: ``When I push a heavy box and it does not move, the box pushes me less than I push it.'' Correct the student.}{
+The two pushes are equal and opposite. & Third law, always\\
+The box does not move because floor friction on the box is equal to your push. & Those two forces both act on the box.\\
+Net force on the box: 0 & That is the first law, not the third.}
+
+\world{Rowing on the Charles River, Boston}{sailboat}{An oar pushes the water back with 300~N. Boat and rower have a mass of 120~kg, and water resistance is 60~N. Find the acceleration.}{The water pushes the oar forward with 300~N. $a=\frac{300-60}{120}=2.0$ m/s\textsuperscript{2}.}
+%! 2.0 ~ 240/120
+\storynote{Isaac Newton printed his three laws of motion in 1687 in the book \emph{Principia}. He tested the third law with two hanging balls that hit each other.}{A rocket pushes gas backward. The gas pushes the rocket forward, even in empty space.}
+
+\begin{practice}
+\pr{Name the forces on a lamp that hangs at rest from one cord.}{tension up, gravity down}
+\pr{The Earth pulls an apple with 2~N. With what force does the apple pull the Earth?}{2~N, up}
+\pr{A box is at rest on a slope. How many forces act on it?}{three: gravity, normal force, friction}
+\pr{Name the pair of ``the force on the floor by the tire.''}{the force on the tire by the floor}
+\pr{A 5.0~kg box rests on level ground. Find $N$.}{50~N}
+\pr{You push down on that box with 20~N. Find $N$.}{70~N}
+\pr{A rope pulls that box up with 20~N. It stays on the ground. Find $N$.}{30~N}
+\pr{A 70~kg person stands in an elevator that accelerates down at 1.0~m/s\textsuperscript{2}. Find $N$.}{630~N}
+\pr{Blocks of 1.0~kg and 4.0~kg touch. A 15~N force pushes the 1.0~kg block. Find the force between the blocks.}{12~N}
+\pr{The same force pushes the 4.0~kg block instead. Find the force between the blocks.}{3.0~N}
+\pr{A skater of 50~kg pushes a skater of 75~kg. The 75~kg skater accelerates at 2.0~m/s\textsuperscript{2}. Find the acceleration of the other.}{3.0~m/s\textsuperscript{2} the other way}
+%! 50 ~ 50; 70 ~ 50+20; 30 ~ 50-20; 630 ~ 70*9; 12 ~ 4*3; 3.0 ~ 1*3; 3.0 ~ 150/50
+\pr{A ball rises after it leaves your hand. Without air resistance the forces on it are \opts{gravity only}{gravity and the force of the hand}{gravity and an upward force that becomes smaller}{none at the top}}{A}
+\pr{Which two forces are a third-law pair? \opts{gravity on a book; the normal force on the book}{the Earth pulls a ball down; the ball pulls the Earth up}{two people who push one box from both sides}{the pull on a cart; the friction on the cart}}{B}
+\pr{A fly hits the window of a fast car. The force on the fly is \opts{less than the force on the car}{greater than the force on the car}{zero}{equal to the force on the car}}{D}
+\pr{A box moves at constant velocity to the right on a rough floor. The pull is $P$ and friction is $f$. Then \opts{$P>f$}{$f=0$}{$P=f$}{$P<f$}}{C. The acceleration is 0.}
+\pr{The normal force on a box on a slope points \opts{down the slope}{straight down}{at a right angle to the slope}{straight up}}{C}
+\pr{A person jumps up from the floor. While the feet push, the normal force is \opts{zero}{greater than the weight}{less than the weight}{equal to the weight}}{B. The person accelerates upward.}
+\pr{In a crowded free-body diagram, which arrow must be removed? \opts{friction}{gravity}{tension}{force of motion}}{D. No object makes such a force.}
+\pr{An elevator moves up and slows down. The scale under a rider reads \opts{less than the weight}{exactly the weight}{zero}{more than the weight}}{A. The acceleration is down.}
+\pr{Three blocks, each of mass $m$, touch in a row. A force $F$ pushes the first. The force of the second on the third is \opts{$\frac F3$}{$\frac{2F}{3}$}{$\frac F2$}{$F$}}{A. The third block has one third of the mass.}
+\end{practice}
