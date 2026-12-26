@@ -25,7 +25,7 @@ def split(b):                        # rows of the example table; \\ inside an a
         out[-1]+=b[i];i+=1
     return out
 def py(t):
-    t=re.sub(r'\\rule\[[^]]*\]\{[^}]*\}\{[^}]*\}','',t); t=t.replace('{,}','').replace('{-}','-').replace('\\;',' ').replace('\\,',' ').replace('\\$','')
+    t=re.sub(r'\\rule\[[^]]*\]\{[^}]*\}\{[^}]*\}','',t); t=t.replace('{,}','').replace('{-}','-').replace('\\;',' ').replace('\\,',' ').replace('\\$','').replace('\\square','x').replace('\\Box','x')
     while '\\dfrac{' in t or '\\frac{' in t:
         m=re.search(r'\\d?frac\{',t); a,j=grab(t,m.end()-1); b,k=grab(t,j); t=t[:m.start()]+'(('+a+')/('+b+'))'+t[k:]
     t=t.replace('\\lvert','abs(').replace('\\rvert',')').replace('\\times','*').replace('\\cdot','*').replace('\\div','/').replace('[','(').replace(']',')')
