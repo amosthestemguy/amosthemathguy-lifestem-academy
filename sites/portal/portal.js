@@ -76,17 +76,19 @@ function home(){document.title='Your lessons · Counting to Calculus';const n=ne
  list.innerHTML=all();
  $('#q').oninput=e=>{const q=e.target.value.trim().toLowerCase();if(!q)return list.innerHTML=all();const x=T.filter(t=>(t.label+' '+t.title+' '+t.chapter_title).toLowerCase().includes(q));
   list.innerHTML=x.length?`<ul class="topics">${x.map(t=>li(t,true)).join('')}</ul>`:'<p>No topic matches. Try a shorter word.</p>'}}
-// Group tutoring and live classes. PAY[n] is the Stripe payment link for n spots; payment happens on Stripe's page.
-const SPOT=200,MAX=10,PAY={};
-function join(){document.title='Join a class · Counting to Calculus';let n=1;
+// Group tutoring and live classes. PAY holds the end of each Stripe payment link, for 1 to 10 spots in order; payment happens on Stripe's page.
+const SPOT=200,MAX=10,PAY={once:'28E8wP88Q16ZgbO8Mj6EU0B fZu4gz88Q16Z7Fi0fN6EU0D eVqdR90Go9Dv0cQ3rZ6EU0E 28E14n60Ig1T9Nq0fN6EU0F 7sY7sLfBidTL6Be5A76EU0G 4gM3cvfBi5nfaRu5A76EU0H 7sYaEXcp68zr2kY2nV6EU0I 14AbJ13SAcPH7Fi9Qn6EU0J bJefZh2Ow02V4t6e6D6EU0K 9B65kDbl2eXP1gUbYv6EU0L'.split(' '),month:'6oUfZhfBiaHz4t62nV6EU0C 14A14nbl2bLD0cQ1jR6EU0M 00w28rbl27vngbOfaH6EU0N aFaeVd0Go16ZcZCbYv6EU0O aFadR988Q2b36Be9Qn6EU0P cNidR974Mg1T0cQ9Qn6EU0Q 7sYcN574M02V0cQ5A76EU0R eVqcN5agY5nff7Ke6D6EU0S 28EaEX2OwcPH7Fi7If6EU0T 5kQaEX60IcPHaRud2z6EU0U'.split(' ')};
+function join(){document.title='Join a class · Counting to Calculus';let n=1,how='once';
  main.innerHTML=`<h1>Join group tutoring or a live class</h1><p>Learn with Amos Tarfa and other students, live. Reserve one spot for each student.</p>
  <div class="join"><h2>How many spots?</h2><div class="score" role="group" aria-label="Number of spots">${[1,2,3,4,5].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div>
  <label class="num">Or type a number<input id="n" type="number" inputmode="numeric" min="1" max="${MAX}" step="1" placeholder="6"></label>
+ <h2>How do you want to pay?</h2><div class="how" role="group" aria-label="How to pay"><button data-h="once">One time<small>Pay once. It does not renew.</small></button><button data-h="month">Monthly<small>Pay every month until you cancel.</small></button></div>
  <p class="sum" id="sum" role="status"></p><a class="btn" id="pay" rel="noopener"></a><p class="msg bad" id="jerr" role="status"></p><small>You pay on Stripe’s secure page. Choose group tutoring or a live class there.</small></div>`;
- const num=$('#n'),pay=$('#pay'),err=$('#jerr'),draw=()=>{main.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===n));const good=n>=1&&n<=MAX;
-  $('#sum').innerHTML=good?`${n} ${n===1?'spot':'spots'} × $${SPOT} = <b>$${(n*SPOT).toLocaleString('en-US')}</b>`:'';
+ const num=$('#n'),pay=$('#pay'),err=$('#jerr'),draw=()=>{main.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===n));main.querySelectorAll('[data-h]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===how));const good=n>=1&&n<=MAX;
+  $('#sum').innerHTML=good?`${n} ${n===1?'spot':'spots'} × $${SPOT} = <b>$${(n*SPOT).toLocaleString('en-US')}${how==='month'?' a month':' one time'}</b>`:'';
   err.textContent=good?'':`Type a whole number from 1 to ${MAX}. For more spots, message us.`;
-  const u=good&&PAY[n];pay.textContent=good&&!u?'Payment opens soon':'Reserve and pay';if(u){pay.href=`${u}?client_reference_id=${user.id}&prefilled_email=${encodeURIComponent(user.email)}`;pay.removeAttribute('aria-disabled')}else{pay.removeAttribute('href');pay.setAttribute('aria-disabled','true')}};
+  pay.textContent=how==='month'?'Start monthly payments':'Pay one time';if(good){pay.href=`https://buy.stripe.com/${PAY[how][n-1]}?client_reference_id=${user.id}&prefilled_email=${encodeURIComponent(user.email)}`;pay.removeAttribute('aria-disabled')}else{pay.removeAttribute('href');pay.setAttribute('aria-disabled','true')}};
+ main.querySelector('.how').onclick=e=>{const b=e.target.closest('[data-h]');if(b){how=b.dataset.h;draw()}};
  main.querySelector('.score').onclick=e=>{const b=e.target.closest('[data-k]');if(b){n=+b.dataset.k;num.value='';draw()}};
  num.oninput=()=>{n=num.value===''&&!num.validity.badInput?1:Number.isInteger(+num.value)&&num.value!==''?+num.value:0;draw()};draw()}
 async function topic(id){const i=T.findIndex(t=>t.id===id),t=T[i];if(!t){location.hash='';return}
