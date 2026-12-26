@@ -67,6 +67,7 @@ Open the link, check the video, press **Schedule**. Times are US Eastern.
 
 ## Monday 4 January
 
+- [ ] 10 AM: **Whole Numbers, Lesson 1.2, Adding and Subtracting** · saved as a draft in Posty (open the calendar on 4 January and press Schedule)
 - [ ] 12 PM: Factor tree vs ladder · [open in Posty](https://posty.hu/studio?group=5205cc57-4eb5-4da2-b325-4aa8c36d650c)
 - [ ] 4 PM: Schools invitation · [open in Posty](https://posty.hu/studio?group=c1132f50-1bff-4226-a268-2d5b511065e6)
 

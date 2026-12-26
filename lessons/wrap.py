@@ -1,5 +1,5 @@
 # Adds the short intro (6 s) and outro (15 s) to a finished lesson video: python wrap.py 003-introduction-to-whole-numbers lesson-amos.json
-# The lesson json needs "wrap": {"lesson":"Lesson 1.1","title":..., "learn":[three short lines], "next":..., "practice":..., "end": second to stop the lesson at (optional)}
+# The lesson json needs "wrap": {"lesson":"Lesson 1.1","title":..., "learn":[three short lines], "next":..., "practice":..., "end": second to stop the lesson at (optional), "crf": 23 for lessons with camera video (optional)}
 # Writes <name>-full.mp4 and captions<suffix>-full.srt. The outro leaves room for YouTube's end screen: put "video" over the right-hand card and "subscribe" over the photo.
 import sys,os,json,re,html,base64,subprocess,tempfile
 from pathlib import Path
@@ -18,7 +18,7 @@ await Promise.all(P.parts.map(async([n,d,h])=>{const p=await b.newPage({viewport
 const bad=await p.evaluate(()=>{const r=[...document.querySelectorAll('.a')].map(e=>[e.getBoundingClientRect(),e.textContent]);const o=[];r.forEach(([a,t],i)=>{if(a.right>1850||a.bottom>1040)o.push('off page: '+t);r.slice(i+1).forEach(([c,u])=>{if(a.left<c.right&&c.left<a.right&&a.top<c.bottom-4&&c.top<a.bottom-4)o.push('overlap: '+t+' / '+u)})});return o});if(bad.length)throw Error(bad.join('; '));
 let last='',lf='',L='';for(let k=0;k<d*P.fps;k++){const t=k/P.fps;const s=await p.evaluate(t=>[...document.querySelectorAll('.a')].map(e=>{const u=Math.min(1,Math.max(0,(t-e.dataset.t+.15)/.45)),v=1-(1-u)**3;e.style.opacity=v;e.style.transform=`translateY(${40*(1-v)}px)`;return v.toFixed(3)}).join(),t);if(s!==last){lf=n+k+'.png';await p.screenshot({path:P.w+'/'+lf});last=s}L+=`file '${lf}'\\nduration ${1/P.fps}\\n`}fs.writeFileSync(P.w+'/'+n+'.txt',L+`file '${lf}'\\n`)}));await b.close()})().catch(e=>{console.error(e.message);process.exit(1)})''')
 subprocess.run(['node',str(W/'r.js'),str(W/'p.json')],check=True,env={**os.environ,'NODE_PATH':subprocess.run(['npm','root','-g'],capture_output=True,text=True).stdout.strip()})
-enc=lambda src,t,o:subprocess.run(['ffmpeg','-y','-v','error',*src,'-an','-vf',f'fps={FPS},format=yuv420p,setsar=1','-t',str(t),'-c:v','libx264','-preset','veryfast','-crf','18','-tune','stillimage','-g','60','-threads','2','-video_track_timescale','15360',str(W/o)],check=True)
+enc=lambda src,t,o:subprocess.run(['ffmpeg','-y','-v','error',*src,'-an','-vf',f'fps={FPS},format=yuv420p,setsar=1','-t',str(t),'-c:v','libx264','-preset','veryfast','-crf',str(w.get('crf',18)),'-tune','stillimage','-g','60','-threads','2','-video_track_timescale','15360',str(W/o)],check=True)
 mid=round(END/2,1);body=str(D/f'{name}.mp4')
 with ThreadPoolExecutor(2) as x:list(x.map(lambda a:enc(*a),[(['-i',body],mid,'b1.mp4'),(['-ss',str(mid),'-i',body],END-mid,'b2.mp4'),(['-f','concat','-i',str(W/'i.txt')],IN,'i.mp4'),(['-f','concat','-i',str(W/'o.txt')],OUT,'o.mp4')]))
 (W/'c.txt').write_text(''.join(f"file '{x}.mp4'\n" for x in('i','b1','b2','o')))

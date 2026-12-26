@@ -1,0 +1,86 @@
+\pgfplotsset{reg/.style={ctc,scale only axis,width=4.5cm,height=4.5cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,tick label style={font=\tiny},every axis plot/.append style={samples=2,very thick}},quad/.style={reg,xmin=0,xmax=6.4,ymin=0,ymax=6.4,xtick={1,...,6},ytick={1,...,6},minor tick num=0}}
+\topic{8.5}{Graphing Inequalities on the Plane}
+
+\begin{definitions}
+\defn{Region}{All the points that make an inequality true.}{}
+\defn{Boundary line}{The edge of the region. Change the sign to $=$ to find it.}{}
+\end{definitions}
+
+\key{\textbf{1.} Draw the boundary line: \textbf{solid} for $\le$ or $\ge$, \textbf{dashed} for $<$ or $>$. \textbf{2.} Test a point that is not on the line, such as $(0,0)$. \textbf{3.} True: shade its side. False: shade the other side.}
+
+\skill{Is the point in the region?}
+\ex{Is $(2,3)$ in the region $y<2x$?}{
+3<2(2) & Put in $x=2$, $y=3$.\\
+3<4 & True\\
+\text{Yes} & }
+\ex{Is $(1,5)$ in the region $x+y\le 5$?}{
+1+5\le 5 & Put in $x=1$, $y=5$.\\
+6\le 5 & False\\
+\text{No} & }
+\ex{Is $(1,2)$ in the region $y\ge 2x$?}{
+2\ge 2(1) \;\longrightarrow\; 2\ge 2 & True: $\ge$ lets them be equal.\\
+\text{Yes} & It is on the solid line.}
+
+\skill{Shading the region}
+\exfig{Show the region $y\le x+1$.}{
+y=x+1 & Boundary through $(0,1)$ and $(1,2)$\\
+\text{solid} & The sign is $\le$.\\
+0\le 0+1 & Test $(0,0)$. True.\\
+\text{shade the side with }(0,0) & }{%
+\begin{tikzpicture}\begin{axis}[reg]\fill[navy,opacity=.28] (-5,-4)--(4,5)--(5,5)--(5,-5)--(-5,-5)--cycle;\addplot[navy] coordinates{(-5,-4)(4,5)};\addplot[only marks,mark=*,mark size=1.9pt,orange] coordinates{(0,0)};\end{axis}\end{tikzpicture}}
+\exfig{Show the region $y>2x-1$.}{
+y=2x-1 & Boundary through $(0,-1)$ and $(1,1)$\\
+\text{dashed} & The sign is $>$.\\
+0>2(0)-1 & Test $(0,0)$. True.\\
+\text{shade the side with }(0,0) & }{%
+\begin{tikzpicture}\begin{axis}[reg]\fill[navy,opacity=.28] (-5,-5)--(-2,-5)--(3,5)--(-5,5)--cycle;\addplot[dashed] coordinates{(-2,-5)(3,5)};\addplot[only marks,mark=*,mark size=1.9pt,orange] coordinates{(0,0)};\end{axis}\end{tikzpicture}}
+\exfig{Show the region $2x+y\ge 4$.}{
+(2,0)\text{ and }(0,4) & The intercepts of $2x+y=4$\\
+\text{solid} & The sign is $\ge$.\\
+2(0)+0\ge 4 & Test $(0,0)$. False.\\
+\text{shade the other side} & }{%
+\begin{tikzpicture}\begin{axis}[reg]\fill[navy,opacity=.28] (-0.5,5)--(4.5,-5)--(5,-5)--(5,5)--cycle;\addplot[navy] coordinates{(-0.5,5)(4.5,-5)};\addplot[only marks,mark=*,mark size=1.9pt,orange] coordinates{(0,0)};\end{axis}\end{tikzpicture}}
+\exfig{Show the region $x<3$.}{
+x=3 & A vertical boundary line\\
+\text{dashed} & The sign is $<$.\\
+0<3 & Test $(0,0)$. True.\\
+\text{shade the left side} & }{%
+\begin{tikzpicture}\begin{axis}[reg]\fill[navy,opacity=.28] (-5,-5)--(3,-5)--(3,5)--(-5,5)--cycle;\addplot[dashed] coordinates{(3,-5)(3,5)};\addplot[only marks,mark=*,mark size=1.9pt,orange] coordinates{(0,0)};\end{axis}\end{tikzpicture}}
+
+\skill{More than one inequality}
+\ex{Which of $(1,1)$, $(3,0)$ and $(0,4)$ make \textbf{both} $x+y<4$ and $y\ge 1$ true?}{
+(1,1)\!:\ 2<4,\quad 1\ge 1 & Both true\\
+(3,0)\!:\ 3<4,\quad 0\ge 1 & The second is false.\\
+(0,4)\!:\ 4<4 & The first is false.\\
+\text{Only }(1,1) & }
+\exfig{Show the region $x\ge 0$, $y\ge 0$, $x+y\le 4$. Find its area.}{
+x\ge 0,\ y\ge 0 & Right of the $y$-axis, above the $x$-axis\\
+x+y\le 4 & Below the line through $(4,0)$, $(0,4)$\\
+\tfrac12\times 4\times 4=8 & A triangle: half of base $\times$ height\\
+8\text{ square units} & }{%
+\begin{tikzpicture}\begin{axis}[quad]\fill[navy,opacity=.28] (0,0)--(4,0)--(0,4)--cycle;\addplot[navy] coordinates{(4,0)(0,4)};\addplot[navy] coordinates{(0,0)(4,0)};\addplot[navy] coordinates{(0,0)(0,4)};\end{axis}\end{tikzpicture}}
+\ex{In that region, find the greatest value of $3x+2y$. It is always at a corner.}{
+(0,0)\!:\ 0 \quad (4,0)\!:\ 12 \quad (0,4)\!:\ 8 & Put each corner into $3x+2y$.\\
+12,\text{ at }(4,0) & The greatest}
+
+\world{Kumasi, Ghana}{carpentry-saw}{A carpenter makes stools in 1 hour each and tables in 2 hours each. She has 8 hours. For $x$ stools and $y$ tables, $x+2y\le 8$. Can she make 4 stools and 2 tables? Can she make 3 of each?}{4 stools and 2 tables: $4+2(2)=8$ and $8\le 8$, so yes. 3 of each: $3+2(3)=9$ and $9\le 8$ is false, so no. The point $(3,3)$ is outside the region.}
+\storynote{In 1939 Leonid Kantorovich in the Soviet Union asked how a factory could make the most from its machines. In 1947 George Dantzig in the United States found a fast way to do it. The best plan is at a corner of a region made by inequalities.}{Airlines, farms and delivery companies use this to plan flights, crops and routes.}
+
+\begin{practice}
+\pr{Is $(0,0)$ in the region $x+y>2$?}{no}
+\pr{Is $(3,1)$ in the region $y<x$?}{yes}
+\pr{Is $(2,4)$ in the region $y\le 2x$?}{yes}
+\pr{For $y\ge x-2$, is the boundary solid or dashed? Is $(0,0)$ in the region?}{solid; yes}
+\pr{For $y<x-3$, is the boundary solid or dashed? Is $(0,0)$ in the region?}{dashed; no}
+\pr{Show the region $y\le x+2$.}{solid line through $(0,2)$ and $(1,3)$; shade the side with $(0,0)$}
+\pr{Show the region $x+y>3$.}{dashed line through $(3,0)$ and $(0,3)$; shade the side without $(0,0)$}
+\pr{Show the region $y\ge -1$.}{solid line $y=-1$; shade above}
+\pr{Write the inequality for this region.
+
+\smallskip\centering\begin{tikzpicture}\begin{axis}[reg,width=4cm,height=4cm]\fill[navy,opacity=.28] (-5,-5)--(-2,-5)--(-2,5)--(-5,5)--cycle;\addplot[navy] coordinates{(-2,-5)(-2,5)};\end{axis}\end{tikzpicture}}{$x\le -2$}
+\pr{Which of $(1,1)$, $(4,1)$ and $(2,3)$ make both $x+y\le 5$ and $x\ge 2$ true?}{$(4,1)$ and $(2,3)$}
+\pr{List the whole-number points with $x\ge 1$, $y\ge 1$ and $x+y\le 3$.}{$(1,1),\ (1,2),\ (2,1)$}
+\pr{A region is $x\ge 0$, $y\ge 0$, $x+y\le 5$. Find its area.}{12.5 square units}
+\pr{In Problem 12, find the greatest value of $2x+4y$.}{20, at $(0,5)$}
+\pr{Pens cost \$1 and notebooks cost \$3. You have \$12. Write an inequality for $x$ pens and $y$ notebooks. Can you buy 4 pens and 3 notebooks?}{$x+3y\le 12$; no}
+\end{practice}

@@ -1,0 +1,78 @@
+\topic{6.10}{Direct and Inverse Variation}
+
+\begin{definitions}
+\defn{Direct variation}{$y=kx$. Double $x$, and $y$ doubles.}{}
+\defn{Inverse variation}{$y=\frac{k}{x}$. Double $x$, and $y$ is cut in half.}{}
+\defn{Constant of variation, $k$}{The fixed number that joins $x$ and $y$.}{}
+\end{definitions}
+
+\key{\textbf{(1)} Write the rule with $k$. \textbf{(2)} Put in the pair you know to find $k$. \textbf{(3)} Use the rule with your $k$ to find what is missing.}
+
+\words{``$y$ varies directly as $x$'' = ``$y$ is proportional to $x$''. It is written $y\propto x$.}
+
+\begin{center}\begin{tikzpicture}\begin{axis}[ctc,width=6.4cm,height=5cm,xmin=0,xmax=6.8,ymin=0,ymax=21,xtick={0,1,...,6},ytick={0,3,...,18},xlabel={$x$},ylabel={$y$},title={Direct: $y=3x$}]\addplot[orange,very thick,domain=0:6.4]{3*x};\addplot[only marks,mark=*,mark size=1.6pt,navy]coordinates{(1,3)(2,6)(3,9)(6,18)};\end{axis}\end{tikzpicture}\hspace{1.2cm}\begin{tikzpicture}\begin{axis}[ctc,width=6.4cm,height=5cm,xmin=0,xmax=13,ymin=0,ymax=40,xtick={0,2,...,10},ytick={0,5,...,30},xlabel={$x$},ylabel={$y$},title={Inverse: $y=\frac{30}{x}$}]\addplot[orange,very thick,domain=.95:10.6,samples=80]{30/x};\addplot[only marks,mark=*,mark size=1.6pt,navy]coordinates{(1,30)(2,15)(3,10)(5,6)(6,5)(10,3)};\end{axis}\end{tikzpicture}\end{center}
+
+\skill{Direct variation}
+\ex{$y$ varies directly as $x$. $y=12$ when $x=4$. Find $y$ when $x=7$.}{
+y=kx & Write the rule.\\
+12=4k,\quad k=3 & Put in the pair. Divide by 4.\\
+y=3x & The rule with $k$\\
+y=3\times 7=21 & Use it.}
+\ex{$y$ varies directly as the square of $x$. $y=20$ when $x=2$. Find $y$ when $x=3$.}{
+y=kx^2 & \\
+20=4k,\quad k=5 & $2^2=4$\\
+y=5\times 3^2=45 & Square first, then multiply.}
+\ex{$y$ varies directly as the square root of $x$. $y=12$ when $x=9$. Find $y$ when $x=25$.}{
+y=k\sqrt{x} & \\
+12=3k,\quad k=4 & $\sqrt{9}=3$\\
+y=4\times 5=20 & $\sqrt{25}=5$}
+
+\skill{Inverse variation}
+\ex{$y$ varies inversely as $x$. $y=6$ when $x=5$. Find $y$ when $x=15$.}{
+\rule[-12pt]{0pt}{30pt}y=\dfrac{k}{x} & Write the rule.\\
+k=6\times 5=30 & Multiply the pair to find $k$.\\
+\rule[-12pt]{0pt}{30pt}y=\dfrac{30}{15}=2 & Use it.}
+\ex{8 workers take 15 days. The time varies inversely as the number of workers. How long do 12 workers take?}{
+k=8\times 15=120 & Days times workers\\
+120\div 12=10 & 10 days}
+\ex{$y$ varies inversely as the square of $x$. $y=2$ when $x=3$. Find $y$ when $x=1$.}{
+\rule[-12pt]{0pt}{30pt}y=\dfrac{k}{x^2} & \\
+k=2\times 3^2=18 & \\
+\rule[-12pt]{0pt}{30pt}y=\dfrac{18}{1^2}=18 & }
+\exfig{The brightness of a lamp varies inversely as the square of the distance. It is 36 units at 2 m. Find it at 6 m.}{
+k=36\times 2^2=144 & \\
+\rule[-12pt]{0pt}{30pt}\dfrac{144}{6^2}=\dfrac{144}{36}=4 & 4 units\\
+\rule[-12pt]{0pt}{30pt}36\times\dfrac{1}{9}=4 & Check: 3 times as far, $\frac{1}{3^2}$ as bright.}{%
+\begin{tikzpicture}[x=.72cm,y=.72cm,font=\scriptsize]\fill[orange](0,0)circle[radius=3pt];\node[above] at (0,.1){lamp};\draw[rulec](0,0)--(6,1.5)(0,0)--(6,-1.5);\draw[navy,very thick](2,-.5)--(2,.5);\draw[navy,very thick](6,-1.5)--(6,1.5);\node[below] at (2,-.62){2 m};\node[below] at (6,-1.55){6 m};\node[above] at (2,.62){36};\node[above] at (6,1.5){4};\end{tikzpicture}}
+\ex{$y$ varies inversely as $x+1$. $y=5$ when $x=3$. Find $x$ when $y=2$.}{
+k=5\times(3+1)=20 & Use $x+1$, not $x$.\\
+\rule[-12pt]{0pt}{30pt}2=\dfrac{20}{x+1} & \\
+x+1=10,\quad x=9 & $20\div 2=10$}
+
+\skill{Direct or inverse?}
+\ex{Look at the pairs $(2,18)$, $(3,12)$, $(6,6)$. Is this direct or inverse variation?}{
+18\div 2=9,\quad 12\div 3=4 & Not direct: $y\div x$ changes.\\
+2\times 18=3\times 12=6\times 6=36 & Inverse: $x\times y$ stays the same.\\
+\rule[-12pt]{0pt}{30pt}y=\dfrac{36}{x} & }
+
+\world{Red Sea, Egypt}{water-wave}{The size of an air bubble varies inversely as the pressure. A diver at 20 m breathes out a bubble of 6 cubic centimeters. The pressure there is 3 times the pressure at the top. How big is the bubble at the top?}{Call the pressure at the top 1. Then $k=6\times 3=18$. At the top the size is $18\div 1=18$ cubic centimeters.}
+\storynote{In 1676 the English scientist Robert Hooke hid a discovery in a puzzle of mixed-up letters. Two years later he gave the answer. It said that a spring stretches in direct variation with the force that pulls it.}{Spring scales in shops, car springs and trampolines.}
+
+\begin{practice}
+\pr{$y$ varies directly as $x$. $y=15$ when $x=3$. Find $y$ when $x=8$.}{40}
+\pr{$y$ varies directly as $x$. $y=10$ when $x=4$. Find $x$ when $y=25$.}{10}
+\pr{$y$ varies directly as the square of $x$. $y=12$ when $x=2$. Find $y$ when $x=5$.}{75}
+\pr{$y$ varies directly as the square root of $x$. $y=10$ when $x=4$. Find $y$ when $x=49$.}{35}
+\pr{$y$ varies inversely as $x$. $y=8$ when $x=3$. Find $y$ when $x=6$.}{4}
+\pr{$y$ varies inversely as $x$. $y=9$ when $x=4$. Find $x$ when $y=12$.}{3}
+\pr{$y$ varies inversely as the square of $x$. $y=9$ when $x=2$. Find $y$ when $x=3$.}{4}
+\pr{$y$ varies inversely as the square root of $x$. $y=6$ when $x=25$. Find $y$ when $x=100$.}{3}
+\pr{$y$ varies directly as $x$. Write the rule if $y=14$ when $x=4$.}{$y=3.5x$}
+\pr{Direct or inverse: $(1,24)$, $(2,12)$, $(4,6)$? Write the rule.}{inverse; $y=\dfrac{24}{x}$}
+\pr{Direct or inverse: $(2,10)$, $(5,25)$, $(8,40)$? Write the rule.}{direct; $y=5x$}
+\pr{$y$ varies inversely as $x+2$. $y=6$ when $x=1$. Find $y$ when $x=7$.}{2}
+\pr{A spring stretches 6 cm under a 4 kg weight. The stretch varies directly as the weight. How far does it stretch under 10 kg?}{15 cm}
+\pr{The time for a trip varies inversely as the speed. It takes 6 hours at 50 km/h. How long does it take at 75 km/h?}{4 hours}
+\pr{The stopping distance of a car's brakes varies directly as the square of the speed. It is 10 m at 40 km/h. Find it at 80 km/h.}{40 m}
+\pr{$y$ varies inversely as the square of $x$. What happens to $y$ when $x$ is doubled?}{it becomes $\dfrac{1}{4}$ as big}
+\end{practice}

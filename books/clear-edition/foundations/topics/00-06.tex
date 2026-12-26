@@ -1,0 +1,79 @@
+\topic{0.6}{Division: Sharing, Grouping and Remainders}
+
+\begin{definitions}
+\defn{Divide}{To share into equal groups. \; $12\div 3=4$ means 12 shared by 3 is 4 each.}{}
+\defn{Dividend, divisor, quotient}{In $12\div 3=4$, the dividend is 12, the divisor is 3, and the quotient is 4.}{}
+\defn{Remainder}{What is left over when the groups are equal.}{}
+\end{definitions}
+
+\key{Division undoes multiplication: $12\div 3=4$ because $4\times 3=12$. The remainder must be \textbf{smaller} than the divisor.\\
+Check: \; quotient $\times$ divisor $+$ remainder $=$ dividend.}
+
+\skill{Sharing and grouping}
+\exfig{Share 12 fish equally among 3 people.}{
+\square\times 3=12 & Ask: what times 3 is 12?\\
+4\times 3=12 & Use the 3 times table.\\
+12\div 3=4 & 4 fish each}{%
+\begin{tikzpicture}[scale=.42]
+\foreach \g in {0,1,2}{\draw[navy,fill=tint,rounded corners=4pt] (3*\g-.6,-.6) rectangle (3*\g+1.6,1.6);
+\foreach \x in {0,1}\foreach \y in {0,1}\fill[orange] (3*\g+\x,\y) circle (.28);
+\node[below,font=\scriptsize\sffamily] at (3*\g+.5,-.7){4 each};}
+\end{tikzpicture}}
+\ex{How many groups of 5 are in 35?}{
+7\times 5=35 & Use the 5 times table.\\
+35\div 5=7 & 7 groups}
+\ex{Divide: \; $72\div 8$}{
+9\times 8=72,\text{ so }72\div 8=9 & Use the 8 times table.}
+
+\skill{Remainders}
+\exfig{Divide: \; $17\div 5$}{
+3\times 5=15 & The biggest multiple of 5 that fits in 17\\
+17-15=2 & Subtract to find what is left.\\
+\text{3 remainder 2} & 2 is less than 5.\\
+3\times 5+2=17 & Check.}{%
+\begin{tikzpicture}[scale=.36]
+\foreach \g in {0,1,2}{\draw[navy,fill=tint,rounded corners=3pt] (-.6,-1.5*\g-.55) rectangle (4.6,-1.5*\g+.55);\foreach \x in {0,...,4}\fill[navy] (\x,-1.5*\g) circle (.28);}
+\foreach \x in {0,1}\fill[orange] (\x,-4.5) circle (.28);\node[right,font=\scriptsize\sffamily] at (1.5,-4.5){2 left over};
+\end{tikzpicture}}
+\ex{Divide: \; $23\div 4$}{
+5\times 4=20 & $6\times 4=24$ is too big.\\
+23-20=3 & \\
+\text{5 remainder 3} & 3 is less than 4.}
+\ex{A student writes $23\div 4=4$ remainder 7. What is wrong?}{
+7>4 & The remainder is too big.\\
+\text{5 remainder 3} & One more group of 4 fits.}
+\ex{A number is divided by 8. The quotient is 6 and the remainder is 5. What is the number?}{
+6\times 8+5 & Quotient $\times$ divisor $+$ remainder\\
+48+5=53 & }
+
+\skill{Bigger numbers}
+\ex{Divide: \; $96\div 4$}{
+{\renewcommand{\arraystretch}{1}\setlength{\arraycolsep}{2pt}\begin{array}[t]{@{}rcc@{}}&2&4\\\cline{2-3}4\,\big)&9&6\\-&8&\\\cline{2-2}&1&6\\-&1&6\\\cline{2-3}&&0\end{array}} & Tens: 4 goes into 9 two times. \newline $2\times 4=8$, \; $9-8=1$ \newline Bring down the 6 to make 16. \newline Ones: 4 goes into 16 four times. \newline Check: $24\times 4=96$}
+
+\skill{What to do with the remainder}
+\ex{50 oranges are packed in bags of 6. How many bags are full? How many oranges are left over?}{
+8\times 6=48 & \\
+50-48=2 & 8 full bags and 2 oranges left over}
+\ex{50 children ride in boats. Each boat holds 6. How many boats are needed?}{
+50\div 6=8\text{ remainder }2 & 8 boats leave 2 children behind.\\
+8+1=9 & 9 boats. The last 2 need a boat too.}
+
+\world{Cape Coast, Ghana}{fishing-pole}{A family catches 58 fish. They put 8 fish in each basket. How many baskets are full? How many fish are left over for dinner?}{$7\times 8=56$ and $58-56=2$. So $58\div 8=7$ remainder 2. There are 7 full baskets and 2 fish for dinner.}
+\storynote{The sign $\div$ was first printed in 1659. It was in an algebra book by Johann Rahn of Switzerland.}{Teams for a game, seats on buses, eggs in boxes, and sharing a bill.}
+
+\begin{practice}[3]
+\pr{$24\div 6$}{4}
+\pr{$56\div 8$}{7}
+\pr{$81\div 9$}{9}
+\pr{$63\div 7$}{9}
+\pr{$45\div 5$}{9}
+\pr{$47\div 6$}{7 remainder 5}
+\pr{$38\div 7$}{5 remainder 3}
+\pr{$29\div 5$}{5 remainder 4}
+\pr{$84\div 3$}{28}
+\pr{$135\div 5$}{27}
+\pr{A number divided by 7 is 5 remainder 4. What is the number?}{39}
+\pr{72 pencils are shared equally by 9 students. How many does each get?}{8 pencils}
+\pr{A teacher has 100 books. She gives 7 to each student. How many students get books? How many books are left?}{14 students; 2 books left}
+\pr{30 campers sleep in tents. Each tent holds 4. How many tents are needed?}{8 tents}
+\end{practice}

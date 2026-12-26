@@ -1,0 +1,92 @@
+\topic{10.9}{Simultaneous Equations: Elimination}
+
+\begin{definitions}
+\defn{Eliminate}{Remove. We add or subtract two equations so that one letter is gone.}{}
+\defn{Coefficient}{The number in front of a letter. In $3x-y$ the coefficients are 3 and $-1$.}{}
+\end{definitions}
+
+\key{Make the coefficients of one letter match. \textbf{Opposite signs: add} the equations. \textbf{Same sign: subtract} them. Solve, then put the value back to find the other letter.}
+
+\skill{Opposite signs: add}
+\ex{Solve: $\begin{cases}x+y=9\\ x-y=3\end{cases}$}{
+\begin{array}[t]{@{}r@{\;}c@{\;}r@{\;}c@{\;}r@{}}x&+&y&=&9\\ x&-&y&=&3\\\hline 2x&&&=&12\end{array} & $+y$ and $-y$ are opposites. Add down. The $y$ terms are gone.\\
+x=6 & Divide both sides by 2.\\
+6+y=9 & Put $x=6$ into equation 1.\\
+y=3 & \\
+6+3=9,\quad 6-3=3 & Check both equations.}
+\ex{Solve: $\begin{cases}5x+2y=16\\ 3x-2y=0\end{cases}$}{
+8x=16 & Add. $+2y$ and $-2y$ are gone.\\
+x=2 & \\
+5(2)+2y=16 & Put $x=2$ into equation 1.\\
+y=3 & $2y=6$}
+
+\skill{Same sign: subtract}
+\ex{Solve: $\begin{cases}3x+2y=16\\ x+2y=8\end{cases}$}{
+\begin{array}[t]{@{}r@{\;}c@{\;}r@{\;}c@{\;}r@{}}3x&+&2y&=&16\\ -x&-&2y&=&-8\\\hline 2x&&&=&8\end{array} & Both are $+2y$, so subtract: change every sign in equation 2, then add.\\
+x=4 & \\
+4+2y=8 & Put $x=4$ into equation 2.\\
+y=2 & }
+\ex{Solve: $\begin{cases}4x+3y=18\\ 4x-y=10\end{cases}$}{
+3y-(-y)=18-10 & Subtract. Both have $4x$.\\
+4y=8 & $3y-(-y)=3y+y$\\
+y=2 & \\
+4x-2=10 & Put $y=2$ into equation 2.\\
+x=3 & }
+
+\skill{Multiply one equation first}
+\ex{Solve: $\begin{cases}2x+3y=12\\ 5x-y=13\end{cases}$}{
+15x-3y=39 & Multiply equation 2 by 3.\\
+17x=51 & Add it to equation 1.\\
+x=3 & \\
+5(3)-y=13 & Put $x=3$ into equation 2.\\
+y=2 & }
+
+\skill{Multiply both equations}
+\ex{Solve: $\begin{cases}3x+4y=10\\ 2x-3y=1\end{cases}$}{
+9x+12y=30 & Equation 1 times 3\\
+8x-12y=4 & Equation 2 times 4\\
+17x=34 & Add.\\
+x=2 & \\
+3(2)+4y=10 & \\
+y=1 & }
+\ex{Solve: $\begin{cases}3x+4y=18\\ 2x-3y=-5\end{cases}$}{
+6x+8y=36 & Equation 1 times 2\\
+6x-9y=-15 & Equation 2 times 3\\
+17y=51 & Subtract: $8y-(-9y)=17y$ and $36-(-15)=51$\\
+y=3 & \\
+3x+4(3)=18 & \\
+x=2 & }
+
+\skill{Letters on the bottom}
+\ex{Solve: $\begin{cases}\frac{2}{x}+\frac{3}{y}=2\\[2pt] \frac{4}{x}-\frac{3}{y}=1\end{cases}$}{
+\rule[-12pt]{0pt}{30pt}\dfrac{6}{x}=3 & Add. The $y$ parts are gone.\\
+x=2 & $6\div 2=3$\\
+\rule[-12pt]{0pt}{30pt}1+\dfrac{3}{y}=2 & Put $x=2$ into equation 1.\\
+y=3 & }
+
+\skill{A formula for elimination (Cramer's rule)}
+\key{For $ax+by=e$ and $cx+dy=f$, find $D=ad-bc$. If $D$ is not 0, then $x=\dfrac{ed-bf}{D}$ and $y=\dfrac{af-ec}{D}$.}
+\ex{Solve with the formula: $\begin{cases}2x+3y=12\\ x-y=1\end{cases}$}{
+D=2(-1)-3(1)=-5 & $a=2$, $b=3$, $c=1$, $d=-1$\\
+\rule[-12pt]{0pt}{30pt}x=\dfrac{12(-1)-3(1)}{-5}=\dfrac{-15}{-5}=3 & $e=12$, $f=1$\\
+\rule[-12pt]{0pt}{30pt}y=\dfrac{2(1)-12(1)}{-5}=\dfrac{-10}{-5}=2 & }
+
+\world{Shenzhen, China}{robot}{3 motors and 2 batteries for a robot cost 130 yuan. 1 motor and 2 batteries cost 70 yuan. Find the price of a motor and of a battery.}{Let a motor cost $m$ and a battery $b$ yuan. Then $3m+2b=130$ and $m+2b=70$. Subtract: $2m=60$, so $m=30$. Then $30+2b=70$, so $b=20$. A motor costs 30 yuan and a battery costs 20 yuan.}
+\story{vol2/04-030}{Volume 2, entry 30}
+
+\begin{practice}
+\pr{Solve $x+y=11$ and $x-y=5$.}{$x=8$, $y=3$}
+\pr{Solve $2x+y=10$ and $x-y=2$.}{$x=4$, $y=2$}
+\pr{Solve $3x+y=13$ and $x+y=7$.}{$x=3$, $y=4$}
+\pr{Solve $5x+3y=19$ and $5x-y=7$.}{$x=2$, $y=3$}
+\pr{Solve $2x-y=5$ and $5x+2y=-28$.}{$x=-2$, $y=-9$}
+\pr{Solve $2x+3y=13$ and $x+y=5$.}{$x=2$, $y=3$}
+\pr{Solve $2x+4y=24$ and $4x-12y=8$.}{$x=8$, $y=2$}
+\pr{Solve $3x-2y=4$ and $5x+3y=13$.}{$x=2$, $y=1$}
+\pr{Solve $4x+5y=2$ and $3x-2y=13$.}{$x=3$, $y=-2$}
+\pr{Solve $5x+10y=20$ and $-6x-5y=-3$.}{$x=-2$, $y=3$}
+\pr{Solve $\frac{1}{x}+\frac{2}{y}=2$ and $\frac{3}{x}-\frac{2}{y}=2$.}{$x=1$, $y=2$}
+\pr{Use the formula to solve $3x+2y=9$ and $x+4y=13$.}{$x=1$, $y=3$}
+\pr{2 mangoes and 3 pineapples cost {\naira}2,900. 2 mangoes and 1 pineapple cost {\naira}1,300. Find each price.}{mango {\naira}250, pineapple {\naira}800}
+\pr{A soccer team scores 5 more goals than it lets in. The two numbers add up to 39. Find them.}{22 scored, 17 let in}
+\end{practice}

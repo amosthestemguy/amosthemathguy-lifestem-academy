@@ -1,0 +1,85 @@
+\topic{4.9}{Fractions on a Number Line and the Fraction Wall}
+
+\providecommand{\fline}[3]{\draw[navy,thick](0,0)--(#1,0);\foreach \i in {0,...,#2}{\draw[navy,thick](\i*#1/#2,.13)--(\i*#1/#2,-.13);}\foreach \i/\t in {#3}{\node[below,font=\small,inner sep=5pt] at (\i*#1/#2,-.08){$\t$};}}
+\begin{definitions}
+\defn{Denominator}{The bottom number. It tells how many equal parts make one whole.}{}
+\defn{Numerator}{The top number. It tells how many of those parts you have.}{}
+\defn{Fraction wall}{Rows of the same length. Each row is one whole cut into equal parts.}{}
+\end{definitions}
+
+\begin{center}\begin{tikzpicture}[x=12cm,y=.62cm,font=\small]
+\foreach \n/\r in {1/0,2/1,3/2,4/3,5/4,6/5,8/6}{\foreach \i in {1,...,\n}{\draw[navy,thick,fill=\ifodd\i tint\else white\fi]({(\i-1)/\n},-\r) rectangle ({\i/\n},-\r-1);
+\pgfmathsetmacro{\px}{(\i-.5)/\n}\pgfmathsetmacro{\px}{abs(\px-.5)<.01?(\n==1?.42:.455):\px}\node at (\px,-\r-.5){\ifnum\n=1 1 whole\else$\frac{1}{\n}$\fi};}}
+\draw[orange,line width=2pt](.5,.25)--(.5,-7.25);
+\end{tikzpicture}\\[2pt]{\small The colored line is at one half: $\frac{1}{2}=\frac{2}{4}=\frac{3}{6}=\frac{4}{8}$.}\end{center}
+
+\key{\textbf{Number line:} the bottom number tells how many equal parts to cut from 0 to 1. The top number tells how many parts to count.\\
+\textbf{The bigger the bottom number, the smaller each part.}}
+
+\skill{Fractions on a number line}
+\exfig{Where is $\frac{3}{4}$ on a number line?}{
+\text{Cut 0 to 1 into 4.} & The bottom number is 4.\\
+\text{Count 3 parts.} & The top number is 3.}{%
+\begin{tikzpicture}\fline{4.4}{4}{0/0,1/\frac{1}{4},2/\frac{2}{4},3/\frac{3}{4},4/1}\fill[orange](3.3,0)circle[radius=3pt];\end{tikzpicture}}
+\exfig{Where is $\frac{4}{4}$?}{
+\text{Count 4 parts.} & Four quarters make one whole.\\
+\rule[-12pt]{0pt}{30pt}\dfrac{4}{4}=1 & Same top and bottom: 1.}{%
+\begin{tikzpicture}\fline{4.4}{4}{0/0,1/\frac{1}{4},2/\frac{2}{4},3/\frac{3}{4},4/1}\fill[orange](4.4,0)circle[radius=3pt];\end{tikzpicture}}
+\exfig{Where is $\frac{3}{2}$?}{
+\text{Cut each whole into 2.} & The bottom number is 2.\\
+\text{Count 3 halves.} & It is past 1.\\
+\rule[-12pt]{0pt}{30pt}\dfrac{3}{2}=1\dfrac{1}{2} & Halfway from 1 to 2}{%
+\begin{tikzpicture}\fline{4.4}{4}{0/0,1/\frac{1}{2},2/1,3/\frac{3}{2},4/2}\fill[orange](3.3,0)circle[radius=3pt];\end{tikzpicture}}
+
+\skill{Compare and order}
+\ex{Which is greater, $\frac{3}{7}$ or $\frac{5}{7}$?}{
+5>3 & The parts are the same size. Compare the tops.\\
+\rule[-12pt]{0pt}{30pt}\dfrac{5}{7}\text{ is greater} & }
+\ex{Which is greater, $\frac{1}{3}$ or $\frac{1}{4}$?}{
+\text{1 whole cut into 3 or into 4} & Look at both rows of the wall.\\
+\rule[-12pt]{0pt}{30pt}\dfrac{1}{3}\text{ is greater} & Fewer parts, so each part is bigger.}
+\ex{Which is greater, $\frac{2}{3}$ or $\frac{3}{4}$?}{
+\rule[-12pt]{0pt}{30pt}\dfrac{2}{3}\text{ is }\dfrac{1}{3}\text{ less than 1} & See how far each is from 1.\\
+\rule[-12pt]{0pt}{30pt}\dfrac{3}{4}\text{ is }\dfrac{1}{4}\text{ less than 1} & $\frac{1}{4}$ is a smaller gap.\\
+\rule[-12pt]{0pt}{30pt}\dfrac{3}{4}\text{ is greater} & It ends farther to the right on the wall.}
+\ex{Write in order, smallest first: $\frac{1}{2},\;\frac{1}{8},\;\frac{1}{3}$.}{
+\rule[-12pt]{0pt}{30pt}\dfrac{1}{8},\quad\dfrac{1}{3},\quad\dfrac{1}{2} & The tops are all 1. The biggest bottom number is the smallest fraction.}
+
+\skill{Equal fractions on the wall}
+\ex{Fill the box: $\dfrac{2}{4}=\dfrac{1}{\square}$.}{
+\text{2 quarters end where 1 half ends.} & Go straight up the wall.\\
+\rule[-12pt]{0pt}{30pt}\dfrac{2}{4}=\dfrac{1}{2} & The box is 2.}
+\ex{How many eighths make one half?}{
+\text{4 eighths end where 1 half ends.} & Go straight down the wall.\\
+\rule[-12pt]{0pt}{30pt}\dfrac{4}{8}=\dfrac{1}{2} & Four eighths}
+
+\skill{Add and subtract parts of the same size}
+\ex{Add $\dfrac{2}{9}+\dfrac{5}{9}$.}{
+\rule[-12pt]{0pt}{30pt}\dfrac{2+5}{9}=\dfrac{7}{9} & Add the tops. Keep the bottom.}
+\ex{Subtract $\dfrac{7}{10}-\dfrac{3}{10}$.}{
+\rule[-12pt]{0pt}{30pt}\dfrac{7-3}{10}=\dfrac{4}{10}=\dfrac{2}{5} & Divide top and bottom by 2.}
+\ex{Ada ate $\frac{3}{8}$ of a cake. Bola ate $\frac{2}{8}$. What fraction is left?}{
+\rule[-12pt]{0pt}{30pt}\dfrac{3}{8}+\dfrac{2}{8}=\dfrac{5}{8} & First find how much was eaten.\\
+\rule[-12pt]{0pt}{30pt}\dfrac{8}{8}-\dfrac{5}{8}=\dfrac{3}{8} & The whole cake is $\frac{8}{8}$.}
+
+\world{Detroit, USA}{wrench}{A mechanic is fixing a truck. A $\frac{3}{8}$ inch wrench is too small for the bolt. A $\frac{5}{8}$ inch wrench is too big. Which size, in eighths, should she try next?}{Between $\frac{3}{8}$ and $\frac{5}{8}$ is $\frac{4}{8}$. On the fraction wall $\frac{4}{8}=\frac{1}{2}$. She should try the $\frac{1}{2}$ inch wrench.}
+\storynote{In the 1300s musicians in France found new ways to write how long each note lasts. A long note could be split into 2 or 3 shorter notes. Today a whole note splits into 2 half notes, 4 quarter notes or 8 eighth notes. It is a fraction wall made of sound.}{Rulers, wrenches, measuring cups and sheet music.}
+
+\begin{practice}
+\pr{A line from 0 to 1 is cut into 3 equal parts. At which mark is $\frac{2}{3}$?}{the 2nd mark after 0}
+\pr{A line from 0 to 1 is cut into 5 equal parts. What fraction is at the first mark after 0?}{$\dfrac{1}{5}$}
+\pr{A line from 0 to 1 is cut into 6 equal parts. Which mark is at the same place as $\frac{2}{3}$?}{the 4th mark after 0}
+\pr{Between which two whole numbers is $\frac{5}{2}$?}{2 and 3}
+\pr{How many quarters make one whole?}{4}
+\pr{Which is greater, $\frac{4}{9}$ or $\frac{7}{9}$?}{$\dfrac{7}{9}$}
+\pr{Which is smaller, $\frac{1}{6}$ or $\frac{1}{3}$?}{$\dfrac{1}{6}$}
+\pr{Write in order, smallest first: $\frac{5}{8},\;\frac{1}{8},\;\frac{7}{8},\;\frac{3}{8}$.}{$\dfrac{1}{8},\;\dfrac{3}{8},\;\dfrac{5}{8},\;\dfrac{7}{8}$}
+\pr{Write in order, largest first: $\frac{1}{5},\;\frac{1}{8},\;\frac{1}{2},\;\frac{1}{3}$.}{$\dfrac{1}{2},\;\dfrac{1}{3},\;\dfrac{1}{5},\;\dfrac{1}{8}$}
+\pr{Fill the box: $\dfrac{2}{6}=\dfrac{1}{\square}$}{3}
+\pr{Fill the box: $\dfrac{\square}{8}=\dfrac{3}{4}$}{6}
+\pr{Add $\dfrac{3}{8}+\dfrac{5}{8}$}{1}
+\pr{Add $\dfrac{5}{12}+\dfrac{1}{12}$}{$\dfrac{1}{2}$}
+\pr{Subtract $\dfrac{6}{7}-\dfrac{2}{7}$}{$\dfrac{4}{7}$}
+\pr{Emeka walked $\frac{3}{10}$ km to the market and $\frac{4}{10}$ km to school. How far did he walk?}{$\dfrac{7}{10}$ km}
+\pr{Three friends share a pizza. One eats $\frac{2}{9}$. Another eats $\frac{4}{9}$. The third eats the rest. Who ate the most, and how much?}{the second friend, $\dfrac{4}{9}$}
+\end{practice}

@@ -1,0 +1,73 @@
+\providecommand{\fs}{\rule[-10pt]{0pt}{27pt}}
+\pgfplotsset{real/.style={ctc,axis lines=left,width=6.1cm,height=4.7cm,xlabel={},ylabel={},xlabel style={font=\scriptsize},tick label style={font=\tiny},title style={font=\scriptsize,yshift=-4pt},every axis plot/.append style={samples=2},axis line style={-},clip=false,every axis x label/.style={at={(axis description cs:.5,-.14)},anchor=north,font=\scriptsize}}}
+\topic{8.3}{Line Graphs and Conversion Graphs}
+
+\begin{definitions}
+\defn{Line graph}{Points joined by straight lines. It shows how something changes over time.}{}
+\defn{Conversion graph}{A straight line that changes one unit into another.}{}
+\defn{Scale}{How much each step on an axis is worth.}{}
+\end{definitions}
+
+\key{To read a graph: go \textbf{up} from the number you know to the line, then go \textbf{across} to the other axis.\\
+Read the scale on both axes first.}
+
+\skill{Reading a line graph}
+\exfig{The graph shows the noon temperature in Kano, Nigeria. Find the hottest day, the biggest rise and the day it fell.}{
+\text{Friday, } 36\degree\text{C} & The highest point\\
++2,\ +1,\ -2,\ +3 & Change from each day to the next\\
+\text{Thursday to Friday: } 3\degree\text{C} & The steepest climb\\
+\text{It fell on Thursday.} & The line goes down.}{%
+\begin{tikzpicture}\begin{axis}[real,title={Noon temperature (\degree C)},xmin=0,xmax=4.4,ymin=30,ymax=37,xtick={0,...,4},xticklabels={Mon,Tue,Wed,Thu,Fri},ytick={30,...,37},enlarge x limits={abs=.3}]\addplot[mark=*,mark size=1.6pt] coordinates{(0,32)(1,34)(2,35)(3,33)(4,36)};\end{axis}\end{tikzpicture}}
+\exfig{The graph shows the mass of a baby. Estimate the mass at 3 months.}{
+2\text{ months: }5\text{ kg} & Read the points on each side.\\
+4\text{ months: }7\text{ kg} & \\
+3\text{ months: about }6\text{ kg} & Up from 3 to the line, then across}{%
+\begin{tikzpicture}\begin{axis}[real,title={Mass (kg)},xlabel={age (months)},xmin=0,xmax=4.4,ymin=0,ymax=8,xtick={0,...,4},ytick={0,...,8}]\addplot[mark=*,mark size=1.6pt] coordinates{(0,3)(2,5)(4,7)};\addplot[orange,dashed,-Stealth] coordinates{(3,0)(3,6)};\addplot[orange,dashed,-Stealth] coordinates{(3,6)(0,6)};\end{axis}\end{tikzpicture}}
+
+\skill{Drawing a line graph}
+\exfig{A bean plant was 4 cm on day 1, 7 cm on day 2, 10 cm on day 3 and 13 cm on day 4. Draw the graph. Predict day 5.}{
+\text{Days across, cm up} & Time goes across.\\
+(1,4)\;(2,7)\;(3,10)\;(4,13) & Plot each point.\\
+\text{Join the points.} & Use a ruler.\\
+13+3=16\text{ cm} & It grows 3 cm a day.}{%
+\begin{tikzpicture}\begin{axis}[real,title={Height (cm)},xlabel={day},xmin=0,xmax=5.4,ymin=0,ymax=18,xtick={0,...,5},ytick={0,2,...,18}]\addplot[mark=*,mark size=1.6pt] coordinates{(1,4)(2,7)(3,10)(4,13)};\addplot[orange,dashed,mark=*,mark options={solid},mark size=1.6pt] coordinates{(4,13)(5,16)};\end{axis}\end{tikzpicture}}
+
+\skill{Reading a conversion graph}
+\exfig{Use the graph. Change 25 miles to kilometers. Change 64 km to miles.}{
+25\text{ mi}\approx 40\text{ km} & Up from 25 to the line, then across\\
+64\text{ km}\approx 40\text{ mi} & Across from 64 to the line, then down}{%
+\begin{tikzpicture}\begin{axis}[real,xlabel={miles},title={kilometers},xmin=0,xmax=52,ymin=0,ymax=84,xtick={0,10,...,50},ytick={0,20,...,80},minor xtick={5,15,25,35,45},minor ytick={10,30,50,70}]\addplot[navy] coordinates{(0,0)(50,80)};\addplot[orange,dashed,-Stealth] coordinates{(25,0)(25,40)};\addplot[orange,dashed,-Stealth] coordinates{(25,40)(0,40)};\addplot[orange,dashed,-Stealth] coordinates{(0,64)(40,64)};\addplot[orange,dashed,-Stealth] coordinates{(40,64)(40,0)};\end{axis}\end{tikzpicture}}
+\ex{Use the same graph. Change 100 miles to kilometers.}{
+50\text{ mi}\approx 80\text{ km} & 100 is off the graph. Read 50.\\
+2\times 80=160\text{ km} & 100 is $2\times 50$.}
+
+\skill{Drawing a conversion graph}
+\exfig{The rule from Celsius to Fahrenheit is $F=1.8C+32$. Draw the graph. Then change $25\degree$C to Fahrenheit.}{
+C=0\!:\ F=32 & Point $(0,32)$\\
+C=50\!:\ F=90+32=122 & $1.8\times 50=90$. Point $(50,122)$\\
+\text{Join them with a line.} & Two points are enough.\\
+1.8(25)+32=77\degree\text{F} & The rule gives the exact answer.}{%
+\begin{tikzpicture}\begin{axis}[real,xlabel={\degree C},title={\degree F},xmin=0,xmax=52,ymin=0,ymax=130,xtick={0,10,...,50},ytick={0,20,...,120},minor xtick={5,15,25,35,45}]\addplot[navy] coordinates{(0,32)(50,122)};\addplot[only marks,mark=*,mark size=1.6pt] coordinates{(0,32)(50,122)};\addplot[orange,dashed,-Stealth] coordinates{(25,0)(25,77)};\addplot[orange,dashed,-Stealth] coordinates{(25,77)(0,77)};\end{axis}\end{tikzpicture}}
+\ex{A money graph is a line through $(0,0)$ and (15{,}000 naira, 10 dollars). Change 42{,}000 naira to dollars.}{
+15{,}000\div 10=1{,}500 & 1 dollar is 1{,}500 naira.\\
+42{,}000\div 1{,}500=28\text{ dollars} & Divide by the rate.}
+
+\world{Nairobi, Kenya}{thermometer}{A nurse makes a line graph of a patient's temperature: $39.0\degree$C at 8 am, $38.4\degree$C at noon, $37.8\degree$C at 4 pm and $37.2\degree$C at 8 pm. How fast is it falling? Estimate the temperature at 10 am.}{It falls $39.0-38.4=0.6\degree$C every 4 hours, so the line is straight. At 10 am, halfway from 8 am to noon, it is about $38.7\degree$C.}
+\storynote{In 1786 William Playfair of Scotland drew some of the first line graphs. They showed how much England bought from other countries and sold to them, year by year. Readers could see a whole century on one page.}{Doctors, weather stations, coaches and scientists use line graphs to see a change at a glance.}
+
+\begin{practice}
+\pr{Sales were: January 20, February 25, March 22. Does the line graph rise or fall from February to March?}{fall}
+\pr{Rainfall (mm): April 40, May 90, June 150, July 200. Which month had the biggest rise from the month before?}{June}
+\pr{Use Problem 2. Estimate the value halfway between June and July on the line graph.}{175 mm}
+\pr{A candle is 20 cm, 17 cm, 14 cm and 11 cm tall after 0, 1, 2 and 3 hours. Predict its height after 4 hours.}{8 cm}
+\pr{Use $1\text{ mile}\approx 1.6$ km. Change 50 miles to kilometers.}{80 km}
+\pr{Use $1\text{ mile}\approx 1.6$ km. Change 48 km to miles.}{30 miles}
+\pr{Use $F=1.8C+32$. Change $10\degree$C to Fahrenheit.}{$50\degree$F}
+\pr{Use $F=1.8C+32$. Change $100\degree$C to Fahrenheit.}{$212\degree$F}
+\pr{A line goes through $(0,0)$ and (5 kg, 11 pounds). Change 20 kg to pounds.}{44 pounds}
+\pr{Use 1 pound sterling $=$ 2{,}000 naira. Give two points for the conversion graph. Change 9{,}000 naira to pounds.}{$(0,0)$ and (1, 2,000), or any two such points; \pounds 4.50}
+\pr{What is the runner's heart rate at 2 minutes? When is it 140?
+
+\smallskip\centering\begin{tikzpicture}\begin{axis}[real,height=4.6cm,title={Heartbeats in a minute},xlabel={time (minutes)},xmin=0,xmax=5.2,ymin=60,ymax=160,xtick={0,...,5},ytick={60,80,...,160}]\addplot[mark=*,mark size=1.6pt] coordinates{(0,80)(1,100)(2,130)(3,140)(4,120)(5,100)};\end{axis}\end{tikzpicture}}{130; at 3 minutes}
+\pr{Use the graph in Problem 11. In which minute does the heart rate rise fastest? By how much does it fall from 3 to 5 minutes?}{from 1 to 2 minutes; 40}
+\end{practice}

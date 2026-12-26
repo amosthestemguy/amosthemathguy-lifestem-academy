@@ -1,0 +1,107 @@
+\input{foundations/geo11}
+\chap{11}{Geometry}
+\topic{11.1}{Lines, Angles, Turns and Compass Directions}
+
+\begin{definitions}
+\defn{Horizontal and vertical}{A horizontal line goes straight across, like the horizon. A vertical line goes straight up and down, like a flagpole.}{}
+\defn{Parallel lines}{Lines that stay the same distance apart and never meet, like railroad tracks.}{}
+\defn{Perpendicular lines}{Lines that meet at a right angle ($90°$), like the corner of a page.}{}
+\defn{Angle}{An amount of turn. We measure it in degrees (°).}{}
+\end{definitions}
+
+\key{One full turn is $360°$. Half a turn is $180°$. A quarter turn is $90°$, a right angle.}
+
+\begin{center}
+\newcommand{\kind}[3]{\begin{minipage}[t]{.19\linewidth}\centering\begin{tikzpicture}[g]\useasboundingbox(-1.15,-.95)rectangle(1.3,1.1);\coordinate(O)at(0,0);\draw[navy](1.15,0)--(0,0)--(#1:1.1);#2\end{tikzpicture}\\{\small #3}\end{minipage}}%
+\kind{50}{\garc{O}{0}{50}{.35}{.82}{$50°$}}{\textbf{acute}\\less than $90°$}%
+\kind{90}{\gsq{O}{0}\node at(.5,.5){$90°$};}{\textbf{right}\\exactly $90°$}%
+\kind{130}{\garc{O}{0}{130}{.35}{.66}{$130°$}}{\textbf{obtuse}\\between $90°$ and $180°$}%
+\kind{180}{\garc{O}{0}{180}{.35}{.62}{$180°$}}{\textbf{straight}\\exactly $180°$}%
+\kind{250}{\garc{O}{0}{250}{.35}{.7}{$250°$}}{\textbf{reflex}\\between $180°$ and $360°$}%
+\end{center}
+
+\words{Counterclockwise = anticlockwise.}
+
+\skill{Lines}
+\exfig{$ABCD$ is the front of a door. Name its horizontal sides and its vertical sides.}{
+AB\text{ and }DC & Straight across: horizontal.\\
+AD\text{ and }BC & Straight up and down: vertical.}{\begin{tikzpicture}[g]\draw[navy](0,0)rectangle(1.1,2.1);\foreach \x/\y/\p/\n in {0/2.1/above left/A,1.1/2.1/above right/B,1.1/0/below right/C,0/0/below left/D}\node[\p,inner sep=1.5pt]at(\x,\y){$\n$};\end{tikzpicture}}
+\exfig{In rectangle $ABCD$, name two parallel sides and two perpendicular sides.}{
+AB\text{ is parallel to }DC & They never meet.\\
+AB\text{ is perpendicular to }BC & They meet at $90°$.\\
+AB\parallel DC,\quad AB\perp BC & The short way to write it.}{\begin{tikzpicture}[g]\coordinate(A)at(0,1.5);\coordinate(B)at(2.6,1.5);\coordinate(C)at(2.6,0);\coordinate(D)at(0,0);\draw[navy,gpar](D)--(C);\draw[navy,gpar](A)--(B);\draw[navy](A)--(D)(B)--(C);\gsq{B}{180}\node[above left,inner sep=1.5pt]at(A){$A$};\node[above right,inner sep=1.5pt]at(B){$B$};\node[below right,inner sep=1.5pt]at(C){$C$};\node[below left,inner sep=1.5pt]at(D){$D$};\end{tikzpicture}}
+
+\skill{Turns}
+\ex{How many degrees are in three quarters of a full turn?}{
+360\div4=90° & Find a quarter turn.\\
+3\times90=270° & Three quarter turns.}
+\exfig{The minute hand moves from 12 to 3. Through what angle does it turn?}{
+360\div12=30° & 12 numbers, so $30°$ between two numbers.\\
+3\times30=90° & 12 to 3 is three steps.}{\begin{tikzpicture}[g]\gclock{1.2}\draw[navy,line width=1.2pt](0,0)--(90:.75);\draw[orange,line width=1.2pt,-Stealth](0,0)--(0:.75);\draw[orange,-Stealth](90:.42)arc[start angle=90,end angle=6,radius=.42];\end{tikzpicture}}
+\ex{The hour hand moves from 2 o'clock to 7 o'clock. Through what angle does it turn?}{
+7-2=5\text{ steps} & \\
+5\times30=150° & Each step is $30°$.}
+\exfig{A clock hand points to 12. Where does it point after a quarter turn clockwise? A quarter turn counterclockwise?}{
+\text{clockwise: }3 & The way clock hands go.\\
+\text{counterclockwise: }9 & The other way.}{\begin{tikzpicture}[g]\gclock{1.2}\draw[orange,-Stealth](82:.6)arc[start angle=82,end angle=4,radius=.6];\draw[side,-Stealth](98:.6)arc[start angle=98,end angle=176,radius=.6];\draw[navy,line width=1.2pt](0,0)--(90:.72);\end{tikzpicture}}
+
+\skill{Kinds of angle}
+\ex{What kind of angle is each one: $65°$, $140°$ and $200°$?}{
+65<90 & Acute.\\
+90<140<180 & Obtuse.\\
+180<200<360 & Reflex.}
+\exfig{Measure the angle with a protractor.}{
+\text{Center on the corner} & Put the zero line on one arm.\\
+\text{Start at 0 on that arm} & Count up: 0, 10, 20, \ldots\\
+65° & Not 115°. The angle is acute.}{\begin{tikzpicture}[g]\draw[side](-2.3,0)--(2.3,0)arc[start angle=0,end angle=180,radius=2.3];\foreach \a in {0,10,...,180}\draw[side](\a:2.3)--(\a:2.18);
+\draw[navy,line width=1pt](2.75,0)--(0,0)--(65:2.75);\foreach \a in {0,30,...,180}{\pgfmathtruncatemacro\b{180-\a}\pgfmathsetmacro\t{\a==0?5:(\a==180?175:\a)}\node[font=\tiny,side,fill=white,inner sep=.4pt]at(\t:2.04){\b};\node[font=\scriptsize\bfseries,orange,fill=white,inner sep=.6pt]at(\t:1.68){\a};}
+\coordinate(O)at(0,0);\garc{O}{0}{65}{.45}{.82}{$65°$}\end{tikzpicture}}
+
+\skill{Compass directions}
+\exfig{You face north. You make a quarter turn clockwise. Which way do you face now?}{
+90° & A quarter turn.\\
+\text{N}\longrightarrow\text{E} & Clockwise: N, E, S, W.\\
+\text{east} & }{\begin{tikzpicture}[g]\grose{1.05}\draw[orange,-Stealth,line width=1pt](88:.65)arc[start angle=88,end angle=3,radius=.65];\end{tikzpicture}}
+\exfig{Musa faces northeast (NE). He turns $135°$ clockwise. Which way does he face now?}{
+360\div8=45° & 8 directions, so $45°$ between two.\\
+135\div45=3\text{ steps} & \\
+\text{NE}\to\text{E}\to\text{SE}\to\text{S} & He faces south.}{\begin{tikzpicture}[g]\grose{1.05}\draw[orange,-Stealth,line width=1pt](43:.65)arc[start angle=43,end angle=-87,radius=.65];\end{tikzpicture}}
+
+\skill{Complement and supplement}
+\ex{Find the complement and the supplement of $62°$.}{
+90-62=28° & \textbf{Complement}: the two angles make $90°$.\\
+180-62=118° & \textbf{Supplement}: the two angles make $180°$.}
+\ex{Two angles are complementary. One is twice the other. Find them.}{
+x+2x=90 & Call them $x$ and $2x$. They make $90°$.\\
+3x=90,\quad x=30 & Divide by 3.\\
+30°\text{ and }60° & Check: $30+60=90$.}
+
+\skill{Routes and positions}
+\exfig{From home go forward 3 squares to the shop. Turn right. Go forward 2 squares to the well. How many squares is that?}{
+3+2=5\text{ squares} & Add the two parts.}{\begin{tikzpicture}[g,scale=.55]\draw[rulec](0,0)grid(4,4);\draw[orange,-Stealth,line width=1.2pt](1,0)--(1,3)--(3,3);\fill[navy](1,0)circle(3pt)(1,3)circle(3pt)(3,3)circle(3pt);\node[below]at(1,0){home};\node[above right,inner sep=2pt]at(1,3.05){shop};\node[right,fill=white,inner sep=1.5pt]at(3.15,3){well};\end{tikzpicture}}
+\exfig{Ada faces you and raises her right hand. Which side is it on for you?}{
+\text{on your left} & When someone faces you, left and right swap.}{\begin{tikzpicture}[g]\foreach \y/\n/\s/\l/\r in {1.3/Ada/-1/right/left,0/you/1/left/right}{\draw[navy](0,\y)circle(.3);\draw[navy,-Stealth](0,{\y+\s*.32})--(0,{\y+\s*.58});\node[font=\footnotesize]at(-.85,\y){\l};\node[font=\footnotesize]at(.85,\y){\r};\node[font=\footnotesize]at(1.9,\y){\n};}\end{tikzpicture}}
+\ex{Three books stand in a row: English, Math, Science. Which book is \emph{between} the others?}{
+\text{Math} & It has one book on each side.}
+
+\world{Zermatt, Switzerland}{helicopter}{A rescue helicopter is flying east over the snow. The pilot turns $45°$ clockwise, sees the lost hiker, and then turns $90°$ counterclockwise. Which way is the helicopter flying now?}{$45°$ clockwise from E is SE. $90°$ counterclockwise is two steps back: SE, E, NE. It is flying \textbf{northeast}.}
+\story{vol3/08-047}{Volume 3, entry 47}
+
+\begin{practice}
+\pr{Is a flagpole horizontal or vertical?}{vertical}
+\pr{Are the two long edges of a ruler parallel or perpendicular?}{parallel}
+\pr{How many right angles make a full turn?}{4}
+\pr{What kind of angle is $125°$?}{obtuse}
+\pr{What kind of angle is $310°$?}{reflex}
+\pr{Write in order, smallest first: $95°$, $45°$, $180°$, $12°$.}{$12°$, $45°$, $95°$, $180°$}
+\pr{Find the complement of $48°$.}{$42°$}
+\pr{Find the supplement of $75°$.}{$105°$}
+\pr{Through what angle does the minute hand turn in 20 minutes?}{$120°$}
+\pr{Through what angle does the hour hand turn from 3 o'clock to 7 o'clock?}{$120°$}
+\pr{You face west and turn $90°$ clockwise. Which way do you face?}{north}
+\pr{You face east and make three quarter turns clockwise. Which way do you face?}{north}
+\pr{A friend faces you. Her left hand is on your \blank.}{right}
+\pr{You walk 3 blocks to the shop and 2 more blocks to school, then home the same way. How many blocks is that?}{10 blocks}
+\pr{A sailboat is going southwest. The captain turns $135°$ clockwise. Which way is the boat going now?}{north}
+\pr{The supplement of an angle is 4 times its complement. Find the angle.}{$60°$}
+\end{practice}

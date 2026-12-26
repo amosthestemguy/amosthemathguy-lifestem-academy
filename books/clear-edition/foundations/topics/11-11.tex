@@ -1,0 +1,92 @@
+\input{foundations/geo11}
+\topic{11.11}{Congruent Triangles}
+
+\begin{definitions}
+\defn{Congruent}{Exactly the same shape \textbf{and} the same size. One fits on top of the other. The sign is $\cong$.}{}
+\defn{Matching parts}{Sides or angles in the same place in two shapes. Equal parts carry the same small marks.}{}
+\end{definitions}
+
+\key{You do not need all six parts. \textbf{Three} matching parts are enough, if they are one of the four tests below.}
+
+\begin{center}\small
+\newcommand{\tw}[4]{\begin{minipage}[t]{.243\linewidth}\centering\begin{tikzpicture}[g]\useasboundingbox(-.1,-.15)rectangle(3.4,1.35);\foreach \s in {0,1.8}{\begin{scope}[xshift=\s cm]#1\end{scope}}\end{tikzpicture}\\[1pt]\textbf{\color{navy}#2}\\\parbox[t]{.93\linewidth}{\centering #3}\end{minipage}}%
+\newcommand{\tb}{\coordinate(A)at(0,0);\coordinate(B)at(1.45,0);\coordinate(C)at(.5,1.15);\draw[navy](A)--(B)--(C)--cycle;}%
+\tw{\tb\path[gt1](A)--(B);\path[gt2](B)--(C);\path[gt3](A)--(C);}{SSS}{3 sides}{}%
+\tw{\tb\path[gt1](A)--(B);\path[gt2](A)--(C);\garc{A}{0}{66.5}{.25}{.3}{}}{SAS}{2 sides and the angle \textbf{between} them}{}%
+\tw{\tb\path[gt1](A)--(B);\garc{A}{0}{66.5}{.25}{.3}{}\garc{B}{129.6}{180}{.25}{.3}{}\garc{B}{129.6}{180}{.31}{.3}{}}{ASA or AAS}{2 angles and a matching side}{}%
+\tw{\coordinate(A)at(0,0);\coordinate(B)at(1.4,0);\coordinate(C)at(0,1.1);\draw[navy](A)--(B)--(C)--cycle;\gsq{A}{0}\path[gt1](B)--(C);\path[gt2](A)--(C);}{HL}{right angle, hypotenuse and 1 leg}{}%
+\end{center}
+
+\words{HL = RHS (right angle, hypotenuse, side). \quad Congruent: $\cong$ is also written $\equiv$.}
+
+\skill{Which test?}
+\exfig{Are the triangles congruent? Which test?}{
+AB=DE=5\text{ cm} & One pair of sides.\\
+A=D=50° & One pair of angles.\\
+AC=DF=4\text{ cm} & Another pair of sides.\\
+\text{SAS} & The angle is \textbf{between} the sides.\\
+\triangle ABC\cong\triangle DEF & Write the letters in matching order.}{\begin{tikzpicture}[g,scale=.33]\foreach \s/\a/\b/\c in {0/A/B/C,7.6/D/E/F}{\begin{scope}[xshift=\s cm]\coordinate(P)at(0,0);\coordinate(Q)at(5,0);\coordinate(R)at(50:4);\draw[navy](P)--(Q)--(R)--cycle;\garc{P}{0}{50}{.7}{1.9}{\footnotesize$50°$}\node[below left,inner sep=0pt]at(P){$\a$};\node[below right,inner sep=0pt]at(Q){$\b$};\node[above]at(R){$\c$};\node[below,font=\footnotesize]at(2.5,0){5};\node[above left,font=\footnotesize,inner sep=1pt]at(50:2){4};\end{scope}}\end{tikzpicture}}
+\ex{Triangle 1 has sides of 6, 7 and 9 cm. Triangle 2 has sides of 9, 6 and 7 cm. Are they congruent?}{
+6=6,\quad7=7,\quad9=9 & All three sides match.\\
+\text{yes, SSS} & The order does not matter.}
+\ex{Triangle 1 has angles of $40°$ and $75°$ with a side of 8 cm between them. So has triangle 2. Are they congruent?}{
+\text{yes, ASA} & Two angles and the side between.}
+
+\skill{Find missing sides and angles}
+\exfig{$\triangle ABC\cong\triangle PQR$. Find $PQ$ and angle $R$.}{
+PQ=AB=7\text{ cm} & First two letters match first two.\\
+C=180-60-70=50° & Angles of a triangle.\\
+R=C=50° & Last letter matches last letter.}{\begin{tikzpicture}[g,scale=.8]\gtri{2.6}{60}{70}\gA{$60°$}\gB{$70°$}\node[below left,inner sep=1pt]at(A){$A$};\node[below right,inner sep=1pt]at(B){$B$};\node[above]at(C){$C$};\node[below]at($(A)!.5!(B)$){7 cm};\end{tikzpicture}}
+\exfig{Two right triangles each have a hypotenuse of 10 cm and a leg of 6 cm. Are they congruent? Find the other leg.}{
+\text{yes, HL} & Right angle, hypotenuse, leg.\\
+\sqrt{10^2-6^2}=\sqrt{64} & The Pythagorean theorem.\\
+8\text{ cm} & The same in both triangles.}{\begin{tikzpicture}[g,scale=.32]\coordinate(A)at(0,0);\draw[navy](0,0)--(8,0)--(0,6)--cycle;\gsq{A}{0}\node[left]at(0,3){6};\node[above right,inner sep=1pt]at(4,3){10};\node[below]at(4,0){?};\end{tikzpicture}}
+
+\skill{Not enough}
+\exfig{Two triangles both have angles of $50°$, $60°$ and $70°$. Must they be congruent?}{
+\text{no} & Same shape, but one can be bigger.\\
+\text{AAA is not a test} & You need at least one side.}{\begin{tikzpicture}[g]\coordinate(A)at(0,0);\pgfmathsetmacro\q{sin(60)/sin(70)}\draw[navy](0,0)--(1.1,0)--(50:1.1*\q)--cycle;\draw[navy](1.5,0)--(3.5,0)--($(1.5,0)+(50:2*\q)$)--cycle;\end{tikzpicture}}
+\exfig{Two triangles have sides of 6 cm and 4 cm, and an angle of $35°$ that is \textbf{not} between them. Must they be congruent?}{
+\text{no} & The 4 cm side can swing to two places.\\
+\text{SSA is not a test} & The angle must be between the sides.}{\begin{tikzpicture}[g,scale=.5]\coordinate(A)at(0,0);\coordinate(C)at(35:6);\pgfmathsetmacro\h{6*sin(35)}\pgfmathsetmacro\d{sqrt(16-\h*\h)}\pgfmathsetmacro\m{6*cos(35)}\draw[navy](0,0)--(\m+\d+.4,0)(0,0)--(C);\draw[orange,line width=1pt](C)--(\m-\d,0)(C)--(\m+\d,0);\garc{A}{0}{35}{.9}{1.9}{$35°$}\node[above left,inner sep=1pt]at(35:3){6};\node[right,inner sep=5pt]at(\m-\d/2-.35,1.2){4};\node[right,inner sep=3pt]at(\m+\d/2,2){4};\end{tikzpicture}}
+
+\skill{Prove it}
+\exfig{$ABC$ is isosceles with $AB=AC$. $D$ is the middle of $BC$. Prove that angles $B$ and $C$ are equal.}{
+\text{draw }AD & It makes two triangles.\\
+AB=AC & Given.\\
+BD=DC & $D$ is the middle.\\
+AD=AD & Both triangles share this side.\\
+\triangle ABD\cong\triangle ACD & SSS.\\
+B=C & Matching angles are equal.}{\begin{tikzpicture}[g]\coordinate(B)at(0,0);\coordinate(C)at(2.2,0);\coordinate(A)at(1.1,2);\coordinate(D)at(1.1,0);\draw[navy](A)--(B)--(C)--cycle;\draw[orange](A)--(D);\path[gt1](A)--(B);\path[gt1](A)--(C);\path[gt2](B)--(D);\path[gt2](D)--(C);\node[above]at(A){$A$};\node[below left,inner sep=1pt]at(B){$B$};\node[below right,inner sep=1pt]at(C){$C$};\node[below]at(D){$D$};\end{tikzpicture}}
+\exfig{$ABCD$ is a parallelogram. Prove that $AB=CD$.}{
+\text{angles marked }) & Equal: $AB\parallel DC$, a Z shape.\\
+\text{angles marked })) & Equal: $AD\parallel BC$, a Z shape.\\
+AC=AC & Both triangles share this side.\\
+\triangle ABC\cong\triangle CDA & ASA.\\
+AB=CD & Matching sides are equal.}{\begin{tikzpicture}[g]\coordinate(A)at(0,0);\coordinate(B)at(2.4,0);\coordinate(C)at(3.2,1.5);\coordinate(D)at(.8,1.5);\pgfmathsetmacro\t{atan2(1.5,3.2)}\pgfmathsetmacro\u{atan2(1.5,.8)}\draw[navy](A)--(B)--(C)--(D)--cycle;\draw[orange](A)--(C);\garc{A}{0}{\t}{.5}{.6}{}\garc{C}{180}{180+\t}{.5}{.6}{}\garc{A}{\t}{\u}{.3}{.6}{}\garc{A}{\t}{\u}{.38}{.6}{}\garc{C}{180+\t}{180+\u}{.3}{.6}{}\garc{C}{180+\t}{180+\u}{.38}{.6}{}\node[below left,inner sep=1pt]at(A){$A$};\node[below right,inner sep=1pt]at(B){$B$};\node[above right,inner sep=1pt]at(C){$C$};\node[above left,inner sep=1pt]at(D){$D$};\end{tikzpicture}}
+
+\begin{center}\begin{tikzpicture}[g]
+\fill[orange!12](-.6,0)rectangle(5.6,1.5);\draw[orange](-.6,0)--(5.6,0)(-.6,1.5)--(5.6,1.5);\node[side]at(4.9,.75){river};
+\coordinate(T)at(0,1.5);\coordinate(A)at(0,0);\coordinate(M)at(1.7,0);\coordinate(B)at(3.4,0);\coordinate(E)at(3.4,-1.5);
+\draw[navy](T)--(A)--(B)--(E)--cycle;\gsq{A}{0}\gsq{B}{180}\path[gt1](A)--(M);\path[gt1](M)--(B);
+\node[above]at(T){tree $T$};\node[below]at(A){$A$};\node[below,inner sep=5pt]at(1.6,0){$M$};\node[above]at(B){$B$};\node[right]at(E){$E$};\node[above]at(.85,0){20 m};\node[above]at(2.6,.02){20 m};\node[right]at(3.4,-.8){35 m};
+\end{tikzpicture}\end{center}
+\world{Amazon region, Brazil}{camping}{A scout wants the width $AT$ of a river without crossing it. The scout walks 20 m from $A$ to a stick $M$, then 20 m more to $B$. The scout turns $90°$ and walks until $M$ and the tree $T$ line up. That takes 35 m. How wide is the river?}{Both triangles have a right angle, a 20 m side, and equal angles at $M$ (an X shape). They are congruent by ASA. So $AT=BE=35$ m.}
+\storynote{Euclid proved the SAS test near the start of his book \emph{Elements}, about 300 BC. He pictured picking up one triangle and laying it on top of the other.}{A triangle with three fixed sides cannot change shape. That is why cranes, roofs and bridges are full of triangles.}
+
+\begin{practice}
+\pr{Two triangles both have sides of 5, 8 and 10 cm. Which test shows that they are congruent?}{SSS}
+\pr{Two triangles both have sides of 6 cm and 9 cm with $50°$ between them. Which test?}{SAS}
+\pr{Two triangles both have angles of $35°$ and $80°$ with a 7 cm side between them. Which test?}{ASA}
+\pr{Two right triangles both have a hypotenuse of 13 cm and a leg of 5 cm. Which test? Find the other leg.}{HL; 12 cm}
+\pr{Two triangles both have angles of $30°$, $60°$ and $90°$. Must they be congruent?}{No. One can be bigger.}
+\pr{$\triangle ABC\cong\triangle XYZ$ and $BC=9$ cm. Which side of $XYZ$ is 9 cm?}{$YZ$}
+\pr{$\triangle ABC\cong\triangle DEF$, $A=45°$ and $B=65°$. Find angle $F$.}{$70°$}
+\pr{$\triangle PQR\cong\triangle KLM$, $PQ=2x+1$ and $KL=15$. Find $x$.}{$x=7$}
+\pr{Two congruent triangles have a perimeter of 24 cm each. Two sides are 7 cm and 9 cm. Find the third side.}{8 cm}
+\pr{A rectangle is cut along a diagonal. Are the two triangles congruent? Which test?}{Yes. SSS, SAS and HL all work.}
+\pr{$ABCD$ is a kite with $AB=AD$ and $CB=CD$. Which test shows that $\triangle ABC\cong\triangle ADC$?}{SSS. They share the side $AC$.}
+\pr{Two lines $AC$ and $BD$ cut each other in half at $M$. Which test shows that $\triangle ABM\cong\triangle CDM$?}{SAS. $AM=CM$, $BM=DM$, and the angles at $M$ are equal.}
+\pr{A roof frame is made of two congruent triangles. One has beams of 3 m, 4 m and 5 m. How many meters of beam do both triangles need if they do not share a beam?}{24 m}
+\pr{A bike maker checks two frames. Both triangles have tubes of 54 cm, 57 cm and 60 cm. Must the angles be equal too? Why?}{Yes. The triangles are congruent by SSS.}
+\end{practice}

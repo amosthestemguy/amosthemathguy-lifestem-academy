@@ -1,0 +1,98 @@
+\topic{14.4}{Grouped Data and Histograms}
+\providecommand{\ftab}[4]{\par\smallskip{\centering\renewcommand{\arraystretch}{1.2}\begin{tabular}{|l|*{#1}{c|}}\hline #2\\\hline #3\\\hline\end{tabular}#4\par}}
+
+\begin{definitions}
+\defn{Class}{A group of values, such as 11 to 20.}{}
+\defn{Class boundary}{The point halfway between the end of one class and the start of the next.}{}
+\defn{Midpoint}{The middle of a class.}{}
+\defn{Histogram}{A chart of grouped data. The bars stand on the class boundaries, so they touch.}{}
+\end{definitions}
+
+\skill{Grouping data}
+\key{When there are many different values, sort them into classes. Go through the list once and put each value in its class.}
+\exfig{The masses of 12 parcels in kg are 3, 8, 12, 5, 17, 9, 14, 6, 11, 19, 7, 13. Group them in classes of 5.}{
+\text{1--5: }3,5 & 2 parcels\\
+\text{6--10: }8,9,6,7 & 4 parcels\\
+\text{11--15: }12,14,11,13 & 4 parcels\\
+\text{16--20: }17,19 & 2 parcels\\
+2+4+4+2=12 & Check the total.}{
+\renewcommand{\arraystretch}{1.2}\begin{tabular}{|c|c|}\hline\rowcolor{tint}\textbf{Mass (kg)}&\textbf{Frequency}\\\hline 1--5&2\\\hline 6--10&4\\\hline 11--15&4\\\hline 16--20&2\\\hline\end{tabular}}
+
+\skill{Boundaries, width and midpoint}
+\key{\textbf{Width} = upper boundary $-$ lower boundary\\[4pt]\textbf{Midpoint} $=\dfrac{\text{first number}+\text{last number}}{2}$}
+\exfig{Marks are in the classes 1--10, 11--20, 21--30. Find the boundaries, the width and the midpoint of 11--20.}{
+\text{10 and 11: }10.5 & Lower boundary: halfway\\
+\text{20 and 21: }20.5 & Upper boundary: halfway\\
+20.5-10.5=10 & Width\\[3pt]
+\frac{11+20}{2}=15.5 & Midpoint}{
+\begin{tikzpicture}[x=.17cm,y=1cm,font=\scriptsize]\fill[side!30](10.5,0)rectangle(20.5,.4);\draw[navy](0,0)--(31,0);\foreach \x in{10,11,20,21}\draw[navy](\x,.1)--(\x,-.1);
+\node[below left=1pt and -3pt]at(10,-.05){10};\node[below right=1pt and -3pt]at(11,-.05){11};\node[below left=1pt and -3pt]at(20,-.05){20};\node[below right=1pt and -3pt]at(21,-.05){21};
+\foreach \x in{10.5,20.5}\draw[c4,thick](\x,0)--(\x,.75)node[above]{\x};\draw[Stealth-Stealth,side](10.5,.55)--node[above=-1pt]{10}(20.5,.55);\end{tikzpicture}}
+\ex{The classes are 5--9, 10--14, 15--19. Find the boundaries, the width and the midpoint of 5--9.}{
+4.5\text{ and }9.5 & Halfway from 4 to 5, and from 9 to 10\\
+9.5-4.5=5 & The width is 5, not 4.\\[2pt]
+\frac{5+9}{2}=7 & Midpoint}
+\ex{Lengths are in the classes 1.5--1.9, 2.0--2.4, 2.5--2.9. Find the boundaries and the midpoint of 2.0--2.4.}{
+1.95\text{ and }2.45 & Halfway from 1.9 to 2.0, and from 2.4 to 2.5\\[2pt]
+\frac{2.0+2.4}{2}=2.2 & Midpoint}
+
+\skill{Reading a histogram}
+\begin{center}\begin{tikzpicture}[x=.19cm,y=.52cm,font=\scriptsize]\foreach \y in{1,...,7}\draw[rulec](0.5,\y)--(43,\y);
+\foreach \x/\h in{0.5/3,10.5/7,20.5/6,30.5/4}\draw[fill=side!55,draw=navy](\x,0)rectangle+(10,\h);\draw[navy](0.5,7.8)--(0.5,0)--(43,0);
+\foreach \y in{0,...,7}\node[left]at(0.5,\y){\y};\foreach \x in{0.5,10.5,20.5,30.5,40.5}\draw[navy](\x,0)--+(0,-.15)node[below]{\x};
+\node at(20.5,-1.35){Marks};\node[rotate=90]at(-3.2,3.6){Number of students};\end{tikzpicture}\end{center}
+\ex{The classes are 1--10, 11--20, 21--30 and 31--40. How many students took the test?}{
+3+7+6+4=20 & Add the heights of the bars.}
+\ex{What is the modal class?}{
+\text{11--20} & It is the class with the tallest bar.}
+\ex{How many students scored more than 20? What percent is that?}{
+6+4=10 & Classes 21--30 and 31--40\\[2pt]
+\frac{10}{20}\times 100\%=50\% & Out of 20 students}
+
+\skill{Drawing a histogram}
+\exfig{Draw a histogram of the parcels in Example 1.}{
+0.5,\;5.5,\;10.5,\;15.5,\;20.5 & Mark the boundaries.\\
+2,\;4,\;4,\;2 & Draw the bars this tall.\\
+\text{No gaps} & The bars touch at the boundaries.}{
+\begin{tikzpicture}[x=.23cm,y=.5cm,font=\scriptsize]\foreach \y in{1,...,4}\draw[rulec](0.5,\y)--(21.5,\y);
+\foreach \x/\h in{0.5/2,5.5/4,10.5/4,15.5/2}\draw[fill=side!55,draw=navy](\x,0)rectangle+(5,\h);\draw[navy](0.5,4.6)--(0.5,0)--(21.5,0);
+\foreach \y in{0,...,4}\node[left]at(0.5,\y){\y};\foreach \x in{0.5,5.5,10.5,15.5,20.5}\draw[navy](\x,0)--+(0,-.15)node[below]{\x};
+\node at(10.5,-1.35){Mass (kg)};\end{tikzpicture}}
+
+\skill{Averages of grouped data}
+\key{We do not know the exact values, so use the \textbf{midpoint} of each class as $x$. The answer is an \textbf{estimate} of the mean.}
+\ex{Estimate the mean mark.\ftab{4}{Marks&1--10&11--20&21--30&31--40}{Midpoint $x$&5.5&15.5&25.5&35.5\\\hline Frequency $f$&3&8&5&4}{}}{
+3\times 5.5+8\times 15.5+5\times 25.5+4\times 35.5 & Multiply each midpoint by its frequency.\\
+=16.5+124+127.5+142=410 & Add.\\
+3+8+5+4=20 & Add the frequencies.\\
+410\div 20=20.5 & About 20.5 marks}
+\ex{Find the modal class and the class with the median in Example 9.}{
+\text{Modal class: 11--20} & 8 is the highest frequency.\\
+\text{20 values: the 10th and 11th} & The middle two\\
+3,\quad 3+8=11 & The 4th to the 11th are in 11--20.\\
+\text{Median class: 11--20} & }
+
+\words{class = interval = bin; midpoint = class mark.}
+
+\world{Lofoten, Norway}{fish}{Scientists measure 40 fish and put them back. Lengths in cm: 40--49, 6 fish; 50--59, 18 fish; 60--69, 12 fish; 70--79, 4 fish. What percent are shorter than 59.5 cm? Name the modal class.}{$6+18=24$ fish. $\frac{24}{40}\times 100\%=60\%$. The modal class is 50--59 cm.}
+\story{vol2/13-103}{Volume 2, entry 103}
+
+\begin{practice}
+\pr{Marks are in the classes 11--20, 21--30, 31--40. Find the boundaries of 21--30.}{20.5 and 30.5}
+\pr{Find the midpoint of the class 40--49.}{44.5}
+\pr{Find the width of the class 50--54, if the next class is 55--59.}{5}
+\pr{Group these ages in the classes 1--10, 11--20 and 21--30: 4, 12, 25, 9, 18, 11, 30, 7, 20, 16.}{3, 5, 2}
+\pr{Masses are in the classes 3.0--3.4, 3.5--3.9, 4.0--4.4. Find the boundaries and the midpoint of 3.5--3.9.}{3.45 and 3.95; 3.7}
+\pr{Marks are in the classes 0--9, 10--19 and 20--29. At what number do the first two bars of the histogram meet?}{9.5}
+\end{practice}
+\begin{center}\small\sffamily\color{side}Problems 7 to 11: the heights of 30 students.\par\smallskip\normalfont\normalsize\color{black}\renewcommand{\arraystretch}{1.2}\begin{tabular}{|l|c|c|c|c|}\hline Height (cm)&150--154&155--159&160--164&165--169\\\hline Frequency&6&9&12&3\\\hline\end{tabular}\end{center}
+\begin{multicols}{2}\raggedcolumns
+\pr{What is the modal class?}{160--164 cm}
+\pr{How many students are shorter than 159.5 cm?}{15}
+\pr{What percent of the students are in the class 165--169 cm?}{10\%}
+\pr{Find the four midpoints.}{152, 157, 162, 167 cm}
+\pr{Estimate the mean height.}{159 cm}
+\pr{Estimate the mean.\ftab{3}{Class&0--4&5--9&10--14}{$f$&2&6&2}{}}{7}
+\pr{A runner's 20 practice times in seconds: 10--19, 5 times; 20--29, 10 times; 30--39, 5 times. Estimate the mean time.}{24.5 s}
+\pr{Four bars of a histogram have equal widths. They are 2, 5, 8 and 5 cm tall. The tallest stands for 24 students. How many students are there altogether?}{60}
+\end{multicols}

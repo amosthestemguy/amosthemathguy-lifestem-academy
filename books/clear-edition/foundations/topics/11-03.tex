@@ -1,0 +1,84 @@
+\input{foundations/geo11}
+\topic{11.3}{Angles and Parallel Lines}
+
+\begin{definitions}
+\defn{Transversal}{A line that crosses two or more other lines. Here it crosses two parallel lines.}{}
+\end{definitions}
+
+\key{When a line crosses two \textbf{parallel} lines, the angles are either \textbf{equal} or \textbf{add to $180°$}. Look for the letter F, Z or C.}
+
+\begin{center}
+\newcommand{\fzc}[3]{\begin{minipage}[t]{.31\linewidth}\centering #1\\[3pt]{\small\textbf{#2}\\#3}\end{minipage}}%
+\fzc{\gpl[{\draw[orange!55,line width=3pt](Q)++(1.15,0)--(Q)--(P)--+(1.15,0)(P)--(60:.8)(Q)--+(240:.8);}]{60}{2/$a$,6/$b$}}{Corresponding angles (F)}{same place at each crossing\\$a=b$}\hfill
+\fzc{\gpl[{\draw[orange!55,line width=3pt](Q)++(1.15,0)--(Q)--(P)--+(-1.15,0);}]{60}{3/$a$,6/$b$}}{Alternate angles (Z)}{opposite sides of the transversal\\$a=b$}\hfill
+\fzc{\gpl[{\draw[orange!55,line width=3pt](Q)++(1.15,0)--(Q)--(P)--+(1.15,0);}]{60}{4/$a$,6/$b$}}{Co-interior angles (C)}{same side of the transversal\\$a+b=180°$}
+\end{center}
+
+\words{Alternate = alternate interior. Co-interior = same-side interior.}
+
+\skill{Corresponding angles: equal}
+\exfig{Find $b$.}{
+\text{F shape} & Same place at each crossing.\\
+b=65° & Corresponding angles are equal.}{\gpl{65}{2/$65°$,6/$b$}}
+\exfig{Find $x$.}{
+x+15=70 & Corresponding angles are equal.\\
+x=55 & Subtract 15.}{\begin{tikzpicture}[g]\coordinate(P)at(0,0);\coordinate(Q)at({-1.4*cot(70)},-1.4);\draw[navy,gpar](-1.9,0)--(2.1,0);\draw[navy,gpar](-1.9,-1.4)--(2.1,-1.4);\draw[navy]($(Q)+(250:.8)$)--(70:.9);\garc{P}{0}{70}{.25}{.68}{$70°$}\garc{Q}{0}{70}{.25}{.7}{}\node[anchor=west,inner sep=0pt]at($(Q)+(.32,.38)$){$(x+15)°$};\end{tikzpicture}}
+
+\skill{Alternate angles: equal}
+\exfig{Find $c$.}{
+\text{Z shape} & Opposite sides, between the lines.\\
+c=52° & Alternate angles are equal.}{\gpl{52}{3/$52°$,6/$c$}}
+\exfig{Find $x$.}{
+3x=72 & Alternate angles are equal.\\
+x=24 & Divide by 3.}{\gpl{72}{3/$3x°$,6/$72°$}}
+
+\skill{Co-interior angles: add to 180°}
+\exfig{Find $x$.}{
+x+110=180 & Co-interior angles add to $180°$.\\
+x=70 & Subtract 110.}{\gpl{70}{4/$110°$,6/$x°$}}
+\exfig{Find $x$ and both angles.}{
+(2x+10)+(3x-20)=180 & Co-interior angles.\\
+5x-10=180 & Add like terms.\\
+5x=190,\quad x=38 & Add 10. Divide by 5.\\
+2(38)+10=86° & \\
+3(38)-20=94° & Check: $86+94=180$.}{\begin{tikzpicture}[g]\coordinate(P)at(0,0);\coordinate(Q)at({-1.5*cot(86)},-1.5);\draw[navy,gpar](-1.5,0)--(2.3,0);\draw[navy,gpar](-1.5,-1.5)--(2.3,-1.5);\draw[navy]($(Q)+(266:.7)$)--(86:.7);\garc{P}{266}{360}{.25}{.7}{}\garc{Q}{0}{86}{.25}{.7}{}\node at(1,-.4){$(3x-20)°$};\node at(.95,-1.1){$(2x+10)°$};\end{tikzpicture}}
+
+\skill{Find every angle}
+\exfig{One angle is $115°$. Find all the others.}{
+d=115° & Vertical to $115°$.\\
+b=c=180-115=65° & On a line with $115°$.\\
+e=h=115° & Corresponding to $115°$ and $d$.\\
+f=g=65° & Corresponding to $b$ and $c$.}{\gpl{65}{1/$115°$,2/$b$,3/$c$,4/$d$,5/$e$,6/$f$,7/$g$,8/$h$}}
+
+\skill{Draw a parallel line to help}
+\exfig{In triangle $ABC$, angle $B=50°$ and angle $C=60°$. The line through $A$ is parallel to $BC$. Find angle $A$.}{
+p=50° & Alternate to angle $B$.\\
+q=60° & Alternate to angle $C$.\\
+50+A+60=180 & Angles on a line.\\
+A=70° & Subtract 110.}{\begin{tikzpicture}[g]\gtri{3.4}{50}{60}\draw[orange,gpar]($(C)+(-1.7,0)$)--($(C)+(1.7,0)$);\draw[navy,gpar](A)--(B);\node[below left,inner sep=1pt]at(A){$B$};\node[below right,inner sep=1pt]at(B){$C$};\node[above]at(C){$A$};\garc{A}{0}{50}{.3}{.75}{$50°$}\garc{B}{120}{180}{.3}{.72}{$60°$}\garc{C}{180}{230}{.3}{.62}{$p$}\garc{C}{300}{360}{.3}{.62}{$q$}\end{tikzpicture}}
+\exfig{$AB$ is parallel to $CD$. Find angle $BED$. Draw a line through $E$ parallel to $AB$.}{
+p=35° & Alternate to angle $B$.\\
+q=50° & Alternate to angle $D$.\\
+35+50=85° & Angle $BED=p+q$.}{\begin{tikzpicture}[g]\coordinate(B)at(0,0);\coordinate(E)at(-35:2.1);\coordinate(D)at($(E)+(230:1.8)$);\draw[navy,gpar](B)--(2.6,0);\draw[navy,gpar](D)--+(2.2,0);\draw[navy](B)--(E)--(D);\draw[orange,dashed](E)--+(-1.7,0);
+\node[left]at(B){$B$};\node[right]at(2.6,0){$A$};\node[left]at(D){$D$};\node[right]at($(D)+(2.2,0)$){$C$};\node[right]at(E){$E$};\garc{B}{-35}{0}{.4}{1.2}{$35°$}\garc{D}{0}{50}{.3}{.75}{$50°$}\garc{E}{145}{180}{.45}{1.05}{$p$}\garc{E}{180}{230}{.35}{.8}{$q$}\end{tikzpicture}}
+
+\world{Sydney, Australia}{fire-engine}{Oak Street and Pine Street are parallel. River Road crosses both. The small angle between River Road and Oak Street is $72°$. A fire engine must make the wide turn into Pine Street. How many degrees is that wide angle?}{The small angle at Pine Street is also $72°$ (corresponding angles). The wide angle is on a line with it: $180-72=108°$.}
+\story{vol3/10-059}{Volume 3, entry 59}
+
+\begin{practice}
+\begin{center}\gpl{60}{1/$a$,2/$b$,3/$c$,4/$d$,5/$e$,6/$f$,7/$g$,8/$h$}\\{\small Use this picture for problems 1 to 8.\\The size of the angles changes each time.}\end{center}
+\pr{Which angle is corresponding to $b$?}{$f$}
+\pr{Which angle is alternate to $c$?}{$f$}
+\pr{Which angle is co-interior with $d$?}{$f$}
+\pr{$b=48°$. Find $f$.}{$48°$}
+\pr{$d=115°$. Find $e$.}{$115°$}
+\pr{$c=75°$. Find $e$.}{$105°$}
+\pr{$c=2x°$ and $f=84°$. Find $x$.}{$x=42$}
+\pr{$b=(x+15)°$ and $f=70°$. Find $x$.}{$x=55$}
+\pr{Two co-interior angles are $x°$ and $(x+40)°$. Find them.}{$70°$ and $110°$}
+\pr{Two co-interior angles are $(3x+5)°$ and $(2x+25)°$. Find them.}{$95°$ and $85°$}
+\pr{Two alternate angles are $(4x-10)°$ and $(2x+30)°$. Find $x$ and the angles.}{$x=20$; both are $70°$}
+\pr{One angle of a parallelogram is 4 times the angle next to it. Find all four angles. (Its opposite sides are parallel.)}{$36°$, $144°$, $36°$, $144°$}
+\pr{Two rails of a train track are parallel. A road crosses the first rail at $58°$. At what angle does it cross the second rail?}{$58°$}
+\pr{The two sides of a ladder are parallel. A rung makes a $90°$ angle with one side. What angle does it make with the other side?}{$90°$}
+\end{practice}

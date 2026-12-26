@@ -6,6 +6,8 @@
 #   Write \\$ for a dollar sign ($ alone switches maths on and off).
 #   "col":1 on a grid slide stacks sums: each cell gives "r" (row), "c" (column), "w" (columns it spans), "z" (font size of a note beside the sum).
 #   layout "grid": each item has "cells" (text, or {t,s}); slide has "cols", optional "rows" (fill down first) and "fs" (font size).
+#   Camera moments: VIDEO=/path/video.mp4 plus "cam":{"offset":[o,d],"shots":[[start,end,"caption"],...]} in the json. Times are seconds of the
+#   recording; video time = t-(o+d*t). The picture switches to the camera for that stretch; the sound stays the recording's.
 # Needs piper-tts, playwright's node package, ffmpeg, python-pptx. Voice "joe" is CC0, so it may be used on YouTube.
 # "say" is what the voice reads ("eigh" makes it say the letter a). "t" is what the slide shows.
 # Then run wrap.py with the same two arguments to add the intro and outro (needs "wrap" in the json).
@@ -76,7 +78,7 @@ subprocess.run(['node',str(W/'r.js'),str(W/'p.json')],check=True)
 subprocess.run(['ffmpeg','-y','-v','error','-i',str(W/'thumb.png'),'-vf','scale=1280:720:flags=lanczos',str(D/'thumbnail.png')],check=True)
 # ---- narration ----
 steps=[(n,k,it,k==len(s['items'])) for n,s in enumerate(J['slides']) for k,it in enumerate([s.get('pre')]+s['items']) if it]
-pcm=bytearray();cues=[];con='';OWN=os.environ.get('AUDIO') if any('clip' in x[2] for x in steps) else None
+pcm=bytearray();where=[];cues=[];con='';OWN=os.environ.get('AUDIO') if any('clip' in x[2] for x in steps) else None
 if OWN:
     import array
     sr=48000;subprocess.run(['ffmpeg','-y','-v','error','-i',OWN,'-af','highpass=f=75,afftdn=nr=10:nf=-50','-ac','1','-ar','48000','-f','s16le',str(W/'own.pcm')],check=True)
@@ -97,7 +99,7 @@ for j,(n,k,it,last) in enumerate(steps):
     st=len(pcm)/2/sr
     if not OWN:pcm+=sil(.35 if k<2 else .1)
     a=len(pcm)/2/sr
-    if OWN and it.get('clip'):pcm+=cut(j)
+    if OWN and it.get('clip'):where.append((*it['clip'],a));pcm+=cut(j)
     elif not OWN and it['say']:
         for ch in V.synthesize(it['say'],cfg):pcm+=ch.audio_int16_bytes+sil(.12)
     if it['say']:cues.append((a,len(pcm)/2/sr,it['say'].replace('eigh','a')))
@@ -106,6 +108,23 @@ con+=f"file 's{n}_{k}.png'\n";(W/'c.txt').write_text(con)
 with wave.open(str(W/'v.wav'),'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes(bytes(pcm))
 name=D.name+SUF
 subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-i',str(W/'c.txt'),'-i',str(W/'v.wav'),'-vf','fps=10,format=yuv420p','-af','loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000','-c:v','libx264','-preset','veryfast','-crf','18','-tune','stillimage','-c:a','aac','-b:a','160k','-t',f'{len(pcm)/2/sr:.3f}','-movflags','+faststart',str(D/f'{name}.mp4')],check=True)
+if J.get('cam') and os.environ.get('VIDEO'):
+    cam=J['cam'];o,d=cam['offset'];L=[];X,Y,CW,CH=280,214,1360,764
+    pg=[f'<body><h1 style="position:absolute;left:0;right:0;top:64px;margin:0;text-align:center">{html.escape(c)}</h1><div style="position:absolute;left:{X-8}px;top:{Y-8}px;width:{CW+16}px;height:{CH+16}px;background:#F5B70A"></div><div class="brand">Counting to Calculus</div></body>' for *_,c in cam['shots']]
+    json.dump(dict(css=CSS,pg=pg,out=str(W)),open(W/'k.json','w'))
+    (W/'k.js').write_text('''const{chromium}=require('playwright'),fs=require('fs');(async()=>{const P=JSON.parse(fs.readFileSync(process.argv[2])),b=await chromium.launch(),p=await b.newPage({viewport:{width:1920,height:1080}});await p.goto('file://'+P.out+'/x.html');
+for(let i=0;i<P.pg.length;i++){await p.setContent('<style>'+P.css+'</style>'+P.pg[i]);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:`${P.out}/k${i}.png`})}await b.close()})()''')
+    subprocess.run(['node',str(W/'k.js'),str(W/'k.json')],check=True)
+    for i,(u,v,c) in enumerate(cam['shots']):
+        for a,b,t in where:
+            x,y=max(a,u),min(b,v)
+            if y-x>.6:L.append((i,x-(o+d*x),y-x,t+x-a))
+    cmd=['ffmpeg','-y','-v','error','-i',str(D/f'{name}.mp4')];fc='[0:v]fps=30[z0]'
+    for n,(i,vs,du,t) in enumerate(L):
+        cmd+=['-loop','1','-framerate','30','-t',f'{du:.3f}','-i',str(W/f'k{i}.png'),'-ss',f'{vs:.3f}','-t',f'{du:.3f}','-i',os.environ['VIDEO']]
+        fc+=f';[{2*n+2}:v]fps=30,scale={CW}:{CH}:flags=lanczos,setsar=1[c{n}];[{2*n+1}:v][c{n}]overlay={X}:{Y}:eof_action=repeat,setpts=PTS-STARTPTS+{t:.3f}/TB[d{n}];[z{n}][d{n}]overlay=eof_action=pass:enable=\'between(t,{t:.3f},{t+du:.3f})\'[z{n+1}]'
+    cmd+=['-filter_complex',fc+f';[z{len(L)}]format=yuv420p[vo]','-map','[vo]','-map','0:a','-c:v','libx264','-preset','veryfast','-crf','20','-c:a','copy','-movflags','+faststart',str(W/'cam.mp4')]
+    subprocess.run(cmd,check=True);__import__('shutil').move(str(W/'cam.mp4'),str(D/f'{name}.mp4'));print('camera:',', '.join(f'{int(t//60)}:{t%60:04.1f} ({du:.0f} s)' for _,_,du,t in L))
 def ts(t):return f'{int(t//3600):02}:{int(t//60)%60:02}:{int(t)%60:02},{int(t*1000)%1000:03}'
 srt=[]
 for a,b,t in cues:

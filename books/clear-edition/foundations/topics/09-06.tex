@@ -1,0 +1,98 @@
+\providecommand{\inb}[1]{_{\text{#1}}}
+\topic{9.6}{Number Bases: Add, Subtract, Multiply and Divide}
+
+\begin{definitions}
+\defn{Carry}{Move one full group to the next column. In base two the group is 2. In base five it is 5.}{}
+\defn{Borrow}{Take 1 from the next column. It is worth one group of the base.}{}
+\end{definitions}
+
+\key{Work in columns, as in base ten. \textbf{Carry} when a column reaches the base. When you \textbf{borrow}, you get the base, not 10.\\
+In base two: \; $1+1=10\inb{two}$ \; (write 0, carry 1) \; and \; $1+1+1=11\inb{two}$ \; (write 1, carry 1).}
+
+\skill{Adding}
+\exfig{Add $101\inb{two}+11\inb{two}$.}{
+1+1=10\inb{two} & 1s: write 0, carry 1.\\
+0+1+1=10\inb{two} & 2s: write 0, carry 1.\\
+1+1=10\inb{two} & 4s: write 0, carry 1.\\
+1000\inb{two} & Check in base ten: $5+3=8$.}{$\setlength{\arraycolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}\begin{array}{*{5}{c}}&{\scriptstyle\color{orange}1}&{\scriptstyle\color{orange}1}&{\scriptstyle\color{orange}1}&\\&&1&0&1\\+&&&1&1\\\hline&1&0&0&0\end{array}$}
+\exfig{Add $1101\inb{two}+111\inb{two}$.}{
+1+1=10\inb{two} & Write 0, carry 1.\\
+0+1+1=10\inb{two} & Write 0, carry 1.\\
+1+1+1=11\inb{two} & Write 1, carry 1.\\
+1+1=10\inb{two} & Write 0, carry 1.\\
+10100\inb{two} & Check: $13+7=20$.}{$\setlength{\arraycolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}\begin{array}{*{6}{c}}&{\scriptstyle\color{orange}1}&{\scriptstyle\color{orange}1}&{\scriptstyle\color{orange}1}&{\scriptstyle\color{orange}1}&\\&&1&1&0&1\\+&&&1&1&1\\\hline&1&0&1&0&0\end{array}$}
+\exfig{Add $243\inb{five}+134\inb{five}$.}{
+3+4=7=12\inb{five} & 7 is one 5 and 2. Write 2, carry 1.\\
+4+3+1=8=13\inb{five} & Write 3, carry 1.\\
+2+1+1=4 & \\
+432\inb{five} & Check: $73+44=117$.}{$\setlength{\arraycolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}\begin{array}{*{4}{c}}&{\scriptstyle\color{orange}1}&{\scriptstyle\color{orange}1}&\\&2&4&3\\+&1&3&4\\\hline&4&3&2\end{array}$}
+
+\skill{Subtracting}
+\exfig{Subtract $1101\inb{two}-110\inb{two}$.}{
+1-0=1 & 1s\\
+2-1=1 & 2s: 0 is too small. Borrow 2.\\
+2-1=1 & 4s: now 0. Borrow 2 again.\\
+111\inb{two} & Check: $13-6=7$.}{$\setlength{\arraycolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}\begin{array}{*{5}{c}}&1&1&0&1\\-&&1&1&0\\\hline&&1&1&1\end{array}$}
+\exfig{Subtract $412\inb{five}-143\inb{five}$.}{
+(5+2)-3=4 & 2 is too small. Borrow 5.\\
+(5+0)-4=1 & The 1 is now 0. Borrow 5.\\
+3-1=2 & The 4 is now 3.\\
+214\inb{five} & Check: $107-48=59$.}{$\setlength{\arraycolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}\begin{array}{*{4}{c}}&4&1&2\\-&1&4&3\\\hline&2&1&4\end{array}$}
+
+\skill{Multiplying}
+\exfig{Multiply $23\inb{five}\times 4\inb{five}$.}{
+3\times 4=12=22\inb{five} & Two 5s and 2. Write 2, carry 2.\\
+2\times 4+2=10=20\inb{five} & Write 20.\\
+202\inb{five} & Check: $13\times 4=52$.}{$\setlength{\arraycolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}\begin{array}{*{4}{c}}&&2&3\\\times&&&4\\\hline&2&0&2\end{array}$}
+\exfig{Multiply $101\inb{two}\times 11\inb{two}$.}{
+101\times 1=101 & Multiply by the 1s digit.\\
+101\times 10=1010 & For the 2s digit, put a 0 on the end.\\
+1111\inb{two} & Add in base two. Check: $5\times 3=15$.}{$\setlength{\arraycolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}\begin{array}{*{5}{c}}&&1&0&1\\\times&&&1&1\\\hline&&1&0&1\\+&1&0&1&0\\\hline&1&1&1&1\end{array}$}
+\exfig{Multiply $34\inb{five}\times 12\inb{five}$.}{
+34\times 2=123 & $4\times 2=8=13\inb{five}$, $3\times 2+1=12\inb{five}$\\
+34\times 10=340 & Put a 0 on the end.\\
+1013\inb{five} & Add in base five. Check: $19\times 7=133$.}{$\setlength{\arraycolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}\begin{array}{*{5}{c}}&&&3&4\\\times&&&1&2\\\hline&&1&2&3\\+&&3&4&0\\\hline&1&0&1&3\end{array}$}
+
+\skill{Dividing in base two}
+\exfig{Divide $1111\inb{two}\div 101\inb{two}$.}{
+111-101=10 & 101 fits in 111. Write 1. Subtract.\\
+101-101=0 & Bring down 1. It fits. Write 1.\\
+11\inb{two} & Check: $15\div 5=3$.}{$\setlength{\arraycolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}\begin{array}{*{3}{c}|*{4}{c}}&&&&&1&1\\\cline{4-7}1&0&1&1&1&1&1\\&&&1&0&1\\\cline{4-6}&&&&1&0&1\\&&&&1&0&1\\\cline{5-7}&&&&&&0\end{array}$}
+\exfig{Divide $110010\inb{two}\div 1010\inb{two}$.}{
+1100-1010=10 & It fits. Write 1.\\
+101<1010 & Bring down 1. Too small. Write 0.\\
+1010-1010=0 & Bring down 0. It fits. Write 1.\\
+101\inb{two} & Check: $50\div 10=5$.}{$\setlength{\arraycolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}\begin{array}{*{4}{c}|*{6}{c}}&&&&&&&1&0&1\\\cline{5-10}1&0&1&0&1&1&0&0&1&0\\&&&&1&0&1&0\\\cline{5-8}&&&&&&1&0&1&0\\&&&&&&1&0&1&0\\\cline{7-10}&&&&&&&&&0\end{array}$}
+\exfig{Divide $10110\inb{two}\div 11\inb{two}$.}{
+101-11=10 & Write 1.\\
+101-11=10 & Bring down 1. Write 1.\\
+100-11=1 & Bring down 0. Write 1.\\
+111\inb{two}\text{ r }1 & Check: $22=3\times 7+1$.}{$\setlength{\arraycolsep}{2.5pt}\renewcommand{\arraystretch}{1.1}\begin{array}{*{2}{c}|*{5}{c}}&&&&1&1&1\\\cline{3-7}1&1&1&0&1&1&0\\&&&1&1\\\cline{4-5}&&&1&0&1\\&&&&1&1\\\cline{5-6}&&&&1&0&0\\&&&&&1&1\\\cline{6-7}&&&&&&1\end{array}$}
+
+\skill{Finding the base}
+\ex{In base $b$, $23+14=41$. Find $b$.}{
+(2b+3)+(b+4)=4b+1 & Write each number with place values.\\
+3b+7=4b+1 & Collect like terms.\\
+b=6 & The base is six.}
+
+\world{Mombasa, Kenya}{egg}{A farmer packs 6 eggs in a box and 6 boxes in a crate. On Monday she packs 2 crates, 4 boxes and 5 eggs. On Tuesday she packs 1 crate, 3 boxes and 4 eggs. How much is that in all?}{Add in base six: $245\inb{six}+134\inb{six}=423\inb{six}$. That is 4 crates, 2 boxes and 3 eggs. Check: $101+58=159$ eggs.}
+\storynote{Scribes in ancient Egypt multiplied by doubling and adding. For $13\times 6$ they used $8+4+1=13$ and added $48+24+6=78$. Those are the place values of base two.}{A computer chip multiplies the same way. It doubles by moving the digits one place, and then it adds.}
+
+\begin{practice}
+\pr{$10\inb{two}+1\inb{two}$}{$11\inb{two}$}
+\pr{$11\inb{two}+11\inb{two}$}{$110\inb{two}$}
+\pr{$1101\inb{two}+1011\inb{two}$}{$11000\inb{two}$}
+\pr{$345\inb{six}+123\inb{six}$}{$512\inb{six}$}
+\pr{$231\inb{four}+123\inb{four}+302\inb{four}$}{$1322\inb{four}$}
+\pr{$110\inb{two}-11\inb{two}$}{$11\inb{two}$}
+\pr{$1000\inb{two}-101\inb{two}$}{$11\inb{two}$}
+\pr{$43\inb{five}-24\inb{five}$}{$14\inb{five}$}
+\pr{$11\inb{two}\times 11\inb{two}$}{$1001\inb{two}$}
+\pr{$32\inb{four}\times 3\inb{four}$}{$222\inb{four}$}
+\pr{$43\inb{five}\times 24\inb{five}$}{$2242\inb{five}$}
+\pr{$1100\inb{two}\div 11\inb{two}$}{$100\inb{two}$}
+\pr{$101101\inb{two}\div 1001\inb{two}$}{$101\inb{two}$}
+\pr{$1101\inb{two}\div 10\inb{two}$. Give the remainder.}{$110\inb{two}$ r 1}
+\pr{In what base is $23+34=112$?}{five}
+\pr{$1100100\inb{two}$ oranges are shared among $1010\inb{two}$ children. How many does each child get? Use base two and base ten.}{$1010\inb{two}=10$ oranges}
+\end{practice}

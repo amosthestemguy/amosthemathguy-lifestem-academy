@@ -1,0 +1,76 @@
+\topic{5.10}{Rational and Irrational Numbers}
+
+\begin{definitions}
+\defn{Rational number}{A number that can be written as a fraction of two integers (the bottom is not 0). Its decimal stops or repeats.}{}
+\defn{Irrational number}{A number that cannot be written as such a fraction. Its decimal goes on forever and never repeats.}{}
+\defn{Real numbers}{All the rational and irrational numbers together. They fill the number line.}{}
+\end{definitions}
+
+\key{\textbf{Decimal stops or repeats: rational. Never stops and never repeats: irrational.}\\
+The square root of a whole number is rational only when the number is a perfect square: $\sqrt{49}=7$. If not, it is irrational: $\sqrt{2}$, $\sqrt{3}$, $\sqrt{10}$. So is $\pi$.}
+
+\words{repeating decimal = recurring decimal. $0.\overline{6}$ is also written $0.\dot{6}$. Both mean $0.666\ldots$}
+
+\skill{Show that a number is rational}
+\ex{Write 0.35 as a fraction.}{
+\rule[-12pt]{0pt}{30pt}0.35=\dfrac{35}{100}=\dfrac{7}{20} & Two decimal places: over 100. Simplify.\\
+\text{rational} & It is a fraction of two integers.}
+\ex{Write $-4$ as a fraction.}{
+\rule[-12pt]{0pt}{30pt}-4=\dfrac{-4}{1} & Any integer can go over 1. It is rational.}
+\ex{Write $2.\overline{3}$ as a fraction.}{
+x=2.333\ldots & \\
+10x=23.333\ldots & One digit repeats. Multiply by 10.\\
+10x-x=23.333\ldots-2.333\ldots & Subtract. The repeating parts cancel.\\
+9x=21 & \\
+\rule[-12pt]{0pt}{30pt}x=\dfrac{21}{9}=\dfrac{7}{3} & Divide by 9. Simplify. It is rational.}
+
+\skill{Rational or irrational?}
+\ex{Is $\sqrt{16}$ rational or irrational?}{
+\sqrt{16}=4 & 16 is a perfect square: \textbf{rational}.}
+\ex{Is $\sqrt{20}$ rational or irrational?}{
+4^2=16,\quad 5^2=25 & 20 is not a perfect square: \textbf{irrational}.}
+\ex{Is $\sqrt{\dfrac{9}{25}}$ rational or irrational?}{
+\rule[-12pt]{0pt}{30pt}\sqrt{\dfrac{9}{25}}=\dfrac{3}{5} & Both 9 and 25 are perfect squares: \textbf{rational}.}
+\ex{Is 3.14 rational? Is $\pi$ rational?}{
+\rule[-12pt]{0pt}{30pt}3.14=\dfrac{314}{100} & It stops: \textbf{rational}.\\
+\pi=3.14159265\ldots & It never stops or repeats: \textbf{irrational}. 3.14 is only close to $\pi$.}
+\ex{Is $0.1010010001\ldots$ rational? (There is one more 0 each time.)}{
+0.1\,01\,001\,0001\ldots & No block repeats, because the gaps grow: \textbf{irrational}.}
+
+\skill{Place square roots on the number line}
+\exfig{Between which two whole numbers is $\sqrt{40}$? Estimate it to 1 decimal place.}{
+6^2=36,\quad 7^2=49 & 40 is between 36 and 49.\\
+6<\sqrt{40}<7 & \\
+6.3^2=39.69 & Try tenths.\\
+6.4^2=40.96 & 40 is closer to 39.69.\\
+\sqrt{40}\approx 6.3 & }{%
+\begin{tikzpicture}[x=4.4cm,font=\scriptsize]\draw[navy,thick](0,0)--(1,0);\foreach \i in {0,...,10}\draw[navy](\i/10,.09)--(\i/10,-.09);\foreach \x/\t in {0/6,.5/6.5,1/7}\node[below] at (\x,-.1){\t};\fill[orange](.3246,0)circle[radius=2.6pt];\node[above] at (.3246,.08){$\sqrt{40}$};\end{tikzpicture}}
+\exfig{Put in order, smallest first: $\sqrt{10},\;3.1,\;\pi,\;\frac{22}{7}$.}{
+\sqrt{10}=3.1622\ldots & Write each as a decimal.\\
+\pi=3.1415\ldots & \\
+\rule[-12pt]{0pt}{30pt}\dfrac{22}{7}=3.1428\ldots & A little more than $\pi$\\
+\rule[-12pt]{0pt}{30pt}3.1,\;\pi,\;\dfrac{22}{7},\;\sqrt{10} & Compare the decimals.}{%
+\begin{tikzpicture}[x=62cm,font=\small]\draw[navy,thick](3.095,0)--(3.168,0);\foreach \x in {3.1,3.11,...,3.161}\draw[navy](\x,.08)--(\x,-.08);\node[below] at (3.1,-.1){3.1};\node[below] at (3.13,-.1){3.13};\node[below] at (3.16,-.1){3.16};
+\fill[orange](3.1,0)circle[radius=1.8pt];\fill[orange](3.14159,0)circle[radius=1.5pt];\fill[orange](3.142857,0)circle[radius=1.5pt];\fill[orange](3.162278,0)circle[radius=1.8pt];
+\draw[side](3.14159,.08)--(3.136,.5);\node[above] at (3.135,.45){$\pi$};\draw[side](3.142857,.08)--(3.1475,.5);\node[above] at (3.1485,.45){$\frac{22}{7}$};\node[above] at (3.1625,.45){$\sqrt{10}$};\draw[side](3.162278,.08)--(3.162278,.5);\end{tikzpicture}}
+
+\world{Tokyo, Japan}{baseball}{A baseball diamond is a square with sides of 90 feet. A throw goes from home plate straight across to second base. How far is it? Is the exact answer rational?}{By the Pythagorean Theorem, $d^2=90^2+90^2=16{,}200$, so $d=\sqrt{16{,}200}$. Since $127^2=16{,}129$ and $128^2=16{,}384$, $d$ is a little over 127 feet. 16,200 is not a perfect square, so $d$ is irrational.}
+\storynote{The followers of Pythagoras believed that every length is a ratio of whole numbers. Then one of them found that the diagonal of a square is not. A legend says that he told the secret and was lost at sea. Much later, in 1761, Johann Lambert proved that $\pi$ is irrational too.}{Builders round $\sqrt{2}$ and $\pi$ to cut tiles, pipes and wheels. Computers have found trillions of digits of $\pi$.}
+
+\begin{practice}
+\pr{Write 0.125 as a fraction in simplest form.}{$\dfrac{1}{8}$}
+\pr{Write $0.\overline{8}$ as a fraction.}{$\dfrac{8}{9}$}
+\pr{Write $1.\overline{6}$ as a fraction.}{$\dfrac{5}{3}$}
+\pr{Is $-\dfrac{5}{8}$ rational or irrational?}{rational}
+\pr{Is $\sqrt{36}$ rational or irrational?}{rational}
+\pr{Is $\sqrt{15}$ rational or irrational?}{irrational}
+\pr{Is $\sqrt{\dfrac{4}{49}}$ rational or irrational?}{rational}
+\pr{Is $0.272727\ldots$ rational or irrational?}{rational}
+\pr{Is $\dfrac{\pi}{2}$ rational or irrational?}{irrational}
+\pr{Between which two whole numbers is $\sqrt{60}$?}{7 and 8}
+\pr{Estimate $\sqrt{90}$ to 1 decimal place without a calculator.}{9.5}
+\pr{Put in order, smallest first: $\sqrt{2},\;1.4,\;\dfrac{3}{2}$.}{$1.4,\;\sqrt{2},\;\dfrac{3}{2}$}
+\pr{Give one rational number and one irrational number between 2 and 3.}{for example 2.5 and $\sqrt{5}$}
+\pr{A square garden has an area of 50 square meters. Is the length of its side rational? Between which two whole numbers of meters is it?}{no; between 7 m and 8 m}
+\pr{A builder uses 3.14 for $\pi$. Is 3.14 a little more or a little less than $\pi$?}{a little less}
+\end{practice}

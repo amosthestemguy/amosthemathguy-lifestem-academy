@@ -1,0 +1,84 @@
+\providecommand{\inb}[1]{_{\text{#1}}}
+% \ladder{base}{first number}{quotient/remainder,...}: divide again and again, read the remainders upward
+\providecommand{\ladder}[3]{\begin{tikzpicture}[font=\small,y=.55cm]\node at (.6,0){#2};\draw[navy] (.15,.42)--(.15,-.45)--(1.1,-.45);\node at (-.1,0){#1};
+\foreach \q/\r [count=\i] in {#3}{\node at (.6,-\i){\q};\node[orange] at (1.75,-\i){r \r};\ifnum\q>0 \draw[navy] (.15,-\i+.42)--(.15,-\i-.45)--(1.1,-\i-.45);\node at (-.1,-\i){#1};\fi\xdef\ladn{\i}}
+\draw[orange,thick,-Stealth] (2.3,-\ladn-.25)--(2.3,-.75);\node[orange,font=\scriptsize,right] at (2.35,-\ladn/2-.5){read up};\end{tikzpicture}}
+\topic{9.5}{Number Bases: Converting Between Any Bases}
+
+\begin{definitions}
+\defn{Base}{How many of one place make 1 of the next place. In base five, five 1s make one 5, and five 5s make one 25.}{}
+\defn{Digits allowed}{Always less than the base. Base five uses only 0, 1, 2, 3 and 4.}{}
+\end{definitions}
+
+\key{\textbf{To base ten:} multiply each digit by its place value and add.\\
+\textbf{From base ten:} divide by the new base until 0. Read the remainders up.\\
+\textbf{From one base to another:} go through base ten.}
+
+\skill{Any base to base ten}
+\ex{Change $234\inb{five}$ to base ten.}{
+25,\ 5,\ 1 & Place values in base five: $5^2$, $5$, $1$\\
+2\times 25+3\times 5+4\times 1 & Digit $\times$ place value\\
+50+15+4=69 & Add.}
+\ex{Change $2103\inb{four}$ to base ten.}{
+64,\ 16,\ 4,\ 1 & Place values in base four\\
+2\times 64+1\times 16+0\times 4+3\times 1 & \\
+128+16+0+3=147 & }
+\ex{Change $157\inb{eight}$ to base ten.}{
+1\times 64+5\times 8+7\times 1=111 & Place values 64, 8, 1}
+
+\skill{Base ten to any base}
+\exfig{Change 47 to base five.}{
+47\div 5=9\text{ r }2 & Divide by 5.\\
+9\div 5=1\text{ r }4 & Keep dividing.\\
+1\div 5=0\text{ r }1 & Stop at 0.\\
+142\inb{five} & Read up.}{\ladder{5}{47}{9/2,1/4,0/1}}
+\exfig{Change 100 to base eight.}{
+144\inb{eight} & Read up.\\
+64+32+4=100 & Check.}{\ladder{8}{100}{12/4,1/4,0/1}}
+
+\skill{One base to another}
+\exfig{Change $212\inb{three}$ to base five.}{
+2\times 9+1\times 3+2\times 1=23 & First to base ten\\
+43\inb{five} & Then to base five}{\ladder{5}{23}{4/3,0/4}}
+\exfig{Change $110111\inb{two}$ to base eight.}{
+32+16+4+2+1=55 & To base ten\\
+67\inb{eight} & To base eight}{\ladder{8}{55}{6/7,0/6}}
+
+\skill{Base sixteen}
+\begin{center}\renewcommand{\arraystretch}{1.3}\begin{tabular}{|l|*{8}{c|}}\hline
+\rowcolor{tint}\textbf{Base ten}&8&9&10&11&12&13&14&15\\\hline
+\textbf{Base sixteen}&8&9&A&B&C&D&E&F\\\hline
+\end{tabular}\end{center}
+\exfig{Change 47 to base sixteen.}{
+47\div 16=2\text{ r }15 & 15 is the digit F.\\
+2\text{F}\inb{sixteen} & Read up.}{\ladder{16}{47}{2/15,0/2}}
+\ex{Change $\text{A}3\inb{sixteen}$ to base ten.}{
+10\times 16+3\times 1=163 & A is 10. Place values 16 and 1}
+
+\skill{Is the number possible? What is the base?}
+\ex{Why is $1452\inb{four}$ not possible?}{
+4\text{ and }5\text{ are not allowed} & Base four uses only 0, 1, 2 and 3.}
+\ex{25 in base $x$ is equal to 17 in base ten. Find $x$.}{
+2x+5=17 & 2 is worth $2\times x$. 5 is worth 5.\\
+2x=12 \;\longrightarrow\; x=6 & Solve. The base is six.}
+
+\world{Bengaluru, India}{artist-palette}{A web designer mixes a color. Each of red, green and blue is a number in base sixteen. Her orange has red $\text{FF}$, green $80$ and blue $00$. Write each in base ten.}{Red: $15\times 16+15=255$, the strongest. Green: $8\times 16+0=128$. Blue: 0.}
+\storynote{The Babylonians of ancient Iraq counted in base sixty. We still do it with time: 60 seconds make a minute and 60 minutes make an hour. The Yoruba of West Africa count in twenties.}{A spreadsheet changes bases for you. Type \textsf{=DEC2BIN(19)} and it shows 10011. Use it to check your work.}
+
+\begin{practice}
+\pr{Change $43\inb{five}$ to base ten.}{23}
+\pr{Change $1202\inb{three}$ to base ten.}{47}
+\pr{Change $265\inb{seven}$ to base ten.}{145}
+\pr{Change $72\inb{eight}$ to base ten.}{58}
+\pr{Change 19 to base three.}{$201\inb{three}$}
+\pr{Change 38 to base five.}{$123\inb{five}$}
+\pr{Change 75 to base eight.}{$113\inb{eight}$}
+\pr{Change 94 to base six.}{$234\inb{six}$}
+\pr{Change $1011\inb{two}$ to base four.}{$23\inb{four}$}
+\pr{Change $444\inb{five}$ to base seven.}{$235\inb{seven}$}
+\pr{Change 60 to base sixteen.}{$3\text{C}\inb{sixteen}$}
+\pr{Change $1\text{B}\inb{sixteen}$ to base ten.}{27}
+\pr{Which numbers are not possible: $123\inb{three}$, $304\inb{five}$, $708\inb{eight}$?}{$123\inb{three}$ and $708\inb{eight}$}
+\pr{34 in base $x$ is equal to 22 in base ten. Find $x$.}{6}
+\pr{A farmer packs eggs 6 to a box and 6 boxes to a crate. He has 2 crates, 3 boxes and 1 egg. How many eggs is that? Use base six.}{$231\inb{six}=91$ eggs}
+\end{practice}

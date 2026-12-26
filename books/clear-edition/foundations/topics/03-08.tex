@@ -1,0 +1,85 @@
+\topic{3.8}{Sequences and Patterns}
+
+\providecommand{\bead}[2]{\draw[navy,fill=#2] (#1*.62,0) circle[radius=.24];\node[below,font=\scriptsize] at (#1*.62,-.28){#1};}
+\begin{definitions}
+\defn{Sequence}{A list of numbers that follows a rule. Each number is a \textbf{term}.}{}
+\defn{$n$th term}{A rule that gives any term. Put the position of the term in place of $n$.}{}
+\defn{Unit of repeat}{The part of a pattern that comes again and again.}{}
+\end{definitions}
+
+\key{\textbf{Repeating pattern:} find the unit that repeats. Divide the position by the size of the unit and look at the remainder.\\
+\textbf{Number sequence:} find how you get from one term to the next. If you add the same number $d$ each time, the $n$th term begins with $dn$.}
+
+\skill{Repeating patterns}
+\ex{Beads go red, red, yellow, red, red, yellow, and so on. What color is the 20th bead?}{
+\text{red, red, yellow} & The unit has 3 beads.\\
+20\div 3=6\text{ remainder }2 & 6 whole units, then 2 more beads.\\
+\text{red} & The 2nd bead of a unit is red.}
+\exfig{Beads go white, blue, blue, white, blue, blue, and so on. What color is the 10th bead?}{
+10\div 3=3\text{ r }1 & 3 beads in a unit\\
+\text{white} & The 1st of a unit is white.}{%
+\begin{tikzpicture}\foreach \i/\c in {1/white,2/c2,3/c2,4/white,5/c2,6/c2,7/white,8/c2,9/c2}\bead{\i}{\c}\node at (6.2,0){?};\node[below,font=\scriptsize] at (6.2,-.28){10};\end{tikzpicture}}
+\ex{In 1, 2, 3, 4, 1, 2, 3, 4, \ldots, what is the 28th number?}{
+28\div 4=7\text{ remainder }0 & No remainder: the last of a unit.\\
+4 & }
+\ex{Find the mistake: star, moon, star, moon, moon, moon.}{
+\text{star, moon} & This is the unit.\\
+\text{The 5th must be a star.} & Positions 1, 3, 5 are stars.}
+
+\skill{What comes next?}
+\ex{Find the next two terms of $5,\;8,\;11,\;14,\ldots$}{
+8-5=3,\quad 11-8=3,\quad 14-11=3 & The rule is ``add 3''.\\
+14+3=17,\quad 17+3=20 & Next: 17 and 20}
+\ex{Find the next two terms of $50,\;44,\;38,\;32,\ldots$}{
+32-6=26,\quad 26-6=20 & The rule is ``subtract 6''.}
+\ex{Find the next two terms of $2,\;6,\;18,\;54,\ldots$}{
+6\div 2=3,\quad 18\div 6=3 & The differences are not equal. Try dividing.\\
+54\times 3=162,\quad 162\times 3=486 & The rule is ``multiply by 3''.}
+\exfig{Find the next two terms of $1,\;3,\;6,\;10,\;15,\ldots$}{
++2,\;+3,\;+4,\;+5 & The differences grow by 1.\\
+15+6=21 & \\
+21+7=28 & Triangular numbers}{%
+\begin{tikzpicture}[x=.24cm,y=.21cm]\foreach \k/\o in {1/0,2/2.2,3/5.6,4/10.2}{\foreach \r in {1,...,\k}\foreach \c in {1,...,\r}\fill[orange] (\o+\k/2+\c-\r/2,-\r+\k) circle[radius=2.2pt];}
+\foreach \x/\t in {1/1,3.7/3,7.6/6,12.7/10}\node[below,font=\scriptsize] at (\x,-.5){\t};\end{tikzpicture}}
+\ex{Find the next two terms of $1,\;1,\;2,\;3,\;5,\;8,\ldots$}{
+1+1=2,\quad 1+2=3,\quad 2+3=5 & Add the last two terms.\\
+5+8=13,\quad 8+13=21 & Next: 13 and 21}
+
+\skill{The $n$th term}
+\ex{The $n$th term is $2n+1$. Write the first four terms.}{
+2(1)+1=3,\quad 2(2)+1=5 & Put $n=1$, then $n=2$.\\
+2(3)+1=7,\quad 2(4)+1=9 & The terms are 3, 5, 7, 9.}
+\ex{Find the $n$th term of $5,\;8,\;11,\;14,\ldots$ Then find the 20th term.}{
+3n & The terms go up by 3.\\
+3(1)=3 & Test $n=1$. The first term is 5, so add 2.\\
+3n+2 & Check the 2nd term: $3(2)+2=8$.\\
+3(20)+2=62 & Put $n=20$. The 20th term is 62.}
+\ex{Find the $n$th term of $50,\;44,\;38,\;32,\ldots$}{
+-6n & The terms go down by 6.\\
+-6(1)=-6 & The first term is 50, so add 56.\\
+56-6n & Check the 2nd term: $56-12=44$.}
+\ex{The $n$th term is $4n+3$. Which term is 83?}{
+4n+3=83 & Write an equation.\\
+4n=80,\quad n=20 & It is the 20th term.}
+
+\world{Kano, Nigeria}{stadium}{The first row of a stadium has 20 seats. Each row has 4 more seats than the row in front of it. How many seats are in row 15?}{The rows go $20,\;24,\;28,\ldots$ The $n$th term is $4n+16$. Row 15 has $4(15)+16=76$ seats.}
+\storynote{In 1202 Fibonacci of Pisa asked how many pairs of rabbits can grow from one pair in a year. The number of pairs each month goes 1, 1, 2, 3, 5, 8, 13. Each number is the sum of the two before it. The same numbers appear when you count the spirals in many sunflowers and pine cones.}{Computer programs, savings plans, music, and the woven patterns of kente and adire cloth.}
+
+\begin{practice}
+\pr{Write the next three: A, A, B, A, A, B, \ldots}{A, A, B}
+\pr{A cloth repeats moon, star, star. What is the 7th shape?}{moon}
+\pr{Beads repeat green, gold, gold, black. What color is the 30th bead?}{gold}
+\pr{Day 1 is a Monday. What day of the week is day 40?}{Friday}
+\pr{Find the next two terms of $4,\;9,\;14,\;19,\ldots$}{24, 29}
+\pr{Find the next two terms of $100,\;91,\;82,\;73,\ldots$}{64, 55}
+\pr{Find the next two terms of $1,\;4,\;9,\;16,\ldots$}{25, 36}
+\pr{Find the next two terms of $3,\;15,\;75,\ldots$}{375, 1,875}
+\pr{Find the next two terms of $2,\;3,\;5,\;8,\;12,\ldots$}{17, 23}
+\pr{The $n$th term is $5n-2$. Find the 10th term.}{48}
+\pr{Find the $n$th term of $4,\;8,\;12,\;16,\ldots$}{$4n$}
+\pr{Find the $n$th term of $7,\;10,\;13,\;16,\ldots$}{$3n+4$}
+\pr{Find the $n$th term of $8,\;13,\;18,\;23,\ldots$ Which term is 203?}{$5n+3$; the 40th term}
+\pr{Find the $n$th term of $95,\;88,\;81,\;74,\ldots$ Which is the first term less than 0?}{$102-7n$; the 15th term, $-3$}
+\pr{Ada saves {\naira}500 in week 1, {\naira}1,000 in week 2, {\naira}1,500 in week 3, and so on. How much does she save in week 12?}{{\naira}6,000}
+\pr{The number of bacteria doubles each hour: 50, 100, 200, \ldots\ Find the 6th term.}{1,600}
+\end{practice}

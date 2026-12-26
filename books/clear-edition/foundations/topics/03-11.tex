@@ -1,0 +1,81 @@
+\topic{3.11}{Linear Inequalities}
+
+% number line: \iql{from}{to}{marks}; \iqr{a} arrow right, \iqle{a} arrow left, \iqs{a}{b} segment, \iqo open, \iqc closed
+\providecommand{\iql}[3]{\def\iqa{#1}\def\iqb{#2}\begin{tikzpicture}[x=.46cm,y=.46cm]\draw[Stealth-Stealth,navy](#1-.8,0)--(#2+.8,0);\foreach \t in {#1,...,#2}{\draw[navy](\t,.16)--(\t,-.16);\node[below,font=\scriptsize,inner sep=4pt] at (\t,-.1){$\t$};}#3\end{tikzpicture}}
+\providecommand{\iqr}[1]{\draw[orange,line width=2.2pt,-Stealth](#1,.55)--(\iqb+.8,.55);\draw[orange](#1,.55)--(#1,0);}
+\providecommand{\iqle}[1]{\draw[orange,line width=2.2pt,-Stealth](#1,.55)--(\iqa-.8,.55);\draw[orange](#1,.55)--(#1,0);}
+\providecommand{\iqs}[2]{\draw[orange,line width=2.2pt](#1,.55)--(#2,.55);\draw[orange](#1,.55)--(#1,0)(#2,.55)--(#2,0);}
+\providecommand{\iqo}[1]{\filldraw[draw=orange,fill=white,very thick](#1,.55)circle[radius=2.6pt];}
+\providecommand{\iqc}[1]{\filldraw[draw=orange,fill=orange,very thick](#1,.55)circle[radius=2.6pt];}
+\begin{definitions}
+\defn{Inequality}{A sentence that compares two amounts that may not be equal. It uses $<$, $>$, $\leq$ or $\geq$.}{}
+\defn{Solution}{All the numbers that make the inequality true. There are usually many.}{}
+\end{definitions}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|l|l|l|}\hline
+\rowcolor{tint}\textbf{Sign}&\textbf{Words}&\textbf{Circle}&\textbf{Interval}\\\hline
+$x<5$&less than 5&open: 5 is not included&$(-\infty,5)$\\\hline
+$x>5$&more than 5&open: 5 is not included&$(5,\infty)$\\\hline
+$x\leq 5$&at most 5&closed: 5 is included&$(-\infty,5]$\\\hline
+$x\geq 5$&at least 5&closed: 5 is included&$[5,\infty)$\\\hline
+\end{tabular}\end{center}
+
+\key{Solve an inequality like an equation. \textbf{One difference:} when you multiply or divide both sides by a \textbf{negative} number, turn the sign around. Look: $2<5$, but $-2>-5$.}
+
+\skill{The sign stays the same}
+\exfig{Solve $x+5>9$.}{
+x+5-5>9-5 & Subtract 5 from both sides.\\
+x>4 & Open circle at 4. Arrow to the right.\\
+(4,\infty) & The same answer as an interval.}{\iql{0}{8}{\iqr{4}\iqo{4}}}
+\exfig{Solve $3x-2\leq 10$.}{
+3x\leq 12 & Add 2.\\
+x\leq 4 & Divide by 3. It is positive, so the sign stays.}{\iql{0}{8}{\iqle{4}\iqc{4}}}
+\ex{Solve $\dfrac{x}{3}\geq 2$.}{
+x\geq 6 & Multiply by 3. The sign stays.}
+
+\skill{Turn the sign around}
+\exfig{Solve $-3x\geq 6$.}{
+x\leq -2 & Divide by $-3$. Turn the sign around.\\
+-3(-4)=12\geq 6 & Test $-4$. It is true.}{\iql{-6}{2}{\iqle{-2}\iqc{-2}}}
+\exfig{Solve $5-2x<11$.}{
+-2x<6 & Subtract 5.\\
+x>-3 & Divide by $-2$. Turn the sign.\\
+5-2(0)=5<11 & Test 0. It is true.}{\iql{-6}{2}{\iqr{-3}\iqo{-3}}}
+\ex{Solve $3(x-2)>5x+4$.}{
+3x-6>5x+4 & Remove the brackets.\\
+-2x>10 & Subtract $5x$. Add 6.\\
+x<-5 & Divide by $-2$. Turn the sign.}
+
+\skill{Read a number line. List the answers}
+\exfig{Write the inequality.}{
+x>-2 & Open circle: $-2$ is not included. The arrow points to bigger numbers.}{\iql{-5}{3}{\iqr{-2}\iqo{-2}}}
+\ex{List the whole numbers that make $2x+1<9$ true.}{
+2x<8 & Subtract 1.\\
+x<4 & Divide by 2.\\
+0,\;1,\;2,\;3 & 4 is not included.}
+\exfig{List the integers that make $-3<2x+1\leq 7$ true.}{
+-4<2x\leq 6 & Subtract 1 from all three parts.\\
+-2<x\leq 3 & Divide all three parts by 2.\\
+-1,0,1,2,3 & $-2$ is out. 3 is in.}{\iql{-4}{4}{\iqs{-2}{3}\iqo{-2}\iqc{3}}}
+
+\world{Bergen, Norway}{fishing-pole}{A small fishing boat can carry at most 400 kg. Five people get in. Together they weigh 310 kg. Each full box of fish weighs 12 kg. How many full boxes can they bring back?}{Let the boxes be $b$. Then $310+12b\leq 400$, so $12b\leq 90$ and $b\leq 7.5$. They can bring back 7 full boxes. An 8th box is too much.}
+\story{vol2/03-025}{Volume 2, entry 25}
+
+\begin{practice}
+\pr{Solve $x-3>4$}{$x>7$}
+\pr{Solve $2x<10$}{$x<5$}
+\pr{Solve $4x+1\geq 13$}{$x\geq 3$}
+\pr{Solve $\dfrac{x}{3}\leq 2$}{$x\leq 6$}
+\pr{Solve $-x>5$}{$x<-5$}
+\pr{Solve $7-3x\geq 1$}{$x\leq 2$}
+\pr{Solve $4-5x<24$}{$x>-4$}
+\pr{Solve $2(x-1)\leq 4x+6$}{$x\geq -4$}
+\pr{A number line has an open circle at $-1$ and an arrow to the left. Write the inequality.}{$x<-1$}
+\pr{Solve $3x+2>11$. Describe its number line.}{$x>3$; open circle at 3, arrow to the right}
+\pr{List the whole numbers that make $3x-1<11$ true.}{0, 1, 2, 3}
+\pr{List the integers that make $-2\leq x<3$ true.}{$-2$, $-1$, 0, 1, 2}
+\pr{List the integers that make $-5\leq 3x+1<10$ true.}{$-2$, $-1$, 0, 1, 2}
+\pr{Write $x\geq -1$ as an interval.}{$[-1,\infty)$}
+\pr{A taxi charges {\naira}500 and then {\naira}150 for each kilometer. Ade has {\naira}2,000. Find the greatest number of kilometers he can go.}{$500+150k\leq 2{,}000$; 10 km}
+\pr{You must be at least 120 cm tall to ride a roller coaster. Zara is 104 cm tall and grows 6 cm a year. After how many years can she ride? Write an inequality.}{$104+6y\geq 120$; after 3 years}
+\end{practice}

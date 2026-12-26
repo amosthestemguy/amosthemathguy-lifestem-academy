@@ -1,0 +1,90 @@
+\topic{10.4}{Factoring Quadratic Expressions}
+
+\begin{definitions}
+\defn{Quadratic expression}{An expression whose highest power is a square, such as \mbox{$x^2+7x+12$}.}{}
+\defn{Standard form}{$ax^2+bx+c$. \; In $x^2+7x+12$: \; $a=1$, \; $b=7$, \; $c=12$.}{}
+\end{definitions}
+
+\key{When $a=1$, find two numbers that \textbf{multiply to give $c$} and \textbf{add to give $b$}. They go into the factors: \; $(x+\blank)(x+\blank)$.}
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|p{3.6in}|}\hline
+\rowcolor{tint}\textbf{Signs}&\textbf{The two numbers}\\\hline
+$c$ positive, $b$ positive & both positive\\\hline
+$c$ positive, $b$ negative & both negative\\\hline
+$c$ negative & One is positive and one is negative. The larger one (ignoring signs) has the sign of $b$.\\\hline
+\end{tabular}\end{center}
+
+\skill{Both numbers positive}
+\exfig{Factor $x^2+7x+12$.}{
+\begin{array}[t]{@{}l@{\quad}l@{}}1\cdot 12&1+12=13\\2\cdot 6&2+6=8\\\mathbf{3\cdot 4}&\mathbf{3+4=7}\end{array} & List pairs that multiply to 12. Find the pair that adds to 7.\\
+=(x+3)(x+4) & Put 3 and 4 into the factors.\\
+=x^2+4x+3x+12 & Check: expand.\\
+=x^2+7x+12 & }{\begin{tikzpicture}[font=\small,scale=.42]
+\draw[navy,thick,fill=tint] (0,3) rectangle (5,8);\draw[navy,thick,fill=orange!18] (5,3) rectangle (9,8);
+\draw[navy,thick,fill=orange!18] (0,0) rectangle (5,3);\draw[navy,thick,fill=tint] (5,0) rectangle (9,3);
+\node at (2.5,5.5) {$x^2$};\node at (7,5.5) {$4x$};\node at (2.5,1.5) {$3x$};\node at (7,1.5) {$12$};
+\node[left] at (0,5.5) {$x$};\node[left] at (0,1.5) {$3$};\node[above] at (2.5,8) {$x$};\node[above] at (7,8) {$4$};
+\end{tikzpicture}}
+\ex{Factor $x^2+9x+20$.}{
+4\cdot 5=20,\quad 4+5=9 & The numbers are 4 and 5.\\
+=(x+4)(x+5) & }
+\ex{Factor $x^2+6x+9$.}{
+3\cdot 3=9,\quad 3+3=6 & The numbers are 3 and 3.\\
+=(x+3)(x+3)=(x+3)^2 & A perfect square}
+
+\skill{Both numbers negative}
+\ex{Factor $x^2-8x+15$.}{
+(-3)(-5)=15,\quad -3+(-5)=-8 & Multiply to $+15$. Add to $-8$.\\
+=(x-3)(x-5) & }
+\ex{Factor $x^2-10x+24$.}{
+(-4)(-6)=24,\quad -4+(-6)=-10 & \\
+=(x-4)(x-6) & }
+
+\skill{One positive, one negative}
+\ex{Factor $x^2+2x-15$.}{
+5(-3)=-15,\quad 5+(-3)=2 & $b$ is positive, so the larger is positive.\\
+=(x+5)(x-3) & $-5$ and 3 add to $-2$. That is wrong.}
+\ex{Factor $x^2-4x-12$.}{
+(-6)(2)=-12,\quad -6+2=-4 & $b$ is negative, so the larger is negative.\\
+=(x-6)(x+2) & }
+\ex{Factor $x^2-x-42$.}{
+(-7)(6)=-42,\quad -7+6=-1 & $-x$ means $-1x$, so $b=-1$.\\
+=(x-7)(x+6) & }
+
+\skill{GCF first, two letters, and no factors}
+\ex{Factor $3x^2-24x+45$.}{
+=3(x^2-8x+15) & Take out the GCF first.\\
+=3(x-3)(x-5) & $-3$ and $-5$. Keep the 3 in front.}
+\ex{Factor $m^2-3mn-40n^2$.}{
+(-8)(5)=-40,\quad -8+5=-3 & \\
+=(m-8n)(m+5n) & Put $n$ with each number.}
+\ex{Factor $x^2+5x+7$.}{
+\begin{array}[t]{@{}l@{\quad}l@{}}1\cdot 7=7&1+7=8\end{array} & The only positive pair does not add to 5.\\
+\text{does not factor} & Whole numbers do not work.}
+
+\skill{Another way to write it: completing the square}
+\ex{Write $x^2+6x+5$ in the form $(x+p)^2+q$.}{
+(x+3)^2=x^2+6x+9 & Half of 6 is 3.\\
+x^2+6x+5=(x+3)^2-9+5 & Take away the extra 9.\\
+=(x+3)^2-4 & Later, this solves every quadratic.}
+
+\world{Rajasthan, India}{sun}{A solar farm is a rectangle with area $x^2+13x+30$ square meters. It is $x+3$ meters wide. How long is it? Find the length, width and area when $x=20$.}{$3\cdot 10=30$ and $3+10=13$, so the area is $(x+3)(x+10)$. The length is $x+10$ meters. When $x=20$ it is 30 m by 23 m, and $30\cdot 23=690$ square meters.}
+\story{vol2/06-047}{Volume 2, entry 47}
+
+\begin{practice}
+\pr{Factor $x^2+5x+6$.}{$(x+2)(x+3)$}
+\pr{Factor $x^2+11x+28$.}{$(x+4)(x+7)$}
+\pr{Factor $p^2+17p+72$.}{$(p+8)(p+9)$}
+\pr{Factor $x^2-7x+10$.}{$(x-2)(x-5)$}
+\pr{Factor $n^2-9n+8$.}{$(n-1)(n-8)$}
+\pr{Factor $x^2+3x-10$.}{$(x+5)(x-2)$}
+\pr{Factor $x^2-2x-8$.}{$(x-4)(x+2)$}
+\pr{Factor $x^2+x-72$.}{$(x+9)(x-8)$}
+\pr{Factor $x^2+13x-30$.}{$(x+15)(x-2)$}
+\pr{Factor $x^2-6x+9$.}{$(x-3)^2$}
+\pr{Factor $2x^2+14x+20$.}{$2(x+2)(x+5)$}
+\pr{Factor $a^2+2ab-24b^2$.}{$(a+6b)(a-4b)$}
+\pr{Find every positive whole number $k$ so that $x^2+kx+12$ factors with whole numbers.}{7, 8 and 13}
+\pr{Write $x^2+8x+10$ in the form $(x+p)^2+q$.}{$(x+4)^2-6$}
+\pr{A basketball court has area $x^2+12x+27$ square meters. One side is $x+3$ meters. Find the other side.}{$x+9$ meters}
+\end{practice}

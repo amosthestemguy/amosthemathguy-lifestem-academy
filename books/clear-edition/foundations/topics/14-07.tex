@@ -1,0 +1,78 @@
+\topic{14.7}{Experiments and Combined Events}
+
+\begin{definitions}
+\defn{Trial}{One try of an experiment.}{}
+\defn{Relative frequency}{The fraction of the trials in which the event happened.}{}
+\defn{Sample space}{The list of all possible outcomes.}{}
+\defn{Independent events}{Events that do not change each other's chances.}{}
+\end{definitions}
+
+\skill{Probability from an experiment}
+\key{$\text{Relative frequency}=\dfrac{\text{number of times it happened}}{\text{number of trials}}$\\[6pt]Use it to estimate a probability. The more trials, the better the estimate.}
+\ex{A thumbtack is dropped 100 times. It lands point up 38 times. Estimate the probability of point up. About how many times will it land point up in 500 drops?}{
+\rule{0pt}{20pt}\frac{38}{100}=0.38 & Relative frequency\\[6pt]
+0.38\times 500=190 & Expected number: about 190 times}
+\ex{A spinner lands on red 15 times in 50 spins. Estimate $P(\text{red})$.}{
+\rule{0pt}{20pt}\frac{15}{50}=0.3 & Times it happened, over the trials}
+\ex{One group tosses a coin 10 times and gets 7 heads. Another tosses it 1,000 times and gets 492 heads. Which gives the better estimate?}{
+\rule{0pt}{20pt}\frac{7}{10}=0.7\qquad\frac{492}{1{,}000}=0.492 & \\[6pt]
+0.492\text{ is better.} & It has more trials. For a fair coin, $P$ is 0.5.}
+
+\skill{Listing the sample space}
+\key{List every outcome in order, so none is missed or repeated. For two things, multiply: two coins have $2\times 2=4$ outcomes, and two dice have $6\times 6=36$.}
+\ex{Two coins are tossed. Find the probability of two heads. Find the probability of at least one head.}{
+\text{HH, HT, TH, TT} & 4 equally likely outcomes\\[2pt]
+P(\text{two heads})=\frac14 & Only HH\\[8pt]
+P(\text{at least one head})=\frac34 & HH, HT, TH}
+\exfig{A coin is tossed and a die is rolled. Find the probability of a head and an even number.}{
+2\times 6=12 & Number of outcomes\\
+\text{H2, H4, H6} & 3 ways\\[2pt]
+\frac{3}{12}=\frac14 & }{
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{4.5pt}\begin{tabular}{|c|c|c|c|c|c|c|}\hline\rowcolor{tint}&1&2&3&4&5&6\\\hline H&H1&\cellcolor{c7!30}H2&H3&\cellcolor{c7!30}H4&H5&\cellcolor{c7!30}H6\\\hline T&T1&T2&T3&T4&T5&T6\\\hline\end{tabular}}
+\exfig{Two dice are rolled. Find the probability that the sum is 7.}{
+6\times 6=36 & Number of outcomes\\
+6\text{ ways} & Count the 7s in the table.\\[2pt]
+\frac{6}{36}=\frac16 & Simplify.}{
+\begin{tikzpicture}[x=.56cm,y=.5cm,font=\footnotesize]\foreach \r in{1,...,6}\foreach \c in{1,...,6}{\pgfmathtruncatemacro\s{\r+\c}\ifnum\s=7\fill[c7!35](\c-.5,-\r-.5)rectangle+(1,1);\fi\node at(\c,-\r){\s};}
+\foreach \k in{1.5,...,5.5}\draw[rulec](\k,-.5)--(\k,-6.5)(.5,-\k)--(6.5,-\k);\draw[navy](.5,-.5)rectangle(6.5,-6.5);\foreach \c in{1,...,6}{\node[navy,font=\bfseries\footnotesize]at(\c,0){\c};\node[navy,font=\bfseries\footnotesize]at(0,-\c){\c};}
+\node[font=\scriptsize,side]at(3.5,.85){first die};\node[font=\scriptsize,side,rotate=90]at(-.8,-3.5){second die};\end{tikzpicture}}
+\ex{Two dice are rolled. Find the probability of a double.}{
+(1,1),(2,2),(3,3),(4,4),(5,5),(6,6) & 6 doubles\\[2pt]
+\frac{6}{36}=\frac16 & }
+
+\skill{``Or'' and ``and''}
+\key{\textbf{Or:} two results that cannot happen together. Add. \; $P(A\text{ or }B)=P(A)+P(B)$\\
+\textbf{And:} two independent events. Multiply. \; $P(A\text{ and }B)=P(A)\times P(B)$}
+\ex{A die is rolled. Find $P(1\text{ or }6)$.}{
+\rule{0pt}{20pt}\frac16+\frac16=\frac26=\frac13 & One roll cannot be 1 and 6. Add.}
+\ex{A marble is picked. $P(\text{red})=0.3$ and $P(\text{blue})=0.5$. Find $P(\text{red or blue})$.}{
+0.3+0.5=0.8 & One marble is not both. Add.}
+\ex{A die is rolled and a coin is tossed. Find the probability of a 6 and a head.}{
+\rule{0pt}{20pt}\frac16\times\frac12=\frac{1}{12} & Independent. Multiply.}
+\ex{Each day the probability that a bus is late is 0.1, whatever happened the day before. Find the probability that it is late on both Monday and Tuesday.}{
+0.1\times 0.1=0.01 & Independent. Multiply.}
+\ex{A fair coin lands tails 5 times in a row. Find the probability of heads on the next toss.}{
+P(\text{heads})=\frac12 & A coin has no memory. Each toss is independent.}
+
+\words{relative frequency = experimental probability.}
+
+\world{Accra, Ghana}{soccer-ball}{A player scores 42 goals in 50 practice penalty kicks. Estimate the probability that the next kick is a goal. About how many goals do you expect in 25 more kicks?}{$\frac{42}{50}=0.84$. $0.84\times 25=21$ goals.}
+\story{vol2/13-109}{Volume 2, entry 109}
+
+\begin{practice}
+\pr{A coin is tossed 200 times and lands heads 92 times. Find the relative frequency of heads.}{0.46}
+\pr{A player makes 18 of 24 free throws. Estimate the probability of making the next one.}{0.75}
+\pr{In a test, 45 of 50 seeds grow. About how many of 300 seeds will grow?}{270}
+\pr{Two coins are tossed. Find the probability of one head and one tail.}{$\frac12$}
+\pr{Two coins are tossed. Find the probability of no heads.}{$\frac14$}
+\pr{A coin is tossed and a die is rolled. Find the probability of a tail and a 5.}{$\frac{1}{12}$}
+\pr{Two dice are rolled. Find the probability that the sum is 12.}{$\frac{1}{36}$}
+\pr{Two dice are rolled. Find the probability that the sum is 5.}{$\frac19$}
+\pr{Two dice are rolled. Find the probability that the sum is at least 10.}{$\frac16$}
+\pr{A die is rolled. Find $P(\text{even or }5)$.}{$\frac23$}
+\pr{A bag has 3 red, 2 blue and 5 green marbles. Find $P(\text{red or blue})$.}{$\frac12$}
+\pr{A coin is tossed twice. Find the probability of a head, then a tail.}{$\frac14$}
+\pr{Three coins are tossed. List the sample space. Find the probability of exactly two heads.}{HHH, HHT, HTH, HTT, THH, THT, TTH, TTT; $\frac38$}
+\pr{A goalkeeper saves $\frac15$ of the penalty kicks. Each kick is independent. Find the probability of saving two in a row.}{$\frac{1}{25}$}
+\pr{A rocket has two radios. Each one fails with probability 0.02, and they are independent. Find the probability that both fail.}{0.0004}
+\end{practice}

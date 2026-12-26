@@ -1,0 +1,86 @@
+\input{foundations/geo11}
+\topic{11.12}{Similar Triangles and the Intercept Theorem}
+
+\begin{definitions}
+\defn{Similar}{The same shape, but maybe a different size. The sign is $\sim$.}{}
+\defn{Scale factor}{The number that multiplies every side of one shape to give the other.}{}
+\defn{Enlargement}{Making a shape bigger or smaller by a scale factor.}{}
+\end{definitions}
+
+\key{In similar triangles the \textbf{angles are equal} and all pairs of matching sides have the \textbf{same ratio}. Find the scale factor, then multiply.}
+
+\words{Intercept theorem = Thales' theorem = side-splitter theorem.}
+
+\skill{Are they similar?}
+\exfig{Triangle 1 has angles of $50°$ and $60°$. Triangle 2 has angles of $60°$ and $70°$. Are they similar?}{
+180-50-60=70° & Triangle 1: $50°$, $60°$, $70°$.\\
+180-60-70=50° & Triangle 2: $50°$, $60°$, $70°$.\\
+\text{yes} & The same angles. Two equal pairs are enough.}{\begin{tikzpicture}[g]\pgfmathsetmacro\q{sin(60)/sin(70)}\coordinate(A)at(0,0);\coordinate(B)at(1.8,0);\coordinate(C)at(50:1.8*\q);\draw[navy](A)--(B)--(C)--cycle;\garc{A}{0}{50}{.2}{.52}{\scriptsize$50°$}\garc{B}{120}{180}{.2}{.47}{\scriptsize$60°$}\begin{scope}[xshift=2.05cm]\coordinate(P)at(0,0);\coordinate(Q)at(2.2,0);\pgfmathsetmacro\r{2.2*sin(60)/sin(50)}\coordinate(R)at(70:\r);\draw[navy](P)--(Q)--(R)--cycle;\garc{P}{0}{70}{.2}{.52}{\scriptsize$70°$}\garc{Q}{120}{180}{.2}{.5}{\scriptsize$60°$}\end{scope}\end{tikzpicture}}
+\ex{Triangle 1 has sides of 4, 6 and 8 cm. Triangle 2 has sides of 6, 9 and 12 cm. Are they similar?}{
+\tfrac64=1.5,\quad\tfrac96=1.5,\quad\tfrac{12}8=1.5 & Shortest with shortest, longest with longest.\\
+\text{yes} & All three ratios are equal.}
+
+\skill{Find a missing side}
+\exfig{$\triangle ABC\sim\triangle PQR$. Find $QR$.}{
+9\div6=1.5 & Scale factor from $AB$ and $PQ$.\\
+QR=8\times1.5 & $BC$ matches $QR$.\\
+QR=12\text{ cm} & }{\begin{tikzpicture}[g,scale=.2]\foreach \s/\k/\a/\b/\c/\u/\v in {0/1/A/B/C/6/8,9.6/1.5/P/Q/R/9/?}{\begin{scope}[xshift=\s cm]\draw[navy](0,0)--(6*\k,0)--(3*\k,7.42*\k)--cycle;\node[below left,inner sep=0pt]at(0,0){$\a$};\node[below right,inner sep=0pt]at(6*\k,0){$\b$};\node[above]at(3*\k,7.42*\k){$\c$};\node[below]at(3*\k,0){\u};\node[right,inner sep=3pt]at(4.5*\k,3.7*\k){\v};\end{scope}}\end{tikzpicture}}
+\exfig{A 2 m pole has a shadow of 3 m. At the same time a tree has a shadow of 18 m. How tall is the tree?}{
+18\div3=6 & Scale factor from the shadows.\\
+h=2\times6=12\text{ m} & The Sun shines at one angle on both.}{\begin{tikzpicture}[g,scale=.17]\filldraw[draw=navy,fill=orange!10](0,0)--(18,0)--(0,12)--cycle;\draw[navy,line width=1.6pt](0,0)--(0,12);\node[left]at(0,6){$h$};\node[below]at(9,0){18 m};\begin{scope}[xshift=22cm]\filldraw[draw=navy,fill=orange!10](0,0)--(3,0)--(0,2)--cycle;\draw[navy,line width=1.6pt](0,0)--(0,2);\node[above]at(0,2){2 m};\node[below]at(1.5,0){3 m};\end{scope}\end{tikzpicture}}
+\exfig{A person 1.8 m tall stands 4 m from a lamp post. The person's shadow is 2 m long. How high is the lamp?}{
+4+2=6\text{ m} & Base of the big triangle.\\
+6\div2=3 & Scale factor, small to big.\\
+1.8\times3=5.4\text{ m} & Height of the lamp.}{\begin{tikzpicture}[g,scale=.5]\draw[orange](0,5.4)--(6,0);\draw[navy](-.2,0)--(6.3,0);\draw[navy,line width=1.6pt](0,0)--(0,5.4)(4,0)--(4,1.8);\node[left]at(0,2.7){?};\node[left]at(4,.9){1.8};\node[below]at(2,0){4 m};\node[below]at(5,0){2 m};\end{tikzpicture}}
+
+\skill{A line parallel to one side}
+\exfig{$DE$ is parallel to $BC$. $AD=4$ cm, $DB=6$ cm and $AE=6$ cm. Find $EC$.}{
+\tfrac{AD}{DB}=\tfrac{AE}{EC} & A parallel line cuts both sides in the same ratio.\\
+\tfrac46=\tfrac6{EC} & Put in the lengths.\\
+4\times EC=36 & Cross multiply.\\
+EC=9\text{ cm} & Divide by 4.}{\begin{tikzpicture}[g]\coordinate(A)at(1.1,2.5);\coordinate(B)at(0,0);\coordinate(C)at(3.1,0);\coordinate(D)at($(A)!.4!(B)$);\coordinate(E)at($(A)!.4!(C)$);\draw[navy](A)--(B)--(C)--cycle;\draw[navy](D)--(E);\path[gpar](D)--(E);\path[gpar](B)--(C);\node[above]at(A){$A$};\node[below left,inner sep=1pt]at(B){$B$};\node[below right,inner sep=1pt]at(C){$C$};\node[left]at(D){$D$};\node[right]at(E){$E$};\node[left]at($(A)!.5!(D)$){4};\node[left]at($(D)!.5!(B)$){6};\node[right,inner sep=5pt]at($(A)!.5!(E)$){6};\node[right,inner sep=5pt]at($(E)!.5!(C)$){?};\end{tikzpicture}}
+\exfig{In the same triangle, $BC=20$ cm. Find $DE$.}{
+AB=4+6=10\text{ cm} & Use the \textbf{whole} side of the big triangle.\\
+\tfrac{AD}{AB}=\tfrac4{10} & Small triangle to big triangle.\\
+DE=20\times\tfrac4{10}=8\text{ cm} & The same ratio for $DE$ and $BC$.}{\begin{tikzpicture}[g,scale=.75]\coordinate(A)at(1.1,2.5);\coordinate(B)at(0,0);\coordinate(C)at(3.1,0);\coordinate(D)at($(A)!.4!(B)$);\coordinate(E)at($(A)!.4!(C)$);\filldraw[draw=navy,fill=orange!15](A)--(D)--(E)--cycle;\draw[navy](A)--(B)--(C)--cycle;\node[below]at($(B)!.5!(C)$){20};\node[below]at($(D)!.5!(E)$){?};\node[above]at(A){$A$};\node[left]at(D){$D$};\node[right]at(E){$E$};\end{tikzpicture}}
+\exfig{$M$ and $N$ are the middles of $AB$ and $AC$. $BC=14$ cm. Find $MN$.}{
+MN\parallel BC & Joining the middles makes a parallel line.\\
+MN=14\div2=7\text{ cm} & It is half as long.}{\begin{tikzpicture}[g,scale=.75]\coordinate(A)at(1.1,2.4);\coordinate(B)at(0,0);\coordinate(C)at(3.1,0);\coordinate(M)at($(A)!.5!(B)$);\coordinate(N)at($(A)!.5!(C)$);\draw[navy](A)--(B)--(C)--cycle(M)--(N);\path[gt1](A)--(M);\path[gt1](M)--(B);\path[gt2](A)--(N);\path[gt2](N)--(C);\node[left]at(M){$M$};\node[right]at(N){$N$};\node[above]at(A){$A$};\node[below]at($(B)!.5!(C)$){14};\end{tikzpicture}}
+
+\skill{The intercept theorem}
+\exfig{Three parallel lines cut one line into pieces of 3 cm and 5 cm. They cut another line into 4.5 cm and $x$ cm. Find $x$.}{
+\tfrac35=\tfrac{4.5}x & Parallel lines cut both lines in the same ratio.\\
+3x=22.5 & Cross multiply.\\
+x=7.5 & Divide by 3.}{\begin{tikzpicture}[g]\foreach \y in {0,1.25,2}{\draw[navy](-.3,\y)--(3.3,\y);\path[gpar](-.3,\y)--(3.3,\y);}\draw[orange](.7,-.2)--(.7,2.2)(3.0,-.25)--(1.4,2.2);\pgfmathsetmacro\xa{3-1.6*(.875/2.45)}\node[left]at(.7,1.62){3};\node[left]at(.7,.62){5};\node[right,inner sep=4pt]at(1.65,1.68){4.5};\node[right,inner sep=5pt]at(2.4,.72){$x$};\end{tikzpicture}}
+\newcommand{\dv}[1]{\begin{tikzpicture}[g,scale=.8]\useasboundingbox(-.3,-.45)rectangle(4,2.35);\coordinate(A)at(0,0);\coordinate(B)at(3.7,0);\draw[navy](A)--(B);\node[below]at(A){$A$};\node[below]at(B){$B$};\draw[side](A)--(35:3.7);#1\end{tikzpicture}}%
+\newcommand{\dva}{\foreach \i in {1,...,5}\draw[cut]($(0,0)+({35-7/\i}:{.62*\i})$)arc[start angle={35-7/\i},end angle={35+7/\i},radius={.62*\i}];}%
+\exsteps{Cut an 11 cm line $AB$ into 5 equal parts without measuring the parts.}{%
+\gs{.31}{1}{\dv{\dva}}{Draw a slanted line from $A$. Step 5 equal lengths along it with a compass.}%
+\gs{.31}{2}{\dv{\dva\draw[navy](35:3.1)--(B);}}{Join the last mark to $B$.}%
+\gs{.31}{3}{\dv{\dva\draw[navy](35:3.1)--(B);\foreach \i in {1,...,4}\draw[orange](35:.62*\i)--(.74*\i,0);}}{Draw parallel lines through the other marks. Each part is $11\div5=2.2$ cm.}}
+
+\skill{Enlarge a shape on a grid}
+\exfig{Enlarge the triangle with corners $(1,1)$, $(2,1)$ and $(1,2)$ from $(0,0)$ by a scale factor of 3. Then use a scale factor of $-2$.}{
+(3,3),\ (6,3),\ (3,6) & $\times3$: multiply both numbers.\\
+(-2,-2),\ (-4,-2) & $\times(-2)$: it turns upside down,\\
+(-2,-4) & on the other side.}{\begin{tikzpicture}[g,scale=.3]\draw[rulec](-5,-5)grid(7,7);\draw[-Stealth](-5,0)--(7.4,0);\draw[-Stealth](0,-5)--(0,7.4);\filldraw[draw=navy,fill=navy!25](1,1)--(2,1)--(1,2)--cycle;\filldraw[draw=orange,fill=orange!15](3,3)--(6,3)--(3,6)--cycle(-2,-2)--(-4,-2)--(-2,-4)--cycle;\node[font=\scriptsize]at(5.4,5){$\times3$};\node[font=\scriptsize]at(-3.3,-4.6){$\times(-2)$};\end{tikzpicture}}
+
+\world{Giza, Egypt}{camel}{A 2 m pole has a shadow of 3 m. At the same time the shadow of the Great Pyramid ends 219.9 m from the center of its base. How high was the pyramid when it was new?}{The triangles are similar. The height is $\frac23$ of the shadow length: $219.9\div3=73.3$, and $73.3\times2=146.6$ m.}
+\story{vol3/13-081}{Volume 3, entry 81}
+
+\begin{practice}
+\pr{Triangle 1 has angles of $35°$ and $85°$. Triangle 2 has angles of $60°$ and $85°$. Are they similar?}{Yes. Both have $35°$, $60°$ and $85°$.}
+\pr{Are triangles with sides of 3, 5, 6 and 6, 10, 13 similar?}{No. $\frac63=2$ but $\frac{13}6\neq2$.}
+\pr{Two triangles are similar. Sides of 5 cm and 8 cm match 15 cm and $x$ cm. Find $x$.}{$x=24$}
+\pr{A 1.5 m stick has a shadow of 2 m. A flagpole has a shadow of 12 m. How tall is the flagpole?}{9 m}
+\pr{In triangle $ABC$, $DE\parallel BC$. $AD=3$, $DB=5$ and $AE=6$. Find $EC$.}{10}
+\pr{In triangle $ABC$, $DE\parallel BC$. $AD=2$, $DB=6$ and $BC=12$. Find $DE$.}{3}
+\pr{$M$ and $N$ are the middles of two sides of a triangle. The third side is 23 cm. Find $MN$.}{11.5 cm}
+\pr{Parallel lines cut one line into 4 cm and 6 cm. They cut another into 5 cm and $x$ cm. Find $x$.}{$x=7.5$}
+\pr{In triangle $ABC$, $AD=4$, $DB=2$, $AE=6$ and $EC=3$. Is $DE\parallel BC$?}{Yes. $\frac42=\frac63=2$}
+\pr{Enlarge $(2,1)$ and $(4,3)$ from $(0,0)$ by a scale factor of 4.}{$(8,4)$ and $(16,12)$}
+\pr{Enlarge $(6,-3)$ from $(0,0)$ by a scale factor of $\frac13$.}{$(2,-1)$}
+\pr{A 9 cm line is cut into 4 equal parts with a compass and parallel lines. How long is each part?}{2.25 cm}
+\pr{A ladder leans on a wall. Its top is 4 m high and its foot is 3 m from the wall. A painter stands on it, 1 m above the ground. How far is the painter's step from the wall, measured straight across?}{2.25 m}
+\pr{A photo is 10 cm wide and 15 cm high. A poster of it is 60 cm wide. How high is the poster?}{90 cm}
+\end{practice}

@@ -1,0 +1,52 @@
+\mission{Search and Rescue}{helicopter}{A storm has passed. A ship has lost its engine, a climber is stuck on a mountain, and a fire lookout sees smoke. You are at the rescue base. Use bearings and right triangles to send help to the right place.}
+\begin{facts}
+\begin{minipage}{.5\linewidth}
+\textbf{From the base $B$:}\par Ship $S$: 40 km, bearing $060^\circ$\par
+Mountain hut $M$: 25 km, bearing $300^\circ$\par
+Lookout tower $L$: 20 km, bearing $180^\circ$\par
+Helicopter speed: 200 km an hour\par
+Use the table of ratios in 13.2.\end{minipage}\hfill
+\begin{minipage}{.46\linewidth}\centering \begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[side,-Stealth] (0,0)--(0,1.5) node[above,inner sep=2pt]{N};
+\draw[side,thick] (0,0)--(2.598,1.5);
+\draw[side,thick] (0,0)--(-1.624,0.938);
+\draw[side,thick] (0,0)--(0,-1.5);
+\draw[orange,thick] (0,0.55) arc[start angle=90,end angle=30,radius=0.55];\node[inner sep=1pt,font=\footnotesize,orange] at (0.45,0.779) {$60^\circ$};
+\draw[orange,thick] (0,0.45) arc[start angle=90,end angle=150,radius=0.45];\node[inner sep=1pt,font=\footnotesize,orange] at (-0.4,0.693) {$60^\circ$};
+\fill[navy] (0,0) circle(1.6pt) node[below right,inner sep=4pt]{$B$};
+\fill[navy] (2.598,1.5) circle(1.6pt) node[right,inner sep=4pt]{$S$};
+\fill[navy] (-1.624,0.938) circle(1.6pt) node[left,inner sep=4pt]{$M$};
+\fill[navy] (0,-1.5) circle(1.6pt) node[right,inner sep=4pt]{$L$};
+\draw[navy,|-|] (.9,-1.3)--(2.4,-1.3) node[midway,below,font=\footnotesize]{20 km};\end{tikzpicture}\end{minipage}
+\end{facts}
+
+\exfig{How far north and how far east of the base is the ship?}{
+40\cdot\cos 60^\circ=20 & North: $40\cdot 0.5$\\
+40\cdot\sin 60^\circ=34.64 & East: $40\cdot 0.8660$\\
+\text{20 km north, 34.64 km east} & }{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[side,-Stealth] (0,0)--(0,2.5) node[above,inner sep=2pt]{N};
+\draw[navy,very thick,-Stealth] (0,0)--(3.118,1.8) node[midway,below right,inner sep=3pt]{40 km};
+\draw[side,dashed] (3.118,1.8)--(0,1.8) node[midway,above,inner sep=3pt]{east part};
+\draw[orange,thick] (0,0.65) arc[start angle=90,end angle=30,radius=0.65];\node[inner sep=1pt,font=\footnotesize,orange] at (0.525,0.909) {$60^\circ$};
+\draw[navy,thin] (0.2,1.8)--(0.2,1.6)--(0,1.6);\node[left,side,align=right] at (0,0.9){north\\part};\fill[navy] (0,0) circle(1.6pt) node[below,inner sep=4pt]{$B$};
+\fill[navy] (3.118,1.8) circle(1.6pt) node[right,inner sep=4pt]{$S$};
+\end{tikzpicture}}
+\exfig{The lookout is 50 m above flat ground. She sees a small fire at an angle of depression of $20^\circ$. How far is the fire from the foot of the tower?}{
+\text{angle at the fire}=20^\circ & Alternate angles\\
+\rule[-12pt]{0pt}{30pt}\tan 20^\circ=\dfrac{50}{d} & \\
+\rule[-12pt]{0pt}{30pt}d=\dfrac{50}{0.3640}\approx 137 & About 137 m}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,very thick] (0,0)--(0,1.45) node[midway,left]{50 m};\draw[navy] (0,0)--(4.334,0);\draw[side,dashed] (0,1.45)--(4.334,1.45);
+\draw[orange,thick] (0,1.45)--(3.984,0);\fill[navy] (3.984,0) circle(1.8pt);\draw[orange,thick] (3.034,0) arc[start angle=180,end angle=160,radius=0.95];\node[orange,font=\footnotesize,inner sep=0] at (2.507,0.26) {$20^\circ$};\node[below] at (1.992,0){$d$};
+\draw[orange,thick] (.9,1.45) arc[start angle=0,end angle=-20,radius=.9];\node[orange,font=\footnotesize,inner sep=0] at (1.576,1.172) {$20^\circ$};\end{tikzpicture}}
+
+\begin{practice}[1]
+\pr{\textbf{The flight.} How many minutes does the helicopter take to fly from the base to the ship?}{12 minutes}
+\pr{\textbf{The way home.} On what bearing must the helicopter fly from the ship back to the base?}{$240^\circ$}
+\pr{\textbf{The turn.} At the base, what is the angle between the direction of the ship and the direction of the mountain hut?}{$120^\circ$}
+\pr{\textbf{The climber.} From 100 m from the foot of a cliff, the angle of elevation of the climber is $40^\circ$. How high up is the climber?}{83.91 m}
+\pr{\textbf{The rope.} A straight rope 30 m long runs from the ground to a ledge. It makes $60^\circ$ with the ground. How high is the ledge?}{25.98 m}
+\pr{\textbf{The path.} The stretcher path is 50 m long and rises 25 m. What angle does it make with the horizontal?}{$30^\circ$}
+\pr{\textbf{Two fires.} From 40 m above flat ground, a lookout sees two fires in line. The angles of depression are $45^\circ$ and $30^\circ$. How far apart are the fires?}{29.28 m}
+\pr{\textbf{The fire engine.} It drives 9 km due east and then 12 km due north. How far is it from its station, and on what bearing?}{15 km, $037^\circ$}
+\pr{\textbf{The lifeboat.} It searches 10 km on a bearing of $030^\circ$ and then 10 km on a bearing of $120^\circ$. How far is it from its harbor? On what bearing must it sail home?}{14.14 km, $255^\circ$}
+\end{practice}

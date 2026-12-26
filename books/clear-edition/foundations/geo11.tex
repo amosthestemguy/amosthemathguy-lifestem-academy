@@ -1,0 +1,42 @@
+% Drawing helpers for Chapter 11, Geometry (files 11-*.tex and missions/11.tex). Safe to input many times.
+% The degree sign can be typed as ° in text and in math.
+\expandafter\gdef\csname u8:\detokenize{°}\endcsname{\degree}
+\tikzset{g/.style={font=\small,line join=round,line cap=round,every path/.append style={line width=.7pt}},
+ cut/.style={orange,line width=.6pt},
+ gt1/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[-](0,-2.4pt)--(0,2.4pt);}}},
+ gt2/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[-](-1pt,-2.4pt)--(-1pt,2.4pt) (1pt,-2.4pt)--(1pt,2.4pt);}}},
+ gt3/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[-](-2pt,-2.4pt)--(-2pt,2.4pt) (0,-2.4pt)--(0,2.4pt) (2pt,-2.4pt)--(2pt,2.4pt);}}},
+ gpar/.style={postaction={decorate},decoration={markings,mark=at position .56 with {\arrow{Stealth[length=5pt]}}}},
+ gparr/.style={postaction={decorate},decoration={markings,mark=at position .56 with {\arrow{Stealth[length=5pt]}},mark=at position .64 with {\arrow{Stealth[length=5pt]}}}}}
+% \garc{point}{start}{end}{radius}{distance of label}{label}   angles in degrees, counterclockwise
+\providecommand{\garc}[6]{\draw[orange]($(#1)+(#2:#4)$)arc[start angle=#2,end angle=#3,radius=#4];\node[inner sep=1pt]at($(#1)+({(#2+#3)/2}:#5)$){#6};}
+% \gsq{point}{direction}   right-angle mark between direction and direction+90
+\providecommand{\gsq}[2]{\draw[orange]($(#1)+(#2:.22)$)--($(#1)+({#2+45}:.311)$)--($(#1)+({#2+90}:.22)$);}
+% \gtri{base}{angle A}{angle B}   draws triangle ABC, A at (0,0), B at (base,0); then \gA{label} \gB{label} \gC{label} mark its angles
+\providecommand{\gtri}[3]{\def\gaA{#2}\def\gaB{#3}\pgfmathsetmacro\gR{#1*sin(#3)/sin(#2+#3)}\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(C)at(#2:\gR);\draw[navy](A)--(B)--(C)--cycle;}
+\providecommand{\gdist}[1]{\pgfmathsetmacro\gH{max(.58,.38/sin(#1/2)+.08)}}
+\providecommand{\gA}[1]{\gdist{\gaA}\garc{A}{0}{\gaA}{.3}{\gH}{#1}}
+\providecommand{\gB}[1]{\gdist{\gaB}\garc{B}{180-\gaB}{180}{.3}{\gH}{#1}}
+\providecommand{\gC}[1]{\pgfmathsetmacro\gZ{180-\gaA-\gaB}\gdist{\gZ}\garc{C}{180+\gaA}{360-\gaB}{.3}{\gH}{#1}}
+\providecommand{\gnames}{\node[below left,inner sep=1.5pt]at(A){$A$};\node[below right,inner sep=1.5pt]at(B){$B$};\node[above,inner sep=2pt]at(C){$C$};}
+% two parallel lines and a crossing line: \gpl[extra drawing]{tilt}{position/label,...}  positions 1 2 / 3 4 on top, 5 6 / 7 8 below
+\providecommand{\gpl}[3][]{\begin{tikzpicture}[g]\pgfmathsetmacro\gc{1.6*cot(#2)}\coordinate(P)at(0,0);\coordinate(Q)at(-\gc,-1.6);
+ \pgfmathsetmacro\gl{min(-\gc,0)-1.5}\pgfmathsetmacro\gr{max(-\gc,0)+1.5}
+ \draw[navy,gpar](\gl,0)--(\gr,0);\draw[navy,gpar](\gl,-1.6)--(\gr,-1.6);
+ \draw[navy]($(Q)+(180+#2:.95)$)--(#2:.95);#1
+ \foreach \p/\L in {#3}{\ifnum\p<5\coordinate(V)at(P);\pgfmathtruncatemacro\j{\p}\else\coordinate(V)at(Q);\pgfmathtruncatemacro\j{\p-4}\fi
+  \ifcase\j\or\def\ga{#2}\def\gb{180}\or\def\ga{0}\def\gb{#2}\or\def\ga{180}\def\gb{180+#2}\or\def\ga{180+#2}\def\gb{360}\fi
+  \pgfmathsetmacro\gw{\gb-(\ga)}\pgfmathsetmacro\gH{max(.55,.38/sin(\gw/2)+.08)}\garc{V}{\ga}{\gb}{.25}{\gH}{\L}}
+\end{tikzpicture}}
+% example made of numbered pictures: \exsteps{problem}{\gs{width}{n}{picture}{what to do}\gs...}
+\providecommand{\exsteps}[2]{\par\vspace{7pt}\noindent\begin{minipage}{\linewidth}\exhead{#1}\vspace{5pt}\noindent\hspace*{1em}#2\end{minipage}\par}
+\providecommand{\gs}[4]{\begin{minipage}[t]{#1\linewidth}\centering #3\\[2pt]\parbox[t]{.94\linewidth}{\small\color{side}\raggedright{\sffamily\bfseries\color{orange}#2.}~#4}\end{minipage}\hfill}
+% picture inside a practice problem
+\providecommand{\gp}[1]{\par\vspace{3pt}\hspace*{1.9em}#1}
+% compass rose of radius #1
+\providecommand{\grose}[1]{\foreach \a/\n in {90/N,45/NE,0/E,-45/SE,-90/S,-135/SW,180/W,135/NW}{\draw[navy,-Stealth](0,0)--(\a:#1);\node[font=\footnotesize]at(\a:#1+.27){\n};}}
+\providecommand{\gclock}[1]{\draw[navy](0,0)circle(#1);\foreach \h in {1,...,12}{\draw[navy]({90-30*\h}:#1)--({90-30*\h}:{#1-.1});\node[font=\scriptsize]at({90-30*\h}:{#1-.27}){\h};}\fill[navy](0,0)circle(1.4pt);}
+% angles side by side round a point O, from direction 0: \gfan[radius]{end/label,end/label,...}   each ray is drawn at its end angle
+\providecommand{\gfan}[2][1.6]{\coordinate(O)at(0,0);\def\gl{0}\draw[navy](0,0)--(0:#1);\foreach \e/\L [remember=\e as \gl (initially 0)] in {#2}{\draw[navy](0,0)--(\e:#1);\pgfmathsetmacro\gw{\e-\gl}\pgfmathsetmacro\gH{max(.55,.42/sin(min(90,\gw/2))+.08)}\garc{O}{\gl}{\e}{.3}{\gH}{\L}}}
+% two crossing lines: \gcross{angle}{right}{top}{left}{bottom}
+\providecommand{\gcross}[5]{\coordinate(O)at(0,0);\draw[navy](#1/2:1.6)--(180+#1/2:1.6)(-#1/2:1.6)--(180-#1/2:1.6);\pgfmathsetmacro\gH{max(.55,.42/sin(#1/2)+.08)}\garc{O}{-#1/2}{#1/2}{.3}{\gH}{#2}\garc{O}{#1/2}{180-#1/2}{.22}{.5}{#3}\garc{O}{180-#1/2}{180+#1/2}{.3}{\gH}{#4}\garc{O}{180+#1/2}{360-#1/2}{.22}{.5}{#5}}

@@ -1,0 +1,81 @@
+\input{foundations/geo11}
+\topic{11.6}{Angles in Polygons}
+
+\begin{definitions}
+\defn{Polygon}{A closed flat shape with straight sides.}{}
+\defn{Regular polygon}{A polygon with all its sides equal and all its angles equal.}{}
+\defn{Interior and exterior angles}{An interior angle is inside a corner. Make a side longer, and the angle outside is the exterior angle.}{}
+\end{definitions}
+
+\key{From one corner, a polygon with $n$ sides cuts into $n-2$ triangles. So its interior angles add to $(n-2)\times180°$. Its exterior angles always add to $360°$.}
+
+\begin{center}\small
+\newcommand{\pk}[4]{\begin{minipage}[b]{.24\linewidth}\centering\begin{tikzpicture}[g]\foreach \i in {1,...,#1}\coordinate(p\i)at({#2+360/#1*(\i-1)}:1);\pgfmathtruncatemacro\m{#1-1}\foreach \i in {3,...,\m}\draw[orange](p1)--(p\i);\draw[navy](p1)\foreach \i in {2,...,#1}{--(p\i)}--cycle;\end{tikzpicture}\\[2pt]\textbf{#3}\\#4\end{minipage}}%
+\pk{4}{45}{4 sides: 2 triangles}{$2\times180=360°$}\pk{5}{90}{5 sides: 3 triangles}{$3\times180=540°$}\pk{6}{60}{6 sides: 4 triangles}{$4\times180=720°$}\pk{8}{67.5}{8 sides: 6 triangles}{$6\times180=1{,}080°$}
+
+\vspace{8pt}\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|l|*{8}{c|}}\hline
+\rowcolor{tint}\textbf{Sides}&3&4&5&6&7&8&9&10\\\hline
+\textbf{Name}&triangle&quadrilateral&pentagon&hexagon&heptagon&octagon&nonagon&decagon\\\hline
+\end{tabular}\end{center}
+
+\skill{Quadrilaterals: 360°}
+\exfig{Find $x$.}{
+80+95+110+x=360 & The four angles add to $360°$.\\
+285+x=360 & Add the angles you know.\\
+x=75 & Subtract 285.}{\begin{tikzpicture}[g]\coordinate(A)at(0,0);\coordinate(B)at(2.9,0);\coordinate(D)at(80:1.7);\coordinate(C)at($(D)+(5:2.783)$);\draw[navy](A)--(B)--(C)--(D)--cycle;\garc{A}{0}{80}{.25}{.65}{$80°$}\garc{B}{85}{180}{.25}{.6}{$95°$}\garc{C}{185}{265}{.25}{.65}{$x°$}\garc{D}{-100}{5}{.25}{.6}{$110°$}\end{tikzpicture}}
+\ex{The angles of a quadrilateral are $x°$, $2x°$, $3x°$ and $4x°$. Find them.}{
+x+2x+3x+4x=360 & The four angles add to $360°$.\\
+10x=360,\quad x=36 & Divide by 10.\\
+36°,\ 72°,\ 108°,\ 144° & 36 times 1, 2, 3 and 4.}
+
+\skill{Add the interior angles of any polygon}
+\ex{Find the sum of the interior angles of a pentagon.}{
+n=5 & A pentagon has 5 sides.\\
+(5-2)\times180 & Use $(n-2)\times180$.\\
+3\times180=540° & Parentheses first.}
+\ex{Find the sum of the interior angles of a polygon with 12 sides.}{
+(12-2)\times180=1{,}800° & $n=12$}
+\ex{The interior angles of a polygon add to $1{,}260°$. How many sides does it have?}{
+1{,}260\div180=7 & It cuts into 7 triangles.\\
+n=7+2=9\text{ sides} & Two more sides than triangles.}
+\ex{The angles of a pentagon are $x°$, $2x°$, $110°$, $130°$ and $(2x-10)°$. Find $x$.}{
+(5-2)\times180=540 & Sum for a pentagon.\\
+5x+230=540 & Add the five angles.\\
+x=62 & Subtract 230. Divide by 5.}
+
+\skill{Regular polygons}
+\exfig{Find each interior angle of a regular hexagon.}{
+(6-2)\times180=720° & Sum of the 6 angles.\\
+720\div6=120° & 6 equal angles, so divide by 6.}{\begin{tikzpicture}[g]\foreach \i in {1,...,6}\coordinate(p\i)at({60*\i}:1.2);\draw[navy](p1)--(p2)--(p3)--(p4)--(p5)--(p6)--cycle;\foreach \i in {1,...,6}{\garc{p\i}{60*\i+120}{60*\i+240}{.22}{.4}{}}\node at($(p6)+(180:.7)$){$120°$};\end{tikzpicture}}
+\exfig{Find each exterior angle and each interior angle of a regular octagon.}{
+360\div8=45° & 8 equal exterior angles add to $360°$.\\
+180-45=135° & Interior and exterior are on a line.}{\begin{tikzpicture}[g]\foreach \i in {1,...,8}\coordinate(p\i)at({45*\i-22.5}:1.25);\draw[navy](p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--(p8)--cycle;\draw[navy](p7)--+(1.35,0);\garc{p7}{0}{45}{.35}{.85}{$45°$}\garc{p7}{45}{180}{.25}{.55}{$135°$}\end{tikzpicture}}
+\ex{Each interior angle of a regular polygon is $140°$. How many sides does it have?}{
+180-140=40° & Each exterior angle.\\
+360\div40=9\text{ sides} & The exterior angles add to $360°$.}
+
+\skill{A hexagon in a circle}
+\exfig{A regular hexagon is drawn in a circle of radius 5 cm. Compare the distance round each. Use $\pi\approx3.14$.}{
+6\times5=30\text{ cm} & Six equilateral triangles, so each side equals the radius.\\
+2\times3.14\times5=31.4\text{ cm} & Round the circle: $2\pi r$.\\
+31.4-30=1.4\text{ cm} & The circle is a little longer.}{\begin{tikzpicture}[g]\draw[side](0,0)circle(1.35);\foreach \a in {0,60,...,300}{\draw[orange,line width=.4pt](0,0)--(\a:1.35);\draw[navy](\a:1.35)--(\a+60:1.35);}\node[below,font=\footnotesize,inner sep=2pt,fill=white]at(270:1.17){};\node[font=\footnotesize,fill=white,inner sep=1pt]at(.68,0){5};\node[font=\footnotesize,fill=white,inner sep=1pt]at(30:1.0){5};\end{tikzpicture}}
+
+\world{Kumasi, Ghana}{honeybee}{Bees build cells that are regular hexagons. Three cells meet at each corner. Show that they fit with no gap. Would three regular pentagons fit?}{Each hexagon angle is $120°$, and $3\times120=360°$: no gap. Each pentagon angle is $540\div5=108°$, and $3\times108=324°$. That leaves a gap of $36°$.}
+\story{vol3/15-092}{Volume 3, entry 92}
+
+\begin{practice}
+\pr{Three angles of a quadrilateral are $70°$, $85°$ and $120°$. Find the fourth.}{$85°$}
+\pr{Find the sum of the interior angles of a hexagon.}{$720°$}
+\pr{Find each interior angle of a regular pentagon.}{$108°$}
+\pr{Find each exterior angle of a regular polygon with 12 sides.}{$30°$}
+\pr{Each exterior angle of a regular polygon is $24°$. How many sides does it have?}{15}
+\pr{Each interior angle of a regular polygon is $156°$. How many sides does it have?}{15}
+\pr{Four angles of a pentagon are $100°$, $110°$, $120°$ and $95°$. Find the fifth.}{$115°$}
+\pr{The interior angles of a polygon add to $900°$. How many sides does it have?}{7}
+\pr{The angles of a pentagon are $x°$, $x°$, $2x°$, $2x°$ and $3x°$. Find $x$.}{$x=60$}
+\pr{Each interior angle of a regular polygon is 5 times its exterior angle. How many sides does it have?}{12}
+\pr{Can a regular polygon have interior angles of $130°$? Why?}{No. The exterior angle would be $50°$, and $360\div50$ is not a whole number.}
+\pr{A stop sign is a regular octagon. How big is each corner angle?}{$135°$}
+\pr{A robot walks round a regular pentagon. How many degrees must it turn at each corner?}{$72°$}
+\end{practice}
