@@ -2,6 +2,7 @@
 Every problem is listed once, with a value computed from the problem itself.
   P(question, answer[, v])                    open question
   M(question, right, [wrong x3][, v, why])    four-choice question; T(topic, ...) the same with a topic number for the tests
+                                              (a fourth wrong choice is printed only in the CLEP book: five choices, lay(...,five=True))
   W(question, answer, v)                      written question in parts; v must be True (assertions) or 'hand'
 answer/right: a sympy value (it is printed from the value, so it cannot disagree), F(value,'unit',decimals), or a string that is read back
 from LaTeX and compared with v.  v: sympy value, set, tuple, AD(f) (= any antiderivative of f), True (worked out in Python), a function, or
@@ -224,8 +225,8 @@ def mvt(q):                                            # put the strut next to t
         if re.search(r'\\(dfrac|fr\b|fr\d|fr.|D?dydx|Dydx|Ddx|dint|displaystyle|lm)',g_[0]):return b[:g_.end()]+m[0]+'{}'+b[g_.end():]
     return q
 def M(q,right,wrong,v=None,why='',topic='',grp=''):
-    right,v=pv(right,v);wrong=[show(z_) for z_ in wrong];assert len(wrong)==3,q
-    if len(set(z_.replace('$','').replace('{,}',',') for z_ in [right]+wrong))<4:say('two choices printed the same',q,right,wrong)
+    right,v=pv(right,v);wrong=[show(z_) for z_ in wrong];assert len(wrong) in(3,4),q
+    if len(set(z_.replace('$','').replace('{,}',',') for z_ in [right]+wrong))<1+len(wrong):say('two choices printed the same',q,right,wrong)
     chk(q,right,v,wrong);L.append((mvt(q),right,wrong,why,topic))
 def P(q,ans,v=None,topic=''):
     ans,v=pv(ans,v);chk(q,ans,v);L.append((mvt(q),ans,None,'',topic))
@@ -252,22 +253,22 @@ def alone(items):                                      # True for each question 
         if m_:end=max(end,int(m_[2])-1)
         o.append(i<=end or bool(re.search(r'(last|previous|next) (problem|question)|[Qq]uestions? \d|[Pp]roblems? \d|table above|same',q[0])))
     return o
-def lay(items,seed,cmd,cols=2):
-    R=random.Random(seed);nm=sum(1 for q in items if q[2]);l_=[]
+def lay(items,seed,cmd,cols=2,five=False):
+    AZ='ABCDE' if five else 'ABCD';R=random.Random(seed);nm=sum(1 for q in items if q[2]);l_=[]
     while len(l_)<nm:
-        b4=list('ABCD');R.shuffle(b4)
+        b4=list(AZ);R.shuffle(b4)
         if l_ and l_[-1]==b4[0]:continue
         l_+=b4
     AL=alone(items);o=[];g=0;W_=38 if cols==2 else 92
     for q,s_,w_,why,tp in items:
         if not w_:an=s_;Q_=q
         else:
-            z_=l_[g];g+=1;w_=w_[:];nums=[]
+            z_=l_[g];g+=1;w_=w_[:len(AZ)-1];assert len(w_)==len(AZ)-1,q;nums=[]
             try:nums=[float(N(val(u_))) for u_ in [s_]+w_]
             except Exception:pass
             if any('ll of these' in u_ or 'one of these' in u_ or 'I and II' in u_ or 'I only' in u_ for u_ in [s_]+w_):raise SystemExit('fix order: '+q)
-            R.shuffle(w_);w_.insert('ABCD'.index(z_),s_);mw=max(map(width,w_))
-            Q_=q+(' \\optl' if mw>W_ or (mw>19 and re.search('[a-z]{3}',re.sub(r'\$[^$]*\$','',w_[0]))) else ' \\opts')+''.join('{%s}'%top(u_) for u_ in w_);an=z_+('. '+why if why else '')
+            R.shuffle(w_);w_.insert(AZ.index(z_),s_);mw=max(map(width,w_))
+            Q_=q+(' \\optl' if mw>W_ or (mw>19 and re.search('[a-z]{3}',re.sub(r'\$[^$]*\$','',w_[0]))) else ' \\opts')+('v' if five else '')+''.join('{%s}'%top(u_) for u_ in w_);an=z_+('. '+why if why else '')
         Q_=Q_.replace(r'\par ',r'\\ ')
         if cmd=='pr' and (AL[len(o)] or ' \\optl' in Q_):Q_=r'\nofigure '+Q_
         o.append(f'\\q{{{tp}}}{{{Q_}}}{{{an}}}' if cmd=='q' else f'\\pr{{{Q_}}}{{{an}}}')

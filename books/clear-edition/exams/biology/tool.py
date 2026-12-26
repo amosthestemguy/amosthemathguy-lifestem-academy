@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# python3 exams/biology/tool.py 01-01 01-02 ...  (or a path): turns \mc{question}{right}{wrong}{wrong}{wrong}{reason} into \pr with \opts
+# python3 exams/biology/tool.py 01-01 01-02 ...  (or a path): turns \mc{question}{right}{wrong}{wrong}{wrong}{reason} into \pr with \opts (\mcv and \mqv: one more wrong choice, \optsv)
 # (letters spread evenly; numbers go in order), \mq{topic file}{question}{right}{w}{w}{w}{reason} into \q, builds out/bio_NAME.pdf and a picture of the pages.
 import sys,re,os,random,subprocess,glob
 os.chdir(os.path.dirname(os.path.abspath(__file__))+'/../..')
@@ -19,7 +19,7 @@ def args(s,i,n):
 def num(x):
     m=re.match(r'\$?\s*(-?\s*[\d,]*\.?\d+)',x.replace('{,}',',').replace('\\$',''));return float(m[1].replace(',','').replace(' ','')) if m else None
 def expand(path):
-    s=open(path).read();R=random.Random(path);bag=[];n=0
+    s=open(path).read();R=random.Random(path);bag=[];n=0;U=[0]*5
     book=re.search(r'exams/books/([\w-]+)/tests',path);T={}
     if book:
         c=t=0
@@ -28,16 +28,19 @@ def expand(path):
             if p[0]=='#':c+=1;t=0
             elif p[0] and '-99' not in p[0]:t+=1;T[os.path.basename(p[0])[:-4]]=f'{c}.{t}'
     while 1:
-        m=re.search(r'\\m([cq])\s*(?=\{)',s)
+        m=re.search(r'\\m([cq])(v?)\s*(?=\{)',s)
         if not m:break
-        k=m[1]=='q';a,e=args(s,m.end(),7 if k else 6);tp=a.pop(0) if k else ''
-        q,o,why=a[0],a[1:5],a[5];assert len(set(o))==4,q
+        k=m[1]=='q';c5=m[2]=='v';nc=5 if c5 else 4;a,e=args(s,m.end(),nc+(3 if k else 2));tp=a.pop(0) if k else ''
+        q,o,why=a[0],a[1:nc+1],a[nc+1];assert len(set(o))==nc,q
         v=[num(x) for x in o]
-        if None not in v and len(set(v))==4:p=sorted(o,key=num)
+        if c5:v=[99 if re.fullmatch(r'\d and \d',x) else y for x,y in zip(o,v)]       # '2 and 3' (picture labels) goes last
+        if None not in v and len(set(v))==nc:p=[x for _,x in sorted(zip(v,o))]
+        elif c5:                                    # five choices: the letter used least so far
+            i=R.choice([j for j in range(5) if U[j]==min(U)]);w=o[1:];R.shuffle(w);p=w[:i]+[o[0]]+w[i:]
         else:
             if not bag:bag=[0,1,2,3];R.shuffle(bag)
             i=bag.pop();w=o[1:];R.shuffle(w);p=w[:i]+[o[0]]+w[i:]
-        L='ABCD'[p.index(o[0])];body=q.rstrip()+' \\opts'+''.join('{'+x+'}' for x in p);ans=L+(f'. {why}' if why.strip() else '')
+        U[p.index(o[0])]+=1;L='ABCDE'[p.index(o[0])];body=q.rstrip()+(' \\optsv' if c5 else ' \\opts')+''.join('{'+x+'}' for x in p);ans=L+(f'. {why}' if why.strip() else '')
         s=s[:m.start()]+(f'\\q{{{T[tp]}}}{{{body}}}{{{ans}}}' if k else f'\\pr{{{body}}}{{{ans}}}')+s[e:];n+=1
     s=re.sub(r'\\tp\{(\d\d-\d\d)\}',lambda m:T.get(m[1],m[0]),s)
     open(path,'w').write(s);return n
@@ -52,8 +55,8 @@ def build(path):
     subprocess.run(f'pdftoppm -r 62 -png out/{n}.pdf out/{n} && montage $(ls out/{n}-*.png | head -n -1) -tile 5x -geometry +4+4 -background "#999" out/{n}.png && rm -f out/{n}-*.png',shell=True)
     ex=len(re.findall(r'\\(?:ex|bx|exfig|bfig)\b',s));pr=len(re.findall(r'\\pr\b|\\q\{',s));mc=len(re.findall(r'\\opts',s))
     pg=subprocess.run(f'pdfinfo out/{n}.pdf | grep Pages',shell=True,capture_output=True,text=True).stdout.split()[1]
-    key=''.join(re.findall(r'\}\{([ABCD])(?=[.}])',s))
-    print(n,'pages',pg,'(with answers) examples',ex,'problems',pr,'mc',mc,{l:key.count(l) for l in 'ABCD'})
+    key=''.join(re.findall(r'\}\{([ABCDE])(?=[.}])',s))
+    print(n,'pages',pg,'(with answers) examples',ex,'problems',pr,'mc',mc,{l:key.count(l) for l in 'ABCDE'})
 def figs(P):
     o=''
     for p in P:

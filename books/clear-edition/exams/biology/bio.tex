@@ -15,6 +15,14 @@
   \ifdim4\biow<\bioa\hspace*{1.9em}\bioo{.25}{A}{#1}\bioo{.25}{B}{#2}\bioo{.25}{C}{#3}\bioo{.24}{D}{#4}%
   \else\ifdim2\biow<\bioa\hspace*{1.9em}\bioo{.5}{A}{#1}\bioo{.49}{B}{#2}\par\hspace*{1.9em}\bioo{.5}{C}{#3}\bioo{.49}{D}{#4}%
   \else\biol{A}{#1}\biol{B}{#2}\biol{C}{#3}\biol{D}{#4}\fi\fi\par}
+% five choices: one row, rows of 3 and 2, rows of 2, 2 and 1, or five rows, whichever fits
+\renewcommand{\optsv}[5]{\par\vspace{2pt}\biow=0pt
+  \setbox\biobox\hbox{#1}\ifdim\wd\biobox>\biow\biow=\wd\biobox\fi\setbox\biobox\hbox{#2}\ifdim\wd\biobox>\biow\biow=\wd\biobox\fi\setbox\biobox\hbox{#3}\ifdim\wd\biobox>\biow\biow=\wd\biobox\fi\setbox\biobox\hbox{#4}\ifdim\wd\biobox>\biow\biow=\wd\biobox\fi\setbox\biobox\hbox{#5}\ifdim\wd\biobox>\biow\biow=\wd\biobox\fi
+  \advance\biow2.4em\bioa=\dimexpr\linewidth-1.9em\relax
+  \ifdim5\biow<\bioa\hspace*{1.9em}\bioo{.2}{A}{#1}\bioo{.2}{B}{#2}\bioo{.2}{C}{#3}\bioo{.2}{D}{#4}\bioo{.19}{E}{#5}%
+  \else\ifdim3\biow<\bioa\hspace*{1.9em}\bioo{.333}{A}{#1}\bioo{.333}{B}{#2}\bioo{.33}{C}{#3}\par\hspace*{1.9em}\bioo{.333}{D}{#4}\bioo{.333}{E}{#5}%
+  \else\ifdim2\biow<\bioa\hspace*{1.9em}\bioo{.5}{A}{#1}\bioo{.49}{B}{#2}\par\hspace*{1.9em}\bioo{.5}{C}{#3}\bioo{.49}{D}{#4}\par\hspace*{1.9em}\bioo{.5}{E}{#5}%
+  \else\biol{A}{#1}\biol{B}{#2}\biol{C}{#3}\biol{D}{#4}\biol{E}{#5}\fi\fi\fi\par}
 \providecommand{\bioo}{}\renewcommand{\bioo}[3]{\makebox[#1\bioa][l]{\makebox[1.4em][l]{\textsf{#2}}#3}}
 \providecommand{\biol}{}\renewcommand{\biol}[2]{\par\hangindent=3.3em\hangafter=1\hspace*{1.9em}\makebox[1.4em][l]{\textsf{#1}}#2\par}
 \tikzset{lb/.style={font=\scriptsize,inner sep=1.5pt,align=center},bx/.style={draw=navy,fill=tint,rounded corners=2pt,font=\scriptsize,align=center,inner sep=4pt},ar/.style={-Stealth,thick,navy},ld/.style={side,thin},mem/.style={navy,line width=1.6pt}}

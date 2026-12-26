@@ -79,5 +79,5 @@ def equations(s):
     return n
 def done():
     s=open(_file).read();k=equations(s)
-    npr=len(re.findall(r'\\pr\s*\{',s));nmc=len(re.findall(r'\\optsl?\s*\{',s));nex=len(re.findall(r'\\ex(?:w?fig|w)?\s*\{',s))
+    npr=len(re.findall(r'\\pr\s*\{',s));nmc=len(re.findall(r'\\opt(?:sl|sv|lv|s)\s*\{',s));nex=len(re.findall(r'\\ex(?:w?fig|w)?\s*\{',s))
     print(f'{_file}: {_n} numbers, {k} equations, {nex} examples, {npr} problems ({nmc} choice)')

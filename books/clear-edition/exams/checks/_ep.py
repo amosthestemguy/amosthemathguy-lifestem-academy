@@ -23,15 +23,15 @@ def parts(o):
     for q in o:
         i=q.index('}{(a)');a_=re.sub(r'\s*(?:\\newline |\\par )?\s*\(([a-f])\) (?=[A-Z$])',r'\\newline (\1)~',q[:i]);r.append(a_+q[i:])
     return r
-def page(name,key,items,wr,seed):
-    o=['\\input{exams/calculus/tools}\\topic{}{Exam Practice}\n','\\key{'+key+'}','\\begin{practice}']+fmt(lay(items,seed,'pr'))+['\\end{practice}']
+def page(name,key,items,wr,seed,five=False):
+    o=['\\input{exams/calculus/tools}\\topic{}{Exam Practice}\n','\\key{'+key+'}','\\begin{practice}']+fmt(lay(items,seed,'pr',five=five))+['\\end{practice}']
     if wr:o+=['\\skill{Written questions}','\\begin{practice}[1]']+parts(fmt(lay(wr,seed,'pr')))+['\\end{practice}']
     put(f'exams/calculus/{name}.tex','\n'.join(o)+'\n')
 def ep(ch,keyA,keyC,skip=(),out='99'):
     L=_calc.L;i=MARK[0] if MARK else len(L);mc=[q for q in L[:i] if q[2]];wr=[q for q in L if not q[2]];ex=[q for q in L[i:] if q[2]]
     page(f'{ch}-{out}',keyA,mc,wr,900+int(ch))
     m=[q for q in mc if q[4] not in skip]+ex;m.sort(key=lambda q:r'\calc' in q[0])
-    if keyC:page(f'{ch}-{out}c',keyC,m,[],950+int(ch))
+    if keyC:page(f'{ch}-{out}c',keyC,m,[],950+int(ch),True)
     print(ch,'multiple choice',len(mc),'written',len(wr),'CLEP',len(m) if keyC else '-',f'{_calc.bad} PROBLEMS' if _calc.bad else 'all right')
 K=lambda c_,t_='45':('20 questions, %s minutes. '%t_)+(c_)+' Then write full answers to the two written questions, 15 minutes each. Each is worth 9 points: the answer page shows where the points are.'
 KC=lambda c_,t_='40':('20 questions, %s minutes. '%t_)+c_+' Answer every question: a wrong answer costs nothing.'

@@ -33,10 +33,14 @@ def P(f,o='',):return rf'\addplot[navy,thick,samples=121,{o}]{{{f}}};'
 def same(p,q_):
     if isinstance(p,str) or isinstance(q_,str):return tex(p)==tex(q_)
     return simplify(sympify(p)-sympify(q_))==0
-def make(b,k):
+def make(b,k,five=False):                    # five=True: four wrong choices, for the CLEP book
     stem,right,wrong,why=b['f'](*b['params'][k]);w=[]
     for o in wrong:
         if not same(o,right) and not any(same(o,z) for z in w):w.append(o)
     assert len(w)>=3,(b['id'],b['params'][k],right,wrong)
     if 'dfrac' in stem.split('\\pgx')[0].split('\\ptab')[0]:stem+=r'\rule[-11pt]{0pt}{0pt}'
-    return stem,right,w[:3],why
+    if not five:return stem,right,w[:3],why
+    from precalc_fifth import FIFTH
+    for o in FIFTH.get(b['id'],lambda *a:[])(*b['params'][k])+w[3:]:
+        if not same(o,right) and not any(same(o,z) for z in w[:3]):return stem,right,w[:3]+[o],why
+    raise AssertionError(('no fifth choice',b['id'],b['params'][k]))

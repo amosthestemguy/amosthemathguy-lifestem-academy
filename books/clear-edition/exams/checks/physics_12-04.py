@@ -12,7 +12,7 @@ c(.6/2,0.30,'0.30')  # A bar of 0.30 [m] slides at 4.0 [m/s] on two rails in a f
 c(.3*.3*.5,0.045,'0.045')  # A bar of 0.30 [m] slides at 4.0 [m/s] on two rails in a field of 0.50 
 c(.045*4,0.18,'0.18')  # A bar of 0.30 [m] slides at 4.0 [m/s] on two rails in a field of 0.50 
 c(.09*2,0.18,'0.18')  # A bar of 0.30 [m] slides at 4.0 [m/s] on two rails in a field of 0.50 
-c(100*.1/.005,2000,'2000')  # Three Gorges, China | factory | In a generator a coil of 100 loops wit
+c(100*.1/.005,2000,'2000')  # A power company in China | factory | In a small test generator a coil 
 c(.06,0.060,'0.060')  # Find the flux of 0.30 T straight through 0.20 m$^2$. | 0.060 Wb
 c(.06*cosd(60),0.030,'0.030')  # The loop in problem 1 is turned to $/theta=60^/circ$. Find the flux. |
 c(.06/.3,0.20,'0.20')  # The flux through a loop changes from 0.080 Wb to 0.020 Wb in 0.30 s. F

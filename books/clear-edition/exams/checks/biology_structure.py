@@ -9,7 +9,7 @@ def look(p):
     for m in re.finditer(r'\\(pr|q)(?=\{)',s):
         a,_=args(s,m.end(),3 if m[1]=='q' else 2);q,A=a[-2],a[-1];n+=1
         if '\\opts' in q:
-            o,_=args(q,q.index('\\opts')+5,4);assert len({x.strip() for x in o})==4,(p,q);assert re.match(r'[ABCD](\.|$)',A),(p,A);L[A[0]]+=1;mc+=1
+            c5='\\optsv' in q;want='clep-biology' in p;assert c5==want,(p,q);nc=5 if c5 else 4;o,_=args(q,q.index('\\opts')+5+c5,nc);assert len({x.strip() for x in o})==nc,(p,q);assert re.match(r'[ABCDE](\.|$)'if c5 else r'[ABCD](\.|$)',A),(p,A);L[A[0]]+=1;mc+=1
             k=re.sub(r'\W+','',q[:q.index('\\opts')])
         else:k=re.sub(r'\W+','',q);assert A.strip(),(p,q)
         if k in Q and len(k)>25:print('same words twice:',Q[k],p,q[:90])
@@ -27,7 +27,7 @@ for b,k,want in(('clep',10,(20,20)),('ap',8,(22,20))):
     for i,part in enumerate(re.split(r'\\startexam',s)[1:]):print('   part',i+1,len(re.findall(r'\\q\{',part)))
     T=[l.split('\t') for l in open(f'exams/books/{b}-biology/contents.tsv')];top=[x[0].strip() for x in T if x[0]!='#' and '-99' not in x[0]]
     ns_=[0,0]
-    for t in top:n,mc,_=(lambda r:r)(look.__wrapped__(t) if hasattr(look,'__wrapped__') else (len(re.findall(r'\\pr\{',open(t).read())),len(re.findall(r'\\opts\{',open(t).read())),0));ns_[0]+=n;ns_[1]+=mc
+    for t in top:n,mc,_=(lambda r:r)(look.__wrapped__(t) if hasattr(look,'__wrapped__') else (len(re.findall(r'\\pr\{',open(t).read())),len(re.findall(r'\\optsv?\{',open(t).read())),0));ns_[0]+=n;ns_[1]+=mc
     print(b,len(top),'topics,',ns_[0],'topic problems')
 for p in glob.glob('exams/books/ap-biology/*.tex'):
     for m in re.finditer(r'\\sco\{(\d)\}\{',s:=open(p).read()):

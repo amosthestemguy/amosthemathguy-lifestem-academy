@@ -31,16 +31,16 @@ def pick(b,C,ch,n,calc,seen,r,avoid=(),cap=1):
             if not ks:continue
             ks.sort(key=lambda k:(len(USED.get((t['id'],k),())),r.random()));k=ks[0];seen.add((t['id'],k));USED.setdefault((t['id'],k),set()).add(b);out.append((t,k))
     assert len(out)==n,(b,ch,n,len(out));return out
-def fmt(items,typed,seed,wrap):
+def fmt(items,typed,seed,wrap,five=False):
     n=len(items);ty=set();r=random.Random(seed+'z')
-    M=[(t,)+make(t,k) for t,k in items]
+    M=[(t,)+make(t,k,five) for t,k in items]
     if typed:
         c=[i for i,m_ in enumerate(M) if numeric(m_[0],m_[1:])];r.shuffle(c);c.sort(key=lambda i:-M[i][0]['ty']);ty=set(c[:typed]);print('few typed',seed,len(ty)) if len(ty)<typed else 0
-    A=letters(n-len(ty),seed);j=0;out=[]
+    AZ='ABCDE' if five else 'ABCD';A=letters(n-len(ty),seed,AZ);j=0;out=[]
     for i,(t,s,right,wrong,why) in enumerate(M):
         if i in ty:
             u=tex(right).replace('!','');s=s.replace(', in cm?',', in cm?');out.append(wrap(t,s+r'\typed',f'{u}. {why}'));continue
-        o=place(tex(right),[tex(w) for w in wrong],A[j],r);assert o['ABCD'.index(A[j])]==tex(right) and len(set(o))==4
+        o=place(tex(right),[tex(w) for w in wrong],A[j],r);assert o[AZ.index(A[j])]==tex(right) and len(set(o))==len(AZ)
         out.append(wrap(t,s+' '+opts(o),f'{A[j]}. {why}'));j+=1
     return out,A
 def book(b,base,ep_typed,plan,writ):
@@ -55,7 +55,7 @@ def book(b,base,ep_typed,plan,writ):
         tests.append(S)
     total=0
     for ch in range(1,len(C)+1):
-        it=pick(b,C,ch,20,('','n','c'),seen,r,(),4);r.shuffle(it);o,_=fmt(it,ep_typed,f'{b}{ch}',lambda t,s,a:f'\\pr{{{s}}}{{{a}}}');total+=20
+        it=pick(b,C,ch,20,('','n','c'),seen,r,(),4);r.shuffle(it);o,_=fmt(it,ep_typed,f'{b}{ch}',lambda t,s,a:f'\\pr{{{s}}}{{{a}}}',not writ);total+=20
         s=r'\input{exams/precalculus/tools}\topic{}{Exam Practice}'+'\n'
         cal=[i+1 for i,(t,_) in enumerate(it) if t['calc']=='c'];lst=', '.join(map(str,cal[:-1]))+(' and ' if len(cal)>1 else '')+str(cal[-1]) if cal else ''
         s+='\n\\key{20 questions, '+('45' if writ else '38')+' minutes. '+(f'Use a graphing calculator only for question{"s" if len(cal)>1 else ""} {lst}. ' if cal else 'Do not use a calculator. ')+('Then write full answers to the two written questions, 17 minutes each.' if writ else 'Do the ones you know first. The answers are at the back.')+'}\n'
@@ -105,13 +105,13 @@ These tests have the same two sections, the same time and about the same share o
 \textbf{Section}&\textbf{Questions}&\textbf{Minutes}&\textbf{Calculator}\\\midrule
 Section 1&25&50&online graphing calculator (TI-84 Plus CE)\\
 Section 2&23&40&none\\\bottomrule\end{tabular}}\par\vspace{8pt}
-Most questions have four choices. For a few, you type a number in a box. Use radian mode, except when an angle has a degree sign.\par
+Most questions have five choices, as on the exam. For a few, you type a number in a box. Use radian mode, except when an angle has a degree sign.\par
 Take Test 1 before you begin the book. Take Test 2 one week before the exam.\par
 '''
     for k,S in enumerate(T,1):
         s+=f'\\backpart{{Practice Test {k}}}\n\\fsub{{Section 1: 25 questions, 50 minutes, graphing calculator}}\n\\startexam{{t{k}}}\n'
         for i,it in enumerate(S):
-            o,L_=fmt(it,2,f'clep{k}{i}',qn if False else (lambda t,s,a:f'\\q{{{num[t["topic"]]}}}{{{s}}}{{{a}}}'))
+            o,L_=fmt(it,2,f'clep{k}{i}',qn if False else (lambda t,s,a:f'\\q{{{num[t["topic"]]}}}{{{s}}}{{{a}}}'),True)
             if i:s+='\\clearpage\\fsub{Section 2: 23 questions, 40 minutes, no calculator}\n'
             s+='\\begin{multicols}{2}\\raggedcolumns\n'+'\n'.join(o)+'\n\\end{multicols}\n'
         s+=ANS%k+f'\\showanswers{{t{k}}}\n'

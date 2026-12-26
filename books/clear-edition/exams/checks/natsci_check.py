@@ -67,9 +67,9 @@ def items():
 I=list(items());k=0
 def right(l):
     """the right answer as printed"""
-    m=re.search(r'\}\{([A-D])(\.[^\n]*)?\}\s*$',l)
+    m=re.search(r'\}\{([A-E])(\.[^\n]*)?\}\s*$',l)
     if '\\opts' in l and m:
-        o=groups(l[l.index('\\opts')+5:],4);return o['ABCD'.index(m[1])]
+        c5='\\optsv' in l;o=groups(l[l.index('\\opts')+5+c5:],5 if c5 else 4);return o['ABCDE'.index(m[1])]
     return l
 def groups(s,n):
     o=[];i=0
@@ -98,8 +98,8 @@ for f,t in txt.items():
     elif f!=T:assert len(mc)>=8,(f,len(mc))
     let=collections.Counter()
     for l in mc:
-        o=groups(l[l.index('\\opts')+5:],4);assert len({x.strip() for x in o})==4,(f,l)
-        m=re.search(r'\}\{([A-D])(\.[^\n]*)?\}\s*$',l);assert m,(f,l);let[m[1]]+=1
+        c5='\\optsv' in l;assert c5==('-99' in f or 'test' in f),(f,l);nc=5 if c5 else 4;o=groups(l[l.index('\\opts')+5+c5:],nc);assert len({x.strip() for x in o})==nc,(f,l)
+        m=re.search(r'\}\{([A-E])(\.[^\n]*)?\}\s*$',l);assert m,(f,l);let[m[1]]+=1
     if len(mc)>=20:assert max(let.values())<=.4*len(mc),(f,let)
     tot+=let
     if f==T:

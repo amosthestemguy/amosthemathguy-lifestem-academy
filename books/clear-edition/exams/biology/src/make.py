@@ -1,4 +1,4 @@
-# python3 exams/biology/src/make.py  : turns src/*.txt into the Exam Practice files and tests (then run tool.py on them)
+# python3 exams/biology/src/make.py  : turns src/*.txt into the Exam Practice files and tests (CLEP: question | right | 4 wrong | reason, 5 choices; AP: 3 wrong, 4 choices) (then run tool.py on them)
 import os,sys,re,random,collections
 os.chdir(os.path.dirname(os.path.abspath(__file__))+'/../../..')
 def rows(f):
@@ -12,7 +12,7 @@ def practice(book,f,note,fr):
     ch={};c=None
     for k,p in rows(f):
         if k=='#':c=int(p);ch[c]=[];continue
-        assert len(p)==6,(len(p),p);ch[c].append('\\mc'+''.join('{'+x+'}' for x in p))
+        v='' if fr else 'v';assert len(p)==(7 if v else 6),(len(p),p);ch[c].append('\\mc'+v+''.join('{'+x+'}' for x in p))
     for c,L in ch.items():
         assert len(L)==20,(book,c,len(L))
         x=''
@@ -24,9 +24,9 @@ def tests(book,f):
     T={};c=None;n={}
     for k,p in rows(f):
         if k=='#':c=p;T[c]=[];continue
-        assert len(p)==7,(len(p),p);p[1]=re.sub(r'^(\\begin\{tikzpicture\}.*?\\end\{tikzpicture\})\\par ',lambda m:'Use the picture. \\dt{'+m[1]+'}',p[1]);T[c].append('\\mq'+''.join('{'+x+'}' for x in p))
+        v='v' if 'clep' in book else '';assert len(p)==(8 if v else 7),(len(p),p);p[1]=re.sub(r'^(\\begin\{tikzpicture\}.*?\\end\{tikzpicture\})\\par ',lambda m:'Use the picture. \\dt{'+m[1]+'}',p[1]);T[c].append('\\mq'+v+''.join('{'+x+'}' for x in p))
     for c,L in T.items():
-        g=collections.Counter(re.match(r'\\mq\{(\d\d)',x)[1] for x in L);print(book,c,len(L),sorted(g.items()));random.Random(c+book).shuffle(L);s=s.replace(f'%%{c}%%','\n'.join(L))
+        g=collections.Counter(re.match(r'\\mqv?\{(\d\d)',x)[1] for x in L);print(book,c,len(L),sorted(g.items()));random.Random(c+book).shuffle(L);s=s.replace(f'%%{c}%%','\n'.join(L))
     open(f'exams/books/{book}/tests.tex','w').write(s)
 w=sys.argv[1]
 if w=='cp':practice('clep-biology','clep-practice.txt','20 questions like the exam. Give yourself 16 minutes. No calculator. Answer every question.',0)

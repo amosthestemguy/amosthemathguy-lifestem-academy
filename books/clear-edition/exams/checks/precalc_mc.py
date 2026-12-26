@@ -6,16 +6,16 @@ def vis(s):
     s=re.sub(r'\\(sin|cos|tan|cot|sec|csc|log|ln|lim)','XXX',s);s=re.sub(r'\\(theta|pi|infty|le|ge|to)\b','X',s);s=re.sub(r'\\[a-zA-Z]+|[{}$^_\\]','',s);return len(s)
 def opts(o,width=40):
     v=[vis(x) for x in o]
-    return ('\\optl' if max(v)>width or (sum(v)>1.55*width and max(v)>.42*width) else '\\opts')+''.join('{%s}'%x for x in o)
-def letters(n,seed):
+    return ('\\optl' if max(v)>width or (sum(v)>1.55*width and max(v)>.42*width) else '\\opts')+('v' if len(o)==5 else '')+''.join('{%s}'%x for x in o)
+def letters(n,seed,AZ='ABCD'):
     r=random.Random(seed);L=[]
     while len(L)<n:
-        b=list('ABCD');r.shuffle(b)
+        b=list(AZ);r.shuffle(b)
         if L and b[0]==L[-1]:b.append(b.pop(0))
         L+=b
     return L[:n]
 def place(right,wrong,let,r):
-    w=list(wrong);r.shuffle(w);i='ABCD'.index(let);return w[:i]+[right]+w[i:]
+    w=list(wrong);r.shuffle(w);i='ABCDE'.index(let);return w[:i]+[right]+w[i:]
 if __name__=='__main__':
     for f in sys.argv[1:]:
         s=open(f).read();L=re.findall(r'(?m)^@(.*)$',s);A=letters(len(L),f);r=random.Random(f+'x');k=0

@@ -261,7 +261,7 @@ for l in C.strip().split('\n'):
     if not hit:bad+=1;print('NOT FOUND',l);continue
     ok=False
     for Q,A in hit:
-        if '\\opts' in Q:o,_=args(Q,Q.index('\\opts')+5,4);A=o['ABCD'.index(A[0])]
+        if '\\opts' in Q:c5='\\optsv' in Q;o,_=args(Q,Q.index('\\opts')+5+c5,5 if c5 else 4);A=o['ABCDE'.index(A[0])]
         if '=' in A:A=A.split('=')[-1]
         x,t=first(A);ok|=x is not None and abs(abs(x)-abs(v))<=t and (x<0)==(v<0)
     n+=1
