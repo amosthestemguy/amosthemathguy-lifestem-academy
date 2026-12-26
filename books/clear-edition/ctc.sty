@@ -35,7 +35,7 @@
 \newcommand{\plain}[1]{\hspace*{1.2em}{\color{side}\small In plain words: #1}\par}
 % ---- key idea: the one explanation or method ----
 \newcommand{\key}[1]{\begin{tcolorbox}[enhanced,colback=white,colframe=orange,sharp corners,boxrule=0pt,borderline west={2.5pt}{0pt}{orange},left=10pt,right=4pt,top=2pt,bottom=2pt,before skip=4pt,after skip=8pt]{\sffamily\bfseries\footnotesize\color{orange}KEY IDEA}\enspace #1\end{tcolorbox}}
-\newcommand{\skill}[1]{\room{12\baselineskip}\vspace{6pt}{\sffamily\bfseries\color{orange}\strut #1\par}\vspace{1pt}{\color{rulec}\hrule height .6pt}\nobreak\vspace{3pt}\nobreak}
+\newcommand{\skill}[1]{\room{12\baselineskip}\vspace{6pt}{\sffamily\bfseries\color{orange}\strut #1\par}\nobreak\vspace{1pt}\nobreak{\color{rulec}\hrule height .6pt}\nobreak\vspace{3pt}\nobreak}
 \newcommand{\exgap}{5pt}\newcommand{\rowstr}{1.28}% spacing; the unified book makes them smaller in lessons that spill onto a new page
 % ---- example: \ex{problem}{ math & side note \\ math & side note } ----
 \newcommand{\exhead}[1]{\refstepcounter{ex}{\sffamily\bfseries\footnotesize\color{navy}Example \theex}\enspace #1\par}
@@ -45,7 +45,7 @@
 \newcommand{\exfig}[3]{\par\vspace{\exgap}\noindent\begin{minipage}{\linewidth}\exhead{#1}\vspace{1pt}%
   \renewcommand{\arraystretch}{\rowstr}\hspace*{1.4em}\begin{minipage}[c]{.6\linewidth}\begin{tabular}{@{}>{$\displaystyle}p{.5\linewidth}<{$}@{\hspace{6pt}}>{\leavevmode\small\color{side}\raggedright\arraybackslash\ignorespaces}p{.44\linewidth}@{}}#2\end{tabular}\end{minipage}\hfill\begin{minipage}[c]{.35\linewidth}\centering #3\end{minipage}\end{minipage}\par}
 % ---- practice: \pr{problem}{answer}; the answer goes to the back of the book ----
-\newcommand{\prhead}[1]{\room{8\baselineskip}\vspace{10pt}{\sffamily\bfseries\color{navy}\strut #1\par}\vspace{1pt}{\color{navy}\hrule height .8pt}\vspace{2pt}}
+\newcommand{\prhead}[1]{\room{8\baselineskip}\vspace{10pt}{\sffamily\bfseries\color{navy}\strut #1\par}\nobreak\vspace{1pt}\nobreak{\color{navy}\hrule height .8pt}\vspace{2pt}}
 \newenvironment{practice}[1][2]{\prhead{Practice}\ifnum#1>1 \begin{multicols}{#1}\raggedcolumns\def\pracend{\end{multicols}}\else\def\pracend{}\fi}{\pracend}
 \newcommand{\pr}[2]{\refstepcounter{pr}\immediate\write\ansfile{\unexpanded{\ans}{\thepr}{\unexpanded{#2}}}\par\vspace{\exgap}\noindent\begin{minipage}{\linewidth}\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{\sffamily\bfseries\footnotesize\color{navy}\thepr.}\raggedright #1\end{minipage}\par}
 % ---- word problems at the end of a chapter ----
