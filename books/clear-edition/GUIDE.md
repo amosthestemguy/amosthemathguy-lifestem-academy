@@ -35,3 +35,6 @@ Use the workbook's own problems where they fit (as examples, or as practice), an
 ## Checking (required)
 - `checks/vol#_NN-NNN.py`: compute the answer of **every** example and practice problem from the problem itself (sympy, fractions, math; `assert`), not by comparing your own typed copies. Proofs and picture-reading problems: re-solve by hand and list them in a comment. Keep it compact.
 - `./build.sh vol1/01-02.tex` must print only the page count (no errors, no overfull boxes). Then look at the pages: `pdftoppm -r 60 -png out/NAME.pdf out/NAME && montage ...` and view the picture. Fix anything ugly, cut off or wrong.
+
+## Topic order for recording (Amos, 26 December 2026)
+The Volume 1 / Primary 1 to JSS 3 book sets the list and order of topics. Record in that order. `tracker/build.py` makes the Mastery Tracker PDFs from the built book; the Lesson tracker site (`sites/tracker/`) has a Record next view in the same order.
