@@ -62,7 +62,7 @@ It is divided by 2. & Both parts inside the root are divided by 4.}
 s3=sqrt(.45*.55/99+.3*.7/84)
 @@
 \world{Bicycle roads, Colombia}{bicycle}{In one city 45\% of adults ride a bicycle each week. In another city 30\% do. Random samples of 99 and 84 adults are taken. Find the mean and the standard deviation of $\ph_1-\ph_2$.}{Mean: $0.45-0.30=0.15$. Standard deviation: $\sqrt{\frac{0.45(0.55)}{99}+\frac{0.30(0.70)}{84}}=\sqrt{0.0025+0.0025}\approx <<s3|4>>$.}
-\storynote{In 1954 more than 400,000 children in the United States took part in an experiment with the polio vaccine of Jonas Salk. About half got the vaccine and half got salt water. The proportion with polio was much lower in the vaccine group.}{Websites compare the proportion of visitors who press a button on two versions of a page.}
+\storynote{In 1954 more than 400,000 children in the United States took part in an experiment with the polio vaccine of Jonas Salk. About half got the vaccine and half got a harmless liquid without vaccine. The proportion with polio was much lower in the vaccine group.}{Websites compare the proportion of visitors who press a button on two versions of a page.}
 
 \begin{practice}
 >> 45 of 90 in group 1 and 60 of 150 in group 2 are successes. Find $\ph_1-\ph_2$. || $0.50-0.40=<<.1|2>>$

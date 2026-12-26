@@ -53,7 +53,7 @@ Not fully & Students and teachers know which way is used.\\
 But the person who marks the reading test can be blind. & Blind the person who measures when possible.}
 
 \world{Better sleep, Sweden}{crescent-moon}{A team wants to test if a warm bath before bed helps people fall asleep faster. It has 80 volunteers. Name two treatments, one condition to control directly, and the response variable.}{Treatments: a 20-minute warm bath, or 20 minutes of quiet sitting. Control: the same bedtime and the same room temperature for all. Response: the minutes needed to fall asleep.}
-\storynote{In 1948 a British team tested the drug streptomycin on patients with tuberculosis. Austin Bradford Hill used random numbers to decide who got the drug. It is known as one of the first modern medical trials with random assignment.}{Today, new vaccines are tested in randomized, double-blind experiments with tens of thousands of volunteers.}
+\storynote{In 1948 a British team published its test of the drug streptomycin on patients with tuberculosis. Austin Bradford Hill used random numbers to decide who got the drug. It is known as one of the first modern medical trials with random assignment.}{Today, new vaccines are tested in randomized, double-blind experiments with tens of thousands of volunteers.}
 
 \begin{practice}
 >> Name the four principles of a good experiment. || comparison, random assignment, replication, direct control
