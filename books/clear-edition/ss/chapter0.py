@@ -4,9 +4,10 @@
 import re,os,glob
 src=open('review.py').read().split("book=sys.argv[1]")[0];book='us';exec(src)
 CH=['Counting and the First Operations','Whole Numbers','Integers','Expressions and Equations','Fractions','Decimals','Ratio, Proportion and Rates','Percentages and Money','Graphs','Indices, Standard Form, Bases and Logarithms','Algebra','Shapes and Angles','Measuring','Bearings and Trigonometry','Statistics and Probability']
-SW=[('GCF','HCF'),('PEMDAS','BODMAS'),('greatest common factor','highest common factor'),('kilometers','kilometres'),('centimeters','centimetres'),('meters','metres'),('meter ','metre '),('liters','litres'),('liter','litre'),('Center','Centre'),('center','centre'),('trapezoid','trapezium'),('Trapezoid','Trapezium'),('color','colour'),('favorite','favourite'),('gas ','petrol '),('Factor $','Factorise $'),('Factor completely','Factorise completely'),('parentheses','brackets'),('Parentheses','Brackets'),('Slope','Gradient'),('slope','gradient')]
+SW=[('GCF','HCF'),('PEMDAS','BODMAS'),('greatest common factor','highest common factor'),('kilometers','kilometres'),('centimeters','centimetres'),('meters','metres'),('meter ','metre '),('liters','litres'),('liter','litre'),('Center','Centre'),('center','centre'),('trapezoid','trapezium'),('Trapezoid','Trapezium'),('color','colour'),('favorite','favourite'),('gas ','petrol '),('Factor $','Factorise $'),('Factor completely','Factorise completely'),('parentheses','brackets'),('Parentheses','Brackets'),('Factoring','Factorising'),('factoring','factorising'),('Factor by','Factorise by'),('meter','metre'),('Slope','Gradient'),('slope','gradient')]
 def ng(s):
     for a,b in SW:s=s.replace(a,b)
+    s=re.sub('(erim|iam|aram|herm[o]m)etre',r'\1eter',s)
     return s.replace('\\colour','\\color').replace('{centre}','{center}').replace('\\centreing','\\centering')
 B2=re.compile(BAD.pattern.replace(r'\\\\|','').replace('|table','').replace('tabular|array|','tabular|array|begin|'),BAD.flags)
 vis=lambda q:len(re.sub(r'\\[a-zA-Z]+|[{}$&]','',q))

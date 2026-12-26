@@ -1,0 +1,91 @@
+\providecommand{\fs}{\rule[-10pt]{0pt}{27pt}}
+\topic{1.7}{Units and Precision}
+
+\begin{definitions}
+\defn{Conversion factor}{A fraction equal to 1 that changes the unit, such as $\frac{12\text{ in.}}{1\text{ ft}}$.}{}
+\defn{Precision}{How small the unit of a measurement is. A smaller unit is more precise.}{}
+\defn{Accuracy}{How close a measurement is to the true value.}{}
+\defn{Greatest possible error}{Half of the unit that was used to measure.}{}
+\defn{Significant digits}{The digits of a measurement that carry meaning. Zeros in front do not count.}{}
+\end{definitions}
+
+\key{To change units, multiply by a fraction equal to 1. Put the unit you do not want where it cancels.\\
+A calculated answer cannot be more precise than the measurements it came from.}
+
+\skill{Change one unit}
+\ex{Change 7.5 ft to inches.}{
+\fs 7.5\text{ ft}\times\frac{12\text{ in.}}{1\text{ ft}} & 12 in. $=$ 1 ft. Put ft on the bottom so that it cancels.\\
+7.5\times12=90\text{ in.} & Inches are smaller, so there are more of them.}
+\ex{Change 4,300 g to kilograms.}{
+\fs 4{,}300\text{ g}\times\frac{1\text{ kg}}{1{,}000\text{ g}} & 1,000 g $=$ 1 kg. Put g on the bottom.\\
+4{,}300\div1{,}000=4.3\text{ kg} & Kilograms are larger, so there are fewer of them.}
+\ex{Change 20 in. to centimeters. (1 in. $=2.54$ cm)}{
+20\times2.54=50.8\text{ cm} & }
+
+\skill{Square units and rates}
+\ex{Change 5 square yards to square feet.}{
+1\text{ yd}=3\text{ ft} & Start with the length.\\
+1\text{ yd}^2=3\times3=9\text{ ft}^2 & A square yard is 3 ft by 3 ft.\\
+5\times9=45\text{ ft}^2 & Multiply.}
+\ex{Change 60 miles per hour to feet per second. (1 mi $=5{,}280$ ft)}{
+\fs \frac{60\text{ mi}}{1\text{ h}}\times\frac{5{,}280\text{ ft}}{1\text{ mi}}\times\frac{1\text{ h}}{3{,}600\text{ s}} & Miles cancel. Hours cancel. $60\times60=3{,}600$ s in an hour.\\
+\fs \frac{316{,}800}{3{,}600}=88\text{ ft/s} & Multiply the tops. Divide by the bottom.}
+\ex{A tap fills 0.5 L each second. How many liters is that in one hour?}{
+0.5\times3{,}600=1{,}800\text{ L} & There are 3,600 seconds in an hour.}
+\ex{(Exam style) A floor is 12 ft by 15 ft. Carpet costs \$27 per square yard. What does the carpet cost?}{
+12\times15=180\text{ ft}^2 & Area in square feet\\
+180\div9=20\text{ yd}^2 & $1\text{ yd}^2=9\text{ ft}^2$, not 3.\\
+20\times27=\$540 & }
+
+\skill{Precision and error}
+\exfig{A pencil is measured as 14.3 cm. What is the unit? Between which two lengths is the pencil?}{
+\text{unit }0.1\text{ cm} & The last digit is in the tenths.\\
+0.1\div2=0.05\text{ cm} & The error is at most half the unit.\\
+14.25\text{ cm to }14.35\text{ cm} & $14.3-0.05$ and $14.3+0.05$}{
+\begin{tikzpicture}[x=6.2cm,font=\scriptsize]\draw[navy,thick](0,0)--(.62,0);\foreach \x/\l in {.05/14.2,.3/14.3,.55/14.4}{\draw[navy](\x,.12)--(\x,-.12)node[below]{\l};}\foreach \x in {.175,.425}{\draw[orange,thick](\x,.35)--(\x,-.08);}\node[orange,above] at (.175,.35){14.25};\node[orange,above] at (.425,.35){14.35};\end{tikzpicture}}
+\ex{Which measurement is more precise: 8.25 m or 8.3 m?}{
+8.25:\;\text{unit }0.01\text{ m} & Two decimal places\\
+8.3:\;\text{unit }0.1\text{ m} & One decimal place\\
+8.25\text{ m} & The smaller unit is more precise.}
+\ex{A scale always shows 2 kg too much, but it shows three decimal places. Is it precise? Is it accurate?}{
+\text{precise: yes} & The unit is very small, 0.001 kg.\\
+\text{accurate: no} & Every reading is far from the true value.}
+
+\skill{Round a calculated answer}
+\ex{How many significant digits are in 0.0460 m?}{
+0.0\,\mathbf{460} & Zeros in front do not count. The last zero was measured.\\
+3\text{ significant digits} & The digits are 4, 6 and 0.}
+\ex{A rectangle is measured as 6.2 cm by 3.14 cm. Give the area to a sensible precision.}{
+6.2\times3.14=19.468 & Multiply.\\
+2\text{ and }3\text{ significant digits} & Keep the smaller number of digits.\\
+19\text{ cm}^2 & Round to 2 significant digits.}
+\ex{(Exam style) A runner covers 100 m in 12.1 s. Find the speed to the nearest tenth.}{
+100\div12.1=8.264\ldots & The calculator shows many digits.\\
+8.3\text{ m/s} & Only the first few have meaning.}
+
+\world{A flight to Canada}{airplane}{In the United States fuel is often sold by the gallon. A small airplane needs 90 liters. Use 1 gallon $\approx3.785$ liters. How many gallons is that, to the nearest tenth?}{$90\div3.785=23.77\ldots$, so about 23.8 gallons.}
+\storynote{In 1999 NASA lost a spacecraft called the Mars Climate Orbiter. One team's computer program gave results in pound units and another program expected metric units.}{Nurses, engineers and pilots check the units before they check the numbers.}
+
+\begin{practice}
+\pr{Change 9 ft to inches.}{108 in.}
+\pr{Change 3.2 km to meters.}{3,200 m}
+\pr{Change 750 mL to liters.}{0.75 L}
+\pr{Change 2.5 hours to minutes.}{150 minutes}
+\pr{Change 5 lb to ounces. (1 lb $=16$ oz)}{80 oz}
+\pr{Change 72 square feet to square yards.}{8 yd$^2$}
+\pr{Change 3 m$^2$ to square centimeters.}{30,000 cm$^2$}
+\pr{Change 90 km/h to meters per second.}{25 m/s}
+\pr{A rope is 6.4 m, to the nearest tenth. What is the greatest possible error?}{0.05 m}
+\pr{A box weighs 37 kg, to the nearest kilogram. Between which two weights is it?}{36.5 kg and 37.5 kg}
+\pr{How many significant digits are in 0.00805?}{3}
+\pr{Find $4.8\times2.35$ and round to 2 significant digits.}{11}
+\pr{Which is the most precise? \opts{2.7 m}{2.704 m}{27 m}{2.70 m}}{B}
+\pr{How many seconds are in 2 hours? \opts{120}{3,600}{720}{7,200}}{D}
+\pr{Change 30 miles per hour to feet per second. \opts{88}{44}{20.5}{2,640}}{B}
+\pr{A garden is 6 yd by 4 yd. What is its area in square feet? \opts{24}{72}{216}{60}}{C}
+\pr{Which fraction changes grams to kilograms? \opts{$\frac{1\text{ kg}}{1{,}000\text{ g}}$}{$\frac{1{,}000\text{ g}}{1\text{ kg}}$}{$\frac{100\text{ g}}{1\text{ kg}}$}{$\frac{1\text{ kg}}{100\text{ g}}$}}{A}
+\pr{A length is 8.0 cm, to the nearest tenth. It could really be \opts{8.06 cm}{7.96 cm}{7.9 cm}{8.1 cm}}{B. It lies from 7.95 to 8.05.}
+\pr{Water leaks at 5 mL per minute. How many liters leak in one day? \opts{7.2}{0.12}{7,200}{0.3}}{A}
+\pr{A true weight is 50.0 g. Four readings are 53.1, 53.1, 53.0 and 53.1 g. The scale is \opts{accurate, not precise}{precise and accurate}{precise, not accurate}{not precise, not accurate}}{C}
+\pr{Which is the longest? (1 in. $=2.54$ cm) \opts{80 cm}{30 in.}{850 mm}{0.9 m}}{D}
+\end{practice}

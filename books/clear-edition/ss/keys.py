@@ -9,5 +9,5 @@ for f in sorted(glob.glob('ss/topics/*.tex')):
     m=re.search(r'\\topic\s*(?=\{)',s);k=re.search(r'\\key\s*(?=\{)',s)
     if not(m and k):continue
     n,t=args(s,m.end(),2);k=args(s,k.end(),1)[0]
-    if n and 'tikz' not in k:o.append(f'\\par\\vspace{{4pt}}\\noindent\\begin{{minipage}}{{\\linewidth}}\\hangindent=2.6em\\hangafter=0{{\\sffamily\\bfseries\\footnotesize\\color{{navy}}{n}\\enspace {t}.}}\\enspace {k.strip()}\\end{{minipage}}')
+    if n and 'tikz' not in k:o.append(f'\\par\\vspace{{4pt}}\\noindent\\begin{{minipage}}{{\\linewidth}}\\hangindent=2.6em\\hangafter=0{{\\sffamily\\bfseries\\footnotesize\\color{{navy}}{n}\\enspace {t}.}}{chr(92)+'par ' if 'tabular' in k or 'array' in k else chr(92)+'enspace '}{k.strip()}\\end{{minipage}}')
 open('ss/front/keys.tex','w').write('\n'.join(o)+'}\n')

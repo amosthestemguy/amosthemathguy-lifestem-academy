@@ -1,0 +1,106 @@
+\input{exams/precalculus/tools}
+\topic{1.1}{How a Function Changes: Rates and Concavity}
+
+\begin{definitions}
+\defn{Average rate of change}{The change in output divided by the change in input. It is the slope of the line through two points on the graph.}{}
+\defn{Rate of change at a point}{How fast the output is changing at one input. We estimate it with an average rate over a very small interval.}{}
+\defn{Concave up}{The rate of change is increasing. The graph bends upward, like a cup.}{}
+\defn{Concave down}{The rate of change is decreasing. The graph bends downward, like a cap.}{}
+\defn{Point of inflection}{A point where the graph changes from concave up to concave down, or from down to up.}{}
+\end{definitions}
+
+\key{Ask two questions. Is the output going up or down? Is the rate of change going up or down? The first tells you increasing or decreasing. The second tells you concave up or concave down.}
+
+\skill{Average rate of change with units}
+\ex{Water in a tank: $W(0)=40$, $W(5)=65$ (liters, minutes). Find the average rate of change from $t=0$ to $t=5$.}{
+\pfs\frac{W(5)-W(0)}{5-0} & Change in output over change in input.\\
+\pfs\frac{65-40}{5-0}=\frac{25}{5} & Put in the numbers.\\
+5 \text{ liters per minute} & Output unit per input unit. Positive: the water is rising.}
+\ex{$f(x)=x^3-2x$. Find the average rate of change on $[1,3]$.}{
+f(3)=27-6=21 & Output at the end.\\
+f(1)=1-2=-1 & Output at the start.\\
+\pfs\frac{21-(-1)}{3-1}=\frac{22}{2}=11 & Subtract the start from the end, top and bottom.}
+\ex{The average rate of change of $f$ on $[2,6]$ is $-3$, and $f(2)=10$. Find $f(6)$.}{
+f(6)-f(2)=-3(6-2)=-12 & Change $=$ rate $\times$ time.\\
+f(6)=10-12=-2 & Add the change to the start.}
+
+\skill{Estimate the rate at one point}
+\ex{$f(x)=x^2$. Estimate the rate of change at $x=3$.}{
+f(3.01)=9.0601 & Choose an input very close to 3.\\
+f(3)=9 & \\
+\pfs\frac{9.0601-9}{3.01-3}=\frac{0.0601}{0.01}=6.01 & Average rate on a tiny interval.\\
+\text{about }6 & Smaller intervals come closer and closer to 6.}
+\ex{Use the table to estimate the rate of change of $h$ at $t=4$.\quad \ptab{c|c|c}{t&3.9&4&4.1\\\hline h(t)&18.2&18.5&18.8}}{
+\pfs\frac{h(4.1)-h(3.9)}{4.1-3.9} & Use the points on each side of 4.\\
+\pfs\frac{18.8-18.2}{0.2}=3 & The closest points give the best estimate.}
+\ex{$g(x)=x^2-5x$. Is the rate of change at $x=1$ positive or negative? At $x=4$?}{
+\pfs\frac{g(1.1)-g(1)}{0.1}=\frac{-4.29-(-4)}{0.1}=-2.9 & Negative: $g$ is going down at $x=1$.\\
+\pfs\frac{g(4.1)-g(4)}{0.1}=\frac{-3.69-(-4)}{0.1}=3.1 & Positive: $g$ is going up at $x=4$.}
+
+\skill{Concave up and concave down}
+\exfig{Describe how $y=x^2$ changes for $x>0$.}{
+\text{from 0 to 1: up }1 & Use equal steps in $x$.\\
+\text{from 1 to 2: up }3 & Compare the changes in $y$.\\
+\text{from 2 to 3: up }5 & \\
+\text{increasing} & The outputs go up.\\
+\text{concave up} & The changes 1, 3, 5 go up too.}{\pgx[xmin=-.4,xmax=3.6,ymin=-1,ymax=10.5,xtick={1,2,3},ytick={1,4,9}]{\addplot[domain=0:3.15]{x^2};\pdot{(0,0)(1,1)(2,4)(3,9)}\draw[orange,dashed](axis cs:1,1)-|(axis cs:2,4);\draw[orange,dashed](axis cs:2,4)-|(axis cs:3,9);\draw[orange,dashed](axis cs:0,0)-|(axis cs:1,1);}}
+\exfig{Describe how $y=\sqrt{x}$ changes.}{
+\text{from 0 to 1: up }1 & The outputs go up.\\
+\text{from 1 to 2: up }0.41 & But each step up is smaller.\\
+\text{from 2 to 3: up }0.32 & \\
+\text{increasing} & Outputs go up.\\
+\text{concave down} & The rate of change goes down.}{\pgx[xmin=-.4,xmax=4.6,ymin=-.3,ymax=2.6,xtick={1,2,3,4},ytick={1,2}]{\addplot[domain=0:4.4,samples=200]{sqrt(x)};\pdot{(0,0)(1,1)(2,1.414)(3,1.732)}}}
+\ex{Is $f$ concave up or down? \ptab{c|c|c|c}{x&0&2&4&6\\\hline f(x)&50&30&18&12}}{
+-20,\ -12,\ -6 & Changes over equal steps of 2.\\
+-10,\ -6,\ -3 & Divide by 2: the average rates.\\
+\text{decreasing} & The rates are negative.\\
+\text{concave up} & The rates go up: $-10<-6<-3$.}
+\ex{A car's distance is increasing and its graph is concave down. What is the car doing?}{
+\text{distance increasing} & It moves forward.\\
+\text{rate decreasing} & The rate of distance is speed. Speed goes down.\\
+\text{it is slowing down} & Still moving forward, but slower.}
+\exfig{Name where $f$ is increasing, decreasing, concave up and concave down.}{
+\text{increasing: }x<0,\ x>2 & The graph rises.\\
+\text{decreasing: }0<x<2 & The graph falls.\\
+\text{concave down: }x<1 & It bends like a cap.\\
+\text{concave up: }x>1 & It bends like a cup.\\
+\text{inflection point: }(1,1) & The bending changes here.}{\pgx[xmin=-1.6,xmax=3.6,ymin=-1.8,ymax=4.6,xtick={-1,1,2,3},ytick={-1,1,3}]{\addplot[domain=-1.08:3.08]{x^3-3*x^2+3};\pdot{(1,1)}\node[font=\scriptsize,right] at (axis cs:1,1.2){$(1,1)$};}}
+
+\skill{Two quantities that change together}
+\exfig{Water runs into this cone at a steady rate. How does the height $h$ change with time?}{
+\text{the cone is narrow at the bottom} & A little water raises the level a lot.\\
+\text{the cone is wide at the top} & The same water raises it less.\\
+h\text{ is increasing} & Water keeps coming in.\\
+\text{its rate is decreasing} & So the graph of $h$ is concave down.}{\begin{tikzpicture}[scale=.8]\fill[c2!25](0,0)--(-.75,1.5)--(.75,1.5)--cycle;\draw[navy,thick](0,0)--(-1.3,2.6);\draw[navy,thick](0,0)--(1.3,2.6);\draw[navy,thick](0,2.6)ellipse(1.3 and .22);\draw[navy](0,1.5)ellipse(.75 and .13);\draw[<->,orange,thick](1.7,0)--(1.7,1.5)node[midway,right]{$h$};\end{tikzpicture}}
+\ex{(Exam style) On $2<x<5$, $f$ is decreasing and the graph of $f$ is concave down. Which is true of the rate of change of $f$?}{
+\text{the rate is negative} & Decreasing means a negative rate.\\
+\text{the rate is decreasing} & Concave down means the rate goes down.\\
+\text{negative and decreasing} & For example $-1$, then $-3$, then $-6$: it falls faster and faster.}
+
+\world{A clinic}{syringe}{The amount of medicine in the blood is 80 mg at 0 hours, 56 mg at 2 hours, 40 mg at 4 hours and 30 mg at 6 hours. Is the amount falling faster or slower as time passes?}{The average rates are $-12$, $-8$ and $-5$ mg per hour. They go up toward 0. The amount is falling more and more slowly, so the graph is decreasing and concave up.}
+\storynote{Nicole Oresme taught in Paris in the 1300s. He drew a line for time and an upright line for speed at each moment. His pictures of change came about 300 years before the coordinate plane of Descartes.}{A weather app, a heart monitor and a car's trip computer all show a rate that changes.}
+
+\begin{practice}
+\pr{$f(x)=x^2+3x$. Find the average rate of change on $[1,4]$.}{8}
+\pr{$f(x)=x^3$. Find the average rate of change on $[-1,2]$.}{3}
+\pr{$g(2)=7$ and $g(10)=-9$. Find the average rate of change on $[2,10]$.}{$-2$}
+\pr{The average rate of change of $f$ on $[1,5]$ is 6, and $f(1)=4$. Find $f(5)$.}{28}
+\pr{A plant is 12 cm tall on day 3 and 30 cm tall on day 15. Find the average rate of change, with units.}{1.5 cm per day}
+\pr{$f(x)=x^2$. Use $x=5$ and $x=5.01$ to estimate the rate of change at $x=5$.}{10.01, so about 10}
+\pr{$f(1.9)=6.2$, $f(2)=6$, $f(2.1)=5.8$. Estimate the rate of change of $f$ at $x=2$.}{$-2$}
+\pr{$f(x)=\frac1x$. Find the average rate of change on $[2,5]$.}{$-\frac1{10}$}
+\pr{Over equal steps in $x$ the changes in $y$ are 9, 7, 4, 2. Increasing or decreasing? Concave up or down?}{increasing, concave down}
+\pr{Over equal steps in $x$ the changes in $y$ are $-1,-4,-8$. Increasing or decreasing? Concave up or down?}{decreasing, concave down}
+\pr{\ptab{c|c|c|c}{x&0&1&2&3\\\hline f(x)&3&4&7&12} \ Is $f$ concave up or concave down?}{concave up: the changes 1, 3, 5 go up}
+\pr{\ptab{c|c|c|c}{x&0&3&6&9\\\hline f(x)&90&60&42&33} \ Find the average rate on each step. Is the graph concave up or down?}{$-10,-6,-3$; concave up}
+\pr{Where is $y=-x^2+4$ concave down?}{everywhere, $(-\infty,\infty)$}
+@A graph is increasing and concave up. The rate of change is ;; positive and increasing ;; positive and decreasing ;; negative and increasing ;; negative and decreasing ;; Increasing: positive rate. Concave up: the rate goes up.
+@The average rate of change of $f(x)=2x^2-1$ on $[0,3]$ is ;; 6 ;; 18 ;; 17 ;; $\frac{17}{3}$ ;; $(17-(-1))\div3$
+@A pool is being emptied. The volume falls quickly at first, then slowly. The graph of volume against time is ;; decreasing and concave up ;; decreasing and concave down ;; increasing and concave down ;; increasing and concave up ;; The negative rate moves up toward 0.
+@For which function is the average rate of change the same on every interval? ;; $y=7-4x$ ;; $y=x^2$ ;; $y=2^x$ ;; $y=\sqrt x$ ;; Only a line has a constant rate.
+@$f$ has a point of inflection at $x=3$. At $x=3$ the ;; graph changes the way it bends ;; function is at its highest ;; function is zero ;; graph has a hole ;; Concave up changes to concave down, or the other way.
+@Water runs at a steady rate into a vase that gets narrower toward the top. The graph of the height of the water is ;; increasing and concave up ;; increasing and concave down ;; decreasing and concave up ;; a straight line ;; Narrower: the level rises faster and faster.
+@$f(4)=11$ and $f(4.1)=11.6$. The rate of change of $f$ at $x=4$ is about ;; 6 ;; 0.6 ;; 0.06 ;; 11.6 ;; $0.6\div0.1$
+@On which interval is $y=x^3$ increasing and concave down? ;; $x<0$ ;; $x>0$ ;; all real $x$ ;; no interval ;; It rises everywhere. It bends like a cap to the left of 0.
+@The distance of a runner is increasing and concave up. The runner is ;; speeding up ;; slowing down ;; standing still ;; running back ;; The rate of distance is speed.
+\end{practice}

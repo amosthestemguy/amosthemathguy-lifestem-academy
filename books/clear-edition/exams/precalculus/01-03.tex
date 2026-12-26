@@ -1,0 +1,88 @@
+\input{exams/precalculus/tools}
+\topic{1.3}{Functions Shown by Tables and Graphs}
+
+\begin{definitions}
+\defn{Function}{``An equation, rule, or law that assigns to each input (independent value) exactly one output (dependent value).''}{Archimedes Standards}
+\defn{Zero of a function}{An input that makes the output 0. On the graph it is an $x$-intercept.}{}
+\defn{Even function}{$f(-x)=f(x)$ for every $x$. The graph is the same on both sides of the $y$-axis.}{}
+\defn{Odd function}{$f(-x)=-f(x)$ for every $x$. The graph looks the same after a half turn about the origin.}{}
+\end{definitions}
+
+\key{$f(a)=b$ means: the input is $a$ and the output is $b$. In a table, find $a$ in the row of inputs. On a graph, go to $x=a$ and read the height.}
+
+\skill{Read a table}
+\begin{center}\ptab{c|c|c|c|c|c}{x&-1&0&1&2&3&4\\\hline f(x)&4&2&0&3&1&-1\\\hline g(x)&3&1&4&0&-1&2}\end{center}
+The next seven examples use this table.
+\ex{Find $f(2)$. Then solve $f(x)=2$.}{
+f(2)=3 & The input is 2. Go to the column $x=2$ and read $f$.\\
+f(x)=2\ \longrightarrow\ x=0 & Now 2 is the output. Look for 2 in the row of $f$.}
+\ex{Find $(f+g)(1)$ and $(fg)(4)$.}{
+f(1)+g(1)=0+4=4 & Add the two outputs in the column $x=1$.\\
+f(4)\cdot g(4)=(-1)(2)=-2 & Multiply the two outputs in the column $x=4$.}
+\ex{Find $f(g(2))$.}{
+g(2)=0 & Start inside. The output of $g$ becomes the next input.\\
+f(0)=2 & Put 0 into $f$.}
+\ex{Find $g(f(2))$.}{
+f(2)=3,\quad g(3)=-1 & Inside first. The order matters: this is not $f(g(2))$.}
+\ex{Find $f^{-1}(3)$.}{
+f(2)=3\ \longrightarrow\ f^{-1}(3)=2 & The inverse goes backward: from output 3 to its input.}
+\ex{Which of $f$ or $g$ has the zero $x=2$?}{
+g(2)=0 & A zero makes the output 0. The zero of $f$ is $x=1$.}
+\ex{For which $x$ in the table is $f(x)>g(x)$?}{
+x=-1,\ 0,\ 2,\ 3 & Compare the two rows, one column at a time.}
+
+\skill{Read a graph}
+\exfig{Find $f(-2)$, $f(0)$, and every $x$ with $f(x)=0$.}{
+f(-2)=3 & Go to $x=-2$. The height is 3.\\
+f(0)=-1 & The height on the $y$-axis.\\
+x=-1,\ x=1,\ x=4 & The graph meets the $x$-axis here.}{\pgx[xmin=-3.6,xmax=5.6,ymin=-2.8,ymax=4.4,xtick={-3,...,5},ytick={-2,...,4}]{\addplot[] coordinates{(-3,2)(-2,3)(0,-1)(2,1)(4,0)(5,-2)};\pdot{(-3,2)(-2,3)(0,-1)(2,1)(5,-2)}}}
+\exfig{Use the same graph. Find the domain, the range and the maximum. Where is $f$ increasing?}{
+\text{domain }[-3,5] & From the left end to the right end.\\
+\text{range }[-2,3] & From the lowest height to the highest.\\
+\text{maximum }3\text{ at }x=-2 & The highest point.\\
+(-3,-2)\text{ and }(0,2) & The graph rises here. Use $x$-values.}{\pgx[xmin=-3.6,xmax=5.6,ymin=-2.8,ymax=4.4,xtick={-3,...,5},ytick={-2,...,4}]{\addplot[] coordinates{(-3,2)(-2,3)(0,-1)(2,1)(4,0)(5,-2)};\pdot{(-3,2)(-2,3)(0,-1)(2,1)(5,-2)}}}
+\exfig{Solve $f(x)=g(x)$ and $f(x)>g(x)$ from the graph.}{
+x=-1,\ x=2 & The graphs meet here.\\
+-1<x<2 & Here the curve $f$ is above the line $g$. You do not need the rules.
+
+\skill{Even, odd, or neither}
+\ex{Is $f(x)=x^4-3x^2$ even, odd, or neither?}{
+f(-x)=(-x)^4-3(-x)^2 & Put $-x$ in place of every $x$.\\
+=x^4-3x^2 & An even power removes the minus sign.\\
+=f(x)\ \longrightarrow\ \text{even} & Same as the start.}
+\ex{Is $g(x)=x^3+2x$ even, odd, or neither? What about $h(x)=x^3+2$?}{
+g(-x)=-x^3-2x=-g(x) & Every sign changed: $g$ is odd.\\
+h(-x)=-x^3+2 & Only one sign changed: $h$ is neither.}
+\ex{(Exam style) $f$ is an odd function, $f(3)=-5$ and $f(6)=2$. Find $f(-3)+f(-6)$.}{
+f(-3)=-f(3)=5 & Odd: the opposite input gives the opposite output.\\
+f(-6)=-f(6)=-2 & \\
+5+(-2)=3 & Add.}
+
+\world{A bus company}{bus}{$C(k)$ is the fare for a trip of $k$ miles: $C(2)=3$, $C(5)=6$, $C(8)=9$, $C(10)=11$. What does $C^{-1}(9)$ mean, and what is it?}{The inverse goes from the fare back to the miles. $C(8)=9$, so $C^{-1}(9)=8$. A trip that costs 9 dollars is 8 miles long.}
+\storynote{Leonhard Euler of Switzerland helped make the function the center of mathematics. In the 1730s he wrote $f$ with the input beside it, the notation we still use.}{A phone app reads a table of numbers and draws the graph. Both show the same function.}
+
+\begin{practice}
+\pr{Problems 1 to 9 use this table.\\[3pt]\ptab{c|c|c|c|c}{x&0&1&2&3&4\\\hline p(x)&3&0&4&1&2\\\hline q(x)&2&4&1&0&-3} \\[3pt] Find $p(2)$ and $q(4)$.}{4 and $-3$}
+\pr{Solve $p(x)=1$.}{$x=3$}
+\pr{Find $(p-q)(4)$.}{5}
+\pr{Find $(pq)(2)$.}{4}
+\pr{Find $p(q(0))$.}{4}
+\pr{Find $q(p(0))$.}{0}
+\pr{Find $p^{-1}(2)$.}{4}
+\pr{Which input is a zero of $q$?}{3}
+\pr{For which $x$ in the table is $q(x)>p(x)$?}{$x=1$ only}
+\pr{$f$ is even and $f(4)=9$. Find $f(-4)$.}{9}
+\pr{$f$ is odd and $f(4)=9$. Find $f(-4)$.}{$-9$}
+\pr{Is $f(x)=x^5-x$ even, odd, or neither?}{odd}
+\pr{Is $f(x)=x^2+x$ even, odd, or neither?}{neither}
+\pr{Is $f(x)=|x|+1$ even, odd, or neither?}{even}
+\pr{Use this graph of $f$. Find $f(1)$, the zeros, and the range.\\[2pt]\pgx[width=5.4cm,height=4.8cm,xmin=-3.6,xmax=4.6,ymin=-3.4,ymax=3.4,xtick={-3,...,4},ytick={-3,...,3}]{\addplot[] coordinates{(-3,-2)(-1,2)(1,-2)(3,2)(4,1)};\pdot{(-3,-2)(-1,2)(1,-2)(3,2)(4,1)}}}{$f(1)=-2$; zeros $-2$, 0, 2; range $[-2,2]$}
+@$f(5)=-2$ tells you that this point is on the graph of $f$: ;; $(5,-2)$ ;; $(-2,5)$ ;; $(5,2)$ ;; $(-5,2)$ ;; Input first, output second.
+@$f$ has an inverse and $f(3)=7$. Which must be true? ;; $f^{-1}(7)=3$ ;; $f^{-1}(3)=7$ ;; $f^{-1}(3)=\frac17$ ;; $f(7)=3$ ;; The inverse swaps input and output.
+@The graph of an even function passes through $(2,-6)$. It also passes through ;; $(-2,-6)$ ;; $(-2,6)$ ;; $(2,6)$ ;; $(-6,2)$ ;; Same height at the opposite input.
+@$f(1)=4$, $f(4)=6$, $g(1)=4$, $g(4)=1$. Then $f(g(1))=$ ;; 6 ;; 4 ;; 16 ;; 1 ;; $g(1)=4$, then $f(4)=6$.
+@The domain of $f$ is $[-2,6]$ and its range is $[1,9]$. The range of $f^{-1}$ is ;; $[-2,6]$ ;; $[1,9]$ ;; $[-6,2]$ ;; $[-9,-1]$ ;; Domain and range trade places.
+@Which function is odd? ;; $y=x^3-4x$ ;; $y=x^3-4$ ;; $y=x^2-4x$ ;; $y=|x|$ ;; Every sign changes when $x$ becomes $-x$.
+@$f$ is a function. The outputs for $x=1,2,3$ are 5, 5, 8. Which is true? ;; $f$ has no inverse function ;; $f$ is not a function ;; $f^{-1}(5)=1$ only ;; $f^{-1}(8)=5$ ;; Output 5 has two inputs.
+@The graph of $f$ is above the graph of $g$ only for $2<x<7$. The solution of $f(x)-g(x)>0$ is ;; $2<x<7$ ;; $x<2$ or $x>7$ ;; $x>2$ ;; $x=2$ or $x=7$ ;; $f-g>0$ means $f>g$.
+\end{practice}

@@ -1,0 +1,94 @@
+\input{exams/precalculus/tools}
+\topic{1.2}{Rates of Change of Linear, Quadratic and Polynomial Functions}
+
+\begin{definitions}
+\defn{Linear function}{``A relationship between two variables with a constant rate of change whose graph is a straight line on the coordinate plane.''}{Archimedes Standards}
+\defn{First differences}{The changes in the output over equal steps in the input.}{}
+\defn{Second differences}{The changes of the first differences.}{}
+\defn{Secant line}{A line through two points of a graph. Its slope is the average rate of change between them.}{}
+\end{definitions}
+
+\key{Take equal steps in $x$. Linear: the first differences are constant. Quadratic: the second differences are constant. A polynomial of degree $n$: the $n$th differences are constant.}
+
+\skill{Differences in a table}
+\ex{Is this function linear or quadratic? \ptab{c|c|c|c|c}{x&0&1&2&3&4\\\hline y&2&5&8&11&14}}{
+5-2=3,\quad 8-5=3 & Subtract each output from the next one.\\
+11-8=3,\quad 14-11=3 & Every first difference is 3.\\
+\text{linear} & A constant rate of change.\\
+y=3x+2 & Slope 3. At $x=0$, $y=2$.}
+\ex{Is this function linear or quadratic? \ptab{c|c|c|c|c}{x&0&1&2&3&4\\\hline y&1&3&9&19&33}}{
+2,\ 6,\ 10,\ 14 & First differences: not constant.\\
+4,\ 4,\ 4 & Second differences: subtract again.\\
+\text{quadratic} & The second differences are constant.\\
+\text{concave up} & They are positive, so the rate goes up.}
+\ex{Find the degree. \ptab{c|c|c|c|c|c}{x&0&1&2&3&4&5\\\hline y&0&1&8&27&64&125}}{
+1,\ 7,\ 19,\ 37,\ 61 & First differences.\\
+6,\ 12,\ 18,\ 24 & Second differences.\\
+6,\ 6,\ 6 & Third differences are constant.\\
+\text{degree }3 & The table fits $y=x^3$.}
+\ex{A student looks at $x=0,1,3,4$ and $y=1,3,7,9$ and says ``not linear, because the changes are 2, 4, 2.'' What is wrong?}{
+\text{the steps in }x\text{ are }1,2,1 & The steps must be equal, or you must divide.\\
+\pfs\frac21=2,\quad \frac42=2,\quad \frac21=2 & Average rate on each step.\\
+\text{linear},\ y=2x+1 & The rate is constant.}
+
+\skill{The average rates of a quadratic}
+\ex{$f(x)=x^2+2x$. Find the average rate of change on $[0,1]$, $[1,2]$ and $[2,3]$.}{
+f(0)=0,\ f(1)=3,\ f(2)=8,\ f(3)=15 & Find the outputs first.\\
+3,\quad 5,\quad 7 & Each interval has length 1, so subtract.\\
+\text{the rates go up by }2 & The rates of a quadratic change in a straight line.\\
+2a=2(1)=2 & For $ax^2+bx+c$ and steps of 1, they change by $2a$.}
+\ex{$f(x)=-3x^2+x$. By how much do the average rates change over steps of 1?}{
+f(0)=0,\ f(1)=-2,\ f(2)=-10 & Find three outputs.\\
+-2,\quad -8 & The rates on $[0,1]$ and $[1,2]$.\\
+-8-(-2)=-6 & This is $2a=2(-3)$. The graph is concave down.}
+\ex{$f(x)=x^2$. Find the average rate of change on $[a,b]$.}{
+\pfs\frac{b^2-a^2}{b-a}=\frac{(b-a)(b+a)}{b-a} & Factor the difference of squares.\\
+a+b & On $[3,7]$ the rate is 10.}
+
+\skill{The secant line}
+\exfig{Find the secant line of $f(x)=x^2-1$ from $x=0$ to $x=3$. Is it above or below the curve there?}{
+f(0)=-1,\ f(3)=8 & Two points on the curve.\\
+\pfs m=\frac{8-(-1)}{3-0}=3 & The slope is the average rate.\\
+y=3x-1 & Start at $(0,-1)$.\\
+\text{above the curve} & A concave up curve hangs below its secant line.}{\pgx[xmin=-1.6,xmax=3.8,ymin=-2.4,ymax=10,xtick={-1,1,2,3},ytick={2,4,6,8}]{\addplot[domain=-1.5:3.25]{x^2-1};\addplot[orange,domain=-.4:3.4]{3*x-1};\pdot{(0,-1)(3,8)}}}
+\ex{Use the secant line to estimate $f(2)$. Is it too big or too small?}{
+y=3(2)-1=5 & Read the line at $x=2$.\\
+f(2)=4-1=3 & The real value.\\
+\text{too big} & Concave up: the line lies above the curve between the points.}
+
+\skill{Turning points and bending of a polynomial}
+\exfig{$f$ is a cubic with zeros $-2$, 0 and 2. What must happen between the zeros?}{
+\text{a top between }-2\text{ and }0 & The graph leaves the axis and comes back.\\
+\text{a bottom between }0\text{ and }2 & The same on the other side.\\
+\text{one point of inflection} & Between a top and a bottom, the bending must change.}{\pgx[xmin=-3,xmax=3,ymin=-4.6,ymax=4.6,xtick={-2,2},ytick={-3,3}]{\addplot[domain=-2.45:2.45]{x^3-4*x};\pdot{(-2,0)(0,0)(2,0)}}}
+\ex{(Exam style) The average rates of $f$ over $[0,2]$, $[2,4]$, $[4,6]$ are 5, 1 and $-3$. Which kind of function fits, and is it concave up or down?}{
+1-5=-4,\quad -3-1=-4 & The rates change by the same amount.\\
+\text{quadratic} & The rates of a quadratic change in a straight line.\\
+\text{concave down} & The rates go down.}
+
+\world{A ball at the school field}{soccer-ball}{A ball is kicked up. Its height is 0, 15, 20, 15 and 0 meters at 0, 1, 2, 3 and 4 seconds. Which kind of function fits?}{First differences: 15, 5, $-5$, $-15$. Second differences: $-10$, $-10$, $-10$. They are constant, so a quadratic fits: $h=-5t^2+20t$.}
+\storynote{Charles Babbage of England designed his Difference Engine in the 1820s. It was a machine to make tables of polynomials by adding differences only. A full machine built from his later plans works in the Science Museum in London.}{Spreadsheets find a pattern in a column of numbers by looking at differences.}
+
+\begin{practice}
+\pr{Find the first differences: 4, 9, 14, 19, 24. Is the pattern linear?}{5, 5, 5, 5; yes}
+\pr{Find the first and second differences: 2, 3, 6, 11, 18.}{1, 3, 5, 7; then 2, 2, 2}
+\pr{Outputs for $x=0,1,2,3,4$ are 5, 4, 1, $-4$, $-11$. Linear or quadratic? Concave up or down?}{quadratic, concave down}
+\pr{Outputs for $x=0,1,2,3,4,5$ are 1, 2, 9, 28, 65, 126. What is the degree?}{3}
+\pr{$f(x)=x^2-4x$. Find the average rate of change on $[0,1]$, $[1,2]$ and $[2,3]$.}{$-3,-1,1$}
+\pr{$f(x)=5x^2$. By how much do the average rates change over steps of 1?}{10}
+\pr{$f(x)=x^2$. Find the average rate of change on $[4,10]$.}{14}
+\pr{Find the secant line of $f(x)=x^2$ through $x=1$ and $x=3$.}{$y=4x-3$}
+\pr{Find the secant line of $f(x)=x^3$ through $x=0$ and $x=2$.}{$y=4x$}
+\pr{A quadratic has $f(0)=3$, $f(1)=5$, $f(2)=11$. Find $f(3)$.}{21}
+\pr{Find the quadratic in the last problem.}{$f(x)=2x^2+3$}
+\pr{The outputs at $x=0,2,4,6$ are 1, 9, 17, 25. Find the average rate of change on each step.}{4, 4, 4}
+@The second differences of a function are all $-4$ over steps of 1. The function is ;; quadratic and concave down ;; quadratic and concave up ;; linear and decreasing ;; cubic ;; Constant second differences: quadratic. Negative: concave down.
+@The average rates of $f$ on $[0,1],[1,2],[2,3]$ are 7, 7, 7. The function could be ;; $y=7x-2$ ;; $y=7x^2$ ;; $y=7$ ;; $y=x^7$ ;; A constant rate of 7.
+@$f(x)=3x^2-x$. The average rates over steps of 1 go up by ;; 6 ;; 3 ;; 5 ;; 2 ;; $2a=2(3)$
+@The average rate of change of $f(x)=x^2$ on $[-2,6]$ is ;; 4 ;; 8 ;; 5 ;; $-4$ ;; $a+b=-2+6$
+@$f$ is concave down. Between two points of the graph, the secant line lies ;; below the graph ;; above the graph ;; on the graph ;; on both sides of the graph ;; A cap stands above its secant line.
+@A cubic polynomial with 3 different real zeros must have ;; one local maximum and one local minimum ;; two local maximums ;; no local maximum ;; three points of inflection ;; The graph turns once between each pair of zeros.
+@Which table is quadratic? The outputs for $x=0,1,2,3$ are ;; 0, 2, 6, 12 ;; 1, 2, 4, 8 ;; 3, 6, 9, 12 ;; 1, 10, 100, 1000 ;; First differences 2, 4, 6; second 2, 2.
+@For $x=0,1,2,3,4$, $y=0,1,16,81,256$. Which differences are constant? ;; fourth ;; first ;; second ;; third ;; The table fits $y=x^4$.
+@The average rates of change of a quadratic on $[0,2]$ and $[2,4]$ are 3 and 11. The rate on $[4,6]$ is ;; 19 ;; 14 ;; 11 ;; 8 ;; The rates go up by 8 each time.
+\end{practice}
