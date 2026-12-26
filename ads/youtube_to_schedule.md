@@ -38,11 +38,11 @@ Open the link, check the video, press **Schedule**. Times are US Eastern.
 
 ## Monday 28 December
 
-- [ ] 10 AM: **LESSON 2 FULL: Addition and Subtraction** · [open in Posty](https://posty.hu/studio?group=8fd879d2-899b-498b-a770-fdc9ab1bf795)
+- [x] 10 AM: **LESSON 2 FULL: Addition and Subtraction** · scheduled
 - [ ] 12 PM: Times-table grid · [open in Posty](https://posty.hu/studio?group=d7dd300e-bad4-4f18-88f0-24558e22f99f)
 - [ ] 4 PM: Dividend, divisor, quotient · [open in Posty](https://posty.hu/studio?group=797ca72e-162f-4f21-b07a-279570c99a97)
-- [ ] 2 PM: **CLIP: Newton's Secret** · [open in Posty](https://posty.hu/studio?group=2279eb59-f1d6-4ba7-8b65-a0fffab40916)
-- [ ] 6 PM: **CLIP: Math Is Beautiful** · [open in Posty](https://posty.hu/studio?group=86894e42-0a04-4a6e-8dad-32b13a6d9a0b)
+- [x] 2 PM: **CLIP: Newton's Secret** · scheduled
+- [x] 6 PM: **CLIP: Math Is Beautiful** · scheduled
 
 ## Tuesday 29 December
 
