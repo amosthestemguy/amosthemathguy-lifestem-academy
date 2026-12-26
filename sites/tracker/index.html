@@ -233,8 +233,8 @@ function draw(){
  $('figs').innerHTML=loaded?[[A.filter(a=>get(a,'sound').s==='done').length,'lessons recorded'],[n('video'),'finished videos'],[n('book'),'chapters in Amos’s words'],[n('youtube'),'live on YouTube']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join(''):'';
  const q=$('q').value.trim().toLowerCase(),c=$('chap').value;
  const R=A.filter(a=>(q||c!==''||view==='all'||(view==='core'&&a.c)||(view==='started'&&(L[a.id]||a.id===x.id))||(view==='need'&&L[a.id]&&['sound','script','camera'].some(k=>['','doing'].includes(get(a,k).s))))&&(c===''||a.ch==c)&&(!q||(a.n+' '+a.t).toLowerCase().includes(q)));
- // Record next: book order from the current lesson to the end, then any earlier topics (Chapter 0) not yet recorded.
- if(view==='next'&&!q&&c===''){const i=A.indexOf(x),e=[...A.slice(i),...A.slice(0,i)].filter(a=>a.ch<99&&get(a,'sound').s!=='done'&&get(a,'sound').s!=='no');R.splice(0,R.length,...e)}
+ // Record next: finish the current chapter, then any earlier topics not yet recorded (Chapter 0), then go on in book order.
+ if(view==='next'&&!q&&c===''){const i=A.indexOf(x),j=A.findLastIndex(a=>a.ch===x.ch)+1,e=[...A.slice(i,j),...A.slice(0,i),...A.slice(j)].filter(a=>a.ch<99&&get(a,'sound').s!=='done'&&get(a,'sound').s!=='no');R.splice(0,R.length,...e)}
  let ch=null,o='';
  for(const a of loaded?R:[]){
   if(a.ch!==ch){ch=a.ch;o+=`<div class="ch">${ch===99?'Other lessons':ch+'. '+CH[ch]}</div>`}

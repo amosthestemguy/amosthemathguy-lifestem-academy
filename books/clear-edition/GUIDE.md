@@ -37,4 +37,4 @@ Use the workbook's own problems where they fit (as examples, or as practice), an
 - `./build.sh vol1/01-02.tex` must print only the page count (no errors, no overfull boxes). Then look at the pages: `pdftoppm -r 60 -png out/NAME.pdf out/NAME && montage ...` and view the picture. Fix anything ugly, cut off or wrong.
 
 ## Topic order for recording (Amos, 26 December 2026)
-The Volume 1 / Primary 1 to JSS 3 book sets the list and order of topics. Record in that order. `tracker/build.py` makes the Mastery Tracker PDFs from the built book; the Lesson tracker site (`sites/tracker/`) has a Record next view in the same order.
+The Volume 1 / Primary 1 to JSS 3 book sets the list and order of topics. Record in that order, with one change: finish Chapter 1, then Chapter 0, then Chapter 2 onward. `tracker/build.py` makes the Mastery Tracker PDFs from the built book; the Lesson tracker site (`sites/tracker/`) has a Record next view in the same order.
