@@ -44,7 +44,7 @@ function door(k,note){const F=FORMS[k];nav.hidden=true;document.title='Counting 
   go.disabled=false;
   if(r.error)return say(words(r.error));
   if(k==='join'&&!r.data.session)return door('login',['Check your email and press the link to confirm. Then log in here.',true]);
-  if(k==='forgot')return say('If that email has an account, a link is on its way.',true);
+  if(k==='forgot')return say('If that email has an account, a link is on its way. If you don’t see it in a few minutes, check your spam folder or email support@countingtocalculus.org.',true);
   if(k==='newpass'){resetting=false;history.replaceState(null,'',location.pathname);start()}
  }}
 

@@ -18,7 +18,7 @@ Students log in with an email and password, open a topic, watch the video, use i
 
 Amos decided on 26 December 2026: the portal is free with a login. Books and live classes are the paid part.
 
-Before families can sign up: connect an email service in Supabase (Authentication, SMTP) and set the Site URL and Redirect URL to the portal's address. Until then Supabase emails only the project's own team.
+Sign-up needs no confirmation email (Confirm email is off in Supabase). For password reset emails, set Supabase's Site URL and Redirect URL to the portal's address and connect SMTP (the Bluehost mailbox). Until then Supabase emails only the project's own team, and reset links open localhost.
 
 ## The loop for each topic
 Sound, transcript, camera video → slides, finished video, thumbnail, book chapter, Handbook → YouTube, Shorts, social posts → Amazon KDP (the chapter goes into the volume's KDP file) → portal.
