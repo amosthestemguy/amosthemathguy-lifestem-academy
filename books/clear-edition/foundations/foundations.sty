@@ -21,7 +21,7 @@
 \renewcommand{\chap}[3][]{\clearpage\colorlet{orange}{c#2}\gdef\chaplabel{Chapter #2}\renewcommand{\chapname}{\chaplabel: #3}\renewcommand{\topicname}{}%
   \phantomsection\addcontentsline{toc}{section}{Chapter #2\quad #3}\immediate\write\ansfile{\unexpanded{\anschap}{\unexpanded{Chapter #2}}{\unexpanded{#3}}}%
   \thispagestyle{empty}\begin{tikzpicture}[remember picture,overlay]\fill[c#2] (current page.north west) rectangle ([yshift=-3.5in]current page.north east);
-  \node[anchor=south west,white,align=left,text width=6.6in,font=\sffamily\bfseries] at ([xshift=.95in,yshift=-3.1in]current page.north west) {\Large Chapter #2\\[10pt]\fontsize{34}{40}\selectfont #3};\end{tikzpicture}\vspace*{2.55in}
+  \node[anchor=south west,white,align=left,text width=6.6in,font=\sffamily\bfseries] at ([xshift=.95in,yshift=-3.1in]current page.north west) {\Large Chapter #2\\[10pt]\fontsize{34}{40}\selectfont\spaceskip=.3em #3};\end{tikzpicture}\vspace*{2.55in}
   \begingroup\raggedright\csname op@#2\endcsname\par\endgroup}
 % ---- a real problem outside the classroom: \world{Place or theme}{icon}{problem}{worked solution} ----
 \newcommand{\world}[4]{\par\vspace{8pt}\noindent\begin{minipage}{\linewidth}\begin{tcolorbox}[enhanced,colback=orange!6,colframe=orange!6,arc=4pt,boxrule=0pt,left=8pt,right=10pt,top=7pt,bottom=7pt,before skip=0pt,after skip=0pt]%

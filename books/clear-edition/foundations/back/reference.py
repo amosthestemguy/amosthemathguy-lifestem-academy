@@ -13,7 +13,8 @@ def T(spec,head,rows,st=1.35):
     return '\\begin{center}\\small\\renewcommand{\\arraystretch}{%s}\\begin{tabular}{%s}\\hline\\rowcolor{tint}%s\\\\\\hline\n'%(st,spec,'&'.join(f'\\textbf{{{h}}}' for h in head))+''.join('&'.join(r)+'\\\\\\hline\n' for r in rows)+'\\end{tabular}\\end{center}'
 R=lambda *a:list(a)
 o=[r'\backpart{Tools for Mastering Mathematics: Reference}All the tables, rules and formulas in this book, in one place. The number in brackets is the lesson that teaches it.\par']
-def S(t,b): o.append(f'\\refsec{{{t}}}\n{b}')
+def S(t,b):   # keep a heading on the same page as its table: measure the table first
+    o.append(f'\\setbox0=\\vbox{{\\hsize=\\textwidth {b}}}\\setlength{{\\refroom}}{{\\dimexpr\\ht0+\\dp0+45pt\\relax}}\\refsec{{{t}}}\n{b}')
 S('Addition table (0.4)',grid('+',12,lambda i,j:i+j,'.84cm'))
 o.append('\\clearpage');S('Multiplication table from 1 to 20 (0.5)',grid('\\times',20,lambda i,j:i*j,'.735cm'))
 S('Place value (1.1, 5.1)',T('|c|c|c||c|c|c||c|c|c|c|c|c|c|',['M','HTh','TTh','Th','H','T','O','.','t','h','th'][:0] or ['Millions','Hundred thousands','Ten thousands','Thousands','Hundreds','Tens','Ones'],[],1.2).replace('|c|c|c||c|c|c||c|c|c|c|c|c|c|','|c|c|c|c|c|c|c|') if 0 else r'Each place is worth 10 times the place on its right. From left to right: millions, hundred thousands, ten thousands, thousands, hundreds, tens, ones, then the decimal point, then tenths, hundredths, thousandths.')
