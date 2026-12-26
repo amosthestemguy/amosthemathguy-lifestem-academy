@@ -23,8 +23,8 @@ c(hypot(10,10),14.1,'14.1')  # A car's velocity changes from 10 [m/s] east to 10
 c(hypot(10,10)/5,2.8,'2.8')  # A car's velocity changes from 10 [m/s] east to 10 [m/s] north in 5.0 [
 c(8+5,13,'13')  # (Exam style) Vectors of size 5 and 8 are added. Which sizes can the re
 c(8-5,3,'3')  # (Exam style) Vectors of size 5 and 8 are added. Which sizes can the re
-c(5*sind(20),1.71,'1.71')  # Mount Fuji, Japan | mount-fuji | A cable car moves at 5.0 m/s along a 
-c(1.71*60,103,'103')  # Mount Fuji, Japan | mount-fuji | A cable car moves at 5.0 m/s along a 
+c(5*sind(20),1.71,'1.71')  # Near Mount Fuji, Japan | mount-fuji | A cable car moves at 5.0 m/s alo
+c(1.71*60,103,'103')  # Near Mount Fuji, Japan | mount-fuji | A cable car moves at 5.0 m/s alo
 c(40*cosd(60),20,'20')  # A velocity is 40 m/s at $60^/circ$ above the horizontal. Find $v_x$. |
 c(40*sind(60),35,'35')  # Find $v_y$ in problem 1. | 35 m/s
 c(10*cosd(53),6,'6')  # A force is 10 N at $53^/circ$ above the horizontal. Find $F_x$ and $F_

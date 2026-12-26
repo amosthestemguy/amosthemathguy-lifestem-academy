@@ -11,7 +11,7 @@ c(sqrt(mp/me),43,'43')  # An electron goes through the same size of voltage. Com
 c(me*16e12/(2*e),46,'46')  # An electron moves at $4.0/times10^6$ [m/s] toward a negative plate. Wh
 c(k*1e-12/.1,0.090,'0.090')  # (Exam style) Two charges of $+1.0$ [µC] and mass 0.010 [kg] are held 0
 c(sqrt(9),3.0,'3.0')  # (Exam style) Two charges of $+1.0$ [µC] and mass 0.010 [kg] are held 0
-c(e*1.6e8,2.6e-11,'2.6e-11')  # Geneva, Switzerland | gear | At CERN a first machine gives protons kin
+c(e*1.6e8,2.6e-11,'2.6e-11')  # Geneva, Switzerland | gear | At CERN a first machine speeds up hydroge
 c(120/.004,3.0e4,'3.0e4')  # Plates with 120 V between them are 0.0040 m apart. Find $E$. | $3.0/ti
 c(100,100,'100')  # A uniform field of 500 V/m acts over 0.20 m along the field. Find the 
 c(3e6*.002,6000,'6000')  # Air sparks at about $3.0/times10^6$ V/m. What voltage makes a spark ov
