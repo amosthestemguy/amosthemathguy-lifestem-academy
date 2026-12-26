@@ -93,6 +93,7 @@ def chk(q,s,v,wrong=()):
     if isinstance(v,(bool,type(true),type(false))):
         if not v:say('false:',q)
     elif v=='hand':pass
+    elif v=='hand, equal choices':return
     elif callable(v) and not isinstance(v,Basic):
         if not v(s):say('false:',q)
         for w in wrong:
@@ -108,6 +109,8 @@ def chk(q,s,v,wrong=()):
         except No:vs.append(None)
     for i in range(len(vs)):
         for j in range(i):
+            lhs=[re.match(r'\$?([a-z])=',q) for q in ((s,)+tuple(wrong))]
+            if lhs[i] and lhs[j] and lhs[i][1]!=lhs[j][1]:continue
             if vs[i] is not None and vs[j] is not None and same(vs[i],vs[j]):say('two equal choices',q,i,j)
 def M(q,right,wrong,v,why='',topic=''):
     assert len(set([right]+wrong))==4,q
@@ -125,8 +128,21 @@ def lay(items,seed,cmd):
         if w is None:an=s;Q=q
         else:
             l=lt[g];g+=1;w=w[:];R.shuffle(w);w.insert('ABCD'.index(l),s)
-            Q=q+' \\opts'+''.join('{%s}'%u for u in w);an=l+(('. ' if cmd=='q' else ': ')+why if why else '')
+            Q=q+('\\rule[-11pt]{0pt}{0pt}' if 'dfrac' in q[-45:] or 'cases' in q[-60:] else '\\rule[-5pt]{0pt}{0pt}')+' \\opts'+''.join('{%s}'%u for u in w);an=l+(('. ' if cmd=='q' else ': ')+why if why else '')
         o.append(f'\\q{{{tp}}}{{{Q}}}{{{an}}}' if cmd=='q' else f'\\pr{{{Q}}}{{{an}}}')
+    return o
+def bars(s):
+    """|-4| prints with a gap after the minus sign: write |{-}4| for an opening bar."""
+    o=''
+    for w in re.split(r'(\$|&|\\\\)',s):
+        q=0;r=''
+        for i,u in enumerate(w):
+            r+=u
+            if u=='|':
+                q+=1
+                if q%2 and w[i+1:i+2]=='-':r+='{-}'
+            elif u=='-' and r.endswith('|{-}-'):r=r[:-1]
+        o+=r
     return o
 def finish(file,seed=1,cols=2):
     """Practice block of a topic file, or a whole Exam Practice file."""
@@ -135,6 +151,7 @@ def finish(file,seed=1,cols=2):
     if file.endswith('-99.tex'):new='\\topic{}{Exam Practice}\n\n\\key{20 questions, 30 minutes, with your calculator. Do the ones you know first. The answers are at the back.}\n'+blk+'\n'
     else:
         s=open(f).read();new=re.sub(r'\\begin\{practice\}.*?\\end\{practice\}|%PRACTICE',lambda m:blk,s,flags=re.S)
+    new=bars(new)
     if sys.argv[1:]==['write']:open(f,'w').write(new)
     elif open(f).read()!=new:say(file,'is not the same as this list')
     nm=[q for q in L if q[2]];print(file,len(L),'problems,',len(nm),'four-choice,',bad,'problems found' if bad else 'mistakes: all right');sys.exit(bool(bad))

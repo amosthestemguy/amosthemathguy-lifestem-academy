@@ -51,6 +51,9 @@ $a\,f(x)$, \; $0<a<1$ & compress vertically by $a$ & $(x,\;ay)$
 3x^2:\;\text{stretch by }3 & $(1,1)\to(1,3)$. The graph is narrower.\\
 \tfrac12x^2:\;\text{compress by }\tfrac12 & $(2,4)\to(2,2)$. The graph is wider.}{%
 \gph[height=4.6cm,ymin=-2.5,ymax=6.5,ytick={-2,0,...,6}]{\addplot[side,thin,dashed,domain=-2.5:2.5] {x^2};\addplot[domain=-1.46:1.46] {3*x^2};\addplot[orange,domain=-3.6:3.6] {x^2/2};\pt{(1,3) (2,2)}}}
+\ex{A student says that $y=(x+5)^2$ is $y=x^2$ moved right 5. What is wrong?}{
+\text{left }5 & The $+5$ is inside, so go the opposite way.\\
+\text{vertex }(-5,0) & Check: $(-5+5)^2=0$}
 
 \skill{More than one change}
 \key{For $y=a\,f(x-h)+k$, go in this order: left or right, stretch and reflect, up or down.}
@@ -70,6 +73,12 @@ $a\,f(x)$, \; $0<a<1$ & compress vertically by $a$ & $(x,\;ay)$
 \gph[height=5.2cm,xmin=-1.5,xmax=9.5,ymin=-5.5,ymax=4.5,xtick={0,2,...,8},ytick={-4,-2,...,4}]{\addplot[side,thin,dashed,domain=0:3,variable=\t] ({\t^2},{\t});\addplot[domain=0:3,variable=\t] ({\t^2},{-2*\t+1});\pt{(0,1) (4,-3)}}}
 \ex{Describe $g(x)=2(x+1)^2-3$ from $f(x)=x^2$.}{
 \text{left }1,\;\text{stretch by }2,\;\text{down }3 & Vertex $(-1,-3)$.}
+\exfig{Describe $g(x)=-|x-2|+3$ from $f(x)=|x|$.}{
+\text{right }2 & $-2$ is inside.\\
+\text{reflect over the $x$-axis} & The minus sign is in front.\\
+\text{up }3 & $+3$ is outside.\\
+\text{vertex }(2,3) & $(0,0)\to(2,0)\to(2,3)$}{%
+\gph{\addplot[side,thin,dashed,domain=-6.4:0] {-x};\addplot[side,thin,dashed,domain=0:6.4] {x};\addplot[domain=-6.4:2] {x+1};\addplot[domain=2:6.4] {5-x};\pt{(2,3) (5,0) (-1,0)}}}
 
 \skill{Write the new equation}
 \ex{Move $y=|x|$ left 3 and up 2. Write the equation.}{
@@ -78,6 +87,13 @@ y=|x+3|+2 & Left 3: $+3$ inside. Up 2: $+2$ outside. Vertex $(-3,2)$.}
 y=-2x^2+5 & Minus and 2 in front, $+5$ outside.}
 \ex{$(1,4)$ is on $y=f(x)$. Where does it go on $y=f(x-3)-2$?}{
 (1+3,\;4-2)=(4,2) & Right 3 changes $x$. Down 2 changes $y$.}
+\ex{Reflect $y=\sqrt{x}$ over the $y$-axis, then move it up 2. Write the equation.}{
+y=\sqrt{-x} & Over the $y$-axis: minus inside.\\
+y=\sqrt{-x}+2 & Up 2: $+2$ outside.}
+\ex{$(3,-2)$ is on $y=f(x)$. Where does it go on $y=2f(x+1)+5$?}{
+3-1=2 & $+1$ inside: left 1. This changes $x$.\\
+2(-2)+5=1 & Stretch by 2, then up 5. This changes $y$.\\
+(2,1) & The new point.}
 
 \story{vol2/02-019}{Volume 2, entry 19}
 \begin{practice}

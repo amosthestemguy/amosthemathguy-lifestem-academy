@@ -1,0 +1,79 @@
+\input{exams/precalculus/tools}
+\topic{4.6}{Trigonometry in Context}
+
+\begin{definitions}
+\defn{Angle of elevation}{The angle from the horizontal \emph{up} to something you look at.}{}
+\defn{Angle of depression}{The angle from the horizontal \emph{down} to something you look at. It equals the angle of elevation from there to you.}{}
+\defn{Bearing}{A direction as an angle from north. N~$40\degree$~E means: face north, then turn $40\degree$ toward the east.}{}
+\end{definitions}
+
+\key{Draw a picture first. A right triangle: use $\sin$, $\cos$, $\tan$. Not a right triangle: two angles known, use the Law of Sines; two sides and the angle between them, or three sides, use the Law of Cosines.}
+
+\skill{Right triangles}
+\exfig{From a point 80 m from a building, the angle of elevation to the top is $35\degree$. Find the height.}{
+\pfs\tan35\degree=\frac h{80} & Opposite over adjacent.\\
+h=80\tan35\degree & Multiply by 80.\\
+h\approx56.0\text{ m} & Degree mode.}{\begin{tikzpicture}[scale=.042]\coordinate(A)at(0,0);\coordinate(B)at(80,0);\coordinate(C)at(80,56);\draw[navy,thick](A)--(B)--(C)--cycle;\draw[orange](75,0)--(75,5)--(80,5);\draw[orange](14,0)arc(0:35:14);\node[font=\small] at (24,7){$35\degree$};\node[below] at (40,0){80 m};\node[right] at (80,28){$h$};\end{tikzpicture}}
+\exfig{From the top of a 45 m cliff, the angle of depression to a boat is $28\degree$. How far is the boat from the foot of the cliff?}{
+\text{angle at the boat}=28\degree & It equals the angle of depression.\\
+\pfs\tan28\degree=\frac{45}d & Opposite over adjacent.\\
+\pfs d=\frac{45}{\tan28\degree}\approx84.6\text{ m} & Multiply by $d$. Divide.}{\begin{tikzpicture}[scale=.045]\draw[navy,thick](0,0)--(0,45)--(84.6,0)--cycle;\draw[side,dashed](0,45)--(60,45);\draw[orange](22,45)arc(0:-28:22);\node[font=\small] at (34,38){$28\degree$};\node[left] at (0,22){45};\node[below] at (42,0){$d$};\draw[orange](67,0)arc(180:152:17.6);\node[font=\small] at (57,5){$28\degree$};\end{tikzpicture}}
+\ex{From one point the angle of elevation of a tower is $30\degree$. From a point 50 m closer it is $45\degree$. Find the height.}{
+\pfs h=x\tan45\degree=x & $x$ is the distance from the closer point.\\
+\pfs\tan30\degree=\frac h{x+50}=\frac h{h+50} & Put in $x=h$.\\
+\pfs h=\frac{50\tan30\degree}{1-\tan30\degree}\approx68.3\text{ m} & Multiply out and collect $h$.}
+
+\skill{Triangles without a right angle}
+\exfig{Two people stand 200 m apart. They see a balloon between them at $50\degree$ and $65\degree$. How far is the balloon from the first person?}{
+180-50-65=65\degree & The angle at the balloon.\\
+\pfs\frac d{\sin65\degree}=\frac{200}{\sin65\degree} & Law of Sines: $d$ is across from the $65\degree$ on the ground.\\
+d=200\text{ m} & The two angles are equal, so the sides are equal.}{\begin{tikzpicture}[scale=.0165]\coordinate(A)at(0,0);\coordinate(B)at(200,0);\coordinate(C)at(50:200);\draw[navy,thick](A)--(B)--(C)--cycle;\node[font=\small] at (42,16){$50\degree$};\node[font=\small] at (166,18){$65\degree$};\node[below] at (100,0){200 m};\node[left] at (55,82){$d$};\end{tikzpicture}}
+\exfig{A plane flies 120 miles north. Then it flies 90 miles on the bearing N~$60\degree$~E. How far is it from the start?}{
+180-60=120\degree & The angle inside the triangle at the turn.\\
+d^2=120^2+90^2-2(120)(90)\cos120\degree & Law of Cosines.\\
+d^2=22{,}500+10{,}800=33{,}300 & $\cos120\degree=-\frac12$\\
+d\approx182.5\text{ miles} & }{\begin{tikzpicture}[scale=.016]\coordinate(A)at(0,0);\coordinate(B)at(0,120);\coordinate(C)at($(B)+(30:90)$);\draw[navy,thick](A)--(B)--(C);\draw[orange,thick,dashed](A)--(C);\draw[side,dashed](B)--(0,170);\node[font=\small] at (17,152){$60\degree$};\node[left] at (0,60){120};\node[above] at (52,144){90};\node[right] at (42,78){$d$};\end{tikzpicture}}
+\ex{A field has sides 50 m and 70 m with an angle of $110\degree$ between them and a straight third side. Find its area.}{
+A=\tfrac12(50)(70)\sin110\degree & Half of side times side times the sine between them.\\
+A\approx1{,}644\text{ m}^2 & }
+
+\skill{Circles and turning}
+\ex{A wheel has a radius of 0.35 m and turns 120 times a minute. Find its speed in meters per second.}{
+120\cdot2\pi=240\pi\text{ radians per minute} & One turn is $2\pi$.\\
+\pfs\frac{240\pi}{60}=4\pi\text{ radians per second} & \\
+v=r\omega=0.35(4\pi)\approx4.40\text{ m/s} & Radius times angular speed.}
+\ex{A sprinkler waters a sector of radius 9 m and angle $\frac{2\pi}3$. Find the area.}{
+A=\tfrac12r^2\theta=\tfrac12(81)\left(\tfrac{2\pi}3\right)=27\pi\approx84.8\text{ m}^2 & The angle is in radians.}
+
+\skill{Which equation fits?}
+\ex{(Exam style) A 6 m ladder leans on a wall. Its foot is $x$ m from the wall. Write the angle $\theta$ with the ground as a function of $x$.}{
+\pfs\cos\theta=\frac x6 & $x$ is adjacent and 6 is the hypotenuse.\\
+\pfs\theta=\arccos\frac x6,\ 0<x<6 & }
+\ex{Write the height of the ladder's top as a function of $x$.}{
+h=\sqrt{36-x^2} & Pythagorean Theorem. It is also $6\sin\theta$.}
+
+\world{Measuring a tree}{evergreen-tree}{You stand 25 m from a tree. Your eyes are 1.6 m above the ground. The angle of elevation to the top is $42\degree$. How tall is the tree?}{From eye level: $25\tan42\degree\approx22.5$ m. Add the height of your eyes: $22.5+1.6=24.1$ m.}
+\storynote{The Great Trigonometrical Survey of India began in 1802. Teams measured one line on the ground and then only angles, triangle after triangle. The mathematician Radhanath Sikdar used its data to show that Mount Everest is the highest mountain.}{Phones find your place with distances to satellites and the same kind of triangles.}
+
+\begin{practice}
+\pr{From 60 m away the angle of elevation of a flagpole's top is $22\degree$. Find its height.}{24.2 m}
+\pr{A kite string is 100 m long and makes an angle of $55\degree$ with the ground. How high is the kite?}{81.9 m}
+\pr{From a 30 m tower the angle of depression to a car is $18\degree$. How far is the car from the tower?}{92.3 m}
+\pr{A ramp is 5 m long and rises 0.6 m. Find its angle.}{$6.9\degree$}
+\pr{A triangle has the sides 8 and 11 with $60\degree$ between them. Find the third side.}{$\sqrt{97}\approx9.85$}
+\pr{A triangle has the sides 7, 8, 9. Find the largest angle.}{$73.4\degree$}
+\pr{In a triangle $A=40\degree$, $B=75\degree$ and $a=10$. Find $b$.}{15.0}
+\pr{A triangle has the sides 12 and 9 with $30\degree$ between them. Find its area.}{27}
+\pr{A ship sails 40 km east, then 30 km on the bearing N~$45\degree$~E. How far is it from the start?}{64.8 km}
+\pr{A pizza of radius 15 cm is cut into 8 equal slices. Find the area of one slice.}{88.4 cm$^2$}
+\pr{A bicycle wheel has a radius of 33 cm and turns twice each second. Find the speed.}{414.7 cm/s}
+\pr{A pendulum 2 m long swings through an angle of 0.3 radian. How long is its path?}{0.6 m}
+@A 10 m ladder makes $65\degree$ with the ground. It reaches up the wall ;; $10\sin65\degree$ ;; $10\cos65\degree$ ;; $10\tan65\degree$ ;; $\frac{10}{\sin65\degree}$ ;; The height is opposite the angle.
+@Sides 5 and 9 and the angle between them are known. To find the third side, use ;; the Law of Cosines ;; the Law of Sines ;; the Pythagorean Theorem ;; the tangent ratio ;; Two sides and the angle between them.
+@The bearing S~$30\degree$~W points ;; between south and west, nearer to south ;; between south and west, nearer to west ;; between north and west ;; straight west ;; Start at south, turn $30\degree$ to the west.
+@The angle of depression from a window to a dog is $25\degree$. The angle of elevation from the dog to the window is ;; $25\degree$ ;; $65\degree$ ;; $155\degree$ ;; $50\degree$ ;; Alternate angles between parallel lines.
+@A triangle has the sides 6, 6 and 10. The cosine of the angle between the two equal sides is ;; $-\frac7{18}$ ;; $\frac7{18}$ ;; $\frac56$ ;; $-\frac{25}{36}$ ;; $\frac{36+36-100}{72}$
+@A shadow is 20 m long when the sun is $50\degree$ above the horizon. The tree is about ;; 23.8 m ;; 16.8 m ;; 15.3 m ;; 31.1 m ;; $20\tan50\degree$
+@A point on a wheel of radius $r$ turns through $\theta$ radians. It moves ;; $r\theta$ ;; $\frac12r^2\theta$ ;; $2\pi r$ ;; $\frac\theta r$ ;; Arc length.
+@The area of a triangle with the sides 10 and 6 and the angle $150\degree$ between them is ;; 15 ;; 30 ;; 26.0 ;; 60 ;; $\frac12(10)(6)\cdot\frac12$
+\end{practice}

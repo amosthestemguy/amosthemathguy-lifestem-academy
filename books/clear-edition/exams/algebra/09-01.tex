@@ -1,0 +1,100 @@
+\providecommand{\sgr}[2][]{\begin{tikzpicture}\begin{axis}[ctc,width=5.6cm,height=5.6cm,xmin=-4.6,xmax=4.6,ymin=-4.6,ymax=4.6,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,#1]#2\end{axis}\end{tikzpicture}}
+\providecommand{\spt}[1]{\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {#1};}
+\topic{9.1}{Intercepts and Symmetry}
+
+\begin{definitions}
+\defn{$x$-intercept}{A point where the graph crosses or touches the $x$-axis. There, $y=0$. For a function, its $x$ is called a \textbf{zero}.}{}
+\defn{$y$-intercept}{The point where the graph meets the $y$-axis. There, $x=0$.}{}
+\defn{Even function}{$f(-x)=f(x)$ for every $x$ in the domain. The graph has \textbf{$y$-axis symmetry}: left and right are mirror images.}{}
+\defn{Odd function}{$f(-x)=-f(x)$ for every $x$ in the domain. The graph has \textbf{origin symmetry}: a half turn about $(0,0)$ does not change it.}{}
+\end{definitions}
+
+\key{To test a function, put $-x$ in place of every $x$ and simplify. \; Nothing changed: \textbf{even}. \; Every sign changed: \textbf{odd}. \; Anything else: \textbf{neither}.}
+
+\skill{Intercepts}
+\ex{Find the intercepts of $y=x^2-2x-8$.}{
+y=0:\quad x^2-2x-8=0 & For the $x$-intercepts, put $y=0$.\\
+(x-4)(x+2)=0 & Factor.\\
+(4,0)\text{ and }(-2,0) & Each factor gives one $x$.\\
+x=0:\quad y=-8,\quad (0,-8) & For the $y$-intercept, put $x=0$.}
+\ex{Find the intercepts of $y=\sqrt{x+9}-2$.}{
+0=\sqrt{x+9}-2 & Put $y=0$.\\
+\sqrt{x+9}=2 & Get the root alone.\\
+x+9=4,\quad x=-5 & Square both sides. Subtract 9.\\
+(-5,0) & Check: $\sqrt{4}-2=0$.\\
+y=\sqrt9-2=1,\quad (0,1) & Put $x=0$.}
+\ex{How many times does the graph of $y=x^3-9x$ meet the $x$-axis?}{
+x(x^2-9)=x(x-3)(x+3)=0 & Take out $x$. Then a difference of squares.\\
+x=0,\ 3,\ -3:\ \text{3 times} & }
+
+\skill{Even, odd or neither?}
+\exfig{Is $f(x)=x^2-3$ even, odd or neither?}{
+f(-x)=(-x)^2-3 & Put $-x$ in place of $x$.\\
+=x^2-3 & $(-x)^2=x^2$\\
+=f(x) & Nothing changed.\\
+\text{even} & The left side is the mirror of the right side.}{\sgr{\addplot[domain=-2.7:2.7]{x^2-3};\spt{(2,1)(-2,1)}\addplot[orange,dashed] coordinates{(-2,1)(2,1)};\node[font=\scriptsize,right] at (axis cs:2.1,1){$(2,1)$};\node[font=\scriptsize,left] at (axis cs:-2.1,1){$(-2,1)$};}}
+\exfig{Is $f(x)=\frac12x^3-x$ even, odd or neither?}{
+f(-x)=\tfrac12(-x)^3-(-x) & Put $-x$ in place of every $x$.\\
+=-\tfrac12x^3+x & $(-x)^3=-x^3$\\
+=-\left(\tfrac12x^3-x\right) & Take out $-1$. It is $-f(x)$.\\
+\text{odd} & Every sign changed. A half turn gives the same graph.}{\sgr{\addplot[domain=-2.45:2.45]{.5*x^3-x};\spt{(2,2)(-2,-2)}\addplot[orange,dashed] coordinates{(-2,-2)(2,2)};\node[font=\scriptsize,right] at (axis cs:2.1,2){$(2,2)$};\node[font=\scriptsize,left] at (axis cs:-2.1,-2){$(-2,-2)$};}}
+\ex{Is $f(x)=x^2+2x$ even, odd or neither?}{
+f(-x)=x^2-2x & Only one sign changed.\\
+\text{neither} & It is not $f(x)$, and not $-f(x)=-x^2-2x$.}
+\ex{Is $f(x)=\dfrac{x}{x^2+1}$ even, odd or neither?}{
+\rule[-11pt]{0pt}{30pt}f(-x)=\dfrac{-x}{x^2+1}=-f(x) & The top changes sign. The bottom does not.\\
+\text{odd} & }
+\ex{A student says that $f(x)=x^3+1$ is odd, because 3 is odd. What is wrong?}{
+f(-x)=-x^3+1 & The sign of 1 did not change.\\
+-f(x)=-x^3-1 & These are different.\\
+\text{neither} & $1=1x^0$ has an even power. Odd and even powers are mixed.}
+\key{For a polynomial: only even powers (a number alone counts as even) gives an even function. Only odd powers gives an odd function.}
+
+\skill{Symmetry of an equation}
+\key{Put $-y$ for $y$: same equation means \textbf{$x$-axis} symmetry. \; Put $-x$ for $x$: \textbf{$y$-axis}. \; Put both: \textbf{origin}.}
+\exfig{Find the symmetry of $x=y^2-2$.}{
+x=(-y)^2-2=y^2-2 & $-y$ for $y$: the same. $x$-axis symmetry.\\
+-x=y^2-2 & $-x$ for $x$: not the same.\\
+-x=(-y)^2-2 & Both: not the same.\\
+x\text{-axis only} & It is not a function: $x=2$ gives $y=2$ and $y=-2$.}{\sgr{\addplot[domain=-2.5:2.5,samples=80]({x^2-2},{x});\spt{(2,2)(2,-2)}\addplot[orange,dashed] coordinates{(2,-2)(2,2)};}}
+\ex{Find the symmetry of $x^2+4y^2=16$.}{
+(-x)^2+4y^2=16 & The same: $y$-axis.\\
+x^2+4(-y)^2=16 & The same: $x$-axis.\\
+(-x)^2+4(-y)^2=16 & The same: origin. It has all three.}
+
+\skill{Use the symmetry}
+\ex{$f$ is odd and $f(3)=-7$. Find $f(-3)$ and $f(0)$, if 0 is in the domain.}{
+f(-3)=-f(3)=7 & Odd: opposite inputs give opposite outputs.\\
+f(0)=-f(0)\ \Rightarrow\ f(0)=0 & Only 0 is its own opposite.}
+\ex{$(4,-1)$ is on the graph of an even function. Which point must also be on it? \; (A)~$(-4,1)$ \; (B)~$(4,1)$ \; (C)~$(-4,-1)$ \; (D)~$(-1,4)$}{
+f(-4)=f(4)=-1 & Even: opposite inputs, the same output.\\
+\text{(C)} & (A) is for an odd function.}
+
+\world{A bridge}{bridge-at-night}{The arch of a bridge follows $y=16-\frac14x^2$, in meters, with the $y$-axis in the middle. How high is the arch? How wide is it on the ground?}{It is even, so both sides match. At $x=0$ the height is 16 m. $y=0$ gives $x^2=64$, so $x=\pm8$. The arch is 16 m wide.}
+\storynote{About 1727 the young Leonhard Euler began to call functions \emph{even} and \emph{odd}, after the powers $x^2,x^4,\ldots$ and $x,x^3,\ldots$}{Computers save work with symmetry: they calculate half of a picture or a sound and copy the other half.}
+
+\begin{practice}
+\pr{Find the intercepts of $y=x^2-5x+6$.}{$(2,0)$, $(3,0)$, $(0,6)$}
+\pr{Find the intercepts of $y=|x|-4$.}{$(4,0)$, $(-4,0)$, $(0,-4)$}
+\pr{Find the intercepts of $y=\sqrt{x+16}-3$.}{$(-7,0)$, $(0,1)$}
+\pr{Find the intercepts of $y=x^3-4x$.}{$(0,0)$, $(2,0)$, $(-2,0)$}
+\pr{Even, odd or neither? \; $f(x)=x^4+3x^2$}{even}
+\pr{Even, odd or neither? \; $f(x)=2x^3-5x$}{odd}
+\pr{Even, odd or neither? \; $f(x)=x^2-4x+1$}{neither}
+\pr{Even, odd or neither? \; $f(x)=7$}{even}
+\pr{Even, odd or neither? \; $f(x)=|x|-2$}{even}
+\pr{Even, odd or neither? \; $f(x)=\dfrac{1}{x^3}$}{odd}
+\pr{Even, odd or neither? \; $f(x)=(x-3)^2$}{neither}
+\pr{Find the symmetry of the graph of $x=y^2+1$.}{$x$-axis}
+\pr{Find the symmetry of the graph of $xy=6$.}{origin}
+\pr{$f$ is even and $f(5)=12$. Find $f(-5)$.}{12}
+\pr{$g$ is odd and $g(-2)=9$. Find $g(2)$.}{$-9$}
+\pr{Which function is odd?\rule[-5pt]{0pt}{0pt} \opts{$x^5-1$}{$x^5-x$}{$x^4-x^2$}{$x^2+x$}}{B}
+\pr{Which function is even?\rule[-5pt]{0pt}{0pt} \opts{$x^4-x$}{$(x+1)^2$}{$x^3$}{$x^4-6$}}{D}
+\pr{Which is an $x$-intercept of $y=2x^2+x-6$?\rule[-5pt]{0pt}{0pt} \opts{$(2,0)$}{$(-\frac32,0)$}{$(-2,0)$}{$(0,-6)$}}{C}
+\pr{$(-3,8)$ is on the graph of an odd function. Which point must be on it?\rule[-5pt]{0pt}{0pt} \opts{$(3,-8)$}{$(8,-3)$}{$(3,8)$}{$(-3,-8)$}}{A}
+\pr{The graph of $x^2+y^2=9$ is symmetric about\rule[-5pt]{0pt}{0pt} \opts{the $x$-axis only}{both axes and the origin}{the origin only}{the $y$-axis only}}{B}
+\pr{$f$ and $g$ are both odd. Then $fg$ is\rule[-5pt]{0pt}{0pt} \opts{even}{neither}{always 0}{odd}}{A: $(-f)(-g)=fg$}
+\pr{What is the $y$-intercept of $y=\dfrac{x-6}{x+2}$?\rule[-11pt]{0pt}{0pt} \opts{$(0,6)$}{$(0,-2)$}{$(6,0)$}{$(0,-3)$}}{D}
+\pr{For which value of $k$ is $f(x)=x^2+(k-5)x+1$ even?\rule[-5pt]{0pt}{0pt} \opts{1}{$-5$}{5}{0}}{C}
+\end{practice}

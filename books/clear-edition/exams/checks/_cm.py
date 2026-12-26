@@ -16,11 +16,11 @@ def args(s,i,m):
     return o
 def norm(s):
     s=str(s)
-    for u,v in (('{,}',','),(r'\fs',''),('dfrac','frac'),('tfrac','frac')):s=s.replace(u,v)
+    for u,v in ((r'\\','|'),(r'\{','['),(r'\}',']'),('{,}',','),(r'\fs',''),('dfrac','frac'),('tfrac','frac')):s=s.replace(u,v)
     s=re.sub(r'\\text\{([^{}]*)\}',r'\1',s);s=re.sub(r'(?<=\d),(?=\d{3}(?!\d))','',s)
     s=re.sub(r'\\frac\{([^{}]*)\}\{([^{}]*)\}',r'\1/\2',s);s=re.sub(r'\\frac(\d)(\d)',r'\1/\2',s)
     s=re.sub(r'\\(?:text|textbf|mathbf|emph)\b','',s);s=re.sub(r'\\[,;: !]|\\quad|\\qquad|[${}~\s]','',s)
-    return re.sub(r'(?<=\d),(?=\d{3}(?!\d))','',s.replace('\\','')).lower()
+    return s.replace('\\','').lower()
 def has(v,s):
     if isinstance(v,float):v=f'{v:.10g}'
     t=norm(v);assert t,'empty value';num=t[0].isdigit()

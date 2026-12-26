@@ -11,3 +11,5 @@ def name(*p):
     return 'kite' if (L[0]==L[1] and L[2]==L[3]) or (L[1]==L[2] and L[3]==L[0]) else 'other'
 assert [name((1,1),(5,1),(6,4),(2,4)),name((0,0),(7,0),(5,4),(2,4)),name((3,0),(5,4),(3,6),(1,4)),name((0,6),(-4,0),(0,-6),(9,0))]==['parallelogram','isosceles trapezoid','kite','kite']
 assert [name((0,0),(4,0),(4,4),(0,4)),name((0,0),(6,0),(4,3),(1,3)),name((0,0),(5,0),(8,4),(3,4))]==['square','trapezoid','rhombus']
+# Added examples (numbers above are from before they were added):
+assert name((0,1),(2,0),(4,4),(2,5))=='rectangle' and name((0,0),(7,0),(5,4),(2,4))=='isosceles trapezoid'

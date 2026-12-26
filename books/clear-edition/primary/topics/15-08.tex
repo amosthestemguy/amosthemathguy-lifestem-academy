@@ -1,0 +1,83 @@
+\input{primary/geo}
+\topic{15.8}{Venn Diagrams and Combined Events}
+
+% \venn{left name}{right name}{left only}{both}{right only}{neither}
+\newcommand{\venn}[7][.92]{\begin{pic}[scale=#1]\draw (-1.95,-1.35) rectangle (2.95,1.75);\fill[sky!55,fill opacity=.6] (0,0) circle (1.1);\fill[sun!65,fill opacity=.6] (1,0) circle (1.1);\draw (0,0) circle (1.1) (1,0) circle (1.1);\node[font=\footnotesize] at (-.55,1.4) {#2};\node[font=\footnotesize] at (1.55,1.4) {#3};\node at (-.55,0) {#4};\node at (.5,0) {#5};\node at (1.55,0) {#6};\node at (2.55,-1.05) {#7};\end{pic}}
+\cpa{Lay two string rings on the floor so that they cross. One is ``has a brother''. One is ``has a sister''. Stand in the right place. Where do you stand if you have both?}{\venn[.88]{brother}{sister}{5}{3}{4}{2}}{$5+3+4+2$\par\vspace{7pt}{\Large$=14$}\par\vspace{5pt}children}
+
+\begin{definitions}
+\defn{Set}{A group of things that belong together.}{}
+\defn{Venn diagram}{Circles that cross, to sort things. Things in both sets go where the circles cross.}{}
+\defn{Combined events}{Two things happening together, like tossing a coin and rolling a number cube.}{}
+\end{definitions}
+
+\key{Start a Venn diagram in the \textbf{middle}. For chances: one event OR another that cannot both happen, add. One event AND then another that does not change it, multiply.}
+
+\skill{Read a Venn diagram}
+\exfig{How many like tea? How many like both? How many like neither?}{
+\text{tea: }7+4=11 & The whole left circle\\
+\text{both: }4 & Where the circles cross\\
+\text{neither: }3 & Outside both circles}{\venn{tea}{milk}{7}{4}{6}{3}}
+\exfig{Use the same diagram. How many like milk only? How many people are there?}{
+\text{milk only: }6 & In milk, but not in the middle\\
+7+4+6+3=20 & Add all four parts.}{\venn{tea}{milk}{7}{4}{6}{3}}
+
+\skill{Fill a Venn diagram}
+\exfig{In a class of 30, 18 play soccer, 12 play tennis and 5 play both. How many play neither?}{
+\text{both}=5 & Start in the middle.\\
+18-5=13,\ 12-5=7 & Only soccer, only tennis\\
+13+5+7=25 & Inside the circles\\
+30-25=5 & Outside}{\venn{soccer}{tennis}{13}{5}{7}{5}}
+\exfig{All 40 people speak French or English. 25 speak French and 28 speak English. How many speak both?}{
+25+28=53 & Too many: some are counted twice.\\
+53-40=13 & 13 were counted twice. They speak both.\\
+12+13+15=40 & Check}{\venn{French}{English}{12}{13}{15}{0}}
+
+\skill{Three circles}
+\exfig{How many like rice and beans? How many like all three? How many like yam only?}{
+\text{rice and beans: }3+2=5 & Two parts lie in both circles.\\
+\text{all three: }2 & The very middle\\
+\text{yam only: }7 & In yam, outside the others}{\begin{pic}[scale=.92]\fill[sky!55,fill opacity=.55] (0,0) circle (1.1);\fill[sun!65,fill opacity=.55] (1.2,0) circle (1.1);\fill[leaf!60,fill opacity=.55] (.6,-1.04) circle (1.1);\draw (0,0) circle (1.1) (1.2,0) circle (1.1) (.6,-1.04) circle (1.1);\node[font=\footnotesize] at (-.35,1.3) {rice};\node[font=\footnotesize] at (1.6,1.3) {beans};\node[font=\footnotesize] at (2.05,-1.7) {yam};\node at (-.45,.2) {6};\node at (1.65,.2) {5};\node at (.6,.3) {3};\node at (.6,-.36) {2};\node at (-.07,-.76) {1};\node at (1.27,-.76) {4};\node at (.6,-1.6) {7};\end{pic}}
+
+\skill{One OR the other: add}
+\ex{Roll a number cube. Find $P(2\text{ or }5)$.}{
+\tfrac16+\tfrac16 & It cannot be 2 and 5 at once, so add.\\
+=\tfrac26=\tfrac13 & }
+
+\skill{List every outcome}
+\exfig{Toss a coin and roll a number cube. How many outcomes are there? Find $P(\text{heads and }6)$.}{
+2\times6=12 & 2 rows of 6\\
+\text{H6 is one box} & One box out of 12\\
+P=\tfrac{1}{12} & }{\begin{pic}[x=.72cm,y=.6cm,font=\footnotesize]\foreach \j in {1,...,6}{\draw[fill=sky!30] (\j-1,1) rectangle +(1,1);\draw[fill=sun!35] (\j-1,0) rectangle +(1,1);\node at (\j-.5,1.5) {H\j};\node at (\j-.5,.5) {T\j};\node[above] at (\j-.5,2) {\j};}\draw[hot,line width=1.8pt] (5,1) rectangle +(1,1);\node[left] at (0,1.5) {H};\node[left] at (0,.5) {T};\end{pic}}
+
+\skill{One AND the other: multiply}
+\exfig{Toss a coin two times. Find the chance of two heads.}{
+\tfrac12\times\tfrac12 & Half of the time, then half of that\\
+=\tfrac14 & HH, HT, TH, TT: one of four}{\begin{pic}[font=\footnotesize]\draw (0,0)--(1.4,.8) (0,0)--(1.4,-.8);\foreach \y/\l in {.8/H,-.8/T}{\node[circle,draw,fill=white,inner sep=1.5pt] at (1.4,\y) {\l};\draw (1.62,\y)--(2.8,\y+.4) (1.62,\y)--(2.8,\y-.4);\node[right] at (2.85,\y+.4) {\l H};\node[right] at (2.85,\y-.4) {\l T};}\fill (0,0) circle (1.6pt);\node at (.5,.65) {$\frac12$};\node at (.5,-.65) {$\frac12$};\end{pic}}
+\ex{A bag has 3 red and 2 blue balls. Take one, put it back, take again. Find $P(\text{red, then red})$.}{
+\tfrac35\times\tfrac35 & The ball goes back, so nothing changes.\\
+=\tfrac{9}{25} & Tops together, bottoms together}
+\ex{Roll two number cubes. Find the chance that both are 6.}{
+\tfrac16\times\tfrac16=\tfrac{1}{36} & There are $6\times6=36$ outcomes.}
+
+\sayit{Middle first. Or means add. And means multiply.}
+\world{Queenstown, New Zealand}{snow-capped-mountain}{In a group of 50 visitors, 32 ski and 27 walk in the snow. 15 do both. How many do neither?}{Ski only: $32-15=17$. Walk only: $27-15=12$. $17+15+12=44$. Neither: $50-44=6$.}
+\storynote{John Venn taught in Cambridge, England. In 1880 he wrote about sorting with circles that cross. Now the drawing has his name.}{When you search a shop online for ``red'' and ``shoes'', the computer finds the place where two sets cross.}
+\helper{The usual mistake is to write 18 in the soccer part when 5 of them play both. Always write the middle number first, then take it away from each circle.}
+
+\begin{practice}
+\pr{How many have a cat? How many have only a dog? How many children are there?\pp{\venn[.85]{cat}{dog}{8}{3}{9}{5}}}{11; 9; 25}
+\pr{Use the diagram in question 1. How many have no cat?}{14}
+\pr{In a class of 35, 20 like math, 17 like art and 8 like both. How many like neither?}{6}
+\pr{Use question 3. How many like math only?}{12}
+\pr{All 60 people eat rice or yam. 45 eat rice and 30 eat yam. How many eat both?}{15}
+\pr{Of 50 people, 22 read books, 18 read papers and 16 read neither. How many read both?}{6}
+\pr{Roll a number cube. Find $P(1\text{ or }6)$.}{$\frac13$}
+\pr{A bag has 4 red, 3 blue and 5 green balls. Find $P(\text{red or blue})$.}{$\frac{7}{12}$}
+\pr{Toss a coin and roll a number cube. Find $P(\text{tails and an even number})$.}{$\frac14$}
+\pr{How many outcomes are there when you toss a coin 3 times?}{8}
+\pr{Toss a coin 3 times. Find the chance of three heads.}{$\frac18$}
+\pr{A bag has 1 red and 3 blue balls. Take one, put it back, take again. Find $P(\text{blue, then blue})$.}{$\frac{9}{16}$}
+\pr{Find the chance of blue on the first spinner and on the second.\pp{\begin{pic}\foreach \i/\k in {0/sky!60,1/rose!50}\draw[fill=\k] (0,0)--(180*\i:.8) arc[start angle=180*\i,end angle=180*\i+180,radius=.8]--cycle;\begin{scope}[shift={(2.4,0)}]\foreach \i/\k in {0/sky!60,1/sun!60,2/leaf!50}\draw[fill=\k] (0,0)--(120*\i:.8) arc[start angle=120*\i,end angle=120*\i+120,radius=.8]--cycle;\end{scope}\end{pic}}}{$\frac16$}
+\pr{Roll two number cubes and add. How many of the 36 outcomes make 7? Find the chance.}{6 outcomes; $\frac16$}
+\end{practice}

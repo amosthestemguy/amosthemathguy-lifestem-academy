@@ -1,0 +1,84 @@
+% Shared pictures. The labels are arguments, so a question can show letters in place of names.
+\definecolor{leafg}{HTML}{4E8F3A}\definecolor{seab}{HTML}{2F7FC1}\definecolor{sunyy}{HTML}{F4B63F}\definecolor{hotr}{HTML}{C5402F}\definecolor{rocky}{HTML}{8C6A4A}
+% animal cell: membrane, nucleus, mitochondrion, ribosomes, Golgi, ER
+\def\figcell#1#2#3#4#5#6{\begin{tikzpicture}[scale=.72]
+\draw[mem,fill=orange!8](0,0)ellipse(3 and 2.05);
+\draw[navy,thick,fill=navy!18](-.6,.15)circle(.82);\fill[navy!60](-.45,.3)circle(.24);
+\foreach \r/\e in {1.05/50,1.25/45,1.45/40}\draw[side,thick](-.6,.15)+(-\e:\r)arc(-\e:\e:\r);
+\foreach \a in {-34,-12,12,34}\fill[c4](-.6,.15)++(\a:1.6)circle(.05);\foreach \p in {(-1.9,-.6),(-2.2,-.1),(-1.7,-1.0),(-2.0,.8),(.1,-1.6)}\fill[c4]\p circle(.05);
+\foreach \x/\y/\t in {1.9/.95/-35,-1.2/1.35/20}{\begin{scope}[shift={(\x,\y)},rotate=\t]\draw[c4,thick,fill=c4!18](0,0)ellipse(.52 and .26);\draw[c4](-.35,-.08)--(-.2,.12)--(-.05,-.12)--(.1,.12)--(.25,-.1)--(.36,.06);\end{scope}}
+\foreach \k in {0,.13,.26,.39}\draw[c3,very thick](1.0+\k*.4,-1.25+\k)..controls(1.3,-1.38+\k)and(1.6,-1.38+\k)..(2.0-\k*.4,-1.2+\k);
+\draw[ld](-2.6,1.03)--(-3.0,2.2)node[lb,above]{#1};\draw[ld](-.8,.5)--(-.7,2.35)node[lb,above]{#2};\draw[ld](2.0,1.05)--(2.2,2.2)node[lb,above]{#3};
+\draw[ld](-1.9,-.62)--(-2.4,-2.3)node[lb,below]{#4};\draw[ld](1.6,-1.2)--(2.0,-2.3)node[lb,below]{#5};\draw[ld](.75,-.2)--(.2,-2.3)node[lb,below]{#6};\end{tikzpicture}}
+% plant cell: wall, chloroplast, vacuole, nucleus
+\def\figplantcell#1#2#3#4{\begin{tikzpicture}[scale=.72]
+\draw[leafg,line width=3pt,rounded corners=5pt,fill=leafg!7](0,0)rectangle(5,3.4);\draw[mem,rounded corners=4pt,line width=.9pt](.13,.13)rectangle(4.87,3.27);
+\draw[seab,thick,fill=seab!14,rounded corners=12pt](1.35,.75)rectangle(3.95,2.7);\draw[navy,thick,fill=navy!18](.78,2.5)circle(.45);\fill[navy!60](.82,2.55)circle(.14);
+\foreach \x/\y/\t in {.7/1.2/80,2.2/.42/0,3.6/.42/0,4.4/1.7/90,3.2/3.0/0}{\begin{scope}[shift={(\x,\y)},rotate=\t]\draw[leafg,fill=leafg!55](0,0)ellipse(.36 and .17);\draw[leafg!50!black](-.2,0)--(.2,0);\end{scope}}
+\draw[ld](0,2)--(-.5,2)node[lb,left]{#1};\draw[ld](4.45,1.7)--(5.5,1.7)node[lb,right]{#2};\node[lb]at(2.65,1.75){#3};\draw[ld](.78,2.7)--(.78,3.75)node[lb,above]{#4};\end{tikzpicture}}
+% food web
+\def\figweb{\begin{tikzpicture}[scale=.82,every node/.style={bx}]
+\node(g)at(0,0){grass};\node(s)at(3.4,0){seeds, berries};\node(i)at(-1.2,1.5){insects};\node(r)at(1.1,1.5){rabbits};\node(m)at(3.4,1.5){mice};\node(b)at(-1.2,3){small birds};\node(n)at(2.7,3){snakes};\node(h)at(.7,4.4){hawks};
+\foreach \a/\c in {g/i,g/r,g/m,s/m,i/b,m/n,b/h,r/h,n/h}\draw[ar](\a)--(\c);\end{tikzpicture}}
+% energy pyramid, bottom to top
+\def\figpyr#1#2#3#4{\begin{tikzpicture}[scale=.8]
+\foreach \y/\w/\c/\t in {0/2.6/leafg!45/#1,1/1.95/sunyy!45/#2,2/1.3/orange!40/#3,3/.65/c4!40/#4}{\pgfmathsetmacro\u{\w-.65}\draw[navy,fill=\c](-\w,\y)--(\w,\y)--(\u,\y+1)--(-\u,\y+1)--cycle;}
+\node[lb]at(0,.45){#1};\node[lb]at(0,1.45){#2};\node[lb]at(0,2.45){#3};\draw[ld](0,3.4)--(1.1,3.6)node[lb,right]{#4};\end{tikzpicture}}
+% Bohr picture: nucleus text, electrons in shells 1, 2, 3
+\def\figbohr#1#2#3#4{\begin{tikzpicture}[scale=.8]\node[circle,draw=c4,fill=c4!15,font=\scriptsize,align=center,inner sep=1.5pt,minimum size=.95cm]{#1};
+\foreach \n/\r in {#2/1.05,#3/1.5,#4/1.95}{\ifnum\n>0\draw[side,thin](0,0)circle(\r);\foreach \k in {1,...,\n}\fill[navy](90+360/\n*\k:\r)circle(.09);\fi}\end{tikzpicture}}
+% wave: crest label, wavelength label, amplitude label, trough label
+\def\figwave#1#2#3#4{\begin{tikzpicture}[scale=.9]\draw[side,thin](0,0)--(6.2,0);\draw[navy,very thick,domain=0:6,samples=120]plot(\x,{sin(\x*120)});
+\draw[orange,thick,Stealth-Stealth](.75,1.25)--(3.75,1.25)node[midway,above,lb]{#2};\draw[orange,thick,Stealth-Stealth](3.75,.04)--(3.75,.97)node[pos=0,below,lb]{#3};\node[lb,above]at(.3,.95){#1};\node[lb,below]at(2.25,-1.03){#4};\end{tikzpicture}}
+% circuits with two bulbs
+\def\bulb#1#2{\draw[navy,thick,fill=sunyy!55](#1)circle(.26);\draw[navy](#1)+(-.18,-.18)--+(.18,.18)(#1)+(-.18,.18)--+(.18,-.18);\node[lb]at($(#1)+(0,.46)$){#2};}
+\def\cell#1{\fill[white](#1)+(-.12,-.3)rectangle+(.12,.3);\draw[navy,thick](#1)+(-.1,-.32)--+(-.1,.32);\draw[navy,line width=2pt](#1)+(.1,-.17)--+(.1,.17);}
+\def\figseries#1#2{\begin{tikzpicture}[scale=.85]\draw[navy,thick](0,0)rectangle(3.4,1.7);\cell{1.7,0}\bulb{1,1.7}{#1}\bulb{2.4,1.7}{#2}\node[lb]at(1.7,-.5){battery};\end{tikzpicture}}
+\def\figparallel#1#2{\begin{tikzpicture}[scale=.85]\draw[navy,thick](0,0)rectangle(3.4,1.1)(0,1.1)--(0,2.2)--(3.4,2.2)--(3.4,1.1);\cell{1.7,0}\bulb{1.7,1.1}{#1}\bulb{1.7,2.2}{#2}\node[lb]at(1.7,-.5){battery};\end{tikzpicture}}
+% Earth, radii to scale: crust, mantle, outer core, inner core
+\def\figearth#1#2#3#4{\begin{tikzpicture}[scale=.95]\fill[orange!30](0,0)circle(2);\fill[sunyy!80](0,0)circle(1.092);\fill[hotr!75](0,0)circle(.383);\draw[rocky!70!black,line width=1.6pt](0,0)circle(2);
+\draw[ld](135:1.98)--(-2.0,2.1)node[lb,above]{#1};\draw[ld](40:1.5)--(2.3,1.5)node[lb,right]{#2};\draw[ld](5:.8)--(2.3,.4)node[lb,right]{#3};\draw[ld](-20:.2)--(2.3,-.7)node[lb,right]{#4};\end{tikzpicture}}
+% rock cycle: three rocks, then the arrow words
+\def\figrock#1#2#3{\begin{tikzpicture}[scale=.9]\node[bx,fill=hotr!15](i)at(0,3){#1};\node[bx,fill=sunyy!25](s)at(4.6,3){#2};\node[bx,fill=c3!15](m)at(2.3,0){#3};\node[bx,fill=hotr!45](g)at(-.6,1.1){magma};
+\draw[ar](i)--(s)node[midway,above,lb]{weathering,\\sediment,\\pressing};\draw[ar](s)--(m)node[pos=.5,right=6pt,lb]{heat and\\pressure};\draw[ar](m)--(g)node[midway,below left,lb]{melting};\draw[ar](g)--(i)node[midway,left,lb]{cooling};\draw[ar](i)--(m)node[pos=.36,right=5pt,lb]{heat and\\pressure};\end{tikzpicture}}
+% seasons, seen from the side; north pole tilts to the right all year. Labels: left Earth, right Earth
+\def\oneearth#1#2{\begin{scope}[shift={(#1,0)}]\fill[seab!35](0,0)circle(.62);\begin{scope}\clip(0,0)circle(.62);\fill[navy!55]#2;\end{scope}\draw[navy](0,0)circle(.62);\begin{scope}[rotate=-23.5]\draw[c4,thick](0,-.95)--(0,.95)node[above,lb]{N};\draw[navy,thin](-.62,0)--(.62,0);\end{scope}\end{scope}}
+\def\figseasons#1#2{\begin{tikzpicture}[scale=.95]\fill[sunyy](0,0)circle(.55);\node[lb]at(0,0){Sun};\oneearth{-2.7}{(-.7,-.7)rectangle(0,.7)}\oneearth{2.7}{(0,-.7)rectangle(.7,.7)}
+\foreach \s in{-1,1}\foreach\y in{-.25,0,.25}\draw[-Stealth,sunyy!90!black](\s*.7,\y)--(\s*1.85,\y);\node[lb]at(-2.7,-1.3){#1};\node[lb]at(2.7,-1.3){#2};\end{tikzpicture}}
+% Moon positions seen from above the north pole, sunlight from the right: right, top, left, bottom
+\def\figmoon#1#2#3#4{\begin{tikzpicture}[scale=.9]\draw[side,thin,dashed](0,0)circle(1.6);\foreach \a in{0,45,...,315}{\begin{scope}[shift={(\a:1.6)}]\fill[navy!75](0,0)circle(.22);\fill[white](0,-.22)arc(-90:90:.22);\draw[navy](0,0)circle(.22);\end{scope}}
+\fill[seab!45](0,0)circle(.4);\begin{scope}\clip(0,0)circle(.4);\fill[navy!55](-.4,-.4)rectangle(0,.4);\end{scope}\draw[navy](0,0)circle(.4);\node[lb]at(0,-.58){Earth};
+\foreach\y in{-1.2,-.4,.4,1.2}\draw[-Stealth,sunyy!90!black,thick](4.1,\y)--(3.3,\y);\node[lb]at(3.7,1.55){sunlight};\node[lb,right]at(1.85,0){#1};\node[lb,above]at(0,1.85){#2};\node[lb,left]at(-1.85,0){#3};\node[lb,below]at(0,-1.85){#4};\draw[-Stealth,orange,thick](60:1.08)arc(60:115:1.08);\end{tikzpicture}}
+% what we see (north): #1 = x, #2 = lit part: new wc fq wg full gg tq cc
+\def\moonface#1#2#3{\begin{scope}[shift={(#1,0)}]\fill[navy!80](0,0)circle(.33);#2\draw[navy](0,0)circle(.33);\node[lb,below]at(0,-.42){#3};\end{scope}}
+\def\mwc{\fill[white](0,-.33)arc(-90:90:.33)..controls(.24,.18)and(.24,-.18)..(0,-.33);}\def\mfq{\fill[white](0,-.33)arc(-90:90:.33)--cycle;}\def\mwg{\fill[white](0,-.33)arc(-90:90:.33)..controls(-.24,.18)and(-.24,-.18)..(0,-.33);}\def\mfu{\fill[white](0,0)circle(.33);}
+\def\mgg{\fill[white](0,.33)arc(90:270:.33)..controls(.24,-.18)and(.24,.18)..(0,.33);}\def\mtq{\fill[white](0,.33)arc(90:270:.33)--cycle;}\def\mcc{\fill[white](0,.33)arc(90:270:.33)..controls(-.24,-.18)and(-.24,.18)..(0,.33);}
+\def\figphases{\begin{tikzpicture}[scale=1.15]\moonface{0}{}{new}\moonface{1.35}{\mwc}{waxing\\crescent}\moonface{2.7}{\mfq}{first\\quarter}\moonface{4.05}{\mwg}{waxing\\gibbous}\moonface{5.4}{\mfu}{full}\moonface{6.75}{\mgg}{waning\\gibbous}\moonface{8.1}{\mtq}{third\\quarter}\moonface{9.45}{\mcc}{waning\\crescent}\end{tikzpicture}}
+% planets in order (sizes and distances not to scale)
+\def\figsolar{\begin{tikzpicture}\begin{scope}\clip(-.2,-.95)rectangle(1,.95);\fill[sunyy](-.6,0)circle(1.15);\end{scope}\node[lb]at(.13,0){Sun};
+\foreach\x/\r/\c/\t in{1.35/.1/side/Mercury,2.35/.16/sunyy!70/Venus,3.3/.17/seab/Earth,4.2/.13/hotr/Mars,6.0/.55/orange!55/Jupiter,8.0/.45/sunyy!45/Saturn,9.8/.29/seab!35/Uranus,11.3/.28/seab!80/Neptune}{\draw[navy,fill=\c](\x,0)circle(\r);\node[lb]at(\x,-.85){\t};}
+\draw[rocky,thick](8,0)ellipse(.78 and .16);\draw[navy,fill=sunyy!45](8.45,0)arc(0:180:.45)--cycle;\draw[rocky,thick](7.22,0)arc(180:360:.78 and .16);\foreach\i in{0,...,45}\fill[side]({5.02+.12*sin(\i*77)},{-.65+\i*.029})circle(.02);\node[lb]at(5.02,.95){asteroid belt};\end{tikzpicture}}
+% H-R diagram: main sequence, giants, white dwarfs, Sun
+\def\fighr#1#2#3#4{\begin{tikzpicture}\begin{axis}[ns,width=7.4cm,height=6.2cm,x dir=reverse,xmode=log,ymode=log,xmin=2500,xmax=40000,ymin=1e-4,ymax=1e6,xtick={30000,10000,6000,3000},xticklabels={30\,000,10\,000,6000,3000},ytick={1e-4,1e-2,1,1e2,1e4,1e6},minor tick style={draw=none},xlabel={Surface temperature (K)},ylabel={\scriptsize Brightness (Sun = 1)},ylabel style={yshift=-4pt,font=\scriptsize},axis y line=right,axis line style={-}]
+\addplot[line width=9pt,navy!25,smooth]coordinates{(32000,1e5)(18000,2500)(10000,35)(7500,6)(5800,1)(4500,.15)(3500,.01)(2900,.0012)};
+\addplot[only marks,mark=*,mark size=2.2pt,orange]coordinates{(5800,1)};\addplot[only marks,mark=*,mark size=3pt,hotr!80]coordinates{(4800,60)(4300,150)(3900,300)(3700,700)(4500,90)};\addplot[only marks,mark=*,mark size=4.2pt,hotr!80]coordinates{(3500,100000)(4100,200000)};\addplot[only marks,mark=*,mark size=1.4pt,seab]coordinates{(22000,.02)(15000,.006)(11000,.002)(9000,.0009)(13000,.004)};
+\node[lb]at(axis cs:19000,60){#1};\node[lb]at(axis cs:4900,1800){#2};\node[lb]at(axis cs:14500,.0004){#3};\node[lb]at(axis cs:7600,.35){#4};\end{axis}\end{tikzpicture}}
+% Punnett square: top gametes, side gametes, four boxes
+\def\figpun#1#2#3#4#5#6#7#8{\begin{tikzpicture}[scale=.85]\draw[navy,thick](0,0)grid(2,2);\node[text=orange]at(.5,2.3){#1};\node[text=orange]at(1.5,2.3){#2};\node[text=orange]at(-.3,1.5){#3};\node[text=orange]at(-.3,.5){#4};\node at(.5,1.5){#5};\node at(1.5,1.5){#6};\node at(.5,.5){#7};\node at(1.5,.5){#8};\end{tikzpicture}}
+% heating curve of water, 1 g from -20 to 120 C
+\def\figheat{\begin{tikzpicture}\begin{axis}[ns,width=7cm,height=5cm,xmin=0,xmax=3300,ymin=-30,ymax=145,xlabel={Heat added (joules)},ylabel={Temperature ($^\circ$C)},xtick={0,1000,2000,3000},ytick={0,50,100}]
+\addplot[navy,very thick]coordinates{(0,-20)(42,0)(376,0)(794,100)(3050,100)(3090,120)};\node[lb]at(axis cs:560,-13){melting};\node[lb]at(axis cs:850,45){liquid};\node[lb]at(axis cs:1900,112){boiling};\end{axis}\end{tikzpicture}}
+% electromagnetic spectrum
+\def\figem{\begin{tikzpicture}[scale=.92]\foreach\i/\t/\c in{0/radio/navy!12,1/microwave/navy!18,2/infrared/hotr!30,3/visible/white,4/ultraviolet/c3!35,5/X-ray/navy!40,6/gamma/navy!55}{\draw[navy,fill=\c](\i*1.6,0)rectangle+(1.6,.7);\ifnum\i=3\else\node[lb]at(\i*1.6+.8,.35){\t};\fi}
+\foreach\k/\c in{0/hotr,1/orange,2/sunyy,3/leafg,4/seab,5/c3}\fill[\c!75](4.8+\k*.2667,.02)rectangle+(.2667,.66);\node[lb,fill=white,fill opacity=.85,text opacity=1]at(5.6,.35){visible};\draw[ar](0,-.35)--(11.2,-.35)node[midway,below,lb]{shorter wavelength, higher frequency, more energy in each photon};\end{tikzpicture}}
+% plate boundaries: apart, together, past
+\def\plate#1#2{\draw[navy,fill=rocky!35]#1;\draw[ar,orange]#2;}
+\def\figplates#1#2#3{\begin{tikzpicture}[scale=.85]\begin{scope}\fill[hotr!35](0,-.9)rectangle(4,0);\fill[hotr!80](1.8,-.9)--(2.2,-.9)--(2.05,.45)--(1.95,.45)--cycle;\plate{(0,0)rectangle(1.88,.45)}{(1.4,.8)--(.5,.8)}\plate{(2.12,0)rectangle(4,.45)}{(2.6,.8)--(3.5,.8)}\node[lb]at(2,-1.25){#1};\end{scope}
+\begin{scope}[shift={(4.8,0)}]\fill[hotr!35](0,-.9)rectangle(4,0);\draw[navy,fill=seab!35](0,0)--(1.7,0)--(2.85,-.9)--(3.4,-.9)--(2.0,.3)--(0,.3)--cycle;\draw[navy,fill=rocky!35](2.28,0)--(4,0)--(4,.5)--(3.35,.5)--(3.05,.95)--(2.75,.5)--(2.05,.42)--(1.98,.3)--cycle;\draw[ar,orange](.5,.75)--(1.4,.75);\draw[ar,orange](4,.95)--(3.3,.95);\node[lb]at(2,-1.25){#2};\end{scope}
+\begin{scope}[shift={(9.6,0)}]\draw[navy,fill=rocky!35](0,-.9)rectangle(1.95,.5);\draw[navy,fill=rocky!20](2.05,-.9)rectangle(4,.5);\draw[ar,orange](1,-.7)--(1,.3);\draw[ar,orange](3,.3)--(3,-.7);\node[lb]at(2,-1.25){#3};\end{scope}\end{tikzpicture}}
+% water cycle
+\def\figwatercycle#1#2#3#4{\begin{tikzpicture}[scale=.85]\fill[seab!45](0,0)rectangle(3.2,.5);\draw[rocky,fill=rocky!30](3.2,0)--(3.2,.5)--(4.6,.9)--(6,2.4)--(7.2,1.2)--(7.6,1.2)--(7.6,0)--cycle;\foreach\x/\y in{1.4/3.4,4.9/3.6}{\foreach\d/\r in{-.45/.28,0/.4,.45/.3}\fill[side!35](\x+\d,\y)circle(\r);}
+\draw[ar](1.3,.65)--(1.3,2.8)node[midway,left,lb]{#1};\node[lb]at(1.4,4.05){#2};\draw[ar](2.3,3.5)--(3.9,3.6);\foreach\x in{4.6,4.95,5.3}\draw[seab,thick](\x,3.0)--+(-.12,-.5);\node[lb,left]at(4.35,2.7){#3};\draw[ar,seab](5.3,1.75)--(3.5,.7);\node[lb]at(3.75,1.5){#4};\node[lb]at(1.6,.22){ocean};\end{tikzpicture}}
+% lenses: converging and diverging, three parallel rays
+\def\figlens{\begin{tikzpicture}[scale=.8]\draw[seab,thick,fill=seab!20](0,-1)..controls(.35,-.4)and(.35,.4)..(0,1)..controls(-.35,.4)and(-.35,-.4)..(0,-1);\foreach\y in{-.6,0,.6}\draw[hotr,thick](-2,\y)--(0,\y)--(1.6,0)--(2.4,-.5*\y);\fill[navy](1.6,0)circle(.05);\node[lb]at(1.6,.35){focus};\node[lb]at(0,-1.35){convex: rays meet};
+\begin{scope}[shift={(5.4,0)}]\draw[seab,thick,fill=seab!20](-.35,-1)--(.35,-1)..controls(.02,-.4)and(.02,.4)..(.35,1)--(-.35,1)..controls(-.02,.4)and(-.02,-.4)..(-.35,-1);\foreach\y in{-.6,0,.6}\draw[hotr,thick](-2,\y)--(0,\y)--(2,2.25*\y);\node[lb]at(0,-1.55){concave: rays spread};\end{scope}\end{tikzpicture}}

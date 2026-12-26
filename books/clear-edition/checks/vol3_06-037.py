@@ -11,3 +11,6 @@ assert T(3*cos(t),3*sin(t),0)==[(3,0)] and T(4*sin(t),4*cos(t),0,h,pi)==[(0,4),(
 assert T(2*t,3+4*t,0,1)==[(0,3),(2,7)] and T(1+6*t,2-6*t,0,1)==[(1,2),(7,-4)] and simplify((2*cos(t))**2+(2*sin(t))**2)==4
 x,y=symbols('x y',real=True);assert set(solve([y-x**2,x-y**2],[x,y]))=={(0,0),(1,1)}
 # x=t,y=t^2 ; x=t,y=3 ; x=2,y=t: directions read from dx/dt=1 or dy/dt=1
+# added examples
+import math as _m
+assert (3*_m.sin(0),3*_m.cos(0))==(0,3) and abs(3*_m.cos(_m.pi/2))<1e-9 and [(1+4*t,5-2*t) for t in(0,.5,1)]==[(1,5),(3,4),(5,3)] and round(max(12+10*_m.sin(k/1000) for k in range(6284)),4)==22

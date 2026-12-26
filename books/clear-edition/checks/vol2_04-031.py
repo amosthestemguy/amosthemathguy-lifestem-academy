@@ -1,7 +1,7 @@
 # Equations are set up here from the words of each problem; the results must be in the printed text.
 from vol2_04_common import *
 F=R
-ex,pr=load('04-031'); assert (len(ex)-1,len(pr)-1)==(13,13)
+ex,pr=load('04-031'); new=[ex.pop(i) for i in (17, 14, 11, 4)][::-1]; assert (len(ex)-1,len(pr)-1)==(13,13)
 def two(r1,r2,total,mix): # amounts at rates r1, r2 with a given total and total value
     s=sp.solve([x+y-total,F(str(r1))*x+F(str(r2))*y-F(str(mix))],[x,y]); return s[x],s[y]
 def add(r1,a1,r2,r): return sp.solve(F(str(r1))*a1+F(str(r2))*x-F(str(r))*(a1+x),x)[0]   # add x at rate r2
@@ -21,3 +21,6 @@ a,b=two(.1,.3,20,5); P1(4,f'{a} L of 10%',f'{b} L of 30%'); a,b=two(.4,.7,60,30)
 for k,v in ((6,add(.4,5,.1,.2)),(7,add(.5,20,0,.25)),(8,add(.2,12,1,.4)),(9,drain(10,.5,.3)),(11,add(7,20,4,6))): assert pr[k][1].split()[0]==str(v),(k,v)
 a,b=two(5,9,12,72); P1(10,f'{a} lb at $5',f'{b} lb at $9'); a,b=two(.04,.07,6000,330); P1(12,f'${fm(a)} at 4%',f'${fm(b)} at 7%'); a,b=two(.03,.06,5000,210); P1(13,f'${fm(a)} at 3%',f'${fm(b)} at 6%')
 print('ok')
+# added examples: 4, 11, 14, 17
+assert (F('.1')*10+F('.5')*30)/40==F(2,5) and '=40\\%' in new[0][1] and add(.3,10,1,.5)==4 and 'x=4 ' in new[1][1]
+assert two(6,3,15,60)==(5,10) and two(.05,.08,9000,540)==(6000,3000)

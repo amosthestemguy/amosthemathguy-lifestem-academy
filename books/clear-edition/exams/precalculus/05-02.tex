@@ -1,0 +1,90 @@
+\input{exams/precalculus/tools}
+\topic{5.2}{Using a Graphing Calculator}
+
+\begin{definitions}
+\defn{Viewing window}{The part of the plane that the screen shows. You choose the smallest and the largest $x$ and $y$.}{}
+\defn{Zero}{An input where the graph meets the $x$-axis.}{}
+\defn{Intersection}{A point where two graphs meet. Its $x$ solves $f(x)=g(x)$.}{}
+\defn{Regression}{A command that finds the best function of one type for a list of data.}{}
+\end{definitions}
+
+\key{Use the calculator for four jobs: draw a graph, find a zero, find where two graphs meet, and find a regression. Write down what you typed in, and round only at the end.}
+
+The key names below are those of a TI-84 Plus CE. Other calculators have the same commands with other names.
+
+\skill{Set up before you start}
+\ex{Set the angle mode.}{
+\text{press \textsf{mode}, choose \textsf{radian}} & Use radians unless the problem has a degree sign.\\
+\sin(\pi\div6)=0.5 & Test it. In degree mode you would see about 0.009.}
+\ex{Choose a window for $y=x^2-40x+300$.}{
+y=(x-10)(x-30) & Zeros at 10 and 30.\\
+x=20:\ y=-100 & The lowest point.\\
+x\text{ from }0\text{ to }40 & Press \textsf{window}. The normal window shows $-10$ to 10 and hides most of this graph.\\
+y\text{ from }-120\text{ to }320 & Show the vertex and the $y$-intercept.}
+\ex{Type $\dfrac{x+1}{x-2}$ and $2^{x-1}$ the right way.}{
+\texttt{(x+1)/(x-2)} & Without parentheses it reads $x+\frac1x-2$.\\
+\texttt{2\^{}(x-1)} & Without parentheses it reads $2^x-1$.}
+
+\skill{Find zeros and highest or lowest points}
+\exfig{Find the zeros of $f(x)=x^3-4x+1$.}{
+\text{graph }Y_1=x^3-4x+1 & There are 3 crossings.\\
+\text{\textsf{2nd}, \textsf{trace}, \textsf{zero}} & Choose a point on the left, a point on the right, then \textsf{enter}.\\
+x\approx-2.115 & Do it once for each zero.\\
+x\approx0.254,\ x\approx1.861 & Give 3 decimal places.}{\pgx[xmin=-3.2,xmax=3.2,ymin=-4,ymax=6,xtick={-2,-1,1,2},ytick={-2,2,4}]{\addplot[domain=-2.4:2.4]{x^3-4*x+1};\pdot{(-2.1149,0)(.2541,0)(1.8608,0)}}}
+\ex{Find the local maximum of $f(x)=x^3-4x+1$.}{
+\text{\textsf{2nd}, \textsf{trace}, \textsf{maximum}} & Again choose left, right, \textsf{enter}.\\
+(-1.155,\ 4.079) & The value of the maximum is 4.079. It happens at $x\approx-1.155$.}
+
+\skill{Solve an equation}
+\exfig{Solve $e^{-x}=x-1$.}{
+Y_1=e^{-x},\quad Y_2=x-1 & Put each side in its own line.\\
+\text{\textsf{2nd}, \textsf{trace}, \textsf{intersect}} & Press \textsf{enter} three times near the point.\\
+x\approx1.278 & The answer is the $x$-value.\\
+\text{no algebra method} & This equation needs a graph.}{\pgx[xmin=-1.8,xmax=3.6,ymin=-1.6,ymax=4,xtick={-1,1,2,3},ytick={1,2,3}]{\addplot[domain=-1.3:3.5]{exp(-x)};\addplot[orange,domain=-.5:3.5]{x-1};\pdot{(1.2785,.2785)}}}
+\ex{Solve $x^2-3>\ln x$.}{
+Y_1=x^2-3,\ Y_2=\ln x & $x>0$ because of $\ln x$.\\
+x\approx0.050,\ x\approx1.909 & The two intersections.\\
+0<x<0.050\text{ or }x>1.909 & Read where $Y_1$ is above $Y_2$.}
+
+\skill{Regression}
+\ex{Find a line for the data. \ptab{c|c|c|c}{x&1&2&3&4\\\hline y&5.1&6.8&9.2&10.9}}{
+\text{\textsf{stat}, \textsf{edit}} & Put $x$ in $L_1$ and $y$ in $L_2$.\\
+\text{\textsf{stat}, \textsf{calc}, \textsf{LinReg(ax+b)}} & The command for a line.\\
+y=1.98x+3.05 & Read $a$ and $b$.\\
+y(6)=14.93 & Use the model.}
+\ex{Which command fits which data?}{
+\text{\textsf{QuadReg}} & One top or one bottom.\\
+\text{\textsf{ExpReg}} & Equal ratios: gives $y=ab^x$.\\
+\text{\textsf{LnReg}} & Equal steps when $x$ is multiplied: $y=a+b\ln x$.\\
+\text{\textsf{SinReg}} & A wave.}
+
+\skill{Rounding}
+\ex{(Exam style) $P=250e^{0.0347t}$. Find $P(20)$. A student uses 0.03 in place of 0.0347. How big is the mistake?}{
+250e^{0.694}\approx500.4 & Keep every digit until the end.\\
+250e^{0.6}\approx455.5 & Rounded too early: about 45 too small.}
+
+\world{A best price}{shopping-cart}{A shop's profit is $P(x)=-x^3+12x^2+20x-150$ dollars for a price of $x$ dollars, $0\le x\le12$. Use a graph to find the best price.}{Graph the function with $x$ from 0 to 12 and $y$ from $-200$ to 350. The command \textsf{maximum} gives $x\approx8.76$ and $P\approx274$. The best price is about \$8.76.}
+\storynote{Casio of Japan sold the first graphing calculator in 1985. Its small screen drew in seconds the graphs that students had plotted by hand for three centuries.}{Engineers check a formula with a graph first, because a wrong sign is easy to see in a picture.}
+
+\begin{practice}
+\pr{Find the zeros of $x^2-5x+3$, to 3 decimal places.}{0.697, 4.303}
+\pr{Find the only real zero of $x^3+x-5$, to 3 decimal places.}{1.516}
+\pr{Solve $2^x=5-x$, to 3 decimal places.}{1.716}
+\pr{Solve $\cos x=x$ (radians), to 3 decimal places.}{0.739}
+\pr{Solve $\ln x=3-x$, to 3 decimal places.}{2.208}
+\pr{Find the lowest point of $y=x^2-7x+4$.}{$(3.5,-8.25)$}
+\pr{Find the local minimum value of $y=x^3-6x$, to 3 decimal places.}{$-5.657$}
+\pr{Find the regression line: $(0,3)$, $(1,5)$, $(2,8)$, $(3,10)$.}{$y=2.4x+2.9$}
+\pr{Find $7e^{-0.35\cdot6}$, to 3 decimal places.}{0.857}
+\pr{Find $\log_72000$, to 3 decimal places.}{3.906}
+\pr{Find $\sec1.2$ (radians), to 3 decimal places.}{2.760}
+\pr{Solve $x^3-3x+1>0$, to 3 decimal places.}{$-1.879<x<0.347$ or $x>1.532$}
+@You type $1/x+2$. The calculator reads it as ;; $\frac1x+2$ ;; $\frac{1}{x+2}$ ;; $\frac{x+2}{1}$ ;; $\frac{2}{x}$ ;; Division comes before addition.
+@$\sin(30)$ shows $-0.988$. The calculator is ;; in radian mode ;; in degree mode ;; broken ;; out of its window ;; $\sin30\degree=0.5$ needs degree mode.
+@To solve $f(x)=g(x)$ with a graph, find ;; the $x$ where the graphs meet ;; the $y$ where the graphs meet ;; the zeros of $f$ ;; the highest point ;; The solution is an input.
+@The calculator has no key for $\log_5x$. You can type ;; $\ln x\div\ln5$ ;; $\ln5\div\ln x$ ;; $\ln(x\div5)$ ;; $5\log x$ ;; Change of base.
+@The number of real solutions of $x^2=3^x-1$ is ;; 1 ;; 0 ;; 2 ;; 3 ;; The graphs meet only at $x=0$.
+@Data with equal ratios needs the command ;; \textsf{ExpReg} ;; \textsf{LinReg} ;; \textsf{QuadReg} ;; \textsf{SinReg} ;; Exponential.
+@A graph of $y=x^2+500$ shows nothing in the normal window. You should ;; make the largest $y$ greater ;; make the largest $x$ smaller ;; use degree mode ;; change the function ;; The lowest point is at height 500.
+@$x\approx2.6457$. To 3 decimal places it is ;; 2.646 ;; 2.645 ;; 2.65 ;; 2.6457 ;; The next digit is 7: round up.
+\end{practice}

@@ -12,3 +12,5 @@ q=P((-1,0),(3,1),(5,5),(1,4)); assert par(*q) and (q[1]-q[0]).norm()==sqrt(17) a
 q=P((0,0),(4,1),(6,5),(2,4)); assert mids(*q)==((3,5*H),)*2
 q=P((0,0),(4,1),(6,5),(2,3)); assert mids(*q)==((3,5*H),(3,2))
 q=P((-2,-1),(2,1),(1,4),(-3,2)); assert [ (q[(i+1)%4]-q[i])[1]/(q[(i+1)%4]-q[i])[0] for i in range(4)]==[H,-3,H,-3]
+# Added examples (numbers above are from before they were added):
+assert s(2*x+1-13)==6; q=P((0,0),(4,2),(5,5),(1,3)); assert par(*q) and tuple(q[1])==(4,2) and tuple(q[2]-q[1])==(1,3)

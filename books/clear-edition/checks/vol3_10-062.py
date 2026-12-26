@@ -11,3 +11,5 @@ assert pt(3,(0,2))==(3,2) and pt(-2,(3,1))==(-2,7) and two((1,2),(4,11))==(3,-1)
 assert pt(4,(1,6))==(4,2) and perp(3,(3,2))==(F(-1,3),3) and pt(-2,(-3,4))==(-2,-2) and perp(F(-2,5),(2,-5))==(F(5,2),-10)
 assert bis((0,1),(4,9))==(F(-1,2),6) and pt(5,(1,8))==(5,3) and 1+2==3 and 2*6==12==3*4 and -3+4==1
 assert 3*2-1==5   # workbook 62 no. 12: (2,1) is ON 3x-y=5, so no different parallel line passes through it
+# added examples
+assert 2*7+3==17 and -8/4+5==3 and 4*(-1/4)==-1 and -2*4+8==0

@@ -21,6 +21,9 @@ x=-3,\ \text{multiplicity } 2;\quad x=1,\ \text{multiplicity } 3 & Touches at $-
 \ex{Find the zeros of $f(x)=x^3-6x^2+9x$. Cross or touch?}{
 x(x^2-6x+9)=x(x-3)^2 & Factor first.\\
 x=0,\ \text{multiplicity } 1;\quad x=3,\ \text{multiplicity } 2 & Crosses at 0. Touches at 3.}
+\ex{Find the zeros of $f(x)=x^4-9x^2$. Cross or touch?}{
+x^2(x^2-9)=x^2(x-3)(x+3) & Factor completely.\\
+x=0,\ \text{multiplicity } 2;\quad x=3;\quad x=-3 & Touches at 0. Crosses at 3 and $-3$.}
 
 \skill{Sketch the graph}
 \key{\textbf{1.} Factor and mark the zeros. \; \textbf{2.} Find the $y$-intercept $f(0)$. \; \textbf{3.} Use the leading term for the ends. \; \textbf{4.} Draw one smooth curve: cross or touch at each zero.}
@@ -67,6 +70,18 @@ f(x)=x^2(x+2)(x-3) & Multiplicity 2: square that factor.}
 f(x)=a(x+1)(x-2)^2 & Write $a$ in front.\\
 8=a(1)(-2)^2=4a,\quad a=2 & Put in $x=0$, $f(x)=8$.\\
 f(x)=2(x+1)(x-2)^2 & Write the function.}
+\ex{The zeros are $-5$ and 2. A student writes $f(x)=(x-5)(x+2)$. What is wrong?}{
+(x-(-5))=(x+5),\quad (x-2) & A zero $c$ gives the factor $x-c$.\\
+f(x)=(x+5)(x-2) & Check: $f(-5)=0$ and $f(2)=0$.}
+\exfig{This is the graph of a cubic. Find $f(x)$.}{
+\text{touches at } {-1} & Factor $(x+1)^2$.\\
+\text{crosses at } 2 & Factor $(x-2)$.\\
+f(x)=a(x+1)^2(x-2) & Write $a$ in front.\\
+-4=a(1)(-2),\ a=2 & Put in $(0,-4)$.\\
+f(x)=2(x+1)^2(x-2) & Write the function.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=4.8cm,xmin=-3,xmax=4,ymin=-10,ymax=6]
+\addplot[domain=-2.2:2.3]{2*(x+1)^2*(x-2)};
+\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(-1,0)(2,0)(0,-4)}; \node[left=2pt,font=\scriptsize,black,fill=white,inner sep=1pt] at (axis cs:0,-4) {$(0,-4)$};\end{axis}\end{tikzpicture}}
 
 \skill{Show that there is a zero between two numbers}
 \ex{Show that $f(x)=x^3-4x+1$ has a zero between 1 and 2.}{

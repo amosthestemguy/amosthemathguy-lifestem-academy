@@ -6,3 +6,5 @@ T=[(x+4>9,G(5)),(3*x<=12,l(4)),(-2*x>8,L(-4)),(x/-3>=2,l(-6)),(x-5>=-2,g(3)),(-4
 for e,a in T: assert s(e)==a,(e,s(e))
 d=lambda a,b:simplify(expand(a-b))
 assert d(2*(x+3),2*x+1)>0 and not d(5*x-4,5*x+2)>=0 and d(3*x+7,3*(x+4))<0 and d(4*(x-1),4*x+3)<0 and not d(6*x+5,6*x-2)<=0
+# added examples: 6, 12, 13, 17
+assert s(-5*x<=20)==g(-4) and s(9>2*x+1)==L(4) and s(4*x+18<=50)==l(8) and not d(4*x-1,2*(2*x-3))<=0

@@ -49,11 +49,19 @@ def build(path):
     for i in range(2):r=subprocess.run(['pdflatex','-interaction=nonstopmode','-file-line-error','-output-directory=out',f'out/{n}.tex'],capture_output=True)
     L=r.stdout.decode('latin1');print('\n'.join(sorted(set(re.findall(r'(?m)^(?:\S+:\d+:.*|!.*|.*[Uu]ndefined.*|.*not found.*|Overfull .hbox \((?:[3-9]|\d\d+)[.\d]*pt.*)$',L)))[:15]))
     for f in glob.glob(f'out/{n}-*.png'):os.remove(f)
-    subprocess.run(f'pdftoppm -r 62 -png out/{n}.pdf out/{n} && montage out/{n}-*.png -tile 6x -geometry +4+4 -background "#999" out/{n}.png && rm -f out/{n}-*.png',shell=True)
+    subprocess.run(f'pdftoppm -r 62 -png out/{n}.pdf out/{n} && montage $(ls out/{n}-*.png | head -n -1) -tile 5x -geometry +4+4 -background "#999" out/{n}.png && rm -f out/{n}-*.png',shell=True)
     ex=len(re.findall(r'\\(?:ex|bx|exfig|bfig)\b',s));pr=len(re.findall(r'\\pr\b|\\q\{',s));mc=len(re.findall(r'\\opts',s))
     pg=subprocess.run(f'pdfinfo out/{n}.pdf | grep Pages',shell=True,capture_output=True,text=True).stdout.split()[1]
     key=''.join(re.findall(r'\}\{([ABCD])(?=[.}])',s))
     print(n,'pages',pg,'(with answers) examples',ex,'problems',pr,'mc',mc,{l:key.count(l) for l in 'ABCD'})
+def figs(P):
+    o=''
+    for p in P:
+        s=open(p).read()
+        for i,f in enumerate(re.findall(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}',s,re.S)):o+='\\fbox{\\vbox{\\hbox{\\tiny '+os.path.basename(p)[:5]+f' \\#{i+1}}}\\vskip3pt\\hbox{{'+f+'}}}\\hskip 6pt plus 1fil\\allowbreak\n'
+    open('out/bio_figs.tex','w').write('\\documentclass[11pt]{article}\\newcommand{\\edition}{us}\\usepackage{exams/exams}\\begin{document}\\pdfpagewidth=15in\\textwidth=14in\\hsize=14in\\oddsidemargin=-.7in\\topmargin=-1in \\pagestyle{empty}\\colorlet{orange}{c1}\\input{exams/biology/bio}\\raggedright '+o+'\\end{document}')
+    subprocess.run('timeout 60 pdflatex -interaction=nonstopmode -output-directory=out out/bio_figs.tex >/dev/null; rm -f out/bio_figs-*.png; pdftoppm -r 88 -png out/bio_figs.pdf out/bio_figs; ls out/bio_figs-*.png',shell=True)
 if __name__=='__main__':
+    if sys.argv[1]=='figs':figs([f'exams/biology/{a}.tex' if '/' not in a else a for a in sys.argv[2:]]);sys.exit()
     for a in sys.argv[1:]:
         p=a if a.endswith('.tex') else f'exams/biology/{a}.tex';expand(p);build(p)

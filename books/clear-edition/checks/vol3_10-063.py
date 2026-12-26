@@ -8,3 +8,6 @@ assert d(1,-1,0,(6,2))==2*sqrt(2) and d(3,4,-20,(0,0))==4 and simplify(d(2,-1,-4
 assert 90-27==63 and s(3*x+15,90)==25 and s(6*x-12,90)==17 and s(5*x+5,90)==17 and abs(3+1)==4
 assert d(1,-1,0,(5,1))==2*sqrt(2) and d(6,8,-30,(0,0))==3 and d(5,-12,-13,(2,3))==3 and d(1,-1,-1,(1,6))==3*sqrt(2) and simplify(d(3,-1,-3,(0,7))-sqrt(10))==0
 # By hand: proofs Ex 10-12, Pr 1, 6, 13, 14.
+# added examples
+from math import isclose as _i
+assert abs(-3-4)==7 and abs(3-8-10)/5==3 and _i(abs(2+4-10)/2**.5,2*2**.5) and round(8**.5,2)==2.83

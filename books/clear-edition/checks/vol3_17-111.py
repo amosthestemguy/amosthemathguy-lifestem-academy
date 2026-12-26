@@ -15,11 +15,15 @@ def nums(t):
     t=re.sub(r'\\rule\[.*?\]\{.*?\}\{.*?\}|\\\\\[.*?\]|\^2|\^\\circ|\^\{?\\circ\}?|(?<=\d)\{?,\}?(?=\d{3}\b)','',t)
     return [float(z) for z in re.findall(r'-?\d+(?:\.\d+)?',t)]
 EX=[grp(m.start(),2) for m in re.finditer(r'\\ex(fig)?\{',S)];PR=[grp(m.start(),2) for m in re.finditer(r'\\pr\{',S)]
+ADDED=(5, 8, 13)  # examples added later: E and X below count without them, ADD counts only them
+ALL=EX;EX=[e for i,e in enumerate(ALL,1) if i not in ADDED]
 flat=lambda v:[float(z) for q in v for z in (flat(q) if isinstance(q,(tuple,list)) else [q])]
 def E(i,*v):   # computed values v appear, in order, in the steps of example i
     a,b=nums(EX[i-1][1]),flat(v);assert any(all(abs(p-q)<1e-9 for p,q in zip(a[k:],b)) for k in range(len(a)-len(b)+1)),('ex',i,a,b)
 def Q(i,*v):   # computed values v are the printed answer of practice i
     a,b=nums(PR[i-1][1]),flat(v);assert len(a)==len(b) and all(abs(p-q)<1e-9 for p,q in zip(a,b)),('pr',i,a,b)
+def ADD(i,*v):   # the same as E, for added example i
+    a,b=nums(ALL[ADDED[i-1]-1][1]),flat(v);assert any(all(abs(p-q)<1e-9 for p,q in zip(a[k:],b)) for k in range(len(a)-len(b)+1)),('added',i,a,b)
 def W(i,w): assert w in PR[i-1][1],('pr',i,PR[i-1][1],w)
 def X(i,w): assert w in EX[i-1][1],('ex',i,w)
 import sympy as sp
@@ -40,3 +44,5 @@ A=lambda i:PR[i-1][1]
 for i,e in((1,C(0,0,81)),(2,C(4,-7,25)),(3,C(-2,-1,3)),(4,C(2,2,9)),(5,C(1,-2,9+16)),(6,C(3,4,25)),(14,tan(1,3)),(15,tan(-6,8))):assert same(A(i),e),i
 def cr(i,h,k,r2,rt): assert same(PR[i-1][0].split(':')[1],C(h,k,r2)),i;assert '(%d,%d)'%(h,k) in A(i) and 'r='+rt in A(i),i
 cr(7,-7,1,1,'1');cr(8,6,-3,49,'7');cr(9,0,5,12,r'2\sqrt3');cr(10,3,-4,36,'6');cr(11,-5,2,9,'3');assert 25+144==169;W(12,'yes');assert 4+16>16;W(13,'outside')
+# Added examples (numbers above are from before they were added):
+ADD(1,abs(-3));ADD(2,(-6,2));ADD(2,64,math.sqrt(64));ADD(3,(6-3)**2,(6-1)**2,34);assert 34>25

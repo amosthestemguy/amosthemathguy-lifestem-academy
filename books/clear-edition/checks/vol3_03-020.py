@@ -23,4 +23,4 @@ assert [o(R(4,5),-1),o(R(-8,17),-1),o(R(1,3),1)]==[R(-3,5),R(-15,17),2*sqrt(2)/3
 assert S(cos,h)=={pi/3,5*pi/3} and S(sin,-h)=={7*pi/6,11*pi/6} and S(sin,1)=={pi/2}
 # added examples
 import sympy as sp; _r=sp.pi/180; _t=sp.Symbol('t')
-assert sp.sin(3*sp.pi/2)==-1 and sp.cos(150*_r)==-sp.sqrt(3)/2 and sp.solveset(sp.cos(_t),_t,sp.Interval.Ropen(0,2*sp.pi))=={sp.pi/2,3*sp.pi/2}
+assert sp.sin(3*sp.pi/2)==-1 and sp.cos(150*_r)==-sp.sqrt(3)/2 and sp.cos(480*_r)==-sp.Rational(1,2)

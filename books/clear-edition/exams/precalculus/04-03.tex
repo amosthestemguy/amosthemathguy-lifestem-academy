@@ -1,0 +1,93 @@
+\input{exams/precalculus/tools}
+\topic{4.3}{Trigonometric Equations and Inequalities}
+
+\begin{definitions}
+\defn{General solution}{A rule that gives every solution. Add a whole number of periods: $+2\pi k$ for sine and cosine, $+\pi k$ for tangent. Here $k$ is any integer.}{}
+\defn{Boundary angle}{In an inequality, an angle where the two sides are equal.}{}
+\defn{Test angle}{An easy angle between two boundary angles. It shows if that part is in the solution.}{}
+\end{definitions}
+
+\key{For an inequality: 1.~Solve the equation. 2.~Mark the answers on one period. 3.~Test one angle in each part, or look at the graph.}
+
+\skill{Every solution of an equation}
+\ex{Solve $2\sin x-1=0$ for all real $x$.}{
+\sin x=\tfrac12 & Get the sine alone.\\
+x=\tfrac\pi6,\ \tfrac{5\pi}6 & Sine is positive in Quadrants I and II.\\
+x=\tfrac\pi6+2\pi k,\quad x=\tfrac{5\pi}6+2\pi k & Add whole turns. $k$ is any integer.}
+\ex{Solve $\sqrt3\tan x+1=0$ for all real $x$.}{
+\tan x=-\tfrac1{\sqrt3} & Get the tangent alone.\\
+x=-\tfrac\pi6 & The inverse tangent gives one angle.\\
+x=-\tfrac\pi6+\pi k & Tangent repeats after $\pi$, so one rule is enough.}
+\ex{Solve $2\cos3x=\sqrt3$ for $0\le x<\frac{2\pi}3$.}{
+\cos3x=\tfrac{\sqrt3}2 & \\
+3x=\tfrac\pi6,\ \tfrac{11\pi}6 & $3x$ runs from 0 to $2\pi$.\\
+x=\tfrac\pi{18},\ \tfrac{11\pi}{18} & Divide by 3 last.}
+\ex{Solve $2\sin^2x-\sin x=1$ for $0\le x<2\pi$.}{
+2\sin^2x-\sin x-1=0 & Get 0 on one side.\\
+(2\sin x+1)(\sin x-1)=0 & Factor, like $2u^2-u-1$.\\
+\sin x=-\tfrac12\text{ or }\sin x=1 & \\
+x=\tfrac{7\pi}6,\ \tfrac{11\pi}6,\ \tfrac\pi2 & }
+\ex{Solve $\sec x=2$ for $0\le x<2\pi$.}{
+\cos x=\tfrac12 & Secant is 1 over cosine.\\
+x=\tfrac\pi3,\ \tfrac{5\pi}3 & }
+
+\skill{Inequalities on one period}
+\exfig{Solve $\sin x>\frac12$ for $0\le x<2\pi$.}{
+\sin x=\tfrac12 & Solve the equation first.\\
+\pfs x=\tfrac\pi6,\ \tfrac{5\pi}6 & The boundary angles.\\
+\sin\tfrac\pi2=1>\tfrac12 & Test an angle between them: it works.\\
+\pfs\tfrac\pi6<x<\tfrac{5\pi}6 & The curve is above the line here.}{\pgx[trig format plots=rad,xmin=-.4,xmax=6.9,ymin=-1.5,ymax=1.6,xtick={.5236,2.618,6.2832},xticklabels={$\frac\pi6$,$\frac{5\pi}6$,$2\pi$},ytick={-1,1}]{\addplot[domain=0:6.283]{sin(x)};\addplot[orange,dashed,domain=0:6.5]{.5};\addplot[orange,very thick,domain=.5236:2.618]{sin(x)};\phole{(.5236,.5)(2.618,.5)}}}
+\exfig{Solve $2\cos x+1\le0$ for $0\le x<2\pi$.}{
+\cos x\le-\tfrac12 & Get the cosine alone.\\
+\pfs x=\tfrac{2\pi}3,\ \tfrac{4\pi}3 & The boundary angles.\\
+\cos\pi=-1\le-\tfrac12 & Test $\pi$: it works.\\
+\pfs\tfrac{2\pi}3\le x\le\tfrac{4\pi}3 & $\le$ keeps the ends.}{\pgx[trig format plots=rad,xmin=-.4,xmax=6.9,ymin=-1.5,ymax=1.6,xtick={2.0944,4.1888,6.2832},xticklabels={$\frac{2\pi}3$,$\frac{4\pi}3$,$2\pi$},ytick={-1,1}]{\addplot[domain=0:6.283]{cos(x)};\addplot[orange,dashed,domain=0:6.5]{-.5};\addplot[orange,very thick,domain=2.0944:4.1888]{cos(x)};\pdot{(2.0944,-.5)(4.1888,-.5)}}}
+\ex{Solve $\sin x<\frac12$ for $0\le x<2\pi$.}{
+0\le x<\tfrac\pi6\ \text{ or }\ \tfrac{5\pi}6<x<2\pi & The parts outside the first picture. There are two.}
+\ex{Solve $\tan x\ge1$ for $-\frac\pi2<x<\frac\pi2$.}{
+\tan x=1\ \longrightarrow\ x=\tfrac\pi4 & Tangent goes up all the way.\\
+\tfrac\pi4\le x<\tfrac\pi2 & There is an asymptote at $\frac\pi2$, so it is left out.}
+\ex{Solve $\cos x\,(2\sin x-1)>0$ for $0\le x\le\pi$.}{
+x=\tfrac\pi2;\quad x=\tfrac\pi6,\tfrac{5\pi}6 & Zeros of each factor.\\
+0\text{ to }\tfrac\pi6:\ (+)(-) & Test each part.\\
+\tfrac\pi6\text{ to }\tfrac\pi2:\ (+)(+)\ \checkmark & \\
+\tfrac\pi2\text{ to }\tfrac{5\pi}6:\ (-)(+) & \\
+\tfrac{5\pi}6\text{ to }\pi:\ (-)(-)\ \checkmark & \\
+\tfrac\pi6<x<\tfrac\pi2\ \text{ or }\ \tfrac{5\pi}6<x\le\pi & At $x=\pi$: $(-1)(-1)=1>0$.}
+
+\skill{In a context}
+\ex{(Exam style) The depth of water is $D=4\sin\frac{\pi t}6+10$ feet, $0\le t\le12$. A boat needs at least 12 feet. When can it enter?}{
+\pfs4\sin\tfrac{\pi t}6+10\ge12 & Write the inequality.\\
+\pfs\sin\tfrac{\pi t}6\ge\tfrac12 & Subtract 10. Divide by 4.\\
+\pfs\tfrac\pi6\le\tfrac{\pi t}6\le\tfrac{5\pi}6 & From the first picture.\\
+1\le t\le5 & Multiply by $\frac6\pi$. For 4 hours.}
+\ex{Use a calculator: solve $5\cos x=2$ for $0\le x<2\pi$.}{
+x=\cos^{-1}0.4\approx1.159 & Radian mode.\\
+x=2\pi-1.159\approx5.124 & Cosine is the same at $2\pi-x$.}
+
+\world{A solar panel}{sun}{The power of a panel is $P=300\sin\frac{\pi t}{12}$ watts, $t$ hours after 6:00, for $0\le t\le12$. For how long is it at least 150 watts?}{$\sin\frac{\pi t}{12}\ge\frac12$, so $\frac\pi6\le\frac{\pi t}{12}\le\frac{5\pi}6$ and $2\le t\le10$. That is 8 hours, from 8:00 to 16:00.}
+\storynote{Aryabhata of India made a table of half-chords about the year 500. The half-chord is our sine. Through Arabic and Latin its name slowly became the word \emph{sine}.}{Harbors, solar farms and factories solve such inequalities to know \emph{when} something is high enough.}
+
+\begin{practice}
+\pr{Solve $2\cos x=1$ for all real $x$.}{$\pm\frac\pi3+2\pi k$}
+\pr{Solve $\tan x=1$ for all real $x$.}{$\frac\pi4+\pi k$}
+\pr{Solve $\sin x=-1$ for all real $x$.}{$\frac{3\pi}2+2\pi k$}
+\pr{Solve $2\sin2x=1$ for $0\le x<\pi$.}{$\frac\pi{12},\frac{5\pi}{12}$}
+\pr{Solve $\csc x=-2$ for $0\le x<2\pi$.}{$\frac{7\pi}6,\frac{11\pi}6$}
+\pr{Solve $\cot x=\sqrt3$ for $0\le x<2\pi$.}{$\frac\pi6,\frac{7\pi}6$}
+\pr{Solve $2\cos^2x+\cos x=0$ for $0\le x<2\pi$.}{$\frac\pi2,\frac{3\pi}2,\frac{2\pi}3,\frac{4\pi}3$}
+\pr{Solve $\sin x>0$ for $0\le x<2\pi$.}{$0<x<\pi$}
+\pr{Solve $\cos x\ge\frac{\sqrt2}2$ for $-\pi\le x\le\pi$.}{$-\frac\pi4\le x\le\frac\pi4$}
+\pr{Solve $2\sin x<-\sqrt3$ for $0\le x<2\pi$.}{$\frac{4\pi}3<x<\frac{5\pi}3$}
+\pr{Solve $\tan x<0$ for $0\le x<\pi$.}{$\frac\pi2<x<\pi$}
+\pr{Solve $3\sin x=2$ for $0\le x<2\pi$, to 3 decimal places.}{0.730, 2.412}
+\pr{$h=6\sin\frac{\pi t}{10}+8$ meters. For which $t$ in $[0,20]$ is $h\ge11$?}{$\frac53\le t\le\frac{25}3$}
+@How many solutions has $\sin x=\frac13$ for $0\le x<4\pi$? ;; 4 ;; 2 ;; 1 ;; 8 ;; Two in each period, two periods.
+@All solutions of $\cos x=0$ are ;; $\frac\pi2+\pi k$ ;; $\pi k$ ;; $\frac\pi2+2\pi k$ ;; $2\pi k$ ;; They are $\pi$ apart.
+@$\cos x<0$ for $0\le x<2\pi$ when ;; $\frac\pi2<x<\frac{3\pi}2$ ;; $0<x<\pi$ ;; $\pi<x<2\pi$ ;; $0<x<\frac\pi2$ ;; Quadrants II and III.
+@The solution of $\sin x\le-\frac12$ for $0\le x<2\pi$ is ;; $\frac{7\pi}6\le x\le\frac{11\pi}6$ ;; $\frac\pi6\le x\le\frac{5\pi}6$ ;; $x\ge\frac{7\pi}6$ ;; $\frac{5\pi}6\le x\le\frac{7\pi}6$ ;; Between the boundary angles: test $\frac{3\pi}2$.
+@The number of solutions of $\tan3x=1$ for $0\le x<\pi$ is ;; 3 ;; 1 ;; 2 ;; 6 ;; The period is $\frac\pi3$.
+@$\sin^2x=\frac14$ for $0\le x<2\pi$ has ;; 4 solutions ;; 2 solutions ;; 1 solution ;; no solution ;; $\sin x=\pm\frac12$
+@$2\sin x+3=0$ has ;; no solution ;; 1 solution in each period ;; 2 solutions in each period ;; the solution $x=\frac{3\pi}2$ ;; $\sin x=-1.5$ is not possible.
+@$\sec x<0$ has the same solutions as ;; $\cos x<0$ ;; $\sin x<0$ ;; $\cos x>0$ ;; $\tan x<0$ ;; $1$ over a negative number is negative.
+\end{practice}

@@ -10,3 +10,5 @@ assert sum(range(1,11))==55 and sum(A(5,4,30))==1890 and sum(A(40,-3,12))==282
 assert 5*2-2-(5-2)==5 and A(2,3,10)[-1]==29 and A(20,-4,6)[-1]==0 and A(100,-7,25)[-1]==-68 and A(1,F(1,2),21)[-1]==11
 assert [3*n+5 for n in(1,2,3,4)]==[8,11,14,17] and [36-6*n for n in(1,2,3,4)]==[30,24,18,12] and A(3,4,50).index(83)==20 and 150 not in A(4,9,60)
 assert sum(range(101))==5050 and sum(A(4,6,20))==1220 and sum(A(50,-4,15))==330
+# added examples
+assert df([1.5,2,2.5,3])=={.5} and A(6,4,10)[-1]==42 and A(20,3,12)[-1]==53 and sum(A(20,3,12))==438

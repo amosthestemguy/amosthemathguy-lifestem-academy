@@ -11,3 +11,5 @@ assert (m(8,12),18-5,s(2*x-24),A(7,16,10),180-57)==(10,13,12,91,123)
 v=s(6*x-180); assert (v,2*v+10,4*v-10)==(30,70,110)
 v=s(7*x-3-4*x-18); assert 7*v-3==46
 assert iso(6,16,13)==12 and A(12,6,16)==132 and R(140,2)==70 and R(360-160,2)==100 and 360-290==70 and (sqrt(25+144),sqrt(144+256))==(13,20)
+# Added examples (numbers above are from before they were added):
+assert m(6,20)==13 and A(20,30,50)==800 and R(1,2)*10*12==60

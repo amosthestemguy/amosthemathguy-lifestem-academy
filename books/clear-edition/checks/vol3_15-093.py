@@ -20,3 +20,6 @@ assert 52/2-16==10 and 22/2==11
 v=s(2*y+1-3*y+4,y); assert (v,2*(2*v+1))==(5,22)
 v=s(3*x+24+x-180); assert (180-v,v)==(141,39)
 assert f((-2,1),(4,1),(6,5))==(0,5) and mid((-3,-2),(5,4))==(1,1) and al((0,0),(4,0),(1,3))=={(5,3),(-3,3),(3,-3)}
+# Added examples (numbers above are from before they were added):
+v=s(w+2*w+3-18,w); assert (v,2*v+3,2*(v+2*v+3))==(5,13,36)
+v=s(x+9-2*x-2); assert (v,2*(v+9),2*(2*v+2))==(7,32,32)

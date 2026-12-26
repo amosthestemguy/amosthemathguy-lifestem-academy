@@ -10,3 +10,5 @@ assert vert(5*x-20,3*x+16)==(18,70,110) and pair(x+30,2*x,180)==(50,80,100) and 
 assert pair(3*x+10,x+30,180)==(35,115,65) and pair(2*x+5,3*x-15,90)==(20,45,45) and vert(4*x+7,6*x-13)[:2]==(10,47)
 assert vert(7*x-15,4*x+30)==(15,90,90) and pair(5*x+6,4*x+12,180)==(18,96,84) and pair(x,5*x,90)==(15,15,75)
 assert S(x-(180-x)-30)==105 and S(x-2*(90-x)-20)==Rational(200,3) and S(180-x-4*(90-x))==60
+# added examples
+assert 100+80==180 and 180-45==3*(90-45) and 180-35==145

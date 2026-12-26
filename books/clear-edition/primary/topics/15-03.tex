@@ -1,0 +1,78 @@
+\input{primary/geo}
+\topic{15.3}{Line Graphs}
+
+\cpa{Plant a bean in a cup. Measure it every Monday. Put a dot for each height. Join the dots.}{\renewcommand{\bpitch}{.85}\lineg[.2]{0}{12}{3}{W1/2,W2/5,W3/9,W4/12}{cm}}{2, 5, 9, 12 cm\par\vspace{7pt}{\Large it grows}\par\vspace{5pt}the line goes up}
+
+\begin{definitions}
+\defn{Line graph}{A graph with dots joined by lines. It shows how something changes with time.}{}
+\defn{Scale}{The numbers up the side. Check what one step is worth.}{}
+\defn{Trend}{The way the whole line goes: up, down or level.}{}
+\end{definitions}
+
+\key{Line goes up: the number grows. Line goes down: it shrinks. Level line: no change. The steeper the line, the faster the change.}
+
+\skill{Read the dots}
+\exfig{What was the temperature at 12 noon? When was it $24^\circ$C?}{
+\text{12: }30^\circ\text{C} & Up from 12 to the dot, then across\\
+\text{8 o'clock: }24^\circ\text{C} & Across from 24, then down\\
+ & The scale starts at 20 here.}{\lineg[.26]{20}{32}{4}{8/24,10/28,12/30,2/32,4/28}{$^\circ$C}}
+\ex{Use the same graph. Between which times did it get cooler?}{
+\text{from 2 to 4 o'clock} & The line goes down after the highest dot.\\
+32-28=4^\circ\text{ cooler} & }
+
+\skill{How much did it change?}
+\exfig{Books read each month. Which month had the biggest rise?}{
+\text{Jan to Feb: }10-5=5 & Take away neighbors.\\
+\text{Feb to Mar: }25-10=15 & \\
+\text{Mar to Apr: }25-25=0 & A level line\\
+\text{March} & The steepest line}{\lineg[.09]{0}{30}{10}{Jan/5,Feb/10,Mar/25,Apr/25,May/20}{books}}
+\ex{In that graph, how many books were read in all five months?}{
+5+10+25+25+20=85 & Add every dot.}
+
+\skill{Read between the dots}
+\exfig{Water drips into a tank. About how much is there after 3 hours?}{
+\text{2 hours: }20\text{ L} & One dot before\\
+\text{4 hours: }40\text{ L} & One dot after\\
+\text{halfway: }30\text{ L} & 3 is halfway from 2 to 4.}{\begin{pic}[x=.75cm,y=.05cm,font=\footnotesize]\foreach \v in {0,20,40,60}{\draw[rulec] (0,\v)--(6.3,\v);\node[left,inner sep=4pt] at (0,\v) {\v};}\draw (0,64)--(0,0)--(6.3,0);\foreach \h in {0,2,4,6}\node[below,inner sep=4pt] at (\h,0) {\h};\draw[hot] (0,0)--(6,60);\foreach \h in {0,2,4,6}\fill (\h,10*\h) circle (1.8pt);\draw[fold] (3,0)--(3,30)--(0,30);\node[below,inner sep=4pt,rose!65!black] at (3,0) {3};\node[below] at (3,-11) {hours};\node[rotate=90] at (-1.25,30) {liters};\end{pic}}
+\exfig{Use the same graph. The tap keeps the same speed. How much after 8 hours?}{
+60\div6=10 & 10 liters every hour\\
+8\times10=80\text{ L} & The line goes on the same way.}{\begin{pic}[x=.56cm,y=.036cm,font=\footnotesize]\foreach \v in {0,20,...,80}{\draw[rulec] (0,\v)--(8.3,\v);\node[left,inner sep=4pt] at (0,\v) {\v};}\draw (0,84)--(0,0)--(8.3,0);\foreach \h in {0,2,...,8}\node[below,inner sep=4pt] at (\h,0) {\h};\draw[hot] (0,0)--(6,60);\draw[fold] (6,60)--(8,80);\foreach \h in {0,2,4,6}\fill (\h,10*\h) circle (1.8pt);\end{pic}}
+
+\skill{What story does the line tell?}
+\exfig{This graph shows a walk to a friend's house and back. Tell the story.}{
+\text{0 to 20 min: goes out} & The distance grows.\\
+\text{20 to 50 min: stays} & A level line: no moving\\
+\text{50 to 60 min: comes home} & Steeper, so faster}{\begin{pic}[x=.075cm,y=1.1cm,font=\footnotesize]\foreach \v in {0,1,2}{\draw[rulec] (0,\v)--(64,\v);\node[left,inner sep=4pt] at (0,\v) {\v};}\draw (0,2.2)--(0,0)--(64,0);\foreach \h in {0,20,50,60}{\node[below,inner sep=4pt] at (\h,0) {\h};\draw (\h,0)--(\h,-.05);}\draw[hot] (0,0)--(20,2)--(50,2)--(60,0);\foreach \p in {(0,0),(20,2),(50,2),(60,0)}\fill \p circle (1.8pt);\node[below] at (32,-.28) {minutes};\node[rotate=90] at (-11,1.1) {km};\end{pic}}
+\ex{In that walk, how fast was the way out, in km per hour?}{
+2\text{ km in }20\text{ minutes} & 3 lots of 20 minutes make 1 hour.\\
+2\times3=6\text{ km per hour} & }
+
+\skill{Choose the right chart}
+\ex{Which chart is best? (a) your height each year (b) favorite colors (c) counting birds as they land}{
+\text{(a) line graph} & It changes with time.\\
+\text{(b) bar chart} & Separate groups\\
+\text{(c) tally table} & Count as it happens.}
+\exfig{Two plants grow. Which was taller in week 1? Which grew more?}{
+\text{A was taller: }6>3 & Look at the first dots.\\
+\text{A grew }10-6=4 & \\
+\text{B grew }12-3=9 & B grew more. Its line is steeper.}{\begin{pic}[x=1.1cm,y=.2cm,font=\footnotesize]\foreach \v in {0,3,...,12}{\draw[rulec] (0,\v)--(3.7,\v);\node[left,inner sep=4pt] at (0,\v) {\v};}\draw (0,12.6)--(0,0)--(3.7,0);\foreach \w in {1,2,3}\node[below,inner sep=4pt] at (\w,0) {W\w};\draw[hot] (1,6)--(2,8)--(3,10);\draw[sky!60!navy,line width=1.1pt] (1,3)--(2,7)--(3,12);\foreach \p in {(1,6),(2,8),(3,10),(1,3),(2,7),(3,12)}\fill \p circle (1.8pt);\node[right] at (3.05,9.8) {A};\node[right] at (3.05,12) {B};\node[rotate=90] at (-.75,6) {cm};\end{pic}}
+
+\sayit{Up is growing, down is shrinking, flat is waiting.}
+\world{Dhaka, Bangladesh}{cloud-with-rain}{Rain for four days is 12 mm, 20 mm, 8 mm and 16 mm. Which day-to-day change is the biggest? How much rain fell in all?}{Changes: up 8, down 12, up 8. The biggest is down 12 mm, from day 2 to day 3. In all: $12+20+8+16=56$ mm.}
+\storynote{Florence Nightingale was a nurse from Britain. In the 1850s she collected numbers about sick soldiers. Her charts helped to show that clean hospitals save lives.}{Nurses still draw a line graph of a patient's temperature. The doctor sees the change at once.}
+\helper{Keep a real line graph on the wall for two weeks: the temperature at noon or the height of a plant. Ask what the line may do next, and why.}
+
+\begin{practice}
+\pr{A line graph is level from 1 o'clock to 3 o'clock. What does that mean?}{No change}
+\pr{A plant is 8 cm in week 2 and 14 cm in week 4. About how tall is it in week 3?}{about 11 cm}
+\pr{A tank loses 5 liters every hour. It has 40 liters now. How much is left after 6 hours?}{10 liters}
+\pr{A graph goes 2, 4, 8, 16. What may come next?}{32}
+\pr{How many cups were sold on Wednesday? Which day had the most?\pp{\renewcommand{\bpitch}{1.05}\lineg[.075]{0}{30}{10}{Mon/10,Tue/20,Wed/15,Thu/30,Fri/25}{cups}}}{15; Thursday}
+\pr{Use the graph in question 5. Between which days did sales fall?}{Tuesday to Wednesday, and Thursday to Friday}
+\pr{Use the graph in question 5. Find the biggest rise.}{15, from Wednesday to Thursday}
+\pr{Use the graph in question 5. How many cups in the week?}{100}
+\pr{How far is the bus after 2 hours? When does it rest?\pp{\begin{pic}[x=.9cm,y=.018cm,font=\footnotesize]\foreach \v in {0,40,...,120}{\draw[rulec] (0,\v)--(4.4,\v);\node[left,inner sep=4pt] at (0,\v) {\v};}\draw (0,130)--(0,0)--(4.4,0);\foreach \h in {0,...,4}\node[below,inner sep=4pt] at (\h,0) {\h};\draw[hot] (0,0)--(2,80)--(3,80)--(4,120);\foreach \p in {(0,0),(2,80),(3,80),(4,120)}\fill \p circle (1.8pt);\node[below] at (2.6,-30) {hours};\node[rotate=90] at (-1.05,60) {km};\end{pic}}}{80 km; from 2 to 3 hours}
+\pr{Use the graph in question 9. How fast does it go in the first 2 hours?}{40 km per hour}
+\pr{Line graph or bar chart? (a) shoe sizes in a class (b) the weight of a baby each month}{(a) bar chart (b) line graph}
+\pr{Sales are {\naira}400, {\naira}700, {\naira}600 and {\naira}900. Find the total of all the rises.}{{\naira}600}
+\end{practice}

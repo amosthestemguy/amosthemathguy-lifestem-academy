@@ -11,3 +11,5 @@ x=symbols('x',positive=True); assert solve(x**2+(x+7)**2-169)==[5]
 # practice
 assert [hyp(3,4),leg(17,8),hyp(7,24),hyp(1,1),hyp(2,6),leg(26,10),leg(12,6),leg(7,4),hyp(27,36),leg(65,25),hyp(5,9)]==[5,15,25,S(2),2*S(10),24,6*S(3),S(33),45,60,S(106)]
 assert iso(16,17)==(15,120) and iso(12,10)==(8,48) and solve(x**2+(x+2)**2-100)==[6]
+# Added examples (numbers above are from before they were added):
+assert (leg(25,20),hyp(9,12),leg(25,7))==(15,15,24)

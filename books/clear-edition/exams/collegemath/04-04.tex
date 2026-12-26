@@ -1,0 +1,88 @@
+\providecommand{\fs}{\rule[-10pt]{0pt}{27pt}}
+\topic{4.4}{Sales Tax, Profit and Loss}
+
+\begin{definitions}
+\defn{Sales tax}{An amount added to a price. It is a percent of the price, and the store pays it to the government.}{}
+\defn{Revenue}{All the money that comes in from sales.}{}
+\defn{Profit}{The money left after all costs are paid: revenue minus cost.}{}
+\defn{Loss}{What a business loses when its costs are more than its revenue.}{}
+\defn{Break-even point}{The number of sales where revenue equals cost. The profit is 0.}{}
+\end{definitions}
+
+\key{Total $=$ price $\times(1+\text{tax rate})$. \qquad Profit $=$ revenue $-$ cost.\\
+Percent profit on cost $=\dfrac{\text{profit}}{\text{cost}}$. \; Percent profit on sales $=\dfrac{\text{profit}}{\text{revenue}}$.}
+
+\skill{Sales tax}
+\ex{A \$40 bag has 7\% sales tax. Find the tax and the total.}{
+\text{tax}=0.07\times40=\$2.80 & 7\% of the price\\
+40+2.80=\$42.80 & Add the tax to the price.\\
+40\times1.07=\$42.80 & One step: $100\%+7\%=107\%=1.07$}
+\ex{A total with 6\% tax is \$63.60. Find the price before tax.}{
+1.06\,P=63.60 & The total is 106\% of the price.\\
+P=63.60\div1.06=\$60 & Divide. Do not take 6\% off \$63.60.}
+\ex{The tax on a \$150 chair is \$12.75. Find the tax rate.}{
+\fs \frac{12.75}{150}=0.085=8.5\% & Tax divided by price}
+\ex{A \$120 coat is 25\% off. Then 8\% tax is added. Find the total.}{
+120(0.75)(1.08) & Discount factor, then tax factor\\
+=\$97.20 & The tax is on the sale price, \$90.}
+
+\skill{Profit and loss}
+\ex{A student buys 50 shirts for \$6 each and sells all of them for \$10 each. Find the profit.}{
+\text{revenue}=50\times10=\$500 & Money that comes in\\
+\text{cost}=50\times6=\$300 & Money that goes out\\
+\text{profit}=500-300=\$200 & Revenue minus cost}
+\ex{Find the percent profit on cost for those shirts.}{
+\fs \frac{200}{300}=0.666\ldots & Divide by the \textbf{cost}.\\
+\approx66.7\% & On sales it is $\frac{200}{500}=40\%$.}
+\ex{A shop buys a bicycle for \$180 and sells it for \$153. Find the percent loss.}{
+\text{loss}=180-153=\$27 & The cost is more than the price.\\
+\fs \frac{27}{180}=0.15=15\% & }
+\ex{A baker spends \$84 on 60 muffins. Ten are not sold. The rest sell for \$2.50 each. Find the profit.}{
+(60-10)\times2.50=\$125 & Only 50 bring in money.\\
+125-84=\$41 & The cost is for all 60.}
+
+\skill{Break-even}
+\ex{A candle business pays \$240 each month for rent and \$3 for each candle. Candles sell for \$8. Find the break-even point.}{
+C=240+3x & Fixed cost, plus \$3 for each candle\\
+R=8x & \$8 for each candle\\
+8x=240+3x & Break-even: revenue $=$ cost\\
+5x=240\;\longrightarrow\;x=48 & 48 candles. Each one brings \$5 toward the rent.}
+\ex{How many candles give a profit of \$400 in a month?}{
+8x-(240+3x)=400 & Profit $=$ revenue $-$ cost\\
+5x=640\;\longrightarrow\;x=128 & }
+\exfig{(Exam style) The graph shows cost $C$ and revenue $R$. What does the point $(20,200)$ mean?}{
+R=C\text{ at }x=20 & The two lines cross there.\\
+\text{break-even point} & 20 items: \$200 in and \$200 out.\\
+x>20:\text{ profit} & Here $R$ is above $C$.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=5.9cm,height=4.8cm,xmin=0,xmax=43,ymin=0,ymax=430,xlabel={items},ylabel={\$},xtick={10,20,30,40},ytick={100,200,300,400}]
+\addplot[domain=0:40]{100+5*x};\addplot[orange,domain=0:41]{10*x};\addplot[only marks,mark=*,mark size=1.8pt,navy] coordinates{(20,200)};\node[font=\scriptsize,navy] at (axis cs:35,235){$C$};\node[font=\scriptsize,orange] at (axis cs:29,350){$R$};\end{axis}\end{tikzpicture}}
+\ex{(Exam style) An item costs \$50. A store wants 20\% profit on cost after it gives 25\% off the tag price. Find the tag price.}{
+50\times1.20=\$60 & The sale price must be \$60.\\
+0.75\,T=60\;\longrightarrow\;T=\$80 & 75\% of the tag price is \$60.}
+
+\world{School car wash}{automobile}{A class spends \$38 on soap and buckets. It washes 46 cars for \$5 each. What is the profit? What is the smallest number of cars that pays for the soap and buckets?}{Profit: $46\times5-38=\$192$. For the costs, $38\div5=7.6$, so 8 cars are needed.}
+\storynote{In 1494 Luca Pacioli of Italy printed a book that explained double-entry bookkeeping. Merchants in Venice already used it to see their profit and loss.}{Every business that keeps accounts still lists money in, money out and what is left.}
+
+\begin{practice}
+\pr{Find the total for a \$75 toy with 8\% sales tax.}{\$81}
+\pr{A total with 5\% tax is \$94.50. Find the price before tax.}{\$90}
+\pr{The tax on \$320 is \$20.80. Find the tax rate.}{6.5\%}
+\pr{A \$60 jacket is 30\% off, then 5\% tax is added. Find the total.}{\$44.10}
+\pr{Revenue is \$4,200 and cost is \$3,150. Find the profit.}{\$1,050}
+\pr{Use problem 5. Find the percent profit on sales.}{25\%}
+\pr{A guitar bought for \$250 is sold for \$215. Find the percent loss.}{14\%}
+\pr{A seller buys 80 plants for \$3 each. She sells 65 for \$7 each and gives the rest away. Find her profit.}{\$215}
+\pr{Fixed cost \$600. Each item costs \$4 and sells for \$16. Find the break-even point.}{50 items}
+\pr{Use problem 9. How many items give a profit of \$900?}{125 items}
+\pr{An item costs \$80. Find the selling price for a 35\% profit on cost.}{\$108}
+\pr{A table sold for \$132 made a 10\% profit on cost. Find the cost.}{\$120}
+\pr{A \$250 bill has 9\% tax. The total is \opts{\$259}{\$22.50}{\$227.50}{\$272.50}}{D}
+\pr{A total of \$107 includes 7\% tax. The tax is \opts{\$7}{\$7.49}{\$99.51}{\$10.70}}{A}
+\pr{Cost \$45, price \$60. The percent profit on cost is \opts{25\%}{$33\frac13\%$}{15\%}{75\%}}{B}
+\pr{Cost \$45, price \$60. The percent profit on the selling price is \opts{$33\frac13\%$}{15\%}{25\%}{75\%}}{C}
+\pr{$C=500+12x$ and $R=20x$. The profit for $x$ items is \opts{$8x+500$}{$32x+500$}{$500-8x$}{$8x-500$}}{D}
+\pr{$C=90+2x$ and $R=5x$. The break-even point is \opts{30}{18}{45}{13}}{A}
+\pr{In $C=350+6x$, the 350 is \opts{the price of one item}{the fixed cost}{the profit}{the cost of one item}}{B}
+\pr{$P$ is a price with 4\% tax added and no discount. The total is \opts{$0.96P$}{$P+4$}{$1.04P$}{$0.04P$}}{C}
+\pr{Two items cost a seller \$100 each. One is sold at a 20\% profit on cost, the other at a 20\% loss. In all, the seller \opts{gains \$40}{loses \$20}{loses \$4}{gains \$0}}{D. $+\$20$ and $-\$20$}
+\end{practice}

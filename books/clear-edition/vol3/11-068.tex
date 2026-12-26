@@ -29,6 +29,9 @@ BC\text{ is opposite }40^\circ & $BC=9$\\
 DF\text{ is opposite }75^\circ & $DF=9$\\
 \text{No} & The 9s are not matching sides.}{\begin{tikzpicture}[qpic,font=\footnotesize]\pgfmathsetmacro\qw{1.9*sin(65)/sin(40)}\qtri{\qw}{40}{75}{A}{B}{C}\qlab{B}{A}{C}{.8}{$40^\circ$}\qlab{A}{B}{C}{.5}{$75^\circ$}\path(B)--(C)node[midway,right]{9};
 \begin{scope}[shift={(3.55,0)}]\pgfmathsetmacro\qw{1.9*sin(65)/sin(75)}\qtri{\qw}{40}{75}{D}{E}{F}\qlab{E}{D}{F}{.7}{$40^\circ$}\qlab{D}{E}{F}{.3}{$75^\circ$}\path(D)--(F)node[midway,above left,inner sep=1pt]{9};\end{scope}\end{tikzpicture}}
+\ex{$\angle A\cong\angle D$, $\angle C\cong\angle F$, $\qs{BC}\cong\qs{EF}$. A student writes ``ASA.'' What is wrong?}{
+\text{between }\angle A\text{ and }\angle C\text{ is }\qs{AC} & Use the letters of the two angles.\\
+\qs{BC}\text{ is not between them} & The test is AAS.}
 
 \skill{Find the missing part}
 \ex{$\angle A\cong\angle D$, $\angle B\cong\angle E$, $AB=4x-3$, $DE=2x+9$. Find $x$ so that $\qt{ABC}\cong\qt{DEF}$.}{
@@ -41,6 +44,11 @@ ST=9 & $\qs{PQ}$ matches $\qs{ST}$. Then ASA works.}
 \qm E=180^\circ-35^\circ-65^\circ=80^\circ & Find the third angle first.\\
 \angle A\cong\angle D,\ \qs{AB}\cong\qs{DE},\ \angle B\cong\angle E & Angle, side between, angle.\\
 \qt{ABC}\cong\qt{DEF} & ASA}
+\ex{$\angle A\cong\angle D$, $\angle B\cong\angle E$, $BC=5x-4$, $EF=3x+10$. Find $x$ so that $\qt{ABC}\cong\qt{DEF}$. Name the test.}{
+5x-4=3x+10 & The matching sides must be equal.\\
+2x=14,\quad x=7 & Subtract $3x$. Add 4. Divide by 2.\\
+BC=5(7)-4=31 & Check: $3(7)+10=31$.\\
+\text{AAS} & $\qs{BC}$ is not between $\angle A$ and $\angle B$.}
 
 \skill{Prove it}
 \exfig{Given: $\qs{AD}$ bisects $\angle BAC$, $\angle B\cong\angle C$. Prove: $\qt{ABD}\cong\qt{ACD}$.}{\qhead
@@ -63,6 +71,11 @@ ST=9 & $\qs{PQ}$ matches $\qs{ST}$. Then ASA works.}
 5.\ \angle3\cong\angle4 & Alternate interior angles (A)\\
 6.\ \qt{ABC}\cong\qt{CDA} & ASA}{\begin{tikzpicture}[qpic]\coordinate(A)at(0,0);\coordinate(B)at(3,0);\coordinate(C)at(3.9,2);\coordinate(D)at(.9,2);\draw[navy](A)--(B)--(C)--(D)--cycle(A)--(C);
 \node[below]at(A){$A$};\node[below]at(B){$B$};\node[above]at(C){$C$};\node[above]at(D){$D$};\node at(1,.25){1};\node at(2.9,1.75){2};\node at($(C)+(236:.75)$){3};\node at($(A)+(47:.62)$){4};\end{tikzpicture}}
+\exfig{Given: $\angle B\cong\angle C$, $\qs{AE}\cong\qs{DE}$. Prove: $\qt{AEB}\cong\qt{DEC}$.}{\qhead
+1.\ \angle B\cong\angle C & Given (A)\\
+2.\ \angle AEB\cong\angle DEC & Vertical angles (A)\\
+3.\ \qs{AE}\cong\qs{DE} & Given (S)\\
+4.\ \qt{AEB}\cong\qt{DEC} & AAS}{\qcross{\path[qt1](A)--(E);\path[qt1](E)--(D);\qarc{A}{B}{C}\qarc{D}{C}{B}}}
 
 \story{vol3/11-068}{Volume 3, entry 68}
 \begin{practice}

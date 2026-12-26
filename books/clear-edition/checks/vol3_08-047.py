@@ -11,3 +11,5 @@ assert bis(5*x-12,3*x+10)==(11,86) and bis(4*x+3,6*x-11)==(7,62)
 assert 90/2==45 and 34+52==86 and 91-29==62 and 124/2==62 and 180-112==68 and (180-84)/2==48
 assert part(2*x+10,3*x,140)==(26,62,78) and part(4*x+1,2*x+8,75)==(11,45,30)
 assert bis(3*x+5,5*x-11)==(8,58) and bis(7*x-6,4*x+18)==(8,100)
+# added examples
+assert 360/12*5==150 and 2*41==82

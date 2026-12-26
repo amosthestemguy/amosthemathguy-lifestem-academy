@@ -1,0 +1,88 @@
+\topic{5.3}{Factorials}
+
+\begin{definitions}
+\defn{Factorial}{For a whole number $n\geq1$, \; $n!=n(n-1)(n-2)\cdots3\cdot2\cdot1$. \; Read ``$n$ factorial.''}{}
+\defn{Zero factorial}{$0!=1$. It is defined this way so that the pattern and the formulas keep working.}{}
+\defn{The step rule}{$n!=n\cdot(n-1)!$ \; For example, $7!=7\cdot6!$.}{}
+\end{definitions}
+
+\key{Never multiply everything out if you can cancel. Write the larger factorial down to the smaller one. Then cancel.}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.3}\begin{tabular}{@{}l*{9}{c}@{}}\toprule $n$&0&1&2&3&4&5&6&7&8\\ $n!$&1&1&2&6&24&120&720&5,040&40,320\\\bottomrule\end{tabular}\end{center}
+
+\skill{Evaluate}
+\ex{Evaluate $6!$.}{
+6\cdot5\cdot4\cdot3\cdot2\cdot1 & Multiply every whole number from 6 down to 1.\\
+30\cdot12\cdot2=720 & $6\cdot5=30$, \; $4\cdot3=12$, \; $2\cdot1=2$}
+\ex{Evaluate $3!+4!$. Is it equal to $7!$?}{
+3!+4!=6+24=30 & Find each factorial first. Then add.\\
+7!=5{,}040 & Not equal. You cannot add the numbers inside.}
+\ex{Evaluate $2\cdot 5!$ and $(2\cdot5)!$.}{
+2\cdot120=240 & The factorial belongs to 5 only.\\
+10!=3{,}628{,}800 & Parentheses first: $2\cdot5=10$.}
+
+\skill{Quotients: cancel first}
+\ex{Evaluate $\dfrac{9!}{7!}$.}{
+\rule[-11pt]{0pt}{30pt}\dfrac{9\cdot8\cdot7!}{7!} & Write $9!$ down to $7!$ and stop.\\
+9\cdot8=72 & Cancel $7!$.}
+\ex{Evaluate $\dfrac{8!}{5!\,3!}$.}{
+\rule[-11pt]{0pt}{30pt}\dfrac{8\cdot7\cdot6\cdot5!}{5!\cdot3!} & Write $8!$ down to $5!$, the larger one on the bottom.\\
+\rule[-11pt]{0pt}{30pt}\dfrac{8\cdot7\cdot6}{6}=56 & Cancel $5!$. Then $3!=6$.}
+\ex{Evaluate $\dfrac{100!}{98!}$.}{
+100\cdot99=9{,}900 & A calculator cannot hold $100!$. Cancel by hand.}
+\ex{A student writes $\dfrac{8!}{4!}=2!$. What is wrong?}{
+\rule[-11pt]{0pt}{30pt}\dfrac{8\cdot7\cdot6\cdot5\cdot4!}{4!}=1{,}680 & Cancel equal factors, not the numbers 8 and 4.}
+
+\skill{With letters}
+\ex{Simplify $\dfrac{(n+1)!}{(n-1)!}$.}{
+(n+1)!=(n+1)\cdot n\cdot(n-1)! & Go down by 1 each time: $n+1$, $n$, $n-1$.\\
+\rule[-11pt]{0pt}{30pt}\dfrac{(n+1)\,n\,(n-1)!}{(n-1)!}=n(n+1) & Cancel $(n-1)!$. Check $n=3$: $\frac{4!}{2!}=12=3\cdot4$.}
+\ex{Simplify $\dfrac{n!+(n+1)!}{n!}$.}{
+\rule[-11pt]{0pt}{30pt}\dfrac{n!+(n+1)\,n!}{n!} & Write $(n+1)!$ as $(n+1)\cdot n!$.\\
+1+(n+1)=n+2 & Divide each part by $n!$.}
+\ex{Solve $\dfrac{n!}{(n-2)!}=42$.}{
+n(n-1)=42 & Cancel $(n-2)!$.\\
+n^2-n-42=0 & Get 0 on one side.\\
+(n-7)(n+6)=0 & Factor.\\
+n=7 & $n=-6$ is not possible: a factorial needs a whole number.}
+
+\skill{Factors of a factorial}
+\ex{Factor and simplify: \; $10!-9!$}{
+10\cdot9!-9! & Write both with $9!$.\\
+9!\,(10-1)=9\cdot9! & Take out the common factor $9!$.}
+\ex{How many zeros are at the end of $20!$?}{
+10=2\cdot5 & Each pair of 2 and 5 makes one zero. There are plenty of 2s.\\
+5,\ 10,\ 15,\ 20 & Count the 5s: one in each number.\\
+4 & $20!=2{,}432{,}902{,}008{,}176{,}640{,}000$}
+\ex{Which equals $\dfrac{(n+2)!}{n!}$? \; (A) 2 \quad (B) $2!$ \quad (C) $n^2+3n+2$ \quad (D) $n^2+2$}{
+(n+2)(n+1) & Cancel $n!$.\\
+n^2+3n+2 & Multiply (FOIL). Check $n=1$: $\frac{3!}{1!}=6=1+3+2$.\\
+\text{(C)} & }
+
+\world{A bookshelf}{open-book}{In how many orders can 5 different books stand on a shelf?}{There are 5 choices for the first place, then 4, 3, 2 and 1. So $5!=120$ orders.}
+\storynote{In 1808 the French mathematician Christian Kramp used the sign $n!$. He wanted a short way to write products that appear again and again.}{A computer that plans delivery routes meets factorials. With only 15 stops there are $15!$ orders, more than one trillion.}
+
+\begin{practice}
+\pr{Evaluate $4!$.}{24}
+\pr{Evaluate $0!+1!+2!$.}{4}
+\pr{Evaluate $5!-3!$.}{114}
+\pr{Evaluate $(6-2)!$.}{24}
+\pr{Evaluate $\dfrac{12!}{10!}$.}{132}
+\pr{Evaluate $\dfrac{9!}{6!\,3!}$.}{84}
+\pr{Evaluate $\dfrac{50!}{49!}$.}{50}
+\pr{Evaluate $\dfrac{6!}{(6-4)!}$.}{360}
+\pr{Simplify $\dfrac{n!}{(n-1)!}$.}{$n$}
+\pr{Simplify $\dfrac{(n+3)!}{(n+2)!}$.}{$n+3$}
+\pr{Simplify $\dfrac{(n+1)!-n!}{n!}$.}{$n$}
+\pr{Solve $\dfrac{n!}{(n-1)!}=15$.}{$n=15$}
+\pr{Solve $\dfrac{(n+1)!}{(n-1)!}=56$.}{$n=7$}
+\pr{How many zeros are at the end of $30!$?}{7}
+\pr{Evaluate $\dfrac{10!}{8!\,2!}$. \opts{45}{5}{90}{1}}{A}
+\pr{Which is equal to $8!$? \opts{$4!\cdot2!$}{$8\cdot7$}{$5!+3!$}{$8\cdot7!$}}{D}
+\pr{Simplify $\dfrac{n!}{(n-2)!}$. \opts{$n^2-2n$}{$n^2-n$}{$\frac{n}{n-2}$}{$2$}}{B}
+\pr{Which is equal to $7!+6!$? \opts{$2\cdot7!$}{$7\cdot6!$}{$8\cdot6!$}{$13!$}}{C}
+\pr{Which is \emph{not} equal to 1? \opts{$1!$}{$\frac{4!}{4!}$}{$0!$}{$2!$}}{D}
+\pr{$\dfrac{(2n)!}{(2n-1)!}$ equals \opts{$2n$}{$n$}{$2$}{$2n-1$}}{A}
+\pr{What is the greatest power of 2 that divides $6!$? \opts{8}{16}{32}{64}}{B}
+\pr{If $\dfrac{n!}{3!\,(n-3)!}=20$, then $n$ is \opts{20}{7}{6}{5}}{C}
+\end{practice}

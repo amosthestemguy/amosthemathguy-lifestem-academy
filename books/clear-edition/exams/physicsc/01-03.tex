@@ -1,0 +1,108 @@
+\input{exams/physicsc/pc}
+\topic{1.3}{Position, Velocity, and Acceleration}
+
+\begin{definitions}
+\defn{Displacement}{The change in position, $\Delta x=x-x_0$. It can be negative.}{}
+\defn{Average velocity}{Displacement divided by time, $v\inb{avg}=\dfrac{\Delta x}{\Delta t}$.}{}
+\defn{Instantaneous velocity}{The velocity at one moment, $v=\dfrac{dx}{dt}$. Speed is its size.}{}
+\defn{Acceleration}{The rate of change of velocity, $a=\dfrac{dv}{dt}=\dfrac{d^2x}{dt^2}$.}{}
+\end{definitions}
+
+\key{Go down with derivatives: $x\to v\to a$. Go back up with integrals: $\displaystyle v=v_0+\int_0^t a\,dt$ and $\displaystyle x=x_0+\int_0^t v\,dt$.}
+
+\skill{Average velocity and average speed}
+\fx{A runner goes 60 m east in 8 s, then 20 m west in 4 s. Find the average velocity and the average speed.}{
+\text{east is }+ & \dr Choose a positive direction.\\
+\Delta x=60-20=40\un{m} & \kn Displacement: end minus start\\
+v\inb{avg}=\frac{\Delta x}{\Delta t} & \lw\\
+=\frac{40}{8+4}=3.3\un{m/s}\text{ east} & \nm Use the total time.\\
+\text{speed}\inb{avg}=\frac{60+20}{12}=6.7\un{m/s} & Speed uses the whole path.\\
+6.7>3.3 & \ck Average speed is never less than the size of average velocity.}{\begin{tikzpicture}[scale=.052]\draw[ld,-Stealth](-4,0)--(72,0)node[lb,right]{$x$};\foreach\x in{0,20,40,60}\draw[ld](\x,-1.5)--(\x,1.5)node[lb,below=6pt]{\x};\draw[vv](0,9)--(60,9);\draw[vv](60,15)--(40,15);\node[lb] at (30,14){60 m};\node[lb] at (50,20){20 m};\draw[F](0,-14)--(40,-14);\node[lb] at (20,-20){$\Delta x$};\end{tikzpicture}}
+%! 3.3 ~ 40/12; 6.7 ~ 80/12
+\ex{A car goes 30 km at 60 km/h, then 30 km at 30 km/h. Find its average speed.}{
+t_1=\frac{30}{60}=0.5\un{h},\quad t_2=\frac{30}{30}=1.0\un{h} & Find each time first.\\
+\frac{60}{1.5}=40\un{km/h} & Total distance over total time\\
+\frac{60+30}{2}=45\ \text{is wrong} & The car spends more time at the lower speed.}
+
+\skill{From position to velocity to acceleration}
+\ex{A cart has $x=t^3-6t^2+9t$ (m, s). Find $v$ and $a$ at $t=2$ s. Is the cart speeding up or slowing down?}{
+x=t^3-6t^2+9t & \kn The position function\\
+v=\frac{dx}{dt}=3t^2-12t+9 & \lw Velocity is the first derivative.\\
+a=\frac{dv}{dt}=6t-12 & Acceleration is the derivative of $v$.\\
+v(2)=12-24+9=-3\un{m/s} & \nm It moves in the negative direction.\\
+a(2)=12-12=0 & At this moment $v$ is not changing.\\
+\text{neither} & \ck Same signs of $v$ and $a$: speeding up. Opposite signs: slowing down. Here $a=0$.}
+%! t=sp.Symbol('t'); X=t**3-6*t**2+9*t; -3 ~ diff(X,t).subs(t,2); 0 ~ diff(X,t,2).subs(t,2)
+\fx{For the same cart, when is it at rest? How far does it travel from $t=0$ to $t=3$ s?}{
+3t^2-12t+9=0 & At rest means $v=0$.\\
+3(t-1)(t-3)=0 & Factor.\\
+t=1\un{s},\ t=3\un{s} & The cart turns around at each one.\\
+x(0)=0,\ x(1)=4,\ x(3)=0 & Find the position at each turn.\\
+4+4=8\un{m} & Distance: add each part. The displacement is 0.}{\gr[xmin=0,xmax=3.9,ymin=0,ymax=5,xtick={1,2,3},ytick={2,4}]{$t$ (s)}{$x$ (m)}{\addplot[navy,domain=0:3.7]{x^3-6*x^2+9*x};\addplot[only marks,mark=*,mark size=1.6pt,orange]coordinates{(1,4)(3,0)};}}
+%! assert [X.subs(t,q) for q in (0,1,3)]==[0,4,0]; assert sp.solve(diff(X,t),t)==[1,3]
+
+\skill{From acceleration back to position}
+\ex{A rocket sled starts from rest at $x=0$ with $a=6t$ (m/s\textsuperscript{2}). Find its velocity and position at $t=4$ s.}{
+a=6t,\ v_0=0,\ x_0=0 & \kn The rule for $a$ and two starting values\\
+v=v_0+\int_0^t a\,dt & \lw Acceleration is not constant, so use the integral.\\
+v=\int_0^t6t\,dt=3t^2 & \sv\\
+x=x_0+\int_0^t3t^2\,dt=t^3 & Integrate once more.\\
+v(4)=48\un{m/s},\quad x(4)=64\un{m} & \nm\\
+\frac{d^2}{dt^2}t^3=6t & \ck Two derivatives give $a$ back.}
+%! 48 ~ 3*4**2; 64 ~ 4**3
+\ex{A boat with $v_0=5$ m/s has $a=2-t$ (m/s\textsuperscript{2}). Find its greatest velocity.}{
+a=0\Rightarrow t=2\un{s} & $v$ is greatest where its derivative is 0.\\
+v=5+\int_0^t(2-t)\,dt=5+2t-\tfrac12t^2 & Do not forget $v_0$.\\
+v(2)=5+4-2=7\un{m/s} & }
+%! 7 ~ 5+quad(lambda q:2-q,[0,2])
+\ex{A ball in oil has $v=0.8\left(1-e^{-5t}\right)$ (m/s). How far does it fall in 1.0 s?}{
+\Delta y=\int_0^{1}0.8\left(1-e^{-5t}\right)dt & Distance is the integral of velocity.\\
+=0.8\left[t+\tfrac15e^{-5t}\right]_0^1 & $\int e^{-5t}dt=-\frac15e^{-5t}$\\
+=0.8\left(1+0.0013-0.2\right)=0.64\un{m} & \ck A little less than $0.8(1.0)$, because it started slowly.}
+%! 0.64 ~ quad(lambda q:.8*(1-exp(-5*q)),[0,1]); 0.0013 ~ .2*exp(-5)
+\ex{(Exam style) Acceleration depends on position: $a=-9x$ (m/s\textsuperscript{2}). At $x=0$ the speed is 6 m/s. Where does it stop?}{
+a=\frac{dv}{dt}=\frac{dv}{dx}\frac{dx}{dt}=v\frac{dv}{dx} & \lw The chain rule changes $dt$ into $dx$.\\
+\int_6^0v\,dv=\int_0^{X}-9x\,dx & Separate and integrate.\\
+-18=-\tfrac92X^2 & $\int_6^0v\,dv=0-\frac{36}{2}$\\
+X=2\un{m} & }
+%! assert abs(-18+4.5*4)<1e-9
+
+\skill{Use a table}
+\ex{A motion sensor gives $x$ = 1.20, 1.52, 1.92 m at $t$ = 0.10, 0.20, 0.30 s. Estimate $v$ at 0.20 s.}{
+v\approx\frac{1.92-1.20}{0.30-0.10} & Use the points on both sides.\\
+=3.6\un{m/s} & A short time interval gives a good estimate.}
+%! 3.6 ~ (1.92-1.2)/.2
+\ex{From the same table, estimate the acceleration.}{
+v_{0.15}=\frac{0.32}{0.10}=3.2,\ v_{0.25}=\frac{0.40}{0.10}=4.0 & The velocity in each gap belongs to its middle time.\\
+a\approx\frac{4.0-3.2}{0.10}=8\un{m/s^2} & Change in velocity over time}
+%! 3.2 ~ .32/.1; 8 ~ (4-3.2)/.1
+
+\world{High-speed train, Japan}{bullet-train}{A train brakes with $a=-0.50-0.010t$ (m/s\textsuperscript{2}) from 80 m/s. What is its speed after 60 s?}{$v=80-0.50(60)-0.005(60)^2=80-30-18=32$ m/s.}
+%! 32 ~ 80+quad(lambda q:-.5-.01*q,[0,60])
+\storynote{In the 1300s scholars at Merton College, Oxford, stated how to find distance when speed changes evenly. Galileo Galilei tested the idea with rolling balls and published it in 1638.}{A phone finds your walking speed by adding up readings from a tiny acceleration sensor.}
+
+\begin{practice}
+\pr{A dog runs 40 m north in 5 s, then 10 m south in 5 s. Find its average velocity.}{3 m/s north}
+\pr{Find the dog's average speed.}{5 m/s}
+\pr{$x=5t^2-2t$. Find $v$ at $t=3$ s.}{28 m/s}
+\pr{$x=2t^3$. Find $a$ at $t=1.5$ s.}{18 m/s\textsuperscript{2}}
+\pr{$x=t^2-8t+3$. When is the object at rest?}{4 s}
+\pr{$a=4t$ and $v_0=3$ m/s. Find $v$ at $t=2$ s.}{11 m/s}
+\pr{$v=3t^2$ and $x_0=2$ m. Find $x$ at $t=2$ s.}{10 m}
+\pr{$x=4\cos(2t)$. Find the greatest speed.}{8 m/s}
+\pr{$a=12t^2$, starting from rest. Find the distance covered in 2 s.}{16 m}
+\pr{$v=10e^{-2t}$. Find the total distance covered as $t\to\infty$.}{5 m}
+\pr{$v=t^2-4t+3$. Find the acceleration at the first moment of rest.}{$-2$ m/s\textsuperscript{2}}
+%! 3 ~ 30/10; 5 ~ 50/10; 28 ~ 10*3-2; 18 ~ 12*1.5; 11 ~ 3+2*4; 10 ~ 2+8; 8 ~ 4*2; 16 ~ 2**4; 5 ~ 10/2; -2 ~ 2*1-4
+\pr{$x=t^3-3t$. At $t=0.5$ s the object is \opts{moving in the $-x$ direction and speeding up}{moving in the $+x$ direction and slowing down}{moving in the $-x$ direction and slowing down}{at rest}}{C. $v=-2.25$ and $a=+3$ have opposite signs.}
+%! -2.25 ~ 3*.25-3; 3 ~ 6*.5
+\pr{An object has $a=0$ and $v\ne0$. It is \opts{moving at constant velocity}{turning around}{at rest}{speeding up}}{A}
+\pr{A ball thrown up is at its highest point. There \opts{$v$ is up and $a$ is down}{$v=0$ and $a=0$}{$v$ is down and $a=0$}{$v=0$ and $a$ is down}}{D. Gravity never turns off.}
+\pr{$v=6t-3t^2$. The displacement from $t=0$ to $t=2$ s is \opts{8 m}{4 m}{0}{12 m}}{B. $3t^2-t^3$ at 2 is $12-8$.}
+%! 4 ~ quad(lambda q:6*q-3*q*q,[0,2])
+\pr{You walk 3 m east, then 4 m north in 5 s. The size of your average velocity is \opts{1.0 m/s}{0.2 m/s}{7.0 m/s}{1.4 m/s}}{A. The displacement is 5 m.}
+\pr{Which always equals $a$? \opts{$\frac{dx}{dt}$}{$v\,\frac{dv}{dx}$}{$\frac{x}{t^2}$}{$\frac{v}{t}$}}{B. Chain rule. $\frac vt$ works only from rest with constant $a$.}
+\pr{Constants $A$ and $B$ make $x=At^3+B$. The unit of $A$ is \opts{m\,s\textsuperscript{3}}{m/s}{m}{m/s\textsuperscript{3}}}{D. $At^3$ must be in meters.}
+\pr{$a=kt$ from rest. The distance covered depends on time as \opts{$t$}{$t^4$}{$t^3$}{$t^2$}}{C. Integrate twice: $\frac16kt^3$.}
+\pr{Displacement is zero, but distance is not. The object \opts{had constant velocity}{moved in a straight line without turning}{came back to its start}{never moved}}{C}
+\end{practice}

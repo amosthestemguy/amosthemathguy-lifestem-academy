@@ -1,0 +1,83 @@
+\providecommand{\ec}[2]{\begin{tikzpicture}[font=\footnotesize,scale=.9]#1#2\end{tikzpicture}}
+\topic{8.5}{Counterexamples and Valid Arguments}
+
+\begin{definitions}
+\defn{Counterexample}{One example that makes the hypothesis true and the conclusion false. It proves that a statement is false.}{}
+\defn{Argument}{Some statements, called premises, and a conclusion that is said to follow from them.}{}
+\defn{Valid argument}{An argument in which the conclusion must be true whenever all the premises are true.}{}
+\defn{Fallacy}{An argument that looks right but is not valid.}{}
+\end{definitions}
+
+\key{One counterexample is enough to show that an ``all'' statement is false. Many examples do not prove that it is true.\\
+\textbf{Valid} means that the conclusion \emph{follows}. It does not mean that the premises are true.}
+
+\skill{Find a counterexample}
+\ex{Find a counterexample: ``All prime numbers are odd.''}{
+\text{prime and not odd} & The counterexample must fit the first part and break the second.\\
+2 & 2 is prime, and it is even.}
+\ex{Find a counterexample: ``If $x^2>4$, then $x>2$.''}{
+x^2>4\text{ true},\;x>2\text{ false} & We need both at the same time.\\
+x=-3 & $(-3)^2=9>4$, but $-3$ is not greater than 2.}
+\ex{Is $x=1$ a counterexample to ``If $x^2>4$, then $x>2$''?}{
+1^2=1\not>4 & The hypothesis is false.\\
+\text{no} & A counterexample must make the hypothesis true.}
+\ex{Find a counterexample: ``$a-b=b-a$ for all numbers.''}{
+5-3=2,\quad3-5=-2 & $a=5$, $b=3$}
+
+\skill{Four argument forms}
+\begin{center}\renewcommand{\arraystretch}{1.2}\begin{tabular}{|l|l|l|l|}\hline\rowcolor{tint}\textbf{Valid}&\textbf{Valid}&\textbf{Not valid}&\textbf{Not valid}\\\hline $p\to q$&$p\to q$&$p\to q$&$p\to q$\\ $p$&$\sim q$&$q$&$\sim p$\\\hline So $q$&So $\sim p$&So $p$&So $\sim q$\\\hline {\small use the statement}&{\small use the contrapositive}&{\small uses the converse}&{\small uses the inverse}\\\hline\end{tabular}\end{center}
+\ex{Is this valid? If a number ends in 5, then 5 divides it. 85 ends in 5. So 5 divides 85.}{
+p\to q,\quad p,\quad\text{so }q & Name the parts. $p$: ends in 5. $q$: 5 divides it.\\
+\text{valid} & The premise says $p$ is true, so $q$ must be true.}
+\ex{Is this valid? If it is a rose, then it has a stem. This has a stem. So it is a rose.}{
+p\to q,\quad q,\quad\text{so }p & $p$: a rose. $q$: a stem.\\
+\text{not valid} & A tulip has a stem too. This uses the converse.}
+\ex{Is this valid? If Ada trains, then she is tired. She is not tired. So she did not train.}{
+p\to q,\quad\sim q,\quad\text{so }\sim p & \\
+\text{valid} & It uses the contrapositive.}
+\ex{Is this valid? If it rains, the road is wet. It did not rain. So the road is not wet.}{
+p\to q,\quad\sim p,\quad\text{so }\sim q & \\
+\text{not valid} & Somebody may have washed the road.}
+\ex{Is this valid? $p\to q$ and $q\to r$. So $p\to r$.}{
+\text{valid} & A chain. If $p$, then $q$, and then $r$.}
+\ex{Is this valid? The key is in the box or in the bag. It is not in the box. So it is in the bag.}{
+p\vee q,\quad\sim p,\quad\text{so }q & \\
+\text{valid} & One part of a true ``or'' must be true.}
+
+\skill{Test with circles}
+\exfig{All dogs are animals. Rex is a dog. So Rex is an animal. Valid?}{
+\text{Dogs inside Animals} & ``All $A$ are $B$'': draw $A$ inside $B$.\\
+\text{Rex inside Dogs} & Put the point in.\\
+\text{valid} & Then Rex must be inside Animals.}{\ec{\draw[navy,thick](0,0)ellipse(1.9 and 1.15);\draw[navy,thick,fill=side!18](-.5,-.15)circle(.75);}{\node at(-.5,.3){Dogs};\node at(1.05,.6){Animals};\fill[orange](-.55,-.3)circle(2pt)node[below,black]{Rex};}}
+\exfig{All dogs are animals. Tom is an animal. So Tom is a dog. Valid?}{
+\text{Tom inside Animals} & He may be inside or outside Dogs.\\
+\text{not valid} & One picture where it fails is enough.}{\ec{\draw[navy,thick](0,0)ellipse(1.9 and 1.15);\draw[navy,thick,fill=side!18](-.7,-.1)circle(.7);}{\node at(-.7,-.1){Dogs};\node at(.95,.62){Animals};\fill[orange](.8,-.25)circle(2pt)node[below,black]{Tom};}}
+\ex{(Exam style) All cars have wings. A van is a car. So a van has wings. Is the argument valid?}{
+\text{valid} & The conclusion follows from the premises. The first premise is false, but that does not change the form.}
+
+\world{A doctor's reasoning}{stethoscope}{``If a person has the flu, then the person has a fever. This patient has a fever. So this patient has the flu.'' Is the argument valid?}{No. It has the form $p\to q$, $q$, so $p$. Many other illnesses give a fever, so the doctor orders a test.}
+\storynote{Aristotle, in Greece about 350 BC, was the first person we know of who listed which forms of argument are valid.}{Judges, doctors and scientists check if a conclusion really follows from the facts.}
+
+\begin{practice}
+\pr{Find a counterexample: ``All multiples of 3 are odd.''}{6 (any even multiple of 3)}
+\pr{Find a counterexample: ``If $x<5$, then $x^2<25$.''}{$x=-6$ (any $x\le-5$)}
+\pr{Find a counterexample: ``The sum of two primes is even.''}{$2+3=5$}
+\pr{Find a counterexample: ``$|x|=x$ for every number $x$.''}{$x=-1$ (any negative number)}
+\pr{Find a counterexample: ``If a figure has 4 equal sides, then it is a square.''}{a rhombus that has no right angles}
+\pr{Valid or not? If I read, I learn. I read. So I learn.}{valid}
+\pr{Valid or not? If it is gold, it is heavy. It is heavy. So it is gold.}{not valid}
+\pr{Valid or not? If the shop is open, the light is on. The light is off. So the shop is not open.}{valid}
+\pr{Valid or not? If he is a pilot, he can fly. He is not a pilot. So he cannot fly.}{not valid}
+\pr{Valid or not? We go by bus or by train. We do not go by train. So we go by bus.}{valid}
+\pr{All squares are rectangles. All rectangles have 4 sides. What follows about squares?}{All squares have 4 sides.}
+\pr{No birds are fish. All trout are fish. What follows about trout?}{No trout are birds.}
+\pr{Which is a counterexample to ``If $n$ is prime, then $n+2$ is prime''? \opts{$n=3$}{$n=7$}{$n=5$}{$n=8$}}{B. 7 is prime but 9 is not. 8 is not prime.}
+\pr{Which is a counterexample to ``$\sqrt{x^2}=x$''? \opts{$x=4$}{$x=0$}{$x=1$}{$x=-4$}}{D}
+\pr{$p\to q$ and $\sim q$. A valid conclusion is \opts{$p$}{$q$}{$\sim p$}{none}}{C}
+\pr{$p\to q$ and $q$. A valid conclusion is \opts{$p$}{none about $p$}{$\sim p$}{$\sim q$}}{B}
+\pr{$p\to q$ and $q\to r$ and $p$. A valid conclusion is \opts{$r$}{$\sim r$}{$\sim q$}{$r\to p$}}{A}
+\pr{How many counterexamples are needed to show that an ``all'' statement is false? \opts{2}{10}{1}{all of them}}{C}
+\pr{All cooks can bake. Lee cannot bake. Then \opts{Lee is a cook.}{Lee is not a cook.}{Lee can cook.}{No cooks can bake.}}{B}
+\pr{Some students play chess. Kim is a student. Then \opts{Kim plays chess.}{Kim does not play chess.}{All students play chess.}{Kim may play chess.}}{D}
+\pr{An argument is valid when \opts{\mbox{the conclusion follows}}{\mbox{the premises are true}}{\mbox{the conclusion is true}}{\mbox{it has examples}}}{A}
+\end{practice}

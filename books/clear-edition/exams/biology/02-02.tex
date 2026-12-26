@@ -1,0 +1,93 @@
+\input{exams/biology/bio}
+\topic{2.2}{Prokaryotic and Eukaryotic Cells}
+
+\begin{definitions}
+\defn{Prokaryotic cell}{A cell with no nucleus and no membrane-bound organelles. Bacteria and archaea are prokaryotes.}{}
+\defn{Eukaryotic cell}{A cell with a nucleus and membrane-bound organelles. Animals, plants, fungi and protists have these cells.}{}
+\defn{Nucleoid}{The region of a prokaryotic cell where its DNA is found.}{}
+\defn{Plasmid}{A small ring of extra DNA in a bacterium.}{}
+\defn{Endosymbiosis}{One living thing living inside another. The \emph{endosymbiotic theory} says that mitochondria and chloroplasts came from bacteria that lived inside larger cells.}{}
+\end{definitions}
+
+\key{All cells have a membrane, cytosol, DNA and ribosomes. Only eukaryotic cells have a nucleus and membrane-bound organelles.}
+
+\skill{Tell them apart}
+\bfig[.44]{Is this cell prokaryotic or eukaryotic? How do you know?}{
+The DNA is a loop with no membrane around it. & So there is no nucleus.\\
+It has ribosomes but no mitochondria. & Ribosomes have no membrane, so any cell can have them.\\
+Prokaryotic & This is a bacterium.\\
+The plasmid carries a few extra genes. & Often genes that resist antibiotics}{\begin{tikzpicture}[scale=.88]
+\draw[line width=3pt,c6,fill=tint,rounded corners=20pt](-2.2,-.95)rectangle(2.2,.95);\draw[thick,navy,rounded corners=17pt](-2.06,-.81)rectangle(2.06,.81);
+\draw[very thick,c4] plot[smooth cycle,tension=.9] coordinates{(-.9,.2)(-.3,.45)(.1,.05)(.6,.4)(.9,-.05)(.3,-.35)(-.2,-.1)(-.7,-.3)};\draw[thick,c0](1.45,.2)circle(.17);
+\foreach \x/\y in {-1.6/.3,-1.4/-.4,-1.1/.55,1.2/-.5,.0/-.6,1.6/-.25,-1.7/-.05}\fill[c2](\x,\y)circle(.05);
+\draw[thick,navy] plot[smooth,domain=2.2:3.4,samples=30](\x,{.13*sin(600*(\x-2.2))});
+\node[lb](a) at (-1.6,1.5){cell wall};\draw[ld](a)--(-1.5,.98);\node[lb](b) at (.1,1.5){DNA loop};\draw[ld](b)--(.2,.2);\node[lb](c) at (1.6,1.5){plasmid};\draw[ld](c)--(1.47,.4);\node[lb](d) at (-1.3,-1.45){ribosome};\draw[ld](d)--(-1.38,-.48);\node[lb](e) at (3,-.6){flagellum};\draw[ld](e)--(2.9,-.1);\node[lb](f) at (.8,-1.45){membrane};\draw[ld](f)--(.9,-.83);\end{tikzpicture}}
+\bx{Fill in the table.}{
+\begin{tabular}{@{}lll@{}}&\textbf{Prokaryote}&\textbf{Eukaryote}\\nucleus&no&yes\\DNA&one loop&several lines\\ribosomes&smaller&larger\\usual size&1--10 $\mu$m&10--100 $\mu$m\end{tabular} & The DNA of most prokaryotes is one circular chromosome. $\mu$m means micrometer: one thousandth of a millimeter.}
+\bx{A cell has DNA, ribosomes, a cell wall and a nucleus. Could it be a bacterium? A plant? An animal?}{
+Not a bacterium & It has a nucleus.\\
+Not an animal & Animal cells have no cell wall.\\
+A plant or a fungus & Both have walls and nuclei.}
+\bx{What are the wall materials of bacteria, plants and fungi?}{
+Bacteria: peptidoglycan & Sugars linked by short chains of amino acids\\
+Plants: cellulose & \\
+Fungi: chitin & Archaea have walls without peptidoglycan.}
+\bx{Penicillin stops bacteria from building peptidoglycan. Why does it not harm your cells?}{
+Your cells have no cell wall. & No peptidoglycan, so there is no target.\\
+Bacteria with weak walls burst. & Water flows in, and the wall cannot hold.}
+\bx{Bacteria have no mitochondria. How do they make ATP by respiration?}{
+They use their own cell membrane. & The needed proteins sit in it.\\
+In eukaryotes these proteins sit in the inner membrane of mitochondria. & This is a clue for the next skill.}
+
+\skill{Where organelles came from}
+\bfig[.46]{What does the endosymbiotic theory say?}{
+A larger cell took in a small bacterium that could use oxygen. & It was not digested.\\
+Both gained. & The guest got food and shelter. The host got ATP.\\
+Over time it became the mitochondrion. & Neither could live alone any more.\\
+Later some took in bacteria that did photosynthesis. & These became chloroplasts.}{\begin{tikzpicture}[scale=.78]
+\draw[thick,navy,fill=tint](0,0)circle(.95);\draw[thick,navy,fill=c3!18](-.3,.25)circle(.35);\draw[thick,c4,fill=c4!25](1.35,-.75)ellipse(.35 and .2);\draw[ar](1.05,-.6)--(.55,-.35);
+\draw[ar](1.8,0)--(2.5,0);\draw[thick,navy,fill=tint](3.6,0)circle(.95);\draw[thick,navy,fill=c3!18](3.3,.25)circle(.35);\draw[thick,c4,fill=c4!25](3.85,-.4)ellipse(.35 and .2);\draw[navy](3.85,-.4)ellipse(.45 and .29);
+\node[lb] at (0,1.25){host cell};\node[lb](q) at (1.6,-1.5){bacterium that uses \ce{O2}};\draw[ld](q)--(1.38,-.97);\node[lb] at (3.6,1.25){two membranes};\draw[ld](3.9,1.05)--(4,-.13);\end{tikzpicture}}
+\bx{Give four facts that support the theory.}{
+1. They have two membranes. & The outer one could come from the host when it took the bacterium in.\\
+2. They have their own DNA, in a loop. & Like bacteria\\
+3. Their ribosomes are like those of bacteria. & So some antibiotics slow them.\\
+4. They split in two on their own. & Like bacteria. The cell cannot build new ones from nothing.}
+\bx{Why do scientists think mitochondria came before chloroplasts?}{
+Nearly all eukaryotes have mitochondria or traces of them. & Animals, fungi, plants, protists\\
+Only some have chloroplasts. & So the chloroplast guest came later, into a cell that already had mitochondria.}
+\bx{How did the nucleus and ER form, by the usual hypothesis?}{
+The cell membrane folded inward. & Pockets pinched off.\\
+A double layer closed around the DNA. & The nucleus has two membranes too, and it joins the ER.}
+\bx{(Exam style) A drug blocks bacterial ribosomes only. Patients who take high doses for a long time make less ATP. Explain.}{
+Mitochondria have ribosomes like those of bacteria. & The drug can block these too.\\
+They make fewer of their own proteins. & Those proteins help to make ATP.\\
+The result supports endosymbiosis. & It links the organelle with bacteria.}
+
+\world{Yellowstone, USA}{national-park}{The hot springs of Yellowstone are colored by mats of bacteria and archaea. One cell divides every 2 hours. How many cells come from one cell in 12 hours, if none die?}{$12\div 2=6$ divisions. \ $2^6=64$ cells.}
+\storynote{In 1967 Lynn Margulis of the United States published a paper on endosymbiosis. Many journals had turned it down first. Later, DNA from mitochondria and chloroplasts was found to match bacteria closely, and the idea was accepted.}{Doctors choose antibiotics that harm bacterial walls or ribosomes but do little harm to ours.}
+
+\begin{practice}
+\pr{Which kind of cell has no nucleus?}{prokaryotic}
+\pr{Name the two groups of prokaryotes.}{bacteria and archaea}
+\pr{Name four parts that all cells have.}{cell membrane, cytosol, DNA, ribosomes}
+\pr{What do we call a small ring of extra DNA in a bacterium?}{plasmid}
+\pr{What is the cell wall of most bacteria made of?}{peptidoglycan}
+\pr{Which two organelles probably came from bacteria?}{mitochondria and chloroplasts}
+\pr{How many membranes surround a mitochondrion?}{two}
+\pr{Is yeast a prokaryote or a eukaryote? It is a fungus.}{eukaryote}
+\pr{A cell is 1.5 micrometers long and has no nucleus. Is it more likely a bacterium or a plant cell?}{bacterium}
+\pr{A bacterium divides every 30 minutes. How many cells come from one cell in 3 hours?}{64}
+\pr{What shape is the main chromosome of most bacteria?}{a loop (circle)}
+\pr{Which organelle came first by the endosymbiotic theory?}{mitochondrion}
+\pr{Which is found in both a bacterium and a human cell? \opts{ribosomes}{a cell wall}{a nucleus}{mitochondria}}{A}
+\pr{An antibiotic attacks peptidoglycan. Which cells will it harm? \opts{human skin cells}{bacteria}{yeast}{plant root cells}}{B}
+\pr{Which is the best evidence for endosymbiosis? \opts{Chloroplasts are green.}{The nucleus holds DNA.}{Chloroplasts have circular DNA.}{Plants have cell walls.}}{C}
+\pr{A scientist finds a cell with a cell wall, ribosomes and one circular chromosome in a nucleoid. It is \opts{a fungus}{an animal cell}{a plant cell}{a prokaryote}}{D}
+\pr{The outer membrane of a mitochondrion most likely came from \opts{the host cell when it took in the bacterium}{a virus}{the cell wall of a plant}{the nucleus}}{A}
+\pr{A cell takes in a bacterium that does photosynthesis. What does the host gain? \opts{chitin}{peptidoglycan}{a nucleus}{sugar}}{D}
+\pr{Bacteria that carry out respiration use proteins in their \opts{Golgi}{cell membrane}{mitochondria}{nucleus}}{B}
+\pr{Which comparison is correct? \opts{Prokaryotic cells have more organelles.}{Only prokaryotes have ribosomes.}{Eukaryotic cells are usually larger.}{Only eukaryotes have DNA.}}{C}
+\pr{New mitochondria come from \opts{the nucleus}{the Golgi}{ribosomes}{old mitochondria that split}}{D}
+\pr{Which would weaken the endosymbiotic theory? \opts{Chloroplast DNA matches plant nuclear DNA more than bacterial DNA.}{Chloroplasts have two membranes.}{Mitochondria are the size of bacteria.}{Mitochondrial ribosomes are like bacterial ones.}}{A}
+\end{practice}

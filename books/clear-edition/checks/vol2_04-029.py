@@ -1,7 +1,7 @@
 from vol2_04_common import *
 import sys
-def run(name,ne,np):
-    ex,pr=load(name); assert (len(ex)-1,len(pr)-1)==(ne,np)
+def run(name,ne,np,extra=()):   # extra: examples checked by hand-written asserts, returned
+    ex,pr=load(name); new=[ex.pop(i) for i in sorted(extra,reverse=True)][::-1]; assert (len(ex)-1,len(pr)-1)==(ne,np)
     for p,a in [(e[0],e[1]) for e in ex[1:]]+pr[1:]:
         r=rels(p); assert len(r)==2,p; t=solve(r)
         assert (t in a if isinstance(t,str) else t in pts(a)),(p,t,a)
@@ -20,5 +20,7 @@ def run(name,ne,np):
             for row in A.split(r'\\'):
                 row=row.replace('&','').replace(r'\hline','').replace('{}','').strip()
                 u,v=row.split('='); assert (E(u)-E(v)).subs({x:t[0],y:t[1]})==0,row
-    print('ok')
-if __name__=='__main__': run('04-029',11,16)
+    print('ok'); return new
+if __name__=='__main__': new=run('04-029',14,16,(8,))
+# added examples: 8, 11, 14, 15
+if __name__=='__main__': assert solve([(x-4-y,'='),(3*x-2*y-10,'=')])==(2,-2)==pts(new[0][1])[-1]

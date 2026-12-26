@@ -21,3 +21,6 @@ assert rec([5,10,20,40],lambda a:2*a)==[80,160] and nth([1,4,9,16],lambda n:n*n)
 assert rec([F(81),F(27),F(9),F(3)],lambda a:a/3)==[1,F(1,3)] and nth([2,6,12,20,30],lambda n:n*(n+1))==[42,56] and fib([1,3,4,7,11])==[18,29]
 assert rec([4,9,19,39],lambda a:2*a+1)==[79,159] and nth([1,3,6],lambda n:n*(n+1)//2)==[10,15]
 assert not any(map(isprime,(33,63,93))) and F(1,2)**2<F(1,2) and (-3)**2==9
+# added examples
+from sympy import isprime as _p
+assert [40-6*k for k in range(6)]==[40,34,28,22,16,10] and [n*n+n+11 for n in(1,2,3)]==[13,17,23] and all(map(_p,(13,17,23))) and 10*10+10+11==121 and not _p(121)

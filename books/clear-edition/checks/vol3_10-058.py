@@ -16,3 +16,7 @@ assert box('ABCDEFGH','AB')==(['CD','EF','GH'],['AD','AE','BC','BF'],['CG','DH',
 assert box('JKLMNPQR','JN')==(['KP','LQ','MR'],['JK','JM','NP','NR'],['KL','LM','PQ','QR'])
 assert 'KL' in box('JKLMNPQR','NR')[0] and 'LQ' in box('JKLMNPQR','NP')[2] and 'CG' in box('ABCDEFGH','AE')[0]
 # Postulate questions checked by hand: Ex 9-11, Pr 13, 14.
+# added examples
+_A,_D,_C,_G=(0,0,0),(0,1,0),(1,1,0),(1,1,1)
+_u=[b-a for a,b in zip(_A,_D)];_v=[b-a for a,b in zip(_C,_G)];_w=[b-a for a,b in zip(_A,_C)]
+import sympy as _sp; assert _sp.Matrix([_u,_v,_w]).det()!=0

@@ -20,3 +20,5 @@ assert solve(a=9,c=13)==[43.8,46.2,9,9.4,13] and 13**2-81==4*22 and isclose(10*c
 assert solve(A=35,c=20)==[35,55,11.5,16.4,20] and solve(A=62,c=50)==[62,28,44.1,23.5,50]
 assert solve(A=40,a=12)==[40,50,12,14.3,18.7] and solve(A=25,b=9)==[25,65,4.2,9,9.9]
 b=degrees(acos(6/10)); assert (round(b,1),round(180-2*b,1))==(53.1,73.7) and round(80/tan(radians(24)),1)==179.7
+# Added examples (numbers above are from before they were added):
+assert solve(a=5,b=5*sqrt(3))==[30,60,5,8.7,10] and solve(A=40,b=10)[2]==8.4 and solve(a=6,c=12)[0]==30

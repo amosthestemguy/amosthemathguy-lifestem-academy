@@ -1,5 +1,5 @@
 from vol2_04_common import *
-ex,pr=load('04-035'); assert (len(ex)-1,len(pr)-1)==(11,16)
+ex,pr=load('04-035'); new=[ex.pop(i) for i in (15, 11, 6, 5)][::-1]; assert (len(ex)-1,len(pr)-1)==(11,16)
 col=lambda s:'$'+'$ $'.join(l.split('&')[0] for l in s.split(r'\\'))+'$'
 for k,(p,s,g) in enumerate(ex[1:],1):
     if k<=9:
@@ -27,3 +27,7 @@ for k,(p,a) in enumerate(pr[1:],1):
         if any(o=='=' for _,o in q): assert len(q)==2 and all(any(sp.simplify(e/f).is_number for f,_ in r) for e,_ in q) and area(r)>0 and a.count('dashed')==sum(o in'<>' for _,o in r) and a.count('solid')==sum(o not in'<>' for _,o in r)
         else: assert area(r)==area(q)==area(r+q)>0
 print('ok')
+# added examples: 5, 6, 11, 15
+for p,s,g in (new[0],new[2]): picture(rels(p),g)
+assert area(rels(new[1][0]))==20 and area(rels(new[2][0]))==area([(y-x-1,'>=')])>0
+for c in (1,2,3): assert (area([(y-3*x-2,'<='),(y-3*x-c,'>=')])>0)==(c<2)   # c=2 leaves the line itself

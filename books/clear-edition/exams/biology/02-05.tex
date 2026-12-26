@@ -1,0 +1,98 @@
+\input{exams/biology/bio}
+\topic{2.5}{Water Potential}
+
+\begin{definitions}
+\defn{Water potential ($\Psi$)}{A number that tells which way water will move. Its unit is the bar (or megapascal).}{}
+\defn{Solute potential ($\Psi_s$)}{The part that comes from dissolved particles. It is 0 for pure water and negative for any solution.}{}
+\defn{Pressure potential ($\Psi_p$)}{The part that comes from pushing or pulling on the water. It is 0 in an open container.}{}
+\end{definitions}
+
+\key{$\Psi=\Psi_p+\Psi_s$. \ Water moves from higher $\Psi$ to lower $\Psi$. \ $\Psi_s=-iCRT$, with $i$ = particles from each formula unit, $C$ = moles per liter, $R=0.0831$ liter bar per mole K, $T$ = $^\circ$C $+\,273$.}
+
+\skill{Which way does water move?}
+\bx{A cell has $\Psi=-3$ bars. The solution around it has $\Psi=-5$ bars. Which way does water move?}{
+$-3$ is higher than $-5$. & On a number line, $-3$ is to the right.\\
+Water moves from the cell to the solution. & High to low, always\\
+The cell loses water. & }
+\bx{Pure water in an open beaker: find $\Psi$.}{
+$\Psi_p=0$ & The beaker is open to the air. Nothing pushes.\\
+$\Psi_s=0$ & No solute\\
+$\Psi=0$ & This is the highest $\Psi$ an open container can have.}
+\bx{A root cell has $\Psi=-6$ bars. The soil water has $\Psi=-2$ bars. Can the plant take in water?}{
+Yes. $-2$ is higher than $-6$. & Water moves into the root.}
+\bx{Fertilizer makes the soil water $-9$ bars. What happens to the same plant?}{
+Now $-6$ is higher than $-9$. & Water leaves the root.\\
+The plant wilts. & Too much fertilizer is like too much salt.}
+
+\skill{Find the solute potential}
+\bx{Find $\Psi_s$ of 0.2 M sucrose at $27^\circ$C.}{
+$i=1$ & Sucrose does not split in water.\\
+$T=27+273=300$ K & Add 273 to change to kelvins.\\
+$\Psi_s=-iCRT$ & \\
+$=-(1)(0.2)(0.0831)(300)$ & \\
+$=-4.99$ bars & Negative, as every solution must be}
+\bx{Find $\Psi_s$ of 0.2 M \ce{NaCl} at $27^\circ$C.}{
+$i=2$ & \ce{NaCl} splits into \ce{Na+} and \ce{Cl-}.\\
+$\Psi_s=-(2)(0.2)(0.0831)(300)$ & Twice as many particles\\
+$=-9.97$ bars & Twice as negative}
+\bx{Find $\Psi_s$ of 0.1 M \ce{CaCl2} at $22^\circ$C.}{
+$i=3$ & One \ce{Ca^2+} and two \ce{Cl-}\\
+$T=22+273=295$ K & \\
+$-(3)(0.1)(0.0831)(295)=-7.35$ bars & }
+
+\skill{Put pressure in}
+\bfig[.36]{A plant cell has $\Psi_s=-8$ bars. Its wall pushes back with $\Psi_p=3$ bars. Find $\Psi$.}{
+$\Psi=\Psi_p+\Psi_s$ & \\
+$=3+(-8)=-5$ bars & The push raises $\Psi$.}{\begin{tikzpicture}[scale=.8]
+\draw[line width=3pt,c6,rounded corners=4pt](0,0)rectangle(3.4,2.2);\draw[thick,navy,fill=c2!12,rounded corners=4pt](.12,.12)rectangle(3.28,2.08);\node[lb] at (1.7,1.1){$\Psi_s=-8$\\$\Psi_p=+3$};\draw[ar](.95,1.1)--(.2,1.1);\draw[ar](2.45,1.1)--(3.2,1.1);\draw[ar](1.7,1.6)--(1.7,2.05);\draw[ar](1.7,.6)--(1.7,.15);\end{tikzpicture}}
+\bx{That cell is put in pure water in an open beaker. It stops gaining water when $\Psi$ inside equals $\Psi$ outside. Its $\Psi_s$ stays about $-8$ bars. Find the final $\Psi_p$.}{
+Outside: $\Psi=0$ & Pure water, open\\
+Inside: $\Psi_p+(-8)=0$ & At equilibrium the two are equal.\\
+$\Psi_p=8$ bars & The wall pushes back with 8 bars. The cell is firm (turgid).}
+\bx{A cell in an open beaker of 0.3 M sucrose at $20^\circ$C does not gain or lose water. Its $\Psi_p$ is 0. Find the solute potential of the cell.}{
+$T=293$ K & \\
+$\Psi_s$ outside $=-(1)(0.3)(0.0831)(293)=-7.30$ & The beaker is open, so $\Psi=\Psi_s$.\\
+Cell: $0+\Psi_s=-7.30$ bars & Equal $\Psi$, and no pressure}
+
+\skill{The potato experiment}
+\bfig[.44]{Equal potato pieces sit in sucrose solutions overnight. The graph shows the percent change in mass. Find the concentration that matches the potato.}{
+Below 0.27 M the pieces gain mass. & Water went in.\\
+Above 0.27 M they lose mass. & Water went out.\\
+The line crosses 0 at about 0.27 M. & No change means equal water potential.}{\begin{tikzpicture}\begin{axis}[bio,axis x line=middle,width=6.6cm,height=5cm,xmin=0,xmax=1.12,ymin=-32,ymax=22,xtick={.2,.4,.6,.8,1},ytick={-30,-20,-10,0,10,20},xlabel={sucrose (M)},ylabel={change in mass (\%)},xlabel style={at={(axis cs:.62,7)},anchor=south}]\addplot[orange,only marks,mark=*,mark size=1.6pt] coordinates{(0,14)(.2,4)(.4,-7)(.6,-15)(.8,-22)(1,-26)};\addplot[navy,smooth] coordinates{(0,14)(.2,4)(.4,-7)(.6,-15)(.8,-22)(1,-26)};\end{axis}\end{tikzpicture}}
+\bx{Now find the water potential of the potato at $21^\circ$C.}{
+$C=0.27$ M, $i=1$, $T=294$ K & From the graph; sucrose; $21+273$\\
+$\Psi=-(1)(0.27)(0.0831)(294)$ & \\
+$=-6.60$ bars & }
+\bx{A piece had a mass of 4.00 g at the start and 3.72 g at the end. Find the percent change.}{
+$3.72-4.00=-0.28$ g & End minus start\\
+$\dfrac{-0.28}{4.00}\times100=-7.0\%$ & Divide by the \emph{starting} mass. Percent lets you compare pieces of different size.}
+\bx{(Exam style) How do paramecia, one-celled creatures of fresh water, keep from bursting?}{
+Water always enters. & Fresh water has a higher $\Psi$ than the cell.\\
+A contractile vacuole collects it and pumps it out. & This uses ATP. It is \emph{osmoregulation}: control of water and salt.}
+
+\world{Israel}{desert}{Farmers near the Dead Sea water some crops with slightly salty water. The water is 0.05 M \ce{NaCl} at $27^\circ$C. Root cells have $\Psi=-6$ bars. Can the roots take the water in?}{$\Psi_s=-(2)(0.05)(0.0831)(300)=-2.49$ bars. This is higher than $-6$ bars, so water moves into the roots.}
+\storynote{Jacobus van 't Hoff of the Netherlands showed in the 1880s that dissolved particles follow a law much like the gas law. That is why $RT$ is in the formula. In 1901 he won the first Nobel Prize in Chemistry.}{Farmers measure soil and leaf water potential to decide when to water.}
+
+\begin{practice}
+\pr{Water moves from $\Psi=-2$ bars to which: $-1$ bar or $-4$ bars?}{$-4$ bars}
+\pr{Find $\Psi$ if $\Psi_p=5$ and $\Psi_s=-9$ bars.}{$-4$ bars}
+\pr{Find $\Psi_s$ if $\Psi=-3$ and $\Psi_p=2$ bars.}{$-5$ bars}
+\pr{What is $\Psi$ of pure water in an open cup?}{0}
+\pr{What is $i$ for glucose?}{1}
+\pr{What is $i$ for \ce{NaCl}?}{2}
+\pr{Change $25^\circ$C to kelvins.}{298 K}
+\pr{Find $\Psi_s$ of 0.4 M sucrose at $27^\circ$C.}{$-9.97$ bars}
+\pr{Find $\Psi_s$ of 0.15 M \ce{NaCl} at $25^\circ$C.}{$-7.43$ bars}
+\pr{Find $\Psi_s$ of 0.5 M glucose at $20^\circ$C.}{$-12.17$ bars}
+\pr{A piece of potato goes from 5.00 g to 5.45 g. Find the percent change.}{$+9.0\%$}
+\pr{A cell with $\Psi_s=-7$ bars sits in pure water until it is in balance. Find $\Psi_p$.}{7 bars}
+\pr{In an open beaker, a cell with $\Psi=-4$ bars sits in a solution of $\Psi=-4$ bars. Does it gain or lose water?}{neither}
+\pr{Adding salt to water makes its water potential \opts{higher}{positive}{lower}{equal to 0}}{C}
+\pr{A cell has $\Psi_s=-6$ bars and $\Psi_p=2$ bars. It is in a solution of $\Psi=-3$ bars. Water will \opts{enter the cell}{not move}{leave the cell}{move only if ATP is used}}{A. The cell is at $-4$ bars.}
+\pr{Which open solution at the same temperature has the lowest water potential? \opts{0.3 M sucrose}{0.3 M \ce{NaCl}}{pure water}{0.1 M \ce{NaCl}}}{B}
+\pr{A potato piece keeps the same mass in 0.3 M sucrose. This means \opts{sucrose has filled the cells}{the potato has no solute}{no water crosses the membrane at all}{water potential is equal inside and outside}}{D}
+\pr{A plant cell is limp (flaccid). Its pressure potential is \opts{$-10$ bars}{0}{$+10$ bars}{equal to $\Psi_s$}}{B}
+\pr{Water goes up a tree from root to leaf. The water potential must be \opts{equal everywhere}{highest in the air}{lowest in the leaves}{lowest in the soil}}{C}
+\pr{Why is percent change in mass used and not change in grams? \opts{The pieces may not start with the same mass.}{Sucrose has no mass.}{Percent has no error.}{Grams cannot be negative.}}{A}
+\pr{A red blood cell and a plant cell sit in pure water. Only the red cell bursts because it has no \opts{solute}{membrane}{protein}{cell wall}}{D}
+\end{practice}

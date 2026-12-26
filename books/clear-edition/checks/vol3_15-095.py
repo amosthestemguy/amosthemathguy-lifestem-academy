@@ -20,3 +20,5 @@ v=s(3*x+2-5*x+10); assert 4*(3*v+2)==80
 assert cl((0,0),(4,3),(8,0),(4,-3))==('rhombus',5,5,8,6)
 assert cl((0,0),(6,2),(5,5),(-1,3))==('rectangle',Q(40),Q(10),Q(50),Q(50))
 assert cl((0,2),(5,0),(7,5),(2,7))==('square',Q(29),Q(29),Q(58),Q(58))
+# Added examples (numbers above are from before they were added):
+assert R(12*16,2)==96 and s(3*x-1-x-9)==5 and 2*(3*5-1)==28==2*(5+9)

@@ -11,3 +11,5 @@ assert V(8,-3)-V(2,5)==V(6,-8) and m(V(6,-8))==10 and m(V(5,12))==13 and m(V(2,-
 assert V(2,-3)+V(5,1)==V(7,-2) and V(4,1)-V(6,-2)==V(-2,3) and -2*V(3,-5)==V(-6,10) and 3*V(1,4)+2*V(-2,3)==V(-1,18)
 assert V(0,5)/5==V(0,1) and V(8,-15)/m(V(8,-15))==V(R(8,17),R(-15,17)) and V(4,-1).dot(V(3,5))==7
 assert round(float(ang(V(3,1),V(-2,4))),1)==98.1 and simplify(ang(V(1,0),V(1,sqrt(3))))==60 and V(6,4).dot(V(-2,3))==0 and V(2,10).dot(V(5,-1))==0
+# added examples
+assert (2+3,-1+5)==(5,4) and (5-1,2+4)==(4,6) and (8**2+6**2)**.5==10

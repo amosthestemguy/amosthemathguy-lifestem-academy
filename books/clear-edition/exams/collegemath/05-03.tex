@@ -1,0 +1,88 @@
+\providecommand{\fs}{\rule[-10pt]{0pt}{27pt}}
+\topic{5.3}{Continuous Compounding}
+
+\begin{definitions}
+\defn{$e$}{A special number, like $\pi$. $e\approx2.71828$. It never ends and never repeats.}{}
+\defn{Continuous compounding}{Interest that is added at every moment. The number of periods grows without end.}{}
+\defn{Natural logarithm, $\ln$}{The key that undoes $e^x$: \; $\ln(e^x)=x$.}{}
+\end{definitions}
+
+\key{$A=Pe^{rt}$ \quad Use this formula only when the problem says \textbf{continuously}.\\
+On the calculator, work out $r\times t$ first, then use the $e^x$ key, then multiply by $P$.}
+
+\skill{Where $e$ comes from}
+\ex{\$1 earns 100\% for one year. Find the amount for more and more periods.}{
+\fs n=1:\;\left(1+\tfrac{1}{1}\right)^{1}=2 & Added once: \$2.00\\
+\fs n=12:\;\left(1+\tfrac{1}{12}\right)^{12}\approx2.6130 & Added every month\\
+\fs n=365:\;\left(1+\tfrac{1}{365}\right)^{365}\approx2.7146 & Added every day\\
+n\text{ without end: }e\approx2.7183 & The amount gets closer to $e$ and never passes it.}
+
+\skill{Find the amount}
+\ex{\$1,000 is invested at 5\% compounded continuously. Find the amount after 4 years.}{
+A=Pe^{rt} & The problem says continuously.\\
+A=1{,}000\,e^{0.05\cdot4} & $P=1{,}000$, $r=0.05$, $t=4$\\
+A=1{,}000\,e^{0.2} & Multiply the exponent first: $0.05\times4=0.2$.\\
+A\approx1{,}000(1.221403)=\$1{,}221.40 & Then $e^x$. Multiply last.}
+\ex{\$3,500 is invested at 6\% compounded continuously. Find the amount after 10 years.}{
+A=3{,}500\,e^{0.06\cdot10} & Put the numbers in.\\
+A=3{,}500\,e^{0.6} & $0.06\times10=0.6$\\
+A\approx\$6{,}377.42 & $e^{0.6}\approx1.822119$}
+\ex{\$800 is invested at 3.5\% compounded continuously for 18 months. Find the amount.}{
+t=1.5\text{ years} & Change months to years: $18\div12$.\\
+A=800\,e^{0.0525}\approx\$843.12 & $0.035\times1.5=0.0525$}
+\ex{\$2,000 at 4\% compounded continuously for 5 years. Find the \textbf{interest}.}{
+A=2{,}000\,e^{0.2}\approx\$2{,}442.81 & \\
+I\approx2{,}442.81-2{,}000=\$442.81 & Amount minus principal}
+
+\skill{Compare}
+\exfig{\$1,000 at 8\% for 10 years. Compare simple, yearly and continuous interest.}{
+\text{simple: }\$1{,}800.00 & $1{,}000(1+0.08\cdot10)$\\
+\text{yearly: }\$2{,}158.92 & $1{,}000(1.08)^{10}$\\
+\text{continuous: }\$2{,}225.54 & $1{,}000\,e^{0.8}$\\
+\text{continuous is the most} & It is only a little more than yearly.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=5.7cm,height=4.9cm,xmin=0,xmax=11,ymin=900,ymax=2400,xlabel={$t$},ylabel={\$},xtick={5,10},ytick={1000,1500,2000},yticklabels={1000,1500,2000},scaled y ticks=false,axis lines=left]
+\addplot[side,domain=0:10]{1000+80*x};\addplot[domain=0:10]{1000*1.08^x};\addplot[orange,domain=0:10]{1000*exp(.08*x)};\node[font=\scriptsize,side] at (axis cs:7.6,1450){simple};\node[font=\scriptsize,navy] at (axis cs:6.2,2150){compound};\end{axis}\end{tikzpicture}}
+\ex{Which is better for a saver: 5\% continuously, or 5.2\% compounded yearly?}{
+e^{0.05}\approx1.05127 & \$1 grows to about \$1.0513 in one year.\\
+1.052>1.05127 & \$1 grows to \$1.0520.\\
+5.2\%\text{ yearly} & A higher rate can beat more periods.}
+
+\skill{Find the time or the rate}
+\ex{How long does money take to double at 7\% compounded continuously?}{
+2P=Pe^{0.07t}\;\longrightarrow\;2=e^{0.07t} & Double means $A=2P$. Divide by $P$.\\
+\ln2=0.07t & $\ln$ undoes $e$.\\
+\fs t=\frac{\ln2}{0.07}\approx9.9\text{ years} & $\ln2\approx0.6931$}
+\ex{\$1,000 becomes \$1,500 in 8 years, compounded continuously. Find the rate.}{
+1.5=e^{8r} & Divide by 1,000.\\
+\fs r=\frac{\ln1.5}{8}\approx0.0507=5.07\% & Take $\ln$. Divide by 8.}
+\ex{(Exam style) Which expression gives \$700 at 3\% compounded continuously for 6 years?}{
+700\,e^{0.18} & $0.03\times6=0.18$. A common mistake is $700e^{3\cdot6}$.}
+\ex{(Exam style) $A=450e^{0.04t}$. What are the principal and the rate?}{
+P=\$450,\quad r=4\% & Compare with $A=Pe^{rt}$.}
+
+\world{A school fund}{school}{A school puts \$20,000 in a fund at 4.5\% compounded continuously. Will it reach \$25,000 in 5 years?}{$A=20{,}000\,e^{0.225}\approx\$25{,}046.45$. Yes, with about \$46 to spare.}
+\storynote{In 1683 Jacob Bernoulli of Switzerland studied interest that is added more and more often. Later Leonhard Euler used the letter $e$ for the number that this gives.}{The same formula describes growing cells and cooling drinks.}
+
+\begin{practice}
+\pr{\$500 at 6\% compounded continuously for 5 years. Find the amount.}{\$674.93}
+\pr{\$1,200 at 4\% compounded continuously for 3 years. Find the amount.}{\$1,353.00}
+\pr{\$10,000 at 7\% compounded continuously for 10 years. Find the amount.}{\$20,137.53}
+\pr{\$900 at 5\% compounded continuously for 6 months. Find the amount.}{\$922.78}
+\pr{\$4,000 at 3\% compounded continuously for 8 years. Find the interest.}{\$1,085.00}
+\pr{Find the amount for \$1 at 10\% compounded continuously for 1 year, to 4 decimal places.}{\$1.1052}
+\pr{How long does money take to double at 5\% compounded continuously? Round to the nearest tenth of a year.}{13.9 years}
+\pr{How long does money take to triple at 6\% compounded continuously? Round to the nearest tenth of a year.}{18.3 years}
+\pr{\$2,000 becomes \$2,600 in 5 years, compounded continuously. Find the rate to the nearest tenth of a percent.}{5.2\%}
+\pr{\$1,000 at 6\% for 10 years. How much more does continuous compounding give than yearly compounding?}{\$31.27}
+\pr{In $A=820e^{0.065t}$, what is the yearly rate?}{6.5\%}
+\pr{\$P at 8\% compounded continuously for 25 years is $P$ times what number? Round to 2 decimal places.}{7.39}
+\pr{\$300 at 5\% compounded continuously for 4 years is \opts{$300e^{20}$}{$300(1.05)^4$}{$300e^{0.05}$}{$300e^{0.2}$}}{D}
+\pr{The number $e$ is closest to \opts{2.72}{3.14}{2.17}{1.72}}{A}
+\pr{For the same rate, which gives the most? \opts{daily}{monthly}{yearly}{continuous}}{D}
+\pr{\$100 at 9\% compounded continuously for 1 year is about \opts{\$109.42}{\$109.00}{\$108.10}{\$190.00}}{A}
+\pr{$\ln(e^{0.4})$ equals \opts{$e$}{0.4}{1.49}{4}}{B}
+\pr{\$P doubles when $e^{rt}$ equals \opts{$2P$}{$\ln2$}{2}{$\frac12$}}{C}
+\pr{$A=Pe^{rt}$ with $t$ in years. For 9 months, $t$ is \opts{0.75}{9}{0.9}{1.33}}{A}
+\pr{\$1,000 at 2\% compounded continuously. After how many years is it \$1,000$e$? \opts{2}{50}{20}{5}}{B. $0.02t=1$}
+\pr{Which formula fits interest added every month? \opts{$Pe^{12t}$}{$P(1+12r)^{t}$}{$P\left(1+\frac{r}{12}\right)^{12t}$}{$Pe^{rt}$}}{C}
+\end{practice}

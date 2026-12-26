@@ -9,3 +9,5 @@ assert inf(1,F(1,2))==2 and inf(18,F(6,18))==27 and F(2,6)==F(6,18) and inf(16,F
 assert s(lambda k:k,1,4)==10 and s(lambda k:2**k,1,3)==14 and s(lambda k:2*k*k-1,1,5)==105 and s(lambda k:10-k,2,5)==26 and [3*k for k in(1,2,15)]==[3,6,45]
 assert sum(range(3,100,4))==1275 and range(3,100,4)[-1]==99 and s(lambda k:3*k+2,1,40)==2540 and g(4,2,7)==508 and g(81,F(1,3),5)==121 and g(1,-2,6)==-21
 assert inf(24,F(1,2))==48 and inf(18,F(12,18))==54 and F(8,12)==F(12,18) and inf(9,F(-1,3))==F(27,4) and inf(4,F(6,4)) is None and F(9,6)==F(6,4) and inf(F(7,10),F(1,10))==F(7,9) and inf(F(45,100),F(1,100))==F(5,11)
+# added examples
+assert s(lambda k:3**k,1,4)==120 and sum(range(5,33,3))==185 and len(range(5,33,3))==10 and g(64,F(1,4),4)==85 and 64*(F(1,4)**4-1)==F(-255,4) and inf(4,2) is None

@@ -1,5 +1,10 @@
 from vol2_ch11_13_helper import *
 E,P,done=load('11-096')
+new=[4, 8, 15, 22]; E0=E  # numbers of the added examples
+def E(n,*v):  # n counts the first examples only
+    for i in new: n+=(n>=i)
+    E0(n,*v)
+def A4(i,*v): E0(new[i-1],*v)  # the i-th added example
 def am(A): c=A.cols-1; return '\\amx{'+'c'*c+'|c}'+fmt(A)[3:]
 def aug(eq,V): A,B=linear_eq_to_matrix(eq,V); return A.row_join(B)
 def ro(A,i,f): A=A.copy(); A[i,:]=f(A); return A
@@ -23,4 +28,9 @@ P(3,am(ro(M([1,3,2],[4,7,3]),1,lambda A:A[1,:]-4*A[0,:]))); P(4,am(ro(M([3,-6,12
 sol(P,5,M([1,4,6],[0,1,2]),V2); sol(P,6,M([1,1,2,9],[0,1,-1,-1],[0,0,2,6]),V3)
 for n,eq in {7:(x+y-6,2*x-y-3),8:(x-2*y-7,3*x+y),9:(3*x+4*y-2,x+2*y),10:(2*x+6*y-8,5*x+3*y-8)}.items(): sol(P,n,aug(eq,V2),V2)
 assert solve((x+4*y-1,2*x+8*y-5),V2)==[]; P(11,'nosolution'); assert M([1,4,1],[3,12,3]).rank()==1; P(12,'infinitelymany')
-sol(P,13,aug((x+y+z-2,x+2*y+3*z-1,2*x+y+z-5),V3),V3); sol(P,14,aug((x-y+z-4,2*x+y-z+1,x+y+z-2),V3),V3); done()
+sol(P,13,aug((x+y+z-2,x+2*y+3*z-1,2*x+y+z-5),V3),V3); sol(P,14,aug((x-y+z-4,2*x+y-z+1,x+y+z-2),V3),V3)
+# added examples
+A4(1,am(aug((2*x+y-4,3*x-y-1),V2))); A4(2,am(ro(M([1,4,3],[2,5,1]),1,lambda A:A[1,:]-2*A[0,:])))
+A=aug((x+y-10,5*x+2*y-32),V2); A4(3,am(A),am(ro(A,1,lambda A:A[1,:]-5*A[0,:])),'x=4','y=6'); assert solve((x+y-10,5*x+2*y-32),V2)=={x:4,y:6}
+q=(x+y+z-1,x+2*y+z-3,2*x+3*y+2*z-5); B=two(aug(q,V3),1,2); A4(4,am(B),am(ro(B,2,lambda A:A[2,:]-A[1,:])),'nosolution'); assert solve(q,V3)==[]
+done()

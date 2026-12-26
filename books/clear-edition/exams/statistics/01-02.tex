@@ -1,0 +1,85 @@
+\input{exams/statistics/stat}
+\topic{1.2}{Tables and Graphs for One Categorical Variable}
+
+\begin{definitions}
+\defn{Frequency}{The number of units in a category. It is a count.}{}
+\defn{Relative frequency}{The part of all the units that is in a category. It is a proportion or a percent.}{}
+\defn{Bar chart}{A graph with one bar for each category. The height of the bar is the frequency or the relative frequency.}{}
+\defn{Pie chart}{A circle cut into slices, one for each category. The area of a slice is the relative frequency.}{}
+\end{definitions}
+
+\key{$\text{relative frequency}=\dfrac{\text{frequency}}{\text{total}}$. \quad The relative frequencies always add to 1, or 100\%.}
+
+\skill{Frequency and relative frequency tables}
+\exfig{Fifty students say how they come to school: 18 bus, 12 car, 14 walk, 6 bike. Make a relative frequency table.}{
+18+12+14+6=50 & First find the total.\\
+\text{Bus: }\fr{18}{50}=0.36 & Count over total\\
+\text{Car: }\fr{12}{50}=0.24 & \\
+\text{Walk: }\fr{14}{50}=0.28 & \\
+\text{Bike: }\fr{6}{50}=0.12 & \\
+0.36+0.24+0.28+0.12=1 & Check: they add to 1.}{{\small\renewcommand{\arraystretch}{1.12}\begin{tabular}{|l|c|c|}\hline\rowcolor{tint}&Count&Rel. freq.\\\hline Bus&18&0.36\\\hline Car&12&0.24\\\hline Walk&14&0.28\\\hline Bike&6&0.12\\\hline\end{tabular}}}
+\ex{In a survey, 45 of 180 people choose tea. Find the relative frequency as a fraction, a decimal, and a percent.}{
+\fr{45}{180}=\fr{1}{4}=0.25=25\% & Four ways to say the same thing}
+\ex{In a sample of 250 homes, 32\% heat with gas. How many homes is that?}{
+0.32\times 250=80\text{ homes} & Turn the percent into a decimal. Multiply by the total.}
+\ex{A table shows relative frequencies 0.41, 0.27, 0.19, and one that is missing. Find it.}{
+1-(0.41+0.27+0.19)=0.13 & All of them add to 1.}
+
+\skill{Bar charts}
+\exfig{Draw a bar chart of how the 50 students come to school.}{
+\text{one bar for each category} & Leave gaps: the categories are separate.\\
+\text{height}=\text{count} & Start the vertical axis at 0.\\
+\text{order does not matter} & Categories have no natural order.}{\begin{tikzpicture}\draw[side](0,0)--(0,2.50);\node[left=1pt,font=\scriptsize] at (0,0.000) {0};\draw[rulec](0,0.600)--(4.6,0.600);\node[left=1pt,font=\scriptsize] at (0,0.600) {5};\draw[rulec](0,1.200)--(4.6,1.200);\node[left=1pt,font=\scriptsize] at (0,1.200) {10};\draw[rulec](0,1.800)--(4.6,1.800);\node[left=1pt,font=\scriptsize] at (0,1.800) {15};\draw[rulec](0,2.400)--(4.6,2.400);\node[left=1pt,font=\scriptsize] at (0,2.400) {20};\node[font=\scriptsize,rotate=90] at (-.72,1.2) {Students};\filldraw[fill=navy!45,draw=navy](0.230,0) rectangle (0.920,2.160);\node[font=\scriptsize,anchor=north] at (0.575,-.04) {\strut Bus};\filldraw[fill=navy!45,draw=navy](1.380,0) rectangle (2.070,1.440);\node[font=\scriptsize,anchor=north] at (1.725,-.04) {\strut Car};\filldraw[fill=navy!45,draw=navy](2.530,0) rectangle (3.220,1.680);\node[font=\scriptsize,anchor=north] at (2.875,-.04) {\strut Walk};\filldraw[fill=navy!45,draw=navy](3.680,0) rectangle (4.370,0.720);\node[font=\scriptsize,anchor=north] at (4.025,-.04) {\strut Bike};\draw[side](0,0)--(4.6,0);\end{tikzpicture}}
+\exfig{A small clinic and a large hospital sort patients by how they arrived. Which place has the larger proportion of patients who came by car?}{
+\text{Clinic: }\fr{45}{90}=0.50 & The groups have different sizes.\\
+\text{Hospital: }\fr{48}{160}=0.30 & Use proportions, not counts.\\
+\text{the clinic} & $0.50>0.30$, even though $45<48$}{{\small\renewcommand{\arraystretch}{1.12}\begin{tabular}{|l|c|c|c|}\hline\rowcolor{tint}&Clinic&Hospital&Total\\\hline Bus&30&72&102\\\hline Car&45&48&93\\\hline Walk&15&40&55\\\hline Total&90&160&250\\\hline\end{tabular}}}
+\exfig{The chart shows the same data as relative frequencies. Describe one difference between the two places.}{
+\text{bus: }0.33\text{ and }0.45 & Compare the same category.\\
+\multicolumn{2}{@{}p{.96\linewidth}@{}}{The hospital has a larger proportion of patients who came by bus (0.45) than the clinic (0.33).}}{\begin{tikzpicture}\draw[side](0,0)--(0,2.40);\node[left=1pt,font=\scriptsize] at (0,0.000) {0};\draw[rulec](0,0.767)--(4.4,0.767);\node[left=1pt,font=\scriptsize] at (0,0.767) {0.2};\draw[rulec](0,1.533)--(4.4,1.533);\node[left=1pt,font=\scriptsize] at (0,1.533) {0.4};\draw[rulec](0,2.300)--(4.4,2.300);\node[left=1pt,font=\scriptsize] at (0,2.300) {0.6};\node[font=\scriptsize,rotate=90] at (-.72,1.15) {Relative frequency};\filldraw[fill=navy!55,draw=navy](0.205,0) rectangle (0.733,1.278);\filldraw[fill=orange!45,draw=orange](0.733,0) rectangle (1.261,1.725);\node[font=\scriptsize,anchor=north] at (0.733,-.04) {\strut Bus};\filldraw[fill=navy!55,draw=navy](1.672,0) rectangle (2.200,1.917);\filldraw[fill=orange!45,draw=orange](2.200,0) rectangle (2.728,1.150);\node[font=\scriptsize,anchor=north] at (2.200,-.04) {\strut Car};\filldraw[fill=navy!55,draw=navy](3.139,0) rectangle (3.667,0.639);\filldraw[fill=orange!45,draw=orange](3.667,0) rectangle (4.195,0.958);\node[font=\scriptsize,anchor=north] at (3.667,-.04) {\strut Walk};\filldraw[fill=navy!60,draw=navy](0.00,2.58) rectangle +(.22,.18);\node[font=\scriptsize,anchor=west] at (0.22,2.67) {Clinic};\filldraw[fill=orange!50,draw=navy](1.55,2.58) rectangle +(.22,.18);\node[font=\scriptsize,anchor=west] at (1.77,2.67) {Hospital};\draw[side](0,0)--(4.4,0);\end{tikzpicture}}
+
+\skill{Pie charts}
+\exfig{Find the angle of each slice in a pie chart for the 50 students.}{
+\text{Bus: }0.36\times 360^\circ=129.6^\circ & A full turn is $360^\circ$.\\
+\text{Car: }0.24\times 360^\circ=86.4^\circ & Relative frequency times 360\\
+\text{Walk: }0.28\times 360^\circ=100.8^\circ & \\
+\text{Bike: }0.12\times 360^\circ=43.2^\circ & Check: the sum is $360^\circ$.}{\begin{tikzpicture}\filldraw[fill=navy!60,draw=navy](0,0)--(90.00:1.15) arc(90.00:-39.60:1.15)--cycle;\node[font=\scriptsize,align=center] at (25.20:1.67) {Bus};\filldraw[fill=orange!50,draw=navy](0,0)--(-39.60:1.15) arc(-39.60:-126.00:1.15)--cycle;\node[font=\scriptsize,align=center] at (-82.80:1.67) {Car};\filldraw[fill=navy!18,draw=navy](0,0)--(-126.00:1.15) arc(-126.00:-226.80:1.15)--cycle;\node[font=\scriptsize,align=center] at (-176.40:1.67) {Walk};\filldraw[fill=orange!18,draw=navy](0,0)--(-226.80:1.15) arc(-226.80:-270.00:1.15)--cycle;\node[font=\scriptsize,align=center] at (-248.40:1.67) {Bike};\end{tikzpicture}}
+\ex{A slice has an angle of $90^\circ$. What percent of the data is in that category?}{
+\fr{90}{360}=25\% & Angle over a full turn}
+
+\skill{Use the display to support a claim}
+\ext{A cook says, ``Most of our customers order soup.'' In a sample of 200 customers, 84 order soup, 66 order salad, and 50 order rice. Does the sample support the claim?}{
+Soup: $\frac{84}{200}=0.42$ & Soup is the most common choice.\\
+``Most'' means more than half. $0.42<0.50$ & Check the meaning of the word.\\
+No. Soup is the most common order in the sample, but fewer than half of these customers order it. & Give the number and the context.}
+\extfig{What makes this graph misleading?}{
+The vertical axis starts at 40, not 0. & The bar for B looks 3 times as tall as the bar for A.\\
+The real values are 44 and 52. & $52\div 44\approx 1.18$. B is about 18\% larger.}{\begin{tikzpicture}\foreach \y/\t in {0/40,.7/44,1.4/48,2.1/52}{\draw[rulec](0,\y)--(3.2,\y);\node[left,font=\scriptsize] at (0,\y){\t};}\filldraw[fill=navy!45,draw=navy](.5,0)rectangle(1.2,.7);\filldraw[fill=navy!45,draw=navy](2,0)rectangle(2.7,2.1);\draw[side](0,0)--(3.2,0) (0,0)--(0,2.3);\node[below,font=\scriptsize] at (.85,0){A};\node[below,font=\scriptsize] at (2.35,0){B};\end{tikzpicture}}
+
+\world{A bus company, Brazil}{bus}{A bus company asks 640 riders for their main complaint: 256 say late buses, 192 say crowded buses, 128 say high fares, 64 say other. Give each relative frequency. Which two complaints cover 70\% of the riders?}{$0.40$, $0.30$, $0.20$, $0.10$. Late buses and crowded buses: $0.40+0.30=0.70$.}
+\storynote{William Playfair of Scotland published the first known bar chart in 1786 and the first known pie chart in 1801. Before him, trade figures were printed only as long tables.}{News sites, hospitals, and shops use bar charts so that people can compare groups in one look.}
+
+\begin{practice}
+\pr{A shop sells 24 red, 36 blue, 12 green, and 8 white shirts. Find the total and the relative frequency of each color.}{total 80; red 0.30, blue 0.45, green 0.15, white 0.10}
+\pr{In problem 1, find the angle for blue in a pie chart.}{$162^\circ$}
+\pr{Relative frequencies are 0.22, 0.35, 0.08, and one more. Find the missing one.}{0.35}
+\pr{In a sample of 640 people, 15\% are left-handed. How many people is that?}{96}
+\pr{A pie slice has an angle of $54^\circ$. What percent is it?}{15\%}
+\pr{A sample of 75 birds has 27 sparrows. Find the relative frequency of sparrows.}{0.36}
+\pr{Why do the bars in a bar chart have gaps between them?}{The categories are separate groups. They are not on a number line.}
+\pr{Class A has 9 of 20 students in a club. Class B has 12 of 30. Which class has the larger proportion in a club?}{Class A: $0.45>0.40$}
+\pr{A table lists 40\%, 35\%, 20\%, and 10\% for four categories that do not overlap. What is wrong?}{They add to 105\%, not 100\%.}
+\pr{A sample of 90 dogs has 36 large, 30 medium, and the rest small. What percent are small?}{$\frac{24}{90}\approx 26.7\%$}
+\pr{The vertical axis of a bar chart starts at 200. Why can this mislead a reader?}{The heights no longer show the sizes. A small difference looks large.}
+\pr{A factory checks 400 lamps: 380 good, 12 cracked, 8 dark. What is the relative frequency of cracked lamps? \opts{12}{0.03}{0.12}{0.032}}{B. $\frac{12}{400}$. Divide by the total, not by the good lamps.}
+\pr{A survey has 60 answers for yes and 90 for no. What proportion answered yes? \opts{0.40}{0.67}{0.30}{0.60}}{A. $\frac{60}{150}$}
+\pr{Which graph is right for the variable ``favorite sport''? \opts{a stem-and-leaf plot}{a scatterplot}{a bar chart}{a histogram}}{C. Favorite sport is categorical.}
+\pr{School X has 300 students and 90 play music. School Y has 900 students and 180 play music. Which statement is true? \optsl{The two proportions are equal.}{The proportion who play music is larger in School Y.}{The number who play music is larger in School X.}{The proportion who play music is larger in School X.}}{D. $0.30$ and $0.20$}
+\pr{In a pie chart, two slices have angles of $120^\circ$ and $60^\circ$. The other slices hold 150 people. How many people are in the whole chart? \opts{180}{300}{200}{330}}{B. The two slices are $\frac{180}{360}$, one half. The other half is 150.}
+\pr{In a sample of 500 adults, 210 say A, 160 say B, and 130 say C. Which claim does the sample support? \optsl{A was given twice as often as C.}{More than one third of the sample said B.}{A is the most common answer, but fewer than half of the sample gave it.}{Most of the sample said A.}}{C. A is 42\%. B is 32\%, which is less than one third.}
+\pr{A bar chart shows relative frequencies for 250 shoppers. The bar for ``cash'' has height 0.18. How many shoppers paid with cash? \opts{18}{205}{72}{45}}{D. $0.18\times 250$}
+\pr{Two towns have different numbers of people. Which display is best for comparing how people in the two towns travel to work? \optsl{side-by-side bars of relative frequencies}{side-by-side bars of counts}{two histograms}{one pie chart of both towns together}}{A. Relative frequencies remove the effect of the different sizes.}
+\pr{Use the chart. (a)~How many trees are there in all? (b)~What proportion are pine? (c)~Does the chart support the claim that more than half of the trees are oak or pine? Explain.
+
+\smallskip\centering\begin{tikzpicture}\draw[side](0,0)--(0,2.30);\node[left=1pt,font=\scriptsize] at (0,0.000) {0};\draw[rulec](0,0.733)--(4.6,0.733);\node[left=1pt,font=\scriptsize] at (0,0.733) {10};\draw[rulec](0,1.467)--(4.6,1.467);\node[left=1pt,font=\scriptsize] at (0,1.467) {20};\draw[rulec](0,2.200)--(4.6,2.200);\node[left=1pt,font=\scriptsize] at (0,2.200) {30};\node[font=\scriptsize,rotate=90] at (-.72,1.1) {Trees};\filldraw[fill=navy!45,draw=navy](0.230,0) rectangle (0.920,2.200);\node[font=\scriptsize,anchor=north] at (0.575,-.04) {\strut Oak};\filldraw[fill=navy!45,draw=navy](1.380,0) rectangle (2.070,1.467);\node[font=\scriptsize,anchor=north] at (1.725,-.04) {\strut Pine};\filldraw[fill=navy!45,draw=navy](2.530,0) rectangle (3.220,1.833);\node[font=\scriptsize,anchor=north] at (2.875,-.04) {\strut Elm};\filldraw[fill=navy!45,draw=navy](3.680,0) rectangle (4.370,1.100);\node[font=\scriptsize,anchor=north] at (4.025,-.04) {\strut Ash};\draw[side](0,0)--(4.6,0);\end{tikzpicture}}{(a) 90. (b) $\frac{20}{90}\approx 0.222$. (c) Yes. $\frac{50}{90}\approx 0.556$, which is more than 0.5.}
+\end{practice}

@@ -1,0 +1,83 @@
+\providecommand{\vthree}[8]{\begin{tikzpicture}[font=\footnotesize,scale=.9]\draw[navy](-2.35,-2.2)rectangle(2.35,2.05);\fill[side!10](-.62,.42)circle(1.12)(.62,.42)circle(1.12)(0,-.65)circle(1.12);\draw[navy,thick](-.62,.42)circle(1.12)(.62,.42)circle(1.12)(0,-.65)circle(1.12);\node at(-1.95,1.4){$A$};\node at(1.95,1.4){$B$};\node at(1.3,-1.35){$C$};
+\node at(-1.13,.75){#1};\node at(1.13,.75){#2};\node at(0,-1.28){#3};\node at(0,.95){#4};\node at(-.68,-.25){#5};\node at(.68,-.25){#6};\node at(0,.06){#7};\node at(-1.95,-1.9){#8};\end{tikzpicture}}
+\topic{7.4}{Counting with Three Sets}
+
+\begin{definitions}
+\defn{All three}{The middle region: $A\cap B\cap C$.}{}
+\defn{Exactly two}{In two of the sets but not in the third. There are three such regions.}{}
+\defn{Exactly one}{In one set only. There are three such regions.}{}
+\end{definitions}
+
+\key{Work from the \textbf{middle outward}. First all three. Then each pair minus the middle. Then each circle minus its three inner parts. Last, none.}
+
+\skill{Fill the 8 regions}
+\exfig{100 students: 45 take $A$ (art), 50 take $B$ (biology), 40 take $C$ (chemistry). 20 take $A$ and $B$, 15 take $A$ and $C$, 18 take $B$ and $C$, 8 take all three. Fill in the overlaps.}{
+A\cap B\cap C=8 & Start in the middle.\\
+A,B\text{ only}=20-8=12 & The 20 includes the 8.\\
+A,C\text{ only}=15-8=7 & Do the same for each pair.\\
+B,C\text{ only}=18-8=10 & Now all four inner parts are known.}{\vthree{}{}{}{12}{7}{10}{8}{}}
+\exfig{Finish the diagram. How many take none of the three?}{
+A\text{ only}=45-12-7-8=18 & Take the three inner parts from 45.\\
+B\text{ only}=50-12-10-8=20 & \\
+C\text{ only}=40-7-10-8=15 & \\
+18+20+15+12+7+10+8=90 & Add the 7 inside regions.\\
+100-90=10 & The rest take none.}{\vthree{18}{20}{15}{12}{7}{10}{8}{10}}
+\skill{Answer from the diagram}
+Examples 3 to 7 use the finished diagram above.
+\ex{How many take exactly two of the subjects?}{
+12+7+10=29 & The three regions where two circles overlap, without the middle}
+\ex{How many take exactly one?}{
+18+20+15=53 & The three outside parts of the circles}
+\ex{How many take at least two?}{
+29+8=37 & Exactly two, or all three}
+\ex{How many take art or biology, but not chemistry?}{
+18+20+12=50 & Inside $A$ or $B$ and outside $C$}
+\ex{How many do not take biology?}{
+18+7+15+10=50 & Check: $100-50=50$}
+
+\skill{Use the formula}
+\key{$n(A\cup B\cup C)=n(A)+n(B)+n(C)-n(A\cap B)-n(A\cap C)-n(B\cap C)+n(A\cap B\cap C)$}
+\ex{Use the formula on the 100 students.}{
+45+50+40=135 & Add the three sets.\\
+135-20-15-18=82 & Take away each pair. The middle is now taken away 3 times.\\
+82+8=90 & So put the middle back once. It matches Example 2.}
+\ex{$n(A)=20$, $n(B)=25$, $n(C)=18$. The pairs have 6, 5 and 7. The union has 48. Find $n(A\cap B\cap C)$.}{
+48=20+25+18-6-5-7+x & Put in what is known.\\
+48=45+x\;\longrightarrow\;x=3 & }
+\ex{How many whole numbers from 1 to 60 are divisible by 2, 3 or 5?}{
+30+20+12=62 & Multiples of 2, of 3 and of 5\\
+62-10-6-4=42 & Multiples of 6, of 10 and of 15\\
+42+2=44 & Multiples of 30: 30 and 60}
+\ex{(Exam style) Of 60 people, 10 like all three fruits, 25 like exactly two and 8 like none. How many like exactly one?}{
+60-10-25-8=17 & The four groups together make everyone.}
+\ex{(Exam style) $n(A\cap B)=9$ and $n(A\cap B\cap C)=4$. How many are in $A$ and $B$ but not in $C$?}{
+9-4=5 & }
+
+\world{A food market}{red-apple}{70 shoppers were asked. 35 bought apples, 30 bought bananas and 28 bought carrots. 14 bought apples and bananas, 12 apples and carrots, 10 bananas and carrots, and 5 all three. How many bought only apples? How many bought nothing?}{Only apples: $35-9-7-5=14$. The union: $35+30+28-14-12-10+5=62$. Nothing: $70-62=8$.}
+\storynote{The rule of adding, taking away and adding back is called inclusion and exclusion. Abraham de Moivre, a French mathematician who lived in London, used it in his work on chance in the 1700s.}{Hospitals use it to count patients who have more than one illness.}
+
+\prhead{Practice}
+\noindent Problems 1 to 9: 120 students were asked about three clubs. 50 are in $D$ (drama), 45 in $R$ (robotics) and 38 in $S$ (singing). 16 are in $D$ and $R$, 14 in $D$ and $S$, 11 in $R$ and $S$, and 6 are in all three.
+\begin{multicols}{2}\raggedcolumns
+\pr{How many are in $D$ and $R$ but not $S$?}{10}
+\pr{How many are in $D$ and $S$ but not $R$?}{8}
+\pr{How many are in $R$ and $S$ but not $D$?}{5}
+\pr{How many are only in $D$?}{26}
+\pr{How many are only in $R$?}{24}
+\pr{How many are only in $S$?}{19}
+\pr{How many are in none of the clubs?}{22}
+\pr{How many are in exactly two clubs?}{23}
+\pr{How many are in at least one club?}{98}
+\pr{$n(A)=30$, $n(B)=28$, $n(C)=26$. The pairs have 10, 9 and 8. All three have 4. Find $n(A\cup B\cup C)$.}{61}
+\pr{The union has 70. $n(A)=40$, $n(B)=35$, $n(C)=30$. The pairs have 15, 14 and 12. Find $n(A\cap B\cap C)$.}{6}
+\pr{How many whole numbers from 1 to 30 are divisible by 2, 3 or 5?}{22}
+\pr{How many regions are there in a diagram with 3 circles, with the outside? \opts{7}{8}{6}{3}}{B}
+\pr{The first region to fill in is \opts{only $A$}{none}{all three}{exactly one}}{C}
+\pr{$n(A\cap C)=13$ and $n(A\cap B\cap C)=5$. The number in $A$ and $C$ but not $B$ is \opts{13}{8}{18}{5}}{B}
+\pr{Of 80 people, 6 use all three apps, 20 exactly two and 39 exactly one. How many use none? \opts{21}{35}{15}{54}}{C}
+\pr{$n(A)=22$. Its inner parts are 5, 4 and 3. How many are in $A$ only? \opts{10}{12}{22}{34}}{A}
+\pr{``At least two'' means \opts{exactly two only}{all three only}{two or fewer}{exactly two or all three}}{D}
+\pr{$A$, $B$ and $C$ have 10, 12 and 15 elements. No two of them overlap. The union has \opts{25}{37}{0}{15}}{B}
+\pr{Which set is the middle region? \opts{$A\cap B\cap C$}{$A\cup B\cup C$}{$(A\cap B)\cup C$}{$A\cap(B\cup C)$}}{A}
+\pr{Exactly one: 30. Exactly two: 12. All three: 5. How many are in at least one set? \opts{42}{17}{35}{47}}{D}
+\end{multicols}

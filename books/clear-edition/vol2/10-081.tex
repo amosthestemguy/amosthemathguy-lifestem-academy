@@ -26,6 +26,11 @@ f(1)=4e\approx 10.873 & $4\times 2.71828$}
 f(4)=10e^{-0.5(4)}=10e^{-2}\approx 1.353 & Work out the exponent first.}
 \ex{Simplify $\dfrac{e^5\cdot e^2}{e^3}$.}{
 \frac{e^{5+2}}{e^3}=e^{7-3}=e^4 & Same exponent rules as any base.}
+\ex{Simplify $\dfrac{(e^4)^2}{e^3}$.}{
+\frac{e^8}{e^3}=e^{8-3}=e^5 & Power of a power: multiply exponents.}
+\ex{A student says $e^{-3}$ is negative. What is wrong?}{
+e^{-3}=\tfrac{1}{e^3} & A negative exponent means a reciprocal.\\
+e^{-3}\approx\tfrac{1}{20.086}\approx 0.050 & Small, but positive.}
 
 \needspace{16\baselineskip}\skill{Graphs}
 \exfig{Graph $y=e^x$ and $y=e^{-x}$ together.}{
@@ -43,6 +48,13 @@ y>2 & Range}{%
 \begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.4cm,xmin=-4,xmax=4,ymin=-1,ymax=9,xtick={-3,-1,1,3},ytick={2,4,6,8}]
 \addplot[domain=-3.8:1.9]{exp(x)+2};\addplot[orange,dashed,domain=-3.8:3.7]{2};
 \addplot[only marks,mark size=1.6pt] coordinates{(0,3)};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y=e^x-3$. Give the asymptote and $y$-intercept.}{
+y=-3 & The graph of $e^x$ moves down 3.\\
+(0,-2) & $e^0-3=1-3=-2$\\
+y>-3 & Range}{%
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.4cm,xmin=-4,xmax=4,ymin=-5,ymax=5,xtick={-3,-1,1,3},ytick={-4,-2,2,4}]
+\addplot[domain=-3.8:2.05]{exp(x)-3};\addplot[orange,dashed,domain=-3.8:3.7]{-3};
+\addplot[only marks,mark size=1.6pt] coordinates{(0,-2)};\end{axis}\end{tikzpicture}}
 \ex{Give the asymptote and $y$-intercept of $y=5e^{-x}-1$. Is it growth or decay?}{
 y=-1 & $5e^{-x}$ gets close to 0, so $y$ gets close to $-1$.\\
 (0,4),\quad\text{decay} & $5e^0-1=4$. The exponent is $-x$, so the graph falls.}
@@ -61,6 +73,9 @@ A=90e^{-0.12(5)}=90e^{-0.6}\approx 49.39\text{ mg} & Decay: $r=-0.12$}
 \ex{Coffee cools so that $T=70+120e^{-0.05t}$ (${}^\circ$F, $t$ in minutes). Find $T$ when $t=0$ and when $t=15$.}{
 T(0)=70+120e^0=190\,{}^\circ\text{F} & Starting temperature.\\
 T(15)=70+120e^{-0.75}\approx 126.68\,{}^\circ\text{F} & $-0.05(15)=-0.75$}
+\ex{A town of 20,000 people shrinks continuously at 2\% per year. Find the population after 10 years.}{
+A=20{,}000e^{-0.02(10)}=20{,}000e^{-0.2} & Shrinking: $r=-0.02$\\
+\text{about 16,375 people} & $16{,}374.6$, rounded to a whole person.}
 
 \story{vol2/10-081}{Volume 2, entry 81}
 \begin{practice}

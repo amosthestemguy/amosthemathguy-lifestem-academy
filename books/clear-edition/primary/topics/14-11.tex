@@ -1,0 +1,86 @@
+\input{primary/geo}
+\topic{14.11}{Counting Hidden Shapes and Tangrams}
+
+\newcommand{\sqn}[2][.55]{\begin{pic}[x=#1cm,y=#1cm]\draw[fill=sky!35] (0,0) rectangle (#2,#2);\draw (0,0) grid (#2,#2);\end{pic}}
+\cpa{Draw a big square. Cut it into 4 small squares. How many squares can you find now? Do not forget the big one.}{\begin{pic}[x=.6cm,y=.6cm]\draw[fill=sky!40] (0,0) grid (2,2) (0,0) rectangle (2,2);\draw[fill=sky!40] (0,0) rectangle (2,2);\draw (0,0) grid (2,2);\foreach \x/\y/\n in {.5/1.5/1,1.5/1.5/2,.5/.5/3,1.5/.5/4}\node at (\x,\y) {\n};\begin{scope}[shift={(3.4,0)}]\draw[fill=sun!45] (0,0) rectangle (2,2);\node at (1,1) {5};\end{scope}\end{pic}}{4 small\par\vspace{2pt}1 big\par\vspace{7pt}{\Large$4+1=5$}}
+
+\begin{definitions}
+\defn{Hidden shape}{A shape made from smaller shapes joined together.}{}
+\defn{Tangram}{A puzzle from China. One square is cut into 7 pieces: 5 triangles, 1 square and 1 parallelogram.}{}
+\end{definitions}
+
+\key{Count by size: first the smallest, then two joined, then bigger. Write each count. Add at the end.}
+
+\skill{Squares in a grid}
+\exfig{How many squares are in a 3 by 3 grid?}{
+\text{1 by 1: }9 & Every small square\\
+\text{2 by 2: }4 & Slide a 2 by 2 frame about.\\
+\text{3 by 3: }1 & The whole shape\\
+9+4+1=14 & }{\begin{pic}[x=.6cm,y=.6cm]\draw[fill=sky!35] (0,0) rectangle (3,3);\draw (0,0) grid (3,3);\draw[hot,line width=2pt] (0,1) rectangle (2,3);\node[right,font=\footnotesize] at (3.15,2) {a 2 by 2};\end{pic}}
+\exfig{How many squares are in a 4 by 4 grid?}{
+16+9+4+1 & Sizes 1, 2, 3 and 4\\
+=30 & Do you see the pattern? Square numbers!}{\sqn[.48]{4}}
+
+\skill{Rectangles in a row}
+\exfig{How many rectangles are here? Squares count as rectangles.}{
+\text{one square: }3 & \\
+\text{two joined: }2 & Left pair, right pair\\
+\text{three joined: }1 & The whole row\\
+3+2+1=6 & }{\begin{pic}[x=1cm,y=1cm]\draw[fill=leaf!40] (0,0) rectangle (3,1);\draw (1,0)--(1,1) (2,0)--(2,1);\foreach \i in {1,2,3}\node at (\i-.5,.5) {\i};\end{pic}}
+
+\skill{Triangles}
+\exfig{How many triangles are here?}{
+\text{small: A, B} & 2\\
+\text{joined: A and B} & 1\\
+2+1=3 & }{\begin{pic}\draw[fill=sun!45] (0,0)--(2.6,0)--(1.2,1.6)--cycle;\draw (1.2,1.6)--(1.3,0);\node at (.85,.45) {A};\node at (1.7,.45) {B};\end{pic}}
+\exfig{Two lines go down from the top. How many triangles?}{
+\text{small: A, B, C} & 3\\
+\text{two joined: AB, BC} & 2\\
+\text{all three: ABC} & 1\\
+3+2+1=6 & }{\begin{pic}\draw[fill=rose!40] (0,0)--(3.6,0)--(1.7,1.8)--cycle;\draw (1.7,1.8)--(1.2,0) (1.7,1.8)--(2.4,0);\node at (.8,.38) {A};\node at (1.77,.38) {B};\node at (2.6,.38) {C};\end{pic}}
+\exfig{A rectangle has both lines from corner to corner. How many triangles?}{
+\text{small: 1, 2, 3, 4} & 4\\
+\text{two joined: 4 ways} & 1 and 2, 2 and 3, 3 and 4, 4 and 1\\
+4+4=8 & }{\begin{pic}\draw[fill=sky!40] (0,0) rectangle (3,1.8);\draw (0,0)--(3,1.8) (0,1.8)--(3,0);\node at (1.5,1.45) {1};\node at (2.45,.9) {2};\node at (1.5,.35) {3};\node at (.55,.9) {4};\end{pic}}
+
+\skill{The tangram}
+\exfig{Count the pieces of a tangram. What fraction of the square is a big triangle?}{
+5+1+1=7 & Triangles, square, parallelogram\\
+\text{4 big triangles would fill it} & Fold and see.\\
+\tfrac14 & One big triangle}{\begin{pic}[x=.72cm,y=.72cm]\draw[fill=sky!60] (0,0)--(2,2)--(0,4)--cycle;\draw[fill=rose!55] (0,4)--(2,2)--(4,4)--cycle;\draw[fill=sun!65] (4,4)--(3,3)--(4,2)--cycle;\draw[fill=leaf!60] (2,2)--(3,1)--(4,2)--(3,3)--cycle;\draw[fill=rose!25] (2,0)--(4,0)--(4,2)--cycle;\draw[fill=sun!35] (0,0)--(2,0)--(3,1)--(1,1)--cycle;\draw[fill=sky!25] (1,1)--(3,1)--(2,2)--cycle;\end{pic}}
+\exfig{Join the two small tangram triangles. Which shapes can you make?}{
+\text{square} & Long sides together\\
+\text{bigger triangle} & Short sides together\\
+\text{parallelogram} & Short sides, one piece turned}{\begin{pic}[x=.85cm,y=.85cm]\draw[fill=sun!60] (0,0)--(1,0)--(0,1)--cycle;\draw[fill=sky!50] (1,0)--(1,1)--(0,1)--cycle;\draw[fill=sun!60] (1.6,0)--(2.6,0)--(2.6,1)--cycle;\draw[fill=sky!50] (2.6,0)--(3.6,0)--(2.6,1)--cycle;\draw[fill=sun!60] (4,0)--(5,0)--(5,1)--cycle;\draw[fill=sky!50] (5,0)--(6,1)--(5,1)--cycle;\end{pic}}
+
+\skill{Blocks you cannot see}
+\exfig{How many blocks make these stairs?}{
+\text{bottom: }3 & Some blocks hold up others.\\
+\text{middle: }2 & \\
+\text{top: }1 & \\
+3+2+1=6 & }{\begin{pic}[x=.7cm,y=.7cm]\foreach \z/\n in {0/3,1/2,2/1}{\foreach \x in {1,...,\n}{\ucube{\x-1}{0}{\z}}}\end{pic}}
+\exfig{This block is 3 long, 2 wide and 2 high. How many cubes? How many can you not see?}{
+3\times2\times2=12 & All the cubes\\
+6+3+1=10 & You see: front 6, then 3 more on top, then 1 at the side\\
+12-10=2 & Hidden behind the front}{\cubes[.75]{3}{2}{2}}
+
+\sayit{Small ones first, then joined ones, then the whole.}
+\world{Hangzhou, China}{puzzle-piece}{A tangram square has sides of 8 cm. Find the area of the whole square. Then find the area of one big triangle.}{Square: $8\times8=64\cms$. Big triangle: $\frac14$ of $64=16\cms$.}
+\helper{Cut a tangram from card. Let the child make a cat, a boat and a house with all 7 pieces. For hidden shapes, letting the child color each new shape stops double counting.}
+
+\begin{practice}
+\pr{How many squares are in a 2 by 2 grid?\pp{\sqn[.6]{2}}}{5}
+\pr{How many squares are in a 3 by 3 grid?}{14}
+\pr{Two squares sit side by side. How many rectangles?}{3}
+\pr{Four squares sit in a row. How many rectangles?}{10}
+\pr{How many triangles?\pp{\begin{pic}\draw[fill=leaf!40] (0,0)--(4,0)--(2.1,1.7)--cycle;\draw (2.1,1.7)--(1,0) (2.1,1.7)--(2,0) (2.1,1.7)--(3,0);\end{pic}}}{10}
+\pr{A square has one line from corner to corner. How many triangles?}{2}
+\pr{A square has both lines from corner to corner. How many triangles?}{8}
+\pr{How many pieces has a tangram? How many are triangles?}{7 pieces, 5 triangles}
+\pr{How many rectangles?\pp{\begin{pic}[x=1cm,y=.7cm]\draw[fill=sun!40] (0,0) rectangle (2,2);\draw (1,0)--(1,2) (0,1)--(2,1);\end{pic}}}{9}
+\pr{Stairs have 4, 3, 2 and 1 blocks in their layers. How many blocks?}{10}
+\pr{A solid block is 4 long, 2 wide and 3 high. How many small cubes?}{24}
+\pr{A square is cut into two equal triangles. Each has an area of $18\cms$. Find the area of the square.}{$36\cms$}
+\pr{How many squares are in a 5 by 5 grid?}{55}
+\pr{A cube is 3 by 3 by 3. It is made of small cubes. The outside is painted. How many small cubes have no paint?}{1}
+\end{practice}

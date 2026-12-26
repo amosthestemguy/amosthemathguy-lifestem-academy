@@ -15,11 +15,15 @@ def nums(t):
     t=re.sub(r'\\rule\[.*?\]\{.*?\}\{.*?\}|\\\\\[.*?\]|\^2|\^\\circ|\^\{?\\circ\}?|(?<=\d)\{?,\}?(?=\d{3}\b)','',t)
     return [float(z) for z in re.findall(r'-?\d+(?:\.\d+)?',t)]
 EX=[grp(m.start(),2) for m in re.finditer(r'\\ex(fig)?\{',S)];PR=[grp(m.start(),2) for m in re.finditer(r'\\pr\{',S)]
+ADDED=(6, 9, 11)  # examples added later: E and X below count without them, ADD counts only them
+ALL=EX;EX=[e for i,e in enumerate(ALL,1) if i not in ADDED]
 flat=lambda v:[float(z) for q in v for z in (flat(q) if isinstance(q,(tuple,list)) else [q])]
 def E(i,*v):   # computed values v appear, in order, in the steps of example i
     a,b=nums(EX[i-1][1]),flat(v);assert any(all(abs(p-q)<1e-9 for p,q in zip(a[k:],b)) for k in range(len(a)-len(b)+1)),('ex',i,a,b)
 def Q(i,*v):   # computed values v are the printed answer of practice i
     a,b=nums(PR[i-1][1]),flat(v);assert len(a)==len(b) and all(abs(p-q)<1e-9 for p,q in zip(a,b)),('pr',i,a,b)
+def ADD(i,*v):   # the same as E, for added example i
+    a,b=nums(ALL[ADDED[i-1]-1][1]),flat(v);assert any(all(abs(p-q)<1e-9 for p,q in zip(a[k:],b)) for k in range(len(a)-len(b)+1)),('added',i,a,b)
 def W(i,w): assert w in PR[i-1][1],('pr',i,PR[i-1][1],w)
 def X(i,w): assert w in EX[i-1][1],('ex',i,w)
 # Shapes and letters (examples 6-10, practice 6-14) were checked by eye against the pictures; the cross, rhombus, kite and arrow are also tested here.
@@ -36,3 +40,5 @@ Q(1,8,360/8);Q(2,10,360/10);Q(3,12,360/12);Q(4,360/40);Q(5,360/18)
 assert sym([(0,.8),(1.3,0),(0,-.8),(-1.3,0)])==(2,2);Q(6,2,2,180);assert sym([(0,.7),(.8,.1),(0,-1.2),(-.8,.1)])==(1,1);Q(7,1)
 w,r=.35,1.;assert sym([(w,w),(w,r),(-w,r),(-w,w),(-r,w),(-r,-w),(-w,-w),(-w,-r),(w,-r),(w,-w),(r,-w),(r,w)])==(4,4);Q(8,4,4,90)
 assert sym([(-1.4,-.3),(.3,-.3),(.3,-.8),(1.4,0),(.3,.8),(.3,.3),(-1.4,.3)])==(1,1);Q(9,1);assert sym([(0,3),(1,0),(-1,0)])==(1,1);Q(10,1);assert sym([(0,0),(4,0),(1,2)])==(0,1);Q(11,0)
+# Added examples (numbers above are from before they were added):
+ADD(1,360/16);ADD(3,360/8,90,90/45,45)

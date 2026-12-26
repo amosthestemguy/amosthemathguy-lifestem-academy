@@ -10,3 +10,7 @@ t=symbols('t')
 def curve(r,F): x,y=r*cos(t),r*sin(t);assert simplify(F(x,y))==0
 curve(4*cos(t),lambda x,y:x*x+y*y-4*x);curve(3/sin(t),lambda x,y:y-3);curve(12/(3*cos(t)+4*sin(t)),lambda x,y:3*x+4*y-12)
 curve(4,lambda x,y:x*x+y*y-16);curve(2*sec(t),lambda x,y:x-2);curve(6*sin(t),lambda x,y:x*x+y*y-6*y);curve(5/(2*cos(t)-sin(t)),lambda x,y:2*x-y-5)
+# added examples
+import math as _m
+_c=lambda r,t:(r*_m.cos(t),r*_m.sin(t)); _q=lambda p,q:all(abs(a-b)<1e-9 for a,b in zip(p,q))
+assert _q(_c(3,-_m.pi/2),_c(3,1.5*_m.pi)) and _q(_c(-2,_m.pi/3),(-1,-3**.5)) and _q(_c(8**.5,1.25*_m.pi),(-2,-2))

@@ -1,7 +1,7 @@
 \topic{8.3}{Direct Proportion: Find One First}
 % picture helpers for this part of the book
 \providecommand{\fl}{\lineskiplimit=2pt\lineskip=4pt\relax}
-\providecommand{\ffdbl}[5][1]{\begin{tikzpicture}[font=\footnotesize]\foreach \t [count=\i from 0] in {#3}{\draw[navy,thick] ({\i*#1},.1)--({\i*#1},-.1);\node[above] at ({\i*#1},.1) {\t};\xdef\ffn{\i}}\foreach \t [count=\i from 0] in {#5}{\draw[navy,thick] ({\i*#1},-.7)--({\i*#1},-.9);\node[below] at ({\i*#1},-.9) {\t};}\draw[sky!80!navy,very thick] (0,0)--({\ffn*#1},0);\draw[sun!90!navy,very thick] (0,-.8)--({\ffn*#1},-.8);\foreach \i in {0,...,\ffn}\draw[navy!50,densely dotted] ({\i*#1},-.1)--({\i*#1},-.7);\node[left] at (-.1,0) {#2};\node[left] at (-.1,-.8) {#4};\end{tikzpicture}}
+\providecommand{\ffdbs}[5][4.4]{\begin{tikzpicture}[x=#1cm,font=\footnotesize]\foreach \p/\t/\b in {#4}{\draw[navy!50,densely dotted] (\p/#2,0)--(\p/#2,-.8);\draw[navy,thick] (\p/#2,.1)--(\p/#2,-.1);\draw[navy,thick] (\p/#2,-.7)--(\p/#2,-.9);\node[above] at (\p/#2,.1) {\t};\node[below] at (\p/#2,-.9) {\b};}\draw[sky!80!navy,very thick] (0,0)--(1,0);\draw[sun!90!navy,very thick] (0,-.8)--(1,-.8);\node[anchor=east] at ([xshift=-.1cm]0,0) {#3};\node[anchor=east] at ([xshift=-.1cm]0,-.8) {#5};\end{tikzpicture}}
 
 \cpa{Pretend each pencil costs {\naira}50. Put {\naira}50 of play money next to each of 3 pencils. Add the money. Now try 5 pencils.}{\begin{tikzpicture}[font=\footnotesize]\foreach \i in {0,...,4}{\node[inner sep=0] at (\i*.95,0) {\includegraphics[width=.55cm]{foundations/icons/pencil}};\node at (\i*.95,-.55) {{\naira}50};}\end{tikzpicture}}{3 pencils: {\naira}150\par\vspace{5pt}$150\div 3=50$\par\vspace{5pt}$5\times 50=250$\par\vspace{5pt}5 pencils: {\naira}250}
 
@@ -16,7 +16,7 @@
 \skill{Cost}
 \exfig{5 pens cost {\naira}750. What do 8 pens cost?}{
 750\div 5=150 & Find 1 pen first: {\naira}150.\\
-8\times 150=1{,}200 & 8 pens cost {\naira}1,200.}{\ffdbl[1.35]{pens}{0,1,5,8}{naira}{0,150,750,{1,200}}}
+8\times 150=1{,}200 & 8 pens cost {\naira}1,200.}{\ffdbs{8}{pens}{0/0/0,1/1/150,5/5/750,8/8/{1,200}}{naira}}
 \exfig{3 kg of rice costs {\naira}4,500. What does 7 kg cost?}{
 4{,}500\div 3=1{,}500 & 1 kg costs {\naira}1,500.\\
 7\times 1{,}500=10{,}500 & 7 kg costs {\naira}10,500.}{\begin{tikzpicture}[font=\footnotesize]\foreach \i in {0,...,6}{\ifnum\i<3\def\k{sun!70}\else\def\k{white}\fi\draw[navy,thick,fill=\k] (.72*\i,0) rectangle ++(.72,.55) node[midway]{1 kg};}\draw[navy,decorate,decoration={brace,amplitude=5pt}] (0,.65)--(2.16,.65) node[midway,above=5pt]{{\naira}4,500};\draw[navy,decorate,decoration={brace,mirror,amplitude=5pt}] (0,-.1)--(5.04,-.1) node[midway,below=5pt]{?};\end{tikzpicture}}
@@ -24,10 +24,10 @@
 \skill{Distance and machines}
 \exfig{A car goes 90 km on 6 liters of fuel. How far does it go on 10 liters?}{
 90\div 6=15 & 15 km on 1 liter\\
-10\times 15=150 & 150 km on 10 liters}{\ffdbl[1.35]{liters}{0,1,6,10}{km}{0,15,90,150}}
+10\times 15=150 & 150 km on 10 liters}{\ffdbs{10}{liters}{0/0/0,1/1/15,6/6/90,10/10/150}{km}}
 \exfig{A machine fills 240 bottles in 4 minutes. How many bottles does it fill in 7 minutes?}{
 240\div 4=60 & 60 bottles in 1 minute\\
-7\times 60=420 & 420 bottles}{\ffdbl[.72]{min}{0,1,2,3,4,5,6,7}{bottles}{0,60,,,240,,,420}}
+7\times 60=420 & 420 bottles}{\ffdbs[4.2]{7}{minutes}{0/0/0,1/1/60,4/4/240,7/7/420}{bottles}}
 \ex{A tap fills 3 buckets in 12 minutes. How long does it take to fill 5 buckets?}{
 12\div 3=4 & 1 bucket takes 4 minutes.\\
 5\times 4=20 & 20 minutes}
@@ -35,12 +35,12 @@
 \skill{Wages}
 \exfig{A worker earns {\naira}21,000 for 6 days. How much does she earn for 10 days?}{
 21{,}000\div 6=3{,}500 & 1 day\\
-10\times 3{,}500=35{,}000 & {\naira}35,000 for 10 days}{\ffdbl[1.35]{days}{0,1,6,10}{naira}{0,{3,500},{21,000},{35,000}}}
+10\times 3{,}500=35{,}000 & {\naira}35,000 for 10 days}{\ffdbs{10}{days}{0/0/,1/1/{3,500},6/6/{21,000},10/10/{35,000}}{naira}}
 
 \skill{How many for the money?}
 \exfig{4 exercise books cost {\naira}1,000. How many can you buy with {\naira}2,750?}{
 1{,}000\div 4=250 & 1 book costs {\naira}250.\\
-2{,}750\div 250=11 & How many 250s are in 2,750? 11 books}{\emo[.55]{orange-book}{4}{4}\par\vspace{3pt}{\naira}1,000}
+2{,}750\div 250=11 & How many 250s are in 2,750? 11 books}{\emo[.55cm]{orange-book}{4}{4}\par\vspace{3pt}{\naira}1,000}
 \ex{A pencil costs {\naira}70. You have {\naira}500. What is the greatest number you can buy? How much change is left?}{
 500\div 70=7\text{ r }10 & $7\times 70=490$. 8 pencils cost too much.\\
 500-490=10 & 7 pencils and {\naira}10 change}
@@ -48,7 +48,7 @@
 \skill{Recipes}
 \exfig{A recipe for 4 people uses 6 eggs. How many eggs are needed for 10 people?}{
 6\div 4=1.5 & 1.5 eggs for 1 person\\
-10\times 1.5=15 & 15 eggs}{\ffdbl[1.35]{people}{0,1,4,10}{eggs}{0,1.5,6,15}}
+10\times 1.5=15 & 15 eggs}{\ffdbs{10}{people}{0/0/0,1/1/1.5,4/4/6,10/10/15}{eggs}}
 \ex{12 meters of wire have a mass of 3 kg. What is the mass of 20 meters?}{
 3\div 12=0.25 & 1 meter is 0.25 kg.\\
 20\times 0.25=5 & 5 kg}
@@ -60,8 +60,8 @@
 \helper{Ask, ``Should the answer be more or less?'' before any working. The usual mistake is to divide the wrong way: 5 pens for {\naira}750 means $750\div 5$, not $5\div 750$.}
 
 \begin{practice}
-\pr{\fl Use the two lines. What do 6 apples cost?\par\vspace{6pt}\ffdbl[.95]{apples}{0,1,2,6}{naira}{0,?,300,?}}{{\naira}900}
-\pr{\fl Fill in the missing numbers.\par\vspace{6pt}\ffdbl[.95]{hours}{0,1,3,5}{km}{0,?,24,?}}{8 and 40}
+\pr{\fl Use the two lines. What do 6 apples cost?\par\vspace{6pt}\ffdbs[3.9]{6}{apples}{0/0/0,1/1/?,2/2/300,6/6/?}{naira}}{{\naira}900}
+\pr{\fl Fill in the missing numbers.\par\vspace{6pt}\ffdbs[3.9]{5}{hours}{0/0/0,1/1/?,3/3/24,5/5/?}{km}}{8 and 40}
 \pr{3 pencils cost {\naira}210. What do 5 pencils cost?}{{\naira}350}
 \pr{8 oranges cost {\naira}1,200. What do 3 oranges cost?}{{\naira}450}
 \pr{A car goes 72 km on 6 liters. How far does it go on 11 liters?}{132 km}

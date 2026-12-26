@@ -1,0 +1,81 @@
+\input{primary/geo}
+\topic{15.5}{The Mean}
+
+% \lev{list of heights}{mean}: towers of blocks and the level line
+\newcommand{\lev}[3][.42]{\begin{pic}[x=.8cm,y=#1cm]\foreach \v [count=\i] in {#2}{\xdef\bn{\i}\foreach \j in {1,...,\v}\draw[fill=sky!50] (\i-.85,\j-1) rectangle (\i-.15,\j);\node[below] at (\i-.5,0) {\v};}\draw (-.1,0)--(\bn+.1,0);\draw[fold] (-.1,#3)--(\bn+.1,#3) node[right,rose!65!black,font=\footnotesize] {#3};\end{pic}}
+\cpa{Build towers of 2, 6 and 4 blocks. Move blocks from the tall tower to the short one. Stop when all are level.}{\begin{pic}[x=.55cm,y=.36cm]\foreach \v [count=\i] in {2,6,4}{\foreach \j in {1,...,\v}\draw[fill=sky!50] (\i-.85,\j-1) rectangle (\i-.15,\j);\node[below,font=\footnotesize] at (\i-.5,0) {\v};}\draw[hot,-Stealth] (3.3,2)--(4.1,2);\foreach \i in {5.3,6.3,7.3}{\foreach \j in {1,...,4}\draw[fill=sun!60] (\i-.85,\j-1) rectangle (\i-.15,\j);\node[below,font=\footnotesize] at (\i-.5,0) {4};}\end{pic}}{$2+6+4=12$\par\vspace{7pt}{\Large$12\div3=4$}}
+
+\begin{definitions}
+\defn{Mean}{Share everything out equally. The mean is what each one gets. ``The average of a set of numbers.''}{Archimedes Standards}
+\defn{Sum}{What you get when you add.}{}
+\end{definitions}
+
+\key{$\text{Mean}=\text{sum}\div\text{how many}$. Turned round: $\text{sum}=\text{mean}\times\text{how many}$.}
+
+\skill{Find the mean}
+\exfig{Find the mean of 3, 5, 4 and 8.}{
+3+5+4+8=20 & Add them all.\\
+\text{4 numbers} & Count how many.\\
+20\div4=5 & Share equally.}{\lev[.36]{3,5,4,8}{5}}
+\exfig{Find the mean of 6, 0, 4, 7 and 3.}{
+6+0+4+7+3=20 & \\
+20\div5=4 & 0 is a number too. Count it.}{\begin{pic}[x=.8cm,y=.36cm]\foreach \v/\i in {6/1,4/3,7/4,3/5}\foreach \j in {1,...,\v}\draw[fill=leaf!50] (\i-.85,\j-1) rectangle (\i-.15,\j);\foreach \v/\i in {6/1,0/2,4/3,7/4,3/5}\node[below] at (\i-.5,0) {\v};\draw (-.1,0)--(5.1,0);\draw[fold] (-.1,4)--(5.1,4) node[right,rose!65!black,font=\footnotesize] {4};\end{pic}}
+\ex{Find the mean of 2.5 kg, 3 kg and 4.1 kg.}{
+2.5+3+4.1=9.6 & Line up the points.\\
+9.6\div3=3.2\text{ kg} & The mean can be a decimal.}
+
+\skill{Find the total from the mean}
+\exfig{The mean of 6 numbers is 9. Find their sum.}{
+6\times9 & Six equal shares of 9\\
+=54 & }{\barunits[.85]{6}{sky!40}{9}}
+\ex{The mean age of 5 children is 8 years. How old are they altogether?}{
+5\times8=40\text{ years} & Mean times how many}
+
+\skill{Find a missing number}
+\exfig{The mean of 7, 9, 4 and $x$ is 8. Find $x$.}{
+4\times8=32 & The total must be 32.\\
+7+9+4=20 & What you have\\
+32-20=12 & \\
+x=12 & Check: $(7+9+4+12)\div4=8$}{\begin{pic}[x=.17cm]\draw[fill=sky!45] (0,0) rectangle (7,.7);\draw[fill=sun!55] (7,0) rectangle (16,.7);\draw[fill=leaf!50] (16,0) rectangle (20,.7);\draw[fill=rose!35] (20,0) rectangle (32,.7);\node at (3.5,.35) {7};\node at (11.5,.35) {9};\node at (18,.35) {4};\node at (26,.35) {$x$};\draw[|-|] (0,1.05)--(32,1.05) node[midway,above] {$4\times8=32$};\end{pic}}
+\ex{Three tests have a mean of 60. Two scores are 55 and 72. Find the third.}{
+3\times60=180 & \\
+180-55-72=53 & }
+
+\skill{Someone joins or leaves}
+\exfig{Four children have a mean height of 130 cm. A child of 140 cm joins. Find the new mean.}{
+4\times130=520 & Old total\\
+520+140=660 & New total\\
+660\div5=132\cm & Now there are 5 children.}{\begin{pic}[x=.62cm,y=.018cm]\foreach \i in {1,...,4}\draw[fill=sky!45] (\i-.8,0) rectangle (\i-.2,130);\draw[fill=sun!60] (4.2,0) rectangle (4.8,140);\draw (0,0)--(5,0);\node[above,font=\footnotesize] at (2,130) {130 each};\node[above,font=\footnotesize] at (4.5,140) {140};\end{pic}}
+\ex{Five numbers have a mean of 12. One number, 20, is taken away. Find the new mean.}{
+5\times12=60 & \\
+60-20=40 & \\
+40\div4=10 & Four numbers are left.}
+
+\skill{Mean from a table}
+\exfig{Find the mean number of goals in a game.}{
+0\times2+1\times3+2\times4+3\times1 & Goals times games\\
+=0+3+8+3=14 & All the goals\\
+2+3+4+1=10 & All the games\\
+14\div10=1.4\text{ goals} & }{\begin{tabular}{l|cccc}goals&0&1&2&3\\\hline\rule{0pt}{12pt}games&2&3&4&1\end{tabular}}
+
+\sayit{Add them up and share them out.}
+\words{mean = average.}
+\world{Galle, Sri Lanka}{turtle}{A park guide counts turtle nests on five beaches: 14, 9, 22, 17 and 8. Find the mean.}{$14+9+22+17+8=70$. $70\div5=14$ nests.}
+\helper{Many children divide by the wrong number. Say, ``Count how many numbers, and count zero too.'' Then ask if the mean lies between the smallest and the largest. It always does.}
+
+\begin{practice}
+\pr{Find the mean.\pp{\begin{pic}[x=.8cm,y=.32cm]\foreach \v [count=\i] in {1,7,4}{\foreach \j in {1,...,\v}\draw[fill=sky!50] (\i-.85,\j-1) rectangle (\i-.15,\j);\node[below] at (\i-.5,0) {\v};}\draw (-.1,0)--(3.1,0);\end{pic}}}{4}
+\pr{Find the mean of 10, 20, 30 and 40.}{25}
+\pr{Find the mean of 5, 0, 7 and 8.}{5}
+\pr{Find the mean of 12, 15, 11, 14 and 18.}{14}
+\pr{Find the mean of 1.2, 1.5 and 1.8.}{1.5}
+\pr{The mean of 7 numbers is 6. Find their sum.}{42}
+\pr{The mean of 5, 8 and $x$ is 7. Find $x$.}{8}
+\pr{The mean of 4 numbers is 10. Three of them are 6, 9 and 12. Find the fourth.}{13}
+\pr{Six bags have a mean mass of 15 kg. Find the total mass.}{90 kg}
+\pr{Three boys have a mean age of 9. A boy aged 13 joins. Find the new mean.}{10}
+\pr{Six numbers have a mean of 11. One number, 16, is taken away. Find the new mean.}{10}
+\pr{Find the mean shoe size.\pp{\begin{tabular}{l|ccc}size&3&4&5\\\hline\rule{0pt}{12pt}children&2&5&3\end{tabular}}}{4.1}
+\pr{The mean of $x$, $x+2$ and $x+4$ is 12. Find $x$.}{10}
+\pr{Ten girls have a mean mass of 32 kg. Fifteen boys have a mean mass of 37 kg. Find the mean mass of all 25.}{35 kg}
+\end{practice}

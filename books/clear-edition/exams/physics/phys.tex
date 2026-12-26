@@ -1,0 +1,33 @@
+% Physics topics: layout and picture helpers. Safe to input many times.
+\input{exams/biology/bio}
+% \phx{problem}{rows: label & left & why}   \phf{problem}{rows}{picture}: worked example with the step names on the left
+\providecommand{\phl}{}\renewcommand{\phl}[1]{{\sffamily\bfseries\scriptsize\color{orange}#1}}
+\providecommand{\pfs}{\rule[-10pt]{0pt}{26pt}}
+\providecommand{\phx}{}\renewcommand{\phx}[2]{\par\vspace{\exgap}\noindent\begin{minipage}{\linewidth}\exhead{#1}\vspace{1pt}%
+  \renewcommand{\arraystretch}{\rowstr}\hspace*{1.4em}\begin{tabular}{@{}p{.085\linewidth}@{\hspace{4pt}}>{\raggedright\arraybackslash\ignorespaces}p{.47\linewidth}@{\hspace{10pt}}>{\leavevmode\small\color{side}\raggedright\arraybackslash\ignorespaces}p{.355\linewidth}@{}}#2\end{tabular}\end{minipage}\par}
+\providecommand{\phf}{}\renewcommand{\phf}[4][.34]{\par\vspace{\exgap}\noindent\begin{minipage}{\linewidth}\exhead{#2}\vspace{1pt}%
+  \renewcommand{\arraystretch}{\rowstr}\hspace*{.6em}\begin{minipage}[c]{\dimexpr.97\linewidth-#1\linewidth}\begin{tabular}{@{}p{.125\linewidth}@{\hspace{3pt}}>{\raggedright\arraybackslash\ignorespaces}p{.485\linewidth}@{\hspace{7pt}}>{\leavevmode\footnotesize\color{side}\raggedright\arraybackslash\ignorespaces}p{.34\linewidth}@{}}#3\end{tabular}\end{minipage}\hfill\begin{minipage}[c]{#1\linewidth}\centering #4\end{minipage}\end{minipage}\par}
+\providecommand{\gten}{}\renewcommand{\gten}{\par\vspace{2pt}{\small\sffamily\color{side}\textbf{In this lesson} $g=10\,\mathrm{m/s^2}$, which the exam allows. When a question gives $9.8\,\mathrm{m/s^2}$, use 9.8.\par}\vspace{2pt}}
+\tikzset{far/.style={-{Stealth[length=6pt]},line width=1.3pt,orange},var/.style={-{Stealth[length=6pt]},line width=1.1pt,c2},dm/.style={{Stealth[length=4pt]}-{Stealth[length=4pt]},side,thin},bk/.style={draw=navy,fill=navy!14,thick},dsh/.style={dashed,side},lb/.append style={font=\footnotesize}}
+\pgfplotsset{phy/.style={axis lines=left,width=5.6cm,height=4.4cm,grid=major,grid style={rulec},tick label style={font=\scriptsize},label style={font=\scriptsize},every axis plot/.append style={very thick,navy,samples=80},axis line style={-Stealth},enlarge x limits={upper,value=.06},enlarge y limits={upper,value=.1}},
+ phm/.style={phy,axis x line=middle,axis y line=left,xlabel style={at={(ticklabel* cs:1)},anchor=south east},enlarge y limits=.08}}
+% \mg[axis options]{x label}{y label}{plots}: a graph.  \pl points joined, \fn a function, \dt dots
+\providecommand{\mg}{}\renewcommand{\mg}[4][phy]{\begin{tikzpicture}\begin{axis}[phy,#1,xlabel={#2},ylabel={#3}]#4\end{axis}\end{tikzpicture}}
+\providecommand{\pl}{}\renewcommand{\pl}[2][]{\addplot[#1] coordinates{#2};}
+\providecommand{\fn}{}\renewcommand{\fn}[3][]{\addplot[domain=#2,#1]{#3};}
+\providecommand{\dt}{}\renewcommand{\dt}[2][orange]{\addplot[only marks,mark=*,mark size=1.8pt,#1] coordinates{#2};}
+% \fbd[scale]{angle/length/label,...}: free-body diagram, forces from a dot
+\providecommand{\fbd}{}\renewcommand{\fbd}[2][1]{\begin{tikzpicture}[scale=#1]\foreach \a/\l/\t in {#2}{\draw[far](0,0)--(\a:\l);\node[font=\footnotesize,inner sep=2pt] at (\a:{\l+.28}){$\t$};}\fill[navy](0,0)circle(2.6pt);\end{tikzpicture}}
+% \ebars{title}{K/2,U/3}{title}{K/5,U/0}: energy bar charts, height in blocks
+\providecommand{\ebone}{}\renewcommand{\ebone}[3]{\begin{scope}[shift={(#1,0)}]\foreach \n/\h [count=\i] in {#3}{\ifdim\h pt<0pt\fill[orange!75](\i*.62-.42,0)rectangle(\i*.62-.06,\h*.3);\else\fill[navy!75](\i*.62-.42,0)rectangle(\i*.62-.06,\h*.3);\fi
+ \node[font=\scriptsize,anchor=north] at (\i*.62-.24,-.03){$\n$};\xdef\ebn{\i}}\draw[thick](0,0)--(\ebn*.62+.14,0);\draw[thick](0,0)--(0,1.9);\foreach \y in {1,...,6}\draw[thin](-.05,\y*.3)--(.05,\y*.3);\node[font=\scriptsize\sffamily\bfseries] at (\ebn*.31+.07,2.12){#2};\end{scope}}
+\providecommand{\ebars}{}\renewcommand{\ebars}[5][2.3]{\begin{tikzpicture}\ebone{0}{#2}{#3}\ebone{#1}{#4}{#5}\end{tikzpicture}}
+% ground, block, spring
+\providecommand{\grd}{}\renewcommand{\grd}[3]{\fill[pattern=north east lines,pattern color=side](#1,#3)rectangle(#2,#3-.16);\draw[thick,navy](#1,#3)--(#2,#3);}
+\providecommand{\blk}{}\renewcommand{\blk}[5]{\draw[bk](#1-#3/2,#2)rectangle(#1+#3/2,#2+#4);\node[font=\footnotesize] at (#1,#2+#4/2){#5};}
+\providecommand{\spr}{}\renewcommand{\spr}[4][8]{\draw[thick,navy,domain=0:1,samples=140,variable=\t] plot({#2+(#3-#2)*\t},{#4+(\t>.07)*(\t<.93)*.16*sin(360*#1*(\t-.07)/.86)});}
+\providecommand{\sprv}{}\renewcommand{\sprv}[4][8]{\draw[thick,navy,domain=0:1,samples=140,variable=\t] plot({#4+(\t>.07)*(\t<.93)*.16*sin(360*#1*(\t-.07)/.86)},{#2+(#3-#2)*\t});}
+% \inc[length]{angle}{drawing in tilted axes; the block's centre is (0,0)}
+\providecommand{\inc}{}\renewcommand{\inc}[3][3.6]{\begin{tikzpicture}[scale=.92]\draw[bk,fill=tint](0,0)--(#1,0)--(#1,{#1*tan(#2)})--cycle;\draw[orange](.75,0)arc(0:#2:.75);\node[font=\footnotesize] at ({#2/2}:1.05){$#2^\circ$};
+ \begin{scope}[shift={({.56*#1},{.56*#1*tan(#2)})},rotate=#2]\begin{scope}[shift={(0,.28)}]\draw[bk](-.38,-.28)rectangle(.38,.28);#3\end{scope}\end{scope}\end{tikzpicture}}
+\ctikzset{bipoles/length=.85cm,label/align=smart}

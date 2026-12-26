@@ -11,3 +11,5 @@ on(t,3*t,lambda x,y:3*x-y);on(t+1,t,lambda x,y:x-1-y);on(t-2,5*t,lambda x,y:5*x+
 on(6*cos(t),6*sin(t),lambda x,y:x**2+y**2-36);on(5*cos(t),2*sin(t),E(0,0,25,4));on(1+3*cos(t),4+3*sin(t),E(1,4,9,9));on(2*sec(t),3*tan(t),lambda x,y:x**2/4-y**2/9-1)
 rg=lambda f,D=S.Reals:calculus.util.function_range(f,t,D)
 assert rg(1+3*cos(t))==Interval(-2,4) and rg(5*cos(t))==Interval(-5,5) and rg(t**2)==Interval(0,oo) and rg(exp(t))==Interval.open(0,oo) and rg(6*cos(t))==Interval(-6,6)   # 2 sec t: |x|>=2
+# added examples
+assert (2*3+1,3**2)==(7,9) and 20*4-5*16==0 and 10*4==40 and ((-2)**2+1,3*-2)==(5,-6)

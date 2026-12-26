@@ -9,3 +9,7 @@ assert [D(k) for k in (5,10,8,6,12,3)]==[5,35,20,9,54,0]
 N=lambda d:[r for r in solve(n*(n-3)/2-d,n) if r>0]
 assert N(9)==[6] and N(35)==[10]
 assert 10*7==70 and Rational('9.6')/6==Rational('1.6') and reg(5*x-2,3*x+8,3)==(5,23,69) and reg(4*x+1,6*x-9,6)==(5,21,126)
+# added examples
+from itertools import combinations as _C
+_D=lambda n:[p for p in _C(range(n),2) if (p[1]-p[0])%n not in(1,n-1)]
+assert 8*12.5==100 and len(_D(7))==14 and sum(0 in p for p in _D(15))==12

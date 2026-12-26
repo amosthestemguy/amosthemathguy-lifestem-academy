@@ -1,0 +1,82 @@
+\input{primary/geo}
+\topic{15.6}{Median, Mode, Range and Outliers}
+
+% \cards{list}{position of the middle, or 0}: number cards in a row
+\newcommand{\cards}[2]{\begin{pic}[x=.72cm]\foreach \v [count=\i] in {#1}{\pgfmathtruncatemacro{\q}{\i==#2}\ifnum\q>0 \def\cc{sun!75}\else\def\cc{sky!30}\fi\draw[fill=\cc,rounded corners=2pt] (\i-.92,0) rectangle (\i-.08,.8);\node at (\i-.5,.4) {\v};}\end{pic}}
+\cpa{Five children stand in a line, shortest to tallest. One child sits from each end, again and again. Who is left? The middle child.}{\begin{pic}[x=.8cm,y=.95cm]\foreach \h/\i/\k in {1/1/sky!50,1.2/2/sky!50,1.45/3/sun!75,1.6/4/sky!50,2/5/sky!50}{\draw[fill=\k,rounded corners=2pt] (\i-.75,0) rectangle (\i-.25,\h-.3);\draw[fill=\k] (\i-.5,\h-.13) circle (.17cm);}\draw (0,0)--(5,0);\draw[hot,-Stealth] (2.5,2.1)--(2.5,1.62);\node[above,inner sep=1pt] at (2.5,2.1) {middle};\end{pic}}{2 on one side\par\vspace{2pt}2 on the other\par\vspace{7pt}{\Large median}}
+
+\begin{definitions}
+\defn{Median}{The middle number when they stand in order. ``The middle value in a set of numbers ordered from least to greatest.''}{Archimedes Standards}
+\defn{Mode}{The number that comes most often.}{}
+\defn{Range}{The largest take away the smallest.}{}
+\defn{Outlier}{``A value that is far from most of the others in a data set.''}{Archimedes Standards}
+\end{definitions}
+
+\key{Put the numbers in order first. \textbf{Median}: middle. \textbf{Mode}: most often. \textbf{Range}: largest minus smallest.}
+
+\skill{The median}
+\exfig{Find the median of 7, 3, 9, 5 and 4.}{
+3,\ 4,\ 5,\ 7,\ 9 & Write them in order.\\
+5 & Two numbers on each side}{\cards{3,4,5,7,9}{3}}
+\exfig{Find the median of 8, 2, 6, 5, 12 and 9.}{
+2,\ 5,\ 6,\ 8,\ 9,\ 12 & In order. There are 6 numbers.\\
+6\text{ and }8 & Two are in the middle.\\
+(6+8)\div2=7 & Halfway between them}{\begin{pic}[x=.72cm]\foreach \v/\k [count=\i] in {2/sky!30,5/sky!30,6/sun!75,8/sun!75,9/sky!30,12/sky!30}{\draw[fill=\k,rounded corners=2pt] (\i-.92,0) rectangle (\i-.08,.8);\node at (\i-.5,.4) {\v};}\draw[hot,-Stealth] (3,1.3)--(3,.9);\node[above,inner sep=1pt] at (3,1.3) {7};\end{pic}}
+
+\skill{The mode}
+\exfig{Shoe sizes sold: 4, 5, 3, 5, 6, 5, 4. Find the mode.}{
+\text{5 comes three times} & Count each size.\\
+\text{mode}=5 & The tallest pile}{\begin{pic}[x=.8cm,y=.42cm]\draw (0,0)--(4.6,0);\foreach \v/\n [count=\i] in {3/1,4/2,5/3,6/1}{\foreach \j in {1,...,\n}\fill[rose!80] (\i*1.05-.4,\j-.4) circle (.14cm);\node[below] at (\i*1.05-.4,0) {\v};}\end{pic}}
+\ex{Find the mode of 2, 3, 3, 5, 7, 7, 8. Find the mode of 1, 4, 6, 9.}{
+\text{3 and 7} & Both come twice. There are two modes.\\
+\text{no mode} & Each number comes once.}
+
+\skill{The range}
+\exfig{Temperatures: 31, 27, 24, 33 and 29 degrees. Find the range.}{
+\text{largest }33,\ \text{smallest }24 & \\
+33-24=9^\circ & How far apart are they?}{\begin{pic}[x=.45cm]\draw[Stealth-Stealth] (22.4,0)--(34.6,0);\foreach \v in {23,...,34}\draw (\v,-.09)--(\v,.09);\foreach \v in {24,27,29,31,33}{\fill[rose!65!black] (\v,0) circle (2.4pt);\node[below,inner sep=5pt,font=\footnotesize] at (\v,0) {\v};}\draw[hot,Stealth-Stealth] (24,.45)--(33,.45) node[midway,above,navy] {9};\end{pic}}
+\ex{The range is 14. The smallest number is 9. Find the largest.}{
+9+14=23 & Go up from the smallest.}
+
+\skill{Read them from a chart}
+\exfig{How many pets has each child? Find the mode, the range and the median.}{
+\text{mode}=1 & The tallest bar\\
+\text{range}=4-0=4 & Most pets minus fewest pets\\
+\text{15 children, 8th child} & $3+5=8$ children have 0 or 1.\\
+\text{median}=1 & The 8th child has 1 pet.}{\bars[.45]{5}{1}{0/3/sky!60,1/5/sun!65,2/4/sky!60,3/2/sky!60,4/1/sky!60}{children}}
+
+\skill{Find a missing number}
+\ex{In order, the numbers are 3, 6, $x$, 11, 15 and 18. The median is 10. Find $x$.}{
+(x+11)\div2=10 & The two in the middle are $x$ and 11.\\
+x+11=20 & Undo the dividing.\\
+x=9 & 9 fits between 6 and 11.}
+
+\skill{Outliers}
+\exfig{Pocket money: \$2, \$3, \$3, \$4 and \$38. Which number is far away? Which average is fair?}{
+\text{outlier: }38 & Far from the rest\\
+\text{mean: }50\div5=10 & Nobody gets near \$10.\\
+\text{median: }3 & This tells the true story.}{\begin{pic}[x=.125cm]\draw[-Stealth] (-1,0)--(43,0);\foreach \v in {0,10,...,40}{\draw (\v,-.09)--(\v,.09);\node[below,inner sep=5pt,font=\footnotesize] at (\v,0) {\v};}\foreach \x/\y in {2/.2,3/.2,3/.45,4/.2,38/.2}\fill[rose!65!black] (\x,\y) circle (1.6pt);\draw[fold] (10,.05)--(10,.8) node[above,inner sep=2pt] {mean};\node[above,inner sep=5pt] at (38,.2) {outlier};\end{pic}}
+\ex{Take out the 38. What happens to the mean and to the median?}{
+12\div4=3 & The mean falls from 10 to 3.\\
+(3+3)\div2=3 & The median stays the same.}
+
+\sayit{Median middle, mode most, range from low to high.}
+\world{Seoul, South Korea}{running-shoe}{Seven runners take 15, 14, 19, 14, 16, 13 and 35 seconds. One runner fell. Find the median, the mode and the outlier.}{In order: 13, 14, 14, 15, 16, 19, 35. Median 15, mode 14, outlier 35.}
+\helper{The common mistake is taking the middle number before putting them in order. Write each number on a card. Move the cards, then remove one from each end until the middle is left.}
+
+\begin{practice}
+\pr{Find the median of 9, 2, 7, 4 and 5.}{5}
+\pr{Find the median.\pp{\cards{3,5,8,10,14,20}{0}}}{9}
+\pr{Find the mode of 6, 8, 6, 9, 8, 6.}{6}
+\pr{Find the range of 45, 12, 30 and 27.}{33}
+\pr{Find the mode, the median and the range of 2, 4, 4, 5 and 10.}{mode 4, median 4, range 8}
+\pr{Find the median of 1.5, 0.9, 2.1 and 1.1.}{1.3}
+\pr{The largest number is 50. The range is 32. Find the smallest.}{18}
+\pr{What are the modes of 1, 1, 2, 3, 3?}{1 and 3}
+\pr{Which number is the outlier: 21, 23, 22, 80, 24?}{80}
+\pr{Use the numbers in question 9. Find the median.}{23}
+\pr{Find the mode and the range of the scores.\pp{\bars[.32]{6}{2}{7/2/leaf!60,8/6/leaf!60,9/4/leaf!60,10/3/leaf!60}{children}}}{mode 8, range 3}
+\pr{In order, the numbers are 4, 7, $x$, 13 and 15. The median is 10. Find $x$.}{10}
+\pr{In order, the numbers are 2, 5, 8, $y$, 14 and 16. The median is 9. Find $y$.}{10}
+\pr{Four numbers are in order: 3, 3, 7 and $n$. The mean is 6. Find $n$. Then find the range.}{$n=11$, range 8}
+\end{practice}

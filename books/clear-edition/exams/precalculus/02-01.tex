@@ -1,0 +1,87 @@
+\input{exams/precalculus/tools}
+\topic{2.1}{End Behavior of Polynomials in Limit Notation}
+
+\begin{definitions}
+\defn{End behavior}{What the output does when the input goes very far to the right or very far to the left.}{}
+\defn{Limit notation}{$\displaystyle\lim_{x\to\infty}f(x)$ asks: what does $f(x)$ get close to, or does it grow without end, when $x$ grows without end?}{}
+\defn{Leading term}{The term of a polynomial with the highest power.}{}
+\defn{Without bound}{Past every number you can name. We write $\infty$ for up and $-\infty$ for down. These are not numbers.}{}
+\end{definitions}
+
+\key{Far from 0, the leading term decides everything. For $ax^n$: when $x\to\infty$ the sign of $a$ decides. When $x\to-\infty$, an even $n$ gives the same end, and an odd $n$ gives the opposite end.}
+
+\skill{Read and write the notation}
+\ex{Say $\displaystyle\lim_{x\to\infty}f(x)=-\infty$ in words.}{
+x\to\infty & Go far to the right.\\
+f(x)\to-\infty & The output goes down without bound.\\
+\text{the right end of the graph falls} & One sentence for the whole notation.}
+\ex{Write in limit notation: the left end of the graph of $g$ rises.}{
+x\to-\infty & ``Left end'' tells where $x$ goes.\\
+g(x)\to\infty & ``Rises'' tells where the output goes.\\
+\lim_{x\to-\infty}g(x)=\infty & Put them together.}
+
+\skill{Use the leading term}
+\exfig{Find both limits for $f(x)=2x^3-9x^2+4$.}{
+\text{leading term }2x^3 & The highest power decides.\\
+a=2>0 & Positive: the right end rises.\\
+\lim_{x\to\infty}f(x)=\infty & \\
+n=3\text{ is odd} & Odd: the left end is opposite.\\
+\lim_{x\to-\infty}f(x)=-\infty & }{\pgx[xmin=-3,xmax=6,ymin=-28,ymax=28,xtick={-2,2,4},ytick={-20,20}]{\addplot[domain=-1.7:5]{2*x^3-9*x^2+4};}}
+\exfig{Find both limits for $f(x)=5x-x^4$.}{
+\text{leading term }-x^4 & It is not the first term written.\\
+a=-1<0 & Negative: the right end falls.\\
+\lim_{x\to\infty}f(x)=-\infty & \\
+n=4\text{ is even} & Even: both ends do the same.\\
+\lim_{x\to-\infty}f(x)=-\infty & }{\pgx[xmin=-2.6,xmax=2.8,ymin=-9,ymax=6,xtick={-2,-1,1,2},ytick={-6,-3,3}]{\addplot[domain=-1.35:2.05]{5*x-x^4};}}
+\ex{Find $\displaystyle\lim_{x\to-\infty}(7-3x^5)$.}{
+\text{leading term }-3x^5 & \\
+(-)^5=-,\quad -3\cdot(-)=+ & A negative input to an odd power is negative. Times $-3$: positive.\\
+\infty & The left end rises.}
+\ex{Find $\displaystyle\lim_{x\to\infty}(x+1)^2(3-x)$.}{
+x^2\cdot(-x)=-x^3 & Multiply the leading terms of the factors.\\
+-\infty & Negative, so the right end falls.}
+\ex{Find $\displaystyle\lim_{x\to-\infty}-2(x-1)^3(x+5)(x-4)^2$.}{
+-2\cdot x^3\cdot x\cdot x^2=-2x^6 & Degree $3+1+2=6$.\\
+-\infty & Even degree, negative: both ends fall.}
+
+\skill{Go backward: from the ends to the function}
+\ex{$\displaystyle\lim_{x\to\infty}f(x)=-\infty$ and $\displaystyle\lim_{x\to-\infty}f(x)=\infty$. What do you know about the leading term $ax^n$?}{
+\text{the ends are opposite} & So $n$ is odd.\\
+\text{the right end falls} & So $a$ is negative.}
+\ex{A polynomial of even degree has a positive leading coefficient. Must it have a lowest value?}{
+\text{both ends rise} & Even degree, $a>0$.\\
+\text{yes} & The graph comes down and goes up again, so it has a lowest point.}
+\exfig{Could this be the graph of a polynomial of degree 4?}{
+\text{the ends are opposite} & Left end down, right end up.\\
+\text{no} & Degree 4 is even: its ends must match.\\
+\text{odd degree},\ a>0 & It turns 2 times, so the degree is 3 or more.}{\pgx[xmin=-3,xmax=3,ymin=-4.4,ymax=4.4,xtick={-2,2},ytick={-3,3}]{\addplot[domain=-2.2:2.2]{x^3-3*x};}}
+\ex{(Exam style) $p(x)=(x-2)^2(kx+1)$ and $\displaystyle\lim_{x\to-\infty}p(x)=\infty$. Is $k$ positive or negative?}{
+x^2\cdot kx=kx^3 & The leading term.\\
+\text{left end rises} & For an odd power, the left end is opposite to the sign of $k$.\\
+k<0 & }
+
+\world{A model that fails}{house}{A town uses $H(t)=-0.02t^3+0.9t^2+500$ for its number of houses $t$ years after 2020. What does the model say in the far future? Can that be right?}{The leading term is $-0.02t^3$, so $\lim_{t\to\infty}H(t)=-\infty$. A number of houses cannot be negative. The model is useful only for the years near the data.}
+\storynote{John Wallis of England used the sign $\infty$ in a book of 1655. Clear definitions of a limit came in the 1800s, with Augustin-Louis Cauchy of France and Karl Weierstrass of Germany.}{Engineers ask what happens ``in the long run'' before they trust a formula.}
+
+\begin{practice}
+\pr{Write in limit notation: the right end of $f$ falls.}{$\lim_{x\to\infty}f(x)=-\infty$}
+\pr{Write in limit notation: the left end of $f$ falls.}{$\lim_{x\to-\infty}f(x)=-\infty$}
+\pr{Find $\displaystyle\lim_{x\to\infty}(4x^3-x^5)$.}{$-\infty$}
+\pr{Find $\displaystyle\lim_{x\to-\infty}(6x^2+x)$.}{$\infty$}
+\pr{Find $\displaystyle\lim_{x\to-\infty}(2x^3+100)$.}{$-\infty$}
+\pr{Find $\displaystyle\lim_{x\to\infty}(1-x)(x+3)(x+8)$.}{$-\infty$}
+\pr{Find $\displaystyle\lim_{x\to-\infty}(2-x)^3$.}{$\infty$}
+\pr{Find $\displaystyle\lim_{x\to-\infty}-(x+1)^4(x-2)$.}{$\infty$}
+\pr{Find the leading term of $(3x-1)^2(2-x)$.}{$-9x^3$}
+\pr{Both ends of a polynomial fall. Is its degree even or odd? Is $a$ positive or negative?}{even, negative}
+\pr{The left end rises and the right end falls. Is the degree even or odd? Is $a$ positive or negative?}{odd, negative}
+\pr{How many turning points can a polynomial of degree 5 have at most?}{4}
+@$\displaystyle\lim_{x\to\infty}(8x^2-2x^3)=$ ;; $-\infty$ ;; $\infty$ ;; 0 ;; 4 ;; Leading term $-2x^3$.
+@Which polynomial has $\displaystyle\lim_{x\to-\infty}f(x)=\infty$ and $\displaystyle\lim_{x\to\infty}f(x)=\infty$? ;; $x^4-9x^3$ ;; $x^3+5$ ;; $4-x^2$ ;; $-x^5+x$ ;; Even degree, positive coefficient.
+@$\displaystyle\lim_{x\to-\infty}5x(x-1)(x+2)=$ ;; $-\infty$ ;; $\infty$ ;; $-10$ ;; 5 ;; Leading term $5x^3$.
+@A polynomial of odd degree must have ;; at least one real zero ;; no real zeros ;; a highest value ;; two ends that match ;; Opposite ends: the graph crosses the axis.
+@$f(x)=ax^4+bx+c$ has a highest value. Then ;; $a<0$ ;; $a>0$ ;; $b<0$ ;; $c<0$ ;; Both ends must fall.
+@Which statement fits $g(x)=-4x^7+x^6$? ;; As $x\to-\infty$, $g(x)\to\infty$ ;; As $x\to\infty$, $g(x)\to\infty$ ;; As $x\to-\infty$, $g(x)\to-\infty$ ;; Both ends rise ;; Odd degree, negative coefficient.
+@The leading term of $(x^2+1)(3-2x)^2$ is ;; $4x^4$ ;; $-4x^4$ ;; $-2x^4$ ;; $9x^2$ ;; $x^2\cdot(-2x)^2$
+@$p(x)=(5-kx)(x+2)^2$ with $k>0$. Then $\displaystyle\lim_{x\to\infty}p(x)=$ ;; $-\infty$ ;; $\infty$ ;; 0 ;; $5$ ;; Leading term $-kx^3$.
+\end{practice}

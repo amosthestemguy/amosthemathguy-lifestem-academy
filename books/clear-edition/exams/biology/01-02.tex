@@ -1,0 +1,107 @@
+\input{exams/biology/bio}
+\topic{1.2}{Carbohydrates and Lipids}
+
+\begin{definitions}
+\defn{Monomer}{A small molecule that can join with others like it to make a long chain.}{}
+\defn{Polymer}{A long chain of monomers.}{}
+\defn{Dehydration synthesis}{A reaction that joins two molecules and lets go of one water molecule.}{}
+\defn{Hydrolysis}{A reaction that uses one water molecule to break a bond between two monomers.}{}
+\defn{Carbohydrate}{A sugar, or a chain of sugars. It is made of C, H and O, usually with about 2 H for every O.}{}
+\defn{Lipid}{A fat, oil, phospholipid, steroid or wax. Lipids are mostly nonpolar and do not mix with water.}{}
+\end{definitions}
+
+\key{Join monomers: take water out. Break a chain: put water in. The shape of a molecule decides its job.}
+
+\skill{Build and break chains}
+\bfig[.4]{Two glucose molecules join. What else is made?}{
+One molecule loses H. & Look at the ends that meet.\\
+The other loses OH. & Together H and OH make \ce{H2O}.\\
+Maltose and one water & \emph{Dehydration} means loss of water.}{\begin{tikzpicture}[scale=.8]
+\foreach \x in {0,2.2}\draw[draw=navy,fill=orange!25] (\x,0)--++(60:.6)--++(.6,0)--++(-60:.6)--++(240:.6)--++(-.6,0)--cycle;
+\node[font=\tiny] at (.6,0){glucose};\node[font=\tiny] at (2.8,0){glucose};\draw[thick,navy](1.2,0)--(1.33,0);\draw[thick,navy](2.2,0)--(2.07,0);\node[lb,text=c4] at (1.47,.33){OH};\node[lb,text=c4] at (1.98,.33){H};
+\draw[ar](1.7,-.65)--(1.7,-1.25);\node[lb,right] at (1.8,-.95){water leaves};
+\foreach \x in {.25,1.95}\draw[draw=navy,fill=orange!25] (\x,-1.95)--++(60:.6)--++(.6,0)--++(-60:.6)--++(240:.6)--++(-.6,0)--cycle;
+\node[lb,fill=white] at (1.7,-1.95){O};\draw[thick,navy](1.45,-1.95)--(1.58,-1.95) (1.82,-1.95)--(1.95,-1.95);\node[lb] at (1.7,-2.75){maltose + \ce{H2O}};\end{tikzpicture}}
+\bx{A chain has 10 glucose units. How many water molecules left when it was built?}{
+10 units have 9 bonds between them. & Like 10 fence posts with 9 gaps\\
+9 water molecules & One water leaves for each bond.\\
+To break the chain fully, 9 waters go back in. & That is hydrolysis. Your body does it when it digests bread.}
+\bx{Glucose is \ce{C6H12O6}. What is the formula of maltose, made from two glucose molecules?}{
+\ce{C12H24O12} & Add two glucose molecules.\\
+\ce{C12H22O11} & Take away one \ce{H2O}.}
+
+\skill{Carbohydrates}
+\bx{Sort these by size: starch, glucose, sucrose.}{
+Glucose: one sugar & A \emph{monosaccharide}. \emph{Mono} means one.\\
+Sucrose: two sugars, glucose and fructose & A \emph{disaccharide}. \emph{Di} means two.\\
+Starch: hundreds of sugars or more & A \emph{polysaccharide}. \emph{Poly} means many.}
+\bfig[.42]{Starch and cellulose are both chains of glucose. Why can you digest starch but not cellulose?}{
+Starch: every glucose faces the same way. & The chain curls. Your enzymes fit this link.\\
+Cellulose: every second glucose is upside down. & The chain is straight. Your enzymes do not fit this link.\\
+Same monomer, different link, different job & Starch stores energy. Cellulose makes plant cell walls strong.}{\begin{tikzpicture}[scale=.75]
+\foreach \x in {0,1.35,2.7}{\draw[draw=navy,fill=orange!25] (\x,0)--++(60:.5)--++(.5,0)--++(-60:.5)--++(240:.5)--++(-.5,0)--cycle;\node[font=\tiny] at (\x+.5,.18){up};\draw[thick,navy](\x+1,0)--(\x+1.35,0);}
+\node[lb,left] at (-.05,0){starch};
+\foreach \x/\t in {0/up,1.35/down,2.7/up}{\draw[draw=navy,fill=tint] (\x,-1.5)--++(60:.5)--++(.5,0)--++(-60:.5)--++(240:.5)--++(-.5,0)--cycle;\node[font=\tiny] at (\x+.5,-1.5){\t};\draw[thick,navy](\x+1,-1.5)--(\x+1.35,-1.5);}
+\node[lb,left] at (-.05,-1.5){cellulose};\end{tikzpicture}}
+\bx{Match each polysaccharide with its job: starch, glycogen, cellulose, chitin.}{
+Starch: stores energy in plants & Potatoes, rice, corn\\
+Glycogen: stores energy in animals & In liver and muscle cells\\
+Cellulose: plant cell walls & The fiber in vegetables\\
+Chitin: insect shells and the cell walls of fungi & Its sugar units also contain nitrogen.}
+
+\skill{Fats and oils}
+\bx{What is a fat made of?}{
+1 glycerol and 3 fatty acids & A \emph{triglyceride}. \emph{Tri} means three.\\
+3 bonds, so 3 water molecules leave & Dehydration synthesis again\\
+Fat stores a lot of energy. & About 9 Calories per gram. Carbohydrates store about 4.}
+\bfig[.4]{Butter is solid in a cool room. Olive oil is liquid. Why?}{
+Saturated tails: no C=C double bonds & They are \emph{saturated}, or full, with hydrogen.\\
+Straight tails pack close: solid & Butter has many of these.\\
+Unsaturated tails: at least one C=C & The common natural kind (\emph{cis}) bends there.\\
+Bent tails cannot pack close: liquid & Olive oil has many of these.}{\begin{tikzpicture}[scale=.8]
+\foreach \y in {0,.32,.64}\draw[thick,navy] (0,\y) \foreach \i in {1,...,9}{--++({\i>0?(isodd(\i)?35:-35):0}:.32)};\node[lb] at (1.2,-.45){saturated: straight, packed};
+\foreach \y in {-1.6,-2.35}{\draw[thick,orange] (0,\y) \foreach \i in {1,...,4}{--++({isodd(\i)?35:-35}:.32)};\draw[thick,orange,double] (1.05,\y)--++(0:.3);\draw[thick,orange] (1.35,\y) \foreach \i in {1,...,4}{--++({isodd(\i)?-5:-75}:.32)};}
+\node[lb] at (1.2,-3.6){unsaturated: bent, loose};\end{tikzpicture}}
+
+\skill{Phospholipids and steroids}
+\bfig[.38]{A phospholipid has one end that loves water and one that avoids it. What happens to many of them in water?}{
+Head: has a phosphate group, polar & It faces the water.\\
+Two tails: nonpolar & They hide from the water.\\
+They form a double layer. & This \emph{bilayer} is the base of every cell membrane.}{\begin{tikzpicture}[scale=.8]
+\foreach \x in {0,.5,...,3}{\draw[thick,side] (\x-.08,-.15)--(\x-.08,-.85) (\x+.08,-.15)--(\x+.08,-.85);\draw[fill=orange!45,draw=orange](\x,0)circle(.19);\draw[thick,side] (\x-.08,-1.05)--(\x-.08,-1.75) (\x+.08,-1.05)--(\x+.08,-1.75);\draw[fill=orange!45,draw=orange](\x,-1.9)circle(.19);}
+\node[lb] at (1.5,.5){water};\node[lb] at (1.5,-2.4){water};\node[lb,right] at (3.3,0){heads};\node[lb,right] at (3.3,-.95){tails};\end{tikzpicture}}
+\bx{Cholesterol is a lipid, but it has no fatty acid chains. What does it look like, and what is it for?}{
+Four rings of carbon joined together & This shape is a \emph{steroid}.\\
+It sits in animal cell membranes. & It keeps them from getting too stiff or too loose.\\
+The body makes some hormones from it. & Testosterone and estrogen are steroids.}
+\bx{(Exam style) A lab finds that an unknown molecule has C, H and O in the ratio 1 : 2 : 1 and tastes sweet. Another has long C--H chains and does not dissolve in water. Name each class.}{
+First: a carbohydrate & \ce{CH2O} again and again is the pattern of sugars.\\
+Second: a lipid & Long C--H chains are nonpolar.}
+
+\world{The Arctic}{globe-showing-americas}{A polar bear eats seal fat in spring, then may go months with little food. Why is stored fat better than stored starch for the bear?}{Fat holds more than twice as many Calories per gram (about 9, not 4). The bear carries less weight for the same energy. The fat layer also keeps heat in.}
+\storynote{In 1838 Anselme Payen of France separated a solid from wood and other plants. It was named \emph{cellulose}. It is the most common carbohydrate in living things.}{Paper, cotton shirts and cardboard are mostly cellulose.}
+
+\begin{practice}
+\pr{Which molecule leaves in dehydration synthesis?}{water}
+\pr{Which molecule is used up in hydrolysis?}{water}
+\pr{A chain has 25 sugars. How many bonds join them?}{24}
+\pr{How many water molecules are needed to break a chain of 40 sugars into single sugars?}{39}
+\pr{Name the energy-storing polysaccharide in your liver.}{glycogen}
+\pr{Name the polysaccharide in plant cell walls.}{cellulose}
+\pr{What are the two kinds of parts in a fat molecule?}{glycerol and fatty acids}
+\pr{A fatty acid has no C=C double bonds. Is it saturated or unsaturated?}{saturated}
+\pr{Which end of a phospholipid faces water?}{the head (phosphate end)}
+\pr{How many Calories are in 10 grams of fat, at 9 Calories per gram?}{90 Calories}
+\pr{A snack has 5 g of fat and 20 g of carbohydrate. How many Calories come from both, at 9 and 4 Calories per gram?}{125 Calories}
+\pr{How many carbon rings does a steroid have?}{four}
+\pr{Two \ce{C6H12O6} sugars join. The formula of the product is \opts{\ce{C12H26O13}}{\ce{C12H24O12}}{\ce{C6H10O5}}{\ce{C12H22O11}}}{D. One \ce{H2O} leaves.}
+\pr{People cannot digest cellulose because \opts{it contains no glucose}{it is a lipid}{their enzymes do not fit its links}{it is too small to break}}{C}
+\pr{Which pair is matched correctly? \opts{chitin: insect shell}{starch: animal muscle}{cellulose: energy in liver}{glycogen: plant wall}}{A}
+\pr{An oil is liquid in a cool room because its fatty acid tails \opts{have no carbon}{have double bonds that bend them}{are polar}{are full of hydrogen}}{B}
+\pr{Which molecule is not a polymer of repeating monomers? \opts{starch}{glycogen}{cellulose}{a fat}}{D. A fat is one glycerol and three fatty acids, not a chain of like units.}
+\pr{In water, phospholipids form a bilayer because \opts{covalent bonds join all the tails}{the tails avoid water and the heads face it}{the heads avoid water and the tails face it}{both ends are nonpolar}}{B}
+\pr{Which has the most stored energy per gram? \opts{starch}{glycogen}{fat}{glucose}}{C}
+\pr{An enzyme adds water to break sucrose into two sugars. This reaction is \opts{hydrolysis}{evaporation}{dehydration synthesis}{ionic bonding}}{A}
+\pr{A membrane in an Arctic fish must stay loose in the cold. You would expect it to have more \opts{unsaturated fatty acids}{saturated fatty acids}{starch}{chitin}}{A. Bent tails cannot pack close.}
+\pr{Estrogen and cholesterol belong together because both \opts{dissolve easily in water}{have four joined carbon rings}{have three fatty acids}{are sugars}}{B}
+\end{practice}

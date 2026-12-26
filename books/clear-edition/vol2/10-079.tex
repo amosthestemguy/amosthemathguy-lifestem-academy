@@ -24,6 +24,9 @@ f(-2)=5^{-2}=\frac{1}{5^2}=\frac{1}{25} & Reciprocal, then square.}
 \ex{For $g(x)=5\left(\dfrac12\right)^x$, find $g(3)$ and $g(-2)$.}{
 g(3)=5\left(\frac12\right)^3=5\cdot\frac18=\frac58 & The base is $\frac12$, so $y$ shrinks.\\[8pt]
 g(-2)=5\left(\frac12\right)^{-2}=5\cdot 2^2=20 & Flip the base: $\left(\frac12\right)^{-2}=2^2$}
+\ex{For $f(x)=4^x$, find $f\left(\dfrac12\right)$ and $f\left(\dfrac32\right)$.}{
+f\left(\tfrac12\right)=4^{1/2}=\sqrt4=2 & The power $\frac12$ is a square root.\\
+f\left(\tfrac32\right)=4^{3/2}=\left(\sqrt4\right)^3=8 & Square root first, then cube.}
 
 \skill{Growth or decay}
 \ex{Is $y=4(1.5)^x$ growth or decay? Give the $y$-intercept.}{
@@ -35,6 +38,9 @@ b=0.4<1\;\longrightarrow\;\text{decay},\quad (0,7) & The base is between 0 and 1
 2\cdot 3^{-x}=2\left(\frac13\right)^x\;\longrightarrow\;\text{decay} & Write it with exponent $x$ first. $b=\frac13$}
 \ex{Which one is exponential: $y=x^3$, $y=3x$ or $y=3^x$?}{
 y=3^x & Only here is the variable in the exponent.}
+\ex{A student says $y=0.5(3)^x$ is decay, because $0.5<1$. What is wrong?}{
+b=3>1\;\longrightarrow\;\text{growth} & The base decides, not the number in front.\\
+(0,\,0.5) & $0.5$ is only the $y$-intercept.}
 
 \skill{Graphs}
 \exfig{Graph $y=2^x$. Give the asymptote, domain and range.}{
@@ -59,6 +65,13 @@ y=-3 & The asymptote moves down 3 too.\\
 \begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6.2cm,xmin=-4.5,xmax=4.5,ymin=-4.5,ymax=6,xtick={-4,-2,2,4},ytick={-4,-2,2,4}]
 \addplot[domain=-4.4:3.12]{2^x-3};\addplot[only marks,mark size=1.6pt] coordinates{(-1,-2.5)(0,-2)(1,-1)(2,1)(3,5)};
 \addplot[orange,dashed,domain=-4.4:4.2]{-3};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y=3\cdot 2^x$. Give the $y$-intercept.}{
+\begin{array}{r|l}x&y\\\hline -2&\frac34\\[2pt] -1&\frac32\\[2pt] 0&3\\ 1&6\end{array} & Multiply each $y$ of $2^x$ by 3.\\
+(0,3) & $3\cdot 2^0=3$\\
+y=0 & The asymptote does not move.}{%
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6.2cm,xmin=-4.5,xmax=4.5,ymin=-1.5,ymax=9,xtick={-4,-2,2,4},ytick={2,4,6,8}]
+\addplot[domain=-4.4:1.54]{3*2^x};\addplot[only marks,mark size=1.6pt] coordinates{(-2,.75)(-1,1.5)(0,3)(1,6)};
+\addplot[orange,dashed,domain=-4.4:4.2]{0};\end{axis}\end{tikzpicture}}
 
 \skill{Finding the rule}
 \ex{The graph of $y=ab^x$ passes through $(0,7)$ and $(3,189)$. Find $a$ and $b$.}{
@@ -72,6 +85,11 @@ b=3,\quad y=5\cdot 3^x & Not $-3$: the base must be positive.}
 \ex{The graph of $y=b^x$ passes through $(3,125)$. Find $b$, then find $y$ when $x=-1$.}{
 b^3=125,\quad b=5 & Cube root of 125.\\
 5^{-1}=\frac15 & Reciprocal of 5.}
+\ex{The graph of $y=ab^x$ passes through $(1,10)$ and $(3,40)$. Find $a$ and $b$.}{
+ab=10,\quad ab^3=40 & Put in both points.\\
+b^2=4,\quad b=2 & Divide: $40\div10=4$. $b$ is positive.\\
+2a=10,\quad a=5 & Put $b=2$ in $ab=10$.\\
+y=5\cdot 2^x & Check: $5\cdot2^3=40$}
 
 \story{vol2/10-079}{Volume 2, entry 79}
 \begin{practice}

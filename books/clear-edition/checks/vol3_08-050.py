@@ -14,3 +14,5 @@ assert rc(16*pi)==8 and C(8)[1]==64*pi and C(ra(36*pi))[0]==12*pi and P(R(91,7),
 assert sorted(solve(w*(17-w)-60,w))==[5,12] and P(12,5)==(34,60)
 t=Triangle(Point(-3,-1),Point(5,-1),Point(5,5)); assert abs(t.area)==24==t.perimeter
 assert f(100-25*pi)==21.46 and C(6)[1]/2==18*pi
+# added examples
+assert .5*14*5==35 and (8/2)**2==16 and 5*4*30==600

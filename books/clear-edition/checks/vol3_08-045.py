@@ -13,3 +13,5 @@ assert D(-4,5)==9 and D(-9,-2)==7 and D(-5,1)==6==D(1,7) and 12+9==21 and 26-11=
 assert part(4*x,2*x+6,36)==(5,20,16) and part(2*x+1,3*x-4,37)==(8,17,20) and part(4*x,x+3,28)[:2]==(5,20)
 assert 30/2==15 and (-6+10)/2==2 and mid(5*x-3,2*x+9)==(4,34) and mid(6*x+1,4*x+15)==(7,86)
 a,b,c=symbols('a b c'); assert solve([a+b-24,b+c-30,a+b+c-40],[a,b,c])=={a:10,b:14,c:16}
+# added examples
+assert abs(-5-3)==8 and 39==3*13 and 39+13==52 and (-1+9)/2==4

@@ -21,6 +21,10 @@
 0<2 \;\checkmark & True.\\
 0>0 & False.\\
 \text{No} & One false inequality is enough.}
+\ex{A student says that $(2,5)$ is a solution, because $5>2$. What is wrong? $\begin{cases}y>x\\ x+y\le 6\end{cases}$}{
+5>2 \;\checkmark & The first inequality is true.\\
+2+5=7 & 7 is not $\leq 6$. The second is false.\\
+\text{No} & The student tested one inequality only.}
 
 \skill{Graph the system}
 \exfig{Graph: $\begin{cases}y>x\\ y<4\end{cases}$}{
@@ -59,6 +63,11 @@ y\ge x-2 & Solid. Shade above.\\
 -x+6=x-2 & Where do they cross?\\
 x=4,\; y=2 & $8=2x$\\
 \text{four corners} & $(0,0)$, $(2,0)$, $(4,2)$, $(0,6)$}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-1,xmax=8,ymin=-1,ymax=8,xtick={2,4,6},ytick={2,4,6},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.28] (0,6)--(0,0)--(2,0)--(4,2)--cycle;\addplot[navy,very thick,forget plot] coordinates{(0,-1)(0,8)};\addplot[orange,very thick,forget plot] coordinates{(-1,0)(8,0)};\addplot[teal!70!black,very thick] coordinates{(-1,7)(7,-1)};\addlegendentry{$y\le -x+6$}\addplot[violet,very thick] coordinates{(1,-1)(8,6)};\addlegendentry{$y\ge x-2$}\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,0)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,0)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(2,0)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(2,0)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(4,2)} node[right=3pt,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(4,2)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,6)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,6)$};\end{axis}\end{tikzpicture}}
+\exfig{Graph: $\begin{cases}x\ge 1\\ y\ge 0\\ x+y\le 5\end{cases}$}{
+x\ge 1,\; y\ge 0 & Right of $x=1$. Above the $x$-axis.\\
+x+y\le 5 & Solid line through $(5,0)$ and $(0,5)$. Shade below.\\
+\text{a triangle} & Corners $(1,0)$, $(5,0)$, $(1,4)$.\\
+(2,1) & Test: $2+1\leq 5$ \checkmark}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-3,xmax=7,ymin=-3,ymax=7,xtick={-2,2,4,6},ytick={-2,2,4,6},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.28] (1,0)--(5,0)--(1,4)--cycle;\addplot[navy,very thick] coordinates{(1,-3)(1,7)};\addlegendentry{$x\ge 1$}\addplot[orange,very thick,forget plot] coordinates{(-3,0)(7,0)};\addplot[teal!70!black,very thick] coordinates{(-2,7)(7,-2)};\addlegendentry{$x+y\le 5$}\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(1,0)} node[below left,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(1,0)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(5,0)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(5,0)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(1,4)} node[right=3pt,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(1,4)$};\end{axis}\end{tikzpicture}}
 
 \skill{Write the system from the graph}
 \exfig{Write the system.}{
@@ -69,6 +78,15 @@ y<2 & Dashed line at 2. Shaded below.\\
 x\ge 0,\; y\ge 0 & The region stays in Quadrant~I.\\
 m=-\tfrac12,\; b=3 & From $(0,3)$ to $(6,0)$: down 3, right 6.\\
 y\le -\tfrac12x+3 & Solid. Shaded below.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-1,xmax=8,ymin=-1,ymax=8,xtick={2,4,6},ytick={2,4,6},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.28] (0,3)--(0,0)--(6,0)--cycle;\addplot[navy,very thick,forget plot] coordinates{(0,-1)(0,8)};\addplot[orange,very thick,forget plot] coordinates{(-1,0)(8,0)};\addplot[teal!70!black,very thick,forget plot] coordinates{(-1,3.5)(8,-1)};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,3)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,3)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(6,0)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(6,0)$};\end{axis}\end{tikzpicture}}
+\exfig{Write the system.}{
+y<x+1 & Dashed line, $b=1$, $m=1$. Shaded below.\\
+y\ge -2 & Solid line at $-2$. Shaded above.\\
+(0,0) & Test: $0<1$ \checkmark{} and $0\geq -2$ \checkmark}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.10] (-5,-4)--(-5,-5)--(5,-5)--(5,5)--(4,5)--cycle;\fill[orange,opacity=.10] (-5,-2)--(5,-2)--(5,5)--(-5,5)--cycle;\fill[navy,opacity=.28] (-3,-2)--(5,-2)--(5,5)--(4,5)--cycle;\addplot[navy,dashed,very thick] coordinates{(-5,-4)(4,5)};\addplot[orange,very thick] coordinates{(-5,-2)(5,-2)};\end{axis}\end{tikzpicture}}
+\ex{You buy $x$ adult tickets and $y$ child tickets. You can buy 8 tickets at most. You need 2 adults or more. Write the system. Can you buy 3 adult and 6 child tickets?}{
+x+y\le 8 & ``At most 8'' tickets in all.\\
+x\ge 2,\; y\ge 0 & ``2 or more'' adults. No negative numbers.\\
+3+6=9 & 9 is not $\leq 8$.\\
+\text{No} & Every inequality must be true.}
 
 \story{vol2/04-034}{Volume 2, entry 34}
 \begin{practice}\relpenalty=10000 \binoppenalty=10000

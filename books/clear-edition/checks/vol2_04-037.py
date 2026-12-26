@@ -1,5 +1,5 @@
 from vol2_04_common import *
-ex,pr=load('04-037'); assert (len(ex)-1,len(pr)-1)==(11,13)
+ex,pr=load('04-037'); new=[ex.pop(i) for i in (15, 12, 11, 4)][::-1]; assert (len(ex)-1,len(pr)-1)==(11,13)
 def obj(p): return E(re.search(r'\$[PC]=([^$]*)\$',p)[1])
 num=lambda t:int(re.search(r'(\d+)',t)[1])
 def table(s,f): # every "(a,b): value" line
@@ -27,3 +27,7 @@ q1=[(x,'>='),(y,'>=')]
 for k,r,f,m in((11,[(2*x+3*y-24,'<='),(x+y-10,'<=')],5*x+6*y,'max'),(12,[(3*x+6*y-24,'>='),(x+y-6,'>=')],2*x+3*y,'min'),(13,[(2*x+2*y-16,'<='),(x+3*y-18,'<=')],30*x+50*y,'max')):
     b,q=value(r+q1,f,m); (a1,b1),=q; assert [int(t) for t in re.findall(r'\d+',pr[k][1])]==[b,a1,b1],k
 print('ok')
+# added examples: 4, 11, 12, 15
+b,q=given(new[0][0].split('. \\;')[0],'max'); assert b==17 and q==[(4,3)] and table(new[0][1],2*x+3*y)==4
+for (p,s,g),w,v in zip(new[1:3],('max','min'),((68,{(4,4)}),(18,{(3,2)}))): r=rels(p); picture(r,g); assert table(s,obj(p))==len(corners(r)) and value(r,obj(p),w)==v and w+'. } %d'%v[0] in s
+J=[(3*x+y-15,'<='),(x+y-7,'<='),(x,'>='),(y,'>=')]; assert value(J,8*x+5*y,'max')==(47,{(4,3)}) and table(new[3][1],8*x+5*y)==4==len(corners(J)); picture(J,new[3][2])

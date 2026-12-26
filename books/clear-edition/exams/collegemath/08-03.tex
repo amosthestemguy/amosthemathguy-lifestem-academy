@@ -1,0 +1,84 @@
+\topic{8.3}{If--Then Statements}
+
+\begin{definitions}
+\defn{Conditional}{A statement of the form ``If $p$, then $q$.'' We write $p\to q$.}{}
+\defn{Hypothesis and conclusion}{$p$, after \emph{if}, is the hypothesis. $q$, after \emph{then}, is the conclusion.}{}
+\defn{Converse}{Change the order: $q\to p$.}{}
+\defn{Inverse}{Negate both parts: $\sim p\to\sim q$.}{}
+\defn{Contrapositive}{``The contrapositive of a conditional statement `If p, then q' is `If not q, then not p.'\,''}{Archimedes Standards}
+\end{definitions}
+
+\key{$p\to q$ is false only when $p$ is true and $q$ is false.\\
+A conditional and its \textbf{contrapositive} always agree. The \textbf{converse} and the \textbf{inverse} agree with each other, but they may not agree with the conditional.}
+
+\skill{When is it true?}
+\ex{A teacher says, ``If you finish the work, then you get a sticker.'' When is the promise broken?}{
+\text{finish, sticker: kept} & Row TT\\
+\text{finish, no sticker: broken} & Row TF. This is the only way to break it.\\
+\text{not finish, sticker: not broken} & Row FT. The promise says nothing about this.\\
+\text{not finish, no sticker: not broken} & Row FF}
+\ex{Is ``If $2+2=5$, then 7 is even'' true or false?}{
+p\text{ is false},\quad q\text{ is false} & $2+2=4$ and 7 is odd.\\
+p\to q\text{ is true} & A conditional is false only when $p$ is true and $q$ is false.}
+\ex{Is ``If 10 is even, then 10 is prime'' true or false?}{
+p\text{ is true},\quad q\text{ is false} & \\
+p\to q\text{ is false} & True hypothesis, false conclusion}
+
+\skill{Converse, inverse, contrapositive}
+\ex{Write the three relatives of ``If it is a square, then it has 4 sides.''}{
+\text{converse: If it has 4 sides, then it is a square.} & Change the order. False: think of a rectangle.\\
+\text{inverse: If it is not a square,}& Negate both parts. False:\\
+\qquad\text{then it does not have 4 sides.} & a rectangle is not a square, but it has 4 sides.\\
+\text{contrapositive: If it does not have 4 sides,}& Change the order \textbf{and} negate both.\\
+\qquad\text{then it is not a square.} & True, like the first statement.}
+\ex{Write the three relatives of ``If $x=3$, then $x^2=9$.''}{
+\text{converse: If }x^2=9\text{, then }x=3. & False: $x$ can be $-3$.\\
+\text{inverse: If }x\ne3\text{, then }x^2\ne9. & False for $x=-3$ too.\\
+\text{contrapositive: If }x^2\ne9\text{, then }x\ne3. & True, like the first statement.}
+\ex{Write the converse of ``If a number ends in 0, then it is a multiple of 10.'' Is it true?}{
+\text{If a number is a multiple of 10,} & \\
+\qquad\text{then it ends in 0.} & True. Here the statement and its converse are both true.}
+\ex{Write the contrapositive of $\sim p\to q$.}{
+\sim q\to\sim(\sim p) & Change the order and negate both.\\
+\sim q\to p & Two ``nots'' cancel.}
+
+\skill{Other ways to say it}
+\ex{Write in if--then form: ``All whales are mammals.''}{
+\text{If it is a whale, then it is a mammal.} & ``All $A$ are $B$'' means ``if $A$, then $B$.''}
+\ex{Write in if--then form: ``You may vote only if you are 18 or older.''}{
+\text{If you may vote,} & ``$p$ only if $q$'' means $p\to q$. The part after\\
+\qquad\text{then you are 18 or older.} & \emph{only if} is the conclusion.}
+\ex{Write in if--then form: ``The grass grows if it rains.''}{
+\text{If it rains, then the grass grows.} & The part after \emph{if} is the hypothesis, wherever it stands.}
+\ex{(Exam style) ``If a dog is brown, then it barks'' is true. Rex does not bark. What must be true?}{
+\text{not bark}\to\text{not brown} & Use the contrapositive.\\
+\text{Rex is not brown.} & }
+\ex{(Exam style) What does ``$p$ if and only if $q$'' mean?}{
+p\to q\text{ and }q\to p & We write $p\leftrightarrow q$. True when $p$ and $q$ are both true or both false.}
+
+\world{A computer rule}{laptop}{A program says: ``If the password is wrong, then the account stays locked.'' The account is locked. Can we be sure that the password was wrong?}{No. That would use the converse. The account may be locked because nobody has typed a password yet.}
+\storynote{Greek thinkers of the Stoic school argued about when an ``if--then'' statement is true more than 2,200 years ago. Philo of Megara gave the rule that we still use.}{Every ``if'' in a computer program works by this rule.}
+
+\begin{practice}
+\pr{Name the hypothesis of ``If the light is red, then the cars stop.''}{The light is red.}
+\pr{Write the converse of ``If $x>5$, then $x>2$.'' Is it true?}{If $x>2$, then $x>5$. False ($x=3$).}
+\pr{Write the contrapositive of ``If $x>5$, then $x>2$.'' Is it true?}{If $x\le2$, then $x\le5$. True.}
+\pr{Write the inverse of ``If it is Sunday, then the shop is closed.''}{If it is not Sunday, then the shop is not closed.}
+\pr{Write the contrapositive of $p\to\sim q$.}{$q\to\sim p$}
+\pr{Write the converse of $\sim p\to q$.}{$q\to\sim p$}
+\pr{Is ``If 4 is odd, then 6 is odd'' true or false?}{true, because the hypothesis is false}
+\pr{Is ``If 9 is odd, then 9 is prime'' true or false?}{false}
+\pr{Write in if--then form: ``All roses are flowers.''}{If it is a rose, then it is a flower.}
+\pr{Write in if--then form: ``No fish can read.''}{If it is a fish, then it cannot read.}
+\pr{Is ``$x$ is even if and only if $x+1$ is odd'' true for every integer $x$?}{yes}
+\pr{$p\to q$ is false. Find the truth value of $q\to p$.}{true}
+\pr{Which always agrees with $p\to q$? \opts{$q\to p$}{$\sim q\to\sim p$}{$\sim p\to\sim q$}{$p\wedge q$}}{B}
+\pr{The converse of $p\to\sim q$ is \opts{$q\to\sim p$}{$\sim p\to q$}{$p\to q$}{$\sim q\to p$}}{D}
+\pr{The inverse of a statement always agrees with its \opts{contrapositive}{converse}{negation}{hypothesis}}{B}
+\pr{``If I run, then I am tired'' is true. I am not tired. Then \opts{I did not run.}{I ran.}{I will run.}{I am running.}}{A}
+\pr{``If it snows, then school is closed'' is false on Monday. On Monday \opts{\mbox{it snowed, school was open}}{\mbox{no snow, school was open}}{\mbox{it snowed, school was closed}}{\mbox{no snow, school was closed}}}{A}
+\pr{``You get a prize only if you win'' means \opts{win $\to$ prize}{win $\leftrightarrow$ prize}{prize $\to$ win}{not win $\to$ prize}}{C}
+\pr{Which statement has a true converse? \opts{If $x=2$, then $x^2=4$.}{If $x>9$, then $x>1$.}{If $x=-1$, then $|x|=1$.}{If $x+1=4$, then $x=3$.}}{D}
+\pr{$p$ is false. Then $p\to q$ is \opts{true}{false}{the same as $q$}{not a statement}}{A}
+\pr{Which is the contrapositive of ``If you study, then you pass''? \opts{\mbox{If you pass, you studied.}}{\mbox{If you do not study, you do not pass.}}{\mbox{If you do not pass, you did not study.}}{\mbox{You study and do not pass.}}}{C}
+\end{practice}

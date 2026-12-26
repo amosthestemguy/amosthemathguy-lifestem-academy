@@ -1,0 +1,96 @@
+\topic{1.3}{Absolute Value and Distance}
+
+\begin{definitions}
+\defn{Absolute value}{``The distance of a rational number from zero on a number line.''}{Archimedes Standards}
+\plain{the same is true for every real number. A distance is never negative.}
+\defn{The rule in symbols}{$|x|=x$ when $x\geq0$, \; and \; $|x|=-x$ when $x<0$.}{}
+\defn{Distance between two numbers}{The distance between $a$ and $b$ on the number line is $|a-b|$. It is the same as $|b-a|$.}{}
+\end{definitions}
+
+\key{First decide whether the inside is positive or negative. Inside 0 or more: drop the bars. Inside negative: drop the bars and change every sign.}
+
+\skill{Evaluate}
+\ex{Evaluate $|3-8|-|{-}4|$.}{
+|3-8|=|{-}5| & Work out the inside first. Bars group like parentheses.\\
+=5 & $-5$ is 5 units from 0.\\
+|{-}4|=4 & $-4$ is 4 units from 0.\\
+5-4=1 & Subtract.}
+\ex{Evaluate $-2|5-9|+3$.}{
+-2|{-}4|+3 & Inside first.\\
+-2(4)+3 & $|{-}4|=4$. The $-2$ is outside the bars, so it stays.\\
+-8+3=-5 & Multiply, then add.}
+\ex{Evaluate $\dfrac{|{-}12|}{-|3|}$.}{
+\tfrac{12}{-3}=-4 & The minus sign outside the bars stays.}
+\ex{A student writes $|2-7|=|2|-|7|=-5$. What is wrong?}{
+|2-7|=|{-}5|=5 & Subtract inside the bars first.\\
+|2|-|7|=2-7=-5 & An absolute value can never be $-5$.}
+
+\skill{Distance on the number line}
+\exfig{Find the distance between $-3$ and 4.}{
+|{-}3-4| & Subtract one from the other.\\
+=|{-}7| & \\
+=7 & Count on the line: 7 steps.\\
+|4-(-3)|=7 & The other order gives the same answer.}{\begin{tikzpicture}[scale=.5]\draw[navy,thick,{Stealth}-{Stealth}] (-4.7,0)--(5.7,0);\foreach \u in {-4,...,5}{\draw[navy] (\u,-.15)--(\u,.15);\node[below,font=\scriptsize] at (\u,-.15){$\u$};}\fill[orange] (-3,0) circle (.16) (4,0) circle (.16);\draw[orange,{Stealth}-{Stealth}] (-3,.8)--(4,.8) node[midway,above,font=\scriptsize]{7};\end{tikzpicture}}
+\ex{Write with absolute value: the distance between $x$ and 6 is less than 2.}{
+|x-6| & Distance between $x$ and 6.\\
+|x-6|<2 & ``Is less than 2.''}
+\ex{Write with absolute value: $x$ is at least 5 units from $-1$.}{
+|x-(-1)|=|x+1| & Distance between $x$ and $-1$.\\
+|x+1|\geq5 & ``At least 5'' means 5 or more.}
+
+\skill{Drop the bars}
+\ex{Write without bars: $|\sqrt5-3|$}{
+\sqrt5\approx2.24,\text{ so }\sqrt5-3<0 & The inside is negative.\\
+-(\sqrt5-3) & Change every sign.\\
+3-\sqrt5 & Check: $3-\sqrt5\approx0.76$. It is positive.}
+\ex{Write without bars: $|x-4|$, when $x<4$}{
+x-4<0 & Try $x=1$: \; $1-4=-3$. The inside is negative.\\
+-(x-4)=4-x & Change every sign. Check $x=1$: $4-1=3$.}
+\ex{Simplify $|x-2|+|x-7|$ when $2<x<7$.}{
+x-2>0:\quad |x-2|=x-2 & Try $x=5$: the first inside is positive.\\
+x-7<0:\quad |x-7|=7-x & The second inside is negative.\\
+(x-2)+(7-x)=5 & $x$ cancels.}
+\ex{If $x<0$, which equals $\dfrac{|x|}{x}$? \; (A) $1$ \quad (B) $-1$ \quad (C) $x$ \quad (D) $0$}{
+|x|=-x & $x$ is negative, so change the sign.\\
+\tfrac{-x}{x}=-1 & Check $x=-2$: $\frac{2}{-2}=-1$.\\
+\text{(B)} & }
+
+\skill{Rules for products, quotients and roots}
+\key{$|ab|=|a|\,|b|$ \qquad $\left|\dfrac ab\right|=\dfrac{|a|}{|b|}$ \qquad $\sqrt{x^2}=|x|$ \qquad But $|a+b|$ is \textbf{not} always $|a|+|b|$. It is less or equal.}
+\ex{Simplify $|{-}6x|$.}{
+|{-}6|\cdot|x| & Split the product.\\
+6|x| & Keep the bars on $x$: we do not know its sign.}
+\ex{Simplify $\left|\dfrac{-x^2}{5}\right|$.}{
+\rule[-11pt]{0pt}{30pt}\dfrac{|{-}1|\cdot|x^2|}{|5|} & Split the product and the quotient.\\
+\rule[-11pt]{0pt}{30pt}\dfrac{x^2}{5} & $x^2$ is never negative, so its bars drop.}
+\ex{Simplify $\sqrt{(x-3)^2}$ for every real $x$.}{
+|x-3| & A square root is never negative.\\
+\text{not } x-3 & Check $x=1$: $\sqrt{(-2)^2}=2$, but $1-3=-2$.}
+
+\world{A factory check}{factory}{A bolt must be 8 mm wide. It passes when the width $w$ satisfies $|w-8|\leq0.05$. Does a bolt of 7.96 mm pass? Does one of 8.07 mm?}{$|7.96-8|=0.04\leq0.05$, so it passes. $|8.07-8|=0.07>0.05$, so it does not pass.}
+\storynote{In 1841 the German mathematician Karl Weierstrass wrote absolute value with the two bars that we use today.}{Navigation programs add absolute values to find distance along city streets.}
+
+\begin{practice}
+\pr{Evaluate $|{-}9|+|4|$.}{13}
+\pr{Evaluate $|6-15|$.}{9}
+\pr{Evaluate $10-3|2-6|$.}{$-2$}
+\pr{Evaluate $\dfrac{-|{-}20|}{|{-}5|}$.}{$-4$}
+\pr{Evaluate $|2^3-3^2|$.}{1}
+\pr{Find the distance between $-11$ and $-4$.}{7}
+\pr{Find the distance between $-2.5$ and 6.}{8.5}
+\pr{Write with absolute value: the distance between $x$ and 10 is 3.}{$|x-10|=3$}
+\pr{Write with absolute value: $x$ is less than 4 units from $-2$.}{$|x+2|<4$}
+\pr{Write without bars: $|\sqrt7-2|$}{$\sqrt7-2$}
+\pr{Write without bars: $|\sqrt{10}-4|$}{$4-\sqrt{10}$}
+\pr{Write without bars: $|x+5|$, when $x<-5$}{$-x-5$}
+\pr{Simplify $|{-}4x|$.}{$4|x|$}
+\pr{Simplify $\sqrt{(x+1)^2}$ for every real $x$.}{$|x+1|$}
+\pr{Evaluate $-|{-}7|-|3-5|$. \opts{5}{$-5$}{9}{$-9$}}{D}
+\pr{Which has the greatest value? \opts{$|{-}8|$}{$|7|$}{$|3-9|$}{$-|8|$}}{A}
+\pr{Which sentence means ``$x$ is more than 3 units from 5''? \opts{$|x+5|>3$}{$|x-5|>3$}{$|x-3|>5$}{$|x-5|<3$}}{B}
+\pr{If $x>6$, then $|6-x|$ equals \opts{$6-x$}{$x+6$}{$x-6$}{$-x-6$}}{C}
+\pr{If $-1<x<3$, then $|x+1|+|x-3|$ equals \opts{2}{$2-2x$}{$2x-2$}{4}}{D}
+\pr{If $a<0<b$, which is always positive? \opts{$b-a$}{$ab$}{$a-b$}{$a+b$}}{A: $b$ minus a negative number}
+\pr{Which equation is \emph{not} true for all real $a$ and $b$? \opts{$\sqrt{a^2}=|a|$}{$|ab|=|a||b|$}{$|a+b|=|a|+|b|$}{$|a-b|=|b-a|$}}{C: try $a=1$, $b=-1$: $0\neq2$}
+\pr{If $x\neq0$, how many different values can $\dfrac{x}{|x|}$ have? \opts{infinitely many}{2}{3}{1}}{B: 1 when $x>0$, $-1$ when $x<0$}
+\end{practice}

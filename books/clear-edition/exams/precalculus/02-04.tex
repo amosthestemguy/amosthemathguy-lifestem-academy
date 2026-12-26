@@ -1,0 +1,86 @@
+\input{exams/precalculus/tools}
+\topic{2.4}{Equivalent Forms: Which Form Shows What}
+
+\begin{definitions}
+\defn{Equivalent expressions}{Expressions that have the same value for every input in the domain.}{}
+\defn{Standard form}{All terms multiplied out, highest power first. It shows the degree, the end behavior and the $y$-intercept.}{}
+\defn{Factored form}{A product of factors. It shows the zeros, the holes and the vertical asymptotes.}{}
+\defn{Binomial coefficient}{The number $\dbinom nk=\dfrac{n!}{k!\,(n-k)!}$. It counts the ways to choose $k$ things from $n$.}{}
+\end{definitions}
+
+\key{Rewriting does not change a function. It changes what you can see. Choose the form that shows what the question asks for.}
+
+\skill{Choose the form}
+\ex{$f(x)=x^3-4x^2-5x$. Which form shows the zeros? Which shows the end behavior?}{
+x^3-4x^2-5x & Standard form: the leading term $x^3$ shows left end down, right end up.\\
+x(x-5)(x+1) & Factored form: take out $x$, then factor.\\
+x=0,\ 5,\ -1 & Each factor gives a zero.}
+\ex{$r(x)=\dfrac{2x^2-6x}{x^2-x-6}$. Use two forms to describe the graph.}{
+\pfs\frac{2x^2}{x^2}=2\ \longrightarrow\ y=2 & Standard form shows the horizontal asymptote.\\
+\pfs\frac{2x(x-3)}{(x-3)(x+2)} & Factored form shows the rest.\\
+\pfs\text{hole }\left(3,\tfrac65\right),\ x=-2 & $(x-3)$ cancels. $(x+2)$ stays in the bottom.\\
+\text{zero }x=0 & Not $x=3$: that is a hole.}
+\ex{$q(x)=x^2-6x+11$. Write the form that shows the lowest point.}{
+(x-3)^2+2 & Complete the square: vertex form.\\
+\text{lowest point }(3,2) & }
+
+\skill{Long division: quotient and remainder}
+\ex{Write $\dfrac{2x^3-3x^2+4}{x^2-1}$ as a quotient plus a smaller fraction.}{
+2x^3\div x^2=2x & First term of the quotient.\\
+2x(x^2-1)=2x^3-2x & Subtract: $-3x^2+2x+4$ is left.\\
+-3x^2\div x^2=-3 & Next term of the quotient.\\
+-3(x^2-1)=-3x^2+3 & Subtract: $2x+1$ is left. Its degree is less than 2: stop.\\
+\pfs 2x-3+\frac{2x+1}{x^2-1} & The slant asymptote is $y=2x-3$.}
+\ex{Rewrite $\dfrac{x^2+5x+2}{x+3}$ to show the slant asymptote.}{
+\begin{array}{r|rrr}-3&1&5&2\\&&-3&-6\\\hline&1&2&-4\end{array} & Synthetic division works because the bottom is $x+3$.\\
+\pfs x+2-\frac{4}{x+3} & Quotient $x+2$, remainder $-4$.\\
+y=x+2 & The slant asymptote.}
+\ex{Rewrite $\dfrac{5x-3}{x-2}$ as a transformation of $\dfrac1x$.}{
+5x-3=5(x-2)+7 & Make the bottom appear on top.\\
+\pfs 5+\frac{7}{x-2} & Right 2, stretched by 7, up 5.}
+
+\skill{The binomial theorem}
+\exfig{Expand $(x+2)^4$.}{
+1,\ 4,\ 6,\ 4,\ 1 & Row 4 of Pascal's triangle.\\
+x^4,\ x^3,\ x^2,\ x,\ 1 & Powers of $x$ go down.\\
+1,\ 2,\ 4,\ 8,\ 16 & Powers of 2 go up.\\
+x^4+4\cdot2x^3+6\cdot4x^2 & Multiply the three lists.\\
+{}+4\cdot8x+16 & \\
+x^4+8x^3+24x^2+32x+16 & }{\begin{tikzpicture}[x=.62cm,y=.62cm,font=\small]\foreach \r/\l in {0/{1},1/{1,1},2/{1,2,1},3/{1,3,3,1},4/{1,4,6,4,1},5/{1,5,10,10,5,1}}{\foreach \v [count=\c] in \l {\node at ({\c-1-\r/2},{-\r}){\ifnum\r=4\color{orange}\bfseries\fi\v};}}\end{tikzpicture}}
+\ex{Expand $(2x-1)^3$.}{
+(2x)^3+3(2x)^2(-1)+3(2x)(-1)^2+(-1)^3 & Row 3: 1, 3, 3, 1. The second term is $-1$.\\
+8x^3-12x^2+6x-1 & Raise the 2 to each power too.}
+\ex{Find the coefficient of $x^3$ in $(x+5)^5$.}{
+\pfs\binom52x^3\cdot5^2 & $x^3$ goes with $5^2$: the powers add to 5.\\
+10\cdot25=250 & }
+\ex{(Exam style) $p(x)=(x-1)^4+3$. Write $p$ in standard form. Then find $\displaystyle\lim_{x\to-\infty}p(x)$ and $p(0)$.}{
+x^4-4x^3+6x^2-4x+1+3 & Row 4 with signs that change.\\
+x^4-4x^3+6x^2-4x+4 & \\
+\lim_{x\to-\infty}p(x)=\infty,\quad p(0)=4 & Leading term $x^4$. The last number is $p(0)$.}
+
+\world{A growing garden}{seedling}{A square garden has sides of $x+3$ meters. A path 3 meters wide along two sides belongs to it. What do the terms of $(x+3)^2=x^2+6x+9$ mean?}{$x^2$ is the part without the path. $6x$ is the two straight strips of the path, each 3 by $x$. The 9 is the corner, 3 by 3. The expanded form shows the parts. The factored form shows the side.}
+\storynote{The triangle of binomial coefficients was known in China, Persia and India long before Europe. Yang Hui wrote it down in China in the 1200s. Blaise Pascal of France wrote a famous study of it, printed in 1665.}{The same numbers count the paths of data through a network and the results of tests in biology.}
+
+\begin{practice}
+\pr{Write $x^3+2x^2-8x$ in factored form. Give the zeros.}{$x(x+4)(x-2)$; $0,-4,2$}
+\pr{Write $(x-1)(x+2)(x+3)$ in standard form.}{$x^3+4x^2+x-6$}
+\pr{Which form of a quadratic shows its lowest or highest point?}{vertex form, $a(x-h)^2+k$}
+\pr{Divide: $\dfrac{x^2+7x+3}{x+2}$. Write quotient plus fraction.}{$x+5-\frac{7}{x+2}$}
+\pr{Divide: $\dfrac{3x^3+x^2-5}{x^2+2}$. Write quotient plus fraction.}{$3x+1+\frac{-6x-7}{x^2+2}$}
+\pr{Find the slant asymptote of $\dfrac{4x^2-x+6}{x-1}$.}{$y=4x+3$}
+\pr{Write $\dfrac{3x+4}{x+1}$ in the form $a+\dfrac{b}{x+1}$.}{$3+\frac{1}{x+1}$}
+\pr{Expand $(x+3)^3$.}{$x^3+9x^2+27x+27$}
+\pr{Expand $(x-2)^4$.}{$x^4-8x^3+24x^2-32x+16$}
+\pr{Expand $(3x+1)^3$.}{$27x^3+27x^2+9x+1$}
+\pr{Find the coefficient of $x^4$ in $(x+2)^6$.}{60}
+\pr{Find the coefficient of $x^2$ in $(1-2x)^5$.}{40}
+\pr{Find the constant term of $(x-3)^5$.}{$-243$}
+@The best form of $f(x)=\frac{x^2-9}{x^2-x-6}$ for finding a hole is ;; $\frac{(x-3)(x+3)}{(x-3)(x+2)}$ ;; $1+\frac{x-3}{x^2-x-6}$ ;; $\frac{x^2-9}{x^2-x-6}$ ;; $x^2-9$ ;; A hole is a factor that cancels.
+@The coefficient of $x^2$ in $(x+4)^3$ is ;; 12 ;; 4 ;; 48 ;; 3 ;; $3\cdot4$
+@$\frac{6x^2+x-1}{2x+1}=$ (for $x\ne-\frac12$) ;; $3x-1$ ;; $3x+1$ ;; $3x-\frac12$ ;; $6x-1$ ;; $(2x+1)(3x-1)$
+@$\frac{x^2+1}{x+2}=$ ;; $x-2+\frac{5}{x+2}$ ;; $x+2+\frac{5}{x+2}$ ;; $x-2+\frac{1}{x+2}$ ;; $x-2-\frac{3}{x+2}$ ;; $(x-2)(x+2)=x^2-4$, so 5 is left.
+@$(a+b)^6$ has the coefficients ;; 1, 6, 15, 20, 15, 6, 1 ;; 1, 5, 10, 10, 5, 1 ;; 1, 6, 12, 12, 6, 1 ;; 1, 6, 15, 15, 6, 1 ;; Row 6 of the triangle.
+@The third term of $(x+y)^5$ is ;; $10x^3y^2$ ;; $5x^3y^2$ ;; $10x^2y^3$ ;; $10x^3y^3$ ;; $\binom52=10$ and the powers add to 5.
+@Which form of $x^2-4x-12$ shows the $x$-intercepts at once? ;; $(x-6)(x+2)$ ;; $(x-2)^2-16$ ;; $x(x-4)-12$ ;; $x^2-4x-12$ ;; Factored form.
+@$\frac{2x+9}{x+4}$ is the graph of $\frac1x$ moved ;; left 4, up 2 ;; right 4, up 2 ;; left 4, up 9 ;; left 2, up 4 ;; $2+\frac1{x+4}$
+\end{practice}

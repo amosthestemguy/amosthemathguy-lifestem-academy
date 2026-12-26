@@ -1,0 +1,81 @@
+\providecommand{\vnum}[7]{\begin{tikzpicture}[font=\footnotesize,scale=.88]\draw[navy](-2.35,-1.4)rectangle(2.35,1.65);\fill[side!12](-.65,0)circle(1.1);\fill[orange!14](.65,0)circle(1.1);\begin{scope}\clip(-.65,0)circle(1.1);\fill[c7!25](.65,0)circle(1.1);\end{scope}\draw[navy,thick](-.65,0)circle(1.1)(.65,0)circle(1.1);\node at(-1.2,1.3){#1};\node at(1.2,1.3){#2};\node at(-1.1,0){#3};\node at(0,0){#4};\node at(1.1,0){#5};\node at(1.95,-1.15){#6};#7\end{tikzpicture}}
+\topic{7.3}{Counting with Two Sets}
+
+\begin{definitions}
+\defn{$n(A)$}{The number of elements in $A$.}{}
+\defn{Venn diagram}{A picture of sets. Each circle is a set. The rectangle is the universal set.}{}
+\defn{Region}{One separate part of the diagram. Two circles make 4 regions: only $A$, both, only $B$, neither.}{}
+\end{definitions}
+
+\key{Fill in the \textbf{middle} first. Then subtract to find ``only $A$'' and ``only $B$.'' Then find ``neither.''\\
+Formula: \; $n(A\cup B)=n(A)+n(B)-n(A\cap B)$.}
+
+\skill{Fill the diagram}
+\exfig{In a class of 30, 18 play soccer, 12 play tennis and 7 play both. How many play neither?}{
+\text{both}=7 & Start in the middle.\\
+\text{only soccer}=18-7=11 & The 18 already includes the 7.\\
+\text{only tennis}=12-7=5 & The 12 includes the 7 too.\\
+11+7+5=23 & Students in at least one circle\\
+30-23=7 & The rest play neither.}{\vnum{Soccer}{Tennis}{11}{7}{5}{7}{}}
+\exfig{Of 50 people, 28 own a cat or a dog. 15 own a cat and 19 own a dog. How many own both?}{
+15+19=34 & The people with both are counted twice.\\
+34-28=6\text{ own both} & Only 28 people are there. The extra 6 are the double count.\\
+\text{only cat}=9,\text{ only dog}=13 & $15-6$ and $19-6$\\
+9+6+13=28 & Check.}{\vnum{Cat}{Dog}{9}{6}{13}{22}{}}
+\ex{40 students: 25 take art, 20 take music, 5 take neither. How many take both?}{
+40-5=35 & Students in at least one circle\\
+25+20-35=10 & The extra number is the overlap.}
+\ex{60 cars: 32 are red or new. 20 are new and 8 are red and new. How many are red?}{
+32=n(R)+20-8 & Put the numbers in the formula.\\
+n(R)=20 & $32-20+8$}
+
+\skill{Read the diagram}
+\exfig{The diagram shows 80 readers. How many read exactly one of the two?}{
+24+17=41 & ``Exactly one'' leaves out the middle.\\
+24+13+17=54 & ``At least one'' includes the middle.\\
+80-54=26 & ``Neither''}{\vnum{News}{Sports}{24}{13}{17}{26}{}}
+\ex{Use the same diagram. How many do \textbf{not} read News?}{
+17+26=43 & Everyone outside the News circle: only Sports, and neither}
+\ex{Use the same diagram. What percent of the readers read both?}{
+\tfrac{13}{80}=0.1625=16.25\% & Part over whole}
+
+\skill{Use the formula}
+\ex{$n(A)=45$, $n(B)=38$, $n(A\cap B)=16$. Find $n(A\cup B)$.}{
+45+38-16 & Subtract the overlap once, because it was counted twice.\\
+=67 & }
+\ex{$A$ and $B$ are disjoint. $n(A)=12$, $n(B)=9$. Find $n(A\cup B)$.}{
+12+9-0=21 & Disjoint: the overlap is 0.}
+\ex{$n(U)=100$, $n(A\cup B)=74$. Find $n(A'\cap B')$.}{
+100-74=26 & ``Not $A$ and not $B$'' is outside both circles.}
+\ex{How many whole numbers from 1 to 100 are divisible by 2 or by 5?}{
+50+20-10=60 & Multiples of 2: 50. Of 5: 20. Of 10: 10, counted twice.}
+\ex{(Exam style) $n(A)=20$ and $n(B)=14$. What are the largest and smallest possible values of $n(A\cap B)$, if $n(U)=30$?}{
+\text{largest }14 & All of $B$ is inside $A$.\\
+20+14-30=4\text{: smallest} & The union cannot have more than 30 elements.}
+
+\world{A health clinic}{health-worker}{A clinic saw 120 patients. 65 had a cough, 48 had a fever and 30 had both. How many had a cough but no fever? How many had neither?}{Cough only: $65-30=35$. At least one: $65+48-30=83$. Neither: $120-83=37$.}
+\storynote{Leonhard Euler used circles to show how groups of things are related, about a hundred years before John Venn. Venn's diagrams show every possible overlap.}{Survey teams use this count to avoid counting one person twice.}
+
+\begin{practice}
+\pr{$n(A)=30$, $n(B)=22$, $n(A\cap B)=9$. Find $n(A\cup B)$.}{43}
+\pr{$n(A)=17$, $n(B)=25$, $n(A\cup B)=36$. Find $n(A\cap B)$.}{6}
+\pr{$n(A\cup B)=50$, $n(A)=28$, $n(A\cap B)=11$. Find $n(B)$.}{33}
+\pr{Of 90 students, 40 study French, 35 study Spanish and 12 study both. How many study neither?}{27}
+\pr{Use problem 4. How many study only French?}{28}
+\pr{Use problem 4. How many study exactly one of the two languages?}{51}
+\pr{Of 75 homes, 50 have a garden, 30 have a garage and 10 have neither. How many have both?}{15}
+\pr{Use problem 7. How many have a garage but no garden?}{15}
+\pr{How many whole numbers from 1 to 60 are divisible by 3 or by 4?}{30}
+\pr{How many whole numbers from 1 to 60 are divisible by neither 3 nor 4?}{30}
+\pr{$A$ and $B$ are disjoint, $n(A)=31$, $n(U)=70$, and $n(A\cup B)=52$. Find $n(B)$.}{21}
+\pr{Of 200 phones tested, 14 had a bad screen, 9 had a bad battery and 4 had both. What percent had neither fault?}{90.5\%}
+\pr{Of 45 people, 30 like rice and 25 like beans. All like at least one. How many like both? \opts{10}{55}{5}{15}}{A}
+\pr{$n(A)=12$, $n(B)=8$, $n(A\cap B)=3$. How many are in $B$ only? \opts{5}{8}{9}{11}}{A}
+\pr{$n(U)=40$, $n(A)=22$. Then $n(A')$ is \opts{22}{62}{18}{40}}{C}
+\pr{``At least one'' means the region \opts{$A\cap B$}{$A\cup B$}{$(A\cup B)'$}{$A\cap B'$}}{B}
+\pr{$n(A)+n(B)=n(A\cup B)$ is true when $A$ and $B$ are \opts{equal}{disjoint}{not empty}{large}}{B}
+\pr{In a group of 24, 15 swim, 13 run and 6 do both. How many do neither? \opts{2}{8}{0}{4}}{A}
+\pr{35 people: 20 only drink water, 8 drink water and juice, 4 only drink juice. How many drink juice? \opts{4}{8}{32}{12}}{D}
+\pr{$n(A)=10$, $n(B)=7$. The largest possible $n(A\cup B)$ is \opts{10}{7}{17}{3}}{C}
+\pr{Of 100 people, 60 read, 45 paint and 25 do both. How many do exactly one? \opts{80}{20}{105}{55}}{D}
+\end{practice}

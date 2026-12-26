@@ -1,0 +1,112 @@
+\input{exams/physicsc/pc}
+\topic{1.1}{Calculus for Mechanics}
+
+\begin{definitions}
+\defn{Derivative}{The rate at which one quantity changes as another changes. On a graph it is the slope of the curve at a point.}{}
+\defn{Integral}{The sum of very many very small pieces. On a graph it is the area between the curve and the axis. Area below the axis counts as negative.}{}
+\defn{Differential equation}{An equation that contains a derivative. Its answer is a function, not a number.}{}
+\defn{Initial condition}{The value of the function at the start. It fixes the constant $C$.}{}
+\end{definitions}
+
+\key{A derivative goes from \textbf{amount to rate}. An integral goes from \textbf{rate to amount}. Physics C uses four rules again and again: \quad $\dfrac{d}{dt}t^n=nt^{n-1}$, \quad $\displaystyle\int t^n\,dt=\dfrac{t^{n+1}}{n+1}+C$, \quad $\displaystyle\int \dfrac{dx}{x}=\ln|x|+C$, \quad $\dfrac{d}{dt}e^{bt}=b\,e^{bt}$.}
+
+\skill{Take a derivative}
+\ex{The position of a cart is $x=2t^3-5t+4$, with $x$ in meters and $t$ in seconds. Find the rate of change of $x$ at $t=2$ s.}{
+x=2t^3-5t+4 & \kn The function, and the time $t=2$ s\\
+\frac{dx}{dt}=3(2t^2)-5 & \lw Power rule: bring the power down, then take 1 from it. The rate of a constant is 0.\\
+\frac{dx}{dt}=6t^2-5 & \sv Tidy up before using numbers.\\
+6(2)^2-5=19\un{m/s} & \nm The unit is the unit of $x$ over the unit of $t$.\\
+t=0:\ \frac{dx}{dt}=-5\un{m/s} & \ck At first the cart moves backward. The $t^3$ term is still 0 there.}
+%! t=sp.Symbol('t'); X=2*t**3-5*t+4; 19 ~ diff(X,t).subs(t,2); -5 ~ diff(X,t).subs(t,0)
+\ex{Find the derivative of $y=A\sin(\omega t)$, where $A$ and $\omega$ are constants.}{
+y=A\sin(\omega t) & The outside is a sine. The inside is $\omega t$.\\
+\frac{dy}{dt}=A\cos(\omega t)\cdot\frac{d}{dt}(\omega t) & \emph{Chain rule}: derivative of the outside, times derivative of the inside\\
+\frac{dy}{dt}=A\omega\cos(\omega t) & The derivative of $\omega t$ is $\omega$.\\
+\omega=0:\ \frac{dy}{dt}=0 & \ck If $\omega=0$, then $y$ never changes.}
+\ex{Find the derivative of $v=8\left(1-e^{-t/2}\right)$ at $t=0$.}{
+\frac{dv}{dt}=8\left(0-\left(-\tfrac12\right)e^{-t/2}\right)=4e^{-t/2} & The inside is $-t/2$. Its derivative is $-\frac12$.\\
+t=0:\ 4e^0=4 & $e^0=1$}
+\ex{Where is $U=x^2-6x+10$ smallest?}{
+\frac{dU}{dx}=2x-6=0 & At a lowest point the slope is 0.\\
+x=3 & \\
+\frac{d^2U}{dx^2}=2>0 & Positive second derivative: a minimum}
+
+\skill{Take an integral}
+\fx{A force along a line is $F=3x^2$ (newtons, with $x$ in meters). Find $\displaystyle\int_0^2 F\,dx$.}{
+F=3x^2,\quad x:0\to2 & \kn The function and the two limits\\
+\int 3x^2\,dx=x^3 & \lw Add 1 to the power, then divide by the new power.\\
+\Big[x^3\Big]_0^2=2^3-0^3 & Top limit minus bottom limit\\
+=8\un{N\,m} & \nm The unit is the unit of $F$ times the unit of $x$.\\
+\text{triangle: }\tfrac12(2)(12)=12 & \ck The curve bends under this straight line, so the area must be less than 12.}{\gr[xmin=0,xmax=2.3,ymin=0,ymax=14,xtick={1,2},ytick={3,12},height=4.6cm]{$x$ (m)}{$F$ (N)}{\addplot[draw=none,fill=orange!25,domain=0:2]{3*x^2}\closedcycle;\addplot[navy,domain=0:2.12]{3*x^2};\addplot[side,dashed,thin,domain=0:2]{6*x};}}
+%! x=sp.Symbol('x'); 8 ~ integrate(3*x**2,(x,0,2)); 12 ~ .5*2*12
+\ex{Find $x(t)$ if $\dfrac{dx}{dt}=4t+3$ and $x=10$ m at $t=0$.}{
+x=\int(4t+3)\,dt=2t^2+3t+C & The integral undoes the derivative. Always write $C$.\\
+10=2(0)^2+3(0)+C & Put in the initial condition.\\
+C=10 & The constant is the starting value.\\
+x=2t^2+3t+10 & \ck The derivative is $4t+3$. It matches.}
+\ex{Find $\displaystyle\int_a^{b}\dfrac{K}{r^2}\,dr$, where $K$ is a constant.}{
+K\int_a^b r^{-2}\,dr=K\left[-\frac1r\right]_a^b & Write $\frac{1}{r^2}$ as $r^{-2}$. This one appears with gravity.\\
+=K\left(\frac1a-\frac1b\right) & Top limit minus bottom limit\\
+b\to\infty:\ \frac{K}{a} & \ck Far away, $\frac1b$ becomes 0.}
+
+\skill{Solve a differential equation by separating}
+\ex{Solve $\dfrac{dv}{dt}=-kv$, where $k$ is a positive constant and $v=v_0$ at $t=0$.}{
+\frac{dv}{v}=-k\,dt & \emph{Separate}: every $v$ on the left, every $t$ on the right\\
+\int_{v_0}^{v}\frac{dv}{v}=-k\int_0^t dt & Integrate from the start to any later time.\\
+\ln\frac{v}{v_0}=-kt & $\ln v-\ln v_0=\ln\frac{v}{v_0}$\\
+v=v_0\,e^{-kt} & Raise $e$ to each side.\\
+t=0:\ v=v_0 & \ck It starts at $v_0$ and falls toward 0.}
+\fx{Solve $\dfrac{dv}{dt}=g-bv$, with $v=0$ at $t=0$.}{
+\frac{dv}{g-bv}=dt & Separate.\\
+-\frac1b\ln\frac{g-bv}{g}=t & The $-\frac1b$ comes from the inside, $g-bv$.\\
+g-bv=g\,e^{-bt} & Multiply by $-b$. Raise $e$.\\
+v=\frac gb\left(1-e^{-bt}\right) & Solve for $v$.\\
+t\to\infty:\ v\to\frac gb & \ck Then $\frac{dv}{dt}=0$. The curve becomes flat.}{\gr[xmin=0,xmax=4.4,ymin=0,ymax=1.25,xtick=\empty,ytick={1},yticklabels={$\frac gb$}]{$t$}{$v$}{\addplot[navy,domain=0:4.2]{1-exp(-x)};\addplot[orange,dashed,thick,domain=0:4.2]{1};}}
+\ex{(Exam style) A drag force makes $\dfrac{dv}{dt}=-cv^2$. At $t=0$, $v=v_0$. Find $v(t)$.}{
+\int_{v_0}^{v}\frac{dv}{v^2}=-c\int_0^t dt & Separate, then integrate.\\
+\frac{1}{v_0}-\frac1v=-ct & $\int v^{-2}dv=-\frac1v$\\
+v=\frac{v_0}{1+cv_0t} & Solve for $v$. At $t=0$ it gives $v_0$.}
+
+\skill{Small-angle and small-piece ideas}
+\ex{Use $\sin\theta\approx\theta$ (in radians) to estimate $\sin 0.10$. How large is the error?}{
+\sin0.10\approx0.10 & The rule needs radians.\\
+\sin0.10=0.09983 & From a calculator\\
+\text{error}\approx0.2\% & The rule is good for small angles.}
+%! 0.09983 ~ sin(.1); 0.2 ~ (0.1/sin(.1)-1)*100
+\ex{A rod has length $L$ and mass $M$, spread evenly. Write the mass $dm$ of a small piece of length $dx$.}{
+\lambda=\frac ML & \emph{Linear density}: mass for each meter\\
+dm=\lambda\,dx=\frac ML\,dx & Mass per meter times the small length\\
+\int_0^L\frac ML\,dx=M & \ck All the pieces add up to $M$.}
+
+\world{A water tank in Phoenix}{bucket}{Water leaves a tank at the rate $6e^{-t/10}$ liters per minute. How much water leaves in the first 10 minutes?}{Rate to amount: integrate. $\int_0^{10}6e^{-t/10}dt=60\left(1-e^{-1}\right)=37.9$ L.}
+%! 37.9 ~ quad(lambda t:6*exp(-t/10),[0,10])
+\storynote{Isaac Newton in England and Gottfried Leibniz in Germany each worked out calculus in the late 1600s. Newton wrote a rate as $\dot x$. Leibniz wrote it as $\frac{dx}{dt}$. Both ways of writing are still used.}{Phones, rockets and weather computers add up small changes many times each second.}
+
+\begin{practice}
+\pr{Find $\dfrac{dx}{dt}$ for $x=4t^2-7t$.}{$8t-7$}
+\pr{Find the rate of change of $x=t^3$ at $t=3$.}{27}
+\pr{Find the derivative of $\cos(5t)$.}{$-5\sin(5t)$}
+\pr{Find the derivative of $6e^{-3t}$.}{$-18e^{-3t}$}
+\pr{Find $\displaystyle\int_0^3 2x\,dx$.}{9}
+\pr{Find $\displaystyle\int_1^2 6x^2\,dx$.}{14}
+\pr{Find $\displaystyle\int_1^{e}\dfrac{dx}{x}$.}{1}
+\pr{Find $\displaystyle\int_0^{\pi}\sin\theta\,d\theta$.}{2}
+\pr{$\dfrac{dx}{dt}=6t$ and $x=5$ at $t=0$. Find $x$ at $t=2$.}{17}
+\pr{Find the $x$ that makes $U=x^3-12x$ smallest, for $x>0$.}{2}
+\pr{$\dfrac{dN}{dt}=-0.5N$ and $N=80$ at $t=0$. Find $N$ at $t=2$.}{29.4}
+%! x=sp.Symbol('x'); 27 ~ diff(x**3,x).subs(x,3); 9 ~ integrate(2*x,(x,0,3)); 14 ~ integrate(6*x**2,(x,1,2)); 1 ~ integrate(1/x,(x,1,sp.E)); 2 ~ integrate(sp.sin(x),(x,0,sp.pi)); 17 ~ 5+integrate(6*x,(x,0,2)); assert sp.solve(diff(x**3-12*x,x),x)==[-2,2]; 29.4 ~ 80*exp(-1)
+\pr{A wire has linear density $\lambda=2x$ (kg/m) from $x=0$ to $x=3$ m. Find its mass.}{9 kg}
+\pr{Solve $\dfrac{dv}{dt}=-3v$ with $v=10$ at $t=0$.}{$v=10e^{-3t}$}
+\pr{Solve $\dfrac{dv}{dt}=10-2v$ with $v=0$ at $t=0$. What value does $v$ approach?}{$v=5(1-e^{-2t})$; it approaches 5}
+\pr{The slope of a graph of $x$ against $t$ gives \opts{$\frac{dt}{dx}$}{$xt$}{$\frac{dx}{dt}$}{$\int x\,dt$}}{C. Slope is change up over change across.}
+\pr{The area under a graph of $a$ against $t$ gives the change in \opts{time}{velocity}{force}{position}}{B. $\int a\,dt=\Delta v$.}
+\pr{$\frac{d}{dt}\left(3\sin 2t\right)$ equals \opts{$6\cos 2t$}{$3\cos 2t$}{$6\sin 2t$}{$-6\cos 2t$}}{A. The chain rule gives the 2.}
+\pr{$\int_0^2(3x^2+1)\,dx$ equals \opts{8}{10}{12}{13}}{B. $x^3+x$ from 0 to 2 is $8+2$.}
+%! 10 ~ integrate(3*x**2+1,(x,0,2))
+\pr{If $\frac{dv}{dt}=-kv$, the graph of $v$ against $t$ is \opts{a flat line}{a curve that rises}{a straight line down}{a curve that falls toward 0}}{D. $v=v_0e^{-kt}$.}
+\pr{The derivative of a function is 0 at $x=4$ and its second derivative there is negative. At $x=4$ the function has a \opts{maximum}{zero}{minimum}{break}}{A. The slope goes from positive to negative.}
+\pr{$\int_2^{\infty}\frac{12}{r^2}\,dr$ equals \opts{3}{6}{12}{24}}{B. $\frac{12}{2}-0$.}
+%! 6 ~ integrate(12/x**2,(x,2,sp.oo))
+\pr{For $\frac{dv}{dt}=g-bv$, the steady value of $v$ is \opts{$gb$}{$g-b$}{$\frac bg$}{$\frac gb$}}{D. Set the rate equal to 0.}
+\pr{A rate has units of kg/s. Its integral over time has units of \opts{s/kg}{kg\,s}{kg}{kg/s\textsuperscript{2}}}{C. (kg/s) times s.}
+\end{practice}

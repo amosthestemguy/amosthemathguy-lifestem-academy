@@ -1,0 +1,99 @@
+\input{exams/physicsc/pc}
+\topic{1.4}{Constant Acceleration and Motion Graphs}
+
+\begin{definitions}
+\defn{Constant acceleration}{The velocity changes by the same amount in each second.}{}
+\defn{Free fall}{Motion when gravity is the only force. Near the Earth the acceleration is $g$, downward.}{}
+\defn{Motion graph}{A graph of $x$, $v$ or $a$ against time.}{}
+\end{definitions}
+
+\key{Only when $a$ is constant: \quad $v=v_0+at$, \quad $x=x_0+v_0t+\frac12at^2$, \quad $v^2=v_0^2+2a(x-x_0)$. \quad This book uses $g=10\un{m/s^2}$. \quad On a graph, \textbf{slope} takes you $x\to v\to a$ and \textbf{area} takes you $a\to\Delta v$ and $v\to\Delta x$.}
+
+\skill{Use the three equations}
+\fx{A car at 8.0 m/s speeds up at 2.0 m/s\textsuperscript{2} for 5.0 s. How far does it go?}{
+v_0=8.0,\ a=2.0,\ t=5.0 & \kn All in m and s. The unknown is $\Delta x$.\\
+\Delta x=v_0t+\tfrac12at^2 & \lw This equation has no final $v$, and we were not given one.\\
+=8.0(5.0)+\tfrac12(2.0)(5.0)^2 & \nm\\
+=65\un{m} & $40+25$\\
+a=0:\ \Delta x=v_0t=40\un{m} & \ck Speeding up must give more than 40 m.}{\begin{tikzpicture}[scale=.8]\grd{0}{4.2}{0}\draw[bk](.2,.08)rectangle(1,.45);\draw[bk,dashed](3.1,.08)rectangle(3.9,.45);\draw[vv](1,.27)--(1.7,.27)node[lb,above]{8.0 m/s};\draw[F](.2,.85)--(1.4,.85)node[lb,above]{$a$};\draw[dm](.6,-.45)--(3.5,-.45);\node[lb] at (2,-.75){$\Delta x=?$};\end{tikzpicture}}
+%! 65 ~ 8*5+.5*2*25
+\ex{A plane lands at 70 m/s and stops in 700 m. Find its acceleration, taken as constant.}{
+v_0=70,\ v=0,\ \Delta x=700 & \kn No time is given.\\
+v^2=v_0^2+2a\Delta x & \lw The equation without $t$\\
+a=\frac{v^2-v_0^2}{2\Delta x} & \sv\\
+a=\frac{0-70^2}{2(700)}=-3.5\un{m/s^2} & \nm Negative: against the motion\\
+t=\frac{0-70}{-3.5}=20\un{s} & \ck Average speed 35 m/s for 20 s is 700 m.}
+%! -3.5 ~ -4900/1400; 20 ~ 70/3.5
+\ex{A stone is dropped from a bridge and falls for 3.0 s. Find the height of the bridge and the speed of the stone at the water.}{
+h=\tfrac12gt^2=\tfrac12(10)(3.0)^2=45\un{m} & Dropped means $v_0=0$.\\
+v=gt=30\un{m/s} & Downward}
+%! 45 ~ .5*g*9; 30 ~ g*3
+\ex{A ball is thrown up at 15 m/s from a roof 20 m high. When does it hit the ground?}{
+y=20+15t-5t^2 & Up is positive, so $a=-10$.\\
+0=20+15t-5t^2 & The ground is $y=0$.\\
+t^2-3t-4=0 & Divide by $-5$.\\
+(t-4)(t+1)=0,\quad t=4.0\un{s} & A time before the throw is not possible.}
+%! 0 ~ 20+15*4-5*16
+
+\skill{Two objects}
+\fx{A bus passes a car that is at rest. The bus keeps 12 m/s. At that moment the car starts with 3.0 m/s\textsuperscript{2}. When does the car catch the bus?}{
+x_B=12t & Constant velocity\\
+x_C=\tfrac12(3.0)t^2 & From rest\\
+1.5t^2=12t & They meet where the positions are equal.\\
+t=8.0\un{s} & $t=0$ is the first meeting.\\
+v_C=3.0(8.0)=24\un{m/s} & \ck Twice the bus speed, always, when the car starts from rest.}{\gr[xmin=0,xmax=10,ymin=0,ymax=130,xtick={4,8},ytick={48,96}]{$t$ (s)}{$x$ (m)}{\addplot[navy,domain=0:9.5]{12*x};\addplot[orange,domain=0:9]{1.5*x^2};\node[lb] at (axis cs:3,55){bus};\node[lb] at (axis cs:6.7,40){car};}}
+%! 8.0 ~ 12/1.5; 24 ~ 3*8
+
+\skill{Read a motion graph}
+\fx{The graph shows the velocity of a cart. Find its acceleration at $t=1$ s and its displacement in the first 6 s.}{
+a=\text{slope}=\frac{6-0}{2-0}=3\un{m/s^2} & Rise over run, from 0 to 2 s\\
+\text{triangle: }\tfrac12(2)(6)=6 & Area from 0 to 2 s\\
+\text{rectangle: }2(6)=12 & From 2 to 4 s\\
+\text{triangle: }\tfrac12(2)(6)=6 & From 4 to 6 s\\
+\Delta x=6+12+6=24\un{m} & Area under a $v$ graph is displacement.}{\gr[xmin=0,xmax=7,ymin=0,ymax=7.5,xtick={2,4,6},ytick={3,6}]{$t$ (s)}{$v$ (m/s)}{\addplot[draw=none,fill=orange!25]coordinates{(0,0)(2,6)(4,6)(6,0)}\closedcycle;\addplot[navy]coordinates{(0,0)(2,6)(4,6)(6,0)};}}
+%! 24 ~ 6+12+6
+\fx{A second cart has this graph. Find its displacement and its distance traveled in 5 s.}{
+\text{area above: }\tfrac12(3)(6)=9 & Forward 9 m\\
+\text{area below: }-\tfrac12(2)(4)=-4 & Backward 4 m\\
+\Delta x=9-4=5\un{m} & Keep the signs.\\
+\text{distance}=9+4=13\un{m} & Drop the signs.\\
+t=3\un{s} & It turns around where $v=0$.}{\gr[xmin=0,xmax=5.8,ymin=-5.5,ymax=7.5,xtick={1,3,5},ytick={-4,0,6},axis x line=middle]{}{$v$ (m/s)}{\addplot[draw=none,fill=orange!25]coordinates{(0,0)(0,6)(3,0)}\closedcycle;\addplot[draw=none,fill=c2!20]coordinates{(3,0)(5,-4)(5,0)}\closedcycle;\addplot[navy]coordinates{(0,6)(5,-4)};}}
+\pic{\gr[xmin=0,xmax=4.4,ymin=0,ymax=9,xtick={2,4},ytick={4,8},width=4.9cm]{$t$ (s)}{$x$ (m)}{\addplot[navy,domain=0:2]{x^2};\addplot[navy,domain=2:4.1]{4+4*(x-2)-(x-2)^2};}\quad\gr[xmin=0,xmax=4.4,ymin=0,ymax=5,xtick={2,4},ytick={2,4},width=4.9cm]{$t$ (s)}{$v$ (m/s)}{\addplot[navy]coordinates{(0,0)(2,4)(4,0)};}\quad\gr[xmin=0,xmax=4.4,ymin=-3,ymax=3,xtick={2,4},ytick={-2,0,2},width=4.9cm,axis x line=middle]{}{$a$ (m/s\textsuperscript{2})}{\addplot[navy]coordinates{(0,2)(2,2)};\addplot[navy]coordinates{(2,-2)(4,-2)};}}
+\wx{The three graphs above show the same motion. How do they fit together?}{
+0 to 2 s: the $x$ graph bends up. & Its slope grows from 0 to 4. That is the rising $v$ line.\\
+2 to 4 s: the $x$ graph bends down. & Its slope falls from 4 to 0. That is the falling $v$ line.\\
+The slopes of $v$ are $+2$ and $-2$. & These are the two flat parts of the $a$ graph.\\
+Area of $a$ from 0 to 2 s: $2(2)=4$ m/s & It equals the change in $v$.}
+\ex{(Exam style) A particle starts from rest. Its $a$ graph is a straight line from $(0,6)$ to $(4,0)$, in m/s\textsuperscript{2} and s. Find its velocity at 4 s and the shape of its $v$ graph.}{
+v=\tfrac12(4)(6)=12\un{m/s} & Area under the $a$ graph\\
+\text{slope of }v:\ 6\text{ at first, }0\text{ at }4\un{s} & $a$ is the slope of $v$.\\
+\text{rising curve that becomes flat} & It bends downward because $a$ is falling.}
+%! 12 ~ .5*4*6
+
+\world{Runway, Denver}{airplane}{A jet needs 80 m/s to leave the ground. Its engines give 2.5 m/s\textsuperscript{2}. How long must the runway be, at least?}{$\Delta x=\frac{v^2}{2a}=\frac{80^2}{2(2.5)}=1280$ m. Real runways are much longer, for safety.}
+%! 1280 ~ 6400/5
+\storynote{Galileo rolled balls down a gentle slope and measured time by weighing water that flowed from a jar. He found that distance grows as the square of time.}{Crash investigators use skid marks and $v^2=v_0^2+2a\Delta x$ to find how fast a car was moving.}
+
+\begin{practice}
+\pr{A bike goes from 4 m/s to 10 m/s in 3 s. Find $a$.}{2 m/s\textsuperscript{2}}
+\pr{A car at 20 m/s brakes at 5 m/s\textsuperscript{2}. How far does it go before it stops?}{40 m}
+\pr{A stone falls from rest for 2.0 s. How far does it fall?}{20 m}
+\pr{A ball is thrown up at 30 m/s. How high does it go?}{45 m}
+\pr{How long is that ball in the air before it returns to the hand?}{6.0 s}
+\pr{A train starts from rest and covers 200 m in 20 s. Find $a$.}{1.0 m/s\textsuperscript{2}}
+\pr{An object is thrown down at 5.0 m/s from 30 m. Find its speed at the ground.}{25 m/s}
+\pr{$v$ falls evenly from 12 m/s to 0 in 4 s. Find the displacement.}{24 m}
+\pr{A cyclist at a steady 6 m/s passes a runner at rest who starts at 2 m/s\textsuperscript{2}. When does the runner catch up?}{6 s}
+\pr{A car at 25 m/s: the driver reacts in 0.80 s, then brakes at 6.25 m/s\textsuperscript{2}. Find the total stopping distance.}{70 m}
+\pr{A stone falls past a 1.8 m window in 0.20 s. How fast was it moving at the top of the window?}{8.0 m/s}
+%! 2 ~ 6/3; 40 ~ 400/10; 20 ~ 5*4; 45 ~ 900/20; 6.0 ~ 60/10; 1.0 ~ 400/400; 25 ~ sqrt(25+600); 24 ~ .5*4*12; 6 ~ 6*2/2; 70 ~ 25*.8+625/12.5; 8.0 ~ (1.8-5*.04)/.2
+\pr{The slope of a $v$--$t$ graph is \opts{displacement}{acceleration}{speed}{distance}}{B}
+\pr{The area under a $v$--$t$ graph is \opts{force}{change in velocity}{acceleration}{displacement}}{D}
+\pr{An $x$--$t$ graph is a curve that gets steeper. The object is \opts{at rest}{slowing down}{speeding up}{moving at constant velocity}}{C. Slope is velocity.}
+\pr{Two stones are dropped 1 s apart. While both fall, the distance between them \opts{increases}{decreases}{is always 5 m}{stays the same}}{A. The first is always faster.}
+\pr{A car doubles its speed. With the same brakes, its stopping distance becomes \opts{8 times as great}{the same}{4 times as great}{twice as great}}{C. $\Delta x=\frac{v_0^2}{2a}$.}
+\pr{Starting from rest at constant $a$, an object goes 3 m in the first second. In the next second it goes \opts{6 m}{9 m}{12 m}{3 m}}{B. The total after 2 s is 4 times 3, or 12 m.}
+\pr{$v=v_0+at$ may be used when \opts{$a$ is constant}{the object starts from rest only}{$v$ is constant only}{$a$ depends on $t$}}{A}
+\pr{A ball is thrown up. Up is positive. Its $v$--$t$ graph is \opts{a $\cap$ curve}{a V shape}{a flat line at 10}{a straight line with slope $-10$}}{D. The acceleration is always $-10$ m/s\textsuperscript{2}.}
+\pr{A $v$--$t$ graph is a straight line from $+4$ m/s at 0 s to $-4$ m/s at 4 s. The displacement in 4 s is \opts{8 m}{$-8$ m}{0}{16 m}}{C. The areas above and below cancel.}
+\end{practice}

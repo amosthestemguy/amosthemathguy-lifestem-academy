@@ -10,4 +10,4 @@ assert R(20,35)==R(4,7) and R(36,9)==4 and S(x/9,R(8,12))==6 and S(R(5,8),x/12)=
 assert sh(180,1,2,3)==[30,60,90] and sh(48,4,5,7)==[12,15,21] and sh(27,7,2)==[21,6]
 assert g(2,8)==4 and g(3,12)==6 and g(6,15)==3*sqrt(10) and g(4,16)==8 and S(4*x,100)==25
 # Added examples (numbers above are from before they were added):
-assert R(180,45)==4 and R(200,50)==4 and S(3*x,36)==12 and g(3,12)==6
+assert R(180,45)==4 and R(200,50)==4 and R(12,12+18)==R(2,5)

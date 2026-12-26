@@ -1,0 +1,83 @@
+\input{exams/precalculus/tools}
+\topic{3.1}{Sequences and Functions Side by Side}
+
+\begin{definitions}
+\defn{Sequence}{``A list of numbers or objects in a particular order.''}{Archimedes Standards}
+\plain{a function whose inputs are whole numbers. Its graph is separate dots.}
+\defn{Arithmetic sequence}{``A sequence with a constant difference between any two successive terms.''}{Archimedes Standards}
+\defn{Geometric sequence}{``A sequence in which the ratio of any two successive terms is constant.''}{Archimedes Standards}
+\end{definitions}
+
+\key{Arithmetic is like linear: add the same number each step. $a_n=a_k+d(n-k)$ matches $y=y_1+m(x-x_1)$.\\
+Geometric is like exponential: multiply by the same number each step. $g_n=g_k\cdot r^{\,n-k}$ matches $y=y_1\cdot b^{\,x-x_1}$.}
+
+\skill{Arithmetic sequence and linear function}
+\exfig{$a_0=2$ and $d=3$. Write the sequence and the matching linear function.}{
+2,\ 5,\ 8,\ 11,\ 14 & Add 3 each time.\\
+a_n=2+3n & Start $+$ difference $\times$ number of steps.\\
+f(x)=2+3x & The same rule for all real $x$.\\
+\text{dots on a line} & The sequence is dots. The function is the whole line.}{\pgx[xmin=-.6,xmax=5.2,ymin=-1.5,ymax=17,xtick={1,2,3,4,5},ytick={2,5,8,11,14}]{\addplot[domain=0:5,thin,dashed]{2+3*x};\pdot{(0,2)(1,5)(2,8)(3,11)(4,14)}}}
+\ex{$a_4=15$ and $a_9=40$. Find $d$, then $a_n$.}{
+\pfs d=\frac{40-15}{9-4}=5 & Change in terms over change in position. It is a slope.\\
+a_n=15+5(n-4) & Start from the term you know, like point-slope form.\\
+a_n=5n-5 & Multiply out. Check: $a_9=40$.}
+\ex{A linear function has $f(6)=20$ and slope $-2$. Find $f(11)$.}{
+f(11)=20-2(11-6)=10 & 5 steps of $-2$.}
+
+\skill{Geometric sequence and exponential function}
+\exfig{$g_0=3$ and $r=2$. Write the sequence and the matching exponential function.}{
+3,\ 6,\ 12,\ 24 & Multiply by 2 each time.\\
+g_n=3\cdot2^n & Start $\times$ ratio to the number of steps.\\
+f(x)=3\cdot2^x & The same rule for all real $x$.\\
+\text{dots on a curve} & Equal steps multiply by 2.}{\pgx[xmin=-.6,xmax=3.8,ymin=-2.5,ymax=28,xtick={1,2,3},ytick={3,6,12,24}]{\addplot[domain=0:3.12,thin,dashed]{3*2^x};\pdot{(0,3)(1,6)(2,12)(3,24)}}}
+\ex{$g_2=20$ and $g_5=160$, with $r>0$. Find $r$, then $g_n$.}{
+\pfs r^{5-2}=\frac{160}{20}=8 & Three steps multiply by $r^3$.\\
+r=\sqrt[3]8=2 & Take the cube root.\\
+g_n=20\cdot2^{\,n-2} & Start from the term you know.\\
+g_n=5\cdot2^n & $20\cdot2^{-2}=5$, so $g_0=5$.}
+\ex{An exponential function has $f(3)=54$ and $f(5)=6$. Find $f(x)$.}{
+\pfs b^{2}=\frac{6}{54}=\frac19\ \longrightarrow\ b=\frac13 & The base must be positive.\\
+\pfs f(x)=54\left(\tfrac13\right)^{x-3} & Check: $f(5)=54\cdot\frac19=6$.}
+
+\skill{Which one is it?}
+\ex{Is $4,\,6,\,9,\,13.5,\ldots$ arithmetic or geometric? Find the next term.}{
+2,\ 3,\ 4.5 & Differences: not constant.\\
+\tfrac64=\tfrac96=\tfrac{13.5}{9}=1.5 & Ratios: constant, so it is geometric.\\
+13.5(1.5)=20.25 & }
+\ex{Is $1,\,4,\,9,\,16,\ldots$ arithmetic or geometric?}{
+3,\ 5,\ 7 & Differences: not constant.\\
+4,\ 2.25,\ 1.78 & Ratios: not constant.\\
+\text{neither} & It is $n^2$: quadratic.}
+\ex{Two terms are $s_1=6$ and $s_3=54$. Find $s_2$ if the sequence is (a)~arithmetic, (b)~geometric with $r>0$.}{
+\text{(a) }\tfrac{6+54}{2}=30 & Halfway: add 24, then 24.\\
+\text{(b) }\sqrt{6\cdot54}=18 & Multiply by 3, then 3.}
+\ex{(Exam style) $u_n$ is arithmetic with $u_0=100$, $d=50$. $v_n$ is geometric with $v_0=1$, $r=2$. Which is greater at $n=5$? At $n=10$?}{
+u_5=350,\quad v_5=32 & Arithmetic is ahead at first.\\
+u_{10}=600,\quad v_{10}=1024 & A growing geometric sequence always passes a linear one in the end.}
+
+\world{Seats in a hall}{stadium}{The first row of a hall has 18 seats. Each row has 4 more seats than the row before it. Which row has 74 seats?}{$a_n=18+4(n-1)$. Solve $18+4(n-1)=74$: $n-1=14$, so $n=15$. The 15th row has 74 seats.}
+\storynote{In 1798 Thomas Malthus of England wrote that people multiply like a geometric sequence while food grows like an arithmetic one. New ways of farming proved his forecast wrong, but the comparison is still taught.}{Banks use a geometric sequence for interest. A salary that rises by the same amount each year is arithmetic.}
+
+\begin{practice}
+\pr{$a_0=7$, $d=4$. Find $a_{10}$.}{47}
+\pr{$g_0=5$, $r=3$. Find $g_4$.}{405}
+\pr{$a_3=11$, $a_8=36$. Find $d$.}{5}
+\pr{Find $a_n$ for the sequence with $a_3=11$ and $a_8=36$.}{$a_n=5n-4$}
+\pr{$g_1=12$, $g_3=108$, $r>0$. Find $r$ and $g_0$.}{$r=3$, $g_0=4$}
+\pr{Is $80,40,20,10$ arithmetic or geometric? Give $d$ or $r$.}{geometric, $r=\frac12$}
+\pr{Is $9,5,1,-3$ arithmetic or geometric? Give $d$ or $r$.}{arithmetic, $d=-4$}
+\pr{$f$ is linear, $f(2)=9$ and $f(7)=-6$. Find $f(x)$.}{$f(x)=-3x+15$}
+\pr{$f$ is exponential, $f(0)=6$ and $f(2)=24$. Find $f(x)$.}{$f(x)=6\cdot2^x$}
+\pr{$f$ is exponential, $f(1)=10$ and $f(4)=1250$. Find $f(x)$.}{$f(x)=2\cdot5^x$}
+\pr{The terms $5, x, 45$ are geometric with $x>0$. Find $x$.}{15}
+\pr{The terms $5, x, 45$ are arithmetic. Find $x$.}{25}
+\pr{A tree is 3 m tall and grows 0.4 m each year. Write its height after $n$ years.}{$h_n=3+0.4n$}
+@$g_4=48$ and $g_6=12$ with $r>0$. The ratio is ;; $\frac12$ ;; 2 ;; $\frac14$ ;; $-18$ ;; $r^2=\frac{12}{48}$
+@$a_5=17$ and $d=-3$. Then $a_n=$ ;; $17-3(n-5)$ ;; $17-3n$ ;; $17(-3)^{n-5}$ ;; $5-3(n-17)$ ;; Start from term 5.
+@The graph of a geometric sequence with $g_0=4$, $r=0.5$ lies on ;; $y=4(0.5)^x$ ;; $y=0.5(4)^x$ ;; $y=4+0.5x$ ;; $y=2^x$ ;; Start times ratio to the $x$.
+@Over each step of 1, an exponential function always ;; changes by the same factor ;; changes by the same amount ;; doubles ;; goes up ;; It can be any constant factor.
+@$s_0=2$ and $s_1=6$. $s_3$ is 14 if arithmetic. If geometric it is ;; 54 ;; 18 ;; 24 ;; 162 ;; $2\cdot3^3$
+@Which rule is arithmetic? ;; $a_n=7-2n$ ;; $a_n=7\cdot2^n$ ;; $a_n=n^2$ ;; $a_n=\frac7n$ ;; It has the constant difference $-2$.
+@$f$ is exponential with $f(x+2)=9f(x)$. Its base is ;; 3 ;; 9 ;; 4.5 ;; 81 ;; $b^2=9$
+@$f$ is linear with $f(x+3)=f(x)+12$. Its slope is ;; 4 ;; 12 ;; 36 ;; 3 ;; $12\div3$
+\end{practice}

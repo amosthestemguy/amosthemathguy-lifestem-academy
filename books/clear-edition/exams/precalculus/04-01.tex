@@ -1,0 +1,87 @@
+\input{exams/precalculus/tools}
+\topic{4.1}{Building Sinusoidal Models}
+
+\begin{definitions}
+\defn{Sinusoidal function}{A function whose graph has the shape of a sine wave: $y=a\sin(b(x-c))+d$ or $y=a\cos(b(x-c))+d$.}{}
+\defn{Midline}{The horizontal line halfway between the maximum and the minimum: $y=d$.}{}
+\defn{Period}{The length of one full wave. $\text{Period}=\dfrac{2\pi}{b}$ for $b>0$.}{}
+\defn{Frequency}{The number of full waves in one unit of $x$. It is $1\div\text{period}$.}{}
+\end{definitions}
+
+\key{$d=\dfrac{\max+\min}{2}$ \qquad $a=\dfrac{\max-\min}{2}$ \qquad $b=\dfrac{2\pi}{\text{period}}$\\[4pt]
+Start at a maximum: use $+\cos$. Start at a minimum: use $-\cos$. Start at the midline and go up: use $+\sin$.}
+
+\skill{Find the numbers one at a time}
+\ex{The maximum is 14 and the minimum is 4. Find the midline and the amplitude.}{
+\pfs d=\frac{14+4}{2}=9 & The midline is the average.\\
+\pfs a=\frac{14-4}{2}=5 & The amplitude is half of the full height.\\
+9+5=14,\quad9-5=4 & Check.}
+\ex{A wave has a maximum at $x=2$ and the next minimum at $x=5$. Find the period and $b$.}{
+5-2=3 & From a top to the next bottom is \textbf{half} a period.\\
+\text{period}=6 & Double it.\\
+\pfs b=\frac{2\pi}{6}=\frac\pi3 & }
+\ex{A wheel turns 5 times each minute. Find the period in seconds and $b$.}{
+\pfs\frac{60}{5}=12\text{ seconds} & Time for one turn.\\
+\pfs b=\frac{2\pi}{12}=\frac\pi6 & }
+
+\skill{Write the whole model}
+\exfig{A Ferris wheel has its lowest point 2 m and its highest point 32 m above the ground. One turn takes 8 minutes. You get on at the bottom. Find your height.}{
+d=\tfrac{32+2}{2}=17 & Midline: the height of the center.\\
+a=\tfrac{32-2}{2}=15 & Amplitude: the radius.\\
+b=\tfrac{2\pi}{8}=\tfrac\pi4 & \\
+\text{start at the bottom} & So use $-\cos$. No shift is needed.\\
+h=-15\cos\tfrac{\pi t}{4}+17 & Check: $h(0)=2$, $h(4)=32$.}{\pgx[trig format plots=rad,ylabel={$h$},xlabel={$t$},xmin=-1,xmax=17,ymin=-4,ymax=38,xtick={4,8,12,16},ytick={2,17,32}]{\addplot[domain=0:16]{-15*cos(pi*x/4)+17};\addplot[orange,dashed,domain=0:16]{17};\pdot{(0,2)(4,32)(8,2)(12,32)(16,2)}}}
+\exfig{High tide is 9 ft at 3:00. The next low tide is 1 ft at 9:00. Write the depth $t$ hours after midnight.}{
+d=5,\quad a=4 & Average, and half the difference.\\
+\text{half a period}=6 & From 3:00 to 9:00.\\
+\pfs b=\frac{2\pi}{12}=\frac\pi6 & The period is 12 hours.\\
+\text{maximum at }t=3 & So use $+\cos$, moved right 3.\\
+\pfs y=4\cos\left(\frac\pi6(t-3)\right)+5 & }{\pgx[trig format plots=rad,ylabel={$y$},xlabel={$t$},xmin=-1,xmax=25,ymin=-1.4,ymax=11,xtick={3,9,15,21},ytick={1,5,9}]{\addplot[domain=0:24]{4*cos(pi/6*(x-3))+5};\addplot[orange,dashed,domain=0:24]{5};\pdot{(3,9)(9,1)(15,9)(21,1)}}}
+\ex{Write the tide model with sine.}{
+\pfs4\cos\left(\tfrac\pi6(t-3)\right)=4\sin\left(\tfrac\pi6(t-3)+\tfrac\pi2\right) & $\cos\theta=\sin\left(\theta+\frac\pi2\right)$\\
+\pfs y=4\sin\left(\tfrac{\pi t}6\right)+5 & $-\frac\pi2+\frac\pi2=0$. The midline is crossed going up at $t=0$.}
+
+\skill{Use the model}
+\ex{Use $h=-15\cos\frac{\pi t}4+17$. Find your height after 3 minutes.}{
+\pfs-15\cos\tfrac{3\pi}4+17 & Put in $t=3$.\\
+\pfs-15\left(-\tfrac{\sqrt2}2\right)+17\approx27.6\text{ m} & The calculator must be in radians.}
+\ex{When are you first 24.5 m high?}{
+\pfs-15\cos\tfrac{\pi t}4=7.5 & Subtract 17.\\
+\pfs\cos\tfrac{\pi t}4=-\tfrac12\ \longrightarrow\ \tfrac{\pi t}4=\tfrac{2\pi}3 & The first angle with cosine $-\frac12$.\\
+\pfs t=\tfrac83\approx2.67\text{ minutes} & Multiply by $\frac4\pi$.}
+\ex{From $t=0$ to $t=4$, where is the height rising fastest?}{
+\text{at the midline},\ t=2 & A sine wave is steepest at its midline. It is flat at the top and the bottom.}
+
+\skill{Fit a model to data}
+\ex{(Exam style) The hours of daylight in a city are 9.2 on day 356 (the least) and 15.2 on day 173 (the most). Write a model for day $n$ of a 365-day year.}{
+\pfs d=\frac{15.2+9.2}2=12.2,\quad a=\frac{15.2-9.2}2=3 & \\
+\pfs b=\frac{2\pi}{365} & The pattern repeats each year.\\
+\pfs D=3\cos\left(\frac{2\pi}{365}(n-173)\right)+12.2 & Maximum on day 173.}
+\ex{Use the model for day 80.}{
+\pfs D=3\cos\left(\tfrac{2\pi}{365}(-93)\right)+12.2\approx12.1\text{ hours} & Near the middle, as it should be in spring.}
+
+\world{Breathing}{lungs}{A resting person's lungs hold between 2.2 and 2.8 liters. One breath takes 5 seconds. At $t=0$ the lungs are at the lowest level. Write a model.}{$d=2.5$, $a=0.3$, $b=\frac{2\pi}5$. Start at the minimum: $V=-0.3\cos\frac{2\pi t}5+2.5$ liters.}
+\storynote{George Ferris built the first Ferris wheel for the world's fair in Chicago in 1893. It was about 264 feet high. The height of a rider on it is a sine wave.}{Electric power in homes, radio signals and heart monitors are described with sine waves.}
+
+\begin{practice}
+\pr{Maximum 20, minimum 6. Find the midline and the amplitude.}{$y=13$; 7}
+\pr{The period is 10. Find $b$.}{$\frac\pi5$}
+\pr{$b=\frac{\pi}{12}$. Find the period.}{24}
+\pr{A minimum is at $x=1$ and the next maximum is at $x=8$. Find the period.}{14}
+\pr{A wave crosses its midline at $x=0$ going up. Its maximum is 5, its minimum is $-5$ and its period is 4. Write a rule.}{$y=5\sin\frac{\pi x}2$}
+\pr{A wave has a maximum 10 at $x=0$, a minimum 2 and period 6. Write a rule.}{$y=4\cos\frac{\pi x}3+6$}
+\pr{A wave has a minimum 1 at $x=0$, a maximum 7 and period $\pi$. Write a rule.}{$y=-3\cos2x+4$}
+\pr{A wheel of radius 10 m has its center 12 m above the ground. It turns once in 40 seconds. You start at the bottom. Write your height.}{$h=-10\cos\frac{\pi t}{20}+12$}
+\pr{For the last problem, find the height after 10 seconds.}{12 m}
+\pr{High tide is 8 m at $t=2$. Low tide is 2 m at $t=8$. Write a model.}{$y=3\cos\left(\frac\pi6(t-2)\right)+5$}
+\pr{$T=8\sin\frac{\pi t}{12}+70$ gives a temperature, $t$ hours after 9:00. Find the highest temperature and its time.}{$78\degree$ at $t=6$, 15:00}
+\pr{$y=6\sin(4\pi t)$. How many full waves are there in 1 unit of time?}{2}
+@A sinusoidal function has the maximum 11 and the minimum $-3$. Its amplitude is ;; 7 ;; 14 ;; 4 ;; 8 ;; $(11+3)\div2$
+@From a maximum to the next midline point is 3 units. The period is ;; 12 ;; 6 ;; 3 ;; 9 ;; That is one quarter of a period.
+@A pedal makes 90 turns each minute. The period in seconds is ;; $\frac23$ ;; $\frac32$ ;; 90 ;; 30 ;; $60\div90$
+@$y=a\cos(b(x-4))+d$ with $a>0$. There is a maximum at ;; $x=4$ ;; $x=-4$ ;; $x=0$ ;; $x=4b$ ;; Cosine starts at its maximum, moved right 4.
+@A model for a swing that starts at its lowest point is ;; $h=-2\cos(bt)+3$ ;; $h=2\cos(bt)+3$ ;; $h=2\sin(bt)+3$ ;; $h=-2\sin(bt)+3$ ;; Negative cosine starts at the minimum.
+@$h=12\sin\left(\frac{\pi t}{15}\right)+14$ meters. The time for one full turn is ;; 30 ;; 15 ;; 12 ;; $\frac{\pi}{15}$ ;; $2\pi\div\frac\pi{15}$
+@The water level is $y=3\sin(bt)+10$. The lowest level is ;; 7 ;; 10 ;; $-3$ ;; 13 ;; $10-3$
+@A sine wave rises fastest ;; at the midline ;; at the maximum ;; at the minimum ;; at the same speed everywhere ;; It is flat at the top and at the bottom.
+\end{practice}

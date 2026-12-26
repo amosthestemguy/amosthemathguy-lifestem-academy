@@ -1,0 +1,73 @@
+\providecommand{\tr}{\text{T}}\providecommand{\fa}{\text{F}}
+\topic{8.2}{Truth Tables}
+
+\begin{definitions}
+\defn{Truth table}{A table that shows if a statement is true (T) or false (F) in every possible case.}{}
+\defn{Tautology}{A statement that is true in every case.}{}
+\defn{Contradiction}{A statement that is false in every case.}{}
+\end{definitions}
+
+\key{With 2 letters there are $2^2=4$ rows. With 3 letters there are $2^3=8$ rows.\\
+Make one column for each small step. Work inside the parentheses first.}
+
+\begin{center}\renewcommand{\arraystretch}{1.12}\begin{tabular}{|c|c||c|c|c|c|}\hline\rowcolor{tint}$p$&$q$&$\sim p$&$p\wedge q$&$p\vee q$&$p\to q$\\\hline T&T&F&T&T&T\\\hline T&F&F&F&T&F\\\hline F&T&T&F&T&T\\\hline F&F&T&F&F&T\\\hline\end{tabular}\end{center}
+The last column is ``if $p$, then $q$.'' It is false in one case only: $p$ true and $q$ false. Lesson 8.3 explains it.
+
+\skill{Build a table}
+\ex{Make a truth table for $p\wedge\sim q$.}{
+\begin{array}{|c|c||c|c|}\hline p&q&\sim q&p\wedge\sim q\\\hline \tr&\tr&\fa&\fa\\ \tr&\fa&\tr&\tr\\ \fa&\tr&\fa&\fa\\ \fa&\fa&\tr&\fa\\\hline\end{array} & First column pair: TT, TF, FT, FF, always in this order.\newline Then $\sim q$: the opposite of column $q$.\newline Then ``and'': T only when $p$ is T and $\sim q$ is T. That is row 2.}
+\ex{Make a truth table for $\sim(p\vee q)$.}{
+\begin{array}{|c|c||c|c|}\hline p&q&p\vee q&\sim(p\vee q)\\\hline \tr&\tr&\tr&\fa\\ \tr&\fa&\tr&\fa\\ \fa&\tr&\tr&\fa\\ \fa&\fa&\fa&\tr\\\hline\end{array} & Inside the parentheses first: ``or'' is F only in row 4.\newline Then ``not'' changes every value.\newline The result is T only when both are false.}
+\ex{Make a truth table for $\sim p\vee q$.}{
+\begin{array}{|c|c||c|c|}\hline p&q&\sim p&\sim p\vee q\\\hline \tr&\tr&\fa&\tr\\ \tr&\fa&\fa&\fa\\ \fa&\tr&\tr&\tr\\ \fa&\fa&\tr&\tr\\\hline\end{array} & Compare the last column with $p\to q$ above. They are the same.}
+\ex{How many rows does a table with letters $p$, $q$, $r$ and $s$ need?}{
+2^4=16 & Each letter is T or F: 2 choices, 4 times.}
+
+\skill{Always true, always false}
+\ex{Show that $p\vee\sim p$ is a tautology.}{
+\begin{array}{|c||c|c|}\hline p&\sim p&p\vee\sim p\\\hline \tr&\fa&\tr\\ \fa&\tr&\tr\\\hline\end{array} & One letter: only 2 rows.\newline One part is always true, so ``or'' is always T.}
+\ex{What is $p\wedge\sim p$?}{
+\text{T}\wedge\text{F}=\text{F},\quad\text{F}\wedge\text{T}=\text{F} & It is false in both rows.\\
+\text{a contradiction} & A statement and its negation cannot both be true.}
+\ex{Is $(p\wedge q)\to p$ a tautology?}{
+\begin{array}{|c|c||c|c|}\hline p&q&p\wedge q&(p\wedge q)\to p\\\hline \tr&\tr&\tr&\tr\\ \tr&\fa&\fa&\tr\\ \fa&\tr&\fa&\tr\\ \fa&\fa&\fa&\tr\\\hline\end{array} & ``If'' part true and ``then'' part false never happens.\newline Yes, it is a tautology.}
+
+\skill{Find one value fast}
+\ex{$p$ is T, $q$ is F, $r$ is T. Find the value of $(p\vee q)\wedge\sim r$.}{
+(\tr\vee\fa)\wedge\sim\tr & Put in the values.\\
+\tr\wedge\fa=\fa & Do each part. Then join them.}
+\ex{$p$ is F, $q$ is T, $r$ is F. Find the value of $(p\wedge q)\vee(q\wedge\sim r)$.}{
+(\fa\wedge\tr)\vee(\tr\wedge\tr) & $\sim r$ is T.\\
+\fa\vee\tr=\tr & }
+\ex{(Exam style) In how many of the 4 rows is $p\vee\sim q$ true?}{
+\text{false only when }p=\fa,\;q=\tr & ``Or'' is false when both parts are false.\\
+4-1=3\text{ rows} & }
+\ex{(Exam style) In how many of the 8 rows is $p\wedge q\wedge r$ true?}{
+1 & Only TTT makes all three true.}
+
+\world{A machine guard}{factory}{A press runs when the guard is closed ($p$) and the left button ($q$) and the right button ($r$) are pressed. In how many of the 8 cases does it run? Why did the designer choose ``and''?}{It runs in 1 case of 8: $p\wedge q\wedge r$ is true only for TTT. The worker needs both hands on the buttons, so no hand is under the press.}
+\storynote{Truth tables in the form we use now became common after 1921, when Emil Post and Ludwig Wittgenstein each printed them.}{Engineers use truth tables to design circuits and to test computer programs.}
+
+\begin{practice}
+\pr{Write the last column of $\sim p\wedge q$ (rows TT, TF, FT, FF).}{F, F, T, F}
+\pr{Write the last column of $\sim p\vee\sim q$.}{F, T, T, T}
+\pr{Write the last column of $\sim(p\wedge q)$.}{F, T, T, T}
+\pr{Write the last column of $p\vee(p\wedge q)$.}{T, T, F, F}
+\pr{Write the last column of $q\to p$.}{T, T, F, T}
+\pr{Write the last column of $\sim p\to q$.}{T, T, T, F}
+\pr{How many rows does a table with 5 letters need?}{32}
+\pr{$p$ is F, $q$ is F, $r$ is T. Find the value of $(\sim p\wedge r)\vee q$.}{T}
+\pr{$p$ is T, $q$ is T, $r$ is F. Find the value of $p\wedge(q\to r)$.}{F}
+\pr{Is $\sim(p\wedge\sim p)$ a tautology, a contradiction or neither?}{a tautology}
+\pr{Is $p\to\sim p$ a tautology, a contradiction or neither?}{neither}
+\pr{In how many of the 8 rows is $p\vee q\vee r$ true?}{7}
+\pr{In how many of the 4 rows is $\sim p\wedge\sim q$ true? \opts{2}{3}{1}{4}}{C}
+\pr{Which column is $p\wedge q$? \opts{T, F, F, F}{T, T, T, F}{F, T, T, T}{T, F, T, T}}{A}
+\pr{Which is a tautology? \opts{$q\wedge\sim q$}{$q\vee p$}{$q\vee\sim q$}{$q\to p$}}{C}
+\pr{Which is a contradiction? \opts{$q\wedge\sim q$}{$\sim q$}{$q\to\sim q$}{$q\vee\sim q$}}{A}
+\pr{$p\to q$ is false. Then \opts{$p$ is F, $q$ is T}{both are F}{both are T}{$p$ is T, $q$ is F}}{D}
+\pr{The column F, F, T, F belongs to \opts{$p\wedge\sim q$}{$\sim p\vee q$}{$\sim p\wedge q$}{$\sim(p\vee q)$}}{C}
+\pr{$p$ is T and $q$ is F. Which is false? \opts{$p\vee q$}{$\sim p\vee q$}{$\sim q$}{$q\to p$}}{B}
+\pr{A table has 64 rows. How many letters does it have? \opts{32}{6}{8}{5}}{B}
+\pr{Which has the same column as $p$? \opts{$\sim p$}{$p\vee\sim p$}{$p\wedge\sim p$}{$\sim(\sim p)$}}{D}
+\end{practice}

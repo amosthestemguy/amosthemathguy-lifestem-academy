@@ -1,0 +1,84 @@
+\topic{7.1}{The Language of Sets}
+
+\begin{definitions}
+\defn{Set}{``A collection of distinct objects, considered as an object in its own right.''}{Archimedes Standards}
+\defn{Element}{``A member of a set.''}{Archimedes Standards}
+\defn{Subset}{$A$ is a subset of $B$ when every element of $A$ is also in $B$. We write $A\subseteq B$.}{}
+\defn{Equal sets}{Sets with exactly the same elements. The order does not matter.}{}
+\defn{Disjoint sets}{Sets with no element in common.}{}
+\defn{Empty set}{The set with no elements. We write $\varnothing$ or $\{\;\}$.}{}
+\end{definitions}
+
+\key{$\in$ joins an \textbf{element} to a set. \; $\subseteq$ joins a \textbf{set} to a set.\\
+A set with $n$ elements has $2^n$ subsets. The empty set and the set itself are both counted.}
+
+\skill{Read and write a set}
+\ex{List $A=\{x\mid x\text{ is a whole number and }x<5\}$.}{
+A=\{0,1,2,3,4\} & Read $\mid$ as ``such that.'' Whole numbers start at 0. 5 is not less than 5.\\
+n(A)=5 & $n(A)$ is the number of elements.}
+\ex{List $B=\{x\mid x\text{ is a prime factor of }60\}$.}{
+60=2\cdot2\cdot3\cdot5 & Find the prime factors.\\
+B=\{2,3,5\} & Write each element once, even if it repeats.}
+\ex{Is $\{3,1,2\}$ equal to $\{1,2,3,3\}$?}{
+\text{yes} & Same elements. Order and repeats change nothing.}
+
+\skill{Element or subset?}
+\ex{$A=\{1,2,3,4\}$. True or false: $3\in A$, \ $\{3\}\subseteq A$, \ $3\subseteq A$.}{
+3\in A:\text{ true} & 3 is a member of $A$.\\
+\{3\}\subseteq A:\text{ true} & $\{3\}$ is a set, and its one element is in $A$.\\
+3\subseteq A:\text{ false} & 3 is a number, not a set. Use $\in$.}
+\exfig{$A=\{2,4\}$, $B=\{1,2,3,4\}$, $C=\{4,5\}$. Is $A\subseteq B$? Is $C\subseteq B$?}{
+2\in B,\;4\in B & Test every element of $A$.\\
+A\subseteq B & All of them are in $B$.\\
+5\notin B & Test every element of $C$.\\
+C\not\subseteq B & One missing element is enough.}{
+\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick](0,0)ellipse(1.9 and 1.15);\draw[navy,thick,fill=side!18](-.75,-.1)circle(.65);\node at(-.95,-.1){2};\node at(-.5,-.1){4};\node at(.6,.5){1};\node at(.9,-.3){3};\node at(1.75,1){$B$};\node at(-.75,.75){$A$};\end{tikzpicture}}
+\ex{Is $\varnothing$ a subset of $\{7,8\}$?}{
+\text{yes} & No element of $\varnothing$ is missing from the other set. $\varnothing$ is a subset of every set.}
+
+\skill{Count the subsets}
+\ex{List all the subsets of $\{a,b,c\}$.}{
+\varnothing & 0 elements: 1 subset\\
+\{a\},\;\{b\},\;\{c\} & 1 element: 3 subsets\\
+\{a,b\},\;\{a,c\},\;\{b,c\} & 2 elements: 3 subsets\\
+\{a,b,c\} & 3 elements: 1 subset. In all $8=2^3$.}
+\ex{How many subsets does a set with 6 elements have?}{
+2\cdot2\cdot2\cdot2\cdot2\cdot2 & Each element is in or out: 2 choices each.\\
+2^6=64 & }
+\ex{A proper subset is a subset that is not the set itself. How many proper subsets does a set with 5 elements have?}{
+2^5-1=31 & Take away the set itself.}
+\ex{(Exam style) A pizza can have any of 4 toppings, or none. How many different pizzas are there?}{
+2^4=16 & A choice of toppings is a subset of the 4 toppings.}
+
+\skill{Compare two sets}
+\ex{$E$ is the set of even integers. $D$ is the set of odd integers. Are they disjoint?}{
+\text{yes} & No integer is both even and odd.}
+\ex{(Exam style) $A\subseteq B$ and $B\subseteq A$. What is true about $A$ and $B$?}{
+A=B & Every element of each one is in the other.}
+
+\world{A phone app}{mobile-phone}{An app has 7 switches. Each one is on or off. How many different settings are there? How many of them have at least one switch on?}{A setting is a subset of the switches: $2^7=128$. Only one setting has every switch off, so $128-1=127$.}
+\storynote{Georg Cantor, who worked in Germany, built the theory of sets in the 1870s. He showed that some infinite sets are larger than others.}{Search engines and databases store lists as sets, and compare them.}
+
+\begin{practice}
+\pr{List $\{x\mid x\text{ is an integer and }-3\le x<2\}$.}{$\{-3,-2,-1,0,1\}$}
+\pr{List the set of factors of 18.}{$\{1,2,3,6,9,18\}$}
+\pr{Find $n(A)$ for the set of letters in the word \emph{banana}.}{3}
+\pr{Is $\{5,6\}=\{6,5\}$?}{yes}
+\pr{$A=\{1,3,5,7\}$. Is $\{3,7\}\subseteq A$?}{yes}
+\pr{$A=\{1,3,5,7\}$. Is $\{1,2\}\subseteq A$?}{no, because $2\notin A$}
+\pr{How many subsets does $\{p,q\}$ have? List them.}{4: $\varnothing$, $\{p\}$, $\{q\}$, $\{p,q\}$}
+\pr{How many subsets does a set with 8 elements have?}{256}
+\pr{How many proper subsets does a set with 4 elements have?}{15}
+\pr{A set has 128 subsets. How many elements does it have?}{7}
+\pr{How many subsets of $\{a,b,c,d\}$ have exactly 2 elements?}{6}
+\pr{Is $\{0\}$ the same as $\varnothing$?}{no: $\{0\}$ has one element}
+\pr{Which is true for $A=\{2,4,6\}$? \opts{$4\in A$}{$4\subseteq A$}{$\{4\}\in A$}{$\{4,5\}\subseteq A$}}{A}
+\pr{Which set is empty? \opts{\mbox{odd multiples of 4}}{\mbox{even primes}}{\mbox{factors of 1}}{$\{0\}$}}{A}
+\pr{Which sets are disjoint? \opts{$\{1,2\},\{2,3\}$}{$\{1,2\},\{3,4\}$}{$\{5\},\{4,5\}$}{$\{7,8\},\{8,7\}$}}{B}
+\pr{Which is a subset of $\{1,2,3,4,5\}$? \opts{$\{0,1\}$}{$\{5,6\}$}{$\{1.5\}$}{$\varnothing$}}{D}
+\pr{A salad bar has 9 items. A salad is any choice of them, but not none. The number of salads is \opts{512}{511}{18}{81}}{B}
+\pr{Which set equals $\{2,3,5,7\}$? \opts{odd numbers less than 8}{factors of 210}{primes less than 7}{primes less than 10}}{D}
+\pr{$A\subseteq B$, $n(A)=4$, $n(B)=4$. Then \opts{$A$ and $B$ are disjoint}{$A=\varnothing$}{$A=B$}{$B$ has 8 elements}}{C}
+\pr{$n(A)=k$. One new element joins $A$. The number of subsets is multiplied by \opts{2}{1}{$k$}{$k+1$}}{A}
+\pr{Which statement is \textbf{false}? \opts{$\varnothing\subseteq\{1\}$}{$\{1\}\subseteq\{1\}$}{$\varnothing=\{\varnothing\}$}{$1\in\{1\}$}}{C}
+\end{practice}

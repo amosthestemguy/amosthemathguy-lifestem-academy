@@ -12,3 +12,7 @@ assert expand((1+I)**8)==16 and expand((s3+I)**6)==-64 and expand((-3+3*I)**2)==
 assert expand((1+I)**4)==-4 and expand((1+I*s3)**3)==-8 and eq(cis(2,15)**4,8+8*s3*I)
 def roots_(z,n,R): assert len(set(R))==n and all(expand(w**n)==z for w in R)
 roots_(8,3,[2,-1+I*s3,-1-I*s3]);roots_(-8,3,[1+I*s3,-2,1-I*s3]);roots_(2*I,2,[1+I,-1-I]);roots_(27,3,[3,-Rational(3,2)+3*s3/2*I,-Rational(3,2)-3*s3/2*I]);roots_(16,4,[2,2*I,-2,-2*I]);roots_(-9,2,[3*I,-3*I])
+# added examples
+import cmath as _c, math as _m
+_p=lambda r,d:_c.rect(r,_m.radians(d))
+assert abs(_p(2**.5,225)-(-1-1j))<1e-9 and abs(_p(2,300)-(1-3**.5*1j))<1e-9 and abs(_p(8,170)/_p(2,50)-(-2+2*3**.5*1j))<1e-9

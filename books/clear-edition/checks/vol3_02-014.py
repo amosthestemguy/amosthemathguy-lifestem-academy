@@ -19,4 +19,4 @@ inv(lambda x:lg(x+2,5),lambda x:5**x-2)
 for x in(.5,2,7): assert ok(3**((lg(x,3)+1)-1),x)
 assert ok(lg(3+1,2),2)
 # added examples
-assert ok(lg(10-2,2),3) and all(ok(lg(5**(t+2),5)-2,t) for t in(-3,0,1.5,4)) and -4.9+5>0>-5.1+5
+assert ok(lg(10-2,2),3) and ok(lg(9,3),2) and -4.9+5>0>-5.1+5

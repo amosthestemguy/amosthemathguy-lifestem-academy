@@ -1,0 +1,78 @@
+\input{exams/calculus/tools}\topic{1.4}{The Squeeze Theorem and Two Trig Limits}
+
+\begin{definitions}
+\defn{Squeeze Theorem}{If $g(x)\le f(x)\le h(x)$ near $a$ (except perhaps at $a$), and $\lm xag(x)=\lm xah(x)=L$, then $\lm xaf(x)=L$.}{}
+\defn{Radian}{The angle at the center of a circle whose arc is as long as the radius. In calculus every angle is in radians.}{}
+\end{definitions}
+
+\key{Two limits to know by heart: $\quad\lm x0\dfrac{\sin x}{x}=1\quad$ and $\quad\lm x0\dfrac{1-\cos x}{x}=0$.\tall}
+
+\skill{Squeeze a function between two others}
+\exfig{Find $\lm x0x^2\sin\dfrac1x$.\tall}{
+-1\le\sin\fr1x\le1 & A sine is never outside $-1$ to 1. \\
+-x^2\le x^2\sin\fr1x\le x^2 & Multiply by $x^2$. It is not negative, so the signs $\le$ stay. \\
+\lm x0(-x^2)=0,\ \lm x0x^2=0 & Both outside functions go to 0. \\
+\lm x0x^2\sin\fr1x=0 & The Squeeze Theorem.}{\gr[xtick={-.2,.2},ytick={-.05,.05},scaled ticks=false,yticklabel style={/pgf/number format/fixed}]{-.3}{.3}{-.09}{.09}{\addplot[orange,domain=-.3:.3]{x^2};\addplot[orange,domain=-.3:.3]{-x^2};\addplot[semithick,domain=.01:.3,samples=600]{x^2*sin(1/x)};\addplot[semithick,domain=-.3:-.01,samples=600]{x^2*sin(1/x)};}}
+\ex{$4x-4\le f(x)\le x^2$ for all $x$. Find $\lm x2f(x)$.}{
+\lm x2(4x-4)=4 & The function below \\
+\lm x2x^2=4 & The function above \\
+\lm x2f(x)=4 & Both are 4, so $f$ is squeezed to 4.}
+\ex{$3-x^2\le g(x)\le3+x^2$ for all $x$. Find $\lm x0g(x)$ and $g(0)$.}{
+\lm x0g(x)=3 & $3-0=3$ and $3+0=3$ \\
+3\le g(0)\le3,\quad g(0)=3 & Here the inequality also holds at $x=0$.}
+\ex{$2-x\le f(x)\le x^2+3$ near $x=1$. Does the Squeeze Theorem give $\lm x1f(x)$?}{
+2-1=1,\quad 1+3=4 & The outside limits are different. \\
+\text{no} & $f$ is only trapped between 1 and 4.}
+
+\skill{Use $\dfrac{\sin x}{x}\to1$}
+\exfig{Why is $\lm x0\dfrac{\sin x}{x}=1$?\tall}{
+\sin x<x<\tan x & On a circle of radius 1: half chord, arc, outside line. Here $0<x<\frac\pi2$. \\
+1<\fr{x}{\sin x}<\fr1{\cos x} & Divide by $\sin x$. \\
+\cos x<\fr{\sin x}{x}<1 & Turn each fraction over. The order turns too. \\
+\lm x0\fr{\sin x}x=1 & $\cos x\to1$. Squeeze. A negative $x$ gives the same value.}{\begin{tikzpicture}[scale=3.1,font=\scriptsize]\draw[rulec](1,0)arc(0:62:1);\draw[navy,very thick](1,0)arc(0:40:1);\draw[navy](0,0)--(1,0)(0,0)--(1,.839);\draw[orange,thick](.766,0)--(.766,.643);\draw[side,thick](1,0)--(1,.839);\node[orange]at(.62,.27){$\sin x$};\node[side,right]at(1,.43){$\tan x$};\node[navy]at(.9,.22){$x$};\node at(.2,.075){$x$};\node[below]at(.4,0){1};\end{tikzpicture}}
+\ex{Find $\lm x0\dfrac{\sin5x}{x}$.\tall}{
+5\cdot\fr{\sin5x}{5x} & The angle and the bottom must match. Multiply top and bottom by 5. \\
+5\cdot1=5 & As $x\to0$, $5x\to0$ too.}
+\ex{Find $\lm x0\dfrac{\sin3x}{\sin4x}$.\tall}{
+\fr{\sin3x}{3x}\cdot\fr{4x}{\sin4x}\cdot\fr{3x}{4x} & Give each sine its own angle below it. \\
+1\cdot1\cdot\fr34=\fr34 & }
+\ex{Find $\lm x0\dfrac{\tan x}{2x}$.\tall}{
+\fr12\cdot\fr{\sin x}{x}\cdot\fr1{\cos x} & $\tan x=\frac{\sin x}{\cos x}$ \\
+\fr12\cdot1\cdot1=\fr12 & }
+
+\skill{Use $\dfrac{1-\cos x}{x}\to0$}
+\ex{Find $\lm x0\dfrac{1-\cos x}{x}$ from $\dfrac{\sin x}x\to1$.\tall}{
+\fr{(1-\cos x)(1+\cos x)}{x(1+\cos x)}=\fr{\sin^2x}{x(1+\cos x)} & Multiply by $1+\cos x$. Use $1-\cos^2x=\sin^2x$. \\
+\fr{\sin x}{x}\cdot\fr{\sin x}{1+\cos x}\to1\cdot\fr02=0 & Split into two limits.}
+\ex{Find $\lm x0\dfrac{1-\cos x}{x^2}$.\tall}{
+\fr{\sin^2x}{x^2(1+\cos x)}\to1\cdot\fr12=\fr12 & The same first step. Now $\frac{\sin^2x}{x^2}\to1$.}
+\ex{(Exam style) Find $\lm x0\dfrac{x+\sin2x}{x}$.\tall}{
+\fr xx+\fr{\sin2x}{x}=1+2\cdot\fr{\sin2x}{2x} & Split the fraction. \\
+1+2=3 & }
+\say{To use the Squeeze Theorem, write three things: the inequality, the two outside limits, and ``so by the Squeeze Theorem $\lm xaf(x)=L$''.}
+\world{A swinging sign}{ringed-planet}{For small angles, engineers use $\sin x\approx x$. \calc How far apart are they when $x=0.1$ radian?}{$\sin0.1\approx0.09983$. The difference is about 0.00017, less than two tenths of one percent. The limit $\frac{\sin x}{x}\to1$ is the reason.}
+\storynote{Archimedes, in the 200s~BC, squeezed the circle between polygons inside it and outside it. With 96 sides he showed that $\pi$ lies between $3\frac{10}{71}$ and $3\frac17$.}{Pendulum clocks, bridges and satellites are studied with $\sin x\approx x$.}
+
+\begin{practice}
+\pr{$1-x^2\le f(x)\le1+x^4$ for all $x$. Find $\lm x0f(x)$.}{$1$}
+\pr{$6x-9\le f(x)\le x^2$ for all $x$. Find $\lm x3f(x)$.}{$9$}
+\pr{$|f(x)-7|\le(x-2)^2$. Find $\lm x2f(x)$.}{$7$}
+\pr{Use the Squeeze Theorem to find $\lm x0x\cos\dfrac1x$.}{0, because $-|x|\le x\cos\frac1x\le|x|$}
+\pr{Find $\lm x0\dfrac{\sin7x}{x}$.}{$7$}
+\pr{Find $\lm x0\dfrac{\sin x}{4x}$.}{$\frac{1}{4}$}
+\pr{Find $\lm x0\dfrac{\sin2x}{\sin9x}$.}{$\frac{2}{9}$}
+\pr{Find $\lm x0\dfrac{\tan3x}{x}$.}{$3$}
+\pr{Find $\lm x0\dfrac{x}{\sin6x}$.}{$\frac{1}{6}$}
+\pr{Find $\lm x0\dfrac{\sin^2x}{x}$.}{$0$}
+\pr{Find $\lm x0\dfrac{\sin^2x}{x^2}$.}{$1$}
+\pr{Find $\lm x0\dfrac{3x-\sin x}{x}$.}{$2$}
+\pr{Find $\lm x0\dfrac{1-\cos x}{\sin x}$.}{$0$}
+\pr{$\lm x0\dfrac{\sin4x}{3x}$ is \opts{$\dfrac34$}{$\dfrac{4}{3}$}{$1$}{$0$}}{B}
+\pr{$\lm x0\dfrac{5-5\cos x}{x}$ is \opts{$1$}{does not exist}{$0$}{$5$}}{C}
+\pr{$\lm x0\dfrac{\tan2x}{\sin2x}$ is \opts{$2$}{$\dfrac12$}{$0$}{$1$}}{D. It is $\frac1{\cos2x}$.}
+\pr{$\lm x{\pi/2}\dfrac{\sin x}{x}$ is \opts{$\dfrac{2}{\pi}$}{$0$}{$\dfrac{\pi}{2}$}{$1$}}{A. Direct substitution. $x$ does not go to 0.}
+\pr{$x^2\cos x\le f(x)\le x^2$ near 0. Then $\lm x0\dfrac{f(x)}{x^2}$ is \opts{$0$}{$\dfrac12$}{$1$}{not possible to find}}{C. Divide by $x^2$ and squeeze.}
+\pr{$\cos x\le f(x)\le1+x$ for $x\ge0$. Which limit do we know for sure? \opts{$\lm x{0^+}f(x)=1$}{$\lm x{\pi}f(x)=-1$}{$\lm x{0^-}f(x)=1$}{$\lm x1f(x)=1$}}{A}
+\pr{$\lm x0\dfrac{\sin(\sin x)}{\sin x}$ is \opts{does not exist}{$1$}{$\sin1$}{$0$}}{B}
+\pr{$\lm x0\dfrac{\sin^2 3x}{x^2}$ is \opts{$1$}{$6$}{$3$}{$9$}}{D}
+\end{practice}

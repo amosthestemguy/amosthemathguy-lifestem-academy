@@ -12,3 +12,5 @@ assert f(5)==120 and f(7)//f(5)==42 and f(8)//f(3)//f(5)==56 and f(6)==720 and f
 assert E(lambda n:2*n+5)==[7,9,11,13] and E(lambda n:n*n-1)==[0,3,8,15] and E(lambda n:(-1)**n*3*n)==[-3,6,-9,12] and 6*50-4==296
 assert Q(10,lambda a:a-3)==[10,7,4,1] and Q(1,lambda a:4*a+2)==[1,6,26,106] and Q(5,lambda a:a+4)[2]==13 and E(lambda n:3*n+4)==[7,10,13,16] and 3*12+4==40
 assert Q(2,lambda a:5*a)==[2,10,50,250] and Q(20,lambda a:a-6)==[20,14,8,2] and Q(1,lambda a:2*a,5)[-1]==16
+# added examples
+assert E(lambda n:(-1)**n*n*n)==[-1,4,-9,16] and Q(3,lambda a:2*a+1,3)==[3,7,15] and Q(18,lambda a:a-5)==[18,13,8,3] and F(f(5),f(0)*f(4))==5

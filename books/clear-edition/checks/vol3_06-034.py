@@ -20,3 +20,9 @@ assert [petals(lambda a:cos(3*a),3),petals(lambda a:sin(2*a),2),petals(lambda a:
 assert [round(float(k*pi),1) for k in range(5)]==[0,3.1,6.3,9.4,12.6]
 # picture problem 16: 4 petals of length 4, tips on the axes -> r=4cos2t
 # names (limacon types): 5>2 no loop; 1<3 loop; 1=1 cardioid
+# added examples
+import math as _m
+for _t in(.3,1,2.2,4):
+    _r=-6*_m.cos(_t); assert abs((_r*_m.cos(_t)+3)**2+(_r*_m.sin(_t))**2-9)<1e-9
+assert round(max(4-4*_m.sin(k*_m.pi/180) for k in range(360)),9)==8==round(4-4*_m.sin(1.5*_m.pi),9)
+assert len({(round(_v*_m.cos(_h),6),round(_v*_m.sin(_h),6)) for _h,_v in((_m.pi*(2*k+1)/12,2*_m.sin(6*_m.pi*(2*k+1)/12)) for k in range(12))})==12

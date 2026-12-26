@@ -8,3 +8,6 @@ same(3*x**2+3*y**2-6*x+12*y,(x-1)**2+(y+2)**2-5);same(9*x**2+4*y**2-18*x+16*y-11
 assert para(y**2-8*x+6*y+1)==((-1,-3),2,'x') and expand(4*(x-2)**2+9*(y+1)**2-(4*x**2+9*y**2-16*x+18*y+25))==0
 same(x**2+y**2-4*x+6*y-12,(x-2)**2+(y+3)**2-25);same(x**2+9*y**2+4*x-18*y+4,(x+2)**2/9+(y-1)**2-1);same(9*x**2-4*y**2+36*x-8*y-4,(x+2)**2/4-(y+1)**2/9-1);same(x**2-6*x-4*y+1,(x-3)**2-4*(y+2));assert expand((x+2)**2+(y-5)**2-(x**2+y**2+4*x-10*y+29))==0
 assert conic(2*x**2+5*y**2-8*x+10*y-7)[0]=='E'     # real curves, not special cases
+# added examples
+import sympy as sp; _x,_y=sp.symbols('x y')
+assert 45/5==9 and (-6)**2-4*9==0 and sp.expand((_x+4)**2+(_y-1)**2-16)==_x**2+_y**2+8*_x-2*_y+1

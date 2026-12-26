@@ -1,0 +1,76 @@
+\topic{8.7}{Average Speed and Changing Units}
+% picture helpers for this part of the book
+\providecommand{\fl}{\lineskiplimit=2pt\lineskip=4pt\relax}
+\providecommand{\ffdbs}[5][4.4]{\begin{tikzpicture}[x=#1cm,font=\footnotesize]\foreach \p/\t/\b in {#4}{\draw[navy!50,densely dotted] (\p/#2,0)--(\p/#2,-.8);\draw[navy,thick] (\p/#2,.1)--(\p/#2,-.1);\draw[navy,thick] (\p/#2,-.7)--(\p/#2,-.9);\node[above] at (\p/#2,.1) {\t};\node[below] at (\p/#2,-.9) {\b};}\draw[sky!80!navy,very thick] (0,0)--(1,0);\draw[sun!90!navy,very thick] (0,-.8)--(1,-.8);\node[anchor=east] at ([xshift=-.1cm]0,0) {#3};\node[anchor=east] at ([xshift=-.1cm]0,-.8) {#5};\end{tikzpicture}}
+
+\cpa{Walk 20 steps fast. Walk 20 steps slowly. A friend times each one. Add the steps. Add the seconds. Then divide.}{\begin{tikzpicture}[x=.17cm,font=\footnotesize]\draw[navy,thick,fill=sun!70] (0,0) rectangle (10,.55) node[midway]{20 steps};\draw[navy,thick,fill=sky!60] (10,0) rectangle (30,.55) node[midway]{20 steps};\node[below] at (0,0) {0 s};\node[below] at (10,0) {10 s};\node[below] at (30,0) {30 s};\end{tikzpicture}\par\vspace{4pt}10 seconds, then 20 seconds}{$20+20=40$ steps\par\vspace{6pt}$10+20=30$ s\par\vspace{6pt}$40\div 30=1\frac{1}{3}$ steps in 1 s}
+
+\begin{definitions}
+\defn{Average speed}{The one steady speed that covers the same distance in the same total time.}{}
+\defn{km/h and m/s}{1 km = 1,000 m. 1 hour = 3,600 seconds. So 18 km/h = 5 m/s.}{}
+\end{definitions}
+
+\key{Average speed = total distance $\div$ total time. Count the stops in the time.}
+
+\skill{Average speed}
+\exfig{A car goes 100 km in 2 hours. Then it goes 50 km in 1 hour. Find the average speed.}{
+100+50=150 & Total distance: 150 km\\
+2+1=3 & Total time: 3 hours\\
+150\div 3=50 & 50 km/h}{\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,fill=sun!70] (0,0) rectangle (3.2,.5) node[midway]{100 km};\draw[navy,thick,fill=sky!60] (3.2,0) rectangle (4.8,.5) node[midway]{50 km};\foreach \i in {0,...,3}\node[below] at (1.6*\i,0) {\i\ h};\end{tikzpicture}}
+\exfig{A bus goes 120 km in 2 hours. It stops for 30 minutes. Then it goes 90 km in 1 hour 30 minutes. Find the average speed.}{
+120+90=210 & Total distance: 210 km\\
+2+0.5+1.5=4 & Total time with the stop: 4 hours\\
+210\div 4=52.5 & 52.5 km/h}{\begin{tikzpicture}[font=\footnotesize,x=1.05cm,y=.0115cm]\draw[navy!25,very thin] (0,0) grid[xstep=1,ystep=30] (4,210);\draw[navy,thick,->,>=Stealth] (0,0)--(4.4,0);\draw[navy,thick,->,>=Stealth] (0,0)--(0,240) node[right]{km};\foreach \i in {1,2,3,4}\node[below] at (\i,0) {\i\ h};\foreach \y in {60,120,210}\node[left] at (0,\y) {\y};\draw[c4,very thick] (0,0)--(2,120)--(2.5,120)--(4,210);\node[below=2pt] at (2.4,120) {stop};\end{tikzpicture}}
+\exfig{A car goes 60 km at 30 km/h. It goes the next 60 km at 60 km/h. Find the average speed.}{
+60\div 30=2,\ 60\div 60=1 & The times are 2 hours and 1 hour.\\
+120\div 3=40 & 120 km in 3 hours: 40 km/h\\
+\text{not }45 & Do not find the middle of 30 and 60. The slow part takes longer.}{\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,fill=rose!50] (0,0) rectangle (3.2,.5) node[midway]{60 km at 30};\draw[navy,thick,fill=leaf!60] (3.2,0) rectangle (4.8,.5) node[midway]{60 at 60};\foreach \i in {0,...,3}\node[below] at (1.6*\i,0) {\i\ h};\end{tikzpicture}}
+\ex{A truck goes for 3 hours at 60 km/h and 2 hours at 45 km/h. Find the average speed.}{
+3\times 60+2\times 45=270 & Total distance: $180+90=270$ km\\
+270\div 5=54 & Total time: $3+2=5$ hours. 54 km/h}
+
+\skill{Change km/h to m/s}
+\exfig{Change 72 km/h to m/s.}{
+72\text{ km}=72{,}000\text{ m} & 1 km = 1,000 m\\
+1\text{ h}=3{,}600\text{ s} & $60\times 60=3{,}600$\\
+72{,}000\div 3{,}600=20 & 20 m/s}{\ffdbs{72}{km/h}{0/0/0,18/18/5,36/36/10,54/54/15,72/72/20}{m/s}}
+\exfig{Use the short way to change 90 km/h to m/s.}{
+\frac{1{,}000}{3{,}600}=\frac{5}{18} & So multiply by $\frac{5}{18}$.\\[10pt]
+90\times\frac{5}{18}=5\times 5=25 & $90\div 18=5$. The speed is 25 m/s.}{\begin{tikzpicture}[font=\small]\node[draw=navy,thick,rounded corners=3pt,fill=sky!50,minimum width=1.4cm] (a) at (0,0) {km/h};\node[draw=navy,thick,rounded corners=3pt,fill=leaf!50,minimum width=1.4cm] (b) at (3.6,0) {m/s};\draw[->,>=Stealth,thick,navy] (a.north east) to[bend left=25] node[above]{$\div 18$, $\times 5$} (b.north west);\draw[->,>=Stealth,thick,c4] (b.south west) to[bend left=25] node[below]{$\div 5$, $\times 18$} (a.south east);\end{tikzpicture}}
+
+\skill{Change m/s to km/h}
+\ex{Change 15 m/s to km/h.}{
+15\times\frac{18}{5} & Go back: turn the fraction over.\\[6pt]
+=3\times 18=54 & $15\div 5=3$. The speed is 54 km/h.}
+\ex{A runner covers 400 m in 50 seconds. Find the speed in m/s and in km/h.}{
+400\div 50=8\text{ m/s} & Distance $\div$ time\\[6pt]
+8\times\frac{18}{5}=\frac{144}{5}=28.8 & 28.8 km/h}
+
+\skill{Meters per minute}
+\exfig{A car goes at 120 km/h. How many meters does it go in 1 minute?}{
+120\text{ km}=120{,}000\text{ m} & Change km to m.\\
+120{,}000\div 60=2{,}000 & 1 hour = 60 minutes. It goes 2,000 m.}{\ffdbs[4.1]{60}{minutes}{0/0/0,15/15/30,30/30/60,45/45/90,60/60/120}{km}}
+\ex{A man walks 90 meters in 1 minute. Find his speed in km/h.}{
+90\times 60=5{,}400\text{ m} & Distance in 60 minutes\\
+5{,}400\div 1{,}000=5.4 & 5.4 km/h}
+
+\sayit{All the distance, divided by all the time.}
+\world{Windhoek, Namibia}{eagle}{An eagle flies 200 m in 8 seconds. Find its speed in m/s. Then find it in km/h.}{\fl $200\div 8=25$ m/s. $25\times\dfrac{18}{5}=5\times 18=90$ km/h.}
+\helper{Two steps always work for average speed: write ``total distance'' and ``total time'', and fill them in. The usual mistakes are to forget the stop and to add the speeds and halve.}
+
+\begin{practice}
+\pr{\fl Find the average speed for the whole trip.\par\vspace{6pt}\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,fill=sun!70] (0,0) rectangle (1.2,.5) node[midway]{70 km};\draw[navy,thick,fill=sky!60] (1.2,0) rectangle (4.8,.5) node[midway]{170 km};\foreach \i in {0,...,4}\node[below] at (1.2*\i,0) {\i\ h};\end{tikzpicture}}{60 km/h}
+\pr{\fl How long is the stop? Find the average speed for the whole trip.\par\vspace{6pt}\begin{tikzpicture}[font=\footnotesize,x=.9cm,y=.014cm]\draw[navy!25,very thin] (0,0) grid[xstep=1,ystep=40] (5,160);\draw[navy,thick,->,>=Stealth] (0,0)--(5.4,0);\draw[navy,thick,->,>=Stealth] (0,0)--(0,190) node[right]{km};\foreach \i in {1,...,5}\node[below] at (\i,0) {\i\ h};\foreach \y in {40,80,120,160}\node[left] at (0,\y) {\y};\draw[c4,very thick] (0,0)--(1,80)--(2,80)--(4,160);\end{tikzpicture}}{1 hour; 40 km/h}
+\pr{A car goes 60 km in 1 hour. Then it goes 60 km in 2 hours. Find the average speed.}{40 km/h}
+\pr{A bus goes 150 km in 2 hours and 90 km in 2 hours. Find the average speed.}{60 km/h}
+\pr{A cyclist rides 30 km at 15 km/h and 30 km at 10 km/h. Find the total time and the average speed.}{5 hours; 12 km/h}
+\pr{Change 36 km/h to m/s.}{10 m/s}
+\pr{Change 54 km/h to m/s.}{15 m/s}
+\pr{Change 108 km/h to m/s.}{30 m/s}
+\pr{Change 25 m/s to km/h.}{90 km/h}
+\pr{Change 5 m/s to km/h.}{18 km/h}
+\pr{A boat goes at 30 km/h. How many meters does it go in 1 minute?}{500 m}
+\pr{Which is faster, 20 m/s or 70 km/h?}{20 m/s (it is 72 km/h)}
+\pr{A family drives 100 km in 1 h 30 min. They rest for 30 minutes. Then they drive 80 km in 1 hour. Find the average speed.}{60 km/h}
+\pr{A train 200 m long passes a pole in 10 seconds. Find its speed in km/h.}{72 km/h}
+\end{practice}

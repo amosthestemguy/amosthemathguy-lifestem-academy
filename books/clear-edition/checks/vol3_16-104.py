@@ -15,11 +15,15 @@ def nums(t):
     t=re.sub(r'\\rule\[.*?\]\{.*?\}\{.*?\}|\\\\\[.*?\]|\^2|\^\\circ|\^\{?\\circ\}?|(?<=\d)\{?,\}?(?=\d{3}\b)','',t)
     return [float(z) for z in re.findall(r'-?\d+(?:\.\d+)?',t)]
 EX=[grp(m.start(),2) for m in re.finditer(r'\\ex(fig)?\{',S)];PR=[grp(m.start(),2) for m in re.finditer(r'\\pr\{',S)]
+ADDED=(7, 11, 14)  # examples added later: E and X below count without them, ADD counts only them
+ALL=EX;EX=[e for i,e in enumerate(ALL,1) if i not in ADDED]
 flat=lambda v:[float(z) for q in v for z in (flat(q) if isinstance(q,(tuple,list)) else [q])]
 def E(i,*v):   # computed values v appear, in order, in the steps of example i
     a,b=nums(EX[i-1][1]),flat(v);assert any(all(abs(p-q)<1e-9 for p,q in zip(a[k:],b)) for k in range(len(a)-len(b)+1)),('ex',i,a,b)
 def Q(i,*v):   # computed values v are the printed answer of practice i
     a,b=nums(PR[i-1][1]),flat(v);assert len(a)==len(b) and all(abs(p-q)<1e-9 for p,q in zip(a,b)),('pr',i,a,b)
+def ADD(i,*v):   # the same as E, for added example i
+    a,b=nums(ALL[ADDED[i-1]-1][1]),flat(v);assert any(all(abs(p-q)<1e-9 for p,q in zip(a[k:],b)) for k in range(len(a)-len(b)+1)),('added',i,a,b)
 def W(i,w): assert w in PR[i-1][1],('pr',i,PR[i-1][1],w)
 def X(i,w): assert w in EX[i-1][1],('ex',i,w)
 T=lambda p,v:(p[0]+v[0],p[1]+v[1])
@@ -38,3 +42,5 @@ E(10,3,4,12,3,7,21);E(10,2,12,21,2*(3*4+3*7));E(10,12,21,12*21);assert 66==3*2*(
 Q(1,D((3,6),1/3));Q(2,D((4,-1),5));Q(3,D((4,4),-1));Q(4,D((-6,10),.5));Q(5,[D(p,2) for p in((-2,1),(2,1),(1,3))]);assert [D(p,3) for p in((1,1),(2,1),(2,2))]==[(3,3),(6,3),(6,6)];Q(6,3)
 Q(7,D((5,3),2,(1,1)));Q(8,D((-2,7),3,(0,4)));Q(9,D((9,1),.5,(3,-5)));Q(10,D((8,10),1/3,(2,1)));Q(11,20/8);W(11,'enl');Q(12,9/12);W(12,'red');W(13,'not change')
 Q(14,2*(10+16),10*16);Q(15,18*4,20*16);Q(16,70)
+# Added examples (numbers above are from before they were added):
+ADD(1,sub((5,2),(3,1)),(8,4),D((5,2),4,(3,1)));ADD(2,10/4);ADD(2,2.5,6,15);ADD(3,36);assert (2*9**.5)**2==9*4==36

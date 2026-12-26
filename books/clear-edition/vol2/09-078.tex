@@ -27,6 +27,9 @@ h=2,\quad k=3 & $x-2$ gives $h=+2$.\\
 \ex{Find the vertex and axis of symmetry of $y=2(x-3)^2-8$. Does it open up or down?}{
 \text{vertex }(3,-8),\ \text{ axis } x=3 & $h=3,\; k=-8$\\
 \text{opens up} & $a=2$, positive.}
+\ex{A student says the vertex of $y=(x+4)^2-3$ is $(4,-3)$. What is wrong?}{
+x+4=x-(-4),\ \text{ so } h=-4 & Change the sign inside the parentheses.\\
+\text{vertex }(-4,-3) & $k=-3$ keeps its sign.}
 
 \skill{Graph $y=ax^2+bx+c$}
 \exfig{Graph $y=x^2-4x+3$. Label the vertex, axis of symmetry, and intercepts.}{
@@ -72,6 +75,16 @@ y\text{-intercept }(0,3) & Mirror point: $(2,3)$}{
 \addplot[domain=-1:3]{x^2-2*x+3};
 \addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates{(1,2)(0,3)(2,3)(-1,6)(3,6)};
 \node[font=\scriptsize,below right] at (axis cs:0.9,1.9){$(1,2)$};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y=2x^2-4x$. Label the vertex.}{
+x=-\tfrac{-4}{2(2)}=1 & Axis.\\
+y=2-4=-2 & Vertex $(1,-2)$.\\
+2x(x-2)=0 & $y=0$. Factor.\\
+x=0,\ x=2 & $x$-intercepts.\\
+y\text{-intercept }(0,0) & $c=0$}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6cm,xmin=-2.5,xmax=4.5,ymin=-3.5,ymax=7,xtick={-2,...,4},ytick={-2,2,4,6},minor y tick num=1]
+\addplot[domain=-1.08:3.08]{2*x^2-4*x};
+\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates{(1,-2)(0,0)(2,0)(-1,6)(3,6)};
+\node[font=\scriptsize,below right] at (axis cs:1,-1.9){$(1,-2)$};\end{axis}\end{tikzpicture}}
 
 \skill{Maximum, minimum, and range}
 \ex{For $y=-2x^2+8x-5$, find the vertex, the maximum or minimum, and the range.}{
@@ -87,6 +100,10 @@ y=2(4)-8(2)+1=-7 & Vertex $(2,-7)$.\\
 \rule[-14pt]{0pt}{34pt}t=-\dfrac{20}{2(-5)}=2 & Opens down, so the vertex is the highest point.\\
 h=-5(4)+20(2)+1=21 & Put $t=2$ in.\\
 \text{21 m, after 2 s} & }
+\ex{You have 20 m of fence for a rectangular garden. What is the greatest area?}{
+A=x(10-x)=-x^2+10x & The two sides add to 10.\\
+\rule[-14pt]{0pt}{34pt}x=-\dfrac{10}{2(-1)}=5 & Opens down. The vertex is the maximum.\\
+A=5(5)=25\text{ m}^2 & A 5 m by 5 m square.}
 
 \skill{Write the equation}
 \ex{Write the quadratic with $x$-intercepts $-2$ and 5 that passes through $(0,-20)$.}{
@@ -102,6 +119,10 @@ y=-(x-2)^2+5 & Put in $a=-1$.}
 y=a(x-1)^2-4 & Vertex form.\\
 8=4a-4,\ \text{ so } a=3 & Put in $x=3$, $y=8$.\\
 y=3(x-1)^2-4 & }
+\ex{Write the quadratic with $x$-intercepts $-1$ and 4 that passes through $(1,12)$.}{
+y=a(x+1)(x-4) & Each intercept gives a factor.\\
+12=a(2)(-3),\ \text{ so } a=-2 & Put in $x=1$, $y=12$.\\
+y=-2(x+1)(x-4)=-2x^2+6x+8 & Expand: $-2(x^2-3x-4)$.}
 
 \story{vol2/09-078}{Volume 2, entry 78}
 \begin{practice}

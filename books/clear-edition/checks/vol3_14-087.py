@@ -10,3 +10,5 @@ assert [alt(15,20),alt(5,12),alt(9,12),piece(9,12),piece(12,9)]==[12,R(60,13),R(
 assert [gm(3,12),gm(6,8),gm(4,9),R(144,9),gm(6,24),gm(2,8),5+R(100,5),gm(16,36),gm(5,20)]==[6,4*sqrt(3),6,16,12,4,25,24,10]
 assert [gm(6,30),gm(24,30),gm(4,16),gm(12,16)]==[6*sqrt(5),12*sqrt(5),8,8*sqrt(3)]
 assert [alt(12,16),alt(10,24),piece(6,8),piece(8,6)]==[R(48,5),R(120,13),R(18,5),R(32,5)] and round(120/13,1)==9.2
+# Added examples (numbers above are from before they were added):
+assert gm(3,27)==9 and R(36,4)==9 and gm(4,9)==6 and alt(3,4)==R(24,10)

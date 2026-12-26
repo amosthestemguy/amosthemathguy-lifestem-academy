@@ -16,3 +16,5 @@ assert [cl(*t) for t in pr]==['right','obtuse','right','right','obtuse','acute',
 assert obt(8,15)==[18,19,20,21,22] and cl(8,10,6)==cl(8,10,2*sqrt(41))=='right'
 assert tri((0,0),(5,0),(5,12))==[25,144,169] and 5*12/2==30
 assert tri((0,0),(4,2),(1,8))==[20,45,65] and tri((0,0),(6,0),(2,5))==[29,36,41]
+# Added examples (numbers above are from before they were added):
+assert [cl(5,13,12),cl(60,80,100),cl(5,5,7)]==['right','right','acute'] and 25+169==194
