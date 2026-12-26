@@ -34,7 +34,7 @@ Lines: 295. Right 274, corrected 18, unconfirmed 3.
 - collegemath 03-08 | Malthus 1798, population multiplies and food adds | right | https://en.wikipedia.org/wiki/An_Essay_on_the_Principle_of_Population
 - collegemath 04-03 | Wanamaker's, Philadelphia, 1870s, price tags | right | https://en.wikipedia.org/wiki/Price_tag
 - collegemath 04-04 | Pacioli 1494, double entry, Venice | right | https://mathshistory.st-andrews.ac.uk/Biographies/Pacioli/
-- collegemath 05-02 | Babylonian tablet on doubling a loan, about 4,000 years old | right | https://www.cambridge.org/core/journals/british-actuarial-journal
+- collegemath 05-02 | Babylonian tablet on doubling a loan, about 4,000 years old | right | https://www.cambridge.org/core/journals/british-actuarial-journal/article/emergence-of-compound-interest/799CB1D40CDD46F3010767BFC60F24DB
 - collegemath 05-03 | Jacob Bernoulli 1683, compound interest; Euler used e | right | https://mathshistory.st-andrews.ac.uk/Biographies/Bernoulli_Jacob/ https://mathshistory.st-andrews.ac.uk/HistTopics/e/
 - collegemath 05-04 | Truth in Lending Act 1968, APR | right | https://en.wikipedia.org/wiki/Truth_in_Lending_Act
 - collegemath 05-05 | Stevin 1582, tables of interest, once kept secret | right | https://mathshistory.st-andrews.ac.uk/Biographies/Stevin/
@@ -74,7 +74,7 @@ Lines: 295. Right 274, corrected 18, unconfirmed 3.
 - calculus 02-08 | Abu al-Wafa, Baghdad, 900s, six trig functions and tables | right | https://mathshistory.st-andrews.ac.uk/Strick/abul-wafa.pdf
 - calculus 02-09 | Descartes 1637, normals, "most useful" problem | right | https://en.wikipedia.org/wiki/Method_of_normals https://redined.educacion.gob.es/xmlui/bitstream/handle/11162/14140/041-046.pdf
 - calculus 03-01 | Leibniz used the chain rule in a paper of 1676 | right | https://en.wikipedia.org/wiki/Chain_rule
-- calculus 03-02 | First calculus book 1696, l'Hospital, from Johann Bernoulli | right | https://mathshistory.st-andrews.ac.uk/Biographies/De_L'Hopital/
+- calculus 03-02 | First calculus book 1696, l'Hospital, from Johann Bernoulli | right | https://mathshistory.st-andrews.ac.uk/Biographies/De_LHopital/
 - calculus 03-03 | Descartes sent Fermat the folium in 1638 | right | https://mathshistory.st-andrews.ac.uk/Curves/Foliumd/
 - calculus 03-04 | Herschel, f^-1, 1813 | right | https://mathshistory.st-andrews.ac.uk/Miller/mathsym/trigonometry/
 - calculus 03-05 | Madhava about 1400; Gregory 1671, arctangent | right | https://mathshistory.st-andrews.ac.uk/Biographies/Madhava/ https://mathshistory.st-andrews.ac.uk/Biographies/Gregory/
@@ -146,14 +146,14 @@ Lines: 295. Right 274, corrected 18, unconfirmed 3.
 - calculus 10-03 | Oresme about 1350, harmonic series; Euler 1734, pi^2/6 | right | https://mathshistory.st-andrews.ac.uk/Biographies/Oresme/ https://mathshistory.st-andrews.ac.uk/Biographies/Euler/
 - calculus 10-04 | Gauss 1812, convergence of the hypergeometric series | right | https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/ https://en.wikipedia.org/wiki/Hypergeometric_function
 - calculus 10-05 | Madhava about 1400, pi/4; Leibniz 1670s | right | https://mathshistory.st-andrews.ac.uk/Biographies/Madhava/
-- calculus 10-06 | D'Alembert 1768, ratio; church steps | right | https://mathshistory.st-andrews.ac.uk/Biographies/D'Alembert/ https://en.wikipedia.org/wiki/Ratio_test
+- calculus 10-06 | D'Alembert 1768, ratio; church steps | right | https://mathshistory.st-andrews.ac.uk/Biographies/DAlembert/ https://en.wikipedia.org/wiki/Ratio_test
 - calculus 10-07 | Riemann 1850s, reordered series | right | https://en.wikipedia.org/wiki/Riemann_series_theorem
 - calculus 10-08 | Taylor 1715; Gregory 1671; Maclaurin 1742 | right | https://mathshistory.st-andrews.ac.uk/Biographies/Taylor/ https://mathshistory.st-andrews.ac.uk/Biographies/Gregory/ https://mathshistory.st-andrews.ac.uk/Biographies/Maclaurin/
 - calculus 10-09 | Lagrange's book of 1797; form of the error | right | https://mathshistory.st-andrews.ac.uk/Biographies/Lagrange/ https://en.wikipedia.org/wiki/Taylor%27s_theorem
 - calculus 10-10 | Abel 1826, end of the interval; died at 26 | right | https://en.wikipedia.org/wiki/Abel%27s_theorem https://mathshistory.st-andrews.ac.uk/Biographies/Abel/
 - calculus 10-11 | Euler 1748, Introduction to the Analysis of the Infinite | right | https://www.maa.org/node/117314
 - calculus 10-11 | Early calculators used polynomials for sin and cos (many used the CORDIC method) | unconfirmed | not looked up
-- calculus 10-12 | Newton 1660s, logarithms to more than 50 decimals | right | https://www.eg.bucknell.edu (Newton, logarithm page)
+- calculus 10-12 | Newton 1660s, logarithms to more than 50 decimals | right | https://www.departments.bucknell.edu/History/Carnegie/newton/logarithm.html
 
 ## precalculus
 
@@ -201,7 +201,7 @@ Lines: 295. Right 274, corrected 18, unconfirmed 3.
 - statistics 03-01 | Snow 1854, Broad Street | right | https://en.wikipedia.org/wiki/John_Snow
 - statistics 03-02 | Lind 1747, six pairs, oranges and lemons | right | https://en.wikipedia.org/wiki/James_Lind
 - statistics 03-02 | "Every new medicine must pass" comparisons: now "Most" (some are approved without a comparison group) | corrected | https://pubmed.ncbi.nlm.nih.gov/36580315/
-- statistics 03-03 | Mahalanobis, "harvest of whole states": now the jute harvest of Bengal, one fifteenth of the cost of a full count in 1941 | corrected | https://repository.ias.ac.in/34986
+- statistics 03-03 | Mahalanobis, "harvest of whole states": now the jute crop of Bengal, less than one tenth of the cost of a full count (sources give 1/13 and 1/15) | corrected | https://www.nature.com/articles/155183a0.pdf https://repository.ias.ac.in/34986
 - statistics 03-03 | Monthly sample of homes for jobs | right | https://en.wikipedia.org/wiki/Current_Population_Survey
 - statistics 03-04 | Literary Digest 1936, 10 million forms, over 2 million back, 46 of 48 states | right | https://en.wikipedia.org/wiki/The_Literary_Digest
 - statistics 03-05 | Streptomycin "in 1948 tested": trial began in 1947, now "in 1948 published" | corrected | https://pmc.ncbi.nlm.nih.gov/articles/PMC1114162
