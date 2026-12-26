@@ -1,6 +1,8 @@
 \topic{5.7}{Multiplying Fractions}
 % picture helpers for this part of the book
 \providecommand{\fl}{\lineskiplimit=2pt\lineskip=4pt\relax}
+\providecommand{\ffcu}[2]{\overset{\textstyle\color{c4}#2}{\renewcommand{\CancelColor}{\color{c4}}\cancel{#1}}}
+\providecommand{\ffcd}[2]{\underset{\textstyle\color{c4}#2}{\renewcommand{\CancelColor}{\color{c4}}\cancel{#1}}}
 \providecommand{\ffarea}[5][3.4]{\begin{tikzpicture}[baseline=(current bounding box.center)]\pgfmathsetmacro{\w}{#1}\pgfmathsetmacro{\h}{.62*#1}\fill[sun!70] (0,0) rectangle ({\w*#4/#5},\h);\fill[leaf] (0,\h) rectangle ({\w*#4/#5},{\h-\h*#2/#3});\foreach \i in {0,...,#5}\draw[navy] ({\w*\i/#5},0)--({\w*\i/#5},\h);\foreach \i in {0,...,#3}\draw[navy] (0,{\h*\i/#3})--(\w,{\h*\i/#3});\draw[navy,thick] (0,0) rectangle (\w,\h);\end{tikzpicture}}
 
 \cpa{Fold a paper into 2 equal parts. Color one half. Now fold it the other way into 3 equal parts. Shade one third of the colored half.}{\ffarea[3.6]{1}{3}{1}{2}\par\vspace{5pt}Green: 1 of 6 equal parts}{$\dfrac{1}{3}$ of $\dfrac{1}{2}$\par\vspace{7pt}{\large$\dfrac{1}{3}\times\dfrac{1}{2}=\dfrac{1}{6}$}}
@@ -34,10 +36,10 @@
 
 \skill{Cancel first}
 \ex{\fl $\dfrac{3}{4}\times\dfrac{8}{9}$}{
-\frac{\overset{1}{\cancel{3}}}{\underset{1}{\cancel{4}}}\times\frac{\overset{2}{\cancel{8}}}{\underset{3}{\cancel{9}}} & 3 divides 3 and 9. 4 divides 4 and 8.\\[20pt]
+\frac{\ffcu{3}{1}}{\ffcd{4}{1}}\times\frac{\ffcu{8}{2}}{\ffcd{9}{3}} & 3 divides 3 and 9. 4 divides 4 and 8.\\[24pt]
 =\frac{1\times 2}{1\times 3}=\frac{2}{3} & The numbers are small now.}
 \ex{\fl $\dfrac{5}{6}\times\dfrac{9}{10}$}{
-\frac{\overset{1}{\cancel{5}}}{\underset{2}{\cancel{6}}}\times\frac{\overset{3}{\cancel{9}}}{\underset{2}{\cancel{10}}} & 5 divides 5 and 10. 3 divides 6 and 9.\\[20pt]
+\frac{\ffcu{5}{1}}{\ffcd{6}{2}}\times\frac{\ffcu{9}{3}}{\ffcd{10}{2}} & 5 divides 5 and 10. 3 divides 6 and 9.\\[24pt]
 =\frac{3}{4} & $1\times 3=3$ and $2\times 2=4$}
 
 \skill{Mixed numbers}

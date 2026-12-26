@@ -12,3 +12,5 @@ assert opp(10,12,14)<opp(10,12,17) and opp(15,15,20)>opp(15,15,16)
 assert iv(4*x>60,4*x<180)==Interval.open(15,45) and iv(5*x-10>80,5*x-10<180)==Interval.open(18,38)
 assert iv(2*x-4>x+3)==Interval.open(7,oo) and 3*5+4==19 and 3*60==180
 # Examples 8-11 and practice 9-13 are statements or proofs, checked by hand
+# Added examples (numbers above are from before they were added):
+assert third(2,1,120)>third(2,1,100) and 6+8>11 and 6+9>12 and 2*4+1==9

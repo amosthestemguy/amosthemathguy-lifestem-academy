@@ -1,0 +1,88 @@
+\providecommand{\mqmach}[4]{\begin{tikzpicture}[font=\small,>=Stealth]\node[draw=navy,circle,fill=sky!60,inner sep=2pt,minimum size=.62cm] (a) at (0,0) {#1};\node[draw=navy,thick,fill=orange!18,rounded corners=2pt,minimum height=.75cm,minimum width=.95cm] (b) at (1.35,0) {#2};\node[draw=navy,thick,fill=orange!18,rounded corners=2pt,minimum height=.75cm,minimum width=.95cm] (c) at (2.8,0) {#3};\node[draw=navy,circle,fill=sun!70,inner sep=2pt,minimum size=.62cm] (d) at (4.15,0) {#4};\draw[navy,thick,->] (a)--(b);\draw[navy,thick,->] (b)--(c);\draw[navy,thick,->] (c)--(d);\end{tikzpicture}}
+\providecommand{\mqnl}[5][.42]{\begin{tikzpicture}[font=\footnotesize]\pgfmathtruncatemacro{\n}{#3-(#2)}\draw[navy,thick,<->,>=Stealth] (-.35,0)--({\n*#1+.35},0);\foreach \i in {0,...,\n}{\pgfmathtruncatemacro{\v}{abs(#2+\i)}\pgfmathtruncatemacro{\w}{#2+\i}\draw[navy,thick] ({\i*#1},.1)--({\i*#1},-.1) node[below,font=\scriptsize,inner xsep=0pt]{\ifnum\w<0\scalebox{.6}[1]{$-$}\fi$\v$};}\foreach \p/\k in {#4}{\fill[\k] ({(\p-(#2))*#1},0) circle (.1);}\foreach \a/\b/\t in {#5}{\ifdim\a pt=\b pt\else\ifdim\a pt<\b pt\def\bd{left}\else\def\bd{right}\fi\draw[orange,thick,-{Stealth}] ({(\a-(#2))*#1},.14) to[bend \bd=45] node[midway,above] {\t} ({(\b-(#2))*#1},.14);\fi}\end{tikzpicture}}
+\topic{11.3}{Multiplying and Dividing Integers}
+
+\cpa{Use red tops for $-1$. Make 3 groups with 2 red tops in each group. How many red tops? What number is that?}{\groups{3}{2}{rose}\par\vspace{5pt}3 groups of $-2$}{$(-2)+(-2)+(-2)$\par\vspace{7pt}{\large$3\times(-2)=-6$}}
+
+\begin{definitions}
+\defn{Same signs}{Both numbers are positive, or both are negative.}{}
+\defn{Different signs}{One number is positive and the other is negative.}{}
+\defn{Integer}{A whole number or its negative: $\ldots,-2,-1,0,1,2,\ldots$}{}
+\end{definitions}
+
+\key{For $\times$ and $\div$: \textbf{same signs give $+$}, \textbf{different signs give $-$}. Work out the number first, then the sign.}
+
+\skill{Positive times negative}
+\exfig{Work out $4\times(-3)$.}{
+\text{4 jumps of $-3$} & Start at 0 and jump left.\\
+{-3},\ {-6},\ {-9},\ {-12} & Where each jump lands\\
+4\times(-3)=-12 & Different signs: negative}{\mqnl[.44]{-12}{0}{-12/sun}{0/-3/,-3/-6/,-6/-9/,-9/-12/}}
+\exfig{A shop loses {\naira}200 each day for 5 days. Write the change as an integer.}{
+5\times(-200) & 5 days of $-200$\\
+=-1{,}000 & Different signs: negative}{\barunits[1.05]{5}{rose!60}{$-200$}}
+\ex{Work out $(-6)\times 4$.}{
+6\times 4=24 & The number first\\
+(-6)\times 4=-24 & Different signs: negative}
+
+\skill{Negative times negative}
+\exfig{Use the pattern to find $(-2)\times(-3)$.}{
+{-6},\ {-3},\ 0,\ 3,\ 6 & Look down the answers. They go up by 3.\\
+(-1)\times(-3)=3 & The pattern goes on past 0.\\
+(-2)\times(-3)=6 & Same signs: positive}{\begin{tikzpicture}[font=\small]\foreach \a/\b/\k [count=\i] in {2/-6/rose,1/-3/rose,0/0/white,-1/3/sun,-2/6/sun}{\node[anchor=west] at (0,-.52*\i) {$\a\times(-3)=$};\node[draw=navy,fill=\k!50,minimum width=.8cm,minimum height=.44cm,inner sep=1pt] at (3.0,-.52*\i) {$\b$};}\foreach \i in {1,...,4}\draw[orange,-{Stealth}] (3.5,-.52*\i-.04) to[bend left=50] node[right,font=\scriptsize] {$+3$} (3.5,-.52*\i-.44);\end{tikzpicture}}
+\ex{Work out $(-6)\times(-4)$.}{
+6\times 4=24 & The number first\\
+(-6)\times(-4)=24 & Same signs: positive}
+\exfig{Use the table to find the sign of $(-7)\times(-5)$ and $(-7)\times 5$.}{
+(-7)\times(-5)=35 & Row $-$, column $-$: positive\\
+(-7)\times 5=-35 & Row $-$, column $+$: negative}{\begin{tikzpicture}[x=.85cm,y=.7cm]\foreach \r/\a/\b/\c in {0/\times/+/-,1/+/+/-,2/-/-/+}{\foreach \v [count=\i from 0] in {\a,\b,\c}{\def\kk{sun!55}\ifnum\r=0\def\kk{orange!15}\fi\ifnum\i=0\def\kk{orange!15}\fi\draw[navy,fill=\kk] (\i,-\r) rectangle ++(1,1);\node at (\i+.5,-\r+.5) {$\v$};}}\end{tikzpicture}}
+
+\skill{Divide}
+\exfig{Work out $-12\div 4$.}{
+12\div 4=3 & Share 12 red tops into 4 groups.\\
+-12\div 4=-3 & Different signs: negative}{\groups{4}{3}{rose}}
+\ex{Work out $-45\div(-9)$.}{
+45\div 9=5 & The number first\\
+-45\div(-9)=5 & Same signs: positive}
+\ex{Work out $36\div(-9)$.}{
+36\div(-9)=-4 & Different signs. Check: $(-4)\times(-9)=36$.}
+
+\skill{Powers and order}
+\ex{Work out $(-3)^2$ and $(-2)^3$.}{
+(-3)\times(-3)=9 & Two negatives make a positive.\\
+(-2)\times(-2)\times(-2)=-8 & $4\times(-2)$: different signs}
+\ex{Work out $-20\div 4+(-3)\times(-2)$.}{
+-20\div 4=-5 & Divide first.\\
+(-3)\times(-2)=6 & Multiply next.\\
+-5+6=1 & Then add.}
+
+\skill{Put a negative number in place of a letter}
+\exfig{Find $2x+7$ when $x=-3$.}{
+2\times(-3)+7 & Put $-3$ in a bracket.\\
+=-6+7 & Multiply first.\\
+=1 & Then add.}{\mqmach{$-3$}{$\times 2$}{$+7$}{1}}
+\ex{Find $x^2-4x$ when $x=-2$.}{
+(-2)\times(-2)-4\times(-2) & Put $-2$ in brackets each time.\\
+=4+8 & $4\times(-2)=-8$, and $-(-8)=+8$\\
+=12 & }
+
+\sayit{Same signs, positive. Different signs, negative.}
+\world{Everest base camp, Nepal}{mountain}{Going up a mountain, the air gets about 6 degrees colder for every 1{,}000 m. A team climbs 3{,}000 m. What is the change in temperature, as an integer?}{$3\times(-6)=-18$. It gets about 18 degrees colder.}
+\helper{Make the pattern table together and let the child see the next line. Usual mistake: using ``two negatives make a positive'' for adding. $-2+(-3)$ is $-5$. The rule is for $\times$ and $\div$ only.}
+
+\begin{practice}
+\pr{Write the multiplication. A red top is $-1$.\par\vspace{3pt}\groups{4}{2}{rose}}{$4\times(-2)=-8$}
+\pr{Write the multiplication.\par\vspace{3pt}\mqnl{-10}{0}{-10/sun}{0/-5/,-5/-10/}}{$2\times(-5)=-10$}
+\pr{$(-5)\times 6$}{$-30$}
+\pr{$(-7)\times(-3)$}{$21$}
+\pr{$8\times(-2)$}{$-16$}
+\pr{$-42\div 7$}{$-6$}
+\pr{$-56\div(-8)$}{$7$}
+\pr{$63\div(-7)$}{$-9$}
+\pr{$(-4)^2$}{$16$}
+\pr{$(-2)\times(-3)\times(-4)$}{$-24$}
+\pr{$3+(-4)\times 5$}{$-17$}
+\pr{$(-12+2)\div(-5)$}{$2$}
+\pr{Find $5y+7$ when $y=-3$.}{$-8$}
+\pr{Find $a-b$ when $a=-1$ and $b=-5$.}{$4$}
+\pr{Two integers have a product of $-24$ and a sum of 2. Find them.}{$6$ and $-4$}
+\end{practice}

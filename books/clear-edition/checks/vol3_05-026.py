@@ -19,3 +19,6 @@ def sol(f,ans):
 sol(lambda x:2*s(x)**2+3*c(x)-3,[0,1/3,5/3]); sol(lambda x:c(x)**2-1-s(x),[0,1,1.5]); sol(lambda x:1/c(x)**2-2*t(x),[1/4,5/4]); sol(lambda x:s(x)+1-c(x),[0,1.5])
 sol(lambda x:s(x)**2-1+c(x),[0,.5,1.5]); sol(lambda x:2*c(x)**2+s(x)-1,[.5,7/6,11/6]); sol(lambda x:s(x)-c(x),[1/4,5/4])
 sol(lambda x:t(x)**2-1/c(x)-1,[1/3,1,5/3]); sol(lambda x:c(x)+1-s(x),[.5,1])
+# added examples
+import sympy as sp; _x=sp.Symbol('x'); _I=sp.Interval.Ropen(0,2*sp.pi)
+assert sp.sin(sp.pi/4)+sp.cos(sp.pi/4)==sp.sqrt(2) and sp.simplify((1+sp.tan(_x)**2)*sp.cos(_x)**2)==1 and sp.solveset(sp.cos(_x)**2-sp.sin(_x)**2-1,_x,_I)=={0,sp.pi}

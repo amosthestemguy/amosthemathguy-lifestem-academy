@@ -14,3 +14,6 @@ for f,a in ex+pr: chk(f,a)
 z=symbols('z')
 assert set(solve(z+7-(z-5)**2))=={9,2} and set(solve(3*z+4-z**2))=={4,-1} and set(solve(z+7-(z+1)**2))=={2,-3}
 assert set(solve(z+3-(z-3)**2))=={6,1} and set(solve(2*z+15-z**2))=={5,-3} and set(solve(z+13-(z+1)**2))=={3,-4}
+# added examples
+for f,a in [(lambda x:S(x)+3-7,[16]),(lambda x:S(x-4)-x+4,[4,5]),(lambda x:C(x-2,3)+4-1,[-25]),(lambda x:S(x+21)-S(x)-3,[4])]: chk(f,a)
+assert set(solve(z-4-(z-4)**2))=={4,5} and S(40)+3!=7

@@ -17,3 +17,7 @@ assert [t[0] for t in ssa(9,12,35)]==[49.9,130.1] and ssa(6,14,40)==[] and [t[0]
 assert ssa(8,10,40)==[(53.5,86.5,12.4),(126.5,13.5,2.9)]
 ar=lambda p,q,t:p*q*S(t)/2
 eq(ar(7,9,52),24.82,2);eq(ar(11,14,48),57.22,2);eq(ar(18,25,110),211.4,1);eq(ar(9,14,40),40.50,2);eq(ar(10,6,150),15,9);eq(ar(8,5,60),10*sqrt(3),9)
+# added examples
+import math as _m
+_s=lambda d:_m.sin(_m.radians(d)); _b=9*_s(45)/7
+assert round(100*_s(50)/_s(60),2)==88.46 and round(_b,4)==.9091 and round(_m.degrees(_m.asin(_b)),1)==65.4 and all(abs(60*_s(c)-30)<1e-9 for c in(30,150))

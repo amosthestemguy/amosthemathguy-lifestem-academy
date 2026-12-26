@@ -16,3 +16,6 @@ s=R(8,17); assert six(s,-sqrt(1-s*s))==(s,R(-15,17),R(-8,15),R(-15,8),R(-17,15),
 c=R(-3,5); z=six(-sqrt(1-c*c),c); assert (z[0],z[2],z[5])==(R(-4,5),R(4,3),R(-5,4))
 z=six(R(-7,25),R(-24,25)); assert z[2]==R(7,24)
 assert I(sin(t)*cot(t),cos(t)) and I((1-sin(t)**2)*sec(t),cos(t)) and I(csc(t)/sec(t),cot(t)) and I(1+cot(t)**2,csc(t)**2)
+# added examples
+import sympy as sp; _r=sp.pi/180; _t=sp.Symbol('t')
+assert sp.csc(sp.pi/4)==sp.sqrt(2) and sp.tan(240*_r)==sp.sqrt(3) and all(abs(sp.N(((sp.sec(v)**2-1)*sp.cot(v)-sp.tan(v))))<1e-9 for v in(.4,1.1,2.5,4))

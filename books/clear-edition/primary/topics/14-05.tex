@@ -1,0 +1,78 @@
+\input{primary/geo}
+\topic{14.5}{Measuring and Drawing Angles}
+
+\cpa{Pin two strips of card at one end. Open them slowly. Stop when they fit the corner of a book.}{\begin{pic}\draw[fill=sun!50] (-.12,-.12) rectangle (1.9,.12);\draw[fill=sky!55] (-.12,-.12) rectangle (.12,1.9);\draw[hot,-Stealth] (12:1.1) arc[start angle=12,end angle=80,radius=1.1];\fill (0,0) circle (2pt);\node at (45:1.5) {$90^\circ$};\end{pic}}{a quarter turn\par\vspace{6pt}$360^\circ\div4$\par\vspace{7pt}{\Large$=90^\circ$}}
+
+\begin{definitions}
+\defn{Angle}{How much you turn from one line to another line.}{}
+\defn{Right angle}{A square corner. ``An angle that measures exactly 90 degrees.''}{Archimedes Standards}
+\defn{Acute angle}{``An acute angle is an angle less than a right angle.''}{Euclid, \emph{Elements}, Book I, Def.~12}
+\defn{Obtuse angle}{``An obtuse angle is an angle greater than a right angle.''}{Euclid, \emph{Elements}, Book I, Def.~11}
+\plain{Obtuse is more than $90^\circ$ but less than a straight line, $180^\circ$.}
+\end{definitions}
+
+\key{Acute: less than $90^\circ$. Right: $90^\circ$. Obtuse: between $90^\circ$ and $180^\circ$. Straight: $180^\circ$. Reflex: more than $180^\circ$ and less than $360^\circ$.}
+
+\skill{Name the angle}
+\exfig{What kind of angle is $50^\circ$?}{
+50<90 & Compare it with a square corner.\\
+\text{acute} & It is sharp and small.}{\ang[1.8]{50}{$50^\circ$}{sky}}
+\exfig{What kind of angle is $130^\circ$?}{
+90<130<180 & More than a square corner, less than a straight line\\
+\text{obtuse} & }{\ang[1.7]{130}{$130^\circ$}{sun}}
+\exfig{What kind of angle is $250^\circ$?}{
+180<250<360 & More than a straight line\\
+\text{reflex} & Follow the long way round.}{\begin{pic}\fill[rose!50] (0,0)--(0:.5) arc[start angle=0,end angle=250,radius=.5]--cycle;\draw[hot,-Stealth] (0:.5) arc[start angle=0,end angle=246,radius=.5];\draw[line width=1.2pt] (0:1.4)--(0,0)--(250:1.2);\node at (125:.95) {$250^\circ$};\end{pic}}
+
+\skill{Angles as turns}
+\ex{How many degrees are in half a turn? In three quarters of a turn?}{
+360\div2=180^\circ & Half: a straight line\\
+360\div4\times3=270^\circ & Three quarter turns}
+\exfig{The minute hand goes from 12 to 1. How many degrees does it turn?}{
+\text{12 equal steps} & The clock has 12 numbers.\\
+360\div12=30^\circ & One step}{\begin{pic}\draw[fill=white,line width=1.2pt] (0,0) circle (1.25);\fill[sun!60] (0,0)--(90:.75) arc[start angle=90,end angle=60,radius=.75]--cycle;\foreach \h in {1,...,12}\node[font=\footnotesize] at ({90-30*\h}:1.02) {\h};\draw[line width=1.4pt] (0,0)--(90:.75);\draw[hot,line width=1.4pt] (0,0)--(60:.75);\fill (0,0) circle (1.6pt);\end{pic}}
+\ex{The hour hand goes from 2 o'clock to 5 o'clock. How many degrees?}{
+5-2=3\text{ steps} & Each step is $30^\circ$.\\
+3\times30=90^\circ & A right angle}
+
+\skill{Measure with a protractor}
+\exfig{Measure this angle.}{
+\text{1. Middle mark on the corner} & \\
+\text{2. One arm on the zero line} & \\
+\text{3. Count up from that 0} & Use the \textbf{outside} numbers here.\\
+65^\circ & Halfway from 60 to 70}{\begin{pic}[scale=.84]\prot{65}\end{pic}}
+\exfig{Measure this angle.}{
+\text{Start at the outside 0.} & It is on the arm.\\
+140^\circ & Not 40: this angle is obtuse.}{\begin{pic}[scale=.84]\prot{140}\end{pic}}
+
+\skill{Draw an angle}
+\exfig{Draw an angle of $35^\circ$.}{
+\text{1. Draw one arm.} & Use a ruler.\\
+\text{2. Put the protractor on it.} & Middle mark on the end\\
+\text{3. Dot at 35.} & Count up from 0.\\
+\text{4. Join corner and dot.} & Write $35^\circ$.}{\begin{pic}\draw[dashed,thin,fill=sky!10] (1.7,0) arc[start angle=0,end angle=180,radius=1.7]--cycle;\angat{0}{35}{.6}{1.05}{$35^\circ$}{leaf}\draw[line width=1.2pt] (0:2.3)--(0,0)--(35:2.3);\fill[rose!65!black] (35:1.7) circle (2.4pt);\fill (0,0) circle (1.6pt);\end{pic}}
+\ex{Draw a reflex angle of $300^\circ$.}{
+360-300=60^\circ & A full turn is $360^\circ$.\\
+\text{Draw }60^\circ. & Then mark the outside.}
+
+\sayit{Middle on the corner, zero on the arm, count up from zero.}
+\world{Denver, USA}{airplane}{A pilot flies straight ahead. Then the pilot turns the plane $120^\circ$ to the right. How many more degrees to face backward? What kind of angle is $120^\circ$?}{Backward is a half turn: $180-120=60^\circ$ more. $120^\circ$ is obtuse.}
+\storynote{Long ago in Babylon, people counted in sixties. We still use their kind of numbers: 360 degrees in a full turn and 60 minutes in an hour.}{Pilots, builders and doctors who read scans all measure angles in degrees.}
+\helper{The most common mistake is reading the wrong scale. Before measuring, ask, ``Is it smaller or bigger than a square corner?'' Then the answer 140 for a sharp angle looks wrong at once.}
+
+\begin{practice}
+\pr{Acute, right or obtuse?\pp{\ang[1.1]{40}{}{sky}\quad\ang[1.1]{110}{}{sun}\quad\ang[1.1]{90}{}{leaf}}}{acute, obtuse, right}
+\pr{What kind of angle is $125^\circ$?}{obtuse}
+\pr{What kind of angle is $200^\circ$?}{reflex}
+\pr{What kind of angle is $89^\circ$?}{acute}
+\pr{How many right angles make a full turn?}{4}
+\pr{Write in order, smallest first: $95^\circ$, $45^\circ$, $180^\circ$, $12^\circ$.}{$12^\circ$, $45^\circ$, $95^\circ$, $180^\circ$}
+\pr{Read the angle.\pp{\begin{pic}[scale=.85]\prot{50}\end{pic}}}{$50^\circ$}
+\pr{Read the angle.\pp{\begin{pic}[scale=.85]\prot{120}\end{pic}}}{$120^\circ$}
+\pr{Draw an angle of $75^\circ$.}{Check with a protractor.}
+\pr{Draw an angle of $155^\circ$. Which kind is it?}{obtuse}
+\pr{The minute hand goes from 12 to 6. How many degrees?}{$180^\circ$}
+\pr{How many degrees does the minute hand turn in 10 minutes?}{$60^\circ$}
+\pr{The hour hand goes from 3 o'clock to 7 o'clock. How many degrees?}{$120^\circ$}
+\pr{What angle do the hands make at exactly 4 o'clock? Give the smaller angle.}{$120^\circ$}
+\end{practice}

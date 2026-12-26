@@ -29,3 +29,7 @@ chk(lambda x:sin(3*x-pi/2),1,2*pi/3,0,pi/6); chk(lambda x:cos(2*x+pi),1,pi,0,-pi
 chk(lambda x:3*sin(4*x-pi)-2,3,pi/2,-2,pi/4); assert feat(lambda x:3*sin(4*x-pi)-2,pi/2)==(1,-5)
 chk(lambda x:5*sin(x/2)-2,5,4*pi,-2); g=lambda x:4*cos(pi*x/3)+6; assert feat(g,6)==(10,2) and g(0)==10 and abs(g(3)-2)<1e-9
 # 15, 16: graphs are drawn from 4 sin(x/2) and 2 cos 2x - 1, the answers given
+# added examples
+import math as _m
+_f=lambda t:3*_m.cos(_m.pi*t/6)+6; _g=[-4*_m.cos(3*k/1000)+1 for k in range(6284)]
+assert [round(_f(t),9) for t in(0,6,12,3)]==[9,3,9,6] and round(max(_g),3)==5 and round(min(_g),3)==-3 and all(abs(_m.sin(4*(t+_m.pi/2))-_m.sin(4*t))<1e-9 for t in(.1,.9,2))

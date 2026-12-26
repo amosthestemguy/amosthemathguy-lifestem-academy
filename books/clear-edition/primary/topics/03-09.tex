@@ -1,0 +1,87 @@
+\topic{3.9}{Order of Operations}
+
+\cpa{Lay out 2 loose beans. Then lay 3 rows of 4 beans. How many beans in all? What did you count first?}{\begin{tikzpicture}[x=.42cm,y=.42cm]\foreach \i in {0,1}\fill[rose,draw=navy,thin] (0,-\i) circle (.36);\foreach \r in {0,1,2}\foreach \i in {0,...,3}\fill[sky,draw=navy,thin] (\i+2.2,-\r) circle (.36);\end{tikzpicture}\par\vspace{5pt}2 and 3 rows of 4}{$2+3\times 4$\par\vspace{3pt}$=2+12$\par\vspace{6pt}{\Large$=14$}}
+
+\begin{definitions}
+\defn{Order of operations}{What to work out first, so that everyone gets the same answer.}{}
+\defn{Parentheses}{The marks $(\ )$. They say, ``Do this part first.''}{}
+\defn{Square}{The small 2 in $3^2$ means $3\times 3$. So $3^2=9$.}{}
+\end{definitions}
+
+\key{Parentheses first. Then exponents, like $3^2$. Then $\times$ and $\div$, from left to right. Last, $+$ and $-$, from left to right.}
+
+\begin{center}\begin{tikzpicture}[font=\sffamily\small]\foreach \i/\a/\b/\k in {0/1st/{Parentheses\quad$(\ )$}/rose!50,1/2nd/{Exponents\quad$3^2$}/sun!55,2/3rd/{$\times$ and $\div$,\; left to right}/leaf!50,3/4th/{$+$ and $-$,\; left to right}/sky!60}{\draw[navy,thick,fill=\k] (\i*1.2,-\i*.62) rectangle ++(7,.62);\node[right] at (\i*1.2+.1,-\i*.62+.31) {\textbf{\a}\enspace\b};}\end{tikzpicture}\end{center}
+
+\skill{Multiply and divide before you add and subtract}
+\exfig{Find $6+4\times 5$.}{
+6+4\times 5 & Multiply before you add.\\
+=6+20 & $4\times 5=20$. Copy the 6.\\
+=26 & Now add.}{\begin{tikzpicture}[x=.4cm,y=.4cm]\foreach \i in {0,...,5}\fill[rose,draw=navy,thin] (0,-\i*.9) circle (.34);\foreach \r in {0,...,3}\foreach \i in {0,...,4}\fill[sky,draw=navy,thin] (\i+2,-\r) circle (.34);\node[font=\small] at (0,-5.6) {6};\node[font=\small] at (4,-4.2) {4 rows of 5};\end{tikzpicture}}
+\exfig{Find $20-12\div 4$.}{
+20-12\div 4 & Divide before you subtract.\\
+=20-3 & $12\div 4=3$. Copy the 20.\\
+=17 & Now subtract.}{\begin{tikzpicture}[font=\small]\draw[navy,thick,fill=sky!60] (0.000,0.00) rectangle (4.420,0.60);\node at (2.210,0.30) {?};\draw[navy,thick,dashed] (4.420,0.00) rectangle (5.200,0.60);\node at (4.810,0.30) {3};\draw[navy,decorate,decoration={brace,amplitude=4pt}] (0,0.66)--(5.200,0.66) node[midway,above=4pt] {20};\end{tikzpicture}}
+\exfig{Find $5\times 3+2\times 4$.}{
+=15+8 & Do both multiplications first.\\
+=23 & Then add.}{\begin{tikzpicture}[x=.4cm,y=.4cm]\fill[sun,draw=navy,thin] (0.0,-0) circle (.34);\fill[sun,draw=navy,thin] (1.0,-0) circle (.34);\fill[sun,draw=navy,thin] (2.0,-0) circle (.34);\fill[sun,draw=navy,thin] (0.0,-1) circle (.34);\fill[sun,draw=navy,thin] (1.0,-1) circle (.34);\fill[sun,draw=navy,thin] (2.0,-1) circle (.34);\fill[sun,draw=navy,thin] (0.0,-2) circle (.34);\fill[sun,draw=navy,thin] (1.0,-2) circle (.34);\fill[sun,draw=navy,thin] (2.0,-2) circle (.34);\fill[sun,draw=navy,thin] (0.0,-3) circle (.34);\fill[sun,draw=navy,thin] (1.0,-3) circle (.34);\fill[sun,draw=navy,thin] (2.0,-3) circle (.34);\fill[sun,draw=navy,thin] (0.0,-4) circle (.34);\fill[sun,draw=navy,thin] (1.0,-4) circle (.34);\fill[sun,draw=navy,thin] (2.0,-4) circle (.34);\fill[sky,draw=navy,thin] (4.0,-0) circle (.34);\fill[sky,draw=navy,thin] (5.0,-0) circle (.34);\fill[sky,draw=navy,thin] (6.0,-0) circle (.34);\fill[sky,draw=navy,thin] (7.0,-0) circle (.34);\fill[sky,draw=navy,thin] (4.0,-1) circle (.34);\fill[sky,draw=navy,thin] (5.0,-1) circle (.34);\fill[sky,draw=navy,thin] (6.0,-1) circle (.34);\fill[sky,draw=navy,thin] (7.0,-1) circle (.34);\end{tikzpicture}}
+
+\skill{Parentheses first}
+\exfig{Find $(6+4)\times 5$.}{
+(6+4)\times 5 & The parentheses come first.\\
+=10\times 5 & $6+4=10$\\
+=50 & Now multiply. It is not 26.}{\begin{tikzpicture}[x=.36cm,y=.36cm]\foreach \r in {0,...,9}\foreach \i in {0,...,4}{\ifnum\r<6\fill[rose,draw=navy,thin] (\i,-\r) circle (.34);\else\fill[sky,draw=navy,thin] (\i,-\r) circle (.34);\fi}\node[right,font=\small] at (5,-2.5) {6 rows};\node[right,font=\small] at (5,-7.5) {4 rows};\end{tikzpicture}}
+\ex{Find $30\div(2+4)$.}{
+=30\div 6 & Parentheses first: $2+4=6$\\
+=5 & }
+\ex{Find $(9-5)\times(3+7)$.}{
+=4\times 10 & Work out both parentheses.\\
+=40 & }
+
+\skill{From left to right}
+\exfig{Find $15-6+4$.}{
+15-6+4 & Only $-$ and $+$. Go from left to right.\\
+=9+4 & Take away 6 first.\\
+=13 & It is not $15-10$.}{\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,<->,>=Stealth] (-.3,0)--(5.300,0);\draw[navy,thick] (0.000,0.12)--(0.000,-0.12) node[below]{$0$};\draw[navy,thin] (0.312,0.08)--(0.312,-0.08);\draw[navy,thin] (0.625,0.08)--(0.625,-0.08);\draw[navy,thin] (0.938,0.08)--(0.938,-0.08);\draw[navy,thin] (1.250,0.08)--(1.250,-0.08);\draw[navy,thin] (1.562,0.08)--(1.562,-0.08);\draw[navy,thin] (1.875,0.08)--(1.875,-0.08);\draw[navy,thin] (2.188,0.08)--(2.188,-0.08);\draw[navy,thin] (2.500,0.08)--(2.500,-0.08);\draw[navy,thick] (2.812,0.12)--(2.812,-0.12) node[below]{$9$};\draw[navy,thin] (3.125,0.08)--(3.125,-0.08);\draw[navy,thin] (3.438,0.08)--(3.438,-0.08);\draw[navy,thin] (3.750,0.08)--(3.750,-0.08);\draw[navy,thick] (4.062,0.12)--(4.062,-0.12) node[below]{$13$};\draw[navy,thin] (4.375,0.08)--(4.375,-0.08);\draw[navy,thick] (4.688,0.12)--(4.688,-0.12) node[below]{$15$};\draw[navy,thin] (5.000,0.08)--(5.000,-0.08);\draw[orange,thick,-{Stealth}] (4.688,.15) .. controls +(0,1.10) and +(0,1.10) .. (2.812,.15);\node[orange,above] at (3.750,0.96) {$-6$};\draw[navy,thick,-{Stealth}] (2.812,.15) .. controls +(0,0.55) and +(0,0.55) .. (4.062,.15);\node[navy,above] at (3.438,0.54) {$+4$};\end{tikzpicture}}
+\ex{Find $24\div 4\times 2$.}{
+=6\times 2 & Only $\div$ and $\times$. Go from left to right.\\
+=12 & It is not $24\div 8$.}
+
+\skill{Everything together}
+\ex{Find $20-12\div 4+3$.}{
+=20-3+3 & Divide first.\\
+=17+3 & Then left to right.\\
+=20 & }
+\ex{Find $2+3^2\times(10-6)$.}{
+=2+3^2\times 4 & Parentheses first\\
+=2+9\times 4 & Then the exponent: $3\times 3=9$\\
+=2+36 & Then multiply.\\
+=38 & Last, add.}
+\exfig{A pen costs \$2 and a book costs \$5. Mia buys 3 of each. Write it in one line.}{
+3\times(2+5) & Add first, so use parentheses.\\
+=3\times 7=21 & She pays \$21.}{\begin{tikzpicture}[font=\small]\draw[navy,thick,fill=sun!60] (0.000,0.00) rectangle (0.480,0.60);\node at (0.240,0.30) {2};\draw[navy,thick,fill=sky!60] (0.480,0.00) rectangle (1.680,0.60);\node at (1.080,0.30) {5};\draw[navy,thick,fill=sun!60] (1.680,0.00) rectangle (2.160,0.60);\node at (1.920,0.30) {2};\draw[navy,thick,fill=sky!60] (2.160,0.00) rectangle (3.360,0.60);\node at (2.760,0.30) {5};\draw[navy,thick,fill=sun!60] (3.360,0.00) rectangle (3.840,0.60);\node at (3.600,0.30) {2};\draw[navy,thick,fill=sky!60] (3.840,0.00) rectangle (5.040,0.60);\node at (4.440,0.30) {5};\end{tikzpicture}}
+\ex{Put parentheses in $4+6\times 5-3$ to make 16.}{
+4+6\times(5-3) & Try $5-3=2$ first.\\
+=4+6\times 2 & \\
+=4+12=16 & It works.}
+
+\sayit{Parentheses, exponents, times and divide, add and subtract.}
+\words{PEMDAS = BODMAS (Nigeria, India) = BIDMAS (Britain); parentheses = brackets; exponents = orders}
+\world{Yokohama, Japan}{ferris-wheel}{A ride has 60 cabins. 8 cabins are closed. Every other cabin has 6 people. How many people are on the ride? Write it in one line.}{$(60-8)\times 6=52\times 6=312$ people.}
+\helper{One step on each line, and copy down what is not used yet. The usual mistake is to do $+$ before $-$ always. Plus and minus are equal partners: go from left to right.}
+
+\begin{practice}
+\pr{Write it in one line. How many?\par\vspace{3pt}\begin{tikzpicture}[x=.42cm,y=.42cm]\foreach \i in {0,1,2}\fill[rose,draw=navy,thin] (0,-\i) circle (.36);\foreach \r in {0,1}\foreach \i in {0,...,4}\fill[sky,draw=navy,thin] (\i+2.2,-\r) circle (.36);\end{tikzpicture}}{$3+2\times 5=13$}
+\pr{Write it in one line. How many?\par\vspace{3pt}\begin{tikzpicture}[font=\small]\draw[navy,thick,fill=sun!60] (0.000,0.00) rectangle (1.680,0.60);\node at (0.840,0.30) {4};\draw[navy,thick,fill=sky!60] (1.680,0.00) rectangle (2.940,0.60);\node at (2.310,0.30) {3};\draw[navy,thick,fill=sun!60] (2.940,0.00) rectangle (4.620,0.60);\node at (3.780,0.30) {4};\draw[navy,thick,fill=sky!60] (4.620,0.00) rectangle (5.880,0.60);\node at (5.250,0.30) {3};\draw[navy,decorate,decoration={brace,amplitude=4pt}] (0,0.66)--(5.880,0.66) node[midway,above=4pt] {?};\end{tikzpicture}}{$2\times(4+3)=14$}
+\pr{$7+3\times 2$}{13}
+\pr{$18-10\div 2$}{13}
+\pr{$(7+3)\times 2$}{20}
+\pr{$18\div(3+6)$}{2}
+\pr{$12-5+3$}{10}
+\pr{$40\div 5\times 2$}{16}
+\pr{$4\times 6-3\times 5$}{9}
+\pr{$10-2\times 3+1$}{5}
+\pr{$36\div(2+4)\times 3-5$}{13}
+\pr{$5^2-(8+4)\div 3$}{21}
+\pr{$(12+8)\div 4+3\times(9-5)$}{17}
+\pr{Put parentheses in $2\times 7-3+1$ to make 9.}{$2\times(7-3)+1$}
+\end{practice}

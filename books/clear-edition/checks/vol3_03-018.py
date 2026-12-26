@@ -14,3 +14,6 @@ assert m((-3,4),(3,-4))==(0,0) and m((-3,8),(5,-2))==(1,3) and e((2,5),(-1,3))==
 assert s((1,x),(7,3),10)=={11,-5} and s((x,4),(2,1),5)=={6,-2}
 assert tri((0,0),(4,0),(2,2*sqrt(3)))==[4]*3 and tri((0,0),(8,0),(0,6))==[6,8,10] and tri((-3,0),(3,0),(0,4))==[5,5,6]
 assert circ(-4,5,36)==expand((x+4)**2+(y-5)**2-36) and d((1,1),(4,5))**2==25 and circ(-1,4,16)==x**2+y**2+2*x-8*y+1
+# added examples
+import sympy as sp; Q=sp.Point
+assert Q(0,0).distance(Q(9,12))==15 and Q(5,1).distance(Q(2,-3))==5 and Q(-2,1).midpoint(Q(6,7))==Q(2,4) and Q(2,4).distance(Q(6,7))==5==Q(2,4).distance(Q(-2,1))

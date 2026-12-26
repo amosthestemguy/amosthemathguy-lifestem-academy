@@ -11,3 +11,6 @@ assert all(eq(a,b) for a,b in L)
 assert pi<q3<3*pi/2 and pi<a15<3*pi/2 and 3*pi/2<a16<2*pi and 3*pi/2<q4<2*pi and pi/2<q2<pi
 for x in (F(3,10),F(17,9)):
     for a,b in [(cos(3*x)**2,(1+cos(6*x))/2),(6*sin(5*x)**2,3-3*cos(10*x)),(sin(x)**2*cos(x)**2,(1-cos(4*x))/8),(sin(x)**4,(3-4*cos(2*x)+cos(4*x))/8),(sin(4*x)**2,(1-cos(8*x))/2),(10*cos(x)**2,5+5*cos(2*x)),(cos(x)**4,(3+4*cos(2*x)+cos(4*x))/8)]: assert eq(a,b)
+# added examples
+import math as _m
+assert abs(_m.cos(2*_m.acos(1/3))+7/9)<1e-12 and abs(_m.cos(_m.radians(67.5))-_m.sqrt(2-_m.sqrt(2))/2)<1e-12 and abs(_m.sin(_m.pi))<1e-12

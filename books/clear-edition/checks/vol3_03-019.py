@@ -11,3 +11,6 @@ assert R(3,10)*5*2*pi==3*pi and round(float(3*pi),2)==9.42 and 2*pi/60==pi/30 an
 assert [r(270),r(225),r(-60),g(2*pi/3),g(7*pi/6)]==[3*pi/2,5*pi/4,-pi/3,120,210] and round(float(g(2)),1)==114.6
 assert (75+360,75-360)==(435,-285) and 17*pi/3-4*pi==5*pi/3 and [ref(240),ref(150),ref(315)]==[(3,60),(2,30),(4,45)]
 assert 12*r(60)==4*pi and round(float(4*pi),2)==12.57 and R(36,2)*pi/3==6*pi and R(28,8)==R(7,2) and 90*2*pi/60==3*pi and R(1,2)*4*2*pi==4*pi
+# added examples
+from math import pi
+assert -150+360-180==30 and round(10*pi/2,2)==15.71 and abs(20/.4-50)<1e-9

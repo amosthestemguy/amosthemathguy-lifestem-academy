@@ -9,3 +9,5 @@ x=symbols('x',positive=True)
 for d,t,a in [(3,2,3),(5,6,10),(2,3,2+sqrt(10)),(6,4,6),(10,12,20),(9,6,9),(1,2,(3+sqrt(17))/2)]: # faster x, slower x+d
     r=solve(1/x+1/(x+d)-Rational(1,t),x); assert len(r)==1 and simplify(r[0]-a)==0,(d,t,r)
 assert round(float(2+sqrt(10)),1)==5.2 and round(float((3+sqrt(17))/2),1)==3.6
+# added examples
+assert [T(8,12,24),T(10,15),T(12,-20)]==[4,6,30] and solve(1/x+1/(2*x)-Rational(1,6),x)==[9]

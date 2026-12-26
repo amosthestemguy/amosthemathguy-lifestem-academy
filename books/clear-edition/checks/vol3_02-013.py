@@ -12,3 +12,5 @@ assert 4**R(3,2)==8 and 2**4+1==17 and real_root(27,3)==3
 assert [5**3,sqrt(9),2**6,R(5)**-2]==[125,3,64,R(1,25)]
 for a,b,v in [(32,2,5),(1,7,0),(10**5,10,5),(R(1,16),4,-2),(E,E,1),(5,25,.5),(27**R(1,4),3,.75)]: assert N(a,b,v)
 assert D(3*x-12)==Interval.open(4,oo) and D(8-2*x)==Interval.open(-oo,4) and 9**R(3,2)==27 and 3**2-2==7 and 2**4==16
+# added examples
+assert log(1)==0 and L(8,2)==3 and [v for v in solve(x**2-64) if v>0]==[8]

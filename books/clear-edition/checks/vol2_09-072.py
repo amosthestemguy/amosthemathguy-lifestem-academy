@@ -11,3 +11,6 @@ for e,A in [(2*x**2+5*x-3,[h,-3]),(x**2-5*x+6,[2,3]),(3*x**2+5*x-2,[Rational(1,3
 assert [D(x**2+x+1),D(x**2-3*x-4),D(x**2+2*x+1),D(2*x**2+x+3),D(x**2-7*x+2)]==[-3,25,0,-23,41]
 assert set(solve(D(x**2+k*x+9),k))=={6,-6} and set(solve(D(x**2+k*x+16),k))=={8,-8}
 X=(-b+sqrt(b*b-4*a*c))/(2*a); assert simplify(a*X**2+b*X+c)==0
+# added examples
+assert Poly(x**2+2-6*x,x).all_coeffs()==[1,-6,2] and solve(D(x**2-6*x+k),k)==[9]
+q(x**2-3*x-10,[5,-2]); q(4*x**2+20*x+25,[-5*h])

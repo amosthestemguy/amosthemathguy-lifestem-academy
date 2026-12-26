@@ -8,3 +8,5 @@ assert R(4,10)==R(6,15) and R(8,12)==R(12,18)==R(2,3) and solve(R(8,12)-12/x,x)=
 assert k((4,6,8),(6,9,12))==R(2,3) and k((3,5,7),(6,10,15)) is None and k((5,7,9),(27,15,21))==R(1,3) and k((10,15,20),(6,9,12))==R(5,3)
 assert k((6,8,10),(9,12,15))**2==R(4,9) and solve(R(4,12)-9/(x+2),x)==[25] and R(6,8)==R(9,12)==R(3,4) and R(5,10)!=R(8,15)
 assert R(10,4)*6==15 and [i*R(12,8) for i in(10,14)]==[15,21] and R(6,15)==R(8,20) and R(6,15)*25==10
+# Added examples (numbers above are from before they were added):
+assert k((9,12,18),(6,8,12))==R(3,2) and R(2,3)==R(8,12) and R(4,8)==R(6,12)

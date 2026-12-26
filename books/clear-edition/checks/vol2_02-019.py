@@ -14,3 +14,6 @@ assert same(lambda x:x*x+5,sq,1,0,5) and same(lambda x:(x+7)**2,sq,1,-7,0) and s
 assert same(lambda x:(x+4)**2-1,sq,1,-4,-1) and same(lambda x:-(x-2)**2+9,sq,-1,2,9) and same(lambda x:-3*(x-5)**2,sq,-3,5,0) and same(lambda x:2*sqrt(x+1)-6,rt,2,-1,-6,P)
 f=lambda x:(x+2)**2-4; g=lambda x:-x*x+3; assert (f(-2),f(-4),f(0),g(0),g(-1),g(1))==(-4,0,0,3,2,2)
 assert same(lambda x:sqrt(x-4)-1,rt,1,4,-1,P) and same(lambda x:-abs(x+2),abs,-1,-2,0) and pt((2,7),1,3,4)==(5,11) and pt((-1,3),-2,0,0)==(-1,-6)
+# added examples: 9, 14, 18, 19
+assert same(lambda x:(x+5)**2,sq,1,-5,0) and same(lambda x:-abs(x-2)+3,abs,-1,2,3) and [-abs(x-2)+3 for x in (2,5,-1)]==[3,0,0]
+assert same(lambda x:sqrt(-x)+2,rt,1,0,2,range(-9,0),-1) and pt((3,-2),2,-1,5)==(2,1)

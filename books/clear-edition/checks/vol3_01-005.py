@@ -8,3 +8,5 @@ r=lambda n,d:rem(n,d,x)
 assert r(2*x**3-7*x**2+4*x-1,x-3)==2 and r(x**3-4*x**2+x+6,x-2)==0 and solve((x**3+k*x**2-4*x+8).subs(x,-2),k)==[-2]
 assert r(x**4-3*x**3+2*x-7,x-2)==-11 and r(x**5-2*x+1,x+1)==2 and r(x**3+6*x**2+11*x+6,x+1)==0 and solve((x**3-2*x**2+k*x+6).subs(x,3),k)==[-5]
 # practice 7: x+4=x-(-4). practice 12: Remainder Theorem, f(1)=5.
+# added examples
+assert expand((x**2+6)/x)==x+6/x and r(x**6+3*x-4,x+1)==-6 and solve((x**2+k*x+3).subs(x,2)-5,k)==[-1]

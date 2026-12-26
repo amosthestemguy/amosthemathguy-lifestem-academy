@@ -18,3 +18,5 @@ v=S(3*x+8,5*x-2);assert (v,3*v+8)==(5,23)
 assert expand(pb((0,0),(4,4))-(4-x))==0 and expand(pb((1,1),(7,3))-(14-3*x))==0 and pb((3,4),(9,4))==('x',6) and expand(pb((-3,1),(1,-7))-(x/2-R(5,2)))==0
 assert cc((0,0),(12,0),(0,16))==(P(6,8),10) and cc((-3,1),(5,1),(5,7))==(P(1,4),5) and cc((0,0),(6,0),(2,4))==(P(3,1),sqrt(10))
 assert not Triangle(P(0,0),P(4,0),P(R(6,5),1)).encloses_point(P(2,-R(118,100)))
+# Added examples (numbers above are from before they were added):
+assert R(2,5)*R(-5,2)==-1 and pb((1,2),(7,2))==('x',4) and P(4,4).distance(P(1,2))==sqrt(13)==P(4,4).distance(P(7,2)) and cc((1,1),(7,1),(1,9))==(P(4,5),5)

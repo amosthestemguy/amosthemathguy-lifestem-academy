@@ -1,5 +1,5 @@
 from vol2_ch01_02_tools import *
-ex,pr=items('02-009'); on=lambda p,e:(lambda q:q.lhs.subs({X:p[0],Y:p[1]})==q.rhs.subs({X:p[0],Y:p[1]}))(eqs(e)[0])
+ex,pr=items('02-009'); new=[ex.pop(i-1) for i in (9, 4)]; on=lambda p,e:(lambda q:q.lhs.subs({X:p[0],Y:p[1]})==q.rhs.subs({X:p[0],Y:p[1]}))(eqs(e)[0])
 def ints(e): a,b,c=norm(e); return {(-c/a,0),(0,-c/b)}
 def quad(p): return 'y$-axis' if p[0]==0 else 'x$-axis' if p[1]==0 else 'Quadrant '+{(1,1):'I',(-1,1):'II',(-1,-1):'III',(1,-1):'IV'}[tuple(sign(v) for v in p)]
 n=0
@@ -19,3 +19,5 @@ for kind,L in(('ex',ex),('pr',pr)):
         elif p.startswith('Three'): assert all(on(v,'y=2x') for v in P); n+=1
 k=Symbol('k'); assert solve(4*3-2*k-6)==[3] and -3*2+5==-1 and solve(2*k-6-4)==[5]; n+=3
 assert n==len(ex)+len(pr),n; print('02-009 examples',len(ex),'practice',len(pr))
+# added examples: 4, 9, 13, 17
+assert all(3*a-2==b for a,b in [(1,1),(2,4),(4,10)]) and quad((-2,5))=='Quadrant II' 

@@ -1,0 +1,78 @@
+\topic{8.4}{Inverse Proportion and Best Buys}
+% picture helpers for this part of the book
+\providecommand{\fl}{\lineskiplimit=2pt\lineskip=4pt\relax}
+
+\cpa{Take 12 beans. Share them between 2 cups. Then share them among 4 cups. What happens to the number in each cup?}{\begin{tikzpicture}[x=.42cm,y=.42cm,font=\footnotesize]\foreach \c in {0,1}{\draw[navy,thick,rounded corners=3pt] (\c*3.4-.5,2.2) rectangle (\c*3.4+2.3,4.2);\foreach \i in {0,...,5}\fill[leaf,draw=navy,thin] ({\c*3.4+mod(\i,3)*.9},{2.75+div(\i,3)*.9}) circle (.13cm);}\foreach \c in {0,...,3}{\draw[navy,thick,rounded corners=3pt] (\c*3.4-.5,0) rectangle (\c*3.4+2.3,1.1);\foreach \i in {0,...,2}\fill[leaf,draw=navy,thin] (\c*3.4+\i*.9,.55) circle (.13cm);}\end{tikzpicture}}{$2\times 6=12$\par\vspace{6pt}$4\times 3=12$\par\vspace{6pt}More cups, fewer in each.}
+
+\begin{definitions}
+\defn{Inverse proportion}{When one amount doubles, the other becomes half. Their product stays the same.}{}
+\defn{Worker-day}{The work one person does in one day.}{}
+\defn{Best buy}{The pack with the lowest price for the same amount.}{}
+\end{definitions}
+
+\key{More workers, less time: multiply to find the whole job, then divide. For best buys, find the price of one unit in each pack.}
+
+\skill{Workers and days}
+\exfig{6 men dig a well in 10 days. How long do 4 men take?}{
+6\times 10=60 & The whole job is 60 worker-days.\\
+60\div 4=15 & Share it by 4 men: 15 days.\\
+15>10 & Fewer men take longer.}{\begin{tikzpicture}[x=.33cm,y=.27cm,font=\footnotesize]\draw[fill=sky!50,draw=none] (0,0) rectangle (10,6);\draw[navy!60,very thin,step=1] (0,0) grid (10,6);\draw[navy,thick] (0,0) rectangle (10,6);\node[left] at (0,3) {6 men};\node[below] at (5,0) {10 days};\begin{scope}[yshift=-2.6cm]\draw[fill=sun!60,draw=none] (0,0) rectangle (15,4);\draw[navy!60,very thin,step=1] (0,0) grid (15,4);\draw[navy,thick] (0,0) rectangle (15,4);\node[left] at (0,2) {4 men};\node[below] at (7.5,0) {15 days};\end{scope}\end{tikzpicture}}
+\exfig{8 women weed a farm in 6 days. How many women can weed it in 4 days?}{
+8\times 6=48 & The whole job is 48 worker-days.\\
+48\div 4=12 & 12 women}{\begin{tikzpicture}[x=.33cm,y=.18cm,font=\footnotesize]\draw[fill=sky!50,draw=none] (0,0) rectangle (6,8);\draw[navy!60,very thin,step=1] (0,0) grid (6,8);\draw[navy,thick] (0,0) rectangle (6,8);\node[below] at (3,0) {6 days};\node[above] at (3,8) {8 women};\draw[fill=sun!60,draw=none] (9,0) rectangle (13,12);\draw[navy!60,very thin,step=1] (9,0) grid (13,12);\draw[navy,thick] (9,0) rectangle (13,12);\node[below] at (11,0) {4 days};\node[above] at (11,12) {12 women};\end{tikzpicture}}
+
+\skill{Food}
+\exfig{A box of food lasts 20 children for 12 days. How long does it last 30 children?}{
+20\times 12=240 & 240 daily meals in the box\\
+240\div 30=8 & 8 days. More children, fewer days.}{\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,fill=sky!60] (0,.8) rectangle (4.8,1.3) node[midway]{20 children: 12 days};\draw[navy,thick,fill=sun!70] (0,0) rectangle (3.2,.5) node[midway]{30 children: 8 days};\end{tikzpicture}}
+
+\skill{Speed and time}
+\exfig{A trip takes 3 hours at 80 km/h. How long does it take at 60 km/h?}{
+80\times 3=240 & The trip is 240 km.\\
+240\div 60=4 & 4 hours. Slower takes longer.}{\begin{tikzpicture}[font=\footnotesize]\foreach \i in {0,1,2}\draw[navy,thick,fill=sky!60] (1.7*\i,.85) rectangle ++(1.7,.5) node[midway]{80 km};\foreach \i in {0,...,3}\draw[navy,thick,fill=sun!70] (1.275*\i,0) rectangle ++(1.275,.5) node[midway]{60 km};\end{tikzpicture}\par\vspace{3pt}Each box is 1 hour.}
+
+\skill{Some workers leave}
+\exfig{10 men can build a wall in 12 days. After 6 days, 4 men leave. How many more days do the others need?}{
+10\times 12=120 & The whole job\\
+10\times 6=60 & Work done in 6 days\\
+120-60=60 & Work left\\
+10-4=6 & Men left\\
+60\div 6=10 & 10 more days}{\begin{tikzpicture}[x=.32cm,y=.2cm,font=\footnotesize]\draw[fill=leaf!50,draw=none] (0,0) rectangle (6,10);\draw[fill=sun!60,draw=none] (6,0) rectangle (16,6);\draw[navy!50,very thin,step=1] (0,0) grid (6,10);\draw[navy!50,very thin,step=1] (6,0) grid (16,6);\draw[navy,thick] (0,0) rectangle (6,10);\draw[navy,thick] (6,0) rectangle (16,6);\node[below] at (3,0) {6 days};\node[below] at (11,0) {10 days};\node[above] at (3,10) {10 men};\node[above] at (11,6) {6 men};\end{tikzpicture}}
+
+\skill{Direct or inverse?}
+\ex{5 tins of paint cover 40 m\textsuperscript{2}. How much do 8 tins cover?}{
+40\div 5=8 & More tins cover more: direct. Find 1 tin.\\
+8\times 8=64\text{ m}^2 & }
+\ex{5 pipes fill a tank in 8 hours. How long do 4 pipes take?}{
+5\times 8=40 & Fewer pipes take longer: inverse. Find the whole job.\\
+40\div 4=10\text{ hours} & }
+
+\skill{Best buys}
+\exfig{Which is the better buy: 2 kg of beans for {\naira}3,000 or 5 kg for {\naira}7,000?}{
+3{,}000\div 2=1{,}500 & Small bag: {\naira}1,500 for 1 kg\\
+7{,}000\div 5=1{,}400 & Big bag: {\naira}1,400 for 1 kg\\
+\text{5 kg bag} & It costs less for each kilogram.}{\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,fill=sky!60,rounded corners=3pt] (0,0) rectangle (1.2,1);\node at (.6,.5) {2 kg};\node[below] at (.6,0) {{\naira}3,000};\draw[navy,thick,fill=sun!70,rounded corners=3pt] (2.4,0) rectangle (4.1,1.75);\node at (3.25,.87) {5 kg};\node[below] at (3.25,0) {{\naira}7,000};\end{tikzpicture}}
+\ex{Which is the better buy: 400 g of rice for \$2 or 750 g for \$3?}{
+400\div 2=200 & 200 g for each dollar\\
+750\div 3=250 & 250 g for each dollar. 750 g is the better buy.}
+
+\sayit{More hands, less time. Multiply first, then divide.}
+\world{Hanoi, Vietnam}{sheaf-of-rice}{Nine people plant a rice field in 8 hours. How long do 12 people take, if all work at the same speed?}{$9\times 8=72$ and $72\div 12=6$ hours}
+\helper{Before any working, let your child say, ``More'' or ``Less''. The usual mistake is to use find-one-first here and say that 4 men finish sooner than 6 men.}
+
+\begin{practice}
+\pr{\fl The picture shows a whole job. How many days do 3 workers take?\par\vspace{6pt}\begin{tikzpicture}[x=.4cm,y=.3cm,font=\footnotesize]\draw[fill=sky!50,draw=none] (0,0) rectangle (9,4);\draw[navy!60,very thin,step=1] (0,0) grid (9,4);\draw[navy,thick] (0,0) rectangle (9,4);\node[left] at (0,2) {4 workers};\node[below] at (4.5,0) {9 days};\end{tikzpicture}}{12 days}
+\pr{\fl Which pack is the better buy?\par\vspace{6pt}\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,fill=sky!60,rounded corners=3pt] (0,0) rectangle (1.4,.7) node[midway]{3 pens};\node[below] at (.7,0) {{\naira}360};\draw[navy,thick,fill=sun!70,rounded corners=3pt] (2.3,0) rectangle (4.3,.95) node[midway]{8 pens};\node[below] at (3.3,0) {{\naira}880};\end{tikzpicture}}{8 pens ({\naira}110 each, not {\naira}120)}
+\pr{4 men paint a house in 6 days. How long do 8 men take?}{3 days}
+\pr{5 women finish a job in 12 days. How long do 6 women take?}{10 days}
+\pr{9 men build a wall in 8 days. How many men can build it in 6 days?}{12 men}
+\pr{Food lasts 15 goats for 8 days. How long does it last 10 goats?}{12 days}
+\pr{A trip takes 5 hours at 60 km/h. How long does it take at 100 km/h?}{3 hours}
+\pr{6 taps fill a pool in 4 hours. How long do 3 taps take?}{8 hours}
+\pr{Which is the better buy: 3 soaps for {\naira}900 or 5 soaps for {\naira}1,400?}{5 soaps ({\naira}280 each, not {\naira}300)}
+\pr{Which is the better buy: 250 g for \$1 or 1 kg for \$3?}{1 kg for \$3}
+\pr{12 men can do a job in 10 days. After 4 days, 3 men leave. How many more days do the others need?}{8 days}
+\pr{4 books cost {\naira}3,200. What do 7 books cost? Is this direct or inverse?}{{\naira}5,600; direct}
+\pr{A hostel has food for 40 pupils for 18 days. Then 20 more pupils come. How long does the food last?}{12 days}
+\pr{Sweets are shared among 16 children. Each gets 9. If there are only 12 children, how many more does each one get?}{3 more}
+\end{practice}

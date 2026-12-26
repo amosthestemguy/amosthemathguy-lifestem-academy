@@ -1,5 +1,5 @@
 from vol2_ch01_02_tools import *
-ex,pr=items('02-013'); n=0
+ex,pr=items('02-013'); new=[ex.pop(i-1) for i in (15, 5)]; n=0
 inv=lambda m: 0 if m==zoo else zoo if m==0 else -1/m
 def E(p): return [q for q in re.findall(r'\$([^$]*)\$',p) if '=' in q]
 def rel(a,b):
@@ -27,3 +27,5 @@ for kind,L in(('ex',ex),('pr',pr)):
                     else: assert norm(l) in (w,norm(e[0])),l
         else: assert a=='k=2' and slope('6x-3y=9')==2
 assert n==len(ex)+len(pr); print('02-013 examples',len(ex),'practice',len(pr))
+# added examples: 4, 5, 10, 15
+assert inv(Rational(2,3))==Rational(-3,2) and inv(slope('x+2y=6'))==2

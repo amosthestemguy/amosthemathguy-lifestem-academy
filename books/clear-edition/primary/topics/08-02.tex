@@ -1,0 +1,77 @@
+\topic{8.2}{Sharing in a Ratio}
+% picture helpers for this part of the book
+\providecommand{\fl}{\lineskiplimit=2pt\lineskip=4pt\relax}
+
+\cpa{Take 10 beans. Give 2 to Ada and 3 to Ben. Do it again until the beans are gone. How many does each one get?}{\begin{tikzpicture}[x=.5cm,y=.5cm,font=\footnotesize]\foreach \g in {0,1}{\draw[navy!60,rounded corners=4pt,thick] (\g*4.6-.7,-.7) rectangle (\g*4.6+2.9,1.7);\foreach \i in {0,1}\fill[sun,draw=navy] (\g*4.6+\i*1.1,1) circle (.18cm);\foreach \i in {0,1,2}\fill[leaf,draw=navy] (\g*4.6+\i*1.1,0) circle (.18cm);}\end{tikzpicture}\par\vspace{4pt}yellow: Ada\qquad green: Ben}{$2+3=5$ parts\par\vspace{5pt}$10\div 5=2$\par\vspace{5pt}Ada $2\times 2=4$\par\vspace{5pt}Ben $3\times 2=6$}
+
+\begin{definitions}
+\defn{Part}{One of the equal pieces. In the ratio 2 : 3 there are $2+3=5$ parts.}{}
+\defn{Share}{What one person gets.}{}
+\end{definitions}
+
+\key{Add the parts. Divide to find 1 part. Then multiply to find each share.}
+
+\skill{Share in two parts}
+\exfig{Share {\naira}2,000 in the ratio $3:2$.}{
+3+2=5 & Add the parts.\\
+2{,}000\div 5=400 & Find 1 part.\\
+3\times 400=1{,}200 & First share: {\naira}1,200\\
+2\times 400=800 & Second share: {\naira}800}{\barwhole{1/400/sun!70,1/400/sun!70,1/400/sun!70,1/400/sky!60,1/400/sky!60}{{\naira}2,000}}
+\exfig{A rope 72 cm long is cut in the ratio $5:4$. How long is each piece?}{
+5+4=9 & Add the parts.\\
+72\div 9=8 & 1 part is 8 cm.\\
+5\times 8=40 & Longer piece: 40 cm\\
+4\times 8=32 & Shorter piece: 32 cm. Check: $40+32=72$}{\begin{tikzpicture}[font=\footnotesize]\foreach \i in {0,...,8}{\ifnum\i<5\def\k{sun!70}\else\def\k{sky!60}\fi\draw[navy,thick,fill=\k] (.58*\i,0) rectangle ++(.58,.5) node[midway]{8};}\draw[navy,decorate,decoration={brace,amplitude=5pt}] (0,.6)--(5.22,.6) node[midway,above=5pt]{72 cm};\end{tikzpicture}}
+
+\skill{Share in three parts}
+\exfig{Share {\naira}18,000 in the ratio $2:3:4$.}{
+2+3+4=9 & Add all three.\\
+18{,}000\div 9=2{,}000 & 1 part\\
+4{,}000;\ 6{,}000;\ 8{,}000 & 2, 3 and 4 parts, in naira}{\begin{tikzpicture}[font=\footnotesize]\foreach \i in {0,...,8}{\ifnum\i<2\def\k{sun!70}\else\ifnum\i<5\def\k{sky!60}\else\def\k{leaf!60}\fi\fi\draw[navy,thick,fill=\k] (.58*\i,0) rectangle ++(.58,.5);}\draw[navy,decorate,decoration={brace,amplitude=5pt}] (0,.6)--(5.22,.6) node[midway,above=5pt]{{\naira}18,000};\node[below] at (.58,0) {2 parts};\node[below] at (2.03,0) {3 parts};\node[below] at (4.06,0) {4 parts};\end{tikzpicture}}
+\ex{Concrete is cement, sand and gravel in the ratio $1:2:3$. How much sand is in 120 kg of concrete?}{
+1+2+3=6 & Add all the parts.\\
+120\div 6=20 & 1 part is 20 kg.\\
+2\times 20=40\text{ kg} & Sand has 2 parts.}
+
+\skill{One share is known}
+\exfig{Money is shared in the ratio $3:5$. The smaller share is {\naira}900. Find the larger share.}{
+900\div 3=300 & 3 parts are {\naira}900. Find 1 part.\\
+5\times 300=1{,}500 & Larger share: {\naira}1,500}{\begin{tikzpicture}[font=\footnotesize]\foreach \i in {0,...,2}\draw[navy,thick,fill=sun!70] (.9*\i,.85) rectangle ++(.9,.5) node[midway]{300};\foreach \i in {0,...,4}\draw[navy,thick,fill=sky!60] (.9*\i,0) rectangle ++(.9,.5);\node[right] at (2.7,1.1) {{\naira}900};\node[right] at (4.5,.25) {?};\end{tikzpicture}}
+\ex{Two brothers share land in the ratio $7:4$. One gets 6 hectares more. How much land is there in all?}{
+7-4=3,\ 6\div 3=2 & 3 parts are 6 hectares. 1 part is 2.\\
+7+4=11,\ 11\times 2=22 & 22 hectares in all}
+
+\skill{Increase or decrease in a ratio}
+\exfig{Increase 40 in the ratio $5:4$.}{
+\text{new}:\text{old}=5:4 & The new amount comes first.\\
+40\div 4=10 & The old amount is 4 parts.\\
+5\times 10=50 & The new amount is 5 parts.}{\begin{tikzpicture}[font=\footnotesize]\foreach \i in {0,...,3}\draw[navy,thick,fill=sky!60] (.9*\i,.8) rectangle ++(.9,.5) node[midway]{10};\foreach \i in {0,...,4}\draw[navy,thick,fill=sun!70] (.9*\i,0) rectangle ++(.9,.5) node[midway]{10};\node[left] at (0,1.05) {old};\node[left] at (0,.25) {new};\end{tikzpicture}}
+\ex{Decrease {\naira}6,000 in the ratio $2:3$.}{
+6{,}000\div 3=2{,}000 & The old amount is 3 parts.\\
+2\times 2{,}000=4{,}000 & The new amount is 2 parts: {\naira}4,000}
+\ex{A price goes from {\naira}800 to {\naira}1,000. In what ratio is it increased?}{
+1{,}000:800=5:4 & New to old. Divide both by 200.}
+\exfig{A number is decreased in the ratio $3:4$. It becomes 36. What was the number?}{
+36\div 3=12 & The new amount is 3 parts.\\
+4\times 12=48 & The old amount was 4 parts.}{\begin{tikzpicture}[font=\footnotesize]\foreach \i in {0,...,3}\draw[navy,thick,fill=sky!60] (.9*\i,.8) rectangle ++(.9,.5) node[midway]{12};\foreach \i in {0,...,2}\draw[navy,thick,fill=sun!70] (.9*\i,0) rectangle ++(.9,.5) node[midway]{12};\node[left] at (0,1.05) {old};\node[left] at (0,.25) {new};\node[right] at (2.7,.25) {36};\node[right] at (3.6,1.05) {?};\end{tikzpicture}}
+
+\sayit{Add the parts. Find one part. Then multiply.}
+\world{Wellington, New Zealand}{honey-pot}{Two families keep bees together. They share 56 jars of honey in the ratio $5:3$. How many jars does each family get?}{$5+3=8$ and $56\div 8=7$. The families get $5\times 7=35$ jars and $3\times 7=21$ jars.}
+\helper{Draw one box for each part. The usual mistake is to divide the total by 3 and by 5. Adding the shares at the end finds this mistake.}
+
+\begin{practice}
+\pr{\fl Share 35 in the ratio $4:3$. The bar helps.\par\vspace{6pt}\barwhole{.7/5/sun!70,.7/5/sun!70,.7/5/sun!70,.7/5/sun!70,.7/5/sky!60,.7/5/sky!60,.7/5/sky!60}{35}}{20 and 15}
+\pr{\fl 4 parts are 48. How much is 1 part? How much are all 6 parts?\par\vspace{6pt}\barwhole{.8//sun!70,.8//sun!70,.8//sun!70,.8//sun!70,.8//sky!60,.8//sky!60}{}}{12; 72}
+\pr{Share {\naira}600 in the ratio $1:2$.}{{\naira}200 and {\naira}400}
+\pr{Share 45 kg in the ratio $4:5$.}{20 kg and 25 kg}
+\pr{Share \$84 in the ratio $5:7$.}{\$35 and \$49}
+\pr{Share {\naira}24,000 in the ratio $1:2:5$.}{{\naira}3,000, {\naira}6,000 and {\naira}15,000}
+\pr{Share 60 oranges in the ratio $3:4:5$.}{15, 20 and 25}
+\pr{Boys to girls in a school is $4:5$. There are 200 boys. How many pupils are there?}{450 pupils}
+\pr{Increase 60 in the ratio $4:3$.}{80}
+\pr{Decrease 90 kg in the ratio $5:6$.}{75 kg}
+\pr{A price goes from {\naira}1,200 to {\naira}900. In what ratio is it decreased?}{$3:4$}
+\pr{After an increase in the ratio $7:5$, a farm has 140 hens. How many did it have before?}{100 hens}
+\pr{Two people share a sum of money in the ratio $2:7$. One gets {\naira}2,500 more. How much is the whole sum?}{{\naira}4,500}
+\pr{The three angles of a triangle add up to 180 degrees. They are in the ratio $2:3:4$. How big is the largest angle?}{80 degrees}
+\end{practice}

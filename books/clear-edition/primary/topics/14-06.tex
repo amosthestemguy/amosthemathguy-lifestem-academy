@@ -1,0 +1,84 @@
+\input{primary/geo}
+\topic{14.6}{Angles on a Line, at a Point and Opposite}
+
+% \twoang{first angle}{label 1}{label 2}: two angles on a straight line
+\newcommand{\twoang}[4][1.6]{\begin{pic}\angat{0}{#2}{.5}{.88}{#3}{sky}\angat{#2}{180}{.4}{.82}{#4}{sun}\draw[line width=1.1pt] (-#1,0)--(#1,0) (0,0)--(#2:#1);\fill (0,0) circle (1.5pt);\end{pic}}
+% \crossx{angle}{4 labels, counterclockwise}
+\newcommand{\crossx}[6][1.4]{\begin{pic}\angat{0}{#2}{.4}{.85}{#3}{sky}\angat{#2}{180}{.3}{.68}{#4}{sun}\angat{180}{180+#2}{.4}{.85}{#5}{sky}\angat{180+#2}{360}{.3}{.68}{#6}{sun}\draw[line width=1.1pt] (180:#1)--(0:#1) ({#2+180}:#1)--(#2:#1);\end{pic}}
+\cpa{Draw a straight line. Lay a pencil on it. Turn the pencil half way round about its middle. It is on the line again.}{\begin{pic}\draw[hot,-Stealth] (0:1.45) arc[start angle=0,end angle=177,radius=1.45];\draw[line width=1.2pt] (-1.9,0)--(1.9,0);\foreach \a in {60,120}\draw[thin] (0,0)--(\a:1.3);\foreach \a in {30,90,150}\node at (\a:.95) {$60^\circ$};\fill (0,0) circle (1.6pt);\end{pic}}{$60+60+60$\par\vspace{7pt}{\Large$=180^\circ$}\par\vspace{5pt}a half turn}
+
+\begin{definitions}
+\defn{Angles on a line}{Angles that sit side by side on one straight line. They add up to $180^\circ$.}{}
+\defn{Angles at a point}{Angles that go all the way round a point. They add up to $360^\circ$.}{}
+\defn{Vertically opposite angles}{The two angles facing each other when two lines cross. They are equal.}{}
+\end{definitions}
+
+\key{Line: $180^\circ$. All round a point: $360^\circ$. Opposite angles at a cross: equal.}
+
+\skill{Angles on a straight line}
+\exfig{Find $x$.}{
+110+x=180 & A straight line is $180^\circ$.\\
+x=180-110 & Take away what you know.\\
+x=70^\circ & Check: $110+70=180$}{\twoang{110}{$110^\circ$}{$x$}}
+\exfig{Find $y$.}{
+40+75=115 & Add the two you know.\\
+180-115=65 & Take from 180.\\
+y=65^\circ & Check: $40+75+65=180$}{\begin{pic}\angat{0}{40}{.5}{.95}{$40^\circ$}{sky}\angat{40}{115}{.45}{.85}{$75^\circ$}{leaf}\angat{115}{180}{.5}{.85}{$y$}{sun}\draw[line width=1.1pt] (-1.6,0)--(1.6,0) (0,0)--(40:1.6) (0,0)--(115:1.5);\fill (0,0) circle (1.5pt);\end{pic}}
+
+\skill{Angles that make a pair}
+\ex{Two angles make a right angle. One is $35^\circ$. Find the other.}{
+90-35=55^\circ & They are \textbf{complementary}: they make 90.}
+\ex{Two angles make a straight line. One is $125^\circ$. Find the other.}{
+180-125=55^\circ & They are \textbf{supplementary}: they make 180.}
+
+\skill{Angles round a point}
+\exfig{Find $z$.}{
+100+120=220 & Add the two you know.\\
+360-220=140 & All the way round is $360^\circ$.\\
+z=140^\circ & }{\begin{pic}\angat{0}{100}{.45}{.88}{$100^\circ$}{sky}\angat{100}{220}{.4}{.85}{$120^\circ$}{sun}\angat{220}{360}{.45}{.75}{$z$}{rose}\draw[line width=1.1pt] (0,0)--(0:1.4) (0,0)--(100:1.3) (0,0)--(220:1.3);\fill (0,0) circle (1.5pt);\end{pic}}
+\exfig{Four angles at a point are $90^\circ$, $80^\circ$, $75^\circ$ and $w$. Find $w$.}{
+90+80+75=245 & The little square means 90.\\
+360-245=115 & \\
+w=115^\circ & }{\begin{pic}\fill[leaf!50] (0,0) rectangle (.24,.24);\rmark{(0,0)}\angat{90}{170}{.45}{.9}{$80^\circ$}{sky}\angat{170}{245}{.45}{.9}{$75^\circ$}{sun}\angat{245}{360}{.45}{.8}{$w$}{rose}\draw[line width=1.1pt] (0,0)--(0:1.4) (0,0)--(90:1.3) (0,0)--(170:1.4) (0,0)--(245:1.3);\fill (0,0) circle (1.5pt);\end{pic}}
+
+\skill{Vertically opposite angles}
+\exfig{Two lines cross. Find $a$, $b$ and $c$.}{
+b=50^\circ & Opposite the $50^\circ$ angle\\
+a=180-50=130^\circ & On a line with $50^\circ$\\
+c=130^\circ & Opposite $a$}{\crossx{50}{$50^\circ$}{$a$}{$b$}{$c$}}
+
+\skill{Two parallel lines and a crossing line}
+\exfig{Find $p$ and $q$. The two lines with arrows are parallel.}{
+p=60^\circ & Same corner on the next line (an F shape)\\
+q=60^\circ & Opposite $p$. With the top $60^\circ$ it makes a Z shape.}{\begin{pic}\begin{scope}[shift={(0,0)}]\angat{0}{60}{.35}{.72}{$p$}{sky}\angat{180}{240}{.35}{.72}{$q$}{leaf}\end{scope}\begin{scope}[shift={(60:1.6)}]\angat{0}{60}{.35}{.8}{$60^\circ$}{sun}\end{scope}\draw[line width=1.1pt] (-1.5,0)--(1.9,0);\draw[line width=1.1pt] (-.9,1.386)--(2.6,1.386);\draw[-{Stealth[length=6pt]}] (1.4,0)--(1.62,0);\draw[-{Stealth[length=6pt]}] (2.1,1.386)--(2.32,1.386);\draw[line width=1.1pt] (240:.9)--(60:2.6);\end{pic}}
+
+\skill{Letters for angles}
+\ex{Three angles on a line are $x$, $2x$ and $3x$. Find each one.}{
+x+2x+3x=6x & 6 equal parts\\
+6x=180,\ x=30^\circ & Divide by 6.\\
+30^\circ,\ 60^\circ,\ 90^\circ & Check: $30+60+90=180$}
+\ex{A clock hand turns $210^\circ$. How much more makes a full turn?}{
+360-210=150^\circ & A full turn is $360^\circ$.}
+
+\sayit{Straight line, one hundred eighty. All the way round, three hundred sixty.}
+\words{F shape = corresponding angles; Z shape = alternate angles.}
+\world{Edinburgh, Scotland}{train}{Two straight railway lines cross at an angle of $35^\circ$. Find the other three angles.}{The opposite angle is $35^\circ$. The other two are $180-35=145^\circ$ each.}
+\storynote{Thales of Miletus lived about 2,600 years ago. Old Greek writers say he was the first to notice that opposite angles at a cross are equal.}{Folding chairs, scissors and gates use crossing bars. When one angle opens, the opposite one opens by the same amount.}
+\helper{Open and close a pair of scissors. The angle between the blades and the angle between the handles always match. Say the name together: ``vertically opposite''.}
+
+\begin{practice}
+\pr{Find $x$.\pp{\twoang[1.4]{65}{$65^\circ$}{$x$}}}{$115^\circ$}
+\pr{Two angles are on a line. One is $148^\circ$. Find the other.}{$32^\circ$}
+\pr{Three angles are on a line. Two are $50^\circ$ and $60^\circ$. Find the third.}{$70^\circ$}
+\pr{Two angles make a right angle. One is $28^\circ$. Find the other.}{$62^\circ$}
+\pr{What angle is supplementary to $90^\circ$?}{$90^\circ$}
+\pr{Three angles at a point are $150^\circ$, $90^\circ$ and $x$. Find $x$.}{$120^\circ$}
+\pr{Four equal angles go round a point. How big is each?}{$90^\circ$}
+\pr{Find $a$, $b$ and $c$.\pp{\crossx[1.3]{70}{$70^\circ$}{$a$}{$b$}{$c$}}}{$a=110^\circ$, $b=70^\circ$, $c=110^\circ$}
+\pr{Two lines cross. One angle is $90^\circ$. Find the other three.}{$90^\circ$ each}
+\pr{Five equal angles go round a point. How big is each?}{$72^\circ$}
+\pr{Two angles on a line are $x$ and $2x$. Find $x$.}{$60^\circ$}
+\pr{Angles at a point are $x$, $x$, $100^\circ$ and $120^\circ$. Find $x$.}{$70^\circ$}
+\pr{Two lines cross. One angle is $3x$. The opposite angle is $120^\circ$. Find $x$.}{$40^\circ$}
+\pr{Two angles on a line are $(x+20)^\circ$ and $(x+40)^\circ$. Find both angles.}{$80^\circ$ and $100^\circ$}
+\end{practice}

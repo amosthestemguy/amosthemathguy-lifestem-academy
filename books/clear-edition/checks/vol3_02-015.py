@@ -14,3 +14,5 @@ for _ in range(20):
     (5*lg(x),lg(x**5)),(log(6)+2*log(x),log(6*x*x)),(lg(x,3)-4*lg(y,3),lg(x/y**4,3)),(3*log(x)+log(y)/2-2*log(z),log(x**3*sqrt(y)/z**2))]
     for l,r in T: assert eq(l,r)
 assert [round(lg(*p),3) for p in[(40,5),(100,7),(10,2),(20,3),(50,6),(9,4)]]==[2.292,2.367,3.322,2.727,2.183,1.585]
+# added examples
+assert eq(lg(4,2)+lg(8,2),5) and eq(lg(32,2),5) and eq(lg(100/7),2-lg(7)) and eq(lg(7,2)+3,lg(56,2))

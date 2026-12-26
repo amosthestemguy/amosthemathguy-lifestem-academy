@@ -16,3 +16,5 @@ assert P(3,-2)-1==-F(8,9) and 7**2==49 and P(7,-1)==F(1,7) and [3*2**x+2 for x i
 assert [2**x-1 for x in(1,2)]==[1,3] and [P(3,x+1) for x in(-1,1)]==[1,9] and [-2**x+4 for x in(1,2)]==[2,0]
 assert 5**3==125 and [2*4**x+1 for x in(0,1)]==[3,9]
 # shifts and written equations (4, 11, 12): x+6 is left 6; 5^(x+1)+2; -4^x+3, checked by hand
+# added examples
+assert feat(lambda x:P(2,x-4),-1)[0]==0 and feat(lambda x:P(2,x)-4,-1)[0]==-4 and feat(lambda x:5-P(3,x),-1)==(5,'<',4) and feat(lambda x:-P(2,x)+6,-1)[::2]==(6,5)

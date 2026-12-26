@@ -10,3 +10,5 @@ assert match('ABC','TRS','ABC')=='TRS' and [dict(DE=7,EF=10,DF=12)[match('ABC','
 assert 180-37-81==62 and eq(3*x-2,x+8)[0]==5 and eq(5*x-4,3*x+12)==(8,36) and eq(4*x+6,6*x-22)==(14,62) and 180-90-33==57 and 31-9-12==10
 assert match('ABC','DEF','AB')=='DE'
 # By hand: proofs Ex 10, 11.
+# Added examples (numbers above are from before they were added):
+assert match('ABC','DEF','BCA')=='EFD' and dict(PQ=6,QR=8,PR=9)[match('ABC','PQR','AC')]==9 and 180-50-70==60 and eq(4*x,60*x**0)[0]==15

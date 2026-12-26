@@ -10,3 +10,6 @@ L=[(cos(75*d),(r6-r2)/4),(sin(15*d),(r6-r2)/4),(cos(15*d),(r6+r2)/4),(sin(7*pi/1
 assert all(eq(a,b) for a,b in L)
 for x,y in ((F(3,10),F(8,7)),(2,F(5,3))):
     for a,b in [(cos(x+pi/2),-sin(x)),(cos(pi-x),-cos(x)),(sin(x+y)+sin(x-y),2*sin(x)*cos(y)),(sin(pi/2-x),cos(x)),(sin(x+pi),-sin(x)),(tan(x+pi),tan(x)),(sin(x+pi/2),cos(x)),(cos(x+y)+cos(x-y),2*cos(x)*cos(y))]: assert eq(a,b)
+# added examples
+import sympy as sp; _x=sp.Symbol('x'); _d=sp.pi/180
+assert sp.cos(90*_d)==0 and round(float(sp.cos(60*_d)+sp.cos(30*_d)),2)==1.37 and abs(sp.N(sp.cos(50*_d)*sp.cos(40*_d)-sp.sin(50*_d)*sp.sin(40*_d)))<1e-12 and sp.sin(sp.pi-_x)==sp.sin(_x)

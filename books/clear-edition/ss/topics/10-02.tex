@@ -1,0 +1,113 @@
+\topic{10.2}{Sectors and Segments}
+
+\begin{definitions}
+\defn{Chord}{A straight line that joins two points on a circle.}{}
+\defn{Segment}{``A segment of a circle is the figure contained by a straight line and a circumference of a circle.''}{Euclid, \emph{Elements}, Book III, Def.\ 6}
+\plain{the piece of a circle between a chord and an arc.}
+\defn{Minor and major segments}{A chord cuts a circle into two segments. The smaller one is the minor segment. The larger one is the major segment.}{}
+\end{definitions}
+
+\key{Minor segment $=$ sector $-$ triangle. Major segment $=$ circle $-$ minor segment.}
+\textbf{Take $\pi=\frac{22}{7}$ unless the question says something else.}
+
+\skill{Perimeter of a sector}
+\exfig{The radius is 9 cm and the angle is $140^\circ$. Find the perimeter of the sector.}{
+\rule[-12pt]{0pt}{30pt}\text{Arc}=\dfrac{140}{360}\times 2\times\dfrac{22}7\times 9 & Find the arc first.\\
+=22\text{ cm} & $\frac{140}{360}=\frac7{18}$\\
+22+9+9=40\text{ cm} & Add the two radii.}{\begin{tikzpicture}[font=\small,scale=1]
+\coordinate(O)at(0,0);\coordinate(A)at(20:1.8);\coordinate(B)at(160:1.8);\draw[navy,thick,fill=navy,fill opacity=.1](O)--(A)arc[start angle=20,end angle=160,radius=1.8]--cycle;\draw pic["$140^\circ$",draw=orange,thick,angle radius=9pt,angle eccentricity=1.9,font=\small]{angle=A--O--B};\node[below] at (18:1.05){9};\node[below] at (162:1.05){9};\end{tikzpicture}}
+\ex{The perimeter of a sector is 61 cm and the radius is 14 cm. Find the angle.}{
+61-28=33 & Take away the two radii to get the arc.\\
+\rule[-12pt]{0pt}{30pt}\frac{\theta}{360}\times 88=33 & The circumference is 88 cm.\\
+\rule[-12pt]{0pt}{30pt}\theta=\frac{33\times 360}{88}=135^\circ & }
+
+\skill{The triangle inside a sector}
+\key{Two radii and the chord make a triangle. Its area is $\frac12r^2\sin\theta$.}
+\exfig{Two radii of 10 cm make an angle of $30^\circ$. Find the area of the triangle.}{
+\rule[-12pt]{0pt}{30pt}\dfrac12\times 10\times 10\times\sin 30^\circ & Half $\times$ side $\times$ side $\times$ sine of the angle between them\\
+=50\times 0.5 & $\sin 30^\circ=0.5$\\
+=25\text{ square cm} & }{\begin{tikzpicture}[font=\small,scale=1]
+\draw[rulec](0,0)circle[radius=1.6];\coordinate(O)at(0,0);\coordinate(A)at(-15:1.6);\coordinate(B)at(15:1.6);\draw[navy,thick,fill=orange,fill opacity=.2](O)--(A)--(B)--cycle;\draw[orange,thick](-15:.65)arc[start angle=-15,end angle=15,radius=.65];\node at (180:.45){$30^\circ$};\draw[thin](-.1,.1)--(.4,.03);\node[above] at (20:.95){10};\node[below] at (-20:.95){10};\end{tikzpicture}}
+\ex{Two radii of 8 cm make an angle of $120^\circ$. Find the area of the triangle to 1 decimal place.}{
+\rule[-12pt]{0pt}{30pt}\frac12\times 8^2\times\sin 120^\circ & Put the numbers in the formula.\\
+=32\times 0.8660 & $\sin 120^\circ=\sin 60^\circ$\\
+\approx 27.7\text{ square cm} & }
+
+\skill{Area of a minor segment}
+\exfig{A chord makes $90^\circ$ at the centre of a circle of radius 14 cm. Find the area of the minor segment.}{
+\rule[-12pt]{0pt}{30pt}\text{Sector}=\dfrac14\times 616=154 & The whole circle is 616 square cm.\\
+\rule[-12pt]{0pt}{30pt}\text{Triangle}=\dfrac12\times 14^2\times 1=98 & $\sin 90^\circ=1$\\
+154-98=56\text{ square cm} & Sector minus triangle}{\begin{tikzpicture}[font=\small,scale=1.05]
+\draw[navy,thick](0,0)circle[radius=1.6];\coordinate(O)at(0,0);\coordinate(A)at(-45:1.6);\coordinate(B)at(45:1.6);\fill[orange,fill opacity=.35](A)arc[start angle=-45,end angle=45,radius=1.6]--cycle;\draw[navy,thick](A)--(O)--(B)--cycle;\draw pic[draw=navy,angle radius=6pt]{right angle=A--O--B};\node[above left=-2pt] at (45:.85){14};\end{tikzpicture}}
+\exfig{A chord makes $60^\circ$ at the centre of a circle of radius 12 cm. Find the area of the minor segment. Take $\pi=3.142$.}{
+\rule[-12pt]{0pt}{30pt}\dfrac{60}{360}\times 3.142\times 144=75.41 & Area of the sector\\
+\rule[-12pt]{0pt}{30pt}\dfrac12\times 144\times 0.8660=62.35 & Area of the triangle\\
+75.41-62.35\approx 13.1\text{ cm}^2 & Subtract. Round at the end.}{\begin{tikzpicture}[font=\small,scale=1.05]
+\draw[navy,thick](0,0)circle[radius=1.6];\coordinate(O)at(0,0);\coordinate(A)at(60:1.6);\coordinate(B)at(120:1.6);\fill[orange,fill opacity=.35](A)arc[start angle=60,end angle=120,radius=1.6]--cycle;\draw[navy,thick](A)--(O)--(B)--cycle;\draw pic["$60^\circ$",draw=orange,thick,angle radius=14pt,angle eccentricity=1.6,font=\small]{angle=A--O--B};\node[right] at (56:.8){12};\end{tikzpicture}}
+\ex{(WAEC style) A chord makes $120^\circ$ at the centre of a circle of radius 21 cm. Find the area of the minor segment to 1 decimal place.}{
+\rule[-12pt]{0pt}{30pt}\text{Sector}=\frac13\times 1{,}386=462 & \\
+\rule[-12pt]{0pt}{30pt}\text{Triangle}=\frac12\times 441\times 0.8660=190.95 & $\sin 120^\circ=0.8660$\\
+462-190.95\approx 271.0\text{ square cm} & }
+
+\skill{Area of a major segment}
+\exfig{Find the area of the major segment when the radius is 14 cm and the chord makes $90^\circ$ at the centre.}{
+\text{Circle}=616 & $\frac{22}7\times 14^2$\\
+\text{Minor segment}=56 & From Example 5\\
+616-56=560\text{ square cm} & The rest of the circle}{\begin{tikzpicture}[font=\small,scale=1]
+\draw[navy,thick](0,0)circle[radius=1.6];\coordinate(O)at(0,0);\coordinate(A)at(-45:1.6);\coordinate(B)at(45:1.6);\fill[orange,fill opacity=.25](B)arc[start angle=45,end angle=315,radius=1.6]--cycle;\draw[navy,thick](A)--(B);\draw[navy,dashed](A)--(O)--(B);\draw pic[draw=navy,angle radius=6pt]{right angle=A--O--B};\end{tikzpicture}}
+\ex{The radius is 7 cm and the chord makes $60^\circ$ at the centre. Find the area of the major segment to 1 decimal place.}{
+\rule[-12pt]{0pt}{30pt}\text{Sector}=\frac16\times 154=25.67 & \\
+\rule[-12pt]{0pt}{30pt}\text{Triangle}=\frac12\times 49\times 0.8660=21.22 & \\
+\text{Minor}=25.67-21.22=4.45 & \\
+\text{Major}=154-4.45\approx 149.6\text{ square cm} & Circle minus minor segment}
+
+\skill{Perimeter of a segment}
+\key{Perimeter of a segment $=$ arc $+$ chord. The chord is $2r\sin\dfrac\theta2$.}
+\exfig{Find the perimeter of the minor segment when the radius is 21 cm and the angle is $60^\circ$.}{
+\rule[-12pt]{0pt}{30pt}\text{Arc}=\dfrac16\times 132=22 & \\
+\text{Chord}=2\times 21\times\sin 30^\circ=21 & Half of $60^\circ$ is $30^\circ$.\\
+22+21=43\text{ cm} & Arc plus chord. The radii are not on the edge.}{\begin{tikzpicture}[font=\small,scale=1]
+\draw[rulec,thick](0,0)circle[radius=1.6];\coordinate(O)at(0,0);\coordinate(A)at(60:1.6);\coordinate(B)at(120:1.6);\draw[navy,dashed](A)--(O)--(B);\draw[orange,very thick](A)arc[start angle=60,end angle=120,radius=1.6]--cycle;\draw pic["$60^\circ$",draw=orange,thick,angle radius=14pt,angle eccentricity=1.6,font=\small]{angle=A--O--B};\node[right] at (56:.8){21};\end{tikzpicture}}
+\ex{Find the perimeter of the minor segment when the radius is 14 cm and the angle is $90^\circ$.}{
+\rule[-12pt]{0pt}{30pt}\text{Arc}=\frac14\times 88=22 & \\
+\text{Chord}=2\times 14\times\sin 45^\circ\approx 19.8 & $28\times 0.7071$\\
+22+19.8=41.8\text{ cm} & }
+
+\skill{Harder shapes}
+\exfig{(NECO style) A chord 16 cm long is in a circle of radius 10 cm. Find the area of the minor segment to 1 decimal place. Take $\pi=3.142$.}{
+\rule[-12pt]{0pt}{30pt}\sin\dfrac\theta2=\dfrac8{10}=0.8 & Half of the chord is 8.\\
+\theta=2\times 53.13^\circ=106.26^\circ & \\
+\rule[-12pt]{0pt}{30pt}\dfrac{106.26}{360}\times 314.2=92.74 & Sector\\
+\rule[-12pt]{0pt}{30pt}\dfrac12\times 16\times 6=48 & Triangle: height $\sqrt{100-64}=6$\\
+92.74-48\approx 44.7\text{ cm}^2 & }{\begin{tikzpicture}[font=\small,scale=.17]
+\draw[navy,thick](0,0)circle[radius=10];\coordinate(O)at(0,0);\coordinate(A)at(8,-6);\coordinate(B)at(-8,-6);\coordinate(M)at(0,-6);\fill[orange,fill opacity=.3](B)arc[start angle=216.87,end angle=323.13,radius=10]--cycle;\draw[navy,thick](A)--(O)--(B)--cycle;\draw[navy,dashed](O)--(M);\draw pic[draw=navy,angle radius=6pt]{right angle=O--M--A};\node[above right=-1pt] at (4,-3){10};\node[above] at (-3.6,-5.9){8};\node[above] at (O){$O$};\end{tikzpicture}}
+\exfig{A square is drawn inside a circle of radius 7 cm, with its corners on the circle. Find the shaded area.}{
+\rule[-12pt]{0pt}{30pt}\text{Circle}=\dfrac{22}7\times 49=154 & \\
+\rule[-12pt]{0pt}{30pt}\text{Square}=4\times\dfrac12\times 7\times 7=98 & Two radii at right angles make each of 4 triangles.\\
+154-98=56\text{ square cm} & Four equal segments}{\begin{tikzpicture}[font=\small,scale=1]
+\fill[orange,fill opacity=.3,even odd rule](0,0)circle[radius=1.6](45:1.6)--(135:1.6)--(225:1.6)--(315:1.6)--cycle;\draw[navy,thick](0,0)circle[radius=1.6](45:1.6)--(135:1.6)--(225:1.6)--(315:1.6)--cycle;\draw[navy,dashed](45:1.6)--(0,0)--(135:1.6);\coordinate(O)at(0,0);\coordinate(A)at(45:1.6);\coordinate(B)at(135:1.6);\draw pic[draw=navy,angle radius=6pt]{right angle=A--O--B};\node[below right=-2pt] at (45:.8){7};\end{tikzpicture}}
+
+\world{Ibadan, Nigeria}{water-wave}{Water flows along the bottom of a round pipe of radius 30 cm. The surface of the water makes $120^\circ$ at the centre of the pipe. Find the area of the end of the water. Take $\pi=3.142$.}{It is a minor segment. Sector: $\frac13\times 3.142\times 900=942.6$. Triangle: $\frac12\times 900\times\sin 120^\circ\approx 389.7$. Area: $942.6-389.7=552.9$ square cm.}
+\storynote{About 440 BC Hippocrates of Chios, a Greek teacher in Athens, studied crescent shapes made by two arcs. For one of them he proved that the area is exactly equal to the area of a triangle. It was one of the first times that anyone found the exact area of a shape with curved edges.}{Engineers use segments to find how much liquid is in a round tank that lies on its side.}
+
+\begin{practice}
+\textbf{Take $\pi=\frac{22}7$ unless the question says something else.}\par
+\pr{Find the perimeter of a sector of radius 21 cm and angle $120^\circ$.}{86 cm}
+\pr{Find the perimeter of a sector of radius 7 cm and angle $90^\circ$.}{25 cm}
+\pr{The perimeter of a sector is 25 cm and the radius is 7 cm. Find the angle.}{$90^\circ$}
+\pr{Two radii of 6 cm make an angle of $30^\circ$. Find the area of the triangle.}{9 square cm}
+\pr{Two radii of 8 cm are at right angles. Find the area of the triangle.}{32 square cm}
+\pr{Two radii of 10 cm make an angle of $150^\circ$. Find the area of the triangle.}{25 square cm}
+\pr{A chord makes $90^\circ$ at the centre of a circle of radius 7 cm. Find the area of the minor segment.}{14 square cm}
+\pr{A chord makes $90^\circ$ at the centre of a circle of radius 21 cm. Find the area of the minor segment.}{126 square cm}
+\pr{A chord makes $30^\circ$ at the centre of a circle of radius 12 cm. Find the area of the minor segment. Take $\pi=3.142$.}{1.7 square cm}
+\pr{A chord makes $60^\circ$ at the centre of a circle of radius 14 cm. Find the area of the minor segment to 1 decimal place.}{17.8 square cm}
+\pr{Find the area of the major segment in Problem 7.}{140 square cm}
+\pr{Find the area of the major segment when the radius is 21 cm and the chord makes $120^\circ$ at the centre, to 1 decimal place.}{1,115.0 square cm}
+\pr{Find the perimeter of the minor segment when the radius is 42 cm and the angle is $60^\circ$.}{86 cm}
+\pr{Find the perimeter of the minor segment when the radius is 7 cm and the angle is $90^\circ$, to 1 decimal place.}{20.9 cm}
+\pr{Find the shaded area. The curve is a quarter of a circle, centre $O$.\par{\centering\begin{tikzpicture}[font=\small,scale=.9]
+\coordinate(O)at(0,0);\coordinate(A)at(2.2,0);\coordinate(B)at(0,2.2);\fill[orange,fill opacity=.3](A)arc[start angle=0,end angle=90,radius=2.2]--cycle;\draw[navy,thick](O)--(A)arc[start angle=0,end angle=90,radius=2.2]--cycle;\draw[navy,thick](A)--(B);\draw pic[draw=navy,angle radius=6pt]{right angle=A--O--B};\node[below left] at (O){$O$};\node[below] at (1.1,0){28 cm};\end{tikzpicture}\par}}{224 square cm}
+\pr{(WAEC style) A chord 6 cm long is in a circle of radius 6 cm. Find the angle at the centre and the area of the minor segment to 1 decimal place. Take $\pi=3.142$.}{$60^\circ$; 3.3 square cm}
+\pr{(NECO style) A chord is 5 cm from the centre of a circle of radius 13 cm. Find the area of the minor segment to the nearest whole number. Take $\pi=3.142$.}{139 square cm}
+\end{practice}

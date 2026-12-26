@@ -14,3 +14,5 @@ assert d(sqrt(x-1)).intersect(O(5))==Union(Interval.Ropen(1,5),Interval.open(5,o
 assert [r(Abs(x)),r(x**2-6),r(9-x**2),d(sqrt(x-1)+2),r(sqrt(x-1)+2)]==[Interval(0,oo),Interval(-6,oo),Interval(-oo,9),Interval(1,oo),Interval(2,oo)]
 assert g(-x-1,Interval.Lopen(-5,4))==Interval.Ropen(-5,4) and g(4-x**2,Interval(-3,2))==Interval(-5,4)
 # interval notation examples 1-3 and practice 1-2 checked by hand
+# added examples: 4, 11, 16, 20
+assert [d(sqrt(5-x)),d(sqrt(x+2)-3),r(sqrt(x+2)-3),g(20-4*x,Interval(0,5))]==[Interval(-oo,5),Interval(-2,oo),Interval(-3,oo),Interval(0,20)] and Interval.open(-oo,3)==(x<3).as_set()

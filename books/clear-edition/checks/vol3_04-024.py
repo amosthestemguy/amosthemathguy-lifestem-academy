@@ -23,3 +23,7 @@ chk(lambda x:t(x/2),2*P,P,2*P); chk(lambda x:c(2*x),P/2,0,P/2); chk(lambda x:t(x
 chk(lambda x:s(3*x),2*P/3,P/6,P/3); chk(lambda x:4*k(2*x),P,0,P/2,(-4,4)); chk(lambda x:2*k(x)-3,2*P,0,P,(-5,-1))
 f=lambda x:3*t(2*x); chk(f,P/2,P/4,P/2); assert abs(f(P/8)-3)<1e-9 and abs(t(P/4)-1)<1e-9
 # 16: explanation, read by hand
+# added examples
+import math as _m
+assert all(abs(_m.tan(5*(t+_m.pi/5))-_m.tan(5*t))<1e-6 for t in(.1,.25)) and all(abs(_m.sin(k*_m.pi))<1e-9 for k in range(4))
+assert abs(1/_m.tan((.7+2*_m.pi)/2)-1/_m.tan(.35))<1e-9 and (4/_m.cos(0)-1,4/_m.cos(_m.pi)-1)==(3,-5)

@@ -13,3 +13,5 @@ assert [100*2**(10/5),50*2**(8/4),160*.5**(15/5),.5**4]==[400,200,20,1/16]
 assert [round(log(2)/.04,1),round(age(.2,6),1),round(age(.8)),round(log(3)/.05,1),round(log(.5)/8,4),round(log(900/300)/5,3)]==[17.3,13.9,1845,22.0,-.0866,.220]
 T=lambda t:20+60*exp(-.1*t); t=log(20/60)/-.1; assert round(T(4),1)==60.2 and abs(T(t)-40)<1e-9 and round(t,1)==11.0
 P=lambda t:800/(1+7*exp(-.2*t)); assert P(0)==100 and round(P(300))==800 and abs(P(log(7)/.2)-400)<1e-6 and round(log(7)/.2,1)==9.7
+# added examples
+assert .5**5==1/32 and round(log(3)/.03,1)==36.6 and 22+60*exp(0)==82

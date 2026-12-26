@@ -36,6 +36,11 @@ def verb(book,num,q):
     if re.search('[a-z]',re.sub(r'\\(?:text|inb)\{[^}]*\}','',m)) and not re.search(r'\\(?:sum|sin|cos|tan|log|ln|mx)',q):return 'Simplify '+q
     return q
 def files(book):
+    if book.startswith('exams/'):
+        ch={}
+        for f in sorted(glob.glob(f'exams/gen/{book[6:]}/[0-9]*.tex')):
+            if not f.endswith(('-99.tex','-90.tex')):ch.setdefault(os.path.basename(f)[:2],[]).append(f)
+        return sorted(ch.items())
     if book in('us','ng'):
         c=[]
         for n in range(15):
@@ -46,8 +51,9 @@ def files(book):
     return sorted(ch.items())
 def pool(f):
     s=re.sub(r'(?m)(?<!\\)%.*$','',open(f).read());m=re.search(r'\\topic\{([^}]*)\}',s);num=m[1] if m else '';bk=globals().get('book','us')
+    o=re.search(r'\\def\\srcbook\{(\w+)\}\\def\\srcnum\{(\w+)\}',s);vb,vn=(o[1],o[2]) if o else (bk,num)
     P=[a for m in re.finditer(r'\\pr\s*(?=\{)',s) for a in [args(s,m.end(),2)] if len(a)==2]
-    ok=[(verb(bk,num,re.sub(r'\s+',' ',q.strip())),re.sub(r'\s+',' ',a.strip())) for q,a in P if len(q)<150 and len(a)<60 and not BAD.search(q) and not BADA.search(a)]
+    ok=[(verb(vb,vn,re.sub(r'\s+',' ',q.strip())),re.sub(r'\s+',' ',a.strip())) for q,a in P if len(q)<150 and len(a)<60 and not BAD.search(q) and not BADA.search(a)]
     k=len(ok);ok=ok[k//3:]+ok[:k//3][::-1]      # start past the easiest ones
     return num,ok
 book=sys.argv[1];C=files(book);out=f'review/{book}';os.makedirs(out,exist_ok=True)

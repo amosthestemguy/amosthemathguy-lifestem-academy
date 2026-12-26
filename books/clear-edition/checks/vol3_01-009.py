@@ -24,3 +24,6 @@ if __name__=='__main__' and '009' in __file__:
     f=x**3-x**2-6*x; g=x**4-5*x**2+4; h=x**3-4*x
     assert [f.subs(x,c) for c in(-3,-1,1,4)]==[-18,4,-6,24] and [g.subs(x,c) for c in(3,Rational(3,2),0)]==[40,Rational(-35,16),4] and [h.subs(x,c) for c in(-3,-1,1,3)]==[-15,3,-3,15]
     assert (0-1)*(0+2)<0 and solveset(x**2-36<0,x,S.Reals)==Interval.open(-6,6)
+# added examples
+s_=lambda c:solveset(c,x,S.Reals); o=Interval.open
+assert s_(x**2+4<0)==EmptySet and s_(x**2>36)==Union(o(-oo,-6),o(6,oo)) and s_(-5*x**2+20*x>15)==o(1,3)

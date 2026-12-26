@@ -22,3 +22,5 @@ assert mids((0,0),(10,0),(4,8))==(P(2,4),P(7,4),5,10)
 assert mids((-4,-2),(4,-2),(0,4))==(P(-2,1),P(2,1),4,8)
 mids((0,0),(10,2),(4,6));assert s((0,0),(10,2))==Rational(1,5)
 assert hyp((10,0),(0,24))==(P(5,12),{13}) and hyp((a,0),(0,a))==(P(a/2,a/2),{sqrt(2)*a/2})
+# Added examples (numbers above are from before they were added):
+assert 60/2==30 and 2*10==20 and hyp((12,0),(0,16))==(P(6,8),{10})

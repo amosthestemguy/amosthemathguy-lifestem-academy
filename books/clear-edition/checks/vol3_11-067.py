@@ -6,3 +6,5 @@ assert solve(3*x+1-5*x+15,x)==[8] and 3*8+1==25 and solve(4*x-1-2*x-7,x)==[4] an
 b=(3*cos(radians(35)),3*sin(radians(35)))      # SSA picture: BC1 = BC2 = 2
 assert all(abs(sqrt((b[0]-c)**2+b[1]**2)-2)<.002 for c in(1.437,3.478))
 # By hand: tests Ex 1-4, Pr 1-5; proofs Ex 8-10, Pr 10-12.
+# Added examples (numbers above are from before they were added):
+assert solve(4*x+5-2*x-35,x)==[15] and 4*15+5==65 and leg(15,12)==9 and 81+144==225

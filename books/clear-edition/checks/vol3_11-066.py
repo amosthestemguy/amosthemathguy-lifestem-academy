@@ -11,3 +11,5 @@ assert S((0,0),(5,0),(0,12))==S((2,1),(7,1),(2,13))==[5,13,12]
 assert S((0,0),(3,0),(3,4))[1]==4 and S((-1,0),(-4,0),(-4,5))[1]==5
 assert S((1,1),(4,2),(2,5))==S((-1,1),(-4,2),(-2,5))==[sqrt(10),sqrt(13),sqrt(17)]
 # By hand: proofs Ex 7-9, Pr 3, 10-12.
+# Added examples (numbers above are from before they were added):
+assert ok([6,8,13],[13,6,8]) and 6+8>13 and S((1,1),(3,1),(1,4))==S((-1,1),(-3,1),(-1,4))==[2,sqrt(13),3]

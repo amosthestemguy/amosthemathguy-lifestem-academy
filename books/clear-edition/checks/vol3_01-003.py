@@ -11,3 +11,5 @@ assert [s(k*x**3,2,24),s(k*x**2,-3,18),s(k*sqrt(x),16,20),s(k*x**4,2,-48),s(k*cb
 # By definition: 3x^4 both; sqrt x power; 2^x neither; x^3-x polynomial; -2x^5 both; 4/x^2=4x^-2 power; x^2+5x polynomial; 3^x+1 neither.
 polyq=lambda f:f.is_polynomial(x)
 assert [polyq(f) for f in (3*x**4,sqrt(x),2**x,x**3-x,-2*x**5,4/x**2,x**2+5*x,3**x+1)]==[1,0,0,1,1,0,1,0]
+# added examples
+assert T(6*x+5-2*x**3)[:2]==(3,-2) and s(k/x**2,3,2)==18 and not polyq(5/x**3)

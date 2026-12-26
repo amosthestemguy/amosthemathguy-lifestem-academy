@@ -11,3 +11,5 @@ assert sqrt(-81)==9*i and sqrt(-12)==2*i*sqrt(3) and simplify(sqrt(-2)*sqrt(-8))
 assert E((7-2*i)+(-3+6*i))==4+4*i and E((1+4*i)-(5-3*i))==-4+7*i and E((1+i)*(1-i))==2 and E((3-2*i)*(4+i))==14-5*i and E((2+3*i)**2)==-5+12*i
 assert D(1,3+i)==Rational(3,10)-i/10 and D(5+i,2-3*i)==Rational(7,13)+17*i/13
 assert S(x**2+49)=={7*i,-7*i} and S(x**2-4*x+13)=={2+3*i,2-3*i} and E((1+i)**6)==-8*i
+# added examples
+assert E(3*i*4*i)==-12 and E((1+i)**2)==2*i and E((1+i)**4)==-4 and S(2*x**2+36)=={3*i*sqrt(2),-3*i*sqrt(2)}

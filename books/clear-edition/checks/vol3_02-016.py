@@ -30,3 +30,5 @@ for f,a in P: ck(f,a,hi=20)
 for f,a in [(lambda x:lg(x,3)-4,81),(lambda x:5*lg(x)-1-9,100),(lambda x:lg(3*x+1,2)-4,5),(lambda x:lg(x,4)+lg(x-6,4)-2,8),(lambda x:lg(x)+lg(x+3)-1,2),(lambda x:lg(x+6,2)-lg(x,2)-2,2)]: ck(f,a)
 ck(lambda x:3**(2*x)-10*3**x+9,0,2,hi=20)
 assert [round(v,3) for v in(log(9)/log(2),2*log(9),log(12),2+log(50)/log(7))]==[3.17,4.394,2.485,4.01]
+# added examples
+assert abs(log(27)/log(3)-3)<1e-9 and 2*3**3==54 and abs(lg(2*5-1,3)-2)<1e-9 and [25**x-6*5**x+5 for x in(0,1)]==[0,0]

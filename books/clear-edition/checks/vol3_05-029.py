@@ -13,3 +13,8 @@ def sol(f,ans):
         x=2*pi*i/20000
         if min(abs(x-a*pi) for a in ans+[2])>.01: assert abs(f(x))>1e-6
 sol(lambda x:s(3*x)+s(x),[0,.5,1,1.5]); sol(lambda x:c(3*x)+c(x),[.25,.5,.75,1.25,1.5,1.75]); sol(lambda x:s(3*x)-s(x),[0,.25,.75,1,1.25,1.75])
+# added examples
+import math as _m
+for _v in(.3,.7,1.9,2.6):
+    assert abs(_m.sin(7*_v)+_m.sin(3*_v)-2*_m.sin(5*_v)*_m.cos(2*_v))<1e-9 and abs((_m.sin(5*_v)-_m.sin(_v))/(_m.cos(5*_v)+_m.cos(_v))-_m.tan(2*_v))<1e-9
+_z=[k for k in range(24) if abs(_m.cos(3*k*_m.pi/12)-_m.cos(k*_m.pi/12))<1e-9]; assert _z==[0,6,12,18]

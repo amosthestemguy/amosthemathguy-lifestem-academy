@@ -11,3 +11,7 @@ for b,c,A in [(-3,2,[1,4]),(-5,6,[4,9]),(5,-24,[9]),(-7,12,[9,16]),(-6,5,[1,25])
     assert {r**2 for r in solve(u*u+b*u+c) if r>=0}==set(A) and all(a+b*sqrt(a)+c==0 for a in A)
 for b,c,A in [(-5,6,[8,27]),(-4,3,[1,27])]: assert {r**3 for r in solve(u*u+b*u+c)}==set(A)
 for e,A in [(x**6-9*x**3+8,[1,2]),(x**6-7*x**3-8,[2,-1])]: assert set(real_roots(e))==set(A)
+# added examples
+p(x**4-2*x**2-15,[s(5),-s(5),I*s(3),-I*s(3)]); p((2*x-1)**2+2*(2*x-1)-15,[2,-2])
+assert 16-2*s(16)-8==0 and 4-2*s(4)-8!=0 and set(solve(u*u-2*u-8))=={4,-2}
+assert {r**3 for r in solve(u*u+u-12)}=={27,-64}

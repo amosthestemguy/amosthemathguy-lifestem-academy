@@ -1,0 +1,77 @@
+\input{primary/geo}
+\topic{14.3}{Lines: Parallel and Perpendicular}
+
+\cpa{Look at the two long edges of a ruler. Measure the gap at one end, in the middle, and at the other end.}{\begin{pic}\draw[fill=sun!45] (0,0) rectangle (4.6,1.1);\foreach \x in {.4,1.9,3.4}\draw[fold,Stealth-Stealth] (\x,.03)--(\x,1.07);\foreach \x in {.4,1.9,3.4}\node[right,font=\footnotesize,inner sep=2pt] at (\x,.55) {3 cm};\end{pic}\par\vspace{2pt}the same gap everywhere}{3 cm, 3 cm, 3 cm\par\vspace{7pt}{\Large parallel}}
+
+\begin{definitions}
+\defn{Parallel lines}{Lines that stay the same distance apart. They never meet. ``Lines in the same plane that never intersect.''}{Archimedes Standards}
+\defn{Perpendicular lines}{Lines that make a square corner. ``Lines that intersect at a right angle (90 degrees).''}{Archimedes Standards}
+\defn{Horizontal and vertical}{Horizontal goes flat across, like the floor. Vertical goes straight up, like a flagpole.}{}
+\end{definitions}
+
+\key{Same gap all along: \textbf{parallel} ($\parallel$). Square corner: \textbf{perpendicular} ($\perp$).}
+
+\skill{Horizontal and vertical}
+\exfig{Which line is horizontal? Which is vertical?}{
+\text{ground: horizontal} & Flat across\\
+\text{flagpole: vertical} & Straight up and down}{\begin{pic}\draw[line width=1.6pt] (0,0)--(4,0);\draw[line width=1.6pt] (1.2,0)--(1.2,2.2);\draw[fill=leaf!60] (1.2,1.5) rectangle (2.3,2.2);\node[below] at (2.8,0) {ground};\node[left] at (1.2,1) {pole};\end{pic}}
+\exfig{Look at the door. Name the top edge and the side edge.}{
+\text{top edge: horizontal} & It goes across.\\
+\text{side edge: vertical} & It goes up and down.}{\begin{pic}\draw[fill=sun!50] (0,0) rectangle (1.1,2.1);\fill (.92,1) circle (1.6pt);\draw (-.8,0)--(1.9,0);\node[above] at (.55,2.1) {top};\node[right] at (1.1,1.3) {side};\end{pic}}
+
+\skill{Parallel lines}
+\exfig{Which pair is parallel?}{
+\text{(a): the same gap} & Parallel\\
+\text{(b): the gap gets smaller} & They will meet. Not parallel.}{\begin{pic}\begin{scope}[rotate=20]\draw[line width=1.1pt] (0,0)--(1.9,0) (0,.6)--(1.9,.6);\end{scope}\draw[line width=1.1pt] (3,0)--(4.8,.45) (3,1.25)--(4.8,.85);\node at (.9,-.35) {(a)};\node at (3.9,-.35) {(b)};\end{pic}}
+\exfig{How many pairs of parallel sides has a regular hexagon?}{
+\text{bottom and top} & Same color, same direction\\
+\text{two more pairs} & Look across the shape.\\
+\text{3 pairs} & }{\begin{pic}\foreach \a/\k in {240/rose!80!black,300/leaf!80!black,0/navy,60/rose!80!black,120/leaf!80!black,180/navy}\draw[\k,line width=2pt] (\a:1.1)--({\a+60}:1.1);\end{pic}}
+\ex{Two rails of a train track are 1.4 m apart here. How far apart are they 1 km away?}{
+\text{the rails are parallel} & Trains need the same gap.\\
+1.4\m & }
+
+\skill{Perpendicular lines}
+\exfig{Are these lines perpendicular?}{
+\text{Put a page corner on it.} & The corner fits exactly.\\
+\text{(a) yes} & Lines may be turned.\\
+\text{(b) no} & The corner is too wide.}{\begin{pic}\begin{scope}[shift={(1,.8)},rotate=30]\draw[line width=1.1pt] (-1,0)--(1,0) (0,-.9)--(0,.9);\rmark{(0,0)}\end{scope}\begin{scope}[shift={(3.6,.8)}]\draw[line width=1.1pt] (180:1)--(0:1) (240:.95)--(60:.95);\end{scope}\node at (1,-.5) {(a)};\node at (3.6,-.5) {(b)};\end{pic}}
+\exfig{In rectangle ABCD, name two parallel sides and two perpendicular sides.}{
+AB\parallel DC & Opposite sides\\
+AB\perp BC & They meet at the square corner B.}{\begin{pic}\draw[fill=sky!40] (0,0) rectangle (3,1.6);\node[below left,inner sep=1pt] at (0,0) {A};\node[below right,inner sep=1pt] at (3,0) {B};\node[above right,inner sep=1pt] at (3,1.6) {C};\node[above left,inner sep=1pt] at (0,1.6) {D};\draw[thin] (2.76,0)|-(3,.24);\end{pic}}
+\exfig{Look at the letters E, L and V. Where are the parallel and perpendicular lines?}{
+\text{E: both kinds} & 3 parallel arms, square corners\\
+\text{L: perpendicular} & One square corner\\
+\text{V: neither} & A sharp corner}{\begin{pic}[line width=2.2pt]\draw (.9,0)--(0,0)--(0,1.4)--(.9,1.4) (0,.7)--(.75,.7);\draw (1.7,1.4)--(1.7,0)--(2.6,0);\draw (3.2,1.4)--(3.75,0)--(4.3,1.4);\end{pic}}
+
+\skill{Special shapes}
+\exfig{Is a square a rectangle? Is every rectangle a square?}{
+\text{square: 4 square corners} & So it is a rectangle too.\\
+\text{a 3 by 2 rectangle} & Its sides are not all equal.\\
+\text{not every rectangle} & So it is not a square.}{\begin{pic}\draw[fill=sun!50] (0,0) rectangle (1.2,1.2);\draw[fill=leaf!45] (2,0) rectangle (3.8,1.2);\node[below] at (.6,0) {2 by 2};\node[below] at (2.9,0) {3 by 2};\end{pic}}
+\exfig{How many pairs of parallel sides has each shape?}{
+\text{parallelogram: 2 pairs} & Arrows mark parallel sides.\\
+\text{trapezoid: 1 pair} & The slanting sides would meet.}{\begin{pic}[mid/.style={decoration={markings,mark=at position .56 with {\arrow{Stealth[length=5pt]}}},postaction={decorate}},midd/.style={decoration={markings,mark=at position .5 with {\arrow{Stealth[length=5pt]}},mark=at position .66 with {\arrow{Stealth[length=5pt]}}},postaction={decorate}}]\fill[sky!40] (0,0)--(1.6,0)--(2.1,1.1)--(.5,1.1)--cycle;\draw[mid] (0,0)--(1.6,0);\draw[mid] (.5,1.1)--(2.1,1.1);\draw[midd] (0,0)--(.5,1.1);\draw[midd] (1.6,0)--(2.1,1.1);\fill[rose!40] (2.7,0)--(4.9,0)--(4.2,1.1)--(3.1,1.1)--cycle;\draw (2.7,0)--(3.1,1.1) (4.9,0)--(4.2,1.1);\draw[mid] (2.7,0)--(4.9,0);\draw[mid] (3.1,1.1)--(4.2,1.1);\end{pic}}
+
+\sayit{Parallel lines never meet. Perpendicular lines meet in a square corner.}
+\words{square corner = right angle = $90^\circ$.}
+\world{Tokyo, Japan}{bullet-train}{A fast train runs on straight rails. Under the rails lie wooden or concrete bars called ties. Are the two rails parallel or perpendicular? What about a rail and a tie?}{The two rails are parallel. A rail and a tie are perpendicular.}
+\storynote{Euclid was a Greek teacher in Alexandria, Egypt, about 2,300 years ago. In his famous book he said what parallel lines are: straight lines in a flat surface that never meet, however far you draw them.}{Carpenters test every corner of a door for a right angle. If the corner is wrong, the door sticks.}
+\helper{Make a ``right-angle checker'': fold any paper twice to get a square corner. Walk round the room and test corners with it. Lines on a slant can be parallel or perpendicular too.}
+
+\begin{practice}
+\pr{Is a flagpole horizontal or vertical?}{vertical}
+\pr{Is the top of a table horizontal or vertical?}{horizontal}
+\pr{Parallel, perpendicular or neither?\pp{\begin{pic}\begin{scope}[rotate=-15]\draw[line width=1.1pt] (0,.4)--(1.5,.4) (0,.9)--(1.5,.9);\end{scope}\begin{scope}[shift={(3,.5)},rotate=20]\draw[line width=1.1pt] (-.7,0)--(.7,0) (0,-.7)--(0,.7);\end{scope}\draw[line width=1.1pt] (4.6,0)--(6,.9) (4.6,.9)--(6,.5);\node at (.85,-.5) {(a)};\node at (3,-.5) {(b)};\node at (5.3,-.5) {(c)};\end{pic}}}{(a) parallel (b) perpendicular (c) neither}
+\pr{The two long edges of a ruler: parallel or perpendicular?}{parallel}
+\pr{The top edge and the side edge of a door: parallel or perpendicular?}{perpendicular}
+\pr{How many right angles has a rectangle?}{4}
+\pr{How many pairs of parallel sides has a square?}{2}
+\pr{Name a side parallel to PS. Name a side perpendicular to PQ.\pp{\begin{pic}\draw[fill=leaf!40] (0,0) rectangle (3,1.4);\node[below left,inner sep=1pt] at (0,0) {P};\node[below right,inner sep=1pt] at (3,0) {Q};\node[above right,inner sep=1pt] at (3,1.4) {R};\node[above left,inner sep=1pt] at (0,1.4) {S};\end{pic}}}{QR is parallel to PS; PS or QR is perpendicular to PQ}
+\pr{Is a rectangle 6 cm by 6 cm a square?}{Yes}
+\pr{Is a rectangle 9 cm by 5 cm a square?}{No}
+\pr{How many pairs of parallel sides has a trapezoid?}{1}
+\pr{Which of the letters H, L, V, Z have parallel lines?}{H and Z}
+\pr{Name two vertical things in your classroom.}{Many answers: door edge, table leg, corner of two walls}
+\pr{Line $a$ is parallel to line $b$. Line $b$ is perpendicular to line $c$. What can you say about $a$ and $c$?}{They are perpendicular.}
+\end{practice}

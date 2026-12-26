@@ -22,3 +22,5 @@ f=x**3+3*x-2; assert (e(f,0),e(f,1))==(-2,2)
 f=x**3-x-4; assert (e(f,1),e(f,2))==(-4,2)
 # 15: graph drawn from (x+2)(x-1)^2, y-intercept 2. 16: graph passes through (1,2):
 assert e((x+2)*(x-1)**2,0)==2 and solve(e(a*x*(x+1)*(x-2),1)-2,a)==[-1]
+# added examples
+assert Z(x**4-9*x**2)=={0:2,3:1,-3:1} and Z((x+5)*(x-2))=={-5:1,2:1} and solve(e(a*(x+1)**2*(x-2),0)+4,a)==[2]

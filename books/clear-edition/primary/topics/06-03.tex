@@ -1,0 +1,75 @@
+\topic{6.3}{Multiplying Decimals}
+% picture helpers for this part of the book
+\providecommand{\fl}{\lineskiplimit=2pt\lineskip=4pt\relax}
+\providecommand{\ffpv}[4][1.42]{\begin{tikzpicture}\foreach \h [count=\i from 0] in {#2}{\draw[navy,fill=orange!15] ({\i*#1},0) rectangle ++(#1,.5) node[midway,font=\sffamily\tiny\bfseries]{\h};}\foreach \d [count=\i from 0] in {#3}{\draw[navy] ({\i*#1},-.75) rectangle ++(#1,.75) node[midway,font=\large]{\d};}\fill[c4] ({#4*#1},-.55) circle (.09);\end{tikzpicture}}
+\providecommand{\ffdsq}[3][.27]{\begin{tikzpicture}[x=#1cm,y=#1cm,baseline=(current bounding box.center)]\fill[sun!70] (0,0) rectangle (#2,10);\fill[leaf] (0,10) rectangle (#2,10-#3);\draw[navy!50,very thin,step=1] (0,0) grid (10,10);\draw[navy,thick] (0,0) rectangle (10,10);\end{tikzpicture}}
+
+\cpa{Get a ruler. Draw a line of 1.2 cm. Draw another, end to end, and another. Measure all three together.}{\begin{tikzpicture}[font=\small]\draw[sky!80!navy,line width=3pt] (0,.55)--(1.2,.55);\draw[sun!90!navy,line width=3pt] (1.2,.55)--(2.4,.55);\draw[leaf!90!navy,line width=3pt] (2.4,.55)--(3.6,.55);\draw[navy,thick,fill=sun!20] (-.2,-.7) rectangle (4.3,.3);\foreach \i in {0,...,40}{\pgfmathtruncatemacro{\m}{mod(\i,10)}\pgfmathtruncatemacro{\v}{div(\i,10)}\ifnum\m=0\draw[navy] (.1*\i,.3)--(.1*\i,-.1) node[below]{\v};\else\draw[navy,thin] (.1*\i,.3)--(.1*\i,.12);\fi}\end{tikzpicture}\par\vspace{4pt}3 lines of 1.2 cm}{$1.2+1.2+1.2=3.6$\par\vspace{7pt}{\large$3\times 1.2=3.6$}}
+
+\begin{definitions}
+\defn{Decimal places}{How many digits come after the point. 0.6 has 1. 0.07 has 2. 5 has 0.}{}
+\end{definitions}
+
+\key{Multiply as if there are no points. Then count the decimal places in both numbers, and give the answer that many.}
+
+\skill{A decimal times a whole number}
+\exfig{$4\times 0.2$}{
+4\times 2=8 & 4 lots of 2 tenths are 8 tenths.\\
+4\times 0.2=0.8 & One decimal place}{\begin{tikzpicture}\foreach \g/\k in {0/sun,1/sky,2/sun,3/sky}\fill[\k] (1.04*\g,0) rectangle ++(1.04,.5);\draw[navy,thick] (0,0) rectangle (5.2,.5);\foreach \i in {1,...,9}\draw[navy] (.52*\i,0)--(.52*\i,.5);\end{tikzpicture}}
+\exfig{$3.2\times 4$}{
+32\times 4=128 & Forget the point. Multiply.\\
+1+0=1 & 3.2 has 1 decimal place. 4 has none.\\
+12.8 & Count 1 place from the right.}{{\large$\begin{array}{r}3.2\\\times\;\phantom{3.}4\\\hline 12.8\end{array}$}}
+\exfig{One notebook costs \$1.35. What do 6 notebooks cost?}{
+135\times 6=810 & Forget the point. Multiply.\\
+1.35\times 6=8.10 & 2 decimal places\\
+\text{\$}8.10 & Say ``8 dollars 10 cents''.}{\barunits[.95]{6}{sky!60}{1.35}}
+
+\skill{Times 10 and times 100}
+\exfig{$3.25\times 10$}{
+3.25\times 10=32.5 & Every digit moves 1 place to the left.\\
+\text{3 ones}\to\text{3 tens} & Each digit is worth 10 times more.}{\ffpv{Tens,Ones,Tenths,Hundredths}{,3,2,5}{2}\par\vspace{2pt}{\small$\times 10$}\par\vspace{2pt}\ffpv{Tens,Ones,Tenths,Hundredths}{3,2,5,}{2}}
+\ex{$3.25\times 100$}{
+3.25\times 100=325 & Every digit moves 2 places to the left.}
+
+\skill{A decimal times a decimal}
+\exfig{$0.3\times 0.4$}{
+3\times 4=12 & 12 small squares are green.\\
+1+1=2 & 0.3 has 1 place. 0.4 has 1 place.\\
+0.12 & 12 hundredths}{\ffdsq{3}{4}}
+\exfig{$0.5\times 0.6$}{
+5\times 6=30 & 30 small squares are green.\\
+0.30=0.3 & 2 decimal places. Then drop the last 0.}{\ffdsq{5}{6}}
+\ex{$0.6\times 0.07$}{
+6\times 7=42 & Forget the points.\\
+1+2=3 & The answer needs 3 decimal places.\\
+0.042 & Write a 0 in front of 42 to fill the gap.}
+\ex{$2.4\times 1.3$}{
+24\times 13=312 & $24\times 3=72$, $24\times 10=240$, and $72+240=312$\\
+3.12 & $1+1=2$ decimal places}
+\ex{$0.125\times 0.8$}{
+125\times 8=1{,}000 & Forget the points.\\
+0.1000=0.1 & $3+1=4$ decimal places. Drop the zeros at the end.}
+
+\sayit{Multiply first. Count the places. Put in the point.}
+\storynote{John Napier of Scotland helped to make the decimal point popular about the year 1617.}{Shops, banks and scientists all use it.}
+\world{Quito, Ecuador}{shopping-cart}{Bananas cost \$0.85 for one kilogram. A family buys 3.5 kg. How much do they pay? Round to the nearest cent.}{$85\times 35=2{,}975$. There are $2+1=3$ places: 2.975. That is about \$2.98.}
+\helper{Before the point goes in, ask, ``About how big?'' For $3.2\times 4$, think $3\times 4=12$. So 12.8 fits, and 1.28 or 128 cannot be right.}
+
+\begin{practice}
+\pr{\fl Write the multiplication and the answer for the green part.\par\vspace{6pt}\ffdsq[.25]{4}{6}}{$0.4\times 0.6=0.24$}
+\pr{\fl Write the multiplication and the answer for the green part.\par\vspace{6pt}\ffdsq[.25]{7}{3}}{$0.7\times 0.3=0.21$}
+\pr{$3\times 0.3$}{0.9}
+\pr{$0.3\times 5$}{1.5}
+\pr{$2.7\times 6$}{16.2}
+\pr{$1.45\times 3$}{4.35}
+\pr{$4.08\times 10$}{40.8}
+\pr{$3.6\times 100$}{360}
+\pr{$0.4\times 0.9$}{0.36}
+\pr{$1.2\times 1.2$}{1.44}
+\pr{$0.05\times 0.8$}{0.04}
+\pr{$3.6\times 0.25$}{0.9}
+\pr{One liter of milk costs \pounds 1.15. How much do 4 liters cost?}{\pounds 4.60}
+\pr{Cloth costs {\naira}1,250.50 for one meter. Find the cost of 3 m.}{{\naira}3,751.50}
+\pr{$27\times 34=918$. Use this to write the answer to $2.7\times 0.34$.}{0.918}
+\end{practice}

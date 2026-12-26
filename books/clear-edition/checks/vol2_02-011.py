@@ -1,5 +1,5 @@
 from vol2_ch01_02_tools import *
-ex,pr=items('02-011'); n=0
+ex,pr=items('02-011'); new=[ex.pop(i-1) for i in (4,)]; n=0
 for kind,L in(('ex',ex),('pr',pr)):
     for p,s in L:
         P=pts(p); ms=re.findall(r'\$([^$]*=[^$]*)\$',p); a=s if kind=='pr' else left(s)[-1]; n+=1
@@ -22,3 +22,5 @@ for kind,L in(('ex',ex),('pr',pr)):
             if kind=='ex': assert expr([l for l in left(s) if l.startswith('m=')][0].split('=')[1])==slope(re.search(r'\$(.*)\$',p)[1])
         else: assert p.startswith('Does') and slope(ms[0])>0 and s=='up'
 assert n==len(ex)+len(pr); print('02-011 examples',len(ex),'practice',len(pr))
+# added examples: 4, 9, 13, 17
+assert slope('y=4-3x')==-3 and norm('y=4-3x')==norm('y=-3x+4')

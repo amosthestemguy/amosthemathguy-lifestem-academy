@@ -1,0 +1,100 @@
+\input{ss/figs-11-13.tex}\topic{13.8}{Definite Integrals and the Area under a Curve}
+
+\begin{definitions}
+\defn{Definite integral}{$\displaystyle\int_a^b f(x)\,dx$: an integral from the \textbf{lower limit} $a$ to the \textbf{upper limit} $b$. The answer is a number.}{}
+\defn{Integral}{``A Riemann sum approximating the area under the curve of a function where the number of equal-width rectangles approaches infinity.''}{Archimedes Standards}
+\plain{cut the area into thin strips and add them. With more and thinner strips the total closes in on the exact area.}
+\end{definitions}
+
+\key{Integrate to get $F(x)$. Then $\displaystyle\int_a^b f(x)\,dx=\Big[F(x)\Big]_a^b=F(b)-F(a)$: \textbf{top minus bottom}. There is no $c$.\\[2pt]
+Above the $x$-axis this is the area under the curve. Below the axis it is negative.}
+
+\skill{Evaluating}
+\ex{Evaluate $\displaystyle\int_1^3 2x\,dx$.\rule[-10pt]{0pt}{26pt}}{
+\Big[x^2\Big]_1^3 & Integrate. Write the limits outside the bracket.\\
+=3^2-1^2=8 & Top limit first, then subtract the value at the bottom limit.}
+\ex{Evaluate $\displaystyle\int_0^2(3x^2+4x)\,dx$.\rule[-10pt]{0pt}{26pt}}{
+\Big[x^3+2x^2\Big]_0^2 & Integrate each term.\\
+=(8+8)-0=16 & }
+\ex{Evaluate $\displaystyle\int_{-1}^{2}(x^2-2x+5)\,dx$.\rule[-10pt]{0pt}{26pt}}{
+\left[\fr{x^3}{3}-x^2+5x\right]_{-1}^{2} & \\
+\left(\fr83-4+10\right)-\left(-\fr13-1-5\right) & Keep each value in its own brackets.\\
+=\fr{26}{3}+\fr{19}{3}=15 & }
+
+\skill{Area under a curve}
+\exfig{Estimate the area under $y=x^2$ from $x=0$ to $x=2$ with 4 strips. Then find it exactly.}{
+0.5\times(0.25+1+2.25+4) & Width 0.5. Heights at the right-hand sides\\
+=3.75 & Too big: the strips stick out.\\
+20\text{ strips give }2.87 & Closer\\
+\left[\fr{x^3}{3}\right]_0^2=\fr83 & Exact: about 2.67\\
+\fr83\text{ square units} & }{\zcg[5cm]{-.3}{2.5}{-.5}{4.8}{1,2}{1,4}{\foreach\x in{0,.5,1,1.5}{\pgfmathsetmacro\h{(\x+.5)^2}\pgfmathsetmacro\r{\x+.5}\edef\zz{\noexpand\filldraw[fill=zca!22,draw=zca](axis cs:\x,0)rectangle(axis cs:\r,\h);}\zz}\addplot[domain=0:2.1]{x^2};}}
+\exfig{Find the area under $y=x^2+1$ from $x=1$ to $x=3$.}{
+\int_1^3(x^2+1)\,dx & The curve is above the axis.\\
+=\left[\fr{x^3}{3}+x\right]_1^3 & \\
+=(9+3)-\left(\fr13+1\right) & \\
+=10\tfrac23\text{ square units} & }{\zcg[5cm]{-.5}{3.8}{-1.3}{11}{1,3}{2,10}{\addplot[draw=none,fill=zca!22,domain=1:3]{x^2+1}\closedcycle;\addplot[domain=-.4:3.1]{x^2+1};\draw[zca](axis cs:1,0)--(axis cs:1,2)(axis cs:3,0)--(axis cs:3,10);}}
+\exfig{Find the area enclosed by $y=6x-x^2$ and the $x$-axis.}{
+x(6-x)=0:\ x=0,\ 6 & Where the curve meets the axis: these are the limits.\\
+\left[3x^2-\fr{x^3}{3}\right]_0^6 & \\
+=108-72=36 & \\
+36\text{ square units} & }{\zcg[4.8cm]{-.9}{7.3}{-2.2}{11}{3,6}{9}{\addplot[draw=none,fill=zca!22,domain=0:6]{6*x-x^2}\closedcycle;\addplot[domain=-.3:6.3]{6*x-x^2};}}
+
+\skill{Below the axis}
+\exfig{Find the area enclosed by $y=x^2-4x$ and the $x$-axis.}{
+x(x-4)=0:\ x=0,\ 4 & Limits\\
+\left[\fr{x^3}{3}-2x^2\right]_0^4 & \\
+=\fr{64}{3}-32=-\fr{32}{3} & Negative: the region is below the axis.\\
+\fr{32}{3}\text{ square units} & An area is positive. Drop the sign.}{\zcg[4.8cm]{-1}{5.4}{-5}{3.6}{2,4}{-4}{\addplot[draw=none,fill=zca!22,domain=0:4]{x^2-4*x}\closedcycle;\addplot[domain=-.6:4.6]{x^2-4*x};}}
+\exfig{Find the total area between $y=x-2$ and the $x$-axis from $x=0$ to $x=5$.}{
+\left[\fr{x^2}{2}-2x\right]_0^2=-2 & The line crosses the axis at 2. Take each side alone.\\
+\left[\fr{x^2}{2}-2x\right]_2^5=4.5 & $2.5-(-2)$\\
+2+4.5=6.5 & Add the sizes. One integral from 0 to 5 gives only 2.5.\\
+6.5\text{ square units} & }{\zcg[4.6cm]{-.8}{6}{-2.8}{4}{2,5}{-2,3}{\addplot[draw=none,fill=zca!22,domain=0:5,samples=51]{x-2}\closedcycle;\addplot[domain=-.4:5.5,samples=2]{x-2};\draw[zca](axis cs:5,0)--(axis cs:5,3)(axis cs:0,0)--(axis cs:0,-2);}}
+
+\exfig{Find the area between the line $y=2x$ and the curve $y=x^2$.}{
+x^2=2x:\ x=0,\ 2 & They meet where the $y$-values are equal.\\
+\int_0^2(2x-x^2)\,dx & Top graph minus bottom graph\\
+=\left[x^2-\fr{x^3}{3}\right]_0^2 & \\
+=4-\fr83=\fr43\text{ square units} & }{\zcg[4.8cm]{-.6}{2.9}{-.9}{5.2}{1,2}{4}{\addplot[draw=none,fill=zca!22,domain=0:2]{2*x-x^2+x^2}--(axis cs:2,4);\addplot[draw=none,fill=zca!22,domain=0:2]{x^2};\addplot[domain=-.5:2.2]{x^2};\addplot[domain=-.3:2.4,samples=2]{2*x};}}
+
+\skill{Using definite integrals}
+\ex{$\displaystyle\int_0^k(2x+1)\,dx=12$ and $k$ is positive. Find $k$.\rule[-10pt]{0pt}{26pt}}{
+\Big[x^2+x\Big]_0^k=k^2+k & \\
+k^2+k-12=(k+4)(k-3)=0 & Make it equal to 12.\\
+k=3 & $k$ is positive.}
+\ex{A car's velocity is $v=12t-t^2$ m/s. How far does it travel from $t=0$ to $t=6$ s?}{
+\int_0^6(12t-t^2)\,dt=\left[6t^2-\fr{t^3}{3}\right]_0^6 & Distance is the area under the velocity--time graph.\\
+=216-72=144\text{ m} & }
+\ex{(WAEC style) The curve $y=(x-1)(5-x)$ meets the $x$-axis at $P$ and $Q$. Find (a) the coordinates of $P$ and $Q$, (b) the area enclosed by the curve and the $x$-axis.}{
+P(1,0),\ Q(5,0) & (a) $y=0$\\
+y=-x^2+6x-5 & Remove the brackets.\\
+\left[-\fr{x^3}{3}+3x^2-5x\right]_1^5 & \\
+\fr{25}{3}-\left(-\fr73\right)=\fr{32}{3} & $-\frac{125}{3}+75-25=\frac{25}{3}$ and $-\frac13+3-5=-\frac73$\\
+10\tfrac23\text{ square units} & (b)}
+
+\world{Cairo, Egypt}{classical-building}{An arched gateway has the shape $y=4-x^2$ in metres, with the ground along the $x$-axis. A glass door will fill it. How much glass is needed?}{The arch meets the ground at $x=-2$ and $x=2$. Area $=\left[4x-\frac{x^3}{3}\right]_{-2}^{2}=\frac{16}{3}+\frac{16}{3}=\frac{32}{3}$, about 10.7 m$^2$.}
+\storynote{About 250 BC Archimedes of Syracuse found the area cut from a parabola by a straight line. He filled it with triangles, then smaller triangles, and proved that the total is $\frac43$ of the first triangle. That was nearly 1900 years before calculus.}{Doctors find the area under a graph of the medicine in the blood. It shows how much the body has taken in.}
+
+\begin{practice}
+\zch{\textbf{Evaluate.}}
+\pr{$\displaystyle\int_0^3 2x\,dx$}{9}
+\pr{$\displaystyle\int_1^2 6x^2\,dx$}{14}
+\pr{$\displaystyle\int_2^5 4\,dx$}{12}
+\pr{$\displaystyle\int_0^2(x^3+1)\,dx$}{6}
+\pr{$\displaystyle\int_{-1}^{1}(3x^2-2x)\,dx$}{2}
+\pr{$\displaystyle\int_1^3\frac{6}{x^2}\,dx$}{4}
+\zch{\textbf{Find the area.}}
+\pr{Under $y=3x^2$ from $x=0$ to $x=2$}{8 square units}
+\pr{Under $y=2x+5$ from $x=1$ to $x=4$}{30 square units}
+\pr{Enclosed by $y=3x-x^2$ and the $x$-axis}{4.5 square units}
+\pr{Enclosed by $y=9-x^2$ and the $x$-axis}{36 square units}
+\pr{Enclosed by $y=x^2-2x$ and the $x$-axis}{$\frac43$ square units}
+\pr{The shaded region.\\[2pt]\zcg[4.2cm]{-.6}{3.6}{-1.2}{6}{1,2,3}{4}{\addplot[draw=none,fill=zca!22,domain=1:2]{4*x-x^2}\closedcycle;\addplot[domain=-.1:3.3]{4*x-x^2};\node[font=\scriptsize,anchor=south]at(axis cs:2.6,4.1){$y=4x-x^2$};}}{$\frac{11}{3}$ square units}
+\pr{Between $y=x-1$ and the $x$-axis from $x=0$ to $x=3$ (total area)}{2.5 square units}
+\zch{\textbf{Answer these.}}
+\pr{$\displaystyle\int_0^k 6x\,dx=48$ and $k>0$. Find $k$.}{4}
+\pr{$v=3t^2+2$ m/s. Find the distance travelled from $t=1$ to $t=3$.}{30 m}
+\pr{Estimate the area under $y=x^2$ from 0 to 3 with 3 strips, using the heights at the right-hand sides. What is the exact area?}{14; 9}
+\pr{(WAEC style) The curve $y=x^2-5x+4$ meets the $x$-axis at two points. Find (a) the two points, (b) the area enclosed by the curve and the $x$-axis.}{(a) $(1,0)$, $(4,0)$ (b) 4.5 square units}
+\pr{(JAMB style) $\displaystyle\int_0^1(4x^3-2x)\,dx$ is \opts{0}{1}{2}{10}}{A, 0}
+\end{practice}

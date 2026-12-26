@@ -13,3 +13,6 @@ assert sqrt(1-R(1,9))==2*sqrt(2)/3 and sqrt(1-R(1,9))*3==2*sqrt(2)
 assert [10*S(pi/6),10*C(pi/6),14*S(pi/4),14*C(pi/4),6/C(pi/3)]==[5,5*sqrt(3),7*sqrt(2),7*sqrt(2),12]
 assert [round(v,2) for v in(10*sin(r(40)),7/tan(r(42)),16*sin(r(72)),50*tan(r(62)))]==[6.43,7.77,15.22,94.04] and round(120/tan(r(8)))==854
 assert [round(v,1) for v in(120*sin(r(48)),120*cos(r(48)),3/sin(r(5)),two(60,30,45))]==[89.2,80.3,34.4,82.0]
+# added examples
+import math as _m
+assert round(2/_m.sin(_m.radians(6)),2)==19.13 and abs(16*_m.sin(_m.radians(60))-8*3**.5)<1e-9 and abs(16*_m.cos(_m.radians(60))-8)<1e-9

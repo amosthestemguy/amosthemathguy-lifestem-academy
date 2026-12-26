@@ -16,3 +16,5 @@ assert rng(7,11)==(4,18) and rng(9,14)==(5,23) and rng(6,6)==(0,12) and [i for i
 assert iv(2*x<20,4*x>20)==Interval.open(5,10)
 v=solve(2*x+3*x-10+x+40-180,x)[0];assert (v,2*v,3*v-10,v+40)==(25,50,65,65)
 # Example 12 is a proof, checked by hand
+# Added examples (numbers above are from before they were added):
+assert tri(6,6,11) and not tri(4,7,12) and rng(5,3)==(2,8)

@@ -9,3 +9,6 @@ P=[(s(0),0),(c(1),0),(s(sqrt(2)/2),pi/4),(c(sqrt(3)/2),pi/6),(t(-1),-pi/4),(s(-F
 assert all(eq(a,b) for a,b in E+P)
 assert not s(2).is_real
 for x in (F(1,7),F(3,5),F(9,10)): assert eq(tan(c(x)),sqrt(1-x**2)/x) and eq(cos(s(x)),sqrt(1-x**2)) and eq(cos(s(-x)),sqrt(1-x**2))
+# added examples
+import sympy as sp
+assert sp.acos(-sp.sqrt(3)/2)==5*sp.pi/6 and sp.asin(sp.sin(4*sp.pi/3))==-sp.pi/3 and sp.simplify(sp.cos(sp.atan(2))-sp.sqrt(5)/5)==0

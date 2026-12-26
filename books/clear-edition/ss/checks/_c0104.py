@@ -15,7 +15,7 @@ def arg(s,i):
         if d==0: return s[i+1:j-1],j
 class T:
     def __init__(t,n):
-        s=open(f'{H}/../topics/{n}.tex').read(); s=re.sub(r'\\rule\[[^\]]*\]\{[^}]*\}\{[^}]*\}','',s); t.ex=[];t.pr=[];t.s=s
+        s=open(f'{H}/../topics/{n}.tex').read(); s=re.sub(r'\\rule\[[^\]]*\]\{[^}]*\}\{[^}]*\}','',s).replace('{-}','-'); t.ex=[];t.pr=[];t.s=s
         for m in re.finditer(r'\\(exfig|ex|pr)\{',s):
             a,i=arg(s,m.end()-1); b,i=arg(s,i); (t.pr if m[1]=='pr' else t.ex).append((a,b))
         t.w=[]
@@ -65,7 +65,7 @@ class T:
                     fs=set().union(*[z.free_symbols for z in v]); ident=piece.strip().startswith('=') or not fs
                     if ident:
                         for z in v[1:]:
-                            d=v[0]-z; d=simplify(d) if d.free_symbols else (0 if abs(N(d))<1e-12*max(1,abs(N(z))) else d); ok=d==0 or (not d.free_symbols and (r'\approx' in piece or '.' in piece) and abs(N(d))<=.011*max(1,abs(N(z))))
+                            d=v[0]-z; d=simplify(d) if d.free_symbols else (0 if d==0 or abs(N(d))<1e-12*max(1,abs(N(z))) else d); ok=d==0 or (not d.free_symbols and (r'\approx' in piece or '.' in piece) and abs(N(d))<=.011*max(1,abs(N(z))))
                             assert ok,('line not true',q,r)
                         n+=1
                     prev=v[-1] if ident else None
@@ -73,7 +73,7 @@ class T:
 def tex(s):
     s=re.sub(r'\\pmod(\{[^}]*\}| ?\w)','',s)
     s=re.sub(r'\\(?:d|t)frac',r'\\frac',s); s=s.replace('{,}','').replace(r'\left','').replace(r'\right','').replace(r'\,','').replace(r'\;','').replace(r'\naira','').replace(r'\%','').replace(r'\degree','')
-    s=re.sub(r'\\text\{[^}]*\}','',s); s=re.sub(r'\\cancel',r'',s)
+    s=s.replace('{-}','-'); s=re.sub(r'\\text\{[^}]*\}','',s); s=re.sub(r'\\cancel',r'',s)
     s=re.sub(r'\\frac(\d)(\d)',r'\\frac{\1}{\2}',s)
     s=re.sub(r'\\sqrt\s*(\w)',r'\\sqrt{\1}',s)
     s=s.replace(r'\cdot','*').replace(r'\times','*').replace(r'\div','/').replace('[','(').replace(']',')') if r'\sqrt[' not in s else s.replace(r'\cdot','*').replace(r'\times','*').replace(r'\div','/')

@@ -1,0 +1,111 @@
+\chap{10}{Mensuration and the Earth as a Sphere}
+\topic{10.1}{Mensuration: Arcs and Sectors}
+
+\begin{definitions}
+\defn{Mensuration}{The part of mathematics that measures lengths, areas and volumes.}{}
+\defn{Arc}{Part of the circumference of a circle.}{}
+\defn{Sector}{``A sector of a circle is the figure which, when an angle is constructed at the center of the circle, is contained by the straight lines containing the angle and the circumference cut off by them.''}{Euclid, \emph{Elements}, Book III, Def.\ 10}
+\plain{a slice of the circle, with two radii and an arc as its edges.}
+\defn{Slant height of a cone}{The straight distance from the tip of the cone to the edge of its base.}{}
+\end{definitions}
+
+\key{A sector with angle $\theta$ is the fraction $\dfrac{\theta}{360}$ of the circle. So the arc is that fraction of $2\pi r$, and the area is that fraction of $\pi r^2$.}
+
+\textbf{Take $\pi=\frac{22}{7}$ unless the question says something else.}
+
+\skill{Length of an arc}
+\key{Arc $=\dfrac{\theta}{360}\times 2\pi r$}
+\exfig{The radius is 7 cm and the angle is $90^\circ$. Find the length of the arc.}{
+\rule[-12pt]{0pt}{30pt}\dfrac{90}{360}\times 2\times\dfrac{22}7\times 7 & Put $\theta=90$ and $r=7$ in the formula.\\
+\rule[-12pt]{0pt}{30pt}=\dfrac14\times 44 & The whole circumference is 44 cm.\\
+=11\text{ cm} & A quarter of it}{\begin{tikzpicture}[font=\small,scale=1]
+\draw[rulec](0,0)circle[radius=1.6];\coordinate(O)at(0,0);\coordinate(A)at(0:1.6);\coordinate(B)at(90:1.6);\fill[navy,fill opacity=.1](O)--(A)arc[start angle=0,end angle=90,radius=1.6]--cycle;\draw[navy,thick](A)--(O)--(B);\draw[orange,very thick](A)arc[start angle=0,end angle=90,radius=1.6];\draw pic[draw=navy,angle radius=6pt]{right angle=A--O--B};\node[below] at (.8,0){7 cm};\node[orange] at (45:1.95){?};\end{tikzpicture}}
+\exfig{The radius is 21 cm and the angle is $120^\circ$. Find the length of the arc.}{
+\rule[-12pt]{0pt}{30pt}\dfrac{120}{360}\times 2\times\dfrac{22}7\times 21 & $\theta=120$, $r=21$\\
+\rule[-12pt]{0pt}{30pt}=\dfrac13\times 132 & $2\times 22\times 3=132$\\
+=44\text{ cm} & }{\begin{tikzpicture}[font=\small,scale=1]
+\draw[rulec](0,0)circle[radius=1.6];\coordinate(O)at(0,0);\coordinate(A)at(30:1.6);\coordinate(B)at(150:1.6);\fill[navy,fill opacity=.1](O)--(A)arc[start angle=30,end angle=150,radius=1.6]--cycle;\draw[navy,thick](A)--(O)--(B);\draw[orange,very thick](A)arc[start angle=30,end angle=150,radius=1.6];\draw pic["$120^\circ$",draw=orange,thick,angle radius=9pt,angle eccentricity=2,font=\small]{angle=A--O--B};\node[below right=0pt and -4pt] at (30:.75){21};\node[orange] at (90:1.85){?};\end{tikzpicture}}
+\ex{The radius is 10.5 cm and the angle is $300^\circ$. Find the length of the arc.}{
+\rule[-12pt]{0pt}{30pt}\frac{300}{360}\times 2\times\frac{22}7\times 10.5=\frac56\times 66=55\text{ cm} & The rule works for a reflex angle too.}
+
+\skill{Area of a sector}
+\key{Area $=\dfrac{\theta}{360}\times\pi r^2$. It is also $\frac12\times r\times$ arc.}
+\exfig{The radius is 14 cm and the angle is $45^\circ$. Find the area of the sector.}{
+\rule[-12pt]{0pt}{30pt}\dfrac{45}{360}\times\dfrac{22}7\times 14\times 14 & Put $\theta=45$ and $r=14$ in the formula.\\
+\rule[-12pt]{0pt}{30pt}=\dfrac18\times 616 & The whole circle is 616 square cm.\\
+=77\text{ square cm} & One eighth of it}{\begin{tikzpicture}[font=\small,scale=1]
+\draw[rulec](0,0)circle[radius=1.6];\coordinate(O)at(0,0);\coordinate(A)at(0:1.6);\coordinate(B)at(45:1.6);\fill[orange,fill opacity=.2](O)--(A)arc[start angle=0,end angle=45,radius=1.6]--cycle;\draw[navy,thick](A)--(O)--(B);\draw[navy,thick](A)arc[start angle=0,end angle=45,radius=1.6];\draw pic["$45^\circ$",draw=orange,thick,angle radius=14pt,angle eccentricity=2.05,font=\small]{angle=A--O--B};\node[below] at (.8,0){14 cm};\end{tikzpicture}}
+\ex{The radius is 6 cm and the angle is $150^\circ$. Find the area. Leave $\pi$ in the answer. Then use $\pi=3.142$.}{
+\rule[-12pt]{0pt}{30pt}\frac{150}{360}\times\pi\times 36 & $\frac{150}{360}=\frac5{12}$\\
+=15\pi\text{ square cm} & This is the exact answer.\\
+\approx 47.1\text{ square cm} & $15\times 3.142=47.13$}
+\ex{(JAMB style) The arc of a sector is 12 cm long and the radius is 5 cm. Find the area.}{
+\rule[-12pt]{0pt}{30pt}\frac12\times 5\times 12=30\text{ square cm} & $\frac12\times r\times$ arc. The angle is not needed.}
+
+\skill{Find the angle or the radius}
+\ex{An arc 11 cm long is in a circle of radius 14 cm. Find the angle at the centre.}{
+\rule[-12pt]{0pt}{30pt}\frac{\theta}{360}\times 88=11 & The circumference is $2\times\frac{22}7\times 14=88$.\\
+\rule[-12pt]{0pt}{30pt}\theta=\frac{11\times 360}{88} & Multiply by 360 and divide by 88.\\
+=45^\circ & }
+\ex{A sector has area 462 square cm and radius 21 cm. Find its angle.}{
+\rule[-12pt]{0pt}{30pt}\frac{\theta}{360}\times 1{,}386=462 & The whole circle is $\frac{22}7\times 21^2=1{,}386$.\\
+\rule[-12pt]{0pt}{30pt}\theta=\frac{462\times 360}{1{,}386}=120^\circ & }
+\ex{An arc of 22 cm makes an angle of $60^\circ$ at the centre. Find the radius.}{
+\rule[-12pt]{0pt}{30pt}\frac{60}{360}\times\frac{44}7\times r=22 & Put in what you know.\\
+\rule[-12pt]{0pt}{30pt}\frac{22}{21}\,r=22 & $\frac16\times\frac{44}7=\frac{22}{21}$\\
+r=21\text{ cm} & }
+
+\skill{Perimeter of a sector}
+\key{Perimeter $=$ arc $+\,2r$. Do not forget the two radii.}
+\exfig{The radius is 14 cm and the angle is $90^\circ$. Find the perimeter of the sector.}{
+\rule[-12pt]{0pt}{30pt}\text{Arc}=\dfrac14\times 88=22 & A quarter of the circumference\\
+22+14+14 & Add both radii.\\
+=50\text{ cm} & }{\begin{tikzpicture}[font=\small,scale=1.1]
+\coordinate(O)at(0,0);\coordinate(A)at(0:1.8);\coordinate(B)at(90:1.8);\draw[orange,very thick,fill=orange,fill opacity=.1](O)--(A)arc[start angle=0,end angle=90,radius=1.8]--cycle;\draw pic[draw=navy,angle radius=6pt]{right angle=A--O--B};\node[below] at (.9,0){14};\node[left] at (0,.9){14};\node at (45:2.1){22};\end{tikzpicture}}
+\ex{(WAEC style) The perimeter of a sector is 64 cm and the radius is 21 cm. Find the angle.}{
+64-42=22 & Take away the two radii. This leaves the arc.\\
+\rule[-12pt]{0pt}{30pt}\frac{\theta}{360}\times 132=22 & The circumference is 132 cm.\\
+\theta=60^\circ & }
+
+\skill{A cone from a sector}
+\key{Join the two straight edges. The radius of the sector becomes the \textbf{slant height} $l$. The arc becomes the circumference of the base, so $\dfrac{r}{l}=\dfrac{\theta}{360}$.}
+\exfig{A sector of radius 10 cm and angle $216^\circ$ is bent to make a cone. Find the radius and the height of the cone.}{
+\rule[-12pt]{0pt}{30pt}\dfrac r{10}=\dfrac{216}{360} & Slant height $l=10$\\
+r=6\text{ cm} & \\
+h^2=10^2-6^2=64 & Pythagoras' theorem in the cone\\
+h=8\text{ cm} & }{\begin{tikzpicture}[font=\small,scale=.155]
+\coordinate(O)at(0,0);\coordinate(A)at(-18:10);\coordinate(B)at(198:10);\draw[navy,thick,fill=navy,fill opacity=.1](O)--(A)arc[start angle=-18,end angle=198,radius=10]--cycle;\draw pic["$216^\circ$",draw=orange,thick,angle radius=9pt,angle eccentricity=1.95,font=\small]{angle=A--O--B};\node[below] at (-16:5.4){10};
+\begin{scope}[shift={(18.5,-3)}]\fill[navy,fill opacity=.1](-6,0)--(0,8)--(6,0)arc[start angle=0,end angle=-180,x radius=6,y radius=1.6];\draw[navy,thick](-5.8,.4)--(0,8)--(5.8,.4);\draw[navy,thick](-6,0)arc[start angle=180,end angle=360,x radius=6,y radius=1.6];\draw[navy,dashed](6,0)arc[start angle=0,end angle=180,x radius=6,y radius=1.6];\draw[orange,dashed](0,8)--(0,0)--(6,0);\node[right] at (3.2,4.8){10};\node[left] at (0.3,3.4){$h$};\node at (2.8,-3.6){$r$};\draw[thin](2.8,-2.4)--(2.8,-.2);\end{scope}\end{tikzpicture}}
+\ex{A sector of radius 15 cm and angle $288^\circ$ is bent to make a cone. Find the volume of the cone.}{
+\rule[-12pt]{0pt}{30pt}r=\frac{288}{360}\times 15=12\text{ cm} & Radius of the base\\
+h=\sqrt{15^2-12^2}=\sqrt{81}=9\text{ cm} & Height\\
+\rule[-12pt]{0pt}{30pt}\frac13\times\frac{22}7\times 12^2\times 9\approx 1{,}358\text{ cm}^3 & Volume $=\frac13\pi r^2h$}
+\ex{(NECO style) The base radius of a cone is 7 cm and the slant height is 21 cm. It is cut along its slant height and opened flat. Find the angle and the area of the sector.}{
+\rule[-12pt]{0pt}{30pt}\frac{\theta}{360}=\frac7{21},\quad\theta=120^\circ & Use $\frac rl=\frac\theta{360}$ backwards.\\
+\rule[-12pt]{0pt}{30pt}\frac13\times\frac{22}7\times 21^2=462\text{ cm}^2 & This is also $\pi rl$, the curved surface of the cone.}
+
+\world{Naples, Italy}{pizza}{A round pizza is 30 cm across. It is cut into 8 equal slices. Find the area of one slice and the length of its crust. Take $\pi=3.142$.}{The radius is 15 cm and each slice is $\frac18$ of the circle. Area: $\frac18\times 3.142\times 15^2\approx 88.4$ square cm. Crust: $\frac18\times 2\times 3.142\times 15\approx 11.8$ cm.}
+\storynote{Archimedes lived in Syracuse, Sicily. In \emph{Measurement of a Circle}, about 250 BC, he showed that a circle has the same area as a right-angled triangle whose legs are the radius and the circumference. The rule $\frac12\times r\times$ arc is the same idea for a slice. In the same work he showed that $\pi$ is a little less than $\frac{22}7$.}{Car makers use sectors to work out how much of the windscreen a wiper cleans.}
+
+\begin{practice}
+\textbf{Take $\pi=\frac{22}7$ unless the question says something else.}\par
+\pr{Find the length of an arc of radius 21 cm and angle $90^\circ$.}{33 cm}
+\pr{Find the length of an arc of radius 14 cm and angle $135^\circ$.}{33 cm}
+\pr{Find the length of an arc of radius 10 cm and angle $72^\circ$. Take $\pi=3.142$.}{12.6 cm}
+\pr{Find the area of a sector of radius 7 cm and angle $90^\circ$.}{38.5 square cm}
+\pr{Find the area of a sector of radius 21 cm and angle $40^\circ$.}{154 square cm}
+\pr{Find the area of a sector of radius 9 cm and angle $80^\circ$. Leave $\pi$ in the answer.}{$18\pi$ square cm}
+\pr{Find the area of the shaded sector.\par{\centering\begin{tikzpicture}[font=\small,scale=.9]
+\draw[navy,thick](0,0)circle[radius=1.6];\coordinate(O)at(0,0);\coordinate(A)at(0:1.6);\coordinate(B)at(270:1.6);\fill[orange,fill opacity=.2](O)--(A)arc[start angle=0,end angle=270,radius=1.6]--cycle;\draw[navy,thick](A)--(O)--(B);\draw pic[draw=navy,angle radius=6pt]{right angle=B--O--A};\node[above] at (.8,0){14 cm};\end{tikzpicture}\par}}{462 square cm}
+\pr{The arc of a sector is 18 cm long and the radius is 11 cm. Find the area.}{99 square cm}
+\pr{An arc 22 cm long is in a circle of radius 21 cm. Find the angle at the centre.}{$60^\circ$}
+\pr{A sector of radius 14 cm has area 77 square cm. Find its angle.}{$45^\circ$}
+\pr{An arc of 33 cm makes an angle of $270^\circ$ at the centre. Find the radius.}{7 cm}
+\pr{Find the perimeter of a sector of radius 21 cm and angle $60^\circ$.}{64 cm}
+\pr{Find the perimeter of a sector of radius 3.5 cm and angle $180^\circ$.}{18 cm}
+\pr{The perimeter of a sector is 39 cm and the radius is 14 cm. Find the angle.}{$45^\circ$}
+\pr{A sector of radius 12 cm and angle $120^\circ$ is bent to make a cone. Find the radius of the base.}{4 cm}
+\pr{A sector of radius 25 cm and angle $100.8^\circ$ is bent to make a cone. Find the radius and the height of the cone.}{7 cm, 24 cm}
+\pr{(WAEC style) A sector of radius 5 cm and angle $216^\circ$ is bent to make a cone. Find the volume of the cone in terms of $\pi$.}{$12\pi$ cm$^3$}
+\pr{(JAMB style) The area of a sector is $24\pi$ square cm and its angle is $60^\circ$. Find the radius.}{12 cm}
+\end{practice}

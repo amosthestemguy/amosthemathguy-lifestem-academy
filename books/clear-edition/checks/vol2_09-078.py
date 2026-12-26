@@ -13,3 +13,6 @@ assert expand(2*(x+2)*(x-5))==2*x**2-6*x-20
 # marked points on the graphs lie on the curves
 for e,P in [(x**2-4*x+3,[(2,-1),(1,0),(3,0),(0,3),(4,3)]),(-x**2-2*x+3,[(-1,4),(-3,0),(1,0),(0,3),(-2,3)]),(x**2+6*x+5,[(-3,-4),(0,5),(-6,5)]),(x**2-2*x+3,[(1,2),(0,3),(2,3),(-1,6),(3,6)])]:
     assert all(e.subs(x,u)==v for u,v in P)
+# added examples
+assert V(expand((x+4)**2-3))==(-4,-3,1) and V(2*x**2-4*x)==(1,-2,1) and set(solve(2*x**2-4*x))=={0,2} and V(expand(x*(10-x)))==(5,25,-1)
+assert solve((a*(x+1)*(x-4)).subs(x,1)-12,a)==[-2] and expand(-2*(x+1)*(x-4))==-2*x**2+6*x+8 and all(2*u*u-4*u==v for u,v in [(-1,6),(3,6)])

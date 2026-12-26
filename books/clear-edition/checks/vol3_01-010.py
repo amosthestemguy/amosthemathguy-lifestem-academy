@@ -24,3 +24,6 @@ R=Rational; e=lambda f,*c:[f.subs(x,k) for k in c]
 assert e((x**2-4)/(x+1),-3,R(-3,2),0,3)==[R(-5,2),R(7,2),-4,R(5,4)] and e(x/(x**2-x-6),-3,-1,1,4)==[R(-1,2),R(1,4),R(-1,6),R(2,3)] and e((x+5)/(x-4),-6,5)==[R(1,10),10]
 assert e((5-2*x)/(x-1),0,2,3)==[-5,1,R(-1,2)] and e((5-x)/(x-2),0,3,6)==[R(-5,2),2,R(-1,4)] and e((5-x)/((x-1)*(x+3)),-4,0,2,6)==[R(9,5),R(-5,3),R(3,5),R(-1,45)]
 assert {-3}==set(solve(x+3)) and {1}==set(solve(x-1))  # practice 1 and 2
+# added examples
+s_=lambda c:solveset(c,x,S.Reals); o=Interval.open
+assert s_((x-2)/(x+5)<=0)==Interval.Lopen(-5,2) and s_((x+2)/x**2>0)==Union(o(-2,0),o(0,oo)) and s_(6/x<3)==Union(o(-oo,0),o(2,oo)) and e((6-3*x)/x,-1,1,3)==[-9,3,-1]

@@ -22,3 +22,6 @@ for k,a,b in T:
         assert std((b.strip('$') if k=='pr' else rows(b)[-1]))==(h,kk,r2),(a,h,kk,r2); n+=1
 assert n==len(T)-4, n                                        # other 4: point on circle (3), complete the square (1)
 assert 3**2+4**2==25 and (-6)**2+8**2==100 and 5**2+9**2==106 and S.expand((x+3)**2)==x**2+6*x+9
+# added examples
+for c,k,r2,e in [(0,-6,50,x**2+(y+6)**2-50),(-2,7,16,(x+2)**2+(y-7)**2-16),(3,-2,7,(x-3)**2+(y+2)**2-7),(5,0,16,x**2+y**2-10*x+9)]: assert S.expand((x-c)**2+(y-k)**2-r2-e)==0
+assert S.sqrt(50)==5*S.sqrt(2)

@@ -1,0 +1,34 @@
+% AP and CLEP books: the Clear Edition look
+\ProvidesPackage{exams/exams}
+\RequirePackage{foundations/foundations}
+\RequirePackage[version=4]{mhchem}\RequirePackage{pgfplots}\pgfplotsset{compat=1.17}
+\providecommand{\fs}{\rule[-10pt]{0pt}{27pt}}\providecommand{\inb}[1]{_{\text{#1}}}
+\definecolor{c15}{HTML}{5B6B1F}\newcommand{\srcbook}{}\newcommand{\srcnum}{}
+\IfFileExists{vol3/geotools.tex}{\input{vol3/geotools}}{}
+\newcommand{\fronthead}[1]{\clearpage\renewcommand{\topicname}{#1}{\sffamily\bfseries\LARGE\color{navy}#1\par}\vspace{3pt}{\color{navy}\hrule height 1.2pt}\vspace{10pt}}
+\newcommand{\fsub}[1]{\par\vspace{10pt}{\sffamily\bfseries\large\color{orange}#1\par}\vspace{2pt}}
+% \examcover{brand}{title}{subtitle}{counts}{n/icon list}
+\newcommand{\examcover}[5]{\hypersetup{pdftitle={#2},pdfauthor={Amos Tarfa}}\def\covertitle{#2}
+\begin{titlepage}\sffamily\begin{tikzpicture}[remember picture,overlay]
+\fill[navy] (current page.north west) rectangle ([yshift=-6.2in]current page.north east);
+\node[anchor=north west,white,align=left,text width=6.6in] at ([xshift=.95in,yshift=-1.05in]current page.north west) {{\large\bfseries\color{orange!45}#1\par}\vspace{22pt}{\fontsize{40}{46}\selectfont\bfseries\spaceskip=.3em #2\par}\vspace{20pt}{\Large #3\par}};
+\foreach \n/\i in {#5} \node at ([xshift={1.55in+\n*1.08in},yshift=-6.2in]current page.north west) [circle,fill=white,inner sep=1pt] {\raisebox{6pt}{\icon[1.7cm]{\i}}};
+\node[anchor=south west,navy,align=left,text width=6.6in] at ([xshift=.95in,yshift=.9in]current page.south west) {{\large #4\par}\vspace{34pt}{\Large\bfseries Amos Tarfa\par}\vspace{5pt}{\small\color{side}CountingToCalculus.org\par}};
+\end{tikzpicture}\end{titlepage}
+\pagenumbering{roman}\setcounter{page}{2}\thispagestyle{empty}\vspace*{\fill}{\small\raggedright\setlength{\parskip}{6pt}
+\textbf{#2}
+
+Copyright \copyright\ 2026 Learning Institute for Excellence. All rights reserved.
+
+CountingToCalculus.org \qquad Support@CountingToCalculus.org
+
+\textbf{Trademarks.} AP\textsuperscript{\textregistered}, Advanced Placement\textsuperscript{\textregistered} and CLEP\textsuperscript{\textregistered} are trademarks registered by the College Board. The College Board is not affiliated with this book and does not endorse it.
+
+\textbf{Questions.} Every question in this book is original. None comes from a real exam. No book can promise a score.
+
+\textbf{Definitions.} A name beside a definition shows where it comes from. A definition with no name beside it is the standard definition used today.
+
+\textbf{Exam facts.} The exam facts were read on the College Board's web pages in December 2026. Exams change. Check the official page before you register.
+
+\textbf{Pictures.} The small color pictures are Fluent Emoji, copyright \copyright\ Microsoft Corporation, used under the MIT License. The full license is on the last page.\par}}
+\newcommand{\examcontents}{\fronthead{Contents}\makeatletter\renewcommand{\tableofcontents}{\@starttoc{toc}}\makeatother\setcounter{tocdepth}{2}{\small\setlength{\parskip}{1pt}\begin{multicols}{2}\raggedright\tableofcontents\end{multicols}}\clearpage\pagenumbering{arabic}}

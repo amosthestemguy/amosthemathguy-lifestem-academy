@@ -11,3 +11,6 @@ def B(zs,y0): # monic product from the zeros, scaled so that f(0)=y0
 assert B([2,i,-i],-4)==expand(2*(x-2)*(x**2+1))==2*x**3-4*x**2+2*x-4 and B([1,3*i,-3*i],0)==expand((x-1)*(x**2+9)) and B([-1,-1,2*i,-2*i],8)==expand(2*(x+1)**2*(x**2+4))
 assert B([4,2*i,-2*i],0)==expand((x-4)*(x**2+4)) and B([-1,1+i,1-i],6)==expand(3*(x+1)*(x**2-2*x+2))
 assert sum(S((x-5)**3*(x**2+1)).values())==5 and conjugate(2+i)==2-i  # practice 3: f(3)=0 gives x-3
+# added examples
+import sympy as sp; X=sp.Symbol('x'); g=2*X**3-X+6
+assert 6%5 and g.subs(X,5)!=0 and set(sp.solve(X**4+5*X**2-36))=={2,-2,3*sp.I,-3*sp.I} and sp.expand((X-3+2*sp.I)*(X-3-2*sp.I))==X**2-6*X+13
