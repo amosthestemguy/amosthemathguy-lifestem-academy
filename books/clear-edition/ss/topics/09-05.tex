@@ -1,0 +1,105 @@
+\topic{9.5}{Transformations: Rotation and Enlargement}
+
+\begin{definitions}
+\defn{Rotation}{A turn about a fixed point, the \emph{centre of rotation}, through an angle. The size and the shape stay the same.}{}
+\defn{Anticlockwise}{The way that is opposite to the hands of a clock. A positive angle means an anticlockwise turn.}{}
+\defn{Enlargement}{``A transformation that changes the size of a figure but not its shape, by multiplying all distances from a center point by a scale factor.''}{Archimedes Standards, \emph{dilation}}
+\defn{Scale factor}{The number $k$ that multiplies every length. $k=\dfrac{\text{image length}}{\text{object length}}$.}{}
+\end{definitions}
+
+\key{To describe a rotation fully, give the \textbf{centre}, the \textbf{angle} and the \textbf{direction}. To describe an enlargement, give the \textbf{centre} and the \textbf{scale factor}.}
+\words{America says \emph{counterclockwise} for anticlockwise and \emph{dilation} for enlargement.}
+
+\skill{Rotation about the origin}
+\key{$90^\circ$ anticlockwise: $(x,y)\to(-y,x)$. \ $90^\circ$ clockwise: $(x,y)\to(y,-x)$. \ $180^\circ$: $(x,y)\to(-x,-y)$.}
+\exfig{Rotate $A(3,1)$ through $90^\circ$ anticlockwise about the origin.}{
+(x,y)\to(-y,x) & The rule for $90^\circ$ anticlockwise: swap, then change the sign of the first number.\\
+(3,1)\to(-1,3) & $x=3$ and $y=1$}{\begin{tikzpicture}[font=\small,scale=.62,every node/.append style={fill=white,fill opacity=.8,text opacity=1,inner sep=1pt,outer sep=2.5pt}]
+\draw[rulec,very thin](-3,0) grid (4,4);\draw[-Stealth](-3,0)--(4.6,0) node[right,font=\small,inner sep=2pt]{$x$};\draw[-Stealth](0,0)--(0,4.6) node[above,font=\small,inner sep=2pt]{$y$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-2,-.05){$-2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (2,-.05){$2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (4,-.05){$4$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,2){$2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,4){$4$};
+\draw[navy](0,0)--(3,1);\draw[orange](0,0)--(-1,3);\draw[orange,dashed,-Stealth](18.43:1.6)arc[start angle=18.43,end angle=108.43,radius=1.6];\node[fill=white,inner sep=1pt] at (63:2.1){$90^\circ$};\fill[navy](3,1)circle[radius=2.6pt]node[above]{$A$};\fill[orange](-1,3)circle[radius=2.6pt]node[above]{$A'$};\end{tikzpicture}}
+\exfig{Rotate triangle $P(1,1)$, $Q(4,1)$, $R(4,3)$ through $90^\circ$ clockwise about the origin.}{
+(x,y)\to(y,-x) & Clockwise: swap, then change the sign of the second number.\\
+(1,1)\to(1,-1) & \\
+(4,1)\to(1,-4) & \\
+(4,3)\to(3,-4) & Join the images.}{\begin{tikzpicture}[font=\small,scale=.5,every node/.append style={fill=white,fill opacity=.8,text opacity=1,inner sep=1pt,outer sep=2.5pt}]
+\draw[rulec,very thin](-1,-5) grid (5,4);\draw[-Stealth](-1,0)--(5.6,0) node[right,font=\small,inner sep=2pt]{$x$};\draw[-Stealth](0,-5)--(0,4.6) node[above,font=\small,inner sep=2pt]{$y$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (2,-.05){$2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (4,-.05){$4$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,-4){$-4$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,-2){$-2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,2){$2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,4){$4$};
+\draw[navy,thick,fill=navy,fill opacity=.12](1,1)--(4,1)--(4,3)--cycle;\draw[orange,thick,fill=orange,fill opacity=.15](1,-1)--(1,-4)--(3,-4)--cycle;
+\node[text=navy,above] at (1,1){$P$};\node[text=navy,right] at (4,1){$Q$};\node[text=navy,above] at (4,3){$R$};\node[text=orange,right] at (1.1,-1){$P'$};\node[text=orange,below] at (1,-4){$Q'$};\node[text=orange,below] at (3,-4){$R'$};\end{tikzpicture}}
+\ex{Rotate $(2,-5)$ through $180^\circ$ about the origin.}{
+(x,y)\to(-x,-y) & Change both signs.\\
+(2,-5)\to(-2,5) & Clockwise or anticlockwise gives the same image.}
+\ex{Rotate $(-3,4)$ through $270^\circ$ anticlockwise about the origin.}{
+270^\circ\text{ anticlockwise}=90^\circ\text{ clockwise} & $360-270=90$\\
+(-3,4)\to(4,3) & $(x,y)\to(y,-x)$ and $-(-3)=3$}
+
+\skill{Rotation about another point}
+\exfig{Rotate $A(5,2)$ through $90^\circ$ anticlockwise about $C(2,1)$.}{
+(5-2,\ 2-1)=(3,1) & Measure from the centre: 3 right, 1 up.\\
+(3,1)\to(-1,3) & Turn it with the rule.\\
+(2-1,\ 1+3)=(1,4) & Add the centre back.}{\begin{tikzpicture}[font=\small,scale=.6,every node/.append style={fill=white,fill opacity=.8,text opacity=1,inner sep=1pt,outer sep=2.5pt}]
+\draw[rulec,very thin](0,0) grid (6,5);\draw[-Stealth](0,0)--(6.6,0) node[right,font=\small,inner sep=2pt]{$x$};\draw[-Stealth](0,0)--(0,5.6) node[above,font=\small,inner sep=2pt]{$y$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (2,-.05){$2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (4,-.05){$4$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (6,-.05){$6$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,2){$2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,4){$4$};
+\draw[navy](2,1)--(5,2);\draw[orange](2,1)--(1,4);\draw[orange,dashed,-Stealth]($(2,1)+(18.43:1.5)$)arc[start angle=18.43,end angle=108.43,radius=1.5];\fill[navy](2,1)circle[radius=2.6pt]node[below]{$C$}(5,2)circle[radius=2.6pt]node[above]{$A$};\fill[orange](1,4)circle[radius=2.6pt]node[above]{$A'$};\end{tikzpicture}}
+\ex{Rotate $(1,0)$ through $180^\circ$ about $(3,2)$.}{
+(1-3,\ 0-2)=(-2,-2) & Measure from the centre.\\
+(-2,-2)\to(2,2) & Turn through $180^\circ$: change both signs.\\
+(3+2,\ 2+2)=(5,4) & Add the centre back.}
+
+\skill{Enlargement from the origin}
+\key{Centre the origin, scale factor $k$: $(x,y)\to(kx,ky)$. Lengths are multiplied by $k$. Areas are multiplied by $k^2$.}
+\exfig{Triangle $A(1,2)$, $B(3,2)$, $C(3,5)$ is enlarged from the origin with scale factor 2. Find the image and its area.}{
+A'(2,4),\ B'(6,4) & Multiply every coordinate by 2.\\
+C'(6,10) & \\
+\rule[-12pt]{0pt}{30pt}\frac12\times 2\times 3=3 & Area of $ABC$: base 2, height 3\\
+3\times 2^2=12 & Areas are multiplied by $k^2$, not by $k$.\\
+\text{12 square units} & }{\begin{tikzpicture}[font=\small,scale=.47,every node/.append style={fill=white,fill opacity=.8,text opacity=1,inner sep=1pt,outer sep=2.5pt}]
+\draw[rulec,very thin](0,0) grid (8,11);\draw[-Stealth](0,0)--(8.6,0) node[right,font=\small,inner sep=2pt]{$x$};\draw[-Stealth](0,0)--(0,11.6) node[above,font=\small,inner sep=2pt]{$y$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (2,-.05){$2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (4,-.05){$4$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (6,-.05){$6$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (8,-.05){$8$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,2){$2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,4){$4$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,6){$6$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,8){$8$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,10){$10$};
+\draw[rulec,thick](0,0)--(2,4)(0,0)--(6,4)(0,0)--(6,10);\draw[orange,thick,fill=orange,fill opacity=.15](2,4)--(6,4)--(6,10)--cycle;\draw[navy,thick,fill=navy,fill opacity=.15](1,2)--(3,2)--(3,5)--cycle;
+\node[text=navy,left] at (1,2){$A$};\node[text=navy,below right=-1pt] at (3,2){$B$};\node[text=navy,right,fill=none] at (3,5){$C$};\node[text=orange,above left=-1pt] at (2,4){$A'$};\node[text=orange,right] at (6,4){$B'$};\node[text=orange,above] at (6,10){$C'$};\end{tikzpicture}}
+\ex{Enlarge $(6,-8)$ from the origin with scale factor $\dfrac12$.}{
+\rule[-12pt]{0pt}{30pt}\left(\tfrac12\times 6,\ \tfrac12\times(-8)\right)=(3,-4) & Multiply both coordinates by $\frac12$.\\
+\text{The image is smaller.} & It is still called an enlargement. $k$ is less than 1.}
+\ex{Enlarge $(2,1)$ from the origin with scale factor $-3$.}{
+(-3\times 2,\ -3\times 1)=(-6,-3) & A negative $k$ puts the image on the other side of the centre.}
+\ex{An enlargement from the origin sends $(2,3)$ to $(8,12)$. Find the scale factor and the image of $(-1,4)$.}{
+k=8\div 2=4 & Image coordinate over object coordinate\\
+(-1,4)\to(-4,16) & Multiply by 4.}
+
+\skill{Enlargement from another point}
+\exfig{Enlarge $A(3,4)$ from the centre $C(1,1)$ with scale factor 2.}{
+(3-1,\ 4-1)=(2,3) & Measure from the centre.\\
+2\times(2,3)=(4,6) & Multiply by the scale factor.\\
+(1+4,\ 1+6)=(5,7) & Add the centre back.}{\begin{tikzpicture}[font=\small,scale=.5,every node/.append style={fill=white,fill opacity=.8,text opacity=1,inner sep=1pt,outer sep=2.5pt}]
+\draw[rulec,very thin](0,0) grid (6,8);\draw[-Stealth](0,0)--(6.6,0) node[right,font=\small,inner sep=2pt]{$x$};\draw[-Stealth](0,0)--(0,8.6) node[above,font=\small,inner sep=2pt]{$y$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (2,-.05){$2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (4,-.05){$4$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (6,-.05){$6$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,2){$2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,4){$4$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,6){$6$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,8){$8$};
+\draw[orange,dashed](1,1)--(5,7);\fill[navy](1,1)circle[radius=3pt]node[right=2pt]{$C$}(3,4)circle[radius=3pt]node[right=2pt]{$A$};\fill[orange](5,7)circle[radius=3pt]node[above]{$A'$};\end{tikzpicture}}
+\ex{(WAEC style) A triangle with vertices $(1,1)$, $(4,1)$ and $(1,3)$ is rotated through $90^\circ$ anticlockwise about the origin. The image is enlarged from the origin with scale factor 2. Find the final image and its area.}{
+(1,1)\to(-1,1)\to(-2,2) & Rotate with $(-y,x)$. Then multiply by 2.\\
+(4,1)\to(-1,4)\to(-2,8) & \\
+(1,3)\to(-3,1)\to(-6,2) & \\
+\rule[-12pt]{0pt}{30pt}\text{Area}=\tfrac12\times 3\times 2\times 2^2 & Rotation does not change the area.\\
+=12\text{ square units} & }
+
+\world{Cairo, Egypt}{building-construction}{A plan of a museum is drawn to scale. On the plan a hall is 6 cm long and has an area of 24 square cm. The real hall is an enlargement with scale factor 500. Find its real length and area.}{Length: $6\times 500=3{,}000$ cm $=30$ m. Area: $24\times 500^2=6{,}000{,}000$ square cm. One square metre is 10,000 square cm, so the area is 600 square metres.}
+\story{vol3/16-104}{Volume 3, entry 104}
+
+\begin{practice}
+\pr{Rotate $(4,2)$ through $90^\circ$ anticlockwise about the origin.}{$(-2,4)$}
+\pr{Rotate $(4,2)$ through $90^\circ$ clockwise about the origin.}{$(2,-4)$}
+\pr{Rotate $(-3,5)$ through $180^\circ$ about the origin.}{$(3,-5)$}
+\pr{Rotate $(-2,-6)$ through $90^\circ$ anticlockwise about the origin.}{$(6,-2)$}
+\pr{Rotate $(5,-1)$ through $270^\circ$ anticlockwise about the origin.}{$(-1,-5)$}
+\pr{Rotate $(1,0)$ through $90^\circ$ anticlockwise about $(1,1)$.}{$(2,1)$}
+\pr{Rotate $(6,3)$ through $90^\circ$ clockwise about $(2,1)$.}{$(4,-3)$}
+\pr{Enlarge $(2,-1)$ from the origin with scale factor 3.}{$(6,-3)$}
+\pr{Enlarge $(6,8)$ from the origin with scale factor $\frac12$.}{$(3,4)$}
+\pr{Enlarge $(-1,4)$ from the origin with scale factor $-2$.}{$(2,-8)$}
+\pr{An enlargement from the origin sends $(3,5)$ to $(9,15)$. Find the scale factor.}{3}
+\pr{A triangle of area 5 square units is enlarged with scale factor 3. Find the area of the image.}{45 square units}
+\pr{A shape of area 8 square cm is enlarged to an area of 128 square cm. Find the scale factor.}{4}
+\pr{Enlarge $(4,5)$ from the centre $(2,1)$ with scale factor 3.}{$(8,13)$}
+\pr{A rotation about the origin sends $(3,7)$ to $(-7,3)$. Describe it.}{$90^\circ$ anticlockwise about the origin}
+\pr{The dark triangle is enlarged to the coloured one. Find the centre and the scale factor.\par{\centering\begin{tikzpicture}[font=\small,scale=.45,every node/.append style={fill=white,fill opacity=.8,text opacity=1,inner sep=1pt,outer sep=2.5pt}]
+\draw[rulec,very thin](0,0) grid (8,7);\draw[-Stealth](0,0)--(8.6,0) node[right,font=\small,inner sep=2pt]{$x$};\draw[-Stealth](0,0)--(0,7.6) node[above,font=\small,inner sep=2pt]{$y$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (2,-.05){$2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (4,-.05){$4$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (6,-.05){$6$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (8,-.05){$8$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,2){$2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,4){$4$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,6){$6$};
+\draw[orange,thick,fill=orange,fill opacity=.15](1,1)--(7,1)--(7,5)--cycle;\draw[navy,thick,fill=navy,fill opacity=.15](1,1)--(4,1)--(4,3)--cycle;\end{tikzpicture}\par}}{Centre $(1,1)$, scale factor 2}
+\pr{(WAEC style) The triangle $(1,2)$, $(4,2)$, $(4,4)$ is rotated through $180^\circ$ about the origin, and the image is enlarged from the origin with scale factor 3. Find the final image and its area.}{$(-3,-6)$, $(-12,-6)$, $(-12,-12)$; 27 square units}
+\pr{(JAMB style) $(p,q)$ is rotated through $90^\circ$ clockwise about the origin. The image is $(5,2)$. Find $p$ and $q$.}{$p=-2$, $q=5$}
+\end{practice}

@@ -1,0 +1,102 @@
+\input{ss/figs-11-13.tex}\chap{12}{Statistics and Probability}
+\topic{12.1}{Grouped Data: Unequal Classes, Assumed Mean, and Median and Mode by Formula}
+
+\begin{definitions}
+\defn{Mean}{``The average of a set of numbers.''}{Archimedes Standards}
+\defn{Class boundaries}{The true ends of a class. The class 30--39 runs from 29.5 to 39.5, so its width is 10.}{}
+\defn{Class mid-value}{The middle of a class. For 30--39 it is $\frac{30+39}{2}=34.5$.}{}
+\defn{Frequency density}{Frequency $\div$ class width. In a histogram the \textbf{area} of a bar is the frequency.}{}
+\defn{Assumed mean}{A mid-value $A$ near the middle, used as a first guess to make the arithmetic smaller.}{}
+\defn{Modal class}{The class with the highest frequency (when the widths are equal).}{}
+\end{definitions}
+
+\key{\textbf{Mean} $=A+\dfrac{\sum fd}{\sum f}$, where $d=x-A$\\[4pt]\textbf{Median} $=L+\left(\dfrac{\frac{N}{2}-F}{f_m}\right)c$ \qquad \textbf{Mode} $=L+\left(\dfrac{\Delta_1}{\Delta_1+\Delta_2}\right)c$\\[4pt]
+$L$ is the lower boundary of the class and $c$ is its width.}
+
+\skill{Histograms with unequal classes}
+\exfig{The times, in minutes, that 100 people took to reach work are shown. Find the frequency densities and draw the histogram.\\[3pt]\zctab{4}{Time&0--5&5--15&15--20&20--40\\\hline$f$&10&40&30&20}}{
+10\div 5=2 & Frequency $\div$ width. The first class is 5 minutes wide.\\
+40\div 10=4 & The second is 10 wide.\\
+30\div 5=6 & \\
+20\div 20=1 & \\
+\text{Area: }10\times 4=40 & Check one bar: width $\times$ height gives back the frequency.}{\zchist{0}{42}{7}{0,5,10,15,20,30,40}{Time (minutes)}{Frequency density}{0/5/2,5/15/4,15/20/6,20/40/1}{}}
+\exfig{The histogram shows the ages of people at a clinic. How many people were there?}{
+10\times 1.5=15 & Area of the first bar: width $\times$ height\\
+5\times 4=20 & Second bar\\
+15\times 2=30 & Third bar\\
+15+20+30=65 & Add the areas.}{\zchist{0}{33}{5}{0,5,10,15,20,25,30}{Age (years)}{Frequency density}{0/10/1.5,10/15/4,15/30/2}{}}
+\ex{In a histogram the bar for the class 30--45 has height 1.8. The class width is 15. Find the frequency.}{
+15\times 1.8=27 & Frequency $=$ width $\times$ density}
+
+\skill{The mean by the assumed-mean method}
+\ex{Find the mean mass of 40 students. Use $A=52$.\\[3pt]\zctab{5}{Mass (kg)&40--44&45--49&50--54&55--59&60--64\\\hline$f$&4&8&14&10&4}}{
+\zcrow{\zctab{5}{Mid-value $x$&42&47&52&57&62\\\hline$d=x-52$&$-10$&$-5$&0&5&10\\\hline$fd$&$-40$&$-40$&0&50&40}}
+\textstyle\sum fd=-80+90=10 & Add the last row: negatives first, then positives.\\
+\textstyle\sum f=40 & Add the frequencies.\\
+\text{Mean}=52+\fr{10}{40}=52.25\text{ kg} & Correct the first guess.}
+\ex{Find the mean. Use $A=106$.\\[3pt]\zctab{4}{$x$&102&104&106&108\\\hline$f$&3&5&8&4}}{
+d:\ -4,\ -2,\ 0,\ 2 & Take 106 from each $x$.\\
+fd:\ -12,\ -10,\ 0,\ 8 & Multiply each $d$ by its $f$.\\
+\textstyle\sum fd=-14,\quad \sum f=20 & \\
+106+\fr{-14}{20}=106-0.7=105.3 & A negative total means the mean is less than $A$.}
+\ex{Classes with mid-values 5, 10 and 15 have frequencies 3, $k$ and 7. The mean is 11. Find $k$.}{
+\fr{5(3)+10k+15(7)}{3+k+7}=11 & Mean $=\sum fx\div\sum f$\\
+120+10k=110+11k & Multiply both sides by $10+k$.\\
+k=10 & }
+
+\skill{The median by formula}
+\key{$N$ is the total. Find the class that holds the $\frac{N}{2}$th value. $F$ is the cumulative frequency \emph{before} that class and $f_m$ is its own frequency.}
+\ex{Estimate the median mass of the 40 students in Example 4.}{
+\fr{N}{2}=\fr{40}{2}=20 & The median is the 20th value.\\
+4,\ 12,\ 26 & Running totals. The 13th to 26th values are in 50--54.\\
+L=49.5,\ F=12,\ f_m=14,\ c=5 & Use the lower \textbf{boundary}, not 50.\\
+49.5+\left(\fr{20-12}{14}\right)\times 5\approx 52.4\text{ kg} & Put the numbers in.}
+\ex{Estimate the median.\\[3pt]\zctab{4}{Marks&1--10&11--20&21--30&31--40\\\hline$f$&5&9&12&4}}{
+N=30,\quad \fr{N}{2}=15 & The 15th value\\
+5,\ 14,\ 26 & It is in the class 21--30.\\
+20.5+\left(\fr{15-14}{12}\right)\times 10\approx 21.3 & $L=20.5$, $F=14$, $f_m=12$, $c=10$}
+
+\skill{The mode by formula}
+\key{$\Delta_1$ is the modal frequency minus the one \emph{before} it. $\Delta_2$ is the modal frequency minus the one \emph{after} it.}
+\ex{Estimate the mode of the masses in Example 4.}{
+\text{Modal class }50\text{--}54 & Highest frequency, 14\\
+\Delta_1=14-8=6,\quad \Delta_2=14-10=4 & Compare with the class before and the class after.\\
+49.5+\left(\fr{6}{6+4}\right)\times 5=52.5\text{ kg} & $L=49.5$, $c=5$}
+\exfig{Find the same mode from the histogram.}{
+\text{Draw the tallest bar} & and the bars on each side.\\
+\text{Join the top corners} & Each top corner of the tallest bar to the near corner of the next bar\\
+\text{Mode}\approx 52.5\text{ kg} & Read down from the crossing.}{\zchist{37}{67}{16}{39.5,44.5,49.5,54.5,59.5,64.5}{Mass (kg)}{Frequency}{39.5/44.5/4,44.5/49.5/8,49.5/54.5/14,54.5/59.5/10,59.5/64.5/4}{\draw[orange,thick](axis cs:49.5,14)--(axis cs:54.5,10)(axis cs:54.5,14)--(axis cs:49.5,8);\draw[orange,thick,dashed](axis cs:52.5,11.6)--(axis cs:52.5,0);}}
+\ex{Estimate the mode of the marks in Example 8.}{
+\Delta_1=12-9=3,\quad \Delta_2=12-4=8 & Modal class 21--30\\
+20.5+\left(\fr{3}{11}\right)\times 10\approx 23.2 & }
+\ex{(WAEC style) The table shows the marks of 50 students. Using an assumed mean of 44.5, calculate (a) the mean, (b) the median, correct to 1 decimal place.\\[3pt]\zctab{6}{Marks&10--19&20--29&30--39&40--49&50--59&60--69\\\hline$f$&4&7&12&15&8&4}}{
+fd:\ -120,\,-140,\,-120,\,0,\,80,\,80 & $d$: $-30,-20,-10,0,10,20$\\
+44.5+\fr{-220}{50}=44.5-4.4=40.1 & Answer (a)\\
+4,\ 11,\ 23,\ 38 & Running totals. The 25th mark is in 40--49.\\
+39.5+\left(\fr{25-23}{15}\right)\times 10\approx 40.8 & Answer (b)}
+
+\world{Abuja, Nigeria}{house}{A survey counts the people in a new estate by age: 0--10 years, 50 people; 10--15, 40; 15--25, 60; 25--50, 100. Which age group is the most crowded, year for year?}{Find people per year of age: $50\div 10=5$, $40\div 5=8$, $60\div 10=6$, $100\div 25=4$. Ages 10 to 15 are the most crowded, although that class has the fewest people.}
+\story{vol2/13-103}{Volume 2, entry 103}
+
+\begin{practice}
+\pr{Find the frequency densities of the classes 0--5 (frequency 10), 5--15 (frequency 30) and 15--20 (frequency 15).}{2, 3 and 3}
+\pr{In a histogram the bar for 20--30 has height (frequency density) 2.6. What is its frequency?}{26}
+\pr{A histogram has bars 0--4 (density 3), 4--10 (density 5) and 10--20 (density 1.5). Find the total frequency.}{57}
+\pr{Write the class boundaries, the width and the mid-value of the class 26--30.}{25.5 and 30.5; 5; 28}
+\pr{Find the mean of 5, 10, 15 and 20 with frequencies 2, 5, 8 and 5. Use $A=15$.}{14}
+\pr{Find the mean of 41, 43, 45, 47 and 49 with frequencies 4, 6, 5, 3 and 2. Use $A=45$.}{44.3}
+\pr{The cumulative frequencies of four classes are 4, 11, 23 and 30. Which class contains the median?}{The 3rd}
+\pr{Find the median when $L=19.5$, $N=40$, $F=12$, $f_m=10$ and $c=5$.}{23.5}
+\pr{Find the mode when $L=29.5$, $\Delta_1=4$, $\Delta_2=6$ and $c=10$.}{33.5}
+\pr{Classes with mid-values 3, 8 and 13 have frequencies 4, $k$ and 6. The mean is 8.5. Find $k$.}{$k=10$}
+\par\vspace{4pt}\textbf{Problems 11 to 13.} The scores of 30 pupils:\par\vspace{3pt}{\footnotesize\setlength{\tabcolsep}{2.5pt}\begin{tabular}{|l|c|c|c|c|c|}\hline Score&0--9&10--19&20--29&30--39&40--49\\\hline$f$&3&7&10&6&4\\\hline\end{tabular}}\par
+\pr{Find the mean by the assumed-mean method. Use $A=24.5$.}{24.8}
+\pr{Estimate the median.}{24.5}
+\pr{Estimate the mode.}{23.8}
+\par\vspace{4pt}\textbf{Problems 14 to 16.} The heights of 50 plants, in cm:\par\vspace{3pt}{\footnotesize\setlength{\tabcolsep}{2.5pt}\begin{tabular}{|l|c|c|c|c|c|}\hline Height&5--9&10--14&15--19&20--24&25--29\\\hline$f$&6&11&18&10&5\\\hline\end{tabular}}\par
+\pr{Find the mean. Use $A=17$.}{16.7 cm}
+\pr{Estimate the median.}{16.7 cm}
+\pr{Estimate the mode.}{16.8 cm}
+\pr{(WAEC style) The table shows the ages of 60 workers.\\[3pt]{\footnotesize\setlength{\tabcolsep}{2.5pt}\begin{tabular}{|l|c|c|c|c|c|}\hline Age&21--25&26--30&31--35&36--40&41--45\\\hline$f$&8&14&20&12&6\\\hline\end{tabular}}\\[3pt]Calculate, correct to 1 decimal place, (a) the mean, using $A=33$, (b) the median, (c) the mode.}{(a) 32.5 (b) 32.5 (c) 32.6}
+\pr{(JAMB style) The class 15--19 has the highest frequency, 12. The classes on each side have frequencies 7 and 9. The mode is \opts{16.6}{17.1}{17.6}{18.0}}{C, 17.6}
+\end{practice}

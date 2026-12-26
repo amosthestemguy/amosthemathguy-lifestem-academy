@@ -1,0 +1,76 @@
+\input{ss/figs-11-13.tex}\topic{}{Going Further: Further Mathematics}
+
+These pages go beyond the WAEC and NECO Mathematics syllabus. They are for students who also take Further Mathematics.
+
+\skill{Conditional probability and independence}
+\begin{definitions}
+\defn{Conditional probability}{``The probability that an event (B) will happen, given the knowledge that another event (A) has already happened.''}{Archimedes Standards}
+\end{definitions}
+\key{The probability of $A$ given $B$ is \ $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$. \quad $A$ and $B$ are independent when $P(A\cap B)=P(A)\,P(B)$.}
+\exfig{$P(A)=0.5$, $P(B)=0.4$ and $P(A\cap B)=0.2$. Find $P(A\cup B)$ and $P(A\mid B)$. Are $A$ and $B$ independent?}{
+0.5+0.4-0.2=0.7 & $P(A\cup B)$: the overlap was counted twice.\\
+\fr{0.2}{0.4}=0.5 & $P(A\mid B)$: look only inside $B$.\\
+0.5\times 0.4=0.2 & Equal to $P(A\cap B)$, so they are independent.}{\begin{tikzpicture}[font=\scriptsize]\draw[side](-1.3,-1.05)rectangle(2.5,1.2);\fill[tint](1.2,0)circle(.8);\draw[navy,thick](0,0)circle(.9);\draw[orange,thick](1.2,0)circle(.8);\node at(-.3,0){0.3};\node at(.65,0){0.2};\node at(1.45,0){0.2};\node at(2.2,-.85){0.3};\node[navy]at(-.95,.9){$A$};\node[orange]at(2.1,.8){$B$};\end{tikzpicture}}
+\ex{In a class of 30, 18 study Physics and 10 of these also study Economics. A student is chosen at random from those who study Physics. Find the probability that this student studies Economics.}{
+P(E\mid P)=\fr{10}{18}=\fr59 & The sample space is now the 18, not the 30.}
+\ex{A committee of 3 is chosen at random from 4 men and 6 women. Find the probability that it has exactly 2 women.}{
+{}^{10}C_3=120 & All committees are equally likely.\\
+{}^6C_2\times{}^4C_1=15\times 4=60 & 2 women and 1 man\\
+\fr{60}{120}=\fr12 & }
+
+\skill{The binomial distribution}
+\key{$n$ independent trials, each with probability $p$ of success and $q=1-p$ of failure: \ $P(X=r)={}^nC_r\,p^rq^{n-r}$.}
+\ex{A fair coin is tossed 5 times. Find the probability of exactly 3 heads.}{
+n=5,\ p=\tfrac12,\ r=3 & 5 independent trials\\
+{}^5C_3\left(\fr12\right)^3\left(\fr12\right)^2 & ${}^5C_3$ counts the orders, such as HHTHT.\\
+=\fr{10}{32}=\fr{5}{16} & }
+\ex{10\% of the bulbs from a factory are faulty. 4 bulbs are tested. Find the probability that at least one is faulty.}{
+P(X=0)=0.9^4=0.6561 & None faulty\\
+1-0.6561=0.3439 & At least one}
+
+\skill{The normal distribution}
+\begin{definitions}
+\defn{Normal distribution}{``A bell-shaped curve that is symmetric about its mean.''}{Archimedes Standards}
+\end{definitions}
+\key{Change to standard units: $z=\dfrac{x-\mu}{\sigma}$ ($\mu$ is the mean, $\sigma$ the standard deviation). $\Phi(z)$ is the area to the left of $z$.\\[2pt]
+$\Phi(1)=0.8413$, \ $\Phi(1.5)=0.9332$, \ $\Phi(1.96)=0.975$, \ $\Phi(2)=0.9772$, \ $\Phi(-z)=1-\Phi(z)$}
+\exfig{Masses are normal with mean 60 kg and standard deviation 8 kg. Find the probability that a mass is (a) less than 72 kg, (b) between 52 kg and 72 kg.}{
+z=\fr{72-60}{8}=1.5 & 72 is 1.5 standard deviations above the mean.\\
+\text{(a) }\Phi(1.5)=0.9332 & \\
+z=\fr{52-60}{8}=-1 & \\
+\Phi(-1)=1-0.8413 & $=0.1587$, the left tail\\
+\text{(b) }0.9332-0.1587 & Take away the left tail.\\
+=0.7745 & }{\begin{tikzpicture}\begin{axis}[ctc,width=5.4cm,height=3.6cm,axis y line=none,axis x line=bottom,axis line style={-},xmin=34,xmax=86,ymin=0,ymax=1.15,xtick={52,60,72},tick label style={font=\scriptsize},samples=81,domain=36:84,grid=none]\addplot[draw=none,fill=orange!25,domain=52:72]{exp(-(x-60)^2/128)}\closedcycle;\addplot[navy,thick]{exp(-(x-60)^2/128)};\draw[side,dashed](axis cs:60,0)--(axis cs:60,1);\end{axis}\end{tikzpicture}}
+\ex{Use the same masses. Find the probability that a mass is more than 76 kg.}{
+z=\fr{76-60}{8}=2 & \\
+1-\Phi(2)=1-0.9772=0.0228 & About 1 in 44}
+
+\skill{Correlation and regression}
+\begin{definitions}
+\defn{Rank correlation}{A number from $-1$ to 1 that shows how well two orders agree. 1 is the same order, $-1$ the opposite order.}{}
+\defn{Regression line}{The straight line of best fit. It passes through $(\bar x,\bar y)$.}{}
+\end{definitions}
+\key{Spearman: $r_s=1-\dfrac{6\sum d^2}{n(n^2-1)}$, where $d$ is the difference in ranks. \quad Line: $y=a+bx$ with $b=\dfrac{\sum xy-n\bar x\bar y}{\sum x^2-n\bar x^2}$, \ $a=\bar y-b\bar x$}
+\ex{Two judges rank 5 dancers: 1, 2, 3, 4, 5 and 2, 1, 4, 3, 5. Find the rank correlation.}{
+d:\ -1,\ 1,\ -1,\ 1,\ 0 & Difference for each dancer\\
+\textstyle\sum d^2=4 & \\
+r_s=1-\fr{6\times 4}{5\times 24}=1-0.2=0.8 & Close to 1: the judges mostly agree.}
+\exfig{Find the regression line of $y$ on $x$.\\[3pt]\zctab{4}{$x$&1&2&3&4\\\hline$y$&3&5&6&8}}{
+\bar x=2.5,\quad\bar y=5.5 & \\
+\textstyle\sum xy=63,\ \sum x^2=30 & $3+10+18+32$ and $1+4+9+16$\\
+b=\fr{63-4(2.5)(5.5)}{30-4(2.5)^2} & \\
+=\fr85=1.6 & \\
+a=5.5-1.6(2.5)=1.5 & The line passes through $(\bar x,\bar y)$.\\
+y=1.5+1.6x & }{\begin{tikzpicture}\begin{axis}[ctc,width=5cm,height=4.4cm,axis x line=bottom,axis y line=left,xmin=0,xmax=5,ymin=0,ymax=9.5,xtick={1,2,3,4},ytick={2,4,6,8},tick label style={font=\tiny}]\addplot[navy,thick,domain=0:4.8,samples=2]{1.5+1.6*x};\addplot[only marks,mark=*,mark size=1.5pt,orange]coordinates{(1,3)(2,5)(3,6)(4,8)};\end{axis}\end{tikzpicture}}
+
+\begin{practice}
+\pr{$P(A)=0.6$, $P(B)=0.5$ and $P(A\cap B)=0.2$. Find $P(A\mid B)$. Are $A$ and $B$ independent?}{0.4; no}
+\pr{A committee of 3 is chosen at random from 4 men and 5 women. Find the probability that all three are women.}{$\frac{5}{42}$}
+\pr{A fair die is thrown once. It is known that the number is even. Find the probability that it is greater than 3.}{$\frac23$}
+\pr{A fair coin is tossed 6 times. Find the probability of exactly 2 heads.}{$\frac{15}{64}$}
+\pr{A seed grows with probability 0.8. 3 seeds are planted. Find the probability that exactly 2 grow.}{0.384}
+\pr{Marks are normal with mean 80 and standard deviation 5. Find the probability of a mark less than 90.}{0.9772}
+\pr{Use the same marks. Find the probability of a mark between 75 and 85.}{0.6826}
+\pr{Two sets of ranks are 1, 2, 3, 4 and 4, 3, 1, 2. Find $r_s$.}{$-0.8$}
+\pr{$x$: 2, 4, 6, 8 and $y$: 1, 3, 4, 6. Find the regression line of $y$ on $x$.}{$y=-0.5+0.8x$}
+\end{practice}

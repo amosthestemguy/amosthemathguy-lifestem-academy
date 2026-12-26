@@ -1,0 +1,80 @@
+\input{primary/geo}
+\topic{13.9}{Volume of Cylinders}
+
+\cpa{Stack 5 equal round tins or lids, each 1 cm thick and 7 cm from middle to edge. The stack is a cylinder.}{\begin{pic}[x=.24cm,y=.24cm]\foreach \i in {0,...,4}{\fill[sun!60] (-7,\i+1)--(-7,\i) arc[start angle=180,end angle=360,x radius=7,y radius=1.96]--(7,\i+1)--cycle;\draw (-7,\i+1)--(-7,\i) arc[start angle=180,end angle=360,x radius=7,y radius=1.96]--(7,\i+1);\draw[fill=sun!25] (0,\i+1) ellipse[x radius=7,y radius=1.96];}\node[right] at (7,2.5) {5 cm};\draw[hot] (0,5)--(7,5);\node[above] at (3.5,6.96) {7 cm};\end{pic}}{top: $154\cms$\par\vspace{5pt}$154\times5$\par\vspace{7pt}{\Large$=770\cmc$}}
+
+\begin{definitions}
+\defn{Cylinder}{A solid with two equal round ends and a curved side. ``A 3-dimensional solid that looks like a can with a round tube and a circle at both ends.''}{Archimedes Standards}
+\defn{Volume}{How much space is inside.}{}
+\end{definitions}
+
+\key{$\text{Volume of a cylinder}=\text{area of the end}\times\text{height}=\pi\times r\times r\times h$.}
+
+\skill{Area of the end, times the height}
+\exfig{The radius is 7 cm and the height is 10 cm. Find the volume. Use $\pi=\frac{22}{7}$.}{
+\tfrac{22}{7}\times7\times7=154\cms & First the area of the round end\\
+154\times10 & Then times the height\\
+=1{,}540\cmc & Volume is in cubes.}{\cyl[.19]{7}{10}{7 cm}{10 cm}}
+\exfig{The radius is 10 cm and the height is 5 cm. Find the volume. Use $\pi=3.14$.}{
+3.14\times10\times10=314\cms & Area of the end\\
+314\times5=1{,}570\cmc & Times the height}{\cyl[.15]{10}{5}{10 cm}{5 cm}}
+\exfig{The radius is 14 cm and the height is 10 cm. Find the volume. Use $\pi=\frac{22}{7}$.}{
+\tfrac{22}{7}\times14\times14=616\cms & Area of the end\\
+616\times10=6{,}160\cmc & Times the height}{\cyl[.11]{14}{10}{14 cm}{10 cm}}
+
+\skill{When you are given the diameter}
+\exfig{A tin is 14 cm across and 20 cm high. Find its volume. Use $\pi=\frac{22}{7}$.}{
+r=14\div2=7\cm & Halve the diameter first.\\
+\tfrac{22}{7}\times7\times7=154 & Area of the end\\
+154\times20=3{,}080\cmc & Times the height}{\begin{pic}[x=.14cm,y=.14cm]\fill[rose!35] (-7,20)--(-7,0) arc[start angle=180,end angle=360,x radius=7,y radius=1.96]--(7,20)--cycle;\draw (-7,20)--(-7,0) arc[start angle=180,end angle=360,x radius=7,y radius=1.96]--(7,20);\draw[fill=rose!12] (0,20) ellipse[x radius=7,y radius=1.96];\draw[hot] (-7,20)--(7,20);\node[above] at (0,22) {14 cm};\node[right] at (7,10) {20 cm};\end{pic}}
+\ex{A cylinder is 20 cm across and 6 cm high. Use $\pi=3.14$. Find its volume.}{
+r=20\div2=10\cm & Halve first.\\
+3.14\times10\times10\times6=1{,}884\cmc & All in one line}
+
+\skill{Liters}
+\exfig{A drum has a radius of 35 cm and a height of 100 cm. How many liters does it hold? Use $\pi=\frac{22}{7}$.}{
+\tfrac{22}{7}\times35\times35=3{,}850 & $35\div7=5$; $22\times5\times35$\\
+3{,}850\times100=385{,}000 & Volume in $\text{cm}^3$\\
+385{,}000\div1{,}000=385 & $1{,}000\cmc$ make 1 liter.\\
+385\text{ liters} & }{\cyl[.026]{35}{100}{35 cm}{100 cm}}
+\exfig{A well is 1.4 m across and 10 m deep. Find its volume. Use $\pi=\frac{22}{7}$.}{
+r=1.4\div2=0.7\m & Halve first.\\
+\tfrac{22}{7}\times0.7\times0.7=1.54 & $22\times0.1\times0.7$\\
+1.54\times10=15.4\mc & Times the depth}{\cyl[.36]{0.7}{10}{0.7 m}{10 m}}
+
+\skill{Work backward}
+\exfig{The volume is $1{,}540\cmc$. The radius is 7 cm. Use $\pi=\frac{22}{7}$. Find the height.}{
+\tfrac{22}{7}\times7\times7=154 & Area of the end\\
+154\times\square=1{,}540 & Area times height\\
+1{,}540\div154=10\cm & Divide to undo.}{\cyl[.19]{7}{10}{7 cm}{?}}
+\ex{The volume is $616\cmc$. The height is 4 cm. Use $\pi=\frac{22}{7}$. Find the radius.}{
+616\div4=154 & Area of the end\\
+r\times r=154\times\tfrac{7}{22}=49 & Undo times pi.\\
+r=7\cm & $7\times7=49$}
+
+\skill{Pour it}
+\ex{A tin of radius 7 cm and height 15 cm is full of water. Pour it into a box 22 cm long and 15 cm wide. How deep is the water? Use $\pi=\frac{22}{7}$.}{
+\tfrac{22}{7}\times7\times7\times15=2{,}310\cmc & Water in the tin\\
+22\times15=330\cms & Bottom of the box\\
+2{,}310\div330=7\cm & The same water, a new shape}
+
+\sayit{Area of the round end, times the height.}
+\world{Accra, Ghana}{bucket}{A round drum is 28 cm across and 50 cm high. A family fills it with clean water. How many liters is that? Use $\pi=\frac{22}{7}$.}{$r=14$ cm. Volume: $\frac{22}{7}\times14\times14\times50=30{,}800\cmc$. That is 30.8 liters.}
+\storynote{Archimedes found that a ball takes up exactly two thirds of the cylinder that fits tightly round it. He was so proud that he asked for a ball and a cylinder to be carved on his tomb.}{Tins, pipes, water tanks and drums are cylinders. Factories use this rule to plan how much each one holds.}
+\helper{Check the first step each time: is the number the radius or the diameter? If the child uses the diameter as the radius, the answer is 4 times too big.}
+
+\begin{practice}
+\pr{Find the volume. Use $\pi=\frac{22}{7}$.\pp{\cyl[.2]{7}{5}{7 cm}{5 cm}}}{$770\cmc$}
+\pr{Find the volume. Use $\pi=3.14$.\pp{\cyl[.2]{5}{10}{5 cm}{10 cm}}}{$785\cmc$}
+\pr{Radius 7 cm, height 2 cm. Find the volume. Use $\pi=\frac{22}{7}$.}{$308\cmc$}
+\pr{Radius 10 cm, height 2 cm. Find the volume. Use $\pi=3.14$.}{$628\cmc$}
+\pr{Diameter 14 cm, height 3 cm. Find the volume. Use $\pi=\frac{22}{7}$.}{$462\cmc$}
+\pr{Diameter 28 cm, height 5 cm. Find the volume. Use $\pi=\frac{22}{7}$.}{$3{,}080\cmc$}
+\pr{Radius 3.5 cm, height 4 cm. Find the volume. Use $\pi=\frac{22}{7}$.}{$154\cmc$}
+\pr{Radius 21 cm, height 10 cm. Find the volume. Use $\pi=\frac{22}{7}$.}{$13{,}860\cmc$}
+\pr{A tin has a radius of 7 cm and a height of 20 cm. How many liters does it hold? Use $\pi=\frac{22}{7}$.}{3.08 liters}
+\pr{The volume is $3{,}080\cmc$. The radius is 7 cm. Find the height. Use $\pi=\frac{22}{7}$.}{20 cm}
+\pr{The volume is $3{,}140\cmc$. The radius is 10 cm. Find the height. Use $\pi=3.14$.}{10 cm}
+\pr{A tank has a radius of 1.4 m and a height of 5 m. Find its volume. Use $\pi=\frac{22}{7}$.}{$30.8\mc$}
+\pr{A tin of radius 7 cm and height 10 cm is full of rice. The rice is poured into a box with a bottom 14 cm by 11 cm. How deep is the rice? Use $\pi=\frac{22}{7}$.}{10 cm}
+\end{practice}

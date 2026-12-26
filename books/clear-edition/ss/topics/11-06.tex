@@ -1,0 +1,99 @@
+\input{ss/figs-11-13.tex}\topic{11.6}{Bearings and Distances with the Sine and Cosine Rules}
+
+\begin{definitions}
+\defn{Bearing}{A direction measured \textbf{clockwise from north} and written with three figures, such as $065^\circ$.}{}
+\defn{Back bearing}{The bearing of the start as seen from the finish. It differs from the first bearing by $180^\circ$.}{}
+\end{definitions}
+
+\key{\textbf{1.}~Draw a sketch with a north line at every point. \textbf{2.}~Find the angle inside the triangle. \textbf{3.}~Use the cosine rule for the distance and the sine rule for the angle, then add or subtract to get the bearing.}
+
+\skill{Back bearings}
+\exfig{The bearing of $B$ from $A$ is $070^\circ$. Find the bearing of $A$ from $B$.}{
+070^\circ+180^\circ & Less than $180^\circ$: add $180^\circ$.\\
+=250^\circ & Stand at $B$ and turn clockwise from north until you face $A$.}{\begin{tikzpicture}[font=\footnotesize,scale=.9]\coordinate(A)at(0,0);\coordinate(B)at(20:3);\zcN{A}\zcN{B}\draw[navy,thick](A)--(B);\draw[orange,-Stealth]($(A)+(0,.45)$)arc(90:20:.45);\node[orange]at($(A)+(55:.8)$){\scriptsize$070^\circ$};\draw[orange,-Stealth]($(B)+(0,.4)$)arc(90:-160:.4);\node[orange]at($(B)+(-35:.75)$){\scriptsize$250^\circ$};\node[below]at(A){$A$};\node[below,inner sep=9pt]at(B){};\node[above left]at(B){$B$};\end{tikzpicture}}
+\ex{The bearing of $Q$ from $P$ is $310^\circ$. Find the bearing of $P$ from $Q$.}{
+310^\circ-180^\circ=130^\circ & More than $180^\circ$: subtract $180^\circ$.}
+
+\skill{The angle at the turning point}
+\key{The turn is the difference between the two bearings. Angle inside the triangle $=180^\circ-{}$turn.}
+\exfig{A boat sails from $A$ to $B$ on a bearing of $040^\circ$, then to $C$ on a bearing of $100^\circ$. Find $\angle ABC$.}{
+100^\circ-40^\circ=60^\circ & The boat turns through $60^\circ$ at $B$ (between the dotted line and $BC$).\\
+\angle ABC=180^\circ-60^\circ=120^\circ & Angles on a straight line}{\zcleg[.3]{040}{10}{100}{6}{\draw[side,densely dotted,thick](B)--++(50:3.5)coordinate(X);\zca[1.55]{C--B--X}{60^\circ}{4.5mm}\zca[1.6]{A--B--C}{120^\circ}{3.5mm}\node[below]at(A){$A$};\node[left]at(B){$B$};\node[right]at(C){$C$};\zcb[1.5]{A}{B}{040^\circ}{8mm}}}
+\ex{A plane flies on a bearing of $130^\circ$, then turns onto a bearing of $070^\circ$. Find the angle inside the triangle at the turning point.}{
+130^\circ-70^\circ=60^\circ & It turns the other way, anticlockwise. The size of the turn is still $60^\circ$.\\
+180^\circ-60^\circ=120^\circ & }
+
+\skill{Journeys with two legs}
+\exfig{A ship sails 12 km on a bearing of $060^\circ$, then 5 km on a bearing of $150^\circ$. How far is it from its start, and on what bearing?}{
+180^\circ-(150^\circ-60^\circ)=90^\circ & Angle at $B$: a right angle\\
+AC=\sqrt{12^2+5^2}=13\text{ km} & So use Pythagoras.\\
+\tan A=\fr{5}{12},\ A\approx 22.6^\circ & Angle $BAC$\\
+060^\circ+22.6^\circ=082.6^\circ & $AC$ is farther round clockwise than $AB$, so add.\\
+\text{13 km on about }083^\circ & }{\zcleg[.27]{60}{12}{150}{5}{\zcr{A--B--C}\zcb[1.6]{A}{B}{060^\circ}{5mm}\node[below]at(A){$A$};\node[right]at(B){$B$};\node[right]at(C){$C$};\node[below right,inner sep=1pt]at($(A)!.45!(B)$){12};\node[right]at($(B)!.5!(C)$){5};}}
+\exfig{A boat sails 10 km from $A$ to $B$ on a bearing of $040^\circ$, then 6 km to $C$ on a bearing of $100^\circ$. How far is $C$ from $A$?}{
+\angle ABC=180^\circ-60^\circ=120^\circ & Found in Example 3\\
+AC^2=10^2+6^2 & Cosine rule: $AB^2+BC^2$\\
+\qquad-2(10)(6)\cos 120^\circ & $-2\,(AB)(BC)\cos B$\\
+=100+36+60=196 & $\cos 120^\circ=-0.5$\\
+AC=14\text{ km} & }{\zcleg[.31]{040}{10}{100}{6}{\zca[1.6]{A--B--C}{120^\circ}{3.5mm}\node[below]at(A){$A$};\node[left]at(B){$B$};\node[right]at(C){$C$};\node[left]at($(A)!.55!(B)$){10};\node[above]at($(B)!.55!(C)$){6};}}
+\ex{In Example 6, find the bearing of $C$ from $A$, and the bearing of $A$ from $C$.}{
+\sin A=\fr{6\sin 120^\circ}{14}\approx 0.3712 & Sine rule: 6 is opposite $A$, and 14 is opposite $120^\circ$.\\
+A\approx 21.8^\circ & \\
+040^\circ+21.8^\circ=061.8^\circ & Bearing of $C$ from $A$: about $062^\circ$\\
+061.8^\circ+180^\circ=241.8^\circ & Back bearing: about $242^\circ$}
+\exfig{A plane flies 80 km on a bearing of $130^\circ$, then 50 km on a bearing of $070^\circ$. Find its distance and bearing from the start.}{
+\angle ABC=180^\circ-60^\circ=120^\circ & \\
+6400+2500+4000=12{,}900 & Cosine rule for $AC^2$\\
+AC\approx 113.6\text{ km} & \\
+\sin A=\fr{50\sin 120^\circ}{113.6}\approx 0.3812 & Sine rule. $A\approx 22.4^\circ$\\
+130^\circ-22.4^\circ=107.6^\circ & Anticlockwise turn: subtract.}{\zcleg[.034]{130}{80}{70}{50}{\zca[1.6]{C--B--A}{}{4mm}\begin{scope}[reset cm]\node[orange]at($(B)+(55:.72cm)$){\scriptsize$120^\circ$};\end{scope}\node[left]at(A){$A$};\node[below]at(B){$B$};\node[right]at(C){$C$};\node[below left]at($(A)!.5!(B)$){80};\node[below right]at($(B)!.5!(C)$){50};}}
+
+\skill{Two journeys from the same point}
+\exfig{Two ships leave port $P$. One sails 7 km on a bearing of $020^\circ$. The other sails 8 km on a bearing of $080^\circ$. How far apart are they?}{
+\angle QPR=80^\circ-20^\circ=60^\circ & Both bearings are from $P$: subtract.\\
+7^2+8^2-2(7)(8)\cos 60^\circ & Cosine rule for $QR^2$\\
+=49+64-56=57 & \\
+QR\approx 7.55\text{ km} & }{\begin{tikzpicture}[font=\footnotesize,scale=.38]\coordinate(P)at(0,0);\coordinate(Q)at(70:7);\coordinate(R)at(10:8);\draw[side,-Stealth](P)--(0,5.5)node[above]{\scriptsize N};\draw[navy,thick](P)--node[right]{7}(Q);\draw[navy,thick](P)--node[below]{8}(R);\draw[orange,thick,dashed](Q)--(R);\zca[1.6]{R--P--Q}{60^\circ}{5mm}\node[below]at(P){$P$};\node[above]at(Q){$Q$};\node[right]at(R){$R$};\end{tikzpicture}}
+\exfig{Town $Q$ is 5 km from $P$ on a bearing of $330^\circ$. Town $R$ is 8 km from $P$ on a bearing of $030^\circ$. Find $QR$.}{
+360^\circ-330^\circ=30^\circ & $Q$ is $30^\circ$ to the left of north.\\
+\angle QPR=30^\circ+30^\circ=60^\circ & North is between them: add.\\
+25+64-80\cos 60^\circ=49 & Cosine rule for $QR^2$\\
+QR=7\text{ km} & }{\begin{tikzpicture}[font=\footnotesize,scale=.38]\coordinate(P)at(0,0);\coordinate(Q)at(120:5);\coordinate(R)at(60:8);\draw[side,-Stealth](P)--(0,6.6)node[above]{\scriptsize N};\coordinate(N)at(0,5);\draw[navy,thick](P)--node[left]{5}(Q);\draw[navy,thick](P)--node[right]{8}(R);\draw[orange,thick,dashed](Q)--(R);\zca[1.4]{N--P--Q}{30^\circ}{7mm}\zca[1.4]{R--P--N}{30^\circ}{7mm}\node[below]at(P){$P$};\node[left]at(Q){$Q$};\node[right]at(R){$R$};\end{tikzpicture}}
+
+\skill{Finding a position from two bearings}
+\exfig{$B$ is 10 km due east of $A$. A ship $S$ is on a bearing of $055^\circ$ from $A$ and $310^\circ$ from $B$. How far is the ship from $A$?}{
+\angle SAB=90^\circ-55^\circ=35^\circ & East is $090^\circ$.\\
+\angle SBA=310^\circ-270^\circ=40^\circ & West is $270^\circ$.\\
+180^\circ-35^\circ-40^\circ=105^\circ & $\angle ASB$\\
+AS=\fr{10\sin 40^\circ}{\sin 105^\circ}\approx 6.65\text{ km} & Sine rule}{\begin{tikzpicture}[font=\footnotesize,scale=.37]\coordinate(A)at(0,0);\coordinate(B)at(10,0);\coordinate(S)at(35:6.655);\zcN{A}\zcN{B}\draw[navy,thick](A)--node[below]{10 km}(B)--(S)--cycle;\zca[1.45]{B--A--S}{35^\circ}{7mm}\zca[1.45]{S--B--A}{40^\circ}{7mm}\node[below]at(A){$A$};\node[below]at(B){$B$};\node[above]at(S){$S$};\end{tikzpicture}}
+\exfig{(WAEC style) Town $Q$ is 30 km from $P$ on a bearing of $065^\circ$. Town $R$ is 45 km from $Q$ on a bearing of $125^\circ$. Calculate, correct to 3 significant figures, (a) $PR$, (b) the bearing of $R$ from $P$.}{
+125^\circ-65^\circ=60^\circ & The turn at $Q$\\
+\angle PQR=180^\circ-60^\circ=120^\circ & \\
+900+2025+1350=4275 & Cosine rule for $PR^2$\\
+PR\approx 65.4\text{ km} & Answer (a)\\
+\sin P=\fr{45\sin 120^\circ}{65.4}\approx 0.596 & $P\approx 36.6^\circ$\\
+065^\circ+36.6^\circ\approx 102^\circ & Answer (b)}{\zcleg[.055]{65}{30}{125}{45}{\zca[1.6]{A--B--C}{120^\circ}{4mm}\node[below]at(A){$P$};\node[above right]at(B){$Q$};\node[below]at(C){$R$};\node[above left,inner sep=1pt]at($(A)!.6!(B)$){30};\node[above right]at($(B)!.5!(C)$){45};}}
+
+\world{Lake Victoria, Kenya}{fishing-pole}{A fishing boat leaves harbour and goes 9 km on a bearing of $110^\circ$, then 7 km on a bearing of $230^\circ$. How far is it from the harbour, and on what bearing must it sail home?}{Angle at the turn: $180^\circ-120^\circ=60^\circ$. $d^2=81+49-63=67$, so $d\approx 8.19$ km. $\sin A=\frac{7\sin 60^\circ}{8.19}$, so $A\approx 47.8^\circ$. The boat is on $110^\circ+47.8^\circ=157.8^\circ$ from the harbour. The way home is $157.8^\circ+180^\circ\approx 338^\circ$.}
+\story{vol3/06-032}{Volume 3, entry 32}
+
+\begin{practice}
+\pr{Find the back bearing of $120^\circ$.}{$300^\circ$}
+\pr{Find the back bearing of $250^\circ$.}{$070^\circ$}
+\pr{The bearing of $X$ from $Y$ is $008^\circ$. Find the bearing of $Y$ from $X$.}{$188^\circ$}
+\pr{A car drives on a bearing of $035^\circ$, then on a bearing of $110^\circ$. Find the angle inside the triangle at the turning point.}{$105^\circ$}
+\pr{A man walks 8 km on a bearing of $090^\circ$, then 6 km on a bearing of $180^\circ$. How far is he from his start?}{10 km}
+\pr{In the last problem, find the bearing of his finish from his start.}{$126.9^\circ$}
+\pr{A boat sails 10 km on a bearing of $030^\circ$, then 7 km on a bearing of $120^\circ$. How far is it from its start?}{12.2 km}
+\pr{Two ships leave a port. One sails 15 km on a bearing of $040^\circ$, the other 20 km on a bearing of $100^\circ$. How far apart are they?}{18.0 km}
+\pr{$P$ is 12 km from $Q$ on a bearing of $070^\circ$. $R$ is 9 km from $Q$ on a bearing of $160^\circ$. Find $PR$.}{15 km}
+\pr{Two ships leave a port. One sails 8 km on a bearing of $050^\circ$, the other 5 km on a bearing of $170^\circ$. How far apart are they?}{11.4 km}
+\pr{A plane flies 200 km on a bearing of $060^\circ$, then 150 km on a bearing of $160^\circ$. How far is it from its start?}{228 km}
+\pr{In the last problem, find the bearing of the finish from the start.}{$100.3^\circ$}
+\pr{Village $M$ is 6 km from $L$ on a bearing of $340^\circ$. Village $N$ is 10 km from $L$ on a bearing of $040^\circ$. Find $MN$.}{8.72 km}
+\pr{A cyclist rides 5 km on a bearing of $080^\circ$, then 8 km on a bearing of $200^\circ$. How far is she from her start?}{7 km}
+\pr{In the last problem, find the bearing of her finish from her start.}{$161.8^\circ$}
+\pr{$B$ is 8 km due east of $A$. A mast is on a bearing of $040^\circ$ from $A$ and $330^\circ$ from $B$. How far is it from $A$?}{7.37 km}
+\pr{(WAEC style) Town $Q$ is 30 km from $P$ on a bearing of $045^\circ$, and town $R$ is 40 km from $P$ on a bearing of $135^\circ$. Find $QR$ and the bearing of $R$ from $Q$.}{50 km; $171.9^\circ$}
+\pr{(NECO style) A ship sails 20 km on a bearing of $300^\circ$, then 15 km on a bearing of $240^\circ$. Calculate its distance and bearing from its start.}{30.4 km; $274.7^\circ$}
+\end{practice}

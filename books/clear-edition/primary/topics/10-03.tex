@@ -1,0 +1,88 @@
+\providecommand{\mqparts}[5][.5]{\begin{tikzpicture}[font=\small]\foreach \i in {1,...,#2}{\ifnum\i>#3\def\kk{sun!75}\else\def\kk{sky!60}\fi\draw[navy,thick,fill=\kk] ({(\i-1)*#1},0) rectangle ++(#1,.6);}\draw[navy,decorate,decoration={brace,amplitude=4pt}] (0,.68)--({#2*#1},.68) node[midway,above=4pt] {#4};\node[below] at ({#2*#1/2},-.02) {#5};\end{tikzpicture}}
+\providecommand{\mqrect}[5]{\begin{tikzpicture}[font=\small]\draw[navy,thick,fill=sun!70] (0,0) rectangle (2,1.15) node[midway] {#4};\draw[navy,thick,fill=sky!60] (2,0) rectangle (3.6,1.15) node[midway] {#5};\node[above] at (1,1.15) {#1};\node[above] at (2.8,1.15) {#2};\node[left] at (0,.58) {#3};\end{tikzpicture}}
+\providecommand{\mqgrid}[5]{\begin{tikzpicture}[font=\small]\draw[navy,fill=sun!55] (0,0) rectangle (#2*.72,#1*.72);\draw[navy,step=.72cm] (0,0) grid (#2*.72,#1*.72);\foreach \i in {1,...,#2}\foreach \j in {1,...,#1}\node at (\i*.72-.36,\j*.72-.36) {#3};\node[left] at (0,#1*.36) {#4};\node[above] at (#2*.36,#1*.72) {#5};\end{tikzpicture}}
+\topic{10.3}{Multiplying Terms and Common Factors}
+
+\cpa{Cut 6 paper squares, all the same size. Make a rectangle: 2 rows of 3. Call the side of one square $x$.}{\mqgrid{2}{3}{$x^2$}{$2x$}{$3x$}\par\vspace{3pt}6 squares, each $x$ by $x$}{{\large$2x\times 3x$}\par\vspace{7pt}$2\times 3=6$\par\vspace{7pt}$x\times x=x^2$\par\vspace{7pt}{\large$=6x^2$}}
+
+\begin{definitions}
+\defn{Product}{The answer when you multiply. The product of $3a$ and $4b$ is $12ab$.}{}
+\defn{$x^2$}{Say ``$x$ squared''. It means $x\times x$.}{}
+\defn{Common factor}{A number or letter that divides every term. 3 is a common factor of $6x$ and 9.}{}
+\defn{Factor (to factor)}{To put a common factor outside a bracket: $6x+9=3(2x+3)$.}{}
+\end{definitions}
+
+\key{Multiply the numbers. Then multiply the letters. To factor, take the \textbf{greatest common factor} outside the bracket.}
+
+\skill{Multiply terms}
+\exfig{Find $3a\times 4b$.}{
+3\times 4=12 & Numbers first\\
+a\times b=ab & Then the letters\\
+3a\times 4b=12ab & Put them together.}{\mqgrid{3}{4}{$ab$}{$3a$}{$4b$}}
+\exfig{Find $2x\times 5x$.}{
+2\times 5=10 & Numbers first\\
+x\times x=x^2 & The same letter twice\\
+2x\times 5x=10x^2 & }{\mqgrid{2}{5}{$x^2$}{$2x$}{$5x$}}
+\ex{Find $5m\times 2n$.}{
+5\times 2=10,\quad m\times n=mn & Numbers, then letters\\
+10mn & }
+
+\skill{Divide terms}
+\ex{Find $12ab\div 3a$.}{
+12\div 3=4 & Divide the numbers.\\
+a\div a=1 & The $a$ cancels.\\
+12ab\div 3a=4b & The $b$ is left.}
+\ex{Find $15x^2\div 3x$.}{
+15\div 3=5 & Numbers\\
+x^2\div x=x & $x\times x\div x=x$\\
+15x^2\div 3x=5x & }
+
+\skill{Take out a common factor}
+\exfig{Factor $6x+9$.}{
+6x=3\times 2x & 3 goes into 6.\\
+9=3\times 3 & 3 goes into 9.\\
+6x+9=3(2x+3) & Write 3 outside.}{\mqrect{$2x$}{3}{3}{$6x$}{9}}
+\exfig{Factor $4x+8$.}{
+4x=4\times x & The greatest common factor is 4.\\
+8=4\times 2 & \\
+4x+8=4(x+2) & Check: $4\times x+4\times 2$}{\mqrect{$x$}{2}{4}{$4x$}{8}}
+\ex{Factor $10a-15b$.}{
+10a-15b=5(2a-3b) & 5 is the GCF of 10 and 15.}
+\exfig{Factor $x^2+4x$.}{
+x^2=x\times x & $x$ is in both terms.\\
+4x=x\times 4 & \\
+x^2+4x=x(x+4) & Write $x$ outside.}{\mqrect{$x$}{4}{$x$}{$x^2$}{$4x$}}
+\ex{Factor $12x^2-8x$ fully.}{
+12x^2=4x\times 3x & The GCF is $4x$.\\
+8x=4x\times 2 & \\
+12x^2-8x=4x(3x-2) & Nothing more to take out}
+
+\skill{Fractions with letters}
+\exfig{Add $\dfrac{a}{2}+\dfrac{a}{4}$.}{
+\rule[-15pt]{0pt}{36pt}\dfrac{a}{2}=\dfrac{2a}{4} & Make the bottoms the same.\\
+\rule[-15pt]{0pt}{36pt}\dfrac{2a}{4}+\dfrac{a}{4}=\dfrac{3a}{4} & Add the tops.}{\mqparts[1.2]{4}{2}{$a$}{}\par\vspace{2pt}\small blue is $\dfrac{a}{2}$, one yellow part is $\dfrac{a}{4}$}
+\ex{Work out $\dfrac{2x}{3}-\dfrac{x}{4}$.}{
+\rule[-15pt]{0pt}{36pt}\dfrac{2x}{3}=\dfrac{8x}{12}\quad\text{and}\quad\dfrac{x}{4}=\dfrac{3x}{12} & The LCM of 3 and 4 is 12.\\
+\rule[-15pt]{0pt}{36pt}\dfrac{8x}{12}-\dfrac{3x}{12}=\dfrac{5x}{12} & Take away the tops.}
+
+\sayit{Numbers with numbers. Letters with letters.}
+\words{To \emph{factor} is to \emph{factorise} in Nigeria, Britain and India. GCF is HCF there.}
+\world{Bern, Switzerland}{honeybee}{A beekeeper has $b$ hives in a row and $2b$ rows. Each hive gives 3 kg of honey. Write the total. Find it when $b=5$.}{The total is $b\times 2b\times 3=6b^2$ kg. When $b=5$, it is $6\times 25=150$ kg.}
+\helper{Factoring is opening a bracket, backwards. After each answer say, ``Open it again. Do you get what you started with?'' Usual mistake: $2x\times 5x=10x$. It needs $x$ two times.}
+
+\begin{practice}
+\pr{Write the product.\par\vspace{3pt}\mqgrid{2}{4}{$xy$}{$2x$}{$4y$}}{$8xy$}
+\pr{Fill in: $5y+20=5(\quad)$.\par\vspace{3pt}\mqrect{$y$}{?}{5}{$5y$}{20}}{$y+4$}
+\pr{$6a\times 3b$}{$18ab$}
+\pr{$4p\times 3q$}{$12pq$}
+\pr{$2x\times 7x$}{$14x^2$}
+\pr{$20pq\div 4p$}{$5q$}
+\pr{$18xy\div 6y$}{$3x$}
+\pr{Factor $3y+12$.}{$3(y+4)$}
+\pr{Factor $14a-21$.}{$7(2a-3)$}
+\pr{Factor $ab+5a$.}{$a(b+5)$}
+\pr{Factor $6p^2-9p$ fully.}{$3p(2p-3)$}
+\pr{$\dfrac{x}{3}+\dfrac{x}{6}$}{$\dfrac{x}{2}$}
+\pr{$\dfrac{3y}{4}-\dfrac{y}{2}$}{$\dfrac{y}{4}$}
+\pr{A garden is $3x$ meters long and $2x$ meters wide. Write its area. Find it when $x=4$.}{$6x^2$ square meters, 96}
+\end{practice}

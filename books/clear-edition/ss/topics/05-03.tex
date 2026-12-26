@@ -1,0 +1,108 @@
+\topic{5.3}{Coordinate Geometry: The Equation of a Straight Line}
+
+\begin{definitions}
+\defn{$y$-intercept}{The point where a line crosses the $y$-axis. There, $x=0$.}{}
+\defn{$x$-intercept}{``The point(s) where the graph of an equation crosses the $x$-axis.''}{Archimedes Standards}
+\defn{Parallel lines}{``Lines in the same plane that never intersect.''}{Archimedes Standards}
+\defn{Perpendicular lines}{``Lines that intersect at a right angle (90 degrees).''}{Archimedes Standards}
+\defn{Perpendicular bisector}{The line that cuts a segment in half at a right angle.}{}
+\end{definitions}
+
+\key{$y=mx+c$ has gradient $m$ and crosses the $y$-axis at $c$. With gradient $m$ and a point $(x_1,y_1)$, use $y-y_1=m(x-x_1)$. A vertical line is $x=k$; a horizontal line is $y=k$.}
+\words{gradient = slope. American books write $y=mx+b$, with $b$ for the $y$-intercept.}
+
+\skill{Read the gradient and the intercepts}
+\exfig{Find the gradient and the intercepts of $y=2x-4$. Draw the line.}{
+m=2 & The number that multiplies $x$\\
+c=-4 & It crosses the $y$-axis at $(0,-4)$.\\
+0=2x-4 & On the $x$-axis, $y=0$.\\
+x=2 & It crosses at $(2,0)$.\\
+\text{join the points} & Two points fix a line.}{\begin{tikzpicture}\begin{axis}[ctc,width=5.8cm,height=6.2cm,axis equal image,xmin=-2.5,xmax=4.9,ymin=-5.4,ymax=3.6,xtick={-2,...,4},ytick={-5,...,3}]
+\addplot[domain=-.6:3.6]{2*x-4};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(0,-4)(2,0)};\node[font=\scriptsize,right] at (axis cs:.15,-4.3){$(0,-4)$};\node[font=\scriptsize,above left] at (axis cs:2,0){$(2,0)$};\end{axis}\end{tikzpicture}}
+\exfig{Find the gradient and the intercepts of $2x+3y=12$.}{
+3y=-2x+12 & Take $2x$ from both sides.\\
+\rule[-12pt]{0pt}{31pt}y=-\dfrac{2}{3}x+4 & Divide \emph{every} term by 3.\\
+\rule[-12pt]{0pt}{31pt}m=-\dfrac{2}{3},\quad c=4 & Not 2: make $y$ the subject first.\\
+2x=12,\quad x=6 & Put $y=0$ in.\\
+(0,4)\text{ and }(6,0) & The two intercepts}{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5cm,axis equal image,xmin=-1.6,xmax=8.6,ymin=-1.6,ymax=5.8,xtick={2,4,6},ytick={2,4},minor tick num=1]
+\addplot[domain=-1.2:7.2]{4-2*x/3};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(0,4)(6,0)};\node[font=\scriptsize,above right] at (axis cs:0,4){$(0,4)$};\node[font=\scriptsize,above right] at (axis cs:5.7,0){$(6,0)$};\end{axis}\end{tikzpicture}}
+\ex{Find the gradient of the line $5x-2y=8$.}{
+-2y=-5x+8 & Take $5x$ from both sides.\\
+\rule[-12pt]{0pt}{31pt}y=\dfrac{5}{2}x-4 & Divide every term by $-2$.\\
+\rule[-12pt]{0pt}{31pt}m=\dfrac{5}{2} & }
+
+\skill{Find the equation from the gradient and a point}
+\ex{Find the equation of the line through $(1,4)$ with gradient 3.}{
+y-y_1=m(x-x_1) & Write the formula.\\
+y-4=3(x-1) & $m=3$, $x_1=1$, $y_1=4$\\
+y-4=3x-3 & Open the bracket.\\
+y=3x+1 & Add 4 to both sides.\\
+\text{Check: }3(1)+1=4 & The point fits.}
+\ex{Find the equation of the line through $(-4,1)$ with gradient $\dfrac{1}{2}$.}{
+\rule[-12pt]{0pt}{31pt}y-1=\dfrac{1}{2}(x+4) & $x-(-4)=x+4$\\
+2y-2=x+4 & Multiply every term by 2.\\
+x-2y+6=0 & All on one side, no fractions\\
+\rule[-12pt]{0pt}{31pt}y=\dfrac{1}{2}x+3 & The same line with $y$ as subject}
+
+\skill{Find the equation from two points}
+\ex{Find the equation of the line through $(2,1)$ and $(4,7)$.}{
+\rule[-12pt]{0pt}{31pt}m=\dfrac{7-1}{4-2}=\dfrac{6}{2}=3 & Find the gradient first.\\
+y-1=3(x-2) & Use either point. Here $(2,1)$.\\
+y=3x-5 & Open the bracket and add 1.\\
+\text{Check: }3(4)-5=7 & The other point fits too.}
+\ex{Find the equation of the line through $(-2,7)$ and $(2,-1)$.}{
+\rule[-12pt]{0pt}{31pt}m=\dfrac{-1-7}{2-(-2)}=\dfrac{-8}{4}=-2 & \\
+y-7=-2(x+2) & Use $(-2,7)$.\\
+y=-2x+3 & }
+\ex{Find the equation of the line through (a)~$(3,1)$ and $(3,6)$, \ (b)~$(2,5)$ and $(9,5)$.}{
+\text{(a) }x=3 & Every $x$ is 3: a vertical line\\
+\text{(b) }y=5 & Every $y$ is 5: a horizontal line}
+
+\skill{Parallel and perpendicular lines}
+\key{\textbf{Parallel:} the gradients are equal, $m_1=m_2$. \textbf{Perpendicular:} they multiply to $-1$, so $m_2=-\dfrac{1}{m_1}$. Turn the fraction over and change the sign.}
+\ex{Find the equation of the line through $(0,-3)$ parallel to $y=2x+1$.}{
+m=2 & Parallel: the same gradient\\
+y=2x-3 & $(0,-3)$ is the $y$-intercept.}
+\exfig{Find the equation of the line through $(1,2)$ perpendicular to $y=2x+3$.}{
+\rule[-12pt]{0pt}{31pt}m=-\dfrac{1}{2} & Turn $\frac{2}{1}$ over. Change the sign.\\
+\rule[-12pt]{0pt}{31pt}y-2=-\dfrac{1}{2}(x-1) & Use the point $(1,2)$.\\
+2y-4=-x+1 & Multiply by 2.\\
+x+2y=5 & Collect the terms.}{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.8cm,axis equal image,xmin=-3.6,xmax=5.6,ymin=-1.6,ymax=6.6,xtick={-2,2,4},ytick={2,4,6},minor tick num=1]
+\addplot[domain=-2.2:1.7]{2*x+3};\addplot[orange,domain=-3.2:5.2]{(5-x)/2};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(1,2)};\node[font=\scriptsize,above right] at (axis cs:1,1.95){$(1,2)$};
+\draw[navy] (axis cs:-.02,2.96)--(axis cs:.34,2.78)--(axis cs:.16,2.42);\node[font=\scriptsize,right] at (axis cs:1.6,6){$y=2x+3$};\end{axis}\end{tikzpicture}}
+\ex{Are $3x+4y=8$ and $4x-3y=6$ parallel, perpendicular or neither?}{
+\rule[-12pt]{0pt}{31pt}m_1=-\dfrac{3}{4},\quad m_2=\dfrac{4}{3} & Make $y$ the subject of each.\\
+\rule[-12pt]{0pt}{31pt}m_1m_2=-\dfrac{3}{4}\times\dfrac{4}{3}=-1 & \\
+\text{perpendicular} & }
+\exfig{(WAEC style) Find the equation of the perpendicular bisector of the line joining $A(2,1)$ and $B(6,5)$.}{
+M=(4,3) & Midpoint of $AB$\\
+\rule[-12pt]{0pt}{31pt}m_{AB}=\dfrac{5-1}{6-2}=1 & Gradient of $AB$\\
+m=-1 & Perpendicular gradient\\
+y-3=-1(x-4) & Through the midpoint\\
+x+y=7 & }{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6cm,axis equal image,xmin=-.6,xmax=7.8,ymin=-.6,ymax=7.8,xtick={2,4,6},ytick={2,4,6},minor tick num=1]
+\addplot[very thick] coordinates{(2,1)(6,5)};\addplot[orange,domain=.2:6.8]{7-x};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(2,1)(6,5)(4,3)};
+\node[font=\scriptsize,below] at (axis cs:2,1){$A$};\node[font=\scriptsize,above] at (axis cs:6,5){$B$};\node[font=\scriptsize,right] at (axis cs:4.2,3){$M$};\draw[navy] (axis cs:4.3,3.3)--(axis cs:4,3.6)--(axis cs:3.7,3.3);\end{axis}\end{tikzpicture}}
+
+\world{Abuja, Nigeria}{automobile}{A taxi ride of 4 km costs \naira 1,900. A ride of 10 km costs \naira 3,700. The fare $y$ naira for $x$ km is a straight line. Find its equation. What do the two numbers in it mean?}{$m=(3700-1900)\div(10-4)=300$. Then $1900=300(4)+c$ gives $c=700$. So $y=300x+700$: \naira 700 to start, and \naira 300 for each km.}
+\story{vol3/10-062}{Volume 3, entry 62}
+
+\begin{practice}
+\pr{Write down the gradient and the $y$-intercept of $y=5x-2$.}{gradient 5, $y$-intercept $-2$}
+\pr{Write down the equation of the line with gradient $-1$ and $y$-intercept 4.}{$y=-x+4$}
+\pr{Find the gradient of $3x-y=7$.}{3}
+\pr{Find the gradient and the $y$-intercept of $4x+5y=20$.}{gradient $-\frac{4}{5}$, $y$-intercept 4}
+\pr{Where does $y=2x-8$ cross the $x$-axis?}{$(4,0)$}
+\pr{Find the equation of the line through $(2,3)$ with gradient 4.}{$y=4x-5$}
+\pr{Find the equation of the line through $(2,-2)$ with gradient $-2$.}{$y=-2x+2$}
+\pr{Find the equation of the line through $(6,1)$ with gradient $\dfrac{1}{3}$.}{$y=\frac{1}{3}x-1$}
+\pr{Find the equation of the line through $(0,2)$ and $(3,8)$.}{$y=2x+2$}
+\pr{Find the equation of the line through $(4,1)$ and $(1,4)$.}{$y=-x+5$}
+\pr{Find the equation of the line through $(-3,2)$ and $(-3,9)$.}{$x=-3$}
+\pr{Find the equation of the line through $(1,5)$ parallel to $y=3x-7$.}{$y=3x+2$}
+\pr{Find the equation of the line through $(4,1)$ perpendicular to $y=-2x+5$.}{$y=\frac{1}{2}x-1$}
+\pr{Are $y=3x+1$ and $6x-2y=5$ parallel, perpendicular or neither?}{parallel}
+\pr{Find $k$ if $y=kx+2$ is perpendicular to $x-4y=9$.}{$k=-4$}
+\pr{(JAMB style) A line passes through $(-1,-5)$ and has gradient 2. Where does it cross the $y$-axis?}{$(0,-3)$}
+\pr{(WAEC style) Find the equation of the perpendicular bisector of the line joining $(1,2)$ and $(5,10)$.}{$x+2y=15$}
+\pr{(NECO style) The line $3x+ky=12$ passes through $(2,3)$. Find $k$, the gradient and the $x$-intercept.}{$k=2$, gradient $-\frac{3}{2}$, $x$-intercept 4}
+\end{practice}

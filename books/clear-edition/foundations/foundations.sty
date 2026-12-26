@@ -53,5 +53,8 @@
 % ---- lessons named in tight.txt get closer lines so that they do not spill onto a nearly empty page
 \newcommand{\tight}{\linespread{1}\selectfont\renewcommand{\exgap}{2pt}\renewcommand{\rowstr}{1.1}\setlength{\parskip}{2.5pt}\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}}
 \newcommand{\untight}{\linespread{1.06}\selectfont\renewcommand{\exgap}{5pt}\renewcommand{\rowstr}{1.28}\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}}
-\newcommand{\lesson}[1]{\input{#1}\clearpage\typeout{LASTPAGE #1 \the\ReadonlyShipoutCounter}}
-\newcommand{\tightlesson}[1]{\clearpage\tight\input{#1}\clearpage\untight\typeout{LASTPAGE #1 \the\ReadonlyShipoutCounter}}
+\newcommand{\lbfile}{}\newcommand{\lesson}[1]{\input{#1}\lookback{\lbfile}\clearpage\typeout{LASTPAGE #1 \the\ReadonlyShipoutCounter}}
+\newcommand{\tightlesson}[1]{\clearpage\tight\input{#1}\lookback{\lbfile}\clearpage\untight\typeout{LASTPAGE #1 \the\ReadonlyShipoutCounter}}
+
+% ---- pages named in tiny.txt: 10 pt type as well, when one or two problems spill over
+\newcommand{\tinylesson}[1]{\clearpage\begingroup\tight\small\renewcommand{\large}{\normalsize\small}\setlength{\columnsep}{16pt}\input{#1}\lookback{\lbfile}\clearpage\endgroup\untight\typeout{LASTPAGE #1 \the\ReadonlyShipoutCounter}}

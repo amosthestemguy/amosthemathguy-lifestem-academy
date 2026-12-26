@@ -1,0 +1,79 @@
+\topic{5.7}{Multiplying Fractions}
+% picture helpers for this part of the book
+\providecommand{\fl}{\lineskiplimit=2pt\lineskip=4pt\relax}
+\providecommand{\ffarea}[5][3.4]{\begin{tikzpicture}[baseline=(current bounding box.center)]\pgfmathsetmacro{\w}{#1}\pgfmathsetmacro{\h}{.62*#1}\fill[sun!70] (0,0) rectangle ({\w*#4/#5},\h);\fill[leaf] (0,\h) rectangle ({\w*#4/#5},{\h-\h*#2/#3});\foreach \i in {0,...,#5}\draw[navy] ({\w*\i/#5},0)--({\w*\i/#5},\h);\foreach \i in {0,...,#3}\draw[navy] (0,{\h*\i/#3})--(\w,{\h*\i/#3});\draw[navy,thick] (0,0) rectangle (\w,\h);\end{tikzpicture}}
+
+\cpa{Fold a paper into 2 equal parts. Color one half. Now fold it the other way into 3 equal parts. Shade one third of the colored half.}{\ffarea[3.6]{1}{3}{1}{2}\par\vspace{5pt}Green: 1 of 6 equal parts}{$\dfrac{1}{3}$ of $\dfrac{1}{2}$\par\vspace{7pt}{\large$\dfrac{1}{3}\times\dfrac{1}{2}=\dfrac{1}{6}$}}
+
+\begin{definitions}
+\defn{``Of'' means times}{$\frac{1}{3}$ of $\frac{1}{2}$ is the same as $\frac{1}{3}\times\frac{1}{2}$.}{}
+\defn{The rule}{Top times top, bottom times bottom. ``Multiply the numerators together for a numerator, and the denominators together for a denominator.''}{Euler, \emph{Elements of Algebra}, Part I, Art.~106}
+\defn{Cancel}{Divide a top and a bottom by the same number before you multiply.}{}
+\end{definitions}
+
+\key{Multiply the tops. Multiply the bottoms.}
+
+\skill{A whole number times a fraction}
+\exfig{\fl $3\times\dfrac{2}{5}$}{
+\frac{2}{5}+\frac{2}{5}+\frac{2}{5} & Add 2 fifths three times.\\[10pt]
+\frac{3\times 2}{5}=\frac{6}{5} & Multiply the top by 3. They are still fifths.\\[10pt]
+=1\frac{1}{5} & 5 fifths make 1 whole.}{\fbar[4.5]{2}{5}\par\vspace{4pt}\fbar[4.5]{2}{5}\par\vspace{4pt}\fbar[4.5]{2}{5}}
+\ex{\fl $4\times\dfrac{3}{8}$}{
+\frac{4\times 3}{8}=\frac{12}{8} & Multiply the top by 4.\\[10pt]
+=\frac{3}{2}=1\frac{1}{2} & Divide top and bottom by 4. Then write a mixed number.}
+
+\skill{A fraction of a fraction}
+\exfig{\fl $\dfrac{1}{2}\times\dfrac{3}{4}$}{
+\frac{1\times 3}{2\times 4} & Top times top. Bottom times bottom.\\[10pt]
+=\frac{3}{8} & The green is 3 of 8 equal parts.}{\ffarea[4]{1}{2}{3}{4}}
+\exfig{\fl $\dfrac{2}{3}\times\dfrac{4}{5}$}{
+\frac{2\times 4}{3\times 5} & 2 rows of 4 are green. The whole is 3 rows of 5.\\[10pt]
+=\frac{8}{15} & Green: 8 of 15 equal parts}{\ffarea[4]{2}{3}{4}{5}}
+\ex{\fl $\dfrac{3}{5}\times\dfrac{2}{7}$}{
+\frac{3\times 2}{5\times 7}=\frac{6}{35} & Nothing divides both 6 and 35. Stop.}
+
+\skill{Cancel first}
+\ex{\fl $\dfrac{3}{4}\times\dfrac{8}{9}$}{
+\frac{\overset{1}{\cancel{3}}}{\underset{1}{\cancel{4}}}\times\frac{\overset{2}{\cancel{8}}}{\underset{3}{\cancel{9}}} & 3 divides 3 and 9. 4 divides 4 and 8.\\[20pt]
+=\frac{1\times 2}{1\times 3}=\frac{2}{3} & The numbers are small now.}
+\ex{\fl $\dfrac{5}{6}\times\dfrac{9}{10}$}{
+\frac{\overset{1}{\cancel{5}}}{\underset{2}{\cancel{6}}}\times\frac{\overset{3}{\cancel{9}}}{\underset{2}{\cancel{10}}} & 5 divides 5 and 10. 3 divides 6 and 9.\\[20pt]
+=\frac{3}{4} & $1\times 3=3$ and $2\times 2=4$}
+
+\skill{Mixed numbers}
+\exfig{\fl $1\dfrac{1}{2}\times\dfrac{1}{3}$}{
+1\frac{1}{2}=\frac{3}{2} & Change to an improper fraction.\\[10pt]
+\frac{3}{2}\times\frac{1}{3}=\frac{1}{2} & Cancel the 3s.}{\begin{tikzpicture}\fill[sun] (0,0) rectangle (1.8,.55);\fill[sun] (2.1,0) rectangle (3,.55);\fill[leaf] (0,0) rectangle (.9,.55);\draw[navy,thick] (0,0) rectangle (1.8,.55) (2.1,0) rectangle (3.9,.55);\draw[navy] (.9,0)--(.9,.55) (3,0)--(3,.55);\end{tikzpicture}\par\vspace{4pt}Green is 1 of the 3 shaded halves.}
+\ex{\fl $2\dfrac{1}{2}\times 1\dfrac{3}{5}$}{
+\frac{5}{2}\times\frac{8}{5} & $2\times 2+1=5$ and $1\times 5+3=8$\\[10pt]
+=\frac{1}{1}\times\frac{4}{1}=4 & Cancel the 5s. 2 divides 2 and 8.}
+
+\skill{Word problems}
+\exfig{\fl $\dfrac{3}{5}$ of a farm is maize. $\dfrac{2}{3}$ of the maize is weeded. What fraction of the farm is weeded?}{
+\frac{2}{3}\times\frac{3}{5} & ``Of'' means multiply.\\[10pt]
+=\frac{6}{15}=\frac{2}{5} & Green: 6 of 15 parts}{\ffarea[4]{2}{3}{3}{5}}
+\exfig{\fl A bottle holds $1\dfrac{1}{2}$ liters. How many liters do 3 bottles hold?}{
+3\times\frac{3}{2}=\frac{9}{2} & $1\frac{1}{2}=\frac{3}{2}$\\[10pt]
+=4\frac{1}{2}\text{ liters} & 9 halves are 4 wholes and 1 half.}{\barunits[1.6]{3}{sky!60}{$1\frac{1}{2}$}}
+
+\sayit{Top times top. Bottom times bottom. Cancel first if you can.}
+\world{Kano, Nigeria}{farmer}{\fl Mr. Sani owns $\dfrac{3}{4}$ of a hectare. He gives $\dfrac{1}{3}$ of his land to a school garden. How much land does the school get?}{\fl $\dfrac{1}{3}\times\dfrac{3}{4}=\dfrac{3}{12}=\dfrac{1}{4}$ of a hectare}
+\helper{Children expect multiplying to make numbers bigger. Half of a biscuit shows why $\frac{1}{2}\times\frac{1}{2}$ is smaller. No common denominator is needed here.}
+
+\begin{practice}
+\pr{\fl Write the multiplication and the answer for the green part.\par\vspace{6pt}\ffarea[3.6]{1}{2}{2}{5}}{$\frac{1}{2}\times\frac{2}{5}=\frac{1}{5}$}
+\pr{\fl Write the multiplication and the answer for the green part.\par\vspace{6pt}\ffarea[3.6]{3}{4}{1}{3}}{$\frac{3}{4}\times\frac{1}{3}=\frac{1}{4}$}
+\pr{\fl $5\times\dfrac{1}{6}$}{$\frac{5}{6}$}
+\pr{\fl $4\times\dfrac{2}{3}$}{$2\frac{2}{3}$}
+\pr{\fl $\dfrac{1}{4}\times\dfrac{1}{5}$}{$\frac{1}{20}$}
+\pr{\fl $\dfrac{2}{3}\times\dfrac{5}{7}$}{$\frac{10}{21}$}
+\pr{\fl $\dfrac{3}{8}\times\dfrac{2}{3}$}{$\frac{1}{4}$}
+\pr{\fl $\dfrac{7}{10}\times\dfrac{5}{14}$}{$\frac{1}{4}$}
+\pr{\fl $1\dfrac{1}{4}\times\dfrac{2}{5}$}{$\frac{1}{2}$}
+\pr{\fl $2\dfrac{1}{4}\times 1\dfrac{1}{3}$}{3}
+\pr{\fl $3\dfrac{1}{3}\times 2\dfrac{2}{5}$}{8}
+\pr{\fl Find $\dfrac{1}{2}$ of $\dfrac{4}{5}$.}{$\frac{2}{5}$}
+\pr{\fl A recipe needs $\dfrac{3}{4}$ kg of rice. You make 6 times as much. How much rice do you need?}{$4\frac{1}{2}$ kg}
+\pr{\fl $\dfrac{5}{8}$ of the pupils in a school are girls. $\dfrac{2}{5}$ of the girls play basketball. What fraction of all the pupils are girls who play basketball?}{$\frac{1}{4}$}
+\pr{\fl Find $\dfrac{2}{3}$ of $\dfrac{3}{4}$ of 60.}{30}
+\end{practice}

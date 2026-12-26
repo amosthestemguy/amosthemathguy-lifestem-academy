@@ -1,0 +1,15 @@
+from _c567 import *
+F1=lambda v:2*v+3
+E(1,F1(4));E(2,F1(-5));E(3,(-3)**2+12+1);E(4,Rational(12,2));E(5,expand((a+1)**2+2*(a+1)))
+E(6,solve(4*x-7-21)[0]);E(7,*[f'x={v}' for v in solve(x**2-3*x-10)])
+E(8,r'\{'+','.join(str(2*i+1) for i in range(4))+r'\}');E(9,r'\{'+','.join(map(str,sorted({i*i for i in range(-2,3)})))+r'\}')
+fn=lambda R:len({p for p,_ in R})==len(set(R)); assert fn([(1,2),(2,4),(3,6)]) and not fn([(1,2),(1,3),(2,4)]);E(10,'Risafunction')if 0 else sE.add(10)
+f3=lambda v:3*v-1; E(11,f3(2)**2);E(12,f3(4))
+s=solve([a+b-5,3*a+b-11],[a,b]);E(13,f'a={s[a]}',s[b],s[a]*10+s[b]);E(14,'x=3',f'x={solve(2*x+1-3*(x-3))[0]}')
+W(Rational(5*(59-32),9))
+P(1,13);P(2,5*-2-2);P(3,10);P(4,Rational(11,2));P(5,10-12);P(6,25-20);P(7,Rational(20,4));P(8,*[f'x={v}' for v in solve(x**2-5*x-14)])
+P(9,r'\{'+','.join(str(3*i-1) for i in range(4))+r'\}')
+assert len({i*i for i in(-1,1,2)})==2 and len({1,4,9})==3;P(10,'many-to-one');P(11,'one-to-one')
+assert fn([(2,5),(3,5),(4,7)]);P(12,'Yes');assert not fn([(5,2),(5,3),(7,4)]);P(13,'No');P(14,(2+5)**2,2*1+5);P(15,expand((a+1)**2-(a+1)));P(16,2+5+3)
+s=solve([2*a+b-1,5*a+b-10],[a,b]);P(17,f'a={s[a]}',f'b={s[b]}');P(18,f'x={solve(2*x-6)[0]}',f'x={solve(x+4-(2*x-6))[0]}')
+done()

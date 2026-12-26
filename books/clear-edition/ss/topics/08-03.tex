@@ -1,0 +1,95 @@
+\topic{8.3}{Determinant and Inverse of a 2 × 2 Matrix}
+
+\begin{definitions}
+\defn{Leading diagonal}{The diagonal of a square matrix from top left to bottom right.}{}
+\defn{Determinant}{For $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ it is the number $|A|=ad-bc$.}{}
+\defn{Singular matrix}{A matrix whose determinant is 0. It has no inverse.}{}
+\defn{Inverse}{The matrix $A^{-1}$ that undoes $A$: $AA^{-1}=A^{-1}A=I$, where $I=\begin{pmatrix}1&0\\0&1\end{pmatrix}$.}{}
+\end{definitions}
+
+\key{If $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ and $|A|=ad-bc$ is not 0, then $A^{-1}=\dfrac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$. \textbf{Swap} $a$ and $d$. \textbf{Change the signs} of $b$ and $c$. \textbf{Divide} by the determinant.}
+
+\skill{The determinant}
+\ex{Find the determinant of $\begin{pmatrix}5&3\\2&4\end{pmatrix}$.}{
+5\times 4=20 & Multiply the leading diagonal.\\
+3\times 2=6 & Multiply the other diagonal.\\
+20-6=14 & Leading diagonal minus the other}
+\ex{Find $\begin{vmatrix}-2&3\\4&1\end{vmatrix}$.}{
+(-2)\times 1=-2 & The straight bars mean ``determinant of''.\\
+3\times 4=12 & Multiply the other diagonal.\\
+-2-12=-14 & Subtract. A determinant can be negative.}
+\ex{Find the determinant of $\begin{pmatrix}3&-5\\2&-4\end{pmatrix}$.}{
+3\times(-4)-(-5)\times 2 & \\
+=-12+10=-2 & Minus $-10$ is plus 10.}
+\ex{Find $x$ if $\begin{vmatrix}x&3\\2&4\end{vmatrix}=10$.}{
+4x-6=10 & Write $ad-bc$ and make it equal 10.\\
+4x=16 & Add 6.\\
+x=4 & Divide by 4.}
+\ex{(WAEC style) Find the values of $x$ if $\begin{vmatrix}x&3\\2&x-1\end{vmatrix}=14$.}{
+x(x-1)-6=14 & $ad-bc=14$\\
+x^2-x-20=0 & Expand. Subtract 14.\\
+(x-5)(x+4)=0 & Factorise.\\
+x=5\text{ or }x=-4 & }
+
+\skill{Singular matrices}
+\ex{Is $\begin{pmatrix}6&3\\4&2\end{pmatrix}$ singular?}{
+6\times 2-3\times 4 & Find the determinant.\\
+=12-12=0 & The determinant is 0.\\
+\text{Yes. It has no inverse.} & We cannot divide by 0.}
+\ex{Find $k$ if $\begin{pmatrix}k&6\\2&3\end{pmatrix}$ is singular.}{
+3k-12=0 & Singular means the determinant is 0.\\
+3k=12 & Add 12.\\
+k=4 & Divide by 3.}
+\ex{(JAMB style) For which values of $k$ has $\begin{pmatrix}k&2\\8&k\end{pmatrix}$ no inverse?}{
+k^2-16=0 & No inverse means determinant 0.\\
+k=4\text{ or }k=-4 & Both squares are 16.}
+
+\skill{The inverse}
+\ex{Find the inverse of $A=\begin{pmatrix}4&7\\1&2\end{pmatrix}$.}{
+|A|=4\times 2-7\times 1=1 & Find the determinant first. It is not 0.\\
+\rule[-16pt]{0pt}{38pt}\begin{pmatrix}2&-7\\-1&4\end{pmatrix} & Swap 4 and 2. Change the signs of 7 and 1.\\
+\rule[-16pt]{0pt}{38pt}A^{-1}=\begin{pmatrix}2&-7\\-1&4\end{pmatrix} & Dividing by 1 changes nothing.}
+\ex{Find the inverse of $B=\begin{pmatrix}3&2\\4&5\end{pmatrix}$.}{
+|B|=3\times 5-2\times 4=7 & Find the determinant first.\\
+\rule[-16pt]{0pt}{38pt}\begin{pmatrix}5&-2\\-4&3\end{pmatrix} & Swap 3 and 5. Change the signs of 2 and 4.\\
+\rule[-16pt]{0pt}{38pt}B^{-1}=\dfrac17\begin{pmatrix}5&-2\\-4&3\end{pmatrix} & Divide by 7. Leave $\frac17$ outside.}
+\ex{Check the answer to Example 10.}{
+\rule[-16pt]{0pt}{38pt}BB^{-1}=\dfrac17\begin{pmatrix}3&2\\4&5\end{pmatrix}\begin{pmatrix}5&-2\\-4&3\end{pmatrix} & The product must be $I$.\\
+\rule[-16pt]{0pt}{38pt}=\dfrac17\begin{pmatrix}15-8&-6+6\\20-20&-8+15\end{pmatrix} & Row by column\\
+\rule[-16pt]{0pt}{38pt}=\dfrac17\begin{pmatrix}7&0\\0&7\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix} & Correct}
+\ex{Find the inverse of $C=\begin{pmatrix}2&1\\4&3\end{pmatrix}$.}{
+|C|=6-4=2 & \\
+\rule[-16pt]{0pt}{38pt}C^{-1}=\dfrac12\begin{pmatrix}3&-1\\-4&2\end{pmatrix} & Swap, change signs, divide by 2.\\
+\rule[-16pt]{0pt}{38pt}=\begin{pmatrix}\frac32&-\frac12\\-2&1\end{pmatrix} & Both ways of writing it are correct.}
+\ex{Find the inverse of $D=\begin{pmatrix}1&-2\\3&-5\end{pmatrix}$.}{
+|D|=1\times(-5)-(-2)\times 3=1 & $-5+6=1$\\
+\rule[-16pt]{0pt}{38pt}D^{-1}=\begin{pmatrix}-5&2\\-3&1\end{pmatrix} & $-2$ becomes 2. $3$ becomes $-3$.}
+\ex{(NECO style) $P=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ and $Q=\begin{pmatrix}2&0\\1&1\end{pmatrix}$. Show that $|PQ|=|P|\times|Q|$.}{
+\rule[-16pt]{0pt}{38pt}PQ=\begin{pmatrix}2+2&0+2\\6+4&0+4\end{pmatrix}=\begin{pmatrix}4&2\\10&4\end{pmatrix} & \\
+|PQ|=16-20=-4 & \\
+|P|\times|Q|=(4-6)\times(2-0) & \\
+=-2\times 2=-4 & Both sides are $-4$.}
+
+\world{Nairobi, Kenya}{key}{Two friends hide a two-number locker code. They multiply it by $\begin{pmatrix}2&1\\5&3\end{pmatrix}$ and send the result, $\begin{pmatrix}11\\30\end{pmatrix}$. How does the friend who gets the message find the code?}{Undo the matrix with its inverse. $|A|=6-5=1$, so $A^{-1}=\begin{pmatrix}3&-1\\-5&2\end{pmatrix}$. Then $\begin{pmatrix}3&-1\\-5&2\end{pmatrix}\begin{pmatrix}11\\30\end{pmatrix}=\begin{pmatrix}33-30\\-55+60\end{pmatrix}=\begin{pmatrix}3\\5\end{pmatrix}$. The code is 3, 5.}
+\story{vol2/11-093}{Volume 2, entry 93}
+
+\begin{practice}
+\pr{Find the determinant of $\begin{pmatrix}6&2\\3&5\end{pmatrix}$.}{24}
+\pr{Find the determinant of $\begin{pmatrix}7&-2\\3&1\end{pmatrix}$.}{13}
+\pr{Find $\begin{vmatrix}-3&4\\2&-1\end{vmatrix}$.}{$-5$}
+\pr{Find $\begin{vmatrix}8&4\\6&3\end{vmatrix}$.}{0}
+\pr{Find $x$ if $\begin{vmatrix}x&5\\2&3\end{vmatrix}=11$.}{$x=7$}
+\pr{Find $x$ if $\begin{pmatrix}x&4\\3&6\end{pmatrix}$ is singular.}{$x=2$}
+\pr{Explain why $\begin{pmatrix}9&6\\3&2\end{pmatrix}$ has no inverse.}{Its determinant is $18-18=0$.}
+\pr{Find the inverse of $\begin{pmatrix}3&5\\1&2\end{pmatrix}$.}{$\begin{pmatrix}2&-5\\-1&3\end{pmatrix}$}
+\pr{Find the inverse of $\begin{pmatrix}5&2\\7&3\end{pmatrix}$.}{$\begin{pmatrix}3&-2\\-7&5\end{pmatrix}$}
+\pr{Find the inverse of $\begin{pmatrix}4&1\\3&2\end{pmatrix}$.}{$\frac15\begin{pmatrix}2&-1\\-3&4\end{pmatrix}$}
+\pr{Find the inverse of $\begin{pmatrix}2&4\\1&3\end{pmatrix}$.}{$\frac12\begin{pmatrix}3&-4\\-1&2\end{pmatrix}$}
+\pr{Find the inverse of $\begin{pmatrix}1&-3\\2&-4\end{pmatrix}$.}{$\frac12\begin{pmatrix}-4&3\\-2&1\end{pmatrix}$}
+\pr{Find the inverse of $\begin{pmatrix}2&3\\3&4\end{pmatrix}$.}{$\begin{pmatrix}-4&3\\3&-2\end{pmatrix}$}
+\pr{$A=\begin{pmatrix}2&3\\1&2\end{pmatrix}$. Find $A^{-1}$ and show that $A^{-1}A=I$.}{$A^{-1}=\begin{pmatrix}2&-3\\-1&2\end{pmatrix}$; $A^{-1}A=\begin{pmatrix}4-3&6-6\\-2+2&-3+4\end{pmatrix}=I$}
+\pr{(WAEC style) Find the values of $x$ if $\begin{vmatrix}x&2\\4&x-2\end{vmatrix}=7$.}{$x=5$ or $x=-3$}
+\pr{(JAMB style) For which values of $k$ is $\begin{pmatrix}k&3\\12&k\end{pmatrix}$ singular?}{$k=6$ or $k=-6$}
+\pr{(NECO style) $M=\begin{pmatrix}3&1\\5&2\end{pmatrix}$ and $MN=\begin{pmatrix}1&0\\0&1\end{pmatrix}$. Find $N$.}{$\begin{pmatrix}2&-1\\-5&3\end{pmatrix}$}
+\pr{$P=\begin{pmatrix}2&1\\1&3\end{pmatrix}$ and $Q=\begin{pmatrix}1&4\\0&2\end{pmatrix}$. Find $|PQ|$ and $|P|\times|Q|$.}{Both are 10.}
+\end{practice}

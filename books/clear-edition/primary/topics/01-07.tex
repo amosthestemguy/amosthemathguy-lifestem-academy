@@ -1,0 +1,82 @@
+\topic{1.7}{Roman Numerals}
+
+\cpa{Use matchsticks or straws. One stick is I. Cross two sticks to make X. Make 12.}{\begin{tikzpicture}[line width=3pt,line cap=round,color=sun!80!black]\draw (0,0)--(.7,1.1) (0,1.1)--(.7,0) (1.2,0)--(1.2,1.1) (1.6,0)--(1.6,1.1);\end{tikzpicture}\par\vspace{5pt}ten, one, one}{$10+1+1=12$\par\vspace{7pt}{\Large XII}}
+
+\begin{definitions}
+\defn{Roman numerals}{The letters the ancient Romans used to write numbers: I, V, X, L, C, D and M.}{}
+\end{definitions}
+
+\begin{center}\renewcommand{\arraystretch}{1.3}\begin{tabular}{|*{8}{c|}}\hline
+\rowcolor{tint}\textbf{Letter}&I&V&X&L&C&D&M\\\hline
+\textbf{Value}&1&5&10&50&100&500&1,000\\\hline
+\end{tabular}\end{center}
+
+\key{A smaller letter after a bigger one is added: VI is 6. A smaller letter before a bigger one is taken away: IV is 4.}
+
+\skill{Add the letters}
+\exfig{What number is VI?}{
+5+1 & V is 5. I is 1. The I comes after.\\
+=6 & So add.}{\begin{tikzpicture}[font=\large]\draw[navy,fill=sky!50] (0,0) rectangle ++(1,.9);\draw[navy,fill=sun!50] (1.15,0) rectangle ++(1,.9);\node at (.5,.45) {V};\node at (1.65,.45) {I};\node[font=\normalsize] at (.5,-.35) {5};\node[font=\normalsize] at (1.08,-.35) {$+$};\node[font=\normalsize] at (1.65,-.35) {1};\end{tikzpicture}}
+\ex{What number is XXVII?}{
+10+10+5+1+1 & The letters stay the same or get smaller.\\
+=27 & So add them all.}
+\ex{What number is CLXVI?}{
+100+50+10+5+1 & C, L, X, V, I\\
+=166 & }
+
+\skill{Take away the small letter in front}
+\exfig{What number is IV?}{
+5-1 & The I comes before the V.\\
+=4 & So take it away.}{\begin{tikzpicture}[font=\large]\draw[navy,fill=sun!50] (0,0) rectangle ++(1,.9);\draw[navy,fill=sky!50] (1.15,0) rectangle ++(1,.9);\node at (.5,.45) {I};\node at (1.65,.45) {V};\node[font=\normalsize] at (1.08,-.35) {$5-1$};\end{tikzpicture}}
+\exfig{What time is it?}{
+\text{long hand at XII} & It is exactly on the hour.\\
+\text{short hand at IX} & I before X: $10-1=9$\\
+\text{9 o'clock} & }{\begin{tikzpicture}\draw[navy,very thick] (0,0) circle (1.25);\foreach \h/\r in {1/I,2/II,3/III,4/IV,5/V,6/VI,7/VII,8/VIII,9/IX,10/X,11/XI,12/XII}\node[font=\scriptsize] at ({90-30*\h}:1) {\r};\draw[navy,line width=2.4pt,line cap=round] (0,0)--(180:.5);\draw[orange,line width=1.5pt,line cap=round] (0,0)--(90:.76);\fill[navy] circle (.05);\end{tikzpicture}}
+\ex{What number is XLIX?}{
+\text{XL}=50-10=40 & X before L: take away.\\
+\text{IX}=10-1=9 & I before X: take away.\\
+40+9=49 & Add the two parts.}
+\ex{The only pairs that take away are these six. Learn them.}{
+\text{IV}=4\qquad\text{IX}=9 & I goes before V and X.\\
+\text{XL}=40\qquad\text{XC}=90 & X goes before L and C.\\
+\text{CD}=400\qquad\text{CM}=900 & C goes before D and M.}
+
+\skill{Write Roman numerals}
+\exfig{Write 37 in Roman numerals.}{
+37=30+7 & Split it into tens and ones.\\
+30=\text{XXX} & Three tens\\
+7=\text{VII} & Five and two more\\
+\text{XXXVII} & Write the tens first.}{\blocks{0}{3}{7}}
+\ex{Write 94 in Roman numerals.}{
+94=90+4 & Tens and ones\\
+90=\text{XC},\quad 4=\text{IV} & Both are take-away pairs.\\
+\text{XCIV} & }
+\ex{Write 1960 in Roman numerals.}{
+1{,}000+900+60 & Split it by place.\\
+\text{M}+\text{CM}+\text{LX} & 900 is 100 before 1,000. 60 is $50+10$.\\
+\text{MCMLX} & }
+\ex{Find XIV $+$ XXII. Write the answer in Roman numerals.}{
+14+22=36 & Change to our numbers. Then add.\\
+\text{XXXVI} & Change back: 30 and 6.}
+
+\sayit{Small after big, add. Small before big, take away.}
+\world{Rome, Italy}{classical-building}{A stone over an old gate says MDCCXC. In which year was the gate built?}{M is 1,000. D is 500. CC is 200. XC is 90. The year is $1{,}000+500+200+90=1790$.}
+\storynote{The Romans had no sign for zero in their numbers, and their letters had no place value. Working with big numbers was slow. Traders used counting boards.}{You still see Roman numerals on clocks, in book chapters and after the names of kings and queens.}
+\helper{Look for Roman numerals together: clocks, books, the end of a film. The usual mistake is IIII or VIIII. Never write the same letter four times in a row.}
+
+\begin{practice}
+\pr{What number do the sticks show?\par\vspace{3pt}\begin{tikzpicture}[line width=2.6pt,line cap=round,color=sun!80!black]\draw (0,0)--(.6,.95) (0,.95)--(.6,0) (.9,.95)--(1.2,0)--(1.5,.95) (1.9,0)--(1.9,.95);\end{tikzpicture}}{16}
+\pr{What time does the clock show?\par\vspace{3pt}\begin{tikzpicture}\draw[navy,very thick] (0,0) circle (1.15);\foreach \h/\r in {1/I,2/II,3/III,4/IV,5/V,6/VI,7/VII,8/VIII,9/IX,10/X,11/XI,12/XII}\node[font=\scriptsize] at ({90-30*\h}:.91) {\r};\draw[navy,line width=2.4pt,line cap=round] (0,0)--(-30:.46);\draw[orange,line width=1.5pt,line cap=round] (0,0)--(90:.68);\fill[navy] circle (.05);\end{tikzpicture}}{4 o'clock}
+\pr{What number is VIII?}{8}
+\pr{What number is XXIII?}{23}
+\pr{What number is XIV?}{14}
+\pr{What number is CXC?}{190}
+\pr{Write 19 in Roman numerals.}{XIX}
+\pr{Write 45 in Roman numerals.}{XLV}
+\pr{Write 300 in Roman numerals.}{CCC}
+\pr{Write 78 in Roman numerals.}{LXXVIII}
+\pr{What number is MCMXCIX?}{1999}
+\pr{Write 2026 in Roman numerals.}{MMXXVI}
+\pr{Which is greater, XL or LX? How much greater?}{LX, 20 greater}
+\pr{Find XLVIII $+$ XXVII. Write the answer in Roman numerals.}{LXXV}
+\end{practice}

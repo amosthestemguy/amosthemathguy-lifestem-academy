@@ -1,0 +1,113 @@
+\topic{5.2}{Coordinate Geometry: Distance, Midpoint and Gradient}
+
+\begin{definitions}
+\defn{Ordered pair}{``A pair of numbers (x, y) where the order is significant, often used to represent a point on a coordinate plane.''}{Archimedes Standards}
+\defn{Midpoint}{The point halfway between the two ends of a line segment.}{}
+\defn{Gradient}{``The constant rate of change for a line that is calculated by the vertical change of a line (rise) divided by its horizontal change (run).''}{Archimedes Standards, under ``slope''}
+\defn{Collinear points}{Points that lie on one straight line.}{}
+\end{definitions}
+\words{gradient = slope}
+
+\key{For $A(x_1,y_1)$ and $B(x_2,y_2)$:
+\begin{center}\renewcommand{\arraystretch}{1.9}\begin{tabular}{@{}l@{\hspace{2em}}l@{}}
+\textbf{Distance} & $AB=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$\\
+\textbf{Midpoint} & $M=\left(\dfrac{x_1+x_2}{2},\ \dfrac{y_1+y_2}{2}\right)$\\
+\textbf{Gradient} & $m=\dfrac{y_2-y_1}{x_2-x_1}$
+\end{tabular}\end{center}}
+
+\skill{Distance: Pythagoras on a grid}
+\exfig{Find the distance between $A(1,2)$ and $B(4,6)$.}{
+x_2-x_1=4-1=3 & Across\\
+y_2-y_1=6-2=4 & Up\\
+AB=\sqrt{3^2+4^2} & Pythagoras\\
+=\sqrt{9+16}=\sqrt{25} & Square, then add.\\
+=5\text{ units} & Square root}{\begin{tikzpicture}\begin{axis}[ctc,width=5.8cm,height=6.4cm,axis equal image,xmin=-.6,xmax=6.4,ymin=-.6,ymax=7.4,xtick={1,...,6},ytick={1,...,7}]
+\addplot[orange,very thick] coordinates{(1,2)(4,6)};\addplot[navy,dashed] coordinates{(1,2)(4,2)(4,6)};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(1,2)(4,6)};
+\node[font=\scriptsize,above left] at (axis cs:1,2){$A$};\node[font=\scriptsize,above] at (axis cs:4,6){$B$};\node[font=\scriptsize,below] at (axis cs:2.5,2){3};\node[font=\scriptsize,right] at (axis cs:4,4){4};\end{axis}\end{tikzpicture}}
+\ex{Find the distance between $P(-2,1)$ and $Q(6,16)$.}{
+x_2-x_1=6-(-2)=8 & Subtracting $-2$ is adding 2.\\
+y_2-y_1=16-1=15 & Same order: $Q$ first, then $P$.\\
+PQ=\sqrt{8^2+15^2} & Put both into the formula.\\
+=\sqrt{64+225}=\sqrt{289}=17\text{ units} & Square, add, take the square root.}
+\ex{Find the distance between $(3,-1)$ and $(-1,7)$. Leave your answer in surd form.}{
+\sqrt{(-1-3)^2+(7+1)^2} & Differences: $-4$ and 8\\
+=\sqrt{16+64}=\sqrt{80} & $(-4)^2$ is positive.\\
+=4\sqrt{5}\text{ units} & $80=16\times 5$}
+
+\skill{Midpoint: average the $x$'s, average the $y$'s}
+\ex{Find the midpoint of the line joining $(2,4)$ and $(8,10)$.}{
+\rule[-12pt]{0pt}{31pt}x=\dfrac{2+8}{2}=5 & Add the $x$'s. Halve.\\
+\rule[-12pt]{0pt}{31pt}y=\dfrac{4+10}{2}=7 & Add the $y$'s. Halve.\\
+M=(5,7) & Halfway across and halfway up}
+\ex{Find the midpoint of the line joining $(-2,3)$ and $(6,-1)$.}{
+\rule[-12pt]{0pt}{31pt}x=\dfrac{-2+6}{2}=\dfrac{4}{2}=2 & Keep the minus sign.\\
+\rule[-12pt]{0pt}{31pt}y=\dfrac{3+(-1)}{2}=\dfrac{2}{2}=1 & Adding $-1$ is taking away 1.\\
+M=(2,1) & }
+\ex{$M(3,4)$ is the midpoint of $AB$, and $A$ is $(1,1)$. Find $B$.}{
+\rule[-12pt]{0pt}{31pt}\dfrac{1+x}{2}=3,\quad 1+x=6,\quad x=5 & Multiply by 2, then take away 1.\\
+\rule[-12pt]{0pt}{31pt}\dfrac{1+y}{2}=4,\quad 1+y=8,\quad y=7 & The same for $y$\\
+B=(5,7) & From $A$ to $M$ is $+2,+3$. Do it again.}
+
+\skill{Gradient: rise over run}
+\begin{center}\small\begin{tikzpicture}[scale=.5,>=Stealth]
+\foreach \o/\n in {0/positive,6.5/negative,13/zero,19.5/not defined}{\draw[rulec] (\o,0) grid (\o+4,4);\node[below,navy] at (\o+2,0) {\n};}
+\draw[orange,very thick] (0,.5)--(4,3.5);\draw[orange,very thick] (6.5,3.5)--(10.5,.5);\draw[orange,very thick] (13,2)--(17,2);\draw[orange,very thick] (21.5,0)--(21.5,4);\end{tikzpicture}\end{center}
+\ex{Find the gradient of the line through $(1,2)$ and $(4,11)$.}{
+\text{rise}=11-2=9 & Difference of the $y$'s, on top\\
+\text{run}=4-1=3 & Difference of the $x$'s, same order\\
+\rule[-12pt]{0pt}{31pt}m=\dfrac{9}{3}=3 & Up 3 for every 1 across}
+\ex{Find the gradient of the line through $(-2,5)$ and $(4,2)$.}{
+\text{rise}=2-5=-3 & It goes down.\\
+\text{run}=4-(-2)=6 & \\
+\rule[-12pt]{0pt}{31pt}m=\dfrac{-3}{6}=-\dfrac{1}{2} & Negative: it falls to the right.}
+\ex{Find the gradient of the line through (a)~$(1,4)$ and $(6,4)$, \ (b)~$(3,1)$ and $(3,8)$.}{
+\rule[-12pt]{0pt}{31pt}\text{(a) }m=\dfrac{4-4}{6-1}=\dfrac{0}{5}=0 & No rise: a horizontal line\\
+\rule[-12pt]{0pt}{31pt}\text{(b) }m=\dfrac{8-1}{3-3}=\dfrac{7}{0} & No run: a vertical line. You cannot divide by 0.\\
+\text{not defined} & }
+\ex{The gradient of the line through $(2,k)$ and $(5,8)$ is 2. Find $k$.}{
+\rule[-12pt]{0pt}{31pt}\dfrac{8-k}{5-2}=2 & Write the gradient with $k$ in it.\\
+8-k=6 & Multiply both sides by 3.\\
+k=2 & }
+
+\skill{Use them together}
+\ex{Do $A(1,3)$, $B(3,7)$ and $C(6,13)$ lie on one straight line?}{
+\rule[-12pt]{0pt}{31pt}m_{AB}=\dfrac{7-3}{3-1}=2,\quad m_{BC}=\dfrac{13-7}{6-3}=2 & Find both gradients.\\
+\text{Yes: they are collinear.} & Same gradient, and $B$ is on both.}
+\exfig{Show that the triangle $A(1,1)$, $B(4,5)$, $C(8,2)$ is isosceles and right-angled.}{
+AB=\sqrt{3^2+4^2}=5 & \\
+BC=\sqrt{4^2+(-3)^2}=5 & Two equal sides: isosceles\\
+AC=\sqrt{7^2+1^2}=\sqrt{50} & \\
+AB^2+BC^2=25+25 & \\
+=50=AC^2 & So angle $B=90\degree$.}{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5cm,axis equal image,xmin=-.6,xmax=9.4,ymin=-.6,ymax=6.6,xtick={2,4,6,8},ytick={2,4,6},minor tick num=1]
+\addplot[orange,very thick,fill=orange,fill opacity=.15] coordinates{(1,1)(4,5)(8,2)(1,1)};\draw[navy] (axis cs:3.64,4.52)--(axis cs:4.12,4.16)--(axis cs:4.48,4.64);
+\node[font=\scriptsize,below] at (axis cs:1,1){$A$};\node[font=\scriptsize,above] at (axis cs:4,5){$B$};\node[font=\scriptsize,right] at (axis cs:8,2){$C$};\end{axis}\end{tikzpicture}}
+\ex{(WAEC style) A point $P$ on the $x$-axis is the same distance from $A(1,3)$ as from $B(5,1)$. Find $P$.}{
+P=(x,0) & On the $x$-axis, $y=0$.\\
+(x-1)^2+3^2=(x-5)^2+1^2 & $PA^2=PB^2$. No square roots needed.\\
+x^2-2x+10=x^2-10x+26 & Expand both sides.\\
+8x=16,\quad x=2 & \\
+P=(2,0) & Check: both distances are $\sqrt{10}$.}
+
+\world{Lagos, Nigeria}{motorcycle}{On a delivery map, 1 unit is 1 km. The shop is at $(2,3)$. Customer $A$ is at $(8,11)$ and customer $B$ is at $(-3,15)$. Which customer is nearer to the shop in a straight line, and by how much?}{To $A$: $\sqrt{6^2+8^2}=10$ km. To $B$: $\sqrt{(-5)^2+12^2}=13$ km. Customer $A$ is nearer by 3 km.}
+\story{vol3/08-046}{Volume 3, entry 46}
+
+\begin{practice}
+\pr{Find the distance between $(0,0)$ and $(6,8)$.}{10 units}
+\pr{Find the distance between $(2,-3)$ and $(7,9)$.}{13 units}
+\pr{Find the distance between $(-1,2)$ and $(5,5)$. Leave your answer in surd form.}{$3\sqrt{5}$ units}
+\pr{Find the midpoint of the line joining $(3,5)$ and $(9,1)$.}{$(6,3)$}
+\pr{Find the midpoint of the line joining $(-3,5)$ and $(1,-1)$.}{$(-1,2)$}
+\pr{Find the midpoint of the line joining $(4,-7)$ and $(1,3)$.}{$(\frac{5}{2},-2)$}
+\pr{Find the gradient of the line through $(0,1)$ and $(2,7)$.}{3}
+\pr{Find the gradient of the line through $(1,2)$ and $(-6,-14)$.}{$\frac{16}{7}$}
+\pr{Find the gradient of the line through $(13,-2)$ and $(7,7)$.}{$-\frac{3}{2}$}
+\pr{Find the gradient of the line through $(-16,-14)$ and $(11,-14)$.}{0}
+\pr{What can you say about the gradient of the line through $(-2,10)$ and $(-2,-15)$?}{It is not defined. The line is vertical.}
+\pr{The midpoint of $AB$ is $(2,-1)$ and $A$ is $(-4,3)$. Find $B$.}{$(8,-5)$}
+\pr{The gradient of the line through $(1,k)$ and $(4,3)$ is $-2$. Find $k$.}{$k=9$}
+\pr{Do $(0,-1)$, $(2,5)$ and $(5,14)$ lie on one straight line?}{Yes. Both gradients are 3.}
+\pr{The distance between $(1,2)$ and $(7,p)$ is 10 units. Find the two values of $p$.}{$p=10$ or $p=-6$}
+\pr{(JAMB style) $P(-1,4)$ and $Q(5,-4)$ are the ends of a diameter of a circle. Find the centre and the radius.}{centre $(2,0)$, radius 5 units}
+\pr{(NECO style) Show that the triangle $A(0,0)$, $B(6,2)$, $C(4,8)$ is isosceles and right-angled.}{$AB=BC=\sqrt{40}$ and $AC^2=80=AB^2+BC^2$, so angle $B=90\degree$.}
+\pr{(WAEC style) A point on the $y$-axis is the same distance from $(3,1)$ as from $(1,5)$. Find the point.}{$(0,2)$}
+\end{practice}

@@ -1,0 +1,121 @@
+\chap{1}{Number and Numeration}
+\topic{1.1}{Number Bases: Unknown Bases, Missing Digits and Equations}
+
+\begin{definitions}
+\defn{Base}{``The number of unique digits, including zero, that a positional numeral system uses to represent numbers.''}{Archimedes Standards}
+\plain{base five uses five digits: 0, 1, 2, 3 and 4.}
+\defn{Place value}{What a digit is worth in its place. In base $b$ the places, from the right, are worth $1$, $b$, $b^2$, $b^3$, \ldots}{}
+\defn{Expanded form}{``Writing a number to show the value of each digit.''}{Archimedes Standards}
+\defn{Unknown base}{A base written as a letter. In $34_b=22$ we must find $b$.}{}
+\end{definitions}
+
+\key{In base $b$, the digits $pqr$ mean $pb^2+qb+r$. Write every number this way and you get an ordinary equation. A base is a whole number \textbf{larger than every digit} used.}
+
+\skill{Find the unknown base}
+\ex{Find $b$ if $34_b=22$.}{
+3\times b+4=22 & The 3 is in the $b$ place. The 4 is in the ones place.\\
+3b=18 & Subtract 4 from both sides.\\
+b=6 & Divide by 3.\\
+\text{Check: }3\times 6+4=22 & 6 is larger than the digits 3 and 4.}
+\ex{Find $b$ if $142_b=47$.}{
+1\times b^2+4\times b+2=47 & The places are worth $b^2$, $b$ and 1.\\
+b^2+4b-45=0 & Subtract 47. One side is now 0.\\
+(b+9)(b-5)=0 & $9\times(-5)=-45$ and $9+(-5)=4$\\
+b=-9\text{ or }b=5 & A base cannot be negative.\\
+b=5 & 5 is larger than the digits 1, 4 and 2.}
+\ex{Find $b$ if $205_b=77$.}{
+2b^2+0+5=77 & No $b$'s in the middle place\\
+b^2=36 & Subtract 5. Divide by 2.\\
+b=6 & Leave out $-6$.}
+\ex{Is there a base $b$ with $26_b=14$?}{
+2b+6=14 & \\
+b=4 & But 4 is smaller than the digit 6.\\
+\text{No such base} & Base four has no digit 6.}
+
+\skill{Equations with an unknown base}
+\ex{Find $b$ if $35_b+24_b=62_b$.}{
+(3b+5)+(2b+4)=6b+2 & Write each number in expanded form.\\
+5b+9=6b+2 & Collect like terms.\\
+7=b & Subtract $5b$ and 2.\\
+b=7 & 7 is larger than every digit (3, 5, 2, 4, 6).}
+\ex{Find $b$ if $13_b\times 4_b=55_b$.}{
+(b+3)\times 4=5b+5 & A one-digit number is the same in every base: $4_b=4$.\\
+4b+12=5b+5 & Expand.\\
+b=7 & Subtract $4b$ and 5.}
+\ex{Find $b$ if $13_b\times 12_b=200_b$.}{
+(b+3)(b+2)=2b^2 & \\
+b^2+5b+6=2b^2 & Expand.\\
+b^2-5b-6=0 & Bring all terms to one side.\\
+(b-6)(b+1)=0 & \\
+b=6 & Leave out $-1$.}
+\ex{(WAEC style) A trader who counts in base $b$ has $33_b$ yams and buys $25_b$ more. She now has $61_b$ yams. Find $b$, and the number of yams in base ten.}{
+(3b+3)+(2b+5)=6b+1 & Old yams plus new yams\\
+5b+8=6b+1 & \\
+b=7 & \\
+61_{\text{seven}}=6\times 7+1=43\text{ yams} & Change to base ten.}
+
+\skill{Find a missing digit}
+\ex{Find the digit $y$ if $3y2_{\text{five}}=87$.}{
+3\times 25+y\times 5+2=87 & In base five the places are worth 25, 5 and 1.\\
+75+5y+2=87 & Multiply.\\
+5y=10 & Subtract 77.\\
+y=2 & 2 is allowed: it is less than 5.}
+\ex{Find the digit $y$ if $1y0_{\text{two}}=6$.}{
+1\times 4+y\times 2+0=6 & In base two the places are worth 4, 2 and 1.\\
+2y=2 & Subtract 4.\\
+y=1 & Base two allows 0 and 1.}
+\ex{(NECO style) $4y_{\text{nine}}=1y3_{\text{five}}$. Find the digit $y$.}{
+4\times 9+y=1\times 25+5y+3 & Change both sides to base ten.\\
+36+y=28+5y & \\
+8=4y & Subtract $y$ and 28.\\
+y=2 & Check: $42_{\text{nine}}=38$ and $123_{\text{five}}=38$.}
+
+\skill{From one base to another (neither is ten)}
+\key{Change to base ten first. Then divide by the new base again and again. Read the remainders from the bottom up.}
+\exfig{Change $321_{\text{four}}$ to base six.}{
+3\times 16+2\times 4+1=57 & Places in base four: 16, 4 and 1.\\
+57\div 6=9\text{ r }3 & Divide by the new base.\\
+9\div 6=1\text{ r }3 & Divide the 9.\\
+1\div 6=0\text{ r }1 & Stop when you reach 0.\\
+321_{\text{four}}=133_{\text{six}} & Read upwards: 1, 3, 3.}{\begin{tikzpicture}[font=\small]
+\foreach\y/\a/\b in {0/57/,-1/9/3,-2/1/3,-3/0/1}{\node[anchor=east] at (1,\y*.6) {\a};\node[orange] at (2.1,\y*.6) {\b};}
+\foreach\y in {0,1,2}{\node[anchor=east] at (0,-\y*.6) {6};\draw (.15,-\y*.6+.25)--(.15,-\y*.6-.27)--(1.3,-\y*.6-.27);}
+\node[orange] at (2.1,0) {rem.};\draw[-Stealth,orange,thick] (2.7,-1.95)--(2.7,-.4);\end{tikzpicture}}
+\ex{Change $1101_{\text{two}}$ to base five.}{
+8+4+0+1=13 & Places in base two: 8, 4, 2 and 1.\\
+13\div 5=2\text{ r }3 & Then $2\div 5=0$ r 2.\\
+1101_{\text{two}}=23_{\text{five}} & Read upwards.}
+\ex{Change $2012_{\text{three}}$ to base eight.}{
+2\times 27+0+1\times 3+2=59 & Places in base three: 27, 9, 3 and 1.\\
+59\div 8=7\text{ r }3 & Then $7\div 8=0$ r 7.\\
+2012_{\text{three}}=73_{\text{eight}} & }
+\ex{(JAMB style) $101110_{\text{two}}=x_{\text{eight}}$. Find $x$.}{
+101\;\;110 & $8=2^3$, so group the digits in threes from the right.\\
+101_{\text{two}}=5,\quad 110_{\text{two}}=6 & Change each group.\\
+x=56 & Check: both numbers are 46 in base ten.}
+
+\world{Shenzhen, China}{desktop-computer}{Screens store colours in base sixteen. There the letters A, B, C, D, E and F are the digits 10 to 15. One shade has the code $C8_{\text{sixteen}}$. Change it to base ten and to base two.}{C is 12, so $C8_{\text{sixteen}}=12\times 16+8=200$. Dividing 200 by 2 again and again gives $11001000_{\text{two}}$.}
+\storynote{The Babylonians, in what is now Iraq, counted in base sixty. That is why an hour still has 60 minutes and a full turn has 360 degrees. The Maya of Central America counted in base twenty.}{Computers work in base two. Programmers write the same numbers in base eight or base sixteen because they are shorter to read.}
+
+\begin{practice}
+\pr{Find $b$ if $25_b=19$.}{$b=7$}
+\pr{Find $b$ if $43_b=35$.}{$b=8$}
+\pr{Find $b$ if $102_b=38$.}{$b=6$}
+\pr{Find $b$ if $123_b=66$.}{$b=7$}
+\pr{Find $b$ if $214_b=59$.}{$b=5$}
+\pr{Find $b$ if $26_b+15_b=43_b$.}{$b=8$}
+\pr{Find $b$ if $23_b\times 3_b=102_b$.}{$b=7$}
+\pr{Find $b$ if $14_b\times 12_b=201_b$.}{$b=7$}
+\pr{Is there a base $b$ with $35_b=17$? Give a reason.}{No. $3b+5=17$ gives $b=4$, but 4 is less than the digit 5}
+\pr{Find the digit $y$ if $2y4_{\text{five}}=69$.}{$y=3$}
+\pr{Find the digit $y$ if $1y01_{\text{two}}=13$.}{$y=1$}
+\pr{Find the digit $y$ if $y5_{\text{eight}}=61$.}{$y=7$}
+\pr{Change $44_{\text{five}}$ to base seven.}{$33_{\text{seven}}$}
+\pr{Change $10110_{\text{two}}$ to base six.}{$34_{\text{six}}$}
+\pr{Change $1202_{\text{three}}$ to base four.}{$233_{\text{four}}$}
+\pr{Change $11010111_{\text{two}}$ to base eight.}{$327_{\text{eight}}$}
+\pr{(WAEC style) If $24_x+32_x=100_x$, find $x$.}{$x=6$}
+\pr{(JAMB style) $5y_{\text{seven}}=1y2_{\text{five}}$. Find the digit $y$.}{$y=2$}
+\pr{(NECO style) $52_b$ is twice $25_b$. Find $b$.}{$b=8$}
+\pr{The number $37_b$ equals the number $41_{b-1}$. Find $b$.}{$b=10$}
+\end{practice}

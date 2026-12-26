@@ -1,0 +1,37 @@
+% Primary 1 to Primary 6: the Clear Edition look for 9-year-olds. Touch it, See it, Write it (concrete, pictorial, abstract).
+\ProvidesPackage{primary/primary}
+\RequirePackage{foundations/foundations}
+\definecolor{c15}{HTML}{A03E5E}\definecolor{sky}{HTML}{8FC3E8}\definecolor{sun}{HTML}{F5B83D}\definecolor{leaf}{HTML}{7DB86A}\definecolor{rose}{HTML}{E58A8A}
+\renewcommand{\brandhead}{\ifng{NIGERIAN SCHOOL OF MATHEMATICS}{COUNTING TO CALCULUS}}
+% ---- \cpa{what to do with real things}{picture}{the numbers} : opens every topic ----
+\newcommand{\cpahead}[2]{{\sffamily\bfseries\small\colorbox{#1}{\color{white}\strut\,#2\,}}\par\vspace{5pt}}
+\newcommand{\cpa}[3]{\par\vspace{2pt}\noindent\begin{minipage}{\linewidth}\begin{tcolorbox}[enhanced,colback=orange!5,colframe=orange!35,arc=5pt,boxrule=.8pt,left=7pt,right=7pt,top=7pt,bottom=7pt,before skip=0pt,after skip=6pt]%
+  \begin{minipage}[t]{.29\linewidth}\raggedright\cpahead{c1}{TOUCH IT}#1\end{minipage}\hfill\begin{minipage}[t]{.37\linewidth}\centering\cpahead{c2}{SEE IT}#2\end{minipage}\hfill\begin{minipage}[t]{.27\linewidth}\centering\cpahead{c4}{WRITE IT}#3\end{minipage}\end{tcolorbox}\end{minipage}\par}
+% ---- counters: \dots{how many}{per row}{colour}   \emo[size]{icon}{how many}{per row} ----
+\newcommand{\cnt}[3]{\begin{tikzpicture}[x=.42cm,y=.42cm,baseline=(current bounding box.center)]\foreach \i in {1,...,#1}{\pgfmathtruncatemacro{\r}{(\i-1)/#2}\pgfmathtruncatemacro{\c}{mod(\i-1,#2)}\fill[#3] (\c,-\r) circle (.38);\draw[navy,thin] (\c,-\r) circle (.38);}\end{tikzpicture}}
+\newcommand{\emo}[4][.6cm]{\begin{tikzpicture}[x=#1,y=#1,baseline=(current bounding box.center)]\foreach \i in {1,...,#3}{\pgfmathtruncatemacro{\r}{(\i-1)/#4}\pgfmathtruncatemacro{\c}{mod(\i-1,#4)}\node[inner sep=0pt] at (1.12*\c,-1.12*\r) {\icon[#1]{#2}};}\end{tikzpicture}}
+% ---- equal groups: \groups{groups}{in each}{colour}  array: \arr{rows}{columns}{colour} ----
+\newcommand{\groups}[3]{\begin{tikzpicture}[x=.36cm,y=.36cm]\pgfmathtruncatemacro{\q}{#2==4?2:(#2>9?4:3)}\pgfmathtruncatemacro{\w}{min(#2,\q)}\pgfmathtruncatemacro{\h}{(#2-1)/\q+1}\foreach \g in {1,...,#1}{\begin{scope}[shift={({(\g-1)*(\w+1.3)},0)}]\draw[navy,rounded corners=4pt,fill=white] (-.75,.75) rectangle (\w-.25,-\h+.25);\foreach \i in {1,...,#2}{\pgfmathtruncatemacro{\r}{(\i-1)/\q}\pgfmathtruncatemacro{\c}{mod(\i-1,\q)}\fill[#3,draw=navy,thin] (\c,-\r) circle (.36);}\end{scope}}\end{tikzpicture}}
+\newcommand{\arr}[3]{\begin{tikzpicture}[x=.42cm,y=.42cm]\foreach \r in {1,...,#1}{\foreach \c in {1,...,#2}{\fill[#3,draw=navy,thin] (\c,-\r) circle (.36);}}\end{tikzpicture}}
+% ---- place value blocks: \blocks{hundreds}{tens}{ones} ----
+\newcommand{\blocks}[3]{\begin{tikzpicture}[x=.13cm,y=.13cm,line width=.25pt]\ifnum#1>0\foreach \h in {1,...,#1}{\draw[navy,fill=sky,step=1,shift={({(\h-1)*11.5},0)}] (0,0) rectangle (10,10) (0,0) grid (10,10);}\fi
+  \ifnum#2>0\foreach \t in {1,...,#2}{\draw[navy,fill=leaf,step=1,shift={({#1*11.5+(\t-1)*2},0)}] (0,0) rectangle (1,10) (0,0) grid (1,10);}\fi
+  \ifnum#3>0\foreach \o in {1,...,#3}{\pgfmathtruncatemacro{\r}{mod(\o-1,5)}\pgfmathtruncatemacro{\c}{(\o-1)/5}\draw[navy,fill=sun,shift={({#1*11.5+#2*2+.6+\c*2},{\r*2})}] (0,0) rectangle (1,1);}\fi\end{tikzpicture}}
+% ---- fractions: \fbar[width cm]{shaded}{parts}   \fpie[radius cm]{shaded}{parts} ----
+\newcommand{\fbar}[3][3.6]{\begin{tikzpicture}[baseline=.12cm]\ifnum#2>0\fill[sun] (0,0) rectangle ({#1*#2/#3},.5);\fi\draw[navy,thick] (0,0) rectangle (#1,.5);\ifnum#3>1\pgfmathtruncatemacro{\n}{#3-1}\foreach \i in {1,...,\n}\draw[navy] ({#1*\i/#3},0)--({#1*\i/#3},.5);\fi\end{tikzpicture}}
+\newcommand{\fpie}[3][.75]{\begin{tikzpicture}[baseline=-.1cm]\ifnum#2=#3\fill[sun] (0,0) circle (#1);\else\ifnum#2>0\fill[sun] (0,0)--(90:#1) arc[start angle=90,end angle={90-360*#2/#3},radius=#1]--cycle;\fi\fi\draw[navy,thick] (0,0) circle (#1);\ifnum#3>1\foreach \i in {1,...,#3}\draw[navy] (0,0)--({90-360*\i/#3}:#1);\fi\end{tikzpicture}}
+% ---- bar models: \barwhole{len/label/colour,...}{brace label}   \barcompare{name}{len}{label}{name}{len}{label}  (lengths in cm, to scale) ----
+\newcommand{\barwhole}[2]{\begin{tikzpicture}[font=\small]\xdef\bx{0}\foreach \l/\t/\k in {#1}{\draw[navy,thick,fill=\k] (\bx,0) rectangle ++(\l,.62);\node at ({\bx+\l/2},.31) {\t};\pgfmathsetmacro{\nx}{\bx+\l}\xdef\bx{\nx}}\draw[navy,decorate,decoration={brace,amplitude=5pt}] (0,.72)--(\bx,.72) node[midway,above=5pt] {#2};\end{tikzpicture}}
+\newcommand{\barcompare}[6]{\begin{tikzpicture}[font=\small]\node[left] at (0,.31) {#1};\draw[navy,thick,fill=sky!60] (0,0) rectangle (#2,.62);\node at ({#2/2},.31) {#3};\node[left] at (0,-.59) {#4};\draw[navy,thick,fill=sun!60] (0,-.9) rectangle (#5,-.28);\node at ({#5/2},-.59) {#6};\end{tikzpicture}}
+\newcommand{\barunits}[4][1]{\begin{tikzpicture}[font=\small]\foreach \i in {1,...,#2}\draw[navy,thick,fill=#3] ({(\i-1)*#1},0) rectangle ++(#1,.62) node[midway] {#4};\end{tikzpicture}}
+% ---- number line: \nline[cm per step]{from}{to}{step}   jumps: \njump[cm]{from}{step}{a}{b}{label} inside \begin{nl} ... \end{nl} ----
+\newenvironment{nl}{\begin{tikzpicture}[font=\footnotesize]}{\end{tikzpicture}}
+\newcommand{\nline}[4][.7]{\pgfmathtruncatemacro{\n}{(#3-#2)/#4}\draw[navy,thick,<->,>=Stealth] (-.35,0)--({\n*#1+.35},0);\foreach \i in {0,...,\n}{\pgfmathtruncatemacro{\v}{#2+\i*#4}\draw[navy,thick] ({\i*#1},.1)--({\i*#1},-.1) node[below]{$\v$};}}
+\newcommand{\njump}[6][.7]{\draw[orange,thick,-{Stealth}] ({(#4-#2)/#3*#1},.13) to[bend \ifdim#4pt<#5pt left\else right\fi=60] node[midway,above]{#6} ({(#5-#2)/#3*#1},.13);}
+% ---- clock: \clock[radius cm]{hour}{minute} ----
+\newcommand{\clock}[3][1.1]{\begin{tikzpicture}\draw[navy,very thick,fill=white] (0,0) circle (#1);\foreach \h in {1,...,12}\node[font=\sffamily\scriptsize\bfseries] at ({90-30*\h}:{#1*.8}) {\h};\foreach \m in {1,...,60}\draw[navy,thin] ({6*\m}:{#1*.95})--({6*\m}:#1);\draw[navy,line width=2.4pt,line cap=round] (0,0)--({90-30*#2-.5*#3}:{#1*.45});\draw[orange,line width=1.5pt,line cap=round] (0,0)--({90-6*#3}:{#1*.68});\fill[navy] (0,0) circle (.05);\end{tikzpicture}}
+% ---- place value chart: \pvchart{H,T,O}{3,4,6} ----
+\newcommand{\pvchart}[2]{\begin{tikzpicture}[x=.95cm,y=.6cm,font=\small]\foreach \h [count=\i] in {#1}{\draw[navy,fill=orange!15] (\i,0) rectangle ++(1,1);\node[font=\sffamily\scriptsize\bfseries] at (\i+.5,.5) {\h};}\foreach \d [count=\i] in {#2}{\draw[navy] (\i,-1.15) rectangle ++(1,1.15);\node[font=\large] at (\i+.5,-.58) {\d};}\end{tikzpicture}}
+% ---- say it aloud; teacher or parent tip ----
+\newcommand{\sayit}[1]{\par\vspace{4pt}{\sffamily\bfseries\footnotesize\color{c3}SAY IT}\enspace\emph{#1}\par}
+\newcommand{\helper}[1]{\par\vspace{6pt}\noindent\begin{minipage}{\linewidth}\begin{tcolorbox}[enhanced,colback=leaf!14,colframe=leaf!14,arc=4pt,boxrule=0pt,left=9pt,right=9pt,top=5pt,bottom=5pt,before skip=0pt,after skip=0pt]\small{\sffamily\bfseries\footnotesize\color{c6}FOR A PARENT OR TEACHER}\enspace #1\end{tcolorbox}\end{minipage}\par}

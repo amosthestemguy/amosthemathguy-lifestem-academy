@@ -1,0 +1,109 @@
+\topic{6.2}{Arithmetic Progressions}
+
+\begin{definitions}
+\defn{Sequence}{``A list of numbers or objects in a particular order.''}{Archimedes Standards}
+\defn{Arithmetic progression (AP)}{``a series of numbers composed of any number of terms, which always increase, or decrease, by the same quantity, is called an arithmetical progression''}{Euler, \emph{Elements of Algebra}, Part I, Art.~402}
+\defn{Common difference, $d$}{``The number, or quantity, by which the terms of an arithmetical progression become greater or less, is called the difference''}{Euler, \emph{Elements of Algebra}, Part I, Art.~403}
+\plain{$d$ = any term minus the term before it.}
+\end{definitions}
+\words{arithmetic progression = arithmetic sequence = linear sequence}
+
+\key{First term $a$, common difference $d$. The $n$th term is \ $T_n=a+(n-1)d$. \ The sum of the first $n$ terms is \ $S_n=\dfrac{n}{2}\left[2a+(n-1)d\right]$ \ or \ $S_n=\dfrac{n}{2}(a+l)$, where $l$ is the last term.}
+
+\skill{Find a term}
+\exfig{Find the 10th term of $3, 7, 11, 15, \ldots$}{
+a=3 & The first term\\
+d=7-3=4 & Second take away first\\
+T_{10}=3+(10-1)\times 4 & From term 1 to term 10 there are 9 steps.\\
+=3+36=39 & Multiply before you add.}{\begin{tikzpicture}[x=1.15cm,>=Stealth,font=\small]\foreach \v [count=\i] in {3,7,11,15}{\node[draw=navy,circle,minimum size=6.4mm,inner sep=0pt] (n\i) at (\i,0){\v};}\foreach \i [count=\j from 2] in {1,2,3}{\draw[->,orange,thick] (n\i) to[bend left=50] node[above,font=\scriptsize]{$+4$} (n\j);}\end{tikzpicture}}
+\ex{Find the 15th term of $20, 17, 14, \ldots$}{
+a=20,\quad d=17-20=-3 & The terms go down, so $d$ is negative.\\
+T_{15}=20+14\times(-3) & 14 steps\\
+=20-42=-22 & }
+\ex{Find a formula for the $n$th term of $5, 8, 11, \ldots$}{
+T_n=5+(n-1)\times 3 & $a=5$, $d=3$\\
+=5+3n-3 & Open the bracket.\\
+=3n+2 & Check: $n=1$ gives 5.}
+
+\skill{Which term? How many terms?}
+\ex{Which term of $4, 9, 14, \ldots$ is 99?}{
+4+(n-1)\times 5=99 & $a=4$, $d=5$. Now $n$ is unknown.\\
+5(n-1)=95 & Take 4 away.\\
+n-1=19 & Divide by 5.\\
+n=20 & It is the 20th term.}
+\ex{Is 100 a term of $7, 10, 13, \ldots$?}{
+7+3(n-1)=100 & \\
+n-1=31 & $93\div 3$\\
+n=32 & A whole number: yes, the 32nd term.}
+\ex{How many terms has the AP $6, 10, 14, \ldots, 86$?}{
+6+4(n-1)=86 & The last term is 86.\\
+n-1=20 & \\
+n=21 & }
+
+\skill{Two terms are given}
+\ex{The 3rd term of an AP is 11 and the 8th term is 31. Find $a$, $d$ and the 20th term.}{
+a+2d=11 & 3rd term: 2 steps from $a$\\
+a+7d=31 & 8th term: 7 steps from $a$\\
+5d=20,\quad d=4 & Subtract.\\
+a=11-8=3 & \\
+T_{20}=3+19\times 4=79 & }
+\ex{$8$, $x$ and $20$ are consecutive terms of an AP. Find $x$.}{
+x-8=20-x & The differences are equal.\\
+2x=28 & \\
+x=14 & The arithmetic mean: $\frac{8+20}{2}$}
+\ex{$k+1$, $2k$ and $4k-3$ are consecutive terms of an AP. Find $k$.}{
+2k-(k+1)=(4k-3)-2k & Equal differences\\
+k-1=2k-3 & \\
+k=2 & The terms are 3, 4, 5.}
+
+\skill{The sum of the terms}
+\exfig{Find $1+2+3+\cdots+6$ with a picture.}{
+\text{the sum, twice} & Two copies of the stairs fit together.\\
+6\times 7=42 & A rectangle: 6 wide, $6+1$ high\\
+42\div 2=21 & One copy is half.\\
+\rule[-12pt]{0pt}{31pt}S_n=\dfrac{n}{2}(a+l) & So $\frac{6}{2}(1+6)=21$.}{\begin{tikzpicture}[scale=.42]\foreach \i in {1,...,6}{\foreach \j in {1,...,\i}{\fill[orange!45] (\i,\j) rectangle ++(1,1);}}\draw[navy] (1,1) grid (7,8);\node[font=\scriptsize,below] at (4,1){6};\node[font=\scriptsize,left] at (1,4.5){7};\end{tikzpicture}}
+\ex{Find the sum of the first 20 terms of $5, 8, 11, \ldots$}{
+\rule[-12pt]{0pt}{31pt}S_{20}=\dfrac{20}{2}\left[2(5)+19\times 3\right] & $a=5$, $d=3$, $n=20$\\
+=10\left[10+57\right] & Work inside the bracket first.\\
+=670 & }
+\ex{How many terms of $1, 4, 7, \ldots$ add up to 145?}{
+\rule[-12pt]{0pt}{31pt}\dfrac{n}{2}\left[2+3(n-1)\right]=145 & $a=1$, $d=3$\\
+n(3n-1)=290 & Multiply by 2. Tidy the bracket.\\
+3n^2-n-290=0 & \\
+(3n+29)(n-10)=0 & \\
+n=10 & $n$ must be a positive whole number.}
+\ex{Find the sum of all the multiples of 3 between 1 and 100.}{
+3,6,9,\ldots,99 & $a=3$, $l=99$\\
+n=33 & $99\div 3$\\
+\rule[-12pt]{0pt}{31pt}S=\dfrac{33}{2}(3+99) & The last term is known.\\
+=33\times 51=1{,}683 & }
+\ex{(WAEC style) The 5th term of an AP is 17 and the sum of its first 5 terms is 55. Find the first term, the common difference and the sum of the first 12 terms.}{
+\rule[-12pt]{0pt}{31pt}\dfrac{5}{2}(a+17)=55 & The 5th term is the last of the five.\\
+a+17=22,\quad a=5 & Multiply by 2, divide by 5.\\
+5+4d=17,\quad d=3 & 5th term\\
+S_{12}=6\left[10+11\times 3\right]=258 & }
+
+\world{Athens, Greece}{stadium}{A section of a stone theatre has 20 seats in the first row. Each row has 4 more seats than the row in front. There are 25 rows. How many seats are in the last row, and how many altogether?}{$a=20$, $d=4$, $n=25$. Last row: $20+24\times 4=116$ seats. Altogether: $\frac{25}{2}(20+116)=25\times 68=1{,}700$ seats.}
+\story{vol2/12-098}{Volume 2, entry 98}
+
+\begin{practice}
+\pr{Find the 12th term of $2, 7, 12, \ldots$}{57}
+\pr{Find the 20th term of $50, 46, 42, \ldots$}{$-26$}
+\pr{Find a formula for the $n$th term of $4, 10, 16, \ldots$}{$6n-2$}
+\pr{Write the first three terms of the sequence $T_n=5n-1$.}{4, 9, 14}
+\pr{Find the 9th term of the AP $\frac{1}{2}, 1, 1\frac{1}{2}, \ldots$}{$\frac{9}{2}$}
+\pr{Which term of $3, 10, 17, \ldots$ is 143?}{the 21st}
+\pr{Is 75 a term of $5, 9, 13, \ldots$? Give a reason.}{No. $n=18.5$ is not a whole number.}
+\pr{How many terms has the AP $12, 15, 18, \ldots, 99$?}{30}
+\pr{The 4th term of an AP is 13 and the 9th term is 33. Find $a$ and $d$.}{$a=1$, $d=4$}
+\pr{Find $x$ if $5$, $x$ and $19$ are consecutive terms of an AP.}{12}
+\pr{$k$, $2k+1$ and $4k-1$ are consecutive terms of an AP. Find $k$.}{3}
+\pr{Find $1+2+3+\cdots+40$.}{820}
+\pr{Find the sum of the first 15 terms of $7, 11, 15, \ldots$}{525}
+\pr{Find the sum of the first 10 terms of $30, 27, 24, \ldots$}{165}
+\pr{How many terms of $2, 5, 8, \ldots$ add up to 155?}{10}
+\pr{A worker saves \naira 5,000 in the first month. Each month she saves \naira 1,000 more than the month before. How much does she save in 12 months?}{\naira 126,000}
+\pr{(JAMB style) The first term of an AP is 6 and the 10th term is 33. Find the common difference.}{3}
+\pr{(NECO style) Find the sum of all the multiples of 7 between 1 and 100.}{735}
+\pr{(WAEC style) The 6th term of an AP is 23 and the sum of its first 6 terms is 78. Find the first term, the common difference and the 15th term.}{$a=3$, $d=4$, $T_{15}=59$}
+\end{practice}

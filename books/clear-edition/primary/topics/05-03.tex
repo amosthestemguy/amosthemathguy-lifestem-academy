@@ -1,0 +1,78 @@
+\topic{5.3}{Fractions on a Number Line and the Fraction Wall}
+% picture helpers for this part of the book
+\providecommand{\fl}{\lineskiplimit=2pt\lineskip=4pt\relax}
+\providecommand{\ffline}[4][5.2]{\begin{tikzpicture}[font=\footnotesize]\pgfmathtruncatemacro{\n}{#2*#4}\draw[navy,thick,->,>=Stealth] (0,0)--({#1+.3},0);\foreach \i in {0,...,\n}{\pgfmathtruncatemacro{\m}{mod(\i,#2)}\pgfmathtruncatemacro{\v}{div(\i,#2)}\ifnum\m=0\draw[navy,very thick] ({#1*\i/\n},.14)--({#1*\i/\n},-.14) node[below]{\v};\else\draw[navy,thick] ({#1*\i/\n},.1)--({#1*\i/\n},-.1) node[below]{$\dfrac{\i}{#2}$};\fi}\ifnum#3>-1\fill[rose,draw=navy] ({#1*#3/\n},0) circle (.11);\fi\end{tikzpicture}}
+\providecommand{\ffwall}[2][5.6]{\begin{tikzpicture}[font=\small]\draw[navy,thick,fill=rose!50] (0,0) rectangle (#1,.62) node[midway]{1 whole};\foreach \n [count=\r] in {#2}{\pgfmathtruncatemacro{\q}{mod(\r,2)}\ifnum\q=0\def\k{sky!60}\else\def\k{sun!60}\fi\foreach \i in {1,...,\n}\draw[navy,thick,fill=\k] ({#1*(\i-1)/\n},{-.62*\r}) rectangle ({#1*\i/\n},{-.62*\r+.62}) node[midway,font=\ifnum\n>7\scriptsize\else\small\fi]{$\frac{1}{\n}$};}\end{tikzpicture}}
+
+\cpa{Take two strips of paper of the same length. Fold one into 2 equal parts. Fold one into 4 equal parts. Lay one above the other.}{\fbar[4.8]{1}{2}\par\vspace{5pt}\fbar[4.8]{2}{4}\par\vspace{5pt}The shaded parts end at the same place.}{{\large$\dfrac{1}{2}=\dfrac{2}{4}$}\par\vspace{8pt}{\large$\dfrac{1}{4}$ is less than $\dfrac{1}{2}$}}
+
+\begin{definitions}
+\defn{Fraction wall}{Rows of the same length. Each row is one whole, cut into equal parts.}{}
+\defn{Greater than, less than}{$>$ means ``is greater than''. $<$ means ``is less than''. The open side faces the bigger number: $5>3$ and $3<5$.}{}
+\end{definitions}
+
+\key{\fl More parts means smaller parts, so $\dfrac{1}{4}$ is less than $\dfrac{1}{3}$. When the bottoms are the same, the bigger top wins.}
+
+\skill{Fractions on a number line}
+\exfig{\fl Show $\dfrac{3}{4}$ on a number line.}{
+\text{4 equal steps} & The bottom is 4. Cut 0 to 1 into 4 equal steps.\\
+\text{3 steps from 0} & The top is 3. Count 3 steps.\\[6pt]
+\frac{3}{4} & The dot is on the third mark.}{\ffline{4}{3}{1}}
+\exfig{What number is at the dot?}{
+\text{5 equal steps} & Count the steps from 0 to 1.\\
+\text{2 steps from 0} & Count the steps to the dot.\\[6pt]
+\frac{2}{5} & 2 out of 5 steps}{\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,->,>=Stealth] (0,0)--(5.5,0);\foreach \i in {0,...,5}\draw[navy,thick] ({5.2*\i/5},.1)--({5.2*\i/5},-.1);\node[below] at (0,-.1) {0};\node[below] at (5.2,-.1) {1};\fill[rose,draw=navy] (2.08,0) circle (.11);\end{tikzpicture}}
+\exfig{\fl Show $\dfrac{3}{2}$ on a number line from 0 to 2.}{
+\text{Count in halves} & Cut each whole into 2 steps.\\[6pt]
+\text{3 steps from 0} & $\frac{3}{2}$ is past 1.}{\ffline{2}{3}{2}}
+
+\skill{The fraction wall}
+\exfig{\fl Which is bigger, $\dfrac{1}{3}$ or $\dfrac{1}{4}$?}{
+\text{Look at one part} & Find the thirds row and the quarters row.\\
+\text{A third is longer.} & Fewer parts means bigger parts.\\[6pt]
+\frac{1}{3}>\frac{1}{4} & The open side faces the bigger one.}{\ffwall{2,3,4,6,8}}
+\exfig{How many eighths make one half?}{
+\text{Start with }\frac{1}{2} & One half ends in the middle.\\[10pt]
+\frac{1}{2}=\frac{4}{8} & 4 eighths end at the same place.}{\fbar[5.2]{1}{2}\par\vspace{4pt}\fbar[5.2]{4}{8}}
+\exfig{\fl Which is bigger, $\dfrac{2}{3}$ or $\dfrac{3}{4}$?}{
+\text{Shade both bars} & The bars are the same length.\\[6pt]
+\frac{3}{4}>\frac{2}{3} & The $\frac{3}{4}$ bar reaches further.}{\fbar[5.2]{2}{3}\par\vspace{4pt}\fbar[5.2]{3}{4}}
+\ex{\fl Write in order, smallest first: $\dfrac{1}{2}$, $\dfrac{1}{4}$, $\dfrac{1}{3}$.}{
+\text{Tops are all 1.} & Look at the bottoms: 2, 4, 3.\\[6pt]
+\frac{1}{4},\ \frac{1}{3},\ \frac{1}{2} & The biggest bottom has the smallest parts.}
+
+\skill{Same bottom}
+\exfig{\fl Which is greater, $\dfrac{3}{7}$ or $\dfrac{5}{7}$?}{
+\text{Both are sevenths} & The parts are the same size.\\
+5>3 & 5 parts are more than 3 parts.\\[6pt]
+\frac{5}{7}>\frac{3}{7} & The bigger top wins.}{\fbar[5.2]{3}{7}\par\vspace{4pt}\fbar[5.2]{5}{7}}
+\ex{\fl Write in order, smallest first: $\dfrac{5}{8}$, $\dfrac{1}{8}$, $\dfrac{7}{8}$, $\dfrac{3}{8}$.}{
+1,\ 3,\ 5,\ 7 & Same bottom. Put the tops in order.\\[6pt]
+\frac{1}{8},\ \frac{3}{8},\ \frac{5}{8},\ \frac{7}{8} & Write each top over 8.}
+
+\skill{Is it more or less than a half?}
+\ex{\fl Which is greater, $\dfrac{3}{8}$ or $\dfrac{4}{6}$?}{
+\frac{3}{8}\text{ is less than a half} & Half of 8 is 4, and 3 is less than 4.\\[10pt]
+\frac{4}{6}\text{ is more than a half} & Half of 6 is 3, and 4 is more than 3.\\[10pt]
+\frac{4}{6}>\frac{3}{8} & More than a half beats less than a half.}
+
+\sayit{The more parts we cut, the smaller each part is.}
+\world{Rio de Janeiro, Brazil}{person-running}{\fl Two runners start together on a beach path. Ana has run $\dfrac{5}{6}$ of the path. Rui has run $\dfrac{3}{4}$ of it. Who is ahead?}{\fl Ana has $\dfrac{1}{6}$ left. Rui has $\dfrac{1}{4}$ left. $\dfrac{1}{6}$ is less than $\dfrac{1}{4}$, so Ana is ahead.}
+\helper{Many children think $\frac{1}{8}$ is bigger than $\frac{1}{4}$, because 8 is bigger than 4. Ask, ``Is a pizza shared by 8 people or by 4 people better for you?''}
+
+\begin{practice}
+\pr{\fl What fraction is at the dot?\par\vspace{6pt}\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,->,>=Stealth] (0,0)--(5.7,0);\foreach \i in {0,...,6}\draw[navy,thick] (.9*\i,.1)--(.9*\i,-.1);\node[below] at (0,-.1) {0};\node[below] at (5.4,-.1) {1};\fill[rose,draw=navy] (4.5,0) circle (.11);\end{tikzpicture}}{$\frac{5}{6}$}
+\pr{A line from 0 to 1 is cut into 5 equal steps. What fraction is at the first mark after 0?}{$\frac{1}{5}$}
+\pr{\fl Which is bigger, $\dfrac{1}{2}$ or $\dfrac{1}{5}$?}{$\frac{1}{2}$}
+\pr{\fl Which is smaller, $\dfrac{1}{6}$ or $\dfrac{1}{3}$?}{$\frac{1}{6}$}
+\pr{\fl Which is greater, $\dfrac{4}{9}$ or $\dfrac{7}{9}$?}{$\frac{7}{9}$}
+\pr{\fl Which bar shows more? Write both fractions and $<$ or $>$.\par\vspace{6pt}\fbar[5]{3}{5}\par\vspace{4pt}\fbar[5]{4}{8}}{$\frac{3}{5}>\frac{4}{8}$}
+\pr{How many quarters make one half?}{2}
+\pr{How many thirds make one whole?}{3}
+\pr{\fl Fill the box: $\dfrac{2}{6}=\dfrac{1}{\square}$}{3}
+\pr{\fl Write in order, smallest first: $\dfrac{1}{5}$, $\dfrac{1}{2}$, $\dfrac{1}{8}$, $\dfrac{1}{3}$.}{$\frac{1}{8}$, $\frac{1}{5}$, $\frac{1}{3}$, $\frac{1}{2}$}
+\pr{\fl Write in order, smallest first: $\dfrac{7}{10}$, $\dfrac{3}{10}$, $\dfrac{9}{10}$, $\dfrac{1}{10}$.}{$\frac{1}{10}$, $\frac{3}{10}$, $\frac{7}{10}$, $\frac{9}{10}$}
+\pr{\fl Is $\dfrac{5}{8}$ more or less than a half?}{More (a half is $\frac{4}{8}$)}
+\pr{\fl Draw a line from 0 to 2. Count in thirds. Mark $\dfrac{4}{3}$.}{4 steps of $\frac{1}{3}$ from 0; one step past 1}
+\pr{\fl Four friends drink from bottles of the same size. They drink $\dfrac{1}{2}$, $\dfrac{3}{8}$, $\dfrac{5}{8}$ and $\dfrac{1}{4}$ of a bottle. Which fraction is the most? Which is the least?}{Most $\frac{5}{8}$, least $\frac{1}{4}$}
+\end{practice}

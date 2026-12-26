@@ -1,0 +1,83 @@
+\input{primary/geo}
+\topic{13.7}{Circles: Area and Sectors}
+
+\cpa{Draw a circle of radius 10 cm. Cut it into 8 equal slices. Lay them side by side, point up, point down. They nearly make a rectangle.}{\begin{pic}[x=1.35cm,y=1.35cm]\foreach \i/\k in {0/sky,2/sky,4/sky,6/sky}\draw[fill=\k!55] (.3827*\i,0)--+(67.5:1) arc[start angle=67.5,end angle=112.5,radius=1]--cycle;\foreach \i in {1,3,5,7}\draw[fill=sun!60] (.3827*\i,.9239)--+(247.5:1) arc[start angle=247.5,end angle=292.5,radius=1]--cycle;\draw[|-|] (0,-.35)--(2.679,-.35) node[midway,below] {half way round: 31.4};\node[right] at (3.08,.45) {10};\end{pic}}{$31.4\times10$\par\vspace{7pt}{\Large$=314\cms$}\par\vspace{5pt}$3.14\times10\times10$}
+
+\begin{definitions}
+\defn{Area of a circle}{How much flat space is inside the circle.}{}
+\defn{Sector}{A slice of a circle, like a slice of pizza.}{}
+\defn{Semicircle}{Half of a circle.}{}
+\end{definitions}
+
+\key{$\text{Area of a circle}=\pi\times r\times r$. We write it $\pi r^2$. For a sector, take that fraction of the circle.}
+
+\skill{Area of a circle}
+\exfig{The radius is 7 cm. Find the area. Use $\pi=\frac{22}{7}$.}{
+A=\tfrac{22}{7}\times7\times7 & Pi times radius times radius\\
+=22\times7 & One 7 cancels.\\
+=154\cms & Area is in squares.}{\circr{sky}{7 cm}}
+\exfig{The radius is 10 cm. Find the area. Use $\pi=3.14$.}{
+A=3.14\times10\times10 & Only the radius is squared.\\
+=3.14\times100 & $10\times10=100$\\
+=314\cms & }{\circr{sun}{10 cm}}
+\exfig{The diameter is 28 cm. Find the area. Use $\pi=\frac{22}{7}$.}{
+r=28\div2=14\cm & Find the radius first.\\
+A=\tfrac{22}{7}\times14\times14 & \\
+=22\times2\times14 & $14\div7=2$\\
+=616\cms & }{\circd{leaf}{28 cm}}
+
+\skill{Sectors: a fraction of the circle}
+\exfig{Find the area of the semicircle. The radius is 7 cm. Use $\pi=\frac{22}{7}$.}{
+\tfrac{22}{7}\times7\times7=154 & The whole circle\\
+154\div2=77\cms & A semicircle is half.}{\begin{pic}\draw[fill=rose!45] (-1.5,0) arc[start angle=180,end angle=0,radius=1.5]--cycle;\draw[hot] (0,0)--(1.5,0);\fill (0,0) circle (1.6pt);\node[below] at (.75,0) {7 cm};\end{pic}}
+\exfig{The angle is $90^\circ$. The radius is 14 cm. Find the area. Use $\pi=\frac{22}{7}$.}{
+\tfrac{90}{360}=\tfrac14 & A full turn is $360^\circ$.\\
+\tfrac{22}{7}\times14\times14=616 & The whole circle\\
+616\div4=154\cms & One quarter of it}{\begin{pic}\draw[dashed,thin] (0,0) circle (1.4);\draw[fill=sun!55] (0,0)--(0:1.4) arc[start angle=0,end angle=90,radius=1.4]--cycle;\rmark{(0,0)}\node at (45:.8) {$90^\circ$};\node[below,fill=white,inner sep=1pt] at (.7,-.08) {14 cm};\end{pic}}
+\exfig{The angle is $60^\circ$. The radius is 21 cm. Find the area. Use $\pi=\frac{22}{7}$.}{
+\tfrac{60}{360}=\tfrac16 & Six slices fill the circle.\\
+\tfrac{22}{7}\times21\times21=1{,}386 & The whole circle\\
+1{,}386\div6=231\cms & One sixth of it}{\begin{pic}\draw[dashed,thin] (0,0) circle (1.4);\foreach \a in {120,180,...,300}\draw[thin,dashed] (0,0)--(\a:1.4);\draw[fill=leaf!55] (0,0)--(0:1.4) arc[start angle=0,end angle=60,radius=1.4]--cycle;\node at (30:.88) {$60^\circ$};\end{pic}}
+\ex{A sector has angle $72^\circ$ and radius 10 cm. Use $\pi=3.14$. Find its area.}{
+\tfrac{72}{360}=\tfrac15 & $72\times5=360$\\
+3.14\times100=314 & The whole circle\\
+314\div5=62.8\cms & One fifth of it}
+
+\skill{Rings}
+\exfig{A small circle of radius 7 cm is cut out of a circle of radius 14 cm. Find the area of the ring. Use $\pi=\frac{22}{7}$.}{
+\tfrac{22}{7}\times14\times14=616 & Big circle\\
+\tfrac{22}{7}\times7\times7=154 & Small circle\\
+616-154=462\cms & Take away.}{\begin{pic}\draw[fill=sky!50] (0,0) circle (1.6);\draw[fill=white] (0,0) circle (.8);\draw[hot] (0,0)--(35:1.6) (0,0)--(180:.8);\fill (0,0) circle (1.6pt);\node[below,font=\footnotesize] at (-.38,0) {7};\node[font=\footnotesize] at (52:1.12) {14};\end{pic}}
+
+\skill{Work backward}
+\ex{A circle has an area of $154\cms$. Use $\pi=\frac{22}{7}$. Find its radius.}{
+r\times r=154\div\tfrac{22}{7} & Undo times pi.\\
+=154\times\tfrac{7}{22}=49 & $154\div22=7$, and $7\times7=49$\\
+r=7\cm & Which number times itself is 49?}
+
+\skill{A shape in a shape}
+\exfig{A round pond has a radius of 7 m. It is in a square lawn of side 20 m. Find the area of the grass. Use $\pi=\frac{22}{7}$.}{
+20\times20=400 & The square\\
+\tfrac{22}{7}\times7\times7=154 & The pond\\
+400-154=246\ms & The grass}{\begin{pic}[x=.14cm,y=.14cm]\draw[fill=leaf!50] (0,0) rectangle (20,20);\draw[fill=sky!60] (10,10) circle (7);\draw[hot] (10,10)--(17,10) node[midway,above,navy] {7 m};\fill (10,10) circle (1.6pt);\node[below] at (10,0) {20 m};\end{pic}}
+
+\sayit{Pi, times the radius, times the radius again.}
+\world{Naples, Italy}{pizza}{A round pizza has a radius of 20 cm. It is cut into 8 equal slices. Use $\pi=3.14$. Find the area of one slice.}{Whole pizza: $3.14\times20\times20=1{,}256\cms$. One slice: $1{,}256\div8=157\cms$.}
+\helper{Two mistakes are common. One is to use the diameter as the radius. The other is to work out $2\times\pi\times r$, which is the way round and not the area.}
+
+\begin{practice}
+\pr{Find the area. Use $\pi=\frac{22}{7}$.\pp{\circr[1.2]{rose}{14 cm}}}{$616\cms$}
+\pr{The radius is 21 cm. Find the area. Use $\pi=\frac{22}{7}$.}{$1{,}386\cms$}
+\pr{The radius is 5 cm. Find the area. Use $\pi=3.14$.}{$78.5\cms$}
+\pr{The diameter is 20 cm. Find the area. Use $\pi=3.14$.}{$314\cms$}
+\pr{The radius is 3.5 cm. Find the area. Use $\pi=\frac{22}{7}$.}{$38.5\cms$}
+\pr{The diameter is 70 cm. Find the area. Use $\pi=\frac{22}{7}$.}{$3{,}850\cms$}
+\pr{A semicircle has a radius of 14 cm. Find its area. Use $\pi=\frac{22}{7}$.}{$308\cms$}
+\pr{The radius is 7 cm. Find the area of the colored sector. Use $\pi=\frac{22}{7}$.\pp{\begin{pic}\draw[dashed,thin] (0,0) circle (1.2);\draw[fill=sun!55] (0,0)--(0:1.2) arc[start angle=0,end angle=90,radius=1.2]--cycle;\rmark{(0,0)}\end{pic}}}{$38.5\cms$}
+\pr{A sector has angle $120^\circ$ and radius 21 cm. Find its area. Use $\pi=\frac{22}{7}$.}{$462\cms$}
+\pr{A sector has angle $36^\circ$ and radius 10 cm. Find its area. Use $\pi=3.14$.}{$31.4\cms$}
+\pr{A ring is made from circles of radius 10 cm and 5 cm. Find its area. Use $\pi=3.14$.}{$235.5\cms$}
+\pr{A circle has an area of $616\cms$. Find its radius. Use $\pi=\frac{22}{7}$.}{14 cm}
+\pr{A goat is tied to a post by a 7 m rope. How much ground can it reach? Use $\pi=\frac{22}{7}$.}{$154\ms$}
+\pr{A circle fits exactly inside a square of side 14 cm. Find the area of the square that is outside the circle. Use $\pi=\frac{22}{7}$.}{$42\cms$}
+\end{practice}

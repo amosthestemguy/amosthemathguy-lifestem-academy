@@ -1,0 +1,85 @@
+\providecommand{\mqbal}[5][x]{\begin{tikzpicture}[font=\small\itshape]\draw[navy,line width=2pt] (-2.1,0)--(2.1,0);\draw[navy,fill=orange!35] (0,0)--(-.32,-.75)--(.32,-.75)--cycle;\fill[navy] (0,0) circle (.07);\foreach \s/\b/\o in {-1/#2/#3,1/#4/#5}{\pgfmathtruncatemacro{\q}{\o==0?0:(\o-1)/4+1}\pgfmathsetmacro{\w}{\b*.52+(\b*\o>0?.12:0)+\q*.25}\begin{scope}[shift={({\s*1.55-\w/2},.12)}]\draw[navy,thick] ({\w/2-1.3},0)--({\w/2+1.3},0);\draw[navy,thick] ({\w/2},0)--({\w/2},-.12);\ifnum\b>0\foreach \i in {1,...,\b}{\draw[navy,fill=sun!80,rounded corners=2.5pt] ({(\i-1)*.52+.02},.02) rectangle ++(.47,.6);\node at ({(\i-1)*.52+.255},.31) {$#1$};}\fi\ifnum\o>0\foreach \i in {1,...,\o}{\pgfmathtruncatemacro{\c}{(\i-1)/4}\pgfmathtruncatemacro{\r}{mod(\i-1,4)}\draw[navy,thin,fill=sky] ({\w-\q*.25+\c*.25},{\r*.25+.02}) rectangle ++(.22,.22);}\fi\end{scope}}\end{tikzpicture}}
+\topic{10.5}{Solving Equations: The Balance}
+
+\cpa{Hang two cups from a hanger. Hide 4 coins in a bag. Put the bag and 3 coins in one cup and 7 coins in the other. Take 3 from each side.}{\mqbal{1}{3}{0}{7}\par\vspace{3pt}take 3 from both sides\par\vspace{3pt}\mqbal{1}{0}{0}{4}}{$x+3=7$\par\vspace{9pt}$x+3-3=7-3$\par\vspace{9pt}{\large$x=4$}}
+
+\begin{definitions}
+\defn{Equation}{``A mathematical sentence that relates two equal expressions with an equal sign.''}{Archimedes Standards}
+\plain{It says two sides are the same, like a level balance.}
+\defn{Unknown}{The letter whose number we want to find.}{}
+\defn{Solve}{To find the number that makes the equation true. That number is the \textbf{solution}.}{}
+\end{definitions}
+
+\key{An equation is a balance. Whatever you do to one side, do to the other side. Undo what was done to $x$.}
+
+\skill{Undo adding: subtract from both sides}
+\exfig{Solve $x+7=12$.}{
+x+7-7=12-7 & 7 was added. Take 7 from both sides.\\
+x=5 & The bag holds 5.\\
+5+7=12 & Check.}{\mqbal{1}{7}{0}{12}}
+\exfig{Solve $n+6=10$.}{
+n+6-6=10-6 & Take 6 from both sides.\\
+n=4 & \\
+4+6=10 & Check.}{\mqbal[n]{1}{6}{0}{10}}
+\ex{Solve $a+25=60$.}{
+a=60-25 & Take 25 from both sides.\\
+a=35 & Check: $35+25=60$.}
+
+\skill{Undo subtracting: add to both sides}
+\exfig{Solve $y-3=9$.}{
+y-3+3=9+3 & 3 was taken away. Add 3 to both sides.\\
+y=12 & \\
+12-3=9 & Check.}{\barwhole{1.2/3/rose!60,3.6/9/sky!60}{$y$}}
+\ex{Solve $m-15=40$.}{
+m=40+15 & Add 15 to both sides.\\
+m=55 & Check: $55-15=40$.}
+
+\skill{Undo multiplying: divide both sides}
+\exfig{Solve $3x=12$.}{
+\rule[-15pt]{0pt}{36pt}\dfrac{3x}{3}=\dfrac{12}{3} & 3 bags are 12. Share both sides into 3.\\
+x=4 & One bag is 4.\\
+3\times 4=12 & Check.}{\mqbal{3}{0}{0}{12}}
+\exfig{Solve $4p=20$.}{
+\rule[-15pt]{0pt}{36pt}\dfrac{4p}{4}=\dfrac{20}{4} & Divide both sides by 4.\\
+p=5 & \\
+4\times 5=20 & Check.}{\mqbal[p]{4}{0}{0}{20}}
+\ex{Solve $7k=63$.}{
+k=63\div 7 & Divide both sides by 7.\\
+k=9 & Check: $7\times 9=63$.}
+
+\skill{Undo dividing: multiply both sides}
+\exfig{Solve $\dfrac{x}{4}=6$.}{
+\rule[-15pt]{0pt}{36pt}\dfrac{x}{4}\times 4=6\times 4 & $x$ was cut in 4. Multiply both sides by 4.\\
+x=24 & \\
+24\div 4=6 & Check.}{\barunits[1.1]{4}{sky!60}{6}\par\vspace{2pt}$x$ is all 4 parts}
+\ex{Solve $\dfrac{m}{3}=7$.}{
+m=7\times 3 & Multiply both sides by 3.\\
+m=21 & Check: $21\div 3=7$.}
+
+\skill{From a picture to an equation}
+\exfig{Two equal parcels balance 8 kg. Write an equation. Find one parcel.}{
+2w=8 & 2 parcels are the same as 8.\\
+w=8\div 2=4 & Divide both sides by 2.\\
+4\text{ kg} & Check: $4+4=8$.}{\mqbal[w]{2}{0}{0}{8}}
+
+\sayit{What I do to one side, I do to the other side. The balance stays level.}
+\words{The USA says \emph{pan balance}. Many books call these \emph{simple equations} or \emph{linear equations}.}
+\world{Manaus, Brazil}{fish}{A fisher puts a fish and a 5 kg weight on one side of a balance. It is level with 17 kg on the other side. How heavy is the fish?}{$f+5=17$. Take 5 from both sides: $f=12$. The fish is 12 kg.}
+\storynote{Robert Recorde of Wales first printed the sign $=$ in 1557. He drew two parallel lines because, he said, no two things can be more equal.}{Every equation in science and every line of a spreadsheet uses his sign.}
+\helper{Say each step for \emph{both} sides out loud. Do not say ``move it over and change the sign'' yet. Usual mistake: taking 7 from the left side only.}
+
+\begin{practice}
+\pr{Write the equation. Solve it.\par\vspace{3pt}\mqbal{1}{4}{0}{10}}{$x+4=10$, $x=6$}
+\pr{Write the equation. Solve it.\par\vspace{3pt}\mqbal{3}{0}{0}{15}}{$3x=15$, $x=5$}
+\pr{$x+9=14$}{$x=5$}
+\pr{$a+18=50$}{$a=32$}
+\pr{$y-6=11$}{$y=17$}
+\pr{$n-20=35$}{$n=55$}
+\pr{$5a=35$}{$a=7$}
+\pr{$8t=72$}{$t=9$}
+\pr{$\dfrac{m}{2}=9$}{$m=18$}
+\pr{$\dfrac{b}{5}=8$}{$b=40$}
+\pr{$x+2.5=7$}{$x=4.5$}
+\pr{Six equal boxes weigh 54 kg. Write an equation. Find one box.}{$6b=54$, 9 kg}
+\pr{Ada gives away 12 stickers. She has 29 left. Write an equation. How many did she have?}{$s-12=29$, 41 stickers}
+\end{practice}

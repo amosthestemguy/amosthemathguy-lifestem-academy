@@ -1,0 +1,101 @@
+\topic{5.4}{Perpendicular Distance from a Point to a Line (Add-On)}
+
+\begin{definitions}
+\defn{Perpendicular}{``When a straight line standing on a straight line makes the adjacent angles equal to one another, each of the equal angles is right, and the straight line standing on the other is called a perpendicular to that on which it stands.''}{Euclid, \emph{Elements}, Book I, Def.~10}
+\plain{two lines are perpendicular when they meet at $90\degree$.}
+\defn{Distance from a point to a line}{The length of the perpendicular from the point to the line. It is the shortest path.}{}
+\defn{Absolute value}{``The distance of a rational number from zero on a number line.''}{Archimedes Standards}
+\plain{$|x|$ is $x$ without a minus sign. $|{-7}|=7$ and $|7|=7$.}
+\end{definitions}
+
+\key{Write the line as $ax+by+c=0$. The distance from the point $(x_1,y_1)$ is \ $d=\dfrac{|ax_1+by_1+c|}{\sqrt{a^2+b^2}}$. \ Put the point in on top; Pythagoras on $a$ and $b$ below.}
+
+\skill{The line already equals 0}
+\exfig{Find the distance from $(3,4)$ to the line $3x+4y-5=0$.}{
+a=3,\ b=4,\ c=-5 & Read them off.\\
+|3(3)+4(4)-5| & Top: put in $x=3$, $y=4$.\\
+=|9+16-5|=20 & \\
+\sqrt{3^2+4^2}=\sqrt{25}=5 & Bottom\\
+\rule[-12pt]{0pt}{31pt}d=\dfrac{20}{5}=4\text{ units} & Divide.}{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6cm,axis equal image,xmin=-2.6,xmax=5.6,ymin=-2.6,ymax=5.6,xtick={-2,2,4},ytick={-2,2,4},minor tick num=1]
+\addplot[domain=-2.2:4.6]{(5-3*x)/4};\addplot[orange,very thick,dashed] coordinates{(3,4)(.6,.8)};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(3,4)};
+\draw[navy] (axis cs:.78,1.04)--(axis cs:1.02,.86)--(axis cs:.84,.62);\node[font=\scriptsize,above] at (axis cs:3,4){$(3,4)$};\node[font=\scriptsize,left] at (axis cs:1.8,2.6){$d=4$};\end{axis}\end{tikzpicture}}
+\ex{Find the distance from $(-1,2)$ to the line $5x-12y+3=0$.}{
+|5(-1)-12(2)+3| & Top: put in $x=-1$, $y=2$.\\
+=|{-5}-24+3|=|{-26}|=26 & A distance is never negative.\\
+\sqrt{5^2+(-12)^2}=\sqrt{169}=13 & Bottom: $25+144=169$\\
+\rule[-12pt]{0pt}{31pt}d=\dfrac{26}{13}=2\text{ units} & }
+\ex{Find the distance from the origin to the line $8x+15y-34=0$.}{
+|8(0)+15(0)-34|=34 & The origin is $(0,0)$.\\
+\sqrt{8^2+15^2}=\sqrt{289}=17 & \\
+\rule[-12pt]{0pt}{31pt}d=\dfrac{34}{17}=2\text{ units} & }
+\ex{Find the distance from $(5,7)$ to (a)~$y=2$, \ (b)~$x=-1$.}{
+\text{(a) }|7-2|=5\text{ units} & Horizontal line: only $y$ matters.\\
+\text{(b) }|5-(-1)|=6\text{ units} & Vertical line: only $x$ matters.}
+
+\skill{Make one side 0 first}
+\ex{Find the distance from $(1,-2)$ to the line $y=2x+1$.}{
+2x-y+1=0 & Bring every term to one side.\\
+|2(1)-(-2)+1|=|2+2+1|=5 & Top: put in $x=1$, $y=-2$.\\
+\sqrt{2^2+(-1)^2}=\sqrt{5} & Bottom: $b=-1$\\
+\rule[-12pt]{0pt}{31pt}d=\dfrac{5}{\sqrt{5}}=\sqrt{5}\approx 2.24\text{ units} & Rationalise: $\frac{5\sqrt5}{5}=\sqrt5$}
+\ex{Find the distance from $(2,-1)$ to the line $y=\dfrac{3}{4}x+1$.}{
+4y=3x+4 & Multiply every term by 4.\\
+3x-4y+4=0 & One side is 0, with no fractions.\\
+|3(2)-4(-1)+4|=14 & \\
+\rule[-12pt]{0pt}{31pt}d=\dfrac{14}{\sqrt{9+16}}=\dfrac{14}{5}=2.8\text{ units} & }
+\ex{Find the distance from $(4,1)$ to the line $y=x$.}{
+x-y=0 & $a=1$, $b=-1$, $c=0$\\
+\rule[-12pt]{0pt}{31pt}d=\dfrac{|4-1|}{\sqrt{1+1}}=\dfrac{3}{\sqrt{2}} & \\
+\rule[-12pt]{0pt}{31pt}=\dfrac{3\sqrt{2}}{2}\approx 2.12\text{ units} & Rationalise.}
+
+\skill{Distance between parallel lines}
+\key{For $ax+by+c_1=0$ and $ax+by+c_2=0$ (the same $a$ and $b$): \ $d=\dfrac{|c_1-c_2|}{\sqrt{a^2+b^2}}$.}
+\ex{Find the distance between $3x+4y+2=0$ and $3x+4y-8=0$.}{
+|2-(-8)|=10 & Top: the difference of the constants\\
+\sqrt{3^2+4^2}=5 & Bottom: as before\\
+\rule[-12pt]{0pt}{31pt}d=\dfrac{10}{5}=2\text{ units} & }
+\ex{Find the distance between $4x-3y+5=0$ and $8x-6y-10=0$.}{
+4x-3y-5=0 & Halve the second line, to match $4x-3y$.\\
+|5-(-5)|=10 & Now take the difference.\\
+\rule[-12pt]{0pt}{31pt}d=\dfrac{10}{\sqrt{16+9}}=\dfrac{10}{5}=2\text{ units} & }
+
+\skill{Use the distance}
+\ex{The distance from $(k,0)$ to the line $3x+4y-12=0$ is 3 units. Find $k$.}{
+\rule[-12pt]{0pt}{31pt}\dfrac{|3k-12|}{5}=3 & Put the point into the formula.\\
+|3k-12|=15 & Multiply by 5.\\
+3k-12=15\text{ or }3k-12=-15 & Two numbers have absolute value 15.\\
+k=9\text{ or }k=-1 & One on each side of the line}
+\exfig{Find the area of the triangle $A(1,6)$, $B(0,0)$, $C(4,3)$.}{
+BC=\sqrt{4^2+3^2}=5 & The base\\
+3x-4y=0 & Line $BC$: gradient $\frac{3}{4}$\\
+\rule[-12pt]{0pt}{31pt}h=\dfrac{|3-24|}{5}=\dfrac{21}{5} & Height: from $A$ to $BC$\\
+\rule[-12pt]{0pt}{31pt}\dfrac{1}{2}\times 5\times\dfrac{21}{5}=10.5 & Half of base times height\\
+\text{10.5 square units} & }{\begin{tikzpicture}\begin{axis}[ctc,width=5.6cm,height=6.4cm,axis equal image,xmin=-.8,xmax=5.6,ymin=-.8,ymax=7.2,xtick={2,4},ytick={2,4,6},minor tick num=1]
+\addplot[navy,very thick,fill=navy,fill opacity=.1] coordinates{(1,6)(0,0)(4,3)(1,6)};\addplot[orange,very thick,dashed] coordinates{(1,6)(3.52,2.64)};\draw[navy] (axis cs:3.3,2.93)--(axis cs:3.01,2.71)--(axis cs:3.23,2.42);
+\node[font=\scriptsize,above] at (axis cs:1,6){$A$};\node[font=\scriptsize,below right] at (axis cs:0,0){$B$};\node[font=\scriptsize,right] at (axis cs:4,3){$C$};\node[font=\scriptsize,right] at (axis cs:2.4,4.7){};\node[font=\scriptsize,left] at (axis cs:2.2,4.0){$h$};\end{axis}\end{tikzpicture}}
+\ex{(WAEC style) The line $3x-4y+10=0$ touches a circle with centre $(2,-1)$. Find the radius.}{
+\text{radius}=\text{distance from }(2,-1) & The radius meets the tangent at $90\degree$.\\
+|3(2)-4(-1)+10|=20 & \\
+\rule[-12pt]{0pt}{31pt}r=\dfrac{20}{5}=4\text{ units} & }
+
+\world{Nakuru, Kenya}{construction-worker}{On a map, 1 unit is 1 km. A straight water main lies along $4x+3y-6=0$. A new clinic is at $(7,1)$. What is the shortest pipe that joins the clinic to the main?}{$d=\frac{|4(7)+3(1)-6|}{\sqrt{4^2+3^2}}=\frac{25}{5}=5$. The shortest pipe is 5 km long, at a right angle to the main.}
+\story{vol3/10-063}{Volume 3, entry 63}
+
+\begin{practice}
+\pr{Find the distance from $(1,1)$ to $3x+4y+3=0$.}{2 units}
+\pr{Find the distance from $(0,0)$ to $5x+12y-26=0$.}{2 units}
+\pr{Find the distance from $(2,-1)$ to $4x-3y+4=0$.}{3 units}
+\pr{Find the distance from $(3,2)$ to $8x-15y-11=0$.}{1 unit}
+\pr{Find the distance from $(-1,3)$ to $6x+8y-3=0$.}{1.5 units}
+\pr{Find the distance from $(2,3)$ to $x=5$.}{3 units}
+\pr{Find the distance from $(5,-4)$ to $y=2$.}{6 units}
+\pr{Find the distance from $(0,0)$ to $x+y-4=0$. Leave your answer in surd form.}{$2\sqrt{2}$ units}
+\pr{Find the distance from $(3,1)$ to $y=2x+5$. Leave your answer in surd form.}{$2\sqrt{5}$ units}
+\pr{Find the distance from $(6,1)$ to $y=\dfrac{4}{3}x-2$.}{3 units}
+\pr{Find the distance between $5x-12y+3=0$ and $5x-12y-23=0$.}{2 units}
+\pr{Find the distance between $3x-4y+7=0$ and $6x-8y-16=0$.}{3 units}
+\pr{The distance from $(2,k)$ to $3x+4y-6=0$ is 4 units. Find the two values of $k$.}{$k=5$ or $k=-5$}
+\pr{Find the height from $A(2,7)$ to the line through $B(1,0)$ and $C(5,3)$. Then find the area of triangle $ABC$.}{height 5 units, area 12.5 square units}
+\pr{(JAMB style) A circle with centre $(1,2)$ touches the line $12x+5y+17=0$. Find its radius.}{3 units}
+\pr{(WAEC style) Which point is nearer to the line $4x+3y-10=0$: $P(4,3)$ or $Q(-2,1)$?}{They are the same distance away, 3 units.}
+\end{practice}

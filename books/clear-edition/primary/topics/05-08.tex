@@ -1,0 +1,77 @@
+\topic{5.8}{Dividing Fractions}
+% picture helpers for this part of the book
+\providecommand{\fl}{\lineskiplimit=2pt\lineskip=4pt\relax}
+
+\cpa{Get 3 oranges, or 3 paper circles. Cut each one in half. How many halves do you have?}{\begin{tikzpicture}[font=\small]\foreach \x/\a/\b in {0/1/2,1.7/3/4,3.4/5/6}{\fill[sun] (\x,0) circle (.72);\draw[navy,thick] (\x,0) circle (.72) (\x,-.72)--(\x,.72);\node at (\x-.33,0) {\a};\node at (\x+.33,0) {\b};}\end{tikzpicture}\par\vspace{5pt}6 halves in 3 wholes}{\vspace{4pt}{\large$3\div\dfrac{1}{2}=6$}\par\vspace{6pt}$3\times 2=6$}
+
+\begin{definitions}
+\defn{Divide}{To ask ``how many of these fit in that?'' $3\div\frac{1}{2}$ asks how many halves fit in 3.}{}
+\defn{Reciprocal}{The fraction turned upside down. It is ``1 over that number.'' The reciprocal of $\frac{2}{3}$ is $\frac{3}{2}$. The reciprocal of 4 is $\frac{1}{4}$.}{Archimedes Standards}
+\end{definitions}
+
+\key{Keep the first fraction. Change $\div$ to $\times$. Turn the second fraction upside down.}
+
+\skill{How many fit?}
+\exfig{\fl $2\div\dfrac{1}{4}$}{
+\text{4 quarters in 1 whole} & Cut each whole into quarters.\\
+2\times 4=8 & 2 wholes have 8 quarters.\\[6pt]
+2\div\frac{1}{4}=8 & It is the same as $2\times\frac{4}{1}$.}{\barunits[.65]{8}{sun!70}{$\frac{1}{4}$}\par\vspace{3pt}\begin{tikzpicture}[font=\small]\draw[navy,|-|] (0,0)--(2.58,0) node[midway,below]{1 whole};\draw[navy,|-|] (2.62,0)--(5.2,0) node[midway,below]{1 whole};\end{tikzpicture}}
+\exfig{\fl How many pieces of $\dfrac{3}{4}$ m can you cut from 6 m of rope?}{
+6\div\frac{3}{4} & How many $\frac{3}{4}$s fit in 6?\\[10pt]
+\frac{6}{1}\times\frac{4}{3}=\frac{24}{3} & Keep, change, turn.\\[6pt]
+=8 & 8 pieces}{\begin{tikzpicture}[font=\footnotesize]\foreach \i in {1,...,8}{\pgfmathtruncatemacro{\q}{mod(\i,2)}\ifnum\q=0\def\k{sky!60}\else\def\k{sun!70}\fi\draw[navy,thick,fill=\k] ({.675*(\i-1)},.2) rectangle ({.675*\i},.7) node[midway]{\i};}\draw[navy,thick] (0,0)--(5.4,0);\foreach \m in {0,...,6}\draw[navy,thick] (.9*\m,.1)--(.9*\m,-.1) node[below]{\m};\node at (2.7,-.75) {meters};\end{tikzpicture}}
+
+\skill{Share a fraction}
+\exfig{\fl $\dfrac{1}{2}\div 3$}{
+\frac{1}{2}\div\frac{3}{1} & Write 3 as $\frac{3}{1}$.\\[10pt]
+\frac{1}{2}\times\frac{1}{3} & Keep, change, turn.\\[10pt]
+=\frac{1}{6} & A half shared by 3 is a sixth.}{\begin{tikzpicture}\fill[sun!50] (0,0) rectangle (2.4,.6);\fill[leaf] (0,0) rectangle (.8,.6);\draw[navy,thick] (0,0) rectangle (4.8,.6) (2.4,0)--(2.4,.6);\foreach \i in {1,2,4,5}\draw[navy] (.8*\i,0)--(.8*\i,.6);\end{tikzpicture}}
+\exfig{\fl $\dfrac{3}{4}\div 2$}{
+\frac{3}{4}\times\frac{1}{2} & Turn $\frac{2}{1}$ into $\frac{1}{2}$.\\[10pt]
+=\frac{3}{8} & Half of 3 quarters}{\begin{tikzpicture}\fill[sun!50] (0,0) rectangle (3.6,.6);\fill[leaf] (0,0) rectangle (1.8,.6);\draw[navy,thick] (0,0) rectangle (4.8,.6);\foreach \i in {1,...,7}\draw[navy] (.6*\i,0)--(.6*\i,.6);\end{tikzpicture}}
+
+\skill{Fraction by fraction}
+\exfig{\fl $\dfrac{3}{4}\div\dfrac{1}{8}$}{
+\frac{3}{4}\times\frac{8}{1}=\frac{24}{4} & Keep, change, turn.\\[10pt]
+=6 & 6 eighths fit in $\frac{3}{4}$.}{\fbar[4.8]{3}{4}\par\vspace{4pt}\fbar[4.8]{6}{8}}
+\ex{\fl $\dfrac{2}{3}\div\dfrac{4}{5}$}{
+\frac{2}{3}\times\frac{5}{4} & Only the second fraction is turned.\\[10pt]
+=\frac{10}{12}=\frac{5}{6} & Multiply, then simplify.}
+\ex{\fl $\dfrac{5}{6}\div\dfrac{5}{12}$}{
+\frac{5}{6}\times\frac{12}{5} & Keep, change, turn.\\[10pt]
+=\frac{1}{1}\times\frac{2}{1}=2 & Cancel the 5s. 6 divides 6 and 12.}
+
+\skill{Mixed numbers}
+\exfig{\fl $2\dfrac{1}{2}\div 1\dfrac{1}{4}$}{
+\frac{5}{2}\div\frac{5}{4} & Change to improper fractions.\\[10pt]
+\frac{5}{2}\times\frac{4}{5}=\frac{20}{10} & Keep, change, turn.\\[10pt]
+=2 & $1\frac{1}{4}$ fits in $2\frac{1}{2}$ two times.}{\barwhole{2.4/{$1\frac{1}{4}$}/sun!70,2.4/{$1\frac{1}{4}$}/sky!60}{$2\frac{1}{2}$}}
+\ex{\fl $3\dfrac{1}{3}\div 1\dfrac{2}{3}$}{
+\frac{10}{3}\div\frac{5}{3} & $3\times 3+1=10$ and $1\times 3+2=5$\\[10pt]
+\frac{10}{3}\times\frac{3}{5}=2 & Cancel the 3s. $10\div 5=2$}
+\ex{\fl A tailor needs $1\dfrac{3}{4}$ m of cloth for one dress. How many dresses can she make from 14 m?}{
+14\div\frac{7}{4} & ``How many'' means divide.\\[10pt]
+14\times\frac{4}{7}=8 & $14\div 7=2$, then $2\times 4=8$ dresses}
+
+\sayit{Keep the first. Change the sign. Turn the second.}
+\words{Keep, change, flip (USA); invert and multiply.}
+\world{Istanbul, Turkey}{shopping-bags}{\fl A shopkeeper has 5 kg of figs. She fills bags of $\dfrac{1}{4}$ kg. How many bags can she fill?}{\fl $5\div\dfrac{1}{4}=5\times 4=20$ bags}
+\storynote{The Indian mathematician Mahavira wrote this rule in his book \emph{Ganita Sara Sangraha} about the year 850: turn the second fraction upside down, then multiply.}{Bakers and packers use it to find how many bags they can fill.}
+\helper{Two usual mistakes: turning the first fraction, or turning both. Check by multiplying back: if $\frac{2}{3}\div\frac{4}{5}=\frac{5}{6}$, then $\frac{5}{6}\times\frac{4}{5}$ must be $\frac{2}{3}$.}
+
+\begin{practice}
+\pr{\fl How many thirds are in 2 wholes? Write the division.\par\vspace{6pt}\fpie[.7]{3}{3}\enspace\fpie[.7]{3}{3}}{$2\div\frac{1}{3}=6$}
+\pr{\fl How many eighths fit in one half? Write the division.\par\vspace{6pt}\fbar[4.8]{1}{2}\par\vspace{4pt}\fbar[4.8]{4}{8}}{$\frac{1}{2}\div\frac{1}{8}=4$}
+\pr{\fl Write the reciprocal of $\dfrac{3}{7}$.}{$\frac{7}{3}$}
+\pr{Write the reciprocal of 5.}{$\frac{1}{5}$}
+\pr{\fl $4\div\dfrac{1}{2}$}{8}
+\pr{\fl $\dfrac{1}{3}\div 2$}{$\frac{1}{6}$}
+\pr{\fl $\dfrac{4}{5}\div 4$}{$\frac{1}{5}$}
+\pr{\fl $\dfrac{3}{5}\div\dfrac{2}{3}$}{$\frac{9}{10}$}
+\pr{\fl $\dfrac{7}{8}\div\dfrac{1}{4}$}{$3\frac{1}{2}$}
+\pr{\fl $1\dfrac{1}{2}\div\dfrac{3}{4}$}{2}
+\pr{\fl $2\dfrac{2}{3}\div 1\dfrac{1}{9}$}{$2\frac{2}{5}$}
+\pr{\fl How many pieces of $\dfrac{2}{3}$ m can you cut from 8 m of wire?}{12 pieces}
+\pr{\fl A jug holds $2\dfrac{1}{4}$ liters. A cup holds $\dfrac{3}{8}$ liter. How many cups does the jug fill?}{6 cups}
+\pr{\fl A number times $\dfrac{2}{3}$ gives $1\dfrac{1}{2}$. Find the number.}{$2\frac{1}{4}$}
+\end{practice}

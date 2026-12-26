@@ -1,0 +1,85 @@
+\providecommand{\mqnotes}[1]{\begin{tikzpicture}[font=\sffamily\footnotesize\bfseries]\foreach \t/\k [count=\i from 0] in {#1}{\pgfmathtruncatemacro{\r}{\i/3}\pgfmathtruncatemacro{\c}{mod(\i,3)}\begin{scope}[shift={(\c*1.75,-\r*.92)}]\draw[navy,fill=\k!55,rounded corners=1.5pt] (0,0) rectangle (1.6,.76);\draw[navy!60,thin] (.07,.07) rectangle (1.53,.69);\node at (.8,.38) {\t};\end{scope}}\end{tikzpicture}}
+\providecommand{\mqcoins}[2]{\begin{tikzpicture}[font=\sffamily\scriptsize\bfseries]\foreach \i in {1,...,#1}{\draw[navy,fill=sun!70] (\i*.86,0) circle (.38);\draw[navy!60,thin] (\i*.86,0) circle (.31);\node at (\i*.86,0) {#2};}\end{tikzpicture}}
+\providecommand{\mqtl}[2]{\begin{tikzpicture}[font=\footnotesize]\xdef\bx{0}\draw[navy,thick] (0,.1)--(0,-.1) node[below] {#1};\foreach \l/\t/\e in {#2}{\pgfmathsetmacro{\nx}{\bx+\l}\draw[navy,thick] (\bx,0)--(\nx,0);\draw[orange,thick,-{Stealth}] (\bx,.12) to[bend left=45] node[midway,above] {\t} (\nx,.12);\draw[navy,thick] (\nx,.1)--(\nx,-.1) node[below] {\e};\xdef\bx{\nx}}\end{tikzpicture}}
+\chap{9}{Money}
+\topic{9.1}{Coins, Notes and Change}
+
+\cpa{Make paper notes. A biscuit costs {\naira}70. Pay with a {\naira}100 note. Count up from 70 to 100 in tens. How much comes back?}{\barwhole{3.5/{\naira}70/sky!60,1.5/{\naira}30/sun!70}{paid {\naira}100}\par\vspace{4pt}price {\naira}70, change {\naira}30}{$70+30=100$\par\vspace{7pt}{\large$100-70=30$}\par\vspace{7pt}change {\naira}30}
+
+\begin{definitions}
+\defn{Money}{What we use to pay for things we need. We can also save it and give it.}{}
+\defn{Naira and kobo}{The money of Nigeria. {\naira}1 is 100 kobo.}{}
+\defn{Total}{The amount you get when you add all the prices.}{}
+\defn{Change}{The money you get back when you pay more than the price.}{}
+\end{definitions}
+
+\key{Add the prices to find the total. $\text{Change}=\text{money paid}-\text{total}$.}
+
+\skill{Count and make amounts}
+\exfig{How much money is this?}{
+100+50+20 & Start with the biggest note.\\
+150+20 & 100 and 50 make 150.\\
+=\text{{\naira}}170 & Count on 20 more.}{\mqnotes{{\naira}100/leaf,{\naira}50/sky,{\naira}20/sun}}
+\exfig{Make {\naira}80 with three notes.}{
+50 & The biggest note that fits\\
+50+20=70 & Add the next note that fits.\\
+70+10=80 & {\naira}10 more makes {\naira}80.}{\mqnotes{{\naira}50/sky,{\naira}20/sun,{\naira}10/rose}}
+\exfig{Change a {\naira}200 note into {\naira}50 notes. How many do you get?}{
+50+50+50+50=200 & Count in fifties to 200.\\
+200\div 50=4 & 4 notes}{\mqnotes{{\naira}50/sky,{\naira}50/sky,{\naira}50/sky,{\naira}50/sky}}
+
+\skill{Naira and kobo}
+\exfig{Change {\naira}3 to kobo.}{
+\text{{\naira}}1=100\text{ kobo} & Write the fact.\\
+3\times 100=300\text{ kobo} & 3 naira are 3 hundreds.}{\mqcoins{3}{{\naira}1}\par\vspace{3pt}\small each is 100 kobo}
+\ex{Change {\naira}4.25 to kobo.}{
+4\times 100=400 & Change the whole naira first.\\
+400+25=425\text{ kobo} & Then add the 25 kobo.}
+\ex{Change 650 kobo to naira.}{
+650\div 100=6.50 & Kobo to naira: divide by 100.\\
+\text{{\naira}}6.50 & 6 naira and 50 kobo}
+
+\skill{Totals and change}
+\exfig{Ada buys a pen for {\naira}150 and a ruler for {\naira}100. She pays with a {\naira}500 note. Find her change.}{
+150+100=250 & Add the prices first.\\
+500-250=250 & Money paid take away total\\
+\text{{\naira}}250 & Her change}{\barwhole{1.65/{\naira}150/sky!60,1.1/{\naira}100/leaf!60,2.75/{\naira}250/sun!70}{paid {\naira}500}}
+\ex{Tunde has {\naira}1{,}000. He buys bread for {\naira}650 and milk for {\naira}280. How much is left?}{
+650+280=930 & Total cost\\
+1{,}000-930=70 & Take the total away.\\
+\text{{\naira}}70\text{ is left} & }
+\exfig{Find the change from \$10 for a toy that costs \$6.75. Count up.}{
+6.75+0.25=7.00 & Up to the next whole dollar\\
+7.00+3.00=10.00 & Up to 10\\
+\$3.25 & Add the jumps: 0.25 and 3.}{\mqtl{\$6.75}{1.3/\$0.25/\$7,3.2/\$3/\$10}}
+\ex{Mei buys 3 pencils at 40 cents each. She pays \$2. Find her change.}{
+3\times 40=120\text{ cents} & Cost of 3 pencils\\
+\$2=200\text{ cents} & Use the same unit.\\
+200-120=80\text{ cents} & Take away.}
+\ex{Which costs more: {\pounds}2.05 or 195 pence?}{
+{\pounds}2.05=205\text{ pence} & {\pounds}1 is 100 pence.\\
+205>195 & Compare in the same unit.\\
+{\pounds}2.05\text{ costs more} & }
+
+\sayit{Add the prices. Then take the total away from the money I paid.}
+\words{A note is a \emph{bill} in the USA. 100 kobo make 1 naira, 100 cents make 1 dollar, 100 pence make 1 pound, 100 paise make 1 rupee.}
+\world{Lagos, Nigeria}{bus}{Four friends ride a bus. Each ticket costs {\naira}350. They pay with two {\naira}1{,}000 notes. How much change should they get?}{$4\times 350=1{,}400$. They pay $2\times 1{,}000=2{,}000$. $2{,}000-1{,}400=600$. The change is {\naira}600.}
+\storynote{Nigeria once used pounds, shillings and pence. On 1 January 1973 the naira and the kobo took their place. One old pound became two naira.}{Bus conductors, shops and banks make change all day. Counting change is a skill you will use all your life.}
+\helper{Play shop. Let the child be the seller and count the change \emph{up} from the price to the money paid. Usual mistake: giving the total as the change.}
+
+\begin{practice}
+\pr{How much money is this?\par\vspace{3pt}\mqnotes{{\naira}200/rose,{\naira}100/leaf,{\naira}50/sky}}{{\naira}350}
+\pr{Four {\naira}1 coins. How many kobo?\par\vspace{3pt}\mqcoins{4}{{\naira}1}}{400 kobo}
+\pr{How many {\naira}20 notes make {\naira}100?}{5}
+\pr{Make {\naira}70 with two notes.}{{\naira}50 and {\naira}20}
+\pr{Change a {\naira}1{,}000 note into {\naira}200 notes. How many?}{5}
+\pr{Change {\naira}7.50 to kobo.}{750 kobo}
+\pr{Change 875 kobo to naira.}{{\naira}8.75}
+\pr{An orange costs {\naira}60. You pay {\naira}100. Find the change.}{{\naira}40}
+\pr{What is the change?\par\vspace{3pt}\barwhole{3.25/{\naira}325/sky!60,1.75/?/sun!70}{paid {\naira}500}}{{\naira}175}
+\pr{A book costs {\naira}450 and a pen costs {\naira}150. Find the total.}{{\naira}600}
+\pr{Find the change from \$5 for a drink that costs \$2.80.}{\$2.20}
+\pr{Musa has {\naira}2{,}000. He buys rice for {\naira}1{,}250 and salt for {\naira}300. How much is left?}{{\naira}450}
+\pr{Make {\naira}380 with the fewest notes. Use {\naira}200, {\naira}100, {\naira}50, {\naira}20 and {\naira}10 notes.}{{\naira}200, {\naira}100, {\naira}50, {\naira}20, {\naira}10}
+\pr{Four pens cost {\naira}480. One book costs {\naira}350. Efe buys one pen and one book with a {\naira}500 note. Find the change.}{{\naira}30}
+\end{practice}

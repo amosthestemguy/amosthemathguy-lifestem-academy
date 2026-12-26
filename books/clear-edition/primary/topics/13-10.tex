@@ -1,0 +1,82 @@
+\input{primary/geo}
+\topic{13.10}{Surface Area from Nets; Hectares}
+
+\providecommand{\bnet}[4][.3]{\begin{pic}[x=#1cm,y=#1cm]\draw[fill=sky!50] (#4,0) rectangle +(#2,#4) (#4,#4+#3) rectangle +(#2,#4);\draw[fill=sun!55] (#4,#4) rectangle +(#2,#3) (#4,2*#4+#3) rectangle +(#2,#3);\draw[fill=leaf!50] (0,#4) rectangle +(#4,#3) (#4+#2,#4) rectangle +(#4,#3);}
+\cpa{Open out a small box 5 cm by 4 cm by 3 cm. Lay it flat. Count the six rectangles. Which ones match?}{\bnet[.32]{5}{4}{3}\foreach \y in {5,12}\node at (5.5,\y) {20};\foreach \y in {1.5,8.5}\node at (5.5,\y) {15};\node at (1.5,5) {12};\node at (9.5,5) {12};\end{pic}}{$20+20+15$\par\vspace{2pt}$+15+12+12$\par\vspace{7pt}{\Large$=94\cms$}}
+
+\begin{definitions}
+\defn{Net}{The flat shape you get when you open out a box. ``A two-dimensional pattern that can be folded to form a three-dimensional shape.''}{Archimedes Standards}
+\defn{Surface area}{The area of all the faces added together.}{}
+\defn{Hectare (ha)}{The area of a square field 100 m by 100 m. $1\text{ ha}=10{,}000\ms$.}{}
+\end{definitions}
+
+\key{To find the surface area, open the solid into a net. Add the areas of all the faces.}
+
+\skill{Boxes and cubes}
+\exfig{Find the surface area of this box.}{
+6\times4=24 & Top and bottom: two of these\\
+6\times2=12 & Front and back: two\\
+4\times2=8 & Left and right: two\\
+2\times(24+12+8)=88\cms & Three pairs}{\cuboid[.52]{6}{4}{2}{6 cm}{4 cm}{2 cm}}
+\exfig{This is the net of a cube of side 3 cm. Find the surface area.}{
+3\times3=9 & One square face\\
+6\times9=54\cms & 6 equal faces}{\begin{pic}[x=.28cm,y=.28cm]\foreach \x/\y in {0/3,3/3,6/3,9/3,3/0,3/6}\draw[fill=sun!50] (\x,\y) rectangle +(3,3);\node[below] at (4.5,0) {3 cm};\end{pic}}
+\ex{A cube has edges of 10 cm. Find its surface area.}{
+10\times10=100 & One face\\
+6\times100=600\cms & Six faces}
+\exfig{An open box has no top. It is 5 cm by 5 cm by 4 cm. Find the area of card.}{
+5\times5=25 & Only one square: the bottom\\
+4\times(5\times4)=80 & Four sides\\
+25+80=105\cms & }{\begin{pic}[x=.3cm,y=.3cm]\draw[fill=sun!55] (4,4) rectangle +(5,5);\draw[fill=sky!50] (4,0) rectangle +(5,4) (4,9) rectangle +(5,4) (0,4) rectangle +(4,5) (9,4) rectangle +(4,5);\node at (6.5,6.5) {25};\node at (6.5,2) {20};\node at (6.5,11) {20};\node at (2,6.5) {20};\node at (11,6.5) {20};\end{pic}}
+
+\skill{A closed cylinder}
+\exfig{A tin has a radius of 7 cm and a height of 10 cm. Find its surface area. Use $\pi=\frac{22}{7}$.}{
+\tfrac{22}{7}\times7\times7=154 & One round end\\
+\tfrac{22}{7}\times14=44\cm & Once round: length of the label\\
+44\times10=440 & The label is a rectangle.\\
+2\times154+440=748\cms & Two ends and the label}{\begin{pic}[x=.115cm,y=.115cm]\draw[fill=leaf!45] (0,0) rectangle (44,10);\draw[fill=rose!45] (22,17) circle (7) (22,-7) circle (7);\node at (22,5) {44 by 10};\node[font=\footnotesize] at (22,17) {154};\node[font=\footnotesize] at (22,-7) {154};\end{pic}}
+
+\skill{Bigger and smaller squares}
+\exfig{How many $\text{cm}^2$ are in $1\ms$? Change $3.5\ms$ to $\text{cm}^2$.}{
+100\times100=10{,}000\cms & 100 rows of 100 squares\\
+3.5\times10{,}000=35{,}000\cms & }{\begin{pic}\draw[fill=sky!45] (0,0) rectangle (1.7,1.7);\node at (.85,.85) {$1\ms$};\node[below] at (.85,0) {100 cm};\node[right] at (1.7,.85) {100 cm};\end{pic}}
+\exfig{A farm is 400 m by 250 m. Find its area in hectares.}{
+400\times250=100{,}000\ms & Area first\\
+100{,}000\div10{,}000=10\text{ ha} & Each square here is 1 hectare.\\
+ & 8 whole squares and 4 halves}{\begin{pic}[x=1.05cm,y=1.05cm]\draw[fill=leaf!45] (0,0) rectangle (4,2.5);\draw[thin] (1,0)--(1,2.5) (2,0)--(2,2.5) (3,0)--(3,2.5) (0,1)--(4,1) (0,2)--(4,2);\node[font=\footnotesize] at (.5,.5) {1 ha};\node[below] at (2,0) {400 m};\node[right] at (4,1.25) {250 m};\end{pic}}
+\ex{A plot is 50 m by 60 m. Land costs {\naira}4,000,000 for 1 hectare. Find the cost.}{
+50\times60=3{,}000\ms & \\
+3{,}000\div10{,}000=0.3\text{ ha} & \\
+0.3\times4{,}000{,}000=1{,}200{,}000 & \\
+\naira 1{,}200{,}000 & }
+
+\skill{Which measure do you need?}
+\ex{Choose: perimeter, area, surface area or volume.}{
+\text{a fence round a farm} & \textbf{Perimeter}, in m\\
+\text{tiles on a floor} & \textbf{Area}, in $\text{m}^2$\\
+\text{paint on a whole box} & \textbf{Surface area}, in $\text{m}^2$\\
+\text{water in a tank} & \textbf{Volume}, in $\text{m}^3$ or liters}
+\ex{A box is 2 m by 1 m by 1 m. How much wood covers it? How much sand fills it?}{
+2\times(2+2+1)=10\ms & Covers: surface area\\
+2\times1\times1=2\mc & Fills: volume}
+
+\sayit{Open it out, then add every face.}
+\world{Zurich, Switzerland}{package}{You wrap a gift box. It is 30 cm by 20 cm by 10 cm. How much paper covers it exactly?}{$2\times(600+300+200)=2{,}200\cms$.}
+\helper{Save food boxes. Cut along the edges and open them flat. Color matching faces the same color, so the child sees three pairs.}
+
+\begin{practice}
+\pr{This is a net. The areas are in $\text{cm}^2$. Find the surface area.\pp{\bnet[.36]{4}{3}{2}\foreach \y in {3.5,8.5}\node at (4,\y) {12};\foreach \y in {1,6}\node at (4,\y) {8};\node at (1,3.5) {6};\node at (7,3.5) {6};\end{pic}}}{$52\cms$}
+\pr{Find the surface area.\pp{\cuboid[.55]{5}{3}{2}{5 cm}{3 cm}{2 cm}}}{$62\cms$}
+\pr{Find the surface area of a cube of side 5 cm.}{$150\cms$}
+\pr{Find the surface area of a cube of side 2 m.}{$24\ms$}
+\pr{Change 2 ha to $\text{m}^2$.}{$20{,}000\ms$}
+\pr{Change $45{,}000\ms$ to hectares.}{4.5 ha}
+\pr{Change $2\ms$ to $\text{cm}^2$.}{$20{,}000\cms$}
+\pr{A plot is 120 m by 75 m. Find its area in hectares.}{0.9 ha}
+\pr{Which measure? (a) sand to fill a box (b) ribbon round a card (c) carpet for a room}{(a) volume (b) perimeter (c) area}
+\pr{An open box has no top. It is 6 cm by 4 cm by 3 cm. Find the area of card.}{$84\cms$}
+\pr{A closed tin has a radius of 7 cm and a height of 5 cm. Find its surface area. Use $\pi=\frac{22}{7}$.}{$528\cms$}
+\pr{A cube has a surface area of $96\cms$. Find the length of one edge.}{4 cm}
+\pr{A farm is 500 m by 300 m. Each hectare gives 20 bags of rice. How many bags?}{300 bags}
+\pr{A room is 5 m by 4 m by 3 m. Paint the four walls only. How many square meters?}{$54\ms$}
+\end{practice}

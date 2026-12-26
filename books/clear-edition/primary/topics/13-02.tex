@@ -1,0 +1,83 @@
+\input{primary/geo}
+\topic{13.2}{Area: Counting Squares, Then Length Times Width}
+
+\cpa{Cut 12 paper squares, all the same size. Make 3 rows of 4 with no gaps. How many squares cover the shape?}{\sqg[.8]{4}{3}{sun}\par\vspace{4pt}3 rows of 4 squares}{$4+4+4=12$\par\vspace{7pt}{\Large$4\times3=12$}\par\vspace{5pt}12 squares}
+
+\begin{definitions}
+\defn{Area}{How much flat space is inside a shape. ``The amount of space inside a 2-dimensional shape.''}{Archimedes Standards}
+\defn{Square centimeter ($\text{cm}^2$)}{The space inside a square with sides of 1 cm.}{}
+\defn{Square meter ($\text{m}^2$)}{The space inside a square with sides of 1 m.}{}
+\end{definitions}
+
+\key{$\text{Area of a rectangle}=\text{length}\times\text{width}$. Area is counted in squares.}
+
+\skill{Count the squares}
+\exfig{Each small square is $1\cms$. Find the area.}{
+\text{5 squares in a row} & Count along the bottom.\\
+\text{3 rows} & Count up the side.\\
+5\times3=15\cms & The same as $5+5+5$}{\sqg[.7]{5}{3}{sky}}
+\exfig{Each small square is $1\cms$. Find the area.}{
+\text{bottom: }5+5=10 & 2 full rows of 5\\
+\text{top: }2+2=4 & 2 short rows of 2\\
+10+4=14\cms & }{\begin{pic}[x=.65cm,y=.65cm]\fill[leaf!45] (0,0)--(5,0)--(5,2)--(2,2)--(2,4)--(0,4)--cycle;\draw (0,0) grid (5,2) (0,2) grid (2,4);\draw[line width=1.2pt] (0,0)--(5,0)--(5,2)--(2,2)--(2,4)--(0,4)--cycle;\end{pic}}
+\exfig{Some squares are cut in half. Find the area.}{
+\text{6 whole squares} & Count the whole ones first.\\
+\text{4 half squares}=2 & Two halves make one whole.\\
+6+2=8\cms & }{\begin{pic}[x=.7cm,y=.7cm]\fill[rose!45] (0,0)--(5,0)--(3,2)--(2,2)--cycle;\draw[rulec] (0,0) grid (5,2);\draw[line width=1.2pt] (0,0)--(5,0)--(3,2)--(2,2)--cycle;\draw[thin] (2,0)--(2,2) (3,0)--(3,2) (1,0)--(1,1) (4,0)--(4,1) (1,1)--(4,1);\end{pic}}
+
+\skill{Length times width}
+\exfig{Find the area of this rectangle.}{
+9\times4 & Length times width\\
+=36\cms & 4 rows of 9 squares}{\rct[.5]{9}{4}{9 cm}{4 cm}}
+\exfig{Find the area of a square room of side 7 m.}{
+7\times7 & Length and width are the same.\\
+=49\ms & Meters give square meters.}{\rct[.32]{7}{7}{7 m}{7 m}}
+\ex{A table is 1.5 m long and 0.8 m wide. Find its area.}{
+1.5\times0.8 & $15\times8=120$; two decimal places\\
+=1.20=1.2\ms & }
+
+\skill{Find a missing side}
+\exfig{The area is $48\cms$. The length is 8 cm. Find the width.}{
+8\times\square=48 & Length times width is the area.\\
+48\div8=6 & Divide to undo times 8.\\
+6\cm & }{\begin{pic}[x=.45cm,y=.45cm]\draw[fill=sky!40] (0,0) rectangle (8,6);\node at (4,3) {$48\cms$};\node[below] at (4,0) {8 cm};\node[right] at (8,3) {?};\end{pic}}
+\ex{A square has a perimeter of 20 cm. Find its area.}{
+20\div4=5\cm & First find one side.\\
+5\times5=25\cms & Then side times side}
+
+\skill{Perimeter or area?}
+\exfig{A mat is 5 m by 3 m. Find its perimeter and its area.}{
+2\times(5+3)=16\m & Perimeter: the edge\\
+5\times3=15\ms & Area: the inside}{\begin{pic}[x=.7cm,y=.7cm]\draw[fill=sun!45,draw=rose!65!black,line width=2pt] (0,0) rectangle (5,3);\node at (2.5,1.5) {inside: $15\ms$};\node[below,rose!65!black] at (2.5,-.05) {edge: 16 m};\end{pic}}
+\exfig{Both shapes have an area of $12\cms$. Which has the longer edge?}{
+2\times(6+2)=16\cm & First shape\\
+2\times(4+3)=14\cm & Second shape\\
+\text{the 6 by 2 shape} & Same area, different edge}{\begin{pic}[x=.5cm,y=.5cm]\draw[fill=sky!45] (0,2.6) rectangle (6,4.6) (0,2.6) grid[step=1] (0,2.6);\foreach \x in {1,...,5}\draw[thin] (\x,2.6)--(\x,4.6);\draw[thin] (0,3.6)--(6,3.6);\draw[fill=leaf!45] (0,-1) rectangle (4,2);\foreach \x in {1,2,3}\draw[thin] (\x,-1)--(\x,2);\draw[thin] (0,0)--(4,0) (0,1)--(4,1);\node[right] at (6,3.6) {6 by 2};\node[right] at (4,.5) {4 by 3};\end{pic}}
+
+\skill{Tiles and money}
+\ex{A classroom floor is 9 m long and 7 m wide. Tiles cost {\naira}3,000 for each square meter. Find the cost.}{
+9\times7=63\ms & Tiles cover the floor: area\\
+63\times3{,}000=189{,}000 & Money for each square meter\\
+\naira 189{,}000 & }
+
+\sayit{Perimeter goes round the edge. Area fills the inside.}
+\words{$\text{cm}^2$ is also written sq cm.}
+\world{Delhi, India}{cricket-game}{A cricket pitch is about 20 m long and 3 m wide. Workers cover it with mats of $1\ms$. How many mats do they need?}{$20\times3=60\ms$. They need 60 mats.}
+\helper{Many children mix up perimeter and area. Let the child run a finger round the edge for perimeter. Let the child rub the whole inside with a palm for area.}
+
+\begin{practice}
+\pr{Each square is $1\cms$. Find the area.\pp{\sqg[.6]{6}{4}{leaf}}}{$24\cms$}
+\pr{Each square is $1\cms$. Find the area.\pp{\begin{pic}[x=.6cm,y=.6cm]\fill[sky!45] (0,0)--(6,0)--(6,2)--(3,2)--(3,3)--(0,3)--cycle;\draw (0,0) grid (6,2) (0,2) grid (3,3);\draw[line width=1.2pt] (0,0)--(6,0)--(6,2)--(3,2)--(3,3)--(0,3)--cycle;\end{pic}}}{$15\cms$}
+\pr{A rectangle is 9 cm long and 6 cm wide. Find its area.}{$54\cms$}
+\pr{A rectangle is 12 m long and 6 m wide. Find its area.}{$72\ms$}
+\pr{A square has a side of 9 cm. Find its area.}{$81\cms$}
+\pr{A square has a side of 20 m. Find its area.}{$400\ms$}
+\pr{A shelf is 2.5 m long and 0.4 m wide. Find its area.}{$1\ms$}
+\pr{A rectangle has an area of $56\cms$. Its width is 7 cm. Find its length.}{8 cm}
+\pr{Find the perimeter and the area.\pp{\rct[.5]{12}{5}{12 cm}{5 cm}}}{34 cm; $60\cms$}
+\pr{A square has a perimeter of 32 cm. Find its area.}{$64\cms$}
+\pr{Draw two different rectangles with an area of $18\cms$. Use whole numbers.}{Any two of 18 by 1, 9 by 2, 6 by 3}
+\pr{A wall is 8 m long and 3 m high. One can of paint covers $6\ms$. How many cans?}{4 cans}
+\pr{A carpet costs \$15 for each square meter. A room is 6 m by 4 m. Find the cost.}{\$360}
+\pr{Two rectangles each have an area of $24\cms$. One is 8 cm long. The other is 6 cm long. Which has the longer perimeter? By how much?}{The 8 cm one, by 2 cm (22 cm and 20 cm)}
+\end{practice}

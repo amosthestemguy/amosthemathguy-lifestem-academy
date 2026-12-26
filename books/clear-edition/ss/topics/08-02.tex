@@ -1,0 +1,96 @@
+\topic{8.2}{Matrix Multiplication}
+
+\begin{definitions}
+\defn{Product}{The matrix $AB$ we get when we multiply matrix $A$ by matrix $B$.}{}
+\defn{Row times column}{Multiply the numbers in pairs, first with first, second with second, then add.}{}
+\defn{Conformable}{$A$ and $B$ are conformable for the product $AB$ when the number of columns of $A$ equals the number of rows of $B$.}{}
+\defn{Identity matrix}{$I=\begin{pmatrix}1&0\\0&1\end{pmatrix}$. It works like the number 1: $AI=IA=A$.}{}
+\end{definitions}
+
+\key{Each entry of $AB$ is \textbf{a row of $A$} times \textbf{a column of $B$}. An $m\times n$ matrix times an $n\times p$ matrix gives an $m\times p$ matrix. The two inner numbers must be equal.}
+
+\skill{A row times a column}
+\ex{Find $\begin{pmatrix}2&3\end{pmatrix}\begin{pmatrix}4\\5\end{pmatrix}$.}{
+(1\times\textcolor{orange}{2})(\textcolor{orange}{2}\times 1)\to 1\times 1 & The inner numbers are equal, so the product exists.\\
+2\times 4+3\times 5 & First with first, second with second. Then add.\\
+=8+15=23 & Work it out.\\
+\begin{pmatrix}23\end{pmatrix} & The answer is a $1\times 1$ matrix.}
+\ex{Find $\begin{pmatrix}1&-2&3\end{pmatrix}\begin{pmatrix}6\\4\\1\end{pmatrix}$.}{
+(1\times\textcolor{orange}{3})(\textcolor{orange}{3}\times 1)\to 1\times 1 & The inner numbers are equal.\\
+1\times 6+(-2)\times 4+3\times 1 & Three pairs. Multiply, then add.\\
+=6-8+3=1 & Work it out.\\
+\begin{pmatrix}1\end{pmatrix} & }
+
+\skill{A 2 by 2 matrix times a column}
+\ex{Find $\begin{pmatrix}1&2\\0&3\end{pmatrix}\begin{pmatrix}4\\1\end{pmatrix}$.}{
+(2\times\textcolor{orange}{2})(\textcolor{orange}{2}\times 1)\to 2\times 1 & The answer has 2 rows and 1 column.\\
+\text{Row 1: }1\times 4+2\times 1=6 & Row 1 with the column\\
+\text{Row 2: }0\times 4+3\times 1=3 & Row 2 with the column\\
+\rule[-16pt]{0pt}{38pt}\begin{pmatrix}6\\3\end{pmatrix} & Write each answer in its row.}
+\ex{Find $\begin{pmatrix}5&-1\\2&4\end{pmatrix}\begin{pmatrix}3\\-2\end{pmatrix}$.}{
+\text{Row 1: }5\times 3+(-1)\times(-2)=17 & $15+2$\\
+\text{Row 2: }2\times 3+4\times(-2)=-2 & $6-8$\\
+\rule[-16pt]{0pt}{38pt}\begin{pmatrix}17\\-2\end{pmatrix} & Write each answer in its row.}
+\ex{Find $x$ if $\begin{pmatrix}x&2\\1&3\end{pmatrix}\begin{pmatrix}2\\1\end{pmatrix}=\begin{pmatrix}8\\5\end{pmatrix}$.}{
+2x+2=8 & Row 1 with the column must give 8.\\
+x=3 & Subtract 2. Divide by 2.}
+
+\skill{Two 2 by 2 matrices}
+\ex{$A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ and $B=\begin{pmatrix}5&0\\1&-2\end{pmatrix}$. Find $AB$.}{
+\text{Row 1, column 1: }1\times 5+2\times 1=7 & Row 1 of $A$ with column 1 of $B$\\
+\text{Row 1, column 2: }1\times 0+2\times(-2)=-4 & Row 1 of $A$ with column 2 of $B$\\
+\text{Row 2, column 1: }3\times 5+4\times 1=19 & Row 2 of $A$ with column 1 of $B$\\
+\text{Row 2, column 2: }3\times 0+4\times(-2)=-8 & Row 2 of $A$ with column 2 of $B$\\
+\rule[-16pt]{0pt}{38pt}AB=\begin{pmatrix}7&-4\\19&-8\end{pmatrix} & Put each entry in its place.}
+\ex{Use the same $A$ and $B$. Find $BA$. Is it equal to $AB$?}{
+\text{Row 1: }5\times 1+0\times 3=5,\ \ 5\times 2+0\times 4=10 & Now use the rows of $B$ and the columns of $A$.\\
+\text{Row 2: }1\times 1-2\times 3=-5,\ \ 1\times 2-2\times 4=-6 & Row 2 of $B$ with each column of $A$\\
+\rule[-16pt]{0pt}{38pt}BA=\begin{pmatrix}5&10\\-5&-6\end{pmatrix} & Put each entry in its place.\\
+AB\neq BA & The order of multiplying matters.}
+\ex{Find $\begin{pmatrix}2&0\\1&3\end{pmatrix}\begin{pmatrix}1&4\\2&1\end{pmatrix}$.}{
+\rule[-16pt]{0pt}{38pt}\begin{pmatrix}2+0&8+0\\1+6&4+3\end{pmatrix} & Row by column, four times\\
+\rule[-16pt]{0pt}{38pt}=\begin{pmatrix}2&8\\7&7\end{pmatrix} & }
+\ex{$A=\begin{pmatrix}2&1\\0&3\end{pmatrix}$. Find $A^2$.}{
+\rule[-16pt]{0pt}{38pt}A^2=\begin{pmatrix}2&1\\0&3\end{pmatrix}\begin{pmatrix}2&1\\0&3\end{pmatrix} & $A^2$ means $A\times A$. Do not square each entry.\\
+\rule[-16pt]{0pt}{38pt}=\begin{pmatrix}4+0&2+3\\0+0&0+9\end{pmatrix} & \\
+\rule[-16pt]{0pt}{38pt}=\begin{pmatrix}4&5\\0&9\end{pmatrix} & }
+\ex{Find $\begin{pmatrix}3&5\\1&2\end{pmatrix}\begin{pmatrix}1&0\\0&1\end{pmatrix}$.}{
+\rule[-16pt]{0pt}{38pt}\begin{pmatrix}3+0&0+5\\1+0&0+2\end{pmatrix}=\begin{pmatrix}3&5\\1&2\end{pmatrix} & Multiplying by $I$ changes nothing.}
+
+\skill{Other orders}
+\ex{$A=\begin{pmatrix}1&0&2\\3&1&0\end{pmatrix}$ and $B=\begin{pmatrix}2&1\\0&4\\1&3\end{pmatrix}$. Find $AB$.}{
+(2\times\textcolor{orange}{3})(\textcolor{orange}{3}\times 2)\to 2\times 2 & The product exists. Its order is $2\times 2$.\\
+\text{Row 1: }2+0+2=4,\quad 1+0+6=7 & Row 1 of $A$ with each column of $B$\\
+\text{Row 2: }6+0+0=6,\quad 3+4+0=7 & Row 2 of $A$ with each column of $B$\\
+\rule[-16pt]{0pt}{38pt}AB=\begin{pmatrix}4&7\\6&7\end{pmatrix} & }
+\ex{$A$ is a $3\times 2$ matrix and $B$ is a $2\times 4$ matrix. State the order of $AB$. Does $BA$ exist?}{
+AB:\ (3\times\textcolor{orange}{2})(\textcolor{orange}{2}\times 4)\to 3\times 4 & Inner numbers equal. The outer numbers give the order.\\
+BA:\ (2\times\textcolor{orange}{4})(\textcolor{orange}{3}\times 2) & $4\neq 3$\\
+BA\text{ does not exist.} & }
+\ex{(WAEC style) $P=\begin{pmatrix}1&-1\\2&3\end{pmatrix}$ and $Q=\begin{pmatrix}3&2\\1&0\end{pmatrix}$. Find $PQ-Q$.}{
+\rule[-16pt]{0pt}{38pt}PQ=\begin{pmatrix}3-1&2-0\\6+3&4+0\end{pmatrix}=\begin{pmatrix}2&2\\9&4\end{pmatrix} & Multiply first.\\
+\rule[-16pt]{0pt}{38pt}PQ-Q=\begin{pmatrix}2-3&2-2\\9-1&4-0\end{pmatrix} & Then subtract $Q$.\\
+\rule[-16pt]{0pt}{38pt}=\begin{pmatrix}-1&0\\8&4\end{pmatrix} & }
+
+\world{Kumasi, Ghana}{pineapple}{One pineapple costs 8 cedis and one mango costs 3 cedis. Kofi buys 4 pineapples and 5 mangoes. Esi buys 2 pineapples and 10 mangoes. Use one matrix product to find what each person pays.}{Purchases times prices: $\begin{pmatrix}4&5\\2&10\end{pmatrix}\begin{pmatrix}8\\3\end{pmatrix}=\begin{pmatrix}32+15\\16+30\end{pmatrix}=\begin{pmatrix}47\\46\end{pmatrix}$. Kofi pays 47 cedis and Esi pays 46 cedis.}
+\story{vol2/11-091}{Volume 2, entry 91}
+
+\begin{practice}
+\pr{Find $\begin{pmatrix}3&1\end{pmatrix}\begin{pmatrix}2\\4\end{pmatrix}$.}{$\begin{pmatrix}10\end{pmatrix}$}
+\pr{Find $\begin{pmatrix}2&0&-1\end{pmatrix}\begin{pmatrix}5\\7\\3\end{pmatrix}$.}{$\begin{pmatrix}7\end{pmatrix}$}
+\pr{Find $\begin{pmatrix}2&1\\4&3\end{pmatrix}\begin{pmatrix}1\\5\end{pmatrix}$.}{$\begin{pmatrix}7\\19\end{pmatrix}$}
+\pr{Find $\begin{pmatrix}-1&2\\3&0\end{pmatrix}\begin{pmatrix}4\\-3\end{pmatrix}$.}{$\begin{pmatrix}-10\\12\end{pmatrix}$}
+\pr{Find $\begin{pmatrix}1&2\\3&1\end{pmatrix}\begin{pmatrix}2&1\\4&0\end{pmatrix}$.}{$\begin{pmatrix}10&1\\10&3\end{pmatrix}$}
+\pr{Find $\begin{pmatrix}1&-1\\2&3\end{pmatrix}\begin{pmatrix}3&2\\1&0\end{pmatrix}$.}{$\begin{pmatrix}2&2\\9&4\end{pmatrix}$}
+\pr{Find $\begin{pmatrix}4&2\\1&5\end{pmatrix}\begin{pmatrix}1&0\\0&1\end{pmatrix}$.}{$\begin{pmatrix}4&2\\1&5\end{pmatrix}$}
+\pr{Find $A^2$ if $A=\begin{pmatrix}1&2\\3&0\end{pmatrix}$.}{$\begin{pmatrix}7&2\\3&6\end{pmatrix}$}
+\pr{$A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ and $B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Find $AB$ and $BA$.}{$AB=\begin{pmatrix}2&1\\4&3\end{pmatrix}$, $BA=\begin{pmatrix}3&4\\1&2\end{pmatrix}$}
+\pr{Find $\begin{pmatrix}1&2&0\\0&1&3\end{pmatrix}\begin{pmatrix}1&2\\3&0\\2&1\end{pmatrix}$.}{$\begin{pmatrix}7&2\\9&3\end{pmatrix}$}
+\pr{Find $\begin{pmatrix}2\\3\end{pmatrix}\begin{pmatrix}1&4\end{pmatrix}$.}{$\begin{pmatrix}2&8\\3&12\end{pmatrix}$}
+\pr{$A$ is $2\times 3$ and $B$ is $3\times 5$. State the order of $AB$. Does $BA$ exist?}{$2\times 5$; no}
+\pr{Find $x$ if $\begin{pmatrix}x&2\\1&3\end{pmatrix}\begin{pmatrix}2\\1\end{pmatrix}=\begin{pmatrix}12\\5\end{pmatrix}$.}{$x=5$}
+\pr{(WAEC style) $P=\begin{pmatrix}2&-1\\0&3\end{pmatrix}$ and $Q=\begin{pmatrix}1&4\\2&-2\end{pmatrix}$. Find $PQ+P$.}{$\begin{pmatrix}2&9\\6&-3\end{pmatrix}$}
+\pr{(NECO style) If $\begin{pmatrix}2&a\\1&3\end{pmatrix}\begin{pmatrix}1&0\\2&1\end{pmatrix}=\begin{pmatrix}10&4\\7&b\end{pmatrix}$, find $a$ and $b$.}{$a=4$, $b=3$}
+\pr{(JAMB style) If $M=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, find $M^3$.}{$\begin{pmatrix}1&3\\0&1\end{pmatrix}$}
+\pr{Pens cost \naira 150 and books cost \naira 600. Ada buys 4 pens and 2 books. Bola buys 3 pens and 5 books. Multiply a $2\times 2$ matrix by a $2\times 1$ matrix to find what each girl spends.}{$\begin{pmatrix}4&2\\3&5\end{pmatrix}\begin{pmatrix}150\\600\end{pmatrix}=\begin{pmatrix}1{,}800\\3{,}450\end{pmatrix}$. Ada: \naira 1,800; Bola: \naira 3,450}
+\end{practice}

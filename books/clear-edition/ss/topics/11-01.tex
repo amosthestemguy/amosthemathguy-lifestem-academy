@@ -1,0 +1,115 @@
+\input{ss/figs-11-13.tex}\chap{11}{Trigonometry}
+\topic{11.1}{Right-Angled Trigonometry: Exact Values, Two Triangles and Three Dimensions}
+
+\begin{definitions}
+\defn{Sine, cosine and tangent}{In a right-angled triangle, $\sin\theta=\dfrac{\text{opposite}}{\text{hypotenuse}}$, \; $\cos\theta=\dfrac{\text{adjacent}}{\text{hypotenuse}}$, \; $\tan\theta=\dfrac{\text{opposite}}{\text{adjacent}}$.\rule[-15pt]{0pt}{32pt}}{}
+\defn{Pythagoras' theorem}{``In a right-angled triangle, the square of the length of the hypotenuse (the side opposite the right angle) is equal to the sum of the squares of the lengths of the other two sides''}{Archimedes Standards}
+\defn{Exact value}{A value written with fractions and surds, not rounded: $\dfrac{\sqrt3}{2}$, not 0.866.\rule[-12pt]{0pt}{30pt}}{}
+\defn{Angle of elevation}{The angle you look \textbf{up} from the horizontal. Looking \textbf{down} from the horizontal is the \textbf{angle of depression}.}{}
+\end{definitions}
+
+\key{Learn the two triangles. Every exact value comes from them.}
+\begin{center}\begin{minipage}{.23\linewidth}\centering
+\zctri[1.5]{(1,0)}{(0,1.732)}{1}{2}{$\sqrt3$}{{}{}{}}{\zcr{B--A--C}\zca[1.6]{C--B--A}{60^\circ}{4mm}\zca[1.75]{A--C--B}{30^\circ}{6mm}}\end{minipage}
+\begin{minipage}{.23\linewidth}\centering
+\zctri[2]{(1,0)}{(0,1)}{1}{$\sqrt2$}{1}{{}{}{}}{\zcr{B--A--C}\zca[1.65]{C--B--A}{45^\circ}{4mm}\zca[1.65]{A--C--B}{45^\circ}{4mm}}\end{minipage}
+\begin{minipage}{.42\linewidth}\centering\renewcommand{\arraystretch}{1.9}\begin{tabular}{|>{\columncolor{tint}}c|c|c|c|}\hline
+\rowcolor{tint}$\theta$&$30^\circ$&$45^\circ$&$60^\circ$\\\hline
+$\sin\theta$&$\dfrac12$&$\dfrac{1}{\sqrt2}$&$\dfrac{\sqrt3}{2}$\\[3pt]\hline
+$\cos\theta$&$\dfrac{\sqrt3}{2}$&$\dfrac{1}{\sqrt2}$&$\dfrac12$\\[3pt]\hline
+$\tan\theta$&$\dfrac{1}{\sqrt3}$&$1$&$\sqrt3$\\[3pt]\hline\end{tabular}\end{minipage}\end{center}
+
+\skill{Exact values (``without using tables'')}
+\ex{Without tables, find $\sin 30^\circ+\cos 60^\circ$.}{
+\sin 30^\circ=\fr{1}{2} & First triangle: opposite 1, hypotenuse 2.\\
+\cos 60^\circ=\fr{1}{2} & Same triangle: adjacent 1, hypotenuse 2.\\
+\fr{1}{2}+\fr{1}{2}=1 & Add.}
+\ex{Without tables, find $\cos^2 30^\circ+\tan^2 45^\circ$.}{
+\cos^2 30^\circ=\left(\fr{\sqrt3}{2}\right)^2=\fr{3}{4} & $\cos^2 30^\circ$ means $(\cos 30^\circ)^2$. Square top and bottom.\\
+\tan^2 45^\circ=1^2=1 & $\tan 45^\circ=1$\\
+\fr{3}{4}+1=\fr{7}{4} & Add.}
+\ex{Without tables, find $2\sin 60^\circ\cos 30^\circ$.}{
+2\times\fr{\sqrt3}{2}\times\fr{\sqrt3}{2}=\fr{3}{2} & $\sqrt3\times\sqrt3=3$}
+\exfig{$\theta$ is acute and $\sin\theta=\dfrac{8}{17}$. Find $\cos\theta$ and $\tan\theta$.}{
+\text{opp}=8,\ \text{hyp}=17 & Draw the triangle.\\
+\sqrt{17^2-8^2}=15 & Pythagoras: adjacent side\\
+\cos\theta=\fr{15}{17},\ \tan\theta=\fr{8}{15} & Read the triangle.}{\zctri[.21]{(15,0)}{(15,8)}{15}{8}{17}{{}{}{}}{\zcr{C--B--A}\zca[1.5]{B--A--C}{\theta}{8mm}}}
+\exfig{A ladder 8 m long makes $60^\circ$ with the ground. How high up the wall does it reach? Give the exact height.}{
+\sin 60^\circ=\fr{h}{8} & $h$ is opposite $60^\circ$.\\
+h=8\times\fr{\sqrt3}{2} & Multiply by 8.\\
+h=4\sqrt3\text{ m} & Exact: keep $\sqrt3$.}{\zctri[.42]{(4,0)}{(4,6.928)}{}{$h$}{8 m}{{}{}{}}{\zcr{C--B--A}\zca[1.6]{B--A--C}{60^\circ}{5mm}}}
+\ex{(WAEC style) Without using tables, simplify $\dfrac{\sin 60^\circ\times\tan 30^\circ}{\cos^2 45^\circ}$.\rule[-11pt]{0pt}{26pt}}{
+\fr{\sqrt3}{2}\times\fr{1}{\sqrt3}=\fr{1}{2} & Top. $\sqrt3$ cancels.\\
+\cos^2 45^\circ=\left(\fr{1}{\sqrt2}\right)^2=\fr{1}{2} & Bottom\\
+\fr{1}{2}\div\fr{1}{2}=1 & Divide.}
+
+\skill{Two right-angled triangles}
+\key{Two triangles share a side. Find or name the shared side first. Then use it in the other triangle.}
+\exfig{From the top of a tower 60 m high, the angles of depression of two boats in line with its foot are $45^\circ$ and $30^\circ$. How far apart are the boats?}{
+\text{Angle at boat } P=45^\circ & Equal to the angle of depression (alternate angles).\\
+FP=\fr{60}{\tan 45^\circ}=60 & Triangle $TFP$: adjacent $=$ opp $\div\tan$\\
+FQ=\fr{60}{\tan 30^\circ}=60\sqrt3 & Triangle $TFQ$. $\tan 30^\circ=\frac{1}{\sqrt3}$\\
+FQ\approx 103.9 & \\
+103.9-60\approx 43.9\text{ m} & $PQ=FQ-FP$}{\begin{tikzpicture}[scale=.037,font=\footnotesize]\coordinate(F)at(0,0);\coordinate(T)at(0,60);\coordinate(P)at(60,0);\coordinate(Q)at(103.92,0);\zcr{T--F--P}\draw[navy,thick](F)--(T)--(Q)--cycle(T)--(P);\draw[dashed,side](T)--(62,60);\zca[1.5]{T--P--F}{45^\circ}{4.5mm}\zca[1.5]{T--Q--F}{30^\circ}{7mm}\node[left]at(0,30){60 m};\node[above]at(T){$T$};\node[below]at(F){$F$};\node[below]at(P){$P$};\node[below]at(Q){$Q$};\end{tikzpicture}}
+\exfig{From two points $A$ and $B$, 20 m apart and in line with the foot of a mast, the angles of elevation of the top are $30^\circ$ and $60^\circ$. Find the height of the mast.}{
+BF=\fr{h}{\tan 60^\circ}=\fr{h}{\sqrt3} & The nearer point has the bigger angle.\\
+AF=\fr{h}{\tan 30^\circ}=h\sqrt3 & The farther point\\
+h\sqrt3-\fr{h}{\sqrt3}=20 & $AF-BF=20$\\
+3h-h=20\sqrt3 & Multiply every term by $\sqrt3$.\\
+h=10\sqrt3\approx 17.3\text{ m} & Divide by 2.}{\begin{tikzpicture}[scale=.135,font=\footnotesize]\coordinate(A)at(0,0);\coordinate(B)at(20,0);\coordinate(F)at(30,0);\coordinate(T)at(30,17.32);\zcr{T--F--B}\draw[navy,thick](A)--(F)--(T)--cycle(B)--(T);\zca[1.5]{F--A--T}{30^\circ}{6mm}\zca[1.65]{F--B--T}{60^\circ}{4mm}\node[below]at(A){$A$};\node[below]at(B){$B$};\node[below]at(F){$F$};\node[right]at(30,8.7){$h$};\node[below]at(10,0){20 m};\end{tikzpicture}}
+\exfig{A mast 12 m high is held by two wires on opposite sides. They make $60^\circ$ and $45^\circ$ with the ground. How far apart are their feet?}{
+\fr{12}{\tan 60^\circ}=\fr{12}{\sqrt3}\approx 6.93 & Left triangle\\
+\fr{12}{\tan 45^\circ}=12 & Right triangle\\
+6.93+12\approx 18.9\text{ m} & Opposite sides: add.}{\begin{tikzpicture}[scale=.2,font=\footnotesize]\coordinate(A)at(-6.93,0);\coordinate(B)at(12,0);\coordinate(F)at(0,0);\coordinate(T)at(0,12);\zcr{T--F--B}\draw[navy,thick](A)--(B)--(T)--cycle(F)--(T);\zca[1.65]{F--A--T}{60^\circ}{4mm}\zca[1.6]{T--B--F}{45^\circ}{5mm}\node[right]at(0,5){12 m};\end{tikzpicture}}
+\exfig{(WAEC style) A flagstaff stands on top of a building. From a point 40 m from the foot of the building, the angles of elevation of the bottom and top of the flagstaff are $35^\circ$ and $42^\circ$. Find the length of the flagstaff.}{
+40\tan 35^\circ\approx 28.01 & Height of its bottom\\
+40\tan 42^\circ\approx 36.02 & Height of its top\\
+36.02-28.01\approx 8.0\text{ m} & Subtract.}{\begin{tikzpicture}[scale=.085,font=\footnotesize]\coordinate(A)at(0,0);\coordinate(F)at(40,0);\coordinate(B)at(40,28.01);\coordinate(T)at(40,36.02);\zcr{T--F--A}\fill[tint](40,0)rectangle(47,28.01);\draw[side](40,0)--(47,0)--(47,28.01)--(40,28.01);\draw[navy,thick](A)--(F)--(B)--cycle(A)--(T);\draw[orange,very thick](B)--(T);\zca[1.4]{F--A--B}{35^\circ}{7mm}\node[side,anchor=east]at(19,24){$42^\circ$ to the top};\node[below]at(20,0){40 m};\end{tikzpicture}}
+
+\skill{Three dimensions}
+\key{Find a right-angled triangle inside the solid. Draw it flat. The angle between a line and the base is the angle between the line and its shadow on the base.}
+\exfig{A cuboid is 12 cm long, 9 cm wide and 8 cm high. Find the length of the diagonal $AG$ and the angle it makes with the base.}{
+AC=\sqrt{12^2+9^2}=15 & Diagonal of the base\\
+AG=\sqrt{15^2+8^2}=17\text{ cm} & $AC\perp CG$, so use Pythagoras again.\\
+\tan\theta=\fr{8}{15} & Opposite is the height. Adjacent is the shadow $AC$.\\
+\theta\approx 28.1^\circ & Use $\tan^{-1}$.}{\begin{tikzpicture}[scale=.26,font=\footnotesize,line join=round]\coordinate(A)at(0,0);\coordinate(B)at(12,0);\coordinate(C)at(16,3.4);\coordinate(D)at(4,3.4);\coordinate(E)at(0,8);\coordinate(F)at(12,8);\coordinate(G)at(16,11.4);\coordinate(H)at(4,11.4);\fill[orange!20](A)--(C)--(G)--cycle;\draw[side,dashed](A)--(D)--(C)(D)--(H);\draw[navy,thick](A)--(B)--(C)--(G)--(H)--(E)--cycle(E)--(F)--(G)(B)--(F);\draw[orange,thick](A)--(C)(A)--(G);\node[below left]at(A){$A$};\node[below right]at(C){$C$};\node[above right]at(G){$G$};\node[below]at(6,0){12};\node[below right,inner sep=1pt]at(14,1.6){9};\node[right]at(16,7.4){8};\end{tikzpicture}}
+\exfig{A pyramid has a square base of side 8 cm and vertical height 7 cm. Find the length of a slant edge and the angle it makes with the base.}{
+AC=8\sqrt2 & Diagonal of a square\\
+AM=4\sqrt2\approx 5.657 & $M$ is the centre: half of $AC$.\\
+VA=\sqrt{(4\sqrt2)^2+7^2} & Triangle $VMA$ has its right angle at $M$.\\
+VA=\sqrt{32+49}=9\text{ cm} & \\
+\tan\theta=\fr{7}{5.657},\ \theta\approx 51.1^\circ & Angle $VAM$}{\begin{tikzpicture}[scale=.38,font=\footnotesize,line join=round]\coordinate(A)at(0,0);\coordinate(B)at(8,0);\coordinate(C)at(10.6,2.6);\coordinate(D)at(2.6,2.6);\coordinate(M)at(5.3,1.3);\coordinate(V)at(5.3,8.3);\fill[orange!20](A)--(M)--(V)--cycle;\draw[side,dashed](A)--(D)--(C)(D)--(V)(M)--(C);\draw[orange,thick](A)--(M)--(V);\draw[navy,thick](A)--(B)--(C)--(V)--cycle(B)--(V);\node[below left]at(A){$A$};\node[right]at(C){$C$};\node[above]at(V){$V$};\node[below]at(M){$M$};\node[right,inner sep=1.5pt]at(5.3,4.2){7};\node[below]at(4,0){8};\end{tikzpicture}}
+\ex{For the pyramid in the last example, find the angle between a sloping face and the base.}{
+8\div 2=4 & From $M$ to the middle of one side of the base\\
+\tan\alpha=\fr{7}{4} & Height over this distance\\
+\alpha\approx 60.3^\circ & Steeper than the slant edge}
+\ex{Find the angle between a space diagonal of a cube and its base.}{
+\text{Let the side be 1. Base diagonal}=\sqrt2 & Any side gives the same angle.\\
+\tan\theta=\fr{1}{\sqrt2}, \quad \theta\approx 35.3^\circ & Height 1, shadow $\sqrt2$}
+\ex{(JAMB style) A vertical pole stands at one corner of a rectangular field 40 m by 30 m. From the opposite corner the angle of elevation of its top is $20^\circ$. Find the height of the pole.}{
+\sqrt{40^2+30^2}=50\text{ m} & Distance across the field\\
+h=50\tan 20^\circ\approx 18.2\text{ m} & Opposite $=$ adjacent $\times\tan$}
+
+\world{Dubai, UAE}{cityscape}{The Burj Khalifa is 828 m high. You stand on level ground 1,000 m from its foot. What is the angle of elevation of the top? You walk 500 m closer. What is it now?}{$\tan\theta=\frac{828}{1000}$, so $\theta\approx 39.6^\circ$. Now $\tan\theta=\frac{828}{500}$, so $\theta\approx 58.9^\circ$. Half the distance, but not twice the angle.}
+\story{vol3/14-091}{Volume 3, entry 91}
+
+\begin{practice}
+\pr{Without tables, find $\tan 30^\circ\times\tan 60^\circ$.}{1}
+\pr{Without tables, find $\cos^2 45^\circ+\sin^2 60^\circ$.}{$\frac{5}{4}$}
+\pr{Without tables, find $\sin 60^\circ\cos 30^\circ+\sin 30^\circ\cos 60^\circ$.}{1}
+\pr{Without tables, find $4\sin 45^\circ\cos 45^\circ$.}{2}
+\pr{$\theta$ is acute and $\cos\theta=\frac{5}{13}$. Find $\sin\theta$ and $\tan\theta$.}{$\frac{12}{13}$ and $\frac{12}{5}$}
+\pr{A ladder 6 m long makes $60^\circ$ with the ground. Find exactly how high up the wall it reaches.}{$3\sqrt3$ m}
+\pr{From a point 45 m from the foot of a tower the angle of elevation of the top is $30^\circ$. Find the exact height of the tower.}{$15\sqrt3$ m}
+\pr{Find the length of a space diagonal of a cuboid 3 cm by 4 cm by 12 cm.}{13 cm}
+\pr{In the last problem, find the angle between the space diagonal and the 3 cm by 4 cm base.}{$67.4^\circ$}
+\pr{From the top of a cliff 50 m high the angles of depression of two boats, in line with the foot of the cliff, are $45^\circ$ and $30^\circ$. Find the distance between the boats.}{36.6 m}
+\pr{Two points 30 m apart are in line with the foot of a tower and on the same side of it. The angles of elevation of the top are $30^\circ$ and $60^\circ$. Find the height of the tower.}{$15\sqrt3\approx 26.0$ m}
+\pr{Two men stand on opposite sides of a tree 9 m high. The angles of elevation of the top are $45^\circ$ and $30^\circ$. How far apart are they?}{24.6 m}
+\pr{From a point 25 m from the foot of a building the angles of elevation of the bottom and top of a water tank on its roof are $50^\circ$ and $54^\circ$. Find the height of the tank.}{4.6 m}
+\pr{A pyramid has a square base of side 6 cm and vertical height 4 cm. Find a slant edge and its angle with the base.}{5.83 cm; $43.3^\circ$}
+\pr{For the pyramid in the last problem, find the angle between a sloping face and the base.}{$53.1^\circ$}
+\pr{(WAEC style) A vertical pole 10 m high stands at a corner of a rectangular field 24 m by 7 m. Find the angle of elevation of the top of the pole from the opposite corner.}{$21.8^\circ$}
+\pr{(JAMB style) Simplify $\dfrac{\tan 45^\circ-\sin 30^\circ}{\cos 60^\circ}$.}{1}
+\pr{(NECO style) A cone has base radius 5 cm and vertical height 12 cm. Find its slant height and the angle the slant height makes with the base.}{13 cm; $67.4^\circ$}
+\end{practice}

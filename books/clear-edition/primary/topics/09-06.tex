@@ -1,0 +1,88 @@
+\providecommand{\mqparts}[5][.5]{\begin{tikzpicture}[font=\small]\foreach \i in {1,...,#2}{\ifnum\i>#3\def\kk{sun!75}\else\def\kk{sky!60}\fi\draw[navy,thick,fill=\kk] ({(\i-1)*#1},0) rectangle ++(#1,.6);}\draw[navy,decorate,decoration={brace,amplitude=4pt}] (0,.68)--({#2*#1},.68) node[midway,above=4pt] {#4};\node[below] at ({#2*#1/2},-.02) {#5};\end{tikzpicture}}
+\providecommand{\mqtl}[2]{\begin{tikzpicture}[font=\footnotesize]\xdef\bx{0}\draw[navy,thick] (0,.1)--(0,-.1) node[below] {#1};\foreach \l/\t/\e in {#2}{\pgfmathsetmacro{\nx}{\bx+\l}\draw[navy,thick] (\bx,0)--(\nx,0);\draw[orange,thick,-{Stealth}] (\bx,.12) to[bend left=45] node[midway,above] {\t} (\nx,.12);\draw[navy,thick] (\nx,.1)--(\nx,-.1) node[below] {\e};\xdef\bx{\nx}}\end{tikzpicture}}
+\topic{9.6}{Budgets, Saving and Giving}
+
+\cpa{Take 10 bottle tops. They are your money. Put 1 in a cup to give, 2 in a cup to save and the rest in a cup to spend.}{\cnt{1}{4}{rose}\enspace give\par\vspace{5pt}\cnt{2}{4}{leaf}\enspace save\par\vspace{5pt}\cnt{7}{4}{sun}\enspace spend}{$1+2+7=10$\par\vspace{7pt}give 10\%\par save 20\%\par spend 70\%}
+
+\begin{definitions}
+\defn{Income}{The money that comes in.}{}
+\defn{Expenses}{The money that goes out: food, rent, transport and more.}{}
+\defn{Savings}{The money you keep for later.}{}
+\defn{Budget}{A plan for money. It says what comes in and where every part will go.}{}
+\end{definitions}
+
+\key{$\text{Savings}=\text{income}-\text{all expenses}$. Plan what to give and save first. Then spend what is left.}
+
+\skill{What is left?}
+\exfig{A family's income is {\naira}80{,}000. Food costs {\naira}30{,}000, rent {\naira}20{,}000, transport {\naira}8{,}000 and school {\naira}12{,}000. How much do they save?}{
+30{,}000+20{,}000=50{,}000 & Add the expenses.\\
+50{,}000+8{,}000=58{,}000 & Keep adding.\\
+58{,}000+12{,}000=70{,}000 & All the expenses\\
+80{,}000-70{,}000=10{,}000 & Income take away expenses\\
+\text{Savings {\naira}}10{,}000 & }{\small\barwhole{2.1/30/sky!60,1.4/20/leaf!60,.56/8/rose!60,.84/12/white,.7/10/sun!70}{income {\naira}80{,}000}\par in thousands; yellow is saved}
+\exfig{Tola has \$30. She spends \$12, \$8 and \$5. How much is left?}{
+12+8+5=25 & Add what she spends.\\
+30-25=5 & Take it from what she has.\\
+\$5 & }{\barwhole{2/\$12/sky!60,1.333/\$8/leaf!60,.833/\$5/rose!60,.833/\$5/sun!70}{\$30}}
+
+\skill{Budgets with percents}
+\exfig{Mrs.\ Okoro earns {\naira}60{,}000. This circle shows her budget. How much does she save?}{
+40+25+10=75 & Percent she spends\\
+100-75=25 & The rest is saved.\\
+\rule[-15pt]{0pt}{36pt}25\%=\dfrac{1}{4} & A quarter of the circle\\
+60{,}000\div 4=15{,}000 & \\
+\text{{\naira}}15{,}000 & }{\begin{tikzpicture}[font=\scriptsize]\foreach \a/\b/\k/\t in {90/-54/sky/{Food\\40\%},-54/-144/leaf/{Rent\\25\%},-144/-180/rose/Bus,180/90/sun/{Save\\25\%}}{\fill[\k!75] (0,0)--(\a:1.6) arc(\a:\b:1.6)--cycle;\draw[navy] (0,0)--(\a:1.6);\node[align=center] at ({(\a+\b)/2}:1.0) {\t};}\draw[navy,thick] (0,0) circle (1.6);\node[left] at (-162:1.65) {10\%};\end{tikzpicture}}
+\ex{A man earns {\naira}40{,}000 and saves 15\% of it. How much does he save?}{
+10\%=4{,}000 & $40{,}000\div 10$\\
+5\%=2{,}000 & Half of 10\%\\
+15\%=6{,}000 & \\
+\text{{\naira}}6{,}000 & }
+\ex{A family earns {\naira}80{,}000 and saves {\naira}10{,}000. What percent do they save?}{
+\rule[-15pt]{0pt}{36pt}\dfrac{10{,}000}{80{,}000}=\dfrac{1}{8} & Savings over income\\
+\rule[-15pt]{0pt}{36pt}\dfrac{1}{8}\times 100=12.5\% & Times 100}
+\exfig{Kola spends $\frac{2}{3}$ of {\naira}90{,}000 and saves the rest. How much does he save?}{
+90{,}000\div 3=30{,}000 & One third\\
+\text{{\naira}}30{,}000\text{ is saved} & 2 thirds spent, 1 third left}{\mqparts[1.6]{3}{2}{{\naira}90{,}000}{yellow is saved}}
+
+\skill{Saving for a goal}
+\exfig{Chidi saves {\naira}2{,}500 every week. How many weeks to save {\naira}10{,}000 for a ball?}{
+10{,}000\div 2{,}500 & Goal divided by one week\\
+=4\text{ weeks} & }{\mqtl{0}{1.3/week 1/2{,}500,1.3/week 2/5{,}000,1.3/week 3/7{,}500,1.3/week 4/10{,}000}}
+\ex{Bisi saves {\naira}500 a week. How much does she save in 12 weeks?}{
+12\times 500=6{,}000 & 12 weeks of {\naira}500\\
+\text{{\naira}}6{,}000 & }
+\exfig{A bicycle costs {\naira}36{,}000. Amina has {\naira}6{,}000. She has 5 months. How much must she save each month?}{
+36{,}000-6{,}000=30{,}000 & Still needed\\
+30{,}000\div 5=6{,}000 & Share it into 5 months.\\
+\text{{\naira}}6{,}000\text{ a month} & }{\barwhole{.85/has/sun!70,.85/6/sky!60,.85/6/sky!60,.85/6/sky!60,.85/6/sky!60,.85/6/sky!60}{{\naira}36{,}000}\par\small in thousands}
+
+\skill{Giving}
+\exfig{Seun gets {\naira}5{,}000. He gives 10\%, saves 20\% and spends the rest. How much is each part?}{
+10\%=500 & Give: $5{,}000\div 10$\\
+20\%=2\times 500=1{,}000 & Save\\
+5{,}000-500-1{,}000=3{,}500 & Spend the rest.}{\barwhole{0.55//rose!70,1.1/1{,}000/leaf!70,3.85/3{,}500/sun!70}{{\naira}5{,}000}\par\small red is given, green is saved}
+\ex{A class of 30 children gives {\naira}200 each to a children's home. A shop adds {\naira}4{,}000. How much is given in all?}{
+30\times 200=6{,}000 & From the class\\
+6{,}000+4{,}000=10{,}000 & Add the shop's gift.\\
+\text{{\naira}}10{,}000 & }
+
+\sayit{I plan my money: some to give, some to save, some to spend.}
+\world{Kigali, Rwanda}{goat}{A village club wants to buy goats for 4 families. One goat costs 45{,}000 francs. The club has 60{,}000 francs. It saves 20{,}000 francs a month. How many months until it can buy all 4?}{$4\times 45{,}000=180{,}000$. Still needed: $180{,}000-60{,}000=120{,}000$. $120{,}000\div 20{,}000=6$ months.}
+\storynote{The book of Genesis tells how Joseph told the king of Egypt to store one fifth of the harvest in seven good years. Then seven years of hunger came, and there was food.}{Families, schools and countries make budgets and keep some back for hard times.}
+\helper{Give the child three jars: give, save, spend. Fill them each time money comes in. Usual mistake: taking away only one expense and not all of them.}
+
+\begin{practice}
+\pr{Each part is {\naira}1{,}000. How much is saved (yellow)? What percent?\par\vspace{3pt}\mqparts[.5]{10}{7}{income}{}}{{\naira}3{,}000, 30\%}
+\pr{How much is saved?\par\vspace{3pt}\barwhole{2.4/{\naira}20{,}000/sky!60,1.8/{\naira}15{,}000/leaf!60,1.8/?/sun!70}{{\naira}50{,}000}}{{\naira}15{,}000}
+\pr{Income {\naira}50{,}000. Expenses {\naira}42{,}000. Find the savings.}{{\naira}8{,}000}
+\pr{Tunde has {\naira}3{,}000. He spends {\naira}1{,}200, {\naira}800 and {\naira}500. How much is left?}{{\naira}500}
+\pr{Food {\naira}25{,}000, rent {\naira}15{,}000, other things {\naira}12{,}000. Find the total.}{{\naira}52{,}000}
+\pr{Save \$4 a week for 15 weeks. How much is that?}{\$60}
+\pr{How many weeks to save {\naira}20{,}000 at {\naira}1{,}250 a week?}{16 weeks}
+\pr{Earn {\naira}70{,}000 and save 20\%. How much is saved?}{{\naira}14{,}000}
+\pr{Save {\naira}9{,}000 out of {\naira}60{,}000. What percent is this?}{15\%}
+\pr{Zara gets {\pounds}20. She gives 10\% and saves 40\%. How much can she spend?}{{\pounds}10}
+\pr{A bicycle costs {\naira}42{,}000. Ben has {\naira}12{,}000. He has 6 months. How much must he save each month?}{{\naira}5{,}000}
+\pr{A family earns {\naira}120{,}000. It spends 35\% on food, 20\% on rent, 25\% on school and 8\% on transport. How much is saved?}{{\naira}14{,}400}
+\pr{Kemi earns {\naira}90{,}000 a month. She spends $\frac{2}{3}$ of it and saves the rest. How many months to save {\naira}240{,}000?}{8 months}
+\end{practice}

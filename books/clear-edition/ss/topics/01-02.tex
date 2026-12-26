@@ -1,0 +1,106 @@
+\topic{1.2}{Modular Arithmetic}
+
+\begin{definitions}
+\defn{Remainder}{``A leftover of the dividend after the process of division.''}{Archimedes Standards}
+\defn{Modulus}{The number at which counting starts again from 0. A clock with 12 hours works in modulus 12.}{}
+\defn{Congruent}{Two numbers are congruent modulo $n$ if they leave the same remainder when divided by $n$. We write $17\equiv 5\pmod{12}$ and say ``17 is congruent to 5, mod 12''.}{}
+\end{definitions}
+
+\key{$a\pmod n$ is the remainder when $a$ is divided by $n$. The only answers in mod $n$ are $0,1,2,\ldots,n-1$. To add, subtract or multiply: work normally, then reduce.}
+
+\skill{Reduce a number}
+\ex{Reduce 38 to mod 5.}{
+38\div 5=7\text{ r }3 & Divide by the modulus. $5\times 7=35$.\\
+38=5\times 7+3 & The remainder is 3.\\
+38\equiv 3\pmod 5 & 38 and 3 are at the same place in mod 5.}
+\ex{Reduce 100 to mod 9.}{
+100\div 9=11\text{ r }1 & $9\times 11=99$, and 1 is left over.\\
+100\equiv 1\pmod 9 & Keep only the remainder.}
+\ex{Reduce 42 to mod 6.}{
+42\div 6=7\text{ r }0 & 6 divides 42 exactly.\\
+42\equiv 0\pmod 6 & }
+\ex{Reduce $-7$ to mod 5.}{
+-7+5=-2 & A negative number: add the modulus.\\
+-2+5=3 & Still negative, so add again.\\
+-7\equiv 3\pmod 5 & 3 is between 0 and 4. Stop.}
+
+\skill{Add, subtract and multiply}
+\ex{Find $7+8$ in mod 9.}{
+7+8=15 & Add in the usual way.\\
+15\div 9=1\text{ r }6 & Reduce.\\
+7+8\equiv 6\pmod 9 & }
+\ex{Find $3-8$ in mod 6.}{
+3-8=-5 & Subtract in the usual way.\\
+-5+6=1 & Negative, so add 6.\\
+3-8\equiv 1\pmod 6 & }
+\ex{Find $6\times 7$ in mod 8.}{
+6\times 7=42=8\times 5+2 & \\
+6\times 7\equiv 2\pmod 8 & }
+\ex{Find $5^3$ in mod 7.}{
+5^2=25\equiv 4 & Reduce at each step to keep the numbers small.\\
+5^3=5^2\times 5\equiv 4\times 5=20 & \\
+5^3\equiv 6\pmod 7 & $20=7\times 2+6$}
+\exfig{Make a multiplication table for mod 5, for the numbers 1 to 4.}{
+2\times 3=6\equiv 1 & Row 2, column 3\\
+3\times 3=9\equiv 4 & Row 3, column 3\\
+4\times 4=16\equiv 1 & Row 4, column 4\\
+\text{Fill the rest.} & Each row has 1, 2, 3 and 4 once.}{\renewcommand{\arraystretch}{1.25}\begin{tabular}{c|cccc}$\times$&1&2&3&4\\\hline 1&1&2&3&4\\2&2&4&1&3\\3&3&1&4&2\\4&4&3&2&1\end{tabular}\\[3pt]{\small mod 5}}
+
+\skill{Solve an equation in mod $n$}
+\ex{Solve $x+5\equiv 2\pmod 7$.}{
+x\equiv 2-5=-3 & Subtract 5 from both sides.\\
+x\equiv -3+7=4 & Add the modulus.\\
+\text{Check: }4+5=9\equiv 2 & Correct in mod 7.}
+\ex{Solve $3x\equiv 1\pmod 5$.}{
+3\times 0=0,\;\; 3\times 1=3 & Try $x=0,1,2,3,4$. There are only five.\\
+3\times 2=6\equiv 1 & This one works.\\
+3\times 3\equiv 4,\;\; 3\times 4\equiv 2 & These do not.\\
+x=2 & In mod 5}
+\ex{Solve $2x\equiv 3\pmod 6$.}{
+2x\equiv 0,\,2,\,4,\,0,\,2,\,4 & Try $x=0,1,2,3,4,5$.\\
+\text{No solution} & 3 never appears.}
+
+\skill{Clocks, days and last digits}
+\exfig{It is 9 o'clock now. What time will a 12-hour clock show in 50 hours?}{
+50\div 12=4\text{ r }2 & Every 12 hours the clock is back.\\
+50\equiv 2\pmod{12} & 50 hours look like 2 hours.\\
+9+2=11 & \\
+\text{11 o'clock} & }{\begin{tikzpicture}[font=\small,scale=.95]
+\draw[navy,thick,fill=tint] (0,0) circle (1.45);\foreach\h in {1,...,12}{\node at ({90-30*\h}:1.18) {\h};\draw ({90-30*\h}:1.45)--({90-30*\h}:1.38);}
+\draw[-Stealth,navy,very thick] (0,0)--(180:.8);\draw[-Stealth,orange,very thick] (0,0)--(120:.8);\fill (0,0) circle (1.5pt);
+\end{tikzpicture}}
+\ex{(WAEC style) Today is Tuesday. What day of the week will it be in 100 days?}{
+100\div 7=14\text{ r }2 & Days repeat every 7 days: mod 7.\\
+100\equiv 2\pmod 7 & \\
+\text{Tuesday}+2\text{ days}=\text{Thursday} & }
+\ex{Find the last digit of $3^{50}$.}{
+3,\;9,\;27,\;81,\;243 & The last digit is the number in mod 10.\\
+3,\;9,\;7,\;1,\;3,\ldots & The last digits repeat every 4 powers.\\
+50\div 4=12\text{ r }2 & Second in the pattern\\
+\text{Last digit }9 & The same as $3^2$}
+
+\world{Onitsha, Nigeria}{shopping-bags}{Igbo markets follow a week of four days: Eke, Orie, Afo, Nkwo, then Eke again. A trader sells on Nkwo. Today is Eke. Which market day is it in 30 days? Can she sell at the Nkwo market then?}{Work in mod 4. $30=4\times 7+2$, so $30\equiv 2$. Two days after Eke is Afo. She cannot; the Nkwo market is the next day.}
+\storynote{In 1801 Carl Friedrich Gauss, a German mathematician aged twenty-four, published \emph{Disquisitiones Arithmeticae}. In it he used the sign $\equiv$ for numbers that leave the same remainder. We still write it his way.}{Bank account numbers and book codes carry a check digit worked out with a modulus. It catches typing mistakes. Secure messages on the internet also use it.}
+
+\begin{practice}
+\pr{Reduce 29 to mod 6.}{5}
+\pr{Reduce 50 to mod 7.}{1}
+\pr{Reduce 63 to mod 9.}{0}
+\pr{Reduce $-4$ to mod 7.}{3}
+\pr{Reduce $-17$ to mod 5.}{3}
+\pr{Find $9+6$ in mod 11.}{4}
+\pr{Find $2-9$ in mod 10.}{3}
+\pr{Find $8\times 7$ in mod 5.}{1}
+\pr{Find $4^3$ in mod 9.}{1}
+\pr{Find $13\times 21+8$ in mod 6.}{5}
+\pr{Solve $x+4\equiv 1\pmod 6$, where $x$ is from 0 to 5.}{$x=3$}
+\pr{Solve $5x\equiv 1\pmod 7$, where $x$ is from 0 to 6.}{$x=3$}
+\pr{Solve $4x\equiv 2\pmod 8$, where $x$ is from 0 to 7.}{No solution}
+\pr{Make the addition table for mod 4, for the numbers 0 to 3.}{Rows: 0 1 2 3; \; 1 2 3 0; \; 2 3 0 1; \; 3 0 1 2}
+\pr{It is 7 o'clock now. What will a 12-hour clock show in 45 hours?}{4 o'clock}
+\pr{Today is Friday. What day will it be in 60 days?}{Tuesday}
+\pr{(WAEC style) School closes on a Wednesday and opens again 45 days later. On which day does it open?}{Saturday}
+\pr{(JAMB style) Find the number between 40 and 50 that is $\equiv 3\pmod 8$.}{43}
+\pr{A nurse gives a tablet every 5 hours, starting at 6 o'clock in the morning. What time does a 12-hour clock show at the 8th tablet?}{5 o'clock}
+\pr{Find the last digit of $7^{35}$.}{3}
+\end{practice}

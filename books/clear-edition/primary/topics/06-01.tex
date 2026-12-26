@@ -1,0 +1,80 @@
+\chap{6}{Decimals}
+\topic{6.1}{Tenths and Hundredths}
+% picture helpers for this part of the book
+\providecommand{\fl}{\lineskiplimit=2pt\lineskip=4pt\relax}
+\providecommand{\ffsq}[2][.22]{\begin{tikzpicture}[x=#1cm,y=#1cm,baseline=(current bounding box.center)]\pgfmathtruncatemacro{\q}{div(#2,10)}\pgfmathtruncatemacro{\r}{mod(#2,10)}\ifnum\q>0\fill[sun] (0,0) rectangle (\q,10);\fi\ifnum\r>0\fill[sun] (\q,10) rectangle ({\q+1},{10-\r});\fi\draw[navy!50,very thin,step=1] (0,0) grid (10,10);\foreach \i in {0,...,10}\draw[navy,thin] (\i,0)--(\i,10);\draw[navy,thick] (0,0) rectangle (10,10);\end{tikzpicture}}
+
+\cpa{Look at a ruler. Find 0 and 1 cm. Count the small steps between them. There are 10. Each step is one tenth. Point to the seventh mark.}{\begin{tikzpicture}[font=\small]\draw[navy,thick,fill=sun!25] (-.35,0) rectangle (4.85,1);\foreach \i in {0,...,10}\draw[navy,thick] (.45*\i,1)--(.45*\i,\ifnum\i=0 .45\else\ifnum\i=10 .45\else\ifnum\i=5 .6\else .72\fi\fi\fi);\node at (0,.22) {0};\node at (4.5,.22) {1 cm};\draw[rose!80!black,very thick,-{Stealth}] (3.15,1.7)--(3.15,1.08);\end{tikzpicture}\par\vspace{4pt}7 tenths of 1 cm, drawn bigger}{{\large$\dfrac{7}{10}$ cm}\par\vspace{7pt}{\Large 0.7 cm}}
+
+\begin{definitions}
+\defn{Decimal number}{A number with a point. ``A number with a whole part and a fractional part separated by a decimal point (.).''}{Archimedes Standards}
+\defn{Tenth}{One whole cut into 10 equal parts gives tenths. $\frac{1}{10}=0.1$. It is the first place after the point.}{}
+\defn{Hundredth}{One whole cut into 100 equal parts gives hundredths. $\frac{1}{100}=0.01$. It is the second place after the point.}{}
+\end{definitions}
+
+\key{Wholes go before the point. After the point come tenths, then hundredths.}
+
+\skill{Tenths}
+\exfig{Write the shaded part as a fraction and as a decimal.}{
+\text{3 of 10 equal parts} & Count the shaded parts.\\[6pt]
+\frac{3}{10} & 3 tenths\\[6pt]
+=0.3 & No wholes, so write 0. Then the point. Then 3 tenths.}{\fbar[5.2]{3}{10}}
+\exfig{\fl Write $1\dfrac{7}{10}$ as a decimal.}{
+\text{1 whole and 7 tenths} & 1 goes before the point.\\
+=1.7 & 7 tenths go after the point. Say ``one point seven''.}{\fbar[5.2]{10}{10}\par\vspace{4pt}\fbar[5.2]{7}{10}}
+\ex{Write 0.9 as a fraction.}{
+0.9=\frac{9}{10} & The first place after the point is tenths.}
+\ex{\fl Write $\dfrac{23}{10}$ as a decimal.}{
+\frac{23}{10}=2\frac{3}{10} & 20 tenths make 2 wholes.\\[6pt]
+=2.3 & 2 wholes and 3 tenths}
+
+\skill{Decimals on a number line}
+\exfig{What number is at the dot?}{
+\text{10 steps from 0 to 1} & Each step is 0.1.\\
+\text{4 steps from 0} & 0.1, 0.2, 0.3, 0.4\\
+0.4 & }{\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,<->,>=Stealth] (-.3,0)--(5.5,0);\foreach \i in {0,...,10}\draw[navy,thick] (.52*\i,.1)--(.52*\i,-.1);\node[below] at (0,-.1) {0};\node[below] at (2.6,-.1) {0.5};\node[below] at (5.2,-.1) {1};\fill[rose,draw=navy] (2.08,0) circle (.11);\end{tikzpicture}}
+\exfig{Which is greater, 2.6 or 3.1?}{
+2<3 & Compare the wholes first.\\
+3.1>2.6 & 3.1 is further to the right.}{\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,<->,>=Stealth] (-.3,0)--(5.5,0);\foreach \i in {0,...,20}\draw[navy] (.26*\i,.07)--(.26*\i,-.07);\foreach \i/\t in {0/2,10/3,20/4}\draw[navy,very thick] (.26*\i,.14)--(.26*\i,-.14) node[below]{\t};\fill[rose,draw=navy] (1.56,0) circle (.11) node[above=3pt,black]{2.6};\fill[sun,draw=navy] (2.86,0) circle (.11) node[above=3pt,black]{3.1};\end{tikzpicture}}
+\ex{Write in order, smallest first: 1.5, 0.9, 1.2.}{
+0.9\text{ comes first} & It has 0 wholes.\\
+1.2<1.5 & The wholes are the same. Compare the tenths.\\
+0.9,\ 1.2,\ 1.5 & }
+
+\skill{Hundredths}
+\exfig{Write the shaded part as a decimal.}{
+\text{47 of 100 squares} & 4 full columns and 7 squares\\[6pt]
+\frac{47}{100}=0.47 & A column is a tenth. A small square is a hundredth.}{\ffsq[.27]{47}}
+\exfig{Write 6 hundredths as a decimal.}{
+\text{0 tenths} & No full column is shaded.\\[6pt]
+\frac{6}{100}=0.06 & The 0 holds the tenths place.}{\ffsq[.27]{6}}
+\exfig{Show that $0.5=0.50$.}{
+0.5=\text{5 tenths} & 5 full columns\\
+0.50=\text{50 hundredths} & The same 50 squares\\
+0.5=0.50 & A 0 at the end changes nothing.}{\ffsq[.27]{50}}
+\ex{\fl Write $\dfrac{1}{2}$ as a decimal.}{
+\frac{1}{2}=\frac{5}{10} & Change it to tenths.\\[6pt]
+=0.5 & A half is 0.5, not 0.2.}
+
+\sayit{Ten tenths make one whole. Ten hundredths make one tenth.}
+\words{decimal point = decimal comma: people in France and Germany write 2,5 for 2.5.}
+\world{Kingston, Jamaica}{person-running}{In a race the times are 9.8 seconds, 10.1 seconds and 9.9 seconds. Which time wins?}{The smallest time wins. $9.8<9.9<10.1$, so 9.8 seconds wins.}
+\helper{Read 0.47 as ``zero point four seven'' and as ``47 hundredths''. Reading it as ``point forty-seven'' makes children think 0.47 is bigger than 0.5.}
+
+\begin{practice}
+\pr{\fl Write the shaded part as a decimal.\par\vspace{6pt}\fbar[5]{8}{10}}{0.8}
+\pr{\fl Write the shaded part as a decimal.\par\vspace{6pt}\ffsq[.24]{35}}{0.35}
+\pr{\fl What number is at the dot?\par\vspace{6pt}\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,<->,>=Stealth] (-.3,0)--(5.3,0);\foreach \i in {0,...,10}\draw[navy,thick] (.5*\i,.1)--(.5*\i,-.1);\node[below] at (0,-.1) {3};\node[below] at (5,-.1) {4};\fill[rose,draw=navy] (3,0) circle (.11);\end{tikzpicture}}{3.6}
+\pr{\fl Write $\dfrac{3}{10}$ as a decimal.}{0.3}
+\pr{\fl Write $6\dfrac{1}{10}$ as a decimal.}{6.1}
+\pr{Write 0.7 as a fraction.}{$\frac{7}{10}$}
+\pr{Write 6.7 as a mixed number.}{$6\frac{7}{10}$}
+\pr{\fl Write $\dfrac{9}{100}$ as a decimal.}{0.09}
+\pr{Which is greater, 4.2 or 4.8?}{4.8}
+\pr{Which is greater, 0.4 or 0.38?}{0.4}
+\pr{Write in order, smallest first: 2.3, 1.9, 2.1, 0.8.}{0.8, 1.9, 2.1, 2.3}
+\pr{How many tenths are in 1.6?}{16}
+\pr{\fl Write $\dfrac{1}{5}$ as a decimal.}{0.2}
+\pr{A ribbon is 3.4 m long. How many tenths of a meter is that?}{34}
+\pr{What number is halfway between 2.3 and 2.9?}{2.6}
+\end{practice}

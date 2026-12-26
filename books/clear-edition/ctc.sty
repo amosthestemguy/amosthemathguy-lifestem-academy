@@ -68,3 +68,13 @@
 \newenvironment{used}{\hlabel{orange}{Where it is used}\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=1pt]}{\end{itemize}}
 \newcommand{\trythis}[1]{\hlabel{orange}{Try this}#1\par}
 \newcommand{\sources}[1]{\par\vspace{4pt}{\footnotesize\color{side}\raggedright\textbf{Sources:} #1\par}}
+% ---- spaced and mixed review, written by review.py into review/BOOK/ ----
+\newcommand{\lbi}[3]{\par\vspace{3pt}\noindent\begin{minipage}{\linewidth}\hangindent=1.7em\hangafter=1\makebox[1.7em][l]{\sffamily\bfseries\footnotesize\color{navy}#1.}\raggedright #3\enspace{\footnotesize\sffamily\color{side}(#2)}\end{minipage}\par}
+\newcommand{\lbbox}[2]{\vspace{9pt}\noindent\begin{minipage}{\linewidth}\begin{tcolorbox}[enhanced,colback=white,colframe=navy!45,sharp corners,boxrule=.6pt,left=9pt,right=9pt,top=5pt,bottom=6pt,before skip=0pt,after skip=0pt]{\sffamily\bfseries\footnotesize\color{navy}LOOK BACK}\enspace{\small\color{side}Earlier lessons, mixed. If one is hard, go back to the lesson in brackets.}\par\small
+  \noindent\begin{minipage}[t]{.48\linewidth}#1\end{minipage}\hfill\begin{minipage}[t]{.48\linewidth}#2\end{minipage}\end{tcolorbox}\end{minipage}\par}
+\newsavebox{\lbsave}\newif\iflbdone
+% \lbtry{left}{right}{answers}: prints the box only when it fits on the page the lesson already ends on
+\newcommand{\lbtry}[3]{\iflbdone\else\setbox\lbsave\vbox{\hsize\textwidth\lbbox{#1}{#2}}\ifdim\dimexpr\ht\lbsave+\dp\lbsave+4pt\relax<\dimexpr\pagegoal-\pagetotal\relax\unvbox\lbsave\global\lbdonetrue\immediate\write\ansfile{\unexpanded{\anslb #3}}\fi\fi}
+\newcommand{\anslb}{\par{\sffamily\bfseries\scriptsize\color{side}Look back}\enspace}
+\newcommand{\lookback}[1]{\par\global\lbdonefalse\ifdim\pagegoal=\maxdimen\else\IfFileExists{#1}{\input{#1}}{}\fi\iflbdone\typeout{LOOKBACK yes #1}\else\typeout{LOOKBACK no #1}\fi}
+\newcommand{\bookname}{}

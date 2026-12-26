@@ -1,0 +1,35 @@
+% picture macros used by chapters 11, 12 and 13 of the SS book (loaded at the top of each of those topic files)
+\providecommand{\fr}[2]{\vcenter{\vskip2pt\hbox{$\dfrac{#1}{#2}$}\vskip2pt}}% fraction with space above and below
+\providecommand{\zst}{\rule[-9pt]{0pt}{26pt}}% strut for integrals and limits
+% \zctri[scale]{B}{C}{label AB}{label BC}{label CA}{A,B,C names as three groups}{extra tikz}   (A is the origin; A,B,C anticlockwise)
+\providecommand{\zctri}[8][1]{\begin{tikzpicture}[font=\footnotesize,line join=round,scale=#1]\coordinate(A)at(0,0);\coordinate(B)at#2;\coordinate(C)at#3;\coordinate(G)at($1/3*(A)+1/3*(B)+1/3*(C)$);\zcnames#7#8%
+\draw[navy,thick](A)--node[auto,swap,black,inner sep=3pt]{#4}(B)--node[auto,swap,black,inner sep=3pt]{#5}(C)--node[auto,swap,black,inner sep=3pt]{#6}cycle;\end{tikzpicture}}
+\providecommand{\zcnames}[3]{\begin{scope}[reset cm]\node at($(A)!-8pt!(G)$){#1};\node at($(B)!-8pt!(G)$){#2};\node at($(C)!-8pt!(G)$){#3};\end{scope}}
+\providecommand{\zca}[4][1.7]{\pic["$#3$"{text=orange,font=\scriptsize},draw=orange,angle radius=#4,angle eccentricity=#1]{angle=#2};}
+\providecommand{\zcr}[1]{\pic[draw=side,angle radius=2mm]{right angle=#1};}
+\providecommand{\zcN}[2][.95cm]{\draw[side,-Stealth,reset cm](#2)--++(0,#1)coordinate(N#2)node[above,inner sep=1pt]{\scriptsize N};}
+\providecommand{\angpic}[4]{\begin{tikzpicture}[scale=1.25,font=\scriptsize]\draw[rulec](0,0)circle(1);
+\draw[-Stealth](-1.3,0)--(1.4,0)node[right]{$x$};\draw[-Stealth](0,-1.2)--(0,1.3)node[above]{$y$};
+\draw[side,line width=1.6pt](#3:.62)arc(#3:#1:.62);\node[side]at({(#1+#3)/2}:.84){#4};
+\draw[navy,thick,-Stealth](0,0)--(#1:1.3);\draw[orange,thick,-Stealth](.3,0)arc(0:#1:.3);\node[orange,fill=white,inner sep=.5pt]at({#1/2}:.53){#2};\end{tikzpicture}}
+% two solutions on the circle: \zctwo{angle 1}{angle 2}
+\providecommand{\zctwo}[2]{\begin{tikzpicture}[scale=1.15,font=\scriptsize]\draw[rulec](0,0)circle(1);\draw[-Stealth](-1.35,0)--(1.4,0)node[right]{$x$};\draw[-Stealth](0,-1.2)--(0,1.3)node[above]{$y$};
+\foreach\t in{#1,#2}{\draw[navy,thick](0,0)--(\t:1);\fill[orange](\t:1)circle(.045);\node at(\t:1.32){$\t^\circ$};}\end{tikzpicture}}
+% journey with two legs: \zcleg[scale]{bearing 1}{length 1}{bearing 2}{length 2}{extra}; A start, B turning point, C finish
+\providecommand{\zcleg}[6][1]{\begin{tikzpicture}[font=\footnotesize,line join=round,scale=#1]\coordinate(A)at(0,0);\coordinate(B)at({90-#2}:#3);\coordinate(C)at($(B)+({90-#4}:#5)$);\zcN{A}\zcN{B}\draw[navy,thick](A)--(B)--(C);\draw[orange,thick,dashed](A)--(C);#6\end{tikzpicture}}
+% bearing arc, clockwise from north: \zcb[label distance]{point (with \zcN)}{point sailed to}{label}{radius}
+\providecommand{\zcb}[5][1.6]{\pic["$#4$"{text=side,font=\scriptsize},draw=side,angle radius=#5,angle eccentricity=#1]{angle=#3--#2--N#2};}
+% sine and cosine axes: \zcwave[width][height]{ymin}{ymax}{plots}
+\providecommand{\zcwave}[4][6.3cm]{\begin{tikzpicture}\begin{axis}[ctc,width=#1,height=4.7cm,axis x line=bottom,axis y line=left,xmin=0,xmax=385,ymin=#2,ymax=#3,xtick={90,180,270,360},xticklabels={$90^\circ$,$180^\circ$,$270^\circ$,$360^\circ$},xticklabel style={font=\tiny},ylabel style={at={(axis description cs:0,1)},anchor=south},xlabel style={anchor=west},clip=false]\draw[black!70,line width=.6pt](axis cs:0,0)--(axis cs:385,0);#4\end{axis}\end{tikzpicture}}
+% histogram with any class widths: \zchist[width]{xmin}{xmax}{ymax}{x ticks}{x label}{y label}{a/b/h list}{extra}
+\providecommand{\zchist}[9][6.2cm]{\begin{tikzpicture}\begin{axis}[ctc,width=#1,height=4.9cm,axis x line=bottom,axis y line=left,axis line style={-},xmin=#2,xmax=#3,ymin=0,ymax=#4,xtick={#5},tick label style={font=\tiny},xlabel={#6},ylabel={#7},label style={font=\scriptsize},ylabel style={at={(axis description cs:-.13,.5)},anchor=south,rotate=90},xlabel style={at={(axis description cs:.5,-.13)},anchor=north},grid=major,xmajorgrids=false]\foreach\za/\zb/\zh in{#8}{\edef\zz{\noexpand\filldraw[fill=navy!18,draw=navy,thick](axis cs:\za,0)rectangle(axis cs:\zb,\zh);}\zz}#9\end{axis}\end{tikzpicture}}
+% ogive: \zcogive[width]{xmin}{xmax}{ymax}{x ticks}{y ticks}{x label}{points}{extra}
+\providecommand{\zcogive}[9][6.2cm]{\begin{tikzpicture}\begin{axis}[ctc,width=#1,height=5.6cm,axis x line=bottom,axis y line=left,axis line style={-},xmin=#2,xmax=#3,ymin=0,ymax=#4,xtick={#5},ytick={#6},tick label style={font=\tiny},xlabel={#7},ylabel={Cumulative frequency},label style={font=\scriptsize},ylabel style={at={(axis description cs:-.13,.5)},anchor=south,rotate=90},xlabel style={at={(axis description cs:.5,-.11)},anchor=north},clip=false]\addplot[mark=*,mark size=1.3pt] coordinates{#8};#9\end{axis}\end{tikzpicture}}
+\providecommand{\zctab}[2]{{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}\begin{tabular}{|>{\columncolor{tint}}l|*{#1}{c|}}\hline #2\\\hline\end{tabular}}}
+\providecommand{\zcrow}[1]{\multicolumn{2}{@{}l@{}}{\rule[-22pt]{0pt}{50pt}#1}\\}
+% calculus graph: \zcg[height]{xmin}{xmax}{ymin}{ymax}{x ticks}{y ticks}{plots}
+\providecommand{\zcg}[8][4.6cm]{\begin{tikzpicture}\begin{axis}[ctc,width=5.4cm,height=#1,axis lines=middle,xmin=#2,xmax=#3,ymin=#4,ymax=#5,xtick={#6},ytick={#7},tick label style={font=\tiny},grid=none,clip=false,samples=81,every axis plot/.append style={no marks,thick,navy}]#8\end{axis}\end{tikzpicture}}
+\providecommand{\zcdot}[1]{\fill[zca](axis cs:#1)circle(1.8pt);}
+\providecommand{\dydx}{\dfrac{dy}{dx}}
+% fixed accent for chapter 13 curves (the chapter colour is too near navy)
+\definecolor{zca}{RGB}{200,84,32}

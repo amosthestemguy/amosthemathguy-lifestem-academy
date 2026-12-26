@@ -1,0 +1,130 @@
+\hyphenation{Inequalities}
+\chap{5}{Functions, Graphs and Inequalities}
+\topic{5.1}{Relations and Functions: Mappings}
+
+\begin{definitions}
+\defn{Relation}{``A collection of ordered pairs determined by an expression, rule, law, or mapping.''}{Archimedes Standards}
+\defn{Function}{``An equation, rule, or law that assigns to each input (independent value) exactly one output (dependent value).''}{Archimedes Standards}
+\defn{Domain}{``The set of inputs accepted by a function.''}{Archimedes Standards}
+\defn{Range}{``The set of outputs produced by a function.''}{Archimedes Standards}
+\defn{Image}{The output that an input goes to. If $f(3)=10$, then 10 is the image of 3.}{}
+\end{definitions}
+
+\key{$f(3)$ means ``the output of $f$ when the input is 3''. It is \emph{not} $f\times 3$. To find $f(3)$, put 3 in place of every $x$.}
+
+\skill{Find an output: put the number in place of $x$}
+\ex{$f(x)=2x+3$. Find $f(4)$.}{
+f(x)=2x+3 & Write the rule.\\
+f(4)=2(4)+3 & Put 4 in place of $x$.\\
+=8+3 & Multiply first.\\
+=11 & The image of 4 is 11.}
+\ex{$f(x)=2x+3$. Find $f(-5)$.}{
+f(-5)=2(-5)+3 & Put $-5$ in place of $x$. Use brackets.\\
+=-10+3 & $2\times(-5)=-10$\\
+=-7 & The image of $-5$ is $-7$.}
+\ex{$g(x)=x^2-4x+1$. Find $g(-3)$.}{
+g(-3)=(-3)^2-4(-3)+1 & Every $x$ becomes $-3$.\\
+=9+12+1=22 & $(-3)^2=9$ and $-4(-3)=12$}
+\ex{$h(x)=\dfrac{x+5}{2}$. Find $h(7)$.}{
+\rule[-12pt]{0pt}{31pt}h(7)=\dfrac{7+5}{2}=\dfrac{12}{2}=6 & Work out the top first.}
+\ex{$f(x)=x^2+2x$. Find $f(a+1)$.}{
+f(a+1)=(a+1)^2+2(a+1) & Every $x$ becomes $a+1$.\\
+=a^2+2a+1+2a+2 & Expand.\\
+=a^2+4a+3 & Collect like terms.}
+
+\skill{Find an input: make an equation}
+\ex{$f(x)=4x-7$. Find $x$ if $f(x)=21$.}{
+4x-7=21 & Put the rule equal to 21.\\
+4x=28 & Add 7 to both sides.\\
+x=7 & Divide both sides by 4.\\
+\text{Check: }4(7)-7=21 & }
+\ex{$f(x)=x^2-3x$. Find the values of $x$ for which $f(x)=10$.}{
+x^2-3x=10 & Put the rule equal to 10.\\
+x^2-3x-10=0 & Make one side 0.\\
+(x-5)(x+2)=0 & $-5$ and 2 multiply to $-10$, add to $-3$.\\
+x=5\text{ or }x=-2 & Two inputs have the image 10.}
+
+\skill{Mapping diagrams: the types}
+\key{A relation is a function when \textbf{every} input has exactly \textbf{one} arrow leaving it. Two inputs may share an output.}
+\begin{center}\small
+\begin{tikzpicture}[scale=.62,>=Stealth,every node/.style={font=\small}]
+\foreach \o/\n/\t in {0/One-to-one/function,6.1/Many-to-one/function,12.2/One-to-many/not a function,18.3/Many-to-many/not a function}{
+\draw[navy,thick,fill=tint] (\o,0) ellipse (.75 and 1.75);\draw[navy,thick,fill=tint] (\o+2.8,0) ellipse (.75 and 1.75);
+\node[navy] at (\o+1.4,2.4) {\textbf{\n}};\node[orange] at (\o+1.4,-2.4) {\t};}
+\foreach \a/\b/\p/\q in {0/1/1/2,0/0/2/4,0/-1/3/6}{\node (l) at (0,\b) {\p};\node (r) at (2.8,\b) {\q};\draw[->,orange,thick] (l)--(r);}
+\node (a1) at (6.1,1){$-1$};\node (a2) at (6.1,0){1};\node (a3) at (6.1,-1){2};\node (b1) at (8.9,.6){1};\node (b2) at (8.9,-.8){4};\draw[->,orange,thick] (a1)--(b1);\draw[->,orange,thick] (a2)--(b1);\draw[->,orange,thick] (a3)--(b2);
+\node (c1) at (12.2,.6){1};\node (c2) at (12.2,-.8){2};\node (d1) at (15,1){2};\node (d2) at (15,0){3};\node (d3) at (15,-1){4};\draw[->,orange,thick] (c1)--(d1);\draw[->,orange,thick] (c1)--(d2);\draw[->,orange,thick] (c2)--(d3);
+\node (e1) at (18.3,.6){1};\node (e2) at (18.3,-.8){2};\node (f1) at (21.1,.6){5};\node (f2) at (21.1,-.8){6};\draw[->,orange,thick] (e1)--(f1);\draw[->,orange,thick] (e1)--(f2);\draw[->,orange,thick] (e2)--(f1);
+\end{tikzpicture}\end{center}
+\exfig{A mapping is $x\to 2x+1$ on the domain $\{0,1,2,3\}$. Find the range and the type of mapping.}{
+2(0)+1=1 & Image of 0\\
+2(1)+1=3 & Image of 1\\
+2(2)+1=5 & Image of 2\\
+2(3)+1=7 & Image of 3\\
+\text{range }\{1,3,5,7\} & List the outputs.\\
+\text{one-to-one} & No two inputs share an output.}{\begin{tikzpicture}[scale=.62,>=Stealth]
+\draw[navy,thick,fill=tint] (0,0) ellipse (.9 and 2.3);\draw[navy,thick,fill=tint] (3.4,0) ellipse (.9 and 2.3);\node at (1.7,2.3) {$2x+1$};
+\foreach \p/\q/\h in {0/1/1.5,1/3/.5,2/5/-.5,3/7/-1.5}{\node (l) at (0,\h) {\p};\node (r) at (3.4,\h) {\q};\draw[->,orange,thick] (l)--(r);}\end{tikzpicture}}
+\exfig{A mapping is $x\to x^2$ on the domain $\{-2,-1,0,1,2\}$. Find the range and the type of mapping.}{
+(-2)^2=4,\ \ 2^2=4 & The same image\\
+(-1)^2=1,\ \ 1^2=1 & The same image\\
+0^2=0 & \\
+\text{range }\{0,1,4\} & Write each output once.\\
+\text{many-to-one} & It is still a function.}{\begin{tikzpicture}[scale=.62,>=Stealth]
+\draw[navy,thick,fill=tint] (0,0) ellipse (.95 and 2.6);\draw[navy,thick,fill=tint] (3.4,0) ellipse (.9 and 2.6);\node at (1.7,2.4) {$x^2$};
+\foreach \p/\h in {-2/1.8,-1/.9,0/0,1/-.9,2/-1.8}{\node (p\p) at (0,\h) {$\p$};}\node (q4) at (3.4,1.3){4};\node (q1) at (3.4,-.3){1};\node (q0) at (3.4,-1.5){0};
+\draw[->,orange,thick] (p-2)--(q4);\draw[->,orange,thick] (p2)--(q4);\draw[->,orange,thick] (p-1)--(q1);\draw[->,orange,thick] (p1)--(q1);\draw[->,orange,thick] (p0)--(q0);\end{tikzpicture}}
+\ex{Which relation is a function? \ $R=\{(1,2),(2,4),(3,6)\}$, \ $S=\{(1,2),(1,3),(2,4)\}$}{
+R\text{: inputs }1,2,3 & Each input appears once.\\
+R\text{ is a function} & One output for each input\\
+S\text{: input 1 appears twice} & $1\to 2$ and $1\to 3$\\
+S\text{ is not a function} & Two outputs for one input}
+
+\skill{One function after another}
+\key{$g(f(2))$ means: find $f(2)$ first, then put that answer into $g$. Work from the inside out.}
+\ex{$f(x)=3x-1$ and $g(x)=x^2$. Find $g(f(2))$.}{
+f(2)=3(2)-1=5 & Inside first: use $f$.\\
+g(5)=5^2=25 & Put 5 into $g$.\\
+g(f(2))=25 & }
+\ex{$f(x)=3x-1$ and $g(x)=x^2$. Find $f(g(2))$.}{
+g(2)=2^2=4 & Now $g$ is inside, so $g$ is first.\\
+f(4)=3(4)-1=11 & Put 4 into $f$.\\
+f(g(2))=11 & Not 25. The order matters.}
+
+\skill{Find the rule}
+\ex{$f(x)=ax+b$, $f(1)=5$ and $f(3)=11$. Find $a$ and $b$. Then find $f(10)$.}{
+a+b=5 & From $f(1)=5$\\
+3a+b=11 & From $f(3)=11$\\
+2a=6,\quad a=3 & Subtract the first from the second.\\
+b=5-3=2 & Put $a=3$ into $a+b=5$.\\
+f(10)=3(10)+2=32 & The rule is $f(x)=3x+2$.}
+\ex{(WAEC style) A function is $f(x)=\dfrac{2x+1}{x-3}$. (a)~For which $x$ is $f(x)$ not defined? (b)~Find $x$ if $f(x)=3$.}{
+\text{(a) }x-3=0,\text{ so }x=3 & A bottom of 0 is not allowed.\\
+\rule[-12pt]{0pt}{31pt}\text{(b) }\dfrac{2x+1}{x-3}=3 & Put the rule equal to 3.\\
+2x+1=3(x-3)=3x-9 & Multiply both sides by $x-3$.\\
+x=10 & Check: $\frac{21}{7}=3$}
+\words{A mapping $x\to 2x+1$, a function $f(x)=2x+1$ and an equation $y=2x+1$ all give the same rule. The set of outputs is called the \emph{range} or the \emph{image set}.}
+
+\world{Jos, Nigeria}{thermometer}{A thermometer from America shows degrees Fahrenheit. The function $C(f)=5(f-32)\div 9$ changes the reading to degrees Celsius. On a cool morning it shows 59. What is the temperature in degrees Celsius?}{$C(59)=5(59-32)\div 9=5\times 27\div 9=15$. The temperature is 15 degrees Celsius.}
+\story{vol2/02-015}{Volume 2, entry 15}
+
+\begin{practice}
+\pr{$f(x)=5x-2$. Find $f(3)$.}{13}
+\pr{$f(x)=5x-2$. Find $f(-2)$.}{$-12$}
+\pr{$g(x)=x^2+1$. Find $g(-3)$.}{10}
+\pr{$h(x)=\dfrac{x+3}{2}$. Find $h(8)$.}{$\frac{11}{2}$}
+\pr{$f(x)=10-3x$. Find $f(4)$.}{$-2$}
+\pr{$p(x)=x^2+4x$. Find $p(-5)$.}{5}
+\pr{$f(x)=4x+1$. Find $x$ if $f(x)=21$.}{$x=5$}
+\pr{$f(x)=x^2-5x$. Find the values of $x$ for which $f(x)=14$.}{$x=7$ or $x=-2$}
+\pr{Find the range of $x\to 3x-1$ on the domain $\{0,1,2,3\}$.}{$\{-1,2,5,8\}$}
+\pr{What type of mapping is $x\to x^2$ on the domain $\{-1,1,2\}$?}{many-to-one}
+\pr{What type of mapping is $x\to x^2$ on the domain $\{1,2,3\}$?}{one-to-one}
+\pr{Is $\{(2,5),(3,5),(4,7)\}$ a function? Give a reason.}{Yes. Each input has one output.}
+\pr{Is $\{(5,2),(5,3),(7,4)\}$ a function? Give a reason.}{No. The input 5 has two outputs.}
+\pr{$f(x)=2x+5$ and $g(x)=x^2$. Find $g(f(1))$ and $f(g(1))$.}{$g(f(1))=49$; $f(g(1))=7$}
+\pr{$f(x)=x^2-x$. Find $f(a+1)$.}{$a^2+a$}
+\pr{(JAMB style) If $f(x)=2x^2-5x+3$, find $f(-1)$.}{10}
+\pr{(WAEC style) $f(x)=ax+b$, $f(2)=1$ and $f(5)=10$. Find $a$ and $b$.}{$a=3$, $b=-5$}
+\pr{(NECO style) A function is $f(x)=\dfrac{x+4}{2x-6}$. For which $x$ is it not defined? Find $x$ if $f(x)=1$.}{not defined at $x=3$; $x=10$}
+\end{practice}
