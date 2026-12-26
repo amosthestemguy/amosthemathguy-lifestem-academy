@@ -28,7 +28,7 @@ button{cursor:pointer;font-weight:700}button.go{background:var(--brick);border-c
 i.m{width:22px;height:22px;display:inline-grid;place-items:center;border:1.5px solid var(--line);font-style:normal;font-size:13px;line-height:1;flex:none}
 i.done{background:var(--fill);color:var(--onfill);border-color:var(--fill)}i.doing{background:linear-gradient(to top,var(--brick) 50%,transparent 50%);border-color:var(--brick)}i.no{border-color:transparent;color:var(--soft)}
 .sheet{background:var(--panel);margin-bottom:28px}
-.r{display:grid;grid-template-columns:minmax(210px,1fr) repeat(10,68px);border-top:1px solid var(--line);align-items:stretch}
+.r{display:grid;grid-template-columns:minmax(200px,1fr) repeat(13,64px);border-top:1px solid var(--line);align-items:stretch}
 .hd{border-top:0;border-bottom:1.5px solid var(--ink);font-size:13px;font-weight:700;line-height:1.15;position:sticky;top:0;background:var(--panel);z-index:2}.hd>*{padding:9px 3px;text-align:center;align-self:end}.hd>:first-child{text-align:left;padding-left:14px}
 .sp{border-left:1.5px solid var(--ink)}
 .ch{padding:16px 14px 8px;border-top:1.5px solid var(--ink);font-weight:800;font-size:18px}
@@ -45,7 +45,7 @@ dialog form{padding:20px clamp(16px,4vw,28px) 24px}
 .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}#msg{min-height:24px;font-weight:700;color:var(--brick);margin:8px 0 0}
 #stat{padding:14px 0;font-weight:700}
 footer{padding:8px 0 40px;color:var(--soft)}
-@media(max-width:1000px){.r{grid-template-columns:repeat(5,minmax(0,1fr));padding:4px 6px 10px}.hd{display:none}.r .n{grid-column:1/-1;padding:9px 8px}.sp{border-left:0}.c{gap:3px;padding:5px 0;align-content:start}.c em{display:block;font-size:13px;line-height:1.1;text-align:center;color:var(--soft)}.top .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1120px){.r{grid-template-columns:repeat(5,minmax(0,1fr));padding:4px 6px 10px}.hd{display:none}.r .n{grid-column:1/-1;padding:9px 8px}.sp{border-left:0}.c{gap:3px;padding:5px 0;align-content:start}.c em{display:block;font-size:13px;line-height:1.1;text-align:center;color:var(--soft)}.top .w{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.figs{grid-template-columns:1fr 1fr}.f{grid-template-columns:minmax(0,1fr) 180px}.f input{grid-column:1/-1}.ask button{padding:8px}}
 </style></head><body>
 <header class="top"><div class="w"><div><h1>Lesson tracker</h1><p>All 145 topics of Counting to Calculus, Volume 1 (the Primary 1 to JSS 3 book), in the order of the book. Record next lists the topics still to record, starting from the current lesson.</p></div>
@@ -213,7 +213,7 @@ const TOPICS=[
 ["14.7", "Experiments and Combined Events", 0]
 ];
 const CH=["First years of school, quick review", "Whole numbers", "Integers", "Expressions and equations", "Fractions", "Decimals and roots", "Ratio, rate and proportion", "Percent and money", "Graphs", "Exponents, bases and logarithms", "Factoring and simultaneous equations", "Angles, shapes and construction", "Measurement", "Trigonometry and bearings", "Data, sets and probability"];
-const K=[['sound','Sound','in'],['script','Transcript','in'],['camera','Camera video','in'],['slides','Slides','out'],['video','Finished video','out'],['thumb','Thumbnail','out'],['book','Book chapter','out'],['handbook','Handbook','out'],['youtube','YouTube','out'],['shorts','Shorts','out']];
+const K=[['sound','Sound','in'],['script','Transcript','in'],['camera','Camera video','in'],['slides','Slides','out'],['video','Finished video','out'],['thumb','Thumbnail','out'],['book','Book chapter','out'],['handbook','Handbook','out'],['youtube','YouTube','out'],['shorts','Shorts','out'],['social','Social posts','out'],['kdp','Amazon KDP','out'],['portal','Portal','out']];
 const S=[['','Still needed'],['doing','Started or draft'],['done','Done'],['no','Not needed']];
 const $=i=>document.getElementById(i),h=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),safe=u=>/^https:\/\/\S+$/i.test(u||'')?u:'';
 let db=null,L={},V={},F=[],now={},view='next',loaded=false,openId='';

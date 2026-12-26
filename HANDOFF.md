@@ -278,3 +278,6 @@ The order pages and pledge emails use these same IDs. Pledge emails list one boo
 
 ## Dictated lessons (started 24 Dec 2026)
 Amos dictates a topic and gets slides, a narrated video, captions and a thumbnail. Everything is in `lessons/`; start with `lessons/README.md`. The master document of all his dictation is in the Drive folder "Lessons from Amos (dictated)".
+
+## Counting to Calculus portal (started 26 Dec 2026)
+Login site with a page for each Volume 1 topic. Source and instructions: `sites/portal/README.md`. The lesson loop now also includes social posts, Amazon KDP and the portal, tracked in `sites/tracker/`.
