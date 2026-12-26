@@ -1,0 +1,106 @@
+\topic{10.7}{The Earth as a Sphere: Distance along a Parallel of Latitude}
+
+\begin{definitions}
+\defn{Parallel of latitude}{A circle on the Earth that joins all the places with the same latitude. Every parallel goes round the Earth in the east--west direction.}{}
+\defn{Small circle}{A circle on the Earth whose centre is \emph{not} the centre of the Earth. Every parallel except the Equator is a small circle.}{}
+\defn{Difference in longitude}{The angle between two meridians. Both east or both west: subtract. One east and one west: add.}{}
+\end{definitions}
+
+\key{The radius of the parallel of latitude $\alpha$ is $r=R\cos\alpha$. The parallels get smaller towards the poles. So a distance along a parallel always needs $\cos\alpha$.}
+\textbf{Take $R=6{,}400$ km and $\pi=\frac{22}7$ in this topic.}
+
+\skill{Radius of a parallel}
+\exfig{Find the radius of the parallel of latitude $60^\circ$N.}{
+\rule[-12pt]{0pt}{30pt}\cos 60^\circ=\dfrac rR & In the right-angled triangle, $R$ is the hypotenuse and $r$ is next to the angle of $60^\circ$ at $P$.\\
+r=6{,}400\times\cos 60^\circ & Multiply both sides by $R$.\\
+=3{,}200\text{ km} & $\cos 60^\circ=0.5$}{\begin{tikzpicture}[font=\small]
+\coordinate(O)at(0,0);\coordinate(C)at(0,1.732);\coordinate(P)at(60:2);\coordinate(E)at(2,0);\draw[navy,thick](O)circle[radius=2];\draw[navy,dashed](-2,0)--(E)node[right,font=\scriptsize]{Equator};\draw[navy,dashed](0,-2)--(0,2);\draw[orange,dashed](120:2)--(C);\draw[orange,very thick](C)--(P);\draw[navy,thick](O)--(P);\draw pic["$60^\circ$",draw=orange,thick,angle radius=12pt,angle eccentricity=1.8,font=\small]{angle=E--O--P};\draw pic["",draw=orange,thick,angle radius=10pt,angle eccentricity=1,font=\small]{angle=C--P--O};\draw pic[draw=navy,angle radius=6pt]{right angle=O--C--P};\fill[navy](P)circle[radius=1.6pt](O)circle[radius=1.4pt];\node at (59:2.25){$P$};\node[left] at (.62,1.02){$R$};\node[orange] at (.62,2.35){$r$};\draw[orange,thin](.62,2.18)--(.5,1.76);\node[below left] at (O){$O$};\end{tikzpicture}}
+\ex{Find the radius of the parallel of latitude $30^\circ$S.}{
+r=6{,}400\times\cos 30^\circ=6{,}400\times 0.8660 & Put $\alpha=30^\circ$ in $r=R\cos\alpha$. North or south makes no difference.\\
+\approx 5{,}542\text{ km} & }
+\ex{The radius of a parallel of latitude is 4,800 km. Find the latitude to 1 decimal place.}{
+\rule[-12pt]{0pt}{30pt}\cos\alpha=\frac{4{,}800}{6{,}400}=0.75 & Divide $r$ by $R$.\\
+\alpha\approx 41.4^\circ\text{, north or south} & Inverse cosine}
+
+\skill{Difference in longitude}
+\exfig{$A$ is at $20^\circ$E and $B$ is at $70^\circ$E on the same parallel. Find the difference in longitude.}{
+\theta=70^\circ-20^\circ & Both are east of Greenwich, so subtract.\\
+=50^\circ & The picture looks down on the North Pole, $N$.}{\begin{tikzpicture}[font=\small,scale=.9]
+\coordinate(N)at(0,0);\coordinate(A)at(-70:1.8);\coordinate(B)at(-20:1.8);\draw[navy,thick](N)circle[radius=1.8];\draw[navy,dashed](N)--(-90:1.8);\node[left,font=\scriptsize] at (.25,-2.02){Greenwich, $0^\circ$};\draw[navy](A)--(N)--(B);\draw[orange,very thick](A)arc[start angle=-70,end angle=-20,radius=1.8];\fill[navy](A)circle[radius=1.6pt](B)circle[radius=1.6pt](N)circle[radius=1.4pt];\node at (-66:2.1){$A$};\node at (-20:2.1){$B$};\node[above] at (N){$N$};\draw pic["$\theta$",draw=orange,thick,angle radius=15pt,angle eccentricity=1.5,font=\small]{angle=A--N--B};\end{tikzpicture}}
+\exfig{$P$ is at $15^\circ$W and $Q$ is at $75^\circ$E on the same parallel. Find the difference in longitude.}{
+\theta=15^\circ+75^\circ & One is west and one is east of Greenwich, so add.\\
+=90^\circ & }{\begin{tikzpicture}[font=\small,scale=.9]
+\coordinate(N)at(0,0);\coordinate(P)at(-105:1.8);\coordinate(Q)at(-15:1.8);\draw[navy,thick](N)circle[radius=1.8];\draw[navy,dashed](N)--(-90:1.8);\node[right,font=\scriptsize] at (-.2,-2.04){Greenwich};\draw[navy](P)--(N)--(Q);\draw[orange,very thick](P)arc[start angle=-105,end angle=-15,radius=1.8];\fill[navy](P)circle[radius=1.6pt](Q)circle[radius=1.6pt](N)circle[radius=1.4pt];\node at (-109:2.1){$P$};\node at (-15:2.1){$Q$};\node[above] at (N){$N$};\draw pic["",draw=orange,thick,angle radius=13pt,angle eccentricity=1,font=\small]{angle=P--N--Q};\node at (-52:.75){$\theta$};\end{tikzpicture}}
+\ex{Two places are at $170^\circ$E and $160^\circ$W. Find the smaller angle between their meridians.}{
+170^\circ+160^\circ=330^\circ & One east and one west: add. This is the long way round.\\
+360^\circ-330^\circ=30^\circ & If the answer is more than $180^\circ$, take it from $360^\circ$.}
+
+\skill{Distance in kilometres}
+\key{Distance along the parallel $=\dfrac{\theta}{360}\times 2\pi R\cos\alpha$, where $\theta$ is the difference in longitude.}
+\ex{Find the distance along the parallel from $A(60^\circ\text{N}, 20^\circ\text{E})$ to $B(60^\circ\text{N}, 65^\circ\text{E})$.}{
+\theta=65^\circ-20^\circ=45^\circ & Both east: subtract.\\
+\rule[-12pt]{0pt}{30pt}\frac{45}{360}\times 2\times\frac{22}7\times 6{,}400\times\cos 60^\circ & Put $\theta=45$ and $\alpha=60^\circ$ in the formula.\\
+\approx 2{,}514\text{ km} & }
+\ex{(WAEC style) Find the distance along the parallel from $(40^\circ\text{N}, 20^\circ\text{W})$ to $(40^\circ\text{N}, 16^\circ\text{E})$. Take $\cos 40^\circ=0.7660$.}{
+\theta=20^\circ+16^\circ=36^\circ & One west and one east: add.\\
+\rule[-12pt]{0pt}{30pt}\frac{36}{360}\times 2\times\frac{22}7\times 6{,}400\times 0.7660 & \\
+\approx 3{,}082\text{ km} & 3,081.5…}
+
+\skill{Distance in nautical miles}
+\key{Distance along the parallel $=60\times\theta\times\cos\alpha$ nautical miles.}
+\ex{Find the distance in nautical miles along the parallel from $(45^\circ\text{S}, 15^\circ\text{W})$ to $(45^\circ\text{S}, 45^\circ\text{E})$.}{
+\theta=15^\circ+45^\circ=60^\circ & West and east: add.\\
+60\times 60\times\cos 45^\circ=3{,}600\times 0.7071 & Put the numbers in the formula.\\
+\approx 2{,}546\text{ nautical miles} & }
+\ex{Find the distance in nautical miles along the Equator from $25^\circ$W to $35^\circ$E.}{
+\theta=25^\circ+35^\circ=60^\circ & \\
+60\times 60=3{,}600\text{ nautical miles} & On the Equator $\cos 0^\circ=1$.}
+
+\skill{Find a longitude}
+\ex{A town is 1,742 km due east of $(30^\circ\text{N}, 10^\circ\text{E})$, along the parallel. Find its longitude to the nearest degree.}{
+\rule[-12pt]{0pt}{30pt}\frac{\theta}{360}\times 2\times\frac{22}7\times 6{,}400\times 0.8660=1{,}742 & $\cos 30^\circ=0.8660$\\
+\rule[-12pt]{0pt}{30pt}\theta=\frac{1{,}742\times 360}{34{,}838}\approx 18^\circ & The whole parallel is about 34,838 km.\\
+10^\circ+18^\circ=28^\circ\text{E} & Going east from an east longitude: add.}
+\ex{A ship sails due west from $(60^\circ\text{N}, 5^\circ\text{W})$ for 1,200 nautical miles. Find its new position.}{
+60\times\theta\times 0.5=1{,}200 & $\cos 60^\circ=0.5$\\
+\theta=40^\circ & Divide by 30.\\
+5^\circ+40^\circ=45^\circ & Going west from a west longitude: add.\\
+(60^\circ\text{N},\ 45^\circ\text{W}) & }
+\ex{(NECO style) A plane flies due east from $(60^\circ\text{N}, 10^\circ\text{W})$ at 750 km/h for 5 hours. Find its new longitude to the nearest degree.}{
+750\times 5=3{,}750\text{ km} & Distance $=$ speed $\times$ time\\
+\rule[-12pt]{0pt}{30pt}\theta=\frac{3{,}750\times 360}{20{,}114}\approx 67^\circ & The whole parallel is $40{,}229\times 0.5\approx 20{,}114$ km.\\
+67^\circ-10^\circ=57^\circ\text{E} & The first $10^\circ$ reach Greenwich.}
+
+\skill{Compare two routes}
+\exfig{$A$ is at $(50^\circ\text{N}, 70^\circ\text{W})$ and $B$ is at $(50^\circ\text{N}, 110^\circ\text{E})$. Compare the route along the parallel with the route over the North Pole. Take $\cos 50^\circ=0.6428$.}{
+70^\circ+110^\circ=180^\circ & Half of the parallel\\
+\rule[-12pt]{0pt}{30pt}\dfrac12\times 40{,}229\times 0.6428 & \\
+\approx 12{,}930\text{ km} & Along the parallel\\
+40^\circ+40^\circ=80^\circ & Up $40^\circ$ to the pole and down $40^\circ$\\
+\rule[-12pt]{0pt}{30pt}\dfrac{80}{360}\times 40{,}229\approx 8{,}940\text{ km} & Over the pole. This is shorter.}{\begin{tikzpicture}[font=\small]
+\coordinate(O)at(0,0);\draw[navy,thick](O)circle[radius=1.9];\draw[navy,dashed](-1.9,0)--(1.9,0)node[right,font=\scriptsize]{Equator};\draw[orange,very thick](50:1.9)arc[start angle=50,end angle=130,radius=1.9];\draw[navy](50:1.9)--(O)--(130:1.9);\draw[side,thick](0,1.4555)ellipse[x radius=1.2213,y radius=.17];\fill[navy](50:1.9)circle[radius=1.6pt](130:1.9)circle[radius=1.6pt](O)circle[radius=1.4pt];\node at (131:2.17){$A$};\node at (49:2.17){$B$};\node[above] at (0,1.9){N};\draw[orange,thick](50:.7)arc[start angle=50,end angle=130,radius=.7];\node at (0,.95){$80^\circ$};\node[below] at (O){$O$};\end{tikzpicture}}
+
+\world{N'Djamena, Chad}{world-map}{Kano, in Nigeria, is at about $(12^\circ\text{N}, 8.5^\circ\text{E})$. N'Djamena is at about $(12^\circ\text{N}, 15^\circ\text{E})$. How far apart are they along the parallel?}{$\theta=15^\circ-8.5^\circ=6.5^\circ$ and $\cos 12^\circ=0.9781$. Distance: $\frac{6.5}{360}\times 2\times\frac{22}7\times 6{,}400\times 0.9781\approx 710$ km.}
+\storynote{In 1569 Gerardus Mercator made a map for sailors. A ship that keeps one compass direction goes along a straight line on his map. To do this he had to draw every parallel as long as the Equator. That is why Greenland looks as big as Africa on it. Africa is really about 14 times as big.}{Many maps on phones still use a form of Mercator's map.}
+
+\begin{practice}
+\pr{Find the radius of the parallel of latitude $45^\circ$N to the nearest km.}{4,525 km}
+\pr{Find the radius of the parallel of latitude $75^\circ$S to the nearest km.}{1,656 km}
+\pr{The radius of a parallel of latitude is 3,840 km. Find the latitude to 1 decimal place.}{$53.1^\circ$N or S}
+\pr{Find the difference in longitude between $(20^\circ\text{N}, 15^\circ\text{W})$ and $(20^\circ\text{N}, 40^\circ\text{E})$.}{$55^\circ$}
+\pr{Find the difference in longitude between $(10^\circ\text{S}, 12^\circ\text{E})$ and $(10^\circ\text{S}, 57^\circ\text{E})$.}{$45^\circ$}
+\pr{Find the smaller angle between the meridians $175^\circ$E and $165^\circ$W.}{$20^\circ$}
+\pr{The picture looks down on the North Pole. Write the longitudes of $P$ and $Q$. Find angle $PNQ$.\par{\centering\begin{tikzpicture}[font=\small,scale=.85]
+\coordinate(N)at(0,0);\coordinate(G)at(-90:1.8);\coordinate(P)at(-120:1.8);\coordinate(Q)at(-35:1.8);\draw[navy,thick](N)circle[radius=1.8];\draw[navy,dashed](N)--(G);\node[right,font=\scriptsize] at (-.35,-2.04){Greenwich, $0^\circ$};\draw[navy](P)--(N)--(Q);\fill[navy](P)circle[radius=1.6pt](Q)circle[radius=1.6pt](N)circle[radius=1.4pt];\node at (-122:2.1){$P$};\node at (-35:2.1){$Q$};\node[above] at (N){$N$};\draw[orange,thick](-90:.55)arc[start angle=-90,end angle=-35,radius=.55];\node at (-62:1.02){$55^\circ$};\draw[orange,thick](-120:.8)arc[start angle=-120,end angle=-90,radius=.8];\node at (-105:1.32){$30^\circ$};\end{tikzpicture}\par}}{$P$: $30^\circ$W, $Q$: $55^\circ$E; $85^\circ$}
+\pr{Find the distance in nautical miles along the parallel from $(60^\circ\text{N}, 10^\circ\text{E})$ to $(60^\circ\text{N}, 50^\circ\text{E})$.}{1,200 nautical miles}
+\pr{Two places on latitude $45^\circ$N differ in longitude by $30^\circ$. Find the distance between them along the parallel in nautical miles.}{1,273 nautical miles}
+\pr{Find the distance in nautical miles along the Equator from $18^\circ$W to $22^\circ$E.}{2,400 nautical miles}
+\pr{Find the distance in km along the parallel from $(60^\circ\text{S}, 0^\circ)$ to $(60^\circ\text{S}, 90^\circ\text{E})$.}{5,029 km}
+\pr{Find the distance in km along the parallel from $(40^\circ\text{N}, 20^\circ\text{W})$ to $(40^\circ\text{N}, 40^\circ\text{E})$. Take $\cos 40^\circ=0.7660$.}{5,136 km}
+\pr{Find the length of the whole parallel of latitude $40^\circ$S in km. Take $\cos 40^\circ=0.7660$.}{30,815 km}
+\pr{A town is 1,676 km due east of $(60^\circ\text{N}, 12^\circ\text{E})$ along the parallel. Find its longitude to the nearest degree.}{$42^\circ$E}
+\pr{A ship sails due west along the Equator from $5^\circ$E for 1,500 nautical miles. Find its new longitude.}{$20^\circ$W}
+\pr{(WAEC style) $A$ is at $(60^\circ\text{N}, 80^\circ\text{W})$ and $B$ is at $(60^\circ\text{N}, 100^\circ\text{E})$. Find the distance along the parallel and the distance over the North Pole. Which is shorter?}{10,057 km, 6,705 km; over the pole}
+\pr{(NECO style) A plane flies due east from $(60^\circ\text{N}, 10^\circ\text{W})$ at 800 km/h for 4 hours. Find its new longitude to the nearest degree.}{$47^\circ$E}
+\pr{(JAMB style) A parallel of latitude is half as long as the Equator. Find its latitude.}{$60^\circ$N or S}
+\end{practice}

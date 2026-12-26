@@ -1,0 +1,97 @@
+\input{exams/envsci/env}
+\topic{1.1}{Living Things Together}
+
+\begin{definitions}
+\defn{Ecosystem}{All the living things in a place, together with the nonliving things around them, such as water, soil and sunlight.}{}
+\defn{Biotic and abiotic}{Biotic means living or once living. Abiotic means never living.}{}
+\defn{Symbiosis}{A close, long-lasting relationship between two species.}{}
+\defn{Competition}{Two living things need the same limited resource, such as food, light or space.}{}
+\defn{Resource partitioning}{Species that need the same resource use it at different times, in different places or in different ways.}{}
+\end{definitions}
+
+\key{For any relationship, ask one question for each species: is it helped ($+$), harmed ($-$), or neither ($0$)? The pair of signs names the relationship.}
+
+\pic{\renewcommand{\arraystretch}{1.25}\small\begin{tabular}{lccl}\toprule \textbf{Relationship}&\textbf{Species 1}&\textbf{Species 2}&\textbf{Example}\\\midrule
+Predation&$+$&$-$&A lynx eats a hare.\\ Mutualism (symbiosis)&$+$&$+$&A bee takes nectar and carries pollen.\\ Commensalism (symbiosis)&$+$&$0$&A bird nests in a tree.\\ Parasitism (symbiosis)&$+$&$-$&A tick feeds on a deer.\\ Competition&$-$&$-$&Two plants need the same water.\\\bottomrule\end{tabular}}
+
+\skill{Name the relationship}
+\bx{Clownfish live among the arms of a sea anemone. The arms sting other fish, so the clownfish is safe. The clownfish chases away fish that eat the anemone. Name the relationship.}{
+Clownfish: helped ($+$) & Its enemies cannot reach it.\\
+Anemone: helped ($+$) & The fish that would eat it are chased away.\\
+Both live together for a long time. & A close, lasting relationship is symbiosis.\\
+Mutualism & $+$ and $+$ is mutualism.}
+\bx{A tapeworm lives in the gut of a pig and takes food from it. Name the relationship.}{
+Tapeworm: helped ($+$) & It gets food and shelter.\\
+Pig: harmed ($-$) & It loses food.\\
+The pig usually lives on. & A parasite lives on or in its host. It usually does not kill the host quickly.\\
+Parasitism & $+$ and $-$, with one living on the other}
+\bx{Barnacles ride on a whale and catch food from the water. The whale is not helped and not harmed.}{
+Barnacle $+$, whale $0$ & \\ Commensalism & One gains. The other is not changed.}
+\bx{How is a predator different from a parasite? Both are $+$ and $-$.}{
+A predator kills and eats its prey. & A hawk eats many mice in its life.\\
+A parasite feeds on a living host. & One host may feed it for months.}
+
+\skill{Competition and sharing}
+\bx{Five kinds of small birds eat insects in the same spruce tree. One feeds at the top, one near the trunk, one at the branch tips. How do they all live there?}{
+They need the same food. & Insects are the shared, limited resource.\\
+Each kind feeds in a different place. & So they do not often meet.\\
+This is resource partitioning. & It lowers competition. All of the species can stay.}
+\bx{Hawks hunt in the day. Owls hunt at night. Both eat mice. What is shared, and how?}{
+Shared: the mice & The same resource\\
+Divided by time & Partitioning can be by time, by place or by body shape.}
+\bfig[.4]{Two kinds of one-celled animals are grown alone, then together, with the same food. Read the graph.}{
+Alone, both grow well. & The food is enough for one kind. (Not drawn here)\\
+Together, A stays high. & Read the solid line on day 16: about 60.\\
+Together, B falls to 0. & The dashed line reaches the bottom.\\
+A is the better competitor. & Two species cannot use one limited resource in exactly the same way for long. One is pushed out.}{\begin{tikzpicture}\begin{axis}[es,width=5.8cm,height=4.4cm,xlabel={day},ylabel={number in each mL},ymax=80,xmin=0,xmax=17,xtick={0,4,...,16}]\addplot[c2,smooth] coordinates{(0,3)(4,22)(8,45)(12,56)(16,60)};\addplot[c4,dashed,smooth] coordinates{(0,3)(4,20)(8,22)(12,8)(16,0)};\node[c2,font=\scriptsize] at (axis cs:12,66){A};\node[c4,font=\scriptsize] at (axis cs:9.6,27){B};\end{axis}\end{tikzpicture}}
+\bx{Competition can be inside one species or between two species. Sort these. \ (1)~Two male deer fight for one female. \ (2)~A squirrel and a jay both want the same acorns.}{
+(1) Within one species & This is \emph{intraspecific} competition. \emph{Intra} means inside.\\
+(2) Between two species & This is \emph{interspecific} competition. \emph{Inter} means between.}
+
+\skill{Predators and prey over time}
+\bfig[.4]{The graph shows hares and lynx. Which line changes first? Why?}{
+The hares rise first. & Look at the first high point: year 2 for hares.\\
+The lynx rise later. & Their high point is year 4. More food lets more kittens live.\\
+Then the hares fall. & Many lynx eat many hares.\\
+Then the lynx fall. & Now there is little food. The cycle begins again.}{\begin{tikzpicture}\begin{axis}[es,width=5.8cm,height=4.4cm,xlabel={year},ylabel={number (thousands)},ymax=100,xmin=0,xmax=20,xtick={0,4,...,20}]\addplot[c2,domain=0:20,samples=120]{50+32*cos(deg((x-2)*2*pi/10))};\addplot[c4,dashed,domain=0:20,samples=120]{28+16*cos(deg((x-4)*2*pi/10))};\node[c2,font=\scriptsize] at (axis cs:2,90){hares};\node[c4,font=\scriptsize] at (axis cs:4.9,53){lynx};\end{axis}\end{tikzpicture}}
+\bx{A student counts seedlings in 10 plots with a fence that keeps deer out, and in 10 open plots. Name the parts of the experiment.}{
+Independent variable: fence or no fence & This is what the student changes.\\
+Dependent variable: number of seedlings & This is what the student measures.\\
+Control group: the open plots & They show what happens normally.\\
+Kept the same: soil, plot size, light & Then only the fence can cause a difference.}
+\bx{(Exam style) The fenced plots have 42 seedlings on average. The open plots have 15. What can the student claim, and what is the reason?}{
+Claim: deer lower the number of seedlings. & Say what the independent variable did.\\
+Evidence: 15 is less than 42. & Quote the numbers.\\
+Reason: deer eat young plants. & A full answer has a claim, evidence and a reason.}
+
+\fixes{Too many deer eat a young forest}{
+Bring back a natural predator, such as the wolf. & Ranchers can lose animals. Many programs pay them for each loss.\\
+Allow a planned hunt, with a limit. & It must be repeated. People must agree on the number.\\
+Put fences around young trees. & Fences cost money and need repair.}
+\world{Sea otters, North Pacific coast}{fish}{Sea otters eat sea urchins. Urchins eat kelp, a giant seaweed. Hunters once killed most of the otters. What happened to the kelp? What helped?}{With few otters, there were many urchins. They ate the kelp forests down. A 1911 treaty and later laws protected the otters. Where otters returned, kelp grew back.}
+\storynote{In the 1950s Robert MacArthur watched five kinds of warblers feed in the same spruce trees in the northeastern United States. He timed how long each bird spent in each part of the tree. Each kind used a different part.}{Farmers plant flowers near crops to draw insects that eat pests. They put a predator and prey relationship to work.}
+
+\begin{practice}
+\pr{What do we call the nonliving parts of an ecosystem?}{abiotic}
+\pr{Name the relationship: both species are helped.}{mutualism}
+\pr{Name the relationship: one is helped, the other is not changed.}{commensalism}
+\pr{A flea lives on a dog and drinks its blood. Name the relationship.}{parasitism}
+\pr{Is soil water biotic or abiotic?}{abiotic}
+\pr{Two trees shade each other. Which signs fit, and what is the name?}{$-$ and $-$; competition}
+\pr{In a predator and prey cycle, which population usually rises first?}{the prey}
+\pr{Fungi on plant roots give the plant water and get sugar. Name the relationship.}{mutualism}
+\pr{What is it called when species share a resource by using it at different times?}{resource partitioning}
+\pr{A fertilizer test uses 5 pots with fertilizer and 5 pots without. Which pots are the control?}{the 5 pots without fertilizer}
+\pr{Two robins fight over one nest place. Is this intraspecific or interspecific?}{intraspecific}
+\pr{Wolves return to a valley and elk numbers fall. What will likely happen to the young trees that elk eat? Give a reason.}{More young trees live, because fewer elk eat them.}
+\pr{Which pair shows mutualism? \opts{an orchid that grows on a branch and does not change the tree}{a leech on a turtle}{ants that guard a tree that feeds them}{a lion and a zebra}}{C. Both the ants and the tree gain.}
+\pr{Which is an abiotic factor in a pond? \opts{water temperature}{algae}{bacteria}{dead leaves}}{A. Dead leaves were once living, so they are biotic.}
+\pr{Two species need exactly the same limited food in the same place at the same time. The most likely result is that \opts{they become one species}{one species is pushed out}{the food supply doubles}{both species grow faster}}{B}
+\pr{Lions and leopards live in the same grassland. Leopards pull their food up into trees and hunt smaller animals. This is an example of \opts{mutualism}{parasitism}{commensalism}{resource partitioning}}{D}
+\pr{Snakes that eat rats are removed from a farm area. The most likely first change is \opts{more rats}{more hawks that eat only snakes}{fewer rats}{more snakes}}{A. The predator is gone.}
+\pr{In a test of light on plant growth, which should be kept the same in all pots? \opts{the mass of the plants at the end}{the amount of light}{the amount of water}{the height of the plants at the end}}{C. Light is the independent variable. Height and mass are measured.}
+\pr{A cattle egret walks beside a cow. It eats insects that the cow stirs up. The cow is not changed. The signs are \opts{$-$ and $-$}{$+$ and $0$}{$+$ and $+$}{$+$ and $-$}}{B}
+\pr{In a graph of a predator and its prey, the predator's high point comes \opts{always at the same time}{only once}{before the prey's high point}{after the prey's high point}}{D. More food must come first.}
+\pr{Which is the best evidence that two bird species share a resource by place? \opts{both eat the same insect}{both have the same number of eggs}{one is larger than the other}{one feeds only high in the tree, and the other only near the ground}}{D}
+\pr{Which statement about parasites is correct? \opts{They make their own food.}{They help the host.}{They usually keep the host alive while they feed.}{They always kill the host at once.}}{C}
+\end{practice}

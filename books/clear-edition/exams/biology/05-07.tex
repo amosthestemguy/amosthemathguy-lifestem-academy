@@ -1,0 +1,97 @@
+\input{exams/biology/bio}
+\topic{5.7}{The Chi-Square Test}
+
+\begin{definitions}
+\defn{Null hypothesis}{The statement that only chance made the counts differ from what was expected.}{}
+\defn{Observed ($o$)}{What you counted. \emph{Expected} ($e$) is what the hypothesis predicts.}{}
+\defn{Degrees of freedom}{The number of groups minus 1.}{}
+\defn{Critical value}{The number in the table that $\chi^2$ must pass before you reject the null hypothesis.}{}
+\defn{$p$-value}{The chance of a difference this large, or larger, if the null hypothesis is true.}{}
+\end{definitions}
+
+\key{$\displaystyle\chi^2=\sum\frac{(o-e)^2}{e}$. \ Larger than the critical value: reject the null hypothesis. Smaller: fail to reject it. We use $p=0.05$ unless told otherwise.}
+
+\skill{The table and the steps}
+\bx{Use this table for the whole lesson. Find the critical value for 3 groups at $p=0.05$.
+\dt{\begin{tabular}{@{}l*{8}{c}@{}}\toprule degrees of freedom&1&2&3&4&5&6&7&8\\\midrule $p=0.05$&3.84&5.99&7.81&9.49&11.07&12.59&14.07&15.51\\$p=0.01$&6.63&9.21&11.34&13.28&15.09&16.81&18.48&20.09\\\bottomrule\end{tabular}}}{
+Degrees of freedom: $3-1=2$ & Groups minus 1\\
+Critical value: 5.99 & Row $p=0.05$, column 2}
+\bx{A coin lands heads 58 times and tails 42 times. Is it fair?}{
+Null: the coin is fair. Any difference is chance. & Write it first.\\
+Expected: 50 and 50 & $100\div2$\\
+$\dfrac{(58-50)^2}{50}=\dfrac{64}{50}=1.28$ & Heads: observed minus expected, square, divide by expected\\
+$\dfrac{(42-50)^2}{50}=\dfrac{64}{50}=1.28$ & Tails\\
+$\chi^2=1.28+1.28=2.56$ & Add.\\
+$2.56<3.84$ & 2 groups, so 1 degree of freedom\\
+Fail to reject. & The data fit a fair coin. This does not \emph{prove} it is fair.}
+
+\skill{One trait}
+\bx{$Tt\times Tt$ gives 290 tall and 110 short. Does it fit $3:1$?}{
+Total 400. Expected: 300 and 100 & $\frac34\times400$ and $\frac14\times400$\\
+\begin{tabular}{@{}lcccc@{}}&$o$&$e$&$o-e$&$\frac{(o-e)^2}{e}$\\tall&290&300&$-10$&0.333\\short&110&100&10&1.000\end{tabular} & A table keeps the work in order. Always use counts, never percents.\\
+$\chi^2=1.333$ & Add the last column.\\
+$1.333<3.84$: fail to reject & The data fit $3:1$.}
+\bx{A cross should give $1:1$. The counts are 70 and 30. Test it.}{
+Expected: 50 and 50 & \\
+$\dfrac{20^2}{50}+\dfrac{20^2}{50}=8+8=16$ & \\
+$16>3.84$: reject & Something other than chance is at work. It also passes 6.63, so $p<0.01$.}
+
+\skill{Two traits}
+\bx{$RrYy\times RrYy$ gives 315, 108, 101 and 32 peas. Does it fit $9:3:3:1$?}{
+Total 556. $556\div16=34.75$ & One share\\
+Expected: 312.75, 104.25, 104.25, 34.75 & Times 9, 3, 3, 1\\
+$\dfrac{2.25^2}{312.75}=0.016$ \quad $\dfrac{3.75^2}{104.25}=0.135$ & \\
+$\dfrac{(-3.25)^2}{104.25}=0.101$ \quad $\dfrac{(-2.75)^2}{34.75}=0.218$ & \\
+$\chi^2=0.470$ & Add the four.\\
+$0.470<7.81$: fail to reject & 4 groups, so 3 degrees of freedom. The fit is very good. These are Mendel's own counts.}
+\bx{A test cross gives 412, 408, 92 and 88. Test for independent assortment.}{
+Expected: 250 each & $1000\div4$\\
+$\dfrac{162^2+158^2+158^2+162^2}{250}=409.7$ & All have the same bottom, so add the tops first.\\
+$409.7>7.81$: reject & The genes are linked.}
+
+\skill{Beyond genetics}
+\bx{Pill bugs can go to a wet side or a dry side. After 10 minutes, 34 are on the wet side and 16 on the dry side. Do they choose?}{
+Null: no choice. Expected 25 and 25 & \\
+$\dfrac{9^2}{25}+\dfrac{9^2}{25}=3.24+3.24=6.48$ & \\
+$6.48>3.84$: reject & At $p=0.05$ the bugs prefer the wet side.\\
+$6.48<6.63$ & At $p=0.01$ we would not reject.}
+\bx{Birds visit four feeders: 30, 24, 14, 12 visits. Do they prefer any?}{
+Expected: $80\div4=20$ each & \\
+$\dfrac{100+16+36+64}{20}=\dfrac{216}{20}=10.8$ & \\
+$10.8>7.81$: reject & Visits are not equal by chance alone.}
+
+\skill{Say it the right way}
+\bx{A student writes, ``$\chi^2$ is small, so we accept that the hypothesis is true.'' Fix this.}{
+``We fail to reject the null hypothesis.'' & Small $\chi^2$ means the data do not disagree with it.\\
+It is not proved. & More data could change the result.}
+\bx{(Exam style) A cross predicts $3:1$. A lab counts 84 dark and 16 light mice. Give the null hypothesis, $\chi^2$ and a conclusion.}{
+Null: the difference from $3:1$ is only chance. & \\
+Expected: 75 and 25 & \\
+$\dfrac{81}{75}+\dfrac{81}{25}=1.08+3.24=4.32$ & \\
+$4.32>3.84$: reject & The data do not fit $3:1$. Perhaps some light mice die before birth.}
+
+\world{Accra, Ghana}{honeybee}{Suppose a beekeeper sets out blue, white and red plates with the same sugar water. Bees visit them 48, 42 and 30 times. Do bees show a preference at $p=0.05$?}{Expected 40 each. $\chi^2=\frac{64+4+100}{40}=4.2$. With 2 degrees of freedom the critical value is 5.99. Fail to reject: this could be chance. Count more visits.}
+\storynote{Karl Pearson of England published the chi-square test in 1900. It was one of the first tools to say how far a result can stray by chance.}{Drug companies, phone makers and election offices all use tests like this one.}
+
+\begin{practice}
+\pr{How many degrees of freedom are there for 5 groups?}{4}
+\pr{Find the critical value for 4 groups at $p=0.05$.}{7.81}
+\pr{Find the critical value for 2 groups at $p=0.01$.}{6.63}
+\pr{A cross of 200 young should give $3:1$. Find the expected counts.}{150 and 50}
+\pr{A cross of 320 young should give $9:3:3:1$. Find the expected counts.}{180, 60, 60, 20}
+\pr{Observed 60 and 40, expected 50 and 50. Find $\chi^2$.}{4.0}
+\pr{Observed 60 and 40, expected 50 and 50. Reject at $p=0.05$?}{yes, $4.0>3.84$}
+\pr{Observed 160 and 40, expected 150 and 50. Find $\chi^2$.}{2.67}
+\pr{Observed 28, 50, 22 with expected $1:2:1$. Find $\chi^2$.}{0.72}
+\pr{Counts 30, 20, 25, 25 with equal numbers expected. Find $\chi^2$.}{2.0}
+\pr{A test gives $\chi^2=9.8$ with 2 degrees of freedom. Reject at $p=0.05$?}{yes, $9.8>5.99$}
+\pr{A test gives $\chi^2=5.1$ with 3 degrees of freedom. Reject at $p=0.05$?}{no, $5.1<7.81$}
+\pr{A small chi-square value means that the data \opts{are wrong}{have no units}{prove the hypothesis}{are close to what was expected}}{D}
+\pr{A test has $\chi^2=8.5$ and 1 degree of freedom. The best conclusion is to \opts{reject the null at $p=0.01$}{collect no more data because the null is true}{fail to reject the null at $p=0.05$}{accept the null}}{A}
+\pr{Which null hypothesis fits a test of whether snails choose shade? \opts{Snails prefer sun.}{Snails prefer shade.}{Snails go to sun and shade equally.}{Shade makes snails grow.}}{C}
+\pr{Why must counts be used and not percents? \opts{Percents cannot be squared.}{The size of the sample matters.}{Counts are always equal.}{Percents are always wrong.}}{B}
+\pr{A $9:3:3:1$ cross gives $\chi^2=12$. With a critical value of 7.81, the genes may be \opts{linked}{on the Y chromosome}{independent}{dominant}}{A}
+\pr{Observed 45 and 55, expected 50 and 50. $\chi^2$ equals \opts{0.5}{1.0}{5.0}{10}}{B}
+\pr{The critical value rises as \opts{the counts get closer}{the number of groups rises}{$p$ gets larger}{the sample gets smaller}}{B}
+\pr{Two students flip coins. Student 1 gets 6 heads in 10. Student 2 gets 600 heads in 1000. Who can reject a fair coin? \opts{only Student 1}{neither}{both}{only Student 2}}{D. $\chi^2$ is 0.4 and 40.}
+\end{practice}

@@ -1,0 +1,81 @@
+\input{exams/chemistry/macros}
+\topic{7.3}{Le Chatelier's Principle}
+
+\begin{definitions}
+\defn{Le Chatelier's principle}{When you change a system at equilibrium, it moves in the direction that partly undoes the change.}{}
+\defn{Shift to the right}{More products form.}{}
+\defn{Shift to the left}{More reactants form.}{}
+\end{definitions}
+
+\key{First ask: did $Q$ change or did $K$ change? Only \textbf{temperature} changes $K$.\\
+If $Q<K$ it moves right. If $Q>K$ it moves left.}
+
+{\small\begin{center}\renewcommand{\arraystretch}{1.15}\begin{tabular}{|l|l|c|}\hline
+\textbf{Change}&\textbf{Direction}&\textbf{$K$}\\\hline
+add a substance&away from it&same\\
+remove a substance&toward it&same\\
+smaller volume (higher pressure)&toward fewer moles of gas&same\\
+higher temperature&toward the endothermic direction&changes\\
+catalyst, or a gas that does not react at constant volume&no shift&same\\\hline\end{tabular}\end{center}}
+
+\skill{Add or remove a substance}
+\exw{\ce{N2 + 3H2 <=> 2NH3}. What happens when \ce{H2} is added? When \ce{NH3} is removed?}{
+Add \ce{H2}: shifts right & \ce{H2} is at the bottom of $Q$. $Q$ becomes smaller than $K$, so more \ce{NH3} forms.\\
+Remove \ce{NH3}: shifts right & The top of $Q$ is smaller, so $Q<K$ again.}
+\exwfig{\ce{H2} is added at the time shown. Read the graph.}{
+\ce{H2}: jumps up, then falls & Some of the new \ce{H2} is used. It ends higher than before.\\
+\ce{N2}: falls & It is used with the \ce{H2}.\\
+\ce{NH3}: rises & At the end $Q=K$ again, with new amounts.}{\begin{tikzpicture}\begin{axis}[width=6.1cm,height=5cm,axis lines=left,xmin=0,xmax=10,ymin=0,ymax=6.3,xtick={3},xticklabels={\ce{H2} added},ytick=\empty,xlabel={time},ylabel={concentration},label style={font=\scriptsize},tick label style={font=\scriptsize}]\addplot[navy,thick] coordinates{(0,3)(3,3)(3,5.5)};\addplot[navy,thick,domain=3:10,samples=40]{4+1.5*exp(-(x-3))};\addplot[orange,thick] coordinates{(0,1)(3,1)};\addplot[orange,thick,domain=3:10,samples=40]{2-exp(-(x-3))};\addplot[side,thick] coordinates{(0,1.7)(3,1.7)};\addplot[side,thick,domain=3:10,samples=40]{1.2+.5*exp(-(x-3))};\node[font=\scriptsize] at (axis cs:8.8,4.5){\ce{H2}};\node[font=\scriptsize] at (axis cs:8.8,2.5){\ce{NH3}};\node[font=\scriptsize] at (axis cs:8.8,.75){\ce{N2}};\end{axis}\end{tikzpicture}}
+\exw{\ce{CaCO3(s) <=> CaO(s) + CO2(g)}. What happens when more \ce{CaCO3} is added?}{
+Nothing & A pure solid is not in $Q$, so $Q$ still equals $K$.}
+
+\skill{Change the volume}
+\exw{\ce{N2O4(g) <=> 2NO2(g)}. The volume is made half as large. Which way does it shift?}{
+Moles of gas: 1 left, 2 right & Count only gases.\\
+Shifts left, to fewer moles & Fewer particles make less pressure.\\
+Check: both concentrations double & $Q=\frac{(2[\ce{NO2}])^2}{2[\ce{N2O4}]}=2K$, so $Q>K$: left.}
+\exw{\ce{H2 + I2 <=> 2HI} (gases). The volume is made half as large. What happens?}{
+No shift & 2 moles on each side. $Q$ does not change.}
+\exw{Helium is added to \ce{N2O4 <=> 2NO2} at constant volume. What happens?}{
+No shift & The total pressure rises, but the concentrations of \ce{N2O4} and \ce{NO2} are the same.}
+\exw{A solution of \ce{HF <=> H+ + F-} is diluted. Which way does it shift?}{
+Right & Water makes all concentrations smaller. The system moves to the side with more dissolved particles.}
+
+\skill{Change the temperature}
+\exw{\ce{N2 + 3H2 <=> 2NH3}, $\Delta H=-92$ kJ. It is heated. What happens to the amount of \ce{NH3} and to $K$?}{
+Write heat as a product. & Exothermic: \ce{N2 + 3H2 <=> 2NH3} $+$ heat\\
+Shifts left & Adding heat is like adding a product.\\
+Less \ce{NH3}, $K$ is smaller & For an endothermic reaction, heating makes $K$ larger.}
+\exwfig{(Exam style) \ce{N2O4} has no color and \ce{NO2} is brown. A tube is pale in ice and dark brown in hot water. Is \ce{N2O4 <=> 2NO2} endothermic or exothermic?}{
+Hot: more \ce{NO2} & Heating shifted it to the right.\\
+Endothermic & Heat acts like a reactant, so $\Delta H>0$. We also know that breaking the \ce{N-N} bond takes energy.}{\begin{tikzpicture}[font=\scriptsize]\beaker{0}{0}{navy!12}{1}\beaker{2.1}{0}{navy!12}{1}\fill[orange!12] (-.2,.2) rectangle (.2,1.9);\draw[thick,navy] (-.2,2)--(-.2,.2)--(.2,.2)--(.2,2);\fill[orange!85] (1.9,.2) rectangle (2.3,1.9);\draw[thick,navy] (1.9,2)--(1.9,.2)--(2.3,.2)--(2.3,2);\node at (0,-.25){ice, 0 \textdegree C};\node at (2.1,-.25){hot, 90 \textdegree C};\end{tikzpicture}}
+\exw{(Exam style) An iron catalyst is added to the \ce{NH3} reaction at equilibrium. Does it make more \ce{NH3}?}{
+No & It makes both directions faster by the same factor. Equilibrium comes sooner, but it is the same equilibrium.}
+
+\world{Making ammonia in India}{factory}{\ce{N2 + 3H2 <=> 2NH3}, exothermic. The plant uses about 200 atm and 450 degrees Celsius. Why high pressure? Why not a low temperature?}{High pressure shifts it right, to fewer moles of gas ($4\to2$). A low temperature would give more \ce{NH3}, but too slowly. 450 degrees is a middle way, and the plant removes \ce{NH3} all the time.}
+\storynote{Henri Le Chatelier of France studied cement and the reactions in hot furnaces. He stated his principle in the 1880s to help factories stop wasting fuel.}{Your blood uses this principle: \ce{CO2 + H2O <=> H2CO3 <=> H+ + HCO3-}. When you breathe fast, \ce{CO2} leaves and \ce{H+} falls.}
+
+\begin{practice}
+\pr{\ce{2SO2 + O2 <=> 2SO3}. \ce{O2} is added. Which way does it shift?}{right}
+\pr{In problem 1, \ce{SO3} is added. Which way does it shift?}{left}
+\pr{In problem 1, the volume is made larger. Which way does it shift?}{left, to more moles of gas}
+\pr{Problem 1 is exothermic. It is heated. What happens to $K$?}{$K$ becomes smaller.}
+\pr{\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}. More carbon is added. What happens?}{no shift}
+\pr{In problem 5, the pressure is raised by a smaller volume. Which way does it shift?}{left}
+\pr{\ce{CO + H2O <=> CO2 + H2} (all gases). The volume is halved. What happens?}{no shift}
+\pr{\ce{PCl5(g) <=> PCl3(g) + Cl2(g)} is endothermic. Name two changes that make more \ce{Cl2}.}{Heat it, or make the volume larger. (Adding \ce{PCl5} also works.)}
+\pr{\ce{AgCl(s) <=> Ag+ + Cl-}. \ce{NaCl} is added. What happens to $[\ce{Ag+}]$?}{It falls. The shift is to the left.}
+\pr{\ce{HF <=> H+ + F-}. \ce{NaOH} is added. Which way does it shift? Why?}{Right. \ce{OH-} removes \ce{H+}.}
+\pr{\ce{[Co(H2O)6]^2+ + 4Cl- <=> [CoCl4]^2- + 6H2O} goes from pink to blue when heated. Is it endothermic?}{yes}
+\pr{$K$ is 0.50 at 300 K and 8.0 at 400 K. Is the reaction exothermic or endothermic?}{endothermic}
+\pr{Which change makes a new value of $K$? \opts{adding a catalyst}{heating}{adding a reactant}{changing the volume}}{B}
+\pr{For which reaction does a smaller volume give more product? \opts{\ce{2NO + O2 <=> 2NO2}}{\ce{H2 + Cl2 <=> 2HCl}}{\ce{2HI <=> H2 + I2}}{\ce{N2O4 <=> 2NO2}}}{A: 3 moles to 2 moles}
+\pr{Just after reactant is added at equilibrium, \opts{$K$ rises}{$Q=K$}{$Q<K$}{$Q>K$}}{C}
+\pr{Argon is added to a gas equilibrium at constant volume. The result is \opts{a larger $K$}{a shift to more moles}{a shift to fewer moles}{no shift}}{D}
+\pr{In an exothermic reaction, the highest amount of product at equilibrium comes at \optsl{low temperature}{high temperature}{any temperature}{the temperature of the catalyst}}{A}
+\pr{After a product is removed and equilibrium comes back, \optsl{$K$ is smaller}{all amounts are as before}{$K$ is larger}{$K$ is the same and there is less reactant}}{D}
+\pr{A bottle of soda is opened. \ce{CO2(aq) <=> CO2(g)} shifts \optsl{left, because it gets warm}{right, because the pressure of \ce{CO2} falls}{left, because the pressure falls}{not at all}}{B}
+\pr{A catalyst added at equilibrium changes \opts{the amounts}{only the reverse rate}{both rates equally}{only the forward rate}}{C}
+\pr{The volume of \ce{2A(g) <=> B(g)} is halved. Right after the change $Q$ is \opts{$K$}{$\frac12K$}{$2K$}{$\frac14K$}}{B: $\frac{2}{2^2}=\frac12$}
+\pr{Which change makes both the yield and the rate of \ce{N2 + 3H2 <=> 2NH3} larger? \opts{higher pressure}{higher temperature}{lower pressure}{lower temperature}}{A}
+\end{practice}

@@ -1,0 +1,96 @@
+\topic{14.5}{Sets and Venn Diagrams}
+
+\begin{definitions}
+\defn{Set}{``A collection of distinct objects, considered as an object in its own right.'' We write it inside $\{\;\}$.}{Archimedes Standards}
+\defn{Element}{``A member of a set.''}{Archimedes Standards}
+\defn{Venn diagram}{Circles inside a rectangle. Each circle is a set. The rectangle holds everything.}{}
+\end{definitions}
+
+\begin{center}\renewcommand{\arraystretch}{1.25}\begin{tabular}{|c|l|l|}\hline
+\rowcolor{tint}\textbf{Symbol}&\textbf{Read it as}&\textbf{Meaning}\\\hline
+$U$&the universal set&everything we are talking about\\\hline
+$\in$&is an element of&is in the set\\\hline
+$A\cap B$&$A$ intersection $B$&in \textbf{both} sets\\\hline
+$A\cup B$&$A$ union $B$&in $A$ \textbf{or} $B$ or both\\\hline
+$A'$&$A$ complement&in $U$, but \textbf{not} in $A$\\\hline
+$\varnothing$&the empty set&no elements, $\{\;\}$\\\hline
+$n(A)$&the number in $A$&how many elements\\\hline
+\end{tabular}\end{center}
+
+\skill{Listing a set}
+\ex{$A$ is the set of factors of 12. List $A$ and find $n(A)$.}{
+A=\{1,2,3,4,6,12\} & List each factor once.\\
+n(A)=6 & There are 6 elements.}
+\ex{Is $4\in A$? Is $5\in A$?}{
+4\in A & Yes. 4 is a factor of 12.\\
+5\notin A & No. 5 is not a factor of 12.}
+\ex{List $G=\{x\mid x\text{ is an odd number less than }10\}$.}{
+G=\{1,3,5,7,9\} & Read $\mid$ as ``such that.''}
+
+\skill{Intersection, union and complement}
+\exfig{$U=\{1,2,3,\ldots,12\}$, $A=\{1,2,3,4,6,12\}$ and $B=\{2,4,6,8,10,12\}$. Find $A\cap B$, $A\cup B$ and $A'$.}{
+A\cap B=\{2,4,6,12\} & In both circles\\
+A\cup B=\{1,2,3,4, & In either circle.\\
+\qquad 6,8,10,12\} & Write each one once.\\
+A'=\{5,7,8,9,10,11\} & In $U$, not in $A$}{
+\begin{tikzpicture}[font=\footnotesize]\draw[navy](-2.85,-1.65)rectangle(2.85,1.7);\fill[side!18](-.75,0)circle(1.25);\fill[c4!18](.75,0)circle(1.25);\begin{scope}\clip(-.75,0)circle(1.25);\fill[c7!35](.75,0)circle(1.25);\end{scope}
+\draw[navy,thick](-.75,0)circle(1.25)(.75,0)circle(1.25);\node at(-1.35,1.4){$A$};\node at(1.35,1.4){$B$};\node at(-2.6,1.4){$U$};
+\node at(-1.3,.3){1};\node at(-1.3,-.3){3};\node at(0,.63){2};\node at(0,.22){4};\node at(0,-.2){6};\node at(0,-.6){12};\node at(1.3,.3){8};\node at(1.3,-.3){10};
+\node at(-2.4,-.6){5};\node at(-2.3,-1.3){7};\node at(2.3,-1.3){9};\node at(2.4,-.6){11};\end{tikzpicture}}
+\ex{Find $\{2,3,4\}\cap\{9,10,11\}$.}{
+\varnothing & Nothing is in both sets.}
+
+\skill{Subsets}
+\key{Every element of a \textbf{subset} is in the bigger set. A set with $n$ elements has $2^n$ subsets. The empty set and the whole set are both counted.}
+\ex{List all the subsets of $\{p,q\}$.}{
+\varnothing,\;\{p\},\;\{q\},\;\{p,q\} & $2^2=4$ subsets}
+\ex{How many subsets does $\{a,b,c,d\}$ have?}{
+2^4=16 & 4 elements}
+
+\skill{How many are in each part?}
+\key{$n(A\cup B)=n(A)+n(B)-n(A\cap B)$. \; The ones in both were counted twice, so subtract them once.\\
+In a Venn diagram, fill in the \textbf{middle first}. Then the ``only'' parts. Then the outside.}
+\ex{$P$ is the set of primes less than 20. $Q$ is the set of odd numbers less than 20. Find $n(P\cup Q)$.}{
+n(P)=8 & 2, 3, 5, 7, 11, 13, 17, 19\\
+n(Q)=10 & 1, 3, 5, \ldots, 19\\
+n(P\cap Q)=7 & Every prime here except 2 is odd.\\
+8+10-7=11 & Add both. Take off the overlap.}
+\exfig{In a class of 45 students, 27 like rice, 22 like beans and 9 like both. How many like neither?}{
+\text{Both: }9 & Fill in the middle first.\\
+\text{Rice only: }27-9=18 & Take off those who like both.\\
+\text{Beans only: }22-9=13 & Take off those who like both.\\
+18+9+13=40 & Inside the circles\\
+45-40=5\text{ students} & Neither: outside}{
+\begin{tikzpicture}[font=\small]\draw[navy](-2.5,-1.5)rectangle(2.5,1.6);\draw[navy,thick,fill=side,fill opacity=.15](-.65,0)circle(1.1);\draw[navy,thick,fill=c4,fill opacity=.15](.65,0)circle(1.1);
+\node at(-1.35,1.3){Rice};\node at(1.35,1.3){Beans};\node at(-1.1,0){18};\node at(0,0){9};\node at(1.1,0){13};\node at(2.15,-1.2){5};\end{tikzpicture}}
+\ex{Of 50 traders, 32 sell yam, 26 sell garri and 4 sell neither. How many sell both?}{
+50-4=46 & Sell at least one of the two\\
+32+26=58 & The ones who sell both are counted twice.\\
+58-46=12\text{ traders} & }
+\exfig{40 traders sell rice ($R$), beans ($B$) or garri ($G$). The diagram shows how many are in each part. How many sell rice? How many sell none of the three?}{
+8+5+3+6=22 & All four parts inside $R$\\
+8+5+7+6 & \\
+\quad+3+4+5=38 & All seven parts\\
+40-38=2 & None: outside}{
+\begin{tikzpicture}[font=\small]\draw[navy](-2.5,-2.45)rectangle(2.5,1.95);\foreach \x/\y/\c in{-.65/.45/side,.65/.45/c4,0/-.65/c11}\draw[navy,thick,fill=\c,fill opacity=.13](\x,\y)circle(1.15);
+\node at(-1.7,1.55){$R$};\node at(1.7,1.55){$B$};\node at(1.25,-1.75){$G$};\node at(-1.15,.75){8};\node at(0,.95){5};\node at(1.15,.75){7};\node at(0,.08){3};\node at(-.72,-.35){6};\node at(.72,-.35){4};\node at(0,-1.25){5};\node at(-2,-2.05){2};\end{tikzpicture}}
+
+\world{Lyon, France}{woman-firefighter}{A town has 40 volunteer firefighters. 24 can drive the fire truck and 19 are trained in first aid. 8 are new and can do neither yet. How many can do both?}{$40-8=32$ can do at least one job. $24+19=43$. $43-32=11$ can do both.}
+\storynote{In 1880 John Venn, a teacher at Cambridge in England, drew overlapping circles to make hard questions of logic clear. We still use his name for them. He also built a machine that bowled cricket balls.}{Searching on a computer: ``shoes AND red'' is an intersection. ``shoes OR boots'' is a union.}
+
+\begin{practice}
+\pr{List the set of factors of 10.}{$\{1,2,5,10\}$}
+\pr{$A=\{a,e,i,o,u\}$ and $B=\{a,b,c,d,e\}$. Find $A\cap B$.}{$\{a,e\}$}
+\pr{Find $A\cup B$ for the sets in Problem 2.}{$\{a,b,c,d,e,i,o,u\}$}
+\pr{$U=\{1,2,3,\ldots,10\}$ and $M$ is the set of multiples of 3 in $U$. List $M'$.}{$\{1,2,4,5,7,8,10\}$}
+\pr{Find $\{1,3,5\}\cap\{2,4,6\}$.}{$\varnothing$}
+\pr{How many subsets does $\{x,y,z\}$ have?}{8}
+\pr{List the factors of 18 that are prime.}{$\{2,3\}$}
+\pr{$n(A)=15$, $n(B)=12$ and $n(A\cap B)=5$. Find $n(A\cup B)$.}{22}
+\pr{In a class of 30, 18 play soccer, 12 play chess and 5 play both. How many play neither? How many play only soccer?}{5; 13}
+\pr{Each of 60 students takes Hausa or French or both. 35 take Hausa and 30 take French. How many take both?}{5}
+\pr{$U=\{1,2,3,\ldots,15\}$. $A$ is the multiples of 3 and $B$ is the multiples of 5. List $A\cap B$. Find $n(A\cup B)$.}{$\{15\}$; 7}
+\pr{In the three-circle diagram above, how many traders sell beans? How many sell exactly two of the three?}{19; 15}
+\pr{Of 80 campers, 50 hike, 38 fish and 12 do neither. How many do both? How many only hike?}{20; 30}
+\pr{In a class, $\frac35$ like mathematics, $\frac12$ like English and $\frac15$ like both. 9 students like neither. How many students are in the class?}{90}
+\end{practice}

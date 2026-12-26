@@ -1,0 +1,98 @@
+\input{exams/physicsc/pc}
+\topic{5.5}{Newton's Second Law for Rotation}
+
+\begin{definitions}
+\defn{Newton's second law for rotation}{$\sum\tau=I\alpha$, about a fixed axis or about the center of mass.}{}
+\defn{No slipping}{A string on a pulley moves with its edge: $a=R\alpha$.}{}
+\defn{Real pulley}{A pulley with mass. The string tension is different on its two sides.}{}
+\end{definitions}
+
+\key{Write $\sum F=ma$ for each object that moves on a line, and $\sum\tau=I\alpha$ for each object that turns. Join them with $a=R\alpha$. Use the same positive direction all around the system.}
+
+\skill{One object that turns}
+\ex{A 6.0~kg disk of radius 0.50~m gets a 9.0~N pull along its edge. Find $\alpha$.}{
+M=6.0,\ R=0.50,\ F=9.0 & \kn\\
+\sum\tau=I\alpha & \lw\\
+\alpha=\frac{FR}{\frac12MR^2}=\frac{2F}{MR} & \sv\\
+=\frac{18}{3.0}=6.0\un{rad/s^2} & \nm\\
+M\to\infty:\ \alpha\to0 & \ck}
+%! 6.0 ~ 6
+\fx{A uniform rod of length $L$ is hinged at one end and let go from level. Find $\alpha$ and the acceleration of the free end at that moment.}{
+Mg\tfrac L2=\tfrac13ML^2\alpha & \dr The weight acts at the middle. \lw $I$ about the hinge\\
+\alpha=\frac{3g}{2L} & \sv\\
+a\inb{end}=L\alpha=\tfrac32g & \nm 15~m/s\textsuperscript{2}: more than $g$!\\
+a\inb{cm}=\tfrac L2\alpha=\tfrac34g & \ck The hinge pushes up, so the center falls slower than $g$.}{\begin{tikzpicture}[scale=.9]\draw[bk](0,0)rectangle(3.4,.18);\draw[bk,fill=white](0,.09)circle(.14);\draw[F](1.7,.09)--(1.7,-.95)node[lb,left]{$Mg$};\draw[vv](3.4,.09)--(3.4,-.8)node[lb,right]{$a$};\end{tikzpicture}}
+%! 15 ~ 15
+\ex{Find the force of the hinge at that moment.}{
+Mg-H=Ma\inb{cm}=\tfrac34Mg & Second law for the center of mass\\
+H=\tfrac14Mg & Up. Right after the release there is no $a_c$.}
+
+\skill{Strings and pulleys}
+\fx{A block of mass $m$ hangs from a string on a disk (mass $M$, radius $R$). It is let go. Find $a$ and $T$.}{
+mg-T=ma & Block, down is positive\\
+TR=\tfrac12MR^2\alpha & Disk\\
+a=R\alpha & No slipping, so $T=\frac12Ma$\\
+a=\frac{mg}{m+\frac12M} & Add the lines.\\
+T=\frac{mMg}{2m+M} & \\
+M=0:\ a=g,\ T=0 & \ck Without a disk to turn, the block falls freely.}{\begin{tikzpicture}[scale=.9]\draw[bk](0,0)circle(.8);\fill[navy](0,0)circle(.06);\draw[ln](.8,0)--(.8,-1.5);\draw[bk](.5,-2)rectangle(1.1,-1.5);\draw[F](.8,-1.5)--(.8,-.7)node[lb,right]{$T$};\draw[F](.8,-1.75)--(.8,-2.7)node[lb,right]{$mg$};\draw[F](.8,-.02)--(.8,-.5);\node[lb] at (-.35,.3){$M$};\draw[ld](0,0)--(-45:.8);\node[lb] at (-.1,-.45){$R$};\end{tikzpicture}}
+\fx{Blocks of 5.0~kg and 3.0~kg hang over a 4.0~kg disk pulley of radius 0.20~m. Find $a$ and both tensions.}{
+50-T_1=5.0a & Heavy block, down\\
+T_2-30=3.0a & Light block, up\\
+(T_1-T_2)R=\tfrac12MR^2\frac aR & Pulley: $T_1-T_2=2.0a$\\
+a=\frac{20}{5.0+3.0+2.0}=2.0\un{m/s^2} & Add all three.\\
+T_1=40\un{N},\ T_2=36\un{N} & \ck $T_1-T_2=4.0=2.0(2.0)$. Equal tensions would not turn the pulley.}{\begin{tikzpicture}[scale=.9]\draw[bk](0,0)circle(.7);\fill[navy](0,0)circle(.06);\draw[ln](0,0)--(0,1.05);\draw[ln](-.4,1.05)--(.4,1.05);\draw[ln](.7,0)--(.7,-1.6)(-.7,0)--(-.7,-1.1);\draw[bk](.4,-2.15)rectangle(1,-1.6)node[pos=.5]{5.0};\draw[bk](-.95,-1.55)rectangle(-.45,-1.1)node[pos=.5]{3.0};\draw[F](.7,-1.6)--(.7,-.8)node[lb,right]{$T_1$};\draw[F](-.7,-1.1)--(-.7,-.35)node[lb,left]{$T_2$};\end{tikzpicture}}
+%! 2.0 ~ 2; 40 ~ 40; 36 ~ 36
+\ex{Block $m_1$ on a smooth table is joined over a disk pulley of mass $M$ to a hanging block $m_2$. Find $a$.}{
+T_1=m_1a & Block on the table\\
+m_2g-T_2=m_2a & Hanging block\\
+T_2-T_1=\tfrac12Ma & Pulley, after dividing by $R$\\
+a=\frac{m_2g}{m_1+m_2+\frac12M} & \ck $M=0$ gives the result of Lesson 2.4.}
+
+\skill{Friction and changing torque}
+\ex{A grindstone (disk, 10~kg, radius 0.20~m) turns at 30~rad/s. A tool is pressed on its edge with 25~N, $\mu_k=0.40$. How long until it stops?}{
+f=\mu_kN=10\un{N} & \\
+\alpha=-\frac{fR}{\frac12MR^2}=-10\un{rad/s^2} & $\frac{2.0}{0.20}$\\
+t=\frac{30}{10}=3.0\un{s} & }
+%! 10 ~ 10; -10 ~ -10; 3.0 ~ 3
+\ex{A fan ($I$) turns at $\omega_0$ when the power goes off. Air gives a torque $-b\omega$. Find $\omega(t)$.}{
+I\frac{d\omega}{dt}=-b\omega & The same form as drag $kv$ in Lesson 2.8\\
+\int\frac{d\omega}{\omega}=-\frac bI\int dt & Separate.\\
+\omega=\omega_0e^{-bt/I} & \ck Time constant $\tau=\frac Ib$: a heavy fan turns longer.}
+\ex{A 0.50~m rod ($M=1.2$ kg) turns about its center. Two forces of 3.0~N act at its ends, at $90^\circ$, and turn it the same way. Find $\alpha$.}{
+\tau=2(3.0)(0.25)=1.5\un{N\,m} & Two equal torques\\
+I=\tfrac1{12}(1.2)(0.50)^2=0.025\un{kg\,m^2} & Axis at the center\\
+\alpha=\frac{1.5}{0.025}=60\un{rad/s^2} & \ck Net force is 0, so the center does not move.}
+%! 1.5 ~ 1.5; 0.025 ~ 1.2*.25/12; 60 ~ 60
+\wx{(Exam style) Design an experiment to find $I$ of a pulley with a string and hanging masses.}{
+Hang a mass $m$. Measure $a$ with a motion sensor. & $a$ from the slope of $v$ against $t$\\
+Then $T=m(g-a)$ and $\alpha=\frac aR$. & Second law for the mass\\
+Use five masses. Plot $TR$ against $\alpha$. & $TR=I\alpha+\tau_f$\\
+Slope is $I$. The intercept is the friction torque. & The graph separates the two.}
+
+\world{Village well, Niger}{bucket}{A 12~kg bucket of water falls from rest. Its rope is on a 40~kg solid wooden drum of radius 0.15~m. Find the acceleration, and the speed after 4.0~m.}{$a=\frac{mg}{m+\frac12M}=\frac{120}{32}=3.75$ m/s\textsuperscript{2}. $v=\sqrt{2(3.75)(4.0)}=5.5$ m/s.}
+%! 3.75 ~ 3.75; 5.5 ~ sqrt(30)
+\storynote{George Atwood of Cambridge described his pulley machine in 1784. He used it to test the laws of motion with a steady acceleration.}{Car engineers make wheels light, so that less torque goes into turning them.}
+
+\begin{practice}
+\pr{A net torque of 12~N\,m acts on $I=3.0$ kg\,m\textsuperscript{2}. Find $\alpha$.}{4.0~rad/s\textsuperscript{2}}
+\pr{A wheel goes from 0 to 20~rad/s in 4.0~s under 15~N\,m. Find $I$.}{3.0~kg\,m\textsuperscript{2}}
+\pr{A 2.0~kg hoop of radius 0.30~m gets a 6.0~N pull along its edge. Find $\alpha$.}{10~rad/s\textsuperscript{2}}
+\pr{A 1.0~kg block hangs from a 2.0~kg disk. Find its acceleration.}{5.0~m/s\textsuperscript{2}}
+\prx{Find the tension in that string.}{5.0~N}
+\pr{Masses of 3.0~kg and 1.0~kg hang over a 2.0~kg disk pulley. Find $a$.}{4.0~m/s\textsuperscript{2}}
+\prx{Find both tensions in that problem.}{18~N and 14~N}
+\pr{A uniform rod, 1.5~m long, is hinged at one end and released from level. Find $\alpha$.}{10~rad/s\textsuperscript{2}}
+\prx{Find $\alpha$ of that rod when it is $60^\circ$ below level.}{5.0~rad/s\textsuperscript{2}}
+\pr{A torque $\tau=6t$ (N\,m) acts on $I=2.0$ kg\,m\textsuperscript{2} at rest. Find $\omega$ at $t=2.0$ s.}{6.0~rad/s}
+\pr{A disk ($M$, $R$) at $\omega_0$ is stopped by a brake force $f$ on its edge. Find the time.}{$\frac{MR\omega_0}{2f}$}
+%! 4.0 ~ 4; 3.0 ~ 3; 10 ~ 1.8/.18; 5.0 ~ 5; 5.0 ~ 5; 4.0 ~ 20/5; 18 ~ 3*6; 14 ~ 14; 10 ~ 10; 5.0 ~ 5; 6.0 ~ 6
+\pr{The same net torque acts on two wheels. The one with twice the $I$ has \opts{twice the $\alpha$}{one fourth of the $\alpha$}{the same $\alpha$}{half the $\alpha$}}{D}
+\pr{Two masses hang over a pulley with mass. While they speed up, the tensions are \opts{equal}{different, larger on the heavy side}{different, larger on the light side}{both zero}}{B}
+\pr{A rod hinged at one end is let go from level. As it swings down, $\alpha$ \opts{is 0}{stays the same}{gets smaller}{gets larger}}{C. The lever arm of the weight gets shorter.}
+\pr{A 20~N force pulls the string on a disk. In a second test, a 20~N block hangs from the string. The disk's $\alpha$ is greater \opts{with the 20~N force}{it is the same}{with the 20~N block}{in neither: it is 0}}{A. The tension from a falling block is less than 20~N.}
+\pr{The hanging block on a disk of mass $M=2m$ falls with \opts{$\frac g3$}{$g$}{$\frac{2g}{3}$}{$\frac g2$}}{D. $\frac{m}{m+m}g$.}
+\pr{A graph of torque against $\alpha$ for one object is a line. Its slope is \opts{$\frac1I$}{$I$}{$\omega$}{$MR$}}{B}
+\pr{The disk pulley is replaced by a hoop with the same $M$ and $R$. The acceleration of the hanging blocks \opts{increases}{stays the same}{decreases}{becomes 0}}{C}
+\pr{The free end of a hinged rod, just let go from level, falls with $\frac32g$. A coin on the free end \opts{is left behind by the rod}{falls faster than the rod}{stays pressed on the rod}{does not fall}}{A. The coin can only fall with $g$.}
+\pr{For $\sum\tau=I\alpha$, the torques and $I$ must be taken about \opts{the point where the force acts}{the edge}{any two axes}{the same axis}}{D}
+\end{practice}

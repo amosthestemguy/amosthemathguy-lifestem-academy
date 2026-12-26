@@ -1,0 +1,81 @@
+\input{exams/natsci/ns}
+\topic{12.2}{Seasons, Moon Phases and Tides}
+
+\begin{definitions}
+\defn{Rotation}{The spin of the Earth on its axis, once a day.}{}
+\defn{Revolution}{The trip of the Earth around the Sun, once a year.}{}
+\defn{Solstice}{The longest or the shortest day of the year, about June 21 and December 21.}{}
+\defn{Equinox}{A day with about equal day and night, about March 20 and September 22.}{}
+\defn{Eclipse}{One body moves into the shadow of another.}{}
+\end{definitions}
+
+\key{The \textbf{tilt} of the Earth makes the seasons, not its distance from the Sun. The Moon's phases come from how much of its lit half we see.}
+
+\skill{Day, night and seasons}
+\bx{Why does the Sun rise in the east?}{
+The Earth turns toward the east. & Once in 24 hours, seen against the Sun\\
+So the Sun, Moon and stars seem to move to the west. & In fact we move.}
+\bfig[.55]{Why is it summer in the north in June?}{
+The axis is tilted 23.5$^\circ$ and keeps its direction. & It points near the North Star all year.\\
+In June the north leans toward the Sun. & Light falls more straight down. Days are long.\\
+In December the north leans away. & Low sunlight, short days. The south has summer.}{\scalebox{.8}{\figseasons{June}{December}}}
+\bx{The Earth is nearest to the Sun in early January. What does this prove about seasons?}{
+January is winter in the north. & Near the Sun, and still cold\\
+So distance is not the cause. & The tilt is.}
+\bfig[.44]{The graph shows hours of daylight for two cities. Which is near the equator?}{
+P changes little: about 12 hours all year. & Near the equator\\
+Q goes from 8 to 16 hours. & Far north, about 50$^\circ$\\
+They cross in March and September. & The equinoxes}{\begin{tikzpicture}\begin{axis}[ns,width=6.4cm,height=4.3cm,xmin=1,xmax=12.6,ymin=6,ymax=18,xlabel={Month},ylabel={Hours},xtick={1,3,6,9,12},ytick={8,12,16},grid=both,grid style={rulec}]\addplot[navy,domain=1:12.3,samples=60]{12+.35*sin(deg(2*pi*(x-3.7)/12))};\addplot[orange,domain=1:12.3,samples=60]{12+4*sin(deg(2*pi*(x-3.7)/12))};\node[lb]at(axis cs:1.6,13.2){P};\node[lb]at(axis cs:9.6,14.2){Q};\end{axis}\end{tikzpicture}}
+\skill{The Moon}
+\bfig[.5]{Where is the Moon at new moon, first quarter and full moon?}{
+New: between Earth and Sun & Its lit side faces away from us.\\
+First quarter: a quarter of the way around & We see half of the lit side: the right half in the north.\\
+Full: on the far side from the Sun & We see all of the lit side.}{\scalebox{.78}{\figmoon{new}{first quarter}{full}{third quarter}}}
+\bx{Put the phases in order. How long does the cycle take?}{
+The lit part grows (\emph{waxing}), then shrinks (\emph{waning}). & In the north, light on the right means waxing.\\
+About 29.5 days from new to new & Our word \emph{month} comes from it.}
+\pic{\scalebox{.95}{\figphases}}
+\bx{Why do we always see the same side of the Moon?}{
+It turns once in the same time it goes around us. & About 27.3 days for both\\
+The far side gets as much sunlight. & It is not always dark.}
+\skill{Eclipses and tides}
+\bfig[.54]{Compare a solar and a lunar eclipse.}{
+Solar: the Moon's shadow falls on the Earth. & Only at new moon, in a small area. Never look at the Sun without a special filter.\\
+Lunar: the Earth's shadow falls on the Moon. & Only at full moon. Half of the Earth can see it.\\
+Not every month & The Moon's path is tilted by about 5$^\circ$.}{\scalebox{.78}{\figeclipse}}
+\bfig[.46]{Why are there two high tides each day?}{
+The Moon pulls the near water more than the Earth. & A bulge toward the Moon\\
+It pulls the far water less than the Earth. & That water stays behind: a second bulge.\\
+The Earth turns through both. & High tides about 12 h 25 min apart}{\scalebox{.85}{\figtides}}
+\bx{When are the tides highest?}{
+At new moon and full moon: \emph{spring tides} & Sun, Earth and Moon are in one line. The pulls add.\\
+At the quarters: \emph{neap tides}, the weakest & The Sun pulls at a right angle to the Moon.}
+\bx{(Exam style) You see the Moon rise as the Sun sets. What phase is it?}{
+They are on opposite sides of the sky. & The Earth is between them.\\
+Full moon & A first quarter Moon is highest at sunset.}
+
+\world{A fishing harbor}{anchor}{High tide is at 6:10 in the morning. A boat needs high water to leave. When is the next high tide?}{About 12 hours and 25 minutes later: 6:35 in the evening. Each day the tides come about 50 minutes later, because the Moon has moved on.}
+\storynote{Around 240 BC Eratosthenes in Egypt compared the noon shadows in two cities far apart. From the angle, 7.2$^\circ$, and the distance he worked out the size of the Earth, not far from the true value.}{The same geometry is used in making maps.}
+
+\begin{practice}
+\pr{What causes the seasons?}{the tilt of the Earth's axis}
+\pr{By how many degrees is the axis tilted?}{about 23.5$^\circ$}
+\pr{It is winter in Canada. What season is it in Australia?}{summer}
+\pr{How long does the Earth take to go around the Sun?}{about 365.25 days}
+\pr{At which phase is the Moon between the Earth and the Sun?}{new moon}
+\pr{How many days pass from full moon to full moon?}{about 29.5 days}
+\pr{Whose shadow falls on the Moon in a lunar eclipse?}{the Earth's}
+\pr{At which phase can a solar eclipse happen?}{new moon}
+\pr{What pull is the main cause of tides?}{the Moon's gravity}
+\pr{On which two days is day about as long as night?}{the equinoxes}
+\pr{An angle of 7.2$^\circ$ is what fraction of a full circle?}{$\frac1{50}$}
+\pr{If the Earth's axis had no tilt, most places would have \opts{no tides}{no seasons}{no night}{longer summers}}{B}
+\pr{On December 21 the noon Sun is highest in the sky for \opts{the far south, near 23.5$^\circ$ S}{the United States}{the North Pole}{the equator}}{A}
+\pr{At first quarter, a person in the north sees \opts{a full circle}{no Moon}{the left half lit}{the right half of the Moon lit}}{D}
+\pr{A lunar eclipse does not happen at every full moon because \opts{the Earth has no shadow}{the Moon is too small}{the Moon's path is tilted}{the Sun is too bright}}{C}
+\pr{Spring tides happen \opts{twice in each lunar month}{only in spring}{once a year}{every day}}{A}
+\pr{Leap years are needed because the Earth goes around the Sun in \opts{366 days}{exactly 365 days}{a little less than 365 days}{a little more than 365 days}}{D}
+\pr{In summer the ground gets more heat partly because sunlight \opts{passes through more air}{is bluer}{falls more nearly straight down}{comes from a nearer Sun}}{C}
+\pr{Mars is tilted about 25$^\circ$. So Mars should have \opts{no seasons}{seasons like the Earth's}{no day and night}{two suns}}{B}
+\pr{At the North Pole in June the Sun \opts{is straight overhead}{does not set}{does not rise}{rises and sets every hour}}{B}
+\end{practice}

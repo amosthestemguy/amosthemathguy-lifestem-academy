@@ -1,0 +1,97 @@
+\input{vol3/geotools}
+\topic{69}{Use Congruent Triangles}
+
+\begin{definitions}
+\defn{CPCTC}{Corresponding Parts of Congruent Triangles are Congruent.}{}
+\plain{after you prove two triangles congruent, every pair of matching sides and angles is congruent.}
+\end{definitions}
+
+\key{\textbf{Step 1:} prove two triangles congruent (SSS, SAS, ASA, AAS or HL). \textbf{Step 2:} name the matching parts you need. The reason is CPCTC. Never use CPCTC before Step 1.}
+
+\skill{Find the missing measure}
+\ex{$\qt{ABC}\cong\qt{DEF}$, $AB=3x+1$, $DE=2x+7$, $\qm C=(4y)^\circ$, $\qm F=72^\circ$. Find $x$ and $y$.}{
+AB=DE & CPCTC\\
+3x+1=2x+7,\quad x=6 & Subtract $2x$. Subtract 1.\\
+\qm C=\qm F & CPCTC\\
+4y=72,\quad y=18 & Divide by 4.}
+\ex{$\qt{ABC}\cong\qt{DEF}$, $AB=2x+1$, $DE=13$, $\qm C=(3y)^\circ$, $\qm F=51^\circ$. Find $x$ and $y$.}{
+2x+1=13,\quad x=6 & $\qs{AB}\cong\qs{DE}$\\
+3y=51,\quad y=17 & $\angle C\cong\angle F$}
+\ex{$\qt{ABC}\cong\qt{DEF}$, $AC=11$, $\qm B=47^\circ$. Find $DF$ and $\qm E$.}{
+DF=AC=11 & Letters 1 and 3.\\
+\qm E=\qm B=47^\circ & Letter 2.}
+\ex{$\qt{ABC}\cong\qt{DEF}$, $AB=8$, $EF=9$, $DF=11$. Find the perimeter of $\qt{ABC}$.}{
+BC=EF=9,\quad AC=DF=11 & CPCTC\\
+P=8+9+11=28 & Add the three sides.}
+\ex{$\qt{ABC}\cong\qt{DFE}$ and $\qm B=50^\circ$. A student writes $\qm E=50^\circ$. What is wrong?}{
+\text{second letters: }B\to F & The student matched $B$ with $E$.\\
+\qm F=50^\circ & CPCTC}
+
+\skill{Measure what you cannot reach}
+\exfig{A surveyor needs the distance $AB$ across a pond. The surveyor marks $C$, extends $\qs{AC}$ so that $CD=AC$, and extends $\qs{BC}$ so that $CE=BC$. $DE=48$ m. Find $AB$.}{
+AC=DC,\ BC=EC & Made equal.\\
+\angle ACB\cong\angle DCE & Vertical angles\\
+\qt{ABC}\cong\qt{DEC} & SAS\\
+AB=DE=48\text{ m} & CPCTC}{\begin{tikzpicture}[qpic]\coordinate(A)at(-1.5,1.2);\coordinate(B)at(1.1,1.4);\coordinate(C)at(0,0);\coordinate(D)at(1.5,-1.2);\coordinate(E)at(-1.1,-1.4);\fill[side!18]($(A)!.5!(B)$)ellipse[x radius=1,y radius=.32];
+\draw[navy](A)--(D)(B)--(E)--(D);\draw[navy,dashed](A)--(B);\path[qt1](A)--(C);\path[qt1](C)--(D);\path[qt2](B)--(C);\path[qt2](C)--(E);\path(E)--(D)node[midway,below]{48 m};
+\node[left]at(A){$A$};\node[right]at(B){$B$};\node[right=3pt]at(C){$C$};\node[right]at(D){$D$};\node[left]at(E){$E$};\end{tikzpicture}}
+\exfig{A tree is at $A$, across a river from $B$. $\qs{AB}\perp\qs{BD}$ and $\qs{DE}\perp\qs{BD}$. $C$ is the midpoint of $\qs{BD}$. $A$, $C$, $E$ are in one line. $DE=35$ m. Find $AB$.}{
+\angle B\cong\angle D & Right angles\\
+BC=DC & Midpoint\\
+\angle ACB\cong\angle ECD & Vertical angles\\
+\qt{ABC}\cong\qt{EDC} & ASA\\
+AB=ED=35\text{ m} & CPCTC}{\begin{tikzpicture}[qpic]\coordinate(B)at(0,0);\coordinate(D)at(3.4,0);\coordinate(C)at(1.7,0);\coordinate(A)at(0,1.6);\coordinate(E)at(3.4,-1.6);\fill[side!18](-.5,.35)rectangle(3.6,1.3);
+\draw[navy](B)--(D)--(E)--(A);\draw[navy,dashed](A)--(B);\qright{A}{B}{C}\qright{E}{D}{C}\path[qt1](B)--(C);\path[qt1](C)--(D);\path(D)--(E)node[midway,right]{35 m};\node[above]at(A){$A$};\node[below]at(B){$B$};\node[above right,inner sep=2pt]at(C){$C$};\node[right]at(D){$D$};\node[below]at(E){$E$};\end{tikzpicture}}
+\ex{To find $AB$ across a pond, a surveyor marks $C$ so that $AC=DC$, $BC=EC$ and the lines cross at $C$. The measured length is $DE=64$ m. Find $AB$ and give the reasons.}{
+\qt{ABC}\cong\qt{DEC} & SAS, with vertical angles at $C$.\\
+AB=DE=64\text{ m} & CPCTC}
+\exfig{A tree is at $A$, across a river from $B$. $D$, $B$, $A$ are in one line, $\qs{BC}\perp\qs{AD}$ and $\angle ACB\cong\angle DCB$. $BD=27$ m. Find $AB$.}{
+\angle ABC\cong\angle DBC & Right angles\\
+\qs{BC}\cong\qs{BC} & Reflexive property\\
+\angle ACB\cong\angle DCB & Made equal.\\
+\qt{ABC}\cong\qt{DBC} & ASA\\
+AB=DB=27\text{ m} & CPCTC}{\begin{tikzpicture}[qpic]\coordinate(B)at(0,0);\coordinate(C)at(2.6,0);\coordinate(A)at(0,1.6);\coordinate(D)at(0,-1.6);\fill[side!18](-.5,.35)rectangle(3,1.3);
+\draw[navy](B)--(C)--(D)--(B);\draw[navy,dashed](B)--(A)--(C);\qright{A}{B}{C}\qarc{A}{C}{B}\qarc{D}{C}{B}\path(D)--(B)node[midway,left]{27 m};\node[above]at(A){$A$};\node[left]at(B){$B$};\node[right]at(C){$C$};\node[below]at(D){$D$};\end{tikzpicture}}
+
+\skill{Prove it}
+\exfig{Given: $\qs{AB}\cong\qs{CB}$, $\qs{AD}\cong\qs{CD}$. Prove: $\angle A\cong\angle C$.}{\qhead
+1.\ \qs{AB}\cong\qs{CB},\ \qs{AD}\cong\qs{CD} & Given\\
+2.\ \qs{BD}\cong\qs{BD} & Reflexive property\\
+3.\ \qt{ABD}\cong\qt{CBD} & SSS\\
+4.\ \angle A\cong\angle C & CPCTC}{\qkite{\path[qt1](A)--(B);\path[qt1](B)--(C);\path[qt2](A)--(D);\path[qt2](C)--(D);}}
+\exfig{Given: $\qs{AB}\cong\qs{AC}$, $\qs{AD}$ bisects $\angle BAC$. Prove: $\qs{BD}\cong\qs{CD}$.}{\qhead
+1.\ \qs{AB}\cong\qs{AC} & Given\\
+2.\ \angle BAD\cong\angle CAD & Definition of bisect\\
+3.\ \qs{AD}\cong\qs{AD} & Reflexive property\\
+4.\ \qt{ABD}\cong\qt{ACD} & SAS\\
+5.\ \qs{BD}\cong\qs{CD} & CPCTC}{\qiso{\path[qt1](A)--(B);\path[qt1](A)--(C);\qarc{B}{A}{D}\qgeo{D}{A}{C}\draw[orange]($(A)+(\qS:.4)$)arc[start angle=\qS,delta angle=\qD,radius=.4];}}
+\exfig{Given: $\qs{AD}$ and $\qs{BC}$ bisect each other at $E$. Prove: $\qs{AB}\parallel\qs{CD}$.}{\qhead
+1.\ \qs{AE}\cong\qs{DE},\ \qs{BE}\cong\qs{CE} & Definition of bisect\\
+2.\ \angle AEB\cong\angle DEC & Vertical angles\\
+3.\ \qt{AEB}\cong\qt{DEC} & SAS\\
+4.\ \angle A\cong\angle D & CPCTC\\
+5.\ \qs{AB}\parallel\qs{CD} & Alternate Interior Angles Converse}{\qcross{\path[qt1](A)--(E);\path[qt1](E)--(D);\path[qt2](B)--(E);\path[qt2](E)--(C);}}
+\exfig{$A(-3,1)$, $B(0,5)$, $C(1,1)$ and $D(3,-1)$, $E(6,3)$, $F(7,-1)$. Prove: $\angle B\cong\angle E$.}{
+AB=\sqrt{3^2+4^2}=5 & $DE=\sqrt{3^2+4^2}=5$\\
+BC=\sqrt{1^2+4^2}=\sqrt{17} & $EF=\sqrt{1^2+4^2}=\sqrt{17}$\\
+AC=1-(-3)=4 & $DF=7-3=4$\\
+\qt{ABC}\cong\qt{DEF} & SSS\\
+\angle B\cong\angle E & CPCTC}{\begin{tikzpicture}\begin{axis}[qax,xmin=-4,xmax=8,ymin=-3,ymax=6]
+\addplot[sharp plot]coordinates{(-3,1)(0,5)(1,1)(-3,1)};\addplot[sharp plot,orange]coordinates{(3,-1)(6,3)(7,-1)(3,-1)};\qpt{-3}{1}{below}{$A$}\qpt{0}{5}{right=3pt}{$B$}\qpt{1}{1}{right}{$C$}\qpt{3}{-1}{below}{$D$}\qpt{6}{3}{above}{$E$}\qpt{7}{-1}{below}{$F$}\end{axis}\end{tikzpicture}}
+
+\story{vol3/11-069}{Volume 3, entry 69}
+\begin{practice}
+\pr{What does CPCTC stand for?}{Corresponding Parts of Congruent Triangles are Congruent.}
+\pr{$\qt{ABC}\cong\qt{DEF}$, $BC=14$, $\qm A=63^\circ$. Find $EF$ and $\qm D$.}{$EF=14$; $m\angle D=63^\circ$}
+\pr{$\qt{ABC}\cong\qt{DEF}$, $AC=4x-5$, $DF=2x+9$. Find $x$ and $AC$.}{$x=7$; $AC=23$}
+\pr{$\qt{PQR}\cong\qt{XYZ}$, $\qm Q=(5y+10)^\circ$, $\qm Y=85^\circ$. Find $y$.}{$y=15$}
+\pr{$\qt{JKL}\cong\qt{MNP}$, $JK=3x+2$, $MN=20$, $\qm L=(2y)^\circ$, $\qm P=46^\circ$. Find $x$ and $y$.}{$x=6$; $y=23$}
+\pr{To find $AB$ across a lake, a surveyor makes $AC=DC$ and $BC=EC$, with $\qs{AD}$ and $\qs{BE}$ crossing at $C$. $DE=92$ m. Find $AB$ and name the test.}{92 m; SAS, then CPCTC}
+\pr{$A(-2,0)$, $B(0,4)$, $C(2,0)$ and $D(4,0)$, $E(6,4)$, $F(8,0)$. Prove: $\angle B\cong\angle E$.}{$AB=DE=2\sqrt5$, $BC=EF=2\sqrt5$, $AC=DF=4$, so $\qt{ABC}\cong\qt{DEF}$ (SSS) and $\angle B\cong\angle E$ (CPCTC).}
+\pr{$A(0,0)$, $B(1,3)$, $C(4,0)$ and $D(5,0)$, $E(6,3)$, $F(9,0)$. Prove: $\angle A\cong\angle D$.}{$AB=DE=\sqrt{10}$, $BC=EF=3\sqrt2$, $AC=DF=4$, so $\qt{ABC}\cong\qt{DEF}$ (SSS) and $\angle A\cong\angle D$ (CPCTC).}
+\pr{Given: $\angle P\cong\angle S$, $\qs{PT}\cong\qs{ST}$, $\qs{PS}$ and $\qs{QR}$ cross at $T$. Prove: $\qs{PQ}\cong\qs{SR}$.}{(1)~$\angle P\cong\angle S$, $\qs{PT}\cong\qs{ST}$ (Given) (2)~$\angle PTQ\cong\angle STR$ (Vertical angles) (3)~$\qt{PQT}\cong\qt{SRT}$ (ASA) (4)~$\qs{PQ}\cong\qs{SR}$ (CPCTC)}
+\pr{Given: $\qs{WX}\cong\qs{YZ}$, $\qs{XY}\cong\qs{ZW}$. $\qs{WY}$ is a side of both $\qt{WXY}$ and $\qt{YZW}$. Prove: $\angle X\cong\angle Z$.}{(1)~$\qs{WX}\cong\qs{YZ}$, $\qs{XY}\cong\qs{ZW}$ (Given) (2)~$\qs{WY}\cong\qs{YW}$ (Reflexive) (3)~$\qt{WXY}\cong\qt{YZW}$ (SSS) (4)~$\angle X\cong\angle Z$ (CPCTC)}
+\pr{Given: $\qs{AB}\cong\qs{AC}$, $\qs{AD}\perp\qs{BC}$ at $D$. Prove: $\qs{BD}\cong\qs{CD}$.}{(1)~$\qs{AD}\perp\qs{BC}$, $\qs{AB}\cong\qs{AC}$ (Given) (2)~$\angle ADB$, $\angle ADC$ are right angles (Definition of perpendicular) (3)~$\qs{AD}\cong\qs{AD}$ (Reflexive) (4)~$\qt{ABD}\cong\qt{ACD}$ (HL) (5)~$\qs{BD}\cong\qs{CD}$ (CPCTC)}
+\pr{A student writes CPCTC as the first reason in a proof. What is the mistake?}{The triangles must be proved congruent first.}
+\end{practice}
+\qend

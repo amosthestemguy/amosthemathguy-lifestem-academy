@@ -1,0 +1,96 @@
+\input{exams/physicsc/pc}
+\topic{13.5}{Resistor-Inductor Circuits}
+
+\begin{definitions}
+\defn{LR circuit}{A circuit with a coil and a resistor, in which the current changes slowly.}{}
+\defn{Time constant}{$\tau=\dfrac LR$, in seconds.}{}
+\end{definitions}
+
+\key{At once the current in an inductor stays what it was: with no current before, the coil acts as a \emph{gap}. After a long time it acts as a \emph{wire}. Growing: $I=\dfrac{\emf}{R}\left(1-e^{-Rt/L}\right)$. Falling: $I=I_0e^{-Rt/L}$.}
+
+\skill{Derive the equations}
+\fx{A battery $\emf$, a resistor $R$ and a coil $L$ are joined at $t=0$. Derive $I(t)$.}{
+\emf-IR-L\frac{dI}{dt}=0 & \dr \lw Loop rule\\
+\frac{dI}{\emf/R-I}=\frac RL\,dt & \sv $I$ on one side, $t$ on the other\\
+-\ln\frac{\emf/R-I}{\emf/R}=\frac{Rt}{L} & From 0 to $I$, from 0 to $t$\\
+I=\frac{\emf}{R}\left(1-e^{-Rt/L}\right) & \\
+t=0:\ I=0 & \ck The coil stops the jump.\\
+t\to\infty:\ I=\frac{\emf}{R} & \ck The coil is only a wire.}{\begin{circuitikz}[scale=.78,transform shape]\draw(0,0)to[battery1,invert,l=$\emf$](0,2.6)to[nos,l=$S$](1.4,2.6)to[R,l=$R$](3.2,2.6)to[L,l=$L$](3.2,0)to[short](0,0);\end{circuitikz}}
+%! t,R,L,E=sp.symbols('t R L E',positive=True); I=E/R*(1-sp.exp(-R*t/L)); assert sp.simplify(E-I*R-L*sp.diff(I,t))==0
+\fx{A coil with the current $I_0$ is joined to $R$ alone. Derive $I(t)$.}{
+-IR-L\frac{dI}{dt}=0 & \dr \lw\\
+\int_{I_0}^I\frac{dI}{I}=-\frac RL\int_0^tdt & \sv\\
+I=I_0e^{-Rt/L} & \\
+R\to0:\ I=I_0\text{ forever} & \ck As in a very cold wire without resistance}{\begin{circuitikz}[scale=.78,transform shape]\draw(0,0)to[L,l=$L$](0,2.4)to[short,i=$I$](2.6,2.4)to[R,l=$R$](2.6,0)to[short](0,0);\end{circuitikz}}
+
+\skill{Numbers and graphs}
+\fx{$\emf=12$~V, $R=6.0$~$\Omega$, $L=0.30$~H. Find $\tau$, the last current, and $I$, $V_L$ and $\frac{dI}{dt}$ at the start and at $t=\tau$.}{
+\tau=\frac LR=0.050\un{s} & \lw\\
+I_\infty=\frac{12}{6.0}=2.0\un{A} & \nm\\
+t=0:\ V_L=12\un{V} & All voltage is on the coil.\\
+\frac{dI}{dt}=\frac{\emf}{L}=40\un{A/s} & The first slope\\
+t=\tau:\ I=2.0(1-e^{-1})=1.3\un{A} & 63\% of the last value\\
+V_L=12e^{-1}=4.4\un{V} & \ck $IR=7.6$ V; the sum is 12.}{\gr[xmin=0,xmax=5.2,ymin=0,ymax=2.4,xtick={1,2,3,4,5},xticklabels={$\tau$,$2\tau$,$3\tau$,$4\tau$,$5\tau$},ytick={0,1.3,2}]{$t$}{$I$ (A)}{\addplot[navy,domain=0:5]{2*(1-exp(-x))};\addplot[orange,dashed]coordinates{(0,0)(1,2)};}}
+%! 0.050 ~ .05; 2.0 ~ 2; 40 ~ 40; 1.3 ~ 2*(1-exp(-1)); 4.4 ~ 12*exp(-1); 7.6 ~ 12*(1-exp(-1))
+\ex{When does the current reach half of its last value?}{
+t=\tau\ln2=0.035\un{s} & $\frac12=e^{-t/\tau}$}
+%! 0.035 ~ .05*log(2)
+
+\skill{At once and after a long time}
+\fx{The switch closes at $t=0$. Find the battery current at once and after a long time.}{
+\text{at once: }L\text{ is a gap} & \dr No current was in it.\\
+I=\frac{12}{4.0+2.0}=2.0\un{A} & All goes through $R_2$.\\
+\text{after long: }L\text{ is a wire} & $R_2$ has no voltage.\\
+I=\frac{12}{4.0}=3.0\un{A} & All goes through $L$.}{\begin{circuitikz}[scale=.76,transform shape]\draw(0,0)to[battery1,invert,l=12 V](0,2.6)to[R,l=$R_1$](2,2.6)to[R,l_=$R_2$](2,0)to[short](0,0);\draw(2,2.6)to[short](3.7,2.6)to[L,l=$L$](3.7,0)to[short](2,0);\node[lb] at (1.85,-.45){$R_1=4.0$ $\Omega$, $R_2=2.0$ $\Omega$};\end{circuitikz}}
+%! 2.0 ~ 2; 3.0 ~ 3
+\ex{After a long time the battery is taken off that circuit. Find the current in $R_2$ and its voltage at once after this.}{
+I_L=3.0\un{A} & The current in $L$ cannot jump.\\
+\text{it now goes through }R_2 & The only path\\
+V_2=3.0(2.0)=6.0\un{V} & In $R_2$ the current goes \emph{up}, the other way than before.}
+%! 6.0 ~ 6
+
+\skill{Energy}
+\ex{Show that all energy of the coil becomes heat in $R$.}{
+\int_0^\infty I_0^2e^{-2Rt/L}R\,dt & $\int I^2R\,dt$\\
+=I_0^2R\cdot\frac{L}{2R}=\tfrac12LI_0^2 & \ck The stored energy}
+%! t,R,L=sp.symbols('t R L',positive=True); assert sp.simplify(sp.integrate(R*sp.exp(-2*R*t/L),(t,0,sp.oo))-L/2)==0
+\ex{In the circuit with 12~V, 6.0~$\Omega$ and 0.30~H, $I=1.0$~A at one moment. Find the power of the battery, in $R$ and into $L$.}{
+12\un{W},\ 6.0\un{W} & $\emf I$ and $I^2R$\\
+12-6.0=6.0\un{W} & \ck $V_LI=(12-6.0)(1.0)$}
+%! 12 ~ 12; 6.0 ~ 6; 6.0 ~ 6
+
+\skill{Compare and measure}
+\wx{Compare $RC$ and $LR$ circuits.}{
+\begin{tabular}{@{}lcc@{}}&$C$&$L$\\at once&wire&gap\\after long&gap&wire\\$\tau$&$RC$&$L/R$\end{tabular} & $C$: its voltage cannot jump. $L$: its current cannot jump. A large $R$ makes $RC$ slow but $LR$ fast.}
+\wx{(Exam style) A computer records the falling current $I(t)$ in a coil with a known $R$. How do students find $L$?}{
+$\ln I=\ln I_0-\frac RL\,t$ & Plot $\ln I$ against $t$.\\
+Slope $=-\frac RL$ & $L=-\frac{R}{\text{slope}}$\\
+Add the resistance of the coil to $R$. & If it is left out, $L$ comes out too small.}
+
+\world{A magnet that lifts scrap metal in Turkey}{building-construction}{A lifting magnet has $L=8.0$~H and $R=4.0$~$\Omega$. How long until the current reaches 95\% of its last value? Why must it not be switched off in one moment?}{$\tau=2.0$ s, $t=\tau\ln20=6.0$ s. A fast change of current gives a very large emf and a spark.}
+%! 2.0 ~ 2; 6.0 ~ 2*log(20)
+\storynote{In 1911 Heike Kamerlingh Onnes in Leiden found that very cold mercury has no electrical resistance. In a closed ring of such a material $\frac LR$ is endless, and a current can go on for years.}{The coils of MRI machines work this way.}
+
+\begin{practice}
+\pr{Find $\tau$ for $L=0.60$~H and $R=30$~$\Omega$.}{0.020~s}
+\pr{$\emf=9.0$~V, $R=3.0$~$\Omega$, $L$. Find the last current.}{3.0~A}
+\pr{$\emf=9.0$~V, $L=0.45$~H, no current yet. Find $\frac{dI}{dt}$ at $t=0$.}{20~A/s}
+\pr{A current of 5.0~A falls with $\tau=0.10$~s. Find it at 0.20~s.}{0.68~A}
+\pr{A current reaches 63\% of its last value in 4.0~ms with $R=50$~$\Omega$. Find $L$.}{0.20~H}
+\pr{$\emf=10$~V, $R=5.0$~$\Omega$. Find $V_L$ when $I=1.5$~A.}{2.5~V}
+\pr{A graph of $\ln I$ against $t$ has slope $-40$~s\textsuperscript{$-1$}, with $R=20$~$\Omega$. Find $L$.}{0.50~H}
+\pr{A coil with 2.0~H and 3.0~A is joined to a resistor. Find all the heat.}{9.0~J}
+\pr{How long, in units of $\tau$, until the energy in a coil falls to half?}{$\frac12\ln2=0.35$}
+\pr{$R$ in series with $L$ and a battery. At which moment is the power into $L$ greatest: $I=\frac{\emf}{2R}$ or $I=\frac{\emf}{R}$?}{$I=\frac{\emf}{2R}$}
+\pr{Show the unit of $\frac LR$.}{$\frac{\mathrm{V\,s/A}}{\mathrm{V/A}}=$ s}
+%! 0.020 ~ .02; 3.0 ~ 3; 20 ~ 20; 0.68 ~ 5*exp(-2); 0.20 ~ .2; 2.5 ~ 2.5; 0.50 ~ .5; 9.0 ~ 9; 0.35 ~ log(2)/2
+\pr{At the moment a switch closes, a coil without current acts like \opts{a gap}{a battery that helps}{a small resistor}{a wire}}{A}
+\pr{After a long time in a circuit with a battery, an ideal coil acts like \opts{a battery}{a wire}{a capacitor}{a gap}}{B}
+\pr{$R$ is doubled in an $LR$ circuit. $\tau$ \opts{doubles}{becomes 4 times as long}{halves}{stays the same}}{C}
+\pr{At $t=0$ in a circuit with $\emf$, $R$ and $L$, the voltage on $R$ is \opts{$L\emf$}{$\emf$}{$\frac{\emf}{2}$}{0}}{D}
+\pr{Which quantity of a coil cannot jump? \opts{its voltage}{$\frac{dI}{dt}$}{its power}{its current}}{D}
+\pr{The first slope of $I$ against $t$ is \opts{$\frac{\emf}{R}$}{$\frac RL$}{$\frac{\emf}{L}$}{0}}{C}
+\pr{Two circuits have the same $\emf$ and $R$, but $L_2=2L_1$. The last currents are in the ratio $I_1:I_2$ \opts{$2:1$}{$1:1$}{$4:1$}{$1:2$}}{B}
+\pr{A coil with current $I_0$ is switched to a resistor $R$. The voltage on $R$ at once is \opts{$I_0R$}{0}{$\frac{L}{R}$}{$\emf$}}{A}
+\pr{The time for the current to fall from $I_0$ to $\frac{I_0}{8}$ is \opts{$3\tau$}{$8\tau$}{$3\tau\ln2$}{$\tau\ln2$}}{C}
+\end{practice}

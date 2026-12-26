@@ -1,0 +1,17 @@
+from _calc import *
+E(same(D(x**2/2-1,x),x),same(D(exp(x/2),x),exp(x/2)/2),(2*1-2)==0)
+P(r'$\Dydx=x-2y$. Find the slope at $(3,1)$ and at $(0,-1)$.\tall','1 and 2',(3-2,0+2)==(1,2));P(r'$\Dydx=\dfrac{x^2}{y}$. Find the slope at $(2,-1)$.\tall',-4);P(r'$\Dydx=xy-1$. Where is the slope 0?\tall',r'on the curve $y=\frac1x$','hand');P(r'$\Dydx=\sin x$. Are the rows or the columns alike?\tall','the columns','hand');P(r'$\Dydx=y^2-4$. Which constant solutions are there?\tall','$y=2$ and $y=-2$',True)
+P(r'$\Dydx=y^2-4$ and $y(0)=0$. Does the solution rise or fall? What does it approach?\tall','it falls toward $y=-2$',0-4<0)
+S1=r"\slopes[.5]{-2}{2}{-2}{2}{%s}{}"
+P(r'Give the slope at $(1,1)$ in this field, and an equation $\Dydx=ax+by$ with small whole numbers.\par '+S1%r'\x+\y',r'2; $\Dydx=x+y$','hand')
+P(r'Which points have flat segments in the field of $\Dydx=x(y-1)$?\tall','the line $x=0$ and the line $y=1$','hand');P(r'$\Dydx=x+y$. Is the solution through $(1,1)$ concave up or down there?\tall',r'up; $\frac{d^2y}{dx^2}=1+x+y=3$',1+1+1==3)
+P(r'$\Dydx=\dfrac{x}{y}$. Where are the segments vertical?\tall','on the $x$-axis, except at $(0,0)$','hand');P(r'$\Dydx=2$. Describe the field.\tall','all segments are parallel, with slope 2','hand');P(r'$\Dydx=-y$. Describe the solution with $y(0)=2$.\tall','it falls toward $y=0$; $y=2e^{-x}$',same(D(2*exp(-x),x),-2*exp(-x)));P(r'$\Dydx=x-y$ has a line as a solution. Find it.\tall','y=x-1',x-1)
+M(r'Which equation has this field?\par '+S1%r'\x*\x/2',r'\Dydx=\frac{x^2}{2}',[r'\Dydx=\frac{y^2}{2}',r'\Dydx=\frac x2',r'\Dydx=-\frac{x^2}{2}'],'hand')
+M(r'Which equation has this field?\par '+S1%r'-\y',r'\Dydx=-y',[r'\Dydx=y',r'\Dydx=-x',r'\Dydx=-xy'],'hand')
+M(r'Which equation has this field?\par '+S1%r'\x*\y',r'\Dydx=xy',[r'\Dydx=x+y',r'\Dydx=x-y',r'\Dydx=x^2y'],'hand')
+M(r'All segments in each row are parallel. Then $\Dydx$ depends','only on $y$',['only on $x$','on $x$ and $y$','on neither'],'hand')
+M(r'The segments are flat along $y=2x$. The equation can be',r'\Dydx=2x-y',[r'\Dydx=2x+y',r'\Dydx=2xy',r'\Dydx=x-2y'],'hand')
+M(r'$\Dydx=y(y-5)$ and $y(0)=2$. As $x$ grows, $y$ approaches\tall',0,['5','2',r'\infty'],0)
+M(r'In which quadrants are the slopes of $\Dydx=-\dfrac xy$ positive?\tall','the second and the fourth',['the first and the third','the first and the second','the third and the fourth'],'hand')
+M(r'A solution of $\Dydx=1+y^2$ is\tall','always increasing',['always decreasing','constant','increasing only for $y>0$'],'hand')
+finish('07-02')

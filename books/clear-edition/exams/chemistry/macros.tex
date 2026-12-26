@@ -1,0 +1,29 @@
+% Chemistry helpers: units, wrapped text, Lewis structures, small pictures. Safe to load many times.
+\providecommand{\un}[1]{\,\text{#1}}\providecommand{\cu}[1]{\,\cancel{\text{#1}}}\providecommand{\cf}[2]{\rule[-12pt]{0pt}{31pt}\dfrac{#1}{#2}}
+\providecommand{\say}[1]{\parbox[t]{\linewidth}{\raggedright\strut #1\strut}}
+\providecommand{\cex}[1]{\ce{#1}}% an equation that is not balanced on purpose
+\providecommand{\ten}[1]{\times10^{#1}}
+\providecommand{\std}{^{\circ}}
+\providecommand{\optsl}[4]{\par\vspace{2pt}\hspace*{1.9em}\begin{minipage}{\dimexpr\linewidth-1.9em}\raggedright\setlength{\parskip}{1.5pt}\hangindent=1.2em\hangafter=1\textsf{A}~~#1\par\hangindent=1.2em\hangafter=1\textsf{B}~~#2\par\hangindent=1.2em\hangafter=1\textsf{C}~~#3\par\hangindent=1.2em\hangafter=1\textsf{D}~~#4\end{minipage}}
+\providecommand{\parts}[1]{\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt,topsep=2pt,parsep=0pt]#1\end{enumerate}}
+% Lewis: \At{name}{x,y}{Sym} \Bo{a}{b} \Bd{a}{b} \Bt{a}{b} \Lp{name}{angle} \Ld{name}{angle}
+\providecommand{\At}[3]{\node[inner sep=1.5pt,font=\normalsize] (#1) at (#2) {\ce{#3}};}
+\providecommand{\Bo}[2]{\draw[thick,navy] (#1)--(#2);}
+\providecommand{\Bd}[2]{\draw[navy,line width=2.9pt] (#1)--(#2);\draw[white,line width=1.3pt] (#1)--(#2);}
+\providecommand{\Bt}[2]{\draw[navy,line width=4.8pt] (#1)--(#2);\draw[white,line width=3.2pt] (#1)--(#2);\draw[navy,line width=.8pt] (#1)--(#2);}
+\providecommand{\Lp}[2]{\fill[orange] ($(#1)+(#2:.29)+({#2+90}:.075)$) circle(1.1pt) ($(#1)+(#2:.29)-({#2+90}:.075)$) circle(1.1pt);}
+\providecommand{\Ld}[2]{\fill[orange] ($(#1)+(#2:.29)$) circle(1.1pt);}
+\providecommand{\Lb}[3]{\node[font=\normalsize] at (#1,#2) {$\Big]^{#3}$};}
+\providecommand{\La}[2]{\node[font=\normalsize] at (#1,#2) {$\Big[$};}
+% \eprof{reactant level}{top}{product level}{extra tikz}: reaction energy profile, box 4.6 by 4
+\providecommand{\eprof}[4]{\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]\draw[-Stealth] (0,0)--(0,4) node[midway,above,rotate=90]{potential energy};\draw[-Stealth] (0,0)--(5,0) node[midway,below]{reaction progress};
+\draw[very thick,navy] (.2,#1)--(1.1,#1) .. controls (1.8,#1) and (1.8,#2) .. (2.4,#2) .. controls (3,#2) and (3,#3) .. (3.7,#3)--(4.7,#3);#4\end{tikzpicture}}
+% \beaker{x}{y}{colour of liquid}{level 0 to 1.4}
+\providecommand{\beaker}[4]{\fill[#3] (#1-.7,#2) rectangle (#1+.7,#2+#4);\draw[thick,navy] (#1-.8,#2+1.6)--(#1-.7,#2+1.5)--(#1-.7,#2)--(#1+.7,#2)--(#1+.7,#2+1.5)--(#1+.8,#2+1.6);}
+% balls for particle pictures: \ball{colour}{radius}{list of (x,y)}
+\providecommand{\ball}[3]{\foreach \p in {#3} \draw[navy,fill=#1] \p circle(#2);}
+% examples whose left side is words: \exw{problem}{words & note \\ ...} and \exwfig{problem}{words & note}{picture}
+\providecommand{\exw}[2]{\par\vspace{\exgap}\noindent\begin{minipage}{\linewidth}\exhead{#1}\vspace{1pt}%
+  \renewcommand{\arraystretch}{\rowstr}\hspace*{1.4em}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.52\linewidth}@{\hspace{12pt}}>{\leavevmode\small\color{side}\raggedright\arraybackslash\ignorespaces}p{.39\linewidth}@{}}#2\end{tabular}\end{minipage}\par}
+\providecommand{\exwfig}[3]{\par\vspace{\exgap}\noindent\begin{minipage}{\linewidth}\exhead{#1}\vspace{1pt}%
+  \renewcommand{\arraystretch}{\rowstr}\hspace*{1.4em}\begin{minipage}[c]{.6\linewidth}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.5\linewidth}@{\hspace{8pt}}>{\leavevmode\small\color{side}\raggedright\arraybackslash\ignorespaces}p{.43\linewidth}@{}}#2\end{tabular}\end{minipage}\hfill\begin{minipage}[c]{.35\linewidth}\centering #3\end{minipage}\end{minipage}\par}

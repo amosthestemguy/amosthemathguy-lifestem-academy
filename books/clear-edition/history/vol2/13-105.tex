@@ -1,0 +1,22 @@
+\entry{105}{Quartiles, Box-and-Whisker Plots, and Outliers}
+\begin{hist}
+How do you compare ten groups at once? Ten histograms take a whole page. Mary Eleanor Spear worked on charts that busy people had to read quickly. In her book \emph{Charting Statistics} of 1952 she drew a thin bar from the smallest value to the largest, with a thicker box over the middle half and a mark at the median. Others had drawn a simple bar from lowest to highest before her.
+
+John Tukey gave the idea its final shape. A first version of his book appeared in 1970 and the full \emph{Exploratory Data Analysis} in 1977. He wanted people to look at their data before doing heavy calculations. His plot needs only five numbers: the minimum, $Q_1$, the median, $Q_3$ and the maximum.
+
+He also drew fences to mark outliers. A value is outside if it is more than 1.5 box lengths beyond the box. For example, ten bus trips took these times in minutes:
+\[12,\;14,\;15,\;15,\;16,\;17,\;18,\;19,\;20,\;41\]
+Here $Q_1=15$, the median is 16.5, and $Q_3=19$. So $\text{IQR}=4$ and the upper fence is $19+1.5(4)=25$. The trip of 41 minutes is an outlier. The rule does not say the number is wrong. It says: look here and ask why. Perhaps the bus had a flat tire.
+\end{hist}
+\begin{people}
+\item[Mary Eleanor Spear (1897--1986), United States] Chart maker, teacher and author who drew an early box plot in 1952.
+\item[John Tukey (1915--2000), United States] He gave the box-and-whisker plot its modern form and its 1.5 rule.
+\end{people}
+\begin{used}
+\item Test scores: if a school's middle half runs from 68 to 84, then $\text{IQR}=16$, and scores below $68-24=44$ are flagged.
+\item Clinics compare waiting times on one axis. The clinic with the shortest box is the most predictable.
+\item Weather stations check automatic readings with rules like this. A jump far outside the fences may mean a broken sensor.
+\item In bell-shaped data only about 7 values in 1,000 fall outside the fences, so a flag is worth a look.
+\end{used}
+\trythis{Collect the heights in inches of ten or more people, or the lengths of ten pencils. Find the five numbers and draw a box plot. Work out the fences. Is anything an outlier?}
+\sources{Cambridge Mathematics, \emph{The box plot thickens}, \url{https://cambridgemaths.org/blogs/the-box-plot-thickens}; M. E. Spear, \emph{Charting Statistics} (McGraw-Hill, 1952); J. W. Tukey, \emph{Exploratory Data Analysis} (Addison-Wesley, 1977).}

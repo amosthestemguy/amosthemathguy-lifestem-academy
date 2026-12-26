@@ -1,0 +1,77 @@
+\input{exams/natsci/ns}
+\topic{9.1}{Describing Motion}
+
+\begin{definitions}
+\defn{Speed}{Distance divided by time.}{}
+\defn{Velocity}{Speed together with a direction.}{}
+\defn{Acceleration}{How fast the velocity changes.}{}
+\defn{Scalar}{A quantity with size only, such as mass or time.}{}
+\defn{Vector}{A quantity with size and direction, such as velocity or force.}{}
+\end{definitions}
+
+\key{Speed tells how fast the \textbf{place} changes. Acceleration tells how fast the \textbf{velocity} changes. Speeding up, slowing down and turning are all accelerations.}
+
+\skill{Speed}
+\bx{A train goes 240 km in 3 hours. Find its average speed.}{
+\rule[-2.1ex]{0pt}{5.6ex}$v=\dfrac dt=\dfrac{240}{3}$ & Distance over time\\
+$80$ km/h & It may have gone faster and slower on the way.}
+\bx{A runner goes 100 m at 8 m/s. How long does it take?}{
+\rule[-2.1ex]{0pt}{5.6ex}$t=\dfrac dv=\dfrac{100}{8}$ & Turn the formula around.\\
+$12.5$ s & Check: $8\times 12.5=100$}
+\bx{A person walks 30 m east and then 40 m north. Compare distance and \emph{displacement}.}{
+Distance: $30+40=70$ m & The whole path\\
+Displacement: $\sqrt{30^2+40^2}=50$ m & The straight line from start to end, with a direction}
+\skill{Acceleration}
+\bx{A car goes from 0 to 20 m/s in 5 s. Find its acceleration.}{
+\rule[-2.1ex]{0pt}{5.6ex}$a=\dfrac{\text{change in velocity}}{\text{time}}=\dfrac{20-0}{5}$ & Final minus first\\
+$4$ m/s$^2$ & It gains 4 m/s in each second.}
+\bx{A bus slows from 15 m/s to 0 in 3 s. Find its acceleration.}{
+\rule[-2.1ex]{0pt}{5.6ex}$\dfrac{0-15}{3}=-5$ m/s$^2$ & The minus sign means it slows down.}
+\bx{A car goes around a circle at a steady 20 km/h. Is it accelerating?}{
+The speed is steady, but the direction changes. & So the velocity changes.\\
+Yes & The acceleration points to the center.}
+\skill{Reading motion graphs}
+\bfig[.43]{The graph shows distance against time. Describe each part.}{
+A: steady speed, $20\div 4=5$ m/s & The steepness of the line is the speed.\\
+B: at rest & Time goes on, and the place stays.\\
+C: back to the start, $20\div 2=10$ m/s & Steeper, so faster}{\begin{tikzpicture}\begin{axis}[ns,width=6.4cm,height=4.5cm,xmin=0,xmax=10.5,ymin=0,ymax=25,xlabel={Time (s)},ylabel={Distance (m)},xtick={0,2,...,10},ytick={0,10,20},grid=both,grid style={rulec}]\addplot[navy,very thick]coordinates{(0,0)(4,20)(7,20)(9,0)};\node[lb]at(axis cs:1.4,12.5){A};\node[lb]at(axis cs:5.5,22.5){B};\node[lb]at(axis cs:8.7,11){C};\end{axis}\end{tikzpicture}}
+\bfig[.43]{This graph shows \emph{velocity} against time. Find the acceleration in the first 4 s, and the distance in those 4 s.}{
+\rule[-2.1ex]{0pt}{5.6ex}$a=\dfrac{12}{4}=3$ m/s$^2$ & The steepness is now the acceleration.\\
+Distance = area under the line & A triangle\\
+$\frac12\times 4\times 12=24$ m & After 4 s: steady at 12 m/s}{\begin{tikzpicture}\begin{axis}[ns,width=6.4cm,height=4.4cm,xmin=0,xmax=9,ymin=0,ymax=16,xlabel={Time (s)},ylabel={Velocity (m/s)},xtick={0,2,...,8},ytick={0,4,8,12},grid=both,grid style={rulec}]\addplot[fill=orange!20,draw=none]coordinates{(0,0)(4,12)(4,0)}\closedcycle;\addplot[navy,very thick]coordinates{(0,0)(4,12)(8.4,12)};\end{axis}\end{tikzpicture}}
+\skill{Falling}
+\bx{A stone is dropped. How fast is it after 3 s? How far has it fallen? Use $g=10$ m/s$^2$.}{
+$v=gt=10\times 3=30$ m/s & It gains 10 m/s each second. (More exactly 9.8)\\
+$d=\frac12gt^2=\frac12\times 10\times 9=45$ m & Air resistance is left out.}
+\bx{A heavy ball and a light ball fall from a tower. Which lands first?}{
+Both at the same time, if air matters little & Every mass has the same $g$.\\
+A feather falls slowly because of air. & On the Moon, a hammer and a feather landed together (Apollo 15, 1971).}
+\bx{(Exam style) One ball is dropped. Another is thrown sideways from the same height. Which lands first on flat ground?}{
+Up-and-down motion does not depend on sideways motion. & Both start with no downward speed.\\
+They land together. & The thrown ball only lands farther away.}
+
+\world{A road near a school}{automobile}{A driver at 20 m/s sees a ball roll into the road. The driver needs 1.5 s before the foot reaches the brake. How far does the car go in that time?}{$d=vt=20\times 1.5=30$ m, before the car even begins to slow. That is why slow speed near schools saves lives.}
+\storynote{Around 1604 to 1608 Galileo Galilei rolled balls down sloping boards and timed them with flowing water. He found that the distance grows as the square of the time.}{Engineers use the same law for elevators and parachutes.}
+
+\begin{practice}
+\pr{A car goes 150 km in 2.5 h. Find its average speed.}{60 km/h}
+\pr{A bird flies at 12 m/s for 30 s. How far does it go?}{360 m}
+\pr{How long does it take to go 90 km at 45 km/h?}{2 h}
+\pr{A bicycle goes from 2 m/s to 8 m/s in 3 s. Find its acceleration.}{2 m/s$^2$}
+\pr{A plane slows from 60 m/s to 0 in 20 s. Find its acceleration.}{$-3$ m/s$^2$}
+\pr{Use $g=10$ m/s$^2$. How fast is a dropped stone after 2 s?}{20 m/s}
+\pr{Use $g=10$ m/s$^2$. How far does a stone fall in 2 s?}{20 m}
+\pr{Is mass a vector or a scalar?}{a scalar}
+\pr{Is velocity a vector or a scalar?}{a vector}
+\pr{You walk 6 m east and 8 m north. Find your displacement in meters.}{10 m}
+\pr{Does a car on a curve at a steady speed accelerate?}{yes}
+\pr{A flat line on a distance--time graph means that the object \opts{falls}{is at rest}{speeds up}{moves at a steady speed}}{B}
+\pr{A straight line that slopes up on a velocity--time graph means \opts{steady acceleration}{growing acceleration}{steady velocity}{no motion}}{A}
+\pr{Which is an acceleration? \opts{a ship drifting straight at 2 m/s}{a parked bus}{a car that turns a corner at 30 km/h}{a train at a steady 100 km/h on a straight track}}{C}
+\pr{A ball is thrown straight up. At the very top its velocity is zero and its acceleration is \opts{$g$, upward}{larger than $g$}{zero}{$g$, downward}}{D}
+\pr{A car goes 60 km in the first hour and 40 km in the next hour. Its average speed is \opts{40 km/h}{50 km/h}{60 km/h}{100 km/h}}{B}
+\pr{A hammer and a feather are dropped on the Moon. They land together because the Moon has \opts{stronger gravity}{almost no air}{no gravity}{less mass in its feathers}}{B}
+\pr{Twice the time of fall gives how many times the distance? (no air) \opts{2}{3}{4}{8}}{C. $d$ grows as $t^2$.}
+\pr{The area under a velocity--time graph gives \opts{mass}{acceleration}{distance traveled}{force}}{C}
+\pr{A boat goes 5 m/s east in water that flows 5 m/s west. Seen from the shore, it \opts{stays in place}{moves east at 5 m/s}{moves east at 10 m/s}{moves west at 10 m/s}}{A}
+\end{practice}

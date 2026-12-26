@@ -1,0 +1,87 @@
+\input{exams/biology/bio}
+\topic{11.1}{Energy Flow}
+
+\begin{definitions}
+\defn{Producer (autotroph)}{A living thing that makes its own food, such as a plant or an alga.}{}
+\defn{Consumer (heterotroph)}{A living thing that eats others.}{}
+\defn{Decomposer}{A living thing, such as a fungus or bacterium, that breaks down dead matter.}{}
+\defn{Trophic level}{A step in a food chain.}{}
+\defn{Net primary productivity (NPP)}{The food that producers have left after their own respiration.}{}
+\end{definitions}
+
+\key{Energy flows one way: sun, producers, consumers, heat. Matter goes around. About 10\% of the energy passes to the next level. \ $\text{NPP}=\text{GPP}-R$.}
+
+\skill{Food chains and webs}
+\pic{\begin{tikzpicture}[scale=.98]
+\node[bx,fill=c6!25](g) at (0,0){grass};\node[bx,fill=c6!25](s) at (5,0){acacia tree};\node[bx](z) at (-1.7,1.5){zebra};\node[bx](h) at (1.7,1.5){grasshopper};\node[bx](i) at (6,1.5){giraffe};\node[bx](b) at (3.3,3.5){bird};\node[bx,fill=c4!18](l) at (-.2,3.6){lion};\node[bx,fill=c4!18](k) at (6.6,3.6){eagle};\node[bx,fill=c7!30](d) at (9.3,.6){decomposers};
+\foreach \a/\b in {g/z,g/h,s/i,s/h,h/b,z/l,b/k}\draw[ar](\a)--(\b);\draw[ar](i)--(l);\draw[ar,dashed](7.6,1.7)--(8.6,1);\node[lb] at (8.8,1.75){all dead matter};\end{tikzpicture}}
+\bx{Arrows point to the eater. Name a producer, a primary consumer, a secondary consumer and a tertiary consumer in the web.}{
+Producer: grass & \\
+Primary: grasshopper & It eats a producer.\\
+Secondary: bird & It eats a primary consumer.\\
+Tertiary: eagle & Chain: grass $\to$ grasshopper $\to$ bird $\to$ eagle}
+\bx{A disease kills the zebras. Predict two effects.}{
+Lions eat more giraffes, or fewer lions live. & Less food\\
+More grass, so more grasshoppers & Then perhaps more birds and eagles}
+
+\skill{The 10\% rule}
+\bfig[.44]{Producers hold 50{,}000 kJ. How much energy reaches each level?}{
+Primary: $5000$ kJ & Take 10\% each time.\\
+Secondary: $500$ kJ & \\
+Tertiary: $50$ kJ & \\
+The rest leaves as heat or waste. & So chains are short, and there are few eagles.}{\begin{tikzpicture}[scale=.85]
+\foreach \y/\w/\t/\e/\c in {0/2.6/producers/50000/c6!35,.75/1.85/primary/5000/c7!40,1.5/1.15/second./500/orange!30,2.25/.75/tert./50/c4!30}{\draw[thick,navy,fill=\c](-\w,\y)rectangle(\w,\y+.65);\node[font=\scriptsize] at (0,\y+.33){\t};\node[lb,right] at (2.75,\y+.33){\e\ kJ};}\end{tikzpicture}}
+\bx{Fish eaten by people hold 12 kJ per gram. The chain is algae $\to$ small animals $\to$ small fish $\to$ large fish. How much algae energy stands behind 1 gram of large fish?}{
+Three steps up & Each step back is 10 times more.\\
+$12\times10\times10\times10=12{,}000$ kJ & }
+\bx{A field gives 20{,}000 kJ of corn. Compare the food for people if they eat the corn, or if cattle eat it and people eat the beef.}{
+Corn: about 2000 kJ kept by people & 10\% of 20{,}000\\
+Beef: cattle keep 2000, people keep 200 & One more level, ten times less}
+\bx{Grasshoppers take in 1700 kJ of leaves and store 238 kJ as new body. Find the efficiency.}{
+$238\div1700=0.14=14\%$ & The real number can lie from about 5\% to 20\%.}
+
+\skill{Productivity}
+\bx{A forest makes 8000 g of sugar per square meter in a year and uses 4800 g for its own respiration. Find NPP.}{
+$\text{NPP}=8000-4800=3200$ g & Gross minus respiration. This is what others can eat.}
+\bx{Light and dark bottles of pond water begin with 8.0 mg/L of \ce{O2}. After a day the light bottle has 11.0 and the dark one 6.5. Find respiration, net and gross productivity.}{
+$R=8.0-6.5=1.5$ & In the dark only respiration goes on.\\
+Net $=11.0-8.0=3.0$ & In the light both go on.\\
+Gross $=3.0+1.5=4.5$ mg/L per day & Gross $=$ net $+R$. The same as light minus dark.}
+
+\skill{Animals and energy}
+\bx{A mouse and a lizard have the same mass. The mouse eats far more. Why?}{
+The mouse makes its own heat. & \emph{Endotherm}\\
+The lizard warms itself in the sun. & \emph{Ectotherm}\\
+If an animal eats more than it uses, it grows. & If less, it loses mass and may die.}
+\bx{Per gram, a mouse uses about 10 times the energy of a horse or more. Why?}{
+A small body has much surface for its volume. & It loses heat quickly.\\
+But the \emph{whole} horse uses more. & Do not mix up ``per gram'' and ``in all''.}
+\bx{(Exam style) Smoke blocks half of the sunlight over a sea for months. Predict the effect on algae, small animals and large fish.}{
+Algae: less photosynthesis, fewer & The base of the web\\
+Small animals, then large fish: fewer & Each level gets 10\% of a smaller number. The top is hurt most.}
+
+\world{Serengeti, Tanzania}{lion}{Suppose a lion pride needs 1.2 million kJ a month. About how much grass energy must grow to feed the animals that the lions eat?}{Two steps down: $1.2$ million $\times10\times10=120$ million kJ of grass a month.}
+\storynote{In 1942 Raymond Lindeman, a young American, published a study of a small lake in Minnesota. He was the first to follow energy from level to level. He died that year, aged 26, before the paper was printed.}{Fishing countries use these numbers to decide how much fish can be caught.}
+
+\begin{practice}
+\pr{What do we call a living thing that makes its own food?}{a producer (autotroph)}
+\pr{Grass, rabbit, fox: which is the secondary consumer?}{the fox}
+\pr{Producers hold 8000 kJ. About how much reaches primary consumers?}{800 kJ}
+\pr{Producers hold 90{,}000 kJ. About how much reaches tertiary consumers?}{90 kJ}
+\pr{Tertiary consumers hold 7 kJ. About how much did producers hold?}{7000 kJ}
+\pr{GPP is 5200 and respiration is 2100. Find NPP.}{3100}
+\pr{NPP is 1800 and respiration is 1500. Find GPP.}{3300}
+\pr{A level takes in 2500 kJ and stores 300 kJ. Find its efficiency.}{12\%}
+\pr{Light bottle 10.2, start 7.0, dark bottle 5.8 mg/L. Find gross productivity.}{4.4 mg/L}
+\pr{Which living things break down dead matter?}{decomposers}
+\pr{Most energy between levels is lost as what?}{heat}
+\pr{Is a snake an endotherm or an ectotherm?}{an ectotherm}
+\pr{Why are there few top predators? \opts{Little energy reaches them.}{They have few enemies.}{They eat producers.}{They do not reproduce.}}{A}
+\pr{Which feeds the most people per hectare? \opts{people eating beef}{people eating beans}{people eating fish that eat fish}{people eating eggs}}{B}
+\pr{An arrow from mouse to owl shows \opts{nothing about energy}{the owl's young}{the mouse eating the owl}{energy going to the owl}}{D}
+\pr{A mushroom on a dead log is \opts{a producer}{a primary consumer of living leaves}{a decomposer}{an autotroph}}{C}
+\pr{Bacteria that make food from chemicals are \opts{decomposers}{parasites}{producers}{consumers}}{C. Chemosynthesis}
+\pr{The unit of net primary productivity could be \opts{grams}{kJ per degree}{meters per second}{g per m$^2$ per year}}{D}
+\pr{All primary consumers are removed from a chain of three levels. At first \opts{nothing changes}{producers rise and predators fall}{both rise}{producers fall and predators rise}}{B}
+\pr{A cold day makes a mouse \opts{use more oxygen}{use less oxygen}{stop eating}{become an ectotherm}}{A}
+\end{practice}

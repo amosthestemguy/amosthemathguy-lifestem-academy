@@ -1,0 +1,78 @@
+\input{exams/calculus/tools}\topic{3.3}{Implicit Differentiation}
+
+\begin{definitions}
+\defn{Explicit}{$y$ is alone on one side: $y=x^2+1$.}{}
+\defn{Implicit}{$x$ and $y$ are mixed in one equation: $x^2+y^2=25$.}{}
+\defn{Implicit differentiation}{Differentiate both sides with respect to $x$, and treat $y$ as a function of $x$.}{}
+\end{definitions}
+
+\key{Every time you differentiate a $y$, multiply by $\Dydx$. This is the Chain Rule: $\Ddx y^2=2y\Dydx$. Then collect the $\Dydx$ terms and solve.}
+
+\skill{The basic steps}
+\exfig{Find $\Dydx$ for $x^2+y^2=25$. Find the slope at $(3,4)$.\tall}{
+2x+2y\Dydx=0 & Differentiate both sides. $y^2$ gives $2y\frac{dy}{dx}$. \\
+2y\Dydx=-2x & Keep $\frac{dy}{dx}$ on the left. \\
+\Dydx=-\fr xy & Divide by $2y$. \\
+-\fr34 & At $(3,4)$. The answer needs both $x$ and $y$.}{\gr[axis equal image,xtick={-5,5},ytick={-5,5}]{-6.4}{7.9}{-6.4}{6.9}{\addplot[domain=0:6.284,samples=100]({5*cos(x)},{5*sin(x)});\addplot[orange,domain=0:7.9]{4-.75*(x-3)};\dotc{(3,4)}}}
+\ex{Find $\Dydx$ for $y^3+2y=x^2$.\tall}{
+3y^2\Dydx+2\Dydx=2x & Each $y$ term gets $\frac{dy}{dx}$. The $x$ term does not. \\
+\Dydx(3y^2+2)=2x & Factor out $\frac{dy}{dx}$. \\
+\Dydx=\fr{2x}{3y^2+2} & }
+
+\skill{Products of $x$ and $y$}
+\ex{Find $\Dydx$ for $x^2+xy+y^2=7$.\tall}{
+2x+\left(1\cdot y+x\Dydx\right)+2y\Dydx=0 & $xy$ is a product: $u'v+uv'$. \\
+\Dydx(x+2y)=-2x-y & Move the terms without $\frac{dy}{dx}$. \\
+\Dydx=-\fr{2x+y}{x+2y} & }
+\ex{Find $\Dydx$ at $(1,2)$ for $x^3y^2=4$.\tall}{
+3x^2y^2+x^3\cdot2y\Dydx=0 & Product Rule and Chain Rule \\
+12+4\Dydx=0 & Put in $x=1$, $y=2$ now. It is quicker. \\
+\Dydx=-3 & }
+
+\skill{Trig, exponential and logarithm}
+\ex{Find $\Dydx$ for $\sin y=x$.\tall}{
+\cos y\,\Dydx=1,\quad\Dydx=\fr1{\cos y} & }
+\ex{Find $\Dydx$ for $e^{xy}=x+y$.\tall}{
+e^{xy}\left(y+x\Dydx\right)=1+\Dydx & Chain Rule outside, Product Rule inside \\
+\Dydx(xe^{xy}-1)=1-ye^{xy} & Expand and collect. \\
+\Dydx=\fr{1-ye^{xy}}{xe^{xy}-1} & }
+
+\skill{Tangent lines, horizontal and vertical}
+\ex{Find the tangent line to $x^2+xy+y^2=7$ at $(1,2)$.}{
+-\fr{2(1)+2}{1+2(2)}=-\fr45 & The formula from Example 3 \\
+y-2=-\fr45(x-1) & }
+\exfig{Where does $x^2+4y^2=16$ have horizontal and vertical tangent lines?}{
+2x+8y\Dydx=0 &  \\
+\Dydx=-\fr{x}{4y} &  \\
+x=0:\ (0,\pm2) & Horizontal: the top is 0. \\
+y=0:\ (\pm4,0) & Vertical: the bottom is 0 and the top is not.}{\gr[axis equal image]{-5.4}{5.4}{-3.4}{3.4}{\addplot[domain=0:6.284,samples=100]({4*cos(x)},{2*sin(x)});\addplot[orange,domain=-2:2]{2};\addplot[orange,domain=-2:2]{-2};\addplot[orange]coordinates{(4,-1.5)(4,1.5)};\addplot[orange]coordinates{(-4,-1.5)(-4,1.5)};}}
+\ex{(Exam style) For $y^2-2x=6-xy$, show that $\Dydx=\dfrac{2-y}{x+2y}$.\tall}{
+2y\Dydx-2=-y-x\Dydx & Differentiate. $-(xy)'=-(y+x\frac{dy}{dx})$ \\
+\Dydx(2y+x)=2-y & Collect. \\
+\Dydx=\fr{2-y}{x+2y} & In a ``show that'' question, write every step.}
+\world{A stadium}{stadium}{The wall of a stadium follows $\dfrac{x^2}{100^2}+\dfrac{y^2}{80^2}=1$ in meters. In what direction does the wall run at the point $(60,64)$?}{$\dfrac{dy}{dx}=-\dfrac{80^2x}{100^2y}=-\dfrac{6400\cdot60}{10000\cdot64}=-0.6$. The wall drops 0.6 meter for each meter to the right.}
+\storynote{In 1638 Descartes sent Fermat a hard curve, $x^3+y^3=3axy$, and dared him to find its tangents. Fermat did it. Implicit differentiation now does it in three lines.}{The orbits of planets are given by equations that mix $x$ and $y$.}
+
+\begin{practice}
+\pr{Find $\Dydx$\tall{} for $x^2+3y^2=12$.}{$-\frac{x}{3y}$}
+\pr{Find $\Dydx$\tall{} for $y^4=x^3+1$.}{$\frac{3x^2}{4y^3}$}
+\pr{Find $\Dydx$\tall{} for $xy=10$.}{$-\frac yx$}
+\pr{Find $\Dydx$\tall{} for $x^3+y^3=6xy$.}{$\frac{2y-x^2}{y^2-2x}$}
+\pr{Find $\Dydx$\tall{} for $\cos y=x^2$.}{$-\frac{2x}{\sin y}$}
+\pr{Find $\Dydx$\tall{} for $e^y=x+y$.}{$\frac{1}{e^y-1}$}
+\pr{Find $\Dydx$\tall{} for $\ln y+x^2=y$.}{$\frac{2xy}{y-1}$}
+\pr{Find $\Dydx$\tall{} for $x=\tan y$.}{$\frac{1}{\sec^2y}$}
+\pr{Find the slope of $x^2-y^2=5$ at $(3, 2)$.}{$\frac{3}{2}$}
+\pr{Find the slope of $xy^2=12$ at $(3, 2)$.}{$- \frac{1}{3}$}
+\pr{Find the slope of $x^2+2xy=8$ at $(2, 1)$.}{$- \frac{3}{2}$}
+\pr{Find the tangent line to $x^2+y^2=13$ at $(2,3)$.}{$y=3-\frac23(x-2)$}
+\pr{Where does $x^2+9y^2=36$ have vertical tangent lines?}{$(6,0)$ and $(-6,0)$}
+\pr{$x^2+y^2=100$. The slope at $(-6,8)$ is \opts{$-\dfrac34$}{$\dfrac{3}{4}$}{$\dfrac43$}{$-\dfrac43$}}{B}
+\pr{$\Ddx(x^2y)$ is \opts{$2x+\dfrac{dy}{dx}$}{$2xy$}{$2xy+x^2\dfrac{dy}{dx}$}{$2x\dfrac{dy}{dx}$}}{C}
+\pr{$y^2=x^3$. Then $\Dydx$ is \opts{$\dfrac{3x^2}{y}$}{$3x^2$}{$\dfrac{2y}{3x^2}$}{$\dfrac{3x^2}{2y}$}}{D}
+\pr{$x+\sin y=2$. Then $\Dydx$ is \opts{$-\dfrac{1}{\cos y}$}{$-\dfrac{1}{\sin y}$}{$-\cos y$}{$\dfrac{1}{\cos y}$}}{A}
+\pr{$x^2+xy-y^2=1$. The slope at $(1,1)$ is \opts{$-3$}{$1$}{$\dfrac13$}{$3$}}{D}
+\pr{$\Dydx=\dfrac{x-2}{y+1}$ on a curve. A vertical tangent line is possible where \opts{$x=2$}{$y=-1$}{$y=1$}{$x=-1$}}{B}
+\pr{$e^{y}+x=5$. At the point where $y=0$, $\Dydx$ is \opts{$-4$}{$1$}{$-1$}{$0$}}{C}
+\pr{$x^2y+y^3=10$ at $(1,2)$ has slope \opts{$- \dfrac{4}{13}$}{$-\dfrac{2}{13}$}{$-\dfrac13$}{$\dfrac{4}{13}$}}{A}
+\end{practice}

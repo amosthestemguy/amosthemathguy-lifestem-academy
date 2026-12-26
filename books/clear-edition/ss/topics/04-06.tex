@@ -1,0 +1,112 @@
+\topic{4.6}{Simultaneous Equations: One Linear, One Quadratic}
+
+\begin{definitions}
+\defn{System of equations}{``A set of two or more equations to be solved together containing the same variables.'' We also call them simultaneous equations.}{Archimedes Standards}
+\defn{Linear equation}{An equation whose graph is a straight line, such as $x+y=7$.}{}
+\defn{Quadratic equation in $x$ and $y$}{An equation with a term such as $x^2$, $y^2$ or $xy$.}{}
+\end{definitions}
+
+\key{Make $x$ or $y$ the subject of the \textbf{linear} equation. Substitute it into the quadratic one. Solve. Then find the other letter from the linear equation, and write the answers in \textbf{pairs}.}
+
+\skill{$y$ is already the subject}
+\exfig{Solve $y=x+1$ and $y=x^2-2x-3$.}{
+x^2-2x-3=x+1 & Both are equal to $y$, so they equal each other.\\
+x^2-3x-4=0 & Make one side 0.\\
+(x-4)(x+1)=0 & \\
+x=4,\quad y=5 & Use the linear equation: $y=4+1$\\
+x=-1,\quad y=0 & $y=-1+1$. The line and curve meet at $(4,5)$ and $(-1,0)$.}{\begin{tikzpicture}\begin{axis}[ctc,width=5.4cm,height=5.6cm,xmin=-3,xmax=5.6,ymin=-5,ymax=7.5,xtick={-2,2,4},ytick={-4,-2,2,4,6}]
+\addplot[domain=-2.3:4.4]{x^2-2*x-3};\addplot[domain=-2.8:5.2,side]{x+1};\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates{(-1,0)(4,5)};\end{axis}\end{tikzpicture}}
+\exfig{Solve $y=x+1$ and $x^2+y^2=25$.}{
+x^2+(x+1)^2=25 & Put $x+1$ in place of $y$. Use brackets.\\
+2x^2+2x-24=0 & $(x+1)^2=x^2+2x+1$\\
+x^2+x-12=0 & Divide by 2.\\
+(x-3)(x+4)=0 & \\
+x=3,\quad y=4 & \\
+x=-4,\quad y=-3 & A line can cut a circle at two points.}{\begin{tikzpicture}\begin{axis}[ctc,axis equal image,width=5.9cm,height=5.9cm,xmin=-6.4,xmax=6.4,ymin=-6.4,ymax=6.4,xtick={-5,5},ytick={-5,5}]
+\addplot[domain=0:360]({5*cos(x)},{5*sin(x)});\addplot[domain=-6:5]{x+1};\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates{(3,4)(-4,-3)};\end{axis}\end{tikzpicture}}
+
+\skill{Make one letter the subject first}
+\ex{Solve $x+y=7$ and $xy=12$.}{
+y=7-x & Make $y$ the subject of the linear equation.\\
+x(7-x)=12 & Substitute into $xy=12$.\\
+x^2-7x+12=0 & \\
+(x-3)(x-4)=0 & \\
+x=3,\;y=4\quad\text{or}\quad x=4,\;y=3 & }
+\ex{Solve $3x+y=10$ and $x^2+y^2=20$.}{
+y=10-3x & $y$ is the better choice: it has no number in front.\\
+x^2+(10-3x)^2=20 & \\
+10x^2-60x+80=0 & $(10-3x)^2=100-60x+9x^2$\\
+x^2-6x+8=0 & Divide by 10.\\
+x=2,\;y=4\quad\text{or}\quad x=4,\;y=-2 & }
+\ex{(WAEC style) Solve $x+2y=7$ and $xy=6$.}{
+x=7-2y & Here $x$ is the better choice.\\
+y(7-2y)=6 & \\
+2y^2-7y+6=0 & \\
+(y-2)(2y-3)=0 & \\
+y=2,\;x=3\quad\text{or}\quad y=\tfrac32,\;x=4 & }
+
+\skill{A short way: difference of two squares}
+\ex{Solve $x-y=3$ and $x^2-y^2=21$.}{
+(x-y)(x+y)=21 & Factorise the quadratic side.\\
+3(x+y)=21 & Put 3 in place of $x-y$.\\
+x+y=7 & Now there are two linear equations.\\
+x=5,\quad y=2 & Add them: $2x=10$}
+\ex{(JAMB style) $x+y=9$ and $x^2-y^2=27$. Find $x-y$.}{
+9(x-y)=27 & \\
+x-y=3 & }
+
+\skill{How many times do they meet?}
+\key{Substitute, then use the discriminant. $D>0$: two points. $D=0$: the line touches the curve (a \textbf{tangent}). $D<0$: they do not meet.}
+\exfig{The line $y=2x+k$ touches the curve $y=x^2$. Find $k$ and the point.}{
+x^2-2x-k=0 & From $x^2=2x+k$\\
+4+4k=0 & Touching means $D=0$.\\
+k=-1 & \\
+(x-1)^2=0 & Put $k=-1$ back.\\
+x=1,\quad y=1 & They touch at $(1,1)$.}{\begin{tikzpicture}\begin{axis}[ctc,width=5.4cm,height=5.2cm,xmin=-2.6,xmax=3.4,ymin=-2.6,ymax=6.4,xtick={-2,-1,1,2,3},ytick={-2,2,4,6}]
+\addplot[domain=-2.4:2.4]{x^2};\addplot[domain=-.7:3.2]{2*x-1};\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates{(1,1)};\end{axis}\end{tikzpicture}}
+\ex{Does the line $y=x-3$ meet the curve $y=x^2$?}{
+x^2-x+3=0 & \\
+D=1-12=-11 & $D<0$. They never meet.}
+
+\skill{Word problems}
+\ex{The sum of two numbers is 9. The sum of their squares is 45. Find them.}{
+y=9-x & From $x+y=9$\\
+x^2+(9-x)^2=45 & \\
+x^2-9x+18=0 & Expand, collect, then divide by 2.\\
+(x-3)(x-6)=0 & \\
+\text{3 and 6} & Check: $9+36=45$}
+\exfig{(NECO style) The perimeter of a rectangle is 28 cm. Its diagonal is 10 cm. Find its sides.}{
+x+y=14 & Half of the perimeter\\
+x^2+y^2=100 & Pythagoras\\
+x^2+(14-x)^2=100 & \\
+x^2-14x+48=0 & \\
+(x-6)(x-8)=0 & \\
+\text{6 cm and 8 cm} & }{\begin{tikzpicture}[font=\small,scale=.42]\draw[navy,thick,fill=tint] (0,0) rectangle (8,6);\draw[navy,thick] (0,0)--(8,6);\node[above left] at (4.2,3) {10 cm};\node[below] at (4,0) {$x$};\node[right] at (8,3) {$y$};\end{tikzpicture}}
+\ex{Solve $2^{x+y}=32$ and $xy=6$.}{
+x+y=5 & $32=2^5$, so the indices are equal.\\
+x(5-x)=6 & \\
+x^2-5x+6=0 & \\
+x=2,\;y=3\quad\text{or}\quad x=3,\;y=2 & }
+
+\world{Muscat, Oman}{ship}{A radar on the coast sees everything inside the circle $x^2+y^2=100$. The units are kilometres. A ship sails along the line $y=x+2$. At which two points does it cross the edge of the circle?}{$x^2+(x+2)^2=100$ gives $x^2+2x-48=0$, so $(x-6)(x+8)=0$. The ship crosses at $(6,8)$ and $(-8,-6)$.}
+\story{vol2/09-076}{Volume 2, entry 76}
+
+\begin{practice}
+\textbf{Solve each pair of equations in Problems 1 to 10.}\par
+\pr{$y=2x$, \; $y=x^2-3$}{$(3,6)$, $(-1,-2)$}
+\pr{$y=x+3$, \; $y=x^2+1$}{$(2,5)$, $(-1,2)$}
+\pr{$x+y=10$, \; $xy=21$}{$(3,7)$, $(7,3)$}
+\pr{$y=x-1$, \; $x^2+y^2=13$}{$(3,2)$, $(-2,-3)$}
+\pr{$x-y=2$, \; $xy=15$}{$(5,3)$, $(-3,-5)$}
+\pr{$x-y=4$, \; $x^2-y^2=40$}{$(7,3)$}
+\pr{$2x+y=8$, \; $xy=6$}{$(1,6)$, $(3,2)$}
+\pr{$x+3y=5$, \; $x^2+y^2=5$}{$(2,1)$, $(-1,2)$}
+\pr{(WAEC style) $x+y=3$, \; $x^2+xy+y^2=7$}{$(1,2)$, $(2,1)$}
+\pr{(NECO style) $3^{x+y}=81$, \; $xy=3$}{$(1,3)$, $(3,1)$}
+\pr{(JAMB style) $x-y=5$ and $x^2-y^2=65$. Find $x+y$.}{13}
+\pr{The line $y=4x+k$ touches the curve $y=x^2$. Find $k$.}{$k=-4$}
+\pr{Does the line $y=x-1$ meet the curve $y=x^2+2$?}{No: $D=-11$}
+\pr{The sum of two numbers is 11. The sum of their squares is 65. Find them.}{4 and 7}
+\pr{A rectangle has perimeter 34 cm and diagonal 13 cm. Find its sides.}{5 cm and 12 cm}
+\pr{A rectangular farm has area 96 m$^2$ and perimeter 40 m. Find its sides.}{8 m and 12 m}
+\end{practice}

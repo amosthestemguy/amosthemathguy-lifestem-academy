@@ -1,0 +1,79 @@
+\input{exams/statistics/stat}
+\topic{6.1}{Estimators and the Sampling Distribution of a Proportion}
+
+\begin{definitions}
+\defn{Population proportion $p$}{The proportion of the whole population with a feature. It is a parameter.}{}
+\defn{Sample proportion $\ph$}{$\ph=\dfrac{x}{n}$, the proportion in the sample. It is a statistic that estimates $p$.}{}
+\defn{Unbiased estimator}{A statistic whose sampling distribution has its mean equal to the parameter.}{}
+\defn{10\% condition}{When sampling without replacement, the sample is at most 10\% of the population: $n\le 0.10N$.}{}
+\end{definitions}
+
+\key{For random samples of size $n$: \; $\mu_{\ph}=p$ \; and \; $\sigma_{\ph}=\sqrt{\dfrac{p(1-p)}{n}}$ (10\% condition). The shape is approximately normal if $np\ge 10$ and $n(1-p)\ge 10$.}
+
+\skill{Biased or unbiased}
+\extfig{The dots show four estimates of the center of each target. Which estimator is unbiased with small variability?}{
+C & The dots are around the center (unbiased) and close together (small variability).\\
+A is biased. B is unbiased, but it varies a lot. & We want both: no bias and small variability.}{\begin{tikzpicture}[font=\scriptsize]\foreach \x/\n in {0/A,1.75/B,3.5/C}{\foreach \r in {.7,.45,.2}\draw[navy](\x,0)circle(\r);\node at(\x,-1){\n};}\foreach \p in {(.45,.4),(.55,.3),(.4,.28),(.52,.45),(1.35,.3),(2.2,.25),(1.45,-.45),(2.1,-.4),(3.42,.05),(3.57,.06),(3.5,-.09),(3.46,-.02)}\fill[orange]\p circle(.055);\end{tikzpicture}}
+\ext{A population is 3, 5, 8, 12. Someone uses the sample maximum of 2 values to estimate the population maximum. Is it unbiased?}{
+Sample maxima: 5, 8, 12, 8, 12, 12 & All 6 samples of size 2\\
+Mean: $\frac{57}{6}=9.5$ & \\
+No. 9.5 is less than the population maximum of 12. & The estimator is too small on average, so it is biased.}
+\ext{Does a larger random sample remove bias?}{
+No. It makes the variability smaller. & Bias comes from the method. A larger $n$ does not mend it.}
+
+\skill{Center and variability of the sample proportion}
+\ext{40\% of the adults in a large city use the library. Random samples of 150 adults are taken. Find the mean and the standard deviation of $\ph$.}{
+$\mu_{\ph}=p=0.40$ & The center is the true proportion.\\
+$150$ is less than 10\% of all adults in the city & Check the 10\% condition before you use the formula.\\
+$\sigma_{\ph}=\sqrt{\frac{0.40(0.60)}{150}}=0.04$ & }
+\ext{Interpret $\sigma_{\ph}=0.04$.}{
+The proportion of library users in a random sample of 150 adults typically differs from the true proportion of 0.40 by about 0.04. & Name the statistic, the sample size, and the context.}
+\ext{How does $\sigma_{\ph}$ change if the sample is 4 times as large?}{
+$\sqrt{\frac{0.24}{600}}=0.02$ & \\
+It is divided by $\sqrt4=2$. & $n$ is under the square root.}
+
+\skill{Shape}
+\ext{Is the sampling distribution in Example 4 approximately normal?}{
+$np=150(0.40)=60$ & Expected number of successes\\
+$n(1-p)=150(0.60)=90$ & Expected number of failures\\
+Both are at least 10, so yes. & Write both numbers.}
+\ext{$n=40$ and $p=0.08$. Is $\ph$ approximately normal?}{
+$np=40(0.08)=3.2$ & Less than 10\\
+No & The distribution is skewed right.}
+
+\skill{Find a probability}
+\extfig{Use Example 4. Find the probability that a random sample of 150 has at most 35\% who use the library.}{
+$\ph$ is approximately normal with mean 0.40 and standard deviation 0.04. & Shape, center, variability\\
+$z=\frac{0.35-0.40}{0.04}=-1.25$ & \\
+$P(\ph\le 0.35)\approx 0.1056$ & }{\begin{tikzpicture}\fill[orange!45](0.000,0)--(0.000,0.005)--(0.066,0.007)--(0.132,0.009)--(0.198,0.012)--(0.263,0.016)--(0.329,0.020)--(0.395,0.027)--(0.461,0.034)--(0.527,0.044)--(0.593,0.055)--(0.659,0.070)--(0.725,0.087)--(0.790,0.107)--(0.856,0.132)--(0.922,0.160)--(0.988,0.193)--(1.054,0.231)--(1.120,0.275)--(1.186,0.324)--(1.252,0.379)--(1.317,0.439)--(1.383,0.505)--(1.449,0.576)--(1.515,0.652)--(1.581,0.733)--(1.581,0)--cycle;\draw[navy,thick] plot[smooth] coordinates{(0.000,0.005)(0.083,0.007)(0.167,0.010)(0.250,0.015)(0.333,0.021)(0.417,0.029)(0.500,0.040)(0.583,0.054)(0.667,0.071)(0.750,0.094)(0.833,0.123)(0.917,0.157)(1.000,0.200)(1.083,0.250)(1.167,0.309)(1.250,0.377)(1.333,0.454)(1.417,0.540)(1.500,0.635)(1.583,0.736)(1.667,0.842)(1.750,0.951)(1.833,1.061)(1.917,1.168)(2.000,1.270)(2.083,1.363)(2.167,1.444)(2.250,1.510)(2.333,1.559)(2.417,1.590)(2.500,1.600)(2.583,1.590)(2.667,1.559)(2.750,1.510)(2.833,1.444)(2.917,1.363)(3.000,1.270)(3.083,1.168)(3.167,1.061)(3.250,0.951)(3.333,0.842)(3.417,0.736)(3.500,0.635)(3.583,0.540)(3.667,0.454)(3.750,0.377)(3.833,0.309)(3.917,0.250)(4.000,0.200)(4.083,0.157)(4.167,0.123)(4.250,0.094)(4.333,0.071)(4.417,0.054)(4.500,0.040)(4.583,0.029)(4.667,0.021)(4.750,0.015)(4.833,0.010)(4.917,0.007)(5.000,0.005)};\draw[side](-.1,0)--(5.1,0);\draw[side](1.029,.05)--(1.029,-.05) node[below=1pt,font=\scriptsize,black]{$0.32$};\draw[side](1.581,.05)--(1.581,-.05) node[below=1pt,font=\scriptsize,black]{$0.35$};\draw[side](2.500,.05)--(2.500,-.05) node[below=1pt,font=\scriptsize,black]{$0.4$};\draw[side](3.235,.05)--(3.235,-.05) node[below=1pt,font=\scriptsize,black]{$0.44$};\draw[side](3.971,.05)--(3.971,-.05) node[below=1pt,font=\scriptsize,black]{$0.48$};\node[font=\scriptsize] at (2.5,-.72) {$\hat p$};\end{tikzpicture}}
+\ext{In one sample of 150, 78 people use the library. Is this surprising if $p=0.40$?}{
+$\ph=\frac{78}{150}=0.52$ & \\
+$z=\frac{0.52-0.40}{0.04}=3.0$ & 3 standard deviations above the mean\\
+$P(\ph\ge 0.52)\approx 0.0013$. Yes, this is surprising. & The true proportion may be more than 0.40.}
+
+\calc{Example 9: \ky{normalcdf(-1E99,0.35,0.40,0.04)}. Example 10: \ky{normalcdf(0.52,1E99,0.40,0.04)}. In writing: say that $\ph$ is approximately normal, and give its mean and standard deviation.}
+\world{Clean stoves, India}{hut}{A program says that 70\% of the homes in a region use a clean stove. A random sample of 210 homes is taken. Find the probability that fewer than 65\% of the sample use one, if the program is right.}{$\mu=0.70$, $\sigma=\sqrt{\frac{0.7(0.3)}{210}}\approx 0.0316$. $np=147$ and $n(1-p)=63$, so $\ph$ is approximately normal. $z=\frac{0.65-0.70}{0.0316}\approx -1.58$. $P\approx 0.0571$.}
+\storynote{In 1662 John Graunt used church records of births and deaths to estimate the number of people in London. He reasoned from a part of the city to the whole.}{Before an election, a sample of about 1,000 people can estimate the opinion of millions.}
+
+\begin{practice}
+\pr{$x=54$ and $n=120$. Find $\ph$.}{0.45}
+\pr{$p=0.5$, $n=100$. Find $\mu_{\ph}$ and $\sigma_{\ph}$.}{0.5; 0.05}
+\pr{$p=0.2$, $n=64$. Find $\sigma_{\ph}$.}{$\sqrt{\frac{0.16}{64}}=0.05$}
+\pr{$p=0.9$, $n=80$. Is $\ph$ approximately normal?}{No. $n(1-p)=8$, which is less than 10.}
+\pr{$p=0.3$, $n=50$. Is $\ph$ approximately normal?}{Yes. 15 and 35 are at least 10.}
+\pr{A town has 900 adults. A sample of 120 is taken without replacement. Is the 10\% condition met?}{No. 120 is more than 90.}
+\pr{The sampling distribution of a statistic has mean 48. The parameter is 50. Is the statistic unbiased?}{No. The mean is not equal to the parameter.}
+\pr{$\sigma_{\ph}=0.06$ for $n=60$. Find it for $n=540$ with the same $p$.}{$\frac{0.06}{3}=0.02$}
+\pr{$\ph$ is approximately normal with mean 0.62 and standard deviation 0.02. Find $P(\ph>0.65)$.}{$z=1.5$; 0.0668}
+\pr{In problem 9, find $P(0.60<\ph<0.64)$.}{about 0.68}
+\pr{For which value of $p$ is $\sigma_{\ph}$ the largest, for a fixed $n$?}{$p=0.5$}
+\pr{25\% of a large group of students have a part-time job. Random samples of 75 are taken. What is the standard deviation of $\ph$? \opts{0.433}{3.750}{0.058}{0.050}}{D. $\sqrt{\frac{0.25(0.75)}{75}}$}
+\pr{What does ``$\ph$ is an unbiased estimator of $p$'' mean? \optsl{$\ph$ gets smaller as $n$ gets larger.}{The mean of $\ph$ over all possible samples is $p$.}{Each sample gives $\ph=p$.}{The people in the sample told the truth.}}{B. It is about the center of the sampling distribution.}
+\pr{Why do we check that $np\ge 10$ and $n(1-p)\ge 10$? \optsl{to know that the values are independent}{to know that $\ph$ is unbiased}{to know that the sampling distribution of $\ph$ is approximately normal}{to know that the sample is random}}{C. It is the normality condition.}
+\pr{Why do we check that the sample is at most 10\% of the population? \optsl{so that the formula for $\sigma_{\ph}$ works when we sample without replacement}{so that the sample is large enough}{so that the distribution is normal}{so that the sample is random}}{A. It keeps the trials close to independent.}
+\pr{Two companies sample from the same population, with $n=400$ and $n=1600$. How do the standard deviations of $\ph$ compare? \optsl{The second is 2 times the first.}{The first is 4 times the second.}{The first is 2 times the second.}{They are equal.}}{C. $\sqrt{\frac{1600}{400}}=2$}
+\pr{In a state, 60\% of drivers wear glasses. What is the probability that more than 70\% of a random sample of 96 drivers wear glasses? \opts{0.0228}{0.1587}{0.4207}{0.9772}}{A. $\sigma_{\ph}=0.05$, $z=2$}
+\pr{The graph shows sampling distributions of three estimators of a parameter with the value 20. \par\smallskip{\centering\begin{tikzpicture}\draw[side](-.1,0)--(4.90,0);\draw[side](0.000,0.05)--(0.000,-0.05) node[below=1pt,font=\scriptsize,black]{$14$};\draw[side](0.686,0.05)--(0.686,-0.05) node[below=1pt,font=\scriptsize,black]{$16$};\draw[side](1.371,0.05)--(1.371,-0.05) node[below=1pt,font=\scriptsize,black]{$18$};\draw[side](2.057,0.05)--(2.057,-0.05) node[below=1pt,font=\scriptsize,black]{$20$};\draw[side](2.743,0.05)--(2.743,-0.05) node[below=1pt,font=\scriptsize,black]{$22$};\draw[side](3.429,0.05)--(3.429,-0.05) node[below=1pt,font=\scriptsize,black]{$24$};\draw[side](4.114,0.05)--(4.114,-0.05) node[below=1pt,font=\scriptsize,black]{$26$};\draw[side](4.800,0.05)--(4.800,-0.05) node[below=1pt,font=\scriptsize,black]{$28$};\draw[navy,thick] plot coordinates{(0.000,0.022)(0.060,0.027)(0.120,0.034)(0.180,0.041)(0.240,0.050)(0.300,0.060)(0.360,0.072)(0.420,0.086)(0.480,0.102)(0.540,0.120)(0.600,0.141)(0.660,0.164)(0.720,0.189)(0.780,0.217)(0.840,0.247)(0.900,0.280)(0.960,0.316)(1.020,0.353)(1.080,0.393)(1.140,0.434)(1.200,0.477)(1.260,0.520)(1.320,0.564)(1.380,0.608)(1.440,0.650)(1.500,0.692)(1.560,0.732)(1.620,0.769)(1.680,0.802)(1.740,0.832)(1.800,0.858)(1.860,0.879)(1.920,0.894)(1.980,0.904)(2.040,0.909)(2.100,0.908)(2.160,0.901)(2.220,0.888)(2.280,0.870)(2.340,0.847)(2.400,0.820)(2.460,0.788)(2.520,0.753)(2.580,0.715)(2.640,0.674)(2.700,0.632)(2.760,0.589)(2.820,0.545)(2.880,0.501)(2.940,0.458)(3.000,0.416)(3.060,0.376)(3.120,0.337)(3.180,0.300)(3.240,0.266)(3.300,0.234)(3.360,0.205)(3.420,0.178)(3.480,0.153)(3.540,0.132)(3.600,0.112)(3.660,0.095)(3.720,0.080)(3.780,0.067)(3.840,0.056)(3.900,0.046)(3.960,0.038)(4.020,0.031)(4.080,0.025)(4.140,0.020)(4.200,0.016)(4.260,0.013)(4.320,0.010)(4.380,0.008)(4.440,0.006)(4.500,0.005)(4.560,0.004)(4.620,0.003)(4.680,0.002)(4.740,0.002)(4.800,0.001)};\node[font=\scriptsize,navy] at (1.6,1.0) {A};\draw[orange,thick] plot coordinates{(0.000,0.000)(0.060,0.000)(0.120,0.000)(0.180,0.000)(0.240,0.000)(0.300,0.000)(0.360,0.000)(0.420,0.000)(0.480,0.000)(0.540,0.001)(0.600,0.001)(0.660,0.002)(0.720,0.003)(0.780,0.006)(0.840,0.010)(0.900,0.016)(0.960,0.026)(1.020,0.041)(1.080,0.063)(1.140,0.095)(1.200,0.137)(1.260,0.195)(1.320,0.269)(1.380,0.363)(1.440,0.477)(1.500,0.611)(1.560,0.763)(1.620,0.929)(1.680,1.103)(1.740,1.277)(1.800,1.441)(1.860,1.586)(1.920,1.702)(1.980,1.781)(2.040,1.816)(2.100,1.806)(2.160,1.752)(2.220,1.656)(2.280,1.527)(2.340,1.372)(2.400,1.203)(2.460,1.028)(2.520,0.856)(2.580,0.695)(2.640,0.551)(2.700,0.425)(2.760,0.320)(2.820,0.235)(2.880,0.168)(2.940,0.117)(3.000,0.080)(3.060,0.053)(3.120,0.034)(3.180,0.022)(3.240,0.013)(3.300,0.008)(3.360,0.005)(3.420,0.003)(3.480,0.001)(3.540,0.001)(3.600,0.000)(3.660,0.000)(3.720,0.000)(3.780,0.000)(3.840,0.000)(3.900,0.000)(3.960,0.000)(4.020,0.000)(4.080,0.000)(4.140,0.000)(4.200,0.000)(4.260,0.000)(4.320,0.000)(4.380,0.000)(4.440,0.000)(4.500,0.000)(4.560,0.000)(4.620,0.000)(4.680,0.000)(4.740,0.000)(4.800,0.000)};\node[font=\scriptsize,orange] at (1.85,1.75) {B};\draw[black!55,thick] plot coordinates{(0.000,0.000)(0.060,0.000)(0.120,0.000)(0.180,0.000)(0.240,0.000)(0.300,0.000)(0.360,0.000)(0.420,0.000)(0.480,0.000)(0.540,0.000)(0.600,0.000)(0.660,0.000)(0.720,0.000)(0.780,0.000)(0.840,0.000)(0.900,0.000)(0.960,0.000)(1.020,0.000)(1.080,0.000)(1.140,0.000)(1.200,0.000)(1.260,0.000)(1.320,0.000)(1.380,0.000)(1.440,0.000)(1.500,0.000)(1.560,0.000)(1.620,0.000)(1.680,0.000)(1.740,0.000)(1.800,0.000)(1.860,0.000)(1.920,0.000)(1.980,0.000)(2.040,0.000)(2.100,0.000)(2.160,0.000)(2.220,0.001)(2.280,0.001)(2.340,0.002)(2.400,0.004)(2.460,0.008)(2.520,0.014)(2.580,0.024)(2.640,0.040)(2.700,0.064)(2.760,0.099)(2.820,0.150)(2.880,0.221)(2.940,0.314)(3.000,0.433)(3.060,0.579)(3.120,0.751)(3.180,0.944)(3.240,1.152)(3.300,1.364)(3.360,1.565)(3.420,1.743)(3.480,1.881)(3.540,1.970)(3.600,2.000)(3.660,1.970)(3.720,1.881)(3.780,1.743)(3.840,1.565)(3.900,1.364)(3.960,1.152)(4.020,0.944)(4.080,0.751)(4.140,0.579)(4.200,0.433)(4.260,0.314)(4.320,0.221)(4.380,0.150)(4.440,0.099)(4.500,0.064)(4.560,0.040)(4.620,0.024)(4.680,0.014)(4.740,0.008)(4.800,0.004)};\node[font=\scriptsize,black!55] at (4.1,1.75) {C};\end{tikzpicture}\par}\smallskip Which is the best estimator? \optsl{C, because it has the least variability}{B, because it is unbiased and has the least variability of the unbiased ones}{A and B are equally good, because both are unbiased}{A, because it is unbiased and has the most variability}}{B. C has its center at 24.5, so it is biased.}
+\pr{A sample of 50 is taken without replacement from a club with 200 members. Which condition is not met? \optsl{the randomization condition}{the condition that $n\ge 30$}{the condition that $p<1$}{the 10\% condition}}{D. 50 is more than 20.}
+\pr{A phone maker says that 15\% of its phones come back for repair. A store takes a random sample of 340 phones. (a) Find the mean and the standard deviation of $\ph$. (b) Check that $\ph$ is approximately normal. (c) In the sample, 68 phones came back. Find the probability of this many or more if the maker is right. (d) What do you think of the claim?}{(a) 0.15; $\sqrt{\frac{0.15(0.85)}{340}}\approx 0.0194$. (b) $np=51$ and $n(1-p)=289$ are at least 10. (c) $\ph=0.20$, $z=\frac{0.05}{0.0194}\approx 2.58$; probability about 0.0049. (d) The result would be very unusual, so the true proportion is probably more than 15\%.}
+\end{practice}

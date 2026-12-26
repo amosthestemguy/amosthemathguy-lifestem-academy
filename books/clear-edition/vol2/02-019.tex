@@ -1,0 +1,116 @@
+\providecommand{\gph}[2][]{\begin{tikzpicture}\begin{axis}[ctc,width=5.7cm,height=5.7cm,xmin=-6.5,xmax=6.5,ymin=-6.5,ymax=6.5,xtick={-6,-4,...,6},ytick={-6,-4,...,6},minor tick num=1,#1]#2\end{axis}\end{tikzpicture}}
+\providecommand{\pt}[1]{\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates {#1};}
+\providecommand{\opt}[1]{\addplot[only marks,mark=*,mark size=1.7pt,mark options={fill=white,draw=orange,thick}] coordinates {#1};}
+\topic{19}{Transformation of Functions}
+
+\begin{definitions}
+\defn{Parent function}{The most basic function of a family, such as $y=x^2$, $y=\sqrt{x}$ or $y=|x|$.}{}
+\defn{Transformation}{A change to the rule that moves the graph or changes its shape.}{}
+\defn{Vertex}{``The highest or lowest point on a curve.''}{Archimedes Standards}
+\end{definitions}
+
+\key{\textbf{Outside} the function: the graph moves up or down, the way it looks. \textbf{Inside} with the $x$: the graph moves left or right, the \textbf{opposite} of the sign.}
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l@{\hspace{2em}}l@{\hspace{2em}}l@{}}
+\textbf{Rule}&\textbf{What happens to the graph of $y=f(x)$}&\textbf{Point $(x,y)$ goes to}\\\hline
+$f(x)+k$ & up $k$ & $(x,\;y+k)$\\
+$f(x)-k$ & down $k$ & $(x,\;y-k)$\\
+$f(x-h)$ & right $h$ & $(x+h,\;y)$\\
+$f(x+h)$ & left $h$ & $(x-h,\;y)$\\
+$-f(x)$ & reflect over the $x$-axis & $(x,\;-y)$\\
+$f(-x)$ & reflect over the $y$-axis & $(-x,\;y)$\\
+$a\,f(x)$, \; $a>1$ & stretch vertically by $a$ & $(x,\;ay)$\\
+$a\,f(x)$, \; $0<a<1$ & compress vertically by $a$ & $(x,\;ay)$
+\end{tabular}
+
+\smallskip Here $h$ and $k$ are positive. In the pictures, the dashed graph is the parent.\end{center}
+
+\skill{One change}
+\exfig{Describe $y=x^2+3$.}{
++3\text{ is outside} & The output goes up by 3.\\
+\text{up }3 & Every point of $y=x^2$ moves up 3.\\
+\text{vertex }(0,3) & $(0,0)$ moves to $(0,3)$.}{%
+\gph[height=5cm,ymin=-2.5,ymax=8.5,ytick={-2,0,...,8}]{\addplot[side,thin,dashed,domain=-2.9:2.9] {x^2};\addplot[domain=-2.3:2.3] {x^2+3};\pt{(0,3)}}}
+\exfig{Describe $y=(x-2)^2$.}{
+-2\text{ is inside} & Opposite of the sign: right.\\
+\text{right }2 & The number inside moves it sideways.\\
+\text{vertex }(2,0) & Check: $(2-2)^2=0$}{%
+\gph[height=4.6cm,ymin=-2.5,ymax=6.5,ytick={-2,0,...,6}]{\addplot[side,thin,dashed,domain=-2.5:2.5] {x^2};\addplot[domain=-.5:4.5] {(x-2)^2};\pt{(2,0)}}}
+\ex{Describe $y=(x+4)^2$.}{\text{left }4,\quad\text{vertex }(-4,0) & $+4$ inside. Opposite of the sign: left.}
+\ex{Describe $y=\sqrt{x}-3$.}{\text{down }3 & $-3$ is outside the root.}
+\ex{Describe $y=\sqrt{x-3}$.}{\text{right }3 & $-3$ is inside the root.}
+\exfig{Describe $y=-x^2$.}{
+\text{reflect over the $x$-axis} & Every output changes sign.\\
+(2,4)\to(2,-4) & The graph is flipped upside down.}{%
+\gph{\addplot[side,thin,dashed,domain=-2.5:2.5] {x^2};\addplot[domain=-2.5:2.5] {-x^2};\pt{(2,-4)}}}
+\exfig{Describe $y=\sqrt{-x}$.}{
+\text{reflect over the $y$-axis} & The minus sign is inside.\\
+(4,2)\to(-4,2) & Every input changes sign.}{%
+\gph[height=4cm,ymin=-1.5,ymax=4.5,ytick={2,4}]{\addplot[side,thin,dashed,domain=0:2.5,variable=\t] ({\t^2},{\t});\addplot[domain=0:2.5,variable=\t] ({-\t^2},{\t});\pt{(-4,2)}}}
+\exfig{Describe $y=3x^2$ and $y=\frac12x^2$.}{
+3x^2:\;\text{stretch by }3 & $(1,1)\to(1,3)$. The graph is narrower.\\
+\tfrac12x^2:\;\text{compress by }\tfrac12 & $(2,4)\to(2,2)$. The graph is wider.}{%
+\gph[height=4.6cm,ymin=-2.5,ymax=6.5,ytick={-2,0,...,6}]{\addplot[side,thin,dashed,domain=-2.5:2.5] {x^2};\addplot[domain=-1.46:1.46] {3*x^2};\addplot[orange,domain=-3.6:3.6] {x^2/2};\pt{(1,3) (2,2)}}}
+\ex{A student says that $y=(x+5)^2$ is $y=x^2$ moved right 5. What is wrong?}{
+\text{left }5 & The $+5$ is inside, so go the opposite way.\\
+\text{vertex }(-5,0) & Check: $(-5+5)^2=0$}
+
+\skill{More than one change}
+\key{For $y=a\,f(x-h)+k$, go in this order: left or right, stretch and reflect, up or down.}
+\exfig{Graph $g(x)=(x-1)^2-3$. Label the vertex.}{
+(x-1)^2:\;\text{right }1 & Inside.\\
+-3:\;\text{down }3 & Outside.\\
+\text{vertex }(1,-3) & $(0,0)\to(1,0)\to(1,-3)$\\
+(0,-2),\;(2,-2),\;(3,1) & Three more points from the rule.}{%
+\gph{\addplot[side,thin,dashed,domain=-2.5:2.5] {x^2};\addplot[domain=-2.05:4.05] {(x-1)^2-3};\pt{(1,-3) (0,-2) (2,-2) (3,1)}\node[font=\scriptsize,below right] at (axis cs:1,-3) {$(1,-3)$};}}
+\ex{Describe $g(x)=(x+3)^2-4$ from $f(x)=x^2$.}{
+\text{left }3,\;\text{down }4 & Vertex $(-3,-4)$.}
+\exfig{Describe $g(x)=-2\sqrt{x}+1$ from $f(x)=\sqrt{x}$.}{
+2:\;\text{stretch by }2 & \\
+-:\;\text{reflect over the $x$-axis} & \\
++1:\;\text{up }1 & \\
+(4,2)\to(4,-3) & $2\to4\to-4\to-3$. \; Check: $-2\sqrt4+1=-3$}{%
+\gph[height=5.2cm,xmin=-1.5,xmax=9.5,ymin=-5.5,ymax=4.5,xtick={0,2,...,8},ytick={-4,-2,...,4}]{\addplot[side,thin,dashed,domain=0:3,variable=\t] ({\t^2},{\t});\addplot[domain=0:3,variable=\t] ({\t^2},{-2*\t+1});\pt{(0,1) (4,-3)}}}
+\ex{Describe $g(x)=2(x+1)^2-3$ from $f(x)=x^2$.}{
+\text{left }1,\;\text{stretch by }2,\;\text{down }3 & Vertex $(-1,-3)$.}
+\exfig{Describe $g(x)=-|x-2|+3$ from $f(x)=|x|$.}{
+\text{right }2 & $-2$ is inside.\\
+\text{reflect over the $x$-axis} & The minus sign is in front.\\
+\text{up }3 & $+3$ is outside.\\
+\text{vertex }(2,3) & $(0,0)\to(2,0)\to(2,3)$}{%
+\gph{\addplot[side,thin,dashed,domain=-6.4:0] {-x};\addplot[side,thin,dashed,domain=0:6.4] {x};\addplot[domain=-6.4:2] {x+1};\addplot[domain=2:6.4] {5-x};\pt{(2,3) (5,0) (-1,0)}}}
+
+\skill{Write the new equation}
+\ex{Move $y=|x|$ left 3 and up 2. Write the equation.}{
+y=|x+3|+2 & Left 3: $+3$ inside. Up 2: $+2$ outside. Vertex $(-3,2)$.}
+\ex{Reflect $y=x^2$ over the $x$-axis, stretch by 2, move up 5. Write the equation.}{
+y=-2x^2+5 & Minus and 2 in front, $+5$ outside.}
+\ex{$(1,4)$ is on $y=f(x)$. Where does it go on $y=f(x-3)-2$?}{
+(1+3,\;4-2)=(4,2) & Right 3 changes $x$. Down 2 changes $y$.}
+\ex{Reflect $y=\sqrt{x}$ over the $y$-axis, then move it up 2. Write the equation.}{
+y=\sqrt{-x} & Over the $y$-axis: minus inside.\\
+y=\sqrt{-x}+2 & Up 2: $+2$ outside.}
+\ex{$(3,-2)$ is on $y=f(x)$. Where does it go on $y=2f(x+1)+5$?}{
+3-1=2 & $+1$ inside: left 1. This changes $x$.\\
+2(-2)+5=1 & Stretch by 2, then up 5. This changes $y$.\\
+(2,1) & The new point.}
+
+\story{vol2/02-019}{Volume 2, entry 19}
+\begin{practice}
+\pr{Describe $y=x^2+5$ from $y=x^2$.}{up 5}
+\pr{Describe $y=(x+7)^2$ from $y=x^2$.}{left 7}
+\pr{Describe $y=|x-6|$ from $y=|x|$.}{right 6}
+\pr{Describe $y=-\sqrt{x}$ from $y=\sqrt{x}$.}{reflect over the $x$-axis}
+\pr{Describe $y=4x^2$ from $y=x^2$.}{stretch vertically by 4}
+\pr{Describe $y=\frac13|x|$ from $y=|x|$.}{compress vertically by $\frac13$}
+\pr{Find the vertex of $y=(x+4)^2-1$.}{$(-4,-1)$}
+\pr{Find the vertex of $y=-(x-2)^2+9$.}{$(2,9)$}
+\pr{Describe $y=-3(x-5)^2$ from $y=x^2$.}{right 5, stretch by 3, reflect over the $x$-axis}
+\pr{Describe $y=2\sqrt{x+1}-6$ from $y=\sqrt{x}$.}{left 1, stretch by 2, down 6}
+\pr{Graph $y=(x+2)^2-4$. Label the vertex.}{opens up, vertex $(-2,-4)$, through $(-4,0)$ and $(0,0)$}
+\pr{Graph $y=-x^2+3$. Label the vertex.}{opens down, vertex $(0,3)$, through $(-1,2)$ and $(1,2)$}
+\pr{Move $y=\sqrt{x}$ right 4 and down 1. Write the equation.}{$y=\sqrt{x-4}-1$}
+\pr{Reflect $y=|x|$ over the $x$-axis and move it left 2. Write the equation.}{$y=-|x+2|$}
+\pr{$(2,7)$ is on $y=f(x)$. Where does it go on $y=f(x-3)+4$?}{$(5,11)$}
+\pr{$(-1,3)$ is on $y=f(x)$. Where does it go on $y=-2f(x)$?}{$(-1,-6)$}
+\end{practice}

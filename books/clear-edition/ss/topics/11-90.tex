@@ -1,0 +1,60 @@
+\input{ss/figs-11-13.tex}\topic{}{Going Further: Further Mathematics}
+
+These pages go beyond the WAEC and NECO Mathematics syllabus. They are for students who also take Further Mathematics.
+
+\skill{Radians, arcs and sectors}
+\begin{definitions}
+\defn{Radian}{The angle at the centre of a circle when the arc is as long as the radius.}{}
+\defn{Amplitude}{The greatest height of a wave above its middle line.}{}
+\defn{Period}{The angle after which a graph repeats itself.}{}
+\end{definitions}
+\key{$\pi\text{ radians}=180^\circ$. With $\theta$ in radians: arc $s=r\theta$, sector area $A=\frac12r^2\theta$.}
+\exfig{Change $150^\circ$ to radians, and $\frac{2\pi}{3}$ radians to degrees.}{
+150\times\fr{\pi}{180}=\fr{5\pi}{6} & Degrees to radians: multiply by $\frac{\pi}{180}$.\\
+\fr{2\pi}{3}\times\fr{180}{\pi}=120^\circ & Radians to degrees: multiply by $\frac{180}{\pi}$.}{\begin{tikzpicture}[scale=1.1,font=\scriptsize]\draw[side](0,0)circle(1);\filldraw[fill=orange!15,draw=orange,thick](0,0)--node[below,text=black]{$r$}(1,0)arc(0:57.296:1)node[midway,right,text=black]{$r$}--cycle;\node at(28:.55){1 rad};\end{tikzpicture}}
+\ex{A sector has radius 6 cm and angle 1.5 radians. Find its arc length and area.}{
+s=6\times 1.5=9\text{ cm} & $s=r\theta$. No $\frac{\theta}{360}$ is needed.\\
+A=\tfrac12\times 6^2\times 1.5=27\text{ cm}^2 & $A=\frac12r^2\theta$}
+
+\skill{Waves: amplitude and period}
+\key{$y=a\sin bx$ and $y=a\cos bx$ have amplitude $a$ and period $\frac{360^\circ}{b}$ ($a$ and $b$ positive). $\tan x$ has period $180^\circ$.}
+\exfig{Find the amplitude and period of $y=3\sin 2x$.}{
+\text{Amplitude}=3 & It goes from $-3$ to 3.\\
+\text{Period}=\fr{360^\circ}{2}=180^\circ & Two full waves fit in $360^\circ$.}{\zcwave[5cm]{-3.4}{3.4}{\addplot[domain=0:360,samples=121]{3*sin(2*x)};}}
+
+\skill{Compound and double angles}
+\key{$\sin(A\pm B)=\sin A\cos B\pm\cos A\sin B$ \qquad $\cos(A\pm B)=\cos A\cos B\mp\sin A\sin B$\\[3pt]
+$\tan(A\pm B)=\dfrac{\tan A\pm\tan B}{1\mp\tan A\tan B}$ \qquad $\sin 2A=2\sin A\cos A$\\[3pt]
+$\cos 2A=\cos^2A-\sin^2A=2\cos^2A-1=1-2\sin^2A$}
+\ex{Find the exact value of $\sin 75^\circ$.}{
+\sin(45^\circ+30^\circ) & Use two angles you know.\\
+=\sin45^\circ\cos30^\circ+\cos45^\circ\sin30^\circ & Compound angle formula\\
+=\fr{\sqrt2}{2}\cdot\fr{\sqrt3}{2}+\fr{\sqrt2}{2}\cdot\fr12 & \\
+=\fr{\sqrt6+\sqrt2}{4} & }
+\ex{$A$ is acute and $\sin A=\dfrac35$. Find $\sin 2A$ and $\cos 2A$.\rule[-9pt]{0pt}{22pt}}{
+\cos A=\fr45 & 3, 4, 5 triangle\\
+\sin 2A=2\cdot\fr35\cdot\fr45=\fr{24}{25} & \\
+\cos 2A=\fr{16}{25}-\fr{9}{25}=\fr{7}{25} & $\cos^2A-\sin^2A$}
+
+\skill{Trigonometric equations}
+\ex{Solve $\cos 2x=\dfrac12$ for $0^\circ\leq x\leq 360^\circ$.\rule[-9pt]{0pt}{22pt}}{
+0^\circ\leq 2x\leq 720^\circ & Double the interval first.\\
+2x=60^\circ,\,300^\circ,\,420^\circ,\,660^\circ & Go round twice: add $360^\circ$ to each.\\
+x=30^\circ,\,150^\circ,\,210^\circ,\,330^\circ & Halve.}
+\ex{Solve $2\cos^2x+3\sin x=3$ for $0^\circ\leq x\leq 180^\circ$.}{
+2(1-\sin^2x)+3\sin x=3 & $\cos^2x=1-\sin^2x$ leaves only one ratio.\\
+2\sin^2x-3\sin x+1=0 & A quadratic in $\sin x$\\
+(2\sin x-1)(\sin x-1)=0 & Factorise.\\
+\sin x=\tfrac12:\ x=30^\circ,\,150^\circ & \\
+\sin x=1:\ x=90^\circ & Three answers: $30^\circ$, $90^\circ$, $150^\circ$}
+
+\begin{practice}
+\pr{Change $\frac{3\pi}{4}$ radians to degrees, and $210^\circ$ to radians.}{$135^\circ$; $\frac{7\pi}{6}$}
+\pr{A sector of radius 5 cm has area 20 cm$^2$. Find its angle in radians and its arc length.}{1.6 radians; 8 cm}
+\pr{Find the amplitude and period of $y=4\cos 3x$.}{4; $120^\circ$}
+\pr{Find the exact value of $\cos 75^\circ$.}{$\frac{\sqrt6-\sqrt2}{4}$}
+\pr{$A$ is acute and $\cos A=\frac{5}{13}$. Find $\sin 2A$.}{$\frac{120}{169}$}
+\pr{$A$ and $B$ are acute, $\sin A=\frac45$ and $\cos B=\frac{12}{13}$. Find $\sin(A+B)$.}{$\frac{63}{65}$}
+\pr{Solve $\sin 2x=\frac{\sqrt3}{2}$ for $0^\circ\leq x\leq 180^\circ$.}{$30^\circ$, $60^\circ$}
+\pr{Solve $\cos 2x=\sin x$ for $0^\circ\leq x\leq 360^\circ$.}{$30^\circ$, $150^\circ$, $270^\circ$}
+\end{practice}

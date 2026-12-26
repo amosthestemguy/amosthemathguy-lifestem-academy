@@ -1,0 +1,79 @@
+\input{exams/precalculus/tools}
+\topic{6.4}{Written Question 4: Working With Symbols}
+
+\begin{definitions}
+\defn{Rewrite}{Give an equal expression in the form that is asked for. Do not solve anything.}{}
+\defn{Exact value}{A value with $\pi$, roots, fractions or logarithms. Not a decimal.}{}
+\end{definitions}
+
+\key{No calculator. You solve exponential, logarithmic, trigonometric and inverse trigonometric equations, and rewrite expressions as one logarithm, one power or one trigonometric function. It is worth 6 points: usually one for each part.}
+
+\skill{How to write the answers}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item Show every step. An answer alone may earn nothing.
+\item ``Solve'' needs all solutions in the domain. Check each one in a logarithm or a fraction.
+\item ``Rewrite as a single logarithm without negative exponents'' means one $\ln$ or $\log$ only.
+\item Give exact values: $\frac{2\pi}3$, not 2.094.
+\end{itemize}
+
+\skill{Solve}
+\ex{Solve $2\log_4x-\log_4(x-3)=\log_412$.}{
+x>3 & Both arguments must be positive.\\
+\pfs\log_4\frac{x^2}{x-3}=\log_412 & Power rule, then quotient rule.\\
+x^2=12x-36 & Equal logarithms: equal arguments. Multiply by $x-3$.\\
+(x-6)^2=0\ \longrightarrow\ x=6 & $6>3$: keep it.}
+\ex{Solve $e^{2x}-4e^x=12$.}{
+u^2-4u-12=0 & Let $u=e^x$.\\
+(u-6)(u+2)=0 & \\
+e^x=6\ \longrightarrow\ x=\ln6 & $e^x=-2$ is not possible.}
+\ex{Solve $2\cos^2x+3\sin x=3$ for $0\le x<2\pi$.}{
+2(1-\sin^2x)+3\sin x-3=0 & Use $\cos^2x=1-\sin^2x$.\\
+2\sin^2x-3\sin x+1=0 & Multiply by $-1$.\\
+(2\sin x-1)(\sin x-1)=0 & Factor.\\
+x=\tfrac\pi6,\ \tfrac{5\pi}6,\ \tfrac\pi2 & Three solutions.}
+\ex{Solve $6\arcsin(2x)=\pi$.}{
+\arcsin(2x)=\tfrac\pi6 & Divide by 6.\\
+2x=\sin\tfrac\pi6=\tfrac12 & Undo $\arcsin$ with sine.\\
+x=\tfrac14 & }
+\ex{Solve $\tan^{2}x=3$ for all real $x$.}{
+\tan x=\pm\sqrt3 & Two signs.\\
+x=\pm\tfrac\pi3+\pi k & $k$ is any integer.}
+
+\skill{Rewrite}
+\ex{Write $3\ln x+\frac12\ln y-2\ln z$ as one logarithm.}{
+\ln x^3+\ln y^{1/2}-\ln z^2 & Numbers in front become powers.\\
+\pfs\ln\frac{x^3\sqrt y}{z^2} & Plus: multiply. Minus: divide.}
+\ex{Write $\dfrac{8^{x}\cdot2^{x+1}}{4^{x}}$ in the form $a\cdot b^x$.}{
+\pfs\frac{2^{3x}\cdot2^{x+1}}{2^{2x}}=2^{3x+x+1-2x} & Base 2 everywhere. Add and subtract exponents.\\
+2^{2x+1}=2\cdot4^x & }
+\ex{Write $\dfrac{\sin2x}{1-\sin^2x}$ with $\tan x$ only.}{
+\pfs\frac{2\sin x\cos x}{\cos^2x} & Double angle on top. Pythagorean identity below.\\
+\pfs\frac{2\sin x}{\cos x}=2\tan x & Cancel one $\cos x$ (not 0).}
+\ex{Write $(\sec x-\cos x)\cot x$ as one trigonometric function.}{
+\pfs\left(\frac1{\cos x}-\cos x\right)\frac{\cos x}{\sin x} & Change to sine and cosine.\\
+\pfs\frac{1-\cos^2x}{\sin x}=\frac{\sin^2x}{\sin x}=\sin x & Multiply by $\cos x$. Then use the identity.}
+
+\skill{A full question with its points}
+\ex{(a)~Solve (i)~$\log_3(x+7)=2+\log_3(x-1)$, (ii)~$2\sin x\cos x=\cos x$ for $0\le x<2\pi$. (b)~Rewrite (i)~$2\log x-3\log(xy)$ as one logarithm, (ii)~$\cos2x+2\sin^2x+\tan^2x$ as one function. (c)~Solve $5\cdot2^{3x}=80$.}{
+\pfs\text{(a)(i) }\frac{x+7}{x-1}=9\ \longrightarrow\ x=2 & 1 point. $x+7=9x-9$. Check: $2>1$.\\
+\text{(ii) }\cos x(2\sin x-1)=0 & 1 point for the method. Do not divide by $\cos x$.\\
+x=\tfrac\pi2,\tfrac{3\pi}2,\tfrac\pi6,\tfrac{5\pi}6 & 1 point for all four.\\
+\pfs\text{(b)(i) }\log\frac{x^2}{x^3y^3}=\log\frac1{xy^3} & 1 point.\\
+\text{(ii) }1+\tan^2x=\sec^2x & 1 point. $\cos2x+2\sin^2x=1$\\
+\pfs\text{(c) }2^{3x}=2^4\ \longrightarrow\ x=\frac43 & 1 point.}
+
+\storynote{Fran\c cois Vi\`ete of France, in the 1590s, used letters for both the known and the unknown numbers. With letters, one line of work can solve a whole family of problems.}{Programmers rewrite formulas so that a computer needs fewer steps.}
+
+\begin{practice}[1]
+\pr{Solve. (a)~$\log_2x+\log_2(x+6)=4$ \quad (b)~$e^{2x}+e^x=20$ \quad (c)~$9^{x-1}=27$}{(a) $x=2$ ($-8$ is not in the domain); (b) $x=\ln4$; (c) $x=\frac52$}
+\pr{Solve for $0\le x<2\pi$. (a)~$2\sin^2x=1$ \quad (b)~$\sin2x=\sin x$ \quad (c)~$\tan^2x+\tan x=0$}{(a) $\frac\pi4,\frac{3\pi}4,\frac{5\pi}4,\frac{7\pi}4$; (b) $0,\pi,\frac\pi3,\frac{5\pi}3$; (c) $0,\pi,\frac{3\pi}4,\frac{7\pi}4$}
+\pr{Rewrite as one logarithm. (a)~$\ln x+4\ln y-\ln5$ \quad (b)~$\frac13\log x-2\log y$ \quad (c)~$2\ln x-\ln(x^2+x)$ for $x>0$}{(a) $\ln\frac{xy^4}5$; (b) $\log\frac{\sqrt[3]x}{y^2}$; (c) $\ln\frac x{x+1}$}
+\pr{Rewrite with one trigonometric function. (a)~$\dfrac{1-\cos^2x}{\sin x\cos x}$ \quad (b)~$\sec x-\tan x\sin x$ \quad (c)~$(\sin x+\cos x)^2-1$, with $\sin2x$}{(a) $\tan x$; (b) $\cos x$; (c) $\sin2x$}
+\pr{Rewrite in the form $a\cdot b^x$. (a)~$3^{2x+1}$ \quad (b)~$\dfrac{10^{x+2}}{5^x}$ \quad (c)~$\left(\frac12\right)^{x-3}$}{(a) $3\cdot9^x$; (b) $100\cdot2^x$; (c) $8\left(\frac12\right)^x$}
+\pr{Solve. (a)~$\arccos(x-2)=\frac\pi3$ \quad (b)~$4\arctan x=\pi$ \quad (c)~$\arcsin x=-\frac\pi3$}{(a) $\frac52$; (b) 1; (c) $-\frac{\sqrt3}2$}
+\pr{(a)~Solve $\ln(x+1)-\ln x=\ln4$. (b)~Rewrite $\sin\left(x+\frac\pi2\right)$ as one function of $x$. (c)~Solve $2\cos3x=-2$ for all real $x$.}{(a) $\frac13$; (b) $\cos x$; (c) $x=\frac\pi3+\frac{2\pi k}3$}
+\pr{A student divides $\sin x\cos x=\sin x$ by $\sin x$. What is lost? \optl{nothing}{the solutions of $\sin x=0$}{the domain}{the solutions of $\cos x=1$}}{B. Factor instead: $\sin x(\cos x-1)=0$.}
+\pr{$\log_5(x-4)+\log_5x=1$ has the solution \opts{5 and $-1$}{$-1$ only}{5 only}{4 and 5}}{C. $-1$ is not in the domain.}
+\pr{$\dfrac{\cot x}{\csc x}=$ \opts{$\cos x$}{$\sec x$}{$\tan x$}{$\sin x$}}{A. $\frac{\cos x}{\sin x}\cdot\sin x$}
+\pr{$4\ln x-\ln x^2=$ (for $x>0$) \opts{$\ln(4x-x^2)$}{$2$}{$\ln x^6$}{$\ln x^2$}}{D. $4\ln x-2\ln x$}
+\end{practice}

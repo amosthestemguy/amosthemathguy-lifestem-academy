@@ -1,0 +1,82 @@
+\chap{8}{Ratio, Proportion and Speed}
+\topic{8.1}{Ratio}
+% picture helpers for this part of the book
+\providecommand{\fl}{\lineskiplimit=2pt\lineskip=4pt\relax}
+\providecommand{\ffratio}[7][.8]{\begin{tikzpicture}[font=\small]\node[left] at (0,.31) {#2};\foreach \i in {1,...,#3}\draw[navy,thick,fill=#4] ({(\i-1)*#1},0) rectangle ({\i*#1},.62);\node[left] at (0,-.51) {#5};\foreach \i in {1,...,#6}\draw[navy,thick,fill=#7] ({(\i-1)*#1},-.82) rectangle ({\i*#1},-.2);\end{tikzpicture}}
+
+\cpa{Lay out 6 red bottle tops and 4 blue ones. Put them in equal groups. Each group must have the same number of each color.}{\begin{tikzpicture}[x=.5cm,y=.5cm]\foreach \g in {0,1}{\draw[navy!60,rounded corners=4pt,thick] (\g*4.2-.6,-.6) rectangle (\g*4.2+2.9,1.6);\foreach \i in {0,1,2}\fill[rose,draw=navy] (\g*4.2+\i*1.1,1) circle (.18cm);\foreach \i in {0,1}\fill[sky,draw=navy] (\g*4.2+\i*1.1,0) circle (.18cm);}\end{tikzpicture}\par\vspace{4pt}2 groups. 3 red and 2 blue in each.}{red to blue\par\vspace{5pt}$6:4$\par\vspace{5pt}{\large$=3:2$}}
+
+\begin{definitions}
+\defn{Ratio}{``A comparison of two quantities.''}{Archimedes Standards}
+\plain{3 : 2 says ``3 to 2''. For every 3 red there are 2 blue.}
+\defn{Simplest form}{The smallest whole numbers that give the same ratio.}{}
+\end{definitions}
+
+\key{Use the same unit for both parts. Then divide both parts by the same number.}
+
+\skill{Write a ratio}
+\exfig{Write the ratio of mangoes to pineapples.}{
+\text{mangoes: }5 & Count the first thing named.\\
+\text{pineapples: }3 & Count the second thing named.\\
+5:3 & Keep the order of the words.}{\emo[.55cm]{mango}{5}{5}\par\vspace{4pt}\emo[.55cm]{pineapple}{3}{5}}
+\exfig{A class has 12 boys and 18 girls. Write the ratio of boys to girls in its simplest form.}{
+12:18 & Boys come first.\\
+12\div 6=2,\ 18\div 6=3 & Divide both parts by 6.\\
+2:3 & 2 boys for every 3 girls}{\ffratio[.85]{boys}{2}{sky!60}{girls}{3}{rose!60}\par\vspace{3pt}{\footnotesize Each box is 6 pupils.}}
+
+\skill{Simplify}
+\ex{Simplify $24:36$.}{
+24:36=2:3 & Divide both parts by 12.}
+\exfig{Simplify 40 cm : 2 m.}{
+2\text{ m}=200\text{ cm} & Use the same unit.\\
+40:200 & Now drop the unit.\\
+1:5 & Divide both parts by 40.}{\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,fill=sun!70] (0,.7) rectangle (1,1.2);\node[right] at (1,.95) {40 cm};\foreach \i in {0,...,4}\draw[navy,thick,fill=sky!60] (\i,0) rectangle ++(1,.5);\node[below] at (2.5,0) {200 cm};\end{tikzpicture}}
+\ex{Simplify 1.5 kg : 500 g.}{
+1{,}500:500 & 1 kg = 1,000 g, so 1.5 kg = 1,500 g.\\
+3:1 & Divide both parts by 500.}
+\exfig{\fl Simplify $\dfrac{1}{2}:\dfrac{3}{4}$.}{
+\frac{1}{2}\times 4=2 & Multiply both parts by 4 to clear the fractions.\\[10pt]
+\frac{3}{4}\times 4=3 & \\[6pt]
+2:3 & 2 quarters to 3 quarters}{\fbar[4.4]{2}{4}\par\vspace{5pt}\fbar[4.4]{3}{4}}
+
+\skill{Part and whole}
+\exfig{Boys to girls is $2:3$. What fraction of the pupils are boys?}{
+2+3=5 & There are 5 equal parts in all.\\[6pt]
+\frac{2}{5} & 2 of the 5 parts are boys. Not $\frac{2}{3}$.}{\barwhole{1/boys/sky!60,1/boys/sky!60,1/girls/rose!60,1/girls/rose!60,1/girls/rose!60}{all the pupils}}
+
+\skill{Equal ratios}
+\exfig{Find the missing number: $3:4=15:\,?$}{
+15\div 3=5 & 3 was multiplied by 5.\\
+4\times 5=20 & Multiply 4 by 5 as well.\\
+3:4=15:20 & }{\begin{tikzpicture}[font=\large]\node (a) at (0,1.2) {$3\,:\,4$};\node (b) at (0,0) {$15\,:\,20$};\draw[->,c4,thick,>=Stealth] (-.7,1.1) to[bend right=40] node[left,font=\small]{$\times 5$} (-.8,.1);\draw[->,c4,thick,>=Stealth] (.7,1.1) to[bend left=40] node[right,font=\small]{$\times 5$} (.8,.1);\end{tikzpicture}}
+
+\skill{Find an amount from a ratio}
+\exfig{Red to blue beads is $5:2$. There are 12 more red beads than blue. How many are there of each?}{
+5-2=3 & Red has 3 parts more.\\
+12\div 3=4 & 1 part is 4 beads.\\
+5\times 4=20 & 20 red\\
+2\times 4=8 & 8 blue. Check: $20-8=12$}{\begin{tikzpicture}[font=\footnotesize]\foreach \i in {0,...,4}\draw[navy,thick,fill=rose!60] (.85*\i,.8) rectangle ++(.85,.55);\foreach \i in {0,1}\draw[navy,thick,fill=sky!60] (.85*\i,0) rectangle ++(.85,.55);\node[left] at (0,1.08) {red};\node[left] at (0,.28) {blue};\draw[navy,decorate,decoration={brace,mirror,amplitude=5pt}] (1.75,.7)--(4.25,.7) node[midway,below=5pt]{12 more};\end{tikzpicture}}
+\ex{Cement to sand is $2:5$. A builder uses 8 buckets of cement. How much sand does he need?}{
+8\div 2=4 & 1 part is 4 buckets.\\
+5\times 4=20 & 20 buckets of sand}
+
+\sayit{Same unit first. Same order as the words. Divide both sides by the same number.}
+\world{Accra, Ghana}{cooking}{A cook uses 2 cups of rice for every 3 cups of tomato stew. She uses 10 cups of rice. How many cups of stew does she use?}{$10\div 2=5$, so 1 part is 5 cups. $3\times 5=15$ cups of stew.}
+\helper{Always point to the words, then the numbers. The usual mistakes are to swap the order, or to read $2:3$ as the fraction $\frac{2}{3}$ of the whole.}
+
+\begin{practice}
+\pr{\fl Write the ratio of suns to stars.\par\vspace{6pt}\emo[.5cm]{sun}{4}{7}\par\emo[.5cm]{star}{7}{7}}{$4:7$}
+\pr{\fl What fraction of the bar is yellow? Write the ratio yellow to blue.\par\vspace{6pt}\barwhole{.6//sun!70,.6//sun!70,.6//sun!70,.6//sky!60,.6//sky!60,.6//sky!60,.6//sky!60}{the whole bar}}{$\frac{3}{7}$; $3:4$}
+\pr{Simplify $10:15$.}{$2:3$}
+\pr{Simplify $28:21$.}{$4:3$}
+\pr{Simplify $45:60$.}{$3:4$}
+\pr{Simplify 50 cm : 3 m.}{$1:6$}
+\pr{Simplify 45 minutes : 2 hours.}{$3:8$}
+\pr{\fl Simplify $\dfrac{1}{3}:\dfrac{1}{2}$.}{$2:3$}
+\pr{Find the missing number: $5:6=20:\,?$}{24}
+\pr{Find the missing number: $7:2=\,?:10$}{35}
+\pr{A bag has 9 red balls and 15 green balls. Write the ratio of red to green in its simplest form.}{$3:5$}
+\pr{In a choir, women to men is $4:3$. What fraction are men?}{$\frac{3}{7}$}
+\pr{Goats to sheep on a farm is $7:4$. There are 15 more goats than sheep. How many sheep are there?}{20 sheep}
+\pr{Teachers to pupils in a school is $1:25$. There are 450 pupils. How many teachers are there?}{18 teachers}
+\end{practice}

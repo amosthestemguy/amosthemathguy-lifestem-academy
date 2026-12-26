@@ -1,0 +1,98 @@
+\topic{9.7}{Vectors: Addition, Subtraction and Scalar Multiplication}
+
+\begin{definitions}
+\defn{Resultant}{The single vector that has the same effect as two or more vectors together. It is their sum.}{}
+\defn{Triangle law}{$\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$. Going from $A$ to $B$ and then from $B$ to $C$ takes you from $A$ to $C$.}{}
+\defn{Scalar multiple}{The vector $k\mathbf{a}$: the vector $\mathbf{a}$ multiplied by the number $k$. It is $k$ times as long.}{}
+\defn{Parallel vectors}{Vectors where one is a scalar multiple of the other.}{}
+\defn{Position vector}{The vector from the origin $O$ to a point. The position vector of $A$ is $\overrightarrow{OA}$, often written $\mathbf{a}$.}{}
+\end{definitions}
+
+\key{Add or subtract the top components, and the bottom components. To multiply by a number, multiply \textbf{both} components. Find the vector first. Find its magnitude last.}
+
+\skill{Add and subtract}
+\exfig{$\mathbf{a}=\begin{pmatrix}2\\3\end{pmatrix}$ and $\mathbf{b}=\begin{pmatrix}4\\-1\end{pmatrix}$. Find $\mathbf{a}+\mathbf{b}$.}{
+\rule[-17pt]{0pt}{41pt}\begin{pmatrix}2+4\\3+(-1)\end{pmatrix} & Top with top. Bottom with bottom.\\
+\rule[-17pt]{0pt}{41pt}=\begin{pmatrix}6\\2\end{pmatrix} & In the picture, $\mathbf{b}$ starts where $\mathbf{a}$ ends.}{\begin{tikzpicture}[font=\small,scale=.62,every node/.append style={fill=white,fill opacity=.8,text opacity=1,inner sep=1pt,outer sep=2.5pt}]
+\draw[rulec,very thin](0,0) grid (7,4);\draw[-Stealth](0,0)--(7.6,0) node[right,font=\small,inner sep=2pt]{$x$};\draw[-Stealth](0,0)--(0,4.6) node[above,font=\small,inner sep=2pt]{$y$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (2,-.05){$2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (4,-.05){$4$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (6,-.05){$6$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,2){$2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,4){$4$};
+\draw[navy,thick,-Stealth](0,0)--(2,3);\draw[navy,thick,-Stealth](2,3)--(6,2);\draw[orange,very thick,-Stealth](0,0)--(6,2);\node[text=navy,left] at (.95,1.7){$\mathbf{a}$};\node[text=navy,above] at (4,2.6){$\mathbf{b}$};\node[text=orange,below] at (4.1,1.1){$\mathbf{a}+\mathbf{b}$};\end{tikzpicture}}
+\ex{Use the same $\mathbf{a}$ and $\mathbf{b}$. Find $\mathbf{a}-\mathbf{b}$.}{
+\rule[-17pt]{0pt}{41pt}\begin{pmatrix}2-4\\3-(-1)\end{pmatrix} & Subtract the components of $\mathbf{b}$.\\
+\rule[-17pt]{0pt}{41pt}=\begin{pmatrix}-2\\4\end{pmatrix} & $3-(-1)=3+1=4$}
+\ex{$\mathbf{p}=\begin{pmatrix}-5\\2\end{pmatrix}$ and $\mathbf{q}=\begin{pmatrix}1\\-6\end{pmatrix}$. Find $\mathbf{q}-\mathbf{p}$.}{
+\rule[-17pt]{0pt}{41pt}\begin{pmatrix}1-(-5)\\-6-2\end{pmatrix}=\begin{pmatrix}6\\-8\end{pmatrix} & Keep the order: $\mathbf{q}$ first.}
+
+\skill{Multiply by a number}
+\exfig{$\mathbf{a}=\begin{pmatrix}2\\1\end{pmatrix}$. Find $3\mathbf{a}$ and $-2\mathbf{a}$.}{
+\rule[-17pt]{0pt}{41pt}3\mathbf{a}=\begin{pmatrix}3\times 2\\3\times 1\end{pmatrix}=\begin{pmatrix}6\\3\end{pmatrix} & Same direction, 3 times as long\\
+\rule[-17pt]{0pt}{41pt}-2\mathbf{a}=\begin{pmatrix}-4\\-2\end{pmatrix} & A negative number turns the arrow round.}{\begin{tikzpicture}[font=\small,scale=.42,every node/.append style={fill=white,fill opacity=.8,text opacity=1,inner sep=1pt,outer sep=2.5pt}]
+\draw[rulec,very thin](-5,-3) grid (7,4);\draw[-Stealth](-5,0)--(7.6,0) node[right,font=\small,inner sep=2pt]{$x$};\draw[-Stealth](0,-3)--(0,4.6) node[above,font=\small,inner sep=2pt]{$y$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-4,-.05){$-4$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-2,-.05){$-2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (2,-.05){$2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (4,-.05){$4$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (6,-.05){$6$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,-2){$-2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,2){$2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,4){$4$};
+\draw[orange,thick,-Stealth](0,2)--(6,5);\draw[navy,very thick,-Stealth](0,0)--(2,1);\draw[side,thick,-Stealth](0,-1)--(-4,-3);\node[text=orange,above left=-1pt] at (3.2,3.6){$3\mathbf{a}$};\node[text=navy,right] at (2,1){$\mathbf{a}$};\node[text=side,above left=-1pt] at (-1.8,-1.9){$-2\mathbf{a}$};\end{tikzpicture}}
+\ex{$\mathbf{a}=\begin{pmatrix}2\\3\end{pmatrix}$ and $\mathbf{b}=\begin{pmatrix}4\\-1\end{pmatrix}$. Find $2\mathbf{a}-3\mathbf{b}$.}{
+\rule[-17pt]{0pt}{41pt}2\mathbf{a}=\begin{pmatrix}4\\6\end{pmatrix},\quad 3\mathbf{b}=\begin{pmatrix}12\\-3\end{pmatrix} & Multiply first.\\
+\rule[-17pt]{0pt}{41pt}2\mathbf{a}-3\mathbf{b}=\begin{pmatrix}4-12\\6-(-3)\end{pmatrix}=\begin{pmatrix}-8\\9\end{pmatrix} & Then subtract.}
+\ex{(WAEC style) $\mathbf{p}=\begin{pmatrix}4\\-2\end{pmatrix}$ and $\mathbf{q}=\begin{pmatrix}-1\\3\end{pmatrix}$. Find $|2\mathbf{p}+\mathbf{q}|$ to 2 decimal places.}{
+\rule[-17pt]{0pt}{41pt}2\mathbf{p}+\mathbf{q}=\begin{pmatrix}8-1\\-4+3\end{pmatrix}=\begin{pmatrix}7\\-1\end{pmatrix} & Find the vector first.\\
+\sqrt{49+1}=\sqrt{50}\approx 7.07 & Then its magnitude}
+
+\skill{The triangle law}
+\exfig{$\overrightarrow{AB}=\begin{pmatrix}2\\5\end{pmatrix}$ and $\overrightarrow{BC}=\begin{pmatrix}4\\-1\end{pmatrix}$. Find $\overrightarrow{AC}$ and its magnitude.}{
+\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{BC} & From $A$ to $B$, then from $B$ to $C$\\
+\rule[-17pt]{0pt}{41pt}=\begin{pmatrix}2+4\\5-1\end{pmatrix}=\begin{pmatrix}6\\4\end{pmatrix} & Add the components.\\
+\sqrt{36+16}=\sqrt{52}\approx 7.21 & Do not add the two lengths.}{\begin{tikzpicture}[font=\small,scale=.68]
+\coordinate(A)at(0,0);\coordinate(B)at(2,5);\coordinate(C)at(6,4);\draw[navy,thick,-Stealth](A)--(B);\draw[navy,thick,-Stealth](B)--(C);\draw[orange,very thick,-Stealth](A)--(C);\node[navy,below] at (A){$A$};\node[navy,above] at (B){$B$};\node[navy,right] at (C){$C$};\end{tikzpicture}}
+\ex{$\overrightarrow{OA}=\begin{pmatrix}3\\1\end{pmatrix}$ and $\overrightarrow{OB}=\begin{pmatrix}7\\-2\end{pmatrix}$. Find $\overrightarrow{AB}$.}{
+\overrightarrow{AB}=\overrightarrow{AO}+\overrightarrow{OB}=\overrightarrow{OB}-\overrightarrow{OA} & Go through $O$. $\overrightarrow{AO}=-\overrightarrow{OA}$\\
+\rule[-17pt]{0pt}{41pt}=\begin{pmatrix}7-3\\-2-1\end{pmatrix}=\begin{pmatrix}4\\-3\end{pmatrix} & End minus start}
+\ex{A man walks 3 km east and then 4 km north. How far is he from where he started?}{
+\rule[-17pt]{0pt}{41pt}\begin{pmatrix}3\\0\end{pmatrix}+\begin{pmatrix}0\\4\end{pmatrix}=\begin{pmatrix}3\\4\end{pmatrix} & Add the two journeys.\\
+\sqrt{9+16}=5\text{ km} & Not $3+4=7$. He did not walk in one straight line.}
+
+\skill{Parallel vectors and unknowns}
+\ex{Find $k$ if $\begin{pmatrix}4\\k\end{pmatrix}$ is parallel to $\begin{pmatrix}2\\5\end{pmatrix}$.}{
+4=2\times 2 & The top component was multiplied by 2.\\
+k=2\times 5=10 & Multiply the bottom component by 2 too.}
+\ex{Are $\begin{pmatrix}6\\-9\end{pmatrix}$ and $\begin{pmatrix}-4\\6\end{pmatrix}$ parallel?}{
+6\div(-4)=-1.5 & Compare the top components.\\
+-9\div 6=-1.5 & Compare the bottom components.\\
+\text{Yes} & The numbers are equal. The arrows point opposite ways.}
+\ex{(NECO style) Find $x$ and $y$ if $x\begin{pmatrix}1\\2\end{pmatrix}+y\begin{pmatrix}3\\-1\end{pmatrix}=\begin{pmatrix}9\\4\end{pmatrix}$.}{
+x+3y=9 & Top components\\
+2x-y=4 & Bottom components\\
+2x+6y=18,\quad 7y=14 & Double the first. Subtract the second.\\
+y=2,\ x=3 & Check: $2(3)-2=4$}
+
+\skill{The midpoint}
+\key{If $M$ is the midpoint of $AB$, then $\overrightarrow{OM}=\frac12(\mathbf{a}+\mathbf{b})$.}
+\exfig{Show that $\overrightarrow{OM}=\frac12(\mathbf{a}+\mathbf{b})$. Find $\overrightarrow{OM}$ when $\mathbf{a}=\begin{pmatrix}2\\6\end{pmatrix}$ and $\mathbf{b}=\begin{pmatrix}8\\2\end{pmatrix}$.}{
+\overrightarrow{AB}=\mathbf{b}-\mathbf{a} & End minus start\\
+\rule[-12pt]{0pt}{30pt}\overrightarrow{OM}=\mathbf{a}+\tfrac12(\mathbf{b}-\mathbf{a}) & Go to $A$, then half of the way to $B$.\\
+\rule[-12pt]{0pt}{30pt}=\tfrac12\mathbf{a}+\tfrac12\mathbf{b}=\tfrac12(\mathbf{a}+\mathbf{b}) & $\mathbf{a}-\frac12\mathbf{a}=\frac12\mathbf{a}$\\
+\rule[-17pt]{0pt}{41pt}\tfrac12\begin{pmatrix}2+8\\6+2\end{pmatrix}=\begin{pmatrix}5\\4\end{pmatrix} & Put in the numbers.}{\begin{tikzpicture}[font=\small,scale=.52,every node/.append style={fill=white,fill opacity=.8,text opacity=1,inner sep=1pt,outer sep=2.5pt}]
+\draw[rulec,very thin](0,0) grid (9,7);\draw[-Stealth](0,0)--(9.6,0) node[right,font=\small,inner sep=2pt]{$x$};\draw[-Stealth](0,0)--(0,7.6) node[above,font=\small,inner sep=2pt]{$y$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (2,-.05){$2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (4,-.05){$4$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (6,-.05){$6$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (8,-.05){$8$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,2){$2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,4){$4$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,6){$6$};
+\draw[navy,thick,-Stealth](0,0)--(2,6);\draw[navy,thick,-Stealth](0,0)--(8,2);\draw[navy](2,6)--(8,2);\draw[orange,very thick,-Stealth](0,0)--(5,4);\node[text=navy,above] at (2,6){$A$};\node[text=navy,right] at (8,2){$B$};\node[text=orange,above right=-1pt] at (5,4){$M$};\end{tikzpicture}}
+
+\world{Atlanta, USA}{airplane}{A plane points due east at 240 km/h. The wind blows it due north at 70 km/h. Find its real speed over the ground.}{Add the vectors: $\begin{pmatrix}240\\0\end{pmatrix}+\begin{pmatrix}0\\70\end{pmatrix}=\begin{pmatrix}240\\70\end{pmatrix}$. Speed $=\sqrt{240^2+70^2}=\sqrt{62{,}500}=250$ km/h.}
+\storynote{In 1687 Isaac Newton published the \emph{Principia} in England. Its first corollary to the laws of motion says that two forces acting together move a body along the diagonal of a parallelogram. That is the way we add vectors.}{Pilots add the plane's vector and the wind's vector to find where they will really go.}
+
+\begin{practice}
+\textbf{In Problems 1 to 6, $\mathbf{a}=\begin{pmatrix}3\\1\end{pmatrix}$ and $\mathbf{b}=\begin{pmatrix}1\\4\end{pmatrix}$.}\par
+\pr{Find $\mathbf{a}+\mathbf{b}$.}{$\begin{pmatrix}4\\5\end{pmatrix}$}
+\pr{Find $\mathbf{a}-\mathbf{b}$.}{$\begin{pmatrix}2\\-3\end{pmatrix}$}
+\pr{Find $4\mathbf{a}$.}{$\begin{pmatrix}12\\4\end{pmatrix}$}
+\pr{Find $3\mathbf{b}-\mathbf{a}$.}{$\begin{pmatrix}0\\11\end{pmatrix}$}
+\pr{Find $2\mathbf{a}+5\mathbf{b}$.}{$\begin{pmatrix}11\\22\end{pmatrix}$}
+\pr{Find $|\mathbf{a}+\mathbf{b}|$ to 2 decimal places.}{6.40}
+\pr{$\overrightarrow{AB}=\begin{pmatrix}6\\1\end{pmatrix}$ and $\overrightarrow{BC}=\begin{pmatrix}2\\-7\end{pmatrix}$. Find $\overrightarrow{AC}$ and its magnitude.}{$\begin{pmatrix}8\\-6\end{pmatrix}$; 10}
+\pr{$\overrightarrow{OA}=\begin{pmatrix}-1\\4\end{pmatrix}$ and $\overrightarrow{OB}=\begin{pmatrix}5\\-4\end{pmatrix}$. Find $\overrightarrow{AB}$ and its magnitude.}{$\begin{pmatrix}6\\-8\end{pmatrix}$; 10}
+\pr{$\overrightarrow{AC}=\begin{pmatrix}9\\2\end{pmatrix}$ and $\overrightarrow{AB}=\begin{pmatrix}4\\5\end{pmatrix}$. Find $\overrightarrow{BC}$.}{$\begin{pmatrix}5\\-3\end{pmatrix}$}
+\pr{Find $k$ if $\begin{pmatrix}k\\12\end{pmatrix}$ is parallel to $\begin{pmatrix}5\\4\end{pmatrix}$.}{$k=15$}
+\pr{Are $\begin{pmatrix}8\\-2\end{pmatrix}$ and $\begin{pmatrix}-12\\3\end{pmatrix}$ parallel?}{Yes: $\begin{pmatrix}-12\\3\end{pmatrix}=-1.5\begin{pmatrix}8\\-2\end{pmatrix}$}
+\pr{Find $x$ and $y$ if $x\begin{pmatrix}2\\1\end{pmatrix}+y\begin{pmatrix}1\\-1\end{pmatrix}=\begin{pmatrix}7\\-1\end{pmatrix}$.}{$x=2$, $y=3$}
+\pr{$M$ is the midpoint of $AB$. $\overrightarrow{OA}=\begin{pmatrix}-3\\5\end{pmatrix}$ and $\overrightarrow{OB}=\begin{pmatrix}7\\1\end{pmatrix}$. Find $\overrightarrow{OM}$.}{$\begin{pmatrix}2\\3\end{pmatrix}$}
+\pr{$\overrightarrow{OA}=\begin{pmatrix}4\\1\end{pmatrix}$ and the midpoint of $AB$ has position vector $\begin{pmatrix}6\\-2\end{pmatrix}$. Find $\overrightarrow{OB}$.}{$\begin{pmatrix}8\\-5\end{pmatrix}$}
+\pr{A dog runs 8 m west and then 15 m south. How far is it from the start?}{17 m}
+\pr{(WAEC style) $\mathbf{p}=\begin{pmatrix}3\\-4\end{pmatrix}$ and $\mathbf{q}=\begin{pmatrix}-2\\1\end{pmatrix}$. Find $|3\mathbf{p}-\mathbf{q}|$ to 1 decimal place.}{$\begin{pmatrix}11\\-13\end{pmatrix}$; 17.0}
+\pr{(NECO style) $m\begin{pmatrix}3\\2\end{pmatrix}+n\begin{pmatrix}-1\\4\end{pmatrix}=\begin{pmatrix}5\\8\end{pmatrix}$. Find $m$ and $n$.}{$m=2$, $n=1$}
+\pr{(JAMB style) Simplify $\overrightarrow{PQ}+\overrightarrow{QR}-\overrightarrow{SR}$.}{$\overrightarrow{PS}$}
+\end{practice}

@@ -1,0 +1,26 @@
+from _calc import *
+E(D(x**2,x).subs(x,1)==2,2*3==6,9-18==-9,limit(h**Q(2,3)/h,h,0,'+')==oo) # hand: breaks, corners and cusps in the graphs; statements I to III
+def pw(f,g,at):
+    c_=f.subs(x,at)==g.subs(x,at);return c_,c_ and D(f,x).subs(x,at)==D(g,x).subs(x,at)
+P(r'Is $f(x)=|x-5|$ continuous at 5? Differentiable at 5?','continuous; not differentiable (corner)','hand')
+P(r'Where is $f(x)=|x^2-4|$ not differentiable?','$x=2$ and $x=-2$','hand')
+P(r'Is $f(x)=\sqrt[3]x$ differentiable at 0? Give the reason.','no; vertical tangent',limit(h**Q(1,3)/h,h,0,'+')==oo)
+P(r'Is $f(x)=\begin{cases}x^2+1&x\le2\\4x-3&x>2\end{cases}$ differentiable at 2?',"yes; the values are 5 and the slopes are 4",pw(x**2+1,4*x-3,2)==(True,True))
+P(r'Is $f(x)=\begin{cases}x^2&x\le2\\x+2&x>2\end{cases}$ differentiable at 2?','no; the slopes are 4 and 1',pw(x**2,x+2,2)==(True,False))
+P(r'Is $f(x)=\begin{cases}x^2&x\le0\\5&x>0\end{cases}$ differentiable at 0?','no; not continuous',pw(x**2,Integer(5),0)[0]==False)
+P(r'Find $a$ and $b$ so that $f(x)=\begin{cases}x^2&x\le2\\ax+b&x>2\end{cases}$ is differentiable at 2.','$a=4$, $b=-4$',pw(x**2,4*x-4,2)==(True,True))
+P(r'Find $a$ and $b$ so that $f(x)=\begin{cases}ax^2&x\le1\\6x+b&x>1\end{cases}$ is differentiable at 1.','$a=3$, $b=-3$',pw(3*x**2,6*x-3,1)==(True,True))
+P(r"$f'(3)=8$ and $f(3)=-1$. Find $\lm x3f(x)$.",-1)
+P(r'Name four ways that a function can fail to be differentiable at a point.','a break, a corner, a cusp, a vertical tangent','hand')
+Gr=r'\gr{-4.4}{5.4}{-1.4}{4.4}{\addplot[domain=-4.4:-2]{-x-1};\addplot[domain=-2:1]{x+3-0};\addplot[domain=1:3]{4-(x-1)^2/2};\addplot[domain=3:5.4]{1};\holec{(3,2)}\dotc{(3,1)}}'
+P('Problems 11 and 12 use this graph of $f$.\\par '+Gr+r'\par For which $x$ is $f$ not continuous?','$x=3$','hand')
+P(r'For which $x$ is $f$ continuous but not differentiable?','$x=-2$ and $x=1$',(-1,1)!=(1,1) and 1!=0)
+M(r'$f$ is differentiable at $x=a$. Which must be true?','$f$ is continuous at $a$.',["$f'(a)=0$",'$f$ has a corner at $a$.','$f(a)>0$'],'hand')
+M(r'Which function is continuous but not differentiable at $x=1$?','$|x-1|$',['$x^2-1$',r'$\frac{1}{x-1}$','$(x-1)^2$'],'hand')
+M(r'$f(x)=\begin{cases}kx&x\le1\\x^2+1&x>1\end{cases}$. For $k=2$, $f$ is','continuous and differentiable at 1',['continuous but not differentiable at 1','differentiable but not continuous at 1','neither at 1'],pw(2*x,x**2+1,1)==(True,True))
+M(r"The left slope of $f$ at 0 is 2 and the right slope is 5. Then $f'(0)$",'does not exist',['is 2','is 3.5','is 5'],'hand')
+M(r'$f(x)=(x-4)^{1/3}$ has at $x=4$','a vertical tangent',['a corner','a jump','a flat tangent line'],limit(h**Q(1,3)/h,h,0,'+')==oo)
+M(r'Which statement can be true?','$f$ is continuous at 2 and not differentiable at 2.',['$f$ is differentiable at 2 and not continuous at 2.',r"$f'(2)$ exists and $\lm x2f(x)$ does not.",'$f$ has a jump at 2 and is differentiable at 2.'],'hand')
+M(r"$f$ is differentiable, $f(1)=3$ and $f(5)=-2$. Which must be true?",'$f$ has a zero in $(1,5)$.',["$f'(1)=3$",'$f$ is a line.',"$f'(x)<0$ for all $x$ in $(1,5)$"],'hand','Differentiable gives continuous. Then use the IVT.')
+M(r'How many points in $[-3,3]$ make $f(x)=\big|\,|x|-1\,\big|$ not differentiable?',3,['1','2','4'],3,'$x=-1,0,1$')
+finish('02-04')

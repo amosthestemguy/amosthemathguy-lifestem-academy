@@ -1,0 +1,111 @@
+\input{exams/physicsc/pc}
+\topic{1.2}{Vectors and Unit Vectors}
+
+\begin{definitions}
+\defn{Scalar}{A quantity with a size only, such as mass, time or speed.}{}
+\defn{Vector}{A quantity with a size and a direction, such as velocity or force. It is written $\V A$.}{}
+\defn{Magnitude}{The size of a vector, written $|\V A|$ or $A$. It is never negative.}{}
+\defn{Component}{The part of a vector along one axis.}{}
+\defn{Unit vector}{A vector of size 1 that shows only a direction. $\ih$ points along $x$, $\jh$ along $y$ and $\kh$ along $z$.}{}
+\end{definitions}
+
+\key{Break every vector into components: $A_x=A\cos\theta$ and $A_y=A\sin\theta$, with $\theta$ measured from the $+x$ axis. Work with $x$ and $y$ separately. Then rebuild: $A=\sqrt{A_x^2+A_y^2}$ and $\tan\theta=\dfrac{A_y}{A_x}$.}
+
+\skill{Break a vector into components}
+\fx{A drone flies 50~m at $37^\circ$ above the $+x$ axis. Find its components.}{
+A=50\un{m},\ \theta=37^\circ & \kn Size and angle\\
+\cos\theta=\frac{A_x}{A},\ \sin\theta=\frac{A_y}{A} & \lw $A_x$ is beside the angle. $A_y$ is across from it.\\
+A_x=A\cos\theta,\ A_y=A\sin\theta & \sv Multiply by $A$.\\
+A_x=50\cos37^\circ=40\un{m} & \nm\\
+A_y=50\sin37^\circ=30\un{m} & Same unit as the vector\\
+\sqrt{40^2+30^2}=50 & \ck The parts rebuild the whole.}{\begin{tikzpicture}[scale=.62]\draw[F](0,0)--(4,3);\draw[vv](0,0)--(4,0);\draw[vv](4,0)--(4,3);\node[lb] at (1.6,1.75){50 m};\node[lb] at (2.2,-.4){$A_x$};\node[lb] at (4.5,1.5){$A_y$};\draw[ld](1,0)arc(0:37:1);\node[lb] at (1.5,.38){$37^\circ$};\end{tikzpicture}}
+%! 40 ~~ 50*cos(radians(37)); 30 ~~ 50*sin(radians(37))
+\fx{A force of 20~N points $30^\circ$ above the $-x$ axis. Find its components.}{
+F_x=-20\cos30^\circ & It points left, so $F_x$ is negative.\\
+F_x=-17.3\un{N} & Choose the sign from the picture.\\
+F_y=+20\sin30^\circ & It points up, so $F_y$ is positive.\\
+F_y=10\un{N} & \ck $\sqrt{17.3^2+10^2}=20$}{\begin{tikzpicture}[scale=.8]\draw[ld,-Stealth](-3,0)--(1,0)node[lb,right]{$x$};\draw[ld,-Stealth](0,-.3)--(0,2)node[lb,right]{$y$};\draw[F](0,0)--(150:2.8);\draw[ld](-1,0)arc(180:150:1);\node[lb] at (165:1.4){$30^\circ$};\node[lb] at (-1.2,1.15){20 N};\end{tikzpicture}}
+%! -17.3 ~ -20*cos(pi/6); 10 ~ 20*sin(pi/6)
+\fx{A box sits on a slope of angle $\theta$. Its weight $mg$ points straight down. Find the part of $mg$ along the slope and the part into the slope.}{
+\text{the angle in the triangle}=\theta & The angle between straight down and ``into the slope'' equals the angle of the slope.\\
+\text{into the slope: }mg\cos\theta & Beside the angle: cosine\\
+\text{along the slope: }mg\sin\theta & Across from the angle: sine\\
+\theta=0:\ mg\sin0=0 & \ck On flat ground nothing pulls the box along.}{\slp{\draw[F](c)--++(0,-1.75)node[lb,below]{$mg$};\draw[vv](c)--++(-60:1.5)node[lb,right=2pt]{$mg\cos\theta$};\draw[vv](c)--++(210:.87)node[lb,above=5pt]{$mg\sin\theta$};}}
+
+\skill{Add and subtract with $\ih$ and $\jh$}
+\ex{$\V A=3\ih+4\jh$ and $\V B=5\ih-2\jh$. Find $\V A+\V B$ and its magnitude.}{
+\V A+\V B=(3+5)\ih+(4-2)\jh & Add the $\ih$ parts. Add the $\jh$ parts. Never mix them.\\
+=8\ih+2\jh & \\
+|\V A+\V B|=\sqrt{8^2+2^2} & Pythagorean theorem: the parts make a right angle.\\
+=8.25 & \ck It is less than $5+5.39$, the sum of the two sizes.}
+%! 8.25 ~ hypot(8,2); 5.39 ~ hypot(5,2)
+\ex{For the same vectors, find $\V A-\V B$ and its angle.}{
+\V A-\V B=(3-5)\ih+(4-(-2))\jh & Subtract each part.\\
+=-2\ih+6\jh & Left and up\\
+\tan^{-1}\frac{6}{2}=71.6^\circ & This is the angle above the $-x$ axis.\\
+\theta=180^\circ-71.6^\circ=108.4^\circ & Measured from $+x$. Always look at the picture before you trust the calculator.}
+%! 71.6 ~ degrees(atan(3)); 108.4 ~ degrees(atan2(6,-2))
+\ex{Find a unit vector in the direction of $\V A=3\ih-4\jh$.}{
+|\V A|=\sqrt{3^2+(-4)^2}=5 & First find the size.\\
+\hat A=\frac{\V A}{A}=0.6\ih-0.8\jh & Divide by the size.\\
+\sqrt{0.6^2+0.8^2}=1 & \ck A unit vector has size 1.}
+
+\skill{The dot product: how much two vectors agree}
+\ex{Find $\V A\cdot\V B$ for $\V A=2\ih+3\jh$ and $\V B=4\ih-\jh$. Then find the angle between them.}{
+\V A\cdot\V B=A_xB_x+A_yB_y & The answer is a scalar.\\
+=2(4)+3(-1)=5 & \\
+\V A\cdot\V B=AB\cos\theta & The second way to write it\\
+\cos\theta=\frac{5}{\sqrt{13}\sqrt{17}} & $A=\sqrt{13}$, $B=\sqrt{17}$\\
+\theta=70.3^\circ & \ck If the dot product is 0, the angle is $90^\circ$.}
+%! 70.3 ~ degrees(acos(5/sqrt(13*17)))
+\ex{A force of 40~N makes $60^\circ$ with a push of 3~m. Find $\V F\cdot\V d$.}{
+Fd\cos\theta=40(3)\cos60^\circ & This will be called \emph{work}.\\
+=60\un{N\,m} & Only the part of $F$ along $d$ counts.}
+%! 60 ~ 40*3*cos(pi/3)
+
+\skill{The cross product: how much two vectors turn}
+\fx{$\V A$ is 4~m along $+x$. $\V B$ is 5~N at $30^\circ$ above $+x$. Find $\V A\times\V B$.}{
+|\V A\times\V B|=AB\sin\theta & \lw The size\\
+=4(5)\sin30^\circ=10\un{N\,m} & \nm\\
+\text{direction: }+\kh & \emph{Right-hand rule}: fingers along $\V A$, curl toward $\V B$. The thumb points out of the page.\\
+\theta=0:\ \sin0=0 & \ck Parallel vectors do not turn anything.}{\begin{tikzpicture}[scale=.75]\draw[vv](0,0)--(4,0)node[lb,below left]{$\V A$};\draw[F](0,0)--(30:3.2)node[lb,above]{$\V B$};\draw[ld,-Stealth](1.3,0)arc(0:30:1.3);\node[lb] at (15:1.75){$30^\circ$};\draw[navy](-.55,.6)circle(.17);\fill[navy](-.55,.6)circle(.05);\node[lb] at (-.55,1.1){out: $+\kh$};\end{tikzpicture}}
+%! 10 ~ 4*5*sin(pi/6)
+\ex{Find $(3\ih+2\jh)\times(4\ih+5\jh)$.}{
+\ih\times\jh=\kh,\quad \jh\times\ih=-\kh & Changing the order changes the sign.\\
+\ih\times\ih=0,\quad \jh\times\jh=0 & A vector does not turn from itself.\\
+(3\cdot5-2\cdot4)\kh=7\kh & $A_xB_y-A_yB_x$}
+%! 7 ~ sp.Matrix([3,2,0]).cross(sp.Matrix([4,5,0]))[2]
+\ex{(Exam style) Two vectors have magnitudes 6 and 8. What are the largest and smallest possible magnitudes of their sum?}{
+\text{same direction: }6+8=14 & Largest\\
+\text{opposite: }8-6=2 & Smallest\\
+2\le|\V A+\V B|\le14 & Any size between is possible. At $90^\circ$ it is 10.}
+
+\world{A ferry in Seattle}{passenger-ship}{A ferry goes 6.0~km east, then 2.5~km north. How far is it from its start, and in what direction?}{$\sqrt{6.0^2+2.5^2}=6.5$ km. $\tan^{-1}\frac{2.5}{6.0}=22.6^\circ$ north of east.}
+%! 6.5 ~ hypot(6,2.5); 22.6 ~ degrees(atan(2.5/6))
+\storynote{In 1843 William Rowan Hamilton of Ireland wrote numbers with parts $i$, $j$ and $k$. About 1880 Josiah Willard Gibbs in the United States and Oliver Heaviside in England made the simpler vectors that we use now.}{Every video game stores positions, speeds and light directions as vectors.}
+
+\begin{practice}
+\pr{Which are vectors: mass, velocity, force, time, speed?}{velocity and force}
+\pr{Find the components of 10~m at $53^\circ$ above $+x$, to 1 decimal place.}{6.0~m and 8.0~m}
+\pr{A vector has $A_x=5$ and $A_y=12$. Find its magnitude.}{13}
+\pr{Find the angle of $4\ih+4\jh$ from the $+x$ axis.}{$45^\circ$}
+\pr{Add $2\ih+7\jh$ and $-5\ih+\jh$.}{$-3\ih+8\jh$}
+\pr{Find $(6\ih-\jh)-(2\ih+3\jh)$.}{$4\ih-4\jh$}
+\pr{Find the magnitude of $-8\ih+6\jh$.}{10}
+\pr{Find the unit vector along $5\ih+12\jh$.}{$\frac{5}{13}\ih+\frac{12}{13}\jh$}
+\pr{Find $(3\ih+\jh)\cdot(2\ih-5\jh)$.}{1}
+\pr{Find $(2\ih+\jh)\times(\ih+3\jh)$.}{$5\kh$}
+\pr{A 100~N box is on a $20^\circ$ slope. Find the part of its weight along the slope.}{34.2~N}
+\pr{Find $c$ so that $3\ih+c\jh$ is perpendicular to $4\ih-2\jh$.}{6}
+%! 6.0 ~ 10*cos(radians(53)); 8.0 ~ 10*sin(radians(53)); 34.2 ~ 100*sin(radians(20)); 6 ~ 12/2; 5 ~ 2*3-1*1; 1 ~ 6-5
+\pr{A vector of size 20 points at $120^\circ$ from $+x$. Its $x$ component is \opts{$-17.3$}{$-10$}{10}{17.3}}{B. $20\cos120^\circ=-10$.}
+%! -10 ~ 20*cos(radians(120)); 17.3 ~ 20*sin(radians(120))
+\pr{Two vectors of size 3 and 4 have a sum of size 5. The angle between them is \opts{$0^\circ$}{$180^\circ$}{$90^\circ$}{$45^\circ$}}{C. $3^2+4^2=5^2$.}
+\pr{$\V A\cdot\V B=0$ and neither vector is zero. The vectors are \opts{perpendicular}{parallel}{equal}{opposite}}{A. $\cos90^\circ=0$.}
+\pr{$\jh\times\kh$ equals \opts{$-\ih$}{$\ih$}{1}{0}}{B. The order $\ih,\jh,\kh,\ih,\dots$ gives plus.}
+\pr{The size of $\V A\times\V B$ is largest when the angle between them is \opts{$45^\circ$}{$0^\circ$}{$180^\circ$}{$90^\circ$}}{D. $\sin90^\circ=1$.}
+\pr{Two forces of 5~N and 9~N act on a ring. Which cannot be the size of their sum? \opts{3~N}{4~N}{14~N}{10~N}}{A. The sum is between 4~N and 14~N.}
+\pr{$\V B=-2\V A$. Compared with $\V A$, $\V B$ is \opts{half as long, opposite direction}{twice as long, opposite direction}{twice as long, same direction}{the same length, turned $90^\circ$}}{B}
+\pr{On a slope of angle $\theta$, the part of the weight pressing into the surface is \opts{$mg\sin\theta$}{$mg\tan\theta$}{$mg$}{$mg\cos\theta$}}{D. At $\theta=0$ it is all of $mg$.}
+\pr{A dot product of two vectors is negative. The angle between them is \opts{exactly $90^\circ$}{$0^\circ$}{more than $90^\circ$}{less than $90^\circ$}}{C. $\cos\theta<0$.}
+\end{practice}

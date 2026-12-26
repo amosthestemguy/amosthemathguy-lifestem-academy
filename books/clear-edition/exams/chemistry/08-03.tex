@@ -1,0 +1,83 @@
+\input{exams/chemistry/macros}
+\topic{8.3}{Salts and Acid Strength}
+
+\begin{definitions}
+\defn{Salt}{An ionic compound from an acid and a base. In water it can be neutral, acidic or basic.}{}
+\defn{Hydrolysis}{An ion of the salt reacts with water and changes the pH.}{}
+\defn{Oxyacid}{An acid with H joined to O, such as \ce{HNO3}.}{}
+\end{definitions}
+
+\key{Ask of each ion: does it come from something strong or weak?\\
+From \textbf{strong}: does nothing. \; Conjugate base of a \textbf{weak acid}: basic. \; Conjugate acid of a \textbf{weak base}: acidic.}
+
+{\small\begin{center}\renewcommand{\arraystretch}{1.15}\begin{tabular}{|l|l|l|}\hline
+\textbf{Neutral ions}&\textbf{Basic ions}&\textbf{Acidic ions}\\\hline
+\ce{Na+}, \ce{K+}, \ce{Ca^2+}, \ce{Ba^2+}&\ce{F-}, \ce{CN-}, \ce{NO2-}, \ce{CH3COO-}&\ce{NH4+}, \ce{CH3NH3+}\\
+\ce{Cl-}, \ce{Br-}, \ce{I-}, \ce{NO3-}, \ce{ClO4-}&\ce{CO3^2-}, \ce{PO4^3-}, \ce{S^2-}, \ce{HCO3-}&small ions with high charge: \ce{Al^3+}, \ce{Fe^3+}\\\hline\end{tabular}\end{center}}
+
+\skill{Acidic, basic or neutral?}
+\exw{Is a solution of \ce{NaF} acidic, basic or neutral?}{
+\ce{Na+} comes from \ce{NaOH}, strong. & It does nothing.\\
+\ce{F-} comes from \ce{HF}, weak. & So \ce{F-} takes \ce{H+} from water: \ce{F- + H2O <=> HF + OH-}\\
+Basic & \ce{OH-} forms.}
+\exw{Is a solution of \ce{NH4Cl} acidic, basic or neutral?}{
+\ce{NH4+} comes from \ce{NH3}, a weak base. & \ce{NH4+ + H2O <=> NH3 + H3O+}\\
+\ce{Cl-} comes from \ce{HCl}, strong. & It does nothing.\\
+Acidic & \ce{H3O+} forms.}
+\exw{Sort: \ce{KNO3}, \ce{Na2CO3}, \ce{AlCl3}.}{
+\ce{KNO3}: neutral & Both ions come from strong ones.\\
+\ce{Na2CO3}: basic & \ce{CO3^2-} is the conjugate base of the weak acid \ce{HCO3-}.\\
+\ce{AlCl3}: acidic & \ce{Al^3+} pulls electrons from the O of the waters around it, so an O--H loses \ce{H+} easily.}
+\exw{\ce{NH4CN} has an acidic ion ($K_a=5.6\ten{-10}$) and a basic ion ($K_b=2.0\ten{-5}$). Which wins?}{
+Basic & The larger constant wins: $K_b>K_a$.}
+
+\skill{Find the pH of a salt solution}
+\ex{Find the pH of 0.10 $M$ \ce{CH3COONa}.}{
+K_b=\cf{1.0\ten{-14}}{1.8\ten{-5}}=5.6\ten{-10} & \ce{CH3COO-} is a weak base. Find its $K_b$ first.\\
+{}[\ce{OH-}]=\sqrt{(5.6\ten{-10})(0.10)}=7.5\ten{-6}\,M & \ce{CH3COO- + H2O <=> CH3COOH + OH-}\\
+\text{pOH}=5.13,\quad\text{pH}=8.87 & Basic, as we said}
+\ex{Find the pH of 0.20 $M$ \ce{NH4Cl}.}{
+K_a=\cf{1.0\ten{-14}}{1.8\ten{-5}}=5.6\ten{-10} & $K_b$ of \ce{NH3} is $1.8\ten{-5}$.\\
+{}[\ce{H+}]=\sqrt{(5.6\ten{-10})(0.20)}=1.1\ten{-5}\,M & \\
+\text{pH}=4.98 & Acidic}
+
+\skill{Why are some acids stronger?}
+\exwfig{\ce{HClO}, \ce{HClO2}, \ce{HClO3}, \ce{HClO4}: which is the strongest? Why?}{
+\ce{HClO4} & More O atoms on Cl\\
+O pulls electrons away from the O--H bond. & \ce{H+} leaves more easily.\\
+The charge of \ce{ClO4-} is spread over 4 O atoms. & A spread charge makes the ion stable.}{\begin{tikzpicture}\At{h}{0,0}{H}\At{o}{.9,0}{O}\At{l}{1.9,0}{Cl}\At{a}{1.9,1}{O}\At{b}{1.9,-1}{O}\At{c}{2.9,0}{O}\Bo{h}{o}\Bo{o}{l}\Bo{l}{a}\Bo{l}{b}\Bo{l}{c}\draw[-Stealth,orange,thick] (.95,-.38)--(1.65,-.38);\node[font=\scriptsize,orange] at (.65,-.65){electrons pulled};\end{tikzpicture}}
+\exw{Which is stronger: \ce{HClO} or \ce{HBrO}? \ce{CH3COOH} or \ce{CCl3COOH}?}{
+\ce{HClO} & Cl is more electronegative than Br.\\
+\ce{CCl3COOH} & Three Cl atoms pull electrons away from the O--H.}
+\exw{Which is stronger: \ce{HF} or \ce{HI}?}{
+\ce{HI} & Down the group the H--X bond gets longer and weaker (567 to 299 kJ/mol), so \ce{H+} leaves more easily.}
+\exw{(Exam style) Why is \ce{H2SO3} a stronger acid than \ce{HSO3-}?}{
+\ce{HSO3-} already has a negative charge. & It is hard to pull \ce{H+} away from a negative ion. $K_{a1}$ is always larger than $K_{a2}$.}
+
+\world{A bakery in Lebanon}{bread}{Baking soda is \ce{NaHCO3}. In \ce{HCO3-}, $K_a=5.6\ten{-11}$ and $K_b=2.3\ten{-8}$. Is its solution acidic or basic? What happens with lemon juice?}{Basic, because $K_b>K_a$. With acid: \ce{HCO3- + H+ -> H2O + CO2}. The gas makes the dough rise.}
+\storynote{In 1810 Humphry Davy showed that hydrochloric acid has no oxygen. Before this, many chemists thought that every acid must contain oxygen. The word oxygen means ``acid maker''.}{Gardeners add ammonium salts or aluminum sulfate to make soil more acid for tea and blueberries.}
+
+\begin{practice}
+\pr{Is \ce{KBr} in water acidic, basic or neutral?}{neutral}
+\pr{Is \ce{NaCN} in water acidic, basic or neutral?}{basic}
+\pr{Is \ce{NH4NO3} in water acidic, basic or neutral?}{acidic}
+\pr{Is \ce{K3PO4} in water acidic, basic or neutral?}{basic}
+\pr{Write the reaction with water that makes \ce{NaNO2} solution basic.}{\ce{NO2- + H2O <=> HNO2 + OH-}}
+\pr{Find $K_b$ of \ce{NO2-}. ($K_a$ of \ce{HNO2} is $4.5\ten{-4}$.)}{$2.2\ten{-11}$}
+\pr{Find the pH of 0.10 $M$ \ce{NaF}. ($K_a$ of \ce{HF} is $6.8\ten{-4}$.)}{8.08}
+\pr{Find the pH of 0.10 $M$ \ce{NH4Cl}.}{5.13}
+\pr{Find the pH of 0.10 $M$ \ce{NaCN}. ($K_a$ of \ce{HCN} is $4.9\ten{-10}$.)}{11.15}
+\pr{Which is stronger, \ce{HNO2} or \ce{HNO3}? Why?}{\ce{HNO3}. It has one more O atom on N.}
+\pr{Which is stronger, \ce{H2S} or \ce{H2O}? Why?}{\ce{H2S}. The bond to the larger S atom is weaker.}
+\pr{\ce{HA} has $K_a=1\ten{-3}$ and \ce{HB} has $1\ten{-8}$. Which salt solution is more basic, \ce{NaA} or \ce{NaB}?}{\ce{NaB}}
+\pr{Which salt gives a neutral solution? \opts{\ce{NaClO4}}{\ce{K2CO3}}{\ce{NaF}}{\ce{NH4Br}}}{A}
+\pr{Which 0.1 $M$ solution has the highest pH? \opts{\ce{NH4Cl}}{\ce{NaCl}}{\ce{Na2CO3}}{\ce{Fe(NO3)3}}}{C}
+\pr{Which is the strongest acid? \opts{\ce{HIO}}{\ce{HClO}}{\ce{HClO2}}{\ce{HClO3}}}{D: the most O atoms}
+\pr{Down the group from \ce{HF} to \ce{HI}, acid strength rises because \optsl{the bonds get more polar}{the bonds get weaker}{the atoms get smaller}{hydrogen bonds get stronger}}{B}
+\pr{A weak acid and a strong base are mixed in exactly equal moles. The solution is \opts{acidic}{basic}{neutral}{colorless and neutral}}{B: the conjugate base is left}
+\pr{Which ion does \textbf{not} change the pH of water? \opts{\ce{NH4+}}{\ce{NO2-}}{\ce{Al^3+}}{\ce{NO3-}}}{D}
+\pr{\ce{CH2ClCOOH} is stronger than \ce{CH3COOH} because Cl \optsl{pulls electrons from the O--H bond}{gives electrons to O}{makes the molecule heavier}{is an acid itself}}{A}
+\pr{Which is the strongest base? \opts{\ce{ClO4-}}{\ce{ClO3-}}{\ce{ClO-}}{\ce{ClO2-}}}{C: it comes from the weakest acid}
+\pr{A salt solution has pH 5. The salt could come from \optsl{a strong acid and a strong base}{water only}{a weak acid and a strong base}{a strong acid and a weak base}}{D}
+\pr{For \ce{H2CO3}, $K_{a1}=4.3\ten{-7}$ and $K_{a2}=5.6\ten{-11}$. $K_b$ of \ce{CO3^2-} is found from \opts{$K_w\div K_{a2}$}{$K_{a1}\times K_{a2}$}{$K_w\times K_{a2}$}{$K_w\div K_{a1}$}}{A: its conjugate acid is \ce{HCO3-}}
+\end{practice}

@@ -1,0 +1,119 @@
+\providecommand{\gph}[2][]{\begin{tikzpicture}\begin{axis}[ctc,width=5.7cm,height=5.7cm,xmin=-6.5,xmax=6.5,ymin=-6.5,ymax=6.5,xtick={-6,-4,...,6},ytick={-6,-4,...,6},minor tick num=1,#1]#2\end{axis}\end{tikzpicture}}
+\providecommand{\pt}[1]{\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates {#1};}
+\providecommand{\opt}[1]{\addplot[only marks,mark=*,mark size=1.7pt,mark options={fill=white,draw=orange,thick}] coordinates {#1};}
+\topic{16}{Domain and Range}
+
+\begin{definitions}
+\defn{Domain}{``The set of inputs accepted by a function.''}{Archimedes Standards}
+\defn{Range}{``The set of outputs produced by a function.''}{Archimedes Standards}
+\plain{domain is all the $x$'s you may use. Range is all the $y$'s you get.}
+\defn{Interval notation}{A short way to write a set of numbers from one end to the other. A bracket $[\;\;]$ includes the end. A parenthesis $(\;\;)$ leaves it out.}{}
+\end{definitions}
+
+\skill{Interval notation}
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l@{\hspace{2.5em}}l@{\hspace{2.5em}}l@{}}
+\textbf{Numbers}&\textbf{Inequality}&\textbf{Interval}\\\hline
+greater than 3 & $x>3$ & $(3,\infty)$\\
+4 or less & $x\leq 4$ & $(-\infty,4]$\\
+from $-2$ up to 5, not 5 & $-2\leq x<5$ & $[-2,5)$\\
+all real numbers & every $x$ & $(-\infty,\infty)$\\
+all numbers except 5 & $x\neq 5$ & $(-\infty,5)\cup(5,\infty)$
+\end{tabular}
+
+\smallskip The symbol $\cup$ means ``together with''. The symbols $\infty$ and $-\infty$ always take a parenthesis.
+\end{center}
+\ex{Write $x\geq -1$ in interval notation.}{[-1,\infty) & $\geq$ includes $-1$, so use a bracket.}
+\ex{Write $x<6$ in interval notation.}{(-\infty,6) & $<$ leaves out 6, so use a parenthesis.}
+\ex{Write $0<x\leq 7$ in interval notation.}{(0,7] & Leave out 0. Include 7.}
+\ex{A student writes $x<3$ as $[3,-\infty)$. What is wrong?}{
+(-\infty,3) & The smaller end goes first. $<$ leaves out 3, so use a parenthesis.}
+
+\skill{Find the domain}
+\key{Two things are not allowed: \textbf{dividing by zero}, and \textbf{an even root of a negative number}. Find the inputs that do this and leave them out. If there is no denominator with $x$ and no even root, the domain is all real numbers.}
+\ex{Find the domain of $f(x)=2x+1$.}{
+(-\infty,\infty) & No denominator. No root. Every input works.}
+\ex{Find the domain of $f(x)=\dfrac{1}{x-5}$.}{
+x-5=0 & Find what makes the denominator zero.\\
+x=5 & Leave out 5.\\
+(-\infty,5)\cup(5,\infty) & All real numbers except 5.}
+\ex{Find the domain of $g(x)=\dfrac{x+2}{x^2-9}$.}{
+x^2-9=0\;\longrightarrow\;x=3,\;x=-3 & Two inputs make the denominator zero.\\
+(-\infty,-3)\cup(-3,3)\cup(3,\infty) & Leave out both.}
+\ex{Find the domain of $f(x)=\sqrt{x-3}$.}{
+x-3\geq 0 & Under a square root must be 0 or more.\\
+x\geq 3 & Add 3.\\
+{}[3,\infty) & $\sqrt0=0$ is allowed, so include 3.}
+\ex{Find the domain of $f(x)=\sqrt{2x+8}$.}{
+2x+8\geq 0\;\longrightarrow\;x\geq -4 & Subtract 8, then divide by 2.\\
+{}[-4,\infty) & Include $-4$.}
+\ex{Find the domain of $f(x)=\dfrac{\sqrt{x+2}}{x-3}$.}{
+x+2\geq0\;\longrightarrow\;x\geq-2 & The root.\\
+x-3=0\;\longrightarrow\;x\neq3 & The denominator.\\
+{}[-2,3)\cup(3,\infty) & Both rules at the same time.}
+\ex{Find the domain of $f(x)=\sqrt{5-x}$.}{
+5-x\geq 0 & Under a square root must be 0 or more.\\
+5\geq x & Add $x$. This says $x\leq 5$.\\
+(-\infty,5] & Include 5. The numbers go left.}
+
+\skill{Find the range}
+\key{Ask: what is the smallest output? What is the largest? A square $x^2$, a square root $\sqrt{x}$ and an absolute value $|x|$ are never negative.}
+\exfig{Find the domain and range of $f(x)=x^2$.}{
+\text{Domain: }(-\infty,\infty) & Every $x$ can be squared.\\
+\text{Range: }[0,\infty) & Lowest output is 0. The graph goes up forever.}{%
+\gph[height=4.6cm,ymin=-2.5,ymax=6.5,ytick={-2,0,...,6}]{\addplot[domain=-2.5:2.5] {x^2};\pt{(0,0)}}}
+\exfig{Find the domain and range of $h(x)=4-x^2$.}{
+\text{Domain: }(-\infty,\infty) & No denominator. No root.\\
+\text{Range: }(-\infty,4] & $-x^2$ is 0 or less, so the largest output is 4.}{%
+\gph[height=5cm,ymin=-4.5,ymax=5.5,ytick={-4,-2,...,4}]{\addplot[domain=-2.9:2.9] {4-x^2};\pt{(0,4)}}}
+\exfig{Find the domain and range of $f(x)=\sqrt{x-3}$.}{
+\text{Domain: }[3,\infty) & $x-3\geq0$\\
+\text{Range: }[0,\infty) & A square root starts at 0 and goes up.}{%
+\gph[height=4cm,xmin=-1.5,xmax=9.5,ymin=-1.5,ymax=4.5,xtick={0,2,...,8},ytick={2,4}]{\addplot[domain=0:2.54,variable=\t] ({3+\t^2},{\t});\pt{(3,0)}}}
+\ex{Find the range of $f(x)=|x|+2$.}{
+|x|\geq0\;\longrightarrow\;|x|+2\geq2 & The smallest output is $0+2=2$.\\
+{}[2,\infty) & }
+\exfig{Find the domain and range of $f(x)=\sqrt{x+2}-3$.}{
+\text{Domain: }[-2,\infty) & $x+2\geq0$, so $x\geq-2$\\
+\text{Range: }[-3,\infty) & The smallest output is $0-3=-3$.}{%
+\gph[height=4.6cm,xmin=-3.5,xmax=8.5,ymin=-4.5,ymax=2.5,xtick={-2,0,...,8},ytick={-4,-2,2}]{\addplot[domain=0:3.2,variable=\t] ({\t^2-2},{\t-3});\pt{(-2,-3)}}}
+
+\skill{Read the domain and range from a graph}
+\key{Domain: read the $x$'s from left to right. Range: read the $y$'s from bottom to top. A filled dot is included. An open dot is not.}
+\exfig{Find the domain and range.}{
+\text{Domain: }[-4,3) & Left end $x=-4$, filled. Right end $x=3$, open.\\
+\text{Range: }[-2,5) & Bottom $y=-2$, filled. Top $y=5$, open.}{%
+\gph{\addplot[domain=-4:3] {x+2};\pt{(-4,-2)}\opt{(3,5)}}}
+\exfig{Find the domain and range.}{
+\text{Domain: }[-1,3] & From $x=-1$ to $x=3$.\\
+\text{Range: }[-4,5] & The lowest point is $(0,-4)$, not an end. The highest is $(3,5)$.}{%
+\gph{\addplot[domain=-1:3] {x^2-4};\pt{(-1,-3) (0,-4) (3,5)}}}
+\exfig{Find the domain and range. The arrow means the graph keeps going.}{
+\text{Domain: }(-2,\infty) & Starts at $x=-2$, open. Goes right forever.\\
+\text{Range: }(-\infty,4) & Starts at $y=4$, open. Goes down forever.}{%
+\gph{\addplot[domain=-2:6,-Stealth] {3-x/2};\opt{(-2,4)}}}
+\exfig{A tank holds 20 liters. It drains 4 liters each minute until it is empty. Find the domain and range of $V(t)=20-4t$.}{
+20-4t=0\;\longrightarrow\;t=5 & Empty after 5 minutes.\\
+\text{Domain: }[0,5] & The times, in minutes.\\
+\text{Range: }[0,20] & The amounts, in liters.}{%
+\begin{tikzpicture}\begin{axis}[ctc,width=5.4cm,height=4.6cm,xmin=0,xmax=6.5,ymin=0,ymax=24,xtick={1,...,6},ytick={5,10,15,20},xlabel={$t$},ylabel={$V$}]\addplot[domain=0:5]{20-4*x};\pt{(0,20) (5,0)}\end{axis}\end{tikzpicture}}
+
+\story{vol2/02-016}{Volume 2, entry 16}
+\begin{practice}
+\pr{Interval notation: $x>-6$}{$(-6,\infty)$}
+\pr{Interval notation: $-3\leq x\leq 8$}{$[-3,8]$}
+\pr{Domain of $f(x)=4x-9$}{$(-\infty,\infty)$}
+\pr{Domain of $f(x)=\dfrac1x$}{$(-\infty,0)\cup(0,\infty)$}
+\pr{Domain of $f(x)=\dfrac{7}{x+4}$}{$(-\infty,-4)\cup(-4,\infty)$}
+\pr{Domain of $f(x)=\dfrac{8}{x^2-25}$}{$(-\infty,-5)\cup(-5,5)\cup(5,\infty)$}
+\pr{Domain of $f(x)=\sqrt{x}$}{$[0,\infty)$}
+\pr{Domain of $f(x)=\sqrt{x+7}$}{$[-7,\infty)$}
+\pr{Domain of $f(x)=\sqrt{3x-12}$}{$[4,\infty)$}
+\pr{Domain of $f(x)=\dfrac{\sqrt{x-1}}{x-5}$}{$[1,5)\cup(5,\infty)$}
+\pr{Range of $f(x)=|x|$}{$[0,\infty)$}
+\pr{Range of $f(x)=x^2-6$}{$[-6,\infty)$}
+\pr{Range of $f(x)=-x^2+9$}{$(-\infty,9]$}
+\pr{Domain and range of $f(x)=\sqrt{x-1}+2$}{D: $[1,\infty)$; R: $[2,\infty)$}
+\pr{Domain and range:\\[2pt]\gph[width=5cm,height=5cm]{\addplot[domain=-5:4] {-x-1+0.0};\opt{(-5,4)}\pt{(4,-5)}}}{D: $(-5,4]$; R: $[-5,4)$}
+\pr{Domain and range:\\[2pt]\gph[width=5cm,height=5cm]{\addplot[domain=-3:2] {4-x^2};\pt{(-3,-5) (0,4) (2,0)}}}{D: $[-3,2]$; R: $[-5,4]$}
+\end{practice}

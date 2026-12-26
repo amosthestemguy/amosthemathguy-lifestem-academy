@@ -1,0 +1,79 @@
+\input{exams/calculus/tools}\topic{3.1}{The Chain Rule}
+
+\begin{definitions}
+\defn{Composite function}{A function inside another function: $f(g(x))$. ``The application of one function to the results of another function.''}{Archimedes Standards}
+\defn{Outside function}{The last thing you do. In $\sin(x^2)$ it is the sine.}{}
+\defn{Inside function}{What the outside function works on. In $\sin(x^2)$ it is $x^2$.}{}
+\end{definitions}
+
+\key{Chain Rule: $\Ddx f(g(x))=f'(g(x))\cdot g'(x)$. Differentiate the outside and \textbf{keep the inside the same}. Then multiply by the derivative of the inside. \ With $u$ as the inside: $\Dydx=\dfrac{dy}{du}\cdot\dfrac{du}{dx}$.}
+
+\skill{Powers of a function}
+\ex{Find $\Dydx$ for $y=(3x+1)^5$.}{
+\text{outside: }(\ )^5,\ \text{ inside: }3x+1 & Ask: what is the last step? A fifth power. \\
+5(3x+1)^4 & Differentiate the outside. Keep $3x+1$. \\
+\cdot3 & Multiply by the derivative of the inside. \\
+\Dydx=15(3x+1)^4 & }
+\ex{Find $\Dydx$ for $y=\sqrt{x^2+9}$.}{
+y=(x^2+9)^{1/2} & Write the root as a power. The inside is $x^2+9$. \\
+\fr12(x^2+9)^{-1/2}\cdot2x & Outside derivative, then inside derivative \\
+=\fr{x}{\sqrt{x^2+9}} & 2 cancels.}
+\ex{Find $\Dydx$ for $y=\dfrac{4}{(2x-1)^3}$.\tall}{
+y=4(2x-1)^{-3} &  \\
+-12(2x-1)^{-4}\cdot2=\fr{-24}{(2x-1)^4} & }
+
+\skill{Trig, exponential and logarithm}
+\ex{Find the derivatives of $\sin(5x)$ and $\cos(x^3)$.}{
+\cos(5x)\cdot5=5\cos5x & Outside $\sin$, inside $5x$ \\
+-\sin(x^3)\cdot3x^2 & Outside $\cos$, inside $x^3$}
+\ex{Find the derivatives of $e^{4x}$ and $e^{-x^2}$.}{
+e^{4x}\cdot4 & $e^u$ stays. Multiply by $u'$. \\
+e^{-x^2}\cdot(-2x) & }
+\ex{Find the derivatives of $\ln(x^2+5)$ and $\ln(\cos x)$.}{
+\fr{1}{x^2+5}\cdot2x=\fr{2x}{x^2+5} & $(\ln u)'=\dfrac{u'}{u}$: derivative over the function \\
+\fr{-\sin x}{\cos x}=-\tan x & }
+\ex{Find the derivatives of $\sin^2x$ and $\sin(x^2)$.}{
+(\sin x)^2:\ 2\sin x\cos x & The square is outside. \\
+\sin(x^2):\ 2x\cos(x^2) & The square is inside.}
+
+\skill{Three layers}
+\ex{Find $\Dydx$ for $y=\cos^3(2x)$.}{
+y=\big(\cos(2x)\big)^3 & Layers: cube, cosine, $2x$ \\
+3\cos^2(2x)\cdot(-\sin2x)\cdot2 & Peel one layer at a time, from the outside. \\
+=-6\cos^2(2x)\sin(2x) & }
+\ex{Find $\Dydx$ for $y=e^{\sqrt{x+1}}$.}{
+e^{\sqrt{x+1}}\cdot\fr{1}{2\sqrt{x+1}}\cdot1 & }
+
+\skill{Why it works}
+\exfig{A gear turns 3 times as fast as a second gear. The second gear turns 2 times as fast as a third. How fast is the first compared with the third?}{
+\fr{dy}{du}=3,\ \fr{du}{dx}=2 & Rate of $y$ against $u$, and rate of $u$ against $x$ \\
+\Dydx=3\cdot2=6 & Rates multiply along the chain.}{\begin{tikzpicture}[font=\scriptsize,scale=.8]\foreach\x/\r/\l in{0/.5/y,1.5/1/u}{\draw[navy,thick,fill=tint](\x,0)circle(\r);\fill[navy](\x,0)circle(.05);\node at(\x,.25){$\l$};}\draw[navy,thick,fill=tint](4,0)circle(1.5);\fill[navy](4,0)circle(.05);\node at(4,.3){$x$};\end{tikzpicture}}
+\ex{(Exam style) $f(x)=\sqrt{1+\sin4x}$. Find $f'(0)$.}{
+f'(x)=\fr{1}{2\sqrt{1+\sin4x}}\cdot4\cos4x & Three layers \\
+f'(0)=\fr{4}{2\cdot1}=2 & $\sin0=0$, $\cos0=1$}
+\world{A Ferris wheel}{ferris-wheel}{A seat is $h(t)=40-35\cos\dfrac{\pi t}{2}$ feet high after $t$ minutes. How fast is it rising at $t=1$?}{$h'(t)=35\cdot\frac\pi2\sin\frac{\pi t}{2}$. $h'(1)=\frac{35\pi}{2}\approx55.0$ feet per minute.}
+\storynote{Leibniz used the rule in a paper of 1676. In his notation it looks like canceling $du$ in $\frac{dy}{du}\cdot\frac{du}{dx}$, which makes it easy to remember.}{Artificial neural networks are trained by using the chain rule through many layers.}
+
+\begin{practice}
+\pr{Differentiate $y=(4x-7)^3$.}{$12(4x-7)^2$}
+\pr{Differentiate $y=(x^2+1)^6$.}{$12x(x^2+1)^5$}
+\pr{Differentiate $y=\sqrt{5x+2}$.}{$\frac{5}{2\sqrt{5x+2}}$}
+\pr{Differentiate $y=\dfrac{1}{(3x+4)^2}$.}{$-\frac{6}{(3x+4)^3}$}
+\pr{Differentiate $y=\cos7x$.}{$-7\sin7x$}
+\pr{Differentiate $y=\tan(x^2)$.}{$2x\sec^2(x^2)$}
+\pr{Differentiate $y=e^{3x-1}$.}{$3e^{3x-1}$}
+\pr{Differentiate $y=\ln(4x^3+1)$.}{$\frac{12x^2}{4x^3+1}$}
+\pr{Differentiate $y=\cos^4x$.}{$-4\cos^3x\sin x$}
+\pr{Differentiate $y=(\ln x)^3$.}{$\frac{3(\ln x)^2}{x}$}
+\pr{Differentiate $y=e^{\sin2x}$.}{$2\cos(2x)e^{\sin(2x)}$}
+\pr{Differentiate $y=\sin^2(3x)$.}{$6\sin(3x)\cos(3x)$}
+\pr{$f(x)=(x^3-7)^4$. Find $f'(2)$.}{$48$}
+\pr{$\Ddx\sin(x^4)$ is \opts{$4x^3\cos(x^4)$}{$\cos(4x^3)$}{$\cos(x^4)$}{$4x^3\cos x$}}{A}
+\pr{$f(x)=e^{x^2}$. Then $f'(1)$ is \opts{$2$}{$2e$}{$e^2$}{$e$}}{B}
+\pr{$\Ddx\ln(3x^2)$ for $x>0$ is \opts{$\dfrac{6}{x}$}{$\dfrac{1}{3x^2}$}{$\dfrac2x$}{$\dfrac{1}{6x}$}}{C}
+\pr{$f(x)=\sqrt{2x+1}$. Then $f'(4)$ is \opts{$\dfrac23$}{$3$}{$\dfrac16$}{$\dfrac{1}{3}$}}{D}
+\pr{$\Ddx(2x+1)^{10}$ is \opts{$10(2x+1)^9$}{$20(2x+1)^9$}{$10(2)^9$}{$2(2x+1)^9$}}{B}
+\pr{$\Ddx\cos^2(5x)$ is \opts{$-10\cos(5x)\sin(5x)$}{$10\cos(5x)$}{$-5\sin^2(5x)$}{$-2\cos(5x)\sin(5x)$}}{A}
+\pr{Where does $y=(x^2-6x)^4$ have slope 0? \opts{$3$ only}{$0$ and 3 only}{0, 3 and 6}{$0$ and 6 only}}{C}
+\pr{$\lm h0\dfrac{e^{2(1+h)}-e^2}{h}$ is \opts{$0$}{$e^2$}{$2e$}{$2e^2$}}{D}
+\end{practice}

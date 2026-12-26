@@ -1,0 +1,95 @@
+\providecommand{\gph}[2][]{\begin{tikzpicture}\begin{axis}[ctc,width=5.7cm,height=5.7cm,xmin=-6.5,xmax=6.5,ymin=-6.5,ymax=6.5,xtick={-6,-4,...,6},ytick={-6,-4,...,6},minor tick num=1,#1]#2\end{axis}\end{tikzpicture}}
+\providecommand{\pt}[1]{\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates {#1};}
+\providecommand{\opt}[1]{\addplot[only marks,mark=*,mark size=1.7pt,mark options={fill=white,draw=orange,thick}] coordinates {#1};}
+\topic{23}{Modeling with Linear Functions}
+
+\begin{definitions}
+\defn{Linear model}{A linear function that describes a real situation.}{}
+\defn{Rate}{``A ratio of two quantities with different units.''}{Archimedes Standards}
+\plain{look for the word ``per'' or ``each''. The rate is the slope $m$.}
+\defn{Starting value}{The amount at the start, when the input is 0. It is $b$.}{}
+\end{definitions}
+
+\key{\textbf{output $=$ rate $\times$ input $+$ starting value}. \; A gain has a positive rate. A loss has a negative rate. Write the function first. Then answer the question.}
+
+\skill{Rate and starting value are given}
+\ex{A phone plan costs \$25 per month plus \$0.10 per text. Write the cost $C(t)$ for $t$ texts. Find the cost of 150 texts.}{
+\text{rate}=0.10 & \$0.10 \textbf{per} text.\\
+\text{starting value}=25 & You pay \$25 even with 0 texts.\\
+C(t)=0.10t+25 & rate $\times$ input $+$ start\\
+C(150)=0.10(150)+25=\$40 & $15+25$}
+\ex{A car worth \$24,000 loses \$2,000 in value each year. Write $V(t)$. When is it worth \$10,000?}{
+V(t)=-2000t+24{,}000 & It loses value: the rate is negative.\\
+-2000t+24{,}000=10{,}000 & The output is given. Solve.\\
+-2000t=-14{,}000\;\longrightarrow\;t=7\text{ years} & Subtract 24,000. Divide by $-2000$.}
+\ex{A tank holds 80 L and loses 5 L per minute. Write $L(t)$. When is it empty?}{
+L(t)=-5t+80 & Loses: negative rate.\\
+-5t+80=0\;\longrightarrow\;t=16\text{ minutes} & Empty means 0 L.}
+\ex{A printer costs \$180 plus \$0.04 per page. Write $C(p)$. Find the cost of 2,500 pages.}{
+C(p)=0.04p+180 & \\
+C(2500)=100+180=\$280 & $0.04\times2500=100$}
+\ex{In $C=30+4h$, $C$ is the cost in dollars for $h$ hours. What do 30 and 4 mean?}{
+4:\;\$4\text{ per hour} & The rate goes with $h$.\\
+30:\;\$30\text{ at the start} & The cost when $h=0$.}
+\ex{A gift card has \$50 on it. Each lunch costs \$3.50. Write the balance $B(n)$ after $n$ lunches. Find $B(8)$.}{
+B(n)=-3.5n+50 & Spending: negative rate.\\
+B(8)=-28+50=\$22 & $3.5\times8=28$}
+\ex{A plant is 6 cm tall and grows 2 cm per week. A student writes $h=6w+2$. What is wrong?}{
+\text{rate}=2 & 2 cm \textbf{per} week goes with $w$.\\
+\text{starting value}=6 & The height when $w=0$.\\
+h=2w+6 & The two numbers were switched.}
+
+\skill{Two facts are given}
+\key{Two facts are two points. Find the rate (slope) first. Then find the starting value.}
+\ex{A town had 12,500 people in 2010 and 15,100 in 2023. Growth is linear. Write $P(t)$, with $t$ years after 2010. Predict 2030.}{
+(0,\;12{,}500),\quad(13,\;15{,}100) & 2010 is $t=0$. 2023 is $t=13$.\\[6pt]
+m=\frac{15{,}100-12{,}500}{13-0}=\frac{2600}{13}=200 & 200 people per year.\\[6pt]
+P(t)=200t+12{,}500 & Starting value: 12,500.\\
+P(20)=4000+12{,}500=16{,}500\text{ people} & 2030 is $t=20$.}
+\ex{A town grew from 18,000 people in 2015 to 22,500 in 2024. Write $P(t)$, with $t$ years after 2015. Predict 2030.}{
+\rule{0pt}{21pt}m=\frac{22{,}500-18{,}000}{9}=500 & 500 people per year.\\[6pt]
+P(t)=500t+18{,}000 & 18,000 is the start value.\\
+P(15)=7500+18{,}000=25{,}500\text{ people} & 2030 is $t=15$.}
+\ex{A pool is filling. It holds 130 L after 4 minutes and 250 L after 10 minutes. Write $V(t)$. When does it hold 600 L?}{
+\rule{0pt}{21pt}m=\frac{250-130}{10-4}=\frac{120}{6}=20 & 20 L per minute.\\[6pt]
+130=20(4)+b\;\longrightarrow\;b=50 & It had 50 L at the start.\\
+V(t)=20t+50 & Check: $V(10)=250$\\
+20t+50=600\;\longrightarrow\;t=27.5\text{ minutes} & Subtract 50. Divide by 20.}
+\ex{A balloon comes down at a constant rate. It is at 900 m after 3 minutes and 500 m after 7 minutes. Write $h(t)$. When does it land?}{
+\rule{0pt}{21pt}m=\frac{500-900}{7-3}=\frac{-400}{4}=-100 & Down 100 m per minute.\\[6pt]
+900=-100(3)+b\;\longrightarrow\;b=1200 & It started at 1,200 m.\\
+h(t)=-100t+1200 & Check: $h(7)=500$\\
+-100t+1200=0\;\longrightarrow\;t=12\text{ minutes} & It lands when $h=0$.}
+
+\skill{Compare two models}
+\key{Set the two rules equal. The answer is where they cost the same. Then test a number to see which is cheaper on each side.}
+\exfig{Gym A charges \$40 plus \$5 per class. Gym B charges \$70 plus \$2 per class. When is Gym B cheaper?}{
+5x+40=2x+70 & Same cost.\\
+3x=30\;\longrightarrow\;x=10 & Both cost \$90.\\
+x=11:\;\$95,\;\$92 & Test 11 classes: B is less.\\
+\text{more than 10 classes} & Gym B is cheaper.}{%
+\gph[xmin=0,xmax=22,ymin=0,ymax=165,xtick={5,10,15,20},ytick={40,80,120,160},minor tick num=0]{\addplot[domain=0:21] {5*x+40};\addplot[orange,domain=0:21] {2*x+70};\pt{(10,90)}\node[font=\scriptsize,navy] at (axis cs:18.6,150) {A};\node[font=\scriptsize,orange] at (axis cs:18.6,96) {B};}}
+\ex{Plan A: \$30 plus \$0.10 per minute. Plan B: \$50 plus \$0.02 per minute. When do they cost the same?}{
+0.10t+30=0.02t+50 & Set them equal.\\
+0.08t=20\;\longrightarrow\;t=250\text{ minutes} & Both cost \$55.}
+\ex{Van A costs \$60 per day. Van B costs \$20 per day plus \$0.50 per mile. When is Van A cheaper?}{
+0.5x+20=60 & Same cost. Van A has no charge per mile.\\
+0.5x=40\;\longrightarrow\;x=80 & Both cost \$60.\\
+x=100:\;\$60,\;\$70 & Test 100 miles: A is less.\\
+\text{more than 80 miles} & Van A is cheaper.}
+
+\story{vol2/02-023}{Volume 2, entry 23}
+\begin{practice}
+\pr{A job pays \$30 plus \$4 per hour. Write $C(h)$.}{$C(h)=4h+30$}
+\pr{A machine worth \$9,000 loses \$500 each year. Write $V(t)$. Find its value after 6 years.}{$V(t)=-500t+9000$; \$6,000}
+\pr{A bike rental costs \$9 plus \$4 per hour. Write $C(h)$. Find the cost of 5 hours.}{$C(h)=4h+9$; \$29}
+\pr{A van costs \$28,000 and loses \$2,300 each year. Write $V(t)$. Find its value after 6 years.}{$V(t)=-2300t+28{,}000$; \$14,200}
+\pr{A candle is 20 cm tall and burns 1.6 cm per hour. Write $H(t)$. When is it gone?}{$H(t)=-1.6t+20$; 12.5 hours}
+\pr{A printer charges \$45 plus \$0.12 per flyer. How many flyers can you buy for \$141?}{800 flyers}
+\pr{In $V=1200-75t$, $V$ is liters and $t$ is minutes. What do 1200 and 75 mean?}{It starts with 1200 L and loses 75 L per minute.}
+\pr{A town had 7,400 people in 2010 and 9,900 in 2020. Write $P(t)$, with $t$ years after 2010. Predict 2025.}{$P(t)=250t+7400$; 11,150 people}
+\pr{A tree was 3 m tall in 2018 and 5.4 m in 2024. Write $H(t)$, with $t$ years after 2018. Predict 2028.}{$H(t)=0.4t+3$; 7 m}
+\pr{A taxi ride of 4 miles costs \$13. A ride of 10 miles costs \$28. Write $C(m)$. What is the cost to start?}{$C(m)=2.5m+3$; \$3}
+\pr{Movers charge \$350 for 3 hours and \$590 for 6 hours. Write $C(h)$. Find the cost of 8 hours.}{$C(h)=80h+110$; \$750}
+\pr{Store A: \$20 plus \$3 per shirt. Store B: \$8 per shirt. For how many shirts is the cost the same?}{4 shirts (\$32)}
+\end{practice}

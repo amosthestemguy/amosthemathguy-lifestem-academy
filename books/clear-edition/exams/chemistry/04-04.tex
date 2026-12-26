@@ -1,0 +1,91 @@
+\input{exams/chemistry/macros}
+\topic{4.4}{Solution Stoichiometry and Titration}
+
+\begin{definitions}
+\defn{Titration}{A way to find an unknown concentration. A solution of known concentration is added drop by drop until the reaction is complete.}{}
+\defn{Titrant}{The solution in the buret, with known concentration.}{}
+\defn{Analyte}{The solution in the flask, which we want to know about.}{}
+\defn{Equivalence point}{The moment when the moles added react exactly with the moles in the flask.}{}
+\defn{End point}{The moment when the indicator changes color. A good indicator changes at the equivalence point.}{}
+\end{definitions}
+
+\key{moles $=M\times V$ (in liters). Then use the mole ratio from the balanced equation.\\
+For acid and base with ratio $1:1$: \; $M_AV_A=M_BV_B$.}
+
+\skill{Solutions that react}
+\ex{What volume of 0.200 $M$ \ce{AgNO3} reacts with 25.0 mL of 0.100 $M$ \ce{CaCl2}?}{
+\ce{2AgNO3 + CaCl2 -> 2AgCl + Ca(NO3)2} & Balance first. Each \ce{CaCl2} needs 2 \ce{AgNO3}.\\
+0.0250\cu{L}\times\cf{0.100\un{mol}}{1\cu{L}}=0.00250\un{mol \ce{CaCl2}} & moles $=MV$\\
+0.00250\times\cf21=0.00500\un{mol \ce{AgNO3}} & Mole ratio\\
+\cf{0.00500\cu{mol}}{0.200\cu{mol}\text{/L}}=0.0250\un{L}=25.0\un{mL} & Volume $=\frac{\text{moles}}{M}$}
+\ex{50.0 mL of 0.200 $M$ \ce{Pb(NO3)2} is mixed with 50.0 mL of 0.300 $M$ \ce{KI}. What mass of \ce{PbI2} (461.0 g/mol) forms?}{
+\ce{Pb^2+ + 2I- -> PbI2(s)} & Net ionic equation\\
+\ce{Pb^2+}\text{: }0.0500(0.200)=0.0100\un{mol} & It could make 0.0100 mol of \ce{PbI2}.\\
+\ce{I-}\text{: }0.0500(0.300)=0.0150\un{mol} & It could make $\frac{0.0150}{2}=0.00750$ mol. \ce{I-} is limiting.\\
+0.00750\times461.0=3.46\un{g} & }
+\ex{In the last example, find $[\ce{Pb^2+}]$ at the end.}{
+0.0100-0.00750=0.0025\un{mol left} & Start minus used\\
+\cf{0.0025\un{mol}}{0.1000\un{L}}=0.025\,M & Use the total volume, 100.0 mL.}
+
+\skill{Titrate an acid with a base}
+\exwfig{Name each part of the setup. What color shows the end?}{
+Buret: \ce{NaOH}, the titrant & It measures the added volume to 0.01 mL.\\
+Flask: the acid, the analyte & A pipet measured its volume.\\
+Indicator: phenolphthalein & Colorless in acid, pink in base\\
+End point: the first pale pink that stays & One extra drop of base is enough. Dark pink means too much.}{\begin{tikzpicture}[font=\scriptsize]\draw[navy,thick] (0,.2) rectangle (.3,3);\fill[navy!15] (.02,.22) rectangle (.28,2.3);\foreach \y in {.5,.9,...,2.9} \draw (0,\y)--(.12,\y);\draw[orange,very thick] (-.12,.08)--(.42,.08);\draw[navy,thick] (.15,.2)--(.15,-.25);\fill[orange!25] (-.42,-1.5)--(.72,-1.5)--(.42,-.95)--(-.12,-.95)--cycle;\draw[navy,thick] (.02,-.35)--(.02,-.75)--(-.45,-1.5)--(.75,-1.5)--(.28,-.75)--(.28,-.35);\draw[side,thick] (-1.1,-1.6)--(1.1,-1.6) (-.9,-1.6)--(-.9,2.9) (-.9,2)--(0,2);\node[right] at (.35,2){buret};\node[right] at (.45,.1){valve};\node[right] at (.75,-1.15){flask};\end{tikzpicture}}
+\ex{25.0 mL of \ce{HCl} needs 32.4 mL of 0.100 $M$ \ce{NaOH}. Find the molarity of the acid.}{
+\ce{HCl + NaOH -> NaCl + H2O} & Ratio $1:1$\\
+0.0324\cu{L}\times\cf{0.100\un{mol}}{1\cu{L}}=0.00324\un{mol \ce{NaOH}} & Moles of what you know\\
+0.00324\un{mol \ce{HCl}} & Ratio $1:1$\\
+\cf{0.00324\un{mol}}{0.0250\un{L}}=0.130\,M & Divide by the acid's volume.}
+\ex{20.0 mL of \ce{H2SO4} needs 30.0 mL of 0.200 $M$ \ce{NaOH}. Find the molarity of the acid.}{
+\ce{H2SO4 + 2NaOH -> Na2SO4 + 2H2O} & Ratio $1:2$. $M_AV_A=M_BV_B$ does not work here.\\
+0.0300(0.200)=0.00600\un{mol \ce{NaOH}} & \\
+0.00600\times\cf12=0.00300\un{mol \ce{H2SO4}} & \\
+\cf{0.00300}{0.0200}=0.150\,M & }
+\ex{0.500 g of a solid acid HA needs 27.8 mL of 0.100 $M$ \ce{NaOH}. Find its molar mass.}{
+0.0278(0.100)=0.00278\un{mol} & HA has one acid H, so the ratio is $1:1$.\\
+\cf{0.500\un{g}}{0.00278\un{mol}}=180.\un{g/mol} & }
+
+\skill{Redox titration}
+\ex{20.0 mL of \ce{Fe^2+} needs 24.0 mL of 0.0200 $M$ \ce{MnO4-}. Find $[\ce{Fe^2+}]$.}{
+\say{\ce{MnO4- + 5Fe^2+ + 8H+ -> Mn^2+ + 5Fe^3+ + 4H2O}} & Ratio $1:5$. \ce{MnO4-} is purple, so it is its own indicator.\\
+0.0240(0.0200)=4.80\ten{-4}\un{mol \ce{MnO4-}} & \\
+4.80\ten{-4}\times5=2.40\ten{-3}\un{mol \ce{Fe^2+}} & \\
+\cf{2.40\ten{-3}}{0.0200}=0.120\,M & }
+
+\skill{Errors in a titration}
+\exw{(Exam style) What does each mistake do to the calculated molarity of the \textbf{acid}?}{
+(a) The buret was rinsed with water, not with \ce{NaOH}: too high & The \ce{NaOH} is weaker than the label, so more volume is used.\\
+(b) The flask was wet with water before the acid went in: no change & Water does not change the moles of acid.\\
+(c) The student went past the end point: too high & Too much base is counted.}
+\exw{(Exam style) The buret reads 2.15 mL at the start and 26.40 mL at the end. What volume was used?}{
+$26.40-2.15=24.25$ mL & Read the bottom of the curved surface, with your eye level with it.}
+
+\world{Vinegar on a shop shelf in France}{test-tube}{5.00 mL of vinegar needs 41.7 mL of 0.100 $M$ \ce{NaOH}. Find the molarity of acetic acid, and its mass in 100. mL (60.05 g/mol).}{$0.0417\times0.100=0.00417$ mol. $\cf{0.00417}{0.00500}=0.834\,M$. In 0.100 L: $0.0834\times60.05=5.01$ g, which is 5\%, as on many labels.}
+\storynote{Fran\c{c}ois Descroizilles built the first buret in the 1790s to test chemicals used to bleach cloth. Joseph Louis Gay-Lussac improved it in the 1820s and 1830s.}{Titration checks milk, wine vinegar, medicine and the water in swimming pools.}
+
+\begin{practice}
+\pr{How many moles of \ce{OH-} are in 40.0 mL of 0.150 $M$ \ce{NaOH}?}{0.00600 mol}
+\pr{How many moles of \ce{OH-} are in 10.0 mL of 0.0500 $M$ \ce{Ba(OH)2}?}{0.00100 mol}
+\pr{30.0 mL of \ce{HNO3} needs 45.0 mL of 0.200 $M$ \ce{KOH}. Find the molarity of the acid.}{0.300 $M$}
+\pr{What volume of 0.250 $M$ \ce{NaOH} neutralizes 50.0 mL of 0.100 $M$ \ce{HCl}?}{20.0 mL}
+\pr{What volume of 0.100 $M$ \ce{NaOH} neutralizes 25.0 mL of 0.0800 $M$ \ce{H2SO4}?}{40.0 mL}
+\pr{25.0 mL of \ce{Ca(OH)2} needs 10.0 mL of 0.100 $M$ \ce{HCl}. Find the molarity of the base.}{0.0200 $M$}
+\pr{0.300 g of a solid acid HA needs 25.0 mL of 0.100 $M$ \ce{NaOH}. Find its molar mass.}{120. g/mol}
+\pr{What mass of \ce{AgCl} (143.32 g/mol) forms from 100. mL of 0.0500 $M$ \ce{AgNO3} and extra \ce{NaCl}?}{0.717 g}
+\pr{What mass of \ce{CaCO3} reacts with 50.0 mL of 0.400 $M$ \ce{HCl}?}{1.00 g}
+\pr{100. mL of 0.10 $M$ \ce{HCl} is mixed with 50. mL of 0.10 $M$ \ce{NaOH}. Find $[\ce{H+}]$ at the end.}{0.033 $M$}
+\pr{15.0 mL of \ce{Fe^2+} needs 9.00 mL of 0.0100 $M$ \ce{MnO4-} (ratio $5:1$). Find $[\ce{Fe^2+}]$.}{0.0300 $M$}
+\pr{A buret goes from 0.50 mL to 18.35 mL. What volume was used?}{17.85 mL}
+\pr{Which glassware adds the titrant drop by drop and measures it? \opts{graduated cylinder}{beaker}{buret}{volumetric flask}}{C}
+\pr{At the equivalence point of \ce{HCl} and \ce{NaOH} the solution holds mainly \opts{\ce{Na+} and \ce{OH-}}{\ce{H+} and \ce{Cl-}}{only water}{\ce{Na+} and \ce{Cl-}}}{D}
+\pr{A student adds extra water to the acid in the flask before the titration. The volume of base needed is \opts{the same}{larger}{zero}{smaller}}{A: the moles of acid did not change}
+\pr{Equal volumes of 0.10 $M$ \ce{HCl} and 0.10 $M$ \ce{Ba(OH)2} are mixed. The mixture is \opts{neutral}{basic}{solid}{acidic}}{B: twice as much \ce{OH-} as \ce{H+}}
+\pr{How many mL of 0.10 $M$ \ce{NaOH} neutralize 10. mL of 0.10 $M$ \ce{H3PO4} completely? \opts{30.}{20.}{10.}{3.3}}{A: three acid H}
+\pr{In a titration with \ce{MnO4-} no other indicator is needed because \ce{MnO4-} \optsl{is an acid}{is a solid}{turns blue at the end}{is purple and \ce{Mn^2+} is nearly colorless}}{D}
+\pr{To find the molar mass of a solid acid by titration you must measure \optsl{the color of the acid}{the mass of acid and the volume of base}{the volume of acid only}{the temperature of the base}}{B}
+\pr{A pipet should be rinsed with \optsl{acid always}{water only, just before use}{the solution it will measure}{soap just before use}}{C}
+\pr{The student stops at dark pink. The calculated acid concentration is \opts{zero}{too low}{too high}{correct}}{C}
+\pr{20. mL of 0.10 $M$ \ce{Na2CO3} is mixed with 20. mL of 0.10 $M$ \ce{CaCl2}. How many moles of \ce{CaCO3} form? \opts{0.0010}{0.0020}{0.0040}{0.20}}{B}
+\end{practice}

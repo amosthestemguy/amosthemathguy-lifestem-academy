@@ -1,0 +1,77 @@
+\input{exams/statistics/stat}
+\topic{8.1}{The Sampling Distribution of a Sample Mean}
+
+\begin{definitions}
+\defn{Center}{$\mu_{\xb}=\mu$. The sample mean is an unbiased estimator of the population mean.}{}
+\defn{Variability}{$\sigma_{\xb}=\dfrac{\sigma}{\sqrt n}$, if the sample is at most 10\% of the population or is taken with replacement.}{}
+\defn{Shape}{Normal if the population is normal. Approximately normal if $n\ge 30$, for almost any population.}{}
+\defn{Difference of two sample means}{$\mu_{\xb_1-\xb_2}=\mu_1-\mu_2$ \; and \; $\sigma_{\xb_1-\xb_2}=\sqrt{\dfrac{\sigma_1^2}{n_1}+\dfrac{\sigma_2^2}{n_2}}$}{}
+\end{definitions}
+
+\key{One value: use $\sigma$. The mean of $n$ values: use $\dfrac{\sigma}{\sqrt n}$. Read the question for the word ``mean''.}
+
+\skill{Center and variability}
+\ext{The waiting times at a clinic have mean 25 minutes and standard deviation 12 minutes. Random samples of 36 patients are taken from thousands. Find the mean and the standard deviation of $\xb$.}{
+$\mu_{\xb}=25$ minutes & The same center as the population\\
+36 patients are less than 10\% of all patients. & Check this before the formula.\\
+$\sigma_{\xb}=\frac{12}{\sqrt{36}}=2$ minutes & Divide by $\sqrt n$, not by $n$.}
+\ext{Interpret $\sigma_{\xb}=2$ minutes.}{
+The mean waiting time in a random sample of 36 patients typically differs from the population mean of 25 minutes by about 2 minutes. & Sample mean, sample size, context}
+\ext{How large must the sample be to make $\sigma_{\xb}=1$ minute?}{
+$\frac{12}{\sqrt n}=1$, so $\sqrt n=12$ and $n=144$ & Half the variability needs 4 times the sample.}
+
+\skill{Shape}
+\ext{The waiting times are skewed right. Is $\xb$ approximately normal for $n=36$? For $n=6$?}{
+$n=36$: yes, because $36\ge 30$. & Central limit theorem\\
+$n=6$: no. & The population is skewed, and the sample is small.}
+\ext{The masses of apples from a farm are normal. Is $\xb$ normal for $n=4$?}{
+Yes & A normal population gives a normal $\xb$ for every $n$.}
+
+\skill{Find a probability}
+\extfig{Use Example 1. Find the probability that the mean waiting time of a random sample of 36 patients is less than 22 minutes.}{
+$\xb$ is approximately normal with mean 25 and standard deviation 2. & Shape ($36\ge 30$), center, variability\\
+$z=\frac{22-25}{2}=-1.5$ & \\
+$P(\xb<22)\approx 0.0668$ & }{\begin{tikzpicture}\fill[orange!45](0.000,0)--(0.000,0.005)--(0.058,0.006)--(0.116,0.008)--(0.175,0.011)--(0.233,0.014)--(0.291,0.018)--(0.349,0.022)--(0.407,0.028)--(0.466,0.035)--(0.524,0.043)--(0.582,0.053)--(0.640,0.065)--(0.699,0.080)--(0.757,0.096)--(0.815,0.116)--(0.873,0.138)--(0.931,0.164)--(0.990,0.194)--(1.048,0.228)--(1.106,0.265)--(1.164,0.307)--(1.222,0.354)--(1.281,0.405)--(1.339,0.460)--(1.397,0.519)--(1.397,0)--cycle;\draw[navy,thick] plot[smooth] coordinates{(0.000,0.005)(0.083,0.007)(0.167,0.010)(0.250,0.015)(0.333,0.021)(0.417,0.029)(0.500,0.040)(0.583,0.054)(0.667,0.071)(0.750,0.094)(0.833,0.123)(0.917,0.157)(1.000,0.200)(1.083,0.250)(1.167,0.309)(1.250,0.377)(1.333,0.454)(1.417,0.540)(1.500,0.635)(1.583,0.736)(1.667,0.842)(1.750,0.951)(1.833,1.061)(1.917,1.168)(2.000,1.270)(2.083,1.363)(2.167,1.444)(2.250,1.510)(2.333,1.559)(2.417,1.590)(2.500,1.600)(2.583,1.590)(2.667,1.559)(2.750,1.510)(2.833,1.444)(2.917,1.363)(3.000,1.270)(3.083,1.168)(3.167,1.061)(3.250,0.951)(3.333,0.842)(3.417,0.736)(3.500,0.635)(3.583,0.540)(3.667,0.454)(3.750,0.377)(3.833,0.309)(3.917,0.250)(4.000,0.200)(4.083,0.157)(4.167,0.123)(4.250,0.094)(4.333,0.071)(4.417,0.054)(4.500,0.040)(4.583,0.029)(4.667,0.021)(4.750,0.015)(4.833,0.010)(4.917,0.007)(5.000,0.005)};\draw[side](-.1,0)--(5.1,0);\draw[side](0.294,.05)--(0.294,-.05) node[below=1pt,font=\scriptsize,black]{$19$};\draw[side](1.397,.05)--(1.397,-.05) node[below=1pt,font=\scriptsize,black]{$22$};\draw[side](2.500,.05)--(2.500,-.05) node[below=1pt,font=\scriptsize,black]{$25$};\draw[side](3.603,.05)--(3.603,-.05) node[below=1pt,font=\scriptsize,black]{$28$};\draw[side](4.706,.05)--(4.706,-.05) node[below=1pt,font=\scriptsize,black]{$31$};\node[font=\scriptsize] at (2.5,-.72) {Mean of 36 waits (min)};\end{tikzpicture}}
+\ext{Can we find the probability that \textbf{one} patient waits less than 22 minutes?}{
+No. & The population is skewed, and we do not know its exact shape. The central limit theorem is only about means.}
+\ext{Masses of apples are normal with mean 150 g and standard deviation 20 g. Find the probability (a)~that one apple is more than 155 g; (b)~that the mean of 25 apples is more than 155 g.}{
+(a) $z=\frac{5}{20}=0.25$; \; 0.4013 & One value: use $\sigma=20$.\\
+(b) $z=\frac{5}{20/\sqrt{25}}=1.25$; \; 0.1056 & A mean: use $\frac{20}{5}=4$. Means vary less.}
+\ext{A bag holds 25 of these apples. Find the probability that the total mass is more than 3,900 g.}{
+Total more than 3,900 means $\xb>\frac{3900}{25}=156$. & Change the total to a mean.\\
+$z=\frac{156-150}{4}=1.5$; \; 0.0668 & }
+
+\skill{A difference of two means}
+\extfig{Clinic 1 has mean wait 25 and standard deviation 12. Clinic 2 has mean 22 and standard deviation 9. Random samples of 36 and 40 are taken. Find the mean and the standard deviation of $\xb_1-\xb_2$.}{
+Mean: $25-22=3$ minutes & \\
+$\sqrt{\frac{12^2}{36}+\frac{9^2}{40}}\approx 2.45$ & Square first, then add.}{\begin{tikzpicture}\fill[orange!45](0.000,0)--(0.000,0.005)--(0.067,0.006)--(0.133,0.008)--(0.200,0.011)--(0.267,0.015)--(0.334,0.020)--(0.400,0.025)--(0.467,0.033)--(0.534,0.042)--(0.600,0.053)--(0.667,0.067)--(0.734,0.084)--(0.801,0.104)--(0.867,0.128)--(0.934,0.155)--(1.001,0.188)--(1.068,0.225)--(1.134,0.267)--(1.201,0.315)--(1.268,0.368)--(1.334,0.427)--(1.401,0.491)--(1.468,0.560)--(1.535,0.634)--(1.601,0.711)--(1.601,0)--cycle;\draw[navy,thick] plot[smooth] coordinates{(0.000,0.005)(0.083,0.007)(0.167,0.010)(0.250,0.014)(0.333,0.020)(0.417,0.027)(0.500,0.037)(0.583,0.050)(0.667,0.067)(0.750,0.088)(0.833,0.115)(0.917,0.148)(1.000,0.187)(1.083,0.234)(1.167,0.290)(1.250,0.354)(1.333,0.426)(1.417,0.507)(1.500,0.595)(1.583,0.690)(1.667,0.789)(1.750,0.892)(1.833,0.994)(1.917,1.095)(2.000,1.190)(2.083,1.278)(2.167,1.354)(2.250,1.416)(2.333,1.462)(2.417,1.490)(2.500,1.500)(2.583,1.490)(2.667,1.462)(2.750,1.416)(2.833,1.354)(2.917,1.278)(3.000,1.190)(3.083,1.095)(3.167,0.994)(3.250,0.892)(3.333,0.789)(3.417,0.690)(3.500,0.595)(3.583,0.507)(3.667,0.426)(3.750,0.354)(3.833,0.290)(3.917,0.234)(4.000,0.187)(4.083,0.148)(4.167,0.115)(4.250,0.088)(4.333,0.067)(4.417,0.050)(4.500,0.037)(4.583,0.027)(4.667,0.020)(4.750,0.014)(4.833,0.010)(4.917,0.007)(5.000,0.005)};\draw[side](-.1,0)--(5.1,0);\draw[side](1.002,.05)--(1.002,-.05) node[below=1pt,font=\scriptsize,black]{$-2$};\draw[side](1.601,.05)--(1.601,-.05) node[below=1pt,font=\scriptsize,black]{$0$};\draw[side](2.500,.05)--(2.500,-.05) node[below=1pt,font=\scriptsize,black]{$3$};\draw[side](3.998,.05)--(3.998,-.05) node[below=1pt,font=\scriptsize,black]{$8$};\node[font=\scriptsize] at (2.5,-.72) {$\bar x_1-\bar x_2$};\end{tikzpicture}}
+\ext{Find the probability that the sample mean is lower for Clinic 1 than for Clinic 2.}{
+$z=\frac{0-3}{2.45}\approx -1.22$ & Lower means that the difference is negative.\\
+$P\approx 0.1112$ & Both samples are at least 30, so the difference is approximately normal.}
+
+\calc{Example 6: \ky{normalcdf(-1E99,22,25,12/}$\sqrt{\ }$\ky{(36))}. You can type the division in the place of $\sigma$. In writing, give the shape, the mean 25, and the standard deviation $\frac{12}{\sqrt{36}}$.}
+\world{Bags of cement, Egypt}{building-construction}{A machine fills bags with mean 50 kg and standard deviation 0.6 kg. Each hour, a worker finds the mean of 36 random bags. Find the probability that the mean is more than 50.2 kg if the machine works well.}{$\sigma_{\xb}=\frac{0.6}{\sqrt{36}}=0.1$. $36\ge 30$, so $\xb$ is approximately normal. $z=\frac{0.2}{0.1}=2$ and $P\approx 0.0228$. A mean this large is a sign that the machine may need to be set again.}
+\storynote{In the 1920s Walter Shewhart, who worked for a telephone company in the United States, drew charts of sample means from a factory. A mean too far from the center line was a signal to check the machine.}{Factories around the world still use these control charts.}
+
+\begin{practice}
+\pr{$\mu=80$, $\sigma=15$, $n=25$. Find $\mu_{\xb}$ and $\sigma_{\xb}$.}{80; 3}
+\pr{$\mu=6.2$, $\sigma=1.4$, $n=49$. Find $\sigma_{\xb}$.}{0.2}
+\pr{$\sigma=30$. Find $n$ so that $\sigma_{\xb}=5$.}{36}
+\pr{A population is skewed. For which $n$ is $\xb$ approximately normal: 10, 20, 50?}{50}
+\pr{$\mu=100$, $\sigma=18$, $n=81$. Find $P(\xb>103)$.}{$\sigma_{\xb}=2$, $z=1.5$; 0.0668}
+\pr{In problem 5, find $P(98<\xb<102)$.}{$z=\pm 1$; 0.6827}
+\pr{A normal population has $\mu=40$ and $\sigma=6$. Find the probability that one value is more than 43.}{$z=0.5$; 0.3085}
+\pr{In problem 7, find the probability that the mean of 9 values is more than 43.}{$z=1.5$; 0.0668}
+\pr{$\sigma_1=8$, $n_1=64$, $\sigma_2=6$, $n_2=36$. Find $\sigma_{\xb_1-\xb_2}$.}{$\sqrt{1+1}\approx 1.414$}
+\pr{$\mu_1=50$ and $\mu_2=54$. Find the mean of $\xb_1-\xb_2$.}{$-4$}
+\pr{A sample of 60 is taken without replacement from 400 people. May we use $\frac{\sigma}{\sqrt n}$?}{No. 60 is more than 10\% of 400.}
+\pr{A population has mean 70 and standard deviation 24. What is the standard deviation of the sample mean for $n=64$? \opts{8}{0.375}{3}{24}}{C. $\frac{24}{\sqrt{64}}$}
+\pr{The amount that customers spend is skewed right with mean \$42 and standard deviation \$20. What is the probability that the mean of a random sample of 100 customers is more than \$45? \optsl{0.9332}{0.0668}{It cannot be found, because the population is skewed.}{0.4404}}{B. $\sigma_{\xb}=2$, $z=1.5$, and $100\ge 30$}
+\pr{The sample size changes from 50 to 200. How does $\sigma_{\xb}$ change? \optsl{It does not change.}{It is divided by 4.}{It is multiplied by 2.}{It is divided by 2.}}{D. $\sqrt4=2$}
+\pr{Heights are normal with mean 165 cm and standard deviation 7 cm. Which is the most likely? \optsl{One person is taller than 168 cm.}{The mean height of 100 random people is more than 168 cm.}{The mean height of 25 random people is more than 168 cm.}{The mean height of 4 random people is more than 168 cm.}}{A. Means of larger samples are closer to 165.}
+\pr{For which case is the shape of the sampling distribution of $\xb$ \emph{not} known to be approximately normal? \optsl{skewed population, $n=8$}{uniform population, $n=45$}{normal population, $n=8$}{skewed population, $n=60$}}{A. small sample, population not normal}
+\pr{$\xb_1-\xb_2$ has $\sigma_1=10$, $n_1=50$, $\sigma_2=12$, $n_2=48$. What is its standard deviation? \opts{3.15}{2.24}{5.00}{0.47}}{B. $\sqrt{\frac{100}{50}+\frac{144}{48}}=\sqrt{2+3}$}
+\pr{A box holds 40 books. The masses have mean 0.8 kg and standard deviation 0.2 kg. ``The total mass is more than 34 kg'' is the same as which event? \optsl{The mean mass is more than 0.80 kg.}{The mean mass is more than 34 kg.}{The mean mass is more than 0.85 kg.}{Each book is more than 0.85 kg.}}{C. $\frac{34}{40}=0.85$}
+\pr{What does ``$\xb$ is an unbiased estimator of $\mu$'' mean? \optsl{$\xb=\mu$ for each random sample.}{The sample has no nonresponse.}{$\xb$ is closer to $\mu$ than the sample median for each sample.}{The mean of $\xb$ over all possible samples of the same size is $\mu$.}}{D. It is about the center of the sampling distribution.}
+\pr{The times that students need for homework are skewed right with mean 32 minutes and standard deviation 9 minutes. A random sample of 45 students is taken from a large school district. (a) Describe the shape, center, and variability of $\xb$. (b) Find the probability that $\xb$ is less than 30 minutes. (c) Why can we use the normal distribution?}{(a) approximately normal, mean 32, standard deviation $\frac{9}{\sqrt{45}}\approx 1.342$ minutes. (b) $z=\frac{-2}{1.342}\approx -1.49$; about 0.0681. (c) $n=45\ge 30$, so the central limit theorem works.}
+\end{practice}

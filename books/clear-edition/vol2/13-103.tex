@@ -1,0 +1,96 @@
+\providecommand{\fr}[2]{\vcenter{\vskip2pt\hbox{$\dfrac{#1}{#2}$}\vskip2pt}}% fraction with space above and below
+\providecommand{\histo}[5]{\begin{tikzpicture}\begin{axis}[ybar,bar width=1,axis lines=left,width=6cm,height=4.4cm,ymin=0,ymax=#3,xmin=.4,xmax=#5+.6,xtick={1,...,#5},xticklabels={#1},tick label style={font=\tiny},label style={font=\scriptsize},ylabel={Frequency},xlabel={#4},ymajorgrids,grid style={rulec},ytick distance={max(1,round(#3/5))},axis line style={-}]\addplot[fill=navy!25,draw=navy,thick] coordinates {#2};\end{axis}\end{tikzpicture}}% histogram: labels, coordinates, ymax, xlabel, number of bars
+\providecommand{\stemleaf}[1]{{\small\renewcommand{\arraystretch}{1.15}\begin{tabular}{r|l}\textbf{Stem}&\textbf{Leaf}\\\hline #1\end{tabular}}}
+\topic{103}{Histograms and Stem-and-Leaf Plots}
+
+\begin{definitions}
+\defn{Stem-and-leaf plot}{A list of data. The \textbf{leaf} is the last digit. The \textbf{stem} is the digits before it.}{}
+\defn{Histogram}{A graph with one bar for each class. The height of the bar is the frequency. The bars touch.}{}
+\defn{Class width}{The distance from the start of one class to the start of the next.}{}
+\end{definitions}
+
+\key{$4\,|\,7$ means 47: stem 4, leaf 7. \quad In a histogram, the height of the bar tells how many values are in the class.}
+
+\skill{Reading a stem-and-leaf plot}
+\exfig{List the values.}{
+1\,|\,2\;6\;\longrightarrow\;12, 16 & Put the stem in front of each leaf.\\
+2\,|\,0\;4\;4\;9\;\longrightarrow\;20, 24, 24, 29 & Write 24 two times.\\
+3\,|\,1\;5\;\longrightarrow\;31, 35 & Stem 3: thirties\\
+4\,|\,3\;\longrightarrow\;43 & Stem 4: forties}{\stemleaf{1&2\;\;6\\2&0\;\;4\;\;4\;\;9\\3&1\;\;5\\4&3}}
+\ex{Use the plot in Example 1. How many values are there? Find the range.}{
+2+4+2+1=9 & Count the leaves.\\
+43-12=31 & Range: highest minus lowest.}
+\ex{Use the plot in Example 1. Find the median.}{
+12, 16, 20, 24, \mathbf{24}, 29, 31, 35, 43 & 9 values. The middle one is the 5th.\\
+24 & }
+\exfig{Find the median and the range.}{
+51, 54, \mathbf{58}, \mathbf{62}, 66, 73 & Write the values. 6 values: two in the middle.\\
+\fr{58+62}{2}=60 & Median: the mean of the middle two.\\
+73-51=22 & Range: highest minus lowest.}{\stemleaf{5&1\;\;4\;\;8\\6&2\;\;6\\7&3}}
+
+\skill{Making a stem-and-leaf plot}
+\exfig{Make a stem-and-leaf plot: \; $23, 15, 31, 18, 27, 23, 12, 19, 21, 15$}{
+\text{Stems: } 1, 2, 3 & The tens digits.\\
+1\,|\,2\;5\;5\;8\;9 & 12, 15, 15, 18, 19\\
+2\,|\,1\;3\;3\;7 & 21, 23, 23, 27\\
+3\,|\,1 & Leaves go from least to greatest.}{\stemleaf{1&2\;\;5\;\;5\;\;8\;\;9\\2&1\;\;3\;\;3\;\;7\\3&1}}
+\exfig{Make a stem-and-leaf plot: \; $52, 48, 60, 45, 57, 52, 71$}{
+\text{Stems: } 4, 5, 6, 7 & The tens digits\\
+3+0+2+2=7\text{ leaves} & Check the count: $2+3+1+1=7$}{\stemleaf{4&5\;\;8\\5&2\;\;2\;\;7\\6&0\\7&1}}
+\exfig{Make a stem-and-leaf plot: \; $104, 98, 112, 101, 95, 109$}{
+\text{Stems: } 9, 10, 11 & A stem can have two digits.\\
+10\,|\,4\;\longrightarrow\;104 & The leaf is only the last digit.}{\stemleaf{9&5\;\;8\\10&1\;\;4\;\;9\\11&2}}
+\exfig{Data: \; $31, 34, 50, 52, 58$. A student writes only the stems 3 and 5. What is wrong?}{
+\text{Stems: } 3, 4, 5 & Do not skip a stem. Keep stem 4.\\
+4\,|\,\; & No leaves: no values in the forties. The gap must show.}{\stemleaf{3&1\;\;4\\4&\\5&0\;\;2\;\;8}}
+
+\skill{Making a histogram}
+\exfig{Draw a histogram with the classes 60--69, 70--79, 80--89, 90--99: \; $62, 75, 78, 81, 83, 85, 88, 91, 94, 72$}{
+\text{60--69: }1 & 62\\
+\text{70--79: }3 & 72, 75, 78\\
+\text{80--89: }4 & 81, 83, 85, 88\\
+\text{90--99: }2 & 91, 94\\
+1+3+4+2=10 & Check: 10 scores. Draw a bar for each class.}{\histo{60--69,70--79,80--89,90--99}{(1,1)(2,3)(3,4)(4,2)}{5}{Score}{4}}
+\exfig{Draw a histogram with the classes 0--4, 5--9, 10--14, 15--19: \; $3, 7, 12, 1, 8, 16, 6, 9, 11, 4, 5, 13$}{
+\text{0--4: }3 & 1, 3, 4\\
+\text{5--9: }5 & 5, 6, 7, 8, 9\\
+\text{10--14: }3 & 11, 12, 13\\
+\text{15--19: }1 & 16}{\histo{0--4,5--9,10--14,15--19}{(1,3)(2,5)(3,3)(4,1)}{6}{Value}{4}}
+\ex{Find the class width of the classes 10--19, 20--29, 30--39.}{
+20-10=10 & Start of the next class minus start of this class.}
+\exfig{Ten students timed their trip to school in minutes. Draw a histogram with the classes 0--9, 10--19, 20--29: \; $4, 12, 15, 8, 21, 17, 9, 24, 13, 18$}{
+\text{0--9: }3 & 4, 8, 9\\
+\text{10--19: }5 & 12, 13, 15, 17, 18\\
+\text{20--29: }2 & 21, 24\\
+3+5+2=10 & Check: 10 students.}{\histo{0--9,10--19,20--29}{(1,3)(2,5)(3,2)}{6}{Minutes}{3}}
+
+\skill{Reading a histogram}
+\exfig{How many values are in the data?}{
+8+14+20+12+6 & Add the heights of all the bars.\\
+60 & Add them up.}{\histo{0--9,10--19,20--29,30--39,40--49}{(1,8)(2,14)(3,20)(4,12)(5,6)}{25}{Value}{5}}
+\ex{Use the histogram in Example 13. How many values are 30 or more?}{
+12+6=18 & Add the last two bars.}
+\ex{Use the histogram in Example 13. Find the relative frequency of the tallest bar.}{
+\fr{20}{60}=\fr{1}{3}\approx 0.33 & About 33\%.}
+\ex{Use the histogram in Example 13. How many values are less than 20?}{
+8+14=22 & Add the first two bars.}
+
+\story{vol2/13-103}{Volume 2, entry 103}
+\begin{practice}
+\pr{What value is $6\,|\,2$?}{62}
+\pr{What value is $13\,|\,5$?}{135}
+\pr{How many values are in $5\,|\,0\;3\;3\;7\;9$?}{5}
+\pr{Find the smallest value in $2\,|\,3\;5\;9$.}{23}
+\pr{Make a stem-and-leaf plot: \\$34, 41, 38, 25, 34, 47, 29$}{$2\,|\,5\;9$; \quad $3\,|\,4\;4\;8$; \quad $4\,|\,1\;7$}
+\pr{Make a stem-and-leaf plot: \\$81, 77, 90, 75, 84, 81, 98, 73$}{$7\,|\,3\;5\;7$; \quad $8\,|\,1\;1\;4$; \quad $9\,|\,0\;8$}
+\pr{A plot has the rows $1\,|\,5\;8$, \; $2\,|\,2\;6\;7$, \; $3\,|\,0\;4$. Find the median and the range.}{median 26, range 19}
+\pr{Find the class width of 0--4, 5--9, 10--14.}{5}
+\pr{Do the bars of a histogram touch?}{Yes}
+\pr{Find the bar heights for the classes 0--9, 10--19, 20--29: \; $5, 12, 27, 8, 19, 14, 3, 21, 16, 10$}{3, 5, 2}
+\pr{Find the bar heights for the classes 40--49, 50--59, 60--69, 70--79: \; $55, 48, 62, 51, 70, 59, 66, 43, 58$}{2, 4, 2, 1}
+\pr{Use this histogram. How many values are there?
+
+\centering\histo{0--4,5--9,10--14,15--19}{(1,2)(2,7)(3,10)(4,6)}{12}{Value}{4}}{25}
+\pr{Use the histogram in problem 12. How many values are less than 10?}{9}
+\pr{Use the histogram in problem 12. Find the relative frequency of the class 10--14.}{0.4, or 40\%}
+\end{practice}

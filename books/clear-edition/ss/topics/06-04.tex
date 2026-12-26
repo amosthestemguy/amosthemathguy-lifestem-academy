@@ -1,0 +1,104 @@
+\topic{6.4}{Sum of a Geometric Progression and Sum to Infinity}
+
+\begin{definitions}
+\defn{Series}{``An expression that adds together the terms of a sequence.''}{Archimedes Standards}
+\defn{Sum of $n$ terms, $S_n$}{The total of the first $n$ terms.}{}
+\defn{Sum to infinity, $S_\infty$}{The number that $S_n$ gets closer and closer to as you add more terms. A GP has one only when $r$ is between $-1$ and 1.}{}
+\end{definitions}
+
+\key{$S_n=\dfrac{a(r^n-1)}{r-1}$ when $r>1$. \quad $S_n=\dfrac{a(1-r^n)}{1-r}$ when $r<1$. \quad $S_\infty=\dfrac{a}{1-r}$ when $-1<r<1$.}
+
+\skill{The sum of $n$ terms}
+\ex{Find the sum of the first 6 terms of $2, 6, 18, \ldots$}{
+a=2,\quad r=3,\quad n=6 & $6\div 2=3$\\
+\rule[-12pt]{0pt}{31pt}S_6=\dfrac{2(3^6-1)}{3-1} & $r$ is more than 1, so use the first formula.\\
+\rule[-12pt]{0pt}{31pt}=\dfrac{2\times 728}{2} & $3^6=729$\\
+=728 & Check: $2+6+18+54+162+486=728$}
+\ex{Find the sum of the first 5 terms of $48, 24, 12, \ldots$}{
+\rule[-12pt]{0pt}{31pt}a=48,\quad r=\dfrac{1}{2} & $24\div 48$\\
+\rule[-12pt]{0pt}{31pt}S_5=\dfrac{48\left(1-\frac{1}{32}\right)}{1-\frac{1}{2}} & $r$ is less than 1: second formula. $2^5=32$\\
+\rule[-12pt]{0pt}{31pt}=48\times\dfrac{31}{32}\times 2 & Dividing by $\frac{1}{2}$ is multiplying by 2.\\
+=93 & Check: $48+24+12+6+3=93$}
+\ex{Find the sum of the first 6 terms of $1, -2, 4, \ldots$}{
+r=-2 & Less than 1: second formula\\
+\rule[-12pt]{0pt}{31pt}S_6=\dfrac{1-(-2)^6}{1-(-2)} & Keep the brackets.\\
+\rule[-12pt]{0pt}{31pt}=\dfrac{1-64}{3}=-21 & }
+\ex{How many terms of $3, 6, 12, \ldots$ add up to 381?}{
+\rule[-12pt]{0pt}{31pt}\dfrac{3(2^n-1)}{2-1}=381 & $a=3$, $r=2$\\
+2^n-1=127 & Divide by 3.\\
+2^n=128=2^7 & \\
+n=7 & }
+\ex{The sum of the first 4 terms of a GP is 200, and $r=3$. Find the first term.}{
+\rule[-12pt]{0pt}{31pt}\dfrac{a(3^4-1)}{3-1}=200 & \\
+40a=200 & $80\div 2=40$\\
+a=5 & The terms are 5, 15, 45, 135.}
+
+\skill{The sum to infinity}
+\exfig{Find $\dfrac{1}{2}+\dfrac{1}{4}+\dfrac{1}{8}+\cdots$ without end.}{
+\rule[-12pt]{0pt}{31pt}a=\dfrac{1}{2},\quad r=\dfrac{1}{2} & $r$ is between $-1$ and 1.\\
+\rule[-12pt]{0pt}{31pt}S_\infty=\dfrac{\frac{1}{2}}{1-\frac{1}{2}} & Use $\frac{a}{1-r}$.\\
+=1 & The pieces fill one whole square.}{\begin{tikzpicture}[scale=3.1,font=\scriptsize]\fill[orange!45] (0,0) rectangle (.5,1);\fill[navy!20] (.5,0) rectangle (1,.5);\fill[orange!30] (.5,.5) rectangle (.75,1);\fill[navy!12] (.75,.5) rectangle (1,.75);\fill[orange!18] (.75,.75) rectangle (.875,1);\draw[navy,thick] (0,0) rectangle (1,1) (.5,0)--(.5,1) (.5,.5)--(1,.5) (.75,.5)--(.75,1) (.75,.75)--(1,.75) (.875,.75)--(.875,1);\node at (.25,.5){$\frac{1}{2}$};\node at (.75,.25){$\frac{1}{4}$};\node at (.625,.75){$\frac{1}{8}$};\node at (.875,.625){$\frac{1}{16}$};\end{tikzpicture}}
+\ex{Find the sum to infinity of $18, 6, 2, \ldots$}{
+\rule[-12pt]{0pt}{31pt}r=\dfrac{6}{18}=\dfrac{1}{3} & Between $-1$ and 1, so there is a sum.\\
+\rule[-12pt]{0pt}{31pt}S_\infty=\dfrac{18}{1-\frac{1}{3}}=18\div\dfrac{2}{3} & \\
+\rule[-12pt]{0pt}{31pt}=18\times\dfrac{3}{2}=27 & }
+\ex{Find the sum to infinity of $20, -10, 5, \ldots$}{
+\rule[-12pt]{0pt}{31pt}r=-\dfrac{1}{2} & \\
+\rule[-12pt]{0pt}{31pt}S_\infty=\dfrac{20}{1+\frac{1}{2}} & Taking away $-\frac{1}{2}$ adds $\frac{1}{2}$.\\
+\rule[-12pt]{0pt}{31pt}=20\times\dfrac{2}{3}=\dfrac{40}{3} & }
+\ex{Has $2, 6, 18, \ldots$ a sum to infinity?}{
+r=3 & Not between $-1$ and 1\\
+\text{No} & The terms grow, so the total never settles.}
+\ex{The sum to infinity of a GP is 40 and the first term is 10. Find $r$.}{
+\rule[-12pt]{0pt}{31pt}\dfrac{10}{1-r}=40 & \\
+10=40(1-r) & Multiply by $1-r$.\\
+\rule[-12pt]{0pt}{31pt}1-r=\dfrac{1}{4} & Divide by 40.\\
+\rule[-12pt]{0pt}{31pt}r=\dfrac{3}{4} & It is between $-1$ and 1.}
+
+\skill{Recurring decimals}
+\ex{Write $0.777\ldots$ as a fraction.}{
+0.7+0.07+0.007+\cdots & A GP with $a=0.7$, $r=0.1$\\
+\rule[-12pt]{0pt}{31pt}S_\infty=\dfrac{0.7}{1-0.1}=\dfrac{0.7}{0.9} & \\
+\rule[-12pt]{0pt}{31pt}=\dfrac{7}{9} & Multiply top and bottom by 10.}
+\ex{Write $0.363636\ldots$ as a fraction.}{
+0.36+0.0036+\cdots & Two figures repeat, so $r=0.01$.\\
+\rule[-12pt]{0pt}{31pt}S_\infty=\dfrac{0.36}{0.99}=\dfrac{36}{99} & \\
+\rule[-12pt]{0pt}{31pt}=\dfrac{4}{11} & Divide top and bottom by 9.}
+
+\skill{Longer problems}
+\ex{A ball is dropped from 6 m. Each bounce is $\dfrac{1}{2}$ as high as the one before. How far does it travel before it stops?}{
+6 & The first drop\\
+3,\ 1.5,\ 0.75,\ldots & Heights of the bounces\\
+\rule[-12pt]{0pt}{31pt}S_\infty=\dfrac{3}{1-\frac{1}{2}}=6 & All the ways up\\
+6+2\times 6=18\text{ m} & Each bounce goes up and down.}
+\ex{(WAEC style) The 2nd term of a GP is 6 and its sum to infinity is 24. Find the first term and the common ratio.}{
+\rule[-12pt]{0pt}{31pt}ar=6,\quad \dfrac{a}{1-r}=24 & \\
+24r(1-r)=6 & Put $a=24(1-r)$ into the first.\\
+4r^2-4r+1=0 & Divide by 6. Move all to one side.\\
+\rule[-12pt]{0pt}{31pt}(2r-1)^2=0,\quad r=\dfrac{1}{2} & \\
+\rule[-12pt]{0pt}{31pt}a=6\div\dfrac{1}{2}=12 & Check: $12\div\frac{1}{2}=24$}
+
+\world{Reykjavik, Iceland}{syringe}{A patient takes 60 mg of a medicine each day. A quarter of the medicine in the body is still there one day later. Over a very long time, how much is in the body just after a dose?}{Today's 60 mg, and 15 mg from yesterday, and $3.75$ mg from the day before, and so on: $a=60$, $r=\frac{1}{4}$. $S_\infty=60\div\frac{3}{4}=80$. The amount gets closer and closer to 80 mg.}
+\story{vol2/12-100}{Volume 2, entry 100}
+
+\begin{practice}
+\pr{Find the sum of the first 7 terms of $1, 2, 4, \ldots$}{127}
+\pr{Find the sum of the first 5 terms of $4, 12, 36, \ldots$}{484}
+\pr{Find the sum of the first 6 terms of $96, 48, 24, \ldots$}{189}
+\pr{Find the sum of the first 5 terms of $2, -6, 18, \ldots$}{122}
+\pr{How many terms of $5, 10, 20, \ldots$ add up to 315?}{6}
+\pr{The sum of the first 3 terms of a GP is 62, and $r=5$. Find the first term.}{2}
+\pr{Find the sum to infinity of $12, 6, 3, \ldots$}{24}
+\pr{Find the sum to infinity of $45, 15, 5, \ldots$}{$\frac{135}{2}$}
+\pr{Find the sum to infinity of $8, -2, \frac{1}{2}, \ldots$}{$\frac{32}{5}$}
+\pr{Has $5, 10, 20, \ldots$ a sum to infinity? Give a reason.}{No. $r=2$ is not between $-1$ and 1.}
+\pr{The sum to infinity of a GP is 30 and $r=\frac{2}{5}$. Find the first term.}{18}
+\pr{The sum to infinity of a GP is 36 and the first term is 24. Find $r$.}{$\frac{1}{3}$}
+\pr{Write $0.444\ldots$ as a fraction.}{$\frac{4}{9}$}
+\pr{Write $0.151515\ldots$ as a fraction.}{$\frac{5}{33}$}
+\pr{A ball is dropped from 9 m. Each bounce is $\frac{2}{3}$ as high as the one before. How far does it travel before it stops?}{45 m}
+\pr{A woman saves \naira 1,000 in the first week and doubles the amount each week. How much has she saved after 8 weeks?}{\naira 255,000}
+\pr{(JAMB style) Find the sum to infinity of $1+\frac{3}{5}+\frac{9}{25}+\cdots$}{$\frac{5}{2}$}
+\pr{(NECO style) The first term of a GP is 7 and the 4th term is 56. Find the common ratio and the sum of the first 8 terms.}{$r=2$; 1,785}
+\pr{(WAEC style) The 2nd term of a GP is 8 and its sum to infinity is 32. Find the first term, the common ratio and the sum of the first 4 terms.}{$a=16$, $r=\frac{1}{2}$, $S_4=30$}
+\end{practice}

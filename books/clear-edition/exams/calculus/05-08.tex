@@ -1,0 +1,84 @@
+\input{exams/calculus/tools}\topic{5.8}{Optimization}
+
+\begin{definitions}
+\defn{Optimization}{Finding the largest or the smallest possible value in a real situation.}{}
+\defn{Constraint}{An equation that the quantities must obey, such as ``200 feet of fence''.}{}
+\end{definitions}
+
+\key{\textbf{1.}~Draw and name. \textbf{2.}~Write the quantity to make largest or smallest. \textbf{3.}~Use the constraint to leave \emph{one} variable. \textbf{4.}~Give its possible values. \textbf{5.}~Find $f'=0$. \textbf{6.}~Prove that it is a maximum or a minimum. \textbf{7.}~Answer the question.}
+
+\skill{Areas and fences}
+\exfig{200 ft of fence closes three sides of a yard. A wall is the fourth side. What is the largest area?}{
+A=xy & The quantity to make largest \\
+2x+y=200 & The constraint: three sides of fence \\
+A(x)=x(200-2x) & One variable, $0<x<100$ \\
+A'(x)=200-4x=0,\ x=50 &  \\
+A''(x)=-4<0 & One critical point, concave down: absolute maximum \\
+A(50)=5000\text{ ft}^2 & 50 ft by 100 ft}{\begin{tikzpicture}[font=\scriptsize,scale=.028]\fill[side!35](-6,50)rectangle(106,58);\draw[orange,very thick](0,50)--(0,0)--(100,0)--(100,50);\node[left]at(0,25){$x$};\node[right]at(100,25){$x$};\node[below]at(50,0){$y=200-2x$};\node at(50,26){$A$};\end{tikzpicture}}
+\ex{Two positive numbers have the product 36. What is the least possible sum?}{
+S(x)=x+\fr{36}{x},\ x>0 & $xy=36$, so $y=\frac{36}x$. \\
+S'(x)=1-\fr{36}{x^2}=0,\ x=6 &  \\
+S'<0\text{ before, }S'>0\text{ after} & The only critical point: absolute minimum \\
+S(6)=12 & }
+
+\skill{Boxes and cans}
+\exfig{Equal squares are cut from the corners of a 12 in.\ by 12 in.\ sheet. The sides are folded up. Which box has the largest volume?}{
+V=x(12-2x)^2 & Height $x$, base $12-2x$, $0\le x\le6$ \\
+V'=(12-2x)(12-6x) & Product and Chain Rules \\
+x=2\text{ or }x=6 &  \\
+V(0)=0,\ V(2)=128,\ V(6)=0 & Candidates Test \\
+128\text{ in.}^3\text{ for }x=2 & }{\begin{tikzpicture}[font=\scriptsize,scale=.2]\draw[navy,thick,fill=tint](0,0)rectangle(12,12);\foreach\a/\b in{0/0,10/0,0/10,10/10}{\fill[orange!35](\a,\b)rectangle+(2,2);\draw[orange](\a,\b)rectangle+(2,2);}\draw[dashed,navy](2,2)rectangle(10,10);\node at(6,6){$12-2x$};\node at(1,-1){$x$};\end{tikzpicture}}
+\ex{A can holds $16\pi$ in.$^3$. Which radius uses the least metal, with top and bottom?}{
+\pi r^2h=16\pi,\ h=\fr{16}{r^2} & Constraint \\
+S=2\pi r^2+2\pi rh=2\pi r^2+\fr{32\pi}{r} &  \\
+S'=4\pi r-\fr{32\pi}{r^2}=0,\ r^3=8 &  \\
+r=2\text{ in.} & $S''=4\pi+\frac{64\pi}{r^3}>0$ for all $r>0$: absolute minimum. Here $h=4=2r$.}
+
+\skill{Distance and curves}
+\exfig{Which point on $y=\sqrt x$ is closest to $(2,0)$?}{
+D^2=(x-2)^2+x & Use the \emph{square} of the distance. It is smallest at the same place. \\
+2(x-2)+1=0 &  \\
+x=\fr32 & $(D^2)''=2>0$: absolute minimum \\
+\left(\fr32,\sqrt{\fr32}\right) & }{\gr[axis equal image]{-.5}{3.9}{-.5}{2.4}{\addplot[domain=0:3.9,samples=200]{sqrt(x)};\addplot[orange]coordinates{(2,0)(1.5,1.225)};\dotc{(2,0)(1.5,1.225)}}}
+\exfig{A rectangle stands on the $x$-axis under $y=12-x^2$. Find its largest area.}{
+A(x)=2x(12-x^2) & Width $2x$, height $12-x^2$, $0<x<\sqrt{12}$ \\
+A'=24-6x^2=0,\ x=2 &  \\
+A''=-12x<0 & Concave down: absolute maximum \\
+A(2)=32 & }{\gr[ytick={8,12}]{-4.2}{4.2}{-1.4}{14}{\addplot{12-x^2};\draw[orange,fill=orange!25](axis cs:-2,0)rectangle(axis cs:2,8);\dotc{(2,8)}}}
+
+\skill{Time and cost}
+\ex{\calc You are 3 km from a straight shore. A town is 8 km along the shore. You row 4 km/h and walk 6 km/h. Where should you land to arrive first?}{
+T(x)=\fr{\sqrt{x^2+9}}{4}+\fr{8-x}{6} & Land $x$ km along the shore, $0\le x\le8$. \\
+T'(x)=\fr{x}{4\sqrt{x^2+9}}-\fr16=0 &  \\
+x\approx2.683 & $T(0)\approx2.083$, $T(2.683)\approx1.892$, $T(8)\approx2.136$ \\
+\text{about }2.683\text{ km along} & }
+\ex{(Exam style) A theater sells 300 tickets at \$20. Each \$1 more loses 10 buyers. Which price gives the most income?}{
+R(n)=(20+n)(300-10n) & $n$ is the number of dollars added. \\
+R'(n)=100-20n=0,\ n=5 & $R(n)=6000+100n-10n^2$ \\
+\$25 & $R''=-20<0$: absolute maximum, \$6250}
+\say{``$A'(x)=0$ only at $x=50$, and $A''(x)<0$ for all $x$ in $(0,100)$. So $A$ has its absolute maximum at $x=50$.'' A critical point without a reason does not get the last point.}
+\world{Honeycomb}{honey-pot}{Bees build cells with six sides. A builder asks: which rectangle with area 100 m$^2$ needs the least fence?}{$P(x)=2x+\frac{200}{x}$, $P'(x)=2-\frac{200}{x^2}=0$ at $x=10$, and $P''>0$. A square: 40 m of fence.}
+\storynote{An old legend says that Dido, the founder of Carthage in North Africa, asked for as much land as an ox skin could close in. She cut it in thin strips and made a very large circle.}{Airlines, farms and factories use optimization each day to save fuel, water and metal.}
+
+\begin{practice}
+\pr{Two numbers have the sum 40. What is the greatest possible product?}{$400$}
+\pr{A rectangle has perimeter 60 cm. What is its largest area?}{225 cm$^2$}
+\pr{600 ft of fence makes a rectangle divided in two by one more fence parallel to a side. What is the largest area?}{15,000 ft$^2$}
+\pr{A box with square base and no top holds 32 ft$^3$. Which size uses the least material?}{$4$ ft by 4 ft by 2 ft}
+\pr{Squares are cut from the corners of an 8 in.\ by 15 in.\ sheet to make an open box. Which cut gives the largest volume?}{$\frac53$ in.}
+\pr{Which point on the line $y=2x+5$ is closest to $(0,0)$?}{$(-2,\ 1)$}
+\pr{A rectangle has two corners on the $x$-axis and two on $y=9-x^2$, above the axis. Find its largest area.}{$12\sqrt3$}
+\pr{Find the positive number $x$ for which $x+\dfrac{25}{x}$ is least.}{$5$}
+\pr{A right triangle has its corner at the origin, legs on the axes, and its third side through $(3,2)$. What is the least area?}{$12$}
+\pr{A cylinder without a top holds $27\pi$ cm$^3$. Which radius uses the least material?}{$3$ cm}
+\pr{A farm has 30 trees per acre, and each tree gives 400 apples. Each extra tree lowers the crop of every tree by 10 apples. How many trees per acre give the most apples?}{$35$}
+\pr{\calc Which point on $y=e^x$ is closest to $(2,0)$? Give $x$ to three decimal places.}{$0.273$}
+\pr{The largest area of a rectangle with perimeter $P$ is \opts{$\dfrac{P^2}{8}$}{$\dfrac{P}{4}$}{$\dfrac{P^2}{16}$}{$\dfrac{P^2}{4}$}}{C}
+\pr{$xy=50$ with $x,y>0$. The least value of $2x+y$ is \opts{$20$}{$10$}{$15$}{$25$}}{A}
+\pr{The greatest vertical distance between $y=x$ and $y=x^2$ on $[0,1]$ is \opts{$1$}{$\dfrac{1}{4}$}{$\dfrac12$}{$\dfrac18$}}{B}
+\pr{The cost of $x$ items is $C(x)=x^2+4x+100$. The least cost per item, $\frac{C(x)}{x}$, is at $x$ equal to \opts{$4$}{$2$}{$100$}{$10$}}{D}
+\pr{\nofigure $A'(x)=0$ only at $x=3$ and $A''(3)=-2$. To say that $A(3)$ is the absolute maximum on $(0,8)$, it helps that \optl{$3$ is the only critical point}{$A(3)>0$}{$8$ is an end point}{$A''(3)=-2$ alone}}{A}
+\pr{A box has a square base with side $x$, height $h$, and $x+h=12$. The largest volume is at $x$ equal to \opts{$12$}{$8$}{$6$}{$4$}}{B}
+\pr{A sum of money $P(x)=x\ln\dfrac{20}{x}$ is greatest at $x$ equal to \opts{$20$}{$20e$}{$\dfrac{20}{e}$}{$10$}}{C}
+\pr{A window is a square of side $s$. Its cost is $5s+\dfrac{80}{s}$ dollars. The least cost is \opts{$80$ dollars}{$20$ dollars}{$4$ dollars}{$40$ dollars}}{D}
+\end{practice}

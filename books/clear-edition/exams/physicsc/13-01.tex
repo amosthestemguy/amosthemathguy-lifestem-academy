@@ -1,0 +1,85 @@
+\input{exams/physicsc/pc}
+\topic{13.1}{Magnetic Flux}
+
+\begin{definitions}
+\defn{Magnetic flux}{$\Phi_B=\displaystyle\int\V B\cdot d\V A$: how much field goes through a surface. Its unit is the weber, 1~Wb $=$ 1~T\,m\textsuperscript{2}.}{}
+\defn{Area vector}{$\V A$ is at $90^\circ$ to the surface; its size is the area.}{}
+\end{definitions}
+
+\key{Uniform field, flat surface: $\Phi_B=BA\cos\theta$, with $\theta$ between $\V B$ and the \emph{area vector}. If $B$ changes over the surface, cut thin strips on which $B$ is constant and integrate $B\,dA$.}
+
+\skill{Uniform fields}
+\fx{A loop of 0.20~m by 0.30~m is in a field of 0.50~T. $\V B$ makes $60^\circ$ with the area vector. Find the flux.}{
+\Phi_B=BA\cos\theta & \dr Draw $\V A$ at $90^\circ$ to the loop. \lw\\
+A=0.060\un{m^2} & \kn\\
+\Phi_B=0.50(0.060)(0.50) & \nm\\
+=0.015\un{Wb} & \\
+\theta=90^\circ:\ 0 & \ck The field goes along the loop, not through it.}{\begin{tikzpicture}[scale=.85]\foreach\y in{-.9,-.3,.3,.9}\draw[vv](-1.3,\y)--(2.3,\y);\draw[navy,line width=2pt](-.55,-.95)--(.55,.95);\draw[F](0,0)--(-30:1.35)node[lb,below]{$\V A$};\node[lb] at (.95,-.14){$60^\circ$};\node[lb] at (2.45,.6){$\V B$};\node[lb,fill=white] at (0,1.2){loop, from the side};\end{tikzpicture}}
+%! 0.060 ~ .06; 0.015 ~ .015
+\ex{The \emph{plane} of a circular coil ($R=0.10$~m) makes $30^\circ$ with a field of 0.40~T. Find the flux through one turn.}{
+\theta=90^\circ-30^\circ=60^\circ & Use the area vector, not the plane.\\
+\Phi_B=0.40\,\pi(0.10)^2\cos60^\circ=6.3\ten{-3}\un{Wb} & \nm}
+%! 6.3e-3 ~ .4*pi*.01*.5
+\ex{$\V B=(0.20\ih+0.30\jh-0.40\kh)$~T. Find the flux through 2.0~m\textsuperscript{2} in the $xy$ plane.}{
+\V A=2.0\,\kh\un{m^2} & At $90^\circ$ to the plane\\
+\Phi_B=\V B\cdot\V A=-0.80\un{Wb} & Only the $z$ part counts.}
+%! -0.80 ~ -.8
+
+\skill{Fields that change with position}
+\fx{A rectangle ($a$ wide, $b$ high) lies beside a long wire with current $I$. Its near side is at the distance $c$. Find the flux.}{
+B=\frac{\mu_0I}{2\pi r} & \dr $B$ changes with $r$, so cut strips along the wire.\\
+dA=b\,dr & On one strip $B$ is constant.\\
+\Phi_B=\int_c^{c+a}\frac{\mu_0I}{2\pi r}\,b\,dr & \lw\\
+=\frac{\mu_0Ib}{2\pi}\ln\frac{c+a}{c} & \sv\\
+a\ll c:\ \frac{\mu_0I}{2\pi c}\,ab & \ck $B$ times the area}{\begin{tikzpicture}[scale=.85]\draw[navy,line width=1.6pt](0,-1.2)--(0,1.4);\draw[vv](-.2,.5)--(-.2,1.2)node[lb,left]{$I$};\draw[ln](.8,-.8)rectangle(2.8,.8);\draw[ld,fill=c4!40](1.6,-.8)rectangle(1.8,.8);\node[lb] at (1.7,1){$dr$};\draw[dm](0,-1)--(.8,-1);\node[lb] at (.4,-1.22){$c$};\draw[dm](.8,-1)--(2.8,-1);\node[lb] at (1.8,-1.22){$a$};\node[lb] at (3,0){$b$};\foreach\x/\y in{1.15/.4,1.15/-.3,2.3/.4,2.3/-.3}\node[lb] at (\x,\y){$\times$};\end{tikzpicture}}
+%! r,c,a=sp.symbols('r c a',positive=True); assert sp.simplify(sp.integrate(1/r,(r,c,c+a))-sp.log((c+a)/c)).equals(0)
+\ex{Find this flux for $I=20$~A, $b=0.30$~m, $c=1.0$~cm and $a=4.0$~cm.}{
+\frac{(4\pi\ten{-7})(20)(0.30)}{2\pi}\ln5.0 & $\frac{c+a}{c}=5.0$\\
+=1.9\ten{-6}\un{Wb} & \nm}
+%! 1.9e-6 ~ mu0*6/(2*pi)*log(5)
+\ex{$B=kx$ into the page over a square $0<x<L$, $0<y<L$. Find the flux.}{
+\Phi_B=\int_0^Lkx\,L\,dx=\tfrac12kL^3 & \ck The average field $\frac12kL$ times $L^2$}
+\ex{In a round region $B=B_0\left(1-\frac rR\right)$. Find the flux through the circle of radius $R$.}{
+dA=2\pi r\,dr & Rings\\
+\Phi_B=2\pi B_0\left(\frac{R^2}{2}-\frac{R^2}{3}\right)=\tfrac13\pi R^2B_0 & }
+
+\skill{Coils and solenoids}
+\fx{A long solenoid ($n$, radius $a$, current $I$) goes through a larger loop of radius $b$. Find the flux through the loop.}{
+B=\mu_0nI\ \text{for }r<a & \dr Outside the solenoid $B\approx0$.\\
+\Phi_B=\mu_0nI\cdot\pi a^2 & \lw Use the area \emph{with field}, not the area of the loop.\\
+b\text{ does not matter} & \ck Any loop around it has the same flux.}{\begin{tikzpicture}[scale=.85]\draw[ln](0,0)circle(1.35);\draw[ln,fill=tint](0,0)circle(.7);\foreach\p in{(0,0),(.35,.25),(-.35,.25),(.3,-.3),(-.3,-.3)}\node[lb] at \p{$\times$};\draw[ld](0,0)--(0:.7);\node[lb] at (.5,-.15){$a$};\draw[ld](0,0)--(125:1.35);\node[lb] at (-.75,.75){$b$};\end{tikzpicture}}
+\wx{(Exam style) A loop falls past a wire with a constant current, so that its distance to the wire grows. Does the flux change?}{
+Yes. $B$ falls with distance. & $\Phi_B$ becomes smaller.\\
+If the loop moves \emph{along} the wire, the flux stays the same. & $c$ and $a$ do not change.}
+\wx{Name three ways to change the flux through a loop.}{
+Change $B$. & Move a magnet or change a current.\\
+Change the area $A$ in the field. & Pull the loop out, or change its shape.\\
+Change the angle $\theta$. & Turn the loop.}
+
+\world{Charging a phone without a cable}{mobile-phone}{A charging coil makes 0.20~mT at the phone. The phone's coil has 15 turns with an area of 12~cm\textsuperscript{2}. Find the flux through all its turns.}{$N\Phi_B=15(2.0\ten{-4})(1.2\ten{-3})=3.6\ten{-6}$ Wb. If the phone is turned or moved away, the flux falls and it charges slowly.}
+%! 3.6e-6 ~ 3.6e-6
+\storynote{The weber is named after Wilhelm Weber of Göttingen. In 1833 he and Carl Friedrich Gauss built an electric telegraph line of about 1~km across the city.}{Coils under roads feel the change of flux when a car stops above them, and switch the traffic lights.}
+
+\begin{practice}
+\pr{A field of 0.80~T goes straight through 0.050~m\textsuperscript{2}. Find the flux.}{0.040~Wb}
+\pr{$\V B=0.60$~T makes $30^\circ$ with the area vector of 0.10~m\textsuperscript{2}. Find the flux.}{0.052~Wb}
+\pr{$\V B=0.60$~T makes $30^\circ$ with the \emph{plane} of a loop of 0.10~m\textsuperscript{2}. Find the flux.}{0.030~Wb}
+\pr{$\V B=(3\ih-2\jh)$~mT. Find the flux through 0.50~m\textsuperscript{2} in the $yz$ plane.}{1.5~mWb}
+\pr{$B=3x^2$ (T, m) into a square with side 1.0~m from $x=0$. Find the flux.}{1.0~Wb}
+\pr{A solenoid with $n=1000$~m\textsuperscript{$-1$}, 2.0~A and $a=2.0$~cm goes through a loop with $b=5.0$~cm. Find the flux through the loop.}{$3.2\ten{-6}$ Wb}
+\pr{A rectangle ($b=0.20$~m) is from 5.0 to 15~cm beside a wire with 10~A. Find the flux.}{$4.4\ten{-7}$ Wb}
+\pr{$B=cr$ in a round region of radius $R$. Find the flux.}{$\frac23\pi cR^3$}
+\pr{A coil turns, so that $\theta=\omega t$. Write its flux.}{$BA\cos\omega t$}
+\pr{Find the flux of $\V B$ through a whole ball around a magnet.}{0}
+\pr{A square loop with side $L$ is half inside a uniform field $B$ at $90^\circ$ to it. Find the flux.}{$\frac12BL^2$}
+%! 0.040 ~ .04; 0.052 ~ .06*sqrt(3)/2; 0.030 ~ .03; 1.5 ~ 1.5; 1.0 ~ 1; 3.2e-6 ~ mu0*2000*pi*4e-4; 4.4e-7 ~ mu0*2/(2*pi)*log(3)
+\pr{The flux is 0 when the angle between $\V B$ and the area vector is \opts{$180^\circ$}{$0^\circ$}{$90^\circ$}{$45^\circ$}}{C}
+\pr{The unit of magnetic flux is \opts{T\,m}{T\,m\textsuperscript{2}}{T/m\textsuperscript{2}}{V/m}}{B}
+\pr{The radius of a circular loop in a uniform field is doubled. The flux is \opts{4 times as great}{8 times as great}{2 times as great}{the same}}{A}
+\pr{A loop is turned by $180^\circ$ in a uniform field. Its flux \opts{doubles}{is always 0}{stays the same}{changes sign}}{D}
+\pr{For a rectangle beside a long wire, a strip of constant $B$ is \opts{a ring}{a square}{parallel to the wire}{at $90^\circ$ to the wire}}{C}
+\pr{A loop around a long solenoid gets twice the radius. The flux through it \opts{halves}{doubles}{is 4 times as great}{stays the same}}{D}
+\pr{The flux beside a long wire is proportional to \opts{$a$ always}{$\ln\frac{c+a}{c}$}{$\frac{1}{c^2}$}{$\frac{1}{c+a}$}}{B}
+\pr{Which loop has the greatest flux in the same field? \opts{$A=2$, $\theta=0^\circ$}{$A=3$, $\theta=60^\circ$}{$A=2$, $\theta=30^\circ$}{$A=4$, $\theta=90^\circ$}}{A}
+\pr{The flux through all $N$ turns of a coil is \opts{$N$ times that of one turn}{$N^2$ times that of one turn}{0}{the same as that of one turn}}{A}
+\end{practice}

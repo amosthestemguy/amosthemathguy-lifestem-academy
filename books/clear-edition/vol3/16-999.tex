@@ -1,0 +1,66 @@
+\wordproblems{}
+
+\key{Find the transformation first: slide, flip, turn, or change of size. Then use its rule.}
+
+\exfig{A map uses 1 unit for 1 mile. A truck starts at $(2,1)$. It drives 6 miles east and 8 miles north. Write the translation as a vector. Where is the truck now? How far is it from the start, in a straight line?}{
+\langle 6,8\rangle & East is $+x$. North is $+y$.\\
+(2+6,\;1+8)=(8,9) & Add the vector.\\
+\sqrt{6^2+8^2}=\sqrt{100}=10 & Magnitude.\\
+10\text{ miles} & Straight-line distance.}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.383cm,y=0.383cm,xmin=-1,xmax=11,ymin=-1,ymax=11,xtick distance=2,ytick distance=2,minor tick num=1,minor grid style={rulec!60},tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[side,dashed](2,1)--(8,1);
+\draw[side,dashed](8,1)--(8,9);
+\draw[thick,orange,-Stealth](2,1)--(8,9);
+\fill[navy](2,1) circle[radius=1.7pt];\node[font=\scriptsize,text=navy,inner sep=2.5pt,anchor=395] at (2,1) {start};
+\fill[orange](8,9) circle[radius=1.7pt];\node[font=\scriptsize,text=orange,inner sep=2.5pt,anchor=240] at (8,9) {$(8,9)$};
+\end{axis}\end{tikzpicture}}
+\exfig{A Ferris wheel has its center at $(0,0)$ and 12 seats, equally spaced. How many degrees does the wheel turn to move one seat to the next seat's place? A seat is at $(15,0)$, in feet. Where is it after a $90^\circ$ counterclockwise turn?}{
+\rule[-9pt]{0pt}{26pt}\dfrac{360^\circ}{12}=30^\circ & Order 12 rotational symmetry.\\
+(15,0)\to(0,15) & $(x,y)\to(-y,x)$\\
+(0,15) & The top of the wheel.}{\begin{tikzpicture}[line join=round]\draw[navy,thick](0,0) circle[radius=1.5];
+\draw[rulec](0,0)--(1.5,0);
+\draw[rulec](0,0)--(1.299,0.75);
+\draw[rulec](0,0)--(0.75,1.299);
+\draw[rulec](0,0)--(0,1.5);
+\draw[rulec](0,0)--(-0.75,1.299);
+\draw[rulec](0,0)--(-1.299,0.75);
+\draw[rulec](0,0)--(-1.5,0);
+\draw[rulec](0,0)--(-1.299,-0.75);
+\draw[rulec](0,0)--(-0.75,-1.299);
+\draw[rulec](0,0)--(0,-1.5);
+\draw[rulec](0,0)--(0.75,-1.299);
+\draw[rulec](0,0)--(1.299,-0.75);
+\fill[side](1.5,0) circle[radius=2.6pt];
+\fill[side](1.299,0.75) circle[radius=2.6pt];
+\fill[side](0.75,1.299) circle[radius=2.6pt];
+\fill[side](0,1.5) circle[radius=2.6pt];
+\fill[side](-0.75,1.299) circle[radius=2.6pt];
+\fill[side](-1.299,0.75) circle[radius=2.6pt];
+\fill[side](-1.5,0) circle[radius=2.6pt];
+\fill[side](-1.299,-0.75) circle[radius=2.6pt];
+\fill[side](-0.75,-1.299) circle[radius=2.6pt];
+\fill[side](0,-1.5) circle[radius=2.6pt];
+\fill[side](0.75,-1.299) circle[radius=2.6pt];
+\fill[side](1.299,-0.75) circle[radius=2.6pt];
+\draw[orange,thick,-Stealth](0.7,0) arc[start angle=0,end angle=90,radius=0.7];
+\fill[orange](1.5,0) circle[radius=3.4pt];\fill[orange](0,1.5) circle[radius=3.4pt];
+\node[font=\small,inner sep=1.5pt,text=orange] at (0.75,0.72) {$90^\circ$};
+\node[font=\small,inner sep=1.5pt,anchor=west,font=\scriptsize] at (1.62,0) {$(15,0)$};
+\node[font=\small,inner sep=1.5pt,anchor=south,font=\scriptsize] at (0,1.62) {$(0,15)$};
+\fill[navy](0,0) circle[radius=1.4pt];\end{tikzpicture}}
+\ex{A photo is 5 in. by 7 in. It is enlarged so that the longer side is 21 in. Find the scale factor, the new width, and the new area.}{
+\rule[-9pt]{0pt}{26pt}k=\dfrac{21}{7}=3 & Image over original.\\
+3(5)=15\text{ in.} & Multiply the width by 3.\\
+15(21)=315\text{ in.}^2 & Check: $35\cdot3^2=315$}
+
+\begin{practice}
+\pr{\raggedright{}A drone is at $(-3,4)$. It flies along the vector $\langle 12,-5\rangle$. One unit is 1 mile. Where does it stop? How far does it fly?}{$(9,-1)$; 13 miles}
+\pr{\raggedright{}A chess knight at $(4,2)$ moves by $\langle 1,2\rangle$, then by $\langle -2,1\rangle$. Where is it now? What single vector is the same as both moves?}{$(3,5)$; $\langle -1,3\rangle$}
+\pr{\raggedright{}A logo has a corner at $(6,2)$. The printer makes a mirror image in the $y$-axis. Where is that corner in the mirror image?}{$(-6,2)$}
+\pr{\raggedright{}A ball at $(1,5)$ must bounce off the wall $x=4$. The player aims at the mirror image of the ball in the wall. Where is the mirror image?}{$(7,5)$}
+\pr{\raggedright{}A robot arm points from $(0,0)$ to $(8,3)$. It turns $90^\circ$ clockwise about $(0,0)$. Where does the tip point now?}{$(3,-8)$}
+\pr{\raggedright{}A car wheel has 5 spokes, equally spaced. What is the smallest turn that makes the wheel look the same?}{$72^\circ$}
+\pr{\raggedright{}A tile maker prints a shape at $(2,1)$. For the next print the shape moves 3 right and then flips over the $x$-axis. Where is the next print? What is this transformation called?}{$(5,-1)$; a glide reflection}
+\pr{\raggedright{}Two parallel mirrors are 4 ft apart. A design is reflected in one, then in the other. How far is the final design from the first one?}{8 ft}
+\pr{\raggedright{}A plan of a room uses the scale factor $\frac{1}{50}$. The real room is 8 m by 6 m. Find the size on the plan, in centimeters.}{16 cm by 12 cm}
+\pr{\raggedright{}A poster is 10 in. by 16 in. A shop enlarges it by the scale factor 2.5. How many times as large is the area? What is the new area?}{6.25 times; 1,000 in.$^2$}
+\end{practice}

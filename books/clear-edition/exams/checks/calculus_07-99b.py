@@ -1,0 +1,11 @@
+from _epb import *
+base('07',globals())
+T('7.6',r"$y'=x+y$ and $y(0)=2$. Euler's method with two steps of size 0.5 gives $y(1)\approx$",'4.75',['4','4.5','5.25'],3+Q(1,2)*Q(7,2));swap(3)
+T('7.6',r"$f'(1)=4$, $f'(1.5)=2$, $f'(2)=1$ and $f(1)=3$. Euler's method with two steps gives $f(2)\approx$",6,['4.5','7','5'],3+2+1);swap(6)
+T('7.6',r"Euler's method gives an estimate that is too high when, on the whole interval, the solution is",'concave down',['concave up','increasing','decreasing'],'hand');swap(9)
+T('7.7',r'$\dfrac{dP}{dt}=0.2P\left(1-\dfrac{P}{70}\right)$, $P(0)=20$. Then $\lm{t}{\infty}P(t)$ is\tall',70,['35','0.2','14'],70);swap(12)
+T('7.7',r'$\dfrac{dP}{dt}=P(10-0.05P)$. The population grows fastest when $P$ is\tall',100,['200','10','50'],solve(D(x*(10-x/20),x))[0]);swap(13)
+T('7.7',r'Which start value gives a solution of $y\,^\prime=y(6-y)$ that is concave down for all $t\ge0$ and increasing?','$y(0)=4$',['$y(0)=2$','$y(0)=8$','$y(0)=6$'],'hand','It starts between $\\frac M2=3$ and $M=6$.');swap(16)
+E(1-Q(1,2)==Q(1,2),Q(1,2)+Q(1,2)*(1-Q(1,2))==Q(3,4),same(2*x-(2*x-2),2),(Q(3,10)*x*(1-x/60)).subs(x,30)==Q(9,2))
+W(r"Consider $\dydx=2x-y$ with $y(0)=1$. (a) Use Euler's method with two steps of size 0.5 to estimate $y(1)$. (b) Find $\dfrac{d^2y}{dx^2}$ in terms of $x$ and $y$. For $0\le x\le1$ the solution has $y>0$. Is the estimate in (a) too high or too low? Give a reason. (c) For which $m$ and $b$ is $y=mx+b$ a solution of the differential equation? (d) A population has $\dfrac{dP}{dt}=0.3P\left(1-\dfrac{P}{60}\right)$ and $P(0)=10$. Find $\lim_{t\to\infty}P(t)$, the size at which $P$ grows fastest, and the rate at that moment.\tall",r"(a) $y(0.5)\approx1+0.5(-1)=0.5$: 1 point; $y(1)\approx0.5+0.5(1-0.5)=0.75$: 1 point. (b) $2-\frac{dy}{dx}=2-2x+y$: 1 point; it is positive for $0\le x\le1$, $y>0$, so the solution is concave up and the estimate is too low: 1 point. (c) $m=2x-(mx+b)$ for all $x$: 1 point; $m=2$, $b=-2$: 1 point. (d) 60: 1 point; 30: 1 point; $0.3\cdot30\cdot\frac12=4.5$: 1 point.",True);swapw(0)
+ep('07',K('No calculator for questions 1 to 18. Use a graphing calculator for 19 and 20, and for the second written question.'),None,out='99b')

@@ -1,0 +1,95 @@
+\input{exams/statistics/stat}
+\topic{1.3}{Dotplots, Stem-and-Leaf Plots, and Histograms}
+
+\begin{definitions}
+\defn{Distribution}{The values a variable takes and how often it takes each one.}{}
+\defn{Dotplot}{A graph with one dot for each value above a number line.}{}
+\defn{Stem-and-leaf plot}{A graph that splits each number into a stem (the first digits) and a leaf (the last digit).}{}
+\defn{Histogram}{A graph of touching bars. Each bar stands on an interval, called a bin, and its height is the frequency or relative frequency in that bin.}{}
+\end{definitions}
+
+\key{All three graphs keep the number line in order. Dotplots and stem-and-leaf plots show every value. A histogram shows groups of values, so it is best for large data sets.}
+
+\skill{Dotplots}
+\exfig{Ten families report the number of trips they made to a park: 3, 5, 4, 2, 4, 9, 3, 6, 4, 5. Make a dotplot.}{
+2, 3, 3, 4, 4, 4, 5, 5, 6, 9 & Put the data in order.\\
+\text{number line from 2 to 9} & From the smallest value to the largest\\
+\text{one dot for each family} & Stack equal values.\\
+\text{10 dots} & Check: count the dots.}{\begin{tikzpicture}\draw[side](-.1,0)--(5.50,0);\draw[side](0.000,0.05)--(0.000,-0.05) node[below=1pt,font=\scriptsize,black]{$1$};\draw[side](0.600,0.05)--(0.600,-0.05) node[below=1pt,font=\scriptsize,black]{$2$};\draw[side](1.200,0.05)--(1.200,-0.05) node[below=1pt,font=\scriptsize,black]{$3$};\draw[side](1.800,0.05)--(1.800,-0.05) node[below=1pt,font=\scriptsize,black]{$4$};\draw[side](2.400,0.05)--(2.400,-0.05) node[below=1pt,font=\scriptsize,black]{$5$};\draw[side](3.000,0.05)--(3.000,-0.05) node[below=1pt,font=\scriptsize,black]{$6$};\draw[side](3.600,0.05)--(3.600,-0.05) node[below=1pt,font=\scriptsize,black]{$7$};\draw[side](4.200,0.05)--(4.200,-0.05) node[below=1pt,font=\scriptsize,black]{$8$};\draw[side](4.800,0.05)--(4.800,-0.05) node[below=1pt,font=\scriptsize,black]{$9$};\draw[side](5.400,0.05)--(5.400,-0.05) node[below=1pt,font=\scriptsize,black]{$10$};\node[font=\scriptsize,below] at (2.7,-0.42) {Trips to the park};\fill[navy](0.600,0.115) circle(0.085);\fill[navy](1.200,0.115) circle(0.085);\fill[navy](1.200,0.298) circle(0.085);\fill[navy](1.800,0.115) circle(0.085);\fill[navy](1.800,0.298) circle(0.085);\fill[navy](1.800,0.480) circle(0.085);\fill[navy](2.400,0.115) circle(0.085);\fill[navy](2.400,0.298) circle(0.085);\fill[navy](3.000,0.115) circle(0.085);\fill[navy](4.800,0.115) circle(0.085);\end{tikzpicture}}
+\ex{Use the dotplot. How many families made at least 5 trips? What proportion is that?}{
+5, 5, 6, 9\;\longrightarrow\;4\text{ families} & ``At least 5'' means 5 or more.\\
+\fr{4}{10}=0.4 & Count over total}
+\ex{Use the dotplot. How many families made fewer than 4 trips?}{
+2, 3, 3\;\longrightarrow\;3\text{ families} & ``Fewer than 4'' does not include 4.}
+
+\skill{Stem-and-leaf plots}
+\exfig{Make a stem-and-leaf plot of the ages of ten nurses: $51, 42, 67, 53, 58, 45, 60, 53, 75, 64$.}{
+\text{stems }4, 5, 6, 7 & The tens digits\\
+51\;\longrightarrow\;5\,|\,1 & The leaf is the ones digit.\\
+53, 53\;\longrightarrow\;5\,|\,3\;3 & Write equal values twice.\\
+\text{leaves in order} & Smallest leaf next to the stem\\
+\text{write a key} & A plot without a key has no meaning.}{{\small\begin{tabular}{r|l}4&2\ 5\\5&1\ 3\ 3\ 8\\6&0\ 4\ 7\\7&5\\\end{tabular}}\par{\footnotesize Key: 4\,$|$\,2 means 42 years}}
+\extfig{The back-to-back plot shows the pulse rates of two groups. Read the slowest and the fastest rate in each group.}{
+Resting: slowest 61, fastest 83 & Read the left leaves away from the stem: $6\,|\,1$ is 61.\\
+After a walk: slowest 58, fastest 90 & Read the right leaves as usual.}{{\footnotesize Resting \hspace{6pt}$|$\hspace{6pt} After a walk\par}\smallskip {\small\begin{tabular}{r|r|l}&5&8\\4\ 1&6&6\ 9\\5\ 2\ 2&7&4\\3&8&1\ 7\\&9&0\\\end{tabular}}\par{\footnotesize Key: 6\,$|$\,1 means 61 beats}}
+\ex{A plot has the key $3\,|\,7=3.7$ cm. What does $12\,|\,4$ mean?}{
+12\,|\,4=12.4\text{ cm} & The key says the leaf is a tenth.}
+
+\skill{Histograms}
+\exfig{Twenty people wait at a clinic. The waiting times, in minutes, are 12, 14, 17, 21, 22, 23, 25, 26, 28, 28, 31, 33, 33, 34, 37, 42, 45, 46, 58, 59. Make a histogram with bins of width 10.}{
+10\text{ to }<20:\;3 & Count the values in each bin.\\
+20\text{ to }<30:\;7 & A value of 20 goes in the bin that starts at 20.\\
+30\text{ to }<40:\;5 & \\
+40\text{ to }<50:\;3 & \\
+50\text{ to }<60:\;2 & Check: $3+7+5+3+2=20$}{\begin{tikzpicture}\draw[side](0,0)--(0,2.60);\node[left=1pt,font=\scriptsize] at (0,0.000) {0};\draw[rulec](0,0.625)--(5,0.625);\node[left=1pt,font=\scriptsize] at (0,0.625) {2};\draw[rulec](0,1.250)--(5,1.250);\node[left=1pt,font=\scriptsize] at (0,1.250) {4};\draw[rulec](0,1.875)--(5,1.875);\node[left=1pt,font=\scriptsize] at (0,1.875) {6};\draw[rulec](0,2.500)--(5,2.500);\node[left=1pt,font=\scriptsize] at (0,2.500) {8};\node[font=\scriptsize,rotate=90] at (-0.55,1.25) {People};\filldraw[fill=navy!35,draw=navy](0.000,0) rectangle (1.000,0.938);\filldraw[fill=navy!35,draw=navy](1.000,0) rectangle (2.000,2.188);\filldraw[fill=navy!35,draw=navy](2.000,0) rectangle (3.000,1.562);\filldraw[fill=navy!35,draw=navy](3.000,0) rectangle (4.000,0.938);\filldraw[fill=navy!35,draw=navy](4.000,0) rectangle (5.000,0.625);\draw[side](-.1,0)--(5.10,0);\draw[side](0.000,0.05)--(0.000,-0.05) node[below=1pt,font=\scriptsize,black]{$10$};\draw[side](1.000,0.05)--(1.000,-0.05) node[below=1pt,font=\scriptsize,black]{$20$};\draw[side](2.000,0.05)--(2.000,-0.05) node[below=1pt,font=\scriptsize,black]{$30$};\draw[side](3.000,0.05)--(3.000,-0.05) node[below=1pt,font=\scriptsize,black]{$40$};\draw[side](4.000,0.05)--(4.000,-0.05) node[below=1pt,font=\scriptsize,black]{$50$};\draw[side](5.000,0.05)--(5.000,-0.05) node[below=1pt,font=\scriptsize,black]{$60$};\node[font=\scriptsize,below] at (2.5,-0.42) {Waiting time (minutes)};\end{tikzpicture}}
+\ex{Use the histogram. What proportion of the people waited less than 30 minutes?}{
+\fr{3+7}{20}=0.50 & Add the first two bars. Divide by the total.}
+\ex{Can you find the longest waiting time from the histogram alone?}{
+\text{No} & It shows only that 2 people waited from 50 to less than 60 minutes. It hides each value.}
+\exfig{The same data are drawn with bins of width 5. What changes?}{
+\text{10 bins, not 5} & Narrow bins show more detail.\\
+\text{lower, rougher bars} & Fewer values fall in each bin.\\
+\text{an empty bin at }50\text{ to }55 & The wide bins hid this gap. The data did not change.}{\begin{tikzpicture}\draw[side](0,0)--(0,2.60);\node[left=1pt,font=\scriptsize] at (0,0.000) {0};\draw[rulec](0,0.500)--(5,0.500);\node[left=1pt,font=\scriptsize] at (0,0.500) {1};\draw[rulec](0,1.000)--(5,1.000);\node[left=1pt,font=\scriptsize] at (0,1.000) {2};\draw[rulec](0,1.500)--(5,1.500);\node[left=1pt,font=\scriptsize] at (0,1.500) {3};\draw[rulec](0,2.000)--(5,2.000);\node[left=1pt,font=\scriptsize] at (0,2.000) {4};\draw[rulec](0,2.500)--(5,2.500);\node[left=1pt,font=\scriptsize] at (0,2.500) {5};\node[font=\scriptsize,rotate=90] at (-0.55,1.25) {People};\filldraw[fill=navy!35,draw=navy](0.000,0) rectangle (0.500,1.000);\filldraw[fill=navy!35,draw=navy](0.500,0) rectangle (1.000,0.500);\filldraw[fill=navy!35,draw=navy](1.000,0) rectangle (1.500,1.500);\filldraw[fill=navy!35,draw=navy](1.500,0) rectangle (2.000,2.000);\filldraw[fill=navy!35,draw=navy](2.000,0) rectangle (2.500,2.000);\filldraw[fill=navy!35,draw=navy](2.500,0) rectangle (3.000,0.500);\filldraw[fill=navy!35,draw=navy](3.000,0) rectangle (3.500,0.500);\filldraw[fill=navy!35,draw=navy](3.500,0) rectangle (4.000,1.000);\filldraw[fill=navy!35,draw=navy](4.500,0) rectangle (5.000,1.000);\draw[side](-.1,0)--(5.10,0);\draw[side](0.000,0.05)--(0.000,-0.05) node[below=1pt,font=\scriptsize,black]{$10$};\draw[side](1.000,0.05)--(1.000,-0.05) node[below=1pt,font=\scriptsize,black]{$20$};\draw[side](2.000,0.05)--(2.000,-0.05) node[below=1pt,font=\scriptsize,black]{$30$};\draw[side](3.000,0.05)--(3.000,-0.05) node[below=1pt,font=\scriptsize,black]{$40$};\draw[side](4.000,0.05)--(4.000,-0.05) node[below=1pt,font=\scriptsize,black]{$50$};\draw[side](5.000,0.05)--(5.000,-0.05) node[below=1pt,font=\scriptsize,black]{$60$};\node[font=\scriptsize,below] at (2.5,-0.42) {Waiting time (minutes)};\end{tikzpicture}}
+\exfig{The histogram shows the lengths of 80 fish. How many fish are 30 cm or longer?}{
+0.20+0.10=0.30 & The last two bars\\
+0.30\times 80=24\text{ fish} & Relative frequency times the total}{\begin{tikzpicture}\draw[side](0,0)--(0,2.60);\node[left=1pt,font=\scriptsize] at (0,0.000) {0};\draw[rulec](0,0.625)--(4,0.625);\node[left=1pt,font=\scriptsize] at (0,0.625) {0.1};\draw[rulec](0,1.250)--(4,1.250);\node[left=1pt,font=\scriptsize] at (0,1.250) {0.2};\draw[rulec](0,1.875)--(4,1.875);\node[left=1pt,font=\scriptsize] at (0,1.875) {0.3};\draw[rulec](0,2.500)--(4,2.500);\node[left=1pt,font=\scriptsize] at (0,2.500) {0.4};\node[font=\scriptsize,rotate=90] at (-0.85,1.25) {Rel. frequency};\filldraw[fill=navy!35,draw=navy](0.000,0) rectangle (0.800,0.625);\filldraw[fill=navy!35,draw=navy](0.800,0) rectangle (1.600,1.562);\filldraw[fill=navy!35,draw=navy](1.600,0) rectangle (2.400,2.188);\filldraw[fill=navy!35,draw=navy](2.400,0) rectangle (3.200,1.250);\filldraw[fill=navy!35,draw=navy](3.200,0) rectangle (4.000,0.625);\draw[side](-.1,0)--(4.10,0);\draw[side](0.000,0.05)--(0.000,-0.05) node[below=1pt,font=\scriptsize,black]{$0$};\draw[side](0.800,0.05)--(0.800,-0.05) node[below=1pt,font=\scriptsize,black]{$10$};\draw[side](1.600,0.05)--(1.600,-0.05) node[below=1pt,font=\scriptsize,black]{$20$};\draw[side](2.400,0.05)--(2.400,-0.05) node[below=1pt,font=\scriptsize,black]{$30$};\draw[side](3.200,0.05)--(3.200,-0.05) node[below=1pt,font=\scriptsize,black]{$40$};\draw[side](4.000,0.05)--(4.000,-0.05) node[below=1pt,font=\scriptsize,black]{$50$};\node[font=\scriptsize,below] at (2.0,-0.42) {Length (cm)};\end{tikzpicture}}
+
+\skill{Bar chart or histogram?}
+\ext{A student graphs the number of patients with each blood type and leaves no gaps between the bars. What should change?}{
+Blood type is categorical. & There is no number line under the bars.\\
+Use a bar chart with gaps. & Histograms are for quantitative data. Their bars touch.}
+
+\calc{\ky{STAT}, \ky{1:Edit}. Type the values in \ky{L1}. Press \ky{2nd}, \ky{Y=}, choose \ky{Plot1}, turn it \ky{On}, and choose the histogram picture. Press \ky{ZOOM}, \ky{9:ZoomStat}. In \ky{WINDOW}, \ky{Xscl} is the bin width.}
+\world{Snowfall, Japan}{snow-capped-mountain}{A mountain town writes down its snow depth, in centimeters, on 12 days: 31, 45, 38, 52, 47, 33, 60, 41, 58, 39, 44, 49. Make a stem-and-leaf plot. On what proportion of the days was the depth 40 cm or more?}{$3\,|\,1\,3\,8\,9$; $4\,|\,1\,4\,5\,7\,9$; $5\,|\,2\,8$; $6\,|\,0$. Days with 40 cm or more: $5+2+1=8$, so $\frac{8}{12}\approx 0.67$.}
+\storynote{Karl Pearson used the word ``histogram'' in his lectures in the 1890s. John Tukey made the stem-and-leaf plot well known in his 1977 book \emph{Exploratory Data Analysis}.}{A phone camera can show a histogram of light and dark. A tall bar at one end warns that the photo is too bright or too dark.}
+
+\begin{practice}
+\pr{The dotplot shows the number of pets in 12 homes. (a)~How many homes have no pets? (b)~What proportion have more than 2 pets?
+
+\smallskip\centering\begin{tikzpicture}\draw[side](-.1,0)--(5.50,0);\draw[side](0.000,0.05)--(0.000,-0.05) node[below=1pt,font=\scriptsize,black]{$0$};\draw[side](0.675,0.05)--(0.675,-0.05) node[below=1pt,font=\scriptsize,black]{$1$};\draw[side](1.350,0.05)--(1.350,-0.05) node[below=1pt,font=\scriptsize,black]{$2$};\draw[side](2.025,0.05)--(2.025,-0.05) node[below=1pt,font=\scriptsize,black]{$3$};\draw[side](2.700,0.05)--(2.700,-0.05) node[below=1pt,font=\scriptsize,black]{$4$};\draw[side](3.375,0.05)--(3.375,-0.05) node[below=1pt,font=\scriptsize,black]{$5$};\draw[side](4.050,0.05)--(4.050,-0.05) node[below=1pt,font=\scriptsize,black]{$6$};\draw[side](4.725,0.05)--(4.725,-0.05) node[below=1pt,font=\scriptsize,black]{$7$};\draw[side](5.400,0.05)--(5.400,-0.05) node[below=1pt,font=\scriptsize,black]{$8$};\node[font=\scriptsize,below] at (2.7,-0.42) {Pets};\fill[navy](0.000,0.115) circle(0.085);\fill[navy](0.000,0.298) circle(0.085);\fill[navy](0.675,0.115) circle(0.085);\fill[navy](0.675,0.298) circle(0.085);\fill[navy](0.675,0.480) circle(0.085);\fill[navy](0.675,0.663) circle(0.085);\fill[navy](1.350,0.115) circle(0.085);\fill[navy](1.350,0.298) circle(0.085);\fill[navy](2.025,0.115) circle(0.085);\fill[navy](2.025,0.298) circle(0.085);\fill[navy](3.375,0.115) circle(0.085);\fill[navy](5.400,0.115) circle(0.085);\end{tikzpicture}}{(a) 2. (b) $\frac{4}{12}\approx 0.33$}
+\pr{Make a stem-and-leaf plot: $23, 31, 28, 35, 31, 40, 26$.}{$2\,|\,3\,6\,8$; $3\,|\,1\,1\,5$; $4\,|\,0$. Key: $2\,|\,3$ means 23.}
+\pr{A key says $5\,|\,2$ means 520. What does $7\,|\,8$ mean?}{780}
+\pr{Bins are 0 to $<5$, 5 to $<10$, 10 to $<15$. In which bin does 10 go?}{10 to $<15$}
+\pr{A histogram has bars of height 4, 9, 6, and 1. How many values are in the data set?}{20}
+\pr{Relative frequency bars are 0.15, 0.40, 0.30, and one more. Find the height of the last bar.}{0.15}
+\pr{Name one thing a dotplot shows that a histogram hides.}{the value of each observation}
+\pr{When is a histogram better than a dotplot?}{when the data set is large, or the values are measured to many decimals}
+\pr{Use the histogram. (a)~How many days are shown? (b)~What proportion of the days had a high temperature of $80^\circ$ or more?
+
+\smallskip\centering\begin{tikzpicture}\draw[side](0,0)--(0,2.30);\node[left=1pt,font=\scriptsize] at (0,0.000) {0};\draw[rulec](0,0.440)--(4.8,0.440);\node[left=1pt,font=\scriptsize] at (0,0.440) {2};\draw[rulec](0,0.880)--(4.8,0.880);\node[left=1pt,font=\scriptsize] at (0,0.880) {4};\draw[rulec](0,1.320)--(4.8,1.320);\node[left=1pt,font=\scriptsize] at (0,1.320) {6};\draw[rulec](0,1.760)--(4.8,1.760);\node[left=1pt,font=\scriptsize] at (0,1.760) {8};\draw[rulec](0,2.200)--(4.8,2.200);\node[left=1pt,font=\scriptsize] at (0,2.200) {10};\node[font=\scriptsize,rotate=90] at (-0.70,1.1) {Days};\filldraw[fill=navy!35,draw=navy](0.000,0) rectangle (0.960,0.440);\filldraw[fill=navy!35,draw=navy](0.960,0) rectangle (1.920,1.320);\filldraw[fill=navy!35,draw=navy](1.920,0) rectangle (2.880,1.980);\filldraw[fill=navy!35,draw=navy](2.880,0) rectangle (3.840,1.100);\filldraw[fill=navy!35,draw=navy](3.840,0) rectangle (4.800,0.660);\draw[side](-.1,0)--(4.90,0);\draw[side](0.000,0.05)--(0.000,-0.05) node[below=1pt,font=\scriptsize,black]{$50$};\draw[side](0.960,0.05)--(0.960,-0.05) node[below=1pt,font=\scriptsize,black]{$60$};\draw[side](1.920,0.05)--(1.920,-0.05) node[below=1pt,font=\scriptsize,black]{$70$};\draw[side](2.880,0.05)--(2.880,-0.05) node[below=1pt,font=\scriptsize,black]{$80$};\draw[side](3.840,0.05)--(3.840,-0.05) node[below=1pt,font=\scriptsize,black]{$90$};\draw[side](4.800,0.05)--(4.800,-0.05) node[below=1pt,font=\scriptsize,black]{$100$};\node[font=\scriptsize,below] at (2.4,-0.42) {High temperature (degrees F)};\end{tikzpicture}}{(a) 25. (b) $\frac{8}{25}=0.32$}
+\pr{The bins of a histogram change from width 20 to width 5. Do the data change? What can change?}{The data do not change. The look of the shape can change. Narrow bins can show gaps.}
+\pr{Should the bars of a histogram touch? Give the reason.}{Yes. The bins are next to each other on one number line.}
+\pr{A dotplot of 30 values has 4 dots above 7 and 2 dots above 8. The largest value is 8. What proportion of the values is at least 7?}{$\frac{6}{30}=0.20$}
+\pr{Which variable can be shown with a histogram? \optsl{the color of each suitcase on a flight}{the weight of each suitcase on a flight}{the city where each suitcase is going}{the airline of each suitcase}}{B. Weight is quantitative.}
+\pr{Data: 14, 15, 21, 27, 27, 30, 38. In a histogram with bins 10 to $<20$, 20 to $<30$, 30 to $<40$, what are the heights? \opts{2, 4, 1}{3, 3, 1}{2, 3, 2}{2, 2, 3}}{C. 30 goes in the bin that starts at 30. Count 27 twice.}
+\pr{In a stem-and-leaf plot with key $4\,|\,6=4.6$, which row holds 5.0 and 5.3? \opts{$0\,|\,5\,5$}{$50\,|\,0\,3$}{$5\,|\,3$}{$5\,|\,0\,3$}}{D. Write the 0 as a leaf.}
+\pr{A histogram of 40 values has a bar of relative frequency 0.15. How many values are in that bin? \opts{6}{34}{15}{25}}{A. $0.15\times 40$}
+\pr{A histogram shows 12 values from 60 to less than 70. Which statement must be true? \optsl{Twelve values are at least 60 and less than 70.}{Twelve values are equal to 65.}{One of the values is 60.}{The mean of the data is 65.}}{A. The histogram does not show the exact values.}
+\pr{Which graph lets you find the exact median of 25 values? \optsl{a pie chart of 5 intervals}{a bar chart of relative frequencies}{a stem-and-leaf plot}{a histogram with 5 bins}}{C. It keeps every value in order.}
+\pr{A dotplot has stacks of 1, 3, 5, 2, and 1 dots above the values 4, 5, 6, 7, and 8. What proportion of the values is greater than 6? \opts{0.67}{0.25}{0.40}{0.30}}{B. There are 12 dots, and $2+1=3$ are above 7 and 8.}
+\pr{A student changes the bin width of a histogram and sees a gap that was not there before. What is the reason? \optsl{The variable changed from quantitative to categorical.}{The new histogram has fewer values.}{The student typed the data wrong.}{The wider bins put values from both sides of the gap in one bar.}}{D. Bin width changes the picture, not the data.}
+\pr{A histogram has bars of height 3, 8, 5, and 4. What proportion of the values are in the second bar?}{0.40}
+\pr{A dotplot has 2 dots at 4, 5 dots at 5, and 3 dots at 6. What proportion of the values are 6?}{0.30}
+\pr{In a stem-and-leaf plot with key $4\,|\,1$ means 41, what are the stem and the leaf of 78?}{stem 7, leaf 8}
+\pr{A teacher records 15 test scores: 62, 88, 75, 91, 70, 84, 77, 68, 95, 73, 82, 79, 86, 71, 90. (a)~Make a stem-and-leaf plot. (b)~Give the heights of a histogram with bins of width 10 that start at 60. (c)~What proportion of the scores is at least 80?}{(a) $6\,|\,2\,8$; $7\,|\,0\,1\,3\,5\,7\,9$; $8\,|\,2\,4\,6\,8$; $9\,|\,0\,1\,5$. Key: $6\,|\,2$ means 62. (b) 2, 6, 4, 3. (c) $\frac{7}{15}\approx 0.47$}
+\end{practice}

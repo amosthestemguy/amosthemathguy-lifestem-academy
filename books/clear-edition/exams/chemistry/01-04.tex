@@ -1,0 +1,92 @@
+\input{exams/chemistry/macros}
+\topic{1.4}{Light, Energy Levels and Spectra}
+
+\begin{definitions}
+\defn{Wavelength ($\lambda$)}{The length of one full wave, in meters or nanometers. $1\un{nm}=10^{-9}\un{m}$.}{}
+\defn{Frequency ($\nu$)}{The number of waves that pass in one second. The unit is \text{s}$^{-1}$, or hertz (Hz).}{}
+\defn{Photon}{One packet of light energy.}{}
+\defn{Energy level}{One of the fixed energies that an electron in an atom can have.}{}
+\defn{Emission}{An electron falls to a lower level and gives out a photon.}{}
+\defn{Absorption}{An electron takes in a photon and jumps to a higher level.}{}
+\end{definitions}
+
+\key{$c=\lambda\nu$ \quad and \quad $E=h\nu=\dfrac{hc}{\lambda}$, \quad with $c=2.998\ten{8}\un{m/s}$ and $h=6.626\ten{-34}\un{J}\cdot\text{s}$.\\[3pt]
+Short wavelength means high frequency and high energy.}
+
+\begin{center}\begin{tikzpicture}[font=\scriptsize\sffamily]
+\foreach \i/\t in {0/radio,1/microwave,2/infrared,4/ultraviolet,5/X-ray,6/gamma} \draw[navy] (\i*1.9,0) rectangle +(1.9,.6) node[midway]{\t};
+\foreach \k/\C in {0/red,1/orange!80!red,2/yellow,3/green!70!black,4/blue,5/violet!80!black} \fill[\C] (5.7+\k*.3167,0) rectangle +(.3167,.6);\draw[navy] (5.7,0) rectangle +(1.9,.6);
+\node at (6.65,.8){visible: 700 to 400 nm};\draw[-Stealth,thick,orange] (0,-.25)--(13.3,-.25) node[midway,below]{energy and frequency increase, wavelength decreases};
+\end{tikzpicture}\end{center}
+
+\skill{Wavelength, frequency and energy}
+\ex{Green light has a wavelength of 500.\ nm. Find its frequency.}{
+\lambda=500.\cu{nm}\times\cf{10^{-9}\un{m}}{1\cu{nm}}=5.00\ten{-7}\un{m} & Change nm to m, because $c$ is in meters.\\
+\nu=\cf{c}{\lambda}=\cf{2.998\ten{8}\cu{m}\text{/s}}{5.00\ten{-7}\cu{m}} & Solve $c=\lambda\nu$ for $\nu$.\\
+\nu=6.00\ten{14}\un{s}^{-1} & Meters cancel. ``Per second'' is left.}
+\ex{Find the energy of one photon of this green light.}{
+E=h\nu=(6.626\ten{-34}\un{J}\cdot\cancel{\text{s}})(6.00\ten{14}\,\cancel{\text{s}^{-1}}) & Use the frequency from Example 1.\\
+E=3.98\ten{-19}\un{J} & Seconds cancel. One photon has very little energy.}
+\ex{Find the energy of one mole of these photons, in kJ/mol.}{
+3.98\ten{-19}\un{J}\times6.022\ten{23} & Multiply by Avogadro's number.\\
+=2.40\ten{5}\un{J/mol}=240.\un{kJ/mol} & Divide by 1000 for kJ. This is close to the energy of a weak chemical bond.}
+\ex{A photon has energy $4.97\ten{-19}$ J. Find its wavelength in nm.}{
+\lambda=\cf{hc}{E}=\cf{(6.626\ten{-34})(2.998\ten{8})}{4.97\ten{-19}} & Solve $E=\frac{hc}{\lambda}$ for $\lambda$.\\
+=4.00\ten{-7}\un{m}=400.\un{nm} & Violet light}
+\exw{Which photon has more energy: red light at 700 nm or blue light at 450 nm?}{
+Blue & $E=\frac{hc}{\lambda}$. A smaller $\lambda$ at the bottom gives a bigger $E$.}
+
+\skill{Energy levels in an atom}
+\exwfig{Hydrogen's electron falls from $n=3$ to $n=2$. The levels are $-2.42\ten{-19}$ J and $-5.45\ten{-19}$ J. Find the wavelength of the light.}{
+$\Delta E=-5.45\ten{-19}$\newline$-(-2.42\ten{-19})$\newline$=-3.03\ten{-19}$ J & Final minus initial. Negative: the atom loses energy.\\
+photon: $3.03\ten{-19}$ J & The photon carries the energy away. A photon's energy is positive.\\
+$\lambda=\dfrac{hc}{E}=6.56\ten{-7}$ m & $\frac{(6.626\ten{-34})(2.998\ten{8})}{3.03\ten{-19}}$\\
+656 nm & Red light}{\begin{tikzpicture}[font=\scriptsize,y=.95cm]\draw[-Stealth] (0,-.2)--(0,4.3) node[midway,above,rotate=90]{energy};
+\foreach \y/\n in {0/1,3/2,3.55/3,3.8/4} {\draw[navy,thick] (.3,\y)--(3.2,\y);\node[right] at (3.2,\y) {$n=\n$};}
+\draw[-Stealth,red,very thick] (1.8,3.55)--(1.8,3);\draw[-Stealth,red,decorate,decoration={snake,amplitude=1.4pt,segment length=6pt}] (1.9,3.2)--(3.1,2.4) node[below]{red photon};\end{tikzpicture}}
+\exw{Why does an atom give a line spectrum (a few colors) and not a full rainbow?}{
+The electron can have only certain energies. & The levels are fixed, like the steps of a ladder.\\
+Each jump gives one fixed amount of energy. & One energy means one wavelength, so one line.\\
+Each element has its own set of lines. & Its nucleus and its levels are its own. So the lines name the element.}
+\exwfig{(Exam style) Which arrow shows the photon with the shortest wavelength that the atom gives out?}{
+Emission: arrows P and Q go down. & Arrow R goes up. That is absorption.\\
+P is the longest drop. & The biggest $\Delta E$\\
+P & Biggest energy, shortest wavelength}{\begin{tikzpicture}[font=\scriptsize]\foreach \y/\n in {0/1,2/2,2.7/3} {\draw[navy,thick] (0,\y)--(3.4,\y);\node[right] at (3.4,\y) {$n=\n$};}
+\draw[-Stealth,orange,very thick] (.6,2.7)--(.6,0) node[midway,right]{P};\draw[-Stealth,orange,very thick] (1.7,2.7)--(1.7,2) node[midway,right]{Q};\draw[-Stealth,orange,very thick] (2.6,0)--(2.6,2) node[midway,right]{R};\end{tikzpicture}}
+
+\skill{What each kind of light does to a molecule}
+\exw{Match each kind of radiation to what it changes in matter: microwave, infrared, ultraviolet or visible.}{
+Microwave: molecules rotate faster & The lowest energy of the three\\
+Infrared: bonds vibrate more & Middle energy. An infrared spectrum shows which bonds are present.\\
+Ultraviolet or visible: electrons move to higher levels & The highest energy of the three}
+\ex{(Exam style) The bond in \ce{I2} needs 151 kJ/mol to break. Can a photon of 500.\ nm break it?}{
+240.\un{kJ/mol}>151\un{kJ/mol} & From Example 3, 1 mol of these photons carries 240.\ kJ.\\
+\text{Yes} & One photon breaks one bond, if its energy is large enough.}
+
+\world{Streets in many cities}{cityscape}{Old yellow street lamps hold sodium vapor. They give out light at 589 nm. Find the energy of one photon.}{$E=\cf{(6.626\ten{-34})(2.998\ten{8})}{5.89\ten{-7}}=3.37\ten{-19}$ J}
+\storynote{In 1900 Max Planck of Germany proposed that energy comes in small packets. In 1905 Albert Einstein used the idea for light. In 1913 Niels Bohr of Denmark explained the lines of hydrogen with fixed energy levels.}{Astronomers read the spectra of stars to learn what they are made of. Flame tests and fireworks show the same lines as colors.}
+
+\begin{practice}
+\pr{Change 650 nm to meters.}{$6.50\ten{-7}$ m}
+\pr{Find the frequency of light with wavelength 400.\ nm.}{$7.50\ten{14}\un{s}^{-1}$}
+\pr{A radio station uses $1.00\ten{8}\un{s}^{-1}$. Find the wavelength.}{3.00 m}
+\pr{Find the energy of a photon with frequency $5.00\ten{14}\un{s}^{-1}$.}{$3.31\ten{-19}$ J}
+\pr{Find the energy of a photon with wavelength 250.\ nm.}{$7.95\ten{-19}$ J}
+\pr{A photon has energy $3.00\ten{-19}$ J. Find its wavelength in nm.}{662 nm}
+\pr{Find the energy of 1 mol of photons with wavelength 300.\ nm, in kJ/mol.}{399 kJ/mol}
+\pr{An electron falls from $-1.36\ten{-19}$ J to $-5.45\ten{-19}$ J. Find the wavelength of the photon in nm.}{486 nm}
+\pr{Put in order of increasing energy: X-ray, infrared, ultraviolet, microwave.}{microwave, infrared, ultraviolet, X-ray}
+\pr{The bond in \ce{Cl2} needs 242 kJ/mol. Find the longest wavelength, in nm, that can break it.}{494 nm}
+\pr{Does an atom absorb or emit energy when its electron goes from $n=1$ to $n=4$?}{It absorbs energy.}
+\pr{Why can light from a star show which elements it holds?}{Each element has its own set of spectral lines.}
+\pr{When the wavelength of light doubles, the energy of each photon \opts{stays the same}{is halved}{is four times as large}{doubles}}{B: $E=\frac{hc}{\lambda}$}
+\pr{Which change in hydrogen gives out the photon with the most energy? \opts{$n=1$ to $n=4$}{$n=4$ to $n=3$}{$n=3$ to $n=2$}{$n=2$ to $n=1$}}{D: the largest drop; $n=1$ to 4 takes energy in}
+\pr{Infrared light on a molecule mainly makes \opts{its bonds vibrate}{its electrons leave}{its electrons change level}{its nucleus split}}{A}
+\pr{Which kind of radiation makes molecules rotate without breaking bonds? \opts{gamma}{X-ray}{microwave}{ultraviolet}}{C}
+\pr{Light of 600 nm has frequency \opts{$5.0\ten{14}\un{s}^{-1}$}{$2.0\ten{-15}\un{s}^{-1}$}{$5.0\ten{5}\un{s}^{-1}$}{$1.8\ten{11}\un{s}^{-1}$}}{A: change nm to m first}
+\pr{The bright-line spectrum of an element is evidence that \optsl{electrons have any energy}{atoms have neutrons}{light has mass}{electrons have only certain energies}}{D}
+\pr{A solution absorbs photons and turns from orange to colorless as its electrons move. The photons are \opts{infrared}{visible}{radio}{microwave}}{B: color change means visible light and electron levels}
+\pr{Photon A has 3 times the energy of photon B. The wavelength of A is \opts{3 times B's}{equal to B's}{one third of B's}{9 times B's}}{C}
+\pr{A lamp gives lines at 410, 434, 486 and 656 nm. Which line has the lowest-energy photons? \opts{656 nm}{486 nm}{434 nm}{410 nm}}{A: the longest wavelength}
+\pr{All light in empty space has the same \opts{wavelength}{speed}{energy}{frequency}}{B}
+\end{practice}

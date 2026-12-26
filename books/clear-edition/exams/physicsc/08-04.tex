@@ -1,0 +1,102 @@
+\input{exams/physicsc/pc}
+\topic{8.4}{Electric Fields}
+
+\begin{definitions}
+\defn{Electric field}{$\V E=\dfrac{\V F}{q}$: the electric force for each coulomb at a point, in N/C.}{}
+\defn{Test charge}{A very small positive charge that you imagine at a point to find the field.}{}
+\defn{Field lines}{Lines that show the direction of $\V E$; where they are close together, the field is strong.}{}
+\defn{Dipole}{A pair of charges $+q$ and $-q$ a small distance apart.}{}
+\end{definitions}
+
+\key{The field of a point charge is $E=\dfrac{k|q|}{r^2}$. It points away from $+$ and toward $-$. The force on a charge is $\V F=q\V E$: along the field for $+q$, against it for $-q$.}
+
+\skill{Field of a point charge}
+\fx{Find the field 0.20~m from a charge of $-4.0$~nC. Then find the force on $+3.0$~nC there.}{
+E=\frac{k|q|}{r^2} & \dr At the point, a test charge is pulled in. \lw\\
+=\frac{(9.0\ten9)(4.0\ten{-9})}{(0.20)^2} & \nm\\
+=900\un{N/C},\ \text{toward }-4.0\un{nC} & Always give the direction.\\
+F=qE=2.7\ten{-6}\un{N} & Same direction as $\V E$, because $q>0$\\
+r\to\infty:\ E\to0 & \ck}{\begin{tikzpicture}[scale=.9]\foreach\a in{0,45,...,315}\draw[vv]([shift={(0,0)}]\a:1.4)--(\a:.4);\node[mns] at (0,0){$-$};\fill[navy](2.4,0)circle(2pt);\draw[F](2.4,0)--(1.65,0);\node[lb] at (2.2,.3){$\V E$};\end{tikzpicture}}
+%! 900 ~ k*4e-9/.04; 2.7e-6 ~ 900*3e-9
+\ex{A charge of $-2.0$~$\mu$C feels a force of 0.60~N to the east. Find the field.}{
+E=\frac{F}{|q|}=\frac{0.60}{2.0\ten{-6}} & \lw The definition of $\V E$\\
+=3.0\ten5\un{N/C} & \nm\\
+\text{direction: west} & The charge is negative, so $\V F$ and $\V E$ are opposite.\\
+\text{no charge there}:\ \V E\text{ is the same} & \ck The field does not depend on the test charge.}
+%! 3.0e5 ~ .3e6
+
+\skill{Add fields as vectors}
+\fx{Charges $+9.0$~nC at $x=0$ and $-9.0$~nC at $x=0.60$~m. Find the field at the point halfway.}{
+E_+=\frac{k(9.0\ten{-9})}{(0.30)^2}=900\un{N/C} & To the right, away from $+$\\
+E_-=900\un{N/C} & To the right, toward $-$\\
+E=1800\un{N/C},\ \text{right} & For two equal $+$ charges it would be 0.}{\begin{tikzpicture}[scale=.85]\node[pls] at (0,0){$+$};\node[mns] at (3.6,0){$-$};\fill[navy](1.8,0)circle(2pt);\draw[F](1.8,.2)--(2.8,.2)node[lb,above]{$E_+$};\draw[F](1.8,-.2)--(2.8,-.2)node[lb,below]{$E_-$};\end{tikzpicture}}
+%! 900 ~ k*9e-9/.09; 1800 ~ 1800
+\fx{A dipole has $+q$ at $(0,a)$ and $-q$ at $(0,-a)$. Find the field at $(x,0)$. How does it fall far away?}{
+E_x=0 & The $x$ parts cancel.\\
+E_y=-2\cdot\frac{kq}{r^2}\cdot\frac ar & Both point down.\\
+E=\frac{2kqa}{(x^2+a^2)^{3/2}} & \\
+x\gg a:\ E\approx\frac{2kqa}{x^3} & \ck It falls faster than $\frac{1}{x^2}$, because the two charges almost cancel.}{\begin{tikzpicture}[scale=.95]\draw[ld,-Stealth](-.3,0)--(3,0);\node[pls] at (0,1){$+$};\node[mns] at (0,-1){$-$};\draw[ld,dashed](0,1)--(2,0)--(0,-1);\draw[vv](2,0)--(2.8,-.4);\draw[vv](2,0)--(1.2,-.4);\draw[F](2,0)--(2,-1)node[lb,right]{$\V E$};\node[lb] at (.9,.15){$x$};\node[lb] at (-.3,.45){$a$};\end{tikzpicture}}
+\ex{Charges $+4q$ at $x=0$ and $-q$ at $x=d$. Where on the axis is the field zero?}{
+x>d & Between them the fields agree. Left of $4q$ the larger charge always wins.\\
+\frac{4}{x^2}=\frac{1}{(x-d)^2} & \\
+2(x-d)=x & \\
+x=2d & On the side of the smaller charge}
+
+\ex{Charges of $+3.0$~nC at $(3,0)$ m and $+4.0$~nC at $(0,2)$ m. Find $\V E$ at the origin.}{
+E_x=-\frac{k(3.0\ten{-9})}{3^2}=-3.0\un{N/C} & Away from the first charge: to the left\\
+E_y=-\frac{k(4.0\ten{-9})}{2^2}=-9.0\un{N/C} & Away from the second charge: down\\
+E=\sqrt{3.0^2+9.0^2}=9.5\un{N/C} & At a right angle, use the Pythagorean theorem.}
+%! -3.0 ~ -k*3e-9/9; -9.0 ~ -k*1e-9; 9.5 ~ hypot(3,9)
+
+\skill{Read a field picture}
+\wf{The picture shows field lines of two charges. What are the signs? Which charge is larger?}{
+Lines leave $A$ and end on $B$. & $A$ is $+$ and $B$ is $-$.\\
+12 lines leave $A$. 6 end on $B$. & The number of lines goes with the size: $|q_A|=2|q_B|$.\\
+Lines never cross. & At one point $\V E$ has one direction.\\
+Far away it looks like $+q_B$ alone. & \ck $2-1=1$}{\begin{tikzpicture}[scale=.72]\foreach\a/\b in{0/180,28/145,-28/215,56/105,-56/255}\draw[vv,decoration={markings,mark=at position .5 with {\arrow{Stealth}}},postaction=decorate,-](0,0)to[out=\a,in=\b,looseness=1.15](2.4,0);\draw[vv,-,decoration={markings,mark=at position .5 with {\arrow{Stealth}}},postaction=decorate](0,0)to[out=80,in=60,looseness=2.6](2.4,0);\foreach\a in{105,135,165,195,225,255}\draw[vv](0,0)--(\a:1.7);\node[pls] at (0,0){$A$};\node[mns] at (2.4,0){$B$};\end{tikzpicture}}
+
+\skill{Charges that move in a uniform field}
+\fx{Between two plates $E=2.0\ten4$~N/C. An electron starts from rest at the negative plate. The plates are 1.0~cm apart. Find its acceleration and its speed at the other plate.}{
+a=\frac{eE}{m} & \lw $F=qE=ma$\\
+=\frac{(1.6\ten{-19})(2.0\ten4)}{9.11\ten{-31}} & \nm\\
+=3.5\ten{15}\un{m/s^2} & Gravity is far too small to matter.\\
+v=\sqrt{2ad}=8.4\ten6\un{m/s} & Constant $a$, so the old equations work.\\
+E=0:\ a=0 & \ck}{\begin{tikzpicture}[scale=.9]\draw[bk,fill=c2!20](0,0)rectangle(.2,2);\draw[bk,fill=c4!20](2.6,0)rectangle(2.8,2);\foreach\y in{.3,.75,1.65}\draw[vv](2.6,\y)--(.2,\y);\node[mns,minimum size=9pt] at (.45,1.2){};\draw[F](.6,1.2)--(1.6,1.2);\node[lb] at (0,2.25){$-$};\node[lb] at (2.7,2.25){$+$};\node[lb] at (1.4,2){$\V E$};\end{tikzpicture}}
+%! 3.5e15 ~ qe*2e4/me; 8.4e6 ~ sqrt(2*.01*qe*2e4/me)
+\fx{An electron enters a field $E=1.0\ten3$~N/C at a right angle, with $v_0=5.0\ten6$~m/s. The plates are 4.0~cm long. How far is it pushed aside?}{
+t=\frac{L}{v_0}=8.0\ten{-9}\un{s} & Along the plates nothing changes.\\
+a=\frac{eE}{m}=1.76\ten{14}\un{m/s^2} & Against the field\\
+y=\frac12at^2=5.6\ten{-3}\un{m} & A parabola, like a ball thrown sideways}{\begin{tikzpicture}[scale=.85]\draw[bk,fill=c4!20](0,1.4)rectangle(3,1.55);\draw[bk,fill=c2!20](0,-.65)rectangle(3,-.5);\foreach\x in{.5,1.5,2.5}\draw[vv](\x,1.4)--(\x,-.5);\draw[orange,very thick,domain=0:3,samples=20]plot(\x,{.1*\x*\x+.2});\draw[F](-.9,.2)--(0,.2)node[lb,above left]{$v_0$};\node[lb] at (3.4,1.1){$y$};\end{tikzpicture}}
+%! 8.0e-9 ~ .04/5e6; 1.76e14 ~ qe*1e3/me; 5.6e-3 ~ .5*qe*1e3/me*(8e-9)**2
+\ex{(Exam style) A 2.0~g ball with $+5.0$~$\mu$C hangs on a thread in a level field. The thread makes $30^\circ$ with the vertical. Find $E$.}{
+\tan\theta=\frac{qE}{mg} & Three forces add to zero.\\
+E=\frac{mg\tan30^\circ}{q}=2.3\ten3\un{N/C} & }
+%! 2.3e3 ~ .02*tan(pi/6)/5e-6
+
+\world{Cleaning smoke at a power plant}{factory}{A dust grain has $-1.0\ten{-15}$~C and a mass of $1.0\ten{-15}$~kg. The field near the plate is $5.0\ten4$~N/C. Compare the electric force with the weight.}{$F=qE=5.0\ten{-11}$ N; $mg=1.0\ten{-14}$ N. The electric force is 5000 times as great, so the dust goes to the plate.}
+%! 5.0e-11 ~ 5e-11; 1.0e-14 ~ 1e-14; 5000 ~ 5000
+\storynote{Michael Faraday brought the idea of field lines into physics in the first half of the 1800s. He saw them in patterns of small pieces of iron near a magnet.}{Sharks and rays find fish in dark water by the weak electric fields of their bodies.}
+
+\begin{practice}
+\pr{Find the field 3.0~m from a charge of $+1.0$~$\mu$C.}{$1.0\ten3$ N/C}
+\pr{A charge of $+4.0$~nC feels $2.0\ten{-5}$ N. Find $E$.}{$5.0\ten3$ N/C}
+\pr{A proton is in a field of 100~N/C. Find its acceleration.}{$9.6\ten9$ m/s\textsuperscript{2}}
+\pr{The field 0.10~m from a point charge is 800~N/C. Find the field at 0.40~m.}{50~N/C}
+\pr{Charges of $+2.0$~nC and $+8.0$~nC are 0.60~m apart. Find the net field halfway between them.}{600~N/C, toward the 2.0~nC charge}
+\prx{How far from the 2.0~nC charge is the field zero?}{0.20~m}
+\pr{A charge $+q$ is at each of three corners of a square with side $s$. Find the size of the field at the center.}{$\frac{2kq}{s^2}$}
+\pr{What field holds a water drop of $1.0\ten{-12}$~kg with 10 extra electrons at rest in the air?}{$6.3\ten6$ N/C, down}
+\pr{An electron with $v=2.0\ten6$~m/s moves along a field of 500~N/C. How far does it go before it stops?}{0.023~m}
+\pr{A dipole gives $E=80$~N/C at a large distance $x$. Find $E$ at $2x$.}{10~N/C}
+\pr{Name the direction of the field at a point just north of a negative charge.}{south}
+%! 1.0e3 ~ 1e3; 5.0e3 ~ 5e3; 9.6e9 ~ qe*100/mp; 50 ~ 50; 600 ~ k*6e-9/.09; 0.20 ~ .2; 6.3e6 ~~ 1e-11/(10*qe); 0.023 ~ 4e12/(2*qe*500/me); 10 ~ 10
+\pr{The test charge at a point is doubled. The field at that point \opts{halves}{stays the same}{becomes 4 times as great}{doubles}}{B. $\frac Fq$ does not change.}
+\pr{An electron is let go in a field that points to the right. It \opts{moves to the left at constant speed}{speeds up to the right}{stays at rest}{speeds up to the left}}{D}
+\pr{Field lines are close together where the field is \opts{strong}{uniform}{zero}{weak}}{A}
+\pr{Two equal positive charges are on the $x$ axis at $\pm a$. The field at the origin is \opts{$\frac{2kq}{a^2}$}{$\frac{kq}{a^2}$}{0}{$\frac{kq}{2a^2}$}}{C}
+\pr{A proton and an electron are let go in the same uniform field. They have the same \opts{speed after 1~s}{direction of motion}{acceleration}{size of force}}{D}
+\pr{The unit N/C is the same as \opts{V\,m}{C/m\textsuperscript{2}}{V/m}{J/C}}{C}
+\pr{A dipole is in a uniform field and at an angle to it. It feels \opts{a torque but no net force}{neither}{both}{a net force but no torque}}{A. $+q\V E$ and $-q\V E$ do not act at one point.}
+\pr{Charges $+q$ at $x=0$ and $+4q$ at $x=d$. The field is zero at \opts{$x=-d$}{$x=\frac d3$}{$x=\frac{2d}{3}$}{$x=\frac d5$}}{B. $\frac{1}{x^2}=\frac{4}{(d-x)^2}$.}
+\pr{Two field lines never cross because at the crossing \opts{the charge would be zero}{the field would have two directions}{the field would be infinite}{the lines would push each other}}{B}
+\end{practice}

@@ -1,0 +1,119 @@
+T 1.7 | Projectiles
+D Projectile | An object that moves with gravity as the only force on it, after it is thrown or launched.
+D Trajectory | The path of a projectile. It is a parabola when air resistance is small.
+D Range | The horizontal distance from launch to landing.
+KEY Treat the two directions separately. Horizontal: $a_x=0$, so $x=v_xt$. Vertical: $a_y=-g$, as in free fall. The time $t$ is the same for both.
+G
+S Launched level
+E A ball rolls off a table at 3.0 [m/s]. The table is 0.80 [m] high. How long does the ball fall, and where does it land?
+ k v_x=3.0 [m/s],\ v_{0y}=0,\ \Delta y=0.80 [m] | Level launch: no vertical velocity at the start. Let down be positive.
+ l \Delta y=\tfrac12gt^2 | The vertical motion gives the time.
+ s t=\sqrt{\frac{2\Delta y}{g}} | This is free fall from rest.
+ n t=\sqrt{\frac{2(0.80)}{10}}=0.40 [s] | $\sqrt{0.16}$
+ l x=v_xt | The horizontal motion is steady.
+ n x=(3.0)(0.40)=1.2 [m] | It lands 1.2 m from the table.
+ c 3.0\times1=3 | In less than half a second it goes less than 1.5 m. Good.
+ P \begin{tikzpicture}[scale=2.1]\draw[bk](-.45,.72)rectangle(0,.8);\draw[thick,navy](-.35,0)--(-.35,.72);\grd{-.5}{1.45}{0}\draw[thick,navy,domain=0:1.2,samples=40,variable=\x]plot(\x,{.8-.5*10*(\x/3)^2});\foreach \x in {0,.3,.6,.9,1.2}\fill[orange](\x,{.8-.5*10*(\x/3)^2})circle(.8pt);\draw[var](0,.8)--(.4,.8)node[above]{\scriptsize $v_x$};\draw[dm](-.03,0)--node[right]{\scriptsize 0.80 m}(-.03,.7);\draw[dm](0,-.16)--node[below]{\scriptsize $x$}(1.2,-.16);\end{tikzpicture}
+= sqrt(1.6/10) = 0.40 ; 3*.4 = 1.2
+E Find the speed of the same ball when it hits the floor.
+ k v_x=3.0 [m/s],\ t=0.40 [s] | $v_x$ never changes.
+ l v_y=gt | The vertical velocity grows.
+ n v_y=(10)(0.40)=4.0 [m/s] |
+ l v=\sqrt{v_x^2+v_y^2} | Put the parts together.
+ n v=\sqrt{3.0^2+4.0^2}=5.0 [m/s] | At $\tan^{-1}\frac{4.0}{3.0}=53^\circ$ below the horizontal
+= 10*.4 = 4.0 ; hypot(3,4) = 5.0 ; atand(4/3) = 53
+E A second ball is dropped from the table at the moment the first one rolls off. Which ball lands first?
+ t They land together. | Both have $v_{0y}=0$, the same height and the same $g$.
+ t Horizontal speed does not change the time. | The two directions do not affect each other.
+E A package leaves a plane that flies level at 50 [m/s], 180 [m] above the ground. How far ahead does it land?
+ n t=\sqrt{\frac{2(180)}{10}}=6.0 [s] | Vertical first
+ n x=(50)(6.0)=300 [m] | Then horizontal
+= sqrt(36) = 6.0 ; 50*6 = 300
+S Launched at an angle
+E A ball is kicked at 25 [m/s], at $53^\circ$ above level ground. Use $\sin53^\circ=0.80$ and $\cos53^\circ=0.60$. Find the time in the air and the range.
+ k v_0=25 [m/s],\ \theta=53^\circ | First find the two components.
+ n v_x=25(0.60)=15 [m/s] | Steady all the way
+ n v_{0y}=25(0.80)=20 [m/s] | This one changes.
+ l v_y=v_{0y}-gt | At the top $v_y=0$.
+ n t_{\text{top}}=\frac{20}{10}=2.0 [s] | Up takes 2.0 s. Down takes 2.0 s.
+ n t=4.0 [s] | Only because it lands at the same height
+ l x=v_xt | Use the whole time.
+ n x=(15)(4.0)=60 [m] |
+ c 20(4.0)-5(4.0)^2=0 | The height is 0 at 4.0 s. Good.
+ P \begin{tikzpicture}[scale=.072]\draw[navy,thick](-2,0)--(64,0);\draw[thick,navy,domain=0:4,samples=60,variable=\t]plot({15*\t},{20*\t-5*\t*\t});\foreach \t in {0,1,2,3,4}{\fill[orange]({15*\t},{20*\t-5*\t*\t})circle(26pt);}\draw[var](0,0)--(12,16)node[left]{\scriptsize $v_0$};\foreach \t in {1,2,3}\draw[far,line width=.9pt]({15*\t},{20*\t-5*\t*\t})--({15*\t+9},{20*\t-5*\t*\t});\node[font=\scriptsize]at(30,26){$v_y=0$};\node[font=\scriptsize]at(30,-5){60 m};\end{tikzpicture}
+= 25*cosd(53) = 15 ; 25*sind(53) = 20 ; 20/10 = 2.0 ; 15*4 = 60
+E How high does the same ball go?
+ l v_y^2=v_{0y}^2-2g\Delta y | Use only the vertical part.
+ s \Delta y=\frac{v_{0y}^2}{2g} | $v_y=0$ at the top
+ n \Delta y=\frac{20^2}{2(10)}=20 [m] |
+ c "mean 10 m/s for 2.0 s | $10\times2.0=20$ m. It agrees.
+= 400/20 = 20
+E What are the ball's velocity and acceleration at the top of its path?
+ m v=15 [m/s]\text{, horizontal} | Only $v_y$ is 0. The ball still moves forward.
+ m a=10 [m/s^2]\text{, down} | Gravity acts all the time.
+= 25*cosd(53) = 15
+E A stone is thrown from a 15 [m] cliff at 20 [m/s], at $30^\circ$ above the horizontal. When does it hit the sea? How far out?
+ n v_{0y}=20\sin30^\circ=10 [m/s] |
+ l \Delta y=v_{0y}t-\tfrac12gt^2 | The sea is below the start, so $\Delta y=-15$ m.
+ n -15=10t-5t^2 |
+ s t^2-2t-3=0 | Divide by 5. Put all on one side.
+ s (t-3)(t+1)=0 | So $t=3.0$ s
+ n v_x=20\cos30^\circ=17.3 [m/s] |
+ n x=(17.3)(3.0)=52 [m] |
+= 20*sind(30) = 10 ; 10*3-45 = -15 ; 20*cosd(30) = 17.3 ; 17.3*3 = 52
+S Graphs and changes
+E Describe the graphs of $v_x$ and $v_y$ for a projectile that lands at its starting height.
+ t $v_x$: a flat line | There is no horizontal force.
+ t $v_y$: a straight line down | Its slope is $-g$. It crosses 0 at the top.
+ P \mg[phm,height=4cm,xmin=0,xmax=4.4,ymin=-24,ymax=24,xtick={1,2,3,4},ytick={-20,-10,0,10,20}]{$t$ (s)}{velocity (m/s)}{\pl{(0,15)(4,15)}\pl[orange]{(0,20)(4,-20)}\node[font=\scriptsize]at(axis cs:3.6,18.5){$v_x$};\node[font=\scriptsize]at(axis cs:2.9,-15){$v_y$};}
+E Three balls are kicked at the same speed on level ground, at $30^\circ$, $45^\circ$ and $60^\circ$. Compare their ranges and times.
+ t $45^\circ$ goes farthest. | It has the best mix of time and forward speed.
+ t $30^\circ$ and $60^\circ$ land at the same place. | Angles that add to $90^\circ$ give the same range.
+ t $60^\circ$ is in the air longest. | A larger $v_{0y}$ gives a longer time.
+ P (.42) \begin{tikzpicture}[scale=.105]\draw[navy,thick](0,0)--(43,0);\foreach \a/\c in {30/c2,45/orange,60/navy}\draw[thick,\c,domain=0:1,samples=60,variable=\s]plot({40*sin(2*\a)*\s},{40*sin(2*\a)*tan(\a)*\s*(1-\s)});\node[font=\scriptsize]at(17.3,17){$60^\circ$};\node[font=\scriptsize]at(37,9.5){$45^\circ$};\node[font=\scriptsize]at(17.3,3){$30^\circ$};\end{tikzpicture}
+= sind(120)-sind(60) = 0
+E (Exam style) A ball rolls off a table at speed $v$ and lands a distance $d$ away. A student doubles $v$. Another student doubles the table's height instead. Which change makes $d$ grow more?
+ l d=v\sqrt{\frac{2h}{g}} | Put the time into $x=v_xt$.
+ t Twice $v$: $d$ becomes $2d$ | The time does not change.
+ t Twice $h$: $d$ becomes $\sqrt2\,d\approx1.4d$ | $h$ is under the square root.
+ t Doubling $v$ does more. |
+= sqrt(2) = 1.4
+W Hyderabad, India | cricket-game | A cricket ball is hit at 30 m/s, at $45^\circ$. Ignore air resistance. Can it cross a boundary rope 75 m away? | $v_x=v_{0y}=30\cos45^\circ=21.2$ m/s. Time: $2(21.2)/10=4.24$ s. Range: $21.2\times4.24=90$ m. Yes. In real air the range is shorter.
+= 30*cosd(45) = 21.2 ; 2*21.2/10 = 4.24 ; 21.2*4.24 = 90
+H Before Galileo, many people drew a cannonball's path as a straight line that suddenly drops. In 1638 he published the proof that the path is a parabola: steady motion in one direction and falling in the other. | Rescue pilots use these rules to decide when to release supplies.
+Q A ball rolls off a shelf at 2.0 m/s and falls for 0.50 s. How far from the shelf does it land? | 1.0 m
+= 2*.5 = 1.0
+Q How high is the shelf in problem 1? | 1.25 m
+= 5*.25 = 1.25
+Q A stone is thrown level at 12 m/s from a cliff 45 m high. How long is it in the air? | 3.0 s
+= sqrt(9) = 3.0
+Q How far from the cliff in problem 3 does the stone land? | 36 m
+= 36 = 36
+Q What is the vertical velocity of the stone in problem 3 just before it lands? | 30 m/s down
+= 30 = 30
+Q Find the speed of the stone in problem 3 just before it lands, to the nearest m/s. | 32 m/s
+= hypot(12,30) = 32
+Q A ball is launched at 40 m/s at $30^\circ$. Find $v_{0y}$ and the time to the top. | 20 m/s; 2.0 s
+= 40*sind(30) = 20 ; 20/10 = 2.0
+Q Find the range of the ball in problem 7 on level ground, to the nearest meter. | 139 m
+= 40*cosd(30)*4 = 139
+Q Find the greatest height of the ball in problem 7. | 20 m
+= 400/20 = 20
+Q A frog jumps with $v_x=1.5$ m/s and $v_{0y}=2.0$ m/s. Find its range on level ground. | 0.60 m
+= 1.5*.4 = 0.60
+Q A ball is thrown level at 18 m/s toward a wall 9.0 m away. How far does it drop before it hits the wall? | 1.25 m
+= 5*.25 = 1.25
+Q A ball has $v_x=8$ m/s and is in the air for 3.0 s, landing at its starting height. Find its launch speed. | 17 m/s
+= hypot(8,15) = 17
+Q At the top of its path a ball moves at 9 m/s. What was its horizontal velocity at launch? | 9 m/s
+Q A diver runs off a 5.0 m platform at 4.0 m/s. How far out does the diver enter the water? | 4.0 m
+= 4*1 = 4.0
+M A bullet is fired level at the same moment that another is dropped from the same height. On flat ground with no air resistance | both land at the same time | the dropped one lands first | the fired one lands first | the heavier one lands first |
+M During the flight of a projectile, which stays the same? | the horizontal velocity | the vertical velocity | the speed | the direction of motion |
+M At the top of its path, a projectile launched at $40^\circ$ has | a velocity that is horizontal and an acceleration down | zero velocity and zero acceleration | zero velocity and an acceleration down | a horizontal velocity and zero acceleration |
+M A ball kicked at $25^\circ$ lands 40 m away. Kicked at the same speed at $65^\circ$, it lands | 40 m away, after a longer time | 40 m away, after the same time | farther than 40 m away | closer than 40 m away | $25^\circ+65^\circ=90^\circ$
+= sind(50)-sind(130) = 0
+M A ball rolls off a table of height $h$ in time $t$. From a table of height $4h$ the time is | $2t$ | $4t$ | $\sqrt2\,t$ | $16t$ | $t$ depends on $\sqrt h$.
+M Two balls roll off the same table at 1 m/s and 3 m/s. Compared with the slow ball, the fast ball lands | 3 times as far away, at the same time | 3 times as far away, in $\frac13$ of the time | 9 times as far away, at the same time | at the same place, at the same time |
+M A ball is launched at speed $v$ at angle $\theta$ from level ground. Its time in the air is | $\dfrac{2v\sin\theta}{g}$ | $\dfrac{v\sin\theta}{g}$ | $\dfrac{2v\cos\theta}{g}$ | $\dfrac{2v}{g}$ | twice the time to the top
+M A class launches a ball level at the same speed from different heights $h$ and measures the range $d$. A straight line comes from a graph of | $d^2$ against $h$ | $d$ against $h$ | $d$ against $h^2$ | $d^2$ against $h^2$ | $d^2=\frac{2v^2}{g}h$

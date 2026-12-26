@@ -1,0 +1,76 @@
+\providecommand{\tr}{\text{T}}\providecommand{\fa}{\text{F}}
+\topic{8.4}{Statements That Mean the Same}
+
+\begin{definitions}
+\defn{Equivalent statements}{Statements that have the same truth value in every case. We write $\equiv$.}{}
+\defn{Double negation}{Two ``nots'' cancel: \; ${\sim}({\sim} p)\equiv p$.}{}
+\defn{De Morgan's laws}{Two rules for ``not'' with ``and'' and ``or.''}{}
+\end{definitions}
+
+\key{To test two statements, compare their last columns. If every row agrees, they are equivalent.}
+
+\begin{center}\renewcommand{\arraystretch}{1.25}\begin{tabular}{|l|l|}\hline\rowcolor{tint}\textbf{Statement}&\textbf{Equivalent statement}\\\hline ${\sim}(p\wedge q)$&${\sim} p\;\vee{\sim} q$\\\hline ${\sim}(p\vee q)$&${\sim} p\;\wedge{\sim} q$\\\hline $p\to q$&${\sim} q\to{\sim} p$ \quad and also \quad ${\sim} p\vee q$\\\hline ${\sim}(p\to q)$&$p\;\wedge{\sim} q$\\\hline\end{tabular}\end{center}
+
+\skill{Test with a table}
+\ex{Are ${\sim}(p\wedge q)$ and ${\sim} p\vee{\sim} q$ equivalent?}{
+\begin{array}{|c|c||c|c|}\hline p&q&{\sim}(p\wedge q)&{\sim} p\vee{\sim} q\\\hline \tr&\tr&\fa&\fa\\ \tr&\fa&\tr&\tr\\ \fa&\tr&\tr&\tr\\ \fa&\fa&\tr&\tr\\\hline\end{array} & Column 3: ``and'' is T only in row 1. Then negate.\newline Column 4: ``or'' is F only when both parts are F. That is row 1.\newline All 4 rows agree. Yes, they are equivalent.}
+\ex{Are $p\to q$ and $q\to p$ equivalent?}{
+\begin{array}{|c|c||c|c|}\hline p&q&p\to q&q\to p\\\hline \tr&\tr&\tr&\tr\\ \tr&\fa&\fa&\tr\\ \fa&\tr&\tr&\fa\\ \fa&\fa&\tr&\tr\\\hline\end{array} & Rows 2 and 3 do not agree.\newline No. One row that does not agree is enough.}
+\ex{Are ${\sim} p\wedge q$ and ${\sim}(p\wedge q)$ equivalent?}{
+p=\tr,\;q=\fa:\quad\fa\text{ and }\tr & Try one row. They do not agree.\\
+\text{no} & Parentheses change the meaning.}
+
+\skill{Negate ``and'' and ``or''}
+\ex{Negate ``It is hot and it is dry.''}{
+{\sim}(p\wedge q)\equiv\;{\sim} p\vee{\sim} q & First De Morgan law: ``and'' becomes ``or.''\\
+\text{It is not hot, or it is not dry.} & Negate each part too.}
+\ex{Negate ``The room is small or the room is dark.''}{
+{\sim}(p\vee q)\equiv\;{\sim} p\wedge{\sim} q & Second law: ``or'' becomes ``and.''\\
+\text{The room is not small and it is not dark.} & Negate each part.}
+\ex{Negate ``$x>2$ and $x\le7$.''}{
+x\le2\;\text{ or }\;x>7 & Negate each part. Change ``and'' to ``or.''}
+\ex{Negate ``$x<0$ or $y=5$.''}{
+x\ge0\;\text{ and }\;y\ne5 & Change ``or'' to ``and.''}
+
+\skill{Negate and rewrite ``if--then''}
+\ex{Negate ``If it rains, then the game stops.''}{
+{\sim}(p\to q)\equiv p\wedge{\sim} q & A conditional is false only when $p$ is true and $q$ is false.\\
+\text{It rains and the game does not stop.} & The negation is an ``and'' statement. It has no ``if.''}
+\ex{Write ``If you run, then you get warm'' as an ``or'' statement.}{
+p\to q\equiv\;{\sim} p\vee q & Negate the first part. Keep the second.\\
+\text{You do not run or you get warm.} & }
+\ex{Write ``You pay now or you lose the seat'' as an if--then statement.}{
+\text{If you do not pay now,} & $p\vee q\equiv\;{\sim} p\to q$\\
+\qquad\text{then you lose the seat.} & }
+\ex{(Exam style) Which is equivalent to ``If $x=4$, then $x$ is even'': its converse, its inverse or its contrapositive?}{
+\text{contrapositive: If }x\text{ is odd, then }x\ne4. & Only the contrapositive always agrees.}
+\ex{(Exam style) Simplify ${\sim}(p\wedge{\sim} q)$.}{
+{\sim} p\vee{\sim}({\sim} q) & De Morgan\\
+{\sim} p\vee q & Double negation. This is the same as $p\to q$.}
+
+\world{A rule at a pool}{person-swimming}{A sign says: ``You may not enter if you are under 6 and alone.'' Who may enter? Write it with ``or.''}{The people who are \emph{not} (under 6 and alone). By De Morgan: people who are 6 or older, \emph{or} who are not alone.}
+\storynote{William of Ockham, an English thinker of the 1300s, already wrote these two laws in words. They carry the name of De Morgan, who gave them as rules of algebra in the 1800s.}{Programmers use these laws to make long conditions shorter and clearer.}
+
+\begin{practice}
+\pr{Write an ``or'' statement equivalent to ${\sim}(p\wedge q)$.}{${\sim} p\vee{\sim} q$}
+\pr{Write an ``and'' statement equivalent to ${\sim}(p\vee{\sim} q)$.}{${\sim} p\wedge q$}
+\pr{Simplify ${\sim}({\sim} p\vee q)$.}{$p\wedge{\sim} q$}
+\pr{Negate ``The soup is hot and salty.''}{The soup is not hot or it is not salty.}
+\pr{Negate ``I will call or write.''}{I will not call and I will not write.}
+\pr{Negate ``$x\ge1$ and $x<6$.''}{$x<1$ or $x\ge6$}
+\pr{Negate ``$x=0$ or $y=0$.''}{$x\ne0$ and $y\ne0$}
+\pr{Negate ``If the alarm rings, then Sam wakes up.''}{The alarm rings and Sam does not wake up.}
+\pr{Write ``If it is a cat, then it has a tail'' as an ``or'' statement.}{It is not a cat or it has a tail.}
+\pr{Are $p\wedge q$ and $q\wedge p$ equivalent?}{yes}
+\pr{Are ${\sim}(p\vee q)$ and ${\sim} p\vee{\sim} q$ equivalent?}{no}
+\pr{Are $p\to q$ and ${\sim} p\vee q$ equivalent?}{yes}
+\pr{${\sim}(p\vee q)$ is equivalent to \opts{${\sim} p\vee{\sim} q$}{${\sim} p\wedge{\sim} q$}{${\sim} p\vee q$}{$p\wedge q$}}{B}
+\pr{${\sim}(p\to q)$ is equivalent to \opts{${\sim} p\to{\sim} q$}{$q\to p$}{$p\wedge{\sim} q$}{${\sim} p\wedge q$}}{C}
+\pr{${\sim} p\to q$ is equivalent to \opts{$p\wedge q$}{${\sim} p\vee q$}{$q\to{\sim} p$}{$p\vee q$}}{D}
+\pr{The negation of ``$x>3$ or $x<-3$'' is \opts{$x<3$}{$-3<x<3$}{$x>-3$}{$-3\le x\le3$}}{D}
+\pr{Which is equivalent to ``If I eat, then I am happy''? \opts{\mbox{If I am happy, I eat.}}{\mbox{If I am not happy, I do not eat.}}{\mbox{If I do not eat, I am not happy.}}{\mbox{I eat and I am not happy.}}}{B}
+\pr{The negation of ``Ana sings and Ben plays'' is \opts{\mbox{Ana does not sing or Ben does not play.}}{\mbox{Ana does not sing and Ben does not play.}}{\mbox{Ana sings or Ben plays.}}{\mbox{Ana sings and Ben does not play.}}}{A}
+\pr{Two statements are equivalent when they \opts{\mbox{agree in one row}}{\mbox{are both true once}}{\mbox{agree in every row}}{\mbox{use the same letters}}}{C}
+\pr{${\sim}({\sim}({\sim} p))$ is equivalent to \opts{$p$}{a tautology}{${\sim} p$}{$p\vee p$}}{C}
+\pr{$p\vee(p\wedge q)$ is equivalent to \opts{$p$}{$q$}{$p\wedge q$}{$p\vee q$}}{A}
+\end{practice}

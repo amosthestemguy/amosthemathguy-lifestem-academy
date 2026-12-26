@@ -1,0 +1,106 @@
+\topic{1.1}{The Real Number System}
+
+\begin{definitions}
+\defn{Whole numbers}{``The set of non-negative integers, starting with zero (0, 1, 2, 3, ...).''}{Archimedes Standards}
+\defn{Integers}{The whole numbers and their opposites: \; $\ldots,-3,-2,-1,0,1,2,3,\ldots$}{}
+\defn{Rational number}{A number that can be written as a fraction $\frac ab$, where $a$ and $b$ are integers and $b$ is not 0.}{}
+\plain{its decimal stops, or it repeats the same digits for ever.}
+\defn{Irrational number}{``A non-terminating, non-repeating decimal that cannot be expressed as a fraction of two integers.''}{Archimedes Standards}
+\defn{Real number}{``Any number that can be represented on a number line.''}{Archimedes Standards}
+\end{definitions}
+
+\key{Every real number is rational or irrational, never both. Simplify the number first. Then ask: can I write it as a fraction of two integers?}
+
+\begin{center}\begin{tikzpicture}[font=\sffamily\small,every node/.style={align=center}]
+\draw[navy,thick,rounded corners=6pt] (0,0) rectangle (14.6,4.5);\node[navy,anchor=north west] at (.15,4.42) {\textbf{Real numbers}};
+\draw[orange,thick,rounded corners=6pt,fill=orange!5] (.35,.3) rectangle (9.6,3.8);\node[orange,anchor=north west] at (.45,3.75) {\textbf{Rational:} \normalfont$\frac34,\ -2.5,\ 0.333\ldots$};
+\draw[orange,thick,rounded corners=6pt,fill=orange!10] (.65,.5) rectangle (7.3,2.9);\node[orange,anchor=north west] at (.75,2.85) {\textbf{Integers:} \normalfont$-1,\ -2,\ -3,\ldots$};
+\draw[orange,thick,rounded corners=6pt,fill=orange!18] (.95,.7) rectangle (5.2,2);\node[orange,anchor=north west] at (1.05,1.95) {\textbf{Whole:} \normalfont$0,1,2,3,\ldots$};
+\draw[side,thick,rounded corners=6pt,fill=tint] (10,.3) rectangle (14.25,3.8);\node[side] at (12.1,2.1) {\textbf{Irrational}\\[4pt]$\sqrt2,\ \sqrt[3]{5}$\\[3pt]$\pi,\ e$};
+\end{tikzpicture}\end{center}
+
+\skill{Name the kind of number}
+\ex{Name every set that contains $-6$: whole, integer, rational, irrational, real.}{
+-6 \text{ is below } 0 & Whole numbers start at 0. So it is not whole.\\
+-6 \text{ is the opposite of } 6 & So it is an integer.\\
+-6=\tfrac{-6}{1} & It is a fraction of two integers: rational.\\
+\text{integer, rational, real} & Rational numbers are never irrational.}
+\ex{Is $\sqrt{49}$ rational or irrational?}{
+\sqrt{49}=7 & Simplify first: $7\cdot 7=49$.\\
+7=\tfrac71 & It is a fraction of two integers.\\
+\text{rational} & A root sign does not always mean irrational.}
+\ex{Is $\sqrt{50}$ rational or irrational?}{
+\sqrt{50}=5\sqrt2 & 50 is not a perfect square.\\
+\text{irrational} & $\sqrt2=1.41421356\ldots$ never stops and never repeats.}
+\ex{Which numbers in this list are irrational? \; $0.25,\; \sqrt{16},\; \pi,\; \dfrac{22}{7},\; \sqrt[3]{9}$}{
+0.25=\tfrac14,\quad \sqrt{16}=4 & Rational.\\
+\tfrac{22}{7} \text{ is a fraction} & Rational. It is close to $\pi$, not equal to $\pi$.\\
+\pi \text{ and } \sqrt[3]{9} & Irrational. 9 is not a perfect cube.}
+\ex{A student says that $0.1010010001\ldots$ is rational, because it has a pattern. What is wrong?}{
+\text{the gaps grow: } 1,2,3,\ldots & A repeating decimal repeats the \emph{same} block.\\
+\text{irrational} & It never stops, and no block repeats.}
+
+\skill{Decimals and fractions}
+\key{A decimal that stops: write it over 10, 100 or 1000. A decimal that repeats: multiply to move one block, then subtract.}
+\ex{Write 0.36 as a fraction in lowest terms.}{
+0.36=\tfrac{36}{100} & Two decimal places: hundredths.\\
+\tfrac{36\div 4}{100\div 4}=\tfrac{9}{25} & Divide the top and the bottom by 4.}
+\ex{Write $0.4545\ldots$ as a fraction in lowest terms.}{
+x=0.4545\ldots & Give the number a name.\\
+100x=45.4545\ldots & The block 45 has 2 digits, so multiply by 100.\\
+99x=45 & Subtract $x$. The decimal parts cancel.\\
+\rule[-11pt]{0pt}{30pt}x=\dfrac{45}{99}=\dfrac{5}{11} & Divide by 99. Then divide top and bottom by 9.}
+\ex{Write $0.777\ldots$ as a fraction.}{
+10x-x=7.777\ldots-0.777\ldots & One digit repeats, so multiply by 10.\\
+9x=7,\quad x=\tfrac79 & Divide by 9.}
+
+\skill{Order on the number line}
+\exfig{Put in order, least first: \; $\sqrt{5},\; \dfrac94,\; -\sqrt3,\; -1.8$}{
+\sqrt5\approx 2.236 & Change each one to a decimal.\\
+\tfrac94=2.25 & Divide 9 by 4.\\
+-\sqrt3\approx -1.732 & Keep the minus sign.\\
+-1.8<-\sqrt3<\sqrt5<\tfrac94 & Farther left is less.}{\begin{tikzpicture}[scale=.92]\draw[navy,thick,{Stealth}-{Stealth}] (-2.6,0)--(3,0);\foreach \u in {-2,...,2}{\draw[navy] (\u,-.1)--(\u,.1);\node[below,font=\scriptsize] at (\u,-.1){$\u$};}\fill[orange] (-1.8,0) circle (.06) (-1.732,0) circle (.06) (2.236,0) circle (.06) (2.25,0) circle (.06);
+\draw[orange] (-1.8,0)--(-2.1,.55) node[above,font=\scriptsize]{$-1.8$};\draw[orange] (-1.732,0)--(-1.25,.55) node[above,font=\scriptsize]{$-\sqrt3$};\draw[orange] (2.236,0)--(1.95,.55) node[above,font=\scriptsize]{$\sqrt5$};\draw[orange] (2.25,0)--(2.6,.55) node[above,font=\scriptsize]{$\frac94$};\end{tikzpicture}}
+\ex{Between which two integers is $\sqrt{70}$?}{
+64<70<81 & Find the perfect squares on each side of 70.\\
+8<\sqrt{70}<9 & Take the square root of each part.}
+
+\skill{Sums and products of rational and irrational numbers}
+\ex{Is $3+\sqrt2$ rational or irrational?}{
+\text{suppose } 3+\sqrt2=q,\ q \text{ rational} & Try the other answer and see what happens.\\
+\sqrt2=q-3 & Then $\sqrt2$ would be rational. That is false.\\
+\text{irrational} & Rational $+$ irrational is always irrational.}
+\ex{Is $\sqrt2\cdot\sqrt8$ rational or irrational?}{
+\sqrt2\cdot\sqrt8=\sqrt{16}=4 & Multiply first. Then decide.\\
+\text{rational} & Irrational times irrational can be either kind.}
+\ex{Which must be irrational, if $a$ is rational, $a\neq0$, and $b$ is irrational? \; (A)~$b^2$ \; (B)~$ab$ \; (C)~$b-b$ \; (D)~$a^2$}{
+b=\sqrt2:\quad b^2=2 & (A) can be rational.\\
+b-b=0,\quad a^2 \text{ is rational} & (C) and (D) are rational.\\
+ab & If $ab=q$ were rational, then $b=\frac qa$ would be too.\\
+\text{(B)} & A nonzero rational times an irrational is irrational.}
+
+\world{Paper sizes}{label}{An A4 sheet is made so that its long side is $\sqrt2$ times its short side. The short side is 210 mm. Can the long side be an exact whole number of millimeters? What is it to the nearest millimeter?}{$210\sqrt2$ is a nonzero rational times an irrational, so it is irrational. It is never a whole number. $210\sqrt2\approx 296.98$, so the sheet is made 297 mm long.}
+\storynote{The followers of Pythagoras, about 500~BC, first thought that every length was a ratio of whole numbers. Then the Greeks proved that the diagonal of a square with side 1 is not. In the 1760s Johann Lambert proved that $\pi$ is irrational too.}{Computers store most decimals as rounded fractions, so programmers must know which answers are exact.}
+
+\begin{practice}
+\pr{Name every set that contains 0: whole, integer, rational, irrational, real.}{whole, integer, rational, real}
+\pr{Name every set that contains $-\frac34$: whole, integer, rational, irrational, real.}{rational, real}
+\pr{Rational or irrational? \; $\sqrt{81}$}{rational; it is 9}
+\pr{Rational or irrational? \; $\sqrt[3]{-64}$}{rational; it is $-4$}
+\pr{Write 0.85 as a fraction in lowest terms.}{$\frac{17}{20}$}
+\pr{Write $0.555\ldots$ as a fraction.}{$\frac59$}
+\pr{Write $0.2727\ldots$ as a fraction in lowest terms.}{$\frac{3}{11}$}
+\pr{Between which two integers is $\sqrt{40}$?}{6 and 7}
+\pr{Between which two integers is $-\sqrt{12}$?}{$-4$ and $-3$}
+\pr{Put in order, least first: \; $\sqrt{10},\ 3.1,\ \pi$}{$3.1,\ \pi,\ \sqrt{10}$}
+\pr{Put in order, least first: \; $-\sqrt7,\ -2.7,\ -\frac52$}{$-2.7,\ -\sqrt7,\ -\frac52$}
+\pr{Rational or irrational? \; $\sqrt3\cdot\sqrt{12}$}{rational; it is 6}
+\pr{Rational or irrational? \; $5-\sqrt5$}{irrational}
+\pr{Which number is irrational?\rule[-5pt]{0pt}{0pt} \opts{$\sqrt{12}$}{$-1.2$}{$\frac{12}{7}$}{$\sqrt{144}$}}{A}
+\pr{Which number is rational?\rule[-5pt]{0pt}{0pt} \opts{$\pi$}{$\sqrt{0.09}$}{$\sqrt{0.9}$}{$\sqrt{18}$}}{B}
+\pr{Which fraction equals $0.1818\ldots$?\rule[-5pt]{0pt}{0pt} \opts{$\frac{1}{18}$}{$\frac15$}{$\frac{2}{11}$}{$\frac{9}{50}$}}{C}
+\pr{Which statement is true?\rule[-5pt]{0pt}{0pt} \opts{Every square root is irrational.}{Every rational number is an integer.}{Every real number is rational.}{Every integer is a rational number.}}{D}
+\pr{Which number is an integer but not a whole number?\rule[-5pt]{0pt}{0pt} \opts{$-0.8$}{$-8$}{8}{0}}{B}
+\pr{Which number is between $\frac13$ and $\frac25$?\rule[-5pt]{0pt}{0pt} \opts{$\frac38$}{$\frac12$}{$\frac{3}{10}$}{$\frac{1}{4}$}}{A}
+\pr{If $p$ and $q$ are both irrational, which statement is always true?\rule[-5pt]{0pt}{0pt} \opts{$pq$ is rational.}{$p+q$ is irrational.}{None of the others is always true.}{$pq$ is irrational.}}{C: $\sqrt2+(-\sqrt2)=0$ and $\sqrt2\cdot\sqrt2=2$ are rational; $\sqrt2\cdot\sqrt3$ is irrational}
+\end{practice}

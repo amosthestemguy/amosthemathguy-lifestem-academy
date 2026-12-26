@@ -1,0 +1,75 @@
+\input{exams/chemistry/macros}
+\topic{8.6}{pH and Solubility}
+
+\begin{definitions}
+\defn{Basic anion}{The conjugate base of a weak acid, such as \ce{F-}, \ce{OH-}, \ce{CO3^2-} or \ce{S^2-}. It reacts with \ce{H+}.}{}
+\end{definitions}
+
+\key{A salt with a \textbf{basic anion} dissolves better in acid. \ce{H+} takes the anion away, so the solid keeps dissolving.\\
+A salt with a neutral anion (\ce{Cl-}, \ce{Br-}, \ce{I-}, \ce{NO3-}) is not changed by acid.}
+
+\skill{Does pH matter?}
+\exw{Is \ce{CaF2} more soluble in acid than in water?}{
+\ce{CaF2(s) <=> Ca^2+ + 2F-} & The solid is in equilibrium with its ions.\\
+\ce{F- + H+ <=> HF} & \ce{F-} is the conjugate base of weak \ce{HF}. Acid removes it.\\
+Yes & The first reaction shifts right to replace the \ce{F-}.}
+\exw{Is \ce{AgCl} more soluble in \ce{HNO3} than in water?}{
+No & \ce{Cl-} comes from the strong acid \ce{HCl}. It does not hold \ce{H+}.}
+\exw{Sort by whether acid makes them more soluble: \ce{CaCO3}, \ce{PbI2}, \ce{Mg(OH)2}, \ce{BaSO4}.}{
+\ce{CaCO3}, \ce{Mg(OH)2}: yes, much & \ce{CO3^2-} and \ce{OH-} are strong enough bases.\\
+\ce{PbI2}: no & \ce{I-} comes from strong \ce{HI}.\\
+\ce{BaSO4}: only a little & \ce{SO4^2-} is a very weak base.}
+
+\skill{Hydroxides: calculate}
+\ex{Find the molar solubility of \ce{Mg(OH)2} ($K_{sp}=1.8\ten{-11}$) in a buffer of pH 9.00.}{
+\text{pOH}=5.00,\quad[\ce{OH-}]=1.0\ten{-5}\,M & The buffer fixes $[\ce{OH-}]$.\\
+K_{sp}=[\ce{Mg^2+}][\ce{OH-}]^2 & \\
+{}[\ce{Mg^2+}]=\cf{1.8\ten{-11}}{(1.0\ten{-5})^2}=0.18\,M & This is the solubility. In pure water it is only $1.7\ten{-4}\,M$.}
+\ex{Find the solubility at pH 12.00.}{
+[\ce{OH-}]=1.0\ten{-2}\,M & \\
+{}[\ce{Mg^2+}]=\cf{1.8\ten{-11}}{1.0\ten{-4}}=1.8\ten{-7}\,M & A base has the common ion \ce{OH-}, so less dissolves.}
+\ex{At which pH does \ce{Mg(OH)2} begin to form in 0.050 $M$ \ce{Mg^2+}?}{
+[\ce{OH-}]=\sqrt{\cf{1.8\ten{-11}}{0.050}}=1.9\ten{-5}\,M & Set $Q=K_{sp}$.\\
+\text{pOH}=4.72,\quad\text{pH}=9.28 & Above this pH a solid forms.}
+
+\skill{Read a graph}
+\exwfig{(Exam style) The graph shows the solubility of three solids against pH. Match \ce{AgBr}, \ce{Fe(OH)3} and a salt \ce{MA} of the weak acid \ce{HA}.}{
+Line 1: \ce{AgBr} & It does not change with pH.\\
+Curve 2: \ce{Fe(OH)3} & It falls very steeply, because $[\ce{OH-}]^3$ is in $K_{sp}$.\\
+Curve 3: \ce{MA} & It rises in acid and becomes flat above the p$K_a$ of HA, where all A is \ce{A-}.}{\begin{tikzpicture}\begin{axis}[width=6.1cm,height=5cm,axis lines=left,xmin=1,xmax=9,ymin=0,ymax=10,xtick={2,4,6,8},ytick=\empty,xlabel={pH},ylabel={log of solubility},label style={font=\scriptsize},tick label style={font=\scriptsize}]\addplot[navy,thick] coordinates{(1,3)(8.8,3)};\addplot[orange,thick] coordinates{(1.2,9.5)(4.3,.3)};\addplot[side,very thick,domain=1:8.8,samples=60]{5+1.0*log10(1+10^(4.5-x))};\node[font=\scriptsize] at (axis cs:7.5,2.4){1};\node[font=\scriptsize] at (axis cs:2.9,6.3){2};\node[font=\scriptsize] at (axis cs:7.5,5.7){3};\end{axis}\end{tikzpicture}}
+
+\skill{Explain}
+\exw{(Exam style) Solid \ce{CaCO3} is in its saturated solution. Drops of \ce{HCl} are added. Explain what happens with $Q$ and $K_{sp}$.}{
+\ce{CO3^2- + 2H+ -> H2O + CO2} & $[\ce{CO3^2-}]$ falls.\\
+$Q=[\ce{Ca^2+}][\ce{CO3^2-}]<K_{sp}$ & So more solid dissolves until $Q=K_{sp}$. \ce{CO2} leaves as a gas, so the reaction can go on to the end.}
+\exw{(Exam style) A student wants to separate \ce{Fe^3+} from \ce{Mg^2+} with \ce{OH-}. $K_{sp}$ of \ce{Fe(OH)3} is far smaller. Which pH is good, 5 or 12?}{
+pH 5 & \ce{Fe(OH)3} forms even at low $[\ce{OH-}]$, and \ce{Mg(OH)2} does not.\\
+At pH 12 both form. & Then they are not separated.}
+
+\world{Coral reefs of the Red Sea}{fish}{Shells and reefs are \ce{CaCO3}. More \ce{CO2} in the air makes the sea a little more acid. What happens to the shells?}{\ce{CO3^2- + H+ -> HCO3-}. There is less \ce{CO3^2-} in the water, so \ce{CaCO3} forms more slowly and dissolves more easily.}
+\storynote{Caves are made by this chemistry. Rain with \ce{CO2} slowly dissolves limestone: \ce{CaCO3 + H2O + CO2 -> Ca^2+ + 2HCO3-}. When \ce{CO2} leaves the drops inside the cave, the solid forms again as hanging stones.}{A dentist tells you to rinse after sour drinks. Acid takes \ce{OH-} and \ce{PO4^3-} from the mineral of your teeth.}
+
+\begin{practice}
+\pr{Is \ce{Ag2CO3} more soluble in acid than in water?}{yes}
+\pr{Is \ce{PbBr2} more soluble in acid than in water?}{no}
+\pr{Is \ce{Zn(OH)2} more soluble at pH 5 or at pH 9?}{pH 5}
+\pr{Write the reaction of \ce{Fe(OH)3} with a strong acid (net ionic).}{\ce{Fe(OH)3 + 3H+ -> Fe^3+ + 3H2O}}
+\pr{Find $[\ce{OH-}]$ at pH 10.00.}{$1.0\ten{-4}\,M$}
+\pr{Find the molar solubility of \ce{Mg(OH)2} at pH 10.00.}{$1.8\ten{-3}\,M$}
+\pr{Find the molar solubility of \ce{Mg(OH)2} at pH 11.00.}{$1.8\ten{-5}\,M$}
+\pr{\ce{M(OH)2} has $K_{sp}=4.0\ten{-16}$. $[\ce{M^2+}]=0.040\,M$. At which $[\ce{OH-}]$ does the solid begin to form?}{$1.0\ten{-7}\,M$}
+\pr{Find the pH in problem 8.}{7.00}
+\pr{\ce{M(OH)3} has $K_{sp}=1.0\ten{-30}$. Find $[\ce{M^3+}]$ in a saturated solution of pH 5.00.}{$1.0\ten{-3}\,M$}
+\pr{Which is more soluble in 0.1 $M$ \ce{HNO3} than in water: \ce{CaF2}, \ce{AgI} or both?}{only \ce{CaF2}}
+\pr{Does \ce{NaOH} make \ce{Mg(OH)2} more or less soluble? Why?}{Less. \ce{OH-} is a common ion.}
+\pr{Which solid dissolves much more in acid than in water? \opts{\ce{BaCO3}}{\ce{AgBr}}{\ce{AgCl}}{\ce{PbI2}}}{A}
+\pr{Which ion does \textbf{not} react with \ce{H+} in water? \opts{\ce{S^2-}}{\ce{F-}}{\ce{Br-}}{\ce{PO4^3-}}}{C}
+\pr{When acid is added to saturated \ce{CaF2} with solid, $[\ce{Ca^2+}]$ \opts{becomes zero}{falls}{stays the same}{rises}}{D}
+\pr{$K_{sp}$ of \ce{Mg(OH)2} when the pH changes at one temperature \opts{rises in base}{stays the same}{rises in acid}{falls in acid}}{B}
+\pr{If the pH goes from 10 to 9, the solubility of \ce{M(OH)2} in a buffer becomes \opts{100 times smaller}{100 times larger}{10 times larger}{2 times larger}}{B: $[\ce{OH-}]^2$ is 100 times smaller}
+\pr{The solubility of a solid does not change with pH. The solid could be \opts{\ce{MnS}}{\ce{Ca3(PO4)2}}{\ce{Cu(OH)2}}{\ce{AgI}}}{D}
+\pr{Which would remove a scale of \ce{CaCO3} from a kettle? \opts{sugar water}{baking soda}{vinegar}{salt water}}{C}
+\pr{In a saturated \ce{Ca(OH)2} solution, some \ce{HCl} is added. At once \opts{$Q<K_{sp}$ and solid dissolves}{$Q>K_{sp}$ and solid forms}{$Q=K_{sp}$}{$K_{sp}$ rises}}{A}
+\pr{Two hydroxides have $K_{sp}=1\ten{-38}$ (\ce{M(OH)3}) and $1\ten{-11}$ (\ce{X(OH)2}). As base is slowly added to both ions, the first solid is \opts{both together}{\ce{X(OH)2}}{\ce{M(OH)3}}{neither}}{C}
+\pr{Tooth mineral has \ce{OH-}. With \ce{F-} in its place the mineral is less soluble in acid. One reason is that \ce{F-} is \opts{larger than \ce{PO4^3-}}{a metal}{a stronger base than \ce{OH-}}{a weaker base than \ce{OH-}}}{D}
+\end{practice}

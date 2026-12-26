@@ -1,0 +1,106 @@
+\topic{104}{Identify and Perform Dilations}
+
+\begin{definitions}
+\defn{Dilation}{``A transformation that changes the size of a figure but not its shape, by multiplying all distances from a center point by a scale factor.''}{Archimedes Standards}
+\defn{Scale factor}{The number $k$ that multiplies every length: \; $\rule[-11pt]{0pt}{30pt}k=\dfrac{\text{image length}}{\text{original length}}$}{}
+\defn{Similar}{``Figures that have the same shape but not necessarily the same size; their corresponding angles are equal, and their corresponding sides are in proportion.''}{Archimedes Standards}
+\end{definitions}
+
+\key{A dilation makes a similar figure. If $k>1$ it is an \textbf{enlargement}. If $0<k<1$ it is a \textbf{reduction}. Center at the origin: \; $(x,y)\to(kx,ky)$.}
+
+\Needspace{6.3cm}\skill{Dilate from the origin}
+\exfig{Dilate $A(1,1)$, $B(3,1)$, $C(1,2)$ by $k=2$. The center is the origin.}{
+(x,y)\to(2x,2y) & Multiply both numbers by 2.\\
+A(1,1)\to A'(2,2) & $2(1)$ and $2(1)$\\
+B(3,1)\to B'(6,2) & $2(3)$ and $2(1)$\\
+C(1,2)\to C'(2,4) & Every side is 2 times as long.}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.62cm,y=0.62cm,xmin=-1,xmax=7,ymin=-1,ymax=5,xtick distance=1,ytick distance=1,tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[side,dashed](0,0)--(6,2);
+\draw[side,dashed](0,0)--(2,4);
+\draw[thick,navy,fill=navy,fill opacity=.13](1,1)--(3,1)--(1,2)--cycle;\fill[navy](1,1) circle[radius=1.4pt];\fill[navy](3,1) circle[radius=1.4pt];\fill[navy](1,2) circle[radius=1.4pt];
+\draw[thick,orange,fill=orange,fill opacity=.13](2,2)--(6,2)--(2,4)--cycle;\fill[orange](2,2) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=120] at (2,2) {$A'$};\fill[orange](6,2) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=160] at (6,2) {$B'$};\fill[orange](2,4) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=270] at (2,4) {$C'$};
+\node[font=\scriptsize,text=navy,anchor=east] at (1,1){$A$};\node[font=\scriptsize,text=navy,anchor=north] at (3,1){$B$};\node[font=\scriptsize,text=navy,anchor=south east] at (1,2){$C$};
+\end{axis}\end{tikzpicture}}
+\ex{Dilate $(-2,5)$ by $k=2$. The center is the origin.}{
+(2(-2),\;2(5))=(-4,10) & Multiply both by 2.}
+\exfig{Dilate $A(6,3)$, $B(-3,6)$, $C(-3,-3)$ by $k=\frac13$. The center is the origin.}{
+A(6,3)\to A'(2,1) & Multiply by $\frac13$: divide by 3.\\
+B(-3,6)\to B'(-1,2)\\
+C(-3,-3)\to C'(-1,-1) & A reduction.}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.369cm,y=0.369cm,xmin=-5,xmax=8,ymin=-5,ymax=8,xtick distance=2,ytick distance=2,minor tick num=1,minor grid style={rulec!60},tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[thick,navy,fill=navy,fill opacity=.13](6,3)--(-3,6)--(-3,-3)--cycle;\fill[navy](6,3) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=189.462] at (6,3) {$A$};\fill[navy](-3,6) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=306.87] at (-3,6) {$B$};\fill[navy](-3,-3) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=59.036] at (-3,-3) {$C$};
+\draw[thick,orange,fill=orange,fill opacity=.13](2,1)--(-1,2)--(-1,-1)--cycle;\fill[orange](2,1) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=150] at (2,1) {$A'$};\fill[orange](-1,2) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=280] at (-1,2) {$B'$};\fill[orange](-1,-1) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=90] at (-1,-1) {$C'$};
+\end{axis}\end{tikzpicture}}
+\exfig{Dilate $P(3,-1)$ by $k=-2$. The center is the origin.}{
+(-2(3),\;-2(-1)) & Multiply both by $-2$.\\
+P'(-6,2) & A negative $k$ puts the image on the other side of the center.}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.417cm,y=0.417cm,xmin=-7,xmax=5,ymin=-3,ymax=4,xtick distance=2,ytick distance=2,minor tick num=1,minor grid style={rulec!60},tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[side,dashed](3,-1)--(-6,2);
+\fill[navy](3,-1) circle[radius=1.7pt];\node[font=\scriptsize,text=navy,inner sep=2.5pt,anchor=135] at (3,-1) {$P$};
+\fill[orange](-6,2) circle[radius=1.7pt];\node[font=\scriptsize,text=orange,inner sep=2.5pt,anchor=270] at (-6,2) {$P'$};
+\end{axis}\end{tikzpicture}}
+
+\Needspace{7.6cm}\skill{Dilate from another center}
+\key{For center $(a,b)$: \; subtract the center, multiply by $k$, add the center back.
+\[(x,y)\to\bigl(a+k(x-a),\;b+k(y-b)\bigr)\]}
+\exfig{Dilate $P(3,2)$ by $k=3$. The center is $C(1,1)$.}{
+(3-1,\;2-1)=(2,1) & Subtract the center.\\
+(3\cdot2,\;3\cdot1)=(6,3) & Multiply by 3.\\
+(6+1,\;3+1)=(7,4) & Add the center back.}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.556cm,y=0.556cm,xmin=-1,xmax=8,ymin=-1,ymax=5,xtick distance=1,ytick distance=1,tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[side,dashed](1,1)--(7,4);
+\fill[side](1,1) circle[radius=1.7pt];\node[font=\scriptsize,text=side,inner sep=2.5pt,anchor=90] at (1,1) {$C$};
+\fill[navy](3,2) circle[radius=1.7pt];\node[font=\scriptsize,text=navy,inner sep=2.5pt,anchor=280] at (3,2) {$P$};
+\fill[orange](7,4) circle[radius=1.7pt];\node[font=\scriptsize,text=orange,inner sep=2.5pt,anchor=280] at (7,4) {$P'$};
+\end{axis}\end{tikzpicture}}
+\ex{Dilate $(6,8)$ by $k=\frac12$. The center is $(2,-4)$.}{
+(6-2,\;8-(-4))=(4,12) & Subtract the center.\\
+(2,6) & Multiply by $\frac12$.\\
+(2+2,\;6+(-4))=(4,2) & Add the center back.}
+\ex{Dilate $(5,2)$ by $k=4$. The center is $(3,1)$.}{
+(2,1)\to(8,4)\to(11,5) & Subtract the center. Multiply. Add the center.}
+\ex{A dilation with center $(1,2)$ and $k=2$ maps $P$ to $(9,10)$. Find $P$.}{
+(9-1,\;10-2)=(8,8) & Subtract the center.\\
+(4,4) & Go backward: divide by 2.\\
+(4+1,\;4+2)=(5,6) & Add the center back.}
+
+\skill{Scale factor, perimeter, and area}
+\key{Every length is multiplied by $k$. The perimeter is multiplied by $k$. The area is multiplied by $k^2$. For a negative $k$, use $|k|$ for lengths.}
+\ex{A segment of length 6 is dilated to a segment of length 15. Find $k$. Is it an enlargement or a reduction?}{
+\rule[-9pt]{0pt}{26pt}k=\dfrac{15}{6}=2.5 & Image over original.\\
+\text{enlargement} & $2.5>1$}
+\ex{A segment of length 20 is dilated to a segment of length 8. Find $k$. Is it an enlargement or a reduction?}{
+\rule[-9pt]{0pt}{26pt}k=\dfrac{8}{20}=0.4 \;\longrightarrow\;\text{reduction} & $0.4<1$}
+\ex{A photo 4 in by 6 in is enlarged. The short side is now 10 in. Find the long side.}{
+k=10\div4=2.5 & Image over original.\\
+2.5(6)=15\text{ in} & Same $k$ for both sides.}
+\ex{A rectangle is 4 by 7. Dilate it by $k=3$. Find the new sides, perimeter, and area.}{
+3(4)=12,\quad 3(7)=21 & New sides.\\
+P=2(12+21)=66 & Old perimeter 22. $22\times3=66$\\
+A=12(21)=252 & Old area 28. $28\times3^2=252$}
+\ex{A triangle has area 10 cm$^2$. It is dilated by $k=5$. Find the new area.}{
+10\cdot5^2=250\text{ cm}^2 & Area is multiplied by $k^2$.}
+\ex{A square with area 9 is dilated by $k=2$. A student writes: new area $=18$. What is wrong?}{
+9\cdot2^2=36 & Area is multiplied by $k^2$, not by $k$.\\
+\text{side }3\to6,\quad 6^2=36 & Check with the sides.}
+
+\story{vol3/16-104}{Volume 3, entry 104}
+\begin{practice}
+\pr{\raggedright{}Dilate $(3,6)$ by $k=\frac13$. Center: origin.}{$(1,2)$}
+\pr{\raggedright{}Dilate $(4,-1)$ by $k=5$. Center: origin.}{$(20,-5)$}
+\pr{\raggedright{}Dilate $(4,4)$ by $k=-1$. Center: origin.}{$(-4,-4)$}
+\pr{\raggedright{}Dilate $(-6,10)$ by $k=\frac12$. Center: origin.}{$(-3,5)$}
+\pr{\raggedright{}Dilate $\triangle ABC$ by $k=2$. Center: origin.\par\smallskip{\centering \begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.543cm,y=0.543cm,xmin=-3,xmax=4,ymin=-1,ymax=4,xtick distance=1,ytick distance=1,tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[thick,navy,fill=navy,fill opacity=.13](-2,1)--(2,1)--(1,3)--cycle;\fill[navy](-2,1) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=15.945] at (-2,1) {$A$};\fill[navy](2,1) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=158.199] at (2,1) {$B$};\fill[navy](1,3) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=243.435] at (1,3) {$C$};
+\end{axis}\end{tikzpicture}\par}}{$A'(-4,2)$, $B'(4,2)$, $C'(2,6)$}
+\pr{\raggedright{}Find the scale factor. The center is the origin.\par\smallskip{\centering \begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.475cm,y=0.475cm,xmin=-1,xmax=7,ymin=-1,ymax=7,xtick distance=1,ytick distance=1,tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[thick,navy,fill=navy,fill opacity=.13](1,1)--(2,1)--(2,2)--cycle;\fill[navy](1,1) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=380] at (1,1) {$A$};\fill[navy](2,1) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=150] at (2,1) {$B$};\fill[navy](2,2) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=290] at (2,2) {$C$};
+\draw[thick,orange,fill=orange,fill opacity=.13](3,3)--(6,3)--(6,6)--cycle;\fill[orange](3,3) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=26.565] at (3,3) {$A'$};\fill[orange](6,3) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=135] at (6,3) {$B'$};\fill[orange](6,6) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=243.435] at (6,6) {$C'$};
+\end{axis}\end{tikzpicture}\par}}{3}
+\pr{\raggedright{}Dilate $(5,3)$ by $k=2$. Center: $(1,1)$.}{$(9,5)$}
+\pr{\raggedright{}Dilate $(-2,7)$ by $k=3$. Center: $(0,4)$.}{$(-6,13)$}
+\pr{\raggedright{}Dilate $(9,1)$ by $k=\frac12$. Center: $(3,-5)$.}{$(6,-2)$}
+\pr{\raggedright{}A dilation with center $(2,1)$ and $k=3$ maps $P$ to $(8,10)$. Find $P$.}{$(4,4)$}
+\pr{\raggedright{}A length of 8 becomes 20. Find $k$. Enlargement or reduction?}{2.5; enlargement}
+\pr{\raggedright{}A length of 12 becomes 9. Find $k$. Enlargement or reduction?}{0.75; reduction}
+\pr{\raggedright{}A dilation has $k=1$. What happens to the figure?}{it does not change}
+\pr{\raggedright{}A rectangle 5 cm by 8 cm is dilated by $k=2$. Find the new perimeter and area.}{52 cm; 160 cm$^2$}
+\pr{\raggedright{}A figure has perimeter 18 m and area 20 m$^2$. It is dilated by $k=4$. Find the new perimeter and area.}{72 m; 320 m$^2$}
+\pr{\raggedright{}$\angle B=70^\circ$ in $\triangle ABC$. The triangle is dilated by $k=3$. Find $m\angle B'$.}{$70^\circ$}
+\end{practice}

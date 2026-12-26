@@ -1,0 +1,91 @@
+\topic{0.4}{Number Bonds, Fact Families and the Equals Sign}
+
+\begin{definitions}
+\defn{Number bond}{Two parts that make a whole. 6 and 4 is a bond to 10.}{}
+\defn{Fact family}{The four facts that use the same three numbers.}{}
+\defn{Equals sign ($=$)}{It means ``is the same as.'' Both sides have the same value.}{}
+\defn{Sum, difference}{The sum is the answer when you add. The difference is the answer when you subtract.}{}
+\end{definitions}
+
+\key{Adding and subtracting undo each other. Because $8+5=13$, we also know $13-5=8$. Use this to find a missing number and to check an answer.}
+
+\skill{Bonds to 10}
+\begin{center}\begin{tikzpicture}[x=.42cm,y=.42cm]
+\foreach \a/\b [count=\r from 0] in {1/9,2/8,3/7,4/6,5/5}{%
+\begin{scope}[shift={({mod(\r,3)*13.5},{-int(\r/3)*2.6})}]
+\foreach \x in {1,...,10}{\ifnum\x>\a\relax\draw[navy,thick] (\x,0) circle (.36);\else\fill[orange] (\x,0) circle (.38);\fi}
+\node[below,font=\small] at (5.5,-.45){$\a+\b=10$};\end{scope}}
+\end{tikzpicture}\end{center}
+\ex{Fill the box: \; $6+\square=10$}{
+6+4=10 & 6 and 4 is a bond to 10.\\
+\square=4 & The missing part is 4.}
+\ex{Fill the box: \; $30+\square=100$}{
+3+7=10,\text{ so }30+70=100 & The same bond, in tens\\
+\square=70 & The missing part is 70.}
+
+\skill{Adding and subtracting with ten}
+\ex{Add: \; $8+5$}{
+8+2=10 & Make ten first. 8 needs 2.\\
+10+3=13 & $5=2+3$. Add the 3 that is left.}
+\ex{Subtract: \; $15-7$}{
+15-5=10 & Go back to ten first.\\
+10-2=8 & $7=5+2$. Take away the other 2.\\
+8+7=15 & Check by adding.}
+\ex{Add: \; $42+35$}{
+{\renewcommand{\arraystretch}{1}\setlength{\arraycolsep}{2pt}\begin{array}[t]{@{}rcc@{}}&4&2\\+&3&5\\\hline &7&7\end{array}} & Ones: $2+5=7$ \newline Tens: $4+3=7$}
+\ex{Subtract: \; $68-25$}{
+{\renewcommand{\arraystretch}{1}\setlength{\arraycolsep}{2pt}\begin{array}[t]{@{}rcc@{}}&6&8\\-&2&5\\\hline &4&3\end{array}} & Ones: $8-5=3$ \newline Tens: $6-2=4$ \newline Check: $43+25=68$}
+
+\skill{Fact families}
+\exfig{Write the four facts for 8, 5 and 13.}{
+8+5=13 & Two ways to add\\
+5+8=13 & Turn it round. The sum is the same.\\
+13-5=8 & Two ways to subtract\\
+13-8=5 & Take away the other part.}{%
+\begin{tikzpicture}[scale=.8]
+\draw[thick,navy] (0,0)--(-1,-1.3) (0,0)--(1,-1.3);
+\foreach \p/\t in {{(0,0)}/13,{(-1,-1.3)}/8,{(1,-1.3)}/5}\node[circle,draw=navy,thick,fill=tint,minimum size=9mm,font=\bfseries] at \p {\t};
+\node[font=\scriptsize\sffamily,above] at (0,.6){whole};\node[font=\scriptsize\sffamily,below] at (0,-1.95){parts};
+\end{tikzpicture}}
+\ex{Use $5+3=8$ to find $50+30$ and $80-30$.}{
+50+30=80 & 5 tens and 3 tens are 8 tens.\\
+80-30=50 & 8 tens take away 3 tens}
+
+\skill{The equals sign}
+\ex{Fill the box: \; $12=5+\square$}{
+12-5=7 & 12 is the same as 5 and a part.\\
+\square=7 & Check: $5+7=12$}
+\exfig{Fill the box: \; $7=\square-9$}{
+7+9=16 & Adding undoes taking away.\\
+\square=16 & Check: $16-9=7$}{%
+\begin{tikzpicture}[scale=.85]
+\fill[navy] (0,0)--(-.3,-.6)--(.3,-.6)--cycle;\draw[very thick,navy] (-1.8,0)--(1.8,0);
+\node[draw=navy,fill=tint,anchor=south,minimum width=1cm] at (-1.2,.03){$7$};\node[draw=navy,fill=tint,anchor=south,minimum width=1cm] at (1.2,.03){$16-9$};
+\end{tikzpicture}}
+\ex{Is $5+4=3+6$ true?}{
+5+4=9,\quad 3+6=9 & Work out each side.\\
+\text{true} & Both sides are 9.}
+\ex{Fill the box: \; $5+\square=4+7$}{
+4+7=11 & Work out the full side first.\\
+11-5=6,\text{ so }\square=6 & Check: $5+6=11$}
+
+\world{Tokyo, Japan}{bullet-train}{One car of a bullet train has 100 seats. At the first stop, 70 seats are full. How many are empty? Then 20 more people sit down. How many seats are empty now?}{$70+30=100$, so 30 seats are empty. $30-20=10$, so 10 seats are empty now. Check: $90+10=100$.}
+\storynote{Robert Recorde of Wales invented the equals sign in 1557. He drew two lines of the same length because ``no two things can be more equal.''}{Shopkeepers count on to give change. For 70 out of 100 they think: 70 and 30 make 100.}
+
+\begin{practice}[3]
+\pr{$8+\square=10$}{2}
+\pr{$\square+5=10$}{5}
+\pr{$60+\square=100$}{40}
+\pr{$9+8$}{17}
+\pr{$17-9$}{8}
+\pr{$23+45$}{68}
+\pr{$79-34$}{45}
+\pr{Use $2+5=7$ to find $20+50$.}{70}
+\pr{Write the four facts for 6, 2 and 8.}{$6+2=8$, \; $2+6=8$, \; $8-2=6$, \; $8-6=2$}
+\pr{$15=8+\square$}{7}
+\pr{$14=\square-6$}{20}
+\pr{$\square+3=6+6$}{9}
+\pr{Is $7+5=6+8$ true?}{no; 12 is not 14}
+\pr{Amina has 56 beads. She gives away 22, then 13. How many are left?}{21 beads}
+\pr{Two numbers add to 20. Their difference is 4. What are they?}{12 and 8}
+\end{practice}

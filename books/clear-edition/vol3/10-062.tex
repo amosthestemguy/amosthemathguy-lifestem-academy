@@ -1,0 +1,111 @@
+\input{vol3/geotools}
+\topic{62}{Write and Graph Equations of Lines}
+
+\begin{definitions}
+\defn{$y$-intercept}{The $y$-value where a line crosses the $y$-axis. There, $x=0$.}{}
+\defn{$x$-intercept}{The $x$-value where a line crosses the $x$-axis. There, $y=0$.}{}
+\defn{Perpendicular bisector}{The line that passes through the midpoint of a segment and is perpendicular to it.}{}
+\end{definitions}
+
+\key{Find the slope. Find one point. Put them in $y-y_1=m(x-x_1)$ and solve for $y$.}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|l|l|l|}\hline
+\rowcolor{tint}\textbf{Form}&\textbf{Equation}&\textbf{What it shows}\\\hline
+Slope-intercept&$y=mx+b$&slope $m$, $y$-intercept $b$\\\hline
+Point-slope&$y-y_1=m(x-x_1)$&slope $m$, point $(x_1,y_1)$\\\hline
+Standard&$Ax+By=C$&quick to find both intercepts\\\hline
+Horizontal line&$y=k$&slope 0\\\hline
+Vertical line&$x=h$&slope undefined\\\hline
+\end{tabular}\end{center}
+
+\skill{Write the equation}
+\ex{Slope $2$, through $(1,4)$.}{
+y-y_1=m(x-x_1) & Point-slope form.\\
+y-4=2(x-1) & $m=2$, $x_1=1$, $y_1=4$.\\
+y-4=2x-2 & Distribute the 2.\\
+y=2x+2 & Add 4. Check: $2(1)+2=4$.}
+\ex{Slope $-3$, through $(0,4)$.}{
+y=-3x+4 & $(0,4)$ is on the $y$-axis, so $b=4$.}
+\ex{Through $(2,3)$ and $(6,5)$.}{
+\qf m=\frac{5-3}{6-2}=\frac24=\frac12 & Find the slope first.\\
+\qf y-3=\frac12(x-2) & Use one of the points.\\
+\qf y=\frac12x+2 & Distribute: $\frac12x-1$. Add 3.}
+\ex{Write the horizontal line and the vertical line through $(5,-3)$.}{
+\text{horizontal: } y=-3 & Every point has $y=-3$.\\
+\text{vertical: } x=5 & Every point has $x=5$.}
+\ex{A taxi costs \$3 to start and \$2 for each mile. Write the cost $y$ for $x$ miles. Find the cost for 7 miles.}{
+y=2x+3 & Slope: 2 per mile. Start: $b=3$.\\
+y=2(7)+3=\$17 & Put in $x=7$.}
+
+\skill{Parallel and perpendicular lines}
+\exfig{Through $(-2,5)$, parallel to $y=-3x+1$.}{
+m=-3 & Parallel: same slope.\\
+y-5=-3(x-(-2)) & Use the point $(-2,5)$.\\
+y-5=-3x-6 & Distribute.\\
+y=-3x-1 & Add 5.}{\begin{tikzpicture}\begin{axis}[qax,xmin=-5,xmax=5,ymin=-4,ymax=6]
+\addplot[domain=-1.67:1.67]{-3*x+1};\addplot[domain=-2.33:1,orange]{-3*x-1};\qpt{-2}{5}{left=3pt}{$(-2,5)$}\end{axis}\end{tikzpicture}}
+\exfig{Through $(6,1)$, perpendicular to $y=2x-4$.}{
+\qf m=-\frac12 & Negative reciprocal of 2.\\
+\qf y-1=-\frac12(x-6) & Use the point $(6,1)$.\\
+\qf y=-\frac12x+4 & Distribute: $-\frac12x+3$. Add 1.}{\begin{tikzpicture}\begin{axis}[qax,xmin=-2,xmax=8,ymin=-4,ymax=6]
+\addplot[domain=0:5]{2*x-4};\addplot[domain=-2:8,orange]{-.5*x+4};\qpt{6}{1}{above right}{$(6,1)$}\end{axis}\end{tikzpicture}}
+\ex{Through $(4,-1)$, parallel to $y=\dfrac12x+3$.}{
+\qf y+1=\frac12(x-4) & Same slope, $\frac12$.\\
+\qf y=\frac12x-3 & Distribute: $\frac12x-2$. Subtract 1.}
+\ex{Through $(4,-1)$, perpendicular to $y=\dfrac12x+3$.}{
+y+1=-2(x-4) & Negative reciprocal of $\frac12$ is $-2$.\\
+y=-2x+7 & Distribute: $-2x+8$. Subtract 1.}
+\ex{Through $(2,4)$, parallel to $3x-y=5$.}{
+y=3x-5,\quad m=3 & Solve for $y$ to see the slope.\\
+y-4=3(x-2) & Same slope, new point.\\
+y=3x-2 & Distribute: $3x-6$. Add 4.}
+\exfig{Find the perpendicular bisector of the segment from $(1,2)$ to $(7,10)$.}{
+\left(\tfrac{1+7}{2},\tfrac{2+10}{2}\right)=(4,6) & Midpoint.\\
+m=\tfrac{10-2}{7-1}=\tfrac86=\tfrac43 & Slope of the segment.\\
+m_\perp=-\tfrac34 & Negative reciprocal.\\
+y-6=-\tfrac34(x-4) & Through the midpoint.\\
+y=-\tfrac34x+9 & Distribute: $-\frac34x+3$. Add 6.}{\begin{tikzpicture}\begin{axis}[qax,xmin=-1,xmax=11,ymin=-1,ymax=11]
+\addplot[sharp plot]coordinates{(1,2)(7,10)};\addplot[domain=-1:11,orange]{-.75*x+9};\qpt{1}{2}{right=3pt}{$(1,2)$}\qpt{7}{10}{right=3pt}{$(7,10)$}\qpt{4}{6}{left=4pt}{$(4,6)$}\end{axis}\end{tikzpicture}}
+\ex{Through $(8,3)$, perpendicular to $y=4x-1$. A student uses $m=-4$. What is wrong?}{
+\qf m=-\frac14 & Change the sign \emph{and} flip it.\\
+\qf y-3=-\frac14(x-8) & Use the point $(8,3)$.\\
+\qf y=-\frac14x+5 & Distribute: $-\frac14x+2$. Add 3.}
+
+\skill{Graph the line}
+\exfig{Graph $y=2x-3$.}{
+b=-3:\ (0,-3) & Start at the $y$-intercept.\\
+\qf m=\frac21:\ \text{up }2,\text{ right }1 & Reach $(1,-1)$.\\
+(0,-3),\ (1,-1) & Draw the line through them.}{\begin{tikzpicture}\begin{axis}[qax,xmin=-4,xmax=5,ymin=-5,ymax=5]
+\addplot[domain=-1:4]{2*x-3};\qpt{0}{-3}{left=3pt}{$(0,-3)$}\qpt{1}{-1}{right=3pt}{$(1,-1)$}\end{axis}\end{tikzpicture}}
+\exfig{Graph $3x-2y=6$ with its intercepts.}{
+y=0:\ 3x=6,\ x=2 & $x$-intercept: $(2,0)$\\
+x=0:\ -2y=6,\ y=-3 & $y$-intercept: $(0,-3)$\\
+(2,0),\ (0,-3) & Draw the line through them.}{\begin{tikzpicture}\begin{axis}[qax,xmin=-4,xmax=6,ymin=-5,ymax=5]
+\addplot[domain=-1.33:5.33]{1.5*x-3};\qpt{2}{0}{below right}{$(2,0)$}\qpt{0}{-3}{left=3pt}{$(0,-3)$}\end{axis}\end{tikzpicture}}
+\exfig{Graph $y=-\dfrac12x+2$.}{
+b=2:\ (0,2) & Start at the $y$-intercept.\\
+\qf m=\frac{-1}{2}:\ \text{down }1,\text{ right }2 & Reach $(2,1)$.}{\begin{tikzpicture}\begin{axis}[qax,xmin=-4,xmax=6,ymin=-3,ymax=5]
+\addplot[domain=-4:6]{-.5*x+2};\qpt{0}{2}{above right}{$(0,2)$}\qpt{2}{1}{above right}{$(2,1)$}\end{axis}\end{tikzpicture}}
+\ex{Where does $y=-2x+8$ cross each axis?}{
+x=0:\ y=8 & $y$-intercept: $(0,8)$\\
+0=-2x+8,\ x=4 & $x$-intercept: $(4,0)$}
+
+\story{vol3/10-062}{Volume 3, entry 62}
+\begin{practice}
+\pr{Slope $3$, through $(0,2)$.}{$y=3x+2$}
+\pr{Slope $-2$, through $(3,1)$.}{$y=-2x+7$}
+\pr{Through $(1,2)$ and $(4,11)$.}{$y=3x-1$}
+\pr{Through $(-4,1)$ and $(4,7)$.}{$y=\frac34x+4$}
+\pr{Write the vertical line through $(-2,7)$.}{$x=-2$}
+\pr{Through $(1,6)$, parallel to $y=4x-3$.}{$y=4x+2$}
+\pr{Through $(3,2)$, perpendicular to $y=3x+5$.}{$y=-\frac13x+3$}
+\pr{Through $(-3,4)$, parallel to $2x+y=4$.}{$y=-2x-2$}
+\pr{Through $(2,-5)$, perpendicular to $y=-\dfrac25x+1$.}{$y=\frac52x-10$}
+\pr{Find the perpendicular bisector of the segment from $(0,1)$ to $(4,9)$.}{$y=-\frac12x+6$}
+\pr{A line is parallel to $5x-y=2$ and passes through $(1,8)$. Where does it cross the $y$-axis?}{$(0,3)$}
+\pr{Graph $y=x+2$. Give two points on the line.}{Line through $(0,2)$ and $(1,3)$}
+\pr{Graph $2x+3y=12$. Give both intercepts.}{Line through $(6,0)$ and $(0,4)$}
+\pr{Graph $y=-3x+4$. Give two points on the line.}{Line through $(0,4)$ and $(1,1)$}
+\end{practice}
+\qend

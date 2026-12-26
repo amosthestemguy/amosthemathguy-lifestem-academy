@@ -1,0 +1,103 @@
+\topic{5.6}{Solving Equations Graphically: Lines and Curves}
+
+\begin{definitions}
+\defn{Equation}{``A mathematical sentence that relates two equal expressions with an equal sign.''}{Archimedes Standards}
+\defn{Point of intersection}{A point where two graphs meet. It lies on both, so it fits both equations.}{}
+\defn{Tangent}{A straight line that touches a curve at one point and has the same direction as the curve there.}{}
+\end{definitions}
+
+\key{To solve $f(x)=g(x)$, draw $y=f(x)$ and $y=g(x)$ on the same axes. The answers are the \textbf{$x$-values} of the points where they meet.}
+
+\skill{Read the answers where the graphs meet}
+\exfig{The graphs of $y=x^2-2x-3$ and $y=x+1$ are drawn. Which equation do they solve? Find its solutions.}{
+x^2-2x-3=x+1 & At a meeting point the two $y$'s are equal.\\
+x^2-3x-4=0 & Make one side 0. This is the equation solved.\\
+(-1,0)\text{ and }(4,5) & Read where they meet.\\
+x=-1\text{ or }x=4 & Give the $x$-values only.\\
+\text{Check: }16-12-4=0 & Put in $x=4$.}{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6.8cm,xmin=-2.9,xmax=5.3,ymin=-5,ymax=7.4,xtick={-2,2,4},ytick={-4,-2,2,4,6},minor tick num=1]
+\addplot[domain=-2.2:4.3]{x^2-2*x-3};\addplot[orange,domain=-2.7:5.1]{x+1};\addplot[only marks,mark=*,mark size=1.8pt,black] coordinates{(-1,0)(4,5)};\node[font=\scriptsize,above left] at (axis cs:4,5){$(4,5)$};\node[font=\scriptsize,above left] at (axis cs:-.7,.1){$(-1,0)$};\end{axis}\end{tikzpicture}}
+\exfig{Draw $y=x^2$ and $y=x+2$. Use them to solve $x^2=x+2$.}{
+y=x^2\text{: }4,1,0,1,4 & For $x=-2$ to 2\\
+y=x+2\text{: }0,1,2,3,4 & For the same $x$'s\\
+(-1,1)\text{ and }(2,4) & Read where they meet.\\
+x=-1\text{ or }x=2 & \\
+(x+1)(x-2)=0 & Algebra gives the same.}{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6cm,xmin=-3.2,xmax=3.7,ymin=-1.2,ymax=6.4,xtick={-3,...,3},ytick={2,4,6},minor y tick num=1]
+\addplot[domain=-2.45:2.45]{x^2};\addplot[orange,domain=-3:3.6]{x+2};\addplot[only marks,mark=*,mark size=1.8pt,black] coordinates{(-1,1)(2,4)};\node[font=\scriptsize,left] at (axis cs:-1.05,1){$(-1,1)$};\node[font=\scriptsize,right] at (axis cs:2.1,3.8){$(2,4)$};\end{axis}\end{tikzpicture}}
+\ex{Find the points where $y=4-x^2$ and $y=x-2$ meet.}{
+4-x^2=x-2 & Put the two expressions equal.\\
+x^2+x-6=0 & Bring every term to one side.\\
+(x+3)(x-2)=0,\quad x=-3\text{ or }x=2 & \\
+y=-3-2=-5\text{ or }y=2-2=0 & Put each $x$ into the line.\\
+(-3,-5)\text{ and }(2,0) & A point needs both numbers.}
+
+\skill{Which line must be drawn?}
+\key{A curve is already drawn. Add the same terms to both sides of your equation until the left side \textbf{is} the curve. The right side is then the line to draw.}
+\ex{The curve $y=x^2-2x-3$ is drawn. Which line solves $x^2-3x-1=0$?}{
+x^2-3x-1=0 & The equation to solve\\
+\text{want: }x^2-2x-3 & The curve\\
+\text{add }x-2\text{ to both sides} & $-3x$ needs $+x$. \ $-1$ needs $-2$.\\
+x^2-2x-3=x-2 & Now the left side is the curve.\\
+\text{draw }y=x-2 & The right side is the line.}
+\ex{The curve $y=x^2-2x-3$ is drawn. Which line solves $x^2-4x-3=0$?}{
+\text{add }2x\text{ to both sides} & $-4x$ needs $+2x$. \ $-3$ is right already.\\
+x^2-2x-3=2x & \\
+\text{draw }y=2x & }
+\ex{The curve $y=x^2-2x-3$ is drawn. Which line solves $x^2-2x-8=0$?}{
+\text{add }5\text{ to both sides} & $-8$ needs $+5$.\\
+x^2-2x-3=5 & \\
+\text{draw }y=5 & A horizontal line}
+\ex{The curve $y=x^2+x-2$ is drawn. Which line solves $x^2-x-4=0$?}{
+\text{add }2x+2\text{ to both sides} & $-x$ needs $+2x$. \ $-4$ needs $+2$.\\
+x^2+x-2=2x+2 & \\
+\text{draw }y=2x+2 & }
+\exfig{Use the graph of $y=x^2-2x-3$ to solve $x^2-3x-1=0$, to 1 decimal place.}{
+y=x-2 & The line from Example 4\\
+x\approx -0.3 & First meeting point\\
+x\approx 3.3 & Second meeting point\\
+\text{sum }=3 & Check: the roots add to $-\frac{b}{a}=3$.}{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6.4cm,xmin=-2.7,xmax=4.7,ymin=-5,ymax=6.2,xtick={-2,...,4},ytick={-4,-2,2,4,6},minor tick num=1]
+\addplot[domain=-2.1:4.1]{x^2-2*x-3};\addplot[orange,domain=-2.4:4.6]{x-2};\addplot[only marks,mark=*,mark size=1.8pt,black] coordinates{(-.303,-2.303)(3.303,1.303)};\addplot[navy,dashed,thin] coordinates{(-.303,-2.303)(-.303,0)};\addplot[navy,dashed,thin] coordinates{(3.303,1.303)(3.303,0)};\end{axis}\end{tikzpicture}}
+
+\skill{How many solutions?}
+\begin{center}\small\begin{tikzpicture}\foreach \s/\f/\t in {0/x+1/two solutions,5/{2*x-1}/one solution (a tangent),10/{x/2-1.4}/no solution}{\begin{axis}[ctc,at={(\s cm,0)},width=4.6cm,height=4cm,xmin=-2.4,xmax=2.9,ymin=-2.4,ymax=4.6,xtick=\empty,ytick=\empty,grid=none]\addplot[domain=-2.1:2.1]{x^2};\addplot[orange,domain=-2.3:2.8]{\f};\end{axis}\node at (\s+1.5,-.35) {\t};}\end{tikzpicture}\end{center}
+\ex{Show that the line $y=2x$ touches the curve $y=x^2+1$. Where?}{
+x^2+1=2x & Put them equal.\\
+x^2-2x+1=0 & \\
+(x-1)^2=0 & A perfect square: one repeated root\\
+x=1,\quad y=2(1)=2 & \\
+\text{touches at }(1,2) & One meeting point: a tangent}
+\ex{How many solutions has $x^2=x-3$?}{
+x^2-x+3=0 & Make one side 0.\\
+b^2-4ac=1-12=-11 & The discriminant is negative.\\
+\text{no real solutions} & The line misses the curve.}
+\ex{The line $y=x+c$ touches the curve $y=x^2$. Find $c$.}{
+x^2-x-c=0 & Put them equal. Make one side 0.\\
+(-1)^2-4(1)(-c)=0 & Touching: the discriminant is 0.\\
+\rule[-12pt]{0pt}{31pt}1+4c=0,\quad c=-\dfrac{1}{4} & }
+\exfig{(WAEC style) The curve $y=x^2-4x+3$ is drawn. (a)~Which line solves $x^2-5x+4=0$? (b)~Draw it. Write down the solutions.}{
+\text{add }x-1 & $-5x$ needs $+x$. \ $4$ needs $-1$.\\
+x^2-4x+3=x-1 & \\
+\text{(a) }y=x-1 & \\
+\text{(b) }x=1\text{ or }x=4 & They meet at $(1,0)$ and $(4,3)$.}{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6cm,xmin=-1.3,xmax=5.7,ymin=-2.4,ymax=5.6,xtick={1,...,5},ytick={-2,2,4},minor y tick num=1]
+\addplot[domain=-.5:4.5]{x^2-4*x+3};\addplot[orange,domain=-1.1:5.5]{x-1};\addplot[only marks,mark=*,mark size=1.8pt,black] coordinates{(1,0)(4,3)};\end{axis}\end{tikzpicture}}
+
+\world{Aba, Nigeria}{running-shoe}{A shoemaker sells $x$ dozen pairs a week. The money taken is $y=12x-x^2$ and the cost is $y=2x+16$, both in thousands of naira. At which values of $x$ does the money taken equal the cost?}{$12x-x^2=2x+16$, so $x^2-10x+16=0$ and $(x-2)(x-8)=0$. The graphs meet at $x=2$ and $x=8$. Between 2 and 8 dozen pairs there is a profit.}
+\storynote{Omar Khayyam was a poet, astronomer and mathematician in Persia. About 1070 he solved equations with $x^3$ in them by drawing two curves, such as a circle and a parabola. The answer was a length read at the point where they cross.}{A business finds where its costs graph and its sales graph cross. That point is called the break-even point.}
+
+\begin{practice}
+\pr{Which line must be drawn on the graph of $y=x^2$ to solve $x^2=2x+3$?}{$y=2x+3$}
+\pr{Draw $y=x^2$ and $y=2x+3$. Solve $x^2=2x+3$.}{$x=-1$ or $x=3$}
+\pr{Find the points where $y=x^2$ meets $y=9$.}{$(-3,9)$ and $(3,9)$}
+\pr{Find the points where $y=x^2$ meets $y=x$.}{$(0,0)$ and $(1,1)$}
+\pr{Find the points where $y=x^2-1$ meets $y=x+1$.}{$(-1,0)$ and $(2,3)$}
+\pr{Find the points where $y=x^2-4x+5$ meets $y=2$.}{$(1,2)$ and $(3,2)$}
+\pr{Which line must be drawn on $y=x^2-2x-3$ to solve $x^2-2x-7=0$?}{$y=4$}
+\pr{Which line must be drawn on $y=x^2-2x-3$ to solve $x^2-5x-3=0$?}{$y=3x$}
+\pr{Which line must be drawn on $y=x^2-2x-3$ to solve $x^2-3x+1=0$?}{$y=x-4$}
+\pr{Which line must be drawn on $y=x^2+x-2$ to solve $x^2+3x-1=0$?}{$y=-2x-1$}
+\pr{Which line must be drawn on $y=2x^2-5x$ to solve $2x^2-6x+1=0$?}{$y=x-1$}
+\pr{How many solutions has $x^2=3x-5$?}{none}
+\pr{Show that $y=4x-4$ touches $y=x^2$. Where?}{$x^2-4x+4=(x-2)^2=0$, so at $(2,4)$}
+\pr{The line $y=2x+c$ touches the curve $y=x^2$. Find $c$.}{$c=-1$}
+\pr{(JAMB style) The graphs of $y=x^2-3x$ and $y=x+5$ meet at two points. Find the $x$-values.}{$x=-1$ or $x=5$}
+\pr{(WAEC style) Draw $y=x^2-3x-2$ for $x$ from $-2$ to 5. Use the line $y=x-1$ to solve $x^2-4x-1=0$, to 1 decimal place.}{$x\approx -0.2$ or $x\approx 4.2$}
+\end{practice}

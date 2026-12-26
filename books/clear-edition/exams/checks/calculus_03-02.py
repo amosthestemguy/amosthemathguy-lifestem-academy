@@ -1,0 +1,21 @@
+from _calc import *
+E(simplify(D(x**2*exp(3*x),x)-x*exp(3*x)*(2+3*x))==0,simplify(D(x*sqrt(4-x**2),x)-(4-2*x**2)/sqrt(4-x**2))==0,simplify(D(log(x**2/(x+1)),x)-2/x+1/(x+1))==0,near(-9.5*.4,-3.8))
+d=lambda q,s_,f:P(f'Differentiate ${q}$.',s_,D(f,x))
+d(r'y=x^3e^{2x}',r'x^2e^{2x}(3+2x)',x**3*exp(2*x));d(r'y=x\sin4x',r'\sin(4x)+4x\cos(4x)',x*sin(4*x));d(r'y=\dfrac{e^{3x}}{x}',r'\frac{e^{3x}(3x-1)}{x^2}',exp(3*x)/x);d(r'y=(x+1)(2x-3)^4','(2x-3)^3(10x+5)',(x+1)*(2*x-3)**4);d(r'y=x\ln(x^2+1)',r'\ln(x^2+1)+\frac{2x^2}{x^2+1}',x*log(x**2+1));d(r'y=e^{x\cos x}',r'e^{x\cos x}(\cos x-x\sin x)',exp(x*cos(x)));d(r'y=\ln(x\sqrt{x+1})',r'\frac1x+\frac{1}{2(x+1)}',log(x)+log(x+1)/2)
+Tb=r'\tb{5}{x&f(x)&f^{\prime}(x)&g(x)&g^{\prime}(x)\\\hline1&2&3&4&-1\\2&5&-2&1&6\\4&1&7&2&3}'
+f_={1:(2,3,4,-1),2:(5,-2,1,6),4:(1,7,2,3)}
+P('Problems 8 to 13 use this table.\\par '+Tb+r"\par $h(x)=f(g(x))$. Find $h'(1)$.",f_[f_[1][2]][1]*f_[1][3])
+P(r"$h(x)=g(f(x))$. Find $h'(1)$.",f_[f_[1][0]][3]*f_[1][1])
+P(r"$h(x)=f(g(x))$. Find $h'(4)$.",f_[f_[4][2]][1]*f_[4][3])
+P(r"$h(x)=\big(g(x)\big)^2$. Find $h'(4)$.",2*2*3)
+P(r"$h(x)=f(2x)$. Find $h'(2)$.",2*f_[4][1])
+P(r"$h(x)=x\,g(x^2)$. Find $h'(2)$.",f_[4][2]+2*f_[4][3]*4)
+M(r"$h(x)=f(x^3)$ and $f'(8)=5$. Then $h'(2)$ is",60,['5','15','40'],5*12)
+M(r"$h(x)=\sqrt{f(x)}$, $f(3)=16$, $f'(3)=-4$. Then $h'(3)$ is",-Q(4,8),['-2','\\frac12','4'])
+M(r"$h(x)=f(\sin x)$ and $f'(0)=9$. Then $h'(0)$ is",9,['0','1','-9'],9)
+M(r'$\Ddx\left(xe^{-x}\right)$ is',r'e^{-x}(1-x)',[r'e^{-x}(1+x)',r'-e^{-x}','-xe^{-x}'],D(x*exp(-x),x))
+M(r"$g(x)=\ln(f(x))$, $f(2)=3$, $f'(2)=12$. Then $g'(2)$ is",4,['\\frac{1}{3}','12','36'],Q(12,3))
+M(r"$f$ is a line through $(0,1)$ and $(2,7)$. $h(x)=f(f(x))$. Then $h'(5)$ is",9,['3','6','16'],9)
+M(r'$\Ddx\dfrac{x}{\sqrt{x^2+1}}$ at $x=0$ is',1,['0','\\frac12','-1'],D(x/sqrt(x**2+1),x).subs(x,0))
+M(r"$h(x)=x^2f(3x)$, $f(3)=4$, $f'(3)=-1$. Then $h'(1)$ is",2*4+3*-1,['7','-2','-6'])
+finish('03-02')

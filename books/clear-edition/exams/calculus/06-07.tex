@@ -1,0 +1,71 @@
+\input{exams/calculus/tools}\topic{6.7}{Antiderivatives}
+
+\begin{definitions}
+\defn{Antiderivative of $f$}{A function $F$ with $F'(x)=f(x)$.}{Antiderivative}
+\defn{Indefinite integral}{$\dint f(x)\,dx=F(x)+C$. All antiderivatives of $f$.}{}
+\defn{Constant of integration $C$}{Any number. The derivative of a constant is 0, so $F(x)+C$ has the same derivative.}{}
+\end{definitions}
+
+\key{$\dint x^n\,dx=\dfrac{x^{n+1}}{n+1}+C\ (n\ne-1)$, \ $\dint\dfrac1x\,dx=\ln|x|+C$, \ $\dint e^x\,dx=e^x+C$, \ $\dint a^x\,dx=\dfrac{a^x}{\ln a}+C$\\[3pt] $\dint\cos x\,dx=\sin x+C$, \ $\dint\sin x\,dx=-\cos x+C$, \ $\dint\sec^2x\,dx=\tan x+C$\\[3pt] $\dint\sec x\tan x\,dx=\sec x+C$, \ $\dint\csc^2x\,dx=-\cot x+C$, \ $\dint\dfrac{dx}{\sqrt{1-x^2}}=\arcsin x+C$, \ $\dint\dfrac{dx}{1+x^2}=\arctan x+C$}
+
+\skill{The power rule backward}
+\exfig{Find $\dint2x\,dx$ and check it.\tall}{
+x^2+C & Add 1 to the power, divide by the new power: $2\cdot\frac{x^2}2$. \\
+(x^2+C)'=2x & Check by differentiating. \\
+\text{many curves} & Each $C$ gives a curve. All have the same slope at the same $x$.}{\gr[ytick=\empty]{-2.4}{2.4}{-3.4}{5}{\addplot{x^2};\addplot[orange]{x^2+2};\addplot[side]{x^2-2};\lab[anchor=east]{-1.45,1.2}{$C=0$}\lab[orange,anchor=south]{0,2.35}{$C=2$}\lab[side,anchor=west]{.9,-2.1}{$C=-2$}}}
+\ex{Find $\dint(6x^2-4x+5)\,dx$.\tall}{
+6\cdot\fr{x^3}3-4\cdot\fr{x^2}2+5x+C & Term by term. The integral of 5 is $5x$. \\
+2x^3-2x^2+5x+C & }
+\ex{Find $\dint\left(\sqrt x+\dfrac{3}{x^2}-\dfrac4x\right)dx$.\tall}{
+x^{1/2}+3x^{-2}-\fr4x & Write powers first. \\
+\fr23x^{3/2}-3x^{-1}-4\ln|x|+C & $\frac1x$ is the only power that gives a logarithm.}
+
+\skill{Rewrite first}
+\ex{Find $\dint\dfrac{x^3+2x}{x^2}\,dx$ and $\dint(x+1)(x-3)\,dx$.\tall}{
+\dint\left(x+\fr2x\right)dx=\fr{x^2}2+2\ln|x|+C & Divide each term by $x^2$. \\
+\dint(x^2-2x-3)\,dx=\fr{x^3}3-x^2-3x+C & There is no product rule for integrals: multiply out.}
+
+\skill{Trig, exponential, inverse trig}
+\ex{Find $\dint(3\cos x-2\sin x+e^x)\,dx$.\tall}{
+3\sin x+2\cos x+e^x+C & $-2\cdot(-\cos x)=2\cos x$}
+\ex{Find $\dint\left(\sec^2x+\dfrac5{1+x^2}+2^x\right)dx$.\tall}{
+\tan x+5\arctan x+\fr{2^x}{\ln2}+C & }
+\ex{Find $\dint\tan^2x\,dx$ and $\dint\dfrac{1}{\cos^2x}\,dx$.\tall}{
+\dint(\sec^2x-1)\,dx=\tan x-x+C & Use the identity $\tan^2x=\sec^2x-1$. \\
+\dint\sec^2x\,dx=\tan x+C & }
+
+\skill{Find $C$}
+\ex{$f'(x)=3x^2-4$ and $f(2)=5$. Find $f(x)$.}{
+f(x)=x^3-4x+C &  \\
+8-8+C=5,\ C=5 & Put $x=2$. \\
+f(x)=x^3-4x+5 & }
+\ex{(Exam style) $f''(x)=6x$, $f'(1)=5$, $f(0)=2$. Find $f(2)$.}{
+f'(x)=3x^2+C,\ 3+C=5,\ C=2 & First step back \\
+f(x)=x^3+2x+K,\ K=2 & Second step back: a new constant \\
+f(2)=8+4+2=14 & }
+\world{Finding a height}{rocket}{A ball is thrown up at 48 ft/s from a height of 6 ft. Its acceleration is $-32$ ft/s$^2$. Find its height.}{$v(t)=-32t+48$, and $h(t)=-16t^2+48t+6$ feet. The two constants are the starting velocity and the starting height.}
+\storynote{Johann Bernoulli taught the rules of integration in lessons in Paris in 1691 and 1692. The word ``integral'' was first printed by his brother Jacob in 1690.}{Navigation systems start from acceleration and integrate twice to know where they are.}
+
+\begin{practice}
+\pr{Find $\dint(4x^3-6x+1)\,dx$\tall{}.}{$x^4-3x^2+x+C$}
+\pr{Find $\dint\sqrt[3]x\,dx$\tall{}.}{$\frac34x^{4/3}+C$}
+\pr{Find $\dint\left(\dfrac5x-\dfrac1{x^3}\right)\,dx$\tall{}.}{$5\ln|x|+\frac{1}{2x^2}+C$}
+\pr{Find $\dint(2x-1)^2\,dx$\tall{}.}{$\frac43x^3-2x^2+x+C$}
+\pr{Find $\dint\dfrac{x^2-3}{\sqrt x}\,dx$\tall{}.}{$\frac25x^{5/2}-6x^{1/2}+C$}
+\pr{Find $\dint(\sin x+\sec^2x)\,dx$\tall{}.}{$-\cos x+\tan x+C$}
+\pr{Find $\dint(4e^x-3^x)\,dx$\tall{}.}{$4e^x-\frac{3^x}{\ln3}+C$}
+\pr{Find $\dint\dfrac{2}{\sqrt{1-x^2}}\,dx$\tall{}.}{$2\arcsin x+C$}
+\pr{Find $\dint\csc^2x\,dx$\tall{}.}{$-\cot x+C$}
+\pr{Find $\dint\sec x\,(\sec x+\tan x)\,dx$\tall{}.}{$\tan x+\sec x+C$}
+\pr{$f'(x)=2x+\cos x$ and $f(0)=3$. Find $f(x)$.}{$x^2+\sin x+3$}
+\pr{$f'(x)=\dfrac6x$\tall{} and $f(1)=4$. Find $f(e)$.}{$10$}
+\pr{$f''(x)=12x^2$, $f'(0)=1$, $f(1)=5$. Find $f(x)$.}{$x^4+x+3$}
+\pr{$\dint\dfrac1{x^4}\,dx$\tall{} is \opts{$-\dfrac{4}{x^5}+C$}{$-\dfrac{1}{3x^3}+C$}{$\ln|x^4|+C$}{$-\dfrac{1}{5x^5}+C$}}{B}
+\pr{$\dint\sin x\,dx$\tall{} is \opts{$\sin x+C$}{$\dfrac{\sin^2x}{2}+C$}{$-\cos x+C$}{$\cos x+C$}}{C}
+\pr{$\dint5^x\,dx$\tall{} is \opts{$5^x+C$}{$\dfrac{5^{x+1}}{x+1}+C$}{$5^x\ln5+C$}{$\dfrac{5^x}{\ln5}+C$}}{D}
+\pr{$\dint\dfrac{3}{1+x^2}\,dx$\tall{} is \opts{$3\arctan x+C$}{$\dfrac{3}{x+x^3}+C$}{$3\arcsin x+C$}{$3\ln(1+x^2)+C$}}{A}
+\pr{$\dint\dfrac{x+1}{x}\,dx$\tall{} is \opts{$\ln|x|+C$}{$x+\ln|x|+C$}{$1-\dfrac{1}{x^2}+C$}{$\dfrac{x^2+2x}{x^2}+C$}}{B}
+\pr{\nofigure $F$ and $G$ are antiderivatives of the same $f$ on an interval, $F(1)=3$, $G(1)=8$. Then $G(4)-F(4)$ is \opts{$11$}{$0$}{$20$}{$5$}}{D. They differ by a constant.}
+\pr{$f'(x)=4x^3$ and $f(1)=6$. Then $f(2)$ is \opts{$21$}{$32$}{$22$}{$16$}}{A}
+\pr{$\dint\cot^2x\,dx$\tall{} is \opts{$-\csc^2x+C$}{$\dfrac{\cot^3x}{3}+C$}{$-\cot x-x+C$}{$\cot x-x+C$}}{C}
+\end{practice}

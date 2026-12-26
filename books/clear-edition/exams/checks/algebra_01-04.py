@@ -1,0 +1,30 @@
+from _alg import *
+import math
+rd=lambda v,d:f'{float(v):,.{d}f}'
+assert (-3)**4==81 and -3**4==-81 and abs((12.6-3.4)/(2.3*.8)-5)<1e-9 and rd(math.sqrt(45),3)=='6.708' and root(32,5)**3==8 and rd(log(20)/log(3),3)=='2.727' and rd(500*math.exp(.24),2)=='635.62'
+assert factorial(9)/factorial(4)/factorial(5)==126 and 3**3-6==21 and 2**3-4==4 and Rational(91,13)+2==9 and rd(Rational(94,3),2)=='31.33' and round(47*.67,2)==31.49 and 2**30==1073741824 and 3**20==3486784401 and rd(2400*1.035**7,2)=='3,053.47'
+D=lambda s,v,d:s.strip('$')==rd(v,d)
+def Q(q,s,v,d):P(q,s,D(s,v,d))
+P('Evaluate $(-5)^3$.','$-125$',(-5)**3)
+P('Evaluate $-2^6$.','$-64$',-2**6)
+Q(r'Evaluate $\dfrac{7.5+4.1}{3.2-1.7}$ to two decimal places.','7.73',11.6/1.5,2)
+Q(r'Find $\sqrt{83}$ to three decimal places.','9.110',math.sqrt(83),3)
+P('Find $81^{3/4}$.','27',root(81,4)**3)
+P('Find $125^{-2/3}$ as a fraction.',r'$\frac{1}{25}$',Rational(1,25))
+Q(r'Find $\log 350$ to three decimal places.','2.544',math.log10(350),3)
+Q(r'Find $\log_5 90$ to three decimal places.','2.796',math.log(90)/math.log(5),3)
+Q('Find $80e^{-0.3}$ to two decimal places.','59.27',80*math.exp(-.3),2)
+P(r'Find $\dfrac{10!}{7!\,3!}$.','120',binomial(10,3))
+P('Find $1.02^{36}$ to three decimal places.','2.040',rd(1.02**36,3)=='2.040')
+P(r'Find $\dfrac{5+\sqrt{13}}{2}$ to three decimal places.','4.303',rd((5+math.sqrt(13))/2,3)=='4.303')
+P('Between which two integers is $\\log 4{,}200$? Answer without a calculator.','3 and 4',1000<4200<10000)
+P('Which is greater, $5^{12}$ or $2^{28}$?','$2^{28}$',2**28>5**12)
+M('Which keys give $\\dfrac{8}{2+6}$?',r'$8\div(2+6)$',[r'$8\div2+6$',r'$(8\div2)+6$',r'$2+6\div8$'],'hand')
+M(r'Which is closest to $\sqrt{30}+\sqrt{20}$?','9.95',['7.07','50','10.95'],lambda s:abs(float(s)-(math.sqrt(30)+math.sqrt(20)))<.01)
+M('Which number is a solution of $2x^3-x^2=45$?','3',['5','$-3$','9'],lambda s:2*val(s)**3-val(s)**2==45)
+M(r'Which equals $\dfrac{x^2-4x}{x}$ for every $x\neq0$?','$x-4$',['$-4x$','$x^2-4$','$x-4x$'],(x**2-4*x)/x)
+M(r'A screen shows $\log_2 12\approx 3.585$. Which keys can give it?',r'$\ln 12\div\ln 2$',[r'$\ln 2\div\ln 12$',r'$\ln(12\div2)$',r'$\ln 12-\ln 2$'],lambda s:abs(float(eval({'$\\ln 12\\div\\ln 2$':'math.log(12)/math.log(2)','$\\ln 2\\div\\ln 12$':'math.log(2)/math.log(12)','$\\ln(12\\div2)$':'math.log(6)','$\\ln 12-\\ln 2$':'math.log(6)'}[s]))-3.585)<.001)
+M(r'Which is \emph{not} an exact answer for $x^2=3$, $x>0$?','1.732',[r'$\sqrt3$','$3^{1/2}$',r'$\frac{3}{\sqrt3}$'],'hand, equal choices','1.732 is rounded')
+M('Which is the greatest?','$4^{15}$',['$2^{29}$','$8^9$','$1{,}000^3$'],4**15==max(4**15,2**29,8**9,1000**3) and 4**15)
+M(r'Which value of $k$ makes $\dfrac{k+7}{k-2}=4$?','5',['3','$-5$','$\\frac{15}{4}$'],solve((k+7)/(k-2)-4,k)[0])
+finish('exams/algebra/01-04.tex',14)

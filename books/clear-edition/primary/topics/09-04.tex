@@ -1,0 +1,93 @@
+\providecommand{\mqparts}[5][.5]{\begin{tikzpicture}[font=\small]\foreach \i in {1,...,#2}{\ifnum\i>#3\def\kk{sun!75}\else\def\kk{sky!60}\fi\draw[navy,thick,fill=\kk] ({(\i-1)*#1},0) rectangle ++(#1,.6);}\draw[navy,decorate,decoration={brace,amplitude=4pt}] (0,.68)--({#2*#1},.68) node[midway,above=4pt] {#4};\node[below] at ({#2*#1/2},-.02) {#5};\end{tikzpicture}}
+\providecommand{\mqtl}[2]{\begin{tikzpicture}[font=\footnotesize]\xdef\bx{0}\draw[navy,thick] (0,.1)--(0,-.1) node[below] {#1};\foreach \l/\t/\e in {#2}{\pgfmathsetmacro{\nx}{\bx+\l}\draw[navy,thick] (\bx,0)--(\nx,0);\draw[orange,thick,-{Stealth}] (\bx,.12) to[bend left=45] node[midway,above] {\t} (\nx,.12);\draw[navy,thick] (\nx,.1)--(\nx,-.1) node[below] {\e};\xdef\bx{\nx}}\end{tikzpicture}}
+\topic{9.4}{Simple Interest}
+
+\cpa{Put 10 bottle tops in a row. Each top is {\naira}100. The bank adds 1 top every year. How many extra tops after 3 years?}{\mqparts[.4]{13}{10}{saved {\naira}1{,}000, then +1 each year}{3 yellow parts of {\naira}100}}{$10\%$ of $1{,}000=100$\par\vspace{7pt}{\large$3\times 100=300$}\par\vspace{7pt}interest {\naira}300}
+
+\begin{definitions}
+\defn{Principal (P)}{The money you save or borrow at the start.}{}
+\defn{Interest (I)}{Extra money paid for using someone's money. The bank pays you when you save. You pay when you borrow.}{}
+\defn{Rate (R) and time (T)}{The rate is the percent paid each year. The time is in years.}{}
+\defn{Amount}{The principal and the interest together.}{}
+\end{definitions}
+
+\key{Simple interest is the same every year: $I=\dfrac{P\times R\times T}{100}$. Amount $=P+I$.}
+
+\skill{Find the interest}
+\exfig{You save {\naira}2{,}000 at 5\% each year for 3 years. Find the simple interest.}{
+\rule[-15pt]{0pt}{36pt}\dfrac{5}{100}\times 2{,}000=100 & Interest for 1 year\\
+3\times 100=300 & The same for 3 years\\
+\text{{\naira}}300 & }{\barwhole{3/{\naira}2{,}000/sky!60,.75/100/sun!70,.75/100/sun!70,.75/100/sun!70}{after 3 years}}
+\exfig{Find the simple interest on {\naira}5{,}000 at 4\% for 2 years.}{
+\rule[-15pt]{0pt}{36pt}\dfrac{4}{100}\times 5{,}000=200 & Interest for 1 year\\
+2\times 200=400 & Two years\\
+\text{{\naira}}400 & }{\mqtl{start}{2.2/+{\naira}200/year 1,2.2/+{\naira}200/year 2}}
+\ex{Find the simple interest on {\naira}12{,}000 at 6\% for 3 years. Use the formula.}{
+\rule[-15pt]{0pt}{36pt}I=\dfrac{P\times R\times T}{100} & Write the formula.\\
+\rule[-15pt]{0pt}{36pt}=\dfrac{12{,}000\times 6\times 3}{100} & Put in $P=12{,}000$, $R=6$, $T=3$.\\
+=120\times 18 & $12{,}000\div 100=120$\\
+=2{,}160 & \\
+\text{{\naira}}2{,}160 & }
+\ex{Find the simple interest on \$600 at 5\% for 4 years.}{
+\rule[-15pt]{0pt}{36pt}I=\dfrac{600\times 5\times 4}{100} & Put in the numbers.\\
+=6\times 20=120 & $600\div 100=6$\\
+\$120 & }
+
+\skill{Find the amount}
+\exfig{{\naira}10{,}000 is saved at 6\% for 2 years. Find the amount at the end.}{
+\rule[-15pt]{0pt}{36pt}I=\dfrac{10{,}000\times 6\times 2}{100} & Find the interest first.\\
+=1{,}200 & \\
+10{,}000+1{,}200=11{,}200 & Principal and interest\\
+\text{{\naira}}11{,}200 & }{\barwhole{4.2/{\naira}10{,}000/sky!60,1.2/1{,}200/sun!70}{amount}\par\small(not to scale)}
+\ex{A farmer borrows {\naira}15{,}000 at 8\% for 3 years. How much must he pay back?}{
+\rule[-15pt]{0pt}{36pt}I=\dfrac{15{,}000\times 8\times 3}{100}=3{,}600 & Interest\\
+15{,}000+3{,}600=18{,}600 & He pays back the amount.\\
+\text{{\naira}}18{,}600 & }
+
+\skill{Months: change to years first}
+\exfig{Find the simple interest on {\naira}40{,}000 at 5\% for 6 months.}{
+\rule[-15pt]{0pt}{36pt}\dfrac{5}{100}\times 40{,}000=2{,}000 & Interest for 1 year\\
+\rule[-15pt]{0pt}{36pt}\dfrac{6}{12}=\dfrac{1}{2}\text{ year} & 6 of the 12 months\\
+2{,}000\div 2=1{,}000 & Half of a year's interest\\
+\text{{\naira}}1{,}000 & }{\mqparts[.44]{12}{6}{1 year = 12 months}{6 months is half}}
+\exfig{Find the simple interest on {\naira}20{,}000 at 8\% for 3 months.}{
+\rule[-15pt]{0pt}{36pt}\dfrac{8}{100}\times 20{,}000=1{,}600 & Interest for 1 year\\
+\rule[-15pt]{0pt}{36pt}\dfrac{3}{12}=\dfrac{1}{4}\text{ year} & 3 of the 12 months\\
+1{,}600\div 4=400 & A quarter of it\\
+\text{{\naira}}400 & }{\mqparts[.44]{12}{3}{1 year = 12 months}{3 months is a quarter}}
+
+\skill{Find the rate or the time}
+\ex{{\naira}5{,}000 earns {\naira}600 simple interest in 4 years. Find the rate.}{
+600\div 4=150 & Interest for 1 year\\
+\rule[-15pt]{0pt}{36pt}\dfrac{150}{5{,}000}\times 100=3 & As a percent of the principal\\
+3\%\text{ each year} & }
+\exfig{How long does it take {\naira}6{,}000 to earn {\naira}1{,}800 at 10\%?}{
+10\%\text{ of }6{,}000=600 & Interest for 1 year\\
+1{,}800\div 600=3 & How many years of {\naira}600?\\
+3\text{ years} & }{\mqtl{0}{1.5/{\naira}600/600,1.5/{\naira}600/1{,}200,1.5/{\naira}600/1{,}800}}
+\ex{How long does it take {\naira}100 to become {\naira}200 at 5\% simple interest?}{
+200-100=100 & Interest needed\\
+5\%\text{ of }100=5 & Interest for 1 year\\
+100\div 5=20\text{ years} & Any amount doubles in this time.}
+
+\sayit{Find one year's interest. Then multiply by the number of years.}
+\words{Rate \emph{each year}, \emph{per year} and \emph{per annum} (p.a.) all mean the same.}
+\world{Dhaka, Bangladesh}{sewing-needle}{Mina borrows 9{,}000 taka to buy a sewing machine. The rate is 4\% simple interest for 2 years. How much does she pay back?}{$I=\frac{9{,}000\times 4\times 2}{100}=720$ taka. She pays back $9{,}000+720=9{,}720$ taka.}
+\storynote{Clay tablets from old Babylon, in today's Iraq, show interest on loans of silver and barley. People were working out interest about 4{,}000 years ago.}{Banks pay interest on savings and ask for interest on loans.}
+\helper{Always ask, ``How much for one year?'' before using the formula. Usual mistake: using 6 months as $T=6$. It is half a year.}
+
+\begin{practice}
+\pr{Find the interest for 1 year, then for 4 years.\par\vspace{3pt}\mqparts[.5]{10}{9}{principal {\naira}3{,}000, rate 10\%}{yellow is 1 year's interest}}{{\naira}300, {\naira}1{,}200}
+\pr{How many months are yellow? What fraction of a year?\par\vspace{3pt}\mqparts[.44]{12}{8}{1 year}{}}{4 months, $\frac{1}{3}$ year}
+\pr{{\naira}1{,}000 at 5\% for 2 years. Find the interest.}{{\naira}100}
+\pr{{\naira}5{,}000 at 4\% for 3 years. Find the interest.}{{\naira}600}
+\pr{\$800 at 3\% for 5 years. Find the interest.}{\$120}
+\pr{{\naira}2{,}500 at 8\% for 5 years. Find the interest.}{{\naira}1{,}000}
+\pr{{\naira}6{,}000 at 5\% for 4 years. Find the amount.}{{\naira}7{,}200}
+\pr{{\naira}15{,}000 is borrowed at 6\% for 2 years. How much is paid back?}{{\naira}16{,}800}
+\pr{{\naira}30{,}000 at 4\% for 6 months. Find the interest.}{{\naira}600}
+\pr{{\naira}16{,}000 at 10\% for 3 months. Find the interest.}{{\naira}400}
+\pr{{\naira}10{,}000 earns {\naira}1{,}500 in 3 years. Find the rate.}{5\%}
+\pr{How long does it take {\naira}8{,}000 to earn {\naira}2{,}000 at 5\%?}{5 years}
+\pr{Tayo saves {\naira}50{,}000 at 6\% for 18 months. Find the amount.}{{\naira}54{,}500}
+\end{practice}

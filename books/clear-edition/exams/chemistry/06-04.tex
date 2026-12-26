@@ -1,0 +1,79 @@
+\input{exams/chemistry/macros}
+\topic{6.4}{Hess's Law and Heats of Formation}
+
+\begin{definitions}
+\defn{Hess's law}{If a reaction can be written as a sum of steps, its $\Delta H$ is the sum of the $\Delta H$ of the steps.}{}
+\defn{Standard heat of formation ($\Delta H\std_f$)}{$\Delta H$ when 1 mol of a compound forms from its elements in their standard states.}{}
+\defn{Heat of combustion}{$\Delta H$ when 1 mol of a substance burns completely in oxygen.}{}
+\end{definitions}
+
+\key{Turn an equation around: change the sign of $\Delta H$. Multiply an equation by a number: multiply $\Delta H$ by it.\\
+$\Delta H\std=\text{sum of }n\Delta H\std_f\text{(products)}-\text{sum of }n\Delta H\std_f\text{(reactants)}$. \; For an element, $\Delta H\std_f=0$.}
+
+{\small\begin{center}\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4.5pt}\begin{tabular}{|c|c|c|c|c|c|c|c|c|}\hline
+&\ce{H2O(l)}&\ce{H2O(g)}&\ce{CO2(g)}&\ce{CO(g)}&\ce{CH4(g)}&\ce{C3H8(g)}&\ce{NH3(g)}&\ce{NO(g)}\\\hline
+$\Delta H\std_f$ (kJ/mol)&$-285.8$&$-241.8$&$-393.5$&$-110.5$&$-74.8$&$-103.8$&$-46.1$&$90.3$\\\hline\end{tabular}\end{center}}
+
+\skill{Hess's law}
+\exwfig{(1) \ce{C + O2 -> CO2}, $\Delta H=-393.5$ kJ. (2) \ce{CO + 1/2O2 -> CO2}, $\Delta H=-283.0$ kJ. Find $\Delta H$ for \ce{C + 1/2O2 -> CO}.}{
+Keep (1): $-393.5$ & The goal has C on the left, and so has (1).\\
+Turn (2) around: $+283.0$ & The goal has CO on the right.\\
+Add: \ce{CO2} cancels. & \ce{O2}: $1-\frac12=\frac12$\\
+$-393.5+283.0=-110.5$ kJ & The picture shows the same two paths.}{\begin{tikzpicture}[font=\scriptsize]\draw[-Stealth] (0,0)--(0,3.2) node[midway,above,rotate=90]{$H$};\draw[thick,navy] (.3,2.8)--(3.8,2.8) node[midway,above]{\ce{C + O2}};\draw[thick,navy] (1.8,1.95)--(3.8,1.95);\node[below] at (2.35,1.95){\ce{CO + 1/2O2}};\draw[thick,navy] (.3,.3)--(3.8,.3) node[midway,below]{\ce{CO2}};\draw[-Stealth,orange,thick] (.8,2.8)--(.8,.32) node[pos=.75,right]{$-393.5$};\draw[-Stealth,orange,thick] (3.5,2.8)--(3.5,1.97) node[midway,left]{?};\draw[-Stealth,orange,thick] (3.5,1.95)--(3.5,.32) node[pos=.65,left]{$-283.0$};\end{tikzpicture}}
+\ex{(1) \ce{N2 + O2 -> 2NO}, $\Delta H=+180.6$ kJ. (2) \ce{2NO + O2 -> 2NO2}, $\Delta H=-114.2$ kJ. Find $\Delta H$ for \ce{N2 + 2O2 -> 2NO2}.}{
+(1)+(2)\text{: }\ce{N2 + 2O2 -> 2NO2} & \ce{2NO} is on both sides and cancels.\\
+180.6-114.2=+66.4\un{kJ} & }
+\ex{(1) \ce{2H2 + O2 -> 2H2O(l)}, $-571.6$ kJ. (2) \ce{C + O2 -> CO2}, $-393.5$ kJ. (3) \ce{CH4 + 2O2 -> CO2 + 2H2O(l)}, $-890.3$ kJ. Find $\Delta H$ for \ce{C + 2H2 -> CH4}.}{
+(2)\text{ as it is: }{-393.5} & C is on the left.\\
+(1)\text{ as it is: }{-571.6} & \ce{2H2} is on the left.\\
+(3)\text{ turned around: }{+890.3} & \ce{CH4} must be on the right.\\
+\Delta H=-74.8\un{kJ} & \ce{O2}, \ce{CO2} and \ce{H2O} all cancel.}
+
+\skill{Heats of formation}
+\exw{Write the formation equation of \ce{C2H5OH(l)}. What is $\Delta H\std_f$ of \ce{O2(g)}?}{
+\ce{2C(s) + 3H2(g) + 1/2O2(g) -> C2H5OH(l)} & Elements on the left. Exactly 1 mol of the compound on the right.\\
+0 & \ce{O2(g)} is already an element in its standard state. \ce{O(g)} and \ce{O3(g)} are not 0.}
+\ex{Find $\Delta H\std$ for \ce{CH4 + 2O2 -> CO2 + 2H2O(l)}.}{
+\text{products: }(-393.5)+2(-285.8)=-965.1 & Multiply each value by its coefficient.\\
+\text{reactants: }(-74.8)+2(0)=-74.8 & \ce{O2} is 0.\\
+\Delta H\std=-965.1-(-74.8)=-890.3\un{kJ} & Products minus reactants}
+\ex{Find $\Delta H\std$ for \ce{4NH3 + 5O2 -> 4NO + 6H2O(g)}.}{
+4(90.3)+6(-241.8)=-1089.6 & Products\\
+4(-46.1)+0=-184.4 & Reactants\\
+-1089.6+184.4=-905.2\un{kJ} & }
+\ex{(Exam style) \ce{C3H8 + 5O2 -> 3CO2 + 4H2O(l)} has $\Delta H\std=-2219.9$ kJ. Show how to find $\Delta H\std_f$ of propane.}{
+3(-393.5)+4(-285.8)-x=-2219.9 & $x$ is the unknown value.\\
+-2323.7-x=-2219.9 & \\
+x=-103.8\un{kJ/mol} & It agrees with the table.}
+
+\skill{Compare the methods}
+\exw{(Exam style) Which method is best for a reaction in solution: bond energies or heats of formation?}{
+Heats of formation & Bond energies are for gases only, and they are averages. Heats of formation are measured for each substance and state.}
+
+\world{Hydrogen buses in Iceland}{bus}{\ce{H2 + 1/2O2 -> H2O(g)}. Find the heat from 1.00 kg of \ce{H2}.}{$\Delta H\std=-241.8$ kJ for 1 mol. $\cf{1000}{2.016}=496$ mol. $496\times241.8=1.20\ten{5}$ kJ.}
+\storynote{Germain Hess was born in Geneva and worked in Russia. In 1840 he found that the heat of a reaction is the same in one step or in many. It was an early case of the law of energy conservation.}{Some reactions are too slow or too dangerous to measure. Hess's law gives their $\Delta H$ from safer ones.}
+
+\begin{practice}
+\pr{\cex{A -> B}, $+30$ kJ. \cex{B -> C}, $-70$ kJ. Find $\Delta H$ for \cex{A -> C}.}{$-40$ kJ}
+\pr{Use problem 1 to find $\Delta H$ for \cex{2C -> 2A}.}{$+80$ kJ}
+\pr{\ce{S + O2 -> SO2}, $-296.8$ kJ. \ce{2SO2 + O2 -> 2SO3}, $-197.8$ kJ. Find $\Delta H$ for \ce{2S + 3O2 -> 2SO3}.}{$-791.4$ kJ}
+\pr{Use $\Delta H\std_f$ to find $\Delta H\std$ for \ce{2CO + O2 -> 2CO2}.}{$-566.0$ kJ}
+\pr{Use $\Delta H\std_f$ to find $\Delta H\std$ for \ce{H2O(l) -> H2O(g)}.}{$+44.0$ kJ}
+\pr{Use $\Delta H\std_f$ to find $\Delta H\std$ for \ce{CH4 + H2O(g) -> CO + 3H2}.}{$+206.1$ kJ}
+\pr{Use $\Delta H\std_f$ to find $\Delta H\std$ for \ce{N2 + 3H2 -> 2NH3}.}{$-92.2$ kJ}
+\pr{Write the formation equation of \ce{CaCO3(s)}.}{\ce{Ca(s) + C(s) + 3/2O2(g) -> CaCO3(s)}}
+\pr{What is $\Delta H\std_f$ of \ce{Fe(s)}?}{0}
+\pr{\ce{2Fe + 3/2O2 -> Fe2O3}, $-824.2$ kJ. \ce{2Al + 3/2O2 -> Al2O3}, $-1675.7$ kJ. Find $\Delta H$ for \ce{2Al + Fe2O3 -> Al2O3 + 2Fe}.}{$-851.5$ kJ}
+\pr{\ce{C2H4 + 3O2 -> 2CO2 + 2H2O(l)} has $\Delta H\std=-1410.9$ kJ. Find $\Delta H\std_f$ of \ce{C2H4}.}{$+52.3$ kJ/mol}
+\pr{How much heat comes from burning 8.02 g of \ce{CH4}, if $\Delta H=-890.3$ kJ/mol?}{445 kJ}
+\pr{Which has $\Delta H\std_f=0$? \opts{\ce{N2(g)}}{\ce{O3(g)}}{\ce{N(g)}}{\ce{NO(g)}}}{A}
+\pr{Which is a formation equation? \opts{\ce{CO + 1/2O2 -> CO2}}{\ce{2H2 + O2 -> 2H2O}}{\ce{H2 + 1/2O2 -> H2O}}{\ce{H+ + OH- -> H2O}}}{C: 1 mol from the elements}
+\pr{To use Hess's law you may \optsl{add only two equations}{change the formulas}{leave out a reactant}{turn equations around and multiply them}}{D}
+\pr{An equation is divided by 2. Its $\Delta H$ \opts{stays the same}{is divided by 2}{changes sign}{is squared}}{B}
+\pr{Hess's law works because enthalpy is \optsl{measured at 0 K}{the same as heat in every process}{a state function}{always negative}}{C}
+\pr{$\Delta H\std_f$ of a compound is $+90$ kJ/mol. Making it from its elements \opts{is impossible}{takes in heat}{gives out heat}{needs no energy}}{B}
+\pr{\cex{A + B -> C} has $-100$ kJ and \cex{C + B -> D} has $-50$ kJ. For \cex{A + 2B -> D}, $\Delta H$ is \opts{$+50$ kJ}{$-50$ kJ}{$-150$ kJ}{$-200$ kJ}}{C}
+\pr{\ce{P -> Q} is exothermic. On an enthalpy diagram, Q is \opts{level with P}{above P}{at zero}{below P}}{D}
+\pr{Which value would you look up to find the heat of \ce{CO2(g) -> CO2(aq)}? \optsl{heats of formation of both states}{the specific heat of water}{the molar mass}{the \ce{C=O} bond energy}}{A: the bonds in \ce{CO2} do not change}
+\pr{For \ce{2NO -> N2 + O2}, $\Delta H\std$ is \opts{$+180.6$ kJ}{$+90.3$ kJ}{$-90.3$ kJ}{$-180.6$ kJ}}{D: $0-2(90.3)$}
+\end{practice}

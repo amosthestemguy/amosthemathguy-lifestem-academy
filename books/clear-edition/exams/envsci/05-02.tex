@@ -1,0 +1,81 @@
+\input{exams/envsci/env}
+\topic{5.2}{Forests}
+
+\begin{definitions}
+\defn{Clearcutting}{Cutting all the trees in an area at one time.}{}
+\defn{Selective cutting}{Cutting only some trees and leaving the rest.}{}
+\defn{Deforestation}{Forest is cleared and the land is put to another use.}{}
+\defn{Prescribed burn}{A small, planned fire that removes dead wood before it can feed a large fire.}{}
+\defn{Sustainable forestry}{Taking wood no faster than the forest can grow it back, while soil, water and wildlife stay healthy.}{}
+\end{definitions}
+
+\key{A forest holds soil, cools streams, stores carbon and shelters life. We need wood too. The question is not only \emph{whether} to cut, but \textbf{how, where and how fast}.}
+
+\skill{Ways to cut}
+\bfig[.46]{Compare the three plans. What does each gain and give up?}{
+Clearcut: cheap, fast & Bare soil erodes. Streams warm. Later all trees have the same age.\\
+Strip cut: one band at a time & Trees beside the strip drop seeds. It costs more time.\\
+Selective cut: a few trees & Soil and shade stay. It costs most, and roads are still needed.}{\begin{tikzpicture}[scale=.72]\foreach \X/\n in {0/clearcut,3.1/strip,6.2/selective}{\draw[navy,fill=c14!15](\X,0)rectangle(\X+2.7,2.7);\node[lb] at (\X+1.35,-.35){\n};}\foreach \x in {.25,.7,...,2.6}\foreach \y in {.25,.7,...,2.6}{\pgfmathparse{\x<.8||\y>2.3?1:0}\ifnum\pgfmathresult=1 \fill[c6](\x,\y)circle(.17);\else\fill[c14!70](\x,\y)circle(.06);\fi\pgfmathparse{\x>.9&&\x<1.8?1:0}\ifnum\pgfmathresult=1 \fill[c14!70](\x+3.1,\y)circle(.06);\else\fill[c6](\x+3.1,\y)circle(.17);\fi\fill[c6](\x+6.2,\y)circle(.17);}\foreach \x/\y in {.7/.7,1.6/.25,2.05/1.6,.25/2.05,1.15/1.6,2.5/2.5}{\fill[c14!15](\x+6.2,\y)circle(.19);\fill[c14!70](\x+6.2,\y)circle(.06);}\end{tikzpicture}}
+\bx{All trees beside a stream are cut. Follow the chain of effects on trout.}{
+No shade: the water warms. & Trees blocked the sunlight.\\
+Warm water holds less oxygen. & Trout need cold water with much oxygen.\\
+Mud washes in. & Roots no longer hold the bank. Mud covers the eggs.\\
+Fewer trout & }
+\bx{Give two reasons why a company might choose clearcutting.}{
+It costs least for each log. & Machines work in one place.\\
+Some trees, such as Douglas fir, need full sun to grow. & Their seedlings do well in open ground.}
+\bx{Name four effects of clearing a tropical forest for cattle.}{
+Species lose habitat. & \\ Soil erodes and loses nutrients. & \\ \ce{CO2} goes up. & Burning releases carbon, and the trees no longer take it in.\\ Less rain may fall. & Trees put water vapor in the air.}
+
+\skill{Rates and percent}
+\ex{A country had 24 million hectares of forest in 2000 and 21 million in 2020. Find the percent lost.}{
+\fs\dfrac{24-21}{24}\times100 & Change over the starting value\\ =12.5\% & In 20 years}
+\ex{A forest of 6000 hectares grows 5 m$^3$ of wood per hectare a year. A mill cuts 24{,}000 m$^3$ a year. Is this sustainable?}{
+6000\times5=30{,}000\un{m}^3 & Growth each year\\
+24{,}000<30{,}000 & The cut is less than the growth.\\
+\text{Yes, for wood} & Check soil, streams and wildlife as well.}
+\ex{Trees take 40 years to grow. How many hectares of that forest can be cut each year so that it never runs out?}{
+6000\div40=150\un{hectares} & After 40 years, the first part is ready again.}
+
+\skill{Fire}
+\bfig[.42]{Two forests burned. One had small planned fires every ten years. Read the bars.}{
+No planned fires: 88\% of trees died & Dead wood piled up. Flames reached the tree tops.\\
+With planned fires: 15\% died & There was little fuel, so the fire stayed low.\\
+Small fires can prevent great ones. & Some pines even need heat to open their cones.}{\begin{tikzpicture}\begin{axis}[esb,width=5.4cm,height=4.2cm,ylabel={trees killed (\%)},ymax=100,xtick={1,2},xticklabels={none,every 10 yr},xlabel={planned fires},xmin=.4,xmax=2.6,bar width=20pt]\addplot[fill=c0!55,draw=c0]coordinates{(1,88)(2,15)};\end{axis}\end{tikzpicture}}
+\bx{(Exam style) A town next to a dry forest fears wildfire. Propose two steps and one trade-off for each.}{
+Prescribed burns in cool, damp weeks & Trade-off: smoke bothers people with asthma.\\
+Clear brush for 30 m around homes & Trade-off: work every year, and less shade.}
+
+\fixes{Forests are cut faster than they grow}{
+Replant, with several native species. & Seedlings need care. Mixed forests are slower to harvest.\\
+Buy wood with a label from a trusted checker. & It can cost more. Checks can miss some illegal logs.\\
+Reuse wood and recycle paper. & Paper fibers get shorter each time, so some new fiber is needed.\\
+Give local people rights to their forest. & Governments must give up some control and settle claims.}
+\world{Nepal's community forests}{evergreen-tree}{In the 1970s and 1980s hills in Nepal were losing trees. The government then handed many forests to groups of villagers. They set rules for firewood and grass, and share the money. What changed?}{Tree cover in Nepal went from about one quarter of the land in the 1990s to over 40\% now. Groups must hold meetings and guard the forest, and poor families need a fair share of the firewood.}
+\storynote{In 1977 Wangari Maathai of Kenya began the Green Belt Movement. Women were paid a little for each tree that lived. The movement has planted tens of millions of trees. In 2004 she won the Nobel Peace Prize.}{Tree planting now goes on in many countries. The best projects count the trees that live, not only the ones planted.}
+
+\begin{practice}
+\pr{What do we call cutting every tree in an area at one time?}{clearcutting}
+\pr{Which cutting method disturbs the soil least: clearcut or selective?}{selective cutting}
+\pr{What do we call a small planned fire?}{a prescribed burn}
+\pr{Does stream water get warmer or colder when shade trees are cut?}{warmer}
+\pr{A region had 800 km$^2$ of forest and now has 600 km$^2$. Find the percent lost.}{25\%}
+\pr{A forest of 900 hectares grows 4 m$^3$ per hectare a year. What is the largest sustainable yearly cut?}{3600 m$^3$}
+\pr{Trees take 50 years to grow on 2000 hectares. How many hectares can be cut each year?}{40 hectares}
+\pr{A park plants 5000 trees, and 3200 are alive after 5 years. What percent lived?}{64\%}
+\pr{Name two ways that forests affect the water cycle.}{They slow runoff and add vapor by transpiration.}
+\pr{Why does stopping all small fires make a large fire more likely?}{Dead wood piles up as fuel.}
+\pr{Name one kind of place where clearcutting does the most harm.}{a steep slope (or beside a stream)}
+\pr{Give one reason to grow timber on a tree farm and one drawback.}{reason: fast wood that spares wild forest; drawback: few species live there}
+\pr{The first effect of clearcutting a steep slope is usually \opts{cooler streams}{more soil erosion}{more shade}{more nitrogen fixation}}{B}
+\pr{Cutting forests raises \ce{CO2} in the air because \opts{trees breathe out only oxygen}{soil makes more ozone}{rain removes less nitrogen}{less photosynthesis takes place}}{D}
+\pr{Which plan gives wood and keeps the most habitat? \opts{turning the land into pasture}{clearcutting in one year}{selective cutting with stream strips left}{burning the forest first}}{C}
+\pr{A forest grows 12{,}000 m$^3$ a year and 15{,}000 m$^3$ is cut each year. The cut is \opts{3000 m$^3$ above the sustainable level}{sustainable}{3000 m$^3$ below it}{27{,}000 m$^3$ above it}}{A}
+\pr{Prescribed burns are done in cool, damp weather so that \opts{all trees burn}{smoke goes to the town}{the fire stays small}{seeds are destroyed}}{C}
+\pr{A tree farm with one species has a higher risk of \opts{too much genetic diversity}{too many bird species}{flooding by the sea}{loss to a single pest}}{D}
+\pset{3}{Two valleys were studied.\intab{lcc}{valley&clearcut&uncut\\\midrule mud in stream (mg/L)&240&30\\ summer water ($^\circ$C)&22&15\\ stream insects (kinds)&9&27}}
+\pr{Mud in the clearcut valley's stream is how many times that in the uncut one? \opts{4}{7}{8}{210}}{C}
+\pr{The uncut valley serves as the \opts{control}{hypothesis}{dependent variable}{independent variable}}{A}
+\pr{Which step would lower both the mud and the heat? \opts{removing the insects}{leaving trees along the stream}{building a wider road}{cutting the uncut valley too}}{B}
+\pr{A paper cup label says the wood came from a certified forest. This means that \opts{the forest has only one species}{the cup can be reused 100 times}{no trees were used}{a group checked how the forest is cut}}{D}
+\end{practice}

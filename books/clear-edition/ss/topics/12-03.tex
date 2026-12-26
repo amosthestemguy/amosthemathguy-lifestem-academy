@@ -1,0 +1,92 @@
+\input{ss/figs-11-13.tex}\topic{12.3}{Cumulative Frequency, Quartiles and Percentiles}
+
+\begin{definitions}
+\defn{Cumulative frequency}{A running total: the number of values up to the end of each class.}{}
+\defn{Ogive}{The cumulative frequency curve. Plot each total at the \textbf{upper class boundary}.}{}
+\defn{Quartiles}{Three values that cut the ordered data into four equal parts: the lower quartile $Q_1$, the median and the upper quartile $Q_3$.}{}
+\defn{Percentile}{The $P$th percentile has $P\%$ of the data below it. The median is the 50th percentile.}{}
+\defn{Interquartile range}{$Q_3-Q_1$, the spread of the middle half. Half of it is the \textbf{semi-interquartile range}.}{}
+\end{definitions}
+
+\key{For $N$ values, look for position $\frac{N}{4}$ for $Q_1$, $\frac{N}{2}$ for the median, $\frac{3N}{4}$ for $Q_3$ and $\frac{P}{100}N$ for the $P$th percentile.\\[4pt]
+$\text{Estimate}=L+\left(\dfrac{\text{position}-F}{f}\right)c$, as for the median.}
+
+\skill{The table and the curve}
+\exfig{The marks of 60 students are shown. Make a cumulative frequency table and draw the ogive.\\[3pt]\zctab{5}{Marks&1--10&11--20&21--30&31--40&41--50\\\hline$f$&5&12&18&15&10}}{
+5 & Up to 10.5\\
+5+12=17 & Up to 20.5\\
+17+18=35 & Up to 30.5\\
+35+15=50 & Up to 40.5\\
+50+10=60 & Up to 50.5. The last total must be $N$.\\
+\text{Plot }(0.5,0),\,(10.5,5) & Start at 0. Plot at the upper boundaries, never at the middle.}{\zcogive{0}{54}{64}{0.5,10.5,20.5,30.5,40.5,50.5}{0,10,20,30,40,50,60}{Marks}{(.5,0)(10.5,5)(20.5,17)(30.5,35)(40.5,50)(50.5,60)}{}}
+\ex{Use the table in Example 1. How many students scored more than 30.5 marks? What percentage is this?}{
+60-35=25 & 35 students scored up to 30.5.\\
+\fr{25}{60}\times 100\%\approx 41.7\% & }
+\ex{There are 200 values. At what positions are $Q_1$, the median, $Q_3$ and the 90th percentile?}{
+\fr{200}{4}=50,\quad \fr{200}{2}=100 & $Q_1$ and the median\\
+\fr{3\times 200}{4}=150,\quad \fr{90}{100}\times 200=180 & $Q_3$ and the 90th percentile}
+
+\skill{Reading the ogive}
+\exfig{Use the ogive to estimate the median and the quartiles.}{
+\tfrac{60}{2}=30 & Go across from 30 to the curve, then down.\\
+\text{Median}\approx 28 & \\
+\tfrac{60}{4}=15 & Across from 15, then down\\
+Q_1\approx 19 & \\
+\tfrac{3\times 60}{4}=45 & Across from 45, then down\\
+Q_3\approx 37 & }{\zcogive{0}{54}{64}{10.5,20.5,30.5,40.5,50.5}{0,15,30,45,60}{Marks}{(.5,0)(10.5,5)(20.5,17)(30.5,35)(40.5,50)(50.5,60)}{\foreach\p/\q in{18.83/15,27.72/30,37.17/45}{\edef\zz{\noexpand\draw[orange,dashed,thick,-Stealth](axis cs:0,\q)--(axis cs:\p,\q)--(axis cs:\p,0);}\zz}}}
+
+\skill{Working the values out}
+\ex{Calculate the median of the marks in Example 1.}{
+\fr{60}{2}=30 & Position of the median\\
+5,\ 17,\ 35 & Values 18 to 35 are in the class 21--30.\\
+L=20.5,\ F=17,\ f=18,\ c=10 & Lower boundary, total before, frequency, width\\
+20.5+\left(\fr{30-17}{18}\right)\times 10\approx 27.7 & The 30th value is 13 of the 18 steps through the class.}
+\ex{Calculate the lower and upper quartiles of the same marks.}{
+\fr{60}{4}=15:\quad 10.5+\left(\fr{15-5}{12}\right)\times 10\approx 18.8 & $Q_1$ is the 15th value, in the class 11--20.\\
+\fr{3\times 60}{4}=45:\quad 30.5+\left(\fr{45-35}{15}\right)\times 10\approx 37.2 & $Q_3$ is the 45th value, in the class 31--40.}
+\ex{Find the interquartile range and the semi-interquartile range.}{
+37.17-18.83\approx 18.3 & $Q_3-Q_1$. The middle half of the class is spread over 18.3 marks.\\
+18.33\div 2\approx 9.2 & Semi-interquartile range}
+\ex{Find the 80th percentile of the same marks.}{
+\fr{80}{100}\times 60=48 & Position\\
+30.5+\left(\fr{48-35}{15}\right)\times 10\approx 39.2 & In the class 31--40}
+\ex{The best 20 of the 60 students get a prize. Estimate the lowest prize mark.}{
+60-20=40 & 40 students are below the prize mark.\\
+30.5+\left(\fr{40-35}{15}\right)\times 10\approx 33.8 & The 40th value}
+\ex{35 of the 60 students passed. Estimate the pass mark.}{
+60-35=25 & 25 students failed.\\
+20.5+\left(\fr{25-17}{18}\right)\times 10\approx 24.9 & The 25th value}
+\ex{Estimate how many of the 60 students scored less than 25.5.}{
+25.5-20.5=5 & Half of the way through the class 21--30\\
+17+\fr{1}{2}\times 18=26 & 17 students before the class, and half of its 18}
+\ex{(WAEC style) The heights of 80 seedlings are shown. Calculate (a) the median, (b) the interquartile range.\\[3pt]\zctab{5}{Height (cm)&5--9&10--14&15--19&20--24&25--29\\\hline$f$&8&16&28&20&8}}{
+8,\ 24,\ 52,\ 72,\ 80 & Cumulative frequencies\\
+14.5+\left(\fr{40-24}{28}\right)\times 5\approx 17.4\text{ cm} & (a) 40th value. The width is 5.\\
+Q_1=9.5+\left(\fr{20-8}{16}\right)\times 5=13.25 & 20th value\\
+Q_3=19.5+\left(\fr{60-52}{20}\right)\times 5=21.5 & 60th value\\
+21.5-13.25=8.25\text{ cm} & (b)}
+
+\world{Boston, USA}{straight-ruler}{A school nurse has the heights of 200 boys of the same age, in order. One boy is at the 30th percentile. Another is at the 90th. How many boys are shorter than each of them?}{$\frac{30}{100}\times 200=60$ boys are shorter than the first. $\frac{90}{100}\times 200=180$ are shorter than the second. A percentile is a position, not a mark out of 100.}
+\storynote{Francis Galton, in England, measured thousands of people: their height, their strength, even their breath. In the 1870s and 1880s he drew these running-total curves, named the ogive after a pointed arch, and brought the word percentile into statistics.}{Growth charts for babies and reports of test scores use percentiles. Economists compare incomes by quartiles.}
+
+\begin{practice}
+\pr{The frequencies of four classes are 3, 5, 8 and 4. Write the cumulative frequencies.}{3, 8, 16, 20}
+\pr{The cumulative frequencies of four classes are 6, 15, 27 and 30. Write the frequencies.}{6, 9, 12, 3}
+\pr{There are 60 values. At what positions are $Q_1$, the median and $Q_3$?}{15, 30 and 45}
+\pr{There are 50 values. At what position is the 60th percentile?}{30}
+\pr{$Q_1=12$ and $Q_3=20$. Find the interquartile range and the semi-interquartile range.}{8 and 4}
+\pr{In a test taken by 40 students, 28 scored less than 30.5. What percentage scored more?}{30\%}
+\pr{At which mark on the horizontal axis do you plot the total for the class 21--30?}{30.5}
+\zch{\textbf{Problems 8 to 13.} The marks of 40 students:\par\vspace{3pt}{\footnotesize\setlength{\tabcolsep}{2.5pt}\begin{tabular}{|l|c|c|c|c|c|}\hline Marks&1--10&11--20&21--30&31--40&41--50\\\hline$f$&4&10&16&7&3\\\hline\end{tabular}}}
+\pr{Write the cumulative frequencies.}{4, 14, 30, 37, 40}
+\pr{Which class contains the median?}{21--30}
+\pr{Calculate the median, to 2 decimal places.}{24.25}
+\pr{Calculate $Q_1$ and $Q_3$.}{16.5 and 30.5}
+\pr{Find the semi-interquartile range.}{7}
+\pr{Calculate the 85th percentile, to 1 decimal place.}{36.2}
+\pr{Use this ogive to estimate the median and $Q_3$.\\[3pt]\zcogive[6.6cm]{0}{52}{88}{0,10,20,30,40,50}{0,20,40,60,80}{Time (minutes)}{(0,0)(10,10)(20,40)(30,60)(40,75)(50,80)}{}}{20 and 30 minutes}
+\pr{In the last problem, how many values are more than 40 minutes?}{5}
+\pr{Calculate the median of this data, to 2 decimal places: 0--9, frequency 5; 10--19, frequency 9; 20--29, frequency 4; 30--39, frequency 2.}{15.06}
+\pr{(WAEC style) The masses of 100 yams, in kg, are: 1.0--1.9, 12 yams; 2.0--2.9, 26; 3.0--3.9, 34; 4.0--4.9, 20; 5.0--5.9, 8. Calculate, to 2 decimal places, (a) the median, (b) the interquartile range.}{(a) 3.30 kg (b) 1.65 kg}
+\pr{(NECO style) A set of 80 values has $Q_1=24$, median 30 and $Q_3=40$. How many values lie between 24 and 40? Is the middle half spread evenly about the median?}{40; no, it stretches farther above the median}
+\end{practice}

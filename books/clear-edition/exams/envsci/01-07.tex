@@ -1,0 +1,85 @@
+\input{exams/envsci/env}
+\topic{1.7}{Food Webs and Energy}
+
+\begin{definitions}
+\defn{Trophic level}{A step in a food chain. Producers are the first level.}{}
+\defn{Consumer}{A living thing that eats others. A primary consumer eats producers. A secondary consumer eats primary consumers.}{}
+\defn{Decomposer}{A living thing, such as a fungus or bacterium, that breaks down dead matter and returns nutrients to the soil.}{}
+\defn{Food web}{All the food chains of an ecosystem joined together.}{}
+\defn{Ten percent rule}{About 10\% of the energy at one level is passed to the next level.}{}
+\end{definitions}
+
+\key{Energy flows \textbf{one way}: Sun, producer, consumer, heat. Matter \textbf{goes around} again and again. For each step up, multiply the energy by 0.10.}
+
+\skill{Read a food web}
+\bfig[.46]{Read the web. An arrow points from the food to the eater. Name the level of the mouse and the levels of the hawk.}{
+Grass is level 1. & It is a producer. No arrow points to it.\\
+Mouse: level 2 & It eats grass, so it is a primary consumer.\\
+Hawk by grass--mouse--hawk: level 3 & It is a secondary consumer on this path.\\
+Hawk by grass--grasshopper--frog--snake--hawk: level 5 & One animal can be on more than one level.}{\begin{tikzpicture}[scale=.92,every node/.style={bx}]
+\node[fill=c6!25](g) at (0,0){grass};\node(m) at (-1.8,1.3){mouse};\node(h) at (1.6,1.3){grasshopper};\node(f) at (1.8,2.5){frog};\node(s) at (.6,3.6){snake};\node[fill=c4!15](k) at (-1.6,4.8){hawk};\node[fill=c14!20](d) at (3,.1){fungi};
+\draw[ar](g)--(m);\draw[ar](g)--(h);\draw[ar](h)--(f);\draw[ar](f)--(s);\draw[ar](m)--(s);\draw[ar](m)--(k);\draw[ar](s)--(k);\draw[ar](g)--(d);\end{tikzpicture}}
+\bx{All the frogs in that web die. Which animals change first, and how?}{
+Grasshoppers rise. & Their predator is gone.\\
+Grass falls. & More grasshoppers eat more grass.\\
+Snakes must eat more mice. & One food is lost. So mice may fall, and hawks have less food.}
+\bx{Which is more stable, a web with many paths or one with few?}{
+Many paths & If one food is lost, a consumer can eat another.\\
+With few paths, one loss is felt by all. & This is why many species matter.}
+\bx{Why are there arrows to decomposers from every level?}{
+Every living thing dies. & Fungi and bacteria break the matter down.\\ Nutrients return to the soil. & Producers use them again. Without decomposers, nutrients stay locked up.}
+
+\skill{The ten percent rule}
+\bfig[.42]{Producers hold 20{,}000 kcal/m$^2$/yr. How much energy reaches the third level?}{
+$20{,}000\times0.10=2000$ kcal & Level 2 gets 10\% of level 1.\\
+$2000\times0.10=200$ kcal & Level 3 gets 10\% of level 2.\\
+200 kcal/m$^2$/yr & Move the decimal point one place left for each step.}{\begin{tikzpicture}[scale=.82]\foreach \i/\w/\t/\c in {0/3.1/{level 1: 20{,}000}/c6!30,1/2.4/{level 2: 2000}/c7!30,2/1.7/{level 3: 200}/c0!25,3/1/{20}/c4!25}{\draw[thick,navy,fill=\c](-\w,\i*.8)--(\w,\i*.8)--(\w-.7,\i*.8+.8)--(-\w+.7,\i*.8+.8)--cycle;\node[lb] at (0,\i*.8+.4){\t};}\node[lb] at (0,-.35){kcal/m$^2$/yr};\end{tikzpicture}}
+\ex{A tertiary consumer (level 4) gets 5 kcal. How much energy did the producers hold?}{
+5\div0.10=50\un{kcal} & Going down a level, divide by 0.10. That is the same as multiplying by 10.\\
+50\times10=500\un{kcal} & Level 2\\
+500\times10=5000\un{kcal} & Level 1. Three steps down: $5\times10^3$.}
+\bx{Where does the other 90\% go?}{
+Heat from respiration & Animals move, grow and keep warm. This is the second law of thermodynamics: some energy always spreads out as heat.\\
+Parts not eaten or not digested & Bones, wood and waste go to the decomposers.}
+\ex{Level 2 holds 1200 kcal and level 3 holds 150 kcal. Find the real percent passed on.}{
+\fs\dfrac{150}{1200}\times100 & Upper level over lower level, times 100\\ =12.5\% & The rule says about 10\%. Real values are often 5 to 20\%.}
+\ex{100 kg of grain feeds a person directly, or feeds cattle. By the ten percent rule, how much beef mass does the grain give?}{
+100\un{kg}\times0.10=10\un{kg} & One more step, one tenth as much\\ & So eating plants can feed more people from the same land. Cattle can also eat grass on land that grows no crops.}
+\bx{Why are there few lions and many zebras?}{
+Each level has less energy. & A lion is at level 3.\\ Little energy feeds few large animals. & So food chains are short, usually 4 or 5 levels.}
+\bx{(Exam style) Do energy and nutrients both cycle? Explain.}{
+Nutrients cycle. & Atoms go from soil to plants to animals to decomposers and back.\\
+Energy does not. & It leaves as heat. The Sun must keep supplying it.}
+
+\fixes{Top predators and food webs are lost}{
+Protect large areas joined by safe paths. & Land inside cannot all be farmed or built on.\\
+Return a lost predator, as with wolves in Yellowstone in 1995. & Some farm animals are killed. Owners need payment and help.\\
+Eat more plant food, or fish from low trophic levels. & Habits change slowly. Some places cannot grow many crops.}
+\world{Gorongosa National Park, Mozambique}{lion}{War killed most of the large animals. People now protect the park and bring animals back. Why should grass eaters return in large numbers before many lions can live there?}{Lions are at level 3. They need a large amount of prey, about ten times their own energy at the level below. The park also pays for schools and jobs nearby, so people gain from it.}
+\storynote{In 1942 Raymond Lindeman published a study of a small Minnesota lake. He counted life there as energy passing from level to level, with loss at each step. He died that year, at age 26. His idea shaped ecology.}{Fishery managers and farmers use energy steps to plan how much food an area can give.}
+
+\begin{practice}
+\pr{Which trophic level holds the most energy?}{producers (level 1)}
+\pr{A rabbit eats grass. What kind of consumer is it?}{primary consumer}
+\pr{Producers hold 50{,}000 kcal. How much is passed to primary consumers by the ten percent rule?}{5000 kcal}
+\pr{Producers hold 80{,}000 kcal. How much reaches level 4?}{80 kcal}
+\pr{Level 3 gets 60 kcal. How much did level 1 hold?}{6000 kcal}
+\pr{Level 1 holds 4000 kcal and level 2 holds 320 kcal. What percent was passed on?}{8\%}
+\pr{What form of energy is lost at every level?}{heat}
+\pr{What living things return nutrients from dead matter to the soil?}{decomposers}
+\pr{In a food web, does the arrow point to the eater or to the eaten?}{to the eater}
+\pr{Kelp, urchin, otter: name the trophic level of the otter.}{level 3 (secondary consumer)}
+\pr{Give one reason why food chains rarely have more than five levels.}{Too little energy is left after each step.}
+\pr{A whale eats krill, and krill eat algae. Why can the sea feed such a large animal?}{The whale feeds at a low level (level 3), so less energy is lost.}
+\pr{Algae hold 10{,}000 kcal. Small animals eat algae. Fish eat the small animals. The fish get about \opts{10 kcal}{100 kcal}{1000 kcal}{10{,}000 kcal}}{B. Two steps}
+\pr{The ten percent rule is explained best by \opts{nutrients lost in rain}{energy that cycles back to plants}{light absorbed by animals}{heat lost in respiration}}{D}
+\pset{3}{Use this web. Algae are eaten by snails and by small fish. Small fish are eaten by herons and big fish. Big fish are eaten by herons.}
+\pr{The algae are \opts{producers}{primary consumers}{secondary consumers}{decomposers}}{A}
+\pr{A heron that eats big fish is feeding at level \opts{2}{3}{4}{5}}{C. Algae 1, small fish 2, big fish 3, heron 4}
+\pr{All the small fish die. The first change is most likely \opts{fewer algae and more big fish}{more algae and fewer big fish}{more herons}{fewer snails}}{B}
+\pr{A farmer has 1000 kcal of corn. By the ten percent rule, how much more energy do people get by eating the corn than by eating animals fed on it? \opts{the same}{100 times as much}{10 times as much}{2 times as much}}{C}
+\pr{Which would be found at the first trophic level? \opts{seagrass}{a deer}{a mushroom}{a hawk}}{A}
+\pr{Matter in an ecosystem is different from energy because matter \opts{exists only in animals}{comes from the Sun each day}{is lost as heat}{is used again and again}}{D}
+\pr{A web has 2000 kg of grass and 220 kg of grass eaters. About how many kg of meat eaters can it support, by the ten percent rule? \opts{2}{22}{200}{2200}}{B. $220\times0.10=22$}
+\pr{Which removal would most quickly stop nutrients from cycling? \opts{one kind of flower}{all decomposers}{half of the grass eaters}{all top predators}}{B}
+\end{practice}

@@ -1,0 +1,105 @@
+\input{exams/physicsc/pc}
+\topic{2.6}{Friction}
+
+\begin{definitions}
+\defn{Friction}{The force of a surface along the surface. It acts against sliding, or against the start of sliding.}{}
+\defn{Kinetic friction}{Friction while the surfaces slide: $f_k=\mu_kN$.}{}
+\defn{Static friction}{Friction while they do not slide: $f_s\le\mu_sN$. It is only as large as it needs to be.}{}
+\defn{Coefficient of friction}{$\mu$: a number without a unit that depends on the two surfaces. Usually $\mu_s>\mu_k$.}{}
+\end{definitions}
+
+\key{First ask: does it slide? Find the friction needed to hold it. If that is at most $\mu_sN$, it stays at rest and $f_s$ equals the need. If it is more, it slides and $f_k=\mu_kN$. Always find $N$ from the free-body diagram. Do not assume $N=mg$.}
+
+\skill{Sliding}
+\fx{A 5.0~kg box slides on a level floor with $\mu_k=0.20$. A horizontal rope pulls it with 25~N. Find its acceleration.}{
+\sum F_y:\ N=mg=50\un{N} & \dr Four forces. $y$ first, to find $N$\\
+f_k=\mu_kN & \lw It slides, so use $\mu_k$.\\
+T-\mu_kmg=ma & Along the motion\\
+a=\frac Tm-\mu_kg & \sv\\
+=5.0-2.0=3.0\un{m/s^2} & \nm\\
+\mu_k=0:\ a=\frac Tm & \ck A smooth floor}{\fbd{0/1.5/$T$,90/1.1/$N$,180/.75/$f_k$,270/1.1/$mg$}}
+%! 3.0 ~ (25-.2*50)/5
+\fx{The same rope now pulls the same box at $37^\circ$ above the horizontal ($\cos37^\circ=0.80$, $\sin37^\circ=0.60$). Find the acceleration.}{
+N+T\sin\theta-mg=0 & The rope lifts a little.\\
+N=50-15=35\un{N} & So $N$ is less than $mg$.\\
+f_k=0.20(35)=7.0\un{N} & \\
+a=\frac{20-7.0}{5.0}=2.6\un{m/s^2} & $T\cos\theta=20$ N}{\fbd{37/1.5/$T$,90/.8/$N$,180/.6/$f_k$,270/1.2/$mg$}}
+%! 2.6 ~ (20-.2*35)/5
+\ex{A hockey puck slides at 6.0~m/s on ice with $\mu_k=0.050$. How far does it go?}{
+a=-\frac{\mu_kmg}{m}=-\mu_kg=-0.50\un{m/s^2} & The mass cancels.\\
+\Delta x=\frac{v_0^2}{2\mu_kg}=\frac{36}{1.0}=36\un{m} & }
+%! 36 ~ 36/(2*.05*g)
+
+\skill{Will it move?}
+\fx{A 10~kg box is at rest on a floor with $\mu_s=0.40$ and $\mu_k=0.30$. You push with 30~N. What is the friction? What if you push with 50~N?}{
+f_{s,\max}=\mu_sN=40\un{N} & The most that static friction can give\\
+30<40:\ f_s=30\un{N},\ a=0 & It only matches your push. It is not 40~N.\\
+50>40:\text{ it slides} & \\
+f_k=0.30(100)=30\un{N} & Now use $\mu_k$.\\
+a=\frac{50-30}{10}=2.0\un{m/s^2} & \ck The graph drops when sliding starts.}{\gr[xmin=0,xmax=66,ymin=0,ymax=49,xtick={20,40,60},ytick={30,40}]{push (N)}{friction (N)}{\addplot[navy]coordinates{(0,0)(40,40)};\addplot[navy,dashed,thin]coordinates{(40,40)(40,30)};\addplot[navy]coordinates{(40,30)(62,30)};}}
+%! 2.0 ~ 20/10
+\fx{A block rests on a slope. The slope is raised slowly. At angle $\theta_c$ the block starts to slide. Find $\mu_s$.}{
+f_s=mg\sin\theta & Along the slope, still at rest\\
+N=mg\cos\theta & Out of the slope\\
+mg\sin\theta_c=\mu_smg\cos\theta_c & At the last moment $f_s$ is at its limit.\\
+\mu_s=\tan\theta_c & Measure an angle, and you know $\mu_s$.\\
+\theta_c=0:\ \mu_s=0 & \ck}{\slp{\draw[F](c)--++(0,-1.5)node[lb,below]{$mg$};\draw[F](c)--++(120:1.25)node[lb,above]{$N$};\draw[F](c)--++(30:.95)node[lb,above]{$f_s$};}}
+\ex{A block is on a $30^\circ$ slope with $\mu_k=0.20$. It is sliding down. Find $a$. Then find $a$ if it is sliding up.}{
+\text{down: }a=g(\sin\theta-\mu_k\cos\theta) & Friction points up the slope.\\
+=10(0.50-0.173)=3.3\un{m/s^2} & \\
+\text{up: }a=g(\sin\theta+\mu_k\cos\theta) & Now friction points down the slope, with gravity.\\
+=6.7\un{m/s^2}\text{, down the slope} & Friction turned around because the motion did.}
+%! 3.3 ~ 10*(.5-.2*cos(pi/6)); 6.7 ~ 10*(.5+.2*cos(pi/6)); 0.173 ~ .2*cos(pi/6)
+
+\skill{Friction between two objects}
+\fx{A 2.0~kg block $A$ sits on a 6.0~kg board $B$ on a smooth floor. Between them $\mu_s=0.30$. What is the greatest force $F$ on $B$ for which $A$ does not slip?}{
+A:\ f_s=m_Aa & Friction is the only horizontal force on $A$. It pulls $A$ \emph{forward}.\\
+a\inb{max}=\mu_sg=3.0\un{m/s^2} & From $f_s\le\mu_sm_Ag$\\
+F=(m_A+m_B)a\inb{max} & Together as one system\\
+=8.0(3.0)=24\un{N} & \\
+\mu_s=0:\ F=0 & \ck Any pull would leave $A$ behind.}{\begin{tikzpicture}[scale=.9]\grd{0}{4}{0}\draw[bk](.5,0)rectangle(2.9,.45)node[pos=.5]{$B$};\draw[bk](1.2,.45)rectangle(2.1,1)node[pos=.5]{$A$};\draw[F](2.9,.22)--(3.8,.22)node[lb,above]{$F$};\end{tikzpicture}}
+%! 24 ~ 8*3
+\ex{A book is pressed against a wall by a horizontal force $P$. The mass is $m$. Find the least $P$ that holds it.}{
+N=P & Horizontal: the wall pushes back.\\
+f_s=mg\le\mu_sP & Vertical: friction holds the weight.\\
+P\inb{min}=\frac{mg}{\mu_s} & \ck A smooth wall would need an infinite push.}
+\ex{A 4.0~kg block on a rough table ($\mu_k=0.25$) is joined over a pulley to a hanging 2.0~kg block. It slides. Find $a$ and $T$.}{
+m_1:\ T-\mu_km_1g=m_1a & Block on the table\\
+m_2:\ m_2g-T=m_2a & Hanging block\\
+a=\frac{m_2g-\mu_km_1g}{m_1+m_2}=\frac{20-10}{6.0}=1.7\un{m/s^2} & Add the two lines. $T$ cancels.\\
+T=2.0(10-1.67)=17\un{N} & \ck Less than 20~N}
+%! 1.7 ~ 10/6; 17 ~~ 2*(10-10/6)
+\wx{(Exam style) Design an experiment to find $\mu_k$ between a block and a table with a motion sensor.}{
+Push the block, then let go. Record $v$ against $t$ while it slides. & After release only friction acts along the table.\\
+The slope of the graph is $-\mu_kg$. & $a=-\mu_kg$\\
+Repeat with different first speeds and find the average. & The slope should not change.\\
+Add mass on top and repeat. & $\mu_k$ should stay the same. This tests the model.}
+
+\world{Snow in Minnesota}{automobile}{A car brakes on dry road ($\mu_s=0.80$) and on packed snow ($\mu_s=0.20$) from 20~m/s, without skidding. Compare the shortest stopping distances.}{$\Delta x=\frac{v^2}{2\mu_sg}$. Dry: 25~m. Snow: 100~m. Four times as far.}
+%! 25 ~ 400/16; 100 ~ 400/4
+\storynote{Leonardo da Vinci studied friction about 1500 but did not publish it. Guillaume Amontons of France printed the rules in 1699. In 1785 Charles Coulomb tested them with great care.}{Brakes, tires, shoes and climbing ropes are all designed around $\mu$.}
+
+\begin{practice}
+\pr{A 4.0~kg box slides with $\mu_k=0.25$ on level ground. Find the friction.}{10~N}
+\pr{A 20~kg box needs 80~N to start to move on level ground. Find $\mu_s$.}{0.40}
+\pr{A 6.0~kg box is pushed with 10~N and stays at rest. Find the friction.}{10~N}
+\pr{A 3.0~kg box slides with $\mu_k=0.40$ and is pulled by 18~N. Find $a$.}{2.0~m/s\textsuperscript{2}}
+\pr{A sled at 8.0~m/s slides to rest with $\mu_k=0.10$. How far does it go?}{32~m}
+\pr{A block starts to slide at $25^\circ$. Find $\mu_s$.}{0.47}
+\pr{A block slides down a $37^\circ$ slope at constant speed ($\tan37^\circ=0.75$). Find $\mu_k$.}{0.75}
+\pr{A block slides down a $45^\circ$ slope with $\mu_k=0.30$. Find $a$.}{4.9~m/s\textsuperscript{2}}
+\pr{A 1.0~kg book is held against a wall with $\mu_s=0.50$. Find the least push.}{20~N}
+\pr{A box rides on a truck with $\mu_s=0.35$. Find the greatest acceleration without slipping.}{3.5~m/s\textsuperscript{2}}
+\pr{A 5.0~kg block on a table ($\mu_k=0.20$) is joined over a pulley to a hanging 5.0~kg block. Find $a$.}{4.0~m/s\textsuperscript{2}}
+%! 10 ~ .25*40; 0.40 ~ 80/200; 2.0 ~ (18-12)/3; 32 ~ 64/2; 0.47 ~ tan(radians(25)); 4.9 ~ 10*sin(pi/4)*(1-.3); 20 ~ 10/.5; 3.5 ~ .35*g; 4.0 ~ (50-10)/10
+\pr{A person walks forward. The friction on the shoe from the ground is \opts{kinetic and backward}{static and forward}{kinetic and forward}{static and backward}}{B. The shoe does not slip. The ground pushes the person forward.}
+\pr{A box is at rest on a slope of angle $\theta$. The friction on it is \opts{$mg\sin\theta$}{$\mu_smg$}{$mg\cos\theta$}{$\mu_smg\cos\theta$}}{A. It is as large as needed, not always the maximum.}
+\pr{A box is pushed with a horizontal force on a level floor at constant velocity. The push is doubled. Then the box \opts{stops}{moves at twice the speed}{moves at the same constant speed}{speeds up}}{D. Kinetic friction does not change, so there is a net force.}
+\pr{Two blocks of the same material and different masses slide on one floor at the same speed. The heavier block stops \opts{in a longer distance}{in a shorter distance}{in the same distance}{never}}{C. $\Delta x=\frac{v^2}{2\mu_kg}$.}
+\pr{A push at an angle \emph{downward} on a sliding box makes the friction \opts{smaller}{zero}{the same}{greater}}{D. $N$ grows.}
+\pr{The graph of kinetic friction against normal force is \opts{a straight line with slope $\mu_k$}{a straight line with slope $\frac{1}{\mu_k}$}{a flat line}{a curve}}{A}
+\pr{A block slides up a rough slope, stops and slides down. The size of its acceleration is \opts{zero on the way up}{greater on the way down}{greater on the way up}{the same both ways}}{C. Up: gravity and friction act together.}
+\pr{A block is on a rough slope at $\theta=20^\circ$, with $\mu_s=0.50$. It \opts{floats}{stays at rest}{slides at constant speed}{speeds up}}{B. $\tan20^\circ=0.36<0.50$.}
+%! 0.36 ~ tan(radians(20))
+\pr{On a level floor, a horizontal force $F$ gives a sliding box acceleration $a$. A force $2F$ gives \opts{less than $2a$}{$a$}{exactly $2a$}{more than $2a$}}{D. $2F-f>2(F-f)$.}
+\end{practice}

@@ -1,0 +1,102 @@
+\topic{100}{Series and Their Notations}
+
+\begin{definitions}
+\defn{Series}{``An expression that adds together the terms of a sequence.''}{Archimedes Standards}
+\defn{Partial sum}{The sum of the first $n$ terms. We write $S_n$.}{}
+\defn{Sigma notation}{$\displaystyle\sum_{k=1}^{4}a_k=a_1+a_2+a_3+a_4$. The sign $\sum$ means add. The bottom number tells where $k$ starts. The top number tells where $k$ stops.}{}
+\defn{Converge}{An infinite series converges when its partial sums get closer and closer to one number. That number is its sum.}{}
+\end{definitions}
+
+\key{To read $\sum$: put in each value of $k$, from the bottom number to the top number. Then add.}
+
+\skill{Sigma notation}
+\ex{Evaluate $\displaystyle\sum_{k=1}^{4}(2k+1)$.}{
+k=1:\ 3\qquad k=2:\ 5 & Put in $k=1$ and $k=2$.\\
+k=3:\ 7\qquad k=4:\ 9 & Put in $k=3$ and $k=4$. Then stop.\\
+3+5+7+9=24 & Add.}
+\ex{Evaluate $\displaystyle\sum_{k=1}^{4}k^2$.}{
+1+4+9+16=30 & Square 1, 2, 3 and 4.}
+\ex{Evaluate $\displaystyle\sum_{k=1}^{5}3$.}{
+3+3+3+3+3=15 & There is no $k$, so add 3 five times.}
+\ex{Evaluate $\displaystyle\sum_{k=3}^{6}(k-1)$.}{
+2+3+4+5=14 & $k$ starts at 3.}
+\ex{Write $5+10+15+\cdots+60$ in sigma notation.}{
+\text{term}=5k & Each term is 5 times its position.\\
+5k=60,\quad k=12 & Find where to stop.\\
+\sum_{k=1}^{12}5k & Start at 1, stop at 12.}
+\ex{Evaluate $\displaystyle\sum_{k=1}^{4}3^k$.}{
+3+9+27+81=120 & $k$ is the exponent: $3^1,3^2,3^3,3^4$}
+
+\skill{Arithmetic series}
+\key{$S_n=\dfrac{n(a_1+a_n)}{2}$}
+\ex{Find the sum: $4+11+18+\cdots+144$.}{
+4+(n-1)(7)=144 & First find $n$. $a_1=4$, $d=7$\\
+7(n-1)=140,\quad n=21 & Subtract 4. Divide by 7. Add 1.\\
+S_{21}=\frac{21(4+144)}{2}=1{,}554 & Use the formula.}
+\ex{Find the sum: $6+11+16+\cdots+101$.}{
+6+(n-1)(5)=101,\quad n=20 & $95\div5=19$, then add 1.\\
+S_{20}=\frac{20(6+101)}{2}=1{,}070 & $10\cdot107$}
+\ex{Evaluate $\displaystyle\sum_{k=1}^{30}(5k-1)$.}{
+a_1=4,\quad a_{30}=149 & First term and last term.\\
+S_{30}=\frac{30(4+149)}{2}=2{,}295 & 30 terms.}
+\ex{You save \$5 the first week. Each week you save \$3 more than the week before. How much do you save in 10 weeks?}{
+a_{10}=5+9(3)=32 & First find the last week.\\
+S_{10}=\frac{10(5+32)}{2}=185\;\longrightarrow\;\$185 & $5\cdot37=185$}
+
+\skill{Finite geometric series}
+\key{$S_n=\dfrac{a_1(r^n-1)}{r-1}$, \; where $r\neq1$.}
+\ex{Find the sum of the first 8 terms of $3, 6, 12, \ldots$}{
+a_1=3,\quad r=2,\quad n=8 & List what we know.\\
+S_8=\frac{3(2^8-1)}{2-1} & Put in the numbers.\\[8pt]
+S_8=\frac{3(255)}{1}=765 & $2^8=256$}
+\ex{Find the sum of the first 6 terms of $5, 15, 45, \ldots$}{
+S_6=\frac{5(3^6-1)}{3-1}=\frac{5(728)}{2}=1{,}820 & $r=3$ and $3^6=729$}
+\ex{Evaluate $\displaystyle\sum_{k=1}^{6}3\cdot2^{k-1}$.}{
+S_6=\frac{3(2^6-1)}{2-1}=3(63)=189 & $a_1=3$, $r=2$, $n=6$}
+\ex{Find the sum of the first 5 terms of $2, -6, 18, \ldots$}{
+S_5=\frac{2\big((-3)^5-1\big)}{-3-1}=\frac{2(-244)}{-4}=122 & $r=-3$ and $(-3)^5=-243$}
+\ex{Find the sum of the first 4 terms of $64, 16, 4, \ldots$}{
+S_4=\frac{64\left(\left(\frac14\right)^4-1\right)}{\frac14-1} & $r=\frac{16}{64}=\frac14$\\[10pt]
+S_4=\frac{-\frac{255}{4}}{-\frac34}=85 & Check: $64+16+4+1=85$}
+
+\skill{Infinite geometric series}
+\key{If $|r|<1$, then $S=\dfrac{a_1}{1-r}$. \; If $|r|\geq1$ (and $a_1\neq0$), there is no sum.}
+\exfig{Find $1+\dfrac12+\dfrac14+\dfrac18+\cdots$}{
+r=\frac12 & $\left|\frac12\right|<1$, so there is a sum.\\[8pt]
+S=\frac{1}{1-\frac12} & $a_1=1$\\[8pt]
+S=\frac{1}{\frac12}=2 & The pieces fill 2 squares.}{%
+\begin{tikzpicture}[x=2.3cm,y=2.3cm,font=\scriptsize]
+\draw[navy,fill=tint] (0,0) rectangle (1,1);\node at (.5,.5) {$1$};
+\draw[navy] (1.08,0) rectangle (2.08,1);\draw[navy] (1.58,0)--(1.58,1) (1.58,.5)--(2.08,.5) (1.83,.5)--(1.83,1) (1.83,.75)--(2.08,.75);
+\node at (1.33,.5) {$\frac12$};\node at (1.83,.25) {$\frac14$};\node at (1.705,.75) {$\frac18$};\node[font=\tiny] at (1.955,.625) {$\frac1{16}$};\end{tikzpicture}}
+\ex{Find the sum: $18+6+2+\cdots$}{
+S=\frac{18}{1-\frac13}=\frac{18}{\frac23}=18\cdot\frac32=27 & $r=\frac{6}{18}=\frac13$}
+\ex{Find the sum: $16-8+4-2+\cdots$}{
+S=\frac{16}{1-\left(-\frac12\right)}=\frac{16}{\frac32}=\frac{32}{3} & $r=-\frac12$. Subtracting a negative adds.}
+\ex{Find the sum: $2+6+18+\cdots$}{
+r=3\;\longrightarrow\;\text{no sum} & $|3|\geq1$. The terms grow.}
+\ex{Write $0.363636\ldots$ as a fraction.}{
+0.36+0.0036+0.000036+\cdots & $a_1=0.36$, $r=0.01$\\
+S=\frac{0.36}{1-0.01}=\frac{0.36}{0.99}=\frac{36}{99}=\frac{4}{11} & Divide top and bottom of $\frac{36}{99}$ by 9.}
+\ex{For $4+8+16+\cdots$, a student writes $S=\dfrac{4}{1-2}=-4$. What is wrong?}{
+r=2\;\longrightarrow\;\text{no sum} & The formula needs $|r|<1$.}
+
+\story{vol2/12-100}{Volume 2, entry 100}
+\begin{practice}
+\pr{$\displaystyle\sum_{k=1}^{4}k$}{10}
+\pr{$\displaystyle\sum_{k=1}^{3}2^k$}{14}
+\pr{$\displaystyle\sum_{k=1}^{5}(2k^2-1)$}{105}
+\pr{$\displaystyle\sum_{k=2}^{5}(10-k)$}{26}
+\pr{Write in sigma notation: $3+6+9+\cdots+45$}{$\sum_{k=1}^{15}3k$}
+\pr{Find the sum: $3+7+11+\cdots+99$}{1,275}
+\pr{$\displaystyle\sum_{k=1}^{40}(3k+2)$}{2,540}
+\pr{Find the sum of the first 7 terms of $4, 8, 16, \ldots$}{508}
+\pr{Find the sum of the first 5 terms of $81, 27, 9, \ldots$}{121}
+\pr{Find the sum of the first 6 terms of $1, -2, 4, \ldots$}{$-21$}
+\pr{Find the sum: $24+12+6+3+\cdots$}{48}
+\pr{Find the sum: $18+12+8+\cdots$}{54}
+\pr{Find the sum: $9-3+1-\cdots$}{$\frac{27}{4}$}
+\pr{Find the sum, or write ``no sum'': $4+6+9+\cdots$}{no sum ($r=\frac32$)}
+\pr{Write $0.777\ldots$ as a fraction.}{$\frac79$}
+\pr{Write $0.454545\ldots$ as a fraction.}{$\frac{5}{11}$}
+\end{practice}

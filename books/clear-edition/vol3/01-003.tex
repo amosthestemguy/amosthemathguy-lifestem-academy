@@ -1,0 +1,102 @@
+\topic{3}{Power Functions and Polynomial Functions}
+
+\begin{definitions}
+\defn{Power function}{A function of the form $f(x)=kx^p$: one constant times one power of $x$.}{}
+\defn{Polynomial}{``A sum of algebraic terms having variables, coefficients, exponents, and/or constants.''}{Archimedes Standards}
+\plain{the exponents on the variable must be $0, 1, 2, 3, \ldots$ No variable under a root, in a denominator, or in an exponent.}
+\defn{Degree}{The highest exponent of the variable. The term with that exponent is the \textbf{leading term}. Its coefficient is the \textbf{leading coefficient}.}{}
+\defn{End behavior}{What $f(x)$ does far to the right ($x\to\infty$) and far to the left ($x\to-\infty$).}{}
+\defn{Turning point}{A point where the graph changes from rising to falling, or from falling to rising.}{}
+\end{definitions}
+
+\key{The leading term decides both ends of the graph. A polynomial of degree $n$ has at most $n-1$ turning points.}
+
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\pgfplotsset{mini/.style={ctc,width=4.6cm,height=3.5cm,grid=none,ticks=none,xlabel={},ylabel={},xmin=-2,xmax=2,ymin=-2,ymax=2}}
+\begin{tabular}{@{}cccc@{}}
+\textbf{even degree, $a>0$}&\textbf{even degree, $a<0$}&\textbf{odd degree, $a>0$}&\textbf{odd degree, $a<0$}\\
+\begin{tikzpicture}\begin{axis}[mini]\addplot[domain=-1.75:1.75]{x^4-2*x^2};\end{axis}\end{tikzpicture}&
+\begin{tikzpicture}\begin{axis}[mini]\addplot[domain=-1.75:1.75]{-x^4+2*x^2};\end{axis}\end{tikzpicture}&
+\begin{tikzpicture}\begin{axis}[mini]\addplot[domain=-1.75:1.75]{x^3-2*x};\end{axis}\end{tikzpicture}&
+\begin{tikzpicture}\begin{axis}[mini]\addplot[domain=-1.75:1.75]{-x^3+2*x};\end{axis}\end{tikzpicture}\\
+both ends up&both ends down&left down, right up&left up, right down
+\end{tabular}\end{center}
+
+\skill{Is it a power function? Is it a polynomial?}
+\ex{Is $f(x)=3x^4$ a power function, a polynomial, both, or neither?}{
+3x^4=kx^p \text{ with } k=3,\ p=4 & One constant times one power: a power function.\\
+p=4 \text{ is a whole number} & So it is also a polynomial.\\
+\text{both} & It fits both rules.}
+\ex{Is $g(x)=\sqrt{x}$ a power function, a polynomial, both, or neither?}{
+\sqrt{x}=1\cdot x^{1/2} \;\longrightarrow\; \text{power function only} & $\frac12$ is not a whole number.}
+\ex{Is $h(x)=2^x$ a power function, a polynomial, both, or neither?}{
+2^x \;\longrightarrow\; \text{neither} & The variable is in the exponent.}
+\ex{Is $k(x)=x^3-x$ a power function, a polynomial, both, or neither?}{
+x^3-x \;\longrightarrow\; \text{polynomial only} & Two terms, so it is not a power function.}
+\ex{Is $f(x)=\dfrac{5}{x^3}$ a power function, a polynomial, both, or neither?}{
+\rule[-1.05em]{0pt}{2.8em}\frac{5}{x^3}=5x^{-3} \;\longrightarrow\; \text{power function only} & $-3$ is not 0, 1, 2, 3, \ldots}
+
+\skill{Degree and leading coefficient}
+\ex{Find the degree and the leading coefficient of $f(x)=5-3x^2+7x^4-x$.}{
+7x^4-3x^2-x+5 & Write the highest exponent first.\\
+\text{leading term } 7x^4 & The term with the highest exponent.\\
+\text{degree } 4,\quad \text{leading coefficient } 7 & The exponent, then the number in front.}
+\ex{Find the degree and the leading coefficient of $f(x)=2x-x^3+2$.}{
+-x^3+2x+2 \;\longrightarrow\; \text{degree } 3,\ \text{leading coefficient } {-1} & $-x^3=-1x^3$}
+\ex{Find the degree and the leading coefficient of $f(x)=(x-1)^2(2x+3)(x^2+4)$.}{
+x^2\cdot 2x\cdot x^2=2x^5 & Multiply the leading terms only.\\
+\text{degree } 5,\quad \text{leading coefficient } 2 & At most $5-1=4$ turning points.}
+\ex{Find the degree and the leading coefficient of $f(x)=(2x-1)^2(x+3)(x-4)^3$.}{
+(2x)^2\cdot x\cdot x^3=4x^6 & Square the 2 also.\\
+\text{degree } 6,\quad \text{leading coefficient } 4 & At most 5 turning points.}
+\ex{A student says $f(x)=6x+5-2x^3$ has leading coefficient 6. What is wrong?}{
+-2x^3+6x+5 & Highest exponent first, not first written.\\
+\text{leading coefficient } {-2} & Degree 3.}
+
+\skill{End behavior}
+\ex{Describe the end behavior of $f(x)=-3x^5+2x^2-1$.}{
+\text{leading term } {-3x^5} & Look only at the leading term.\\
+\text{degree } 5 \text{ is odd} & The ends go in opposite directions.\\
+-3<0 & Left up, right down.\\
+x\to\infty:\ f(x)\to-\infty & Right end down.\\
+x\to-\infty:\ f(x)\to\infty & Left end up.}
+\ex{Describe the end behavior of $f(x)=x^4-9x^3+1$.}{
+x^4:\ \text{even degree},\ 1>0 & Both ends up.\\
+x\to\pm\infty:\ f(x)\to\infty & Like $x^2$}
+\ex{Describe the end behavior of $f(x)=-x^6+4x$.}{
+-x^6:\ \text{even degree},\ -1<0 & Both ends down.\\
+x\to\pm\infty:\ f(x)\to-\infty & }
+\ex{Describe the end behavior of $f(x)=4x^3-7x^2-2$.}{
+4x^3:\ \text{odd degree},\ 4>0 & Left down, right up.\\
+x\to\infty:\ f(x)\to\infty,\quad x\to-\infty:\ f(x)\to-\infty & }
+
+\skill{Find $k$ in a power function}
+\ex{$f(x)=kx^3$ passes through $(2,24)$. Find $k$.}{
+24=k\cdot 2^3 & Put in $x=2$ and $f(x)=24$.\\
+24=8k,\quad k=3 & Divide by 8. So $f(x)=3x^3$.}
+\ex{$f(x)=kx^2$ passes through $(-3,18)$. Find $k$.}{
+18=k(-3)^2=9k,\quad k=2 & $(-3)^2=9$}
+\ex{$f(x)=k\sqrt{x}$ passes through $(16,20)$. Find $k$.}{
+20=k\sqrt{16}=4k,\quad k=5 & $\sqrt{16}=4$}
+\ex{$f(x)=\dfrac{k}{x^2}$ passes through $(3,2)$. Find $k$.}{
+\rule[-1.05em]{0pt}{2.8em}2=\frac{k}{3^2}=\frac k9,\quad k=18 & Multiply by 9.}
+
+\story{vol3/01-003}{Volume 3, entry 3}
+\begin{practice}
+\pr{\raggedright Power function, polynomial, both, or neither? \; \mbox{$f(x)=-2x^5$}}{both}
+\pr{\raggedright Power function, polynomial, both, or neither? \; \mbox{$f(x)=\dfrac{4}{x^2}$}}{power function only ($4x^{-2}$)}
+\pr{\raggedright Power function, polynomial, both, or neither? \; \mbox{$f(x)=x^2+5x$}}{polynomial only}
+\pr{\raggedright Power function, polynomial, both, or neither? \; \mbox{$f(x)=3^x+1$}}{neither}
+\pr{\raggedright Find the degree: \mbox{$f(x)=5x^4-x$}}{4}
+\pr{\raggedright Find the leading coefficient: \mbox{$f(x)=8+x-6x^3$}}{$-6$}
+\pr{\raggedright Find the degree and the leading coefficient: \mbox{$f(x)=(3x+1)(x-2)^4$}}{degree 5; leading coefficient 3}
+\pr{\raggedright Find the degree and the leading coefficient: \mbox{$f(x)=-2x(x+5)^2(3x-1)$}}{degree 4; leading coefficient $-6$}
+\pr{\raggedright What is the greatest number of turning points of a polynomial of degree 5?}{4}
+\pr{\raggedright Describe the end behavior: \mbox{$f(x)=x^2-6$}}{both ends up}
+\pr{\raggedright Describe the end behavior: \mbox{$f(x)=-x^3+8x$}}{left up, right down}
+\pr{\raggedright Describe the end behavior: \mbox{$f(x)=-x^4+x$}}{both ends down}
+\pr{\raggedright Describe the end behavior: \mbox{$f(x)=7x^5-x^4+3$}}{left down, right up}
+\pr{\raggedright Find the degree, the leading coefficient and the end behavior: \mbox{$f(x)=-2x^3+5x-1$}}{degree 3; $-2$; left up, right down}
+\pr{\raggedright \mbox{$f(x)=kx^4$} passes through $(2,-48)$. Find $k$.}{$-3$}
+\pr{\raggedright \mbox{$f(x)=k\sqrt[3]{x}$} passes through $(27,12)$. Find $k$.}{4}
+\end{practice}

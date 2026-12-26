@@ -1,0 +1,27 @@
+from _alg import *
+# examples
+assert sqrt(49)==7 and not sqrt(50).is_rational and not root(9,3).is_rational and Rational(36,100)==Rational(9,25) and Rational(45,99)==Rational(5,11)
+assert Rational(-18,10)<-sqrt(3)<sqrt(5)<Rational(9,4) and 8<sqrt(70)<9 and sqrt(2)*sqrt(8)==4 and round(210*sqrt(2))==297
+irr=lambda s:val(s).is_rational is False
+# practice.  Hand: sets that contain a number, "always irrational" (rational + irrational, by contradiction)
+P('Name every set that contains 0: whole, integer, rational, irrational, real.','whole, integer, rational, real','hand')
+P(r'Name every set that contains $-\frac34$: whole, integer, rational, irrational, real.','rational, real','hand')
+P(r'Rational or irrational? \; $\sqrt{81}$','rational; it is 9',sqrt(81)==9)
+P(r'Rational or irrational? \; $\sqrt[3]{-64}$',r'rational; it is $-4$',(-4)**3==-64)
+P('Write 0.85 as a fraction in lowest terms.',r'$\frac{17}{20}$',Rational(85,100))
+P(r'Write $0.555\ldots$ as a fraction.',r'$\frac59$',Rational(5,9))
+P(r'Write $0.2727\ldots$ as a fraction in lowest terms.',r'$\frac{3}{11}$',Rational(27,99))
+P(r'Between which two integers is $\sqrt{40}$?','6 and 7',36<40<49)
+P(r'Between which two integers is $-\sqrt{12}$?',r'$-4$ and $-3$',-4<-sqrt(12)<-3)
+P(r'Put in order, least first: \; $\sqrt{10},\ 3.1,\ \pi$',r'$3.1,\ \pi,\ \sqrt{10}$',Rational(31,10)<pi<sqrt(10))
+P(r'Put in order, least first: \; $-\sqrt7,\ -2.7,\ -\frac52$',r'$-2.7,\ -\sqrt7,\ -\frac52$',-2.7<-sqrt(7)<-Rational(5,2))
+P(r'Rational or irrational? \; $\sqrt3\cdot\sqrt{12}$','rational; it is 6',sqrt(3)*sqrt(12)==6)
+P(r'Rational or irrational? \; $5-\sqrt5$','irrational','hand')
+M('Which number is irrational?',r'$\sqrt{12}$',[r'$\sqrt{144}$',r'$\frac{12}{7}$','$-1.2$'],irr)
+M('Which number is rational?',r'$\sqrt{0.09}$',[r'$\sqrt{0.9}$',r'$\pi$',r'$\sqrt{18}$'],lambda s:val(s.replace('0.09',r'\frac{9}{100}').replace('0.9',r'\frac{9}{10}')).is_rational is True)
+M(r'Which fraction equals $0.1818\ldots$?',r'$\frac{2}{11}$',[r'$\frac{9}{50}$',r'$\frac15$',r'$\frac{1}{18}$'],Rational(18,99))
+M('Which statement is true?','Every integer is a rational number.',['Every rational number is an integer.','Every real number is rational.','Every square root is irrational.'],'hand')
+M('Which number is an integer but not a whole number?','$-8$',['0','$-0.8$','8'],lambda s:val(s).is_integer is True and val(s)<0)
+M(r'Which number is between $\frac13$ and $\frac25$?',r'$\frac38$',[r'$\frac12$',r'$\frac{3}{10}$',r'$\frac{1}{4}$'],lambda s:Rational(1,3)<val(s)<Rational(2,5))
+M(r'If $p$ and $q$ are both irrational, which statement is always true?','None of the others is always true.',['$p+q$ is irrational.','$pq$ is irrational.','$pq$ is rational.'],'hand',r'$\sqrt2+(-\sqrt2)=0$ and $\sqrt2\cdot\sqrt2=2$ are rational; $\sqrt2\cdot\sqrt3$ is irrational')
+finish('exams/algebra/01-01.tex',11)

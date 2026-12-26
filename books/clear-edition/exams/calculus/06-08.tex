@@ -1,0 +1,71 @@
+\input{exams/calculus/tools}\topic{6.8}{The Fundamental Theorem: Computing an Integral}
+
+\begin{definitions}
+\defn{Fundamental Theorem of Calculus (evaluation form)}{If $f$ is continuous on $[a,b]$ and $F'=f$, then $\dint_a^bf(x)\,dx=F(b)-F(a)$.}{}
+\defn{$F(x)\Bigv _a^b$}{Short for $F(b)-F(a)$. \quad \textbf{Net change:} $\dint_a^bf'(x)\,dx=f(b)-f(a)$.}{}
+\end{definitions}
+
+\key{Find an antiderivative. Put in the top limit. Subtract the value at the bottom limit. End value = start value + integral of the rate: $f(b)=f(a)+\dint_a^bf'(x)\,dx$.}
+
+\skill{Compute}
+\exfig{Find $\dint_1^3x^2\,dx$.\tall}{
+F(x)=\fr{x^3}3 & An antiderivative. No $C$ is needed: it cancels. \\
+F(3)-F(1) & Top minus bottom \\
+9-\fr13=\fr{26}3 & }{\gr{-.6}{3.7}{-1.4}{10}{\under{1:3}{x^2}\addplot{x^2};}}
+\ex{Find $\dint_0^{\pi}\sin x\,dx$.\tall}{
+-\cos x\Bigv _0^\pi &  \\
+-\cos\pi-(-\cos0)=1+1=2 & Be careful with the two minus signs.}
+\ex{Find $\dint_1^4\left(\dfrac{1}{\sqrt x}+2\right)dx$.\tall}{
+\left(2\sqrt x+2x\right)\Bigv _1^4 & $x^{-1/2}$ gives $2x^{1/2}$. \\
+(4+8)-(2+2)=8 & }
+\ex{Find $\dint_1^e\dfrac3x\,dx$ and $\dint_0^1\dfrac{4}{1+x^2}\,dx$.\tall}{
+3\ln e-3\ln1=3 &  \\
+4\arctan1-4\arctan0=\pi & $\arctan1=\frac\pi4$}
+
+\skill{Break the interval}
+\exfig{Find $\dint_0^4|x-1|\,dx$.\tall}{
+\dint_0^1(1-x)\,dx+\dint_1^4(x-1)\,dx & $|x-1|$ changes its formula at 1. \\
+\fr12+\fr92=5 & Two triangles}{\gr{-.6}{4.6}{-.6}{3.6}{\under{0:1}{1-x}\under{1:4}{x-1}\addplot[samples=200]{abs(x-1)};}}
+\ex{What is wrong with $\dint_{-1}^1\dfrac1{x^2}\,dx=-\dfrac1x\Bigv _{-1}^1=-2$?\tall}{
+\fr{1}{x^2}>0 & An area above the axis cannot be negative. \\
+\text{not continuous at }0 & The theorem needs a continuous function on $[-1,1]$.}
+
+\skill{Net change}
+\ex{$f(2)=7$ and $f'(x)=6x^2$. Find $f(4)$.}{
+f(4)=7+\dint_2^46x^2\,dx & Start plus change \\
+=7+2(64-8)=119 & }
+\ex{\calc $f'(x)=e^{-x^2/4}$ and $f(0)=5$. Find $f(2)$ to three decimal places.}{
+f(2)=5+\dint_0^2e^{-x^2/4}\,dx & $e^{-x^2/4}$ has no simple antiderivative. \\
+\approx5+1.494=6.494 & Numerical integral}
+\ex{\tb{4}{x&1&2&3&5\\\hline f(x)&4&-1&6&9\\\hline f'(x)&2&0&3&-2} Find $\dint_1^5f'(x)\,dx$ and $\dint_2^3\big(f'(x)+2x\big)dx$.}{
+f(5)-f(1)=9-4=5 & Only the end values of $f$ matter. \\
+f(3)-f(2)+(9-4)=7+5=12 & $\int2x\,dx=x^2$}
+\ex{(Exam style) For which $k>0$ is $\dint_0^k(2x-3)\,dx=4$?\tall}{
+k^2-3k=4 & $x^2-3x$ from 0 to $k$ \\
+(k-4)(k+1)=0,\ k=4 & }
+\world{A melting glacier}{snow-capped-mountain}{A glacier loses ice at $r(t)=2+0.1t$ km$^3$ per year. How much does it lose from $t=0$ to $t=10$?}{$\dint_0^{10}(2+0.1t)\,dt=\left(2t+0.05t^2\right)\Bigv _0^{10}=20+5=25$ km$^3$.}
+\storynote{Newton found the theorem in 1665 and 1666, when his university was closed because of the plague. Leibniz found it alone in 1675 and printed it first, in 1684 and 1686.}{One subtraction replaces the adding of endless thin rectangles.}
+
+\begin{practice}
+\pr{Find $\dint_{0}^{2}(3x^2-2x)\,dx$\tall{}.}{$4$}
+\pr{Find $\dint_{0}^{9}\sqrt x\,dx$\tall{}.}{$18$}
+\pr{Find $\dint_{1}^{2}\dfrac{1}{x^2}\,dx$\tall{}.}{$\frac{1}{2}$}
+\pr{Find $\dint_{0}^{\pi/2}\cos x\,dx$\tall{}.}{$1$}
+\pr{Find $\dint_{0}^{\ln3}e^x\,dx$\tall{}.}{$2$}
+\pr{Find $\dint_{0}^{\pi/4}\sec^2x\,dx$\tall{}.}{$1$}
+\pr{Find $\dint_{1}^{e}\dfrac{x^2+1}x\,dx$\tall{}.}{$\frac{1}{2} + \frac{e^{2}}{2}$}
+\pr{Find $\dint_{-1}^{1}(x-1)(x+2)\,dx$\tall{}.}{$- \frac{10}{3}$}
+\pr{Find $\dint_{0}^{1/2}\dfrac{1}{\sqrt{1-x^2}}\,dx$\tall{}.}{$\frac{\pi}{6}$}
+\pr{Find $\dint_{-1}^3|x|\,dx$\tall{}.}{$5$}
+\pr{$f(1)=10$ and $f'(x)=4x-1$. Find $f(3)$.}{$24$}
+\pr{\calc $f'(x)=\sqrt{x^2+1}$ and $f(0)=2$. Find $f(3)$ to three decimal places.}{$7.653$}
+\pr{For which $k>0$ is $\dint_1^k\dfrac1x\,dx=2$\tall{}?}{$e^2$}
+\pr{$\dint_{0}^{3}(2x+1)\,dx$\tall{} is \opts{$8$}{$9$}{$7$}{$12$}}{D}
+\pr{$\dint_{0}^{\pi/3}\sin x\,dx$\tall{} is \opts{$\dfrac{1}{2}$}{$\dfrac32$}{$-\dfrac12$}{$\dfrac{\sqrt3}2$}}{A}
+\pr{$\dint_{1}^{2}\dfrac{1}{x^3}\,dx$\tall{} is \opts{$\dfrac{15}{64}$}{$\dfrac78$}{$\dfrac{3}{8}$}{$-\dfrac38$}}{C}
+\pr{$\dint_{0}^{2}2^x\,dx$\tall{} is \opts{$3$}{$\dfrac{3}{\ln2}$}{$3\ln2$}{$\dfrac{4}{\ln2}$}}{B}
+\pr{$\dint_2^6f'(x)\,dx=9$\tall{} and $f(6)=4$. Then $f(2)$ is \opts{$-5$}{$-13$}{$5$}{$13$}}{A}
+\pr{The table gives $f$. \tb{3}{x&0&1&4\\\hline f(x)&3&8&-2}\\ $\dint_0^43f'(x)\,dx$ is \opts{$-5$}{$-15$}{$3$}{$15$}}{B}
+\pr{$\dint_0^k3x^2\,dx=27$\tall{}. Then $k$ is \opts{$9$}{$27$}{$3$}{$\sqrt{27}$}}{C}
+\pr{For which integral does the theorem not apply? \opts{$\dint_{-2}^1|x|\,dx$}{$\dint_1^2\dfrac{1}{x}\,dx$}{$\dint_{-2}^1x^{1/3}\,dx$}{$\dint_{-2}^{1}\dfrac{1}{x}\,dx$}}{D}
+\end{practice}

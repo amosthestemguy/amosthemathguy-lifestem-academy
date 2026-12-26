@@ -1,0 +1,103 @@
+\topic{6.3}{Geometric Progressions}
+
+\begin{definitions}
+\defn{Geometric progression (GP)}{``A series of numbers, which are always becoming a certain number of times greater, or less, is called a geometrical progression''}{Euler, \emph{Elements of Algebra}, Part I, Art.~505}
+\defn{Common ratio, $r$}{The number that you multiply by each time: any term divided by the term before it.}{}
+\defn{Geometric mean}{The middle one of three terms of a GP. For $p$, $x$, $q$: $x^2=pq$.}{}
+\end{definitions}
+\words{geometric progression = geometric sequence = exponential sequence}
+
+\key{First term $a$, common ratio $r$. The $n$th term is \ $T_n=ar^{n-1}$. \ In an AP you \textbf{add} the same number each time. In a GP you \textbf{multiply} by the same number.}
+
+\skill{Find a term}
+\exfig{Find the 7th term of $3, 6, 12, 24, \ldots$}{
+a=3 & The first term\\
+\rule[-12pt]{0pt}{31pt}r=\dfrac{6}{3}=2 & Second divided by first\\
+T_7=3\times 2^{7-1} & 6 steps from term 1 to term 7\\
+=3\times 64=192 & Do the power first.}{\begin{tikzpicture}[x=1.15cm,>=Stealth,font=\small]\foreach \v [count=\i] in {3,6,12,24}{\node[draw=navy,circle,minimum size=6.4mm,inner sep=0pt] (n\i) at (\i,0){\v};}\foreach \i [count=\j from 2] in {1,2,3}{\draw[->,orange,thick] (n\i) to[bend left=50] node[above,font=\scriptsize]{$\times 2$} (n\j);}\end{tikzpicture}}
+\ex{Find the 6th term of $80, 40, 20, \ldots$}{
+\rule[-12pt]{0pt}{31pt}r=\dfrac{40}{80}=\dfrac{1}{2} & The terms get smaller: $r$ is less than 1.\\
+\rule[-12pt]{0pt}{31pt}T_6=80\times\left(\dfrac{1}{2}\right)^5 & 5 steps\\
+\rule[-12pt]{0pt}{31pt}=\dfrac{80}{32}=\dfrac{5}{2} & }
+\ex{Find the 5th term of $2, -6, 18, \ldots$}{
+\rule[-12pt]{0pt}{31pt}r=\dfrac{-6}{2}=-3 & The signs change, so $r$ is negative.\\
+T_5=2\times(-3)^4 & Keep the bracket.\\
+=2\times 81=162 & An even power is positive.}
+\ex{Find a formula for the $n$th term of $5, 15, 45, \ldots$}{
+T_n=5\times 3^{n-1} & $a=5$, $r=3$. Do not multiply 5 by 3.}
+
+\skill{AP, GP or neither?}
+\ex{Say whether each is an AP, a GP or neither: (a)~$4, 8, 12$, \ (b)~$4, 8, 16$, \ (c)~$1, 4, 9$.}{
+\text{(a) }8-4=12-8\text{: AP} & Equal differences\\
+\text{(b) }8\div 4=16\div 8\text{: GP} & Equal ratios\\
+\text{(c) neither} & Differences 3 and 5; ratios 4 and $2\frac{1}{4}$}
+
+\skill{Which term?}
+\ex{Which term of $2, 6, 18, \ldots$ is 1,458?}{
+2\times 3^{n-1}=1{,}458 & $a=2$, $r=3$\\
+3^{n-1}=729 & Divide by 2.\\
+3^{n-1}=3^6 & Write 729 as a power of 3.\\
+n-1=6,\quad n=7 & The 7th term}
+\ex{Which term of $64, 32, 16, \ldots$ is $\dfrac{1}{4}$?}{
+\rule[-12pt]{0pt}{31pt}64\times\left(\dfrac{1}{2}\right)^{n-1}=\dfrac{1}{4} & \\
+2^6\times 2^{-(n-1)}=2^{-2} & Write everything as a power of 2.\\
+6-(n-1)=-2 & Add the powers on the left.\\
+n=9 & The 9th term}
+
+\skill{Two terms are given}
+\ex{The 2nd term of a GP is 6 and the 5th term is 48. Find $r$, $a$ and the 8th term.}{
+ar=6,\quad ar^4=48 & \\
+\rule[-12pt]{0pt}{31pt}\dfrac{ar^4}{ar}=\dfrac{48}{6} & Divide, so that $a$ goes.\\
+r^3=8,\quad r=2 & Cube root\\
+a=3 & $6\div 2$\\
+T_8=3\times 2^7=384 & }
+\ex{The 3rd term of a GP is 18 and the 5th term is 162. Find the two possible values of $r$.}{
+\rule[-12pt]{0pt}{31pt}r^2=\dfrac{162}{18}=9 & Two steps apart\\
+r=3\text{ or }r=-3 & A square has two roots.}
+\ex{$4$, $x$ and $25$ are consecutive terms of a GP, and $x$ is positive. Find $x$.}{
+\rule[-12pt]{0pt}{31pt}\dfrac{x}{4}=\dfrac{25}{x} & Equal ratios\\
+x^2=100 & Multiply crosswise.\\
+x=10 & The geometric mean}
+\ex{$x-2$, $x$ and $x+3$ are consecutive terms of a GP. Find $x$ and the common ratio.}{
+x^2=(x-2)(x+3) & Middle squared = product of the other two\\
+x^2=x^2+x-6 & Open the brackets.\\
+x=6 & The terms are 4, 6, 9.\\
+\rule[-12pt]{0pt}{31pt}r=\dfrac{6}{4}=\dfrac{3}{2} & }
+
+\skill{Growth and decay}
+\exfig{A ball is dropped from 81 cm. Each bounce is $\dfrac{2}{3}$ as high as the one before. How high is the 4th bounce?}{
+\rule[-12pt]{0pt}{31pt}81\times\dfrac{2}{3}=54 & The 1st bounce, so $a=54$\\
+\rule[-12pt]{0pt}{31pt}T_4=54\times\left(\dfrac{2}{3}\right)^3 & 3 more steps\\
+\rule[-12pt]{0pt}{31pt}=54\times\dfrac{8}{27}=16\text{ cm} & The heights are 54, 36, 24, 16.}{\begin{tikzpicture}[x=.62cm,y=.036cm,font=\scriptsize]\draw[navy] (-.5,0)--(7.6,0);\draw[orange,thick,dashed] (0,81)--(0,0);\draw[orange,thick] (0,0) parabola bend (1,54) (2,0) parabola bend (2.9,36) (3.8,0) parabola bend (4.6,24) (5.4,0) parabola bend (6.1,16) (6.8,0);\node[right] at (0,81){81};\node[above] at (1,54){54};\node[above] at (2.9,36){36};\node[above] at (4.6,24){24};\node[above] at (6.1,16){16};\end{tikzpicture}}
+\ex{A town has 20,000 people. The number grows by 10\% each year. How many people will there be after 3 years?}{
+r=1+0.1=1.1 & 100\% and 10\% more\\
+20{,}000\times 1.1^3 & 3 steps after the start\\
+=20{,}000\times 1.331=26{,}620 & }
+\ex{(WAEC style) The 3rd term of a GP is 20 and the 6th term is 160. Find (a)~the common ratio, (b)~the first term, (c)~the 10th term.}{
+\rule[-12pt]{0pt}{31pt}r^3=\dfrac{160}{20}=8,\quad r=2 & (a) $ar^5\div ar^2$\\
+a\times 4=20,\quad a=5 & (b) $ar^2=20$\\
+T_{10}=5\times 2^9=2{,}560 & (c)}
+
+\world{Singapore}{mobile-phone}{A phone message is sent to 3 people. Each of them sends it to 3 new people, and so on. How many new people get it in the 8th round? In which round do 729 new people get it?}{$a=3$, $r=3$, so $T_n=3\times 3^{n-1}=3^n$. In the 8th round: $3^8=6{,}561$ people. $729=3^6$, so it is the 6th round.}
+\story{vol2/12-099}{Volume 2, entry 99}
+
+\begin{practice}
+\pr{Find the 6th term of $4, 12, 36, \ldots$}{972}
+\pr{Find the 8th term of $5, 10, 20, \ldots$}{640}
+\pr{Find the 5th term of $81, 27, 9, \ldots$}{1}
+\pr{Find the 6th term of $3, -6, 12, \ldots$}{$-96$}
+\pr{Find a formula for the $n$th term of $7, 14, 28, \ldots$}{$7\times 2^{n-1}$}
+\pr{Write the first four terms of the GP with $a=2$ and $r=5$.}{2, 10, 50, 250}
+\pr{Say whether each is an AP, a GP or neither: (a)~$9, 6, 4$, \ (b)~$9, 6, 3$.}{(a) GP; (b) AP}
+\pr{Which term of $3, 6, 12, \ldots$ is 384?}{the 8th}
+\pr{Which term of $1, 5, 25, \ldots$ is 3,125?}{the 6th}
+\pr{The 2nd term of a GP is 12 and the 5th term is 324. Find $a$ and $r$.}{$a=4$, $r=3$}
+\pr{The 2nd term of a GP is 10 and the 4th term is 40. Find the two possible values of $r$.}{2 or $-2$}
+\pr{Find the positive geometric mean of 9 and 16.}{12}
+\pr{$x-3$, $x$ and $x+4$ are consecutive terms of a GP. Find $x$.}{12}
+\pr{A car costs \naira 8,000,000. It loses 20\% of its value each year. Find its value after 3 years.}{\naira 4,096,000}
+\pr{A ball is dropped from 250 cm. Each bounce is $\frac{3}{5}$ as high as the one before. How high is the 3rd bounce?}{54 cm}
+\pr{(JAMB style) The first term of a GP is 6 and the common ratio is $\frac{1}{3}$. Find the 4th term.}{$\frac{2}{9}$}
+\pr{(NECO style) $2$, $p$, $q$ and $54$ are consecutive terms of a GP. Find $p$ and $q$.}{$p=6$, $q=18$}
+\pr{(WAEC style) The 4th term of a GP is 24 and the 7th term is 192. Find the common ratio, the first term and the 9th term.}{$r=2$, $a=3$, $T_9=768$}
+\end{practice}

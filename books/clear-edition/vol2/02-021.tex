@@ -1,0 +1,113 @@
+\providecommand{\gph}[2][]{\begin{tikzpicture}\begin{axis}[ctc,width=5.7cm,height=5.7cm,xmin=-6.5,xmax=6.5,ymin=-6.5,ymax=6.5,xtick={-6,-4,...,6},ytick={-6,-4,...,6},minor tick num=1,#1]#2\end{axis}\end{tikzpicture}}
+\providecommand{\pt}[1]{\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates {#1};}
+\providecommand{\opt}[1]{\addplot[only marks,mark=*,mark size=1.7pt,mark options={fill=white,draw=orange,thick}] coordinates {#1};}
+\topic{21}{Inverse Functions}
+
+\begin{definitions}
+\defn{Inverse}{``The inverse of a function is the correspondence from the function's range back to its domain.''}{Archimedes Standards}
+\plain{the inverse goes backward. It takes each output back to its input.}
+\defn{$f^{-1}(x)$}{The inverse of $f$. Read it ``$f$ inverse''. The $-1$ is \textbf{not} an exponent: $f^{-1}(x)$ does not mean $1/f(x)$.}{}
+\defn{One-to-one}{No two inputs have the same output. Only a one-to-one function has an inverse function.}{}
+\defn{Horizontal line test}{A function is one-to-one if no horizontal line meets its graph more than once.}{}
+\end{definitions}
+
+\skill{Swap input and output}
+\key{If $f(a)=b$, then $f^{-1}(b)=a$. The point $(a,b)$ becomes $(b,a)$.}
+\ex{$f(3)=8$. Find $f^{-1}(8)$.}{
+3\to8 & $f$ takes 3 to 8.\\
+8\to3 & The inverse goes back.\\
+f^{-1}(8)=3 & Read the pair the other way.}
+\ex{Find the inverse of $\{(1,4),\,(2,7),\,(5,-3)\}$.}{
+\{(4,1),\,(7,2),\,(-3,5)\} & Swap each pair.}
+\exfig{$f$ is the line through $(0,-2)$ and $(2,2)$. Graph $f^{-1}$.}{
+(0,-2)\to(-2,0) & Swap the first point.\\
+(2,2)\to(2,2) & This point stays.\\
+\text{line through }(-2,0),(2,2) & The graphs reflect over the line $y=x$.}{%
+\gph{\addplot[domain=-2.2:4.2] {2*x-2};\addplot[orange,domain=-6.4:6.4] {x/2+1};\addplot[side,thin,dashed,domain=-6.4:6.4] {x};\pt{(0,-2) (2,2) (-2,0)}
+\node[font=\scriptsize,navy] at (axis cs:2.7,5.4) {$f$};\node[font=\scriptsize,orange] at (axis cs:5.6,2.4) {$f^{-1}$};}}
+
+\skill{Find the inverse}
+\key{1. Write $y=f(x)$. \; 2. Swap $x$ and $y$. \; 3. Solve for $y$. \; 4. Write $f^{-1}(x)$.}
+\ex{Find the inverse of $f(x)=3x-7$.}{
+y=3x-7 & Write $y$ for $f(x)$.\\
+x=3y-7 & Swap $x$ and $y$.\\
+x+7=3y & Add 7.\\[6pt]
+y=\frac{x+7}{3} & Divide by 3.\\[6pt]
+f^{-1}(x)=\frac{x+7}{3} & Check: $f(4)=5$ and $f^{-1}(5)=\frac{12}{3}=4$}
+\ex{Find the inverse of $f(x)=x+6$.}{
+x=y+6\;\longrightarrow\;f^{-1}(x)=x-6 & Subtract 6. Subtracting undoes adding.}
+\ex{Find the inverse of $f(x)=4x$.}{
+\rule{0pt}{21pt}x=4y\;\longrightarrow\;f^{-1}(x)=\frac{x}{4} & Dividing undoes multiplying.}
+\ex{Find the inverse of $f(x)=\dfrac{x}{2}+5$.}{
+\rule{0pt}{21pt}x=\frac{y}{2}+5\;\longrightarrow\;x-5=\frac{y}{2} & Swap. Subtract 5.\\[6pt]
+f^{-1}(x)=2(x-5)=2x-10 & Multiply by 2.}
+\ex{Find the inverse of $f(x)=x^3+2$.}{
+x=y^3+2\;\longrightarrow\;x-2=y^3 & Swap. Subtract 2.\\
+f^{-1}(x)=\sqrt[3]{x-2} & A cube root undoes a cube.}
+\ex{Find the inverse of $f(x)=\dfrac{2}{x-3}$.}{
+\rule{0pt}{21pt}x=\frac{2}{y-3} & Swap.\\[6pt]
+y-3=\frac{2}{x} & Multiply by $(y-3)$. Divide by $x$.\\[6pt]
+f^{-1}(x)=\frac{2}{x}+3 & Add 3.}
+\ex{Find the inverse of $f(x)=\dfrac{2x+1}{x-3}$.}{
+\rule{0pt}{21pt}x=\frac{2y+1}{y-3} & Swap.\\[6pt]
+xy-3x=2y+1 & Multiply both sides by $(y-3)$.\\
+xy-2y=3x+1 & Get all the $y$ terms on one side.\\
+y(x-2)=3x+1 & Factor out $y$.\\[6pt]
+f^{-1}(x)=\frac{3x+1}{x-2} & Divide by $(x-2)$.}
+\ex{Find the inverse of $f(x)=10-3x$.}{
+x=10-3y & Swap $x$ and $y$.\\
+x-10=-3y & Subtract 10.\\[6pt]
+f^{-1}(x)=\frac{x-10}{-3}=\frac{10-x}{3} & Divide by $-3$. Check: $f(2)=4$, $f^{-1}(4)=2$}
+\ex{$f(x)=x+5$. A student says that $f^{-1}(x)=\dfrac{1}{x+5}$. What is wrong?}{
+f^{-1}(x)\text{ is not }1\div f(x) & The small $-1$ means ``inverse'' here.\\
+x=y+5\;\longrightarrow\;f^{-1}(x)=x-5 & Swap. Then subtract 5.}
+
+\skill{Check that two functions are inverses}
+\key{$f$ and $g$ are inverses when $f(g(x))=x$ \textbf{and} $g(f(x))=x$. Check both.}
+\ex{Are $f(x)=2x+1$ and $g(x)=\dfrac{x-1}{2}$ inverses?}{
+\rule{0pt}{21pt}f(g(x))=2\left(\frac{x-1}{2}\right)+1=x-1+1=x & First check.\\[6pt]
+g(f(x))=\frac{(2x+1)-1}{2}=\frac{2x}{2}=x & Second check. Yes, they are inverses.}
+\ex{Are $f(x)=x^3+2$ and $g(x)=\sqrt[3]{x-2}$ inverses?}{
+f(g(x))=\left(\sqrt[3]{x-2}\right)^3+2=x-2+2=x & First check.\\
+g(f(x))=\sqrt[3]{x^3+2-2}=\sqrt[3]{x^3}=x & Second check. Yes.}
+\ex{Are $f(x)=3x+6$ and $g(x)=\dfrac{x}{3}-6$ inverses?}{
+\rule{0pt}{21pt}f(g(x))=3\left(\frac{x}{3}-6\right)+6=x-12 & Not $x$, so they are not inverses.}
+
+\skill{Does it have an inverse function?}
+\exfig{Does $f(x)=x^2$ have an inverse function?}{
+f(2)=4,\quad f(-2)=4 & Two inputs, same output.\\
+\text{not one-to-one} & The line $y=4$ meets the graph twice.\\
+\text{no inverse function} & 4 would have to go back to both 2 and $-2$.}{%
+\gph[height=4.6cm,ymin=-2.5,ymax=6.5,ytick={-2,0,...,6}]{\addplot[domain=-2.5:2.5] {x^2};\addplot[orange,dashed,domain=-6.4:6.4] {4};\pt{(2,4) (-2,4)}}}
+\exfig{Find the inverse of $f(x)=x^2$ with domain $x\geq0$.}{
+x=y^2,\quad y\geq0 & Swap. Now $f$ is one-to-one.\\
+f^{-1}(x)=\sqrt{x} & $y\geq0$, so use the positive root.}{%
+\gph[height=5cm,width=5cm,xmin=-1.5,xmax=6.5,ymin=-1.5,ymax=6.5,xtick={0,2,...,6},ytick={2,4,6}]{\addplot[domain=0:2.5] {x^2};\addplot[orange,domain=0:2.5,variable=\t] ({\t^2},{\t});\addplot[side,thin,dashed,domain=-1.5:6.4] {x};}}
+\exfig{Does $f(x)=x^3$ have an inverse function?}{
+\text{one-to-one} & Every horizontal line meets the graph once.\\
+f^{-1}(x)=\sqrt[3]{x} & Yes. A cube root undoes a cube.}{%
+\gph[height=4.6cm]{\addplot[domain=-1.86:1.86] {x^3};\addplot[orange,dashed,domain=-6.4:6.4] {4};\pt{(1.5874,4)}}}
+\ex{Find the inverse of $f(x)=x^2-4$ with domain $x\geq0$.}{
+x=y^2-4,\quad y\geq0 & Swap. Keep $y\geq0$.\\
+x+4=y^2 & Add 4.\\
+f^{-1}(x)=\sqrt{x+4} & Use the positive root.}
+
+\story{vol2/02-021}{Volume 2, entry 21}
+\begin{practice}
+\pr{$f(-2)=9$. Find $f^{-1}(9)$.}{$-2$}
+\pr{Find the inverse of $\{(0,3),(4,1),(6,-2)\}$.}{$\{(3,0),(1,4),(-2,6)\}$}
+\pr{Find the inverse of $f(x)=x-9$.}{$f^{-1}(x)=x+9$}
+\pr{Find the inverse of $f(x)=-5x$.}{$f^{-1}(x)=-\frac{x}{5}$}
+\pr{Find the inverse of $f(x)=2x+1$.}{$f^{-1}(x)=\frac{x-1}{2}$}
+\pr{Find the inverse of $f(x)=8-4x$.}{$f^{-1}(x)=\frac{8-x}{4}$}
+\pr{Find the inverse of $f(x)=\frac23x-4$.}{$f^{-1}(x)=\frac32x+6$}
+\pr{Find the inverse of $f(x)=x^3$.}{$f^{-1}(x)=\sqrt[3]{x}$}
+\pr{Find the inverse of $f(x)=x^3-5$.}{$f^{-1}(x)=\sqrt[3]{x+5}$}
+\pr{Find the inverse of $f(x)=\dfrac{4}{x+1}$.}{$f^{-1}(x)=\frac{4}{x}-1$}
+\pr{Find the inverse of $f(x)=\dfrac{x+3}{x-2}$.}{$f^{-1}(x)=\frac{2x+3}{x-1}$}
+\pr{Are $f(x)=x-8$ and $g(x)=x+8$ inverses?}{yes}
+\pr{Are $f(x)=5x-10$ and $g(x)=\dfrac{x}{5}+2$ inverses?}{yes}
+\pr{Are $f(x)=2x+6$ and $g(x)=\dfrac{x}{2}-6$ inverses?}{no; $f(g(x))=x-6$}
+\pr{Does $f(x)=|x|$ have an inverse function? Explain.}{no; $f(1)=f(-1)=1$, so it is not one-to-one}
+\pr{Find the inverse of $f(x)=x^2+1$ with domain $x\geq0$.}{$f^{-1}(x)=\sqrt{x-1}$}
+\end{practice}

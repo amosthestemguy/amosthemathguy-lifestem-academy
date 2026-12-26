@@ -1,0 +1,83 @@
+\topic{4.6}{GCF and LCM Word Problems}
+
+\cpa{Put 8 red and 12 blue counters into bags. Every bag must be the same. Use as many bags as you can. Leave nothing out.}{\begin{tikzpicture}[x=.4cm,y=.4cm]\foreach \b in {0,...,3}{\draw[navy,rounded corners=4pt,fill=white] (\b*3.5-.7,.7) rectangle ++(3.1,-2.4);\foreach \i in {0,1}\fill[rose,draw=navy,thin] (\b*3.5+\i,0) circle (.36);\foreach \i in {0,1,2}\fill[sky,draw=navy,thin] (\b*3.5+\i*.85,-1) circle (.36);}\end{tikzpicture}\par\vspace{4pt}4 bags: 2 red and 3 blue in each}{The GCF of 8 and 12 is 4.\par\vspace{6pt}$8\div 4=2$\par$12\div 4=3$}
+
+\begin{definitions}
+\defn{GCF problem}{You cut or share things into equal parts, as many or as big as you can.}{}
+\defn{LCM problem}{Things repeat, and you ask when they meet again.}{}
+\end{definitions}
+
+\key{Cutting or sharing into equal parts: GCF. Meeting again: LCM.}
+
+\begin{center}\begin{tikzpicture}[font=\sffamily\small,every node/.style={draw=navy,thick,rounded corners=4pt,inner sep=5pt,align=center}]
+\node[fill=white] (q) at (0,0) {What is the story about?};
+\node[fill=sky!45] (a) at (-3.6,-1.35) {cut, share, pack, tile\\\textbf{GCF}\; never bigger than the numbers};
+\node[fill=sun!45] (b) at (3.6,-1.35) {meet again, together again\\\textbf{LCM}\; never smaller than the numbers};
+\draw[navy,thick,-{Stealth}] (q)--(a);\draw[navy,thick,-{Stealth}] (q)--(b);\end{tikzpicture}\end{center}
+
+\skill{Meeting again: LCM}
+\exfig{Two bells ring at 8:00. One rings every 10 minutes. The other rings every 15 minutes. When do they next ring together?}{
+\text{together again} & The bells repeat. Use the LCM.\\
+15,\ 30 & 10 divides 30. The LCM is 30.\\
+8{:}30 & 30 minutes after 8:00}{\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,<->,>=Stealth] (-.3,0)--(5.300,0);\draw[navy,thick] (0.000,0.12)--(0.000,-0.12) node[below]{$0$};\draw[navy,thin] (0.833,0.08)--(0.833,-0.08);\draw[navy,thick] (1.667,0.12)--(1.667,-0.12) node[below]{$10$};\draw[navy,thin] (2.500,0.08)--(2.500,-0.08);\draw[navy,thick] (3.333,0.12)--(3.333,-0.12) node[below]{$20$};\draw[navy,thin] (4.167,0.08)--(4.167,-0.08);\draw[navy,thick] (5.000,0.12)--(5.000,-0.12) node[below]{$30$};\draw[orange,thick,-{Stealth}] (0.000,.15) .. controls +(0,0.67) and +(0,0.67) .. (1.667,.15);\node[orange,above] at (0.833,0.63) {};\draw[orange,thick,-{Stealth}] (1.667,.15) .. controls +(0,0.67) and +(0,0.67) .. (3.333,.15);\node[orange,above] at (2.500,0.63) {};\draw[orange,thick,-{Stealth}] (3.333,.15) .. controls +(0,0.67) and +(0,0.67) .. (5.000,.15);\node[orange,above] at (4.167,0.63) {};\end{tikzpicture}\par\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,<->,>=Stealth] (-.3,0)--(5.300,0);\draw[navy,thick] (0.000,0.12)--(0.000,-0.12) node[below]{$0$};\draw[navy,thin] (0.833,0.08)--(0.833,-0.08);\draw[navy,thin] (1.667,0.08)--(1.667,-0.08);\draw[navy,thick] (2.500,0.12)--(2.500,-0.12) node[below]{$15$};\draw[navy,thin] (3.333,0.08)--(3.333,-0.08);\draw[navy,thin] (4.167,0.08)--(4.167,-0.08);\draw[navy,thick] (5.000,0.12)--(5.000,-0.12) node[below]{$30$};\draw[navy,thick,-{Stealth}] (0.000,.15) .. controls +(0,0.85) and +(0,0.85) .. (2.500,.15);\node[navy,above] at (1.250,0.77) {};\draw[navy,thick,-{Stealth}] (2.500,.15) .. controls +(0,0.85) and +(0,0.85) .. (5.000,.15);\node[navy,above] at (3.750,0.77) {};\end{tikzpicture}}
+\exfig{Pens come in packs of 6. Caps come in packs of 8. You want the same number of each. What is the smallest number of packs?}{
+\text{same number of each} & The packs repeat. Use the LCM.\\
+\text{LCM of 6 and 8}=24 & 24 pens and 24 caps\\
+24\div 6=4,\ 24\div 8=3 & 4 packs of pens and 3 packs of caps}{\begin{tikzpicture}[font=\small]\node[left] at (0,0.30) {pens};\draw[navy,thick,fill=sky!60] (0.000,0.00) rectangle (1.050,0.60);\node at (0.525,0.30) {6};\draw[navy,thick,fill=sky!60] (1.050,0.00) rectangle (2.100,0.60);\node at (1.575,0.30) {6};\draw[navy,thick,fill=sky!60] (2.100,0.00) rectangle (3.150,0.60);\node at (2.625,0.30) {6};\draw[navy,thick,fill=sky!60] (3.150,0.00) rectangle (4.200,0.60);\node at (3.675,0.30) {6};\node[left] at (0,-0.62) {caps};\draw[navy,thick,fill=sun!60] (0.000,-0.92) rectangle (1.400,-0.32);\node at (0.700,-0.62) {8};\draw[navy,thick,fill=sun!60] (1.400,-0.92) rectangle (2.800,-0.32);\node at (2.100,-0.62) {8};\draw[navy,thick,fill=sun!60] (2.800,-0.92) rectangle (4.200,-0.32);\node at (3.500,-0.62) {8};\draw[navy,decorate,decoration={brace,mirror,amplitude=4pt}] (0,-0.98)--(4.200,-0.98) node[midway,below=4pt] {24};\end{tikzpicture}}
+\exfig{Three lights flash together. Then they flash every 4, 6 and 10 seconds. How many more times do they flash together in the next 5 minutes?}{
+\text{LCM of 4, 6 and 10}=60 & 60 is the first multiple of 10 that 4 and 6 divide.\\
+60\text{ s}=1\text{ minute} & They meet once every minute.\\
+\text{5 more times} & After 1, 2, 3, 4 and 5 minutes}{\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,<->,>=Stealth] (-.3,0)--(5.300,0);\draw[navy,thick] (0.000,0.12)--(0.000,-0.12) node[below]{$0$};\draw[navy,thick] (1.000,0.12)--(1.000,-0.12) node[below]{$1$};\draw[navy,thick] (2.000,0.12)--(2.000,-0.12) node[below]{$2$};\draw[navy,thick] (3.000,0.12)--(3.000,-0.12) node[below]{$3$};\draw[navy,thick] (4.000,0.12)--(4.000,-0.12) node[below]{$4$};\draw[navy,thick] (5.000,0.12)--(5.000,-0.12) node[below]{$5$};\draw[orange,thick,-{Stealth}] (0.000,.15) .. controls +(0,0.52) and +(0,0.52) .. (1.000,.15);\node[orange,above] at (0.500,0.52) {60 s};\draw[orange,thick,-{Stealth}] (1.000,.15) .. controls +(0,0.52) and +(0,0.52) .. (2.000,.15);\node[orange,above] at (1.500,0.52) {60 s};\draw[orange,thick,-{Stealth}] (2.000,.15) .. controls +(0,0.52) and +(0,0.52) .. (3.000,.15);\node[orange,above] at (2.500,0.52) {60 s};\draw[orange,thick,-{Stealth}] (3.000,.15) .. controls +(0,0.52) and +(0,0.52) .. (4.000,.15);\node[orange,above] at (3.500,0.52) {60 s};\draw[orange,thick,-{Stealth}] (4.000,.15) .. controls +(0,0.52) and +(0,0.52) .. (5.000,.15);\node[orange,above] at (4.500,0.52) {60 s};\end{tikzpicture}\par{\small minutes}}
+
+\skill{Cutting and sharing: GCF}
+\exfig{Two ropes are 24 m and 36 m long. Cut them into equal pieces, as long as possible. How long is each piece? How many pieces?}{
+\text{cut, as long as possible} & Use the GCF.\\
+\text{GCF of 24 and 36}=12 & Each piece is 12 m.\\
+2+3=5 & $24\div 12=2$ and $36\div 12=3$: 5 pieces}{\begin{tikzpicture}[font=\small]\node[left] at (0,0.30) {24 m};\draw[navy,thick,fill=sky!60] (0.000,0.00) rectangle (1.380,0.60);\node at (0.690,0.30) {12};\draw[navy,thick,fill=sky!60] (1.380,0.00) rectangle (2.760,0.60);\node at (2.070,0.30) {12};\node[left] at (0,-0.62) {36 m};\draw[navy,thick,fill=sun!60] (0.000,-0.92) rectangle (1.380,-0.32);\node at (0.690,-0.62) {12};\draw[navy,thick,fill=sun!60] (1.380,-0.92) rectangle (2.760,-0.32);\node at (2.070,-0.62) {12};\draw[navy,thick,fill=sun!60] (2.760,-0.92) rectangle (4.140,-0.32);\node at (3.450,-0.62) {12};\end{tikzpicture}}
+\ex{A teacher has 24 pencils and 36 erasers. She makes as many equal packs as she can. What is in each pack?}{
+\text{share into equal packs} & Use the GCF.\\
+\text{GCF of 24 and 36}=12 & 12 packs\\
+24\div 12=2,\ 36\div 12=3 & 2 pencils and 3 erasers in each pack}
+\exfig{A floor is 300 cm by 240 cm. Cover it with equal square tiles, as big as possible. How big is a tile? How many tiles?}{
+\text{GCF of 300 and 240}=60 & The side must divide both lengths.\\
+300\div 60=5,\ 240\div 60=4 & 5 tiles along and 4 tiles down\\
+5\times 4=20 & 20 tiles of 60 cm}{\begin{tikzpicture}[x=.62cm,y=.62cm,font=\small]\foreach \i in {0,...,4}\foreach \j in {0,...,3}\draw[navy,fill=sky!45] (\i,\j) rectangle ++(1,1);\node[above] at (2.5,4) {300 cm};\node[left] at (0,2) {240 cm};\node[font=\scriptsize] at (.5,.5) {60};\end{tikzpicture}}
+
+\skill{Something is left over}
+\ex{A farmer has fewer than 100 eggs. She packs them in 4s, in 5s or in 6s. Each time 3 are left. How many eggs has she? She has more than 6.}{
+\text{LCM of 4, 5 and 6}=60 & 60 eggs would leave 0.\\
+60+3=63 & 3 more eggs leave 3.\\
+\text{63 eggs} & The next one is $120+3=123$. That is too many.}
+\exfig{50 mangoes and 62 oranges are shared equally between some children. 2 mangoes and 2 oranges are left. What is the largest number of children?}{
+50-2=48,\ 62-2=60 & Take away the leftover fruits.\\
+\text{GCF of 48 and 60}=12 & 12 divides both.\\
+\text{12 children} & Each gets 4 mangoes and 5 oranges.}{\begin{tikzpicture}[every node/.style={align=center,font=\small}]\fill[sky,opacity=.4] (0,0) circle (1.25);\fill[sun,opacity=.4] (1.5,0) circle (1.25);\draw[navy,thick] (0,0) circle (1.25) (1.5,0) circle (1.25);\node at (-0.50,0) {2, 2};\node[font=\small\bfseries] at (0.75,0) {2, 2,\\3};\node at (2.00,0) {5};\node[above] at (-0.25,1.25) {48};\node[above] at (1.75,1.25) {60};\end{tikzpicture}}
+
+\skill{Choose: GCF or LCM?}
+\ex{Bus A comes every 12 minutes. Bus B comes every 18 minutes. They are here together now. When are they next together?}{
+\text{together again: LCM} & \\
+18,\ 36 & 12 divides 36.\\
+\text{in 36 minutes} & }
+\ex{42 boys and 56 girls stand in equal rows. Boys and girls do not mix. Make the rows as long as possible. How many rows?}{
+\text{equal rows, as long as possible: GCF} & \\
+\text{GCF of 42 and 56}=14 & 14 children in a row\\
+3+4=7\text{ rows} & $42\div 14=3$ and $56\div 14=4$}
+
+\sayit{Do I cut into parts, or do they meet again?}
+\world{Berlin, Germany}{gear}{Two gears turn together. The big gear has 40 teeth and the small one has 16. A red dot on each gear touches now. After how many turns of the small gear do the dots touch again?}{Teeth pass one by one. The LCM of 40 and 16 is 80. $80\div 16=5$ turns of the small gear. The big gear turns $80\div 40=2$ times.}
+\helper{Ask first, ``Must the answer be smaller or bigger than the numbers?'' A piece cut from a rope is smaller: GCF. A time when things meet again is later: LCM.}
+
+\begin{practice}
+\pr{Cut both strips into equal pieces, as long as possible. How long is a piece?\par\vspace{3pt}\begin{tikzpicture}[font=\small]\node[left] at (0,0.30) {16};\draw[navy,thick,fill=sky!60] (0.000,0.00) rectangle (3.200,0.60);\node at (1.600,0.30) {};\node[left] at (0,-0.62) {24};\draw[navy,thick,fill=sun!60] (0.000,-0.92) rectangle (4.800,-0.32);\node at (2.400,-0.62) {};\end{tikzpicture}}{8}
+\pr{Tiles cover this floor. They are squares, as big as possible. How big is a tile?\par\vspace{3pt}\begin{tikzpicture}[font=\small]\draw[navy,fill=leaf!35] (0,0) rectangle (2.7,1.8);\node[above] at (1.35,1.8) {180 cm};\node[right] at (2.7,.9) {120 cm};\end{tikzpicture}}{60 cm}
+\pr{Two bells ring together now. They ring every 6 and every 9 minutes. When do they next ring together?}{in 18 minutes}
+\pr{Make equal bags from 20 red and 30 blue beads. What is the most bags?}{10 bags}
+\pr{Buns come in packs of 10. Eggs come in packs of 12. What is the smallest equal number of each?}{60}
+\pr{Two boards are 45 cm and 75 cm. Cut equal pieces, as long as possible. How many pieces?}{8 pieces of 15 cm}
+\pr{Ada swims every 3 days. Ben swims every 4 days. Both swim today. When do both swim again?}{in 12 days}
+\pr{Three buses leave at 7:00. They leave every 10, 15 and 20 minutes. When do they next leave together?}{8:00}
+\pr{36 boys and 48 girls make equal teams. Every team has the same number of boys and of girls. What is the most teams?}{12 teams}
+\pr{A floor is 420 cm by 360 cm. Square tiles are as big as possible. How many tiles?}{42 tiles}
+\pr{A box has between 40 and 60 pens. In 6s or in 8s, 1 pen is left. How many pens?}{49 pens}
+\pr{Find the largest number that divides 65 and 87 and leaves 5 and 3.}{12}
+\end{practice}

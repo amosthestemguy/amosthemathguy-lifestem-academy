@@ -1,0 +1,92 @@
+\providecommand{\mqbin}[2]{\begin{tikzpicture}[x=.95cm,font=\small]\foreach \h [count=\i] in {#1}{\draw[navy,fill=orange!15] (\i,0) rectangle ++(1,.55);\node at (\i+.5,.275) {\h};}\foreach \d [count=\i] in {#2}{\draw[navy] (\i,-.6) rectangle ++(1,.6);\node[font=\large] at (\i+.5,-.3) {\d};}\end{tikzpicture}}
+\providecommand{\mqbulbs}[1]{\begin{tikzpicture}[font=\small]\foreach \d/\v [count=\i] in {#1}{\ifnum\d=1\def\kk{sun}\else\def\kk{white}\fi\draw[navy,thick,fill=\kk] (\i*.95,0) circle (.32);\ifnum\d=1\foreach \a in {0,45,...,315}\draw[sun!90!black,thick] (\i*.95,0) ++(\a:.37)--++(\a:.08);\fi\draw[navy,fill=navy!30] (\i*.95-.12,-.5) rectangle (\i*.95+.12,-.3);\node at (\i*.95,0) {\d};\node[above] at (\i*.95,.42) {\v};}\end{tikzpicture}}
+\topic{11.4}{Base Two: How Computers Count}
+
+\cpa{Get 5 bottle tops. Make groups of 4, 2 and 1. You may use each group only once. Which groups make 5?}{\cnt{4}{2}{sky}\quad\cnt{1}{1}{sun}\par\vspace{5pt}one 4, no 2, one 1\par\vspace{5pt}\mqbin{4,2,1}{1,0,1}}{$5=4+1$\par\vspace{7pt}{\large$5=101_{\text{two}}$}}
+
+\begin{definitions}
+\defn{Base}{``The number of unique digits, including zero, that a positional numeral system uses to represent numbers.''}{Archimedes Standards}
+\plain{The base says how many different digits you may use. Base ten uses ten digits: 0 to 9.}
+\defn{Base two}{Counting with two digits only: 0 and 1. It is also called \emph{binary}.}{}
+\defn{Bit}{One digit in base two. A computer keeps a bit as ``off'' (0) or ``on'' (1).}{}
+\end{definitions}
+
+\key{In base two each place is worth 2 times the place on its right: $\ldots,16,8,4,2,1$. Start with 1 on the right and double.}
+
+\skill{From base two to base ten}
+\exfig{Change $1101_{\text{two}}$ to base ten.}{
+8,\ 4,\ 2,\ 1 & Write the places over the digits.\\
+8+4+1 & Add the places that have a 1.\\
+=13 & }{\mqbin{8,4,2,1}{1,1,0,1}}
+\exfig{These lamps show a number. What is it?}{
+1010_{\text{two}} & On is 1, off is 0.\\
+8+2=10 & Add the lamps that are on.}{\mqbulbs{1/8,0/4,1/2,0/1}}
+\exfig{Change $10011_{\text{two}}$ to base ten.}{
+16+2+1 & Add the places with a 1.\\
+=19 & }{\mqbin{16,8,4,2,1}{1,0,0,1,1}}
+\ex{Change $101110_{\text{two}}$ to base ten.}{
+32,\ 16,\ 8,\ 4,\ 2,\ 1 & Six digits, six places\\
+32+8+4+2=46 & Leave out the places with 0.}
+
+\skill{From base ten to base two: use the places}
+\exfig{Change 6 to base two.}{
+6=4+2 & Which places add to 6?\\
+=110_{\text{two}} & One 4, one 2, no 1}{\mqbin{4,2,1}{1,1,0}}
+\exfig{Change 21 to base two.}{
+21=16+5 & Take the biggest place that fits: 16.\\
+5=4+1 & Then 4, then 1.\\
+21=10101_{\text{two}} & Put 0 in the empty places.}{\mqbin{16,8,4,2,1}{1,0,1,0,1}}
+
+\skill{From base ten to base two: divide by 2}
+\exfig{Change 13 to base two.}{
+13\div 2=6\text{ r }1 & Divide by 2. Write the remainder.\\
+6\div 2=3\text{ r }0 & Divide the answer by 2 again.\\
+3\div 2=1\text{ r }1 & Again\\
+1\div 2=0\text{ r }1 & Stop at 0.\\
+13=1101_{\text{two}} & Read the remainders from the bottom up.}{\begin{tikzpicture}[font=\small]\foreach \a/\b [count=\i] in {13/,6/1,3/0,1/1,0/1}{\node at (1,-.55*\i) {\a};\ifnum\i>1\node[orange] at (2.3,-.55*\i) {r \b};\fi\ifnum\i<5\node[side] at (.35,-.55*\i) {2};\draw[navy,thick] (.6,-.55*\i+.25)--(.6,-.55*\i-.27)--(1.5,-.55*\i-.27);\fi}\draw[orange,very thick,-{Stealth}] (2.9,-2.85)--(2.9,-1.0) node[midway,right] {read up};\end{tikzpicture}}
+\ex{Change 26 to base two.}{
+26\div 2=13\text{ r }0 & \\
+13\div 2=6\text{ r }1 & \\
+6\div 2=3\text{ r }0 & \\
+3\div 2=1\text{ r }1 & \\
+1\div 2=0\text{ r }1 & Stop at 0.\\
+26=11010_{\text{two}} & Read up. Check: $16+8+2=26$.}
+
+\skill{Add in base two}
+\exfig{Work out $1+1$ in base two.}{
+1+1=2 & Two ones make one 2.\\
+=10_{\text{two}} & Write 0. Carry 1 to the twos.}{\mqbin{2,1}{1,0}}
+\ex{Work out $101_{\text{two}}+11_{\text{two}}$.}{
+\text{Ones: }1+1=10 & Write 0, carry 1.\\
+\text{Twos: }0+1+1=10 & Write 0, carry 1.\\
+\text{Fours: }1+1=10 & Write 10.\\
+1000_{\text{two}} & Check: $5+3=8$.}
+
+\skill{Count in base two}
+\exfig{Write 1 to 8 in base two.}{
+\text{1, 10, 11, 100} & 1, 2, 3, 4\\
+\text{101, 110, 111, 1000} & 5, 6, 7, 8}{\begin{tabular}{c|c@{\hspace{16pt}}c|c}ten&two&ten&two\\\hline1&1&5&101\\2&10&6&110\\3&11&7&111\\4&100&8&1000\end{tabular}}
+
+\sayit{One, two, four, eight, sixteen. Each place doubles.}
+\words{Base two is \emph{binary}. Base ten is \emph{decimal} or \emph{denary}.}
+\world{Low Earth orbit}{satellite}{A satellite sends its battery level as lamps: $1100100_{\text{two}}$. The places are 64, 32, 16, 8, 4, 2, 1. What percent is that?}{$64+32+4=100$. The battery is 100\% full.}
+\storynote{In 1703 Gottfried Wilhelm Leibniz of Germany explained arithmetic with only 0 and 1. In 1937 the American Claude Shannon showed that switches can do it: off is 0 and on is 1.}{Phones, computers and game machines keep every number, picture and song as 0s and 1s.}
+\helper{Make cards with 1, 2, 4, 8 and 16 dots. Turn cards face up (1) or face down (0) to make each number. Usual mistake: starting the places from the left, or reading the remainders from the top down.}
+
+\begin{practice}
+\pr{What number do the lamps show?\par\vspace{3pt}\mqbulbs{0/8,1/4,1/2,1/1}}{7}
+\pr{Change to base ten.\par\vspace{3pt}\mqbin{16,8,4,2,1}{1,1,0,0,1}}{25}
+\pr{$11_{\text{two}}$ to base ten}{3}
+\pr{$1110_{\text{two}}$ to base ten}{14}
+\pr{$110110_{\text{two}}$ to base ten}{54}
+\pr{3 to base two}{$11_{\text{two}}$}
+\pr{9 to base two}{$1001_{\text{two}}$}
+\pr{12 to base two}{$1100_{\text{two}}$}
+\pr{20 to base two}{$10100_{\text{two}}$}
+\pr{31 to base two}{$11111_{\text{two}}$}
+\pr{45 to base two}{$101101_{\text{two}}$}
+\pr{$10_{\text{two}}+1_{\text{two}}$}{$11_{\text{two}}$}
+\pr{$11_{\text{two}}+11_{\text{two}}$}{$110_{\text{two}}$}
+\pr{$1101_{\text{two}}+1011_{\text{two}}$}{$11000_{\text{two}}$}
+\pr{Which is larger, $11011_{\text{two}}$ or 26 in base ten? By how much?}{$11011_{\text{two}}$, by 1}
+\end{practice}

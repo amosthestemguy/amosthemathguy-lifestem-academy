@@ -1,0 +1,86 @@
+\input{exams/chemistry/macros}
+\topic{7.4}{Solubility Product and Common Ion}
+
+\begin{definitions}
+\defn{Solubility product ($K_{sp}$)}{The equilibrium constant for a solid that dissolves into ions.}{}
+\defn{Molar solubility ($s$)}{The moles of solid that dissolve in 1 L to make a saturated solution.}{}
+\defn{Common ion}{An ion that is already in the solution and is also in the solid. It makes the solid less soluble.}{}
+\end{definitions}
+
+\key{Write the ions, write $K_{sp}$, put in $s$. The solid is never in the expression.\\
+$Q<K_{sp}$: no solid forms. \quad $Q=K_{sp}$: saturated. \quad $Q>K_{sp}$: a solid forms.}
+
+{\small\begin{center}\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{5pt}\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+\ce{AgCl}&\ce{AgBr}&\ce{AgI}&\ce{BaSO4}&\ce{CaF2}&\ce{PbCl2}&\ce{Mg(OH)2}\\\hline
+$1.8\ten{-10}$&$5.0\ten{-13}$&$8.3\ten{-17}$&$1.1\ten{-10}$&$3.9\ten{-11}$&$1.7\ten{-5}$&$1.8\ten{-11}$\\\hline\end{tabular}
+
+\footnotesize $K_{sp}$ at 25 degrees Celsius. Other values are in the table at the back of the book.\end{center}}
+
+\skill{Write $K_{sp}$ and find the solubility}
+\ex{Find the molar solubility of \ce{AgCl}.}{
+\ce{AgCl(s) <=> Ag+ + Cl-} & For each mole that dissolves, 1 \ce{Ag+} and 1 \ce{Cl-} form.\\
+K_{sp}=[\ce{Ag+}][\ce{Cl-}]=(s)(s)=s^2 & Leave out the solid.\\
+s=\sqrt{1.8\ten{-10}}=1.3\ten{-5}\,M & }
+\ex{Find the molar solubility of \ce{CaF2}.}{
+\ce{CaF2(s) <=> Ca^2+ + 2F-} & $s$ moles dissolve: $[\ce{Ca^2+}]=s$ and $[\ce{F-}]=2s$.\\
+K_{sp}=[\ce{Ca^2+}][\ce{F-}]^2=(s)(2s)^2=4s^3 & Double it, and also square it.\\
+s=\sqrt[3]{\cf{3.9\ten{-11}}{4}}=2.1\ten{-4}\,M & Divide by 4, then take the cube root.}
+\ex{The molar solubility of \ce{PbCl2} is 0.0162 $M$. Find $K_{sp}$.}{
+[\ce{Pb^2+}]=0.0162,\quad[\ce{Cl-}]=0.0324 & \\
+K_{sp}=(0.0162)(0.0324)^2=1.7\ten{-5} & }
+
+\skill{Compare solubilities}
+\exw{Which is more soluble, \ce{AgCl} ($1.8\ten{-10}$) or \ce{CaF2} ($3.9\ten{-11}$)?}{
+\ce{CaF2}: $2.1\ten{-4}\,M$ against $1.3\ten{-5}\,M$ & They make different numbers of ions, so find $s$ for each. Comparing $K_{sp}$ alone gives the wrong answer here.\\
+\ce{AgCl}, \ce{AgBr}, \ce{AgI} & All make 2 ions. For these a larger $K_{sp}$ does mean more soluble.}
+
+\skill{The common ion effect}
+\ex{Find the molar solubility of \ce{AgCl} in 0.10 $M$ \ce{NaCl}.}{
+[\ce{Cl-}]=0.10+s\approx0.10 & \ce{NaCl} gives 0.10 $M$ \ce{Cl-}. $s$ is tiny beside it.\\
+1.8\ten{-10}=(s)(0.10) & \\
+s=1.8\ten{-9}\,M & About 7000 times less than in pure water. The \ce{Cl-} shifts the equilibrium to the left.}
+\ex{Find the molar solubility of \ce{CaF2} in 0.050 $M$ \ce{NaF}.}{
+3.9\ten{-11}=(s)(0.050)^2 & $[\ce{F-}]\approx0.050$. Square it, but do not double it.\\
+s=\cf{3.9\ten{-11}}{0.0025}=1.6\ten{-8}\,M & }
+
+\skill{Will a solid form?}
+\ex{50.0 mL of 0.0020 $M$ \ce{Pb(NO3)2} is mixed with 50.0 mL of 0.0020 $M$ \ce{NaCl}. Does \ce{PbCl2} form?}{
+[\ce{Pb^2+}]=[\ce{Cl-}]=0.0010\,M & The volume doubles, so each concentration is halved.\\
+Q=(0.0010)(0.0010)^2=1.0\ten{-9} & \\
+Q<1.7\ten{-5} & No solid forms.}
+\exw{(Exam style) A solution has 0.010 $M$ \ce{Cl-} and 0.010 $M$ \ce{I-}. \ce{Ag+} is added slowly. Which solid forms first?}{
+\ce{AgI} needs $[\ce{Ag+}]=\cf{8.3\ten{-17}}{0.010}=8.3\ten{-15}\,M$ & \\
+\ce{AgCl} needs $\cf{1.8\ten{-10}}{0.010}=1.8\ten{-8}\,M$ & \ce{AgI} forms first, because it needs much less \ce{Ag+}. This separates the two ions.}
+
+\skill{Pictures}
+\exwfig{(Exam style) Each beaker holds a solid and its saturated solution (dark: metal ion, light: other ion). Which solid is \ce{MX2}? Which is the most soluble?}{
+Beaker 2 & 2 dark and 4 light: ratio $1:2$\\
+Beaker 1 is the most soluble. & It has 4 metal ions in the same volume.}{\begin{tikzpicture}[font=\scriptsize]\foreach \x/\n in {0/1,1.9/2} {\beaker{\x}{0}{navy!10}{1.35}\fill[side] (\x-.5,.02) rectangle (\x+.5,.14);\node at (\x,-.25){\n};}\ball{navy!80}{.08}{(-.5,.4),(.1,.35),(.45,.75),(-.2,1.1)}\ball{orange!40}{.1}{(-.2,.6),(.45,.4),(.2,1.1),(-.5,.9)}\ball{navy!80}{.08}{(1.5,.45),(2.2,1)}\ball{orange!40}{.1}{(1.8,.4),(2.3,.5),(1.5,1.05),(1.85,.85)}\end{tikzpicture}}
+
+\world{Water pipes in England}{house}{Hard water leaves white solid in pipes: \ce{Ca^2+ + CO3^2- -> CaCO3}, $K_{sp}=4.5\ten{-9}$. Water has $[\ce{Ca^2+}]=2.0\ten{-3}\,M$. What $[\ce{CO3^2-}]$ starts the solid?}{$[\ce{CO3^2-}]=\cf{4.5\ten{-9}}{2.0\ten{-3}}=2.3\ten{-6}\,M$. Even a tiny amount is enough.}
+\storynote{Walther Nernst of Germany worked out the solubility product and the common ion effect around 1889. He later won the Nobel Prize in Chemistry in 1920.}{Teeth are a solid in equilibrium with ions in the mouth. Fluoride makes a less soluble solid, so teeth last longer.}
+
+\begin{practice}
+\pr{Write $K_{sp}$ for \ce{BaSO4}.}{$[\ce{Ba^2+}][\ce{SO4^2-}]$}
+\pr{Write $K_{sp}$ for \ce{Ag2CrO4}.}{$[\ce{Ag+}]^2[\ce{CrO4^2-}]$}
+\pr{Write $K_{sp}$ for \ce{Ca3(PO4)2}.}{$[\ce{Ca^2+}]^3[\ce{PO4^3-}]^2$}
+\pr{Find the molar solubility of \ce{BaSO4}.}{$1.0\ten{-5}\,M$}
+\pr{Find the molar solubility of \ce{AgBr}.}{$7.1\ten{-7}\,M$}
+\pr{Find the molar solubility of \ce{Mg(OH)2}.}{$1.7\ten{-4}\,M$}
+\pr{A salt MX has $s=2.0\ten{-4}\,M$. Find $K_{sp}$.}{$4.0\ten{-8}$}
+\pr{A salt \ce{MX2} has $s=1.0\ten{-3}\,M$. Find $K_{sp}$.}{$4.0\ten{-9}$}
+\pr{Find the molar solubility of \ce{BaSO4} in 0.010 $M$ \ce{Na2SO4}.}{$1.1\ten{-8}\,M$}
+\pr{Find the molar solubility of \ce{PbCl2} in 0.20 $M$ \ce{NaCl}.}{$4.3\ten{-4}\,M$}
+\pr{$[\ce{Ag+}]=1.0\ten{-6}\,M$ and $[\ce{Cl-}]=1.0\ten{-5}\,M$. Does \ce{AgCl} form?}{No. $Q=1.0\ten{-11}<K_{sp}$}
+\pr{Equal volumes of 0.0040 $M$ \ce{BaCl2} and 0.0040 $M$ \ce{Na2SO4} are mixed. Does a solid form?}{Yes. $Q=4.0\ten{-6}>K_{sp}$}
+\pr{For \ce{M(OH)3} with molar solubility $s$, $K_{sp}$ is \opts{$27s^4$}{$s^2$}{$4s^3$}{$3s^4$}}{A: $(s)(3s)^3$}
+\pr{\ce{AgCl} is least soluble in \opts{0.1 $M$ \ce{NaNO3}}{0.1 $M$ \ce{CaCl2}}{0.1 $M$ \ce{NaCl}}{pure water}}{B: it has 0.2 $M$ \ce{Cl-}}
+\pr{More solid \ce{BaSO4} is added to its saturated solution. $[\ce{Ba^2+}]$ \opts{doubles}{rises a little}{falls}{stays the same}}{D}
+\pr{Which has the greatest molar solubility? \opts{\ce{AgCl}}{\ce{AgBr}}{\ce{CaF2}}{\ce{BaSO4}}}{C: $2.1\ten{-4}\,M$}
+\pr{A solid forms when two solutions are mixed. This shows that \opts{$Q>K_{sp}$}{$Q<K_{sp}$}{$K_{sp}=0$}{$K_{sp}$ became larger}}{A}
+\pr{Dissolving a salt is endothermic. When the water is heated, $K_{sp}$ \opts{stays the same}{becomes smaller}{becomes larger}{becomes zero}}{C}
+\pr{Water evaporates from a saturated solution at one temperature. The concentration of the ions \opts{falls}{rises}{becomes zero}{stays the same}}{D: more solid forms}
+\pr{Which ion must be added to remove \ce{Ba^2+} from water as a solid? \opts{\ce{Cl-}}{\ce{SO4^2-}}{\ce{NO3-}}{\ce{Na+}}}{B}
+\pr{In a saturated \ce{CaF2} solution, $[\ce{F-}]=4.2\ten{-4}\,M$. $[\ce{Ca^2+}]$ is \opts{$1.8\ten{-7}\,M$}{$2.1\ten{-4}\,M$}{$4.2\ten{-4}\,M$}{$8.4\ten{-4}\,M$}}{B}
+\pr{The common ion effect is an example of \opts{Hess's law}{Henry's law}{Le Chatelier's principle}{Raoult's law}}{C}
+\end{practice}

@@ -1,0 +1,110 @@
+% \rtri{adjacent (drawn length)}{opposite}{scale}{adjacent label}{opposite label}{hypotenuse label}{angle label}
+\providecommand{\rtri}[7]{\begin{tikzpicture}[scale=#3,font=\scriptsize]\coordinate(A)at(0,0);\coordinate(C)at(#1,0);\coordinate(B)at(#1,#2);\draw[navy,thick](A)--node[below,black]{#4}(C)--node[right,black]{#5}(B)--node[above left,black,inner sep=1pt]{#6}cycle;\draw($(C)+(-5pt,0)$)|-($(C)+(0,5pt)$);\pic[draw=orange,"{#7}"{orange,font=\scriptsize},angle radius=13pt,angle eccentricity=1.65]{angle=C--A--B};\end{tikzpicture}}
+\topic{22}{Right Triangle Trigonometry}
+
+\begin{definitions}
+\defn{Right triangle}{``A triangle with one $90\degree$ (right) angle.''}{Archimedes Standards}
+\defn{Hypotenuse}{The side opposite the right angle. It is the longest side.}{}
+\defn{Opposite and adjacent}{For an acute angle $\theta$: the \textbf{opposite} side is across from $\theta$. The \textbf{adjacent} side is next to $\theta$ and is not the hypotenuse.}{}
+\defn{Angle of elevation}{The angle from a horizontal line up to the line of sight.}{}
+\defn{Angle of depression}{The angle from a horizontal line down to the line of sight.}{}
+\end{definitions}
+
+\key{\textbf{SOH-CAH-TOA:} \quad $\sin\theta=\dfrac{\text{opposite}}{\text{hypotenuse}}$ \qquad $\cos\theta=\dfrac{\text{adjacent}}{\text{hypotenuse}}$ \qquad $\tan\theta=\dfrac{\text{opposite}}{\text{adjacent}}$}
+
+\skill{Ratios from the sides}
+\exfig{Find $\sin\theta$, $\cos\theta$ and $\tan\theta$.}{
+\text{opposite}=3 & Across from $\theta$.\\
+\text{adjacent}=4 & Next to $\theta$.\\
+\text{hypotenuse}=5 & Across from the right angle.\\
+\sin\theta=\tfrac35 & Opposite over hypotenuse.\\
+\cos\theta=\tfrac45 & Adjacent over hypotenuse.\\
+\tan\theta=\tfrac34 & Opposite over adjacent.}{\rtri{4}{3}{.8}{4}{3}{5}{$\theta$}}
+\exfig{Find all six functions of $\theta$.}{
+c=\sqrt{8^2+15^2}=17 & Hypotenuse first.\\
+\sin\theta=\tfrac{8}{17},\;\csc\theta=\tfrac{17}{8} & csc flips sin.\\
+\cos\theta=\tfrac{15}{17},\;\sec\theta=\tfrac{17}{15} & sec flips cos.\\
+\tan\theta=\tfrac{8}{15},\;\cot\theta=\tfrac{15}{8} & cot flips tan.}{\rtri{15}{8}{.225}{15}{8}{$c$}{$\theta$}}
+\exfig{$\tan\theta=\dfrac{7}{24}$ and $\theta$ is acute. Find $\sin\theta$ and $\cos\theta$.}{
+\sqrt{7^2+24^2}=25 & Opposite 7, adjacent 24. Find the hypotenuse.\\
+\sin\theta=\tfrac{7}{25} & \\
+\cos\theta=\tfrac{24}{25} & }{\begin{tikzpicture}[scale=.15,font=\scriptsize]\coordinate(A)at(0,0);\coordinate(C)at(24,0);\coordinate(B)at(24,7);\draw[navy,thick](A)--node[below,black]{24}(C)--node[right,black]{7}(B)--node[above left,black,inner sep=1pt]{25}cycle;\draw(23,0)|-(24,1);\pic[draw=orange,"$\theta$"{orange,font=\scriptsize},angle radius=28pt,angle eccentricity=1.2]{angle=C--A--B};\end{tikzpicture}}
+\ex{Opposite is 2 and adjacent is 7. A student writes $\tan\theta=\dfrac72$. What is wrong?}{
+\tan\theta=\tfrac{\text{opposite}}{\text{adjacent}}=\tfrac27 & The student put adjacent on top.}
+
+\skill{Exact sides}
+\exfig{Find $x$ and $y$.}{
+\sin 30\degree=\tfrac{x}{12} & $x$ is opposite. 12 is the hypotenuse.\\
+x=12\cdot\tfrac12=6 & Multiply by 12.\\
+\cos 30\degree=\tfrac{y}{12} & $y$ is adjacent.\\
+y=12\cdot\tfrac{\sqrt3}{2}=6\sqrt3 & Multiply by 12.}{\rtri{3.031}{1.75}{1.05}{$y$}{$x$}{12}{$30\degree$}}
+\exfig{Find $x$.}{
+\tan 60\degree=\tfrac x4 & Opposite and adjacent: tangent.\\
+x=4\tan 60\degree=4\sqrt3 & Multiply by 4.}{\rtri{1.35}{2.338}{1}{4}{$x$}{}{$60\degree$}}
+\exfig{Find $c$.}{
+\cos 45\degree=\tfrac5c & Adjacent and hypotenuse: cosine.\\
+c=\tfrac{5}{\cos 45\degree} & Multiply by $c$. Divide by $\cos 45\degree$.\\
+c=5\div\tfrac{\sqrt2}{2}=5\sqrt2 & $\frac{10}{\sqrt2}=5\sqrt2$}{\rtri{2.1}{2.1}{1}{5}{}{$c$}{$45\degree$}}
+\ex{The hypotenuse is 16 and one angle is $60\degree$. Find both legs exactly.}{
+\text{opposite}=16\sin 60\degree=16\cdot\tfrac{\sqrt3}{2}=8\sqrt3 & Opposite and hypotenuse: sine.\\
+\text{adjacent}=16\cos 60\degree=16\cdot\tfrac12=8 & Adjacent and hypotenuse: cosine.}
+
+\skill{Sides with a calculator}
+\key{\textbf{1.} Draw the triangle. \; \textbf{2.} Label the side you know and the side you want. \; \textbf{3.} Pick the ratio with those two sides. \; \textbf{4.} Solve. \; Set the calculator to degrees.}
+\exfig{A 20-ft ladder makes a $70\degree$ angle with the ground. How high up the wall does it reach?}{
+\sin 70\degree=\tfrac{h}{20} & Want opposite. Know hypotenuse. Use sine.\\
+h=20\sin 70\degree & Multiply by 20.\\
+h\approx 18.79\text{ ft} & Use a calculator. Round last.}{\rtri{1.026}{2.819}{.95}{}{$h$}{20 ft}{$70\degree$}}
+\exfig{You stand 50 m from a tree. The angle of elevation to the top is $38\degree$. How tall is the tree?}{
+\tan 38\degree=\tfrac{h}{50} & Want opposite. Know adjacent. Use tangent.\\
+h=50\tan 38\degree & Multiply by 50.\\
+h\approx 39.06\text{ m} & Use a calculator. Round last.}{\rtri{3.3}{2.578}{.95}{50 m}{$h$}{}{$38\degree$}}
+\exfig{A 25-ft ladder makes a $65\degree$ angle with the ground. How high does it reach? How far is its foot from the wall?}{
+h=25\sin 65\degree & Height: opposite.\\
+h\approx 22.66\text{ ft} & \\
+d=25\cos 65\degree & Distance: adjacent.\\
+d\approx 10.57\text{ ft} & }{\rtri{1.268}{2.719}{.95}{$d$}{$h$}{25 ft}{$65\degree$}}
+\exfig{From a cliff 80 m high, the angle of depression to a boat is $22\degree$. How far is the boat from the base?}{
+\text{angle at boat}=22\degree & Parallel lines: equal angles.\\
+\tan 22\degree=\tfrac{80}{d} & Opposite over adjacent.\\
+d=\tfrac{80}{\tan 22\degree} & Multiply by $d$. Divide by $\tan 22\degree$.\\
+d\approx 198\text{ m} & }{
+\begin{tikzpicture}[scale=1,font=\scriptsize]\coordinate(A)at(0,0);\coordinate(C)at(3.6,0);\coordinate(B)at(3.6,1.4545);\coordinate(D)at(1.6,1.4545);\draw[navy,thick](A)--node[below,black]{$d$}(C)--node[right,black]{80 m}(B)--cycle;\draw[dashed](B)--(D);\draw(3.42,0)|-(3.6,.18);\pic[draw=orange,"$22\degree$"{orange,font=\scriptsize},angle radius=20pt,angle eccentricity=1.5]{angle=C--A--B};\pic[draw=orange,"$22\degree$"{orange,font=\scriptsize},angle radius=20pt,angle eccentricity=1.5]{angle=D--B--A};\node[below]at(A){boat};\end{tikzpicture}}
+\ex{A ramp rises 2 ft and makes a $6\degree$ angle with the ground. How long is the ramp?}{
+\sin 6\degree=\tfrac2L \;\longrightarrow\; L=\tfrac{2}{\sin 6\degree}\approx 19.13\text{ ft} & Know opposite. Want hypotenuse. Use sine.}
+
+\skill{Two triangles}
+\exfig{From point $P$, the angle of elevation to the top of a building is $35\degree$. After you walk 40 ft closer, it is $50\degree$. How tall is the building?}{
+d=\tfrac{h}{\tan 50\degree} & Near triangle.\\
+d+40=\tfrac{h}{\tan 35\degree} & Far triangle.\\
+40=\tfrac{h}{\tan 35\degree}-\tfrac{h}{\tan 50\degree} & Subtract. The $d$ is gone.\\
+40\approx h(1.4281-0.8391) & Factor out $h$.\\
+h\approx\tfrac{40}{0.5890}\approx 67.9\text{ ft} & Divide.}{
+\begin{tikzpicture}[scale=.036,font=\scriptsize]\coordinate(A)at(0,0);\coordinate(N)at(40,0);\coordinate(C)at(96.98,0);\coordinate(B)at(96.98,67.906);\draw[navy,thick](A)--(C)--node[right,black]{$h$}(B)--cycle;\draw[navy,thick](N)--(B);\draw(92,0)|-(96.98,5);\path(A)--node[below]{40 ft}(N)--node[below]{$d$}(C);\node[left]at(A){$P$};\pic[draw=orange,"$35\degree$"{orange,font=\scriptsize},angle radius=11pt,angle eccentricity=1.75]{angle=C--A--B};\pic[draw=orange,"$50\degree$"{orange,font=\scriptsize},angle radius=11pt,angle eccentricity=1.7]{angle=C--N--B};\end{tikzpicture}}
+
+\ex{The angle of elevation to a tower top is $45\degree$. After you walk 20 m closer, it is $60\degree$. How tall is the tower?}{
+20=\tfrac{h}{\tan 45\degree}-\tfrac{h}{\tan 60\degree}\approx h(1-0.5774) & Far distance minus near distance.\\
+h\approx\tfrac{20}{0.4226}\approx 47.3\text{ m} & Divide.}
+\ex{The angle of elevation to a hilltop is $20\degree$. After you walk 100 ft closer, it is $32\degree$. How high is the hill?}{
+100=\tfrac{h}{\tan 20\degree}-\tfrac{h}{\tan 32\degree}\approx h(2.7475-1.6003) & Same pattern.\\
+h\approx\tfrac{100}{1.1472}\approx 87.2\text{ ft} & }
+
+\story{vol3/03-022}{Volume 3, entry 22}
+\begin{practice}
+\pr{Opposite 5, adjacent 12. Find the hypotenuse, $\sin\theta$, $\cos\theta$ and $\tan\theta$.}{13; $\frac{5}{13}$, $\frac{12}{13}$, $\frac{5}{12}$}
+\pr{Opposite 9, adjacent 12. Find $\sin\theta$.}{$\frac35$}
+\pr{Opposite 20, hypotenuse 29. Find $\cos\theta$ and $\tan\theta$.}{$\frac{21}{29}$, $\frac{20}{21}$}
+\pr{Opposite 6, adjacent 8. Find all six functions of $\theta$.}{$\sin\theta=\frac35$, $\cos\theta=\frac45$, $\tan\theta=\frac34$, $\csc\theta=\frac53$, $\sec\theta=\frac54$, $\cot\theta=\frac43$}
+\pr{$\cos\theta=\frac13$ and $\theta$ is acute. Find $\sin\theta$ and $\tan\theta$.}{$\frac{2\sqrt2}{3}$, $2\sqrt2$}
+\pr{Hypotenuse 10, angle $30\degree$. Find both legs exactly.}{opposite 5, adjacent $5\sqrt3$}
+\pr{Hypotenuse 14, angle $45\degree$. Find both legs exactly.}{both $7\sqrt2$}
+\pr{Adjacent 6, angle $60\degree$. Find the hypotenuse.}{12}
+\pr{\begin{minipage}[t]{.5\linewidth}Find $x$ to two decimal places.\end{minipage}\hfill\raisebox{-1.1\height}{\rtri{2.298}{1.928}{.62}{}{$x$}{10}{$40\degree$}}}{6.43}
+\pr{\begin{minipage}[t]{.5\linewidth}Find $x$ to two decimal places.\end{minipage}\hfill\raisebox{-1.1\height}{\rtri{2.0}{1.801}{.68}{$x$}{7}{}{$42\degree$}}}{7.77}
+\pr{A 16-ft ladder makes a $72\degree$ angle with the ground. How high does it reach?}{about 15.22 ft}
+\pr{You stand 50 ft from a tree. The angle of elevation to the top is $62\degree$. How tall is the tree?}{about 94.04 ft}
+\pr{From a 120-ft lighthouse, the angle of depression to a boat is $8\degree$. How far is the boat from the base?}{about 854 ft}
+\pr{A kite string is 120 m long and makes a $48\degree$ angle with the ground. Find the kite's height and its horizontal distance.}{about 89.2 m; about 80.3 m}
+\pr{A ramp rises 3 ft and makes a $5\degree$ angle with the ground. How long is the ramp?}{about 34.4 ft}
+\pr{The angle of elevation to a tower top is $30\degree$. After you walk 60 m closer, it is $45\degree$. How tall is the tower?}{about 82.0 m}
+\end{practice}

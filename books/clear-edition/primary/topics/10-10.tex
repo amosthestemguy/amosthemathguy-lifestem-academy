@@ -1,0 +1,83 @@
+\providecommand{\mqmach}[4]{\begin{tikzpicture}[font=\small,>=Stealth]\node[draw=navy,circle,fill=sky!60,inner sep=2pt,minimum size=.62cm] (a) at (0,0) {#1};\node[draw=navy,thick,fill=orange!18,rounded corners=2pt,minimum height=.75cm,minimum width=.95cm] (b) at (1.35,0) {#2};\node[draw=navy,thick,fill=orange!18,rounded corners=2pt,minimum height=.75cm,minimum width=.95cm] (c) at (2.8,0) {#3};\node[draw=navy,circle,fill=sun!70,inner sep=2pt,minimum size=.62cm] (d) at (4.15,0) {#4};\draw[navy,thick,->] (a)--(b);\draw[navy,thick,->] (b)--(c);\draw[navy,thick,->] (c)--(d);\end{tikzpicture}}
+\topic{10.10}{Number Puzzles (Quantitative Reasoning)}
+
+\cpa{Play the secret machine. A friend puts in 2 tops. You give back 5. For 4 you give 9. For 7 you give 15. What is the secret?}{\mqmach{2}{$\times 2$}{$+1$}{5}\par\vspace{5pt}\mqmach{4}{$\times 2$}{$+1$}{9}\par\vspace{5pt}\mqmach{7}{$\times 2$}{$+1$}{15}}{$2\times 2+1=5$\par\vspace{7pt}$4\times 2+1=9$\par\vspace{7pt}$7\times 2+1=15$}
+
+\begin{definitions}
+\defn{Quantitative reasoning}{Finding the hidden rule that joins some numbers. Then you use the rule.}{}
+\defn{Rule}{What is done to the numbers. It must work for \emph{every} example, not only the first.}{}
+\end{definitions}
+
+\key{Guess a rule from the first example. Test it on all the others. If it fails once, try a new rule.}
+
+\skill{One number in, one number out}
+\exfig{$3\to 9$, $5\to 15$, $8\to 24$. Find $11\to{}\ ?$}{
+3\times 3=9 & Try ``times 3''.\\
+5\times 3=15,\ 8\times 3=24 & It works for all.\\
+11\times 3=33 & Use the rule.}{\begin{tikzpicture}[font=\small]\foreach \a/\b [count=\i] in {3/9,5/15,8/24,11/?}{\node[draw=navy,circle,fill=sky!60,minimum size=.62cm,inner sep=1pt] (a) at (0,-.72*\i) {\a};\node[draw=navy,circle,fill=sun!70,minimum size=.62cm,inner sep=1pt] (b) at (2.6,-.72*\i) {\b};\draw[navy,thick,-{Stealth}] (a)--(b) node[midway,above=-1pt] {$\times 3$};}\end{tikzpicture}}
+\exfig{$2\to 7$, $4\to 11$, $6\to 15$. Find $9\to{}\ ?$}{
+2+5=7,\text{ but }4+5=9 & ``Add 5'' fails on the second.\\
+2\times 2+3=7 & Try ``double, then add 3''.\\
+4\times 2+3=11 & It works.\\
+6\times 2+3=15 & It works again.\\
+9\times 2+3=21 & Use the rule.}{\mqmach{9}{$\times 2$}{$+3$}{21}}
+\ex{$10\to 4$, $16\to 7$, $20\to 9$. Find $30\to{}\ ?$}{
+10\div 2-1=4 & Try ``halve, then take away 1''.\\
+16\div 2-1=7,\ 20\div 2-1=9 & It works for all.\\
+30\div 2-1=14 & Use the rule.}
+\ex{$2\to 5$, $3\to 10$, $4\to 17$. Find $6\to{}\ ?$}{
+2\times 2+1=5 & Try ``number times itself, add 1''.\\
+3\times 3+1=10,\ 4\times 4+1=17 & It works for all.\\
+6\times 6+1=37 & Use the rule.}
+
+\skill{Two numbers make one}
+\exfig{Find the missing middle number.}{
+3\times 4=12 & Try multiplying the outside numbers.\\
+5\times 2=10 & It works.\\
+6\times 7=42 & The missing number is 42.}{\begin{tikzpicture}[font=\small]\foreach \a/\m/\b [count=\i] in {3/12/4,5/10/2,6/?/7}{\draw[navy,fill=sky!50] (0,-.78*\i) rectangle ++(1,.62) node[midway] {\a};\draw[navy,thick,fill=sun!70] (1,-.78*\i) rectangle ++(1.2,.62) node[midway] {\m};\draw[navy,fill=sky!50] (2.2,-.78*\i) rectangle ++(1,.62) node[midway] {\b};}\end{tikzpicture}}
+\exfig{Find the number on top of the third triangle.}{
+3+4=7,\ 2\times 7=14 & Try ``add, then double''.\\
+5+2=7,\ 2\times 7=14 & It works.\\
+7+5=12,\ 2\times 12=24 & The missing number is 24.}{\begin{tikzpicture}[font=\small]\foreach \a/\b/\t [count=\i from 0] in {3/4/14,5/2/14,7/5/?}{\begin{scope}[shift={(\i*2.05,0)}]\draw[navy,thick,fill=sun!35] (0,0)--(1.6,0)--(.8,1.25)--cycle;\node[below] at (.1,0) {\a};\node[below] at (1.5,0) {\b};\node[above] at (.8,1.25) {\t};\end{scope}}\end{tikzpicture}}
+\ex{$(8,2)\to 6$ and $(12,5)\to 7$. Find $(20,4)\to{}\ ?$}{
+8-2=6,\ 12-5=7 & First take away second\\
+20-4=16 & Use the rule.}
+\exfig{Find the missing middle number.}{
+3\times 3+2=11 & ``First times itself, add the second.''\\
+4\times 4+5=21 & It works.\\
+5\times 5+6=31 & The missing number is 31.}{\begin{tikzpicture}[font=\small]\foreach \a/\m/\b [count=\i] in {3/11/2,4/21/5,5/?/6}{\draw[navy,fill=sky!50] (0,-.78*\i) rectangle ++(1,.62) node[midway] {\a};\draw[navy,thick,fill=sun!70] (1,-.78*\i) rectangle ++(1.2,.62) node[midway] {\m};\draw[navy,fill=sky!50] (2.2,-.78*\i) rectangle ++(1,.62) node[midway] {\b};}\end{tikzpicture}}
+
+\skill{Magic squares}
+\exfig{Every row, column and corner line adds to 15. Find $a$ and $b$.}{
+2+a+6=15 & Top row\\
+a=15-8=7 & \\
+4+b+8=15 & Bottom row\\
+b=15-12=3 & Check: $7+5+3=15$.}{\begin{tikzpicture}[x=.85cm,y=.85cm]\foreach \r/\A/\B/\C in {0/2/$a$/6,1/9/5/1,2/4/$b$/8}{\foreach \v [count=\c from 0] in {\A,\B,\C}{\draw[navy,thick,fill=sky!35] (\c,-\r) rectangle ++(1,1);\node at (\c+.5,-\r+.5) {\v};}}\end{tikzpicture}}
+
+\skill{A new sign}
+\ex{The sign $\triangle$ means ``double the first and add the second''. So $3\triangle 4=10$. Find $6\triangle 5$.}{
+2\times 3+4=10 & Test the rule on the example.\\
+2\times 6+5=17 & Double 6, then add 5.}
+\ex{The sign $*$ means ``add the two, then multiply by the first''. Find $4*6$.}{
+4+6=10 & Add the two.\\
+10\times 4=40 & Multiply by the first.}
+
+\sayit{One example gives me an idea. All the examples give me the rule.}
+\words{This kind of puzzle is \emph{Quantitative Reasoning} in Nigeria, \emph{Number Puzzles} or \emph{What's My Rule?} in other places.}
+\world{Bletchley, England}{key}{A computer lock changes each key number by a hidden rule: $1\to 4$, $3\to 10$, $5\to 16$. The next key number is 8. What opens the lock?}{Try ``times 3, add 1'': $1\to 4$, $3\to 10$, $5\to 16$. It works. $8\times 3+1=25$.}
+\helper{Do not tell the rule. Ask, ``Does it work for the next one?'' Try in this order: add, take away, multiply, divide, then two steps. Usual mistake: stopping after the first example.}
+
+\begin{practice}
+\pr{Find the last number.\par\vspace{3pt}\mqmach{8}{$\times 2$}{$+1$}{?}}{17}
+\pr{$4\to 11$, $6\to 13$, $9\to 16$. Find $20\to{}\ ?$}{27}
+\pr{$2\to 8$, $5\to 20$, $7\to 28$. Find $9\to{}\ ?$}{36}
+\pr{$4\to 9$, $6\to 13$, $10\to 21$. Find $7\to{}\ ?$}{15}
+\pr{$2\to 4$, $3\to 9$, $5\to 25$. Find $9\to{}\ ?$}{81}
+\pr{$1\to 3$, $2\to 6$, $3\to 11$, $4\to 18$. Find $5\to{}\ ?$}{27}
+\pr{$(2,3)\to 6$, $(4,5)\to 20$. Find $(6,7)\to{}\ ?$}{42}
+\pr{$(2,3,4)\to 10$, $(5,1,2)\to 7$. Find $(4,2,5)\to{}\ ?$ Try: multiply the first two, add the third.}{13}
+\pr{$\triangle$ means ``multiply the first by 3 and take away the second''. Find $7\triangle 4$.}{17}
+\pr{Each row and column adds to 18. Find $c$.\par\vspace{3pt}\begin{tikzpicture}[x=.8cm,y=.62cm,font=\small]\foreach \r/\A/\B/\C in {0/9/2/7,1/4/6/8,2/5/$c$/3}{\foreach \v [count=\q from 0] in {\A,\B,\C}{\draw[navy,thick,fill=sky!35] (\q,-\r) rectangle ++(1,1);\node at (\q+.5,-\r+.5) {\v};}}\end{tikzpicture}}{10}
+\pr{3 [13] 2 and 4 [41] 5. The middle is made from the outside. Find 5 [ ? ] 6.}{61}
+\pr{$2\to 7$, $3\to 12$, $4\to 19$, $5\to 28$. Find $10\to{}\ ?$}{103}
+\end{practice}

@@ -1,0 +1,38 @@
+\topic{}{Word Problems}
+
+\key{Draw a picture first. Mark what you know. Then choose: Law of Sines (a side and its opposite angle), Law of Cosines (two sides and the angle between, or three sides), vectors, or parametric equations.}
+
+\exfig{Two marks on a river bank are 100~m apart. The first is a post. A tree is across the river. The angle at the post is $65^\circ$ and the angle at the other mark is $42^\circ$. How far is the tree from the post?}{
+180^\circ-65^\circ-42^\circ=73^\circ & The angle at the tree. It is across from 100~m.\\
+\dfrac{d}{\sin42^\circ}=\dfrac{100}{\sin73^\circ} \rule[-11pt]{0pt}{28pt}& Law of Sines.\\
+d=\dfrac{100\sin42^\circ}{\sin73^\circ} \rule[-11pt]{0pt}{28pt}& Multiply by $\sin42^\circ$.\\
+d\approx70.0\text{ m} & Use a calculator. Round last.}{\begin{tikzpicture}[font=\footnotesize,line join=round]\coordinate (A) at (0,0);\coordinate (B) at (4.1,0);\coordinate (C) at (1.2123,2.6);\pic["$65^\circ$"{text=orange,font=\scriptsize},draw=orange,angle radius=4.2mm,angle eccentricity=1.9]{angle=B--A--C};\pic["$42^\circ$"{text=orange,font=\scriptsize},draw=orange,angle radius=4.2mm,angle eccentricity=2.35]{angle=C--B--A};\draw[navy,thick] (A)--(B)--(C)--cycle;\node at (-0.3772,-0.1495) {$\text{post}$};\node at (4.4936,-0.1186) {$\text{mark}$};\node at (1.0835,2.9236) {$\text{tree}$};\node[anchor=east,inner sep=2pt] at (0.579,1.3127) {$d$};\node[anchor=north,inner sep=2pt] at (2.05,-0.03) {$100\text{ m}$};\end{tikzpicture}}
+\exfig{Two ships leave one harbor. One is at $(5,\,20^\circ)$ and the other at $(8,\,80^\circ)$ in polar form, with distances in km. How far apart are they?}{
+80^\circ-20^\circ=60^\circ & Angle between the two paths.\\
+d^2=5^2+8^2-2(5)(8)\cos60^\circ & Law of Cosines.\\
+d^2=25+64-40=49 & $\cos 60\degree=\frac12$\\
+d=7\text{ km} & The square root of 49}{\begin{tikzpicture}\begin{axis}[ctc,axis equal image,scale only axis,width=3.7cm,height=3.7cm,xmin=-0.8,xmax=6.4,ymin=-0.8,ymax=8.8,xtick distance=2,ytick distance=2,clip=false,clip mode=individual,tick label style={font=\tiny}]\addplot[dashed,side] coordinates{(4.698,1.71)(1.389,7.878)};\node[font=\scriptsize,right] at (axis cs:3.2,5){$d$};\addplot[-Stealth,thick,navy] coordinates{(0,0)(4.698,1.71)} node[pos=.55,below right,font=\scriptsize,text=orange,inner sep=2.5pt]{5~km};\addplot[-Stealth,thick,navy] coordinates{(0,0)(1.389,7.878)} node[pos=.55,right,font=\scriptsize,text=orange,inner sep=2.5pt]{8~km};\end{axis}\end{tikzpicture}}
+\ex{A plane flies north at 300~mph. A wind blows from the west at 40~mph. Find the plane's speed over the ground and its direction.}{
+\langle 0,300\rangle+\langle 40,0\rangle=\langle 40,300\rangle & Wind from the west pushes east.\\
+\sqrt{40^2+300^2}=\sqrt{91{,}600}\approx302.7\text{ mph} & Speed is the magnitude.\\
+\tan\theta=\dfrac{40}{300} \;\longrightarrow\; \theta\approx7.6^\circ \rule[-11pt]{0pt}{28pt}& $7.6^\circ$ east of north.}
+\exfig{A ball is thrown so that $x=20t$ and $y=-5t^2+15t$ (meters, seconds). When does it land, and how far away?}{
+-5t^2+15t=0 & On the ground, $y=0$.\\
+-5t(t-3)=0 & Factor.\\
+t=3\text{ s} & $t=0$ is the throw.\\
+x=20(3)=60\text{ m} & Put $t=3$ into $x$.}{\begin{tikzpicture}\begin{axis}[ctc,width=5.4cm,height=5.4cm,xmin=-4,xmax=104,ymin=-1.5,ymax=14,xtick distance=20,ytick distance=5,height=4cm,clip mode=individual,tick label style={font=\tiny}]\addplot[,domain=0:3,samples=140,variable=t]({20*t},{-5*t^2+15*t});\addplot[only marks,mark=*,mark size=1.6pt,orange,mark options={fill=orange}] coordinates{(60,0)};\node[above right,font=\scriptsize,inner sep=2.5pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:60,0) {$(60,0)$};\end{axis}\end{tikzpicture}}
+
+\begin{practice}
+\pr{Two roads leave a junction at an angle of $72^\circ$. One car goes 8~km on the first road. Another goes 11~km on the second road. How far apart are they?}{11.43~km}
+\pr{Two fire towers $A$ and $B$ are 10~km apart. A fire is at $F$. $\angle FAB=50^\circ$ and $\angle FBA=62^\circ$. How far is the fire from tower $A$?}{9.52~km}
+\pr{Two sides of a triangular plot are 30~m and 42~m. They meet at $75^\circ$. Find its area.}{608.5~m$^2$}
+\pr{A triangular field has sides 17~yd, 25~yd and 28~yd. Find its area.}{210~yd$^2$}
+\pr{Two boats leave a dock at the same time. Their paths are $70^\circ$ apart. Their speeds are 18~km/h and 25~km/h. How far apart are they after 2 hours?}{50.6~km}
+\pr{A radar station sees a plane 12~miles away on a bearing of $40^\circ$ (clockwise from north). How far east and how far north of the station is it?}{7.7~miles east, 9.2~miles north}
+\pr{A plane flies at 250~km/h on a bearing of $60^\circ$ (clockwise from north). Write its velocity as $\langle\text{east},\text{north}\rangle$.}{$\langle250\sin60^\circ,250\cos60^\circ\rangle\approx\langle216.5,125\rangle$ km/h}
+\pr{A boat heads straight across a river at 8~km/h. The current is 3~km/h. Find the boat's true speed and how many degrees it is pushed off course.}{8.54~km/h, $20.6^\circ$}
+\pr{One force of 30~N pulls east. Another of 40~N pulls north. Find the size and direction of the total force.}{50~N, $53.1^\circ$ north of east}
+\pr{A ball is kicked so that $x=20t$ and $y=40t-16t^2$ (feet, seconds). When does it land, and how far away?}{2.5 s, 50~ft}
+\pr{A rider on a Ferris wheel is at $x=20\sin t$, $y=25-20\cos t$ (feet). Find the height at $t=0$ and the greatest height.}{5~ft, 45~ft}
+\pr{A microphone picks up sound with strength $r=1+\cos\theta$. The singer is at $\theta=0$. At which angles in $[0,2\pi)$ is the strength half of its largest value?}{$\frac{\pi}{2}$ and $\frac{3\pi}{2}$}
+\end{practice}

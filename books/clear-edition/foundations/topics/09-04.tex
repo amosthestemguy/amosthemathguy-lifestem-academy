@@ -1,0 +1,78 @@
+\providecommand{\inb}[1]{_{\text{#1}}}
+% \ladder{base}{first number}{quotient/remainder,...}: divide again and again, read the remainders upward
+\providecommand{\ladder}[3]{\begin{tikzpicture}[font=\small,y=.55cm]\node at (.6,0){#2};\draw[navy] (.15,.42)--(.15,-.45)--(1.1,-.45);\node at (-.1,0){#1};
+\foreach \q/\r [count=\i] in {#3}{\node at (.6,-\i){\q};\node[orange] at (1.75,-\i){r \r};\ifnum\q>0 \draw[navy] (.15,-\i+.42)--(.15,-\i-.45)--(1.1,-\i-.45);\node at (-.1,-\i){#1};\fi\xdef\ladn{\i}}
+\draw[orange,thick,-Stealth] (2.3,-\ladn-.25)--(2.3,-.75);\node[orange,font=\scriptsize,right] at (2.35,-\ladn/2-.5){read up};\end{tikzpicture}}
+\topic{9.4}{Number Bases: Base Ten and Base Two}
+
+\begin{definitions}
+\defn{Base ten}{Our everyday numbers. Ten digits, 0 to 9. Each place is worth 10 times the place on its right.}{}
+\defn{Base two (binary)}{Two digits, 0 and 1. Each place is worth 2 times the place on its right.}{}
+\end{definitions}
+
+\key{Place values in base two, from the \textbf{right}: 1, 2, 4, 8, 16, 32, 64, \dots\\
+A small word shows the base: $101\inb{two}$ is one 4, no 2 and one 1. That is 5.}
+
+\begin{center}\renewcommand{\arraystretch}{1.3}\begin{tabular}{|l|*{8}{c|}}\hline
+\rowcolor{tint}\textbf{Base ten}&1&2&3&4&5&6&7&8\\\hline
+\textbf{Base two}&1&10&11&100&101&110&111&1000\\\hline
+\end{tabular}\end{center}
+
+\skill{Base two to base ten}
+\exfig{Change $1101\inb{two}$ to base ten.}{
+8+4+1 & Add the place values that have a 1.\\
+=13 & The value in base ten}{%
+\begin{tikzpicture}\foreach \p/\d [count=\i] in {8/1,4/1,2/0,1/1}{\filldraw[draw=navy,thick,fill=tint] (\i*.9,0) rectangle (\i*.9+.8,.7);\node at (\i*.9+.4,.35){\d};\node[above,font=\scriptsize,side] at (\i*.9+.4,.72){\p};}\end{tikzpicture}}
+\ex{Change $101110\inb{two}$ to base ten.}{
+32,\ 16,\ 8,\ 4,\ 2,\ 1 & Six digits, so six place values\\
+32+8+4+2=46 & Add those with a 1.}
+\ex{Change $10011\inb{two}$ to base ten.}{
+16+2+1=19 & Place values 16, 8, 4, 2, 1}
+
+\skill{Base ten to base two: use the place values}
+\ex{Write 5 in base two.}{
+5=4+1 & Break 5 into 4s, 2s and 1s.\\
+101\inb{two} & One 4, no 2, one 1}
+\ex{Write 20 in base two.}{
+20=16+4 & Take the largest place value first.\\
+10100\inb{two} & 16, no 8, 4, no 2, no 1}
+
+\skill{Base ten to base two: divide by 2}
+\exfig{Change 13 to base two.}{
+13\div 2=6\text{ r }1 & Divide by 2. Write the remainder.\\
+6\div 2=3\text{ r }0 & Divide the answer by 2.\\
+3\div 2=1\text{ r }1 & Keep going.\\
+1\div 2=0\text{ r }1 & Stop at 0.\\
+1101\inb{two} & Read the remainders \textbf{up}.}{\ladder{2}{13}{6/1,3/0,1/1,0/1}}
+\exfig{Change 26 to base two.}{
+\text{Divide by 2 until 0.} & Write the remainder each time.\\
+11010\inb{two} & Read up.\\
+16+8+2=26 & Check.}{\ladder{2}{26}{13/0,6/1,3/0,1/1,0/1}}
+\exfig{Change 40 to base two.}{
+101000\inb{two} & Read up.\\
+32+8=40 & Check.}{\ladder{2}{40}{20/0,10/0,5/0,2/1,1/0,0/1}}
+
+\skill{Comparing}
+\ex{Which is larger, $11011\inb{two}$ or 26? By how much?}{
+16+8+2+1=27 & Change to base ten first.\\
+27-26=1 & $11011\inb{two}$ is larger by 1.}
+
+\world{Seoul, South Korea}{robot}{A robot shows numbers with 5 lights. On is 1 and off is 0. The lights show: on, off, on, on, off. What number is it? What is the largest number 5 lights can show?}{The lights show $10110\inb{two}=16+4+2=22$. All five on is $11111\inb{two}=16+8+4+2+1=31$.}
+\storynote{In 1703 Gottfried Wilhelm Leibniz of Germany explained how to do arithmetic with only 0 and 1. In 1937 Claude Shannon, an American student, showed that switches can do it: off is 0 and on is 1.}{Every phone, computer and game console stores its numbers, pictures and songs in base two.}
+
+\begin{practice}
+\pr{Change $11\inb{two}$ to base ten.}{3}
+\pr{Change $101\inb{two}$ to base ten.}{5}
+\pr{Change $1110\inb{two}$ to base ten.}{14}
+\pr{Change $111111\inb{two}$ to base ten.}{63}
+\pr{Change $110110\inb{two}$ to base ten.}{54}
+\pr{Change 6 to base two.}{$110\inb{two}$}
+\pr{Change 9 to base two.}{$1001\inb{two}$}
+\pr{Change 15 to base two.}{$1111\inb{two}$}
+\pr{Change 31 to base two.}{$11111\inb{two}$}
+\pr{Change 45 to base two.}{$101101\inb{two}$}
+\pr{Change 64 to base two.}{$1000000\inb{two}$}
+\pr{Change 100 to base two. How many digits does it have?}{$1100100\inb{two}$; 7 digits}
+\pr{Which is larger, $1010\inb{two}$ or 11? By how much?}{11, by 1}
+\pr{A row of 6 lights shows on, off, off, on, off, on. What number is it?}{37}
+\end{practice}

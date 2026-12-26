@@ -1,0 +1,88 @@
+\topic{1.13}{Choosing the Operation and Two-Step Problems}
+
+\begin{definitions}
+\defn{Operation}{Adding, subtracting, multiplying or dividing.}{}
+\defn{Times as many}{``3 times as many'' means multiply by 3.}{}
+\end{definitions}
+
+\key{Read the story. Ask what is happening. Then choose the operation. In a two-step problem, use the first answer to find the second.}
+
+\begin{center}\renewcommand{\arraystretch}{1.3}\begin{tabular}{|l|l|}\hline
+\rowcolor{tint}\textbf{What is happening}&\textbf{Operation}\\\hline
+Putting amounts together, finding a total&add $+$\\\hline
+Taking away, how many more, how many fewer, how many left&subtract $-$\\\hline
+Equal groups, each, every, times as many&multiply $\times$\\\hline
+Sharing equally, how many groups&divide $\div$\\\hline
+\end{tabular}\end{center}
+
+\skill{One step: choose the operation}
+\exfig{A school has 245 boys and 268 girls. How many students are there?}{
+245+268=513 & Two parts together: add. 513 students}{%
+\begin{tikzpicture}[x=.0086cm,y=.6cm]\draw[fill=navy!15] (0,0) rectangle (245,1);\draw[fill=orange!30] (245,0) rectangle (513,1);\node[font=\small] at (122,.5){245};\node[font=\small] at (379,.5){268};\draw[decorate,decoration={brace,amplitude=4pt}] (0,1.12)--(513,1.12) node[midway,above=4pt,font=\small]{?};\end{tikzpicture}}
+\exfig{A bus has 45 seats. 38 are full. How many are empty?}{
+45-38=7 & Taking away: subtract. 7 seats}{%
+\begin{tikzpicture}[x=.098cm,y=.6cm]\draw[fill=navy!15] (0,0) rectangle (38,1);\draw (38,0) rectangle (45,1);\node[font=\small] at (19,.5){38};\node[font=\small] at (41.5,.5){?};\draw[decorate,decoration={brace,amplitude=4pt}] (0,1.12)--(45,1.12) node[midway,above=4pt,font=\small]{45};\end{tikzpicture}}
+\exfig{A carton holds 24 bottles of water. How many are in 15 cartons?}{
+15\times 24=360 & Equal groups: multiply. 360 bottles}{%
+\begin{tikzpicture}[x=.88cm,y=.6cm]\foreach \x in {0,1,2}{\draw[fill=navy!15] (\x,0) rectangle ++(1,1);\node[font=\small] at (\x+.5,.5){24};}\node at (3.4,.5){$\cdots$};\draw[fill=navy!15] (3.8,0) rectangle ++(1,1);\node[font=\small] at (4.3,.5){24};\node[below,font=\small] at (2.4,-.05){15 cartons};\end{tikzpicture}}
+\exfig{12 students share 96 pencils equally. How many does each get?}{
+96\div 12=8 & Sharing: divide. 8 pencils each}{%
+\begin{tikzpicture}[x=.37cm,y=.6cm]\foreach \x in {0,...,11}{\draw[fill=navy!15] (\x,0) rectangle ++(1,1);\node[font=\small] at (\x+.5,.5){?};}\draw[decorate,decoration={brace,amplitude=4pt}] (0,1.12)--(12,1.12) node[midway,above=4pt,font=\small]{96};\end{tikzpicture}}
+
+\skill{Two steps}
+\ex{Ada has \$50. She buys a book for \$30 and a cap for \$10. How much is left?}{
+\$30+\$10=\$40 & Step 1: find what she spends.\\
+\$50-\$40=\$10 & Step 2: take it from \$50.}
+\exfig{Tunde has 4 mangoes. Bisi has 3 times as many. How many do they have together?}{
+3\times 4=12 & Bisi has 12.\\
+12+4=16 & Together: 16 mangoes}{%
+\begin{tikzpicture}[x=.95cm,y=.5cm]
+\draw[fill=orange!30] (0,1.4) rectangle (1,2.4);\node at (.5,1.9){4};\foreach \x in {0,1,2}{\draw[fill=navy!15] (\x,0) rectangle ++(1,1);\node at (\x+.5,.5){4};}
+\node[left,font=\small] at (0,1.9){Tunde};\node[left,font=\small] at (0,.5){Bisi};
+\end{tikzpicture}}
+\ex{Three classes of 42 students go on a trip. A bus holds 50. How many buses are needed? How many seats are empty?}{
+3\times 42=126 & Students in all\\
+126\div 50=2\text{ remainder }26 & 2 buses are not enough. Take 3.\\
+3\times 50-126=24 & 24 empty seats}
+
+\skill{How many outfits?}
+\exfig{Kemi has 3 shirts and 2 pairs of pants. How many outfits can she make?}{
+\text{2 outfits for each shirt} & Each shirt goes with both pants.\\
+3\times 2=6 & Shirts $\times$ pants: 6 outfits}{%
+\begin{tikzpicture}[x=1.5cm,y=.42cm,font=\scriptsize\sffamily]
+\foreach \s/\y in {red/5,green/2.5,yellow/0}{\node[anchor=east] (s) at (0,\y+.5){\s\ shirt};\node[anchor=west] (a) at (.8,\y+1.05){blue pants};\node[anchor=west] (b) at (.8,\y-.05){black pants};\draw (0,\y+.5)--(.8,\y+1.05) (0,\y+.5)--(.8,\y-.05);}
+\end{tikzpicture}}
+\words{pants = trousers; store = shop.}
+
+\skill{Three steps or more}
+\ex{Ngozi buys 3 bags of rice at {\naira}4,500 each. She pays with {\naira}20,000. She shares the change equally among 5 children. How much does each child get?}{
+3\times 4{,}500=13{,}500 & Equal prices: multiply.\\
+20{,}000-13{,}500=6{,}500 & Change: subtract.\\
+6{,}500\div 5=1{,}300 & Share: divide. {\naira}1,300 each}
+\ex{A trader buys 5 crates of eggs at {\naira}3,200 each. Each crate holds 30 eggs. She sells every egg for {\naira}120. How much money does she make?}{
+5\times 3{,}200=16{,}000 & What she pays\\
+5\times 30=150 & How many eggs\\
+150\times 120=18{,}000 & What she is paid\\
+18{,}000-16{,}000=2{,}000 & She makes {\naira}2,000.}
+
+\world{Guangzhou, China}{running-shoe}{A small workshop makes basketball shoes. One pair costs 180 yuan to make and sells for 250 yuan. The workshop sells 40 pairs this week. It pays 600 yuan for the delivery truck. How much money does it make?}{One pair makes $250-180=70$ yuan. 40 pairs make $40\times 70=2{,}800$ yuan. After the truck: $2{,}800-600=2{,}200$ yuan.}
+\storynote{George P\'olya was a teacher from Hungary. In 1945 he wrote \emph{How to Solve It}. He gave four steps: understand the problem, make a plan, carry out the plan, look back.}{Mechanics, nurses, cooks and pilots choose the right operation all day long.}
+
+\begin{practice}
+\pr{Which operation answers ``How many groups of 6 can be made from 54?'' Find the answer.}{divide; 9}
+\pr{A farmer has 320 yams. He sells 145. How many are left?}{175 yams}
+\pr{A box has 12 pencils. How many pencils are in 9 boxes?}{108 pencils}
+\pr{One town is 410 km from Abuja. A second town is 760 km from Abuja. How much farther is the second town?}{350 km}
+\pr{Musa has 20 pencils. He gives 5 to Ada and 3 to Ola. How many are left?}{12 pencils}
+\pr{15 children are on a bus. 6 get off and 4 get on. How many are on the bus now?}{13 children}
+\pr{How many legs do 3 goats and 1 hen have?}{14 legs}
+\pr{Tayo has 8 stickers. Ife has 3 times as many. How many more does Ife have?}{16 more}
+\pr{4 shirts and 3 pairs of pants: how many outfits?}{12 outfits}
+\pr{Femi has 3 red caps, 2 blue caps and 2 pairs of shoes. How many cap-and-shoe outfits can he make?}{10 outfits}
+\pr{A bag has 24 oranges. 6 are bad. 3 children share the rest equally. How many does each child get?}{6 oranges}
+\pr{Put the steps in order: (a) find the change, (b) find the total cost, (c) pay with a \$20 bill.}{b, c, a}
+\pr{A tank holds 500 liters. 3 buckets of 20 liters are taken out. How much is left?}{440 liters}
+\pr{Ali saves \$10 a day for 5 days. Then he spends \$20. How much does he have left?}{\$30}
+\pr{95 hunters stay at a camp. Each cabin holds 8. How many cabins are needed? How many beds are empty?}{12 cabins; 1 empty bed}
+\pr{A store buys 4 boxes of caps at \$60 a box. Each box has 12 caps. It sells every cap for \$8. How much money does it make?}{\$144}
+\end{practice}

@@ -1,0 +1,60 @@
+% Turns a textbook topic into slides. The topic file is read as it is; only the look of its commands changes here.
+% Built by slides/build.py. White page, royal blue, gold and orange. One example per slide.
+\NeedsTeXFormat{LaTeX2e}\ProvidesPackage{slides}
+\RequirePackage{etoolbox,environ,varwidth}
+\providecommand{\keyw}{112,124,138,152}\providecommand{\exw}{118,128,140,152}\providecommand{\figw}{140,152}% build.py widens these for a topic with very wide lines
+\geometry{papersize={170mm,95.6mm},left=9mm,right=9mm,top=18.5mm,bottom=10mm,headsep=0mm,headheight=0mm,footskip=0mm}
+\definecolor{royal}{HTML}{1B3A8A}\definecolor{gold}{HTML}{D4A017}\definecolor{orange}{HTML}{C95F12}
+\pagestyle{empty}\raggedbottom\setlength{\parskip}{5pt}\setlength{\topskip}{0pt}
+\newcommand{\stitle}{}\newcommand{\scorner}{}\newif\ifcover
+\AddToHook{shipout/background}{\ifcover\put(0,-\paperheight){\color{royal}\rule{\paperwidth}{\paperheight}}\else
+ \put(9mm,-11.2mm){\sffamily\bfseries\fontsize{15}{18}\selectfont\color{royal}\stitle}%
+ \put(9mm,-11.2mm){\makebox[152mm][r]{\sffamily\small\color{orange}\scorner}}%
+ \put(9mm,-14.2mm){\color{gold}\rule{152mm}{1.2pt}}%
+ \put(9mm,-92mm){\makebox[152mm][l]{\sffamily\tiny\color{side}Counting to Calculus\hfill\footline}}\fi}
+\newcommand{\slide}[2]{\clearpage\protected@xdef\stitle{#1}\protected@xdef\scorner{#2}}
+\newcommand{\skillname}{}\newcommand{\skillor}[1]{\ifdefempty{\skillname}{#1}{\skillname}}
+\newsavebox{\fitb}\newlength{\avail}\newlength{\fitw}\newlength{\mw}\newif\ifdone
+% \fit{widths}{content}: sets the content at each width in turn, scaled to the slide, and keeps the first that fits
+\newcommand{\fit}[2]{\setlength{\avail}{\dimexpr\textheight-2pt}\donefalse
+ \@for\w:=#1\do{\ifdone\else\setlength{\fitw}{\w mm}\ifdim\mw>.6\fitw\else\setbox\fitb\hbox{\begin{minipage}{\fitw}#2\end{minipage}}%
+  \ifdim\dimexpr(\ht\fitb+\dp\fitb)*152/\w\relax<\avail\donetrue\fi\fi\fi}%
+ \ifdone\else\setlength{\fitw}{170mm}\setbox\fitb\hbox{\begin{minipage}{\fitw}#2\end{minipage}}\fi
+ \ifdim\dimexpr(\ht\fitb+\dp\fitb)*152/170\relax>\avail \noindent\resizebox*{!}{\avail}{\usebox\fitb}\typeout{SHRUNK \topicname: \stitle\space\scorner\space\the\ht\fitb}\else\noindent\resizebox{152mm}{!}{\usebox\fitb}\fi\par\setlength{\mw}{0pt}}
+% \narrow{picture or table}: smaller only when it is wider than the line
+\newsavebox{\narb}
+\newcommand{\narrow}[1]{\begingroup\sbox{\narb}{\begin{varwidth}{1.24\linewidth}\centering #1\end{varwidth}}\ifdim\wd\narb>\linewidth\resizebox{\linewidth}{!}{\usebox\narb}\else\usebox\narb\fi\endgroup}
+\RenewEnviron{center}{\par\vspace{3pt}{\centering\narrow{\BODY}\par}\vspace{3pt}}
+\newcommand{\askbox}[1]{\begin{tcolorbox}[enhanced,colback=royal!7,colframe=royal!7,arc=3pt,boxrule=0pt,left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=0pt,after skip=5pt]\raggedright #1\end{tcolorbox}}
+% natural width of the maths column, so that wide steps never run into the reasons
+\newcommand{\mathwidth}[1]{\setbox\fitb\hbox{\renewcommand{\arraystretch}{1}\begin{tabular}{@{}>{$\displaystyle}l<{$}@{}>{\setbox0\hbox\bgroup}l<{\egroup}@{}}#1\end{tabular}}\global\mw\wd\fitb\global\mwk\mw}
+% \steps{widest maths column, as a part of the line}{steps}: the reasons get the rest of the line
+\newlength{\mcol}\newlength{\ncol}
+\newcommand{\steps}[2]{\setlength{\mcol}{\dimexpr\mwk+3pt}\ifdim\mcol>#1\linewidth\setlength{\mcol}{#1\linewidth}\fi\ifdim\mcol<.3\linewidth\setlength{\mcol}{.3\linewidth}\fi\setlength{\ncol}{\dimexpr\linewidth-\mcol-24pt}%
+ \renewcommand{\arraystretch}{1.42}\begin{tabular}{@{}>{\raggedright\arraybackslash$\displaystyle}p{\mcol}<{$}@{\hspace{14pt}}>{\leavevmode\small\color{side}\raggedright\arraybackslash\ignorespaces}p{\ncol}@{}}#2\end{tabular}}
+\newlength{\mwk}
+\renewcommand{\exhead}[1]{\refstepcounter{ex}\slide{\skillor{Examples}}{Example \theex}\askbox{#1}}
+\renewcommand{\ex}[2]{\refstepcounter{ex}\slide{\skillor{Examples}}{Example \theex}\mathwidth{#2}\expandafter\fit\expandafter{\exw}{\askbox{#1}\hspace*{8pt}\steps{.62}{#2}}}
+\renewcommand{\exfig}[3]{\refstepcounter{ex}\slide{\skillor{Examples}}{Example \theex}\mathwidth{#2}\ifdim\mw>50mm\setlength{\mw}{170mm}\else\setlength{\mw}{0pt}\fi\expandafter\fit\expandafter{\figw}{\askbox{#1}\hspace*{8pt}\begin{minipage}[c]{.58\linewidth}\steps{.7}{#2}\end{minipage}\hfill\begin{minipage}[c]{.37\linewidth}\centering\narrow{#3}\end{minipage}}}
+\providecommand{\exsteps}{}\renewcommand{\exsteps}[2]{\refstepcounter{ex}\slide{\skillor{Examples}}{Example \theex}\fit{152}{\askbox{#1}#2}}
+\renewcommand{\skill}[1]{\gdef\skillname{#1}\gdef\skillnew{1}}
+\newcommand{\skillnew}{0}
+\renewcommand{\key}[1]{\slide{\skillor{Key idea}}{\ifdefempty{\skillname}{}{Key idea}}\expandafter\fit\expandafter{\keyw}{\setlength{\parskip}{6pt}\begin{tcolorbox}[enhanced,colback=white,colframe=gold,sharp corners,boxrule=0pt,borderline west={3pt}{0pt}{gold},left=12pt,right=4pt,top=4pt,bottom=4pt,before skip=0pt,after skip=0pt]\raggedright #1\end{tcolorbox}}}
+\renewenvironment{definitions}{\slide{Words to know}{}\setlength{\parskip}{8pt}\large}{\par}
+\renewcommand{\defn}[3]{\par\noindent\begin{minipage}{\linewidth}\raggedright{\sffamily\bfseries\color{royal}#1}\par\vspace{1pt}#2\if\relax\detokenize{#3}\relax\else\enspace{\footnotesize\color{side}(#3)}\fi\end{minipage}\par}
+\renewcommand{\plain}[1]{\par\noindent\begin{minipage}{\linewidth}\raggedright{\color{side}\small In plain words: #1}\end{minipage}\par}
+\providecommand{\words}[1]{}\renewcommand{\words}[1]{\par{\small\sffamily\color{side}\raggedright\textbf{Same idea, other words:} #1\par}}
+\newcommand{\bothnotes}[2]{\slide{The story, and where it is used today}{}\fit{118,130,142,152}{\raggedright{\sffamily\bfseries\color{royal}The story}\par\vspace{2pt}#1\par\vspace{9pt}{\sffamily\bfseries\color{orange}Used today}\par\vspace{2pt}#2}}
+\renewcommand{\note}[2]{\bothnotes{#1}{#2}}
+\ifdefined\storynote\renewcommand{\storynote}[2]{\bothnotes{#1}{#2}}
+\renewcommand{\world}[4]{\slide{Out in the world: #1}{}\fit{120,132,144,152}{\begin{minipage}[c]{.14\linewidth}\icon[.95\linewidth]{#2}\end{minipage}\hfill\begin{minipage}[c]{.82\linewidth}\raggedright #3\end{minipage}}\slide{Out in the world: #1}{Solution}\fit{128,140,152}{\askbox{\small #3}\raggedright #4}}\fi
+% practice: every problem, with its number in the book, then the answers
+\newtoks\pra
+\renewcommand{\prhead}[1]{\slide{Your turn}{}}
+\renewenvironment{practice}[1][2]{\prhead{}\small\ifnum#1>1 \begin{multicols}{2}\raggedcolumns\def\pracend{\end{multicols}}\else\def\pracend{}\fi}{\pracend}
+\renewcommand{\pr}[2]{\refstepcounter{pr}\edef\x{\global\pra{\the\pra\noexpand\prans{\thepr}{\unexpanded{#2}}}}\x\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{\sffamily\bfseries\footnotesize\color{orange}\thepr.}\raggedright #1\end{minipage}\par}
+\newcommand{\prans}[2]{\par\vspace{3pt}\noindent\begin{minipage}{\linewidth}\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{\sffamily\bfseries\footnotesize\color{orange}#1.}\raggedright #2\end{minipage}\par}
+\renewcommand{\topic}[2]{\renewcommand{\topicname}{#1 #2}\setcounter{ex}{0}\setcounter{pr}{0}\covertrue\null\vfill{\raggedright\color{white}{\sffamily\bfseries\fontsize{29}{35}\selectfont #2\par}\vspace{10pt}{\sffamily\Large\color{gold!60!white}\coverline\par}\vspace{8pt}{\sffamily with Amos Tarfa\par}}\vfill\vfill\clearpage\coverfalse\gdef\stitle{#2}}
+\renewcommand{\chap}[3][]{}
+\renewcommand{\room}[1]{}\renewcommand{\needspace}[1]{}\ifdefined\Needspace\renewcommand{\Needspace}[1]{}\fi
+\newcommand{\finish}{\slide{Answers}{}{\small\begin{multicols}{2}\raggedcolumns\the\pra\end{multicols}}\slide{Keep practicing}{}\fit{118}{\raggedright Do the practice on your own first. Then check your answers.\par\vspace{8pt}{\bfseries\color{orange}9 or 10 right out of 10 means you are ready to move on.}\par\vspace{8pt}\footline\par\vspace{8pt}\nextline}}

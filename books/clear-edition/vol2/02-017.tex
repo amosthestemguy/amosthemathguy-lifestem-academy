@@ -1,0 +1,93 @@
+\providecommand{\gph}[2][]{\begin{tikzpicture}\begin{axis}[ctc,width=5.7cm,height=5.7cm,xmin=-6.5,xmax=6.5,ymin=-6.5,ymax=6.5,xtick={-6,-4,...,6},ytick={-6,-4,...,6},minor tick num=1,#1]#2\end{axis}\end{tikzpicture}}
+\providecommand{\pt}[1]{\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates {#1};}
+\providecommand{\opt}[1]{\addplot[only marks,mark=*,mark size=1.7pt,mark options={fill=white,draw=orange,thick}] coordinates {#1};}
+\topic{17}{Rates of Change and Behavior of Graphs}
+
+\begin{definitions}
+\defn{Rate}{``A ratio of two quantities with different units.''}{Archimedes Standards}
+\defn{Average rate of change}{The change in output divided by the change in input. It is the slope between two points on the graph.}{}
+\defn{Increasing}{The graph goes up as you read from left to right.}{}
+\defn{Decreasing}{The graph goes down as you read from left to right.}{}
+\defn{Maximum, minimum}{The largest output, the smallest output. A \textbf{local} maximum is the top of a hill. A \textbf{local} minimum is the bottom of a valley.}{}
+\end{definitions}
+
+\skill{Average rate of change}
+\key{From $x=a$ to $x=b$: \quad average rate of change $=\dfrac{f(b)-f(a)}{b-a}$}
+\exfig{Find the average rate of change of $f(x)=x^2+1$ from $x=1$ to $x=4$.}{
+f(4)=4^2+1=17 & Output at the end.\\
+f(1)=1^2+1=2 & Output at the start.\\[4pt]
+\frac{17-2}{4-1} & Change in $y$ over change in $x$.\\[8pt]
+\frac{15}{3}=5 & The slope of the orange line is 5.}{%
+\gph[xmin=-3.5,xmax=5.5,ymin=-2,ymax=19,xtick={-2,0,2,4},ytick={5,10,15}]{\addplot[domain=-3.5:4.2] {x^2+1};\addplot[orange,dashed] coordinates {(1,2) (4,17)};\pt{(1,2) (4,17)}}}
+\ex{$f(x)=4x$ from $x=1$ to $x=3$}{
+\rule{0pt}{21pt}\frac{f(3)-f(1)}{3-1}=\frac{12-4}{2}=4 & A line has the same rate everywhere: its slope.}
+\ex{$f(x)=x^2$ from $x=2$ to $x=4$}{
+\rule{0pt}{21pt}\frac{f(4)-f(2)}{4-2}=\frac{16-4}{2}=6 & Positive: the graph went up.}
+\ex{$f(x)=x^2$ from $x=-3$ to $x=1$}{
+\rule{0pt}{21pt}\frac{f(1)-f(-3)}{1-(-3)}=\frac{1-9}{4}=-2 & Negative: the output is lower at the end.}
+\ex{$s(t)=3t^2+2t$ meters after $t$ seconds. Find the average velocity from $t=2$ to $t=5$.}{
+s(5)=85,\qquad s(2)=16 & $3(25)+10$ and $3(4)+4$\\[6pt]
+\frac{85-16}{5-2}=\frac{69}{3}=23\text{ meters per second} & Units: output units per input unit.}
+\ex{Use the table to find the average rate of change from $x=0$ to $x=6$.
+\quad\small$\begin{array}{c|cccc}x&0&2&4&6\\\hline f(x)&10&7&5&-2\end{array}$}{
+\rule{0pt}{21pt}\frac{f(6)-f(0)}{6-0}=\frac{-2-10}{6}=-2 & Use only the first and last columns.}
+\ex{$f(x)=x^2-4x$ from $x=1$ to $x=1+h$}{
+f(1+h)=(1+h)^2-4(1+h)=h^2-2h-3 & Replace $x$ with $(1+h)$. Expand.\\
+f(1)=1-4=-3 & \\[6pt]
+\frac{(h^2-2h-3)-(-3)}{(1+h)-1}=\frac{h^2-2h}{h}=h-2 & Divide each term by $h$ \; ($h\neq0$).}
+\ex{Find the average rate of change of $f(x)=x^2+2x$ from $x=1$ to $x=3$. A student writes $\frac{f(3)-f(1)}{3}$. What is wrong?}{
+3-1=2 & Divide by the \textbf{change} in $x$, not by 3.\\
+f(3)=15,\qquad f(1)=3 & $9+6$ and $1+2$\\[6pt]
+\frac{15-3}{3-1}=\frac{12}{2}=6 & The correct answer.}
+\ex{$B(t)=60\cdot2^t$ is the number of bacteria after $t$ hours. Find the average rate of change from $t=0$ to $t=3$.}{
+B(3)=60(8)=480,\qquad B(0)=60(1)=60 & $2^3=8$ and $2^0=1$\\[6pt]
+\frac{480-60}{3-0}=\frac{420}{3}=140 & 140 bacteria per hour.}
+
+\skill{Increasing, decreasing, maximum, minimum}
+\key{Read the graph from left to right. Name the \textbf{$x$-values} where it goes up or down. Name the \textbf{$y$-value} for a maximum or minimum.}
+\exfig{Where is $f(x)=x^2-4$ increasing? Decreasing?}{
+\text{Decreasing: }(-\infty,0) & Goes down until $x=0$.\\
+\text{Increasing: }(0,\infty) & Then goes up.\\
+\text{Minimum: }{-4}\text{ at }x=0 & Lowest point $(0,-4)$.}{%
+\gph{\addplot[domain=-3.2:3.2] {x^2-4};\pt{(0,-4)}}}
+\exfig{Describe $f(x)=-(x-2)^2+5$.}{
+\text{Increasing: }(-\infty,2) & Goes up until $x=2$.\\
+\text{Decreasing: }(2,\infty) & Then goes down.\\
+\text{Maximum: }5\text{ at }x=2 & Highest point $(2,5)$.}{%
+\gph{\addplot[domain=-1.35:5.35] {5-(x-2)^2};\pt{(2,5)}}}
+\exfig{Describe the graph of $f(x)=x^3-3x$.}{
+\text{Increasing: }(-\infty,-1) & Up.\\
+\text{Local maximum: }2 & At $x=-1$, top of the hill.\\
+\text{Decreasing: }(-1,1) & Down.\\
+\text{Local minimum: }{-2} & At $x=1$, bottom of the valley.\\
+\text{Increasing: }(1,\infty) & Up.}{%
+\gph[xmin=-4.5,xmax=4.5,ymin=-4.5,ymax=4.5,xtick={-4,-2,...,4},ytick={-4,-2,...,4}]{\addplot[domain=-2.2:2.2] {x^3-3*x};\pt{(-1,2) (1,-2)}}}
+\ex{Is $f(x)=-2x+7$ increasing or decreasing?}{
+m=-2<0\;\longrightarrow\;\text{decreasing on }(-\infty,\infty) & A line with negative slope goes down.}
+\exfig{Describe $f(x)=|x+2|-3$.}{
+\text{Decreasing: }(-\infty,-2) & Goes down until $x=-2$.\\
+\text{Increasing: }(-2,\infty) & Then goes up.\\
+\text{Minimum: }{-3}\text{ at }x=-2 & Lowest point $(-2,-3)$.}{%
+\gph{\addplot[domain=-6.4:-2] {-x-5};\addplot[domain=-2:6.4] {x-1};\pt{(-2,-3)}}}
+\ex{Find the minimum value of $f(x)=(x-5)^2+2$.}{
+(x-5)^2\geq0 & A square is never negative.\\
+f(5)=0+2=2 & It is 0 when $x=5$.\\
+\text{Minimum: }2\text{ at }x=5 & The value is $y=2$. It happens at $x=5$.}
+
+\story{vol2/02-017}{Volume 2, entry 17}
+\begin{practice}
+\pr{$f(x)=5x-2$. Find the average rate of change from $x=1$ to $x=4$.}{5}
+\pr{$f(x)=x^2$. Find the average rate of change from $x=0$ to $x=2$.}{2}
+\pr{$f(x)=x^2$. Find the average rate of change from $x=1$ to $x=4$.}{5}
+\pr{$f(x)=x^2-3x$. Find the average rate of change from $x=-1$ to $x=2$.}{$-2$}
+\pr{$f(x)=\sqrt{x}$. Find the average rate of change from $x=4$ to $x=9$.}{$\frac15$}
+\pr{$s(t)=5t^2$ meters after $t$ seconds. Find the average speed from $t=1$ to $t=4$.}{25 meters per second}
+\pr{$P(t)=200(1.1)^t$ people after $t$ years. Find the average rate of change from $t=0$ to $t=2$.}{21 people per year}
+\pr{$f(x)=x^2+2x$. Find the average rate of change from $x=1$ to $x=1+h$.}{$h+4$}
+\pr{Is $f(x)=4x-9$ increasing or decreasing?}{increasing}
+\pr{Where is $f(x)=x^2$ decreasing?}{$(-\infty,0)$}
+\pr{Find the maximum value of $f(x)=-(x-1)^2+6$.}{6, at $x=1$}
+\pr{Find the minimum value of $f(x)=(x+3)^2-8$.}{$-8$, at $x=-3$}
+\pr{$f(x)=(x-4)^2+1$. Where is $f$ increasing? Decreasing?}{increasing $(4,\infty)$; decreasing $(-\infty,4)$}
+\pr{Where is the graph increasing? Decreasing? Give the local maximum and local minimum.\\[2pt]\gph[width=5.2cm,height=5.2cm]{\addplot[domain=-4.35:2.35] {(x+3)^2*x+1};\pt{(-3,1) (-1,-3)}}}{increasing $(-\infty,-3)$ and $(-1,\infty)$; decreasing $(-3,-1)$; local maximum 1 at $x=-3$; local minimum $-3$ at $x=-1$}
+\end{practice}

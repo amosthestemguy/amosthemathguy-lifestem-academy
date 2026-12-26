@@ -1,0 +1,80 @@
+\input{exams/physics/phys}
+\topic{13.3}{Refraction}
+
+\begin{definitions}
+\defn{Refraction}{Light changes direction when it goes from one material into another.}{}
+\defn{Index of refraction ($n$)}{$n=\frac cv$: how many times slower light is than in empty space. $n=1$ for air, 1.33 for water, about 1.5 for glass.}{}
+\defn{Critical angle ($\theta_c$)}{The angle inside the slow material for which the ray outside runs along the surface.}{}
+\defn{Total internal reflection}{Beyond the critical angle no light leaves. All of it reflects.}{}
+\end{definitions}
+
+\key{$$n=\dfrac cv\qquad n_1\sin\theta_1=n_2\sin\theta_2\qquad\sin\theta_c=\dfrac{n_2}{n_1}\ (n_1>n_2)$$ Angles are measured from the normal. Into a larger $n$: the ray slows down and bends \emph{toward} the normal. Into a smaller $n$: it bends away. The frequency never changes.}
+
+\skill{Speed and index}
+\phx{Find the speed of light in glass with $n=1.50$.}{
+\leavevmode\phl{Law} & \pfs$\displaystyle v=\frac cn$ & $c=3.00\times10^8$ m/s \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle v=\frac{3.00\times10^8}{1.50}=2.00\times10^8\ensuremath{\,\mathrm{m/s}}$ & Slower than in air}
+\phx{Red light has a wavelength of 660\ensuremath{\,\mathrm{nm}} in air. Find its wavelength in water ($n=1.33$).}{
+\leavevmode\phl{Law} & \pfs$\displaystyle \lambda=\frac{\lambda_0}{n}$ & $v=f\lambda$: the speed falls and $f$ stays the same. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \lambda=\frac{660}{1.33}=496\ensuremath{\,\mathrm{nm}}$ & The color you see goes with $f$, so it stays red.}
+
+\skill{Snell's law}
+\phf[.34]{A ray in air hits glass ($n=1.50$) at $40^\circ$ from the normal. Find the angle in the glass.}{
+\leavevmode\phl{Known} & $\displaystyle n_1=1.00,\ \theta_1=40^\circ,\ n_2=1.50$ & Use the angle from the normal. \\
+\leavevmode\phl{Law} & $\displaystyle n_1\sin\theta_1=n_2\sin\theta_2$ &  \\
+\leavevmode\phl{Solve} & \pfs$\displaystyle \sin\theta_2=\frac{n_1\sin\theta_1}{n_2}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \sin\theta_2=\frac{0.643}{1.50}=0.429$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle \theta_2=25^\circ$ &  \\
+\leavevmode\phl{Check} & $\displaystyle 25^\circ<40^\circ$ & Toward the normal, as it must be for a slower material}{\begin{tikzpicture}[scale=.85]\fill[navy!12](-2,-1.7)rectangle(2,0);\draw[navy](-2,0)--(2,0);\draw[dsh](0,-1.7)--(0,1.7);\draw[orange,thick,-Stealth](130:2)--(130:.8);\draw[orange,thick](130:.9)--(0,0);\draw[orange,thick,-Stealth](0,0)--(-64.6:1.85);\draw[navy](90:.6)arc(90:130:.6);\draw[navy](-90:.6)arc(-90:-64.6:.6);\node[font=\scriptsize]at(109:.9){40$^\circ$};\node[font=\scriptsize]at(-77:.95){25$^\circ$};\node[font=\scriptsize]at(1.5,.3){air};\node[font=\scriptsize]at(1.4,-.3){glass};\end{tikzpicture}}
+\phx{A ray goes from water ($n=1.33$) to air at $30^\circ$. Find the angle in air.}{
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \sin\theta_2=\frac{(1.33)(0.500)}{1.00}=0.665$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle \theta_2=42^\circ$ & Away from the normal}
+\bx{Light goes through a glass plate with parallel sides. It enters at $40^\circ$. At which angle does it leave?}{
+At $40^\circ$ & The second surface does the opposite of the first. The ray is only moved to the side.}
+
+\skill{Total internal reflection}
+\phx{Find the critical angle for light that goes from water to air.}{
+\leavevmode\phl{Law} & \pfs$\displaystyle \sin\theta_c=\frac{n_2}{n_1}$ & Put $\theta_2=90^\circ$ into Snell's law. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \sin\theta_c=\frac{1.00}{1.33}=0.752$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle \theta_c=49^\circ$ & For more than $49^\circ$ all light stays in the water.}
+\phf[.34]{A ray inside glass ($n=1.50$) hits the glass-air surface at $50^\circ$. What happens?}{
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \theta_c=\sin^{-1}\frac1{1.50}=42^\circ$ & $50^\circ$ is larger. \\
+ & All light reflects at $50^\circ$. & An optical fiber guides light like this.}{\begin{tikzpicture}[scale=.8]\fill[navy!12](0,0)rectangle(4.6,1);\draw[navy](0,0)--(4.6,0)(0,1)--(4.6,1);\draw[orange,thick,-Stealth](0,.2)--(.95,1);\draw[orange,thick,-Stealth](.95,1)--(2.14,0);\draw[orange,thick,-Stealth](2.14,0)--(3.33,1);\draw[orange,thick,-Stealth](3.33,1)--(4.52,0);\draw[dsh](2.14,0)--(2.14,1);\node[font=\scriptsize]at(2.4,.72){50$^\circ$};\end{tikzpicture}}
+\bx{Can total internal reflection happen when light goes from air into water?}{
+No. & The ray bends toward the normal, so it can always enter.}
+
+\skill{Experiment}
+\phf[.34]{Students measure $\theta_1$ in air and $\theta_2$ in a clear block. They plot $\sin\theta_1$ against $\sin\theta_2$. Find $n$ of the block.}{
+\leavevmode\phl{Law} & $\displaystyle \sin\theta_1=n\sin\theta_2$ & A straight line through the origin with slope $n$ \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle n=\frac{0.80}{0.50}=1.6$ & }{\mg[height=4cm,xmin=0,xmax=.6,ymin=0,ymax=.95,xtick={0,.1,.2,.3,.4,.5},xticklabels={0,0.1,0.2,0.3,0.4,0.5},ytick={0,.2,.4,.6,.8},yticklabels={0,0.2,0.4,0.6,0.8}]{$\sin\theta_2$}{$\sin\theta_1$}{\pl{(0,0)(.55,.88)}\dt{(.1,.16)(.2,.32)(.3,.48)(.4,.64)(.5,.8)}}}
+\bx{(Exam style) A fish in a pool looks closer to the surface than it is. Explain with rays.}{
+Rays from the fish bend away from the normal at the surface. & Water to air: larger angle \\
+Your brain draws the rays back in straight lines. & They seem to meet at a higher point: a virtual image.}
+
+\world{The sky above Quito, Ecuador}{rainbow}{In a raindrop ($n=1.33$) a ray enters at $60^\circ$. Find its angle inside.}{$\sin\theta_2=\frac{0.866}{1.33}=0.651$, so $\theta_2=41^\circ$. The index is a little larger for violet than for red, so the colors bend by different angles and make a rainbow.}
+\storynote{About 984 Ibn Sahl of Baghdad wrote a rule that is the same as today's law of refraction. In 1621 Willebrord Snell of the Netherlands found it again.}{Undersea glass fibers use total internal reflection to carry most of the world's internet traffic between continents.}
+
+\begin{practice}
+\pr{Find $v$ in a diamond ($n=2.42$).}{$1.24\times10^8$ m/s}
+\pr{Light moves at $2.0\times10^8$ m/s in a plastic. Find $n$.}{1.5}
+\pr{Light with 600 nm in air enters glass ($n=1.50$). Find its wavelength there.}{400 nm}
+\pr{A ray in air hits water ($n=1.33$) at $50^\circ$. Find the angle in water.}{$35^\circ$}
+\pr{A ray goes from glass ($n=1.50$) to air at $20^\circ$. Find the angle in air.}{$31^\circ$}
+\pr{A ray in air at $45^\circ$ has $30^\circ$ in a clear block. Find $n$.}{1.41}
+\pr{Find the critical angle for a plastic with $n=1.60$ in air.}{$39^\circ$}
+\pr{Find the critical angle from glass ($n=1.50$) to water ($n=1.33$).}{$62^\circ$}
+\pr{The critical angle of a liquid in air is $45^\circ$. Find $n$.}{1.41}
+\pr{A graph of $\sin\theta_1$ (air) against $\sin\theta_2$ (liquid) has a slope of 1.36. Find the speed of light in the liquid.}{$2.21\times10^8$ m/s}
+\pr{A ray hits a glass surface along the normal. Find the angle in the glass.}{$0^\circ$: it goes straight on, only slower}
+\pr{A ray passes from air at $60^\circ$ into a layer of water and then into glass ($n=1.50$), all with parallel surfaces. Find the angle in the glass.}{$35^\circ$; the water layer does not matter}
+\pr{Which changes when light enters water: speed, wavelength or frequency?}{speed and wavelength, not frequency}
+\pr{Why does a diamond send back so much light?}{Its $n$ is large, so its critical angle is small (about $24^\circ$), and most rays inside are totally reflected.}
+\pr{Light goes from air into glass. It \opts{speeds up and bends toward the normal}{keeps its speed and direction}{slows down and bends away from the normal}{slows down and bends toward the normal}}{D}
+\pr{Material X has $n=1.2$ and Y has $n=1.8$. Light in X is \opts{0.6 times as fast as in Y}{1.5 times as fast as in Y}{as fast as in Y}{$\frac23$ as fast as in Y}}{B}
+\pr{Total internal reflection needs light that goes \opts{from a smaller $n$ to a larger $n$ at a large angle}{from air into water}{from a larger $n$ to a smaller $n$ at a large angle}{along the normal}}{C}
+\pr{When light enters water from air, its frequency \opts{stays the same}{rises}{falls}{becomes zero}}{A}
+\pr{A ray in water hits the surface at $60^\circ$. The critical angle is $49^\circ$. The ray \opts{leaves at $90^\circ$}{is totally reflected at $60^\circ$}{leaves at more than $60^\circ$}{leaves at $49^\circ$}}{B}
+\pr{A block is put into a liquid with the same $n$. The block \opts{cannot be seen}{looks larger}{bends light strongly}{reflects all light}}{A}
+\pr{To find $n$ from a straight line through the origin, plot \opts{$\theta_1$ against $\theta_2$}{$\theta_1$ against $\sin\theta_2$}{$\sin\theta_1$ against $\sin\theta_2$}{$\cos\theta_1$ against $\cos\theta_2$}}{C}
+\pr{A ray goes from material 1 to 2 and bends away from the normal. Then \opts{$n_1<n_2$}{$v_1>v_2$}{$n_1=n_2$}{$n_1>n_2$}}{D}
+\end{practice}

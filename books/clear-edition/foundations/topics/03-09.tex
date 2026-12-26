@@ -1,0 +1,85 @@
+\topic{3.9}{Quantitative Reasoning}
+
+\begin{definitions}
+\defn{Quantitative reasoning}{Finding the hidden rule that joins the numbers in some examples, then using it to find a missing number.}{}
+\end{definitions}
+
+\key{\textbf{(1)} Think of a rule that fits the first example. \textbf{(2)} Test it on \textbf{every} other example. If it fails once, throw it away. \textbf{(3)} Use the rule that always works. Try add, subtract, multiply, divide and square first. Then try two steps.}
+
+\skill{One number in, one number out}
+\exfig{$2\to 5$, \; $4\to 9$, \; $7\to 15$. \; Find $10\to{?}$}{
+2+3=5 & Try ``add 3''.\\
+4+3=7 & It fails: we need 9.\\
+2\times 2+1=5 & Try ``double, add 1''.\\
+4\times 2+1=9 & It works.\\
+7\times 2+1=15 & It works every time.\\
+10\times 2+1=21 & Use the rule.}{%
+\begin{tikzpicture}[font=\small,b/.style={draw=navy,thick,fill=tint,minimum height=.7cm,minimum width=.9cm}]
+\node(i) at (0,0){in};\node[b](a) at (1.35,0){$\times 2$};\node[b](c) at (2.75,0){$+1$};\node(o) at (4.1,0){out};
+\draw[-Stealth,navy,thick](i)--(a);\draw[-Stealth,navy,thick](a)--(c);\draw[-Stealth,navy,thick](c)--(o);
+\foreach \x/\y [count=\k] in {2/5,4/9,7/15,10/21}{\node at (0,-.25-.5*\k){\x};\node at (4.1,-.25-.5*\k){\y};}
+\end{tikzpicture}}
+\ex{$3\to 9$, \; $5\to 15$, \; $8\to 24$. \; Find $11\to{?}$}{
+3\times 3=9,\quad 5\times 3=15,\quad 8\times 3=24 & The rule is ``multiply by 3''.\\
+11\times 3=33 & Use the rule.}
+\ex{$10\to 4$, \; $16\to 7$, \; $20\to 9$. \; Find $30\to{?}$}{
+10\div 2-1=4 & Try ``halve, subtract 1''.\\
+16\div 2-1=7,\quad 20\div 2-1=9 & It works every time.\\
+30\div 2-1=14 & }
+\ex{$1\to 3$, \; $2\to 6$, \; $3\to 11$, \; $4\to 18$. \; Find $5\to{?}$}{
+1^2+2=3,\quad 2^2+2=6 & Try ``square, add 2''.\\
+3^2+2=11,\quad 4^2+2=18 & It works every time.\\
+5^2+2=27 & }
+\ex{The rule is ``double, add 1''. The answer is 31. What number went in?}{
+31-1=30 & Go backward. Undo $+1$ first.\\
+30\div 2=15 & Then undo $\times 2$.}
+
+\skill{Two or three numbers in}
+\ex{$(3,4)\to 14$, \; $(5,2)\to 14$, \; $(6,3)\to 18$. \; Find $(7,5)\to{?}$}{
+2\times(3+4)=14 & Try ``add, then double''.\\
+2\times(5+2)=14,\quad 2\times(6+3)=18 & It works every time.\\
+2\times(7+5)=24 & Add, then double.}
+\ex{$(9,3)\to 3$, \; $(20,4)\to 5$, \; $(42,6)\to 7$. \; Find $(56,8)\to{?}$}{
+9\div 3=3,\quad 20\div 4=5,\quad 42\div 6=7 & The rule is ``divide''.\\
+56\div 8=7 & Use the rule.}
+\ex{$(2,3,4)\to 10$, \; $(5,1,2)\to 7$, \; $(3,3,3)\to 12$. \; Find $(4,2,5)\to{?}$}{
+2+3+4=9 & Adding fails: we need 10.\\
+2\times 3+4=10 & Try ``multiply two, add the third''.\\
+5\times 1+2=7,\quad 3\times 3+3=12 & It works every time.\\
+4\times 2+5=13 & }
+
+\skill{A number in the middle, or a new sign}
+\exfig{Find the missing number.}{
+3\times 2=6 & 6 is not 11.\\
+3^2+2=11 & Square the first, add the second.\\
+4^2+5=21 & It works.\\
+5^2+6=31 & Square the first. Add the second.}{%
+\begin{tikzpicture}[font=\small]\foreach \a/\m/\c [count=\k] in {3/11/2,4/21/5,5/?/6}{\begin{scope}[yshift=-.85cm*\k]\draw[navy,thick,fill=tint] (0,0) rectangle (.9,.6);\draw[navy,thick,fill=orange!25] (.9,0) rectangle (2,.6);\draw[navy,thick,fill=tint] (2,0) rectangle (2.9,.6);\node at (.45,.3){\a};\node at (1.45,.3){\textbf{\m}};\node at (2.45,.3){\c};\end{scope}}\end{tikzpicture}}
+\ex{The sign $\triangle$ means ``double the first number and add the second''. So $3\,\triangle\,4=10$. Find $6\,\triangle\,5$.}{
+3\,\triangle\,4=2\times 3+4=10 & Test the rule on the example.\\
+6\,\triangle\,5=2\times 6+5=17 & Double 6, then add 5.}
+\ex{The sign $\ast$ means ``add the two numbers, then multiply by the first''. Find $4\ast 6$.}{
+(4+6)\times 4 & Add first.\\
+=10\times 4=40 & }
+
+\world{Bengaluru, India}{robot}{A robot changes every number it reads. It turned 3 into 10, 5 into 16 and 8 into 25. What will it turn 12 into?}{Try ``multiply by 3, add 1'': $3\times 3+1=10$, $5\times 3+1=16$, $8\times 3+1=25$. It works every time. So $12\times 3+1=37$.}
+\storynote{The story is told that when Carl Friedrich Gauss was a schoolboy in Germany, his teacher asked the class to add all the numbers from 1 to 100. Gauss saw a pattern. The pairs $1+100$, $2+99$, $3+98$ all make 101, and there are 50 pairs. So the answer is $50\times 101=5{,}050$.}{Computers look for rules in data. Scientists look for rules in their experiments.}
+
+\begin{practice}
+\pr{$2\to 7$, $5\to 10$, $9\to 14$. Find $20\to{?}$}{25}
+\pr{$12\to 6$, $20\to 10$, $36\to 18$. Find $50\to{?}$}{25}
+\pr{$4\to 9$, $6\to 13$, $10\to 21$. Find $7\to{?}$}{15}
+\pr{$2\to 4$, $3\to 9$, $5\to 25$. Find $9\to{?}$}{81}
+\pr{$1\to 2$, $3\to 8$, $5\to 14$. Find $8\to{?}$}{23}
+\pr{$(2,3)\to 6$, $(4,5)\to 20$. Find $(6,7)\to{?}$}{42}
+\pr{$(8,2)\to 6$, $(12,5)\to 7$. Find $(20,4)\to{?}$}{16}
+\pr{$(2,5)\to 9$, $(4,1)\to 9$, $(5,3)\to 13$. Find $(6,4)\to{?}$}{16}
+\pr{The sign $\triangle$ means ``multiply the first number by 3 and subtract the second''. Find $7\,\triangle\,4$.}{17}
+\pr{The middle number is made from the outside two: \fbox{3\enspace\textbf{13}\enspace 2} and \fbox{4\enspace\textbf{41}\enspace 5}. Find \fbox{5\enspace\textbf{?}\enspace 6}. (Try squares.)}{61}
+\pr{$3\to 10$, $5\to 26$, $6\to 37$. Find $8\to{?}$}{65}
+\pr{$1\to 1$, $2\to 8$, $3\to 27$, $4\to 64$. Find $6\to{?}$}{216}
+\pr{$2\to 7$, $3\to 12$, $4\to 19$, $5\to 28$. Find $10\to{?}$}{103}
+\pr{$(6,2)\to 32$, $(5,3)\to 16$, $(4,1)\to 15$. Find $(7,4)\to{?}$}{33}
+\pr{A machine multiplies by 4 and then subtracts 3. The answer is 25. What number went in?}{7}
+\pr{A phone game gives 10 points for 2 stars, 14 points for 4 stars and 20 points for 7 stars. How many points does it give for 10 stars?}{26}
+\end{practice}

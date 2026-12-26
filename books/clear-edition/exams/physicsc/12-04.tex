@@ -1,0 +1,92 @@
+\input{exams/physicsc/pc}
+\topic{12.4}{The Biot-Savart Law}
+
+\begin{definitions}
+\defn{Biot-Savart law}{$d\V B=\dfrac{\mu_0}{4\pi}\,\dfrac{I\,d\V\ell\times\hat r}{r^2}$: the field of a short piece $d\V\ell$ of current at a distance $r$.}{}
+\defn{Unit vector $\hat r$}{A vector of length 1 from the piece of wire \emph{to} the point.}{}
+\end{definitions}
+
+\key{Steps: draw one piece and $r$. Find the direction of $d\V B$ with the right hand. Write $dB=\dfrac{\mu_0I\,d\ell\sin\theta}{4\pi r^2}$. Keep only the parts that do not cancel. Integrate.}
+
+\skill{Circles and arcs}
+\fx{A circle of radius $R$ carries a current $I$. Find $\V B$ at its center.}{
+dB=\frac{\mu_0I\,d\ell}{4\pi R^2} & \dr $d\V\ell$ is at $90^\circ$ to $\hat r$ everywhere. \lw\\
+B=\frac{\mu_0I}{4\pi R^2}\int d\ell & $R$ is constant.\\
+=\frac{\mu_0I}{4\pi R^2}\cdot2\pi R=\frac{\mu_0I}{2R} & \sv\\
+\text{out of the page} & Fingers along $I$ (counterclockwise), thumb toward you\\
+R\to\infty:\ 0 & \ck}{\begin{tikzpicture}[scale=.85]\draw[navy,line width=1.6pt](0,0)circle(1.2);\draw[F](60:1.2)--+(150:.65)node[lb,left]{$d\V\ell$};\draw[ld,-Stealth](60:1.15)--(60:.1);\node[lb] at (.55,.45){$\hat r$};\draw[ln](0,0)circle(.13);\fill[navy](0,0)circle(1.4pt);\node[lb] at (-.35,-.1){$\V B$};\draw[vv](-30:1.4)arc(-30:5:1.4);\node[lb] at (1.65,-.3){$I$};\end{tikzpicture}}
+\ex{Find $B$ for 20 turns with $R=5.0$~cm and 3.0~A.}{
+B=\frac{N\mu_0I}{2R}=7.5\ten{-4}\un{T} & \nm About 15 times the Earth's field}
+%! 7.5e-4 ~ 20*mu0*3/.1; 15 ~~ 20*mu0*3/.1/5e-5
+\fx{The wire has two long straight parts that point at $C$ and a half circle ($R$). Find $B$ at $C$.}{
+\text{straight parts: }0 & \dr There $d\V\ell$ is along $\hat r$, so $d\V\ell\times\hat r=0$.\\
+\text{half circle: }\int d\ell=\pi R & \lw\\
+B=\frac{\mu_0I}{4R} & \sv\\
+\text{arc of angle }\phi:\ \frac{\mu_0I\phi}{4\pi R} & \ck $\phi=2\pi$ gives the full circle.}{\begin{tikzpicture}[scale=.85]\draw[navy,line width=1.6pt](-2.1,0)--(-1,0)arc(180:0:1)--(2.1,0);\fill[navy](0,0)circle(1.6pt);\node[lb] at (0,-.25){$C$};\draw[ld](0,0)--(50:1);\node[lb] at (.15,.5){$R$};\draw[vv](-1.9,.2)--(-1.3,.2)node[lb,above]{$I$};\end{tikzpicture}}
+\ex{Two half circles ($a<b$) with the same center are joined by straight parts on a line through $C$. The current $I$ goes around. Find $B$ at $C$.}{
+\frac{\mu_0I}{4a}-\frac{\mu_0I}{4b} & If both arcs are on the same side, the currents go opposite ways.\\
+\text{on opposite sides: add} & Then both go the same way around $C$.}
+
+\skill{Straight wires}
+\fx{Find $B$ at a distance $d$ from a long straight wire.}{
+dB=\frac{\mu_0I\,dx}{4\pi r^2}\sin\theta & \dr Every piece gives the same direction. \lw\\
+r=\sqrt{x^2+d^2},\ \sin\theta=\frac dr & \\
+B=\frac{\mu_0Id}{4\pi}\int_{-\infty}^{\infty}\frac{dx}{(x^2+d^2)^{3/2}} & \\
+\text{integral}=\frac{2}{d^2} & Put $x=d\tan\alpha$.\\
+B=\frac{\mu_0I}{2\pi d} & \sv\\
+d\to2d:\ \tfrac12B & \ck}{\begin{tikzpicture}[scale=.85]\draw[navy,line width=1.6pt](-1.6,0)--(1.8,0);\draw[F](-1.15,0)--(-.6,0);\node[lb] at (-.9,-.25){$dx$};\draw[ld,-Stealth](-.9,0)--(.75,1.35);\draw[ld,dashed](.8,0)--(.8,1.4);\fill[navy](.8,1.4)circle(1.8pt)node[lb,above]{$P$};\node[lb] at (1,.7){$d$};\node[lb] at (-.25,.85){$r$};\node[lb] at (-.42,.16){$\theta$};\draw[dm](-.9,-.5)--(.8,-.5);\node[lb] at (0,-.72){$x$};\node[lb] at (1.6,.2){$I$};\end{tikzpicture}}
+%! x,d=sp.symbols('x d',positive=True); assert sp.simplify(sp.integrate((x**2+d**2)**sp.Rational(-3,2),(x,0,sp.oo))*2-2/d**2)==0
+\ex{A straight piece of length $L$: find $B$ at the distance $d$ beside its middle.}{
+B=\frac{\mu_0Id}{4\pi}\left[\frac{x}{d^2\sqrt{x^2+d^2}}\right]_{-L/2}^{L/2} & \\
+=\frac{\mu_0I}{4\pi d}\cdot\frac{L}{\sqrt{L^2/4+d^2}} & \ck $L\to\infty$ gives $\frac{\mu_0I}{2\pi d}$.}
+%! x,d,L=sp.symbols('x d L',positive=True); assert sp.simplify(sp.diff(x/(d**2*sp.sqrt(x**2+d**2)),x)-(x**2+d**2)**sp.Rational(-3,2))==0
+\ex{A square loop has the side $L$. Use this result to find $B$ at its center.}{
+d=\tfrac L2:\ B_1=\frac{\mu_0I}{4\pi(L/2)}\cdot\sqrt2 & One side\\
+B=4B_1=\frac{2\sqrt2\,\mu_0I}{\pi L} & All four point the same way.}
+%! L=1.0; assert abs(4*L/(4*pi*(L/2)*sqrt(L*L/4+L*L/4))-2*sqrt(2)/pi)<1e-9
+
+\skill{On the axis of a loop}
+\fx{Find $B$ on the axis of a loop ($R$, $I$) at the distance $x$ from its center.}{
+dB=\frac{\mu_0I\,d\ell}{4\pi(x^2+R^2)} & \dr Parts at $90^\circ$ to the axis cancel. \lw\\
+dB_x=dB\cdot\frac{R}{\sqrt{x^2+R^2}} & Keep this part.\\
+B=\frac{\mu_0IR^2}{2(x^2+R^2)^{3/2}} & \sv $\int d\ell=2\pi R$\\
+x=0:\ \frac{\mu_0I}{2R} & \ck\\
+x\gg R:\ \frac{\mu_0IR^2}{2x^3} & \ck A dipole: $B\propto x^{-3}$}{\begin{tikzpicture}[scale=.85]\draw[navy,line width=1.6pt](0,0)ellipse(.35 and 1.1);\draw[ld,-Stealth](-.6,0)--(3.2,0);\draw[ld,dashed](0,1.1)--(2.1,0);\fill[c4](0,1.1)circle(2pt);\node[lb] at (.35,1.3){$d\V\ell$};\draw[F](2.1,0)--+(62:.8)node[lb,right]{$d\V B$};\draw[ld](0,0)--(0,1.1);\node[lb] at (.17,.5){$R$};\node[lb] at (1,-.22){$x$};\end{tikzpicture}}
+
+\skill{Explain and measure}
+\wx{(Exam style) Compare the Biot-Savart law with Coulomb's law for a small piece.}{
+Both fall as $\frac{1}{r^2}$. & For one small piece\\
+$d\V E$ points along $\hat r$. $d\V B$ is at $90^\circ$ to $\hat r$. & Cross product\\
+$d\V B=0$ in front of the piece and behind it. & There $\sin\theta=0$.}
+\wx{Students measure $B$ on the axis of a loop with radius $R$ at several $x$. How do they get a straight line and $\mu_0$?}{
+$B=\frac{\mu_0IR^2}{2}\cdot\frac{1}{(x^2+R^2)^{3/2}}$ & From the last example\\
+Plot $B$ against $(x^2+R^2)^{-3/2}$. & Slope $=\frac{\mu_0IR^2}{2}$\\
+First take away the Earth's field. & Read $B$ with $I=0$.}
+
+\world{Two coils in a school laboratory in Peru}{school}{Each of two coils has 100 turns, $R=0.15$~m and 1.0~A. They have the same axis, a distance $R$ apart. Find $B$ halfway.}{Here $x=\frac R2$. $B=2\cdot\frac{\mu_0NIR^2}{2\left(\frac54R^2\right)^{3/2}}=6.0\ten{-4}$ T. The field there is almost uniform.}
+%! 6.0e-4 ~ mu0*100/(1.25**1.5*.15)
+\storynote{In 1820 Hans Christian Ørsted in Copenhagen saw that a current turns a compass. In the same year Jean-Baptiste Biot and Félix Savart in Paris measured how this force falls with distance.}{Large, very cold coils make the strong field in MRI machines.}
+
+\begin{practice}
+\pr{Find $B$ at the center of a loop with $R=0.10$~m and 5.0~A.}{$3.1\ten{-5}$ T}
+\pr{Find $B$ at 2.0~cm from a long wire with 10~A.}{$1.0\ten{-4}$ T}
+\pr{A quarter circle ($R$) with straight parts that point at its center carries $I$. Find $B$ there.}{$\frac{\mu_0I}{8R}$}
+\pr{A long wire makes one full circular loop ($R$) that touches the wire. Both fields point the same way. Find $B$ at the center.}{$\frac{\mu_0I}{2R}\left(1+\frac1\pi\right)$}
+\pr{Two loops with one center have radii $R$ and $2R$ and the same current in opposite directions. Find $B$ at the center.}{$\frac{\mu_0I}{4R}$}
+\pr{How many turns with $R=4.0$~cm give 2.0~mT at 1.6~A at the center?}{80}
+\pr{By what factor is $B$ smaller on the axis at $x=R$ than at the center?}{$2\sqrt2$}
+\pr{Find $B$ beside the middle of a straight piece of length $2d$, at the distance $d$.}{$\frac{\sqrt2\,\mu_0I}{4\pi d}$}
+\pr{$B$ on the far axis of a loop is 40~$\mu$T at 0.30~m. Find it at 0.60~m.}{5.0~$\mu$T}
+\pr{A plastic ring ($R$) with charge $Q$ turns with $\omega$. Find $B$ at its center.}{$\frac{\mu_0Q\omega}{4\pi R}$}
+\pr{Which way does $\V B$ point at the center of a loop with a clockwise current?}{into the page}
+%! 3.1e-5 ~ mu0*5/.2; 1.0e-4 ~ mu0*10/(2*pi*.02); 80 ~~ 2e-3*.08/(mu0*1.6); 5.0 ~ 5
+\pr{A short piece of wire points at $P$. Its field at $P$ is \opts{0}{$\frac{\mu_0I\,d\ell}{4\pi r^2}$}{$\frac{\mu_0I}{2r}$}{$\frac{\mu_0I}{2\pi r}$}}{A}
+\pr{The radius of a loop is doubled with the same current. $B$ at the center \opts{doubles}{becomes $\frac14$}{halves}{stays the same}}{C}
+\pr{Far away on the axis of a loop $B$ falls as \opts{$\frac1x$}{$\frac{1}{x^3}$}{$\frac{1}{x^2}$}{$e^{-x}$}}{B}
+\pr{The field of a short piece $d\V\ell$ at a point beside it is \opts{along $d\V\ell$}{along $\hat r$}{against $\hat r$}{at $90^\circ$ to $d\V\ell$ and to $\hat r$}}{D}
+\pr{A wire of fixed length is bent into 2 turns instead of 1, with the same $I$. $B$ at the center becomes \opts{2 times as great}{4 times as great}{the same}{half as great}}{B. $N$ doubles and $R$ halves.}
+\pr{A third of a circle carries $I$. $B$ at its center is \opts{$\frac{3\mu_0I}{2R}$}{$\frac{\mu_0I}{3R}$}{$\frac{\mu_0I}{6R}$}{$\frac{\mu_0I}{2R}$}}{C}
+\pr{On the axis of a loop, the parts of $d\V B$ at $90^\circ$ to the axis \opts{are 0 for each piece}{add}{point to the center}{cancel}}{D}
+\pr{$B$ at the center of a square loop, compared with a circle inside it that touches its sides, is \opts{smaller}{0}{greater}{the same}}{A. $\frac{0.90\mu_0I}{L}$ and $\frac{1.0\mu_0I}{L}$.}
+\pr{The unit of $\frac{\mu_0I}{r}$ is \opts{A/m}{T}{T/m}{N/A}}{B}
+\end{practice}

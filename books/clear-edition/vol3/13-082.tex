@@ -1,0 +1,175 @@
+\topic{82}{Prove Triangles Similar by SSS and SAS}
+
+\begin{definitions}
+\defn{Included angle}{The angle between two named sides.}{}
+\defn{Proportional sides}{Sides whose ratios are all equal: $\frac{AB}{DE}=\frac{BC}{EF}=\frac{AC}{DF}$.}{}
+\end{definitions}
+
+\key{\textbf{SSS Similarity.} All three ratios of matching sides are equal. {\footnotesize\color{side}(Euclid, Book VI, Prop.~5)}\\
+\textbf{SAS Similarity.} Two ratios of matching sides are equal, and the \emph{included} angles are equal. {\footnotesize\color{side}(Euclid, Book VI, Prop.~6)}}
+
+\skill{SSS Similarity}
+\exfig{Are triangles with sides 6, 8, 10 and 9, 12, 15 similar?}{
+\rule[-10pt]{0pt}{27pt}\frac69=\frac23 & Shortest with shortest\\
+\rule[-10pt]{0pt}{27pt}\frac{8}{12}=\frac23 & Middle with middle\\
+\rule[-10pt]{0pt}{27pt}\frac{10}{15}=\frac23 & Longest with longest\\
+\rule[-10pt]{0pt}{27pt}\text{yes, by SSS, }k=\frac23 & All three are equal.}{
+\begin{tikzpicture}
+\draw[thick,navy] (0,1.3)--(0,0)--(1.74,0)--cycle;
+\draw[thick,navy] (2.39,1.96)--(2.39,0)--(5,0)--cycle;
+\node[font=\footnotesize,anchor=east,inner sep=2.5pt] at (0,0.65) {$6$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (0.87,0) {$8$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (0.87,0.65) {$10$};
+\node[font=\footnotesize,anchor=east,inner sep=2.5pt] at (2.39,0.98) {$9$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (3.7,0) {$12$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (3.7,0.98) {$15$};
+\end{tikzpicture}}
+\ex{Are triangles with sides 4, 6, 8 and 6, 9, 14 similar?}{
+\rule[-10pt]{0pt}{27pt}\frac46=\frac23,\qquad\frac69=\frac23,\qquad\frac{8}{14}=\frac47\;\longrightarrow\;\text{no} & The third ratio is different.}
+\ex{Are triangles with sides 9, 12, 18 and 6, 8, 12 similar?}{
+\rule[-10pt]{0pt}{27pt}\frac96=\frac32,\qquad\frac{12}{8}=\frac32,\qquad\frac{18}{12}=\frac32\;\longrightarrow\;\text{yes, SSS} & The first triangle is larger, so $k>1$.}
+\ex{Are triangles with sides 12, 5, 9 and 15, 36, 27 similar?}{
+\rule[-10pt]{0pt}{27pt}\frac{5}{15}=\frac13,\qquad\frac{9}{27}=\frac13,\qquad\frac{12}{36}=\frac13\;\longrightarrow\;\text{yes, SSS} & Put the sides in order first.}
+\ex{A triangle has sides 5, 7, 9. Another has sides 15, 21, $3x$. Find $x$ so that they are similar.}{
+\rule[-10pt]{0pt}{27pt}\frac{5}{15}=\frac{7}{21}=\frac13 & The ratio is $\frac13$.\\
+\rule[-10pt]{0pt}{27pt}\frac{9}{3x}=\frac13 & \\
+3x=27,\quad x=9 & Cross multiply.}
+\ex{A triangle has sides 7 cm, 9 cm, 12 cm. A similar triangle has longest side 30 cm. Find its other sides.}{
+\rule[-10pt]{0pt}{27pt}k=\frac{30}{12}=2.5 & Longest with longest\\
+7(2.5)=17.5\text{ cm},\quad 9(2.5)=22.5\text{ cm} & Multiply each side by $k$.}
+
+\skill{SAS Similarity}
+\exfig{Are the triangles similar?}{
+\rule[-10pt]{0pt}{27pt}\frac{4}{10}=\frac25 & $AB$ and $DE$\\
+\rule[-10pt]{0pt}{27pt}\frac{6}{15}=\frac25 & $AC$ and $DF$\\
+50^\circ=50^\circ & Included angles\\
+\triangle ABC\sim\triangle DEF & SAS}{
+\begin{tikzpicture}
+\draw[thick,navy] (0,0)--(0.53,0.64)--(1.25,0)--cycle;
+\draw[thick,navy] (2.08,0)--(3.42,1.59)--(5.2,0)--cycle;
+\draw[orange] (0,0)++(0:0.25) arc(0:50:0.25);
+\node[font=\scriptsize,anchor=205,inner sep=1.5pt] at (0,0) [shift={(25:0.25)}] {$50^\circ$};
+\draw[orange] (2.08,0)++(0:0.4) arc(0:50:0.4);
+\node[font=\scriptsize,anchor=205,inner sep=1.5pt] at (2.08,0) [shift={(25:0.4)}] {$50^\circ$};
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (0.27,0.32) {$4$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (0.62,0) {$6$};
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (2.75,0.8) {$10$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (3.64,0) {$15$};
+\node[font=\footnotesize,anchor=70,inner sep=2.5pt] at (0,0) {$A$};
+\node[font=\footnotesize,anchor=277.97,inner sep=2.5pt] at (0.53,0.64) {$B$};
+\node[font=\footnotesize,anchor=110,inner sep=2.5pt] at (1.25,0) {$C$};
+\node[font=\footnotesize,anchor=70,inner sep=2.5pt] at (2.08,0) {$D$};
+\node[font=\footnotesize,anchor=277.97,inner sep=2.5pt] at (3.42,1.59) {$E$};
+\node[font=\footnotesize,anchor=110,inner sep=2.5pt] at (5.2,0) {$F$};
+\end{tikzpicture}}
+\ex{$AB=8$, $AC=12$, $m\angle A=40^\circ$. $DE=12$, $DF=18$, $m\angle D=40^\circ$. Are the triangles similar?}{
+\rule[-10pt]{0pt}{27pt}\frac{8}{12}=\frac23,\qquad\frac{12}{18}=\frac23,\qquad 40^\circ=40^\circ & Two ratios and the included angle\\
+\text{yes, SAS},\quad\triangle ABC\sim\triangle DEF & Two equal ratios and the angle between}
+\ex{Ramp 1 is 2 ft high and 8 ft long on the ground. Ramp 2 is 3 ft high and 12 ft long on the ground. Are they similar?}{
+\rule[-10pt]{0pt}{27pt}\frac23,\qquad\frac{8}{12}=\frac23,\qquad 90^\circ=90^\circ & The right angle is between the two sides.\\
+\text{yes, SAS} & Both ramps have the same steepness.}
+\ex{$AB=4$, $BC=6$, $DE=8$, $EF=12$ and $\angle A\cong\angle D$. A student writes ``SAS.'' What is wrong?}{
+\text{sides }\ensuremath{\overline{AB}}\text{ and }\ensuremath{\overline{BC}}\text{ meet at }B & The included angle is $\angle B$.\\
+\angle A\text{ is not included.} & You need $\angle B\cong\angle E$ for SAS.}
+\ex{$AB=8$, $AC=12$, $DE=12$, $DF=x$ and $\angle A\cong\angle D$. Find $x$ so that $\triangle ABC\sim\triangle DEF$.}{
+\rule[-10pt]{0pt}{27pt}\frac{8}{12}=\frac{12}{x} & $\dfrac{AB}{DE}=\dfrac{AC}{DF}$\\
+8x=144,\quad x=18 & Cross multiply.}
+\exfig{$BA=12$, $BC=18$, $AC=21$, $BD=8$, $BE=12$. Is $\triangle DBE\sim\triangle ABC$? Find $DE$.}{
+\rule[-10pt]{0pt}{27pt}\frac{BD}{BA}=\frac{8}{12}=\frac23 & Whole side $BA=12$\\
+\rule[-10pt]{0pt}{27pt}\frac{BE}{BC}=\frac{12}{18}=\frac23 & Whole side $BC=18$\\
+\angle B=\angle B & Shared, included\\
+\text{yes, by SAS} & \\
+\rule[-10pt]{0pt}{27pt}DE=\frac23(21)=14 & Matches \ensuremath{\overline{AC}}}{
+\begin{tikzpicture}
+\draw[thick,navy] (0.19,3.06)--(0,0)--(4.6,0)--cycle;
+\draw[thick,orange] (0.13,2.04)--(3.07,0);
+\node[font=\footnotesize,anchor=east,inner sep=2.5pt] at (0.06,1.02) {$8$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (1.53,0) {$12$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (2.4,1.53) {$21$};
+\node[font=\footnotesize,anchor=north east,inner sep=1.5pt] at (1.6,1.02) {$?$};
+\node[font=\footnotesize,anchor=304.56,inner sep=2.5pt] at (0.19,3.06) {$A$};
+\node[font=\footnotesize,anchor=32.57,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=161.23,inner sep=2.5pt] at (4.6,0) {$C$};
+\node[font=\footnotesize,anchor=330,inner sep=2.5pt] at (0.13,2.04) {$D$};
+\node[font=\footnotesize,anchor=90,inner sep=2.5pt] at (3.07,0) {$E$};
+\end{tikzpicture}}
+
+\skill{Proofs}
+\exfig{\textbf{Prove:} any two equilateral triangles are similar. \textbf{Given:} sides $a,a,a$ and $b,b,b$.}{
+\textbf{Statement} & \textbf{Reason}\\
+1.\ AB=BC=AC=a & Equilateral\\
+2.\ DE=EF=DF=b & Equilateral\\
+\rule[-10pt]{0pt}{27pt}\rule[-10pt]{0pt}{27pt}3.\ \frac{AB}{DE}=\frac{BC}{EF}=\frac{AC}{DF} & Each ratio is $\frac ab$.\\
+4.\ \triangle ABC\sim\triangle DEF & SSS Similarity}{
+\begin{tikzpicture}
+\draw[thick,navy] (0.83,1.44)--(0,0)--(1.67,0)--cycle;
+\draw[thick,navy] (3.75,2.17)--(2.5,0)--(5,0)--cycle;
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (0.42,0.72) {$a$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (0.83,0) {$a$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (1.25,0.72) {$a$};
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (3.12,1.08) {$b$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (3.75,0) {$b$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (4.38,1.08) {$b$};
+\node[font=\footnotesize,anchor=270,inner sep=2.5pt] at (0.83,1.44) {$A$};
+\node[font=\footnotesize,anchor=70,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=110,inner sep=2.5pt] at (1.67,0) {$C$};
+\node[font=\footnotesize,anchor=270,inner sep=2.5pt] at (3.75,2.17) {$D$};
+\node[font=\footnotesize,anchor=70,inner sep=2.5pt] at (2.5,0) {$E$};
+\node[font=\footnotesize,anchor=110,inner sep=2.5pt] at (5,0) {$F$};
+\end{tikzpicture}}
+\exfig{\textbf{Given:} $D$ and $E$ are the midpoints of \ensuremath{\overline{AB}} and \ensuremath{\overline{AC}}. \textbf{Prove:} $\triangle ADE\sim\triangle ABC$.}{
+\textbf{Statement} & \textbf{Reason}\\
+\rule[-10pt]{0pt}{27pt}\rule[-10pt]{0pt}{27pt}1.\ \frac{AD}{AB}=\frac12 & $D$ is the midpoint.\\
+\rule[-10pt]{0pt}{27pt}\rule[-10pt]{0pt}{27pt}2.\ \frac{AE}{AC}=\frac12 & $E$ is the midpoint.\\
+3.\ \angle A\cong\angle A & Shared, included angle\\
+4.\ \triangle ADE\sim\triangle ABC & SAS Similarity}{
+\begin{tikzpicture}
+\draw[thick,navy] (1.85,2.45)--(0,0)--(4.6,0)--cycle;
+\draw[thick,orange] (0.93,1.22)--(3.23,1.22);
+\draw[orange,thick] (1.47,1.77)--(1.31,1.89);
+\draw[orange,thick] (0.54,0.55)--(0.38,0.67);
+\draw[orange,thick] (2.57,1.94)--(2.44,1.79);
+\draw[orange,thick] (2.63,1.88)--(2.5,1.73);
+\draw[orange,thick] (3.95,0.71)--(3.82,0.56);
+\draw[orange,thick] (4.01,0.66)--(3.88,0.51);
+\node[font=\footnotesize,anchor=280.42,inner sep=2.5pt] at (1.85,2.45) {$A$};
+\node[font=\footnotesize,anchor=20.76,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=161.6,inner sep=2.5pt] at (4.6,0) {$C$};
+\node[font=\footnotesize,anchor=0,inner sep=2.5pt] at (0.93,1.22) {$D$};
+\node[font=\footnotesize,anchor=180,inner sep=2.5pt] at (3.23,1.22) {$E$};
+\end{tikzpicture}}
+
+\story{vol3/13-082}{Volume 3, entry 82}
+\begin{practice}
+\pr{Sides 4, 6, 8 and 6, 9, 12. Similar?}{yes, SSS, $k=\frac23$}
+\pr{Sides 3, 5, 7 and 6, 10, 15. Similar?}{no, $\frac{7}{15}\neq\frac12$}
+\pr{Sides 5, 7, 9 and 27, 15, 21. Similar?}{yes, SSS, $k=\frac13$}
+\pr{Sides 10, 15, 20 and 6, 9, 12. Similar?}{yes, SSS, $k=\frac53$}
+\pr{Sides 6, 8, 10 are similar to 9, 12, $x$. Find $x$ and the ratio of the areas.}{$x=15$; $4:9$}
+\pr{Sides 4, 7, 9 are similar to 12, 21, $x+2$. Find $x$.}{$x=25$}
+\pr{Are the triangles similar?\par\smallskip{\centering
+\begin{tikzpicture}
+\draw[thick,navy] (0,0)--(0.61,1.31)--(2.17,0)--cycle;
+\draw[thick,navy] (2.9,0)--(3.72,1.75)--(5.8,0)--cycle;
+\draw[orange] (0,0)++(0:0.3) arc(0:65:0.3);
+\node[font=\scriptsize,anchor=212.5,inner sep=1.5pt] at (0,0) [shift={(32.5:0.3)}] {$65^\circ$};
+\draw[orange] (2.9,0)++(0:0.3) arc(0:65:0.3);
+\node[font=\scriptsize,anchor=212.5,inner sep=1.5pt] at (2.9,0) [shift={(32.5:0.3)}] {$65^\circ$};
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (0.31,0.66) {$6$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (1.09,0) {$9$};
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (3.31,0.88) {$8$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (4.35,0) {$12$};
+\node[font=\footnotesize,anchor=70,inner sep=2.5pt] at (0,0) {$A$};
+\node[font=\footnotesize,anchor=289.86,inner sep=2.5pt] at (0.61,1.31) {$B$};
+\node[font=\footnotesize,anchor=110,inner sep=2.5pt] at (2.17,0) {$C$};
+\node[font=\footnotesize,anchor=70,inner sep=2.5pt] at (2.9,0) {$D$};
+\node[font=\footnotesize,anchor=289.86,inner sep=2.5pt] at (3.72,1.75) {$E$};
+\node[font=\footnotesize,anchor=110,inner sep=2.5pt] at (5.8,0) {$F$};
+\end{tikzpicture}\par}}{yes, SAS, $k=\frac34$}
+\pr{$AB=5$, $AC=8$, $m\angle A=70^\circ$. $DE=10$, $DF=15$, $m\angle D=70^\circ$. Similar?}{no, $\frac{5}{10}\neq\frac{8}{15}$}
+\pr{$\angle B\cong\angle E$, $AB=4$, $BC=6$, $DE=10$. Find $EF$ so that $\triangle ABC\sim\triangle DEF$.}{15}
+\pr{A triangle has sides 8, 10, 14. A similar triangle has shortest side 12. Find its other sides.}{15 and 21}
+\pr{In $\triangle ABC$, $AB=15$, $AC=20$, $BC=25$. $D$ is on \ensuremath{\overline{AB}} with $AD=6$. $E$ is on \ensuremath{\overline{AC}} with $AE=8$. Is $\triangle ADE\sim\triangle ABC$? Find $DE$.}{yes, SAS; $DE=10$}
+\pr{Two pairs of sides are proportional. One pair of angles is equal, but the angles are \emph{not} included. Does this prove similarity?}{no; the angles must be included}
+\pr{\textbf{Given:} $AB=2\cdot DE$, $AC=2\cdot DF$, $\angle A\cong\angle D$. \textbf{Prove:} $\triangle ABC\sim\triangle DEF$.}{1.~$\frac{AB}{DE}=2$ and $\frac{AC}{DF}=2$ (given). 2.~$\angle A\cong\angle D$ (given, included). 3.~$\triangle ABC\sim\triangle DEF$ (SAS Similarity).}
+\end{practice}

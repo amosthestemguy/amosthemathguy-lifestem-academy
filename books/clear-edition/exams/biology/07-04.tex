@@ -1,0 +1,95 @@
+\input{exams/biology/bio}
+\topic{7.4}{Plant Hormones and Responses}
+
+\begin{definitions}
+\defn{Plant hormone}{A chemical made in one part of a plant that changes growth in another part.}{}
+\defn{Tropism}{Growth toward or away from something. \emph{Phototropism} is for light and \emph{gravitropism} is for gravity.}{}
+\defn{Photoperiodism}{A response to the length of day and night.}{}
+\defn{Phytochrome}{A pigment that senses red light and tells the plant when it is dark.}{}
+\defn{Dormancy}{A resting state, as in a seed or a winter bud.}{}
+\end{definitions}
+
+\key{Five hormones: \emph{auxin} (cells grow longer), \emph{gibberellin} (stems and seeds), \emph{cytokinin} (cell division), \emph{abscisic acid} (rest and saving water), \emph{ethylene} (ripening).}
+
+\skill{Auxin and bending}
+\bfig[.44]{A stem bends to the light. How?}{
+The tip makes auxin. & It moves down the stem.\\
+Light comes from one side. & Auxin moves to the \emph{dark} side.\\
+Cells on the dark side grow longer. & The stem curves toward the light.}{\begin{tikzpicture}[scale=.85]
+\draw[line width=9pt,c6!45](0,0)--(0,2.2);\foreach \x in {-.09,.09}\foreach \y in {1,1.4,1.8,2.1}\fill[c4](\x,\y)circle(.045);\node[lb] at (0,-.35){light from\\above};\draw[ar,c7!80!black](0,3.1)--(0,2.5);
+\draw[line width=9pt,c6!45](2.6,0)--(2.6,.9)..controls(2.6,1.7)and(2.8,2.1)..(3.4,2.4);\foreach \x/\y in {2.48/.8,2.49/1.1,2.52/1.4,2.58/1.7,2.7/1.98,2.9/2.24}\fill[c4](\x,\y)circle(.045);\draw[ar,c7!80!black](4.6,1.7)--(3.6,1.7);\node[lb] at (4.2,2.05){light};\node[lb] at (2.9,-.35){light from\\one side};\node[lb,left](q) at (2.1,1.6){auxin};\draw[ld](q)--(2.5,1.4);\end{tikzpicture}}
+\bfig[.42]{In 1880 Charles and Francis Darwin tested grass shoots with light from one side. What do the results show?}{
+1. Tip whole: bends & \\
+2. Tip cut off: does not bend & \\
+3. Dark cap on the tip: does not bend & \\
+4. Dark ring lower down: bends & The tip senses the light, but the bending is lower. So a signal must move down.}{\begin{tikzpicture}[scale=.8]
+\foreach \x in {0,3.4}\draw[line width=6pt,c6!50](\x,0)--(\x,.8)..controls(\x,1.4)..(\x+.5,1.7);\draw[line width=6pt,c6!50](1.2,0)--(1.2,1.2)(2.3,0)--(2.3,1.6);\draw[fill=navy](2.12,1.3)rectangle(2.48,1.85);\draw[fill=navy](3.2,.2)rectangle(3.6,.55);\foreach \x/\t in {0/1,1.2/2,2.3/3,3.4/4}\node[lb] at (\x,-.3){\t};\draw[ar,c7!80!black](5,1.3)--(4.3,1.3);\node[lb] at (4.65,1.6){light};\end{tikzpicture}}
+\bx{A pot lies on its side in the dark. Which way do stem and root grow?}{
+Auxin gathers on the lower side of both. & \\
+Stem: up & There auxin makes stem cells longer.\\
+Root: down & In roots this much auxin \emph{slows} growth, so the top side grows more.}
+\bx{A gardener cuts off the top of a basil plant. Why does it become bushy?}{
+The tip's auxin keeps side buds asleep. & \emph{Apical dominance}\\
+No tip, less auxin: side buds grow. & Cytokinin from the roots helps them.}
+
+\skill{The other hormones}
+\bx{Name the hormone: (a)~seedless grapes are sprayed to grow larger, (b)~one ripe banana makes others ripen, (c)~stomata close in dry weather, (d)~cells in a dish divide.}{
+(a) Gibberellin & It also makes a barley seed start to use its starch.\\
+(b) Ethylene & A gas. This is positive feedback: ripe fruit makes more of it.\\
+(c) Abscisic acid & It also keeps seeds resting.\\
+(d) Cytokinin & With auxin}
+\bx{Dwarf peas are sprayed with gibberellin and grow as tall as normal peas. What was wrong with them?}{
+They could not make enough gibberellin. & They could still respond to it.\\
+This is Mendel's short pea. & One gene for an enzyme}
+
+\skill{Day length}
+\bx{A plant flowers when the night is longer than 11 hours. Is it a short-day or a long-day plant? Will it flower with 14 hours of light?}{
+Short-day plant & It is the \emph{night} that counts. It needs a long night.\\
+$24-14=10$ hours of night & Shorter than 11\\
+No flowers & }
+\bfig[.46]{The same plant gets the four light plans shown. In which does it flower?}{
+A: 13 h dark, yes & Longer than 11\\
+B: 9 h dark, no & \\
+C: 13 h dark with a flash of red light: no & The flash breaks the night into two short ones.\\
+D: a flash of red, then far-red: yes & Far-red undoes red. This is the work of phytochrome.}{\begin{tikzpicture}[scale=.82]
+\foreach \y/\t/\n in {2.4/A/13,1.6/B/9,.8/C/13,0/D/13}{\fill[navy!75](0,\y)rectangle(4.8,\y+.45);\fill[c7!35](0,\y)rectangle({(24-\n)*.2},\y+.45);\draw[thick,navy](0,\y)rectangle(4.8,\y+.45);\node[lb] at (-.3,\y+.22){\t};}
+\fill[c4](3.4,.8)rectangle(3.52,1.25);\fill[c4](3.4,0)rectangle(3.52,.45);\fill[c4!35!white](3.54,0)rectangle(3.66,.45);\node[lb] at (1,3.1){light};\node[lb] at (3.6,3.1){dark};\node[lb] at (0,-.3){0};\node[lb] at (4.8,-.3){24 h};\end{tikzpicture}}
+\bx{Why is day length a better signal than warmth?}{
+It is the same on the same date each year. & A warm week in winter could fool a plant.\\
+Plants of one kind then flower together. & So pollen finds other flowers.}
+
+\skill{Touch, stress and enemies}
+\bx{How do these plants respond: a pea tendril, a mimosa leaf, a leaf that a caterpillar bites?}{
+Tendril: it winds around what it touches. & Thigmotropism: growth caused by touch\\
+Mimosa: leaves fold in seconds. & Fast loss of water from some cells. This is not growth.\\
+Bitten leaf: makes bad-tasting chemicals & Some also give off a smell that brings wasps to attack the caterpillar.}
+\bx{(Exam style) Oat shoots get different auxin levels. Growth in 24 hours: 0 units, 2.0 mm; 1 unit, 3.1 mm; 10 units, 5.4 mm; 100 units, 1.2 mm. Describe the pattern.}{
+Growth rises to 5.4 mm at 10 units. & More auxin, more growth\\
+At 100 units it falls below the control. & Too much stops growth. $1.2<2.0$\\
+Some weed killers work this way. & }
+
+\world{Guayaquil, Ecuador}{ship}{Bananas are picked green and shipped in cool rooms with little oxygen and much \ce{CO2}. In the city they are put in a room with ethylene. Why?}{Cold, low oxygen and high \ce{CO2} slow ripening and ethylene making during the trip. The added ethylene then makes them all ripen at the same time.}
+\storynote{In 1926 Frits Went, a student in the Netherlands, put cut tips on small blocks of jelly. A block placed on one side of a shoot made it bend. A chemical had moved into the jelly. It was later named auxin, from the Greek word for ``to grow''.}{Gardeners dip cuttings in auxin powder so that they grow roots.}
+
+\begin{practice}
+\pr{Which hormone makes stem cells grow longer and causes bending to light?}{auxin}
+\pr{Which hormone is a gas that ripens fruit?}{ethylene}
+\pr{Which hormone closes stomata in dry weather?}{abscisic acid}
+\pr{Which hormone causes cells to divide?}{cytokinin}
+\pr{What do we call growth toward light?}{(positive) phototropism}
+\pr{Does a root grow toward or away from gravity?}{toward}
+\pr{On which side of a stem does auxin gather: the lit side or the dark side?}{the dark side}
+\pr{Which pigment senses red and far-red light?}{phytochrome}
+\pr{A day has 9.5 hours of light. How long is the night?}{14.5 hours}
+\pr{A short-day plant needs a night of 10 hours or more. Will it flower with 15 hours of light?}{no (9 hours of night)}
+\pr{A long-day plant needs a night of 9 hours or less. Will it flower with 16 hours of light?}{yes (8 hours of night)}
+\pr{What do we call the resting state of a seed?}{dormancy}
+\pr{The tip of a shoot is covered with a cap that lets no light in. Light shines from the right. The shoot \opts{grows straight up}{bends left}{bends right}{stops growing for good}}{A}
+\pr{A ripe apple in a bag with green tomatoes will \opts{keep them green}{make them sprout}{turn them into seeds}{make them ripen sooner}}{D}
+\pr{Spinach flowers in early summer when nights are short. It is a \opts{short-day plant}{long-day plant}{plant that ignores light}{moss}}{B}
+\pr{A flash of red light in the middle of a long night will \opts{make a short-day plant flower}{have no effect on any plant}{stop a short-day plant from flowering}{kill the plant}}{C}
+\pr{Cutting off the top bud of a plant leads to \opts{larger roots only}{more side branches}{a taller plant}{no more leaves}}{B}
+\pr{A seed has much abscisic acid and little gibberellin. It will most likely \opts{stay at rest}{sprout at once}{bend to light}{ripen}}{A}
+\pr{In a stem lying flat, the lower side grows more. The stem then \opts{turns down}{grows straight along the ground}{turns up}{falls off}}{C}
+\pr{Which is a response to touch? \opts{a leaf turning to the sun}{a bud opening in spring}{a root growing down}{a vine winding on a pole}}{D}
+\end{practice}

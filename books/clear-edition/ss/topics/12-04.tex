@@ -1,0 +1,93 @@
+\input{ss/figs-11-13.tex}\topic{12.4}{Permutations and Combinations}
+
+\begin{definitions}
+\defn{Factorial}{``The product of an integer and all the positive integers below it.''}{Archimedes Standards}
+\plain{$4!=4\times 3\times 2\times 1=24$. We also agree that $0!=1$.}
+\defn{Permutation}{``An arrangement of a group of objects in a particular order.''}{Archimedes Standards}
+\defn{Combination}{``The selection of a group of objects from a larger group without regard to order.''}{Archimedes Standards}
+\end{definitions}
+
+\key{Ask: does the order matter? \; \textbf{Yes:} $^nP_r=\dfrac{n!}{(n-r)!}$ \qquad \textbf{No:} $^nC_r=\dfrac{n!}{r!\,(n-r)!}$\\[4pt] ``And'' means multiply. ``Or'' means add.}
+
+\skill{Counting choices and factorials}
+\exfig{Ada has 3 blouses and 2 skirts. In how many ways can she choose one blouse and one skirt?}{
+3\text{ choices of blouse} & First choice\\
+2\text{ choices of skirt} & For \textbf{each} blouse\\
+3\times 2=6\text{ ways} & Blouse \textbf{and} skirt: multiply. The tree has 6 ends.}{\begin{tikzpicture}[font=\scriptsize,x=1.35cm,y=.42cm]\foreach\b/\y in{1/5,2/3,3/1}{\draw[navy](0,3)--(1,\y)node[fill=white,inner sep=1.5pt]{$B_\b$};\foreach\s/\d in{1/.45,2/-.45}\draw[navy](1.16,\y)--(2,\y+\d)node[right,inner sep=1.5pt]{$B_\b S_\s$};}\end{tikzpicture}}
+\ex{Find $5!$ and $\dfrac{8!}{6!}$.\rule[-9pt]{0pt}{24pt}}{
+5!=5\times 4\times 3\times 2\times 1=120 & Multiply down to 1.\\
+\fr{8!}{6!}=\fr{8\times 7\times 6!}{6!}=8\times 7=56 & Write $8!$ as $8\times 7\times 6!$ and cancel.}
+\ex{In how many ways can the letters of the word LAGOS be arranged?}{
+5!=120\text{ ways} & 5 different letters: 5 choices for the first place, then 4, 3, 2, 1}
+
+\skill{Permutations: the order matters}
+\ex{A club of 10 members chooses a captain and an assistant captain. In how many ways can this be done?}{
+\text{Order matters} & The two jobs are different.\\
+10\times 9 & 10 choices for captain, then 9 left for assistant\\
+{}^{10}P_2=\fr{10!}{8!}=90\text{ ways} & The formula gives the same answer.}
+\ex{How many 3-digit numbers can be made from 1, 2, 3, 4, 5 if no digit is repeated?}{
+\text{Order matters} & 123 and 321 are different numbers.\\
+5\times 4\times 3=60 & 5 choices, then 4, then 3. This is ${}^5P_3$.}
+\ex{How many of the numbers in the last example are even?}{
+2\text{ choices for the last digit} & It must be 2 or 4. Fill the special place first.\\
+2\times 4\times 3=24 & Then 4 choices and 3 choices for the other places}
+\ex{In how many ways can the letters of the word KADUNA be arranged?}{
+\fr{6!}{2!}=\fr{720}{2}=360 & 6 letters. The 2 A's are the same, so divide by $2!$.}
+\ex{In how many ways can the letters of the word BANANA be arranged?}{
+\fr{6!}{3!\,2!}=\fr{720}{6\times 2}=60 & 3 A's and 2 N's: divide by $3!$ and by $2!$.}
+
+\skill{Combinations: the order does not matter}
+\ex{In how many ways can 2 people be chosen from $A,B,C,D,E$?}{
+\text{Order does not matter} & $A$ with $B$ is the same pair as $B$ with $A$.\\
+\fr{5\times 4}{2\times 1}=10 & 20 ordered pairs. Each pair was counted $2!$ times.\\
+AB,AC,AD,AE,BC, & Check by listing.\\
+BD,BE,CD,CE,DE & 10 pairs}
+\ex{In how many ways can a committee of 3 be chosen from 8 people?}{
+\text{Order does not matter} & A committee is a selection.\\
+{}^8C_3=\fr{8!}{3!\,5!}=\fr{8\times 7\times 6}{3\times 2\times 1} & 3 numbers on top, starting at 8. $3!$ below.\\
+=56\text{ ways} & }
+\ex{Find ${}^{10}C_8$.}{
+{}^{10}C_8={}^{10}C_2=\fr{10\times 9}{2}=45 & Choosing 8 to take is the same as choosing 2 to leave.}
+\ex{${}^nC_2=28$. Find $n$.}{
+\fr{n(n-1)}{2}=28 & Write out ${}^nC_2$.\\
+n^2-n-56=0,\quad (n-8)(n+7)=0 & Multiply by 2 and factorise.\\
+n=8 & $n$ cannot be negative.}
+
+\skill{Choosing from two groups}
+\ex{A team of 3 men and 2 women is chosen from 6 men and 4 women. In how many ways can this be done?}{
+{}^6C_3=\fr{6\times 5\times 4}{3\times 2\times 1}=20 & Choose the men.\\
+{}^4C_2=\fr{4\times 3}{2\times 1}=6 & Choose the women.\\
+20\times 6=120\text{ ways} & Men \textbf{and} women: multiply.}
+\ex{A committee of 4 is chosen from 5 men and 3 women. In how many ways can it include at least one woman?}{
+{}^8C_4=70 & All committees\\
+{}^5C_4=5 & Committees with no woman\\
+70-5=65\text{ ways} & At least one $=$ all $-$ none}
+\ex{(WAEC style) A panel of 5 is chosen from 7 teachers and 5 parents. In how many ways can it have (a) exactly 3 parents, (b) more parents than teachers?}{
+{}^5C_3\times{}^7C_2=10\times 21=210 & (a) 3 parents \textbf{and} 2 teachers\\
+{}^5C_4\times{}^7C_1=5\times 7=35 & 4 parents and 1 teacher\\
+{}^5C_5\times{}^7C_0=1 & 5 parents. ${}^7C_0=1$\\
+210+35+1=246 & (b) 3 \textbf{or} 4 \textbf{or} 5 parents: add.}
+
+\world{Manchester, England}{soccer-ball}{A football league has 20 clubs. Each club plays every other club twice: once at home and once away. How many matches are played in a season?}{A match is a home club and an away club, so the order matters: ${}^{20}P_2=20\times 19=380$ matches. If each pair met only once there would be ${}^{20}C_2=190$.}
+\story{vol2/13-108}{Volume 2, entry 108}
+
+\begin{practice}
+\pr{Find $6!$.}{720}
+\pr{Find $\dfrac{10!}{8!}$.}{90}
+\pr{Find ${}^6P_2$ and ${}^6C_2$.}{30 and 15}
+\pr{A menu has 4 kinds of soup and 5 kinds of meat. In how many ways can one of each be chosen?}{20}
+\pr{In how many ways can the letters of MANGO be arranged?}{120}
+\pr{In how many ways can 3 books be chosen from 5 and arranged in a row on a shelf?}{60}
+\pr{In how many ways can 4 players be chosen from 9?}{126}
+\pr{Find ${}^{12}C_{10}$.}{66}
+\pr{In how many ways can the letters of LETTER be arranged?}{180}
+\pr{In how many ways can the letters of CALABAR be arranged?}{840}
+\pr{How many 4-digit numbers can be made from 2, 3, 5, 7, 8 without repeating a digit?}{120}
+\pr{How many of the numbers in the last problem are odd?}{72}
+\pr{A group of 3 boys and 2 girls is chosen from 6 boys and 4 girls. In how many ways can this be done?}{120}
+\pr{There are 10 people in a room. Each shakes hands once with every other person. How many handshakes are there?}{45}
+\pr{${}^nP_2=42$. Find $n$.}{7}
+\pr{(WAEC style) A committee of 4 is chosen from 5 men and 4 women. In how many ways can it be chosen if it must have at least one woman?}{121}
+\pr{(JAMB style) In how many ways can the letters of the word SCHOOL be arranged? \opts{180}{360}{720}{1440}}{B, 360}
+\pr{(NECO style) A student must answer 5 of 8 questions. In how many ways can the student choose them (a) with no conditions, (b) if Question 1 must be answered?}{(a) 56 (b) 35}
+\end{practice}

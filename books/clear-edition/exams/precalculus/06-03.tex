@@ -1,0 +1,74 @@
+\input{exams/precalculus/tools}
+\providecommand{\wavefive}[1]{\pgx[trig format plots=rad,width=7cm,height=4.6cm,axis x line=middle,axis y line=left,ylabel={$h$},xlabel={$t$},xmin=0,xmax=7.4,ymin=-1.7,ymax=1.9,xtick=\empty,ytick=\empty,grid=none]{#1}}
+\topic{6.3}{Written Question 3: Modeling a Repeating Pattern}
+
+\begin{definitions}
+\defn{Sinusoidal function}{A function with the shape of a sine wave.}{}
+\defn{Five key points}{In one period: the maximum, the minimum, and the three points on the midline or at the ends that divide the period into four equal parts.}{}
+\end{definitions}
+
+\key{This question describes something that repeats and shows a wave with five marked points. No calculator. You find the points, find $a$, $b$, $c$, $d$, and describe the function and its rate of change on one interval. It is worth 6 points.}
+
+\skill{How to write the answers}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item Find the period first. Divide it by 4. That is the step between key points.
+\item Many different $c$ are right, because the wave repeats. Choose the one that is easy.
+\item Say two separate things: is the \textbf{function} increasing or decreasing? Is its \textbf{rate of change} increasing or decreasing?
+\end{itemize}
+
+\skill{Find the five points}
+A wheel with a radius of 9 inches turns at a constant speed, 1 turn every 4 seconds. Its center is 20 inches above the floor. A red dot on the rim is at its highest position at $t=0$. Let $h(t)$ be the height of the dot.
+\exfig{Give coordinates for $F$, $G$, $J$, $K$, $P$.}{
+\text{period }4,\ \text{step }1 & $4\div4=1$ second.\\
+\text{midline }20 & The height of the center.\\
+F(0,29) & Maximum: $20+9$.\\
+G(1,20) & Midline, going down.\\
+J(2,11) & Minimum: $20-9$.\\
+K(3,20) & Midline, going up.\\
+P(4,29) & Maximum again.}{\wavefive{\addplot[domain=0:7.1]{cos(x)};\addplot[orange,dashed,domain=0:7.1]{0};\pdot{(0,1)(1.5708,0)(3.1416,-1)(4.7124,0)(6.2832,1)}\node[font=\scriptsize,right] at (axis cs:.25,1.12){$F$};\node[font=\scriptsize,above right] at (axis cs:1.5708,0){$G$};\node[font=\scriptsize,below] at (axis cs:3.1416,-1){$J$};\node[font=\scriptsize,above left] at (axis cs:4.7124,0){$K$};\node[font=\scriptsize,above] at (axis cs:6.2832,1){$P$};}}
+\ex{Write $h(t)=a\sin(b(t+c))+d$.}{
+a=9,\quad d=20 & Amplitude and midline.\\
+\pfs b=\frac{2\pi}4=\frac\pi2 & $2\pi$ divided by the period.\\
+\text{going up through the midline at }t=3 & That is where $+\sin$ starts. $t=-1$ is one period earlier.\\
+c=1 & Moved left 1: $t+1$ is 0 at $t=-1$.\\
+\pfs h(t)=9\sin\left(\frac\pi2(t+1)\right)+20 & Check: $h(0)=9\sin\frac\pi2+20=29$.}
+\ex{Write the same function with $a<0$.}{
+\text{going down through the midline at }t=1 & $-\sin$ starts here.\\
+\pfs h(t)=-9\sin\left(\frac\pi2(t-1)\right)+20 & Also right. Check: $h(0)=-9\sin\left(-\frac\pi2\right)+20=29$.}
+
+\skill{Describe the change}
+\ex{On $1<t<2$ (from $G$ to $J$), is $h$ positive or negative? Increasing or decreasing?}{
+h>0 & The heights are from 20 down to 11.\\
+h\text{ is decreasing} & The graph goes down.}
+\ex{On the same interval, how does the rate of change of $h$ change?}{
+\text{at }G\text{ the graph is steepest} & A large negative rate.\\
+\text{at }J\text{ the graph is flat} & The rate is 0.\\
+\text{the rate is increasing} & From negative up to 0. The graph is concave up here.}
+\ex{On $0<t<1$ (from $F$ to $G$)?}{
+h\text{ is decreasing} & It goes down.\\
+\text{the rate is decreasing} & From 0 to a large negative number. Concave down.}
+\begin{center}\small\renewcommand{\arraystretch}{1.25}\begin{tabular}{|l|l|l|}\hline\rowcolor{tint}\textbf{Part of the wave}&\textbf{Function}&\textbf{Rate of change}\\\hline
+maximum to midline&decreasing&decreasing\\\hline midline to minimum&decreasing&increasing\\\hline
+minimum to midline&increasing&increasing\\\hline midline to maximum&increasing&decreasing\\\hline\end{tabular}\end{center}
+
+\skill{A full question with its points}
+\ex{A buoy moves up and down. Its height above the sea floor is greatest, 26 ft, at $t=1$ second, and least, 18 ft, at $t=5$. (a)~Give five key points, from the maximum at $t=1$. (b)~Find $a,b,c,d$ for $h(t)=a\cos(b(t-c))+d$. (c)~On $3<t<5$: (i)~Is $h$ increasing or decreasing? (ii)~Is its rate of change increasing or decreasing?}{
+\text{(a) }(1,26),(3,22),(5,18) & 2 points for (a): one for the times, one for the heights.\\
+(7,22),(9,26) & Half a period is 4, so the period is 8 and the step is 2.\\
+\text{(b) }a=4,\ d=22 & 1 point.\\
+b=\tfrac\pi4,\ c=1 & 1 point.\\
+\text{(c)(i) decreasing} & 1 point.\\
+\text{(ii) increasing} & 1 point. Midline to minimum: concave up.}
+
+\storynote{In the 1600s Christiaan Huygens of the Netherlands used the steady swing of a pendulum to build a clock. It was far more exact than the clocks before it.}{Clocks, heartbeats, tides and music are described by the period and the amplitude.}
+
+\begin{practice}[1]
+\pr{A fan blade is 10 cm long. Its center is 50 cm above a table. The tip turns once every 2 seconds and is at its lowest position at $t=0$. $h(t)$ is the height of the tip. (a)~Give five key points from $t=0$. (b)~Find $a,b,c,d$ for $h(t)=a\sin(b(t+c))+d$ with $a>0$. (c)~On $0<t<0.5$: is $h$ increasing or decreasing, and is its rate of change increasing or decreasing?}{(a) $(0,40)$, $(0.5,50)$, $(1,60)$, $(1.5,50)$, $(2,40)$; (b) $a=10$, $b=\pi$, $c=-0.5$, $d=50$; (c) increasing; the rate is increasing.}
+\pr{The depth of water at a pier has a maximum of 15 ft at $t=2$ hours and the next minimum of 5 ft at $t=8$. (a)~Give five key points from $t=2$. (b)~Find $a,b,c,d$ for $D(t)=a\cos(b(t-c))+d$. (c)~On $8<t<11$: is $D$ increasing or decreasing, and is its rate of change increasing or decreasing?}{(a) $(2,15)$, $(5,10)$, $(8,5)$, $(11,10)$, $(14,15)$; (b) $a=5$, $b=\frac\pi6$, $c=2$, $d=10$; (c) increasing; the rate is increasing.}
+\pr{A spring moves a weight between 30 cm and 46 cm above the floor. It crosses the middle going up at $t=0$ and is first at the top at $t=0.25$ second. (a)~Find the period. (b)~Write $h(t)=a\sin(bt)+d$. (c)~On $0.25<t<0.5$: is $h$ increasing or decreasing, and is its rate of change increasing or decreasing?}{(a) 1 second; (b) $h=8\sin(2\pi t)+38$; (c) decreasing; the rate is decreasing.}
+\pr{$g(t)=-6\sin\left(\frac\pi3(t-2)\right)+1$. (a)~Find the period, the midline and the amplitude. (b)~Find the first minimum after $t=2$. (c)~Is the graph of $g$ concave up or down on $2<t<5$?}{(a) 6, $y=1$, 6; (b) $(3.5,-5)$; (c) concave up}
+\pr{A wave goes from its minimum to its midline. Its rate of change is \opts{constant}{zero}{increasing}{decreasing}}{C. From 0 to its greatest value.}
+\pr{The period is 12. The times of the five key points, from $t=5$, are \optl{5, 7, 9, 11, 13}{5, 8, 11, 14, 17}{5, 11, 17, 23, 29}{5, 9, 13, 17, 21}}{B. Steps of $12\div4=3$.}
+\pr{Where is a wave decreasing with an increasing rate of change? \optl{from the maximum to the midline}{from the minimum to the midline}{from the midline to the maximum}{from the midline to the minimum}}{D. Going down, but flatter and flatter.}
+\pr{$h(t)=7\sin\left(\frac\pi5(t+c)\right)+9$ has a maximum at $t=0$. One value of $c$ is \opts{$2.5$}{$-2.5$}{$0$}{$5$}}{A. $\frac\pi5\cdot2.5=\frac\pi2$}
+\end{practice}

@@ -1,0 +1,151 @@
+\chap{13}{Trigonometry and Bearings}
+\topic{13.1}{Bearings}
+
+\begin{definitions}
+\defn{Bearing}{A direction given as an angle. It is measured from north, turning clockwise, and written with three figures, such as $060^\circ$.}{}
+\defn{Back bearing}{The bearing of the way back. It is $180^\circ$ different.}{}
+\end{definitions}
+
+\key{``The bearing of $B$ \textbf{from} $A$'' means: stand at $A$, face \textbf{north}, and turn \textbf{clockwise} until you face $B$. Write \textbf{three figures}. \textbf{Back bearing:} add $180^\circ$ if the bearing is less than $180^\circ$. Subtract $180^\circ$ if it is $180^\circ$ or more.}
+\words{counterclockwise = anticlockwise.}
+
+\skill{Compass points as bearings}
+\exfig{Write north-east, west and south-west as bearings.}{
+\text{NE}=90^\circ\div 2=45^\circ & Halfway from N to E\\
+\text{NE is }045^\circ & Write three figures.\\
+\text{W}=3\cdot 90^\circ=270^\circ & Three right angles clockwise\\
+\text{SW}=180^\circ+45^\circ=225^\circ & Halfway from S to W}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,very thick,-Stealth] (0,0)--(0,1.75);\node[align=center,inner sep=1pt] at (0,2.35) {\textbf{N}\\[-1pt]{\footnotesize\color{orange}$000^\circ$}};
+\draw[side,-Stealth] (0,0)--(1.237,1.237);\node[align=center,inner sep=1pt] at (1.662,1.662) {\textbf{NE}\\[-1pt]{\footnotesize\color{orange}$045^\circ$}};
+\draw[navy,very thick,-Stealth] (0,0)--(1.75,0);\node[align=center,inner sep=1pt] at (2.35,0) {\textbf{E}\\[-1pt]{\footnotesize\color{orange}$090^\circ$}};
+\draw[side,-Stealth] (0,0)--(1.237,-1.237);\node[align=center,inner sep=1pt] at (1.662,-1.662) {\textbf{SE}\\[-1pt]{\footnotesize\color{orange}$135^\circ$}};
+\draw[navy,very thick,-Stealth] (0,0)--(0,-1.75);\node[align=center,inner sep=1pt] at (0,-2.35) {\textbf{S}\\[-1pt]{\footnotesize\color{orange}$180^\circ$}};
+\draw[side,-Stealth] (0,0)--(-1.237,-1.237);\node[align=center,inner sep=1pt] at (-1.662,-1.662) {\textbf{SW}\\[-1pt]{\footnotesize\color{orange}$225^\circ$}};
+\draw[navy,very thick,-Stealth] (0,0)--(-1.75,0);\node[align=center,inner sep=1pt] at (-2.35,0) {\textbf{W}\\[-1pt]{\footnotesize\color{orange}$270^\circ$}};
+\draw[side,-Stealth] (0,0)--(-1.237,1.237);\node[align=center,inner sep=1pt] at (-1.662,1.662) {\textbf{NW}\\[-1pt]{\footnotesize\color{orange}$315^\circ$}};
+\end{tikzpicture}}
+
+\skill{Read and write bearings}
+\exfig{Give the bearing of $B$ from $A$.}{
+\text{Stand at }A. & The word \textbf{from} says where.\\
+\text{Face north.} & The turn always starts at north.\\
+\text{Turn clockwise to }B. & A turn of $60^\circ$\\
+060^\circ & Three figures}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[side,-Stealth] (0,0)--(0,1.8) node[above,inner sep=2pt]{N};
+\draw[navy,very thick,-Stealth] (0,0)--(2.511,1.45);
+\draw[orange,thick,-Stealth] (0,0.75) arc[start angle=90,end angle=30,radius=0.75];\node[inner sep=1pt,font=\footnotesize,orange] at (0.6,1.039) {$060^\circ$};
+\fill[navy] (0,0) circle(1.6pt) node[below,inner sep=4pt]{$A$};
+\fill[navy] (2.511,1.45) circle(1.6pt) node[above right,inner sep=4pt]{$B$};
+\end{tikzpicture}}
+\exfig{S $20^\circ$ E means: face south, then turn $20^\circ$ toward the east. Write it as a bearing.}{
+180^\circ-20^\circ & South is $180^\circ$. East is back toward north.\\
+=160^\circ & Measured clockwise from north}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[side,-Stealth] (0,0)--(0,1.3) node[above,inner sep=2pt]{N};
+\draw[side,dashed] (0,0)--(0,-2.7);
+\node[side] at (0,-2.92) {S};\draw[navy,very thick,-Stealth] (0,0)--(0.923,-2.537);
+\draw[orange,thick,-Stealth] (0,0.7) arc[start angle=90,end angle=-70,radius=0.7];\node[inner sep=1pt,font=\footnotesize,orange] at (1.111,0.298) {$160^\circ$};
+\draw[navy,thick] (0,-1.8) arc[start angle=-90,end angle=-70,radius=1.8];\node[inner sep=1pt,font=\footnotesize,navy] at (0.373,-2.117) {$20^\circ$};
+\fill[navy] (0,0) circle(1.6pt) node[left,inner sep=4pt]{};
+\end{tikzpicture}}
+\ex{Write N $30^\circ$ E, S $40^\circ$ W and N $50^\circ$ W as bearings.}{
+030^\circ & Already clockwise from north\\
+180^\circ+40^\circ=220^\circ & West of south: past $180^\circ$\\
+360^\circ-50^\circ=310^\circ & West of north: before $360^\circ$}
+
+\skill{Turn to a new direction}
+\ex{You face north-east. You turn $135^\circ$ clockwise. Which way do you face now?}{
+045^\circ+135^\circ=180^\circ & Clockwise: add.\\
+\text{south} & $180\degree$ is south.}
+\ex{A ship sails on a bearing of $050^\circ$. It turns $90^\circ$ counterclockwise. Find its new bearing.}{
+50^\circ-90^\circ=-40^\circ & Counterclockwise: subtract.\\
+-40^\circ+360^\circ=320^\circ & Below $0^\circ$: add a full turn.}
+
+\skill{Back bearings}
+\exfig{The bearing of $B$ from $A$ is $070^\circ$. Find the bearing of $A$ from $B$.}{
+70^\circ<180^\circ & So add.\\
+70^\circ+180^\circ=250^\circ & Half a turn more\\
+250^\circ & The two north lines are parallel.}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[side,-Stealth] (0,0)--(0,1.5) node[above,inner sep=2pt]{N};
+\draw[side,-Stealth] (3.101,1.129)--(3.101,2.629) node[above,inner sep=2pt]{N};
+\draw[navy,very thick] (0,0)--(3.101,1.129);
+\draw[orange,thick,-Stealth] (0,0.6) arc[start angle=90,end angle=20,radius=0.6];\node[inner sep=1pt,font=\footnotesize,orange] at (0.602,0.86) {$070^\circ$};
+\draw[orange,thick,-Stealth] (3.101,1.629) arc[start angle=90,end angle=-160,radius=0.5];\node[inner sep=1pt,font=\footnotesize,orange] at (3.773,0.457) {$250^\circ$};
+\fill[navy] (0,0) circle(1.6pt) node[below,inner sep=4pt]{$A$};
+\fill[navy] (3.101,1.129) circle(1.6pt) node[above left,inner sep=4pt]{$B$};
+\end{tikzpicture}}
+\exfig{The bearing of $P$ from $Q$ is $215^\circ$. Find the bearing of $Q$ from $P$.}{
+215^\circ\ge 180^\circ & So subtract.\\
+215^\circ-180^\circ=35^\circ & Half a turn less\\
+035^\circ & Three figures}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[side,-Stealth] (0,0)--(0,1.2) node[above,inner sep=2pt]{N};
+\draw[side,-Stealth] (-1.721,-2.457)--(-1.721,-0.607) node[above,inner sep=2pt]{N};
+\draw[navy,very thick] (0,0)--(-1.721,-2.457);
+\draw[orange,thick,-Stealth] (0,0.5) arc[start angle=90,end angle=-125,radius=0.5];\node[inner sep=1pt,font=\footnotesize,orange] at (0.976,-0.085) {$215^\circ$};
+\draw[orange,thick,-Stealth] (-1.721,-1.557) arc[start angle=90,end angle=55,radius=0.9];\node[inner sep=1pt,font=\footnotesize,orange] at (-1.257,-1.031) {$035^\circ$};
+\fill[navy] (0,0) circle(1.6pt) node[above left,inner sep=4pt]{$Q$};
+\fill[navy] (-1.721,-2.457) circle(1.6pt) node[below,inner sep=4pt]{$P$};
+\end{tikzpicture}}
+
+\skill{The angle between two bearings}
+\exfig{From $O$, town $A$ is on a bearing of $040^\circ$ and town $B$ is on a bearing of $130^\circ$. Find angle $AOB$.}{
+130^\circ-40^\circ & Both start at the same north line.\\
+=90^\circ & The angle between the two lines}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[side,-Stealth] (0,0)--(0,1.9) node[above,inner sep=2pt]{N};
+\draw[navy,very thick,-Stealth] (0,0)--(1.671,1.992);
+\draw[navy,very thick,-Stealth] (0,0)--(1.992,-1.671);
+\draw[orange,thick,-Stealth] (0,1.15) arc[start angle=90,end angle=50,radius=1.15];\node[inner sep=1pt,font=\footnotesize,orange] at (0.505,1.466) {$040^\circ$};
+\draw[navy,thick] (0.354,0.421) arc[start angle=50,end angle=-40,radius=0.55];\node[inner sep=1pt,font=\footnotesize,navy] at (0.797,0.07) {?};
+\fill[navy] (0,0) circle(1.6pt) node[left,inner sep=4pt]{$O$};
+\fill[navy] (1.671,1.992) circle(1.6pt) node[above right,inner sep=4pt]{$A$};
+\fill[navy] (1.992,-1.671) circle(1.6pt) node[below right,inner sep=4pt]{$B$};
+\end{tikzpicture}}
+\ex{From a tent, a lake is on a bearing of $350^\circ$ and a hill is on a bearing of $020^\circ$. Find the angle between them.}{
+360^\circ-350^\circ=10^\circ & From the lake to north\\
+10^\circ+20^\circ=30^\circ & Then from north to the hill}
+\exfig{The bearing of $B$ from $A$ is $060^\circ$. The bearing of $C$ from $B$ is $150^\circ$. Find angle $ABC$.}{
+60^\circ+180^\circ=240^\circ & Bearing of $A$ from $B$\\
+240^\circ-150^\circ=90^\circ & Both bearings are now at $B$.}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[side,-Stealth] (0,0)--(0,1.4) node[above,inner sep=2pt]{N};
+\draw[side,-Stealth] (2.338,1.35)--(2.338,2.55) node[above,inner sep=2pt]{N};
+\draw[navy,very thick,-Stealth] (0,0)--(2.338,1.35);
+\draw[navy,very thick,-Stealth] (2.338,1.35)--(3.688,-0.988);
+\draw[orange,thick,-Stealth] (0,0.6) arc[start angle=90,end angle=30,radius=0.6];\node[inner sep=1pt,font=\footnotesize,orange] at (0.525,0.909) {$060^\circ$};
+\draw[orange,thick,-Stealth] (2.338,1.8) arc[start angle=90,end angle=-60,radius=0.45];\node[inner sep=1pt,font=\footnotesize,orange] at (3.227,1.588) {$150^\circ$};
+\fill[navy] (0,0) circle(1.6pt) node[below,inner sep=4pt]{$A$};
+\fill[navy] (2.338,1.35) circle(1.6pt) node[above left,inner sep=4pt]{$B$};
+\fill[navy] (3.688,-0.988) circle(1.6pt) node[below,inner sep=4pt]{$C$};
+\end{tikzpicture}}
+
+\world{Zurich, Switzerland}{airplane}{A runway is named by its bearing divided by 10. At Zurich Airport a pilot lands on Runway 14. What is the bearing of the runway? What is the same runway called from the other end?}{The bearing is about $14\cdot 10=140^\circ$. The back bearing is $140^\circ+180^\circ=320^\circ$. From the other end it is Runway 32.}
+\storynote{In 1088 Shen Kuo of China wrote about a magnetic needle that showed direction. Soon sailors in China, the Arab world and Europe were using compasses. Ships could then hold a course out of sight of land.}{Pilots, hikers and rescue teams give directions as bearings.}
+
+\begin{practice}
+\pr{Write east as a bearing.}{$090^\circ$}
+\pr{Write south-east as a bearing.}{$135^\circ$}
+\pr{Write north-west as a bearing.}{$315^\circ$}
+\pr{Write N $75^\circ$ E as a bearing.}{$075^\circ$}
+\pr{Write S $35^\circ$ E as a bearing.}{$145^\circ$}
+\pr{Write S $10^\circ$ W as a bearing.}{$190^\circ$}
+\pr{Find the bearing of $Q$ from $P$.\par \begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[side,-Stealth] (0,0)--(0,1.5) node[above,inner sep=2pt]{N};
+\draw[navy,very thick,-Stealth] (0,0)--(-2.067,0.752);
+\draw[orange,thick] (0,0.6) arc[start angle=90,end angle=160,radius=0.6];\node[inner sep=1pt,font=\footnotesize,orange] at (-0.545,0.778) {$70^\circ$};
+\fill[navy] (0,0) circle(1.6pt) node[below,inner sep=4pt]{$P$};
+\fill[navy] (-2.067,0.752) circle(1.6pt) node[above,inner sep=4pt]{$Q$};
+\end{tikzpicture}}{$290^\circ$}
+\pr{Find the bearing of $Y$ from $X$.\par \begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[side,-Stealth] (0,0)--(0,1.2) node[above,inner sep=2pt]{N};
+\draw[side,dashed] (0,0)--(0,-1.5);
+\node[side] at (0,-1.7) {S};\draw[navy,very thick,-Stealth] (0,0)--(1.638,-1.147);
+\draw[orange,thick] (0,-0.6) arc[start angle=-90,end angle=-35,radius=0.6];\node[inner sep=1pt,font=\footnotesize,orange] at (0.453,-0.869) {$55^\circ$};
+\fill[navy] (0,0) circle(1.6pt) node[left,inner sep=4pt]{$X$};
+\fill[navy] (1.638,-1.147) circle(1.6pt) node[right,inner sep=4pt]{$Y$};
+\end{tikzpicture}}{$125^\circ$}
+\pr{The bearing of $B$ from $A$ is $120^\circ$. Find the bearing of $A$ from $B$.}{$300^\circ$}
+\pr{The bearing of $B$ from $A$ is $300^\circ$. Find the bearing of $A$ from $B$.}{$120^\circ$}
+\pr{The bearing of $D$ from $C$ is $008^\circ$. Find the bearing of $C$ from $D$.}{$188^\circ$}
+\pr{From a point, a school is on a bearing of $075^\circ$ and a church is on a bearing of $200^\circ$. Find the angle between them.}{$125^\circ$}
+\pr{A plane flies on a bearing of $310^\circ$. What is its bearing for the trip back?}{$130^\circ$}
+\pr{A hiker walks on a bearing of $300^\circ$. She turns $90^\circ$ clockwise. Find her new bearing.}{$030^\circ$}
+\pr{A lighthouse sees a boat on a bearing of $340^\circ$ and a rock on a bearing of $050^\circ$. Find the angle between them.}{$70^\circ$}
+\end{practice}

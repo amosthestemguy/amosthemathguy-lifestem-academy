@@ -1,0 +1,88 @@
+\input{primary/geo}
+\topic{14.7}{Triangles: Types and Angles}
+
+% \trg[unit]{base}{left angle}{right angle}{label left}{label right}{label top}{colour}: a true triangle from two angles
+\newcommand{\trg}[8][.7]{\begin{pic}[x=#1cm,y=#1cm]\pgfmathsetmacro{\hh}{#2*sin(#3)*sin(#4)/sin(#3+#4)}\pgfmathsetmacro{\xx}{\hh*cos(#3)/sin(#3)}\coordinate (A) at (0,0);\coordinate (B) at (#2,0);\coordinate (C) at (\xx,\hh);\draw[fill=#8!40] (A)--(B)--(C)--cycle;\pgfmathsetmacro{\cc}{180-#3-#4}
+ \pgfmathsetmacro{\ra}{ifthenelse(#3<45,1.05,.82)}\pgfmathsetmacro{\rb}{ifthenelse(#4<45,1.05,.78)}\pgfmathsetmacro{\rc}{ifthenelse(\cc<55,.98,.68)}
+ \node at ($(A)+({#3/2}:\ra cm)$) {#5};\node at ($(B)+({180-#4/2}:\rb cm)$) {#6};\node at ($(C)+({180+#3+\cc/2}:\rc cm)$) {#7};}
+\newcommand{\trd}{\end{pic}}
+\cpa{Cut out any paper triangle. Tear off its three corners. Put the three points together on a line.}{\begin{pic}[x=.72cm,y=.72cm]\begin{scope}\coordinate (A) at (0,0);\coordinate (B) at (3,0);\coordinate (C) at (1.268,2.196);\end{scope}\draw (0,0)--(3,0)--(1.1,1.905)--cycle;\begin{scope}[shift={(0,0)}]\angat{0}{60}{.42}{.1}{}{sky}\end{scope}\begin{scope}[shift={(3,0)}]\angat{134.9}{180}{.42}{.1}{}{sun}\end{scope}\begin{scope}[shift={(1.1,1.905)}]\angat{240}{314.9}{.42}{.1}{}{rose}\end{scope}\draw (0,0)--(3,0)--(1.1,1.905)--cycle;\begin{scope}[shift={(5.4,.4)}]\angat{0}{60}{.75}{.1}{}{sky}\angat{60}{134.9}{.75}{.1}{}{rose}\angat{134.9}{180}{.75}{.1}{}{sun}\draw (-1.4,0)--(1.4,0);\end{scope}\end{pic}}{a straight line\par\vspace{7pt}{\Large$180^\circ$}\par\vspace{5pt}every time}
+
+\begin{definitions}
+\defn{Triangle}{A flat shape with three straight sides and three angles.}{}
+\defn{Equilateral, isosceles, scalene}{``Of trilateral figures, an equilateral triangle is that which has its three sides equal, an isosceles triangle that which has two of its sides alone equal, and a scalene triangle that which has its three sides unequal.''}{Euclid, \emph{Elements}, Book I, Def.~20}
+\plain{Equilateral: 3 equal sides. Isosceles: 2 equal sides. Scalene: no equal sides.}
+\end{definitions}
+
+\key{The three angles of any triangle add up to $180^\circ$. In an isosceles triangle, the two angles at the base are equal.}
+
+\skill{Name a triangle by its sides}
+\exfig{Name each triangle by its sides.}{
+\text{3, 3, 3: equilateral} & All equal\\
+\text{4, 4, 2: isosceles} & Two equal\\
+\text{2, 3, 4: scalene} & None equal}{\begin{pic}[x=.45cm,y=.45cm]\draw[fill=sun!50] (0,0)--(3,0)--(1.5,2.598)--cycle;\draw[fill=sky!45] (4.4,0)--(6.4,0)--(5.4,3.873)--cycle;\draw[fill=rose!45] (8,0)--(12,0)--(9.375,1.452)--cycle;\begin{scope}[font=\footnotesize]\node[below] at (1.5,0) {3};\node[left] at (.75,1.4) {3};\node[right] at (2.25,1.4) {3};\node[below] at (5.4,0) {2};\node[left] at (4.9,2.1) {4};\node[right] at (5.9,2.1) {4};\node[below] at (10,0) {4};\node[left] at (8.7,.95) {2};\node[above right,inner sep=1pt] at (10.7,.8) {3};\end{scope}\end{pic}}
+\exfig{The little marks show equal sides. Name the triangle.}{
+\text{2 sides are marked} & Same mark, same length\\
+\text{isosceles} & The base angles are equal too.}{\begin{pic}\draw[fill=leaf!45] (0,0)--(1.8,0)--(.9,1.8)--cycle;\draw[shift={(.45,.9)},rotate=-26.57] (-.1,0)--(.1,0);\draw[shift={(1.35,.9)},rotate=26.57] (-.1,0)--(.1,0);\angat{0}{63.43}{.35}{.1}{}{sun}\begin{scope}[shift={(1.8,0)}]\angat{116.57}{180}{.35}{.1}{}{sun}\end{scope}\draw (0,0)--(1.8,0)--(.9,1.8)--cycle;\end{pic}}
+
+\skill{Name a triangle by its angles}
+\exfig{Name each triangle by its biggest angle.}{
+\text{(a) right-angled} & One corner is $90^\circ$\\
+\text{(b) acute-angled} & All less than $90^\circ$\\
+\text{(c) obtuse-angled} & One more than $90^\circ$}{\begin{pic}[scale=.95]\draw[fill=sky!45] (0,0)--(1.4,0)--(0,1.4)--cycle;\rmark{(0,0)}\draw[fill=leaf!45] (2,0)--(3.5,0)--(2.8,1.4)--cycle;\draw[fill=rose!45] (4.4,0)--(5.5,0)--(3.8,1)--cycle;\node at (.7,-.35) {(a)};\node at (2.75,-.35) {(b)};\node at (4.9,-.35) {(c)};\end{pic}}
+
+\skill{Find the third angle}
+\exfig{Find $x$.}{
+50+60=110 & Add the two you know.\\
+180-110=70 & The three make $180^\circ$.\\
+x=70^\circ & }{\trg[.75]{4}{50}{60}{$50^\circ$}{$60^\circ$}{$x$}{sky}\trd}
+\exfig{Find $y$ in the right-angled triangle.}{
+90+35=125 & The square corner is 90.\\
+180-125=55 & \\
+y=55^\circ & Shortcut: $90-35=55$}{\begin{pic}\draw[fill=sun!45] (0,0)--(2.57,0)--(0,1.8)--cycle;\rmark{(0,0)}\node at ($(2.57,0)+(162.5:.95)$) {$35^\circ$};\node at ($(0,1.8)+(297.5:.58)$) {$y$};\end{pic}}
+
+\skill{Isosceles and equilateral triangles}
+\exfig{The base angles are $70^\circ$ each. Find the top angle.}{
+70+70=140 & \\
+180-140=40^\circ & }{\trg[.95]{2.4}{70}{70}{$70^\circ$}{$70^\circ$}{$t$}{leaf}\trd}
+\exfig{The top angle is $50^\circ$. The two slanting sides are equal. Find $b$.}{
+180-50=130 & Left for two base angles\\
+130\div2=65 & They are equal.\\
+b=65^\circ & }{\trg[.85]{2.7}{65}{65}{$b$}{$b$}{$50^\circ$}{rose}\trd}
+\ex{Find each angle of an equilateral triangle.}{
+180\div3=60^\circ & Three equal sides, three equal angles}
+
+\skill{The outside angle}
+\exfig{Find the outside angle $e$.}{
+180-45-65=70 & The third inside angle\\
+e=180-70=110^\circ & Straight line\\
+45+65=110 & Same as the two far angles added}{\begin{pic}[x=.75cm,y=.75cm]\pgfmathsetmacro{\hh}{3.2*sin(45)*sin(70)/sin(115)}\draw[fill=sky!40] (0,0)--(3.2,0)--(\hh,\hh)--cycle;\draw (3.2,0)--(5,0);\node at (22.5:.85cm) {$45^\circ$};\node at ($(\hh,\hh)+(257.5:.68cm)$) {$65^\circ$};\begin{scope}[shift={(3.2,0)}]\angat{0}{110}{.4}{.62cm}{$e$}{sun}\draw (0,0)--(110:.7);\end{scope}\draw (0,0)--(3.2,0)--(\hh,\hh)--cycle;\end{pic}}
+
+\skill{Letters for angles}
+\ex{The angles of a triangle are $x$, $2x$ and $3x$. Find them. What kind of triangle is it?}{
+6x=180,\ x=30 & 6 equal parts\\
+30^\circ,\ 60^\circ,\ 90^\circ & It has a right angle.\\
+\text{right-angled} & }
+\ex{Can a triangle have two obtuse angles?}{
+\text{no} & Two angles over $90^\circ$ pass $180^\circ$ already.}
+
+\sayit{Three corners of a triangle make a straight line.}
+\world{Paris, France}{building-construction}{A roof is an isosceles triangle. Each base angle is $32^\circ$. What angle is at the top of the roof?}{$180-32-32=116^\circ$.}
+\helper{Do the paper tearing with three very different triangles: thin, fat and right-angled. The corners always fit a straight line. Let the child say it before you do.}
+
+\begin{practice}
+\pr{Find $x$.\pp{\trg[.7]{4}{40}{75}{$40^\circ$}{$75^\circ$}{$x$}{leaf}\trd}}{$65^\circ$}
+\pr{Two angles are $90^\circ$ and $20^\circ$. Find the third.}{$70^\circ$}
+\pr{Two angles are $30^\circ$ and $110^\circ$. Find the third.}{$40^\circ$}
+\pr{Name the triangle with sides 5 cm, 5 cm and 8 cm.}{isosceles}
+\pr{Name the triangle with sides 6 cm, 7 cm and 9 cm.}{scalene}
+\pr{Name the triangle with angles $60^\circ$, $60^\circ$ and $60^\circ$ by its sides.}{equilateral}
+\pr{A triangle has a $100^\circ$ angle. Is it acute, right or obtuse-angled?}{obtuse-angled}
+\pr{An isosceles triangle has base angles of $55^\circ$. Find the top angle.}{$70^\circ$}
+\pr{An isosceles triangle has a top angle of $80^\circ$. Find each base angle.}{$50^\circ$}
+\pr{A right-angled triangle has two equal angles. Find them.}{$45^\circ$ each}
+\pr{Find the outside angle $e$.\pp{\begin{pic}[x=.85cm,y=.85cm]\pgfmathsetmacro{\hh}{3*sin(50)*sin(60)/sin(110)}\pgfmathsetmacro{\xx}{\hh/tan(50)}\draw[fill=rose!40] (0,0)--(3,0)--(\xx,\hh)--cycle;\draw (3,0)--(4.7,0);\node at (25:.85cm) {$50^\circ$};\node at ($(\xx,\hh)+(265:.65cm)$) {$70^\circ$};\begin{scope}[shift={(3,0)}]\angat{0}{120}{.35}{.6cm}{$e$}{sun}\end{scope}\draw (0,0)--(3,0)--(\xx,\hh)--cycle;\end{pic}}}{$120^\circ$}
+\pr{The angles of a triangle are $x$, $x$ and $4x$. Find $x$.}{$30^\circ$}
+\pr{The angles are $x$, $x+10$ and $x+20$ degrees. Find the biggest angle.}{$70^\circ$}
+\pr{Two angles of a triangle are $72^\circ$ and $36^\circ$. Find the third. Name the triangle by its sides.}{$72^\circ$; isosceles}
+\end{practice}

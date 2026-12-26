@@ -1,0 +1,78 @@
+\input{exams/calculus/tools}\topic{3.4}{The Derivative of an Inverse Function}
+
+\begin{definitions}
+\defn{Inverse function}{The function $f^{-1}$ that goes backward: if $f(a)=b$, then $f^{-1}(b)=a$.}{}
+\defn{One-to-one}{Different inputs give different outputs. Only a one-to-one function has an inverse function.}{}
+\defn{Warning}{$f^{-1}(x)$ is not $\dfrac1{f(x)}$.}{}
+\end{definitions}
+
+\key{If $f(a)=b$, then $\left(f^{-1}\right)'(b)=\dfrac{1}{f'(a)}$. In words: go back to the matching input $a$, find $f'$ there, and turn it over.}
+
+\skill{Use the formula}
+\exfig{$f(x)=x^3+x$ and $g=f^{-1}$. Find $g'(2)$.}{
+f(a)=2 & Find the input that gives 2. \\
+a^3+a=2,\ a=1 & Try small whole numbers. So $g(2)=1$. \\
+f'(x)=3x^2+1 &  \\
+f'(1)=4 & The slope of $f$ at $a=1$, not at 2 \\
+g'(2)=\fr14 & Turn it over.}{\gr[axis equal image]{-2.4}{4.4}{-2.4}{4.4}{\addplot[domain=-1.4:1.6]{x^3+x};\addplot[orange,domain=-1.4:1.6]({x^3+x},{x});\addplot[dashed,side,thin]{x};\dotc{(1,2)(2,1)}\lab{.55,3.3}{$f$}\lab[orange]{3.6,.9}{$g$}}}
+\ex{Why is the formula true?}{
+f(g(x))=x & Go forward after going back: you are where you started. \\
+f'(g(x))\cdot g'(x)=1 & Differentiate both sides with the Chain Rule. \\
+g'(x)=\fr{1}{f'(g(x))} & }
+\ex{$f(x)=x^2+1$ for $x\ge0$. Find $(f^{-1})'(10)$ in two ways.}{
+f(3)=10,\ f'(3)=6:\ \fr16 & The formula \\
+f^{-1}(x)=\sqrt{x-1}:\ \fr{1}{2\sqrt9}=\fr16 & Find the inverse and differentiate.}
+\ex{$f(x)=2x+\cos x$. Find $(f^{-1})'(1)$.}{
+f(0)=0+1=1 & So $a=0$. \\
+f'(0)=2-\sin0=2 &  \\
+(f^{-1})'(1)=\fr12 & }
+
+\skill{Values from a table}
+\ex{$g=f^{-1}$. Find $g'(3)$. \quad\tb{5}{x&1&2&3&4\\\hline f(x)&2&3&5&8\\f'(x)&\frac12&4&6&7}}{
+f(2)=3 & Look for 3 in the row of $f(x)$. The input is 2. \\
+g'(3)=\fr{1}{f'(2)}=\fr14 & Do not use $f'(3)=6$.}
+\ex{Use the table. Find the tangent line to $y=f^{-1}(x)$ at $x=5$.}{
+f^{-1}(5)=3 & Point $(5,3)$ \\
+(f^{-1})'(5)=\fr1{f'(3)}=\fr16 & Slope \\
+y-3=\fr16(x-5) & }
+
+\skill{Values from a graph}
+\exfig{The line is tangent to $f$ at $(2,3)$. Find $(f^{-1})'(3)$.}{
+f'(2)=\fr{3-1}{2-0}=1 & The line passes through $(0,1)$ and $(2,3)$. \\
+f(2)=3 & So $a=2$. \\
+(f^{-1})'(3)=\fr11=1 & }{\gr{-.9}{4.4}{-.6}{5.9}{\addplot{x^2/4+2};\addplot[orange]{x+1};\dotc{(2,3)}}}
+
+\skill{Does the inverse exist?}
+\ex{Show that $f(x)=x^5+4x$ has an inverse.}{
+f'(x)=5x^4+4>0 & Always positive \\
+f\text{ is increasing} & An increasing function is one-to-one. So $f^{-1}$ exists.}
+\ex{(Exam style) $f$ is increasing, $f(4)=-2$, $f'(4)=\dfrac23$\tall{}. $h(x)=f^{-1}(x^3-10)$. Find $h'(2)$.}{
+h'(x)=(f^{-1})'(x^3-10)\cdot3x^2 & Chain Rule \\
+(f^{-1})'(-2)\cdot12 & $8-10=-2$ \\
+=\fr32\cdot12=18 & $\frac1{f'(4)}=\frac32$}
+\world{Temperature scales}{thermometer}{$F=\dfrac95C+32$ changes Celsius to Fahrenheit. What is the derivative of the inverse function? What does it mean?}{$\dfrac{dC}{dF}=\dfrac{1}{9/5}=\dfrac59$. A rise of 1 degree Fahrenheit is a rise of $\frac59$ degree Celsius.}
+\storynote{The notation $f^{-1}$ was introduced by John Herschel of England in 1813. He was also an astronomer who mapped the southern sky.}{Turning a code back into a message, and a barcode back into a price, are inverse functions.}
+
+\begin{practice}
+\pr{$f(x)=x^3+2x$. Find $(f^{-1})'(3)$.}{$\frac{1}{5}$}
+\pr{$f(x)=x^5+x-1$. Find $(f^{-1})'(-1)$.}{$1$}
+\pr{$f(x)=x^3+4x+1$. Find $(f^{-1})'(-4)$.}{$\frac{1}{7}$}
+\pr{$f(x)=x^2-3$ for $x\ge0$. Find $(f^{-1})'(6)$.}{$\frac{1}{6}$}
+\pr{$f(x)=e^x+x$. Find $(f^{-1})'(1)$.}{$\frac{1}{2}$}
+\pr{$f(x)=3x-\sin x$. Find $(f^{-1})'(0)$.}{$\frac{1}{2}$}
+\pr{$f(x)=\ln x+x$. Find $(f^{-1})'(1)$.}{$\frac{1}{2}$}
+\pr{$f(x)=\sqrt{x+7}$. Find $(f^{-1})'(4)$.}{$8$}
+\pr{\nofigure Problems 9 to 11 use this table.\\ \tb{4}{x&0&2&5&9\\\hline f(x)&-1&5&9&12\\f^{\prime}(x)&3&\frac12&\frac14&2}\\ Find $(f^{-1})'(5)$.}{$2$}
+\pr{\nofigure Find $(f^{-1})'(9)$.}{$4$}
+\pr{\nofigure Find the tangent line to $y=f^{-1}(x)$ at $x=-1$.}{$y=\frac13(x+1)$}
+\pr{$f(1)=6$, $f'(1)=5$, $g=f^{-1}$. Find $g(6)$ and $g'(6)$.}{1 and $\frac15$}
+\pr{Why does $f(x)=e^x+x^3$ have an inverse?}{$f'(x)=e^x+3x^2>0$, so $f$ is increasing}
+\pr{$f(3)=7$, $f'(3)=2$, $f(7)=1$, $f'(7)=4$. Then $(f^{-1})'(7)$ is \opts{$-\dfrac12$}{$\dfrac14$}{$\dfrac{1}{2}$}{$2$}}{C}
+\pr{$f(x)=x^3+3x-2$. Then $(f^{-1})'(2)$ is \opts{$\dfrac{1}{15}$}{$\dfrac13$}{$6$}{$\dfrac{1}{6}$}}{D}
+\pr{$g=f^{-1}$, $g(4)=1$, $g'(4)=\frac13$. Then $f'(1)$ is \opts{$3$}{$4$}{$-3$}{$\dfrac13$}}{A}
+\pr{The point $(2,9)$ is on $f$ and $f'(2)=12$. The slope of $f^{-1}$ at $(9,2)$ is \opts{$12$}{$\dfrac{1}{12}$}{$\dfrac19$}{$-\dfrac{1}{12}$}}{B}
+\pr{$f(x)=x^2-4x$ for $x\ge2$. Then $(f^{-1})'(5)$ is \opts{$\dfrac14$}{$6$}{$\dfrac{1}{6}$}{$\dfrac{1}{10}$}}{C}
+\pr{\nofigure $f^{-1}$ and $\dfrac1f$ are \optl{the same when $f>0$}{usually different functions}{always the same function}{both equal to $-f$}}{B}
+\pr{$h(x)=x\,f^{-1}(x)$, $f(2)=3$, $f'(2)=6$. Then $h'(3)$ is \opts{$\dfrac12$}{$20$}{$\dfrac16$}{$\dfrac{5}{2}$}}{D}
+\pr{$f(x)=\tan x$ for $-\frac\pi2<x<\frac\pi2$. Then $(f^{-1})'(1)$ is \opts{$\dfrac{1}{2}$}{$\sqrt2$}{$1$}{$2$}}{A}
+\end{practice}

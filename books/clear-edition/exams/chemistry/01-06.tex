@@ -1,0 +1,89 @@
+\input{exams/chemistry/macros}
+\topic{1.6}{Orbitals and Quantum Numbers}
+
+\begin{definitions}
+\defn{Principal quantum number ($n$)}{The shell: 1, 2, 3, ... A larger $n$ means a larger orbital and a higher energy.}{}
+\defn{Angular momentum quantum number ($\ell$)}{The subshell and its shape: any whole number from 0 to $n-1$. Here 0 is s, 1 is p, 2 is d, 3 is f.}{}
+\defn{Magnetic quantum number ($m_\ell$)}{The direction of the orbital: any whole number from $-\ell$ to $+\ell$.}{}
+\defn{Spin quantum number ($m_s$)}{The spin of the electron: $+\frac12$ or $-\frac12$.}{}
+\end{definitions}
+
+\key{Four numbers describe each electron: $n,\ \ell,\ m_\ell,\ m_s$. No two electrons in one atom have the same four numbers.\\
+A subshell has $2\ell+1$ orbitals. A shell has $n^2$ orbitals and holds $2n^2$ electrons.}
+
+\skill{Shapes of orbitals}
+\exwfig{Which orbital is a sphere? Which has two lobes?}{
+s: a sphere & Every shell has one s orbital.\\
+p: two lobes, one on each side of the nucleus & There are three p orbitals, along the $x$, $y$ and $z$ axes. They start in shell 2.\\
+d: most have four lobes & There are five. They start in shell 3.}{\begin{tikzpicture}[font=\scriptsize]
+\shade[ball color=orange!50] (0,0) circle(.5);\node at (0,-1.1){s};
+\begin{scope}[shift={(1.7,0)}]\draw[fill=navy!25,draw=navy] (0,0) .. controls (-.55,.5) and (-.4,.95) .. (0,.95) .. controls (.4,.95) and (.55,.5) .. (0,0);\draw[fill=navy!25,draw=navy,yscale=-1] (0,0) .. controls (-.55,.5) and (-.4,.95) .. (0,.95) .. controls (.4,.95) and (.55,.5) .. (0,0);\node at (0,-1.15){p};\end{scope}
+\begin{scope}[shift={(3.5,0)}]\foreach \a in {45,135,225,315} \draw[rotate=\a,fill=orange!25,draw=orange] (0,0) .. controls (.4,-.35) and (.85,-.3) .. (.85,0) .. controls (.85,.3) and (.4,.35) .. (0,0);\node at (0,-1.1){d};\end{scope}\end{tikzpicture}}
+\exw{A 3s orbital and a 1s orbital are both spheres. How do they differ?}{
+3s is larger. & A larger $n$ puts the electron farther out, on average.\\
+3s has nodes, which are places where the electron is never found. & 1s has no node. 2s has one. 3s has two.}
+
+\skill{Which sets of quantum numbers are allowed?}
+\exw{List the quantum numbers of the subshells in shell $n=3$.}{
+$\ell=0,\,1,\,2$ & $\ell$ goes from 0 up to $n-1=2$.\\
+3s, 3p, 3d & 0 is s, 1 is p, 2 is d.\\
+$1+3+5=9$ orbitals & $2\ell+1$ orbitals in each. Check: $n^2=9$.\\
+$2\times9=18$ electrons & Two electrons in each orbital}
+\exw{Is $n=2,\ \ell=2,\ m_\ell=0,\ m_s=+\frac12$ allowed?}{
+No & $\ell$ must be less than $n$. With $n=2$, $\ell$ is 0 or 1. There is no 2d subshell.}
+\exw{Is $n=3,\ \ell=1,\ m_\ell=-2,\ m_s=+\frac12$ allowed?}{
+No & For $\ell=1$, $m_\ell$ is $-1$, 0 or $+1$. The number $-2$ is outside.}
+\exw{Is $n=4,\ \ell=2,\ m_\ell=+1,\ m_s=-\frac12$ allowed? Name the subshell.}{
+Yes, 4d & $2<4$, and $+1$ is between $-2$ and $+2$.}
+\exw{Give a set of quantum numbers for the last electron of sodium, $[\text{Ne}]\,3s^1$.}{
+$n=3,\ \ell=0,\ m_\ell=0,\ m_s=+\frac12$ & 3s means $n=3$ and $\ell=0$. Then $m_\ell$ can only be 0.}
+
+\skill{Count orbitals and electrons}
+\ex{How many electrons in one atom can have $n=4$ and $\ell=3$?}{
+2\ell+1=2(3)+1=7\text{ orbitals} & This is the 4f subshell.\\
+7\times2=14\text{ electrons} & Two for each orbital}
+\ex{How many electrons in one atom can have $n=3$ and $m_s=+\frac12$?}{
+n^2=9\text{ orbitals} & All the orbitals in shell 3\\
+9\text{ electrons} & One electron in each orbital has spin $+\frac12$.}
+
+\skill{How the model of the atom grew}
+\exw{What did each experiment show?}{
+Dalton, about 1803: matter is made of atoms. & Elements combine in fixed ratios by mass.\\
+Thomson, 1897: atoms contain electrons. & Electric and magnetic fields bent the rays in a tube toward the positive side.\\
+Rutherford, 1911: the atom has a tiny, heavy, positive nucleus. & See the next example.\\
+Chadwick, 1932: the nucleus holds neutrons. & Particles with mass but with no charge}
+\exwfig{Rutherford's team fired positive alpha particles at thin gold foil. Most went straight through. A few bounced back. What does this mean?}{
+Most of the atom is empty space. & Most particles met nothing.\\
+The positive charge sits in a very small, heavy nucleus. & Only a direct meeting with it could turn a fast, heavy particle back.}{\begin{tikzpicture}[font=\scriptsize]\foreach \y in {-1,0,1} \foreach \x in {0,1} {\draw[side!60] (\x,\y) circle(.48);\fill[orange] (\x,\y) circle(.07);}
+\foreach \y in {-1.3,-.7,.3,.75,1.3} \draw[-Stealth,navy] (-1.4,\y)--(2.2,\y);\draw[-Stealth,navy,thick] (-1.4,.03)--(-.12,.03)--(-1.2,.45);\node at (.5,-1.85){gold atoms};\end{tikzpicture}}
+\exw{(Exam style) Bohr drew electrons on circles around the nucleus. What did the later quantum model change?}{
+It gives a probability, not a path. & We cannot know the exact place and the exact speed of an electron at the same time (Heisenberg).\\
+It kept fixed energy levels. & The lines in spectra still need them.}
+
+\world{A laboratory under a mountain in Italy}{magnifying-glass-tilted-left}{Scientists test the Pauli principle. They look for a third electron in a full 1s orbital and have never found one. Give the quantum numbers of the two electrons that 1s can hold.}{$(1,0,0,+\frac12)$ and $(1,0,0,-\frac12)$. No third set exists for $n=1$.}
+\storynote{In 1926 Erwin Schr\"odinger of Austria wrote the wave equation for the electron. Its solutions are the orbitals. The numbers $n$, $\ell$ and $m_\ell$ come out of the mathematics.}{Engineers use the same equations to design lasers, LED lights and computer chips.}
+
+\begin{practice}
+\pr{Which letter stands for $\ell=2$?}{d}
+\pr{List the possible values of $\ell$ when $n=4$.}{0, 1, 2, 3}
+\pr{List the possible values of $m_\ell$ when $\ell=2$.}{$-2,-1,0,1,2$}
+\pr{How many orbitals are in a 5d subshell?}{5}
+\pr{How many orbitals are in the shell $n=4$?}{16}
+\pr{How many electrons can the shell $n=2$ hold?}{8}
+\pr{Give $n$ and $\ell$ for a 4p electron.}{$n=4$, $\ell=1$}
+\pr{Give $n$ and $\ell$ for a 5s electron.}{$n=5$, $\ell=0$}
+\pr{Is $n=1$, $\ell=1$ allowed? Why?}{No. $\ell$ must be less than $n$.}
+\pr{How many electrons in one atom can have $n=3$ and $\ell=1$?}{6}
+\pr{How many electrons in one atom can have $n=2$, $\ell=1$, $m_\ell=0$?}{2}
+\pr{Which scientist showed that the atom has a nucleus?}{Rutherford}
+\pr{What did Thomson discover in 1897?}{the electron}
+\pr{Which subshell does not exist? \opts{3d}{4f}{2p}{3f}}{D: shell 3 has only s, p and d}
+\pr{Which set of quantum numbers $(n,\ell,m_\ell,m_s)$ is allowed? \opts{$(2,1,0,0)$}{$(3,2,-1,+\frac12)$}{$(2,2,0,+\frac12)$}{$(3,1,2,-\frac12)$}}{B}
+\pr{An orbital with two lobes on opposite sides of the nucleus is \opts{an s orbital}{an f orbital}{a p orbital}{a d orbital}}{C}
+\pr{Which set could describe a valence electron of oxygen? \opts{$(2,1,0,+\frac12)$}{$(2,2,0,+\frac12)$}{$(3,1,0,+\frac12)$}{$(1,0,0,+\frac12)$}}{A: 2p}
+\pr{The greatest number of electrons in one orbital is \opts{8}{6}{2}{1}}{C}
+\pr{In the gold foil experiment most alpha particles went straight through. This showed that atoms are \opts{negative all over}{solid balls}{made of neutrons}{mostly empty space}}{D}
+\pr{Which quantum number tells the shape of an orbital? \opts{$\ell$}{$m_s$}{$m_\ell$}{$n$}}{A}
+\pr{How many electrons in one atom can share the numbers $n=4$, $\ell=2$? \opts{14}{10}{5}{2}}{B: five orbitals, two in each}
+\pr{The Heisenberg principle says that for an electron we cannot know exactly, at the same time, its \opts{shell and subshell}{spin and charge}{place and momentum}{charge and mass}}{C}
+\end{practice}

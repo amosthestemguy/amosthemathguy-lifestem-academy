@@ -1,0 +1,91 @@
+\input{exams/biology/bio}
+\topic{6.4}{Mutations}
+
+\begin{definitions}
+\defn{Mutation}{A change in the DNA sequence.}{}
+\defn{Substitution}{One base takes the place of another.}{}
+\defn{Silent, missense, nonsense}{A substitution that changes no amino acid, changes one amino acid, or makes a stop codon.}{}
+\defn{Frameshift}{Adding or losing bases, when the number is not a multiple of 3. It changes every codon after it.}{}
+\defn{Mutagen}{Something that raises the rate of mutation, such as ultraviolet light, X-rays or tobacco smoke.}{}
+\end{definitions}
+
+\key{Find where the change is, read the new codons, and compare the two proteins. A mutation may harm, help or do nothing. It depends on the protein and on the environment.}
+
+\skill{One base changes}
+In this skill the normal mRNA is AUG GAA CUU UAC UGA: \ Met--Glu--Leu--Tyr--stop.
+\bx{CUU changes to CUC. What kind of mutation is it?}{
+CUU: Leu. CUC: Leu. & Look both up in the code table.\\
+Silent & The protein is the same.}
+\bx{GAA changes to GUA. What kind is it?}{
+GAA: Glu. GUA: Val. & One amino acid is different.\\
+Missense & Glu is charged and Val is nonpolar, so the shape may change. Sickle cell disease comes from such a change.}
+\bx{UAC changes to UAG. What kind is it?}{
+UAC: Tyr. UAG: stop. & The protein ends too soon.\\
+Nonsense & A stop early in the gene does more harm than a stop near the end.}
+
+\skill{Bases are added or lost}
+\bx{The first C of CUU is lost from AUG GAA CUU UAC UGA. Read the new message.}{
+AUG GAA UUU ACU GA & Close the gap. Mark new threes.\\
+Met--Glu--Phe--Thr--\ldots & Everything after the change is different. The stop is gone.\\
+Frameshift & }
+\bx{Three bases, CUU, are all lost. Is this a frameshift?}{
+AUG GAA UAC UGA & The other codons stay the same.\\
+Met--Glu--Tyr & One amino acid is missing.\\
+No & 3 is a multiple of 3. The most common cystic fibrosis allele lacks 3 bases.}
+\bx{Which usually does more harm: losing 1 base near the start or 1 base near the end?}{
+Near the start & Nearly the whole protein is wrong.\\
+Near the end, only the last few amino acids change. & }
+
+\skill{Whole pieces of chromosomes}
+\bfig[.48]{Name each change to a chromosome with parts A B C D E.}{
+A B D E: deletion & C is lost.\\
+A B C C D E: duplication & C appears twice.\\
+A D C B E: inversion & B C D is turned around.\\
+A B C X Y: translocation & A piece came from another chromosome.}{\begin{tikzpicture}[scale=.85]
+\foreach \l [count=\r from 0] in {{A,B,C,D,E},{A,B,D,E},{A,B,C,C,D,E},{A,D,C,B,E},{A,B,C,X,Y}}{\foreach \t [count=\i from 0] in \l{\def\cc{tint}\if C\t\def\cc{c4!35}\fi\if X\t\def\cc{c3!30}\fi\if Y\t\def\cc{c3!30}\fi\draw[thick,navy,fill=\cc](\i*.55,-\r*.7)rectangle++(.55,.42);\node[font=\scriptsize] at (\i*.55+.275,-\r*.7+.21){\t};}}
+\foreach \t [count=\r from 0] in {normal,deletion,duplication,inversion,translocation}\node[lb,right] at (3.45,-\r*.7+.21){\t};\end{tikzpicture}}
+
+\skill{Where mutations come from and what they do}
+\bx{Name three causes.}{
+Mistakes in DNA copying & Proofreading and repair catch nearly all of them.\\
+Radiation: ultraviolet light, X-rays & Ultraviolet light joins neighboring T's.\\
+Chemicals & Example: some in tobacco smoke}
+\bx{A mutation in a skin cell and a mutation in an egg cell: which can a child inherit?}{
+The egg cell's & Only changes in gametes, or the cells that make them, are passed on.\\
+The skin cell's can lead to cancer. & But the child does not get it.}
+\bx{Do mutations happen \emph{because} a living thing needs them?}{
+No. They are random with respect to need. & Resistant bacteria are there before the antibiotic comes.\\
+Selection is not random. & The antibiotic only decides which ones live.}
+\bx{Some people have two copies of a CCR5 gene that lacks 32 bases. What kind of mutation is it? Is it harmful?}{
+Frameshift & $32\div3$ leaves a remainder.\\
+Helpful against most HIV & The virus cannot use the broken receptor to enter the cell.}
+\bx{(Exam style) A normal mRNA is AUG UCA AAG GCU UAA. A mutant is AUG UAA AAG GCU UAA. The enzyme has no activity in the mutant. Explain.}{
+UCA (Ser) became UAA (stop). & One base: C to A. In the DNA template G became T.\\
+Nonsense: the protein has 1 amino acid, not 4. & It has no active site, so it cannot work.}
+
+\world{Colorado, USA}{airplane}{Airline crews get more radiation from space than people on the ground. A crew member receives about 3 units a year from flying. An X-ray of the chest gives about 0.1 unit. How many chest X-rays equal one year of flying?}{$3\div0.1=30$ chest X-rays.}
+\storynote{In 1927 Hermann Muller of the United States showed that X-rays cause mutations in fruit flies. He won the Nobel Prize in 1946 and spoke often of the need to use X-rays with care.}{This is why X-rays are taken only when they are needed, and why the technician steps out of the room.}
+
+\begin{practice}
+\pr{What is a change in the DNA sequence called?}{a mutation}
+\pr{AAG (Lys) changes to AAA (Lys). Name the kind.}{silent}
+\pr{UGG (Trp) changes to UGA. Name the kind.}{nonsense}
+\pr{GCU (Ala) changes to GAU (Asp). Name the kind.}{missense}
+\pr{Two bases are lost from a gene. Is it a frameshift?}{yes}
+\pr{Six bases are lost from a gene. Is it a frameshift?}{no}
+\pr{A chromosome A B C D E becomes A B C B C D E. Name the change.}{duplication}
+\pr{A chromosome A B C D E becomes A C B D E. Name the change.}{inversion}
+\pr{Name two mutagens.}{ultraviolet light and X-rays (or tobacco smoke)}
+\pr{Can a child inherit a mutation from a parent's lung cell?}{no}
+\pr{AUG CAU UAU UAA loses its first C. Read the new second codon.}{AUU (Ile)}
+\pr{A gene has 900 coding bases. A base is lost at position 890. Is much of the protein changed?}{no, only the end}
+\pr{Which mutation is most likely to destroy a protein's work? \opts{three bases lost near the end}{a silent change}{one base lost near the start}{a change in the third base of one codon}}{C}
+\pr{A substitution makes a protein that is 40 amino acids long. The normal one has 210. The mutation is \opts{an inversion}{silent}{missense}{nonsense}}{D}
+\pr{A bacterium that resists an antibiotic is found in soil that never had the drug. This shows that \opts{bacteria want to live}{mutations do not wait for a need}{the drug causes all resistance}{soil makes DNA}}{B}
+\pr{Mutations are important in evolution because they \opts{are the first source of new alleles}{always help}{make all members alike}{stop natural selection}}{A}
+\pr{A base changes in an intron, far from its ends. The protein is most likely \opts{much shorter}{never made}{not changed}{much longer}}{C}
+\pr{A piece of chromosome 9 trades places with a piece of chromosome 22. This is \opts{nondisjunction}{a translocation}{a silent mutation}{an inversion}}{B}
+\pr{Why can a missense mutation have little effect? \opts{The new amino acid may be like the old one.}{It shifts the reading frame.}{It adds a stop codon.}{It is always in an intron.}}{A}
+\pr{People who cannot repair ultraviolet damage \opts{have no melanin}{have extra chromosomes}{cannot copy DNA}{often get skin cancer}}{D}
+\pr{Which change in ``THE CAT ATE THE RAT'' is like a frameshift? \opts{THE RAT ATE THE CAT}{THE ATA TET HER AT}{THE CAT ATE THE BAT}{THE CAT ATE}}{B. One letter was lost.}
+\end{practice}

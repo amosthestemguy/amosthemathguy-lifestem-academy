@@ -1,0 +1,49 @@
+\topic{}{Word Problems}
+
+\key{In $y=mx+b$, the slope $m$ is the \textbf{rate}: how much $y$ changes for each 1 of $x$. The constant $b$ is the \textbf{starting amount}: the value of $y$ when $x=0$.}
+
+\exfig{A pool holds 500 liters and drains 25 liters per minute. Write an equation for the liters $y$ after $x$ minutes. When is the pool empty?}{
+y=-25x+500 & Start: 500. Rate: $-25$.\\
+0=-25x+500 & Empty means $y=0$.\\
+25x=500 & Add $25x$.\\
+x=20\text{ minutes} & Divide by 25.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=5.4cm,height=4.8cm,xmin=0,xmax=25,ymin=0,ymax=600,xtick={5,10,15,20},ytick={100,200,300,400,500},xlabel={min},ylabel={liters}]\addplot[domain=0:20]{500-25*x};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(0,500)(20,0)};\end{axis}\end{tikzpicture}}
+\ex{A candle is 18 cm tall after 2 hours and 12 cm tall after 5 hours. It burns at a constant rate. Write an equation for its height $h$ after $t$ hours. How tall was it at the start?}{
+(2,18)\text{ and }(5,12) & Write the points as (hours, height).\\
+m=\dfrac{12-18}{5-2}=\dfrac{-6}{3}=-2\rule[-11pt]{0pt}{31pt} & It loses 2 cm each hour.\\
+h-18=-2(t-2) & Point-slope form.\\
+h=-2t+22 & Distribute. Add 18.\\
+\text{22 cm at the start} & The height when $t=0$.}
+\ex{A ramp rises 18 inches over a run of 20 feet. The rule is that the slope must be $\frac{1}{12}$ or less. Does the ramp pass?}{
+20\text{ ft}=240\text{ in.} & Use the same units.\\
+m=\dfrac{18}{240}=\dfrac{3}{40}=0.075\rule[-11pt]{0pt}{31pt} & Rise divided by run.\\
+0.075<0.083 & $\frac{1}{12}\approx 0.083$\\
+\text{yes} & The ramp passes.}
+\ex{A phone is at 80\%. It loses 4\% each hour. A student writes $y=80x-4$. What is wrong?}{
+\text{start }80, \quad \text{rate }-4 & The rate goes with $x$. It is a loss.\\
+y=-4x+80 & The correct equation.\\
+y=-4(5)+80=60 & After 5 hours, 60\% is left.}
+\ex{Printing 20 cards costs \$15. Printing 60 cards costs \$35. The cost is linear. Write an equation for the cost $C$ of $n$ cards.}{
+m=\dfrac{35-15}{60-20}=\dfrac{20}{40}=0.5\rule[-11pt]{0pt}{31pt} & \$0.50 for each card.\\
+C-15=0.5(n-20) & Use the point $(20,15)$.\\
+C=0.5n+5 & \$5 to start. Check: $0.5(60)+5=35$}
+\ex{Pens cost \$2 and notebooks cost \$5. You spend \$30, so $2x+5y=30$. Find both intercepts. What do they mean?}{
+2x=30, \quad x=15 & Put in $y=0$. 15 pens, no notebooks.\\
+5y=30, \quad y=6 & Put in $x=0$. No pens, 6 notebooks.}
+\ex{A road is on the line $y=-2x+5$. A path passes through $(3,4)$ and is perpendicular to the road. Write the equation of the path.}{
+m=\dfrac{1}{2}\rule[-11pt]{0pt}{31pt} & Negative reciprocal of $-2$.\\
+y-4=\dfrac{1}{2}(x-3)\rule[-11pt]{0pt}{31pt} & Point-slope form.\\
+y=\dfrac{1}{2}x+\dfrac{5}{2}\rule[-11pt]{0pt}{31pt} & $4-\frac32=\frac52$}
+
+\begin{practice}
+\pr{A gym charges \$30 to join and \$22 per month. Write an equation for the total cost $C$ after $m$ months. When is the total \$360?}{$C=22m+30$; 15 months}
+\pr{A tank holds 46 liters after 2 minutes of draining and 16 liters after 7 minutes. Find the slope and say what it means.}{$-6$; it loses 6 liters per minute}
+\pr{A plant is 7 cm tall and grows 1.5 cm per week. Write an equation for its height $h$ after $w$ weeks. How tall is it after 8 weeks?}{$h=1.5w+7$; 19 cm}
+\pr{A road climbs 60 ft over a run of 1,000 ft. Write its slope as a percent.}{6\%}
+\pr{A phone plan costs $c=20+5g$ dollars for $g$ gigabytes. What do the numbers 20 and 5 mean?}{\$20 is the starting cost; \$5 is the cost of each gigabyte}
+\pr{Printing 100 flyers costs \$35. Printing 300 flyers costs \$75. The cost is linear. Write an equation for the cost $C$ of $n$ flyers.}{$C=0.2n+15$}
+\pr{Tickets cost \$4 for a child and \$6 for an adult. A group spends \$48, so $4x+6y=48$. Find both intercepts and say what they mean.}{$(12,0)$: 12 children and no adults; $(0,8)$: no children and 8 adults}
+\pr{Water freezes at $0\degree$C, which is $32\degree$F. It boils at $100\degree$C, which is $212\degree$F. Use the points $(0,32)$ and $(100,212)$ to write $F$ in terms of $C$.}{$F=\dfrac{9}{5}C+32$}
+\pr{On a map, a street is on the line $y=\tfrac{2}{3}x+1$. A new street passes through $(4,5)$ and is parallel to it. Write its equation.}{$y=\dfrac{2}{3}x+\dfrac{7}{3}$}
+\pr{A fence is on the line $y=2x+3$. A path passes through $(6,1)$ and is perpendicular to it. Write the equation of the path.}{$y=-\dfrac{1}{2}x+4$}
+\end{practice}

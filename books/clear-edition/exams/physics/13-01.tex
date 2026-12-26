@@ -1,0 +1,76 @@
+\input{exams/physics/phys}
+\topic{13.1}{Reflection}
+
+\begin{definitions}
+\defn{Ray}{A line that shows the path of light. In one material light goes straight.}{}
+\defn{Normal}{The line at $90^\circ$ to a surface where the ray hits it. All angles are measured from it.}{}
+\defn{Law of reflection}{The angle in equals the angle out: $\theta_i=\theta_r$.}{}
+\defn{Diffuse reflection}{Reflection from a rough surface. Each ray obeys the law, but the rays leave in many directions.}{}
+\defn{Virtual image}{An image at a place where no light really meets. The rays only seem to come from there.}{}
+\end{definitions}
+
+\key{$$\theta_i=\theta_r\qquad\text{(both from the normal)}$$ A flat mirror makes a virtual, upright image of equal size. It is as far behind the mirror as the object is in front.}
+
+\skill{Angles}
+\phf[.34]{A ray makes an angle of $35^\circ$ with the \emph{surface} of a mirror. Find the angle of reflection.}{
+\leavevmode\phl{Known} & $\displaystyle 35^\circ\text{ from the surface}$ & Watch out: the law uses the angle from the normal. \\
+\leavevmode\phl{Law} & $\displaystyle \theta_i=90^\circ-35^\circ=55^\circ$ & The normal makes $90^\circ$ with the surface. \\
+\leavevmode\phl{Numbers} & $\displaystyle \theta_r=\theta_i=55^\circ$ &  \\
+\leavevmode\phl{Check} & The turn of the ray: $180^\circ-2(55^\circ)=70^\circ$ & $35^\circ$ in and $35^\circ$ out}{\begin{tikzpicture}[scale=.8]\draw[bk](-2,-.15)rectangle(2,0);\draw[dsh](0,0)--(0,1.7)node[above,font=\scriptsize]{normal};\draw[orange,thick,-Stealth](145:2)--(145:.9);\draw[orange,thick](145:1)--(0,0);\draw[orange,thick,-Stealth](0,0)--(35:2);\draw[navy](90:.65)arc(90:145:.65);\draw[navy](90:.55)arc(90:35:.55);\node[font=\scriptsize]at(118:.95){55$^\circ$};\node[font=\scriptsize]at(62:.85){55$^\circ$};\node[font=\scriptsize]at(165:1.35){35$^\circ$};\end{tikzpicture}}
+\phx{A flat mirror is turned by $10^\circ$. The incoming ray stays the same. By how much does the reflected ray turn?}{
+\leavevmode\phl{Numbers} & $\displaystyle \text{angle in: }+10^\circ,\ \text{angle out: }+10^\circ$ & The normal turns by $10^\circ$, so both angles change. \\
+\leavevmode\phl{Numbers} & $\displaystyle \text{total: }20^\circ$ & Twice the turn of the mirror}
+\phf[.34]{Two mirrors meet at $90^\circ$. A ray hits the first at $30^\circ$ from its normal. Find the angle at the second mirror, and the final direction.}{
+\leavevmode\phl{Numbers} & $\displaystyle \theta_2=90^\circ-30^\circ=60^\circ$ & From the triangle at the corner \\
+ & The final ray is parallel to the first one, but goes back. & Total turn: $120^\circ+60^\circ=180^\circ$. Bicycle reflectors use this.}{\begin{tikzpicture}[scale=.85]\draw[bk](-.15,0)rectangle(0,2.4);\draw[bk](-.15,-.15)rectangle(2.6,0);\draw[orange,thick,-Stealth](1.866,1.5)--(1,0);\draw[orange,thick,-Stealth](1,0)--(0,1.732);\draw[orange,thick,-Stealth](0,1.732)--(.35,2.338);\draw[dsh](1,0)--(1,1.3);\draw[dsh](0,1.732)--(1.1,1.732);\node[font=\scriptsize]at(.8,.75){30$^\circ$};\node[font=\scriptsize]at(.52,1.45){60$^\circ$};\end{tikzpicture}}
+
+\skill{Flat mirrors}
+\phf[.34]{A person stands 1.5\ensuremath{\,\mathrm{m}} in front of a flat mirror. How far is the image from the person? The person steps back 0.50\ensuremath{\,\mathrm{m}}. How does this distance change?}{
+\leavevmode\phl{Numbers} & $\displaystyle 1.5+1.5=3.0\ensuremath{\,\mathrm{m}}$ & The image is 1.5 m behind the mirror. \\
+\leavevmode\phl{Numbers} & $\displaystyle 2.0+2.0=4.0\ensuremath{\,\mathrm{m}}$ & It grows by 1.0 m, twice the step.}{\begin{tikzpicture}[scale=.85]\draw[bk](0,-.2)rectangle(.1,2);\draw[far](-1.7,0)--(-1.7,1.4);\draw[orange,dashed,-Stealth](1.7,0)--(1.7,1.4);\draw[navy,-Stealth](-1.7,1.4)--(0,.9);\draw[navy,-Stealth](0,.9)--(-1.2,.547);\draw[navy](-1.2,.547)--(-1.7,.4);\draw[dsh](0,.9)--(1.7,1.4);\draw[navy](-1.7,1.4)--(0,1.4);\draw[dsh](0,1.4)--(1.7,1.4);\node[below,font=\scriptsize]at(-1.7,0){object};\node[below,font=\scriptsize]at(1.7,0){image};\end{tikzpicture}}
+\phx{What is the shortest flat mirror in which a person of height 1.80\ensuremath{\,\mathrm{m}} can see the whole body?}{
+ & The ray from the feet hits halfway up to the eyes. & Equal angles in and out \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \frac{1.80}{2}=0.90\ensuremath{\,\mathrm{m}}$ & Half of the height. The distance to the mirror does not matter.}
+\bx{Is the image in a flat mirror real or virtual? Can it be caught on a screen?}{
+Virtual & No light goes behind the mirror. A screen there shows nothing.}
+\bx{A clock is seen in a flat mirror. The image seems to show 3:00 (no numbers on the clock). What is the real time?}{
+9:00 & Left and right are exchanged.}
+
+\skill{Rough and smooth}
+\bfig[.36]{Why can you see yourself in a window at night, but not in a sheet of white paper? Paper reflects more light.}{
+The glass is smooth. & Rays that arrive parallel leave parallel, so an image forms. \\
+The paper is rough. & The normals point in many directions, and the rays are mixed.}{\begin{tikzpicture}[scale=.75]\draw[navy,thick](0,0)--(2.4,0);\foreach\x in{.5,1,1.5}{\draw[orange,-Stealth](\x-.6,1)--(\x,0);\draw[orange,-Stealth](\x,0)--(\x+.6,1);}\draw[navy,thick](3.4,0)--(3.8,.15)--(4.2,-.05)--(4.6,.2)--(5,-.05)--(5.4,.1)--(5.8,0);\draw[orange,-Stealth](3.4,1.1)--(4,.05);\draw[orange,-Stealth](4,.05)--(4.95,.9);\draw[orange,-Stealth](3.9,1.1)--(4.4,.075);\draw[orange,-Stealth](4.4,.075)--(3.95,1.2);\draw[orange,-Stealth](4.3,1.15)--(4.8,.075);\draw[orange,-Stealth](4.8,.075)--(5.8,.6);\node[font=\scriptsize]at(1.2,-.35){smooth};\node[font=\scriptsize]at(4.6,-.35){rough};\end{tikzpicture}}
+\bx{Is the law of reflection broken on rough paper?}{
+No. & At each small spot the angle in equals the angle out.}
+\phf[.34]{(Exam style) A lamp is 3.0\ensuremath{\,\mathrm{m}} above the floor and an eye is 1.0\ensuremath{\,\mathrm{m}} above the floor. They are 4.0\ensuremath{\,\mathrm{m}} apart, measured along the floor. Where on a mirror on the floor does the light bounce?}{
+\leavevmode\phl{Law} & \pfs$\displaystyle \frac{3.0}{x}=\frac{1.0}{4.0-x}$ & Equal angles make similar triangles. \\
+\leavevmode\phl{Numbers} & $\displaystyle 12-3.0x=1.0x,\quad x=3.0\ensuremath{\,\mathrm{m}}$ & From the point below the lamp \\
+\leavevmode\phl{Check} & \pfs$\displaystyle \frac{3.0}{3.0}=\frac{1.0}{1.0}$ & Both angles are $45^\circ$.}{\begin{tikzpicture}[scale=.8]\draw[bk](-.3,-.12)rectangle(4.4,0);\fill[orange](0,3)circle(.12);\draw[dsh](0,3)--(0,0);\draw[dsh](4,1)--(4,0);\draw[orange,thick,-Stealth](0,3)--(3,0);\draw[orange,thick,-Stealth](3,0)--(4,1);\fill[navy](4,1)circle(.09);\node[left,font=\scriptsize]at(0,1.6){3.0 m};\node[right,font=\scriptsize]at(4,.6){1.0 m};\node[below,font=\scriptsize]at(1.5,-.1){$x$};\end{tikzpicture}}
+
+\world{The Moon}{full-moon}{In 1969 astronauts left a panel of corner mirrors on the Moon. A light pulse from the Earth comes back after 2.56 s. How far away is the Moon? Light moves at $3.00\times10^8$ m/s.}{$d=\frac{ct}{2}=\frac{(3.00\times10^8)(2.56)}{2}=3.84\times10^8$ m. The time is for the trip there and back.}
+\storynote{Euclid, who worked in Alexandria in Egypt about 300 BC, wrote about the law of reflection. About 1000 years ago Ibn al-Haytham, born in Basra, tested it with careful experiments.}{Large telescopes use mirrors that are smooth to a small part of the width of a hair.}
+
+\begin{practice}
+\pr{A ray hits a mirror at $25^\circ$ from the normal. Find the angle of reflection.}{$25^\circ$}
+\pr{A ray makes $20^\circ$ with the surface of a mirror. Find the angle of reflection.}{$70^\circ$}
+\pr{The angle between the incoming and the reflected ray is $80^\circ$. Find the angle of incidence.}{$40^\circ$}
+\pr{A mirror is turned by $15^\circ$. By how much does the reflected ray turn?}{$30^\circ$}
+\pr{A cat sits 0.80 m in front of a flat mirror. How far is the cat from its image?}{1.6 m}
+\pr{You walk toward a flat mirror at 1.0 m/s. How fast does the distance to your image shrink?}{2.0 m/s}
+\pr{You stand 2.0 m from a flat mirror. A friend stands 1.0 m behind you. How far from you is your friend's image?}{5.0 m}
+\pr{Find the shortest mirror for a person of height 1.60 m to see the whole body.}{0.80 m}
+\pr{Two mirrors meet at $90^\circ$. A ray hits the first at $50^\circ$ from its normal. Find the angle at the second mirror.}{$40^\circ$}
+\pr{Two mirrors make $60^\circ$. A ray hits the first at $60^\circ$ from its normal. Find the angle of incidence at the second mirror.}{$0^\circ$}
+\pr{A lamp 2.0 m high and an eye 2.0 m high are 6.0 m apart. Where does the light bounce on a floor mirror?}{in the middle, 3.0 m from each}
+\pr{A light pulse goes to a mirror and back in $2.0\times10^{-7}$ s. How far is the mirror?}{30 m}
+\pr{Why is a wet road hard to see at night from inside a car?}{Water makes the road smooth. The car's light bounces forward and does not come back to the driver.}
+\pr{Why is the word on the front of an ambulance written backward?}{Drivers ahead read it in their mirrors, which exchange left and right.}
+\pr{The angle of incidence is measured between the ray and the \opts{surface}{reflected ray}{floor}{normal}}{D}
+\pr{A ray hits a mirror along the normal. It \opts{goes along the surface}{leaves at $45^\circ$}{comes straight back}{is not reflected}}{C}
+\pr{The image in a flat mirror is \opts{virtual and upside down}{virtual and upright}{real and upright}{real and upside down}}{B}
+\pr{An object moves 10 cm closer to a flat mirror. The distance from the object to its image falls by \opts{0 cm}{5 cm}{10 cm}{20 cm}}{D}
+\pr{You can see a sheet of paper from all sides because of \opts{diffuse reflection}{refraction}{a virtual image}{a smooth surface}}{A}
+\pr{The angle between a ray and a mirror's surface is $30^\circ$. The ray changes its direction by \opts{$30^\circ$}{$60^\circ$}{$90^\circ$}{$120^\circ$}}{B}
+\pr{Half of a flat mirror is covered. The image of an object is \opts{twice as far away}{complete, but seen from fewer places}{cut in half in every case}{half as tall}}{B}
+\pr{Two mirrors that meet at $90^\circ$ send a ray back \opts{parallel to the first ray}{at $90^\circ$ to the first ray}{along the first mirror}{at $45^\circ$}}{A}
+\end{practice}

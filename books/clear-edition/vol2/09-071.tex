@@ -1,0 +1,124 @@
+\topic{71}{Completing the Square}
+
+\begin{definitions}
+\defn{Quadratic equation}{``An equation where the highest exponent of the variable is 2.''}{Archimedes Standards}
+\plain{the form is $ax^2+bx+c=0$ with $a\neq 0$. Euler called it an equation ``of the second degree.''}
+\defn{Perfect square trinomial}{Three terms that factor as a square: \; $x^2+2nx+n^2=(x+n)^2$.}{}
+\defn{Completing the square}{Adding the number that turns $x^2+bx$ into a perfect square trinomial.}{}
+\end{definitions}
+
+\key{Take \textbf{half of $b$, then square it}. Add that number.
+\[x^2+bx+\left(\frac{b}{2}\right)^{2}=\left(x+\frac{b}{2}\right)^{2}\]}
+
+\skill{Find the number that completes the square}
+\exfig{Complete the square: \; $x^2+6x+\blank$}{
+\tfrac{6}{2}=3 & Half of 6.\\
+3^2=9 & Square it.\\
+x^2+6x+9 & Add 9.\\
+=(x+3)^2 & Factor.}{
+\begin{tikzpicture}[scale=.62]
+\draw[navy,thick,fill=tint] (0,0) rectangle (2.6,2.6);\draw[navy,thick] (2.6,0) rectangle (4.1,2.6);\draw[navy,thick] (0,-1.5) rectangle (2.6,0);\draw[orange,thick,dashed,fill=orange!15] (2.6,-1.5) rectangle (4.1,0);
+\node at (1.3,1.3) {$x^2$};\node at (3.35,1.3) {$3x$};\node at (1.3,-.75) {$3x$};\node[orange] at (3.35,-.75) {$9$};
+\node[above] at (1.3,2.6) {$x$};\node[above] at (3.35,2.6) {$3$};\node[left] at (0,1.3) {$x$};\node[left] at (0,-.75) {$3$};
+\end{tikzpicture}}
+\ex{Complete the square: \; $x^2-10x+\blank$}{
+\tfrac{-10}{2}=-5,\qquad (-5)^2=25 & Half, then square.\\
+x^2-10x+25=(x-5)^2 & The sign in the group matches the middle term.}
+\ex{Complete the square: \; $x^2+5x+\blank$}{
+\rule[-14pt]{0pt}{34pt}\left(\dfrac{5}{2}\right)^2=\dfrac{25}{4} & Half of 5 is $\frac52$. Square it.\\
+\rule[-14pt]{0pt}{34pt}x^2+5x+\dfrac{25}{4}=\left(x+\dfrac{5}{2}\right)^2 & }
+\ex{Complete the square: \; $x^2-3x+\blank$}{
+\rule[-14pt]{0pt}{34pt}\left(\dfrac{-3}{2}\right)^2=\dfrac94 & Half of $-3$ is $-\frac32$. Square it.\\
+\rule[-14pt]{0pt}{34pt}x^2-3x+\dfrac94=\left(x-\dfrac32\right)^2 & The sign matches the middle term.}
+
+\skill{Solve when $a=1$}
+\key{\textbf{1.}~Move the constant to the right. \textbf{2.}~Add $\left(\frac{b}{2}\right)^2$ to \textbf{both} sides. \textbf{3.}~Factor the left side. \textbf{4.}~Take the square root with $\pm$, then solve.}
+\ex{Solve by completing the square: \; $x^2+6x+5=0$}{
+x^2+6x=-5 & Subtract 5 from both sides.\\
+x^2+6x+9=-5+9 & Half of 6 is 3. $3^2=9$. Add 9 to both sides.\\
+(x+3)^2=4 & Factor the left. Add on the right.\\
+x+3=\pm 2 & Square root of both sides, with $\pm$.\\
+x=-1 \;\text{ or }\; x=-5 & $-3+2$ and $-3-2$}
+\ex{Solve by completing the square: \; $x^2+8x-9=0$}{
+x^2+8x+16=9+16 & Add 9. Then add $4^2=16$ to both sides.\\
+(x+4)^2=25 & Factor.\\
+x+4=\pm 5 & Square root, with $\pm$.\\
+x=1 \;\text{ or }\; x=-9 & $-4+5$ and $-4-5$}
+\ex{Solve by completing the square: \; $x^2-6x+2=0$}{
+x^2-6x+9=-2+9 & Subtract 2. Add $(-3)^2=9$ to both sides.\\
+(x-3)^2=7 & Factor.\\
+x=3\pm\sqrt{7} & Square root, then add 3.}
+\ex{Solve by completing the square: \; $x^2+5x-3=0$}{
+\rule[-14pt]{0pt}{34pt}x^2+5x+\dfrac{25}{4}=3+\dfrac{25}{4} & Add 3. Add $\left(\frac52\right)^2$ to both sides.\\
+\rule[-14pt]{0pt}{34pt}\left(x+\dfrac{5}{2}\right)^2=\dfrac{37}{4} & $3=\frac{12}{4}$\\
+\rule[-14pt]{0pt}{34pt}x+\dfrac52=\pm\dfrac{\sqrt{37}}{2} & Square root, with $\pm$.\\
+\rule[-14pt]{0pt}{34pt}x=\dfrac{-5\pm\sqrt{37}}{2} & Subtract $\frac52$.}
+\ex{Solve by completing the square: \; $x^2-4x+13=0$}{
+x^2-4x+4=-13+4 & Subtract 13. Add 4 to both sides.\\
+(x-2)^2=-9 & Factor.\\
+x=2\pm 3i & $\sqrt{-9}=3i$}
+\ex{A student changes $x^2+4x=12$ to $(x+2)^2=12$. What is wrong?}{
+x^2+4x+4=12+4 & Add 4 to \textbf{both} sides.\\
+(x+2)^2=16 & The student forgot the right side.\\
+x=2 \;\text{ or }\; x=-6 & $-2+4$ and $-2-4$}
+
+\skill{Solve when $a\neq 1$: divide by $a$ first}
+\ex{Solve by completing the square: \; $2x^2+12x+10=0$}{
+x^2+6x+5=0 & Divide every term by 2.\\
+x^2+6x+9=-5+9 & Subtract 5. Add 9 to both sides.\\
+(x+3)^2=4 & Factor.\\
+x=-1 \;\text{ or }\; x=-5 & $-3\pm 2$}
+\ex{Solve by completing the square: \; $2x^2-8x+3=0$}{
+\rule[-14pt]{0pt}{34pt}x^2-4x+\dfrac{3}{2}=0 & Divide every term by 2.\\
+\rule[-14pt]{0pt}{34pt}x^2-4x+4=-\dfrac{3}{2}+4 & Subtract $\frac32$. Add 4 to both sides.\\
+\rule[-14pt]{0pt}{34pt}(x-2)^2=\dfrac{5}{2} & Factor.\\
+\rule[-14pt]{0pt}{34pt}x=2\pm\sqrt{\dfrac52}=2\pm\dfrac{\sqrt{10}}{2} & $\sqrt{\frac52}=\frac{\sqrt5}{\sqrt2}\cdot\frac{\sqrt2}{\sqrt2}=\frac{\sqrt{10}}{2}$}
+\ex{Solve by completing the square: \; $3x^2+6x-1=0$}{
+\rule[-14pt]{0pt}{34pt}x^2+2x=\dfrac13 & Divide by 3. Move the constant.\\
+\rule[-14pt]{0pt}{34pt}(x+1)^2=\dfrac43 & Add 1 to both sides. Factor.\\
+\rule[-14pt]{0pt}{34pt}x=-1\pm\dfrac{2\sqrt3}{3} & $\sqrt{\frac43}=\frac{2}{\sqrt3}=\frac{2\sqrt3}{3}$}
+\ex{Solve by completing the square: \; $4x^2-8x-5=0$}{
+\rule[-14pt]{0pt}{34pt}x^2-2x=\dfrac54 & Divide by 4. Move the constant.\\
+\rule[-14pt]{0pt}{34pt}(x-1)^2=\dfrac94 & Add 1 to both sides. Factor.\\
+\rule[-14pt]{0pt}{34pt}x=1\pm\dfrac32 & $\sqrt{\frac94}=\frac32$\\
+\rule[-14pt]{0pt}{34pt}x=\dfrac52 \;\text{ or }\; x=-\dfrac12 & Add, then subtract.}
+
+\skill{Write $y=x^2+bx+c$ in vertex form $y=(x-h)^2+k$}
+\ex{Write $y=x^2-6x+11$ in vertex form.}{
+y=(x^2-6x+9)-9+11 & Add 9 and subtract 9 on the same side.\\
+y=(x-3)^2+2 & The vertex is $(3,2)$.}
+\ex{Write $y=x^2+4x-1$ in vertex form.}{
+y=(x^2+4x+4)-4-1 & Add 4 and subtract 4.\\
+y=(x+2)^2-5 & The vertex is $(-2,-5)$.}
+\ex{Write $y=x^2-8x+16$ in vertex form.}{
+y=(x-4)^2 & Already a perfect square. The vertex is $(4,0)$.}
+\ex{Write $y=x^2+3x+1$ in vertex form.}{
+\rule[-14pt]{0pt}{34pt}y=\left(x^2+3x+\dfrac94\right)-\dfrac94+1 & Add $\frac94$ and subtract $\frac94$.\\
+\rule[-14pt]{0pt}{34pt}y=\left(x+\dfrac32\right)^2-\dfrac54 & The vertex is $\left(-\frac32,-\frac54\right)$.}
+
+\story{vol2/09-071}{Volume 2, entry 71}
+\begin{practice}
+\pr{Complete the square: \; $x^2+4x+\blank$}{$4$}
+\pr{Complete the square: \; $x^2-12x+\blank$}{$36$}
+\pr{Complete the square: \; $x^2+7x+\blank$}{$\frac{49}{4}$}
+\pr{Factor $x^2+8x+16$.}{$(x+4)^2$}
+\end{practice}
+
+\needspace{7\baselineskip}{\sffamily\bfseries\small\color{navy}Solve by completing the square.}
+\begin{multicols}{2}\raggedcolumns
+\pr{$x^2+2x-8=0$}{$x=2$ or $x=-4$}
+\pr{$x^2+6x-7=0$}{$x=1$ or $x=-7$}
+\pr{$x^2-10x+21=0$}{$x=7$ or $x=3$}
+\pr{$x^2-4x-1=0$}{$x=2\pm\sqrt5$}
+\pr{$x^2+10x+22=0$}{$x=-5\pm\sqrt3$}
+\pr{$x^2+3x-1=0$}{$x=\frac{-3\pm\sqrt{13}}{2}$}
+\pr{$x^2-2x+10=0$}{$x=1\pm 3i$}
+\pr{$2x^2+4x-16=0$}{$x=2$ or $x=-4$}
+\pr{$2x^2+12x+5=0$}{$x=-3\pm\frac{\sqrt{26}}{2}$}
+\pr{$3x^2-12x+7=0$}{$x=2\pm\frac{\sqrt{15}}{3}$}
+\end{multicols}
+\needspace{5\baselineskip}{\sffamily\bfseries\small\color{navy}Write in vertex form. Give the vertex.}
+\begin{multicols}{2}\raggedcolumns
+\pr{$y=x^2-2x+5$}{$y=(x-1)^2+4$; $(1,4)$}
+\pr{$y=x^2+10x+18$}{$y=(x+5)^2-7$; $(-5,-7)$}
+\end{multicols}

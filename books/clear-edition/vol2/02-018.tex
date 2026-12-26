@@ -1,0 +1,101 @@
+\providecommand{\gph}[2][]{\begin{tikzpicture}\begin{axis}[ctc,width=5.7cm,height=5.7cm,xmin=-6.5,xmax=6.5,ymin=-6.5,ymax=6.5,xtick={-6,-4,...,6},ytick={-6,-4,...,6},minor tick num=1,#1]#2\end{axis}\end{tikzpicture}}
+\providecommand{\pt}[1]{\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates {#1};}
+\providecommand{\opt}[1]{\addplot[only marks,mark=*,mark size=1.7pt,mark options={fill=white,draw=orange,thick}] coordinates {#1};}
+\topic{18}{Composition of Functions}
+
+\begin{definitions}
+\defn{Composition}{``The application of one function to the results of another function.''}{Archimedes Standards}
+\plain{the output of one function becomes the input of the next.}
+\defn{$(f\circ g)(x)=f(g(x))$}{Do $g$ first. Then do $f$. Read it ``$f$ of $g$ of $x$''. The circle does not mean times.}{}
+\end{definitions}
+
+\key{Work from the \textbf{inside out}. Order matters: $f(g(x))$ and $g(f(x))$ are usually different.}
+\begin{center}\begin{tikzpicture}[font=\small,b/.style={draw=navy,thick,minimum width=1.5cm,minimum height=.7cm,fill=tint},>=Stealth]
+\node (x) {$x$};\node[b,right=.9cm of x] (g) {$g$};\node[right=.9cm of g] (gx) {$g(x)$};\node[b,right=.9cm of gx] (f) {$f$};\node[right=.9cm of f] (fg) {$f(g(x))$};
+\draw[->] (x)--(g);\draw[->] (g)--(gx);\draw[->] (gx)--(f);\draw[->] (f)--(fg);\end{tikzpicture}\end{center}
+
+\skill{Compose at a number}
+\ex{$f(x)=x+3$ and $g(x)=2x$. Find $f(g(1))$.}{
+g(1)=2(1)=2 & Inside first. Put 1 into $g$.\\
+f(2)=2+3=5 & Put that answer, 2, into $f$.\\
+f(g(1))=5 & $g(1)=2$ first, then $f(2)$}
+\ex{$f(x)=x+3$ and $g(x)=2x$. Find $g(f(1))$.}{
+f(1)=1+3=4 & Now $f$ is inside.\\
+g(4)=2(4)=8 & Not 5. The order matters.}
+\ex{$f(x)=x^2$ and $g(x)=x-1$. Find $(f\circ g)(3)$.}{
+g(3)=3-1=2 & $(f\circ g)(3)=f(g(3))$, so $g$ is first.\\
+f(2)=2^2=4 & }
+\ex{$f(x)=x^2$ and $g(x)=x-1$. Find $(g\circ f)(3)$.}{
+f(3)=3^2=9 & $(g\circ f)(3)=g(f(3))$, so $f$ is first.\\
+g(9)=9-1=8 & }
+\ex{$f(x)=x+5$. Find $f(f(0))$.}{
+f(0)=5,\qquad f(5)=10 & Use $f$ two times.}
+\ex{Use the table to find $f(g(2))$.
+\quad\small$\begin{array}{c|cccc}x&1&2&3&4\\\hline f(x)&6&0&-5&9\\ g(x)&2&4&1&3\end{array}$}{
+g(2)=4 & Row $g$, column 2.\\
+f(4)=9 & Row $f$, column 4.}
+\ex{$f(x)=4x$ and $g(x)=x+2$. A student says that $f(g(3))=14$. What is wrong?}{
+4(3)+2=14 & The student used $f$ first.\\
+g(3)=3+2=5 & The inside, $g$, goes first.\\
+f(5)=4(5)=20 & So $f(g(3))=20$.}
+
+\skill{Find the rule}
+\key{To find $f(g(x))$, write the rule for $f$. Replace every $x$ with $(g(x))$. Then simplify.}
+\ex{$f(x)=2x-3$ and $g(x)=x^2+1$. Find $(f\circ g)(x)$.}{
+f(\,\_\,)=2(\,\_\,)-3 & Write $f$ with an empty space for the input.\\
+f(g(x))=2(x^2+1)-3 & Put $x^2+1$ in the space.\\
+=2x^2+2-3 & Distribute the 2.\\
+=2x^2-1 & Combine like terms.}
+\ex{$f(x)=2x-3$ and $g(x)=x^2+1$. Find $(g\circ f)(x)$.}{
+g(f(x))=(2x-3)^2+1 & Put $2x-3$ into $g$.\\
+=4x^2-12x+9+1 & $(2x-3)(2x-3)$\\
+=4x^2-12x+10 & Add the numbers.}
+\ex{$f(x)=5x+2$ and $g(x)=x-4$. Find $f(g(x))$.}{
+f(g(x))=5(x-4)+2=5x-18 & $-20+2=-18$}
+\ex{$f(x)=\sqrt{x}$ and $g(x)=x+7$. Find $f(g(x))$ and $g(f(x))$.}{
+f(g(x))=\sqrt{x+7} & Add 7, then take the root.\\
+g(f(x))=\sqrt{x}+7 & Take the root, then add 7.}
+\ex{$f(x)=2x-1$ and $g(x)=\dfrac{x+1}{2}$. Find $f(g(x))$.}{
+\rule{0pt}{21pt}f(g(x))=2\left(\frac{x+1}{2}\right)-1 & The 2's cancel.\\[6pt]
+=x+1-1=x & We get $x$ back. $f$ undoes $g$.}
+\ex{$f(x)=x^2-3x$ and $g(x)=x+2$. Find $f(g(x))$.}{
+f(g(x))=(x+2)^2-3(x+2) & Replace \textbf{both} $x$'s with $(x+2)$.\\
+=x^2+4x+4-3x-6 & Expand.\\
+=x^2+x-2 & Combine like terms.}
+
+\skill{Break a function into two parts}
+\key{Ask: what is done to $x$ \textbf{first}? That is $g$, the inside. What is done \textbf{last}? That is $f$, the outside.}
+\ex{Write $h(x)=\sqrt{3x+4}$ as $f(g(x))$.}{
+g(x)=3x+4 & First: the part inside the root.\\
+f(x)=\sqrt{x} & Last: take the square root.\\
+f(g(x))=\sqrt{3x+4} & Check.}
+\ex{Write $h(x)=(3x-5)^4$ as $f(g(x))$.}{
+g(x)=3x-5,\qquad f(x)=x^4 & Inside, then outside.}
+\ex{Write $h(x)=\dfrac{1}{x^2+1}$ as $f(g(x))$.}{
+\rule{0pt}{21pt}g(x)=x^2+1,\qquad f(x)=\frac1x & Inside, then outside.}
+\ex{Write $h(x)=\dfrac{5}{x-6}$ as $f(g(x))$.}{
+g(x)=x-6 & First: subtract 6.\\
+f(x)=\dfrac5x\rule[-11pt]{0pt}{31pt} & Last: divide 5 by the result.}
+\ex{Write $h(x)=\sqrt{x}+9$ as $f(g(x))$.}{
+g(x)=\sqrt{x} & First: take the root.\\
+f(x)=x+9 & Last: add 9.}
+
+\story{vol2/02-018}{Volume 2, entry 18}
+\begin{practice}
+\pr{$f(x)=x+4$, \; $g(x)=3x$. Find $f(g(2))$.}{10}
+\pr{$f(x)=x+4$, \; $g(x)=3x$. Find $g(f(2))$.}{18}
+\pr{$f(x)=2x+1$, \; $g(x)=x^2-3$. Find $f(g(2))$.}{3}
+\pr{$f(x)=2x+1$, \; $g(x)=x^2-3$. Find $g(f(2))$.}{22}
+\pr{$f(x)=2x-3$, \; $g(x)=x^2+1$. Find ${(f\circ g)(-2)}$.}{7}
+\pr{$f(x)=2x-3$, \; $g(x)=x^2+1$. Find $(g\circ f)(3)$.}{10}
+\pr{$f(x)=3x-2$. Find $f(f(1))$.}{1}
+\pr{Use the table in Example 6 to find $g(g(1))$.}{4}
+\pr{Use the table in Example 6 to find $f(g(3))$.}{6}
+\pr{$f(x)=x+4$, \; $g(x)=3x$. Find $g(f(x))$.}{$3x+12$}
+\pr{$f(x)=3x$, \; $g(x)=\dfrac{x}{3}$. Find $f(g(x))$.}{$x$}
+\pr{$f(x)=4x-1$, \; $g(x)=2x+5$. Find $f(g(x))$.}{$8x+19$}
+\pr{$f(x)=x^2$, \; $g(x)=x-6$. Find $f(g(x))$.}{$x^2-12x+36$}
+\pr{$f(x)=x^2+2x$, \; $g(x)=x+1$. Find $f(g(x))$.}{$x^2+4x+3$}
+\pr{Write $h(x)=(2x-9)^3$ as $f(g(x))$.}{$g(x)=2x-9$, $f(x)=x^3$}
+\pr{Write $h(x)=|5x+2|$ as $f(g(x))$.}{$g(x)=5x+2$, $f(x)=|x|$}
+\end{practice}

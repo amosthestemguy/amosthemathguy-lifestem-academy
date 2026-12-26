@@ -1,0 +1,88 @@
+\input{exams/biology/bio}
+\topic{4.1}{Cell Signaling}
+
+\begin{definitions}
+\defn{Ligand}{A signal molecule that fits a receptor.}{}
+\defn{Receptor}{A protein that binds a ligand and changes shape.}{}
+\defn{Signal transduction}{The chain of steps that carries a signal from the receptor to the response.}{}
+\defn{Kinase}{An enzyme that puts a phosphate on a protein. A \emph{phosphatase} takes it off.}{}
+\defn{Second messenger}{A small molecule, such as cyclic AMP, that spreads the signal inside the cell.}{}
+\end{definitions}
+
+\key{Reception, transduction, response. \ The ligand binds. The message is passed on and made larger. The cell acts. Only cells with the right receptor answer.}
+
+\skill{How far does the signal go?}
+\bfig[.48]{Name each kind of signaling.}{
+1. Touching cells & Channels join them, or a surface protein fits a receptor. Example: immune cells\\
+2. Local (paracrine) & The signal drifts to near cells. Example: growth factors; nerve signals across a tiny gap\\
+3. Long distance (endocrine) & Hormones travel in the blood. Example: insulin}{\begin{tikzpicture}[scale=.8]
+\foreach \y in {0,-1.6,-3.2}\draw[thick,navy,fill=orange!25](0,\y)circle(.5);\draw[thick,navy,fill=tint](1,0)circle(.5);\draw[line width=2pt,c4](.42,0)--(.58,0);\node[lb,right] at (4.3,0){1};
+\draw[thick,navy,fill=tint](2.3,-1.6)circle(.5);\foreach \x/\y in {.75/-1.4,1.05/-1.75,1.3/-1.45,1.6/-1.7}\fill[c4](\x,\y)circle(.07);\node[lb,right] at (4.3,-1.6){2};
+\fill[c4!12](.7,-3.5)rectangle(3.2,-2.9);\draw[c4](.7,-3.5)--(3.2,-3.5)(.7,-2.9)--(3.2,-2.9);\foreach \x in {.9,1.4,1.9,2.4,2.9}\fill[c4](\x,-3.2)circle(.07);\draw[ar](1.3,-3.75)--(2.6,-3.75);\node[lb] at (1.95,-4){blood};\draw[thick,navy,fill=tint](3.75,-3.2)circle(.5);\node[lb,right] at (4.3,-3.2){3};\end{tikzpicture}}
+\bx{Insulin reaches every cell in the body through the blood. Why do only some cells answer?}{
+Only some have insulin receptors. & Liver, muscle and fat cells have many.\\
+No receptor, no response. & The same signal can also cause different responses in different cells.}
+\bx{Bacteria give off signal molecules. When there are many bacteria, the signal is strong, and all begin to glow together. What is this called?}{
+Quorum sensing & A quorum is enough members to act.\\
+They act only when there are enough of them. & One bacterium alone would waste energy.}
+
+\skill{The three steps}
+\bfig[.46]{Epinephrine (adrenaline) tells a liver cell to release glucose. Follow the signal.}{
+Reception: it binds a receptor on the membrane. & It never enters the cell.\\
+Transduction: a G protein turns on an enzyme that makes cyclic AMP. & Cyclic AMP is the second messenger.\\
+Kinases turn on, one after another. & Each adds a phosphate to the next.\\
+Response: glycogen is broken into glucose. & The body gets fuel to run or fight.}{\begin{tikzpicture}[scale=.85,node distance=.33cm]
+\fill[orange!18](-.3,0)rectangle(4.6,.45);\draw[thick,orange](-.3,0)--(4.6,0)(-.3,.45)--(4.6,.45);\draw[thick,c3,fill=c3!30](.3,-.2)rectangle(.95,.65);\fill[c4](.62,.95)circle(.14);\node[lb,right] at (.85,1){epinephrine};\node[draw=c2,fill=c2!30,thick,circle,inner sep=1.5pt,font=\tiny](gg) at (1.7,-.05){G};\draw[thick,c6,fill=c6!30](2.9,-.2)rectangle(3.7,.6);\draw[ar](1.05,-.05)--(gg);\draw[ar](gg)--(2.85,-.05);
+\node[lb](a) at (3.3,-.95){ATP $\to$ cyclic AMP};\draw[ar](3.3,-.25)--(a);\node[bx](k) at (3.3,-1.8){kinase 1 on};\node[bx](l) at (3.3,-2.75){kinase 2 on};\node[bx,fill=orange!25](r) at (3.3,-3.7){glycogen $\to$ glucose};\draw[ar](a)--(k);\draw[ar](k)--(l);\draw[ar](l)--(r);\node[lb] at (.55,-.45){receptor};\end{tikzpicture}}
+\bx{One epinephrine molecule leads to about 100 cyclic AMP. Suppose each cyclic AMP turns on 1 kinase, and each kinase turns on 10 enzymes. How many enzymes turn on?}{
+$1\to100\to100$ kinases & \\
+$100\times10=1000$ enzymes & A small signal gives a large response. This is \emph{amplification}.}
+\bx{Testosterone is a steroid. Where is its receptor?}{
+Inside the cell & Steroids are nonpolar, so they pass through the membrane.\\
+The pair goes to the DNA. & It turns genes on. The response is slower but lasts longer.}
+\bx{Sort these ligands by receptor place: insulin (a protein), estrogen (a steroid), epinephrine (polar).}{
+On the membrane: insulin, epinephrine & Large or polar: they cannot cross.\\
+Inside: estrogen & Small and nonpolar}
+\bx{How does the cell turn a signal off?}{
+The ligand leaves or is broken down. & \\
+Phosphatases take the phosphates off. & Kinase: on. Phosphatase: often off.\\
+Cyclic AMP is broken down. & Then the cell is ready for the next signal.}
+
+\skill{When a pathway changes}
+\bx{A pathway goes: receptor $\to$ protein X $\to$ kinase Y $\to$ response. Y is broken and cannot work. What happens when the ligand binds?}{
+The receptor and X still work. & They come before the break.\\
+No response & Nothing after Y gets the message.}
+\bx{In the same pathway a mutation keeps Y on all the time. Predict the result.}{
+The response goes on with no ligand. & The cell cannot turn it off.\\
+If the response is cell division, this can lead to cancer. & }
+\bx{(Exam style) The cholera toxin locks a G protein in the ``on'' state in cells of the intestine. Cyclic AMP rises, and the cells pump out chloride ions. Why does the patient lose so much water?}{
+Ions leave the cells into the gut. & The gut now has more solute.\\
+Water follows by osmosis. & This causes severe diarrhea.\\
+Treatment: water with salt and sugar & A cotransport protein brings sodium and sugar in, and water follows.}
+
+\world{Dhaka, Bangladesh}{water-wave}{Salt, sugar and clean water by mouth have saved millions of people with cholera. Why is the sugar needed, and not only the salt?}{One membrane protein carries sodium and glucose in together. Without glucose, little sodium goes in this way. When both go in, water follows by osmosis.}
+\storynote{Earl Sutherland of the United States found cyclic AMP in the 1950s, while he studied how epinephrine makes the liver release sugar. He won the Nobel Prize in 1971.}{Many medicines work by fitting a receptor, either to turn it on or to block it.}
+
+\begin{practice}
+\pr{What do we call a signal molecule that fits a receptor?}{ligand}
+\pr{Name the three steps of cell signaling in order.}{reception, transduction, response}
+\pr{What does a kinase add to a protein?}{a phosphate}
+\pr{What does a phosphatase do?}{It removes a phosphate.}
+\pr{Name a common second messenger.}{cyclic AMP (or calcium ions)}
+\pr{Is the receptor for a steroid hormone on the membrane or inside the cell?}{inside}
+\pr{Is the receptor for insulin on the membrane or inside the cell?}{on the membrane}
+\pr{Which kind of signaling uses the blood?}{endocrine (long distance)}
+\pr{One signal makes 50 messengers. Each one turns on 20 enzymes. How many enzymes turn on?}{1000}
+\pr{What do we call bacteria sensing how many of them there are?}{quorum sensing}
+\pr{A cell has no receptor for a hormone. How does it respond?}{It does not respond.}
+\pr{What do we call the growth of a small signal into a large response?}{amplification}
+\pr{A polar hormone cannot cross the membrane. It can still act because \opts{it breaks the membrane}{it needs no receptor}{it becomes a steroid}{its receptor is on the outside of the membrane}}{D}
+\pr{A drug blocks phosphatases. The response to a signal will probably \opts{last longer}{stop at once}{never begin}{turn into DNA}}{A}
+\pr{Two cell types respond differently to the same ligand. The best reason is that they \opts{have no receptors}{have different DNA in one person}{have different proteins inside}{are different sizes}}{C}
+\pr{A mutation changes the shape of a receptor's outside part. Most likely \opts{the ligand changes too}{the ligand no longer binds}{more ligand is made at once}{the nucleus disappears}}{B}
+\pr{In a phosphorylation cascade \opts{each step makes the signal weaker}{each kinase turns on many of the next}{the ligand enters the nucleus}{DNA is copied}}{B}
+\pr{Which signal is paracrine? \opts{insulin in the blood}{a hormone from the brain acting on the kidney}{a growth factor acting on nearby cells}{light on a leaf}}{C}
+\pr{A toxin stops cyclic AMP from being broken down. The cell will act as if \opts{the signal is still there}{the receptor is gone}{no ligand ever came}{it has no ATP}}{A}
+\pr{Pathway: ligand, receptor, P, Q, gene on. In a mutant the gene is on without ligand, and still on when P is removed. The change is most likely in \opts{the receptor}{P}{the ligand}{Q}}{D. Q comes after P, and it is stuck on.}
+\pr{Which molecule would you expect to enter the nucleus and turn on genes directly? \opts{estrogen with its receptor}{cyclic AMP with glucose}{epinephrine}{insulin}}{A}
+\end{practice}

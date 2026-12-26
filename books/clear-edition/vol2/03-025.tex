@@ -1,0 +1,120 @@
+\providecommand{\nline}[2][]{\begin{tikzpicture}[x=.32cm,y=.32cm,every node/.style={font=\scriptsize},#1]\draw[Stealth-Stealth] (-8.9,0)--(8.9,0);\foreach \t in {-8,...,8}\draw (\t,.25)--(\t,-.25);\foreach \t in {-8,-6,...,8}\node[below] at (\t,-.2) {$\t$};#2\end{tikzpicture}}
+\providecommand{\nseg}[2]{\draw[navy,line width=2pt] (#1,0)--(#2,0);}
+\providecommand{\nright}[1]{\draw[navy,line width=2pt,-Stealth] (#1,0)--(8.9,0);}
+\providecommand{\nleft}[1]{\draw[navy,line width=2pt,-Stealth] (#1,0)--(-8.9,0);}
+\providecommand{\nfull}[1]{\filldraw[orange] (#1,0) circle[radius=3pt];}
+\providecommand{\nopen}[1]{\filldraw[draw=orange,fill=white,thick] (#1,0) circle[radius=3pt];}
+\chap{3}{Inequalities}
+\topic{25}{Solve and Graph Inequalities}
+
+\begin{definitions}
+\defn{Inequality}{``A mathematical sentence that relates two unequal expressions with the signs $>$, $<$, $\geq$, or $\leq$.''}{Archimedes Standards}
+\plain{with $\geq$ and $\leq$ the two sides may also be equal.}
+\defn{Solution set}{All the numbers that make the inequality true.}{}
+\end{definitions}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l@{\hspace{2em}}l@{\hspace{2em}}l@{\hspace{2em}}l@{}}
+\textbf{Sign}&\textbf{Words}&\textbf{Circle}&\textbf{Interval}\\\hline
+$x<a$ & less than, fewer than & open & $(-\infty,a)$\\
+$x>a$ & greater than, more than & open & $(a,\infty)$\\
+$x\leq a$ & at most, no more than & closed & $(-\infty,a]$\\
+$x\geq a$ & at least, no less than & closed & $[a,\infty)$
+\end{tabular}\end{center}
+
+\key{Solve an inequality like an equation: undo in reverse order (SADMEP). \textbf{One difference: when you multiply or divide both sides by a negative number, reverse the sign.}}
+
+\skill{Add, subtract, multiply, divide}
+\exfig{Solve, graph, and write in interval notation: \; $x+4>9$}{
+x+4-4>9-4 & Subtract 4 from both sides.\\
+x>5 & Same sign.\\
+(5,\infty) & Open circle at 5. Shade right.}{\nline{\nright{5}\nopen{5}}}
+\exfig{Solve and graph: \; $3x\leq12$}{
+x\leq4 & Divide by 3. Same sign.\\
+(-\infty,4] & Closed circle. Shade left.}{\nline{\nleft{4}\nfull{4}}}
+\exfig{Solve and graph: \; $-2x>8$}{
+\rule{0pt}{21pt}\frac{-2x}{-2}<\frac{8}{-2} & Divide by $-2$. \textbf{Reverse the sign.}\\[6pt]
+x<-4 & Check $x=-5$: $10>8$, true.\\
+(-\infty,-4) & }{\nline{\nleft{-4}\nopen{-4}}}
+\exfig{Solve and graph: \; $\dfrac{x}{-3}\geq2$}{
+x\leq-6 & Multiply by $-3$. Reverse.\\
+(-\infty,-6] & }{\nline{\nleft{-6}\nfull{-6}}}
+\exfig{Solve and graph: \; $x-5\geq-2$}{
+x\geq3 & Add 5. Same sign.\\
+{}[3,\infty) & }{\nline{\nright{3}\nfull{3}}}
+\exfig{A student solves $-5x\leq20$ and gets $x\leq-4$. What is wrong?}{
+\rule{0pt}{21pt}\frac{-5x}{-5}\geq\frac{20}{-5} & Divide by $-5$. \textbf{Reverse the sign.}\\[6pt]
+x\geq-4 & Check $x=0$: $0\leq20$, true.\\
+{}[-4,\infty) & Closed circle. Shade right.}{\nline{\nright{-4}\nfull{-4}}}
+
+\skill{Two or more steps}
+\exfig{Solve and graph: \; $-4x+7>23$}{
+-4x>16 & Subtract 7.\\
+x<-4 & Divide by $-4$. Reverse.\\
+(-\infty,-4) & Open end: parenthesis}{\nline{\nleft{-4}\nopen{-4}}}
+\exfig{Solve and graph: \; $5-x\leq1$}{
+-x\leq-4 & Subtract 5.\\
+x\geq4 & Divide by $-1$. Reverse.\\
+{}[4,\infty) & Closed end: bracket}{\nline{\nright{4}\nfull{4}}}
+\exfig{Solve and graph: \; $3(x-2)\leq5x+4$}{
+3x-6\leq5x+4 & Distribute.\\
+-2x-6\leq4 & Subtract $5x$.\\
+-2x\leq10 & Add 6.\\
+x\geq-5 & Divide by $-2$. Reverse.\\
+{}[-5,\infty) & }{\nline{\nright{-5}\nfull{-5}}}
+\exfig{Solve and graph: \; $\dfrac{2x-1}{3}<5$}{
+2x-1<15 & Multiply by 3. Same sign.\\
+2x<16 & Add 1.\\
+x<8 & Divide by 2. Same sign.\\
+(-\infty,8) & }{\nline{\nleft{8}\nopen{8}}}
+\ex{Solve: \; $\dfrac{2-3x}{4}\geq\dfrac{x+5}{2}$}{
+2-3x\geq2(x+5) & Multiply both sides by 4. Same sign.\\
+2-3x\geq2x+10 & Distribute.\\
+-5x\geq8 & Subtract $2x$. Subtract 2.\\
+x\leq-\tfrac85\;\longrightarrow\;\left(-\infty,-\tfrac85\right] & Divide by $-5$. Reverse.}
+\exfig{Solve and graph: \; $9>2x+1$}{
+8>2x & Subtract 1.\\
+4>x & Divide by 2. Same sign.\\
+x<4 & 4 is more than $x$, so $x$ is less than 4.\\
+(-\infty,4) & Open end: parenthesis}{\nline{\nleft{4}\nopen{4}}}
+\ex{You have \$50. You buy one bag for \$18, and some books for \$4 each. How many books can you buy?}{
+4n+18\leq50 & The total can be \$50 at most.\\
+4n\leq32 & Subtract 18.\\
+n\leq8 & Divide by 4. At most 8 books.}
+
+\skill{Special answers}
+\key{If $x$ disappears: a \textbf{true} sentence means all real numbers. A \textbf{false} sentence means no solution.}
+\ex{Solve: \; $2(x+3)>2x+1$}{
+2x+6>2x+1\;\longrightarrow\;6>1 & True.\\
+\text{all real numbers: }(-\infty,\infty) & Every number works.}
+\ex{Solve: \; $5x-4\geq5x+2$}{
+-4\geq2 & Subtract $5x$. False.\\
+\text{no solution} & No number works.}
+\ex{Solve: \; $3x+7<3(x+4)$}{
+3x+7<3x+12\;\longrightarrow\;7<12 & True.\\
+\text{all real numbers: }(-\infty,\infty) & }
+\ex{Solve: \; $4x-1\leq2(2x-3)$}{
+4x-1\leq4x-6 & Distribute.\\
+-1\leq-6 & Subtract $4x$. False.\\
+\text{no solution} & No number works.}
+
+\story{vol2/03-025}{Volume 2, entry 25}
+\prhead{Practice}Solve. Graph each solution. Write it in interval notation.
+\begin{multicols}{2}\raggedcolumns
+\pr{$x-7<-3$}{$x<4$; $(-\infty,4)$}
+\pr{$5x\geq-15$}{$x\geq-3$; $[-3,\infty)$}
+\pr{$-3x<12$}{$x>-4$; $(-4,\infty)$}
+\pr{$\dfrac{x}{3}<2$}{$x<6$; $(-\infty,6)$}
+\pr{$\dfrac{x}{-2}\leq1$}{$x\geq-2$; $[-2,\infty)$}
+\pr{$2x+5>11$}{$x>3$; $(3,\infty)$}
+\pr{$5-x\geq8$}{$x\leq-3$; $(-\infty,-3]$}
+\pr{$-3(x-2)\geq12$}{$x\leq-2$; $(-\infty,-2]$}
+\pr{$9-2x\geq3x-1$}{$x\leq2$; $(-\infty,2]$}
+\pr{$4x+3<7x-12$}{$x>5$; $(5,\infty)$}
+\pr{$2(3x+1)\leq4x-6$}{$x\leq-4$; $(-\infty,-4]$}
+\pr{$\dfrac{3x+2}{2}>7$}{$x>4$; $(4,\infty)$}
+\pr{$\dfrac{1-x}{3}\geq\dfrac{x+1}{6}$}{$x\leq\frac13$; $\left(-\infty,\frac13\right]$}
+\pr{$4(x-1)<4x+3$}{all real numbers; $(-\infty,\infty)$}
+\pr{$6x+5\leq6x-2$}{no solution}
+\pr{Write the inequality for this graph.\\[2pt]\nline{\nright{-2}\nopen{-2}}}{$x>-2$}
+\end{multicols}

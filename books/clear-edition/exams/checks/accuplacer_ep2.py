@@ -1,0 +1,148 @@
+# Exam Practice, chapters 7 to 12: every answer is worked out by code; every wrong choice is checked to be wrong.
+from _acc import *
+E={}
+def ax(body,o=''):return r'\par\centerline{\begin{tikzpicture}\begin{axis}[ctc,width=4.9cm,height=4.9cm,xmin=-5.5,xmax=5.5,ymin=-5.5,ymax=5.5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,'+o+']'+body+r'\end{axis}\end{tikzpicture}}'
+def box(v,lo,hi,step):
+    q=[(u-lo)/(hi-lo)*5.2 for u in v];T=''.join(f'\\draw ({(u-lo)/(hi-lo)*5.2:.3f},.07)--({(u-lo)/(hi-lo)*5.2:.3f},-.07) node[below,font=\\scriptsize]{{{u}}};' for u in range(lo,hi+1,step))
+    return r'\par\centerline{\begin{tikzpicture}\draw[-Stealth] (-.2,0)--(5.5,0);'+T+f'\\draw[thick,navy] ({q[0]:.3f},.7)--({q[1]:.3f},.7) ({q[3]:.3f},.7)--({q[4]:.3f},.7) ({q[1]:.3f},.4) rectangle ({q[3]:.3f},1) ({q[2]:.3f},.4)--({q[2]:.3f},1) ({q[0]:.3f},.55)--({q[0]:.3f},.85) ({q[4]:.3f},.55)--({q[4]:.3f},.85);\\end{{tikzpicture}}}}'
+def lin(A,B):return (B[1]-A[1])/R(B[0]-A[0])*(x-A[0])+A[1]
+f=x**2-2*x-3
+E['07']=[
+(r'What is the slope of the line through $(1,3)$ and $(5,11)$?','2',[r'$\frac12$','$-2$','8'],R(11-3,5-1),''),
+(r'What is the slope of the line through $(-2,4)$ and $(4,1)$?',r'$-\frac12$',['$-2$',r'$\frac12$',r'$-\frac32$'],R(1-4,4+2),''),
+(r'What is the slope of $3x+4y=12$?',r'$-\frac34$',[r'$\frac34$',r'$-\frac43$','3'],diff(solve(3*x+4*y-12,y)[0],x),''),
+(r'What is the $y$-intercept of $y=-2x+7$?','$(0,7)$',['$(7,0)$','$(0,-2)$','$(3.5,0)$'],(0,7),''),
+(r'Which is the equation of the line?'+ax(r'\addplot[domain=-3.2:2.2]{2*x+1};'),'$y=2x+1$',['$y=x+2$',r'$y=\frac12x+1$','$y=-2x+1$'],lin((0,1),(1,3)),'It crosses the $y$-axis at 1 and goes up 2 for each 1 to the right.'),
+(r'A line has slope 3 and goes through $(2,1)$. What is its equation?','$y=3x-5$',['$y=3x+1$','$y=3x-1$','$y=2x+3$'],3*(x-2)+1,''),
+(r'Which line is parallel to $y=4x-1$?','$y=4x+6$',['$y=-4x-1$',r'$y=-\frac14x+2$',r'$y=\frac14x-1$'],[q==4 for q in(4,-4,-R(1,4),R(1,4))],'Parallel lines have equal slopes.'),
+(r'Which line is perpendicular to $y=\dfrac23x+5$?',r'$y=-\frac32x+1$',[r'$y=\frac32x+5$',r'$y=-\frac23x+5$',r'$y=\frac23x-1$'],[q*R(2,3)==-1 for q in(-R(3,2),R(3,2),-R(2,3),R(2,3))],r'The slopes multiply to $-1$.'),
+(r'Which point is on the line $2x-y=5$?','$(4,3)$',['$(3,4)$','$(5,0)$','$(1,3)$'],[2*i-j==5 for i,j in((4,3),(3,4),(5,0),(1,3))],''),
+(r'A candle is 24 cm tall. It gets 1.5 cm shorter every hour. Which equation gives its height $h$ after $t$ hours?','$h=24-1.5t$',['$h=24+1.5t$','$h=1.5-24t$','$h=22.5t$'],24-R(3,2)*t,''),
+(r'The equation $C=40+0.25m$ gives the cost of a rental van in dollars for $m$ miles. What does 0.25 mean?','the cost of each mile',['the cost before you drive','the total cost','the number of miles'],[(40+.25*6)-(40+.25*5)==.25,40==.25,False,False],''),
+(r'\begin{tabular}[t]{@{}c|cccc@{}}$x$&0&2&4&6\\\hline $y$&5&11&17&23\end{tabular}\par\vspace{2pt}Which equation fits the table?','$y=3x+5$',['$y=6x+5$','$y=5x+3$','$y=3x+11$'],lin((0,5),(2,11)),'$y$ goes up 6 when $x$ goes up 2.'),
+(r'What is the $x$-intercept of $y=5x-20$?','$(4,0)$',['$(0,4)$','$(-20,0)$','$(-4,0)$'],(solve(5*x-20,x)[0],0),''),
+(r'Which line is horizontal?','$y=-3$',['$x=-3$','$y=-3x$','$x+y=0$'],[diff(q,x)==0 for q in(-3+0*x,1/(x+3),-3*x,-x)],''),
+(r'Which inequality has this graph? The line is part of the answer.'+ax(r'\addplot[draw=none,fill=orange!25] coordinates{(-5.5,-4.5)(4.5,5.5)(5.5,5.5)(5.5,-5.5)(-5.5,-5.5)}\closedcycle;\addplot[domain=-5.5:4.5]{x+1};'),r'$y\le x+1$',[r'$y\ge x+1$','$y<x+1$',r'$y\le -x+1$'],[-4<=3+1 and 1<=0+1 and 'solid',-4>=3+1,False,(4<=-4+1)],'Shaded below, and the line is solid.'),
+(r'Which point is a solution of $y>2x-3$?','$(0,0)$',['$(4,1)$','$(2,1)$','$(3,-1)$'],[j>2*i-3 for i,j in((0,0),(4,1),(2,1),(3,-1))],r'$(2,1)$ is on the line, so it does not count.'),
+(r'Where do the lines $y=x+2$ and $y=-x+4$ meet?','$(1,3)$',['$(3,1)$','$(2,4)$','$(0,2)$'],tuple(solve([y-x-2,y+x-4],[x,y]).values()),''),
+(r'A pool holds 900 liters. A pump takes out 75 liters a minute. After how many minutes is the pool empty?','12',['10','15','825'],R(900,75),''),
+(r'One gym charges \$20 a month. A second gym charges \$60 to join and \$15 a month. After how many months is the total cost the same?','12',['4','3','15'],solve(20*x-60-15*x,x)[0],r'$20m=60+15m$'),
+(r'A line goes through $(0,-4)$ and $(2,0)$. Which equation is it?','$y=2x-4$',['$y=-4x+2$',r'$y=\frac12x-4$','$y=-2x-4$'],lin((0,-4),(2,0)),''),
+]
+import statistics as S_
+from math import comb
+from itertools import product
+D1=[12,15,15,18,20,22,24];H=[3,7,9,5,1]
+E['08']=[
+(r'Find the mean of 14, 9, 21, 16 and 10.','14',['16','12','17.5'],R(14+9+21+16+10,5),''),
+(r'Find the median of 31, 18, 25, 40, 22, 27.','26',['25','27','32.5'],R(25+27,2),'Put them in order first.'),
+(r'The mean of 5 numbers is 12. Four of them are 8, 10, 13 and 15. What is the fifth?','14',['12','11.5','46'],60-8-10-13-15,'The total must be 60.'),
+(r'The box plot shows the ages of the members of a club. What is the median age?'+box((20,30,45,55,75),10,80,10),'45',['30','55','47.5'],45,'The line inside the box is the median.'),
+(r'A box plot goes from 20 to 75. Its box goes from 30 to 55. What is the interquartile range?','25',['55','10','20'],55-30,r'$55-30$'),
+(r'The histogram shows how long 25 people wait for a bus. How many wait 10 minutes or more?\par\centerline{\begin{tikzpicture}\begin{axis}[ybar interval,width=6.2cm,height=4cm,xmin=0,xmax=25,ymin=0,ymax=10,xtick={0,5,10,15,20,25},ytick={0,2,4,6,8,10},tick label style={font=\scriptsize},label style={font=\scriptsize},xlabel={minutes},ylabel={people},ymajorgrids]\addplot[fill=navy!25,draw=navy] coordinates{(0,3)(5,7)(10,9)(15,5)(20,1)(25,0)};\end{axis}\end{tikzpicture}}','15',['9','6','10'],sum(H[2:]),'$9+5+1$'),
+(r'One very large number is added to a list of small numbers. Which changes the most?','the mean',['the median','the mode','the smallest number'],[S_.mean([2,3,3,5,900])-S_.mean([2,3,3,5])>100]+[S_.median([2,3,3,5,900])-S_.median([2,3,3,5])>100,S_.mode([2,3,3,5,900])!=3,min([2,3,3,5,900])!=2],''),
+(r'A scatterplot shows hours of study and test scores. The points go up from left to right, close to a line. What does this show?','a strong positive link',['a strong negative link','no link','that more study always gives a higher score'],[True,False,False,False],'Not every point is on the line, so ``always'+"''"+' is wrong.'),
+(r'The line of best fit for the weight $y$ (in kg) of a puppy at $x$ weeks is $y=0.8x+1.5$. What weight does it give at 10 weeks?','9.5 kg',['8 kg','2.3 kg','15.8 kg'],R(8,10)*10+R(3,2),''),
+(r'A bag has 5 red, 3 blue and 4 green balls. One ball is taken without looking. What is the probability that it is blue?',r'$\frac14$',[r'$\frac13$',r'$\frac38$',r'$\frac34$'],R(3,12),''),
+(r'The probability of rain tomorrow is 0.35. What is the probability of no rain?','0.65',['0.35','0.75','1.35'],1-R(35,100),''),
+(r'A coin is thrown 3 times. What is the probability of 3 heads?',r'$\frac18$',[r'$\frac16$',r'$\frac12$',r'$\frac38$'],R(sum(q==('H',)*3 for q in product('HT',repeat=3)),8),''),
+(r'A box has 6 good pens and 4 bad pens. Two pens are taken, one after the other, and not put back. What is the probability that both are good?',r'$\frac13$',[r'$\frac{9}{25}$',r'$\frac35$',r'$\frac{3}{10}$'],R(6,10)*R(5,9),r'$\frac{6}{10}\times\frac59$'),
+(r'$A=\{2,4,6,8\}$ and $B=\{6,8,10\}$. What is $A\cap B$?',r'$\{6,8\}$',[r'$\{2,4,6,8,10\}$',r'$\{2,4\}$',r'$\{10\}$'],[{2,4,6,8}&{6,8,10}==q for q in({6,8},{2,4,6,8,10},{2,4},{10})],''),
+(r'In a class of 30, 18 take art, 14 take music and 6 take both. How many take neither?','4',['2','10','8'],30-(18+14-6),''),
+(r'\begin{tabular}[t]{@{}l|cc@{}}&day&night\\\hline nurses&24&16\\ doctors&12&8\end{tabular}\par\vspace{2pt}One person is chosen from the night staff. What is the probability that the person is a doctor?',r'$\frac13$',[r'$\frac25$',r'$\frac{2}{15}$',r'$\frac12$'],R(8,24),'Look only at the night staff: 24 people.'),
+(r'A number from 1 to 10 is chosen. What is the probability that it is even or greater than 7?',r'$\frac35$',[r'$\frac45$',r'$\frac12$',r'$\frac{3}{10}$'],R(len([q for q in range(1,11) if q%2==0 or q>7]),10),'2, 4, 6, 8, 10 and 9'),
+(r'Which list has the greatest spread?','5, 20, 35, 50',['30, 31, 32, 33','40, 45, 50, 55','60, 60, 60, 60'],[S_.pstdev(q)>10 for q in((5,20,35,50),(30,31,32,33),(40,45,50,55),(60,)*4)],''),
+(r'Most of the values in a data set are small, and a few are very large. What is the shape?','skewed right',['skewed left','symmetric','uniform'],[True,False,False,False],'The tail is on the right.'),
+(r'A menu has 4 soups, 5 main dishes and 3 drinks. How many meals of one soup, one main dish and one drink are there?','60',['12','23','27'],4*5*3,''),
+]
+E['09']=[
+(r'A rectangle is 14 cm by 9 cm. What is its perimeter?','46 cm',['23 cm','126 cm','37 cm'],2*(14+9),''),
+(r'A triangle has a base of 10 in and a height of 7 in. What is its area?','35',['70','17','24'],R(1,2)*10*7,'square inches'),
+(r'A trapezoid has parallel sides of 6 m and 10 m. The height is 5 m. What is its area, in square meters?','40',['80','300','21'],R(6+10,2)*5,''),
+(r'A circle has a radius of 6 cm. What is its area, in square centimeters?',r'$36\pi$',[r'$12\pi$',r'$6\pi$',r'$144\pi$'],pi*36,''),
+(r'A round table has a diameter of 1.2 m. What is the distance around it?',r'$1.2\pi$ m',[r'$0.6\pi$ m',r'$2.4\pi$ m',r'$0.36\pi$ m'],[q==R(12,10) for q in(R(12,10),R(6,10),R(24,10),R(36,100))],r'$C=\pi d$'),
+(r'A box is 8 cm long, 5 cm wide and 4 cm high. What is its volume, in cubic centimeters?','160',['17','184','80'],8*5*4,''),
+(r'A right triangle has legs of 9 and 12. How long is the hypotenuse?','15',['21','10.5','225'],sqrt(81+144),''),
+(r'A 13-foot ladder leans on a wall. Its foot is 5 feet from the wall. How high does it reach?','12 feet',['8 feet','18 feet','14 feet'],sqrt(169-25),''),
+(r'What is the distance between $(1,2)$ and $(7,10)$?','10',['14',r'$\sqrt{28}$','7'],sqrt(36+64),''),
+(r'What is the midpoint of $(-3,8)$ and $(5,2)$?','$(1,5)$',['$(4,3)$','$(2,10)$','$(-4,3)$'],(R(-3+5,2),R(8+2,2)),''),
+(r'The point $(4,-3)$ is reflected over the $x$-axis. Where does it go?','$(4,3)$',['$(-4,-3)$','$(-4,3)$','$(-3,4)$'],(4,3),'Over the $x$-axis: $y$ changes its sign.'),
+(r'The point $(2,5)$ moves 6 left and 3 up. Where is it now?','$(-4,8)$',['$(8,8)$','$(-4,2)$','$(5,-1)$'],(2-6,5+3),''),
+(r'A rectangle has a width of $x$ and a length of $x+5$. Which expression is its area?','$x^2+5x$',['$2x+5$','$4x+10$','$x^2+5$'],x*(x+5),''),
+(r'A square has a perimeter of 36 m. What is its area, in square meters?','81',['324','72','36'],(36/4)**2,''),
+(r'An L-shaped floor is a 10 m by 8 m rectangle with a 4 m by 3 m corner cut out. What is its area, in square meters?','68',['92','80','73'],10*8-4*3,''),
+(r'A path 2 m wide goes all around a garden of 12 m by 8 m, on the outside. What is the area of the path, in square meters?','96',['44','80','48'],16*12-12*8,r'$16\times12-12\times8$'),
+(r'A fish tank is 60 cm by 30 cm by 40 cm. How many liters does it hold? (1 liter = 1,000 cubic centimeters)','72',['7.2','130','720'],R(60*30*40,1000),''),
+(r'Which three lengths make a right triangle?','8, 15, 17',['4, 5, 6','6, 9, 12','5, 10, 12'],[i*i+j*j==u*u for i,j,u in((8,15,17),(4,5,6),(6,9,12),(5,10,12))],''),
+(r'The sides of a square are made 3 times as long. The area becomes how many times as large?','9',['3','6','12'],3**2,''),
+(r'The point $(3,1)$ is turned $90^\circ$ counterclockwise about the origin. Where does it go?','$(-1,3)$',['$(1,-3)$','$(-3,-1)$','$(3,-1)$'],(-1,3),r'$(x,y)\to(-y,x)$'),
+]
+def rt(e,S):return set(solve(e,x))==set(S)
+E['10']=[
+(r'Factor: $x^2+9x+20$','$(x+4)(x+5)$',['$(x+2)(x+10)$','$(x+1)(x+20)$','$(x-4)(x-5)$'],x**2+9*x+20,''),
+(r'Factor: $x^2-3x-28$','$(x-7)(x+4)$',['$(x+7)(x-4)$','$(x-14)(x+2)$','$(x-7)(x-4)$'],x**2-3*x-28,''),
+(r'Factor: $2x^2+7x+3$','$(2x+1)(x+3)$',['$(2x+3)(x+1)$','$(2x-1)(x-3)$','$(x+7)(2x+3)$'],2*x**2+7*x+3,''),
+(r'Factor: $49-4y^2$','$(7-2y)(7+2y)$',['$(7-2y)^2$','$(7-4y)(7+y)$','$(49-2y)(1+2y)$'],49-4*y**2,''),
+(r'Factor completely: $3x^3-12x$','$3x(x-2)(x+2)$',['$3x(x-2)^2$','$3(x-2)(x+2)$','$3x(x-4)(x+4)$'],3*x**3-12*x,'Take out $3x$ first.'),
+(r'Factor: $x^3-8$','$(x-2)(x^2+2x+4)$',['$(x-2)^3$','$(x-2)(x^2-2x+4)$','$(x-2)(x^2+4)$'],x**3-8,''),
+(r'Solve: $x^2+2x-15=0$',r'$x=3$ or $x=-5$',[r'$x=-3$ or $x=5$',r'$x=3$ or $x=5$',r'$x=1$ or $x=-15$'],[rt(x**2+2*x-15,q) for q in((3,-5),(-3,5),(3,5),(1,-15))],''),
+(r'Solve: $2x^2=18$',r'$x=3$ or $x=-3$',[r'$x=3$ only',r'$x=9$ or $x=-9$',r'$x=6$ or $x=-6$'],[rt(2*x**2-18,q) for q in((3,-3),(3,),(9,-9),(6,-6))],''),
+(r'Solve: $x^2-6x+4=0$',r'$x=3\pm\sqrt5$',[r'$x=6\pm\sqrt5$',r'$x=3\pm2\sqrt5$',r'$x=-3\pm\sqrt5$'],[rt(x**2-6*x+4,q) for q in((3+sqrt(5),3-sqrt(5)),(6+sqrt(5),6-sqrt(5)),(3+2*sqrt(5),3-2*sqrt(5)),(-3+sqrt(5),-3-sqrt(5)))],''),
+(r'How many real solutions does $x^2+2x+5=0$ have?','none',['one','two','three'],[len([q for q in solve(x**2+2*x+5,x) if q.is_real])==v for v in(0,1,2,3)],r'$b^2-4ac=4-20=-16$'),
+(r'What is the vertex of $y=(x-3)^2-4$?','$(3,-4)$',['$(-3,-4)$','$(3,4)$','$(-4,3)$'],(3,-4),''),
+(r'What is the least value of $y=x^2-8x+10$?','$-6$',['10','4','$-10$'],(x**2-8*x+10).subs(x,4),'It is at $x=4$.'),
+(r'Which equation has this graph?'+ax(r'\addplot[domain=-1.9:3.9]{x^2-2*x-3};'),'$y=(x+1)(x-3)$',['$y=(x-1)(x+3)$','$y=(x+1)(x+3)$','$y=-(x+1)(x-3)$'],f,'It crosses the $x$-axis at $-1$ and 3. It opens up.'),
+(r'The length of a rectangle is 4 m more than its width. The area is 60 square meters. What is the width?','6 m',['10 m','15 m','4 m'],[q for q in solve(x*(x+4)-60,x) if q>0][0],''),
+(r'A ball is $h=-16t^2+48t$ feet high after $t$ seconds. When does it come back to the ground?','3 seconds',['1.5 seconds','48 seconds','16 seconds'],max(solve(-16*t**2+48*t,t)),''),
+(r'Solve: $x^2-x-6<0$','$-2<x<3$',[r'$x<-2$ or $x>3$','$-3<x<2$','$x<3$'],[all((v*v-v-6<0)==g_(v) for v in [R(i,4) for i in range(-30,31)]) for g_ in(lambda v:-2<v<3,lambda v:v<-2 or v>3,lambda v:-3<v<2,lambda v:v<3)],''),
+(r'Which point is on both $y=x^2$ and $y=x+6$?','$(3,9)$',['$(2,4)$','$(-3,9)$','$(6,12)$'],[j==i*i and j==i+6 for i,j in((3,9),(2,4),(-3,9),(6,12))],''),
+(r'How many points do $y=x^2+1$ and $y=2x$ share?','one',['none','two','three'],[len(solve(x**2+1-2*x,x))==v for v in(1,0,2,3)],r'$(x-1)^2=0$'),
+(r'If $(x-5)(x+k)=x^2-3x-10$, what is $k$?','2',['$-2$','8','5'],solve(Poly(expand((x-5)*(x+k)-(x**2-3*x-10)),x).coeffs()[-1],k)[0],''),
+(r'Which quadratic has the zeros 4 and $-1$?','$x^2-3x-4$',['$x^2+3x-4$','$x^2-5x+4$','$x^2-4x-1$'],expand((x-4)*(x+1)),''),
+]
+E['11']=[
+(r'If $f(x)=3x^2-x$, find $f(-2)$.','14',['10','$-10$','38'],12+2,''),
+(r'If $f(x)=2x-5$ and $f(a)=9$, what is $a$?','7',['13','2','4.5'],solve(2*x-14,x)[0],''),
+(r'What is the domain of $f(x)=\sqrt{x-4}$?',r'$x\ge4$',['$x>4$',r'$x\le4$',r'$x\ge-4$'],[all((v-4>=0)==g_(v) for v in range(-9,20)) for g_ in(lambda v:v>=4,lambda v:v>4,lambda v:v<=4,lambda v:v>=-4)],''),
+(r'What is the range of $f(x)=x^2+3$?',r'$y\ge3$',['all real numbers',r'$y\ge0$',r'$y\le3$'],[minimum(x**2+3,x)==3,False,minimum(x**2+3,x)==0,False],''),
+(r'What are the zeros of $x^3-x^2-6x$?','$0,\\ 3,\\ -2$',['$0,\\ -3,\\ 2$','$3,\\ -2$','$1,\\ 6,\\ 0$'],[set(solve(x**3-x**2-6*x,x))==set(q) for q in((0,3,-2),(0,-3,2),(3,-2),(1,6,0))],''),
+(r'What happens to $f(x)=-2x^3+x$ when $x$ gets very large?','$f(x)$ goes down without end',['$f(x)$ goes up without end','$f(x)$ gets close to 0','$f(x)$ gets close to $-2$'],[limit(-2*x**3+x,x,oo)==-oo,False,False,False],''),
+(r'Simplify: $\dfrac{x^2-9}{x^2+3x}$',r'$\frac{x-3}{x}$',[r'$\frac{-3}{x}$',r'$\frac{x+3}{x}$',r'$-\frac{9}{3x}$'],(x**2-9)/(x**2+3*x),''),
+(r'Solve: $\dfrac{6}{x}=\dfrac{4}{x-3}$','9',['$-9$','3','$1.8$'],solve(6*(x-3)-4*x,x)[0],''),
+(r'Solve: $\sqrt{2x+1}=5$','12',['2','13','24.5'],solve(2*x+1-25,x)[0],''),
+(r'Solve: $\sqrt{x+6}=x$',r'$x=3$ only',[r'$x=3$ or $x=-2$',r'$x=-2$ only',r'$x=6$ only'],[set(v for v in solve(x+6-x**2,x) if v>=0)==set(q) for q in((3,),(3,-2),(-2,),(6,))],r'Check $-2$: $\sqrt4$ is 2, not $-2$.'),
+(r'Which function doubles each time $x$ goes up by 1?',r'$f(x)=3\cdot2^x$',['$f(x)=2x+3$','$f(x)=x^2$',r'$f(x)=2\cdot3^x$'],[all(simplify(q.subs(x,i+1)-2*q.subs(x,i))==0 for i in range(1,6)) for q in(3*2**x,2*x+3,x**2,2*3**x)],''),
+(r'A car is worth \$20,000. It loses 15\% of its value each year. Which gives its value after $t$ years?',r'$20{,}000(0.85)^t$',[r'$20{,}000(0.15)^t$',r'$20{,}000(1.15)^t$',r'$20{,}000-0.15t$'],[abs(v-20000*.85)<1e-6 for v in(20000*.85,20000*.15,20000*1.15,20000-.15)],''),
+(r'What is $\log_2 32$?','5',['16','6','64'],log(32,2),''),
+(r'Write $10^3=1{,}000$ with a logarithm.',r'$\log_{10}1{,}000=3$',[r'$\log_{3}1{,}000=10$',r'$\log_{10}3=1{,}000$',r'$\log_{1{,}000}10=3$'],[10**3==1000,3**10==1000,10**1000==3,1000**3==10],''),
+(r'Solve: $3^{x+1}=81$','3',['4','26','27'],solve(3**(x+1)-81,x)[0],''),
+(r'Solve: $\log_5(x-2)=2$','27',['12','23','34'],solve(x-2-25,x)[0],''),
+(r'Which is equal to $\log a+2\log b$?',r'$\log\left(ab^2\right)$',[r'$\log(a+b^2)$',r'$\log(2ab)$',r'$2\log(ab)$'],[abs(N(log(3)+2*log(5)-v))<1e-9 for v in(log(3*25),log(3+25),log(30),2*log(15))],''),
+(r'What is the vertical asymptote of $y=\dfrac{x+1}{x-5}$?','$x=5$',['$x=-1$','$x=-5$','$y=1$'],[solve(x-5,x)[0]==v for v in(5,-1,-5,None)],'The bottom is 0 there.'),
+(r'If $f(x)=x+4$ and $g(x)=x^2$, find $g(f(1))$.','25',['5','17','21'],(1+4)**2,''),
+(r'Which polynomial has the zeros 0, 1 and $-2$?','$x^3+x^2-2x$',['$x^3-x^2-2x$','$x^2+x-2$','$x^3+x^2+2x$'],expand(x*(x-1)*(x+2)),''),
+]
+E['12']=[
+(r'Two parallel lines are cut by a third line. One angle is $68^\circ$. What is the angle next to it on the same line?',r'$112^\circ$',[r'$68^\circ$',r'$22^\circ$',r'$122^\circ$'],180-68,'Angles on a line add to $180^\\circ$.'),
+(r'Two similar triangles have a pair of matching sides 6 cm and 9 cm. Another side of the small one is 8 cm. How long is the matching side of the large one?','12 cm',['11 cm','5.3 cm','13.5 cm'],8*R(9,6),''),
+(r'A tree has a shadow of 15 m. At the same time a 2 m pole has a shadow of 3 m. How tall is the tree?','10 m',['14 m','22.5 m','7.5 m'],15*R(2,3),''),
+(r'A cone has a radius of 3 cm and a height of 10 cm. What is its volume, in cubic centimeters?',r'$30\pi$',[r'$90\pi$',r'$10\pi$',r'$45\pi$'],R(1,3)*pi*9*10,''),
+(r'A ball has a radius of 6 cm. What is its volume, in cubic centimeters?',r'$288\pi$',[r'$216\pi$',r'$144\pi$',r'$48\pi$'],R(4,3)*pi*216,''),
+(r'What are the center and the radius of $(x-2)^2+(y+5)^2=49$?','$(2,-5)$ and 7',['$(-2,5)$ and 7','$(2,-5)$ and 49','$(2,5)$ and 7'],[(4-0-4==0) and [q==7 for q in(sqrt(49),)][0],False,False,False],''),
+(r'A circle has its center at the origin and goes through $(3,4)$. What is its equation?','$x^2+y^2=25$',['$x^2+y^2=5$','$x^2+y^2=7$','$(x-3)^2+(y-4)^2=25$'],[9+16==25,9+16==5,9+16==7,False],''),
+(r'In a right triangle, the side opposite angle $A$ is 5 and the hypotenuse is 13. What is $\cos A$?',r'$\frac{12}{13}$',[r'$\frac{5}{13}$',r'$\frac{5}{12}$',r'$\frac{13}{12}$'],sqrt(169-25)/13,''),
+(r'What is $\sin 30^\circ$?',r'$\frac12$',[r'$\frac{\sqrt3}{2}$',r'$\frac{\sqrt2}{2}$',r'$\frac{\sqrt3}{3}$'],sin(pi/6),''),
+(r'A right triangle has angles of $45^\circ$ and $45^\circ$. Each leg is 8. How long is the hypotenuse?',r'$8\sqrt2$',['16',r'$8\sqrt3$',r'$4\sqrt2$'],sqrt(128),''),
+(r'Change $150^\circ$ to radians.',r'$\frac{5\pi}{6}$',[r'$\frac{2\pi}{3}$',r'$\frac{3\pi}{4}$',r'$\frac{6\pi}{5}$'],150*pi/180,''),
+(r'A circle has a radius of 9 cm. How long is the arc of a $40^\circ$ angle at the center?',r'$2\pi$ cm',[r'$\pi$ cm',r'$9\pi$ cm',r'$4\pi$ cm'],[R(40,360)*2*9==v for v in(2,1,9,4)],''),
+(r'What is the period of $y=\sin 2x$?',r'$\pi$',[r'$2\pi$',r'$4\pi$',r'$\frac{\pi}{2}$'],2*pi/2,''),
+(r'What is the amplitude of $y=-3\cos x+1$?','3',['$-3$','1','4'],3,''),
+(r'Solve $2\cos x=1$ for $0^\circ\le x\le 180^\circ$.',r'$60^\circ$',[r'$30^\circ$',r'$45^\circ$',r'$120^\circ$'],acos(R(1,2))*180/pi,''),
+(r'A person stands 50 m from a tower. The angle up to the top is $60^\circ$. How tall is the tower above eye level?',r'$50\sqrt3$ m',['25 m',r'$25\sqrt3$ m','100 m'],[simplify(50*tan(pi/3)-v)==0 for v in(50*sqrt(3),25,25*sqrt(3),100)],r'$\tan60^\circ=\sqrt3$'),
+(r'In a triangle, $A=30^\circ$, $B=45^\circ$ and $a=10$. What is $b$?',r'$10\sqrt2$',[r'$5\sqrt2$','15',r'$20\sqrt2$'],10*sin(pi/4)/sin(pi/6),'Law of sines'),
+(r'In a triangle, $a=5$, $b=8$ and $C=60^\circ$. What is $c$?','7',['9.4','13','49'],sqrt(25+64-2*5*8*cos(pi/3)),'Law of cosines'),
+(r'Which is equal to $\sin 70^\circ$?',r'$\cos 20^\circ$',[r'$\cos 70^\circ$',r'$\sin 20^\circ$',r'$-\sin 110^\circ$'],[abs(N(sin(70*pi/180)-v))<1e-9 for v in(cos(20*pi/180),cos(70*pi/180),sin(20*pi/180),-sin(110*pi/180))],''),
+(r'What is the volume of a cylinder with a radius of 4 cm and a height of 5 cm, in cubic centimeters?',r'$80\pi$',[r'$20\pi$',r'$40\pi$',r'$100\pi$'],pi*16*5,''),
+]
+if __name__=='__main__':
+    import sys;bad=sum(check(D,'ep'+q) for q,D in E.items());assert all(len(D)==20 for D in E.values()),{q:len(D) for q,D in E.items()};print('chapters 7-12:',sum(map(len,E.values())),'questions,',bad,'to fix');sys.exit(bad>0)

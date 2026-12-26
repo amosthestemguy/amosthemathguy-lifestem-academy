@@ -1,0 +1,117 @@
+\topic{101}{Perform Rotations}
+
+\begin{definitions}
+\defn{Rotation}{A transformation that turns a figure about a fixed point through a given angle.}{}
+\defn{Center of rotation}{The fixed point. It does not move. Every point stays the same distance from it.}{}
+\defn{Counterclockwise}{The opposite way from the hands of a clock. Rotations are counterclockwise unless the problem says ``clockwise.''}{}
+\end{definitions}
+
+\key{A rotation is an isometry: lengths and angles stay the same. Learn these three rules for rotations about the origin. If no center is named, the center is the origin.}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{6pt}
+\begin{tabular}{|l|l|l|}\hline
+\rowcolor{tint}\textbf{Counterclockwise}&\textbf{Rule}&\textbf{What to do}\\\hline
+$90^\circ$&$(x,y)\to(-y,x)$&Switch, then change the sign of the \textbf{first} number.\\\hline
+$180^\circ$&$(x,y)\to(-x,-y)$&Change both signs.\\\hline
+$270^\circ$ (same as $90^\circ$ clockwise)&$(x,y)\to(y,-x)$&Switch, then change the sign of the \textbf{second} number.\\\hline
+\end{tabular}\end{center}
+
+\Needspace{6.3cm}\skill{Rotate points about the origin}
+\exfig{Rotate $A(4,1)$ by $90^\circ$ counterclockwise.}{
+(x,y)\to(-y,x) & Rule for $90^\circ$.\\
+(4,1)\to(1,4) & Switch the numbers.\\
+A'(-1,4) & Change the sign of the first number.}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.5cm,y=0.5cm,xmin=-5,xmax=5,ymin=-2,ymax=6,xtick distance=2,ytick distance=2,minor tick num=1,minor grid style={rulec!60},tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[thick,navy,-Stealth](0,0)--(4,1);
+\draw[thick,orange,-Stealth](0,0)--(-1,4);
+\draw[side,-Stealth](1.455,.364) arc[start angle=14.04,end angle=102,radius=1.5];\node[font=\scriptsize,text=side] at (1.5,1.75) {$90^\circ$};
+\fill[navy](4,1) circle[radius=1.7pt];\node[font=\scriptsize,text=navy,inner sep=2.5pt,anchor=255] at (4,1) {$A(4,1)$};
+\fill[orange](-1,4) circle[radius=1.7pt];\node[font=\scriptsize,text=orange,inner sep=2.5pt,anchor=290] at (-1,4) {$A'(-1,4)$};
+\end{axis}\end{tikzpicture}}
+\exfig{Rotate $A(4,1)$ by $180^\circ$.}{
+(x,y)\to(-x,-y) & Change both signs.\\
+(4,1)\to(-4,-1) & A half turn.}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.417cm,y=0.417cm,xmin=-6,xmax=6,ymin=-3,ymax=3,xtick distance=2,ytick distance=2,minor tick num=1,minor grid style={rulec!60},tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[thick,navy,-Stealth](0,0)--(4,1);
+\draw[thick,orange,-Stealth](0,0)--(-4,-1);
+\fill[navy](4,1) circle[radius=1.7pt];\node[font=\scriptsize,text=navy,inner sep=2.5pt,anchor=255] at (4,1) {$A(4,1)$};
+\fill[orange](-4,-1) circle[radius=1.7pt];\node[font=\scriptsize,text=orange,inner sep=2.5pt,anchor=435] at (-4,-1) {$A'(-4,-1)$};
+\end{axis}\end{tikzpicture}}
+\exfig{Rotate $A(4,1)$ by $270^\circ$ counterclockwise.}{
+(x,y)\to(y,-x) & Rule for $270^\circ$.\\
+(4,1)\to(1,-4) & Switch. Change the sign of the second number.}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.511cm,y=0.511cm,xmin=-3,xmax=6,ymin=-5,ymax=3,xtick distance=1,ytick distance=1,tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[thick,navy,-Stealth](0,0)--(4,1);
+\draw[thick,orange,-Stealth](0,0)--(1,-4);
+\fill[navy](4,1) circle[radius=1.7pt];\node[font=\scriptsize,text=navy,inner sep=2.5pt,anchor=255] at (4,1) {$A(4,1)$};
+\fill[orange](1,-4) circle[radius=1.7pt];\node[font=\scriptsize,text=orange,inner sep=2.5pt,anchor=180] at (1,-4) {$A'(1,-4)$};
+\end{axis}\end{tikzpicture}}
+\ex{Rotate $(3,0)$ by $90^\circ$ counterclockwise.}{
+(3,0)\to(0,3) & Switch. $-0$ is 0.}
+\ex{A student rotates $(2,7)$ by $90^\circ$ counterclockwise and gets $(7,-2)$. What is wrong?}{
+(2,7)\to(-7,2) & Change the \textbf{first} sign. $(7,-2)$ is the clockwise turn.}
+\ex{A big wheel turns about $(0,0)$. A seat is at $(8,6)$. Where is it after a quarter turn counterclockwise?}{
+(8,6)\to(-6,8) & A quarter turn is $90^\circ$.}
+\ex{Rotate $(4,-3)$ by $90^\circ$, by $180^\circ$, and by $270^\circ$ counterclockwise.}{
+90^\circ\text{: }(3,4) & $-(-3)=3$ goes first.\\
+180^\circ\text{: }(-4,3) & Change both signs.\\
+270^\circ\text{: }(-3,-4) & Switch. Then change the sign of 4.}
+\ex{Rotate $(2,5)$ by $90^\circ$ \textbf{clockwise}.}{
+(2,5)\to(5,-2) & $90^\circ$ clockwise is $270^\circ$ counterclockwise.}
+
+\Needspace{6.3cm}\skill{Rotate figures about the origin}
+\exfig{Rotate $A(1,2)$, $B(4,2)$, $C(4,5)$ by $90^\circ$ counterclockwise.}{
+(x,y)\to(-y,x) & Use the rule on each vertex.\\
+A(1,2)\to A'(-2,1) & $x=1$, $y=2$\\
+B(4,2)\to B'(-2,4) & $x=4$, $y=2$\\
+C(4,5)\to C'(-5,4) & $x=4$, $y=5$}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.417cm,y=0.417cm,xmin=-6,xmax=6,ymin=-1,ymax=6,xtick distance=2,ytick distance=2,minor tick num=1,minor grid style={rulec!60},tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[thick,navy,fill=navy,fill opacity=.13](1,2)--(4,2)--(4,5)--cycle;\fill[navy](1,2) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=26.565] at (1,2) {$A$};\fill[navy](4,2) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=135] at (4,2) {$B$};\fill[navy](4,5) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=243.435] at (4,5) {$C$};
+\draw[thick,orange,fill=orange,fill opacity=.13](-2,1)--(-2,4)--(-5,4)--cycle;\fill[orange](-2,1) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=116.565] at (-2,1) {$A'$};\fill[orange](-2,4) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=225] at (-2,4) {$B'$};\fill[orange](-5,4) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=333.435] at (-5,4) {$C'$};
+\end{axis}\end{tikzpicture}}
+\exfig{Rotate $A(1,1)$, $B(3,1)$, $C(3,4)$ by $180^\circ$.}{
+A(1,1)\to A'(-1,-1) & Change both signs.\\
+B(3,1)\to B'(-3,-1) & $-3$ and $-1$\\
+C(3,4)\to C'(-3,-4) & $-3$ and $-4$}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.46cm,y=0.46cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick distance=2,ytick distance=2,minor tick num=1,minor grid style={rulec!60},tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[thick,navy,fill=navy,fill opacity=.13](1,1)--(3,1)--(3,4)--cycle;\fill[navy](1,1) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=36.87] at (1,1) {$A$};\fill[navy](3,1) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=123.69] at (3,1) {$B$};\fill[navy](3,4) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=251.565] at (3,4) {$C$};
+\draw[thick,orange,fill=orange,fill opacity=.13](-1,-1)--(-3,-1)--(-3,-4)--cycle;\fill[orange](-1,-1) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=216.87] at (-1,-1) {$A'$};\fill[orange](-3,-1) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=303.69] at (-3,-1) {$B'$};\fill[orange](-3,-4) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=71.565] at (-3,-4) {$C'$};
+\end{axis}\end{tikzpicture}}
+\ex{Use the matrix $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ to rotate the point $(-3,1)$.}{
+\begin{bmatrix}0&-1\\1&0\end{bmatrix}\begin{bmatrix}-3\\1\end{bmatrix}=\begin{bmatrix}0(-3)+(-1)(1)\\1(-3)+0(1)\end{bmatrix}=\begin{bmatrix}-1\\-3\end{bmatrix} & Row times column. This matrix rotates $90^\circ$ counterclockwise.}
+
+\skill{Find the rotation, or use another center}
+\ex{What rotation about the origin maps $(2,-3)$ to $(3,2)$?}{
+90^\circ\text{: }(2,-3)\to(3,2) & Test the rules. The $90^\circ$ rule fits.}
+\ex{What rotation about the origin maps $(-1,6)$ to $(1,-6)$?}{
+180^\circ & Both signs changed.}
+\exfig{Rotate $P(5,2)$ by $90^\circ$ counterclockwise about $C(1,1)$.}{
+(5-1,\;2-1)=(4,1) & Subtract the center.\\
+(4,1)\to(-1,4) & Rotate with the rule.\\
+(-1+1,\;4+1) & Add the center back.\\
+P'(0,5)}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.62cm,y=0.62cm,xmin=-2,xmax=6,ymin=-1,ymax=6,xtick distance=1,ytick distance=1,tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[thick,navy,-Stealth](1,1)--(5,2);
+\draw[thick,orange,-Stealth](1,1)--(0,5);
+\fill[side](1,1) circle[radius=1.7pt];\node[font=\scriptsize,text=side,inner sep=2.5pt,anchor=120] at (1,1) {$C$};
+\fill[navy](5,2) circle[radius=1.7pt];\node[font=\scriptsize,text=navy,inner sep=2.5pt,anchor=225] at (5,2) {$P$};
+\fill[orange](0,5) circle[radius=1.7pt];\node[font=\scriptsize,text=orange,inner sep=2.5pt,anchor=340] at (0,5) {$P'$};
+\end{axis}\end{tikzpicture}}
+\ex{Rotate $(4,3)$ by $180^\circ$ about $(1,1)$.}{
+(3,2)\to(-3,-2)\to(-2,-1) & Subtract $(1,1)$. Rotate. Add $(1,1)$.}
+
+\story{vol3/16-101}{Volume 3, entry 101}
+\begin{practice}
+\pr{\raggedright{}Rotate $(1,4)$ by $90^\circ$ counterclockwise.}{$(-4,1)$}
+\pr{\raggedright{}Rotate $(-2,5)$ by $90^\circ$ counterclockwise.}{$(-5,-2)$}
+\pr{\raggedright{}Rotate $(3,0)$ by $180^\circ$.}{$(-3,0)$}
+\pr{\raggedright{}Rotate $(-6,2)$ by $180^\circ$.}{$(6,-2)$}
+\pr{\raggedright{}Rotate $(1,4)$ by $270^\circ$ counterclockwise.}{$(4,-1)$}
+\pr{\raggedright{}Rotate $(-3,-7)$ by $270^\circ$ counterclockwise.}{$(-7,3)$}
+\pr{\raggedright{}Rotate $(0,5)$ by $90^\circ$ clockwise.}{$(5,0)$}
+\pr{\raggedright{}Rotate $(0,0)$ by $90^\circ$ about the origin.}{$(0,0)$}
+\pr{\raggedright{}Rotate $\triangle ABC$ by $90^\circ$ counterclockwise about the origin.\par\smallskip{\centering \begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.557cm,y=0.557cm,xmin=-1,xmax=6,ymin=-1,ymax=5,xtick distance=1,ytick distance=1,tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[thick,navy,fill=navy,fill opacity=.13](1,1)--(5,1)--(2,4)--cycle;\fill[navy](1,1) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=30.964] at (1,1) {$A$};\fill[navy](5,1) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=156.801] at (5,1) {$B$};\fill[navy](2,4) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=288.435] at (2,4) {$C$};
+\end{axis}\end{tikzpicture}\par}}{$A'(-1,1)$, $B'(-1,5)$, $C'(-4,2)$}
+\pr{\raggedright{}Rotate $A(2,-1)$, $B(4,3)$, $C(0,5)$ by $180^\circ$ about the origin.}{$A'(-2,1)$, $B'(-4,-3)$, $C'(0,-5)$}
+\pr{\raggedright{}Rotate $A(-1,2)$, $B(-4,2)$, $C(-4,6)$ by $270^\circ$ counterclockwise about the origin.}{$A'(2,1)$, $B'(2,4)$, $C'(6,4)$}
+\pr{\raggedright{}Use the matrix $\begin{bmatrix}-1&0\\0&-1\end{bmatrix}$ on the point $(5,-8)$. What rotation is it?}{$(-5,8)$; $180^\circ$}
+\pr{\raggedright{}What rotation about the origin maps $(6,1)$ to $(1,-6)$?}{$270^\circ$ counterclockwise ($90^\circ$ clockwise)}
+\pr{\raggedright{}What rotation about the origin maps $(-2,3)$ to $(-3,-2)$?}{$90^\circ$ counterclockwise}
+\pr{\raggedright{}Rotate $(4,6)$ by $90^\circ$ counterclockwise about $(2,3)$.}{$(-1,5)$}
+\pr{\raggedright{}Rotate $(7,1)$ by $180^\circ$ about $(3,2)$.}{$(-1,3)$}
+\end{practice}

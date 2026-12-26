@@ -1,0 +1,79 @@
+\input{exams/chemistry/macros}
+\topic{5.3}{Collisions, Activation Energy and Catalysts}
+
+\begin{definitions}
+\defn{Collision model}{Particles must hit each other to react. The hit needs enough energy and the right direction.}{}
+\defn{Activation energy ($E_a$)}{The least energy that a collision needs to start the reaction.}{}
+\defn{Transition state}{The unstable arrangement at the top of the energy barrier. Old bonds are breaking and new bonds are forming.}{}
+\defn{Catalyst}{A substance that makes a reaction faster and is not used up. It gives a path with a lower $E_a$.}{}
+\end{definitions}
+
+\key{Small $E_a$: fast reaction. Large $E_a$: slow reaction.\\
+A catalyst lowers $E_a$ in both directions. It does \textbf{not} change $\Delta H$ or the equilibrium.}
+
+\skill{Which collisions work?}
+\exwfig{\ce{NO} meets \ce{O3} and makes \ce{NO2} and \ce{O2}. Which collision can work?}{
+Collision 1 & The N end of \ce{NO} hits an O atom of \ce{O3}. The new N--O bond can form.\\
+Collision 2 does not work. & The O end of \ce{NO} hits first. The direction is wrong.\\
+Both also need energy $\ge E_a$. & }{\begin{tikzpicture}[font=\scriptsize]\foreach \y/\n in {0/2,1.5/1} {\node at (-.5,\y){\n};\ball{orange!40}{.2}{(2.35,\y),(2.65,\y+.27),(2.95,\y)}\draw[-Stealth,thick] (1.15,\y)--(1.95,\y);}\ball{orange!40}{.2}{(.15,1.5)}\ball{navy!50}{.2}{(.55,1.5)}\ball{navy!50}{.2}{(.15,0)}\ball{orange!40}{.2}{(.55,0)}\node at (.15,1.5){O};\node[white] at (.55,1.5){N};\node[white] at (.15,0){N};\node at (.55,0){O};\end{tikzpicture}}
+
+\skill{Read an energy profile}
+\exwfig{Find $E_a$ and $\Delta H$ for the forward reaction. Find $E_a$ for the reverse reaction.}{
+$E_a=120-50=70$ kJ & From the reactants up to the top\\
+$\Delta H=20-50=-30$ kJ & Products minus reactants. Negative: heat is given out (exothermic).\\
+Reverse $E_a=120-20=100$ kJ & From the products up to the top. $100-70=30$}{\resizebox{5.4cm}{!}{\eprof{1.4}{3.2}{.7}{\node[right] at (4.6,1.4){50};\node[right] at (4.6,3.2){120};\node[right] at (4.6,.7){20};\draw[dashed,side] (1.1,1.4)--(4.65,1.4) (1.1,3.2)--(4.65,3.2) (2.6,.7)--(3.6,.7);\draw[<->,orange,thick] (1.25,1.4)--(1.25,3.2) node[midway,left]{$E_a$};\draw[<->,orange,thick] (2.8,.7)--(2.8,1.4) node[midway,left]{$\Delta H$};\node[right] at (4.6,3.7){kJ};}}}
+
+\skill{Temperature}
+\exwfig{The curves show how energy is spread among particles at two temperatures. Why is the reaction faster at $T_2$?}{
+$T_2$ is higher. & Its curve is lower and wider, with a longer tail.\\
+More particles have energy above $E_a$. & Compare the areas to the right of the line.\\
+So more collisions work each second. & They also hit more often, but this effect is small.}{\begin{tikzpicture}\begin{axis}[width=6cm,height=4.7cm,axis lines=left,xmin=0,xmax=10,ymin=0,ymax=.5,xtick=\empty,ytick=\empty,xlabel={energy},ylabel={number of particles},label style={font=\scriptsize}]\addplot[draw=none,fill=orange!35,domain=5.5:10,samples=40]{1.128*sqrt(x)*exp(-x/2)/2.83} \closedcycle;\addplot[navy,thick,domain=0:10,samples=80]{1.128*sqrt(x)*exp(-x/1)};\addplot[orange,thick,domain=0:10,samples=80]{1.128*sqrt(x)*exp(-x/2)/2.83};\draw[dashed] (axis cs:5.5,0)--(axis cs:5.5,.3) node[above,font=\scriptsize]{$E_a$};\node[navy,font=\scriptsize] at (axis cs:1.6,.43){$T_1$};\node[orange,font=\scriptsize] at (axis cs:3.7,.2){$T_2$};\end{axis}\end{tikzpicture}}
+
+\skill{The Arrhenius equation}
+\exw{$k=Ae^{-E_a/RT}$, or $\ln k=-\dfrac{E_a}{R}\left(\dfrac1T\right)+\ln A$. What does a graph of $\ln k$ against $\frac1T$ look like?}{
+A straight line that goes down & Slope $=-\frac{E_a}{R}$, with $R=8.314$ J/(mol$\cdot$K) and $T$ in kelvins.}
+\ex{The slope of the line is $-6.00\ten{3}\un{K}$. Find $E_a$.}{
+E_a=-\text{slope}\times R & Multiply by $-R$.\\
+=6.00\ten{3}\cu{K}\times8.314\un{J/(mol}\cdot\cancel{\text{K}}) & \\
+=4.99\ten{4}\un{J/mol}=49.9\un{kJ/mol} & Change J to kJ.}
+\ex{$k$ doubles when $T$ goes from 298 K to 308 K. Find $E_a$.}{
+\ln\cf{k_2}{k_1}=\cf{E_a}{R}\left(\cf{1}{T_1}-\cf{1}{T_2}\right) & The equation for two temperatures\\
+\ln2=0.693=\cf{E_a}{8.314}\left(1.090\ten{-4}\right) & $\frac{1}{298}-\frac{1}{308}=1.090\ten{-4}$\\
+E_a=\cf{(0.693)(8.314)}{1.090\ten{-4}}=5.29\ten{4}\un{J/mol} & 52.9 kJ/mol. This is why many reactions near room temperature double for 10 degrees.}
+
+\skill{Catalysts}
+\exwfig{(Exam style) The dashed line is the path with a catalyst. What changes and what does not?}{
+Changes: $E_a$ is lower, $k$ is larger. & The path is different. The catalyst takes part and comes back.\\
+Same: $\Delta H$, the reactants, the products & The two ends of the curve do not move.}{\resizebox{4.9cm}{!}{\eprof{1.2}{3.3}{.6}{\draw[very thick,orange,dashed] (1.1,1.2) .. controls (1.8,1.2) and (1.8,2.2) .. (2.4,2.2) .. controls (3,2.2) and (3,.6) .. (3.7,.6);\node[navy] at (2.4,3.55){no catalyst};\node[orange,right] at (2.9,1.9){catalyst};}}}
+\exw{Name three kinds of catalysts.}{
+Surface: Pt in a car's exhaust & Gases stick to the metal. Their bonds become weak, then they react.\\
+Acid-base: \ce{H+} & \ce{H+} joins a reactant and is given back later.\\
+Enzyme: a protein & The reactant fits into the active site.}
+
+\world{Cars in Mexico City}{automobile}{The catalyst in a car's exhaust helps \ce{2CO + 2NO -> 2CO2 + N2}. Why does the car not need new catalyst each week? Why is the metal spread very thin?}{A catalyst is not used up. The gases react only on the surface, so a thin layer with a large area works best and costs less.}
+\storynote{In 1889 Svante Arrhenius explained why warm reactions are fast: only collisions above an energy barrier can work. His equation is still used for almost every reaction.}{Food keeps longer in a cold place. Cooks use high pressure pots, because water then boils at a higher temperature and food cooks faster.}
+
+\begin{practice}
+\pr{What two things must a collision have to work?}{enough energy and the right direction}
+\pr{Reactants at 40 kJ, top at 100 kJ, products at 70 kJ. Find $E_a$ and $\Delta H$.}{60 kJ, $+30$ kJ}
+\pr{In problem 2, find $E_a$ of the reverse reaction.}{30 kJ}
+\pr{$\Delta H=-80$ kJ and the forward $E_a=45$ kJ. Find the reverse $E_a$.}{125 kJ}
+\pr{Reaction X has $E_a=30$ kJ/mol and Y has 90 kJ/mol. Which is slower at the same temperature, if all else is alike?}{Y}
+\pr{A graph of $\ln k$ against $\frac1T$ has slope $-9000$ K. Find $E_a$ in kJ/mol.}{74.8 kJ/mol}
+\pr{$E_a=50.0$ kJ/mol. Find the slope of $\ln k$ against $\frac1T$.}{$-6.01\ten{3}$ K}
+\pr{$k$ is 3.0 times as large at 320. K as at 300. K. Find $E_a$.}{43.8 kJ/mol}
+\pr{What is at the top of an energy profile?}{the transition state}
+\pr{A catalyst lowers the forward $E_a$ from 80 to 50 kJ. $\Delta H=-20$ kJ. Find the reverse $E_a$ with the catalyst.}{70 kJ}
+\pr{Why does a match start the burning of paper, which then goes on alone?}{The match gives the activation energy. The heat from the burning then supplies it.}
+\pr{Is the transition state higher or lower in energy than the reactants?}{higher}
+\pr{A catalyst makes a reaction faster because it \optsl{adds energy to the particles}{makes $\Delta H$ more negative}{raises the temperature}{gives a path with lower $E_a$}}{D}
+\pr{Heating a gas mixture makes the reaction faster mainly because \optsl{the direction does not matter}{more collisions have energy above $E_a$}{the particles get larger}{$E_a$ becomes smaller}}{B}
+\pr{In an exothermic reaction the reverse $E_a$ is \optsl{larger than the forward $E_a$}{zero}{smaller than the forward $E_a$}{equal to it}}{A}
+\pr{Which is \textbf{not} changed by a catalyst? \opts{$E_a$}{the mechanism}{$\Delta H$}{$k$}}{C}
+\pr{The energy curve at a higher temperature is \opts{moved to the left}{the same}{lower and wider}{higher and narrower}}{C}
+\pr{For two reactions, $\ln k$ is plotted against $\frac1T$. The steeper line has \opts{the larger $\Delta H$}{the smaller $E_a$}{no $E_a$}{the larger $E_a$}}{D}
+\pr{Which reaction rate changes most when it gets warmer? One with \opts{$E_a=50$ kJ/mol}{$E_a=120$ kJ/mol}{$E_a=20$ kJ/mol}{$E_a=80$ kJ/mol}}{B: a larger $E_a$ makes a steeper line}
+\pr{An enzyme stops working when it is boiled because \opts{the heat changes its shape}{it becomes a gas}{it is used up}{$\Delta H$ changes}}{A}
+\pr{Most collisions in a gas at room temperature do not cause a reaction because \optsl{$\Delta H$ is negative}{they lack energy or have the wrong direction}{gases do not collide}{collisions are rare}}{B}
+\pr{At the end of a catalyzed reaction the mass of the catalyst is \opts{the same as at the start}{zero}{less}{more}}{A}
+\end{practice}

@@ -1,0 +1,92 @@
+\input{exams/physicsc/pc}
+\topic{6.4}{Rolling}
+
+\begin{definitions}
+\defn{Rolling without slipping}{Motion with $v\inb{cm}=R\omega$. The lowest point is at rest at each moment.}{}
+\defn{Shape factor}{The number $\beta$ in $I=\beta MR^2$: hoop 1, disk $\frac12$, solid sphere $\frac25$.}{}
+\end{definitions}
+
+\key{A rolling object has two kinds of kinetic energy: $K=\frac12Mv\inb{cm}^2+\frac12I\inb{cm}\omega^2$. If it does not slip, $v\inb{cm}=R\omega$ and $a\inb{cm}=R\alpha$. Then the friction is \emph{static} and does no work, so mechanical energy is conserved.}
+
+\skill{What rolling means}
+\fx{A wheel of radius $R$ rolls without slipping at speed $v$. Find the velocity of its lowest point, its center and its highest point.}{
+v\inb{point}=v\inb{cm}+v\inb{turning} & \dr Add the two motions.\\
+\text{lowest: }v-R\omega=0 & \lw $R\omega=v$. At rest: so the friction is static.\\
+\text{center: }v & \\
+\text{highest: }v+R\omega=2v & \ck In one full turn the wheel moves $2\pi R$.}{\begin{tikzpicture}[scale=.9]\grd{-1.4}{2.6}{0}\draw[bk](0,1)circle(1);\fill[navy](0,1)circle(.06)(0,0)circle(.06)(0,2)circle(.06);\draw[vv](0,1)--(.95,1)node[lb,right]{$v$};\draw[vv](0,2)--(1.9,2)node[lb,right]{$2v$};\node[lb] at (.35,.22){0};\end{tikzpicture}}
+\ex{A 2.0~kg solid sphere rolls at 5.0~m/s. Find its total kinetic energy.}{
+K=\tfrac12Mv^2+\tfrac12\left(\tfrac25MR^2\right)\frac{v^2}{R^2} & Both kinds\\
+=\tfrac7{10}Mv^2=35\un{J} & $R$ cancels. $\frac57$ is moving and $\frac27$ is turning.}
+%! 35 ~ 35
+
+\skill{Down a slope}
+\fx{An object with $I=\beta MR^2$ rolls from rest down a height $h$. Find its speed.}{
+Mgh=\tfrac12Mv^2+\tfrac12\beta MR^2\frac{v^2}{R^2} & \lw Energy\\
+v=\sqrt{\frac{2gh}{1+\beta}} & \sv $M$ and $R$ cancel. Only the shape matters.\\
+\beta=0:\ v=\sqrt{2gh} & \ck A block without friction}{\begin{tikzpicture}[scale=.95]\draw[ln,fill=tint](0,0)--(3.6,0)--(0,2.08)--cycle;\draw[bk](.55,2.22)circle(.42);\fill[navy](.55,2.22)circle(.04);\draw[bk,dashed](2.95,.83)circle(.42);\draw[vv](1.2,1.9)--++(-30:.9)node[lb,above]{$v$};\draw[dm](-.2,0)--(-.2,2.08);\node[lb,left] at (-.25,1.04){$h$};\end{tikzpicture}}
+\ex{A solid sphere, a disk and a hoop start together from the top of a slope 1.4~m high. Find each speed at the bottom. Who wins?}{
+\text{sphere: }\sqrt{\frac{28}{1.4}}=4.5\un{m/s} & $\beta=\frac25$\\
+\text{disk: }\sqrt{\frac{28}{1.5}}=4.3\un{m/s} & $\beta=\frac12$\\
+\text{hoop: }\sqrt{\frac{28}{2}}=3.7\un{m/s} & $\beta=1$: half of the energy goes into turning.\\
+\text{sphere, disk, hoop} & Not the heaviest, not the largest: the smallest $\beta$ wins.}
+%! 4.5 ~ sqrt(20); 4.3 ~ sqrt(28/1.5); 3.7 ~ sqrt(14)
+\fx{Use forces to find $a$ and the friction for rolling down a slope of angle $\theta$.}{
+Mg\sin\theta-f=Ma & Along the slope\\
+fR=\beta MR^2\frac aR & Torque about the center: only $f$ has one.\\
+f=\beta Ma & \\
+a=\frac{g\sin\theta}{1+\beta} & \\
+f=\frac{\beta}{1+\beta}Mg\sin\theta & Up the slope. \ck $\beta=0$ gives $f=0$.}{\begin{tikzpicture}[scale=1]\draw[ln,fill=tint](0,0)--(3.4,0)--(3.4,1.96)--cycle;\begin{scope}[shift={(1.7,.98)},rotate=30]\draw[bk,fill=white](0,.55)circle(.55);\draw[F](0,0)--(1,0)node[lb,below right]{$f$};\draw[F](0,0)--(0,1.55)node[lb,left]{$N$};\coordinate(c) at (0,.55);\end{scope}\draw[F](c)--++(0,-1.45)node[lb,below left]{$Mg$};\draw[ld](.7,0)arc(0:30:.7);\node[lb] at (15:.95){$\theta$};\end{tikzpicture}}
+\ex{Find the least $\mu_s$ for a disk to roll without slipping on a $30^\circ$ slope.}{
+f=\tfrac13Mg\sin\theta\le\mu_sMg\cos\theta & $\frac{\beta}{1+\beta}=\frac13$ for a disk\\
+\mu_s\ge\tfrac13\tan30^\circ=0.19 & Steeper slopes need more friction.}
+%! 0.19 ~ tan(pi/6)/3
+
+\skill{Slipping}
+\fx{A bowling ball (solid sphere) starts at $v_0$ without turning. The lane has $\mu_k$. Find the time until it rolls, and its speed then.}{
+v=v_0-\mu_kgt & Friction slows the center.\\
+\mu_kMgR=\tfrac25MR^2\alpha & The same friction starts the turning.\\
+\omega=\frac{5\mu_kg}{2R}t & \\
+v=R\omega\text{ at }t=\frac{2v_0}{7\mu_kg} & Then rolling begins and kinetic friction ends.\\
+v=\tfrac57v_0 & \ck It does not depend on $\mu_k$.}{\begin{tikzpicture}[scale=.9]\grd{-1.2}{2.4}{0}\draw[bk](0,.8)circle(.8);\fill[navy](0,.8)circle(.06);\draw[vv](0,.8)--(1.4,.8)node[lb,above]{$v_0$};\draw[F](0,0)--(-1,0);\node[lb] at (-.9,.28){$f_k$};\end{tikzpicture}}
+%! t,v,m,q,R=symbols('t v m q R',positive=True); s=sp.solve(v-m*q*t-Rational(5,2)*m*q*t,t)[0]; assert simplify(s-2*v/(7*m*q))==0 and simplify(v-m*q*s-Rational(5,7)*v)==0
+\ex{A string is wound on a disk (a toy yo-yo). It falls while the string unwinds. Find $a$ and $T$.}{
+Mg-T=Ma & Down is positive\\
+TR=\tfrac12MR^2\frac aR,\ T=\tfrac12Ma & Torque about the center\\
+a=\tfrac23g,\quad T=\tfrac13Mg & The same as ``rolling'' down a vertical wall}
+\ex{A disk rolls at $v$ on level ground toward a hill. How high does it go if it does not slip? If the hill is smooth ice?}{
+\tfrac34Mv^2=Mgh,\ h=\frac{3v^2}{4g} & With friction it stops turning too: all of $K$ is used.\\
+\tfrac12Mv^2=Mgh',\ h'=\frac{v^2}{2g} & On ice nothing stops the turning. It keeps that energy.}
+\wx{(Exam style) How can you find $\beta$ of a ball with a ramp, a ruler and a stopwatch?}{
+Let it roll from rest a distance $d$ down a ramp of angle $\theta$. Time it. & $a=\frac{2d}{t^2}$. Repeat each distance.\\
+Plot $d$ against $t^2$. & Slope $=\frac a2$\\
+$1+\beta=\frac{g\sin\theta}{a}$ & Use a small angle, so that it does not slip.\\
+A solid ball gives $\beta$ near 0.4. & A hollow one gives about 0.67.}
+
+\world{Bowling alley}{bowling}{A ball leaves the hand at 8.0~m/s, sliding, with $\mu_k=0.10$. When does it start to roll, and how fast is it then?}{$t=\frac{2(8.0)}{7(0.10)(10)}=2.3$ s. $v=\frac57(8.0)=5.7$ m/s.}
+%! 2.3 ~ 16/7; 5.7 ~ 40/7
+\storynote{In the early 1600s Galileo rolled bronze balls down a groove in a wooden board and timed them with flowing water. He found $d\propto t^2$.}{Anti-lock brakes keep car tires close to rolling, because static friction is greater than kinetic friction.}
+
+\begin{practice}
+\pr{A wheel of radius 0.35~m rolls at 14~m/s. Find $\omega$.}{40~rad/s}
+\prx{How fast does the highest point of that wheel move over the ground?}{28~m/s}
+\pr{A 3.0~kg hoop rolls at 2.0~m/s. Find its total $K$.}{12~J}
+\pr{A 4.0~kg disk rolls at 5.0~m/s. Find its total $K$.}{75~J}
+\pr{A disk rolls from rest down a height of 3.0~m. Find its speed.}{6.3~m/s}
+\pr{Find $a$ of a hoop that rolls down a $30^\circ$ slope.}{2.5~m/s\textsuperscript{2}}
+\prx{Find $a$ of a solid sphere that rolls down that slope.}{3.6~m/s\textsuperscript{2}}
+\pr{A hollow sphere ($\beta=\frac23$) rolls at 6.0~m/s up a hill. How high does it go?}{3.0~m}
+\pr{A 2.0~kg disk rolls down a slope with $a=3.0$ m/s\textsuperscript{2}. Find the friction.}{3.0~N}
+\pr{Find the least $\mu_s$ for a hoop on a $20^\circ$ slope.}{0.18}
+\pr{A disk is put on a floor with spin $\omega_0$ and $v=0$. Find its speed when it rolls.}{$\frac{R\omega_0}{3}$}
+%! 40 ~ 40; 28 ~ 28; 12 ~ 12; 75 ~ 75; 6.3 ~ sqrt(40); 2.5 ~ 2.5; 3.6 ~ 5/1.4; 3.0 ~ 36/20*5/3; 3.0 ~ 3; 0.18 ~ tan(radians(20))/2
+\pr{A wheel rolls without slipping. The part of it that touches the ground has velocity \opts{$v$ forward}{$2v$ forward}{$v$ backward}{0}}{D}
+\pr{The static friction on a ball that rolls down a slope \opts{does negative work}{does no work}{does positive work}{is 0}}{B. The point of contact is at rest.}
+\pr{A large, heavy solid ball and a small, light solid ball roll down a slope together. First at the bottom is \opts{neither: they tie}{the large one}{the small one}{the one with more friction}}{A}
+\pr{For a rolling hoop, the ratio of turning energy to moving energy is \opts{$2:5$}{$2:1$}{$1:1$}{$1:2$}}{C}
+\pr{A block slides without friction and a disk rolls, from the same height. At the bottom \opts{they have equal speeds}{the block is faster}{the disk has more total energy per kilogram}{the disk is faster}}{B}
+\pr{A can of solid food and an equal empty can roll down a slope. The winner is \opts{neither}{the longer one}{the full one}{the empty one}}{C. Mass near the axis: smaller $\beta$.}
+\pr{A ball rolls up a slope. The friction on it points \opts{down the slope}{nowhere: it is 0}{into the slope}{up the slope}}{D. It slows the turning.}
+\pr{A sliding ball that does not turn yet meets a rough floor. Until it rolls \opts{$v$ falls and $\omega$ grows}{$v$ grows and $\omega$ falls}{both grow}{both fall}}{A}
+\pr{A bicycle moves at 5~m/s. The speed of a point at the front of the tire, level with the axle, is \opts{0}{10~m/s}{7.1~m/s}{5~m/s}}{C. 5 forward and 5 down: $5\sqrt2$.}
+%! 7.1 ~ 5*sqrt(2)
+\end{practice}

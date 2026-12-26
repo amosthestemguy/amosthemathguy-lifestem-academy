@@ -1,0 +1,90 @@
+\input{exams/biology/bio}
+\topic{3.1}{Energy and ATP}
+
+\begin{definitions}
+\defn{Metabolism}{All the chemical reactions in a living thing.}{}
+\defn{Free energy ($G$)}{Energy that can do work. $\Delta G$ is the change in free energy in a reaction.}{}
+\defn{Exergonic}{Gives off free energy. $\Delta G$ is negative.}{}
+\defn{Endergonic}{Takes in free energy. $\Delta G$ is positive.}{}
+\defn{ATP}{Adenosine triphosphate, the molecule that carries energy to where the cell needs it.}{}
+\end{definitions}
+
+\key{Cells use energy from a downhill reaction to pay for an uphill one. ATP is the link between them. A living cell must keep taking in energy.}
+
+\skill{Two laws of energy}
+\bx{A plant changes light into sugar. A mouse changes sugar into movement and heat. Which law says that no energy is made or lost?}{
+The first law of thermodynamics & Energy changes form. The total stays the same.\\
+Light energy becomes chemical energy. & Then movement and heat}
+\bx{A cell is very orderly. The second law says that disorder (entropy) of the universe grows. Does a cell break the law?}{
+No. & A cell is not alone. It trades with its surroundings.\\
+The cell takes in food or light and gives off heat. & The heat makes the surroundings more disordered.\\
+The total disorder still grows. & Energy in must be greater than energy lost.\\
+With no energy coming in, a cell loses its order and dies. & }
+
+\skill{Downhill and uphill}
+\bfig[.42]{Is this reaction exergonic or endergonic? Find $\Delta G$.}{
+Start: 60. End: 20. & Read the two flat parts of the graph.\\
+$\Delta G=20-60=-40$ & End minus start\\
+Negative: exergonic & It can happen without added energy, once it gets started.}{\begin{tikzpicture}\begin{axis}[bio,width=6cm,height=4.7cm,xmin=0,xmax=10,ymin=0,ymax=100,xtick=\empty,ytick={20,60},xlabel={progress of the reaction},ylabel={free energy (kJ/mol)}]\addplot[navy,smooth,tension=.6] coordinates{(0,60)(2,60)(3.2,68)(4.5,85)(5.8,60)(7,24)(8,20)(9.5,20)};\node[lb] at (axis cs:1.3,68){start};\node[lb] at (axis cs:8.6,28){end};\end{axis}\end{tikzpicture}}
+\bx{Building a protein from amino acids: exergonic or endergonic?}{
+Endergonic, $\Delta G>0$ & Small parts become a large ordered one. This must be paid for.\\
+Breaking a protein into amino acids is exergonic. & The opposite direction has the opposite sign.}
+\bx{A reaction has $\Delta G=+14$ kJ/mol. What is $\Delta G$ for the same reaction run backward?}{
+$-14$ kJ/mol & Same size, other sign}
+
+\skill{ATP}
+\bfig[.46]{How does ATP give energy?}{
+ATP has three phosphates in a row. & They are all negative, so they push apart.\\
+Water breaks off the last one. & Hydrolysis\\
+\ce{ATP + H2O -> ADP + P_i} & \ce{P_i} is a free phosphate.\\
+About 30 kJ per mole is given off. & $\Delta G$ is about $-30$ kJ/mol.\\
+Food energy joins them again. & This is the ATP cycle.}{\begin{tikzpicture}[scale=.85]
+\node[bx,fill=orange!25,text width=1.5cm](a) at (0,1.2){ATP\\P--P--P};\node[bx,text width=1.5cm](d) at (0,-1.2){ADP $+$ \ce{P_i}\\P--P \ P};\draw[ar,bend left=50](a) to node[right,lb,text=side]{energy out:\\work in the cell}(d);\draw[ar,bend left=50](d) to node[left,lb,text=side]{energy in:\\from food}(a);\end{tikzpicture}}
+\bx{A reaction needs $+14$ kJ/mol. ATP hydrolysis gives $-30$ kJ/mol. Can ATP drive it?}{
+$14+(-30)=-16$ & Add the two changes.\\
+Negative: yes & The two are \emph{coupled}. Often the phosphate moves onto a molecule and makes it less stable.}
+\bx{Name three kinds of work that ATP pays for.}{
+Chemical: building proteins & \\
+Transport: the sodium--potassium pump & \\
+Mechanical: muscles pulling & }
+\bx{A muscle cell uses 10 million ATP each second. It holds only a few seconds' supply. What must happen?}{
+ATP must be made again at once. & It is used and remade all the time.\\
+The cell needs a steady flow of food and oxygen. & ATP carries energy. It is not a store. Fat and glycogen are stores.}
+
+\skill{Pathways}
+\bx{In cells, the product of one reaction is the start of the next: $A\to B\to C\to D$. Why is this useful?}{
+Energy comes out in small steps. & Less is lost as heat than in one large step.\\
+Each step can be controlled. & A different enzyme runs each step.}
+\bx{What is the difference between catabolic and anabolic pathways?}{
+Catabolic: breaks down, gives off energy & Example: cellular respiration\\
+Anabolic: builds up, uses energy & Example: photosynthesis, making proteins}
+\bx{(Exam style) A sealed jar holds water, soil and a green plant. It lives for months in a sunny window but dies in a dark closet. Use the laws of energy to explain.}{
+Matter is used again and again inside the jar. & Water, \ce{CO2} and \ce{O2} cycle.\\
+Energy is not used again. It leaves as heat. & Second law\\
+Light must keep coming in. & With no energy in, order is lost.}
+
+\world{The Alps, Italy}{person-biking}{A person's body at rest uses about its own weight in ATP each day. It holds only about 0.1 kg of ATP. A 60 kg person uses 60 kg of ATP in a day. About how many times is each ATP molecule used?}{$60\div 0.1=600$. Each molecule is broken and rebuilt about 600 times a day.}
+\storynote{In 1929 Karl Lohmann of Germany found ATP in muscle. In 1941 Fritz Lipmann, who had moved to the United States, explained that ATP carries energy for the whole cell.}{Health inspectors test kitchen counters for ATP. If ATP is there, food or germs are there.}
+
+\begin{practice}
+\pr{Is a reaction with $\Delta G=-25$ kJ/mol exergonic or endergonic?}{exergonic}
+\pr{A reaction starts at 30 kJ/mol and ends at 75 kJ/mol. Find $\Delta G$.}{$+45$ kJ/mol}
+\pr{A reaction has $\Delta G=-9$ kJ/mol. Find $\Delta G$ for the backward reaction.}{$+9$ kJ/mol}
+\pr{What are the products when ATP reacts with water?}{ADP and phosphate}
+\pr{A step needs $+20$ kJ/mol. ATP gives $-30$ kJ/mol. Find the total $\Delta G$.}{$-10$ kJ/mol}
+\pr{How many phosphates does ADP have?}{two}
+\pr{Which law says that energy is never made or destroyed?}{the first law of thermodynamics}
+\pr{Is building starch from glucose catabolic or anabolic?}{anabolic}
+\pr{In what form does most lost energy leave a living thing?}{heat}
+\pr{Name two molecules that store energy for a long time.}{fat and glycogen (or starch)}
+\pr{What do we call two reactions linked so that one pays for the other?}{coupled}
+\pr{Which reaction can go on without added energy? \opts{$\Delta G=+12$ kJ/mol}{$\Delta G=+30$ kJ/mol}{$\Delta G=+3$ kJ/mol}{$\Delta G=-12$ kJ/mol}}{D}
+\pr{A reaction needs $+45$ kJ/mol. Each ATP gives $-30$ kJ/mol. The least number of ATP that can drive it is \opts{1}{2}{3}{4}}{B. One gives $+15$. Two give $-15$.}
+\pr{ATP gives off energy when \opts{its last phosphate is removed}{a phosphate is added}{it turns into DNA}{its sugar is burned}}{A}
+\pr{Living things stay orderly because they \opts{never lose heat}{make energy from nothing}{take in energy all the time}{do not follow the second law}}{C}
+\pr{Which process is exergonic? \opts{making glucose from \ce{CO2} and water}{breaking glucose down to \ce{CO2} and water}{copying DNA}{building a protein}}{B}
+\pr{With no ATP, a cell first cannot \opts{let water move by osmosis}{pump ions up a gradient}{let \ce{CO2} diffuse out}{let \ce{O2} diffuse in}}{B}
+\pr{Small steps in a pathway help because \opts{less energy is lost as heat at once}{no enzymes are needed}{more matter is made}{the first law is broken}}{A}
+\pr{In the ATP cycle, food energy is used to \opts{turn ATP into fat}{remove phosphate from ATP}{join phosphate to ADP}{break water}}{C}
+\pr{Which statement about ATP is true? \opts{It is the main long-term energy store.}{It is a protein.}{It is found only in animals.}{It is used and rebuilt again and again.}}{D}
+\end{practice}

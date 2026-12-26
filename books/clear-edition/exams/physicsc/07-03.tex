@@ -1,0 +1,91 @@
+\input{exams/physicsc/pc}
+\topic{7.3}{Energy of an Oscillator}
+
+\begin{definitions}
+\defn{Oscillator}{A system that moves back and forth in a regular way.}{}
+\defn{Total energy}{$E=\frac12kA^2$. It stays constant if there is no friction.}{}
+\end{definitions}
+
+\key{$\frac12mv^2+\frac12kx^2=\frac12kA^2=\frac12mv\inb{max}^2$. All the energy is potential at $x=\pm A$ and kinetic at $x=0$. So $v=\pm\omega\sqrt{A^2-x^2}$: use it when you know a position but no time.}
+
+\skill{Speed at a position}
+\fx{A 0.40~kg block on a spring ($k=90$ N/m) is pulled 0.10~m and let go. Find $E$, the greatest speed, and the speed at $x=0.060$ m.}{
+E=\tfrac12kA^2=0.45\un{J} & \dr At the start $K=0$. \lw\\
+\tfrac12mv\inb{max}^2=E & At $x=0$ all of it is kinetic.\\
+v\inb{max}=1.5\un{m/s} & \nm\\
+\tfrac12mv^2=\tfrac12k(A^2-x^2) & \sv\\
+v=\omega\sqrt{A^2-x^2} & $\omega=\sqrt{\frac km}=15$ rad/s\\
+=15(0.080)=1.2\un{m/s} & \ck $x=A$ gives 0 and $x=0$ gives $A\omega=1.5$.}{\begin{tikzpicture}[scale=.9]\grd{0}{4}{0}\fill[pattern=north east lines,pattern color=side](-.15,0)rectangle(0,1);\draw[ln](0,0)--(0,1);\draw[spr](0,.35)--(2.9,.35);\draw[bk](2.9,0)rectangle(3.6,.7);\draw[ld,dashed](1.6,-.55)--(1.6,.9)(3.25,-.55)--(3.25,0);\node[lb] at (1.6,-.75){0};\node[lb] at (3.25,-.75){$A$};\end{tikzpicture}}
+%! 0.45 ~ .45; 1.5 ~ 1.5; 1.2 ~ 1.2
+\ex{Where is the kinetic energy equal to the potential energy?}{
+\tfrac12kx^2=\tfrac12\left(\tfrac12kA^2\right) & Each has half of the total.\\
+x=\pm\frac{A}{\sqrt2}=\pm0.71A & Not at $\frac A2$. There $U=\frac14E$ and $K=\frac34E$.}
+%! 0.71 ~ 1/sqrt(2)
+
+\skill{Energy graphs}
+\fx{The graph shows $U$ of a 2.0~kg object. Its total energy is 9~J. Find $A$, $k$, the greatest speed and the period.}{
+A=3\un{m} & Where $U=E$\\
+\tfrac12k(3)^2=9,\ k=2.0\un{N/m} & \\
+\tfrac12(2.0)v\inb{max}^2=9 & At $x=0$, $K=E$.\\
+v\inb{max}=3.0\un{m/s} & \\
+T=2\pi\sqrt{\frac{2.0}{2.0}}=6.3\un{s} & \ck $v\inb{max}=A\omega=3(1.0)$}{\gr[xmin=-4.2,xmax=4.4,ymin=0,ymax=14,xtick={-3,3},ytick={9},axis y line=middle,axis x line=bottom]{$x$ (m)}{}{\addplot[navy,domain=-3.6:3.6]{x^2};\addplot[orange,dashed,thick,domain=-4:4]{9};\node[lb] at (axis cs:.95,12.6){$U$ (J)};\node[lb] at (axis cs:-1,10){$E$};}}
+%! 2.0 ~ 2; 3.0 ~ 3; 6.3 ~ 2*pi
+\fx{Write $K$ and $U$ as functions of time for $x=A\cos\omega t$. How often does the energy change from one form to the other?}{
+U=\tfrac12kA^2\cos^2\omega t & \\
+K=\tfrac12kA^2\sin^2\omega t & $m\omega^2=k$\\
+K+U=\tfrac12kA^2 & $\cos^2+\sin^2=1$\\
+\text{period of }K:\ \frac T2 & $K$ is greatest twice in each trip.}{\begin{tikzpicture}\begin{axis}[pc,height=4.3cm,xmin=0,xmax=1.1,ymin=0,ymax=1.35,xtick={.5,1},xticklabels={$\frac T2$,$T$},ytick={1},yticklabels={$E$}]\addplot[navy,domain=0:1]{cos(360*x)^2};\addplot[orange,domain=0:1]{sin(360*x)^2};\node[lb] at (axis cs:.5,1.13){$U$};\node[lb] at (axis cs:.25,1.13){$K$};\end{axis}\end{tikzpicture}}
+
+\skill{Changes during the motion}
+\ex{A block of mass $m$ passes $x=0$ at speed $v$ on a spring. A lump of clay with mass $m$ falls straight on it and sticks. Find the new amplitude, with $A$ the old one.}{
+mv=2mv',\ v'=\tfrac v2 & Momentum along the table\\
+\tfrac12kA'^2=\tfrac12(2m)\frac{v^2}{4}=\tfrac14mv^2 & Energy after the hit\\
+A'=\frac{A}{\sqrt2} & Because $\frac12kA^2=\frac12mv^2$}
+\ex{The clay falls when the block is at $x=A$. What changes?}{
+A'=A & The block is at rest there. No kinetic energy is lost.\\
+T'=\sqrt2\,T & The mass is doubled.}
+\ex{A 0.010~kg bullet at 200~m/s stays in a 0.99~kg block on a spring ($k=400$ N/m). Find the amplitude.}{
+v=\frac{0.010(200)}{1.00}=2.0\un{m/s} & The hit: momentum\\
+\tfrac12(1.00)(2.0)^2=\tfrac12(400)A^2 & Then energy\\
+A=0.10\un{m} & }
+%! 2.0 ~ 2; 0.10 ~ .1
+\ex{Friction takes 19\% of the energy of an oscillator in each trip. How does its amplitude change?}{
+E\propto A^2 & \\
+\frac{A'}{A}=\sqrt{0.81}=0.90 & It loses 10\% of its amplitude in each trip.}
+%! 0.90 ~ .9
+\ex{Derive the equation of motion from the energy.}{
+\frac{d}{dt}\left(\tfrac12mv^2+\tfrac12kx^2\right)=0 & $E$ is constant.\\
+mv\frac{dv}{dt}+kxv=0 & Chain rule\\
+m\frac{d^2x}{dt^2}=-kx & Divide by $v$. This way also works for pendulums and rolling objects.}
+\wx{(Exam style) A student says: ``If I double the amplitude, the block has a longer way to go, so the period is longer.'' What is wrong?}{
+The path is twice as long. & True\\
+The speed is also twice as great at each matching point. & $v\inb{max}=A\omega$\\
+The time stays the same. & $T=2\pi\sqrt{m/k}$ has no $A$. The energy is 4 times as great.}
+
+\world{Trampoline, Australia}{person-running}{A 50~kg jumper stands on a trampoline and sinks 0.10~m. Treat it as a spring. Find $k$, and the energy stored when it is pressed 0.50~m.}{$k=\frac{500}{0.10}=5000$ N/m. $U=\frac12(5000)(0.25)=625$ J.}
+%! 5000 ~ 5000; 625 ~ 625
+\storynote{In 1807 Thomas Young of England used the word \emph{energy} for $mv^2$ in a printed lecture. The word is Greek and means activity.}{Car shock absorbers take energy out of the bounce, so that it dies in about one trip.}
+
+\begin{practice}
+\pr{Find $E$ for $k=80$ N/m and $A=0.50$ m.}{10~J}
+\prx{A 5.0~kg mass has that energy at $x=0$. Find its speed.}{2.0~m/s}
+\prx{Find $U$ at $x=0.25$ m for that oscillator.}{2.5~J}
+\prx{Find $K$ there.}{7.5~J}
+\pr{An object has $\omega=10$ rad/s and $A=0.13$ m. Find its speed at $x=0.050$ m.}{1.2~m/s}
+\pr{An object with $\omega=2.0$ rad/s has $v=0.60$ m/s at $x=0.40$ m. Find $A$.}{0.50~m}
+\pr{The energy of an oscillator falls to $\frac14$. What happens to its amplitude?}{it falls to half}
+\pr{At what $x$ is $K=3U$?}{$\pm\frac A2$}
+\pr{A 2.0~kg block at 3.0~m/s runs into a spring ($k=450$ N/m). Find the greatest compression.}{0.20~m}
+\prx{How long is the block in touch with the spring?}{0.21~s}
+\pr{A 1.0~kg cart on a spring has $v\inb{max}=4.0$ m/s. A 1.0~kg brick falls on it at $x=0$. Find the new $v\inb{max}$.}{2.0~m/s}
+%! 10 ~ 10; 2.0 ~ 2; 2.5 ~ 2.5; 7.5 ~ 7.5; 1.2 ~ 1.2; 0.50 ~ .5; 0.20 ~ .2; 0.21 ~ pi*sqrt(2/450); 2.0 ~ 2
+\pr{The amplitude of an oscillator triples. Its energy is \opts{9 times as great}{6 times as great}{3 times as great}{the same}}{A}
+\pr{At $x=\frac A2$ the part of the energy that is kinetic is \opts{$\frac14$}{$\frac34$}{$\frac{\sqrt3}{2}$}{$\frac12$}}{B}
+\pr{At $x=\frac A2$ the speed is \opts{$\frac34v\inb{max}$}{$\frac14v\inb{max}$}{$\frac12v\inb{max}$}{$\frac{\sqrt3}{2}v\inb{max}$}}{D}
+\pr{A graph of $v^2$ against $x^2$ for SHM is a line with slope \opts{$-\omega$}{$A^2$}{$-\omega^2$}{$\omega^2$}}{C. $v^2=\omega^2A^2-\omega^2x^2$.}
+\pr{Two oscillators have equal springs and equal amplitudes, but masses $m$ and $4m$. They have the same \opts{greatest speed}{greatest acceleration}{total energy}{period}}{C}
+\pr{The potential energy is greatest \opts{at $\pm\frac A2$}{at both ends}{at one end only}{at the center}}{B}
+\pr{A mass hangs on a vertical spring. With $y$ measured from equilibrium, $\frac12mv^2+\frac12ky^2$ is constant. The term $\frac12ky^2$ stands for \opts{spring and gravity energy together}{kinetic energy}{gravity energy only}{spring energy only}}{A}
+\pr{The kinetic energy of an oscillator with period $T$ has the period \opts{$\frac T4$}{$2T$}{$T$}{$\frac T2$}}{D}
+\pr{Friction slowly takes energy from an oscillator with a spring. Its period \opts{stays nearly the same}{falls quickly}{grows with each trip}{falls with the amplitude}}{A}
+\end{practice}

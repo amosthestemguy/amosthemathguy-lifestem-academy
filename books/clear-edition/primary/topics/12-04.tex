@@ -1,0 +1,90 @@
+\providecommand{\mqtl}[2]{\begin{tikzpicture}[font=\footnotesize]\xdef\bx{0}\draw[navy,thick] (0,.1)--(0,-.1) node[below] {#1};\foreach \l/\t/\e in {#2}{\pgfmathsetmacro{\nx}{\bx+\l}\draw[navy,thick] (\bx,0)--(\nx,0);\draw[orange,thick,-{Stealth}] (\bx,.12) to[bend left=45] node[midway,above] {\t} (\nx,.12);\draw[navy,thick] (\nx,.1)--(\nx,-.1) node[below] {\e};\xdef\bx{\nx}}\end{tikzpicture}}
+\topic{12.4}{The 24-Hour Clock, Timetables and Time Problems}
+
+\cpa{Point to 3 on a clock. You leave school at this time in the afternoon. The clock went round once by noon. Count on 3 more: 13, 14, 15.}{\clock[1.0]{3}{0}\par\vspace{4pt}3:00 p.m.}{noon is 12:00\par\vspace{7pt}$12+3=15$\par\vspace{7pt}{\large 3:00 p.m. = 15:00}}
+
+\begin{definitions}
+\defn{a.m}{From midnight until noon.}{}
+\defn{p.m}{From noon until midnight.}{}
+\defn{24-hour clock}{The hours are counted from 00 to 23, so we need no a.m. or p.m.}{}
+\defn{Timetable}{A table that shows when buses, trains or lessons start and end.}{}
+\end{definitions}
+
+\key{From 1:00 p.m. on, \textbf{add 12} to the hour. To go back, \textbf{take away 12}. Midnight is 00:00 and noon is 12:00.}
+
+\skill{Change between the two clocks}
+\exfig{Write 7:25 p.m. on the 24-hour clock.}{
+\text{p.m., so add 12} & It is after noon.\\
+7+12=19 & Only the hour changes.\\
+\text{19:25} & Write 4 digits.}{\begin{tikzpicture}[font=\footnotesize]\fill[sky!40] (0,0) rectangle (2.4,.4);\fill[sun!60] (2.4,0) rectangle (4.8,.4);\draw[navy,thick] (0,0) rectangle (4.8,.4);\node at (1.2,.2) {a.m.};\node at (3.2,.2) {p.m.};\foreach \h/\l in {0/00,6/06,12/12,18/18,24/24}\draw[navy] (\h*.2,0)--++(0,-.1) node[below] {\l};\draw[orange,very thick,-{Stealth}] (19.42*.2,1.0) node[above] {19:25}--(19.42*.2,.42);\end{tikzpicture}}
+\exfig{Write 16:40 with a.m. or p.m.}{
+16\text{ is more than }12 & So it is p.m.\\
+16-12=4 & Take away 12.\\
+\text{4:40 p.m.} & }{\clock[1.0]{4}{40}}
+\ex{Write 8:05 a.m., 12:30 a.m. and 12:30 p.m. on the 24-hour clock.}{
+\text{08:05} & Morning: put a 0 in front.\\
+\text{00:30} & 30 minutes after midnight\\
+\text{12:30} & 30 minutes after noon}
+
+\skill{How long does it take?}
+\exfig{A lesson starts at 9:35 and ends at 11:10. How long is it?}{
+\text{9:35 to 10:00: 25 min} & Go to the next hour.\\
+\text{10:00 to 11:00: 1 h} & Whole hours\\
+\text{11:00 to 11:10: 10 min} & Then the rest\\
+\text{1 h 35 min} & $25+10=35$}{\mqtl{9:35}{1.3/25 min/10:00,2/1 h/11:00,1.1/10 min/11:10}}
+\exfig{A bus leaves at 22:15 and arrives at 05:40 the next day. How long is the trip?}{
+\text{22:15 to 24:00: 1 h 45 min} & Go to midnight.\\
+\text{00:00 to 05:40: 5 h 40 min} & After midnight\\
+\text{6 h 85 min} & Add hours and minutes.\\
+\text{7 h 25 min} & 85 min is 1 h 25 min.}{\mqtl{22:15}{1.4/1 h 45/00:00,3.1/5 h 40/05:40}}
+
+\skill{When does it start or end?}
+\exfig{A film starts at 14:50 and lasts 1 h 45 min. When does it end?}{
+\text{14:50 + 1 h = 15:50} & Add the hours.\\
+\text{15:50 + 10 min = 16:00} & Go to the next hour.\\
+\text{16:00 + 35 min = 16:35} & $45-10=35$}{\mqtl{14:50}{2/1 h/15:50,1/10/16:00,1.6/35 min/16:35}}
+\exfig{Ada must be at school at 7:30. The walk is 45 minutes. When must she leave?}{
+\text{7:30 back 30 min: 7:00} & Count back to the hour.\\
+\text{7:00 back 15 min: 6:45} & $45-30=15$}{\mqtl{6:45}{1.6/15 min/7:00,2.6/30 min/7:30}}
+
+\skill{Read a timetable}
+\exfig{How long does Bus B take from Town to Market?}{
+\text{Row Bus B} & Find the row first.\\
+\text{09:15 and 10:05} & Then the two columns\\
+\text{45 min + 5 min = 50 min} & 09:15 to 10:00 to 10:05}{\begin{tikzpicture}[font=\footnotesize]\foreach \r/\A/\B/\C/\D in {0//Town/Park/Market,1/Bus A/08:20/08:45/09:10,2/Bus B/09:15/09:40/10:05,3/Bus C/11:30/11:55/12:20}{\foreach \v [count=\c from 0] in {\A,\B,\C,\D}{\def\kk{white}\ifnum\r=0\def\kk{sky!40}\fi\ifnum\r=2\def\kk{sun!45}\fi\draw[navy,fill=\kk] (\c*1.27,-.5*\r) rectangle ++(1.27,.5);\node at (\c*1.27+.635,-.5*\r+.25) {\v};}}\end{tikzpicture}}
+\ex{Use the same timetable. Musa gets to Town at 9:20. Which bus can he take, and how long does he wait?}{
+\text{Bus C at 11:30} & Bus B left at 09:15.\\
+\text{9:20 to 11:20: 2 h} & Count the hours.\\
+\text{2 h 10 min} & 11:20 to 11:30 is 10 min.}
+
+\skill{Clocks that are wrong}
+\exfig{This clock is 10 minutes fast. What is the real time?}{
+\text{The clock shows 3:25} & Read it first.\\
+\text{3:25 back 10 min = 3:15} & Fast means it is ahead. Take away.}{\clock[1.0]{3}{25}}
+\ex{A clock loses 2 minutes each hour. It is right at 8:00 a.m. What does it show at 2:00 p.m.?}{
+\text{8:00 to 14:00: 6 h} & Count the hours.\\
+6\times 2=12\text{ min} & Minutes lost\\
+\text{1:48 p.m.} & 12 minutes before 2:00}
+
+\sayit{After noon, add 12. Go to the next hour, then go on.}
+\words{\emph{Timetable} is \emph{schedule} in the USA. The 24-hour clock is often called \emph{military time} there.}
+\world{Doha, Qatar}{airplane}{A plane leaves Doha at 22:45. The flight takes 7 h 30 min. What is the time in Doha when it lands?}{22:45 + 1 h 15 min = 24:00, which is 00:00. $7$ h $30$ min $-\ 1$ h $15$ min $=6$ h $15$ min. It lands at 06:15 the next day.}
+\storynote{Sailors once got lost because their clocks went wrong at sea. John Harrison, an English carpenter, made a sea watch. On a trip to Jamaica in 1761 and 1762 it was found to be only about 5 seconds slow after 81 days.}{Satellites carry very exact clocks. Your phone map uses them to find where you are.}
+\helper{Draw the time line for every ``how long'' problem. Usual mistake: working out $11{:}10-9{:}35$ like ordinary numbers. An hour has 60 minutes, not 100.}
+
+\begin{practice}
+\pr{This is in the afternoon. Write it on the 24-hour clock.\par\vspace{3pt}\clock[.95]{5}{10}}{17:10}
+\pr{How long is it from start to end?\par\vspace{3pt}\mqtl{13:20}{1.8/?/14:00,1.8/?/14:40}}{1 h 20 min}
+\pr{9:45 p.m. on the 24-hour clock}{21:45}
+\pr{6:30 a.m. on the 24-hour clock}{06:30}
+\pr{Write 13:05 with a.m. or p.m.}{1:05 p.m.}
+\pr{Write 00:20 with a.m. or p.m.}{12:20 a.m.}
+\pr{How long is it from 10:25 to 12:15?}{1 h 50 min}
+\pr{How long is it from 21:30 to 06:10 the next day?}{8 h 40 min}
+\pr{A match starts at 15:45 and lasts 1 h 50 min. When does it end?}{17:35}
+\pr{A cake must be ready at 4:00 p.m. It bakes for 1 h 25 min. When must it go in the oven?}{2:35 p.m.}
+\pr{Use the bus timetable in Example 8. How long does Bus A take from Town to Park?}{25 min}
+\pr{A watch is 8 minutes slow. It shows 6:55. What is the real time?}{7:03}
+\pr{A school day starts at 8:00. There are 4 lessons of 40 minutes, then a break of 30 minutes. When does the break end?}{11:10}
+\pr{A clock gains 3 minutes each hour. It is right at 9:00 a.m. What does it show at 5:00 p.m.?}{5:24 p.m.}
+\end{practice}

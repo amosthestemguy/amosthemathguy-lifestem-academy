@@ -1,0 +1,95 @@
+\input{vol3/geo-08-09}%
+\topic{49}{Classify Polygons}
+
+\begin{definitions}
+\defn{Polygon}{``A closed two-dimensional figure formed by line segments (sides).''}{Archimedes Standards}
+\defn{Trilateral, quadrilateral, multilateral}{``\ldots\ trilateral figures being those contained by three, quadrilateral those contained by four, and multilateral those contained by more than four straight lines.''}{Euclid, \emph{Elements}, Book I, Def.~19}
+\plain{we name a polygon by its number of sides.}
+\defn{Regular polygon}{A polygon with all sides congruent \textbf{and} all angles congruent.}{}
+\defn{Convex and concave}{Convex: every inside angle is less than $180\degree$. Concave: one or more inside angles are greater than $180\degree$, so a corner points inward.}{}
+\defn{Diagonal}{``A segment joining two nonconsecutive vertices of a polygon \ldots''}{Archimedes Standards}
+\end{definitions}
+\begin{center}\small\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|l|*{9}{c|}}\hline
+\rowcolor{tint}\textbf{Sides}&3&4&5&6&7&8&9&10&12\\\hline
+\textbf{Name}&triangle&\scriptsize quadrilateral&pentagon&hexagon&heptagon&octagon&nonagon&decagon&dodecagon\\\hline
+\end{tabular}\end{center}
+
+\skill{Name and classify}
+\key{Count the sides. Check for a corner that points inward. Regular needs both: equal sides and equal angles.}
+\exfig{Name the polygon. Is it convex or concave? Is it regular?}{
+5\text{ sides: pentagon} & Count the sides.\\
+\text{convex} & No corner points inward.\\
+\text{regular} & All sides and all angles have matching marks.}{\begin{tikzpicture}[gfig]\foreach \i in {0,...,4}{\coordinate(P\i)at(90+72*\i:1.1);}\fill[tint](P0)--(P1)--(P2)--(P3)--(P4)--cycle;\foreach \i/\j/\k in {0/1/2,1/2/3,2/3/4,3/4/0,4/0/1}{\draw[gmark](P\i)--(P\j);\pic[draw=orange,angle radius=2.6mm]{angle=P\k--P\j--P\i};}\end{tikzpicture}}
+\exfig{Name the polygon. Is it convex or concave?}{
+4\text{ sides: quadrilateral} & Count the sides.\\
+\text{concave} & The bottom corner points inward.}{\begin{tikzpicture}[gfig]\draw[fill=tint](0,0)--(1.3,.6)--(2.6,0)--(1.3,1.9)--cycle;\end{tikzpicture}}
+\exfig{Name the polygon. Is it convex or concave?}{
+6\text{ sides: hexagon} & An L shape has 6 sides.\\
+\text{concave} & One inside angle is $270\degree$.}{\begin{tikzpicture}[gfig]\draw[fill=tint](0,0)--(2.4,0)--(2.4,.8)--(.9,.8)--(.9,1.7)--(0,1.7)--cycle;\draw[orange](1.12,.8)arc(0:-270:.22);\end{tikzpicture}}
+\exfig{Is this figure a polygon?}{
+\text{No.} & One side is curved. Every side of a polygon is a segment.}{\begin{tikzpicture}[gfig]\draw[fill=tint](0,0)--(2.2,0)--(2.2,1)arc(0:180:1.1 and .6)--cycle;\end{tikzpicture}}
+\exfig{Is the rhombus regular?}{
+\text{sides: all equal} & All four have one tick mark.\\
+\text{angles: }70\degree\neq 110\degree & Not all equal.\\
+\text{not regular} & Regular needs both.}{\begin{tikzpicture}[gfig]\coordinate(A)at(0,0);\coordinate(B)at(1.7,0);\coordinate(D)at(70:1.7);\coordinate(C)at($(B)+(D)$);\draw[gmark](A)--(B);\draw[gmark](B)--(C);\draw[gmark](C)--(D);\draw[gmark](D)--(A);\node[black,font=\scriptsize] at (35:.42){$70\degree$};\node[black,font=\scriptsize] at ($(B)+(125:.36)$){$110\degree$};\end{tikzpicture}}
+\exfig{Is a square regular?}{
+\text{sides: all equal} & \\
+\text{angles: all }90\degree & \\
+\text{regular} & Both are true.}{\begin{tikzpicture}[gfig]\coordinate(A)at(0,0);\coordinate(B)at(1.4,0);\coordinate(C)at(1.4,1.4);\coordinate(D)at(0,1.4);\draw[gmark](A)--(B);\draw[gmark](B)--(C);\draw[gmark](C)--(D);\draw[gmark](D)--(A);\pic[gsq]{right angle=B--A--D};\pic[gsq]{right angle=C--B--A};\pic[gsq]{right angle=D--C--B};\pic[gsq]{right angle=A--D--C};\end{tikzpicture}}
+
+\skill{Sides and perimeter of a regular polygon}
+\key{All the sides are equal. \; Perimeter $=$ (number of sides) $\times$ (side length).}
+\ex{A regular hexagon has side 6. Find the perimeter.}{
+P=6\times 6=36 & 6 sides, each 6.}
+\ex{A regular octagon has perimeter $72$ cm. Find the side length.}{
+72\div 8=9\text{ cm} & 8 equal sides share 72 cm.}
+\ex{A regular pentagon has sides $3x-4$ and $2x+7$. Find $x$, the side, and the perimeter.}{
+3x-4=2x+7 & All the sides are equal.\\
+x=11 & Subtract $2x$. Add 4.\\
+3(11)-4=29 & Side length. Check: $2(11)+7=29$\\
+P=5\times 29=145 & 5 sides}
+\ex{A regular polygon has sides $2x+5$ and $4x-7$. Find $x$ and the side length.}{
+2x+5=4x-7 & All the sides are equal.\\
+12=2x,\quad x=6 & \\
+2(6)+5=17 & Check: $4(6)-7=17$}
+\ex{A stop sign is a regular octagon. Each side is 12.5 in. Find the perimeter.}{
+P=8\times 12.5=100\text{ in.} & 8 sides, each 12.5 in.}
+
+\skill{Diagonals}
+\key{A polygon with $n$ sides has $\frac{n(n-3)}{2}$ diagonals. Each vertex has $n-3$ diagonals. Divide by 2 because each one is counted from both ends.}
+\exfig{How many diagonals does a pentagon have?}{
+\up\dfrac{n(n-3)}{2}=\dfrac{5(5-3)}{2} & $n=5$\\
+\up=\dfrac{10}{2}=5 & Count them in the picture: 5.}{\begin{tikzpicture}[gfig]\foreach \i in {0,...,4}{\coordinate(P\i)at(90+72*\i:1.2);}\draw[fill=tint](P0)--(P1)--(P2)--(P3)--(P4)--cycle;\foreach \i/\j in {0/2,2/4,4/1,1/3,3/0}{\draw[orange](P\i)--(P\j);}\end{tikzpicture}}
+\ex{How many diagonals does a decagon have?}{
+\up\dfrac{10(10-3)}{2}=\dfrac{70}{2}=35 & $n=10$}
+\ex{How many diagonals does an octagon have?}{
+\up\dfrac{8(8-3)}{2}=\dfrac{40}{2}=20 & $n=8$}
+\ex{A polygon has 9 diagonals. How many sides does it have?}{
+\up\dfrac{n(n-3)}{2}=9 & \\
+n^2-3n=18 & Multiply by 2.\\
+n^2-3n-18=0 & \\
+(n-6)(n+3)=0 & Factor.\\
+n=6 & Sides cannot be negative.}
+\ex{A student says a heptagon has $7(7-3)=28$ diagonals. What is wrong?}{
+28\div 2=14 & Each diagonal was counted two times.}
+\ex{A polygon has 15 sides. How many diagonals start at one vertex?}{
+15-3=12 & Not to itself. Not to its two neighbors.}
+
+\story{vol3/08-049}{Volume 3, entry 49}
+\begin{practice}
+\pr{Name the polygon with 7 sides.}{heptagon}
+\pr{Name the polygon with 12 sides.}{dodecagon}
+\pr{Name the polygon. Convex or concave?\prfig{\gpoly{8}{1}{22.5}}}{octagon; convex}
+\pr{Name the polygon. Convex or concave?\prfig{\begin{tikzpicture}[gfig]\draw[fill=tint](0,0)--(1.2,.5)--(2.4,0)--(2.4,1.5)--(0,1.5)--cycle;\end{tikzpicture}}}{pentagon; concave}
+\pr{Is this figure a polygon? Why?\prfig{\begin{tikzpicture}[gfig]\draw(0,1)--(0,0)--(2,0)--(2.4,1.2)--(1,1.4);\end{tikzpicture}}}{No. It is not closed.}
+\pr{A rectangle is 8 cm by 3 cm. Is it regular? Why?}{No. The angles are equal but the sides are not.}
+\pr{A regular decagon has side 7 in. Find the perimeter.}{70 in.}
+\pr{A regular hexagon has perimeter 9.6 m. Find the side length.}{1.6 m}
+\pr{A regular triangle has sides $5x-2$ and $3x+8$. Find $x$ and the perimeter.}{$x=5$; side 23; perimeter 69}
+\pr{A regular hexagon has sides $4x+1$ and $6x-9$. Find $x$ and the perimeter.}{$x=5$; side 21; perimeter 126}
+\pr{How many diagonals does a hexagon have?}{9}
+\pr{How many diagonals does a dodecagon have?}{54}
+\pr{How many diagonals does a triangle have?}{0}
+\pr{A polygon has 35 diagonals. How many sides does it have?}{10}
+\end{practice}

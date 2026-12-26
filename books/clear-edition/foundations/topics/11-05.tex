@@ -1,0 +1,93 @@
+\input{foundations/geo11}
+\topic{11.5}{Quadrilaterals}
+
+\begin{definitions}
+\defn{Quadrilateral}{``A 2-dimensional polygon with four sides.''}{Archimedes Standards}
+\defn{Diagonal}{``A segment joining two nonconsecutive vertices of a polygon or polyhedron.'' In a quadrilateral it joins opposite corners.}{Archimedes Standards}
+\defn{Bisect}{To cut into two equal parts.}{}
+\end{definitions}
+
+\key{Name the shape first. Then use its facts to find missing sides and angles.}
+
+\begin{center}\small
+\newcommand{\qk}[3]{\begin{minipage}[t]{.325\linewidth}\centering\begin{tikzpicture}[g]\useasboundingbox(-1.6,-.85)rectangle(1.6,.95);#1\end{tikzpicture}\\[1pt]\textbf{\color{navy}#2}\\\parbox[t]{.95\linewidth}{\raggedright #3}\end{minipage}\hfill}%
+\newcommand{\dg}[2]{\draw[orange!70,line width=.4pt](#1)--(#2);}%
+\newcommand{\four}[4]{\coordinate(A)at(#1);\coordinate(B)at(#2);\coordinate(C)at(#3);\coordinate(D)at(#4);\dg{A}{C}\dg{B}{D}\draw[navy](A)--(B)--(C)--(D)--cycle;}%
+\qk{\four{-1.5,-.6}{.8,-.6}{1.5,.6}{-.8,.6}\path[gpar](A)--(B);\path[gpar](D)--(C);\path[gparr](A)--(D);\path[gparr](B)--(C);}{Parallelogram}{Opposite sides are parallel and equal. Opposite angles are equal. Diagonals bisect each other.}%
+\qk{\four{-1.2,-.6}{1.2,-.6}{1.2,.6}{-1.2,.6}\gsq{A}{0}\gsq{B}{90}\gsq{C}{180}\gsq{D}{270}\path[gt1](A)--(B);\path[gt1](C)--(D);\path[gt2](A)--(D);\path[gt2](B)--(C);}{Rectangle}{A parallelogram with 4 right angles. Its diagonals are equal.}%
+\qk{\four{-1.35,0}{0,-.8}{1.35,0}{0,.8}\path[gt1](A)--(B);\path[gt1](B)--(C);\path[gt1](C)--(D);\path[gt1](D)--(A);\coordinate(M)at(0,0);\gsq{M}{0}}{Rhombus}{A parallelogram with 4 equal sides. Its diagonals cross at $90°$ and bisect its angles.}\par\vspace{8pt}
+\qk{\four{-.75,-.75}{.75,-.75}{.75,.75}{-.75,.75}\gsq{A}{0}\gsq{B}{90}\gsq{C}{180}\gsq{D}{270}\path[gt1](A)--(B);\path[gt1](B)--(C);\path[gt1](C)--(D);\path[gt1](D)--(A);}{Square}{4 equal sides and 4 right angles. It is a rectangle and a rhombus.}%
+\qk{\four{-.8,.2}{0,-.85}{.8,.2}{0,.8}\path[gt1](D)--(A);\path[gt1](D)--(C);\path[gt2](A)--(B);\path[gt2](B)--(C);\coordinate(M)at(0,.2);\gsq{M}{270}}{Kite}{Two pairs of equal sides, next to each other. One pair of equal angles. Diagonals cross at $90°$.}%
+\qk{\coordinate(A)at(-1.5,-.6);\coordinate(B)at(1.3,-.6);\coordinate(C)at(.7,.6);\coordinate(D)at(-.8,.6);\draw[navy](A)--(B)--(C)--(D)--cycle;\path[gpar](A)--(B);\path[gpar](D)--(C);}{Trapezoid}{One pair of parallel sides. The two angles on each slanted side add to $180°$.}
+\end{center}
+
+\words{Trapezoid = trapezium.}
+
+\skill{Name the shape}
+\ex{A shape has 4 equal sides but no right angles. Name it.}{
+\text{4 equal sides} & A rhombus or a square.\\
+\text{no right angles} & Not a square.\\
+\text{rhombus} & 4 equal sides}
+\ex{Is a square a rectangle? Is every rectangle a square?}{
+\text{A square is a rectangle.} & It has 4 right angles.\\
+\text{Not every rectangle is a square.} & 5 cm by 3 cm: the sides are not all equal.}
+\ex{The diagonals of a shape are equal, bisect each other and cross at $90°$. Name the shape.}{
+\text{bisect each other} & Parallelogram.\\
+\text{and equal} & Rectangle.\\
+\text{and cross at }90° & Also a rhombus. So it is a \textbf{square}.}
+
+\skill{Find the angles}
+\exfig{$ABCD$ is a parallelogram. Find angles $B$, $C$ and $D$.}{
+B=180-65=115° & Angles next to each other add to $180°$.\\
+C=65° & Opposite angle $A$: equal.\\
+D=115° & Opposite angle $B$: equal.}{\begin{tikzpicture}[g]\coordinate(A)at(0,0);\coordinate(B)at(3,0);\coordinate(D)at(65:1.7);\coordinate(C)at($(B)+(D)$);\draw[navy](A)--(B)--(C)--(D)--cycle;\path[gpar](A)--(B);\path[gpar](D)--(C);\path[gparr](A)--(D);\path[gparr](B)--(C);\garc{A}{0}{65}{.3}{.78}{$65°$}\node[below left,inner sep=1.5pt]at(A){$A$};\node[below right,inner sep=1.5pt]at(B){$B$};\node[above right,inner sep=1.5pt]at(C){$C$};\node[above left,inner sep=1.5pt]at(D){$D$};\end{tikzpicture}}
+\exfig{A trapezoid has $AB$ parallel to $DC$. Find angle $D$.}{
+72+D=180 & Both on slanted side $AD$.\\
+D=108° & Subtract 72.}{\begin{tikzpicture}[g]\coordinate(A)at(0,0);\coordinate(B)at(3.4,0);\coordinate(D)at(72:1.6);\coordinate(C)at(2.4,{1.6*sin(72)});\draw[navy](A)--(B)--(C)--(D)--cycle;\path[gpar](A)--(B);\path[gpar](D)--(C);\garc{A}{0}{72}{.3}{.75}{$72°$}\garc{D}{-108}{0}{.22}{.45}{}\node[below left,inner sep=1.5pt]at(A){$A$};\node[below right,inner sep=1.5pt]at(B){$B$};\node[above right,inner sep=1.5pt]at(C){$C$};\node[above left,inner sep=1.5pt]at(D){$D$};\end{tikzpicture}}
+\exfig{$PQRS$ is a kite. Find angles $S$ and $R$.}{
+S=100° & Equal to angle $Q$.\\
+70+100+100+R=360 & Four angles add to $360°$.\\
+R=90° & Subtract 270.}{\begin{tikzpicture}[g]\coordinate(P)at(0,0);\coordinate(Q)at(35:1.9);\coordinate(S)at(-35:1.9);\pgfmathsetmacro\kr{1.9*cos(35)+1.9*sin(35)}\coordinate(R)at(\kr,0);\draw[navy](P)--(Q)--(R)--(S)--cycle;\path[gt1](P)--(Q);\path[gt1](P)--(S);\path[gt2](Q)--(R);\path[gt2](R)--(S);\garc{P}{-35}{35}{.3}{.75}{$70°$}\garc{Q}{215}{315}{.25}{.6}{$100°$}\node[left]at(P){$P$};\node[above]at(Q){$Q$};\node[right]at(R){$R$};\node[below]at(S){$S$};\end{tikzpicture}}
+\ex{Two angles next to each other in a parallelogram are $(3y+10)°$ and $(2y+20)°$. Find $y$ and all four angles.}{
+(3y+10)+(2y+20)=180 & Next to each other: add to $180°$.\\
+5y=150,\quad y=30 & Subtract 30. Divide by 5.\\
+100°,\ 80°,\ 100°,\ 80° & $3(30)+10=100$, $2(30)+20=80$}
+
+\skill{Find the lengths}
+\exfig{A rhombus has sides of 7 cm and an angle of $70°$. Find its perimeter, its other angles, and $x$.}{
+4\times7=28\text{ cm} & Four equal sides.\\
+180-70=110° & The angles are $70°$, $110°$, $70°$, $110°$.\\
+x=70\div2=35 & The diagonal bisects the angle.}{\begin{tikzpicture}[g]\coordinate(A)at(0,0);\coordinate(B)at(-35:1.9);\coordinate(D)at(35:1.9);\coordinate(C)at($(B)+(D)$);\draw[orange](A)--(C);\draw[navy](A)--(B)--(C)--(D)--cycle;\garc{A}{0}{35}{.6}{1.1}{$x°$}\garc{C}{145}{215}{.3}{.4}{}\node[right]at(C){$70°$};\node[above left,inner sep=1.5pt]at($(A)!.5!(D)$){7 cm};\end{tikzpicture}}
+\ex{One diagonal of a rectangle is 13 cm. How long is the other?}{
+13\text{ cm} & The diagonals of a rectangle are equal.}
+
+\skill{Quadrilaterals on a grid and in a circle}
+\exfig{Show that $A(1,1)$, $B(5,2)$, $C(6,5)$, $D(2,4)$ is a parallelogram.}{
+\left(\tfrac{1+6}{2},\tfrac{1+5}{2}\right)=(3.5,\,3) & Middle of $AC$: average the $x$'s and the $y$'s.\\
+\left(\tfrac{5+2}{2},\tfrac{2+4}{2}\right)=(3.5,\,3) & Middle of $BD$.\\
+\text{same middle} & The diagonals bisect each other, so it is a parallelogram.}{\begin{tikzpicture}[g,scale=.55]\draw[rulec](0,0)grid(7,6);\draw[-Stealth](0,0)--(7.3,0);\draw[-Stealth](0,0)--(0,6.3);\foreach \i in {2,4,6}{\node[below,font=\scriptsize]at(\i,0){\i};\node[left,font=\scriptsize]at(0,\i){\i};}\draw[orange](1,1)--(6,5)(5,2)--(2,4);\draw[navy](1,1)--(5,2)--(6,5)--(2,4)--cycle;\fill[orange](3.5,3)circle(2.6pt);\node[below]at(1,1){$A$};\node[below]at(5,2){$B$};\node[above]at(6,5){$C$};\node[above]at(2,4){$D$};\end{tikzpicture}}
+\exfig{The four corners of $PQRS$ are on a circle. Find angles $R$ and $S$.}{
+\text{opposite angles add to }180° & True when all 4 corners are on a circle.\\
+R=180-112=68° & Opposite $P$.\\
+S=180-75=105° & Opposite $Q$.}{\begin{tikzpicture}[g]\coordinate(P)at(120:1.4);\coordinate(Q)at(-140:1.4);\coordinate(R)at(-16:1.4);\coordinate(S)at(70:1.4);\draw[side](0,0)circle(1.4);\draw[navy](P)--(Q)--(R)--(S)--cycle;\node[above left,inner sep=1.5pt]at(P){$P$};\node[below left,inner sep=1.5pt]at(Q){$Q$};\node[right]at(R){$R$};\node[above right,inner sep=1.5pt]at(S){$S$};\node at($(P)+(-50:.6)$){$112°$};\node at($(Q)+(38:.85)$){$75°$};\end{tikzpicture}}
+
+\world{Ahmedabad, India}{kite}{Every January thousands of kites fill the sky over this city. Ravi's kite has a $90°$ angle at the top and a $50°$ angle at the bottom. The two side angles are equal. How big is each one?}{The four angles add to $360°$. $360-90-50=220$, and $220\div2=110°$ each.}
+\story{vol3/15-095}{Volume 3, entry 95}
+
+\begin{practice}
+\pr{Which quadrilateral has one pair of parallel sides?}{trapezoid}
+\pr{Which special quadrilaterals always have 4 right angles?}{rectangle and square}
+\pr{Is a square a rhombus? Why?}{Yes. It has 4 equal sides.}
+\pr{Which have diagonals that cross at $90°$: rectangle, rhombus, square, kite?}{rhombus, square, kite}
+\pr{One angle of a parallelogram is $48°$. Find the other three.}{$132°$, $48°$, $132°$}
+\pr{Find the perimeter of a rhombus with sides of 6.5 cm.}{26 cm}
+\pr{A parallelogram has sides of 8 cm and 5 cm. Find its perimeter.}{26 cm}
+\pr{A kite has angles of $120°$, $120°$ and $50°$. Find the fourth angle.}{$70°$}
+\pr{A rhombus has an angle of $64°$. Find the angle between a side and the diagonal from that corner.}{$32°$}
+\pr{One angle of a rhombus is 3 times another. Find all four.}{$45°$, $135°$, $45°$, $135°$}
+\pr{A kite has two equal angles of $x°$. The other two are $80°$ and $60°$. Find $x$.}{$x=110$}
+\pr{In a parallelogram, two opposite angles are $(5x-20)°$ and $(3x+40)°$. Find $x$ and all four angles.}{$x=30$; $130°$, $50°$, $130°$, $50°$}
+\pr{Four corners of a shape are on a circle. Two angles next to each other are $80°$ and $95°$. Find the angles opposite them.}{$100°$ and $85°$}
+\pr{Is $A(0,0)$, $B(4,1)$, $C(5,4)$, $D(1,3)$ a parallelogram? Use the middles of $AC$ and $BD$.}{Yes. Both middles are $(2.5,\,2)$.}
+\pr{A carpenter makes a window frame with 4 sides. The opposite sides are equal and the two diagonals are both 150 cm. What shape is the frame?}{a rectangle}
+\end{practice}

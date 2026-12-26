@@ -1,0 +1,99 @@
+\providecommand{\fs}{\rule[-10pt]{0pt}{27pt}}
+% \piechart{percent/color/label,...}: sectors drawn to scale, clockwise from the top
+\def\piechart#1{\begin{tikzpicture}\xdef\piecum{90}\foreach \p/\c/\t in {#1}{\pgfmathsetmacro\pieend{\piecum-3.6*\p}\pgfmathsetmacro\piemid{\piecum-1.8*\p}\draw[navy,thick,fill=\c] (0,0)--(\piecum:2.1) arc[start angle=\piecum,end angle=\pieend,radius=2.1]--cycle;\node[align=center,font=\scriptsize] at (\piemid:1.3){\t};\xdef\piecum{\pieend}}\end{tikzpicture}}
+\topic{7.6}{Pie Charts}
+
+\begin{definitions}
+\defn{Circle}{``A 2-dimensional shape that is perfectly round made up of the set of all points equidistant from a fixed point called the center.''}{Archimedes Standards}
+\defn{Sector}{``A sector of a circle is the figure which, when an angle is constructed at the center of the circle, is contained by the straight lines containing the angle and the circumference cut off by them.''}{Euclid, \emph{Elements}, Book III, Def.~10}
+\plain{a sector is a slice of the circle.}
+\defn{Central angle}{The angle of a sector at the center of the circle.}{}
+\defn{Pie chart (circle graph)}{A circle cut into sectors. The circle is the whole. Each sector is one part of the whole.}{}
+\end{definitions}
+
+\key{The whole circle is $100\%$ and $360\degree$.\\[2pt]
+$\text{central angle}=\text{percent}\times 360\degree$ \qquad $\text{percent}=\dfrac{\text{central angle}}{360\degree}$ \qquad $\text{amount}=\text{percent}\times\text{total}$}
+
+\skill{Percent to central angle}
+\ex{A sector is $35\%$ of a circle. Find its central angle.}{
+35\%=0.35 & Write the percent as a decimal.\\
+0.35\times 360\degree=126\degree & Multiply by $360\degree$.}
+\ex{A sector is $25\%$ of a circle. Find its central angle.}{
+0.25\times 360\degree=90\degree & A quarter of the circle.}
+\ex{A sector is $15\%$ of a circle. Find its central angle.}{
+0.15\times 360\degree=54\degree & percent $\times\;360\degree$}
+
+\skill{Central angle to percent}
+\ex{A sector has a central angle of $72\degree$. What percent of the circle is it?}{
+\fs \frac{72}{360}=0.20 & Divide by $360\degree$.\\
+0.20=20\% & Write the decimal as a percent.}
+\ex{A sector has a central angle of $54\degree$. What percent of the circle is it?}{
+\fs \frac{54}{360}=0.15=15\% & angle $\div\;360\degree$}
+\ex{A sector has a central angle of $45\degree$. What percent of the circle is it?}{
+\fs \frac{45}{360}=0.125=12.5\% & angle $\div\;360\degree$}
+
+\skill{Reading a pie chart}
+\exfig{A family spends \$2{,}400 each month. How much is spent on each part?}{
+\text{Rent: } 0.35\times 2{,}400=\$840 & percent $\times$ total\\
+\text{Food: } 0.20\times 2{,}400=\$480 & 20\% is 0.20.\\
+\text{Travel: } 0.15\times 2{,}400=\$360 & 15\% is 0.15.\\
+\text{Other: } 0.30\times 2{,}400=\$720 & 30\% is 0.30.\\
+840+480+360+720=2{,}400 & Check: the parts add up to the total.}{\piechart{35/navy!22/{Rent\\35\%},20/orange!35/{Food\\20\%},15/navy!8/{Travel\\15\%},30/orange!14/{Other\\30\%}}}
+\exfig{300 students chose a favorite sport. How many chose each sport?}{
+\text{Soccer: } 0.40\times 300=120 & percent $\times$ total\\
+\text{Basketball: } 0.25\times 300=75 & 25\% is 0.25.\\
+\text{Tennis: } 0.20\times 300=60 & 20\% is 0.20.\\
+\text{Other: } 0.15\times 300=45 & 15\% is 0.15.\\
+120+75+60+45=300 & Check.}{\piechart{40/navy!22/{Soccer\\40\%},25/orange!35/{Basketball\\25\%},20/navy!8/{Tennis\\20\%},15/orange!14/{Other\\15\%}}}
+\ex{Find the central angle of each sector in the sports chart.}{
+\text{Soccer: } 0.40\times 360\degree=144\degree & percent $\times\;360\degree$\\
+\text{Basketball: } 0.25\times 360\degree=90\degree & \\
+\text{Tennis: } 0.20\times 360\degree=72\degree & \\
+\text{Other: } 0.15\times 360\degree=54\degree & Check: $144+90+72+54=360$}
+\ex{A pie chart shows 1{,}200 votes. One sector is $90\degree$. How many votes is that?}{
+\fs \frac{90}{360}=0.25 & First find the percent: 25\%.\\
+0.25\times 1{,}200=300\text{ votes} & percent $\times$ total}
+\ex{A $45\degree$ sector stands for 30 people. How many people are in the whole circle?}{
+\fs \frac{45}{360}=0.125 & The sector is 12.5\% of the circle.\\
+\fs \frac{30}{0.125}=240\text{ people} & part $\div$ percent $=$ whole}
+
+\skill{Making a pie chart}
+\key{$\text{central angle}=\dfrac{\text{amount}}{\text{total}}\times 360\degree$. \; Draw each angle with a protractor. The angles must add up to $360\degree$.}
+\exfig{40 students chose a trip: museum 16, zoo 12, aquarium 8, farm 4. Make a pie chart.}{
+\text{Museum: } \tfrac{16}{40}\times 360\degree=144\degree & amount over total, times $360\degree$\\
+\text{Zoo: } \tfrac{12}{40}\times 360\degree=108\degree & 12 out of 40\\
+\text{Aquarium: } \tfrac{8}{40}\times 360\degree=72\degree & 8 out of 40\\
+\text{Farm: } \tfrac{4}{40}\times 360\degree=36\degree & 4 out of 40\\
+144+108+72+36=360 & Check.}{\piechart{40/navy!22/{Museum\\$144\degree$},30/orange!35/{Zoo\\$108\degree$},20/navy!8/{Aquarium\\$72\degree$},10/orange!14/{Farm\\$36\degree$}}}
+\exfig{200 students chose a sport: soccer 70, basketball 50, swimming 40, other 40. Make a pie chart.}{
+\text{Soccer: } \tfrac{70}{200}\times 360\degree=126\degree & amount over total, times $360\degree$\\
+\text{Basketball: } \tfrac{50}{200}\times 360\degree=90\degree & 50 out of 200\\
+\text{Swimming: } \tfrac{40}{200}\times 360\degree=72\degree & 40 out of 200\\
+\text{Other: } \tfrac{40}{200}\times 360\degree=72\degree & 40 out of 200\\
+126+90+72+72=360 & Check.}{\piechart{35/navy!22/{Soccer\\$126\degree$},25/orange!35/{Basketball\\$90\degree$},20/navy!8/{Swimming\\$72\degree$},20/orange!14/{Other\\$72\degree$}}}
+\exfig{A \$500 budget has food \$200, fun \$150, and savings \$150. Make a pie chart.}{
+\text{Food: } \tfrac{200}{500}\times 360\degree=144\degree & amount over total, times $360\degree$\\
+\text{Fun: } \tfrac{150}{500}\times 360\degree=108\degree & \\
+\text{Savings: } \tfrac{150}{500}\times 360\degree=108\degree & \\
+144+108+108=360 & Check.}{\piechart{40/navy!22/{Food\\$144\degree$},30/orange!35/{Fun\\$108\degree$},30/navy!8/{Savings\\$108\degree$}}}
+
+\story{vol1/07-06}{Volume 1, entry 7.6}
+\begin{practice}
+\pr{A sector is $10\%$ of a circle. Find its central angle.}{$36\degree$}
+\pr{A sector is $45\%$ of a circle. Find its central angle.}{$162\degree$}
+\pr{A sector is $12.5\%$ of a circle. Find its central angle.}{$45\degree$}
+\pr{A $180\degree$ sector is what percent of the circle?}{50\%}
+\pr{A $270\degree$ sector is what percent of the circle?}{75\%}
+\pr{A $126\degree$ sector is what percent of the circle?}{35\%}
+\pr{600 people were surveyed. One sector is $54\degree$. How many people is that?}{90 people}
+\pr{A $60\degree$ sector stands for 25 people. How many people are in the whole circle?}{150 people}
+\pr{24 students: 10 walk, 8 take the bus, 6 come by car. Find each central angle.}{walk $150\degree$, bus $120\degree$, car $90\degree$}
+\pr{A sector stands for 54 people out of 300. Find its central angle.}{$64.8\degree$}
+\pr{90 of 360 people chose red. Find the percent and the central angle.}{25\%, $90\degree$}
+\pr{Two sectors measure $120\degree$ and $60\degree$. Together they are what percent of the circle?}{50\%}
+\pr{Three sectors fill a circle in the ratio $1:2:3$. Find the three angles.}{$60\degree,\ 120\degree,\ 180\degree$}
+\pr{A library has 800 books. How many books are in each group?
+
+\smallskip\centering\piechart{45/navy!22/{Fiction\\45\%},25/orange!35/{History\\25\%},20/navy!8/{Science\\20\%},10/orange!14/{Art\\10\%}}}{fiction 360, history 200, science 160, art 80}
+\pr{Find the central angle of each sector in the library chart.}{fiction $162\degree$, history $90\degree$, science $72\degree$, art $36\degree$}
+\end{practice}

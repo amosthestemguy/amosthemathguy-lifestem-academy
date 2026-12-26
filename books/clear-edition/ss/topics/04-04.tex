@@ -1,0 +1,91 @@
+\topic{4.4}{Completing the Square}
+
+\begin{definitions}
+\defn{Perfect square}{An expression that is a bracket squared, such as $x^2+10x+25=(x+5)^2$.}{}
+\defn{Completing the square}{Adding the number that turns $x^2+bx$ into a perfect square.}{}
+\defn{Least value (minimum)}{The smallest value an expression can have. A square is never less than 0.}{}
+\end{definitions}
+
+\key{Halve the number with $x$. Square it. Add it. \quad $x^2+bx+\left(\dfrac b2\right)^2=\left(x+\dfrac b2\right)^2$}
+
+\skill{What must be added?}
+\exfig{What must be added to $x^2+10x$ to make a perfect square?}{
+10\div 2=5 & Halve the number with $x$.\\
+5^2=25 & Square it. Add 25.\\
+x^2+10x+25=(x+5)^2 & The picture shows $x^2$, two strips $5x$, and the missing corner 25.}{\begin{tikzpicture}[font=\small,scale=.95]\draw[navy,thick,fill=tint] (0,0) rectangle (1.9,1.9);\draw[navy,thick,fill=tint] (1.9,0) rectangle (2.9,1.9);\draw[navy,thick,fill=tint] (0,1.9) rectangle (1.9,2.9);\draw[orange,dashed,very thick] (1.9,1.9) rectangle (2.9,2.9);\node at (.95,.95) {$x^2$};\node at (2.4,.95) {$5x$};\node at (.95,2.4) {$5x$};\node at (2.4,2.4) {25};\node[below] at (.95,0) {$x$};\node[below] at (2.4,0) {5};\node[left] at (0,.95) {$x$};\node[left] at (0,2.4) {5};\end{tikzpicture}}
+\ex{What must be added to $x^2-7x$ to make a perfect square?}{
+\rule[-12pt]{0pt}{30pt}\left(-\dfrac72\right)^2=\dfrac{49}{4} & Halve $-7$, then square. The answer is always positive.\\
+\rule[-12pt]{0pt}{30pt}x^2-7x+\dfrac{49}{4}=\left(x-\dfrac72\right)^2 & }
+\ex{(JAMB style) $x^2-12x+k$ is a perfect square. Find $k$.}{
+k=(-6)^2=36 & }
+
+\skill{Solve by completing the square}
+\ex{Solve $x^2+8x-9=0$ by completing the square.}{
+x^2+8x=9 & Move the number to the right.\\
+x^2+8x+16=9+16 & Half of 8 is 4, and $4^2=16$. Add 16 to \textbf{both} sides.\\
+(x+4)^2=25 & Write the left side as a square.\\
+x+4=\pm5 & Take the square root. Remember $\pm$.\\
+x=1\text{ or }x=-9 & $-4+5$ and $-4-5$}
+\ex{Solve $x^2-6x-2=0$. Leave surds in your answer.}{
+x^2-6x+9=2+9 & Half of $-6$ is $-3$, and $(-3)^2=9$.\\
+(x-3)^2=11 & \\
+x-3=\pm\sqrt{11} & 11 is not a perfect square, so keep the surd.\\
+x=3\pm\sqrt{11} & Two answers: $3+\sqrt{11}$ and $3-\sqrt{11}$}
+\ex{Solve $x^2+3x+1=0$. Leave surds in your answer.}{
+\rule[-12pt]{0pt}{30pt}x^2+3x+\dfrac94=-1+\dfrac94 & Half of 3 is $\frac32$. Its square is $\frac94$.\\
+\rule[-12pt]{0pt}{30pt}\left(x+\dfrac32\right)^2=\dfrac54 & \\
+\rule[-12pt]{0pt}{30pt}x=\dfrac{-3\pm\sqrt5}{2} & $\sqrt{\frac54}=\frac{\sqrt5}{2}$}
+\key{If the number with $x^2$ is not 1, divide every term by it first.}
+\ex{Solve $2x^2-8x+3=0$. Leave surds in your answer.}{
+\rule[-12pt]{0pt}{30pt}x^2-4x=-\dfrac32 & Divide by 2 and move the number.\\
+\rule[-12pt]{0pt}{30pt}(x-2)^2=-\dfrac32+4=\dfrac52 & Add 4 to both sides.\\
+\rule[-12pt]{0pt}{30pt}x=2\pm\sqrt{\dfrac52}=2\pm\dfrac{\sqrt{10}}{2} & Rationalise: $\sqrt{\frac52}=\sqrt{\frac{10}{4}}$}
+\ex{(WAEC style) Solve $3x^2+6x-2=0$ by completing the square. Give answers to 2 decimal places.}{
+\rule[-12pt]{0pt}{30pt}x^2+2x=\dfrac23 & Divide by 3.\\
+\rule[-12pt]{0pt}{30pt}(x+1)^2=\dfrac23+1=\dfrac53 & Add 1 to both sides.\\
+x+1=\pm1.291 & $\sqrt{1.6667}=1.291$\\
+x=0.29\text{ or }x=-2.29 & }
+
+\skill{Write as $(x+p)^2+q$ and find the least value}
+\exfig{Write $x^2-8x+19$ as $(x+p)^2+q$. Find its least value.}{
+x^2-8x+16-16+19 & Add 16 and take away 16, so nothing changes.\\
+=(x-4)^2+3 & \\
+\text{least value }3 & The square is never below 0. It is 0 when $x=4$.}{\begin{tikzpicture}\begin{axis}[ctc,width=5.4cm,height=4.8cm,xmin=-.9,xmax=8,ymin=-1.4,ymax=13,xtick={2,4,6},ytick={3,6,9,12}]
+\addplot[domain=0.95:7.05]{x^2-8*x+19};\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates{(4,3)};\node[font=\scriptsize,above] at (axis cs:4,3.6){$(4,3)$};\end{axis}\end{tikzpicture}}
+\ex{Write $2x^2+12x+11$ as $a(x+p)^2+q$. Find its least value.}{
+2(x^2+6x)+11 & Take 2 out of the $x$ terms only.\\
+=2[(x+3)^2-9]+11 & \\
+=2(x+3)^2-7 & $2\times-9+11=-7$\\
+\text{least value }{-}7 & When $x=-3$}
+\ex{Find the greatest value of $7+6x-x^2$.}{
+7-(x^2-6x) & Take out $-1$ from the $x$ terms.\\
+=7-[(x-3)^2-9] & \\
+=16-(x-3)^2 & We take away a square, so 16 is the \textbf{greatest} value, at $x=3$.}
+\ex{(NECO style) Show that $x^2+2x+5$ is positive for every $x$.}{
+x^2+2x+5=(x+1)^2+4 & \\
+(x+1)^2\ge 0 & A square is never negative.\\
+(x+1)^2+4\ge 4 & So the value is always 4 or more.}
+
+\world{Queensland, Australia}{cow}{A farmer has 40 m of fence for a rectangular calf pen. If one side is $x$ m, the other is $(20-x)$ m. Write the area as $q-(x-p)^2$. What is the greatest area?}{Area $=20x-x^2=100-(x-10)^2$ m$^2$. The greatest area is 100 m$^2$, when $x=10$. The best rectangle is a square.}
+\story{vol2/09-071}{Volume 2, entry 71}
+
+\begin{practice}
+\pr{What must be added to $x^2+14x$ to make a perfect square?}{49}
+\pr{What must be added to $x^2-5x$ to make a perfect square?}{$\frac{25}{4}$}
+\pr{$x^2+20x+k$ is a perfect square. Find $k$.}{100}
+\textbf{Solve Problems 4 to 10 by completing the square.}\par
+\pr{$x^2+4x-12=0$}{$x=2$ or $-6$}
+\pr{$x^2-10x+16=0$}{$x=8$ or $2$}
+\pr{$x^2+2x-4=0$ (surd form)}{$x=-1\pm\sqrt5$}
+\pr{$x^2-8x+9=0$ (surd form)}{$x=4\pm\sqrt7$}
+\pr{$x^2-x-3=0$ (surd form)}{$x=\frac{1\pm\sqrt{13}}{2}$}
+\pr{$2x^2+4x-5=0$ (surd form)}{$x=-1\pm\frac{\sqrt{14}}{2}$}
+\pr{(WAEC style) $2x^2-12x+7=0$ (2 decimal places)}{$x=5.35$ or $0.65$}
+\pr{Write $x^2+6x+2$ as $(x+p)^2+q$.}{$(x+3)^2-7$}
+\pr{Write $x^2-3x+4$ as $(x+p)^2+q$.}{$(x-\frac32)^2+\frac74$}
+\pr{Find the least value of $x^2-2x+9$.}{8}
+\pr{Write $3x^2-12x+5$ as $a(x+p)^2+q$.}{$3(x-2)^2-7$}
+\pr{(JAMB style) Find the greatest value of $5+4x-x^2$.}{9}
+\pr{(NECO style) Find the least value of $2x^2-4x+7$, and the value of $x$ that gives it.}{5, when $x=1$}
+\pr{Show that $x^2-6x+10$ is never 0.}{$(x-3)^2+1$ is always 1 or more}
+\end{practice}

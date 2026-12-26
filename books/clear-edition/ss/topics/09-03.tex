@@ -1,0 +1,107 @@
+\topic{9.3}{Chord Lengths and Intersecting Chords (Add-On)}
+
+\begin{definitions}
+\defn{Chord}{A straight line that joins two points on a circle.}{}
+\defn{Distance of a chord from the centre}{The length of the perpendicular from the centre to the chord.}{}
+\defn{Diameter}{``Any straight line drawn through the center and terminated in both directions by the circumference of the circle.''}{Euclid, \emph{Elements}, Book I, Def.~17}
+\plain{a chord through the centre. It is the longest chord.}
+\end{definitions}
+
+\key{The perpendicular from the centre cuts a chord in \textbf{half}. It makes a right-angled triangle with the radius: $\left(\text{half chord}\right)^2+d^2=r^2$.}
+
+\skill{A chord and its distance from the centre}
+\exfig{The radius is 13 cm. A chord is 5 cm from the centre. Find its length.}{
+AM^2+5^2=13^2 & $M$ is the middle of the chord. Triangle $OMA$ has a right angle at $M$.\\
+AM^2=169-25=144 & Subtract 25.\\
+AM=12 & Half of the chord\\
+AB=2\times 12=24\text{ cm} & Double it.}{\begin{tikzpicture}[font=\small,scale=.15]
+\coordinate(O)at(0,0);\coordinate(A)at(-12,-5);\coordinate(B)at(12,-5);\coordinate(M)at(0,-5);\draw[navy,thick](O)circle[radius=13];\draw[navy,thick](A)--(B);\draw[navy](A)--(O)--(M);\draw pic[draw=navy,angle radius=6pt]{right angle=B--M--O};\fill[navy](A) circle[radius=1.4pt] node[left,inner sep=3.5pt]{$A$};\fill[navy](B) circle[radius=1.4pt] node[right,inner sep=3.5pt]{$B$};\fill[navy](O) circle[radius=1.4pt] node[above,inner sep=3.5pt]{$O$};\node[below] at (M){$M$};\node[above left=-1pt] at (-6,-2.5){13};\node[right] at (0,-2.2){5};\end{tikzpicture}}
+\exfig{A chord of 16 cm is in a circle of radius 10 cm. How far is it from the centre?}{
+AM=16\div 2=8 & The perpendicular from the centre bisects the chord.\\
+d^2+8^2=10^2 & Pythagoras' theorem\\
+d^2=100-64=36 & Subtract 64.\\
+d=6\text{ cm} & Take the square root.}{\begin{tikzpicture}[font=\small,scale=.195]
+\coordinate(O)at(0,0);\coordinate(A)at(-8,-6);\coordinate(B)at(8,-6);\coordinate(M)at(0,-6);\draw[navy,thick](O)circle[radius=10];\draw[navy,thick](A)--(B);\draw[navy](A)--(O)--(M);\draw pic[draw=navy,angle radius=6pt]{right angle=B--M--O};\fill[navy](A) circle[radius=1.4pt] node[left,inner sep=3.5pt]{$A$};\fill[navy](B) circle[radius=1.4pt] node[right,inner sep=3.5pt]{$B$};\fill[navy](O) circle[radius=1.4pt] node[above,inner sep=3.5pt]{$O$};\node[below] at (M){$M$};\node[above left=-1pt] at (-4,-3){10};\node[right] at (0,-2.7){$d$};\node[below] at (-4.2,-6){8};\end{tikzpicture}}
+\ex{A chord of 10 cm is 12 cm from the centre. Find the radius.}{
+r^2=5^2+12^2=169 & Half of 10 is 5.\\
+r=13\text{ cm} & }
+\ex{(WAEC style) The radius is 7 cm. A chord is 3 cm from the centre. Find its length to 1 decimal place.}{
+\text{Half chord}=\sqrt{7^2-3^2}=\sqrt{40} & \\
+\text{Chord}=2\sqrt{40}\approx 12.6\text{ cm} & Round only at the end.}
+
+\skill{A chord from the angle at the centre}
+\key{If a chord makes an angle $\theta$ at the centre, then chord $=2r\sin\dfrac{\theta}{2}$.}
+\exfig{The radius is 8 cm and the angle at the centre is $60^\circ$. Find the chord.}{
+\angle AOM=60^\circ\div 2=30^\circ & $OM$ cuts the angle in half too.\\
+AM=8\sin 30^\circ=4 & Opposite side over hypotenuse is the sine.\\
+AB=2\times 4=8\text{ cm} & Double it. This is $2r\sin\frac{\theta}{2}$.}{\begin{tikzpicture}[font=\small,scale=.24]
+\coordinate(O)at(0,0);\coordinate(A)at(240:8);\coordinate(B)at(300:8);\coordinate(M)at(0,-6.928);\draw[navy,thick](O)circle[radius=8];\draw[navy,thick](A)--(B);\draw[navy](A)--(O)--(B);\draw[navy,dashed](O)--(M);\draw pic["",draw=orange,thick,angle radius=11pt,angle eccentricity=1,font=\small]{angle=A--O--B};\fill[navy](A) circle[radius=1.4pt] node[below left,inner sep=3.5pt]{$A$};\fill[navy](B) circle[radius=1.4pt] node[below right,inner sep=3.5pt]{$B$};\fill[navy](O) circle[radius=1.4pt] node[above,inner sep=3.5pt]{$O$};\node[above right=-1pt and -1pt] at (0,-6.9){\footnotesize$M$};\node[left] at (240:4){8};\node[right] at (300:4){8};\draw[side,thin](.5,-1.7)--(3.2,1.6)node[above,text=black,inner sep=1.5pt]{$60^\circ$};\end{tikzpicture}}
+\ex{The radius is 10 cm and the angle at the centre is $120^\circ$. Find the chord to 1 decimal place.}{
+\theta\div 2=60^\circ & Halve the angle first.\\
+\text{Chord}=2\times 10\times\sin 60^\circ & Put the numbers into $2r\sin\frac{\theta}{2}$.\\
+=20\times 0.8660\approx 17.3\text{ cm} & Work it out.}
+\ex{The radius is 6 cm and the angle at the centre is $90^\circ$. Find the chord.}{
+\rule[-12pt]{0pt}{30pt}2\times 6\times\sin 45^\circ=12\times\dfrac{\sqrt2}{2} & \\
+=6\sqrt2\approx 8.5\text{ cm} & }
+\ex{A chord of 12 cm is in a circle of radius 10 cm. Find the angle it makes at the centre.}{
+\rule[-12pt]{0pt}{30pt}20\sin\dfrac{\theta}{2}=12 & Use the formula backwards.\\
+\rule[-12pt]{0pt}{30pt}\sin\dfrac{\theta}{2}=0.6 & Divide by 20.\\
+\rule[-12pt]{0pt}{30pt}\dfrac{\theta}{2}\approx 36.87^\circ,\quad \theta\approx 73.7^\circ & Inverse sine, then double}
+
+\skill{Chords that cross}
+\key{If chords $AB$ and $CD$ cross at $X$, then $AX\times XB=CX\times XD$.}
+\exfig{$AX=4$ cm, $XB=6$ cm and $CX=3$ cm. Find $XD$.}{
+AX\times XB=CX\times XD & The two parts of one chord multiply to the same number as the two parts of the other.\\
+4\times 6=3\times XD & Put in the lengths.\\
+XD=24\div 3=8\text{ cm} & Divide by 3.}{\begin{tikzpicture}[font=\small,scale=.35]
+\draw[navy,thick](1,2.309)circle[radius=5.507];\coordinate(A)at(-4,0);\coordinate(B)at(6,0);\coordinate(C)at(-1.5,-2.598);\coordinate(D)at(4,6.928);\coordinate(X)at(0,0);\draw[navy,thick](A)--(B)(C)--(D);\fill[navy](A) circle[radius=1.4pt] node[left,inner sep=3.5pt]{$A$};\fill[navy](B) circle[radius=1.4pt] node[right,inner sep=3.5pt]{$B$};\fill[navy](C) circle[radius=1.4pt] node[below left,inner sep=3.5pt]{$C$};\fill[navy](D) circle[radius=1.4pt] node[above,inner sep=3.5pt]{$D$};\node[below right=0pt] at (X){$X$};\node[above] at (-2,0){4};\node[below] at (3.4,0){6};\node[left] at (-.9,-1.5){3};\end{tikzpicture}}
+\exfig{$AX=5$ cm, $XB=8$ cm and $CX=4$ cm. Find $XD$ and the whole chord $CD$.}{
+5\times 8=4\times XD & Intersecting chords\\
+XD=40\div 4=10\text{ cm} & Divide by 4.\\
+CD=4+10=14\text{ cm} & Add the two parts.}{\begin{tikzpicture}[font=\small,scale=.27]
+\draw[navy,thick](1.5,2.598)circle[radius=7];\coordinate(A)at(-5,0);\coordinate(B)at(8,0);\coordinate(C)at(-2,-3.464);\coordinate(D)at(5,8.66);\coordinate(X)at(0,0);\draw[navy,thick](A)--(B)(C)--(D);\fill[navy](A) circle[radius=1.4pt] node[left,inner sep=3.5pt]{$A$};\fill[navy](B) circle[radius=1.4pt] node[right,inner sep=3.5pt]{$B$};\fill[navy](C) circle[radius=1.4pt] node[below left,inner sep=3.5pt]{$C$};\fill[navy](D) circle[radius=1.4pt] node[above,inner sep=3.5pt]{$D$};\node[below right=0pt] at (X){$X$};\node[above] at (-2.5,0){5};\node[below] at (4.6,0){8};\node[left] at (-1.2,-2){4};\end{tikzpicture}}
+\ex{$AX=3$ cm, $XB=12$ cm and the chord $CD=13$ cm. $CX$ is shorter than $XD$. Find $CX$ and $XD$.}{
+x(13-x)=3\times 12 & Let $CX=x$. Then $XD=13-x$.\\
+x^2-13x+36=0 & Expand. Make one side 0.\\
+(x-4)(x-9)=0 & Factorise.\\
+CX=4\text{ cm},\ XD=9\text{ cm} & }
+\exfig{(NECO style) $AB$ is a chord of 24 cm and $M$ is its midpoint. $MC=8$ cm is perpendicular to $AB$. Find the radius.}{
+AM\times MB=MC\times MD & $CD$ is a diameter, because it bisects $AB$ at $90^\circ$.\\
+12\times 12=8\times MD & \\
+MD=18 & \\
+2r=8+18=26 & $CD=2r$\\
+r=13\text{ cm} & }{\begin{tikzpicture}[font=\small,scale=.15]
+\coordinate(O)at(0,0);\coordinate(A)at(-12,5);\coordinate(B)at(12,5);\coordinate(C)at(0,13);\coordinate(D)at(0,-13);\coordinate(M)at(0,5);\draw[navy,thick](O)circle[radius=13];\draw[navy,thick](A)--(B);\draw[navy,thick](C)--(M);\draw[navy,dashed](M)--(D);\draw pic[draw=navy,angle radius=6pt]{right angle=B--M--D};\fill[navy](A) circle[radius=1.4pt] node[left,inner sep=3.5pt]{$A$};\fill[navy](B) circle[radius=1.4pt] node[right,inner sep=3.5pt]{$B$};\fill[navy](C) circle[radius=1.4pt] node[above,inner sep=3.5pt]{$C$};\fill[navy](D) circle[radius=1.4pt] node[below,inner sep=3.5pt]{$D$};\node[below left=0pt] at (M){$M$};\fill[navy](O) circle[radius=1.4pt] node[right,inner sep=3.5pt]{$O$};\node[right] at (0,9){8};\end{tikzpicture}}
+
+\skill{Parallel chords}
+\exfig{Parallel chords of 6 cm and 8 cm are on opposite sides of the centre of a circle of radius 5 cm. How far apart are they?}{
+\sqrt{5^2-3^2}=4 & Distance of the 6 cm chord from $O$. Half of 6 is 3.\\
+\sqrt{5^2-4^2}=3 & Distance of the 8 cm chord from $O$. Half of 8 is 4.\\
+4+3=7\text{ cm} & Opposite sides: add.}{\begin{tikzpicture}[font=\small,scale=.37]
+\coordinate(O)at(0,0);\draw[navy,thick](O)circle[radius=5];\draw[navy,thick](-3,4)--(3,4)(-4,-3)--(4,-3);\draw[navy,dashed](0,4)--(0,-3);\fill[navy](O) circle[radius=1.4pt] node[left,inner sep=3.5pt]{$O$};\node[right] at (0,2){4};\node[right] at (0,-1.4){3};\node[above,fill=white,inner sep=1.5pt] at (0,4.05){};\node[below] at (0,-3){8};\node[below] at (1.6,4){6};\end{tikzpicture}}
+\ex{The same two chords are on the \textbf{same} side of the centre. How far apart are they?}{
+4-3=1\text{ cm} & Same side: subtract the two distances.}
+
+\world{Jos, Nigeria}{bridge-at-night}{The arch of a bridge is part of a circle. It is 40 m wide and 10 m high at the middle. Find the radius of the circle.}{Half of the width is 20 m. The two crossing chords give $20\times 20=10\times x$, so $x=40$. The diameter is $10+40=50$ m and the radius is 25 m.}
+\story{vol3/17-110}{Volume 3, entry 110}
+
+\begin{practice}
+\pr{$r=5$ cm and the chord is 3 cm from the centre. Find the chord.}{8 cm}
+\pr{$r=17$ cm and the chord is 8 cm from the centre. Find the chord.}{30 cm}
+\pr{A chord of 24 cm is in a circle of radius 15 cm. How far is it from the centre?}{9 cm}
+\pr{A chord of 14 cm is in a circle of radius 25 cm. How far is it from the centre?}{24 cm}
+\pr{A chord of 18 cm is 12 cm from the centre. Find the radius.}{15 cm}
+\pr{$r=9$ cm and the chord is 4 cm from the centre. Find the chord to 1 decimal place.}{16.1 cm}
+\pr{$r=12$ cm and the angle at the centre is $60^\circ$. Find the chord.}{12 cm}
+\pr{$r=5$ cm and the angle at the centre is $90^\circ$. Find the chord to 1 decimal place.}{7.1 cm}
+\pr{$r=20$ cm and the angle at the centre is $100^\circ$. Find the chord to 1 decimal place.}{30.6 cm}
+\pr{A chord of 10 cm is in a circle of radius 10 cm. Find the angle at the centre.}{$60^\circ$}
+\pr{Chords $AB$ and $CD$ cross at $X$. $AX=2$, $XB=9$, $CX=3$. Find $XD$.}{6}
+\pr{$AX=7$, $XB=6$, $CX=3$. Find $XD$ and $CD$.}{$XD=14$, $CD=17$}
+\pr{$AX=4$, $XB=10$ and $CD=14$, with $CX$ shorter than $XD$. Find $CX$ and $XD$.}{4 and 10}
+\pr{$AX=4$, $XB=6$ and the chord $CD=11$, with $CX$ shorter than $XD$. Find $CX$ and $XD$.}{3 and 8}
+\pr{(WAEC style) A chord of 16 cm has its midpoint 4 cm from the circle, measured along the radius. Find the radius.}{10 cm}
+\pr{Parallel chords of 10 cm and 24 cm are on opposite sides of the centre of a circle of radius 13 cm. How far apart are they?}{17 cm}
+\pr{(NECO style) Parallel chords of 12 cm and 16 cm are on the same side of the centre of a circle of radius 10 cm. How far apart are they?}{2 cm}
+\pr{(JAMB style) A chord makes an angle of $120^\circ$ at the centre and is 6 cm from the centre. Find the radius.}{12 cm}
+\end{practice}

@@ -1,0 +1,152 @@
+\topic{13.5}{Bearings and Distances}
+
+\begin{definitions}
+\defn{Leg}{One straight part of a journey.}{}
+\defn{Due north}{Exactly north, on a bearing of $000^\circ$.}{}
+\end{definitions}
+
+\key{Draw a sketch with a \textbf{north line} at each point. Then look for a \textbf{right triangle}.\par
+\textbf{Two legs at right angles:} use the Pythagorean theorem for the distance and tangent for the angle.\par
+\textbf{One leg $d$ on a bearing $\theta$ less than $90^\circ$:} it goes $d\cos\theta$ north and $d\sin\theta$ east. For other bearings, use the acute angle with the north--south line.}
+
+\skill{How far from the start?}
+\exfig{Town $A$ is 12 km due south of town $B$. Town $C$ is 5 km due east of $B$. How far is $C$ from $A$?}{
+AC^2=12^2+5^2 & South and east make $90^\circ$.\\
+AC^2=144+25=169 & Square, then add.\\
+AC=13 & 13 km}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[side,-Stealth] (0,-3.6)--(0,0.9) node[above,inner sep=2pt]{N};
+\draw[navy,very thick,-Stealth] (0,-3.6)--(0,0) node[midway,left,inner sep=3pt]{12 km};
+\draw[navy,very thick,-Stealth] (0,0)--(1.5,0) node[midway,above,inner sep=3pt]{5 km};
+\draw[orange,thick,dashed] (0,-3.6)--(1.5,0);
+\fill[navy] (0,-3.6) circle(1.6pt) node[below,inner sep=4pt]{$A$};
+\fill[navy] (0,0) circle(1.6pt) node[above left,inner sep=4pt]{$B$};
+\fill[navy] (1.5,0) circle(1.6pt) node[right,inner sep=4pt]{$C$};
+\draw[navy,thin] (0.2,0)--(0.2,-0.2)--(0,-0.2);\end{tikzpicture}}
+
+\skill{Distance and bearing}
+\exfig{A hiker walks 8 km due north and then 6 km due east. How far is the hiker from the start, and on what bearing?}{
+d^2=8^2+6^2=100 & Right angle: Pythagorean theorem\\
+d=10 & 10 km\\
+\rule[-12pt]{0pt}{30pt}\tan\theta=\dfrac{6}{8}=0.75 & $\theta$ is at the start.\\
+\theta=\tan^{-1}(0.75)\approx 37^\circ & Use the $\tan^{-1}$ key.\\
+037^\circ & Clockwise from north}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[side,-Stealth] (0,0)--(0,3.58) node[above,inner sep=2pt]{N};
+\draw[navy,very thick,-Stealth] (0,0)--(0,2.88) node[midway,left,inner sep=3pt]{8 km};
+\draw[navy,very thick,-Stealth] (0,2.88)--(2.16,2.88) node[midway,above,inner sep=3pt]{6 km};
+\draw[orange,thick,dashed] (0,0)--(2.16,2.88) node[midway,below right,inner sep=3pt]{$d$};
+\fill[navy] (0,0) circle(1.6pt) node[below,inner sep=4pt]{start};
+\fill[navy] (0,2.88) circle(1.6pt) node[,inner sep=4pt]{};
+\fill[navy] (2.16,2.88) circle(1.6pt) node[right,inner sep=4pt]{end};
+\draw[orange,thick] (0,0.95) arc[start angle=90,end angle=53.13,radius=0.95];\node[inner sep=1pt,font=\footnotesize,orange] at (0.386,1.157) {$\theta$};
+\draw[navy,thin] (0.2,2.88)--(0.2,2.68)--(0,2.68);\end{tikzpicture}}
+\exfig{A boat goes 6 km due north and then 6 km due west. Find its distance and bearing from the start.}{
+d^2=6^2+6^2=72 & Right angle: Pythagorean theorem\\
+d\approx 8.49 & 8.49 km\\
+\rule[-12pt]{0pt}{30pt}\tan\theta=\dfrac{6}{6}=1,\quad\theta=45^\circ & West of north\\
+360^\circ-45^\circ=315^\circ & The bearing}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[side,-Stealth] (0,0)--(0,3.22) node[above,inner sep=2pt]{N};
+\draw[navy,very thick,-Stealth] (0,0)--(0,2.52) node[midway,right,inner sep=3pt]{6 km};
+\draw[navy,very thick,-Stealth] (0,2.52)--(-2.52,2.52) node[midway,above,inner sep=3pt]{6 km};
+\draw[orange,thick,dashed] (0,0)--(-2.52,2.52) node[midway,below left,inner sep=3pt]{$d$};
+\fill[navy] (0,0) circle(1.6pt) node[below,inner sep=4pt]{start};
+\fill[navy] (0,2.52) circle(1.6pt) node[,inner sep=4pt]{};
+\fill[navy] (-2.52,2.52) circle(1.6pt) node[left,inner sep=4pt]{end};
+\draw[orange,thick] (0,0.7) arc[start angle=90,end angle=135,radius=0.7];\node[inner sep=1pt,font=\footnotesize,orange] at (-0.383,0.924) {$\theta$};
+\draw[navy,thin] (-0.2,2.52)--(-0.2,2.32)--(0,2.32);\end{tikzpicture}}
+\exfig{A cyclist rides 16 km due west and then 12 km due south. Find the distance and bearing from the start.}{
+d^2=16^2+12^2=400 & \\
+d=20 & 20 km\\
+\rule[-12pt]{0pt}{30pt}\tan\theta=\dfrac{12}{16}=0.75 & \\
+\theta\approx 37^\circ & South of west\\
+270^\circ-37^\circ=233^\circ & West is $270^\circ$.}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[side,-Stealth] (0,0)--(0,0.9) node[above,inner sep=2pt]{N};
+\draw[navy,very thick,-Stealth] (0,0)--(-3.36,0) node[midway,above,inner sep=3pt]{16 km};
+\draw[navy,very thick,-Stealth] (-3.36,0)--(-3.36,-2.52) node[midway,left,inner sep=3pt]{12 km};
+\draw[orange,thick,dashed] (0,0)--(-3.36,-2.52) node[midway,below right,inner sep=3pt]{$d$};
+\fill[navy] (0,0) circle(1.6pt) node[right,inner sep=4pt]{start};
+\fill[navy] (-3.36,0) circle(1.6pt) node[,inner sep=4pt]{};
+\fill[navy] (-3.36,-2.52) circle(1.6pt) node[below,inner sep=4pt]{end};
+\draw[orange,thick] (-1,0) arc[start angle=-180,end angle=-143.13,radius=1];\node[inner sep=1pt,font=\footnotesize,orange] at (-1.281,-0.427) {$\theta$};
+\draw[navy,thin] (-3.16,0)--(-3.16,-0.2)--(-3.36,-0.2);\end{tikzpicture}}
+
+\skill{How far north, south, east or west?}
+\exfig{A ship sails 20 km on a bearing of $060^\circ$. How far north and how far east does it go?}{
+20\cdot\cos 60^\circ=20\cdot 0.5=10 & North: next to the angle\\
+20\cdot\sin 60^\circ=20\cdot 0.8660 & East: opposite the angle\\
+=17.32 & Multiply.\\
+\text{10 km north, 17.32 km east} & Write both answers with units.}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[side,-Stealth] (0,0)--(0,2.4) node[above,inner sep=2pt]{N};
+\draw[navy,very thick,-Stealth] (0,0)--(2.944,1.7) node[midway,below right,inner sep=3pt]{20 km};
+\draw[side,dashed] (2.944,1.7)--(0,1.7) node[midway,above,inner sep=3pt]{east part};
+\draw[orange,thick] (0,0.65) arc[start angle=90,end angle=30,radius=0.65];\node[inner sep=1pt,font=\footnotesize,orange] at (0.525,0.909) {$60^\circ$};
+\draw[navy,thin] (0.2,1.7)--(0.2,1.5)--(0,1.5);\node[left,side,align=right] at (0,0.85){north\\part};\fill[navy] (0,0) circle(1.6pt) node[below,inner sep=4pt]{};
+\fill[navy] (2.944,1.7) circle(1.6pt) node[right,inner sep=4pt]{};
+\end{tikzpicture}}
+\exfig{A plane flies 100 km on a bearing of $150^\circ$. How far south and how far east does it go?}{
+180^\circ-150^\circ=30^\circ & Angle with the south line\\
+100\cdot\cos 30^\circ=86.60 & South: next to the angle\\
+100\cdot\sin 30^\circ=50 & East: opposite the angle\\
+\text{86.60 km south, 50 km east} & Write both answers with units.}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[side,-Stealth] (0,0)--(0,0.9) node[above,inner sep=2pt]{N};
+\draw[side,dashed] (0,0)--(0,-2.858) node[midway,rotate=90,above,inner sep=3pt]{south part};
+\draw[side,dashed] (0,-2.858)--(1.65,-2.858) node[midway,below,inner sep=3pt]{east part};
+\draw[navy,very thick,-Stealth] (0,0)--(1.65,-2.858) node[midway,above right,inner sep=3pt]{100 km};
+\draw[orange,thick,-Stealth] (0,0.42) arc[start angle=90,end angle=-60,radius=0.42];\node[inner sep=1pt,font=\footnotesize,orange] at (0.85,0.228) {$150^\circ$};
+\draw[navy,thick] (0,-1.15) arc[start angle=-90,end angle=-60,radius=1.15];\node[inner sep=1pt,font=\footnotesize,navy] at (0.363,-1.455) {$30^\circ$};
+\draw[navy,thin] (0.2,-2.858)--(0.2,-2.658)--(0,-2.658);\fill[navy] (0,0) circle(1.6pt) node[left,inner sep=4pt]{};
+\fill[navy] (1.65,-2.858) circle(1.6pt) node[right,inner sep=4pt]{};
+\end{tikzpicture}}
+
+\skill{Two legs on bearings}
+\exfig{A boat sails 10 km from $A$ to $B$ on a bearing of $060^\circ$. Then it sails 10 km to $C$ on a bearing of $150^\circ$. Find the distance and bearing of $C$ from $A$.}{
+60^\circ+180^\circ=240^\circ & Bearing of $A$ from $B$\\
+240^\circ-150^\circ=90^\circ & A right angle at $B$\\
+d^2=10^2+10^2=200 & Pythagorean theorem\\
+d\approx 14.14 & 14.14 km\\
+\text{angle }BAC=45^\circ & Two equal legs\\
+60^\circ+45^\circ=105^\circ & The bearing}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[side,-Stealth] (0,0)--(0,1.5) node[above,inner sep=2pt]{N};
+\draw[navy,very thick,-Stealth] (0,0)--(2.078,1.2) node[midway,below right,inner sep=3pt]{10 km};
+\draw[navy,very thick,-Stealth] (2.078,1.2)--(3.278,-0.878) node[midway,above right,inner sep=3pt]{10 km};
+\draw[orange,thick,dashed] (0,0)--(3.278,-0.878) node[midway,below,inner sep=3pt]{$d$};
+\fill[navy] (0,0) circle(1.6pt) node[left,inner sep=4pt]{$A$};
+\fill[navy] (2.078,1.2) circle(1.6pt) node[above left,inner sep=4pt]{$B$};
+\fill[navy] (3.278,-0.878) circle(1.6pt) node[right,inner sep=4pt]{$C$};
+\draw[side,-Stealth] (2.078,1.2)--(2.078,2.2) node[above,inner sep=2pt]{N};
+\draw[orange,thick,-Stealth] (0,0.55) arc[start angle=90,end angle=30,radius=0.55];\node[inner sep=1pt,font=\footnotesize,orange] at (0.49,0.849) {$060^\circ$};
+\draw[orange,thick,-Stealth] (2.078,1.53) arc[start angle=90,end angle=-60,radius=0.33];\node[inner sep=1pt,font=\footnotesize,orange] at (2.866,1.339) {$150^\circ$};
+\end{tikzpicture}}
+\exfig{A girl walks 5 km due east, then 8 km on a bearing of $150^\circ$. How far is she from the start?}{
+8\cdot\cos 30^\circ\approx 6.93 & Leg 2: south\\
+8\cdot\sin 30^\circ=4 & Leg 2: east\\
+5+4=9 & East altogether\\
+d^2=9^2+6.93^2\approx 129 & Right triangle\\
+d\approx 11.36 & 11.36 km}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[side,-Stealth] (0,0)--(0,0.9) node[above,inner sep=2pt]{N};
+\draw[navy,very thick,-Stealth] (0,0)--(2,0) node[midway,above,inner sep=3pt]{5 km};
+\draw[navy,very thick,-Stealth] (2,0)--(3.6,-2.771) node[midway,right,inner sep=3pt]{8 km};
+\draw[orange,thick,dashed] (0,0)--(3.6,-2.771) node[midway,below left,inner sep=3pt]{$d$};
+\fill[navy] (0,0) circle(1.6pt) node[left,inner sep=4pt]{start};
+\fill[navy] (2,0) circle(1.6pt) node[,inner sep=4pt]{};
+\fill[navy] (3.6,-2.771) circle(1.6pt) node[below,inner sep=4pt]{end};
+\draw[side,-Stealth] (2,0)--(2,0.9) node[above,inner sep=2pt]{N};
+\draw[orange,thick,-Stealth] (2,0.35) arc[start angle=90,end angle=-60,radius=0.35];\node[inner sep=1pt,font=\footnotesize,orange] at (2.736,0.425) {$150^\circ$};
+\end{tikzpicture}}
+
+\world{Tanzania}{elephant}{Rangers send a drone to find a lost herd of elephants. It flies 30 km on a bearing of $120^\circ$. How far south and how far east does it fly?}{The angle with the south line is $180^\circ-120^\circ=60^\circ$. South: $30\cdot\cos 60^\circ=15$ km. East: $30\cdot\sin 60^\circ=30\cdot 0.8660=25.98$ km.}
+\storynote{In the 1400s the Arab navigator Ahmad ibn Majid wrote guides to sailing the Indian Ocean. Sailors steered by the bearings of rising and setting stars. From direction, speed and time they worked out where they were.}{A phone map adds up many small legs to follow your trip.}
+
+\begin{practice}
+\pr{A girl walks 3 km due east and then 4 km due north. How far is she from the start?}{5 km}
+\pr{A man drives 5 km due south and then 12 km due west. How far is he from the start?}{13 km}
+\pr{A ship sails 9 km due north and then 12 km due east. How far is it from the start?}{15 km}
+\pr{A woman walks 7 km due north and then 7 km due east. Find her bearing from the start.}{$045^\circ$}
+\pr{A boat goes 5 km due south and then 5 km due east. Find its bearing from the start.}{$135^\circ$}
+\pr{A boat sails 10 km on a bearing of $030^\circ$. How far north and how far east does it go?}{8.66 km north, 5 km east}
+\pr{A plane flies 50 km on a bearing of $045^\circ$. How far north and how far east does it go?}{35.36 km north, 35.36 km east}
+\pr{A bird flies 40 km on a bearing of $160^\circ$. How far south and how far east does it go?}{37.59 km south, 13.68 km east}
+\pr{A ship sails 20 km on a bearing of $240^\circ$. How far south and how far west does it go?}{10 km south, 17.32 km west}
+\pr{A hiker walks 6 km due north and then 8 km due west. Find the distance and bearing from the start.}{10 km, $307^\circ$}
+\pr{A drone flies 5 km on a bearing of $020^\circ$ and then 12 km on a bearing of $110^\circ$. How far is it from the start?}{13 km}
+\pr{A helicopter flies 30 km due north and then 30 km due west. How far is it from its base? On what bearing must it fly home?}{42.43 km, $135^\circ$}
+\end{practice}

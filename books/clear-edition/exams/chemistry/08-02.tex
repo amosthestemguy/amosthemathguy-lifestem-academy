@@ -1,0 +1,81 @@
+\input{exams/chemistry/macros}
+\topic{8.2}{Weak Acids and Weak Bases}
+
+\begin{definitions}
+\defn{Weak acid}{An acid of which only a small part splits into ions in water.}{}
+\defn{$K_a$}{The equilibrium constant for a weak acid: \ce{HA <=> H+ + A-}.}{}
+\defn{$K_b$}{The equilibrium constant for a weak base: \ce{B + H2O <=> BH+ + OH-}.}{}
+\defn{Percent ionization}{The part of the acid that has split, times 100\%.}{}
+\defn{$\text{p}K_a$}{$-\log K_a$. A smaller $\text{p}K_a$ means a stronger acid.}{}
+\end{definitions}
+
+\key{$K_a=\dfrac{[\ce{H+}][\ce{A-}]}{[\ce{HA}]}$. \; For a weak acid alone in water: $[\ce{H+}]\approx\sqrt{K_a[\ce{HA}]_0}$.\\[4pt]
+For a conjugate pair: $K_aK_b=K_w=1.0\ten{-14}$.}
+
+{\small\begin{center}\renewcommand{\arraystretch}{1.15}\begin{tabular}{|c|c|c|c|c||c|c|}\hline
+\ce{HF}&\ce{HNO2}&\ce{CH3COOH}&\ce{HClO}&\ce{HCN}&\ce{NH3} ($K_b$)&\ce{CH3NH2} ($K_b$)\\\hline
+$6.8\ten{-4}$&$4.5\ten{-4}$&$1.8\ten{-5}$&$3.0\ten{-8}$&$4.9\ten{-10}$&$1.8\ten{-5}$&$4.4\ten{-4}$\\\hline\end{tabular}\end{center}}
+
+\skill{pH of a weak acid}
+\ex{Find the pH of 0.10 $M$ \ce{CH3COOH}.}{
+\begin{array}{|l|c|c|c|}\hline\text{R}&\ce{CH3COOH}&\ce{H+}&\ce{CH3COO-}\\\hline\text{I}&0.10&0&0\\\text{C}&-x&+x&+x\\\text{E}&0.10-x&x&x\\\hline\end{array} & Acid gives one \ce{H+} and one \ce{CH3COO-}. The \ce{H+} from water is too small to count.\\
+\cf{x^2}{0.10-x}\approx\cf{x^2}{0.10}=1.8\ten{-5} & $K_a$ is small, so $x$ is small beside 0.10.\\
+x=\sqrt{1.8\ten{-6}}=1.3\ten{-3}\,M & This is $[\ce{H+}]$.\\
+\text{pH}=2.87 & 0.10 $M$ \ce{HCl} has pH 1.00.}
+\ex{Find the percent ionization of this acid.}{
+\cf{1.3\ten{-3}}{0.10}\times100\%=1.3\% & Under 5\%, so the shortcut was good.}
+\ex{A 0.25 $M$ weak acid HA has pH 2.70. Find $K_a$.}{
+[\ce{H+}]=10^{-2.70}=2.0\ten{-3}\,M & This is $x$, and also $[\ce{A-}]$.\\
+K_a=\cf{(2.0\ten{-3})^2}{0.25-0.002}=1.6\ten{-5} & }
+
+\skill{pH of a weak base}
+\ex{Find the pH of 0.20 $M$ \ce{NH3}.}{
+\ce{NH3 + H2O <=> NH4+ + OH-} & A base makes \ce{OH-}, so use $K_b$.\\
+\cf{x^2}{0.20}=1.8\ten{-5} & \\
+x=[\ce{OH-}]=\sqrt{3.6\ten{-6}}=1.9\ten{-3}\,M & \\
+\text{pOH}=2.72,\quad\text{pH}=14.00-2.72=11.28 & Do not stop at pOH.}
+
+\skill{Conjugate pairs}
+\ex{Find $K_b$ of \ce{F-}.}{
+K_b=\cf{K_w}{K_a}=\cf{1.0\ten{-14}}{6.8\ten{-4}}=1.5\ten{-11} & \ce{HF} is the conjugate acid of \ce{F-}.}
+\exw{Which is the stronger base, \ce{CN-} or \ce{F-}?}{
+\ce{CN-} & \ce{HCN} has the smaller $K_a$. The weaker acid has the stronger conjugate base.}
+
+\skill{Dilution and particle pictures}
+\exw{\ce{CH3COOH} goes from 0.10 $M$ to 0.0010 $M$. What happens to the pH and to the percent ionization?}{
+pH rises: 2.87 to about 3.9 & Less \ce{H+} in each liter\\
+Percent rises: 1.3\% to about 13\% & Water shifts \ce{HA <=> H+ + A-} to the right, the side with more particles. (Here solve the quadratic.)}
+\exwfig{(Exam style) The box shows a 0.10 $M$ acid (water not shown). Estimate the percent ionization. Is the acid weak?}{
+1 of 10 molecules has split. & Count \ce{A-} (light, alone) and HA (light with a dark dot).\\
+About 10\% & \\
+Weak & A strong acid would show no whole HA.}{\begin{tikzpicture}\draw[navy,thick,fill=tint] (0,0) rectangle (3.4,2.1);\foreach \x/\y in {.3/.35,1.1/.3,2/.35,2.8/.45,.45/1,2.7/1.15,.35/1.7,1.2/1.75,2.1/1.7} {\ball{orange!40}{.16}{(\x,\y)}\ball{navy!85}{.07}{(\x+.2,\y)}}\ball{orange!40}{.16}{(1.35,.95)}\ball{navy!85}{.07}{(2.05,1)}\end{tikzpicture}}
+\exw{(Exam style) Equal volumes of 0.10 $M$ \ce{HCl} and 0.10 $M$ \ce{CH3COOH} are titrated with \ce{NaOH}. Which needs more base?}{
+Both the same & The moles of acid are equal. As \ce{OH-} removes \ce{H+}, more acetic acid splits until all has reacted.}
+
+\world{Forest ants in Finland}{evergreen-tree}{Wood ants defend their nest with formic acid, \ce{HCOOH}, $K_a=1.8\ten{-4}$. Find the pH of 0.010 $M$ formic acid. Use the shortcut and check it.}{$x=\sqrt{(1.8\ten{-4})(0.010)}=1.3\ten{-3}$, which is 13\% of 0.010. This is too large for the shortcut. The quadratic gives $x=1.25\ten{-3}$ and pH 2.90.}
+\storynote{Wilhelm Ostwald measured how well acids conduct electricity in the 1880s. From this he found how much of each acid had split, and he wrote the first $K_a$ values.}{Vinegar, citrus fruit, yogurt and many medicines are weak acids. Many medicines that end in ``-ine'' are weak bases.}
+
+\begin{practice}
+\pr{Find $[\ce{H+}]$ in 0.50 $M$ \ce{HClO}.}{$1.2\ten{-4}\,M$}
+\pr{Find the pH in problem 1.}{3.91}
+\pr{Find the pH of 0.10 $M$ \ce{HCN}.}{5.15}
+\pr{Find the pH of 0.10 $M$ \ce{NH3}.}{11.13}
+\pr{Find $K_b$ of \ce{CH3COO-}.}{$5.6\ten{-10}$}
+\pr{Find $K_a$ of \ce{CH3NH3+}.}{$2.3\ten{-11}$}
+\pr{A 0.10 $M$ weak acid has $[\ce{H+}]=2.0\ten{-4}\,M$. Find $K_a$.}{$4.0\ten{-7}$}
+\pr{Find the percent ionization in problem 7.}{0.20\%}
+\pr{Find $\text{p}K_a$ of \ce{HF}.}{3.17}
+\pr{An acid has $\text{p}K_a=5.00$. Find $K_a$.}{$1.0\ten{-5}$}
+\pr{A 0.050 $M$ weak base has pH 10.00. Find $K_b$.}{$2.0\ten{-7}$}
+\pr{Which is the stronger base, \ce{NH3} or \ce{CH3NH2}?}{\ce{CH3NH2}, the larger $K_b$}
+\pr{Which 0.10 $M$ acid has the lowest pH? \opts{\ce{HCN}}{\ce{CH3COOH}}{\ce{HClO}}{\ce{HF}}}{D: the largest $K_a$}
+\pr{Which is the strongest base? \opts{\ce{CN-}}{\ce{F-}}{\ce{Cl-}}{\ce{NO2-}}}{A: it comes from the weakest acid}
+\pr{A weak acid is diluted. Its percent ionization \opts{stays the same}{rises}{becomes zero}{falls}}{B}
+\pr{0.10 $M$ HX has pH 3.0. HX is \opts{a weak base}{a strong base}{a weak acid}{a strong acid}}{C: a strong acid would have pH 1.0}
+\pr{In 0.10 $M$ \ce{HF} the largest concentration (after water) is that of \opts{\ce{F-}}{\ce{OH-}}{\ce{H+}}{\ce{HF}}}{D}
+\pr{$K_a=1\ten{-6}$ and $[\ce{HA}]=0.01\,M$. The pH is \opts{8}{6}{4}{2}}{C: $\sqrt{1\ten{-8}}=1\ten{-4}$}
+\pr{If $\text{p}K_a$ of HA is 4, $\text{p}K_b$ of \ce{A-} is \opts{14}{10}{4}{$-4$}}{B}
+\pr{Which solution conducts best? \opts{0.1 $M$ \ce{HNO3}}{0.1 $M$ \ce{HCN}}{0.1 $M$ \ce{NH3}}{0.1 $M$ \ce{HNO2}}}{A: a strong acid}
+\pr{Adding \ce{CH3COONa} to \ce{CH3COOH} solution makes the pH \opts{fall}{stay the same}{become 7}{rise}}{D: the common ion shifts the acid to the left}
+\pr{How does $K_a$ change when a weak acid is diluted at the same temperature? \opts{It does not change.}{It falls.}{It becomes 1.}{It doubles.}}{A}
+\end{practice}

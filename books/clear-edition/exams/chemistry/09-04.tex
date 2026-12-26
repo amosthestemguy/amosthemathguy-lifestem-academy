@@ -1,0 +1,81 @@
+\input{exams/chemistry/macros}
+\topic{9.4}{Galvanic Cells}
+
+\begin{definitions}
+\defn{Galvanic cell}{A cell in which a favorable redox reaction pushes electrons through a wire. A battery is one or more of these.}{}
+\defn{Anode}{The electrode where \textbf{oxidation} happens. Electrons leave from here.}{}
+\defn{Cathode}{The electrode where \textbf{reduction} happens. Electrons arrive here.}{}
+\defn{Salt bridge}{A tube with a salt that does not react. Its ions keep both solutions neutral.}{}
+\defn{Standard reduction potential ($E\std$)}{How strongly a substance pulls electrons, compared with \ce{H+}. The unit is the volt (V).}{}
+\end{definitions}
+
+\key{$E\std\inb{cell}=E\std\inb{cathode}-E\std\inb{anode}$. \; Use both values from the table as reductions. The larger one is the cathode.\\
+Electrons go from anode to cathode in the wire. \; $E\std\inb{cell}>0$: favorable.}
+
+{\small\begin{center}\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4.5pt}\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}\hline
+half-reaction&\ce{Au^3+}/Au&\ce{Cl2}/\ce{Cl-}&\ce{Ag+}/Ag&\ce{Fe^3+}/\ce{Fe^2+}&\ce{Cu^2+}/Cu&\ce{H+}/\ce{H2}&\ce{Pb^2+}/Pb&\ce{Ni^2+}/Ni\\\hline
+$E\std$ (V)&1.50&1.36&0.80&0.77&0.34&0.00&$-0.13$&$-0.26$\\\hline\hline
+half-reaction&\ce{Cd^2+}/Cd&\ce{Fe^2+}/Fe&\ce{Zn^2+}/Zn&\ce{Mn^2+}/Mn&\ce{Al^3+}/Al&\ce{Mg^2+}/Mg&\ce{Na+}/Na&\ce{Li+}/Li\\\hline
+$E\std$ (V)&$-0.40$&$-0.44$&$-0.76$&$-1.18$&$-1.66$&$-2.37$&$-2.71$&$-3.04$\\\hline\end{tabular}\end{center}}
+
+\skill{Read a picture of a cell}
+\exwfig{Zinc and copper make a cell. Name the anode, the cathode and the direction of the electrons.}{
+\ce{Cu^2+}/Cu has the larger $E\std$. & $0.34>-0.76$, so copper is the cathode.\\
+Cathode: \ce{Cu^2+ + 2e- -> Cu} & The copper strip gets heavier.\\
+Anode: \ce{Zn -> Zn^2+ + 2e-} & The zinc strip gets lighter.\\
+Electrons: Zn to Cu & Always anode to cathode, in the wire\\
+Salt bridge: \ce{NO3-} to the zinc side, \ce{K+} to the copper side & Anions go to the anode, cations to the cathode.}{\begin{tikzpicture}[font=\scriptsize,scale=.9]\beaker{0}{0}{navy!10}{1.15}\beaker{2.7}{0}{orange!22}{1.15}\fill[side!60] (-.4,.2) rectangle (-.15,2);\fill[orange!80] (2.85,.2) rectangle (3.1,2);\draw[line width=5pt,side!35] (.35,.6)--(.35,1.75)--(2.35,1.75)--(2.35,.6);\node at (1.35,1.75){\tiny\ce{KNO3}};\draw[thick] (-.28,2)--(-.28,2.7)--(.95,2.7) (1.75,2.7)--(2.98,2.7)--(2.98,2);\draw[thick,fill=white] (1.35,2.7) circle(.42) node{\tiny 1.10 V};\draw[-Stealth,orange,thick] (-.15,2.95)--(.7,2.95) node[midway,above]{\ce{e-}};\node at (-.65,1.85){Zn};\node at (3.4,1.85){Cu};\node at (0,-.25){\ce{Zn^2+}, 1 $M$};\node at (2.7,-.25){\ce{Cu^2+}, 1 $M$};\end{tikzpicture}}
+
+\skill{Find $E\std\inb{cell}$}
+\ex{Find $E\std\inb{cell}$ for the zinc and copper cell.}{
+E\std\inb{cell}=0.34-(-0.76)=1.10\un{V} & Cathode minus anode. Mind the two minus signs.\\
+\ce{Zn + Cu^2+ -> Zn^2+ + Cu} & Add the half-reactions.}
+\ex{Find $E\std\inb{cell}$ and the equation for a cell of Al and Ag.}{
+\text{cathode: }\ce{Ag+ + e- -> Ag}\;(0.80) & The larger $E\std$\\
+\text{anode: }\ce{Al -> Al^3+ + 3e-}\;(-1.66) & \\
+E\std\inb{cell}=0.80-(-1.66)=2.46\un{V} & Do \textbf{not} multiply $E\std$ by 3.\\
+\ce{Al + 3Ag+ -> Al^3+ + 3Ag} & Do multiply the half-reaction, so that the electrons are equal.}
+
+\skill{Will it react by itself?}
+\exw{Does nickel metal react with \ce{Fe^2+}? With \ce{Cu^2+}?}{
+\ce{Fe^2+}: $-0.44-(-0.26)=-0.18$ V, no & The ion must take electrons (cathode) and the metal must give them (anode).\\
+\ce{Cu^2+}: $0.34-(-0.26)=0.60$ V, yes & Positive: favorable}
+\exw{Which metals react with 1 $M$ acid to make \ce{H2}: Cu, Zn, Ag, Fe?}{
+Zn and Fe & Their $E\std$ is below 0.00, so \ce{H+} can take their electrons.}
+\exw{Which is the strongest oxidizing agent: \ce{Ag+}, \ce{Cu^2+} or \ce{Zn^2+}? The strongest reducing agent: Ag, Cu or Zn?}{
+\ce{Ag+} & The largest $E\std$: it pulls electrons best.\\
+Zn & The smallest $E\std$: it gives electrons best.}
+
+\skill{Short notation}
+\exw{What does \ce{Zn}\,$|$\,\ce{Zn^2+}\,$\|$\,\ce{Cu^2+}\,$|$\,\ce{Cu} mean?}{
+Anode on the left, cathode on the right & $|$ is a border between phases. $\|$ is the salt bridge.}
+\exw{(Exam style) The salt bridge is taken out. What happens to the voltage? Why?}{
+It falls to 0. & \ce{Zn^2+} would pile up on one side and negative ions on the other. This charge stops the electrons.}
+
+\world{A ship in the port of Rotterdam}{ship}{Blocks of zinc are fixed to a steel ship. Use $E\std$ to explain why the steel does not rust.}{Zn has $-0.76$ V and Fe has $-0.44$ V, so Zn gives electrons more easily. The zinc is the anode and is used up. The iron stays the cathode.}
+\storynote{Luigi Galvani saw a frog's leg move when two metals touched it. Alessandro Volta thought the metals were the cause. In 1800 he piled up zinc, silver and wet cloth and made the first battery.}{Cars, phones and hearing aids run on galvanic cells. A lead battery in a car makes about 2 V in each of its six cells.}
+
+\begin{practice}
+\pr{At which electrode does oxidation happen?}{the anode}
+\pr{Find $E\std\inb{cell}$ for Zn and Ag.}{1.56 V}
+\pr{Find $E\std\inb{cell}$ for Fe and Cu.}{0.78 V}
+\pr{Find $E\std\inb{cell}$ for Mg and Ni.}{2.11 V}
+\pr{In problem 3, which metal strip gets lighter?}{Fe}
+\pr{Write the balanced equation for the cell in problem 2.}{\ce{Zn + 2Ag+ -> Zn^2+ + 2Ag}}
+\pr{Does \ce{Pb} react with \ce{Ag+} by itself? Give $E\std\inb{cell}$.}{yes, 0.93 V}
+\pr{Does \ce{Cu} react with 1 $M$ \ce{HCl}?}{No. $E\std\inb{cell}=-0.34$ V}
+\pr{Can \ce{Cl2} take electrons from \ce{Fe^2+} and make \ce{Fe^3+}? Give $E\std\inb{cell}$.}{yes, 0.59 V}
+\pr{A cell of X and Cu has $E\std\inb{cell}=0.74$ V. X is the anode. Find $E\std$ of X.}{$-0.40$ V (Cd)}
+\pr{Write the cell notation for the cell in problem 3.}{\ce{Fe}\,$|$\,\ce{Fe^2+}\,$\|$\,\ce{Cu^2+}\,$|$\,\ce{Cu}}
+\pr{In a cell of Zn and Cu, which way do anions in the salt bridge move?}{to the anode, the zinc side}
+\pr{In a galvanic cell, electrons in the wire go \opts{from cathode to anode}{both ways}{through the salt bridge}{from anode to cathode}}{D}
+\pr{Which metal is the strongest reducing agent? \opts{Zn}{Au}{Li}{Cu}}{C: the lowest $E\std$}
+\pr{A half-reaction is multiplied by 2. Its $E\std$ \opts{stays the same}{doubles}{changes sign}{is halved}}{A}
+\pr{Which pair gives the largest $E\std\inb{cell}$? \opts{Cu and Ag}{Mg and Ag}{Zn and Cu}{Fe and Ni}}{B: 3.17 V}
+\pr{In a cell of Cd and Ni, the mass of the Ni strip \opts{first falls, then rises}{stays the same}{falls}{rises}}{D: \ce{Ni^2+} is reduced on it}
+\pr{Which ion is reduced by Zn but not by Ni? \opts{\ce{Ag+}}{\ce{Mg^2+}}{\ce{Fe^2+}}{\ce{Cu^2+}}}{C: $-0.44$ is between $-0.76$ and $-0.26$}
+\pr{A platinum electrode is used in the \ce{Fe^3+}/\ce{Fe^2+} half-cell because \optsl{Pt is oxidized}{neither of these is a solid metal, and Pt does not react}{Pt makes \ce{Fe}}{Pt is a salt bridge}}{B}
+\pr{In a galvanic cell $\Delta G$ is \opts{negative}{positive}{equal to $E$}{zero}}{A}
+\pr{\ce{KCl} is \textbf{not} good in the salt bridge of a silver cell because \opts{\ce{KCl} does not dissolve}{\ce{Cl-} is a metal}{\ce{K+} is poisonous}{\ce{Cl-} makes a solid with \ce{Ag+}}}{D}
+\pr{Which would protect an iron pipe if joined to it? \opts{Ag}{Cu}{Mg}{Ni}}{C: it has a lower $E\std$ than Fe}
+\end{practice}

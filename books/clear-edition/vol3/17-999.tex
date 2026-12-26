@@ -1,0 +1,45 @@
+\wordproblems{}
+
+\key{Draw the circle and mark the center. Look for a right triangle, an arc, or a rule from this chapter.}
+
+\exfig{A window is part of a circle. The base is 24 in. wide. The top is 8 in. above the middle of the base. Find the radius.}{
+24\div2=12 & Half the chord.\\
+12^2+(r-8)^2=r^2 & The center is $r-8$ from the base.\\
+144+r^2-16r+64=r^2 & Expand.\\
+208=16r & $r^2$ cancels.\\
+r=13\text{ in.} & Divide by 16.}{\begin{tikzpicture}[line join=round]\draw[navy,thick,fill=navy!8](2.1,0) arc[start angle=22.62,end angle=157.38,radius=2.275]--cycle;
+\draw[side,dashed](0,-0.875)--(0,0);
+\draw[orange,thick](0,-0.875)--(2.1,0);
+\draw[side](0,0)--(0,1.4);
+\draw[navy](0.18,0)--(0.18,-0.18)--(0,-0.18);
+\node[font=\small,inner sep=1.5pt,] at (0.945,0.2) {12};
+\node[font=\small,inner sep=1.5pt,] at (-0.2,0.7) {8};
+\node[font=\small,inner sep=1.5pt,] at (1.127,-0.622) {$r$};
+\node[font=\small,inner sep=1.5pt,] at (-0.45,-0.438) {$r-8$};
+\fill[navy](0,-0.875) circle[radius=1.4pt];
+\node[font=\small,text=navy,inner sep=3pt,anchor=450] at (0,-0.875) {$O$};\end{tikzpicture}}
+\ex{A tower is 2 miles high, measured straight up from the ground. The earth's radius is about 3,960 miles. How far is it from the top of the tower to the horizon? Round to the nearest mile.}{
+3{,}960^2+d^2=3{,}962^2 & The line of sight is tangent to the earth.\\
+d^2=15{,}697{,}444-15{,}681{,}600=15{,}844 & Subtract.\\
+d=\sqrt{15{,}844}\approx126\text{ miles} & Square root.}
+\exfig{A radio tower is at $(5,-3)$ on a map. One unit is 1 mile. The signal reaches 8 miles. Write the equation of the edge of the signal. Does it reach a house at $(10,1)$?}{
+(x-5)^2+(y+3)^2=64 & Center $(5,-3)$, $r=8$.\\
+(10-5)^2+(1+3)^2=41 & Test the house.\\
+41<64 \;\longrightarrow\; \text{yes} & It is inside the circle.}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.23cm,y=0.23cm,xmin=-5,xmax=15,ymin=-13,ymax=7,xtick distance=5,ytick distance=5,tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[thick,navy](5,-3) circle[radius=8];
+\fill[orange](5,-3) circle[radius=1.7pt];\node[font=\scriptsize,text=orange,inner sep=2.5pt,anchor=380] at (5,-3) {tower};
+\fill[navy](10,1) circle[radius=1.7pt];\node[font=\scriptsize,text=navy,inner sep=2.5pt,anchor=270] at (10,1) {house};
+\end{axis}\end{tikzpicture}}
+
+\begin{practice}
+\pr{\raggedright{}A satellite is 13,000 km from the center of a planet. The planet's radius is 5,000 km. How far is it from the satellite to the horizon?}{12,000 km}
+\pr{\raggedright{}A string from a wall hook is tangent to a round clock on the wall. The clock's radius is 9 in. The hook is 15 in. from the center of the clock. How long is the string?}{12 in.}
+\pr{\raggedright{}Two ropes run from one stake to the sides of a round tent. Both ropes are tangent to the tent. One is $(3x+2)$ ft and the other is $(5x-8)$ ft. How long is each rope?}{17 ft}
+\pr{\raggedright{}A pizza is cut into 8 equal slices. You eat 3 slices. What is the arc measure of the pizza that is left?}{$225^\circ$}
+\pr{\raggedright{}What is the smaller angle between the hands of a clock at 4:00?}{$120^\circ$}
+\pr{\raggedright{}A pipe has radius 25 cm. The water in it is 30 cm wide at the top, and the pipe is less than half full. How far is the water's surface from the center of the pipe?}{20 cm}
+\pr{\raggedright{}A bridge arch is part of a circle. The arch is 40 m wide and 10 m high. Find the radius.}{25 m}
+\pr{\raggedright{}A camera is at the edge of a round stage. It sees an arc of $96^\circ$ on the far side of the edge. What is the camera's viewing angle?}{$48^\circ$}
+\pr{\raggedright{}Two straight paths cross inside a round park. One path is cut into parts of 60 m and 40 m. One part of the other path is 30 m. How long is the other part?}{80 m}
+\pr{\raggedright{}A sprinkler at $(-4,6)$ waters every point within 10 ft. One unit is 1 ft. Write the equation of the edge. Does the water reach $(3,-1)$?}{$(x+4)^2+(y-6)^2=100$; yes, $98<100$}
+\end{practice}

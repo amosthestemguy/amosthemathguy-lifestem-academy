@@ -1,0 +1,87 @@
+\input{exams/envsci/env}
+\topic{3.4}{Growth and the Demographic Transition}
+
+\begin{definitions}
+\defn{Crude birth rate (CBR)}{Births in a year for every 1000 people.}{}
+\defn{Crude death rate (CDR)}{Deaths in a year for every 1000 people.}{}
+\defn{Doubling time}{The time in which a population becomes twice as large.}{}
+\defn{Rule of 70}{Doubling time in years is about 70 divided by the percent growth rate.}{}
+\defn{Demographic transition}{The change from high birth and death rates to low ones as a country develops.}{}
+\end{definitions}
+
+\key{Growth rate in percent $=\dfrac{\text{CBR}-\text{CDR}}{10}$. \quad Doubling time $\approx\dfrac{70}{\text{growth rate in percent}}$. \quad Put 2 in the formula for 2\%, not 0.02.}
+
+\skill{Growth rate}
+\ex{A country has a CBR of 35 and a CDR of 10. Find the growth rate in percent. No one moves in or out.}{
+35-10=25\un{per 1000} & Births minus deaths. The country gains 25 people for every 1000.\\
+\fs\dfrac{25}{1000}\times100=2.5\% & Percent means per 100. The short way: $25\div10=2.5$.}
+\ex{CBR is 12, CDR is 9, immigration is 5 and emigration is 2, all per 1000. Find the growth rate.}{
+(12+5)-(9+2)=6\un{per 1000} & Add those who come in by birth or by moving. Subtract those who leave by death or by moving.\\
+6\div10=0.6\% & }
+\ex{CBR is 7 and CDR is 11. Find the growth rate.}{
+7-11=-4\un{per 1000} & More die than are born.\\ -4\div10=-0.4\% & A negative rate means the population shrinks.}
+
+\skill{The rule of 70}
+\ex{A population grows 2\% a year. How long does it take to double?}{
+\fs\dfrac{70}{2}=35\un{years} & Divide 70 by the percent. Do not change 2\% to 0.02.}
+\ex{A city doubled in 14 years. Find its growth rate.}{
+\fs\dfrac{70}{14}=5\%\text{ a year} & Turn the rule around: 70 divided by the time.}
+\ex{A country has 20 million people and grows 3.5\% a year. How many people will it have in 60 years?}{
+\fs\dfrac{70}{3.5}=20\un{years} & Find the doubling time first.\\
+60\div20=3\un{doublings} & How many times does it double?\\
+20\times2^3=160\text{ million} & 40, then 80, then 160}
+\ex{World population was about 6.2 billion in 2000 and about 7.9 billion in 2020. Find the percent change.}{
+\fs\dfrac{7.9-6.2}{6.2}\times100 & Change over the starting value, times 100\\
+\approx27.4\% & In 20 years. That is a little over 1\% a year.}
+
+\skill{The demographic transition}
+\bfig[.5]{Read the four stages. When does the population grow fastest?}{
+Stage 1: both rates are high & Numbers stay low and steady.\\
+Stage 2: deaths fall, births stay high & Clean water, food and medicine. The gap is widest, so growth is fastest.\\
+Stage 3: births fall too & Schooling, city life, family planning\\
+Stage 4: both are low & Growth is near zero.}{\begin{tikzpicture}\begin{axis}[es,width=7.4cm,height=5.4cm,xmin=0,xmax=20,ymax=50,xtick=\empty,xlabel={time},ylabel={per 1000 people a year},grid=none,ytick={0,10,...,40}]\addplot[c2,smooth]coordinates{(0,41)(2,42)(5,41)(9,40)(11,35)(13,24)(15,15)(17.5,12)(20,11)};\addplot[c4,smooth]coordinates{(0,38)(2,39)(4.5,37)(7,22)(9.5,13)(12,10)(15,9.5)(17.5,10)(20,10.5)};\draw[densely dashed,side](axis cs:4.5,0)--(axis cs:4.5,49);\draw[densely dashed,side](axis cs:10,0)--(axis cs:10,49);\draw[densely dashed,side](axis cs:15.5,0)--(axis cs:15.5,49);\node[font=\tiny] at (axis cs:2.2,46.5){Stage 1};\node[font=\tiny] at (axis cs:7.2,46.5){Stage 2};\node[font=\tiny] at (axis cs:12.7,46.5){Stage 3};\node[font=\tiny] at (axis cs:17.7,46.5){Stage 4};\node[c2,font=\tiny] at (axis cs:8.3,36.5){birth rate};\node[c4,font=\tiny] at (axis cs:7.6,12){death rate};\end{axis}\end{tikzpicture}}
+\bx{Name the stage. \ (1)~CBR 38, CDR 11 \ (2)~CBR 11, CDR 10 \ (3)~CBR 22, CDR 8}{
+(1) Stage 2 & High births, low deaths. Growth is 2.7\%.\\
+(2) Stage 4 & Both low. Growth is 0.1\%.\\
+(3) Stage 3 & Births are on the way down. Growth is 1.4\%.}
+\bx{Thomas Malthus wrote in 1798 that population would grow faster than food. What did he miss?}{
+Food also grew very fast. & Better seeds, machines and fertilizer\\
+Birth rates fell when life improved. & This is the demographic transition.\\
+His question still matters. & Land, water and soil have limits, and food does not reach everyone.}
+\bx{(Exam style) Compare the use of resources in a developed and a developing country.}{
+A developed country: slower growth, more use per person & More energy, meat and goods for each person\\
+A developing country: faster growth, less use per person & Many people still need more energy and food for a good life.\\
+Both numbers matter. & Total use = number of people $\times$ use per person.}
+
+\fixes{Fast growth outruns schools, water and jobs}{
+Clean water, vaccines and care for mothers. & The death rate falls first, so growth speeds up before it slows.\\
+Schools and jobs for women. & Teachers and buildings cost money for many years.\\
+Plan cities before people arrive: pipes, buses, homes. & Governments must borrow or tax now for a later gain.}
+\world{Thailand}{health-worker}{In 1970 Thailand grew about 3\% a year. By 2020 its growth was close to 0.2\%. Find the doubling time at each rate.}{At 3\%: $70\div3\approx23$ years. At 0.2\%: $70\div0.2=350$ years. A cheerful public campaign, clinics in villages and schooling helped families choose fewer children. Today Thailand must plan for many older people.}
+\storynote{Hans Rosling, a doctor from Sweden, taught with moving charts on public stages. He showed that in most countries families are now small and children live. His advice was to look at the data before you worry.}{United Nations experts expect world population to stop growing later in this century, at about 10 billion people.}
+
+\begin{practice}
+\pr{CBR is 30 and CDR is 12. Find the growth rate in percent.}{1.8\%}
+\pr{CBR is 9 and CDR is 13. Find the growth rate in percent.}{$-0.4$\%}
+\pr{CBR 20, CDR 8, immigration 3, emigration 5, all per 1000. Find the growth rate.}{1.0\%}
+\pr{A population grows 1.4\% a year. Find its doubling time.}{50 years}
+\pr{A town doubles in 28 years. Find its yearly growth rate.}{2.5\%}
+\pr{A country of 15 million grows 2.8\% a year. How many people are there after 50 years?}{60 million}
+\pr{A town had 80{,}000 people and now has 92{,}000. Find the percent change.}{15\%}
+\pr{A country of 5{,}000{,}000 has 90{,}000 births in a year. Find the CBR.}{18 per 1000}
+\pr{In which stage do death rates fall while birth rates stay high?}{Stage 2}
+\pr{In which stage are both rates low and nearly equal?}{Stage 4}
+\pr{Name two things that make the death rate fall in Stage 2.}{clean water, more food, medicine or vaccines (any two)}
+\pr{What did Malthus say about food and population?}{Population grows faster than food, so there will be hunger.}
+\pr{A population grows 5\% a year. It doubles in about \opts{5 years}{14 years}{35 years}{350 years}}{B. $70\div5$}
+\pr{A student uses $70\div0.02$ for 2\% growth. The answer is \opts{correct}{10 times too large}{100 times too small}{100 times too large}}{D. Use 2, not 0.02.}
+\pr{CBR is 42 and CDR is 14. With no migration, the doubling time is about \opts{2.5 years}{2.8 years}{12.5 years}{25 years}}{D. $28\div10=2.8$\%; $70\div2.8=25$}
+\pr{A country of 60 million has a CBR of 14 and a CDR of 9. In one year it gains \opts{30{,}000 people}{300{,}000 people}{840{,}000 people}{3{,}000{,}000 people}}{B. $5\div1000\times60{,}000{,}000$}
+\pr{Which country is most likely in Stage 4? \opts{CBR 39, CDR 12}{CBR 24, CDR 8}{CBR 10, CDR 10}{CBR 40, CDR 38}}{C}
+\pr{Growth is fastest when \opts{both rates are high}{the birth rate is far above the death rate}{both rates are low}{the death rate is above the birth rate}}{B}
+\pset{2}{Compare two countries, M and N.\intab{lccc}{&people&growth&energy per person\\\midrule M&10 million&0.2\%&250 GJ a year\\ N&50 million&2.5\%&20 GJ a year}}
+\pr{Which statement is correct? \opts{M uses more energy in total, although it has fewer people.}{M will double sooner.}{They use equal energy in total.}{N uses more energy in total.}}{A. M: 2500 million GJ. N: 1000 million GJ.}
+\pr{The doubling time of Country N is \opts{2.5 years}{20 years}{28 years}{175 years}}{C}
+\pr{Which fact is evidence against the forecast of Malthus? \opts{Food per person rose while population rose.}{Some wars cause hunger.}{Some land is too dry to farm.}{Population grew for 200 years.}}{A}
+\pr{Which belongs to the change from Stage 2 to Stage 3? \opts{a new deadly disease}{a rise in the birth rate}{more women in school and in paid jobs}{the first clean water systems}}{C}
+\end{practice}

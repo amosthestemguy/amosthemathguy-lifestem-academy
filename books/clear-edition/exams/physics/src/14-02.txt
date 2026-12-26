@@ -1,0 +1,92 @@
+T 14.2 | Superposition and Standing Waves
+D Superposition | When waves meet, add their heights at each point, with signs. Then each wave goes on unchanged.
+D Constructive interference | Crest meets crest: a larger wave.
+D Destructive interference | Crest meets low point: a smaller wave, or none.
+D Standing wave | A pattern that stays in place, made by two equal waves that move in opposite directions.
+D Node and antinode | A point that never moves, and a point that moves the most.
+KEY $$\text{two fixed or two open ends: }f_n=\dfrac{nv}{2L}\ (n=1,2,3,\dots)\qquad\text{one end closed: }f_n=\dfrac{nv}{4L}\ (n=1,3,5,\dots)$$ From one node to the next is $\frac\lambda2$. A pulse that meets a fixed end comes back upside down. At a free end it comes back upright.
+S Pulses that meet
+E A pulse of height $+3.0$ [cm] and a pulse of height $-1.0$ [cm] meet. Find the height when they are at the same place. What happens after?
+ l y=y_1+y_2 | Add with signs.
+ n y=3.0-1.0=+2.0 [cm] |
+ t After: each goes on as before | They pass through each other.
+ P \begin{tikzpicture}[scale=.75]\foreach\y in{0,-1.7}\draw[side](0,\y)--(5,\y);\draw[navy,very thick]plot[domain=0:5,samples=80](\x,{.9*exp(-14*(\x-1)^2)-.3*exp(-14*(\x-4)^2)});\draw[-Stealth](1.4,.6)--(2,.6);\draw[-Stealth](3.6,-.4)--(3,-.4);\draw[navy,very thick]plot[domain=0:5,samples=80](\x,{-1.7+.6*exp(-14*(\x-2.5)^2)});\node[right,font=\scriptsize]at(5,0){before};\node[right,font=\scriptsize]at(5,-1.7){together};\end{tikzpicture}
+= 3-1 = 2.0
+E Two waves of the same frequency have amplitudes of 5.0 [cm] and 2.0 [cm]. Find the largest and smallest amplitude they can make together.
+ n \text{largest: }5.0+2.0=7.0 [cm] | In step
+ n \text{smallest: }5.0-2.0=3.0 [cm] | Half a wavelength out of step
+= 5+2 = 7.0 ; 5-2 = 3.0
+S At a boundary
+E A pulse on a thin rope reaches a thick, heavy rope. Describe what happens.
+ t A part goes on into the heavy rope, upright and slower. | Same tension, larger mass per meter
+ t A part comes back upside down. | The heavy rope acts a little like a fixed end.
+ t From heavy to light: the part that comes back is upright. | A little like a free end
+ P \begin{tikzpicture}[scale=.75]\draw[navy,thick]plot[domain=0:2.5,samples=60](\x,{.8*exp(-14*(\x-1)^2)});\draw[navy,line width=2.4pt](2.5,0)--(5,0);\draw[-Stealth](1.4,.6)--(2,.6);\draw[navy,thick]plot[domain=0:2.5,samples=60](\x,{-1.6-.4*exp(-14*(\x-1)^2)});\draw[navy,line width=2.4pt]plot[domain=2.5:5,samples=60](\x,{-1.6+.45*exp(-24*(\x-3.4)^2)});\draw[-Stealth](.6,-1.85)--(0,-1.85);\draw[-Stealth](3.8,-1.25)--(4.3,-1.25);\end{tikzpicture}
+S Strings with two fixed ends
+E A guitar string is 0.65 [m] long. Waves move on it at 143 [m/s]. Find the first three frequencies.
+ k "Both ends are nodes. | The ends are fixed.
+ l f_n=\frac{nv}{2L} | $L=\frac\lambda2$ for $n=1$
+ n f_1=\frac{143}{2(0.65)}=110 [Hz] | The lowest note
+ n f_2=220 [Hz],\ f_3=330 [Hz] | 2 and 3 times the first
+ P \begin{tikzpicture}[scale=.8]\foreach\n/\y in{1/0,2/-1.3,3/-2.6}{\draw[navy,thick]plot[domain=0:4,samples=60](\x,{\y+.4*sin(45*\n*\x)});\draw[dsh]plot[domain=0:4,samples=60](\x,{\y-.4*sin(45*\n*\x)});\fill(0,\y)circle(.06)(4,\y)circle(.06);\node[right,font=\scriptsize]at(4.1,\y){$n=\n$};}\end{tikzpicture}
+= 143/1.3 = 110 ; 2*110 = 220 ; 3*110 = 330
+E A 1.2 [m] string shows a standing wave with 3 loops at 60 [Hz]. Find the wavelength and the wave speed.
+ n \lambda=\frac{2L}{3}=0.80 [m] | Each loop is half a wavelength: 0.40 m.
+ n v=f\lambda=(60)(0.80)=48 [m/s] |
+= 2.4/3 = 0.80 ; 60*.8 = 48
+E A finger shortens a string to $\frac23$ of its length. How does the first frequency change?
+ m f_1=\frac{v}{2L}\to\frac32f_1 | The speed is the same. A shorter string gives a higher note.
+= 1/(2/3) = #1.5
+S Pipes
+E A pipe is 0.50 [m] long. Sound moves at 340 [m/s]. Find the first two frequencies when both ends are open, and when one end is closed.
+ l \text{open: }f_n=\frac{nv}{2L} | Open ends are antinodes of motion.
+ n f_1=\frac{340}{1.0}=340 [Hz],\ f_2=680 [Hz] |
+ l \text{closed: }f_n=\frac{nv}{4L},\ n\text{ odd} | The closed end is a node.
+ n f_1=\frac{340}{2.0}=170 [Hz],\ f_3=510 [Hz] | No $n=2$ here
+ P \begin{tikzpicture}[scale=.8]\draw[thick](0,.45)--(4,.45)(0,-.45)--(4,-.45);\draw[navy]plot[domain=0:4,samples=60](\x,{.38*cos(45*\x)});\draw[dsh]plot[domain=0:4,samples=60](\x,{-.38*cos(45*\x)});\draw[thick](0,-1.05)--(4,-1.05)--(4,-1.95)--(0,-1.95);\draw[navy]plot[domain=0:4,samples=60](\x,{-1.5+.38*cos(22.5*\x)});\draw[dsh]plot[domain=0:4,samples=60](\x,{-1.5-.38*cos(22.5*\x)});\node[right,font=\scriptsize]at(4.1,0){open};\node[right,font=\scriptsize]at(4.1,-1.5){closed};\end{tikzpicture}
+= 340 = 340 ; 680 = 680 ; 340/2 = 170 ; 3*170 = 510
+E Students hold a 512 [Hz] tuning fork over a tube with water. The sound is loud when the air column is 0.160 [m] and again at 0.492 [m]. Find the speed of sound.
+ n \frac\lambda2=0.492-0.160=0.332 [m] | From one loud place to the next is half a wavelength.
+ n v=(512)(0.664)=340 [m/s] | The difference removes the error at the open end.
+= .492-.16 = 0.332 ; 512*.664 = 340
+E (Exam style) In a standing wave, some points never move. Where did the energy go?
+ t It is still in the wave. | The points between the nodes move more. Energy is conserved.
+W Lagos, Nigeria | long-drum | A drum maker tests a string with $L=0.80$ m, a mass per meter of 0.0020 kg/m and a tension of 80 N. Find its first frequency. | $v=\sqrt{\frac{80}{0.0020}}=200$ m/s, so $f_1=\frac{200}{1.6}=125$ Hz.
+= sqrt(40000) = 200 ; 200/1.6 = 125
+H The followers of Pythagoras in ancient Greece knew that strings with lengths in the ratio 2 to 1 sound good together. | Engineers test how bridges and buildings swing, so that wind or steps do not build a large standing wave.
+Q Pulses of $+4.0$ cm and $+2.5$ cm meet. Find the height at the same place. | 6.5 cm
+= 6.5 = 6.5
+Q Pulses of $+3.0$ cm and $-3.0$ cm meet. Find the height at the same place. | 0
+= 0 = 0
+Q A pulse meets a fixed wall. How does it come back? | upside down
+Q A string of 0.50 m has $v=200$ m/s. Find $f_1$. | 200 Hz
+= 200 = 200
+Q Find $f_4$ of the string in problem 4. | 800 Hz
+= 800 = 800
+Q A string of 1.5 m shows 5 loops. Find $\lambda$. | 0.60 m
+= 3/5 = 0.60
+Q The nodes of a standing wave are 0.25 m apart, and $f=80$ Hz. Find $v$. | 40 m/s
+= .5*80 = 40
+Q An open pipe has $f_1=170$ Hz with $v=340$ m/s. Find its length. | 1.0 m
+= 340/340 = 1.0
+Q A pipe closed at one end is 0.85 m long, $v=340$ m/s. Find $f_1$ and the next frequency. | 100 Hz and 300 Hz
+= 340/3.4 = 100 ; 300 = 300
+Q A string has $f_1=100$ Hz. The tension is made 4 times as large. Find the new $f_1$. | 200 Hz
+= 200 = 200
+Q A string has frequencies of 150, 200 and 250 Hz next to each other. Find $f_1$. | 50 Hz
+= 50 = 50
+Q A pipe has frequencies of 150, 250 and 350 Hz next to each other. Is one end closed? Find $f_1$. | Yes, because they are odd multiples of 50 Hz; $f_1=50$ Hz.
+= 150/3 = 50 ; 350/7 = 50
+Q How many nodes does a string with $n=4$ have, with the ends? | 5
+= 4+1 = 5
+Q Two waves cancel at one point. Do they cancel later, after they pass? | No. Each wave goes on unchanged.
+M The distance between two nodes that are neighbors is 0.30 m. The wavelength is | 0.60 m | 0.30 m | 0.15 m | 1.2 m |
+= .6 = 0.60
+M A pipe closed at one end has $f_1=200$ Hz. Its next frequency is | 600 Hz | 400 Hz | 800 Hz | 300 Hz |
+= 600 = 600
+M Two waves of amplitude $A$ meet exactly out of step. The result has an amplitude of | 0 | $A$ | $2A$ | $\frac A2$ |
+M A string with both ends fixed vibrates in 2 loops. Its length is | $\lambda$ | $\frac\lambda2$ | $2\lambda$ | $\frac\lambda4$ |
+M A pulse goes from a heavy rope to a light rope. The part that comes back is | upright | upside down | missing | faster than before |
+M An open pipe and a pipe closed at one end have the same length. The first frequency of the open pipe is | 2 times as high | half as high | the same | 4 times as high |
+M A string is made half as long with the same tension. Its first frequency | doubles | is half as large | stays the same | is 4 times as large |
+M When two pulses have passed through each other, they | have the same shapes as before | are both smaller | have joined into one | move back |

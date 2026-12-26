@@ -1,0 +1,89 @@
+\input{exams/chemistry/macros}
+\topic{4.3}{Stoichiometry and Limiting Reactants}
+
+\begin{definitions}
+\defn{Stoichiometry}{Using a balanced equation to find amounts of reactants and products.}{}
+\defn{Mole ratio}{The ratio of two coefficients in the balanced equation.}{}
+\defn{Limiting reactant}{The reactant that is used up first. It decides how much product forms.}{}
+\defn{Theoretical yield}{The most product that can form.}{}
+\defn{Percent yield}{The product you really got, divided by the theoretical yield, times 100\%.}{}
+\end{definitions}
+
+\key{\textbf{grams A $\to$ moles A $\to$ moles B $\to$ grams B.}\\
+The balanced equation gives the middle step. It compares moles, never grams.}
+
+\skill{Moles to moles, grams to grams}
+\ex{\ce{N2 + 3H2 -> 2NH3}. How many moles of \ce{NH3} form from 6.0 mol of \ce{H2}?}{
+6.0\cu{mol \ce{H2}}\times\cf{2\un{mol \ce{NH3}}}{3\cu{mol \ce{H2}}} & The coefficients give the ratio. Put \ce{H2} at the bottom so that it cancels.\\
+=4.0\un{mol \ce{NH3}} & }
+\ex{\ce{2H2 + O2 -> 2H2O}. What mass of water forms from 8.00 g of \ce{O2} with plenty of \ce{H2}?}{
+8.00\cu{g}\times\cf{1\un{mol \ce{O2}}}{32.00\cu{g}}=0.250\un{mol \ce{O2}} & Step 1: grams to moles\\
+0.250\cu{mol \ce{O2}}\times\cf{2\un{mol \ce{H2O}}}{1\cu{mol \ce{O2}}}=0.500\un{mol \ce{H2O}} & Step 2: mole ratio\\
+0.500\cu{mol}\times\cf{18.02\un{g}}{1\cu{mol}}=9.01\un{g \ce{H2O}} & Step 3: moles to grams}
+\ex{\ce{C3H8 + 5O2 -> 3CO2 + 4H2O}. What mass of \ce{CO2} forms from 22.0 g of propane (44.09 g/mol)?}{
+\cf{22.0}{44.09}=0.499\un{mol \ce{C3H8}} & grams to moles\\
+0.499\times\cf{3}{1}=1.50\un{mol \ce{CO2}} & mole ratio\\
+1.50\times44.01=65.9\un{g \ce{CO2}} & With no rounding on the way, 65.9 g.}
+
+\skill{Reactions with gases}
+\ex{\ce{2KClO3 -> 2KCl + 3O2}. What volume of \ce{O2} at STP forms from 12.3 g of \ce{KClO3} (122.55 g/mol)?}{
+\cf{12.3}{122.55}=0.100\un{mol \ce{KClO3}} & \\
+0.100\times\cf32=0.151\un{mol \ce{O2}} & \\
+0.151\cu{mol}\times\cf{22.4\un{L}}{1\cu{mol}}=3.37\un{L} & Only at STP. In other conditions use $PV=nRT$.}
+\ex{What volume of \ce{O2} burns 2.0 L of \ce{C3H8}, at the same temperature and pressure?}{
+2.0\un{L}\times\cf51=10.\un{L} & Equal volumes of gases hold equal moles. So the ratio works for volumes of gases.}
+
+\skill{Limiting reactant}
+\ex{2.00 mol of \ce{H2} and 2.00 mol of \ce{O2} react: \ce{2H2 + O2 -> 2H2O}. Which is limiting? How much water forms? What is left?}{
+\ce{H2}\text{: }2.00\times\cf22=2.00\un{mol \ce{H2O}} & Find the product that each reactant could make.\\
+\ce{O2}\text{: }2.00\times\cf21=4.00\un{mol \ce{H2O}} & \\
+\ce{H2}\text{ is limiting: }2.00\un{mol \ce{H2O}} & The smaller answer is the true one.\\
+\ce{O2}\text{ used: }2.00\times\cf12=1.00\un{mol} & \\
+\text{left: }2.00-1.00=1.00\un{mol \ce{O2}} & Start minus used}
+\ex{10.0 g of Al reacts with 35.0 g of \ce{Cl2}: \ce{2Al + 3Cl2 -> 2AlCl3}. Find the mass of \ce{AlCl3} (133.33 g/mol).}{
+\ce{Al}\text{: }\cf{10.0}{26.98}=0.371\un{mol}\;\to\;0.371\un{mol \ce{AlCl3}} & Ratio $\frac22$\\
+\ce{Cl2}\text{: }\cf{35.0}{70.90}=0.494\un{mol}\;\to\;0.329\un{mol \ce{AlCl3}} & Ratio $\frac23$\\
+\ce{Cl2}\text{ is limiting} & It gives less product, although its mass is larger.\\
+0.329\times133.33=43.9\un{g \ce{AlCl3}} & }
+\exwfig{(Exam style) The box shows \ce{A2} (dark) and \ce{B2} (light). They make \ce{AB3}. Which is limiting?}{
+\cex{A2 + 3B2 -> 2AB3} & Write and balance the equation.\\
+3 \ce{A2} need 9 \ce{B2}. & Only 6 \ce{B2} are in the box.\\
+\ce{B2} is limiting. & It makes 4 \ce{AB3}. One \ce{A2} is left.}{\begin{tikzpicture}[scale=.95]\draw[navy,thick] (0,0) rectangle (3,2.1);\foreach \x/\y in {.4/.4,1.3/1.6,2.2/.9} {\ball{navy!70}{.14}{(\x,\y),(\x+.27,\y)}}\foreach \x/\y in {.4/1,1.4/.4,1.2/1.05,2.3/1.7,.4/1.7,2.3/.35} {\ball{orange!30}{.1}{(\x,\y),(\x+.2,\y)}}\end{tikzpicture}}
+
+\skill{Percent yield and percent purity}
+\ex{The theoretical yield is 43.9 g. A student gets 36.0 g. Find the percent yield.}{
+\cf{36.0}{43.9}\times100\%=82.0\% & Real over theoretical. Some product is always lost in pouring and filtering.}
+\ex{5.00 g of impure \ce{CaCO3} (100.09 g/mol) gives 0.0450 mol of \ce{CO2} with acid. Find the percent of \ce{CaCO3} in it.}{
+0.0450\un{mol \ce{CO2}}\;\to\;0.0450\un{mol \ce{CaCO3}} & Ratio $1:1$\\
+0.0450\times100.09=4.50\un{g} & The pure part\\
+\cf{4.50}{5.00}\times100\%=90.1\% & Part over whole, with no rounding on the way}
+\exw{(Exam style) A student heats a wet solid product and weighs it before it is dry. What happens to the percent yield?}{
+Too high, maybe over 100\% & The water adds mass. Heat, cool and weigh again until the mass stays the same.}
+
+\world{A fertilizer plant in Egypt}{factory}{\ce{N2 + 3H2 -> 2NH3}. A plant uses 6.05 metric tons of \ce{H2}. How many tons of \ce{NH3} can form at most?}{$6.05\ten{6}\cu{g}\times\cf{1}{2.016\cu{g/mol}}=3.00\ten{6}$ mol \ce{H2}. Ratio $\frac23$: $2.00\ten{6}$ mol \ce{NH3}. Mass: $2.00\ten{6}\times17.03\un{g}=3.41\ten{7}$ g $=34.1$ tons.}
+\storynote{Fritz Haber found how to make ammonia from nitrogen in the air, and Carl Bosch made it work in a factory in 1913. The fertilizer feeds a large part of the world. The same process also supplied explosives in war.}{Bakers, pharmacists and engineers all scale recipes with mole ratios.}
+
+\begin{practice}
+\pr{\ce{2Mg + O2 -> 2MgO}. How many moles of \ce{MgO} form from 0.50 mol of \ce{O2}?}{1.0 mol}
+\pr{\ce{4Fe + 3O2 -> 2Fe2O3}. How many moles of \ce{O2} react with 8.0 mol of \ce{Fe}?}{6.0 mol}
+\pr{\ce{CH4 + 2O2 -> CO2 + 2H2O}. What mass of water forms from 4.01 g of \ce{CH4}?}{9.01 g}
+\pr{\ce{CaCO3 -> CaO + CO2}. What mass of \ce{CaO} (56.08 g/mol) forms from 50.0 g of \ce{CaCO3}?}{28.0 g}
+\pr{\ce{2Na + Cl2 -> 2NaCl}. What mass of \ce{Na} reacts with 14.2 g of \ce{Cl2}?}{9.21 g}
+\pr{\ce{Zn + 2HCl -> ZnCl2 + H2}. What volume of \ce{H2} at STP forms from 6.54 g of \ce{Zn}?}{2.24 L}
+\pr{3.0 mol of \ce{N2} and 6.0 mol of \ce{H2} make \ce{NH3}. Which is limiting?}{\ce{H2}}
+\pr{In problem 7, how many moles of \ce{NH3} form, and how much \ce{N2} is left?}{4.0 mol \ce{NH3}, 1.0 mol \ce{N2}}
+\pr{5.60 g of \ce{Fe} and 5.60 g of \ce{S} make \ce{FeS} (87.91 g/mol). Find the mass of \ce{FeS}.}{8.81 g}
+\pr{The theoretical yield is 12.5 g. The real yield is 9.50 g. Find the percent yield.}{76.0\%}
+\pr{A reaction has a yield of 80.0\%. The theoretical yield is 25.0 g. What mass do you get?}{20.0 g}
+\pr{\ce{2H2O2 -> 2H2O + O2}. What volume of \ce{O2} at 298 K and 1.00 atm forms from 0.200 mol of \ce{H2O2}?}{2.45 L}
+\pr{\ce{2C2H6 + 7O2 -> 4CO2 + 6H2O}. How many moles of \ce{O2} burn 1 mol of \ce{C2H6}? \opts{2}{3.5}{7}{14}}{B}
+\pr{Equal \textbf{masses} of \ce{H2} and \ce{O2} react to make water. What is left over? \opts{nothing}{\ce{O2}}{\ce{H2}}{both}}{C: \ce{H2} has 16 times as many moles}
+\pr{The limiting reactant is always the one that \optsl{gives the least product}{has the fewest moles}{has the smallest coefficient}{has the least mass}}{A}
+\pr{A picture shows 4 \ce{CO} and 4 \ce{O2}. After \ce{2CO + O2 -> 2CO2} the box holds \opts{4 \ce{CO2} only}{4 \ce{CO2} and 4 \ce{O2}}{8 \ce{CO2}}{4 \ce{CO2} and 2 \ce{O2}}}{D}
+\pr{\ce{A + 2B -> C}. 0.50 mol A and 0.80 mol B are mixed. How many moles of C form? \opts{1.60}{0.80}{0.50}{0.40}}{D: B is limiting}
+\pr{Which step uses the balanced equation? \opts{moles of A to moles of B}{moles of B to grams of B}{grams of A to moles of A}{moles to particles}}{A}
+\pr{A percent yield is 104\%. The most likely reason is that \opts{atoms were made}{the product was not dry}{the balance was read twice}{some product was spilled}}{B}
+\pr{Adding more of the reactant in excess makes the amount of product \opts{increase}{double}{stay the same}{decrease}}{C}
+\pr{A graph shows the mass of product against the mass of Mg added to a fixed amount of \ce{HCl}. It rises and then is flat. On the flat part \opts{no atoms are left}{\ce{Mg} is limiting}{the reaction runs backward}{\ce{HCl} is limiting}}{D}
+\pr{10.0 g of \ce{CaCO3} is heated until no more \ce{CO2} leaves. The mass of solid left is about \opts{4.4 g}{5.6 g}{7.8 g}{10.0 g}}{B: $10.0\times56.08\div100.09$}
+\end{practice}

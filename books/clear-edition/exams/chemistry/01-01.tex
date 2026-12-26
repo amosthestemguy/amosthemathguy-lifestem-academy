@@ -1,0 +1,94 @@
+\input{exams/chemistry/macros}
+\topic{1.1}{The Mole and Molar Mass}
+
+\begin{definitions}
+\defn{Mole (mol)}{The amount of a substance that holds $6.022\ten{23}$ particles.}{}
+\defn{Avogadro's number}{$6.022\ten{23}$ particles in 1 mole.}{}
+\defn{Atomic mass}{The average mass of the atoms of an element, in atomic mass units (amu). It is on the periodic table.}{}
+\defn{Molar mass}{The mass of 1 mole of a substance, in grams per mole (g/mol).}{}
+\end{definitions}
+
+\key{Go through moles. $\;\text{grams}\;\longleftrightarrow\;\textbf{moles}\;\longleftrightarrow\;\text{particles}$.\\
+The molar mass changes grams to moles. Avogadro's number changes moles to particles.}
+
+\begin{center}\begin{tikzpicture}[font=\small\sffamily]
+\foreach \x/\t in {0/mass (g),5.6/amount (mol),11.2/particles} \node[draw=navy,fill=tint,rounded corners=3pt,minimum width=2.5cm,minimum height=.85cm] at (\x,0) {\t};
+\foreach \x/\a/\b in {2.8/{$\div$ molar mass}/{$\times$ molar mass},8.4/{$\times\,6.022\ten{23}$}/{$\div\,6.022\ten{23}$}}{\draw[-Stealth,thick,orange] (\x-1.35,.14)--(\x+1.35,.14) node[midway,above]{\a};\draw[Stealth-,thick,navy] (\x-1.35,-.14)--(\x+1.35,-.14) node[midway,below]{\b};}
+\end{tikzpicture}\end{center}
+
+\skill{Molar mass}
+\ex{Find the molar mass of water, \ce{H2O}.}{
+\ce{H}\text{: }2\times1.008=2.016\un{g} & There are 2 hydrogen atoms. Read 1.008 on the periodic table.\\
+\ce{O}\text{: }1\times16.00=16.00\un{g} & There is 1 oxygen atom.\\
+2.016+16.00=18.02\un{g/mol} & Add. One mole of water has a mass of 18.02 g.}
+\ex{Find the molar mass of calcium nitrate, \ce{Ca(NO3)2}.}{
+\ce{Ca}\text{: }1\times40.08=40.08\un{g} & One calcium atom\\
+\ce{N}\text{: }2\times14.01=28.02\un{g} & The 2 outside the parentheses multiplies everything inside.\\
+\ce{O}\text{: }6\times16.00=96.00\un{g} & $3\times2=6$ oxygen atoms\\
+40.08+28.02+96.00=164.10\un{g/mol} & Add the three parts.}
+\ex{Find the molar mass of glucose, \ce{C6H12O6}.}{
+6(12.01)+12(1.008)+6(16.00)=180.16\un{g/mol} & C, then H, then O}
+
+\skill{Grams and moles}
+\ex{How many moles are in 36.0 g of water?}{
+36.0\un{g}\times\cf{1\un{mol}}{18.02\un{g}} & Write the molar mass as a fraction. Put grams at the bottom.\\
+=36.0\cu{g}\times\cf{1\un{mol}}{18.02\cu{g}} & Grams cancel. Moles are left.\\
+=2.00\un{mol} & $36.0\div18.02$. The data have 3 significant figures, so the answer has 3.}
+\ex{What is the mass of 0.250 mol of sodium chloride, \ce{NaCl} (58.44 g/mol)?}{
+0.250\cu{mol}\times\cf{58.44\un{g}}{1\cu{mol}} & Now put moles at the bottom, so that moles cancel.\\
+=14.6\un{g} & $0.250\times58.44=14.61$, and 3 significant figures give 14.6.}
+\ex{How many moles are in 11.0 g of carbon dioxide, \ce{CO2} (44.01 g/mol)?}{
+11.0\cu{g}\times\cf{1\un{mol}}{44.01\cu{g}}=0.250\un{mol} & Less than 44 g is less than 1 mole.}
+
+\skill{Particles}
+\ex{How many molecules are in 0.500 mol of oxygen gas, \ce{O2}?}{
+0.500\cu{mol}\times\cf{6.022\ten{23}\un{molecules}}{1\cu{mol}} & One mole of any substance has the same number of particles.\\
+=3.01\ten{23}\un{molecules} & Half of Avogadro's number}
+\ex{How many oxygen atoms are in 0.500 mol of \ce{O2}?}{
+3.01\ten{23}\cu{molecules}\times\cf{2\un{atoms}}{1\cu{molecule}} & Each \ce{O2} molecule has 2 atoms.\\
+=6.02\ten{23}\un{atoms} & Atoms and molecules are different counts. Read the question with care.}
+\ex{How many molecules are in 9.01 g of water?}{
+9.01\cu{g}\times\cf{1\un{mol}}{18.02\cu{g}}=0.500\un{mol} & First change grams to moles.\\
+0.500\cu{mol}\times\cf{6.022\ten{23}}{1\cu{mol}}=3.01\ten{23} & Then change moles to molecules.}
+\ex{What is the mass of one gold atom? Gold is 196.97 g/mol.}{
+\cf{196.97\un{g}}{1\cu{mol}}\times\cf{1\cu{mol}}{6.022\ten{23}\un{atoms}} & Share one mole of grams among all its atoms.\\
+=3.271\ten{-22}\un{g/atom} & Far too small for any balance}
+
+\skill{Compare samples}
+\exw{(Exam style) Which has more atoms: 10.0 g of helium (4.00 g/mol) or 10.0 g of neon (20.18 g/mol)?}{
+He: $\cf{10.0}{4.00}=2.50$ mol & Both gases are made of single atoms.\\
+Ne: $\cf{10.0}{20.18}=0.496$ mol & The same mass\\
+Helium has more atoms. & Light atoms: more of them in the same mass.}
+\exw{(Exam style) Which sample has the most hydrogen atoms: 1.0 mol \ce{H2O}, 1.0 mol \ce{NH3} or 0.60 mol \ce{CH4}?}{
+\ce{H2O}: $1.0\times2=2.0$ mol H & Moles of substance times H atoms in one formula\\
+\ce{NH3}: $1.0\times3=3.0$ mol H & \\
+\ce{CH4}: $0.60\times4=2.4$ mol H & \\
+\ce{NH3} has the most. & The largest number of moles of H}
+
+\world{A copper mine in Chile}{coin}{A small copper wire has a mass of 3.18 g. Copper is 63.55 g/mol. How many copper atoms are in the wire?}{$3.18\cu{g}\times\cf{1\un{mol}}{63.55\cu{g}}=0.0500$ mol. Then $0.0500\times6.022\ten{23}=3.01\ten{22}$ atoms.}
+\storynote{In 1811 Amedeo Avogadro of Italy stated that equal volumes of gases, at the same temperature and pressure, hold equal numbers of molecules. Few people accepted it in his lifetime. The number is named in his honor.}{Every pharmacy, water laboratory and factory measures mass on a balance and thinks in moles.}
+
+\begin{practice}
+\pr{Find the molar mass of \ce{CH4}.}{16.04 g/mol}
+\pr{Find the molar mass of \ce{MgCl2}.}{95.21 g/mol}
+\pr{Find the molar mass of \ce{Al2(SO4)3}.}{342.14 g/mol}
+\pr{How many moles are in 80.0 g of \ce{NaOH} (40.00 g/mol)?}{2.00 mol}
+\pr{How many moles are in 8.00 g of \ce{O2}?}{0.250 mol}
+\pr{Find the mass of 3.00 mol of \ce{CO2}.}{132 g}
+\pr{Find the mass of 0.100 mol of \ce{CaCO3} (100.09 g/mol).}{10.0 g}
+\pr{How many atoms are in 2.00 mol of iron?}{$1.20\ten{24}$ atoms}
+\pr{How many moles are $1.204\ten{23}$ molecules of \ce{N2}?}{0.1999 mol, about 0.200 mol}
+\pr{How many molecules are in 4.40 g of \ce{CO2}?}{$6.02\ten{22}$ molecules}
+\pr{How many oxygen atoms are in 4.40 g of \ce{CO2}?}{$1.20\ten{23}$ atoms}
+\pr{Find the mass of one water molecule, in grams.}{$2.992\ten{-23}$ g}
+\pr{A tablet has 0.500 g of vitamin C, \ce{C6H8O6} (176.12 g/mol). How many moles is this?}{$2.84\ten{-3}$ mol}
+\pr{0.200 mol of a compound has a mass of 16.0 g. Find its molar mass.}{80.0 g/mol}
+\pr{Which has the greatest mass? \opts{1 mol of \ce{Mg}}{1 mol of \ce{S}}{1 mol of \ce{Al}}{1 mol of \ce{Fe}}}{D: 55.85 g/mol is the largest molar mass}
+\pr{Which has the greatest number of molecules? \opts{10 g of \ce{H2}}{10 g of \ce{CO2}}{10 g of \ce{O2}}{10 g of \ce{N2}}}{A: the smallest molar mass gives the most moles}
+\pr{How many moles of oxygen atoms are in 1 mol of \ce{Ca(NO3)2}? \opts{2}{3}{5}{6}}{D: $2\times3$}
+\pr{What is the mass of $3.01\ten{23}$ atoms of carbon? \opts{24.0 g}{12.0 g}{6.00 g}{3.01 g}}{C: half a mole}
+\pr{Which amount holds $6.022\ten{23}$ atoms? \opts{2 mol of \ce{He}}{1 mol of \ce{Ar}}{1 mol of \ce{H2O}}{1 mol of \ce{O2}}}{B: argon is made of single atoms}
+\pr{Two balloons hold 4.0 g of \ce{He} and 4.0 g of \ce{H2}. Compare the moles of gas. \optsl{They are equal}{\ce{He} has about 2 times as many}{\ce{H2} has about 2 times as many}{\ce{H2} has 4 times as many}}{C: 1.0 mol \ce{He} and 2.0 mol \ce{H2}}
+\pr{A student finds that 5.00 g of water is 90.1 mol. What did the student do wrong? \optsl{divided by 18.02}{multiplied by 18.02 and did not divide}{used Avogadro's number}{used the mass of one atom}}{B: $5.00\times18.02=90.1$. The right answer is 0.277 mol}
+\pr{How many hydrogen atoms are in 0.250 mol of \ce{C2H6}? \opts{$1.51\ten{23}$}{$6.02\ten{23}$}{$9.03\ten{23}$}{$3.61\ten{24}$}}{C: $0.250\times6\times6.022\ten{23}$}
+\end{practice}

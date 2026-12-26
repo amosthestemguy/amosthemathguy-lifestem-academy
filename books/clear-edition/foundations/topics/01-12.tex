@@ -1,0 +1,79 @@
+\topic{1.12}{GCF and LCM Word Problems}
+
+\begin{definitions}
+\defn{Greatest common factor (GCF)}{``The largest number that divides two or more numbers without leaving a remainder.''}{Archimedes Standards}
+\defn{Least common multiple (LCM)}{``The smallest number that is a multiple of two or more numbers.''}{Archimedes Standards}
+\end{definitions}
+
+\key{First decide which one you need. Then end with a sentence that answers the question.}
+
+\begin{center}\renewcommand{\arraystretch}{1.3}\begin{tabular}{|>{\raggedright}p{.44\linewidth}|>{\raggedright\arraybackslash}p{.44\linewidth}|}\hline
+\rowcolor{tint}\textbf{Use the GCF}&\textbf{Use the LCM}\\\hline
+You \textbf{cut or share} things into equal groups. You want the biggest group or the most groups.&Things \textbf{repeat}. You want to know when they happen together again.\\\hline
+Words: greatest, largest, longest, cut, share&Words: together again, at the same time, smallest number\\\hline
+Never bigger than the smallest number given&Never smaller than the biggest number given\\\hline
+\end{tabular}\end{center}
+\words{GCF = HCF (highest common factor); least common multiple = lowest common multiple.}
+
+\skill{Happening together again: LCM}
+\ex{One bell rings every 6 minutes. Another rings every 8 minutes. They ring together at 8:00. When do they next ring together?}{
+6=2\times 3,\quad 8=2^3 & ``Together again'': LCM\\
+2^3\times 3=24 & Highest power of each prime\\
+8{:}24 & Add 24 minutes to 8:00.}
+\begin{center}\begin{tikzpicture}[x=.235cm]
+\foreach \y/\s/\t in {1/6/{every 6 min},0/8/{every 8 min}}{\draw[thick,navy] (0,\y)--(49,\y);\node[left,font=\small] at (-2,\y){\t};
+\foreach \x in {0,\s,...,48}{\fill[navy] (\x,\y) circle (2.2pt);\node[below=2pt,font=\scriptsize] at (\x,\y){\x};}}
+\foreach \x in {0,24,48}\draw[orange,thick,rounded corners=4pt] (\x-1.4,-.5) rectangle (\x+1.4,1.25);
+\end{tikzpicture}\end{center}
+\ex{Buses leave every 15 minutes for Kano and every 20 minutes for Jos. Two buses leave together at 7:00. When do two next leave together?}{
+15=3\times 5,\quad 20=2^2\times 5 & Factor each number.\\
+2^2\times 3\times 5=60 & 60 minutes is 1 hour: 8:00}
+\ex{Lights flash every 4, 6 and 10 seconds. They flash together now. How many more times do they flash together in the next 5 minutes?}{
+\text{LCM of 4, 6 and 10}=60 & Together every 60 seconds\\
+5\times 60=300 & 5 minutes in seconds\\
+300\div 60=5 & 5 more times}
+\ex{Pencils come in packs of 8. Erasers come in packs of 12. What is the smallest number of each pack to buy to get the same number of both?}{
+\text{LCM of 8 and 12}=24 & 24 pencils and 24 erasers\\
+24\div 8=3,\quad 24\div 12=2 & 3 packs of pencils, 2 packs of erasers}
+
+\skill{Cutting and sharing: GCF}
+\ex{24 pens and 36 pencils are packed into identical bags. None are left over. What is the greatest number of bags? What is in each bag?}{
+24=2^3\times 3,\quad 36=2^2\times 3^2 & Greatest number of equal groups: GCF\\
+2^2\times 3=12 & Lowest power of each shared prime\\
+24\div 12=2,\quad 36\div 12=3 & 12 bags, each with 2 pens and 3 pencils}
+\ex{Two ropes are 48 m and 60 m long. They are cut into equal pieces, as long as possible, with none left over. How long is each piece?}{
+\text{GCF of 48 and 60}=12 & Each piece is 12 m.}
+\exfig{A floor is 300 cm by 240 cm. Find the biggest square tile that fits exactly. How many tiles are needed?}{
+\rule{0pt}{15pt}300=2^2\times 3\times 5^2 & \\
+240=2^4\times 3\times 5 & \\
+2^2\times 3\times 5=60 & Tiles of 60 cm\\
+300\div 60=5 & Along the floor\\
+240\div 60=4 & Across the floor\\
+5\times 4=20 & 20 tiles}{%
+\begin{tikzpicture}[scale=.68]
+\fill[orange!30] (0,3) rectangle (1,4);\draw[navy] (0,0) grid (5,4);\draw[thick,navy] (0,0) rectangle (5,4);
+\node[below,font=\small] at (2.5,0){300 cm};\node[rotate=90,above,font=\small] at (0,2){240 cm};\node[font=\scriptsize] at (.5,3.5){60};
+\end{tikzpicture}}
+
+\skill{The same number left over}
+\ex{Eggs in a basket are counted in 4s, in 5s and in 6s. Each time 3 are left over. What is the smallest number of eggs? (There are more than 3.)}{
+\text{LCM of 4, 5 and 6}=60 & Without the 3 extra eggs, 4, 5 and 6 all divide.\\
+60+3=63 & Put the 3 back: 63 eggs}
+
+\world{Illinois, USA}{evergreen-tree}{Some cicadas live underground for 13 years. Then they all come out at once. Other cicadas come out every 17 years. In 2024 a 13-year group and a 17-year group came out in the same year. In what year will those two groups do that again?}{13 and 17 are prime, so the LCM is $13\times 17=221$. $2024+221=2245$. It will happen in the year 2245.}
+\storynote{An old Chinese book asks this puzzle. Count some things in 3s: 2 are left. Count in 5s: 3 are left. Count in 7s: 2 are left. How many things are there? The smallest answer is 23. The book is by a teacher called Sunzi.}{Bus and train timetables, traffic lights, gears in machines, and secret codes on computers.}
+
+\begin{practice}
+\pr{One tap drips every 4 seconds. Another drips every 6 seconds. They drip together now. When do they next drip together?}{after 12 seconds}
+\pr{18 oranges and 30 mangoes are shared equally by the greatest possible number of children. How many children are there?}{6 children}
+\pr{Ada goes to the market every 3 days. Bola goes every 4 days. Both go today. In how many days will they next go on the same day?}{12 days}
+\pr{Planks of 72 cm and 90 cm are cut into equal pieces, as long as possible, with no waste. How long is each piece? How many pieces are there?}{18 cm; 9 pieces}
+\pr{What is the smallest number of sweets that 6, 8 or 12 children can share equally?}{24 sweets}
+\pr{45 notebooks and 60 pencils make identical prize packs. What is the greatest number of packs? What is in each?}{15 packs; 3 notebooks and 4 pencils}
+\pr{Two bells ring every 9 and every 12 minutes. They ring together at 10:00. When do they next ring together?}{10:36}
+\pr{40 boys and 56 girls make the greatest possible number of identical teams. How many teams are there? Who is in each?}{8 teams; 5 boys and 7 girls}
+\pr{Hot dogs come in packs of 10. Buns come in packs of 8. What is the smallest number of each pack to buy to get the same number of both?}{4 packs of hot dogs and 5 packs of buns}
+\pr{A field is 84 m by 60 m. It is cut into equal square plots, as big as possible. How long is the side of a plot? How many plots are there?}{12 m; 35 plots}
+\pr{Three runners take 2, 3 and 4 minutes for one lap. They start together. When are all three next at the start? How many laps has the fastest run?}{after 12 minutes; 6 laps}
+\pr{Beads are counted in 6s and in 8s. Each time 1 is left over. There are more than 1. What is the smallest number of beads?}{25 beads}
+\end{practice}

@@ -1,0 +1,178 @@
+\topic{116}{Areas of Circles and Sectors}
+
+\begin{definitions}
+\defn{Radius}{A segment from the center of a circle to a point on the circle. Its length is $r$.}{}
+\defn{Sector}{``A sector of a circle is the figure which, when an angle is constructed at the center of the circle, is contained by the straight lines containing the angle and the circumference cut off by them.''}{Euclid, \emph{Elements}, Book III, Def.~10}
+\plain{a slice of pie. Two radii and an arc make its border.}
+\defn{Segment of a circle}{``A segment of a circle is the figure contained by a straight line and a circumference of a circle.''}{Euclid, \emph{Elements}, Book III, Def.~6}
+\plain{the part between a chord and its arc.}
+\end{definitions}
+
+\key{Circle: $A=\pi r^2$. \quad Sector: $A=\dfrac{n}{360}\cdot\pi r^2$, where $n^\circ$ is the central angle.}
+
+\skill{Circles}
+\exfig{Find the area. Give the exact answer, then round to two decimal places.}{
+A=\pi r^2 & Write the formula.\\
+A=\pi(7)^2 & Radius 7.\\
+A=49\pi\text{ cm}^2 & Square only the 7.\\
+A\approx153.94\text{ cm}^2 & $49\times3.14159\ldots$}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[fill=tint] (0,0) circle(1.25);
+\fill (0,0) circle(1.4pt);
+\draw[orange] (0,0)--(1.25,0);
+\node[above,inner sep=2.5pt,orange] at (0.625,0) {7 cm};
+\end{tikzpicture}}
+\exfig{Find the exact area.}{
+\rule[-11pt]{0pt}{28pt}r=\dfrac{12}{2}=6 & Half of the diameter.\\
+A=\pi(6)^2=36\pi\text{ ft}^2 & $A=\pi r^2$}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[fill=tint] (0,0) circle(1.25);
+\fill (0,0) circle(1.4pt);
+\draw[orange] (-1.25,0)--(1.25,0);
+\node[above,inner sep=2.5pt,orange] at (0,0) {12 ft};
+\end{tikzpicture}}
+\ex{A circle has diameter 22 cm. A student writes $A=\pi(22)^2$. What is wrong?}{
+r=22\div2=11 & The formula needs the radius.\\
+A=\pi(11)^2=121\pi\text{ cm}^2 & $A=\pi r^2$}
+\ex{A circle has area $64\pi\text{ in}^2$. Find the diameter.}{
+64\pi=\pi r^2 & $A=\pi r^2$\\
+r^2=64,\;\;r=8 & Divide by $\pi$. Take the square root.\\
+d=2(8)=16\text{ in} & Double the radius.}
+
+\skill{Sectors}
+\exfig{Find the exact area of the sector.}{
+\rule[-11pt]{0pt}{28pt}A=\dfrac{n}{360}\cdot\pi r^2 & Write the formula.\\
+\rule[-11pt]{0pt}{28pt}A=\dfrac{72}{360}\cdot\pi(10)^2 & Angle $72^\circ$. Radius 10.\\
+\rule[-11pt]{0pt}{28pt}A=\dfrac15\cdot100\pi & Simplify the fraction.\\
+A=20\pi\text{ m}^2 & $100\div5=20$}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[rulec] (0,0) circle(1.25);
+\fill[tint!50!rulec] (0,0)--(1.25,0) arc(0:72:1.25)--cycle;
+\draw[] (1.25,0)--(0,0)--(0.386,1.189);
+\draw[orange,line width=1.4pt] (1.25,0) arc(0:72:1.25);
+\fill (0,0) circle(1.4pt);
+\draw[thin] (0.3,0) arc(0:72:0.3);
+\node[inner sep=0pt,font=\footnotesize] at (0.461,0.335) {$72^\circ$};
+\node[below,inner sep=2.5pt] at (0.625,0) {10 m};
+\end{tikzpicture}}
+\exfig{Find the exact area of the sector.}{
+\rule[-11pt]{0pt}{28pt}A=\dfrac{90}{360}\cdot\pi(6)^2 & Angle $90^\circ$. Radius 6.\\
+\rule[-11pt]{0pt}{28pt}A=\dfrac14\cdot36\pi=9\pi\text{ in}^2 & A quarter of the circle.}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[rulec] (0,0) circle(1.25);
+\fill[tint!50!rulec] (0,0)--(1.25,0) arc(0:90:1.25)--cycle;
+\draw[] (1.25,0)--(0,0)--(0,1.25);
+\draw[orange,line width=1.4pt] (1.25,0) arc(0:90:1.25);
+\fill (0,0) circle(1.4pt);
+\draw[thin] (0.2,0)--(0.2,0.2)--(0,0.2);
+
+\node[below,inner sep=2.5pt] at (0.625,0) {6 in};
+\end{tikzpicture}}
+\exfig{Find the exact area of the sector.}{
+\rule[-11pt]{0pt}{28pt}A=\dfrac{210}{360}\cdot\pi(12)^2 & Angle $210^\circ$. Radius 12.\\
+\rule[-11pt]{0pt}{28pt}A=\dfrac{7}{12}\cdot144\pi=84\pi\text{ cm}^2 & $144\div12=12$, then $12\cdot7=84$}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[rulec] (0,0) circle(1.25);
+\fill[tint!50!rulec] (0,0)--(1.25,0) arc(0:210:1.25)--cycle;
+\draw[] (1.25,0)--(0,0)--(-1.083,-0.625);
+\draw[orange,line width=1.4pt] (1.25,0) arc(0:210:1.25);
+\fill (0,0) circle(1.4pt);
+\draw[thin] (0.25,0) arc(0:210:0.25);
+\node[inner sep=0pt,font=\footnotesize] at (-0.135,0.502) {$210^\circ$};
+\node[below,inner sep=2.5pt] at (0.625,0) {12 cm};
+\end{tikzpicture}}
+\ex{A pizza 16 in across is cut into 8 equal slices. Find the exact area of one slice.}{
+\tfrac18\cdot\pi(8)^2=8\pi\text{ in}^2 & Radius 8. One slice is $\tfrac18$ of the circle.}
+\ex{A sector of radius 6 m has area $12\pi\text{ m}^2$. Find the central angle.}{
+\rule[-11pt]{0pt}{28pt}12\pi=\dfrac{n}{360}\cdot36\pi & $\pi(6)^2=36\pi$\\
+\rule[-11pt]{0pt}{28pt}\dfrac{n}{360}=\dfrac13 & Divide by $36\pi$.\\
+n=120^\circ & Multiply by 360.}
+\ex{A $45^\circ$ sector has area $18\pi\text{ ft}^2$. Find the radius.}{
+\rule[-11pt]{0pt}{28pt}18\pi=\dfrac{45}{360}\cdot\pi r^2 & $\tfrac{45}{360}=\tfrac18$\\
+144=r^2 \quad\Rightarrow\quad r=12\text{ ft} & Multiply by 8. Divide by $\pi$. Take the square root.}
+
+\skill{Rings and segments}
+\exfig{Find the exact area of the shaded ring.}{
+A=\pi R^2-\pi r^2 & Big circle minus small circle.\\
+A=\pi(12)^2-\pi(10)^2 & Radii 12 and 10.\\
+A=144\pi-100\pi & Square first.\\
+A=44\pi\text{ m}^2 & Then subtract.}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[fill=orange!30] (0,0) circle(1.25);\draw[fill=white] (0,0) circle(1.042);
+\fill (0,0) circle(1.4pt);
+\draw[] (0,0)--(1.042,0);
+\node[below,inner sep=2.5pt,inner sep=1.5pt] at (0.521,0) {10 m};
+\draw[] (0,0)--(-0.717,1.024);
+\node[inner sep=1pt] at (0.007,0.768) {12 m};
+\end{tikzpicture}}
+\ex{A round pool has radius 4 m. A path 1 m wide goes around it. Find the exact area of the path.}{
+R=4+1=5 & Radius of the big circle.\\
+A=\pi(5)^2-\pi(4)^2=9\pi\text{ m}^2 & Big circle minus the pool.}
+\exfig{Find the exact area of the shaded segment.}{
+\rule[-11pt]{0pt}{28pt}\dfrac14\cdot\pi(8)^2=16\pi & Area of the $90^\circ$ sector.\\
+\rule[-11pt]{0pt}{28pt}\dfrac12(8)(8)=32 & Area of the right triangle.\\
+A=(16\pi-32)\text{ cm}^2 & Sector minus triangle.}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[rulec] (0,0) circle(1.25);
+\fill[orange!30] (1.25,0) arc(0:90:1.25)--cycle;
+\draw[] (1.25,0)--(0,0)--(0,1.25);
+\draw[] (1.25,0)--(0,1.25);
+\draw[orange,line width=1.4pt] (1.25,0) arc(0:90:1.25);
+\fill (0,0) circle(1.4pt);
+\draw[thin] (0.2,0)--(0.2,0.2)--(0,0.2);
+
+\node[below,inner sep=2.5pt] at (0.625,0) {8 cm};
+\end{tikzpicture}}
+\exfig{Find the exact area of the shaded segment.}{
+\rule[-11pt]{0pt}{28pt}\dfrac14\cdot\pi(6)^2=9\pi & Area of the $90^\circ$ sector.\\
+\rule[-11pt]{0pt}{28pt}\dfrac12(6)(6)=18 & Area of the right triangle.\\
+A=(9\pi-18)\text{ in}^2 & Sector minus triangle.}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[rulec] (0,0) circle(1.25);
+\fill[orange!30] (1.25,0) arc(0:90:1.25)--cycle;
+\draw[] (1.25,0)--(0,0)--(0,1.25);
+\draw[] (1.25,0)--(0,1.25);
+\draw[orange,line width=1.4pt] (1.25,0) arc(0:90:1.25);
+\fill (0,0) circle(1.4pt);
+\draw[thin] (0.2,0)--(0.2,0.2)--(0,0.2);
+
+\node[below,inner sep=2.5pt] at (0.625,0) {6 in};
+\end{tikzpicture}}
+
+\story{vol3/18-116}{Volume 3, entry 116}
+\begin{practice}
+\pr{Radius 9 cm. Find the area.}{$81\pi\text{ cm}^2$}
+\pr{Diameter 14 in. Find the area.}{$49\pi\text{ in}^2$}
+\pr{Radius 5 ft. Find the area, exact and to two decimal places.}{$25\pi\text{ ft}^2\approx78.54\text{ ft}^2$}
+\pr{Area $81\pi\text{ m}^2$. Find the radius.}{$9\text{ m}$}
+\pr{Half circle: radius 4 in. Find the area.}{$8\pi\text{ in}^2$}
+\pr{Sector: radius 10 cm, angle $36^\circ$. Find the area.}{$10\pi\text{ cm}^2$}
+\pr{Sector: radius 6 m, angle $60^\circ$. Find the area.}{$6\pi\text{ m}^2$}
+\pr{Find the exact area of the sector.\par\smallskip\centering \begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[rulec] (0,0) circle(1.1);
+\fill[tint!50!rulec] (0,0)--(1.1,0) arc(0:120:1.1)--cycle;
+\draw[] (1.1,0)--(0,0)--(-0.55,0.953);
+\draw[orange,line width=1.4pt] (1.1,0) arc(0:120:1.1);
+\fill (0,0) circle(1.4pt);
+\draw[thin] (0.3,0) arc(0:120:0.3);
+\node[inner sep=0pt,font=\footnotesize] at (0.285,0.494) {$120^\circ$};
+\node[below,inner sep=2.5pt] at (0.55,0) {10 m};
+\end{tikzpicture}}{$\dfrac{100\pi}{3}\text{ m}^2$}
+\pr{Find the exact area of the sector.\par\smallskip\centering \begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[rulec] (0,0) circle(1.1);
+\fill[tint!50!rulec] (0,0)--(1.1,0) arc(0:225:1.1)--cycle;
+\draw[] (1.1,0)--(0,0)--(-0.778,-0.778);
+\draw[orange,line width=1.4pt] (1.1,0) arc(0:225:1.1);
+\fill (0,0) circle(1.4pt);
+\draw[thin] (0.25,0) arc(0:225:0.25);
+\node[inner sep=0pt,font=\footnotesize] at (-0.199,0.48) {$225^\circ$};
+\node[below,inner sep=2.5pt] at (0.55,0) {8 ft};
+\end{tikzpicture}}{$40\pi\text{ ft}^2$}
+\pr{Sector: radius 9 cm, area $27\pi\text{ cm}^2$. Find the angle.}{$120^\circ$}
+\pr{Sector: angle $40^\circ$, area $4\pi\text{ in}^2$. Find the radius.}{$6\text{ in}$}
+\pr{Sector: radius 12 ft, area $24\pi\text{ ft}^2$. Find the angle and the arc length.}{$60^\circ$; $4\pi\text{ ft}$}
+\pr{Ring: outer radius 9 in, inner radius 5 in. Find the area.}{$56\pi\text{ in}^2$}
+\pr{Find the exact area of the shaded segment.\par\smallskip\centering \begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[rulec] (0,0) circle(1.1);
+\fill[orange!30] (1.1,0) arc(0:90:1.1)--cycle;
+\draw[] (1.1,0)--(0,0)--(0,1.1);
+\draw[] (1.1,0)--(0,1.1);
+\draw[orange,line width=1.4pt] (1.1,0) arc(0:90:1.1);
+\fill (0,0) circle(1.4pt);
+\draw[thin] (0.2,0)--(0.2,0.2)--(0,0.2);
+
+\node[below,inner sep=2.5pt] at (0.55,0) {10 cm};
+\end{tikzpicture}}{$(25\pi-50)\text{ cm}^2$}
+\end{practice}

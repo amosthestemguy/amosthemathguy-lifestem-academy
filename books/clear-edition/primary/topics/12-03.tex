@@ -1,0 +1,88 @@
+\providecommand{\mqcal}[4]{\begin{tikzpicture}[x=.62cm,y=.46cm,font=\footnotesize]\node[font=\sffamily\footnotesize\bfseries,navy] at (3.5,1.65) {#1};\foreach \d [count=\i from 0] in {Su,Mo,Tu,We,Th,Fr,Sa}\node[font=\sffamily\scriptsize\bfseries,side] at (\i+.5,.65) {\d};\foreach \m in {#4}{\pgfmathtruncatemacro{\p}{\m+#2-1}\pgfmathtruncatemacro{\r}{\p/7}\pgfmathtruncatemacro{\c}{mod(\p,7)}\fill[sun!75,rounded corners=2pt] (\c+.08,-\r+.05) rectangle (\c+.92,-\r-.95+.0);}\foreach \m in {1,...,#3}{\pgfmathtruncatemacro{\p}{\m+#2-1}\pgfmathtruncatemacro{\r}{\p/7}\pgfmathtruncatemacro{\c}{mod(\p,7)}\node at (\c+.5,-\r-.45) {\m};}\pgfmathtruncatemacro{\r}{(#3+#2-1)/7}\draw[navy] (0,.2) rectangle (7,-\r-1.1);\end{tikzpicture}}
+\providecommand{\mqtl}[2]{\begin{tikzpicture}[font=\footnotesize]\xdef\bx{0}\draw[navy,thick] (0,.1)--(0,-.1) node[below] {#1};\foreach \l/\t/\e in {#2}{\pgfmathsetmacro{\nx}{\bx+\l}\draw[navy,thick] (\bx,0)--(\nx,0);\draw[orange,thick,-{Stealth}] (\bx,.12) to[bend left=45] node[midway,above] {\t} (\nx,.12);\draw[navy,thick] (\nx,.1)--(\nx,-.1) node[below] {\e};\xdef\bx{\nx}}\end{tikzpicture}}
+\topic{12.3}{Telling the Time and the Calendar}
+
+\cpa{Make a clock from a paper plate. Point the short hand at 3. Point the long hand at 12. Now move the long hand to 6. What time is it?}{\clock[.95]{3}{0}\quad\clock[.95]{3}{30}}{long hand at 12: 3:00\par\vspace{7pt}long hand at 6: $6\times 5=30$\par\vspace{7pt}{\large 3:30}}
+
+\begin{definitions}
+\defn{Hour hand}{The short hand. It shows the hour.}{}
+\defn{Minute hand}{The long hand. It goes round once in 60 minutes.}{}
+\defn{Leap year}{A year with 366 days. February then has 29 days, not 28.}{}
+\defn{Date}{The day, the month and the year, like 1 October 2026.}{}
+\end{definitions}
+
+\key{60 seconds = 1 minute. 60 minutes = 1 hour. 24 hours = 1 day. 7 days = 1 week. 12 months = 1 year. 1 year = 365 days, or 366 in a leap year.}
+
+\skill{Read a clock}
+\exfig{What time is it?}{
+\text{Short hand at 7} & Read the hour first.\\
+\text{Long hand at 12} & 12 means 0 minutes.\\
+\text{7 o'clock, 7:00} & }{\clock[1.0]{7}{0}}
+\exfig{What time is it?}{
+\text{Short hand a little past 4} & The hour is 4.\\
+3\times 5=15 & Long hand at 3: count in fives.\\
+\text{4:15, quarter past 4} & A quarter of 60 is 15.}{\clock[1.0]{4}{15}}
+\exfig{What time is it?}{
+\text{Between 8 and 9} & The hour is still 8.\\
+6\times 5=30 & Long hand at 6\\
+\text{8:30, half past 8} & Half of 60 is 30.}{\clock[1.0]{8}{30}}
+\exfig{What time is it?}{
+\text{Nearly at 6} & Not yet 6, so the hour is 5.\\
+9\times 5=45 & Long hand at 9\\
+\text{5:45, quarter to 6} & $60-45=15$ minutes to go}{\clock[1.0]{5}{45}}
+
+\skill{Later and earlier}
+\exfig{It is 2:40. What time will it be 35 minutes later?}{
+\text{2:40 + 20 min = 3:00} & Go to the next hour.\\
+35-20=15 & Minutes still to add\\
+\text{3:15} & }{\mqtl{2:40}{2/20 min/3:00,1.5/15 min/3:15}}
+
+\skill{Change units of time}
+\exfig{Change 3 hours 20 minutes to minutes.}{
+3\times 60=180 & 1 hour is 60 minutes.\\
+180+20=200\text{ minutes} & Add the extra minutes.}{\barwhole{1.5/60/sky!60,1.5/60/sky!60,1.5/60/sky!60,.5/20/sun!70}{3 h 20 min}}
+\ex{Change 5 weeks to days. Then change 30 months to years.}{
+5\times 7=35\text{ days} & 7 days in a week\\
+30\div 12=2\text{ r }6 & 12 months in a year\\
+\text{2 years 6 months} & The remainder is months.}
+
+\skill{Use the calendar}
+\exfig{Which day is Workers' Day, 1 May 2026? Which date is the third Monday?}{
+\text{1 May is a Friday} & Look at the top of its column.\\
+4,\ 11,\ 18 & Mondays go up by 7.\\
+\text{Third Monday: 18 May} & }{\mqcal{May 2026}{5}{31}{1,18}}
+\ex{How many days are in April, May and June together?}{
+30+31+30=91 & April and June have 30, May has 31.}
+\ex{How many days are there from 12 June to 1 October, not counting 12 June?}{
+30-12=18 & Days left in June\\
+31+31+30=92 & July, August, September\\
+18+92+1=111\text{ days} & Add 1 October.}
+\ex{1 October 2026 is a Thursday. What day is 25 October 2026?}{
+25-1=24 & Days to move on\\
+24\div 7=3\text{ r }3 & 3 whole weeks end on Thursday.\\
+\text{Sunday} & 3 more: Friday, Saturday, Sunday}
+\ex{Is 2028 a leap year? Is 2026?}{
+2028\div 4=507 & No remainder: a leap year\\
+2026\div 4=506\text{ r }2 & A remainder: not a leap year}
+
+\sayit{Thirty days have September, April, June and November. All the rest have 31, but February has 28 or 29.}
+\words{\emph{Quarter to 6} is also \emph{quarter of 6} in the USA. The date 1 October is \emph{October 1} in the USA.}
+\world{Sydney, Australia}{calendar}{A school play is on Friday 20 March. Practice starts 6 weeks before. The year is not a leap year. What day and date does practice start?}{6 weeks is $6\times 7=42$ days, so it is also a Friday. $42-20=22$ days back from the end of February. $28-22=6$. It starts on Friday 6 February.}
+\helper{Cover the long hand and read the short hand alone first. Point to the family calendar each morning. Years ending in 00 are leap years only if 400 divides them, like 2000. Usual mistake: reading 5:45 as 6:45, because the short hand is near 6.}
+
+\begin{practice}
+\pr{What time is it?\par\vspace{3pt}\clock[.95]{10}{0}\quad\clock[.95]{1}{30}}{10:00 and 1:30}
+\pr{What time is it?\par\vspace{3pt}\clock[.95]{6}{20}\quad\clock[.95]{11}{45}}{6:20 and 11:45}
+\pr{The minute hand is at 8. How many minutes past?}{40 minutes}
+\pr{Write quarter past 9 in numbers.}{9:15}
+\pr{It is 7:50. What time will it be 25 minutes later?}{8:15}
+\pr{It is 4:10. What time was it 30 minutes ago?}{3:40}
+\pr{4 hours 15 minutes to minutes}{255 minutes}
+\pr{3 days to hours}{72 hours}
+\pr{How many days are in July and August together?}{62 days}
+\pr{Use the calendar. What day is 23 May 2026?\par\vspace{3pt}\mqcal{May 2026}{5}{31}{23}}{Saturday}
+\pr{Is 2032 a leap year?}{yes}
+\pr{Name the date of Nigeria's Independence Day.}{1 October}
+\pr{25 December 2026 is a Friday. What day is 1 January 2027?}{Friday}
+\pr{A school term starts on 14 September and ends on 11 December. How many days is it, counting both days?}{89 days}
+\end{practice}

@@ -1,0 +1,84 @@
+\input{exams/chemistry/macros}
+\topic{8.1}{pH, Strong Acids and Strong Bases}
+
+\begin{definitions}
+\defn{pH}{A number for how acid a solution is: $\text{pH}=-\log[\ce{H+}]$. A lower pH is more acid.}{}
+\defn{pOH}{The same idea for \ce{OH-}: $\text{pOH}=-\log[\ce{OH-}]$.}{}
+\defn{Autoionization of water}{A few water molecules react: \ce{2H2O <=> H3O+ + OH-}.}{}
+\defn{$K_w$}{$[\ce{H+}][\ce{OH-}]=1.0\ten{-14}$ at 25 degrees Celsius.}{}
+\end{definitions}
+
+\key{$\text{pH}+\text{pOH}=14.00$ \quad $[\ce{H+}]=10^{-\text{pH}}$ \quad $[\ce{OH-}]=10^{-\text{pOH}}$ (at 25 degrees Celsius)\\
+Acid: pH below 7. \; Neutral: 7. \; Base: above 7. \; One step of pH is a factor of 10 in $[\ce{H+}]$.}
+
+\begin{center}\begin{tikzpicture}[font=\scriptsize,x=.92cm]\foreach \i in {0,...,14} {\pgfmathtruncatemacro{\c}{abs(\i-7)*11}\ifnum\i<7 \fill[orange!\c] (\i-.5,0) rectangle (\i+.5,.42);\else\fill[navy!\c] (\i-.5,0) rectangle (\i+.5,.42);\fi\node at (\i,-.2){\i};}\draw[navy] (-.5,0) rectangle (14.5,.42);\node[above] at (2.3,.42){lemon};\node[above] at (5,.42){coffee};\node[above] at (7,.42){pure water};\node[above] at (8.9,.42){sea water};\node[above] at (11.3,.42){ammonia};\node[left] at (-.6,.2){acid};\node[right] at (14.6,.2){base};\end{tikzpicture}\end{center}
+
+\skill{From concentration to pH and back}
+\ex{Find the pH of a solution with $[\ce{H+}]=2.5\ten{-4}\,M$.}{
+\text{pH}=-\log(2.5\ten{-4}) & Use the log key.\\
+=3.60 & 2 significant figures give 2 \textbf{decimal places} in the pH.}
+\ex{Find $[\ce{H+}]$ and $[\ce{OH-}]$ if $\text{pH}=9.20$.}{
+[\ce{H+}]=10^{-9.20}=6.3\ten{-10}\,M & Undo the log with $10^x$.\\
+\text{pOH}=14.00-9.20=4.80 & \\
+{}[\ce{OH-}]=10^{-4.80}=1.6\ten{-5}\,M & Check: $(6.3\ten{-10})(1.6\ten{-5})=1.0\ten{-14}$}
+\exw{How many times more \ce{H+} is in a solution of pH 3 than in one of pH 6?}{
+$10^{6-3}=1000$ times & Subtract the pH values. Each step is a factor of 10.}
+
+\skill{Strong acids and bases}
+\ex{Find the pH of 0.020 $M$ \ce{HNO3}.}{
+[\ce{H+}]=0.020\,M & A strong acid splits completely. Each \ce{HNO3} gives one \ce{H+}.\\
+\text{pH}=-\log(0.020)=1.70 & }
+\ex{Find the pH of 0.0050 $M$ \ce{Ba(OH)2}.}{
+[\ce{OH-}]=2(0.0050)=0.010\,M & Strong base with two \ce{OH-}\\
+\text{pOH}=-\log(0.010)=2.00 & First pOH\\
+\text{pH}=14.00-2.00=12.00 & Then pH. It must be above 7.}
+\ex{What mass of \ce{NaOH} (40.00 g/mol) in 500. mL of water gives pH 12.50?}{
+\text{pOH}=1.50,\quad[\ce{OH-}]=10^{-1.50}=0.032\,M & Work back.\\
+0.0316\times0.500=0.0158\un{mol} & \\
+0.0158\times40.00=0.63\un{g} & }
+
+\skill{Mixtures and dilution}
+\ex{10.0 mL of 0.10 $M$ \ce{HCl} is diluted to 1.00 L. Find the pH before and after.}{
+\text{before: }-\log(0.10)=1.00 & \\
+{}[\ce{H+}]=0.10\times\cf{10.0}{1000}=1.0\ten{-3}\,M & 100 times weaker\\
+\text{after: }3.00 & The pH rises by 2.}
+\ex{50.0 mL of 0.100 $M$ \ce{HCl} is mixed with 30.0 mL of 0.100 $M$ \ce{NaOH}. Find the pH.}{
+\ce{H+}\text{: }0.0500(0.100)=0.00500\un{mol} & Find the moles of each.\\
+\ce{OH-}\text{: }0.0300(0.100)=0.00300\un{mol} & \\
+\text{left: }0.00200\un{mol \ce{H+}} & \ce{H+ + OH- -> H2O}\\
+{}[\ce{H+}]=\cf{0.00200}{0.0800}=0.0250\,M & Total volume 80.0 mL\\
+\text{pH}=1.60 & }
+
+\skill{Temperature}
+\exw{(Exam style) At 50 degrees Celsius $K_w=5.5\ten{-14}$. Find the pH of pure water. Is it acid?}{
+$[\ce{H+}]=\sqrt{5.5\ten{-14}}=2.3\ten{-7}\,M$ & In pure water $[\ce{H+}]=[\ce{OH-}]$.\\
+pH $=6.63$ & \\
+It is neutral. & Neutral means $[\ce{H+}]=[\ce{OH-}]$, not ``pH 7''. $K_w$ grows with heat, so the reaction is endothermic.}
+
+\world{Lakes in Norway}{snow-capped-mountain}{Rain has pH 5.6 from \ce{CO2} in the air. A lake with acid rain has pH 4.6. How many times more \ce{H+} does the lake have?}{$10^{5.6-4.6}=10$ times. Young fish cannot live in it. People add limestone to raise the pH.}
+\storynote{S\o ren S\o rensen worked in a laboratory in Denmark that studied proteins. In 1909 he made the pH scale to avoid writing very small numbers.}{pH meters watch swimming pools, soil, blood and drinking water.}
+
+\begin{practice}
+\pr{Find the pH if $[\ce{H+}]=1.0\ten{-5}\,M$.}{5.00}
+\pr{Find the pH if $[\ce{H+}]=4.0\ten{-3}\,M$.}{2.40}
+\pr{Find $[\ce{H+}]$ if pH $=6.50$.}{$3.2\ten{-7}\,M$}
+\pr{Find the pOH if pH $=3.25$.}{10.75}
+\pr{Find $[\ce{OH-}]$ if $[\ce{H+}]=2.0\ten{-3}\,M$.}{$5.0\ten{-12}\,M$}
+\pr{Find the pH of 0.0010 $M$ \ce{HCl}.}{3.00}
+\pr{Find the pH of 0.050 $M$ \ce{KOH}.}{12.70}
+\pr{Find the pH of 0.0025 $M$ \ce{Ca(OH)2}.}{11.70}
+\pr{How many times more acid is pH 2 than pH 5?}{1000 times}
+\pr{20.0 mL of 0.50 $M$ \ce{HNO3} is diluted to 100. mL. Find the pH.}{1.00}
+\pr{40.0 mL of 0.100 $M$ \ce{NaOH} is mixed with 10.0 mL of 0.200 $M$ \ce{HCl}. Find the pH.}{12.60}
+\pr{0.36 g of \ce{HCl} (36.46 g/mol) makes 1.0 L of solution. Find the pH.}{2.01}
+\pr{A solution with pH 8 is \opts{a little acid}{neutral}{very basic}{a little basic}}{D}
+\pr{Which has the lowest pH? \opts{0.1 $M$ \ce{HCl}}{0.1 $M$ \ce{NaCl}}{0.1 $M$ \ce{NaOH}}{0.01 $M$ \ce{HCl}}}{A}
+\pr{The pH goes from 4 to 2. $[\ce{H+}]$ becomes \opts{2 times larger}{half as large}{100 times larger}{100 times smaller}}{C}
+\pr{In every water solution at 25 degrees Celsius \opts{there is no \ce{OH-}}{$[\ce{H+}][\ce{OH-}]=1.0\ten{-14}$}{pH $=7$}{$[\ce{H+}]=[\ce{OH-}]$}}{B}
+\pr{Equal volumes of a solution of pH 1 and one of pH 3 (both strong acid) are mixed. The pH is about \opts{1.0}{1.3}{2.0}{4.0}}{B: $[\ce{H+}]=(0.1+0.001)\div2=0.0505$}
+\pr{Which solution has $[\ce{OH-}]=1\ten{-3}\,M$? \opts{pH 10}{pH 14}{pH 11}{pH 3}}{C}
+\pr{Pure water is heated and its pH falls below 7. The water is \opts{neutral}{ionized completely}{basic}{acidic}}{A}
+\pr{0.05 $M$ \ce{Sr(OH)2} has a pOH of \opts{0.1}{1.0}{1.3}{13.0}}{B: $[\ce{OH-}]=0.1\,M$}
+\pr{A strong acid is diluted again and again. Its pH comes close to \opts{$-1$}{0}{7}{14}}{C}
+\pr{How much 1.0 $M$ \ce{NaOH} makes 100 mL of 0.10 $M$ \ce{HCl} neutral? \opts{1.0 mL}{10 mL}{50 mL}{100 mL}}{B}
+\end{practice}

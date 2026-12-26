@@ -1,0 +1,100 @@
+\input{exams/physicsc/pc}
+\topic{4.2}{Conservation of Linear Momentum}
+
+\begin{definitions}
+\defn{Internal force}{A force between two objects inside the system.}{}
+\defn{External force}{A force on the system from an object outside it.}{}
+\defn{Isolated system}{A system with no net external force.}{}
+\defn{Explosion}{A process in which a system comes apart because of internal forces.}{}
+\end{definitions}
+
+\key{If the net external force on a system is 0, its total momentum stays the same: $m_1\V v_1+m_2\V v_2=m_1\V v_1{}'+m_2\V v_2{}'$. In a very short hit, the internal forces are so large that you may leave out outside forces such as gravity and friction.}
+
+\skill{Choose the system}
+\wx{Two carts push each other apart. Why is their total momentum constant?}{
+Force on $A$ by $B$ is $-$ the force on $B$ by $A$. & Third law\\
+Both act for the same time. & So the impulses are equal and opposite.\\
+$\Delta p_A+\Delta p_B=0$ & The total does not change.\\
+For cart $A$ alone, momentum is not constant. & For $A$, the push of $B$ is external.}
+\ex{Show that $\V F\inb{ext}=M\V a\inb{cm}$, and say what follows if $\V F\inb{ext}=0$.}{
+\V P=\sum m_i\V v_i=M\V v\inb{cm} & Total momentum\\
+\frac{d\V P}{dt}=\sum\V F=\V F\inb{ext} & Internal forces cancel in pairs.\\
+\V F\inb{ext}=M\V a\inb{cm} & \\
+\V F\inb{ext}=0\Rightarrow\V v\inb{cm}\text{ constant} & \ck The same result as in Lesson 2.1}
+
+\skill{Pushing apart}
+\fx{A 60~kg skater and an 80~kg skater stand at rest on smooth ice. They push, and the 60~kg skater moves at 4.0~m/s. Find the velocity of the other.}{
+\text{before: }P=0 & \kn \dr Before and after. Choose $+$ to the right.\\
+0=m_1v_1+m_2v_2 & \lw No outside force along the ice\\
+v_2=-\frac{m_1v_1}{m_2} & \sv\\
+=-\frac{60(-4.0)}{80}=+3.0\un{m/s} & \nm The first skater goes left, so $-4.0$.\\
+m_2\to\infty:\ v_2\to0 & \ck A very heavy partner does not move.}{\begin{tikzpicture}[scale=.9]\grd{0}{4}{0}\draw[bk](.9,0)rectangle(1.6,.8)node[pos=.5]{60};\draw[bk](2.3,0)rectangle(3.1,.95)node[pos=.5]{80};\draw[vv](.9,.45)--(.1,.45)node[lb,above]{4.0};\draw[vv](3.1,.45)--(3.75,.45)node[lb,above]{$v_2$};\end{tikzpicture}}
+%! 3.0 ~ 240/80
+\ex{Which skater has more kinetic energy? Where did it come from?}{
+K_1=\tfrac12(60)(16)=480\un{J} & The momenta have equal sizes.\\
+K_2=\tfrac12(80)(9.0)=360\un{J} & $K=\frac{p^2}{2m}$: the lighter one has more.\\
+840\un{J}\text{ from the muscles} & Momentum is conserved. Kinetic energy is not.}
+%! 480 ~ 480; 360 ~ 360; 840 ~ 840
+\ex{A 3.0~kg gun at rest fires a 0.010~kg bullet at 450~m/s. Find the speed of the gun.}{
+0=0.010(450)+3.0V & \\
+V=-1.5\un{m/s} & It moves back: \emph{recoil}.}
+%! -1.5 ~ -4.5/3
+\ex{A 5.0~kg object moves at 6.0~m/s. It breaks into two parts. The 2.0~kg part goes on at 12~m/s in the same direction. Find the velocity of the other part.}{
+5.0(6.0)=2.0(12)+3.0v & Total before equals total after.\\
+v=\frac{30-24}{3.0}=2.0\un{m/s} & Same direction\\
+v\inb{cm}=6.0\un{m/s} & \ck The center of mass does not notice.}
+%! 2.0 ~ 6/3
+
+\skill{Joining together}
+\ex{A 1000~kg cart rolls at 6.0~m/s under a bin. 500~kg of sand falls straight down into it. Find the new speed.}{
+1000(6.0)=1500v & The sand has no horizontal momentum.\\
+v=4.0\un{m/s} & }
+%! 4.0 ~ 4
+\ex{Later the sand leaks straight down out of the cart. Does the cart speed up?}{
+\text{no: }v=4.0\un{m/s} & The sand takes its own momentum with it.\\
+& No horizontal force acts on the cart.}
+\ex{A 70~kg person stands on a 30~kg cart, both at rest, and starts to walk at 1.5~m/s \emph{relative to the cart}. There is no friction with the ground. Find the velocity of the cart.}{
+v_P=v_C+1.5 & Relative velocity\\
+70(v_C+1.5)+30v_C=0 & All velocities must be measured from the ground.\\
+v_C=-1.05\un{m/s} & The cart rolls back.\\
+v_P=0.45\un{m/s} & }
+%! -1.05 ~ -105/100; 0.45 ~ 1.5-1.05
+
+\skill{When the force is not zero}
+\wx{A ball falls toward the Earth and speeds up. Is momentum conserved?}{
+System: the ball only. No. & Gravity is an external force.\\
+System: ball and Earth. Yes. & Gravity is now internal. The Earth moves up a tiny bit.\\
+Always name the system first. & }
+\ex{(Exam style) Two carts, $m_1$ and $m_2$, are at rest with a pressed spring (energy $U$) between them. Find the speed of $m_1$ after the spring lets go.}{
+m_1v_1=m_2v_2 & Momentum (sizes)\\
+U=\tfrac12m_1v_1^2+\tfrac12m_2v_2^2 & Energy. We need both laws.\\
+U=\tfrac12m_1v_1^2\left(1+\frac{m_1}{m_2}\right) & Put $v_2=\frac{m_1v_1}{m_2}$ in.\\
+v_1=\sqrt{\frac{2Um_2}{m_1(m_1+m_2)}} & \ck If $m_2\to\infty$, $v_1=\sqrt{\frac{2U}{m_1}}$: all the energy goes to $m_1$.}
+
+\world{Space walk}{astronaut}{An astronaut of 120~kg (with suit) floats at rest, 9.0~m from the ship, and throws a 2.0~kg tool away from the ship at 6.0~m/s. How long is the trip back?}{$120V=2.0(6.0)$, so $V=0.10$ m/s. $t=\frac{9.0}{0.10}=90$ s.}
+%! 0.10 ~ 12/120; 90 ~ 90
+\storynote{Ren\'e Descartes wrote in 1644 that the total motion in the world is conserved, but he left out direction. Christiaan Huygens and John Wallis put the signs right in the 1660s.}{Engineers use the same law to plan how a satellite separates from its rocket.}
+
+\begin{practice}
+\pr{A 2.0~kg cart at 5.0~m/s joins a 3.0~kg cart at rest. Find their speed.}{2.0~m/s}
+\pr{A 40~kg child jumps off a 20~kg boat at rest with 2.0~m/s. Find the speed of the boat.}{4.0~m/s, the other way}
+\pr{A 6.0~kg shell at rest breaks in two. A 2.0~kg part moves at 30~m/s. Find the speed of the other part.}{15~m/s}
+\pr{A 50~kg skater at 3.0~m/s catches a 5.0~kg bag that comes toward them at 8.0~m/s. Find the speed after.}{2.0~m/s}
+\pr{A 4.0~kg rifle fires a 0.020~kg bullet at 600~m/s. Find the recoil speed.}{3.0~m/s}
+\pr{A 10~kg rocket part at 100~m/s throws 2.0~kg backward so that it is at rest. Find the speed of the rest.}{125~m/s}
+\pr{Carts of 1.0 and 4.0~kg are pushed apart from rest by a spring. The 4.0~kg cart moves at 0.50~m/s. Find the speed of the other.}{2.0~m/s}
+\prx{How much energy did that spring give?}{2.5~J}
+\pr{A 1500~kg car at 20~m/s hits a 2500~kg truck at rest and they lock together. Find the speed after.}{7.5~m/s}
+\pr{Rain falls straight down into an open 800~kg cart at 5.0~m/s until it holds 200~kg of water. Find the new speed.}{4.0~m/s}
+\pr{A 60~kg person walks at 2.0~m/s relative to a 180~kg raft at rest. Find the speed of the raft.}{0.50~m/s, backward}
+%! 2.0 ~ 10/5; 4.0 ~ 80/20; 15 ~ 60/4; 2.0 ~ (150-40)/55; 3.0 ~ 12/4; 125 ~ 1000/8; 2.0 ~ 2; 2.5 ~ .5*4+.5*4*.25; 7.5 ~ 30000/4000; 4.0 ~ 4; 0.50 ~ 120/240
+\pr{The momentum of a system is conserved when \opts{there is no friction inside the system}{all objects are at rest}{the net external force is 0}{kinetic energy is conserved}}{C}
+\pr{Two pieces fly apart from rest. The lighter piece has \opts{equal momentum and equal kinetic energy}{more momentum and more kinetic energy}{less momentum and less kinetic energy}{equal momentum and more kinetic energy}}{D}
+\pr{A boy jumps from a dock into a boat at rest. During the landing, which is conserved for boy and boat (smooth water)? \opts{both kinetic energy and momentum}{horizontal momentum}{vertical momentum}{kinetic energy}}{B}
+\pr{A bomb at rest breaks into three equal pieces. Two fly at right angles, each with speed $v$. The third has speed \opts{$\sqrt2v$}{$v$}{$\frac{v}{\sqrt2}$}{$2v$}}{A. The momenta must add to 0.}
+\pr{A moving cart is joined by a brick dropped straight down onto it. The cart's speed \opts{decreases}{becomes 0}{increases}{stays the same}}{A}
+\pr{A person at the end of a boat at rest walks to the other end and stops. At the end the boat is \opts{moving forward}{moving backward}{at rest, at a new position}{at rest, at the old position}}{C}
+\pr{A gun is much heavier than its bullet. Compared with the bullet, the gun gets \opts{much more momentum}{much less momentum}{the same kinetic energy}{the same size of momentum}}{D}
+\pr{Two carts at rest are pushed apart. Their masses have the ratio $1:3$. Their kinetic energies have the ratio \opts{$1:3$}{$3:1$}{$9:1$}{$1:1$}}{B. $K=\frac{p^2}{2m}$ with equal $p$.}
+\pr{A ball is thrown straight up. For the ball alone, momentum is not conserved because \opts{the ball turns}{gravity is an external force}{the energy is lost}{the ball has no mass at the top}}{B}
+\end{practice}

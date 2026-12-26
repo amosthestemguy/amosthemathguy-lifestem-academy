@@ -1,0 +1,75 @@
+\input{exams/calculus/tools}\topic{2.8}{The Quotient Rule and the Other Trig Functions}
+
+\begin{definitions}
+\defn{Quotient Rule}{$\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2}$, where $v\ne0$.}{}
+\defn{Tangent, cotangent, secant, cosecant}{$\tan x=\dfrac{\sin x}{\cos x}$, \ $\cot x=\dfrac{\cos x}{\sin x}$, \ $\sec x=\dfrac1{\cos x}$, \ $\csc x=\dfrac1{\sin x}$.}{}
+\end{definitions}
+
+\key{Bottom times derivative of top, \textbf{minus} top times derivative of bottom, over bottom squared. The order matters because of the minus sign.\\[3pt]
+$(\tan x)'=\sec^2x\quad(\cot x)'=-\csc^2x\quad(\sec x)'=\sec x\tan x\quad(\csc x)'=-\csc x\cot x$}
+
+\skill{Use the rule}
+\ex{Find $\Dydx$ for $y=\dfrac{x^2}{x+3}$.\tall}{
+u=x^2,\ u'=2x & The top and its derivative \\
+v=x+3,\ v'=1 & The bottom and its derivative \\
+\fr{2x(x+3)-x^2(1)}{(x+3)^2} & $\frac{u'v-uv'}{v^2}$ \\
+=\fr{x^2+6x}{(x+3)^2} & Simplify the top. Leave the bottom as a square.}
+\ex{Find $\Dydx$ for $y=\dfrac{e^x}{x}$.\tall}{
+u'=e^x,\quad v'=1 & $u=e^x$, $v=x$ \\
+\fr{e^xx-e^x}{x^2}=\fr{e^x(x-1)}{x^2} & Bottom squared goes under everything.}
+\ex{Find $f'(x)$ for $f(x)=\dfrac{\ln x}{x^2}$.\tall}{
+\fr{\frac1x\cdot x^2-\ln x\cdot2x}{x^4} & $v^2=(x^2)^2=x^4$ \\
+=\fr{x-2x\ln x}{x^4}=\fr{1-2\ln x}{x^3} & Cancel $x$.}
+\ex{Find $f'(x)$ for $f(x)=\dfrac{5}{x^2+1}$.\tall}{
+\fr{0(x^2+1)-5(2x)}{(x^2+1)^2}=\fr{-10x}{(x^2+1)^2} & The derivative of 5 is 0.}
+
+\skill{The other trig functions}
+\ex{Show that $(\tan x)'=\sec^2x$.}{
+\left(\fr{\sin x}{\cos x}\right)'=\fr{\cos x\cos x-\sin x(-\sin x)}{\cos^2x} & Quotient Rule \\
+=\fr{\cos^2x+\sin^2x}{\cos^2x}=\fr1{\cos^2x}=\sec^2x & $\sin^2x+\cos^2x=1$}
+\ex{Find the derivative of $y=3\tan x-2\sec x$.}{
+\Dydx=3\sec^2x-2\sec x\tan x & Use the list in the key idea.}
+\ex{Find $f'\left(\dfrac\pi4\right)$ for $f(x)=x\cot x$.\tall}{
+\cot x+x(-\csc^2x) & Product Rule \\
+1-\fr\pi4\cdot2=1-\fr\pi2 & $\cot\frac\pi4=1$, $\csc^2\frac\pi4=2$}
+
+\skill{Tables and choices}
+\ex{$f(1)=6$, $f'(1)=2$, $g(1)=3$, $g'(1)=-4$. Find $\left(\dfrac fg\right)'(1)$.\tall}{
+\fr{f'(1)g(1)-f(1)g'(1)}{g(1)^2} & Write the rule first. \\
+=\fr{2\cdot3-6(-4)}{9}=\fr{30}{9}=\fr{10}3 & }
+\ex{Differentiate $y=\dfrac{x^3-6x}{2x}$ the short way.\tall}{
+y=\fr{x^2}{2}-3 & Divide first. No Quotient Rule is needed. \\
+\Dydx=x & }
+\exfig{Where does $f(x)=\dfrac{x}{x^2+4}$ have horizontal tangents?\tall}{
+f'(x)=\fr{(x^2+4)-2x^2}{(x^2+4)^2} &  \\
+4-x^2=0 & A fraction is 0 when its top is 0. \\
+x=\pm2,\ y=\pm\fr14 & }{\gr[ytick={-.25,.25},yticklabel style={/pgf/number format/fixed}]{-6.4}{6.4}{-.36}{.36}{\addplot{x/(x^2+4)};\addplot[orange,domain=.5:3.5]{.25};\addplot[orange,domain=-3.5:-.5]{-.25};\dotc{(2,.25)(-2,-.25)}}}
+\ex{(Exam style) $h(x)=\dfrac{g(x)}{x^2}$\tall{}, $g(2)=8$ and the graph of $g$ has slope 3 at $x=2$. Find $h'(2)$.}{
+\fr{g'(2)\cdot4-g(2)\cdot4}{16} & $v=x^2$, $v'=2x$. At 2: $v=4$, $v'=4$, $v^2=16$. \\
+=\fr{12-32}{16}=-\fr54 & }
+\world{Medicine}{syringe}{The amount of medicine in the blood is $C(t)=\dfrac{12t}{t^2+9}$ mg per liter after $t$ hours. How fast is it changing at $t=1$ and at $t=3$?}{$C'(t)=\dfrac{12(9-t^2)}{(t^2+9)^2}$. $C'(1)=\frac{96}{100}=0.96$ mg per liter per hour. $C'(3)=0$: the amount is at its highest.}
+\storynote{Abu al-Wafa, who worked in Baghdad in the 900s, used all six trig functions and made careful tables of them.}{Engineers use the slope of $\tan x$ to design ramps, roofs and roads.}
+
+\begin{practice}
+\pr{Differentiate $y=\dfrac{x}{x+1}$.}{$\frac{1}{(x+1)^2}$}
+\pr{Differentiate $y=\dfrac{3x-1}{x^2+2}$.}{$\frac{-3x^2+2x+6}{(x^2+2)^2}$}
+\pr{Differentiate $y=\dfrac{\sin x}{x}$.}{$\frac{x\cos x-\sin x}{x^2}$}
+\pr{Differentiate $y=\dfrac{x^2}{e^x}$.}{$\frac{2x-x^2}{e^x}$}
+\pr{Differentiate $y=\dfrac{1}{x^3+1}$.}{$-\frac{3x^2}{(x^3+1)^2}$}
+\pr{Differentiate $y=4\tan x+\cot x$.}{$4\sec^2x-\csc^2x$}
+\pr{Differentiate $y=x\sec x$.}{$\sec x+x\sec x\tan x$}
+\pr{Differentiate $y=\dfrac{\cos x}{1+\sin x}$.}{$-\frac{1}{1+\sin x}$}
+\pr{Differentiate $y=e^x\tan x$.}{$e^x(\tan x+\sec^2x)$}
+\pr{$f(2)=4$, $f'(2)=-1$, $g(2)=2$, $g'(2)=5$. Find $\left(\dfrac fg\right)'(2)$.}{$- \frac{11}{2}$}
+\pr{$f(2)=4$, $f'(2)=-1$, $g(2)=2$, $g'(2)=5$. Find $\left(\dfrac{x}{g}\right)'(2)$.}{$-2$}
+\pr{Find the slope of $y=\sec x$ at $x=\dfrac\pi3$.}{$2\sqrt3$}
+\pr{Where does $y=\dfrac{x^2}{x-1}$ have horizontal tangents?}{$0$ or $2$}
+\pr{$f(x)=\dfrac{2x+1}{x-3}$. Then $f'(x)$ is \opts{$2$}{$\dfrac{-7}{(x-3)^2}$}{$\dfrac{7}{(x-3)^2}$}{$\dfrac{4x-5}{(x-3)^2}$}}{B}
+\pr{$f(x)=\tan x$. Then $f'\left(\dfrac\pi3\right)$ is \opts{$4$}{$\sqrt3$}{$\dfrac43$}{$2$}}{A}
+\pr{$f(x)=\dfrac{e^x}{x^2+1}$. Then $f'(0)$ is \opts{$0$}{$-1$}{$2$}{$1$}}{D}
+\pr{$\Ddx(\csc x)$ is \opts{$-\csc^2x$}{$\sec x\tan x$}{$-\csc x\cot x$}{$\csc x\cot x$}}{C}
+\pr{$u=6$, $u'=1$, $v=2$, $v'=4$ at $x=5$. Then $\left(\frac uv\right)'$ at 5 is \opts{$-11$}{$\dfrac14$}{$\dfrac{11}{2}$}{$- \dfrac{11}{2}$}}{D}
+\pr{$\lm h0\dfrac{\tan(\frac\pi4+h)-1}{h}$ is \opts{$\sqrt2$}{$2$}{$1$}{$0$}}{B}
+\pr{$g(x)=\dfrac{1}{f(x)}$, $f(1)=3$, $f'(1)=6$. Then $g'(1)$ is \opts{$\dfrac16$}{$\dfrac23$}{$- \dfrac{2}{3}$}{$-\dfrac13$}}{C}
+\pr{The derivative of $\dfrac{x^2+x}{x}$ for $x\ne0$ is \opts{$1$}{$2x+1$}{$-1$}{$\dfrac{2x+1}{x}$}}{A. Divide first: $x+1$.}
+\end{practice}

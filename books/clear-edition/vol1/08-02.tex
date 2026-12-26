@@ -1,0 +1,122 @@
+\providecommand{\fs}{\rule[-10pt]{0pt}{27pt}}
+\pgfplotsset{plane/.style={ctc,width=5.9cm,height=5.9cm,xmin=-6.8,xmax=6.8,ymin=-6.8,ymax=6.8,xtick={-6,-4,-2,2,4,6},ytick={-6,-4,-2,2,4,6},minor xtick={-5,-3,-1,1,3,5},minor ytick={-5,-3,-1,1,3,5},tick label style={font=\tiny},every axis plot/.append style={samples=2}}}
+\topic{8.2}{Graphing Linear Equations}
+
+\begin{definitions}
+\defn{Linear equation}{An equation whose graph is a straight line, such as $y=2x-1$ or $2x+3y=6$.}{}
+\defn{Graph of an equation}{All the points $(x,y)$ that make the equation true.}{}
+\defn{$x$-intercept}{``The point(s) where the graph of an equation crosses the $x$-axis.''}{Archimedes Standards}
+\defn{$y$-intercept}{The point where the graph crosses the $y$-axis.}{}
+\defn{Slope}{``The constant rate of change for a line that is calculated by the vertical change of a line (rise) divided by its horizontal change (run).''}{Archimedes Standards}
+\end{definitions}
+
+\key{To graph a line: choose 3 values of $x$, find each $y$, plot the 3 points, and draw a straight line through them.}
+
+\skill{Finding points on a line}
+\ex{For $y=-3x+4$, find $y$ when $x=-2$.}{
+y=-3(-2)+4 & Put $-2$ in place of $x$.\\
+y=6+4 & Multiply first.\\
+y=10 & The point $(-2,10)$ is on the line.}
+\ex{For $y=x+2$, find $y$ when $x=3$.}{
+y=3+2=5 & Point: $(3,5)$}
+\ex{For $y=\dfrac12x-3$, find $y$ when $x=6$.}{
+\fs y=\frac12(6)-3=3-3=0 & Point: $(6,0)$}
+
+\skill{Graphing with a table}
+\exfig{Graph $y=2x-1$.}{
+x=-2\!:\ 2(-2)-1=-5 & Point $(-2,-5)$\\
+x=0\!:\ 2(0)-1=-1 & Point $(0,-1)$\\
+x=2\!:\ 2(2)-1=3 & Point $(2,3)$\\
+\text{Draw the line.} & The 3 points line up.}{%
+\begin{tikzpicture}\begin{axis}[plane]\addplot[domain=-2.8:3.8,Stealth-Stealth]{2*x-1};\addplot[only marks,mark=*,mark size=2pt,orange] coordinates{(-2,-5)(0,-1)(2,3)};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y=x-2$.}{
+x=0\!:\ 0-2=-2 & Point $(0,-2)$\\
+x=2\!:\ 2-2=0 & Point $(2,0)$\\
+x=4\!:\ 4-2=2 & Point $(4,2)$}{%
+\begin{tikzpicture}\begin{axis}[plane]\addplot[domain=-4.6:6.6,Stealth-Stealth]{x-2};\addplot[only marks,mark=*,mark size=2pt,orange] coordinates{(0,-2)(2,0)(4,2)};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y=-\frac12x+3$.}{
+x=-2\!:\ 1+3=4 & Point $(-2,4)$\\
+x=0\!:\ 0+3=3 & Point $(0,3)$\\
+x=2\!:\ -1+3=2 & Point $(2,2)$\\
+ & Use even numbers. Half of an even number is a whole number.}{%
+\begin{tikzpicture}\begin{axis}[plane]\addplot[domain=-6.5:6.5,Stealth-Stealth]{-x/2+3};\addplot[only marks,mark=*,mark size=2pt,orange] coordinates{(-2,4)(0,3)(2,2)};\end{axis}\end{tikzpicture}}
+
+\skill{Intercepts}
+\key{$x$-intercept: put $y=0$ and solve for $x$. \qquad $y$-intercept: put $x=0$ and solve for $y$.}
+\ex{Find the intercepts of $3x+2y=12$.}{
+3x+2(0)=12 \;\longrightarrow\; x=4 & Put $y=0$. The $x$-intercept is $(4,0)$.\\
+3(0)+2y=12 \;\longrightarrow\; y=6 & Put $x=0$. The $y$-intercept is $(0,6)$.}
+\ex{Find the intercepts of $3x-4y=12$.}{
+3x=12 \;\longrightarrow\; x=4 & $x$-intercept $(4,0)$\\
+-4y=12 \;\longrightarrow\; y=-3 & $y$-intercept $(0,-3)$}
+\ex{Find the intercepts of $y=3x-6$.}{
+0=3x-6 \;\longrightarrow\; x=2 & $x$-intercept $(2,0)$\\
+y=3(0)-6=-6 & $y$-intercept $(0,-6)$}
+\exfig{Use the intercepts to graph $2x+3y=6$.}{
+2x=6 \;\longrightarrow\; x=3 & $x$-intercept $(3,0)$\\
+3y=6 \;\longrightarrow\; y=2 & $y$-intercept $(0,2)$\\
+\text{Draw the line.} & Through both points}{%
+\begin{tikzpicture}\begin{axis}[plane]\addplot[domain=-6.4:6.5,Stealth-Stealth]{2-2*x/3};\addplot[only marks,mark=*,mark size=2pt,orange] coordinates{(3,0)(0,2)};\end{axis}\end{tikzpicture}}
+
+\skill{Slope}
+\key{$\text{slope}=\dfrac{\text{rise}}{\text{run}}=\dfrac{y_2-y_1}{x_2-x_1}$. \qquad In $y=mx+b$, the slope is $m$ and the $y$-intercept is $(0,b)$.}
+\exfig{Find the slope of the line through $(-2,1)$ and $(4,4)$.}{
+\text{rise}=4-1=3 & Subtract the $y$ values.\\
+\text{run}=4-(-2)=6 & Subtract the $x$ values in the same order.\\
+\text{slope}=\tfrac{3}{6}=\tfrac12 & Rise over run}{%
+\begin{tikzpicture}\begin{axis}[plane]\addplot[domain=-6.5:6.5,Stealth-Stealth]{x/2+2};
+\addplot[orange,very thick] coordinates{(-2,1)(4,1)} node[pos=.72,above,font=\scriptsize,inner sep=1.5pt]{run 6};\addplot[orange,very thick] coordinates{(4,1)(4,4)} node[midway,right,font=\scriptsize]{rise 3};
+\addplot[only marks,mark=*,mark size=2pt] coordinates{(-2,1)(4,4)};\end{axis}\end{tikzpicture}}
+\ex{Find the slope of the line through $(1,2)$ and $(5,10)$.}{
+\fs \frac{10-2}{5-1}=\frac{8}{4}=2 & Positive slope: the line goes up to the right.}
+\ex{Find the slope of the line through $(0,5)$ and $(3,-1)$.}{
+\fs \frac{-1-5}{3-0}=\frac{-6}{3}=-2 & Negative slope: the line goes down to the right.}
+\ex{Find the slope and the $y$-intercept of $y=-4x+1$.}{
+m=-4 \qquad b=1 & Compare with $y=mx+b$.\\
+\text{slope }{-4}, \quad y\text{-intercept } (0,1) & $m$ multiplies $x$. $b$ is the number alone.}
+
+\skill{Horizontal and vertical lines}
+\exfig{Graph $y=3$ and $x=-2$. Find each slope.}{
+y=3\!:\ \text{horizontal} & Every point has $y=3$.\\
+\text{slope}=0 & The rise is 0.\\
+x=-2\!:\ \text{vertical} & Every point has $x=-2$.\\
+\text{slope is undefined} & The run is 0. We cannot divide by 0.}{%
+\begin{tikzpicture}\begin{axis}[plane]\addplot[domain=-6.5:6.5,Stealth-Stealth]{3} node[pos=.83,above,font=\scriptsize]{$y=3$};\addplot[orange,Stealth-Stealth] coordinates{(-2,-6.5)(-2,6.5)} node[pos=.18,left,font=\scriptsize]{$x=-2$};\end{axis}\end{tikzpicture}}
+\ex{Write the equation of the horizontal line through $(2,-5)$.}{
+y=-5 & Horizontal: $y$ stays the same.}
+\ex{Write the equation of the vertical line through $(2,-5)$.}{
+x=2 & Vertical: $x$ stays the same.}
+
+\skill{Writing the equation of a line}
+\ex{A line has slope 2 and passes through $(0,3)$. Write its equation. Find $y$ when $x=5$.}{
+m=2 \qquad b=3 & $(0,3)$ is the $y$-intercept.\\
+y=2x+3 & Put $m$ and $b$ in $y=mx+b$.\\
+y=2(5)+3=13 & Put in $x=5$.}
+\ex{A line has slope $-3$ and $y$-intercept $(0,7)$. Write its equation. Find its $x$-intercept.}{
+y=-3x+7 & $m=-3$, $b=7$\\
+\fs 0=-3x+7 \;\longrightarrow\; x=\frac73 & Put $y=0$. The $x$-intercept is $\left(\frac73,0\right)$.}
+\ex{Write the equation of the line through $(0,-4)$ and $(2,2)$.}{
+\fs m=\frac{2-(-4)}{2-0}=\frac{6}{2}=3 & First find the slope.\\
+y=3x-4 & $(0,-4)$ is the $y$-intercept, so $b=-4$.}
+
+\story{vol1/08-02}{Volume 1, entry 8.2}
+\begin{practice}
+\pr{For $y=4x-1$, find $y$ when $x=-1$.}{$-5$}
+\pr{For $y=\frac13x+2$, find $y$ when $x=-6$.}{0}
+\pr{Is $(2,5)$ on the line $y=2x+1$?}{yes}
+\pr{Graph $y=x-3$. Use $x=0,\,2,\,4$.}{line through $(0,-3),\ (2,-1),\ (4,1)$}
+\pr{Graph $y=-2x+4$. Use $x=0,\,1,\,2$.}{line through $(0,4),\ (1,2),\ (2,0)$}
+\pr{Graph $y=\frac12x+1$. Use $x=-2,\,0,\,2$.}{line through $(-2,0),\ (0,1),\ (2,2)$}
+\pr{Find the intercepts of $x+2y=8$.}{$(8,0)$ and $(0,4)$}
+\pr{Find the intercepts of $5x+2y=10$.}{$(2,0)$ and $(0,5)$}
+\pr{Find the intercepts of $y=2x+6$.}{$(-3,0)$ and $(0,6)$}
+\pr{Find the slope of the line through $(1,1)$ and $(4,7)$.}{2}
+\pr{Find the slope of the line through $(-3,5)$ and $(1,3)$.}{$-\frac12$}
+\pr{Find the slope and the $y$-intercept of $y=\frac12x+7$.}{slope $\frac12$, $y$-intercept $(0,7)$}
+\pr{Is $x=4$ horizontal or vertical? What is its slope?}{vertical; undefined}
+\pr{Write the equation of the horizontal line through $(-3,6)$.}{$y=6$}
+\pr{A line has slope 5 and passes through $(0,-2)$. Write its equation. Find $y$ when $x=4$.}{$y=5x-2$; $y=18$}
+\pr{Find the slope and write the equation of this line.
+
+\smallskip\centering\begin{tikzpicture}\begin{axis}[plane]\addplot[domain=-2.2:4.2,Stealth-Stealth]{2*x-2};\addplot[only marks,mark=*,mark size=2pt,orange] coordinates{(0,-2)(3,4)};\end{axis}\end{tikzpicture}}{slope 2; $y=2x-2$}
+\end{practice}

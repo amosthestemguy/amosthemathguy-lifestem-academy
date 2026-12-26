@@ -1,0 +1,76 @@
+\input{exams/calculus/tools}\topic{5.3}{Increasing, Decreasing and the First Derivative Test}
+
+\begin{definitions}
+\defn{Increasing}{$f$ is increasing on an interval if larger inputs always give larger outputs.}{}
+\defn{Decreasing}{$f$ is decreasing on an interval if larger inputs always give smaller outputs.}{}
+\defn{Sign chart}{A line that shows where $f'$ is positive and where it is negative.}{}
+\end{definitions}
+
+\key{$f'>0$ on an interval: $f$ is increasing. $f'<0$: $f$ is decreasing. \textbf{First Derivative Test} at a critical point $c$: if $f'$ changes from $+$ to $-$, $f(c)$ is a relative maximum. From $-$ to $+$: a relative minimum. No change: neither.}
+
+\skill{Increasing and decreasing}
+\exfig{Where is $f(x)=x^3-3x^2-9x+5$ increasing? Decreasing?}{
+f'(x)=3x^2-6x-9 &  \\
+3(x-3)(x+1)=0,\ x=-1,3 & Critical points cut the line into three parts. \\
+x<-1:\ f'(-2)=15>0 & Test one number in each part. \\
+-1<x<3:\ f'(0)=-9<0 &  \\
+x>3:\ f'(4)=15>0 &  \\
+\text{inc: }(-\infty,-1),\,(3,\infty) & $f'>0$ \\
+\text{dec: }(-1,3) & $f'<0$}{\gr[xtick={-1,3},ytick={-22,10}]{-3.6}{5.6}{-28}{19}{\addplot{x^3-3*x^2-9*x+5};\dotc{(-1,10)(3,-22)}}}
+\ex{For the same $f$, find each relative maximum and minimum.}{
+x=-1:\ +\text{ to }- & $f'$ changes from positive to negative: relative maximum \\
+f(-1)=-1-3+9+5=10 & The value is a $y$-coordinate. \\
+x=3:\ -\text{ to }+ & Relative minimum \\
+f(3)=27-27-27+5=-22 & }
+\ex{Where is $f(x)=x^2e^{-x}$ increasing?}{
+f'(x)=xe^{-x}(2-x) & $2xe^{-x}-x^2e^{-x}$ \\
+0<x<2 & $x$ and $2-x$ are both positive there. $e^{-x}$ is always positive.}
+
+\skill{No change of sign}
+\ex{Does $f(x)=x^4-4x^3$ have a relative extremum at $x=0$? At $x=3$?}{
+f'(x)=4x^2(x-3) &  \\
+x=0:\ -\text{ to }- & $4x^2$ is never negative. No change, no extremum. \\
+x=3:\ -\text{ to }+ & Relative minimum, $f(3)=81-108=-27$}
+\ex{Find the relative extrema of $f(x)=x^{2/3}(x-5)$.}{
+f'(x)=\fr{5(x-2)}{3\sqrt[3]x} & Critical points 0 and 2 \\
+x=0:\ +\text{ to }- & Relative maximum $f(0)=0$, at a cusp. $f'(0)$ does not exist. \\
+x=2:\ -\text{ to }+ & Relative minimum $f(2)=-3\sqrt[3]4$}
+
+\skill{From information about $f'$}
+\exfig{The graph shows $f'$, not $f$. Where is $f$ increasing? Where does $f$ have a relative maximum?}{
+-2<x<1,\ x>4 & $f'>0$: the graph of $f'$ is above the axis. \\
+x=1:\ +\text{ to }- & Relative maximum of $f$ \\
+x=-2,\ x=4:\ -\text{ to }+ & Relative minima of $f$}{\gr[ylabel={$f'$},xtick={-2,1,4},ytick=\empty]{-3.4}{5.4}{-2.6}{2.9}{\addplot[domain=-3.4:5.4]{(x+2)*(x-1)*(x-4)/8};\dotc{(-2,0)(1,0)(4,0)}}}
+\ex{\calc $f'(x)=\sin(x^2)-\dfrac x3$ for $0<x<2$. Where does $f$ have a relative maximum?\tall}{
+f'(x)=0\text{ at }x\approx0.334,\ 1.605 & Find the zeros of $f'$ on the graph. \\
+x\approx1.605:\ +\text{ to }- & Relative maximum}
+\ex{(Exam style) $g'(x)=(x-2)^3(x+1)^2$. At which $x$ does $g$ have a relative extremum? Give a reason.}{
+x=-1:\ \text{no change} & $(x+1)^2$ is never negative. \\
+x=2:\ -\text{ to }+ & A relative minimum, because $g'$ changes from negative to positive.}
+\say{``$f$ has a relative maximum at $x=-1$ because $f'$ changes from positive to negative there.'' A sign chart alone earns no point. Say it in words, and name $f'$. Do not write ``it changes''.}
+\world{A fever}{thermometer}{A patient's temperature is $T(t)=98.6+3te^{-t/2}$ degrees after $t$ hours. When is it highest?}{$T'(t)=3e^{-t/2}\left(1-\frac t2\right)$. It changes from positive to negative at $t=2$ hours. $T(2)=98.6+\frac6e\approx100.8$ degrees.}
+\storynote{Colin Maclaurin of Scotland gave clear tests for a maximum and a minimum in his book of 1742.}{A phone counts your steps by finding each relative maximum in the signal of its motion sensor.}
+
+\begin{practice}
+\pr{Where is $f(x)=x^2-10x$ increasing?}{$x>5$}
+\pr{Where is $f(x)=x^3-27x$ increasing?}{$x<-3$ and $x>3$}
+\pr{Where is $f(x)=xe^x$ increasing?}{$x>-1$}
+\pr{Where is $f(x)=\dfrac{\ln x}{x}$ increasing?}{$0<x<e$}
+\pr{Where is $f(x)=4-x^3$ increasing?}{nowhere}
+\pr{Find the relative extrema of $f(x)=x^3-6x^2+9x$.}{max 4 at $x=1$; min 0 at $x=3$}
+\pr{Find the relative extrema of $f(x)=x^4-8x^2$.}{max 0 at $x=0$; min $-16$ at $x=\pm2$}
+\pr{Find the relative extrema of $f(x)=x^3+3x$.}{none}
+\pr{Find the relative extrema of $f(x)=x+\dfrac4x$.}{max $-4$ at $x=-2$; min 4 at $x=2$}
+\pr{Find the relative extrema of $f(x)=(x-1)^{2/3}$.}{min 0 at $x=1$}
+\pr{Find the relative extrema of $f(x)=x-e^x$.}{max $-1$ at $x=0$}
+\pr{$f'(x)=x(x-4)$. At which $x$ does $f$ have a relative maximum? Why?}{$x=0$; $f'$ changes from positive to negative}
+\pr{\calc $f'(x)=e^{-x}-x^2$. Find the $x$ of the relative maximum of $f$ to three decimal places.}{$0.703$}
+\pr{$f'(x)=(x+2)(x-5)$. $f$ is decreasing on \opts{$(5,\infty)$}{$(-5,2)$}{$(-2,5)$}{$(-\infty,-2)$}}{C}
+\pr{\nofigure $f'(x)=x^2(x-3)$. $f$ has \optl{no relative extrema}{relative extrema at 0 and 3}{a relative maximum at $x=0$ only}{a relative minimum at $x=3$ only}}{D}
+\pr{The graph shows $f'$.\\ \gr[ylabel={$f'$},xtick={-2,2},ytick=\empty]{-3.9}{3.9}{-2.4}{2.9}{\addplot[domain=-3.9:3.9]{(4-x^2)/2.5};\dotc{(-2,0)(2,0)}}\\ $f$ has a relative minimum at \opts{$x=-2$}{$x=2$}{$x=0$}{no $x$}}{A}
+\pr{\tb{5}{x&0&1&2&3&4\\\hline f'(x)&3&0&-2&0&5}\\ $f'$ is continuous and 0 only at 1 and 3. $f$ has a relative maximum at \opts{$x=2$}{$x=1$}{$x=3$}{$x=0$}}{B}
+\pr{$f(x)=x^3+ax^2$ has a relative minimum at $x=4$. Then $a$ is \opts{$-6$}{$6$}{$-12$}{$-4$}}{A}
+\pr{$f$ is differentiable and $f'(x)<0$ for all $x$. Then \opts{$f(1)=f(2)$}{$f(1)<f(2)$}{$f(1)>f(2)$}{$f(x)<0$ for all $x$}}{C}
+\pr{The relative minimum value of $f(x)=x\ln x$ is \opts{$-1$}{$0$}{$\dfrac1e$}{$- \dfrac{1}{e}$}}{D}
+\pr{\nofigure Which reason is complete for a relative maximum at $c$? \optl{$f'(c)=0$}{$f'$ changes from positive to negative at $c$.}{$f'$ is positive at $c$.}{$f$ changes from positive to negative at $c$.}}{B}
+\end{practice}

@@ -1,0 +1,84 @@
+\input{ss/figs-11-13.tex}\topic{13.7}{Integration and the Constant of Integration}
+
+\begin{definitions}
+\defn{Integration}{Going back from the derivative to the function. It undoes differentiation.}{}
+\defn{Integral ($\int$)}{$\int f(x)\,dx$ means ``the function whose derivative is $f(x)$''.}{}
+\defn{Constant of integration ($c$)}{An unknown number that we must add, because the derivative of any constant is 0.}{}
+\end{definitions}
+
+\key{$\displaystyle\int ax^n\,dx=\frac{ax^{n+1}}{n+1}+c$ \ ($n\neq-1$): \textbf{add 1 to the power, then divide by the new power.} Check by differentiating.}
+
+\skill{Undoing differentiation}
+\ex{Find $\displaystyle\int 2x\,dx$.\rule[-9pt]{0pt}{24pt}}{
+x^2\text{ has derivative }2x & So does $x^2+5$, and $x^2-3$, and $x^2+{}$any number.\\
+\int 2x\,dx=x^2+c & $c$ stands for that number.}
+\exfig{Draw some of the curves $y=x^2+c$.}{
+c=0,\ 2,\ -2 & Each curve is the first one moved up or down.\\
+\dydx=2x & At each $x$ they all have the same gradient. So the gradient alone cannot tell us $c$.}{\zcg[5cm]{-2.4}{2.8}{-3}{6.5}{-1,1}{-2,2}{\addplot[domain=-2:2]{x^2};\addplot[domain=-2:2]{x^2+2};\addplot[domain=-2:2]{x^2-2};\foreach\c in{-2,0,2}{\edef\zz{\noexpand\draw[zca,thick](axis cs:.5,\c)--(axis cs:1.6,\c+2.2);}\zz}\node[font=\scriptsize,anchor=west]at(axis cs:2,5.9){$c=2$};\node[font=\scriptsize,anchor=west]at(axis cs:2,4){$c=0$};\node[font=\scriptsize,anchor=west]at(axis cs:2,2){$c=-2$};}}
+
+\skill{The power rule}
+\ex{Find $\displaystyle\int x^4\,dx$.\rule[-9pt]{0pt}{24pt}}{
+\fr{x^{4+1}}{4+1}+c & Add 1 to the power. Divide by the new power.\\
+=\fr{x^5}{5}+c & Check: the derivative of $\frac{x^5}{5}$ is $x^4$.}
+\ex{Find $\displaystyle\int 6x^2\,dx$.\rule[-9pt]{0pt}{24pt}}{
+\fr{6x^3}{3}+c=2x^3+c & Check: the derivative of $2x^3$ is $6x^2$.}
+\ex{Find $\displaystyle\int 5\,dx$.\rule[-9pt]{0pt}{24pt}}{
+5x+c & $5=5x^0$. The derivative of $5x$ is 5.}
+\ex{Find $\displaystyle\int(4x^3-6x+7)\,dx$.\rule[-9pt]{0pt}{24pt}}{
+\fr{4x^4}{4}-\fr{6x^2}{2}+7x+c & One term at a time. One $c$ is enough.\\
+=x^4-3x^2+7x+c & }
+
+\skill{Rewrite first}
+\ex{Find $\displaystyle\int(x+2)(x-3)\,dx$.\rule[-9pt]{0pt}{24pt}}{
+\int(x^2-x-6)\,dx & Remove the brackets first.\\
+=\fr{x^3}{3}-\fr{x^2}{2}-6x+c & }
+\ex{Find $\displaystyle\int\frac{8}{x^2}\,dx$.\rule[-9pt]{0pt}{24pt}}{
+\int 8x^{-2}\,dx=\fr{8x^{-1}}{-1}+c & $-2+1=-1$\\
+=-\fr{8}{x}+c & }
+\ex{Find $\displaystyle\int\frac{x^3+4x^2}{x}\,dx$.\rule[-9pt]{0pt}{24pt}}{
+\int(x^2+4x)\,dx=\fr{x^3}{3}+2x^2+c & Divide each term by $x$ first.}
+
+\skill{Finding \texorpdfstring{$c$}{c}}
+\key{One known point of the curve is enough to find $c$.}
+\ex{The gradient of a curve is $\dfrac{dy}{dx}=2x+3$. The curve passes through $(1,6)$. Find its equation.\rule[-9pt]{0pt}{24pt}}{
+y=x^2+3x+c & Integrate.\\
+6=1+3+c,\quad c=2 & Put in $x=1$, $y=6$.\\
+y=x^2+3x+2 & }
+\ex{$\dfrac{dy}{dx}=3x^2-4x$ and $y=5$ when $x=2$. Find $y$ when $x=3$.\rule[-9pt]{0pt}{24pt}}{
+y=x^3-2x^2+c & Integrate.\\
+5=8-8+c,\quad c=5 & Put in $x=2$, $y=5$.\\
+y=27-18+5=14 & Now put $x=3$.}
+\ex{A particle starts from the origin with velocity $v=6t^2+4t$ m/s. Find its displacement after 2 s.}{
+s=\int v\,dt=2t^3+2t^2+c & Integrating velocity gives displacement.\\
+0=0+0+c,\quad c=0 & $s=0$ when $t=0$\\
+s=16+8=24\text{ m} & Put $t=2$.}
+\ex{(WAEC style) The gradient of a curve is $2x+k$. The curve has a stationary point at $(3,-4)$. Find $k$ and the equation of the curve.}{
+2(3)+k=0,\quad k=-6 & Gradient 0 at a stationary point\\
+y=x^2-6x+c & Integrate.\\
+-4=9-18+c,\quad c=5 & The point is on the curve.\\
+y=x^2-6x+5 & }
+
+\world{Amsterdam, Netherlands}{bicycle}{A cyclist leaves home and speeds up so that $v=\frac{t}{2}$ m/s for the first 10 seconds. How far from home is the cyclist after 10 s?}{$s=\int\frac t2\,dt=\frac{t^2}{4}+c$. At $t=0$, $s=0$, so $c=0$. After 10 s, $s=\frac{100}{4}=25$ m.}
+\storynote{Leibniz first wrote the sign $\int$ in his notes in 1675. It is a long letter S, for the Latin word \emph{summa}, a sum. The word integral was first printed in 1690, in a paper by Jacob Bernoulli. His brother Johann later asked Leibniz to use it.}{A car's computer adds up its speed moment by moment to show the distance travelled. That is integration.}
+
+\begin{practice}
+\zch{\textbf{Integrate with respect to $x$.}}
+\pr{$x^3$}{$\frac{x^4}{4}+c$}
+\pr{$8x$}{$4x^2+c$}
+\pr{$-3$}{$-3x+c$}
+\pr{$10x^4$}{$2x^5+c$}
+\pr{$3x^2+2x$}{$x^3+x^2+c$}
+\pr{$x^2-5x+1$}{$\frac{x^3}{3}-\frac{5x^2}{2}+x+c$}
+\pr{$(x-1)(x+1)$}{$\frac{x^3}{3}-x+c$}
+\pr{$(x+3)^2$}{$\frac{x^3}{3}+3x^2+9x+c$}
+\pr{$\dfrac{6}{x^3}$}{$-\frac{3}{x^2}+c$}
+\pr{$\dfrac{2x^4-6x^2}{x^2}$}{$\frac{2x^3}{3}-6x+c$}
+\zch{\textbf{Answer these.}}
+\pr{$\frac{dy}{dx}=4x$ and $y=3$ when $x=1$. Find $y$.}{$y=2x^2+1$}
+\pr{$\frac{dy}{dx}=6x-5$. The curve passes through $(2,0)$. Find its equation.}{$y=3x^2-5x-2$}
+\pr{$\frac{dy}{dx}=3x^2+1$ and $y=4$ when $x=0$. Find $y$ when $x=2$.}{14}
+\pr{$v=8t+3$ m/s and $s=0$ when $t=0$. Find $s$ at $t=3$.}{45 m}
+\pr{The acceleration of a particle is $a=6t$ m/s$^2$. Its velocity at $t=0$ is 5 m/s. Find its velocity at $t=2$.}{17 m/s}
+\pr{(WAEC style) The gradient of a curve is $kx-8$. It has a stationary point at $(2,1)$. Find $k$ and the equation of the curve.}{$k=4$; $y=2x^2-8x+9$}
+\pr{(JAMB style) $\displaystyle\int(3x^2-2)\,dx$ is \opts{$6x+c$}{$x^3-2x+c$}{$x^3-2+c$}{$3x^3-2x+c$}}{B}
+\end{practice}

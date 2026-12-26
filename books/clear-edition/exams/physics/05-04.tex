@@ -1,0 +1,90 @@
+\input{exams/physics/phys}
+\topic{5.4}{Balance of Torques}
+
+\begin{definitions}
+\defn{Rotational equilibrium}{The net torque is zero, so the angular velocity does not change.}{}
+\defn{Static equilibrium}{An object at rest with zero net force \emph{and} zero net torque.}{}
+\defn{Beam}{A long stiff object, such as a plank or a bridge, that is held up at some points.}{}
+\end{definitions}
+
+\key{$$\sum F_x=0\qquad\sum F_y=0\qquad\sum\tau=0$$ You may choose any axis. Choose it where an unknown force acts. That force then has no torque and drops out of the equation.}
+\gten
+
+\skill{Seesaws and hanging rods}
+\phf[.34]{A 30\ensuremath{\,\mathrm{kg}} child sits 1.8\ensuremath{\,\mathrm{m}} from the axis of an even seesaw. Where must a 45\ensuremath{\,\mathrm{kg}} child sit to balance it?}{
+\leavevmode\phl{Known} & $\displaystyle m_1=30\ensuremath{\,\mathrm{kg}},\ r_1=1.8\ensuremath{\,\mathrm{m}},\ m_2=45\ensuremath{\,\mathrm{kg}}$ & The seesaw's own weight acts at the axis, so it has no torque. \\
+\leavevmode\phl{Law} & $\displaystyle r_1m_1g=r_2m_2g$ & Counterclockwise torque equals clockwise torque. \\
+\leavevmode\phl{Solve} & \pfs$\displaystyle r_2=\frac{m_1r_1}{m_2}$ & $g$ cancels. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle r_2=\frac{(30)(1.8)}{45}=1.2\ensuremath{\,\mathrm{m}}$ & On the other side \\
+\leavevmode\phl{Check} & $\displaystyle 1.2<1.8$ & The heavier child sits closer.}{\begin{tikzpicture}[scale=.8]\draw[bk](-2.2,0)rectangle(2.2,.12);\fill[orange](0,0)--(-.25,-.45)--(.25,-.45)--cycle;\blk{-1.8}{.12}{.45}{.5}{30}\blk{1.2}{.12}{.55}{.65}{45}\draw[dm](-1.8,-.65)--node[below]{\scriptsize 1.8 m}(0,-.65);\draw[dm](0,-.65)--node[below]{\scriptsize $r_2$}(1.2,-.65);\end{tikzpicture}}
+\phx{A 0.40\ensuremath{\,\mathrm{kg}} meter stick balances on a finger at the 30\ensuremath{\,\mathrm{cm}} mark when a small mass hangs at the 10\ensuremath{\,\mathrm{cm}} mark. Find the mass.}{
+\leavevmode\phl{Known} & $\displaystyle \text{weight of the stick at 50 cm}$ & An even stick has its center of mass in the middle. \\
+\leavevmode\phl{Law} & $\displaystyle m(0.20)=(0.40)(0.20)$ & $30-10=20$ cm and $50-30=20$ cm \\
+\leavevmode\phl{Numbers} & $\displaystyle m=0.40\ensuremath{\,\mathrm{kg}}$ & Equal arms, equal masses}
+\phx{A 5.0\ensuremath{\,\mathrm{N}} weight hangs at 0.60\ensuremath{\,\mathrm{m}} left of the axis. Weights of 2.0\ensuremath{\,\mathrm{N}} and $W$ hang at 0.30\ensuremath{\,\mathrm{m}} and 0.40\ensuremath{\,\mathrm{m}} on the right. Find $W$ for balance.}{
+\leavevmode\phl{Law} & $\displaystyle 5.0(0.60)=2.0(0.30)+W(0.40)$ & Add all the torques on each side. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle W=\frac{3.0-0.60}{0.40}=6.0\ensuremath{\,\mathrm{N}}$ & }
+
+\skill{Beams with two supports}
+\phf[.34]{An even 4.0\ensuremath{\,\mathrm{m}} plank of mass 20\ensuremath{\,\mathrm{kg}} rests on supports at its two ends. A 60\ensuremath{\,\mathrm{kg}} person stands 1.0\ensuremath{\,\mathrm{m}} from the left end. Find both support forces.}{
+\leavevmode\phl{Known} & $\displaystyle F_L\text{ at }0,\ F_R\text{ at }4.0\ensuremath{\,\mathrm{m}}$ & Two unknowns \\
+\leavevmode\phl{Law} & $\displaystyle \sum\tau=0\text{ about the left end}$ & $F_L$ acts at the axis and drops out. \\
+\leavevmode\phl{Numbers} & $\displaystyle F_R(4.0)=(600)(1.0)+(200)(2.0)$ & The plank's weight acts at its middle, 2.0 m. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle F_R=\frac{1000}{4.0}=250\ensuremath{\,\mathrm{N}}$ &  \\
+\leavevmode\phl{Law} & $\displaystyle F_L+F_R=800\ensuremath{\,\mathrm{N}}$ & Up forces equal down forces. \\
+\leavevmode\phl{Numbers} & $\displaystyle F_L=800-250=550\ensuremath{\,\mathrm{N}}$ &  \\
+\leavevmode\phl{Check} & $\displaystyle 550>250$ & The person is nearer the left end, so the left support holds more.}{\begin{tikzpicture}[scale=.95]\draw[bk](0,0)rectangle(3.6,.14);\draw[far](.05,-.95)--(.05,0);\node[below,font=\scriptsize]at(.05,-.95){$F_L$};\draw[far](3.55,-.6)--(3.55,0);\node[below,font=\scriptsize]at(3.55,-.6){$F_R$};\draw[far](.9,1.15)--(.9,.14);\node[above,font=\scriptsize]at(.9,1.15){600 N};\draw[far](1.8,.65)--(1.8,.14);\node[above,font=\scriptsize]at(1.8,.65){200 N};\end{tikzpicture}}
+\phx{Check the last answer with a different axis, the right end.}{
+\leavevmode\phl{Numbers} & $\displaystyle F_L(4.0)=(600)(3.0)+(200)(2.0)=2200$ & Distances are now from the right end. \\
+\leavevmode\phl{Numbers} & $\displaystyle F_L=550\ensuremath{\,\mathrm{N}}$ & The same. Any axis works.}
+\phx{How far past the right support of a plank can a 50\ensuremath{\,\mathrm{kg}} person walk? The even plank has mass 100\ensuremath{\,\mathrm{kg}} and length 6.0\ensuremath{\,\mathrm{m}}. It rests at its left end and at 4.0\ensuremath{\,\mathrm{m}}.}{
+\leavevmode\phl{Known} & $\displaystyle F_L=0$ & At the moment it tips, the left end just lifts. \\
+\leavevmode\phl{Law} & $\displaystyle (1000)(4.0-3.0)=(500)x$ & Torques about the right support. The plank's center is 1.0 m to its left. \\
+\leavevmode\phl{Numbers} & $\displaystyle x=2.0\ensuremath{\,\mathrm{m}}$ & Just the end of the plank}
+
+\skill{Ropes at an angle}
+\phf[.34]{An even 2.0\ensuremath{\,\mathrm{m}} rod of mass 6.0\ensuremath{\,\mathrm{kg}} is fixed to a wall by a hinge and held level by a rope at its far end. The rope makes $30^\circ$ with the rod. Find the tension.}{
+\leavevmode\phl{Known} & $\displaystyle \text{axis at the hinge}$ & The unknown hinge force drops out. \\
+\leavevmode\phl{Law} & $\displaystyle F_TL\sin\theta=mg\,\tfrac L2$ & The rope turns it up. The weight turns it down. \\
+\leavevmode\phl{Solve} & \pfs$\displaystyle F_T=\frac{mg}{2\sin\theta}$ & $L$ cancels. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle F_T=\frac{60}{2(0.50)}=60\ensuremath{\,\mathrm{N}}$ &  \\
+\leavevmode\phl{Check} & $F_T\sin30^\circ=30$ N & The rope holds half the weight. The hinge holds the other half.}{\begin{tikzpicture}[scale=.95]\fill[pattern=north east lines,pattern color=side](-.15,-.5)rectangle(0,2);\draw[thick,navy](0,-.5)--(0,2);\draw[bk](0,-.06)rectangle(3,.06);\fill[navy](0,0)circle(.09);\draw[orange,thick](2.95,.06)--(0,1.72);\draw[far](2.95,.06)--(1.9,.65);\node[font=\scriptsize]at(2.35,.85){$F_T$};\draw[far](1.5,-.06)--(1.5,-.9)node[right]{\scriptsize $mg$};\draw(2.35,.06)arc(180:150:.6);\node[font=\scriptsize]at(2.02,.24){$30^\circ$};\end{tikzpicture}}
+\phx{Find the level force of the hinge on that rod.}{
+\leavevmode\phl{Law} & $\displaystyle F_{H,x}=F_T\cos\theta$ & The rope pulls toward the wall, so the hinge pushes away from it. \\
+\leavevmode\phl{Numbers} & $\displaystyle F_{H,x}=60\cos30^\circ=52\ensuremath{\,\mathrm{N}}$ & }
+\phx{A forearm holds a 5.0\ensuremath{\,\mathrm{kg}} ball 0.35\ensuremath{\,\mathrm{m}} from the elbow. The muscle pulls straight up, 0.050\ensuremath{\,\mathrm{m}} from the elbow. The arm's own weight is small. Find the muscle force.}{
+\leavevmode\phl{Law} & $\displaystyle F_M(0.050)=(50)(0.35)$ & Torques about the elbow \\
+\leavevmode\phl{Numbers} & $\displaystyle F_M=350\ensuremath{\,\mathrm{N}}$ & 7 times the weight, because the muscle acts so close to the joint}
+
+\skill{Ideas}
+\bx{(Exam style) An object is in rotational equilibrium. Must it be at rest?}{
+No. & A wheel that turns at a steady rate also has zero net torque. \\
+Zero net torque means $\omega$ does not \emph{change}. & It is the first law, for turning.}
+
+\world{A building site in Dubai}{building-construction}{A tower crane lifts a 3000 kg load 40 m from its tower. On the short arm, a block hangs 15 m from the tower. What mass balances the load?}{$m(15)=3000(40)$, so $m=8000$ kg. Real cranes use a middle value, because the load changes and moves along the arm.}
+\storynote{Roman builders and traders weighed goods with a steelyard: a bar with one short arm and one long arm, and a small weight that slides. It works by balance of torques.}{Bridge engineers find the force on each support with the same two equations.}
+
+\begin{practice}
+\pr{A 20 N weight hangs 0.30 m left of the axis. What weight balances it at 0.20 m on the right?}{30 N}
+\pr{A 25 kg child sits 1.6 m from the axis. Where must a 20 kg child sit?}{2.0 m on the other side}
+\pr{A meter stick hangs from its middle. A 3.0 N weight hangs at 20 cm. Where must a 4.5 N weight hang?}{at 70 cm}
+\pr{An even 10 N meter stick rests on a finger at 40 cm. What weight at 20 cm balances it?}{5.0 N}
+\pr{An even 100 N plank, 3.0 m long, rests on its two ends. Find each support force.}{50 N}
+\pr{A 300 N child stands in the middle of the plank in problem 5. Find each support force.}{200 N}
+\pr{The child moves to 0.50 m from the left end. Find the right support force.}{100 N}
+\pr{Find the left support force in problem 7.}{300 N}
+\pr{An even 4.0 kg rod is held level by a hinge at one end and a vertical cord at the other. Find the tension.}{20 N}
+\pr{The cord in problem 9 is moved to the middle of the rod. Find the tension.}{40 N}
+\pr{A light 1.5 m pole is fixed to a wall by a hinge. A 200 N sign hangs at its end. A rope at the end makes $53^\circ$ with the pole. Find the tension. ($\sin53^\circ=0.80$)}{250 N}
+\pr{Two people carry a 60 kg load on a light 2.0 m pole. The load hangs 0.80 m from person A. How much does A carry?}{360 N}
+\pr{How much does person B carry in problem 12?}{240 N}
+\pr{Why do people lean to the left when they carry a heavy bag in the right hand?}{To move the center of mass back over the feet, so that the net torque is zero}
+\pr{In a balance problem, the best axis is often \opts{at the place where an unknown force acts}{outside the object}{always at the left end}{always at the center of mass}}{A}
+\pr{A plank rests on two supports. A person walks from the left support toward the right one. The left support force \opts{becomes equal to the right one and stays there}{stays the same}{rises}{falls}}{D}
+\pr{A 60 kg person stands on a light 3.0 m board, 1.0 m from the left support. Supports are at both ends. The left support force is \opts{200 N}{300 N}{400 N}{600 N}}{C. $\frac{600\times2.0}{3.0}$}
+\pr{An even stick of weight $W$ balances at its $\frac14$ mark with a weight hung at the near end. The hung weight is \opts{$\frac W2$}{$W$}{$\frac W4$}{$2W$}}{B. Both arms are $\frac L4$.}
+\pr{A rod has forces of 5 N up at each end and 10 N down at the middle. The rod is \opts{moving down faster and faster}{moving up faster and faster}{in static equilibrium if it is at rest}{turning faster and faster}}{C}
+\pr{A rope holds the end of a level, hinged beam. The angle between rope and beam is made larger (up to $90^\circ$). The tension \opts{rises}{falls}{becomes zero}{stays the same}}{B. $F_T=\frac{mg}{2\sin\theta}$}
+\pr{A wheel turns clockwise at a steady rate. The net torque on it is \opts{equal to its rotational inertia}{clockwise}{counterclockwise}{zero}}{D}
+\pr{A 2.0 kg and a 3.0 kg mass hang at the ends of a light 1.0 m rod. It balances at a point how far from the 3.0 kg mass? \opts{0.33 m}{0.40 m}{0.50 m}{0.60 m}}{B. $3x=2(1-x)$}
+\end{practice}

@@ -1,0 +1,81 @@
+\input{exams/chemistry/macros}
+\topic{7.2}{Calculating Equilibrium Amounts}
+
+\begin{definitions}
+\defn{RICE table}{A table with four rows: \textbf{R}eaction, \textbf{I}nitial, \textbf{C}hange, \textbf{E}quilibrium.}{}
+\defn{Change row}{The amounts that react. They follow the coefficients: minus for what is used, plus for what is made.}{}
+\end{definitions}
+
+\key{1. Write the equation and the table. \; 2. Let the change be $x$ times each coefficient.\\
+3. Put the last row into $K$. \; 4. Solve for $x$ and check that no amount is negative.}
+
+\skill{Find $K$ from one equilibrium amount}
+\ex{0.100 mol of \ce{N2O4} is put in a 1.00 L flask. At equilibrium $[\ce{NO2}]=0.0900\,M$. Find $K_c$.}{
+\begin{array}{|l|c|c|}\hline\text{R}&\ce{N2O4}&\ce{2NO2}\\\hline\text{I}&0.100&0\\\text{C}&-x&+2x\\\text{E}&0.100-x&2x\\\hline\end{array} & One \ce{N2O4} makes two \ce{NO2}, so the changes are $-x$ and $+2x$.\\
+2x=0.0900\;\to\;x=0.0450 & We know the last row for \ce{NO2}.\\
+{}[\ce{N2O4}]=0.100-0.0450=0.055\,M & \\
+K_c=\cf{(0.0900)^2}{0.055}=0.147 & }
+\ex{0.200 $M$ \ce{H2} and 0.200 $M$ \ce{I2} react: \ce{H2 + I2 <=> 2HI}. At equilibrium $[\ce{H2}]=0.044\,M$. Find $K_c$.}{
+x=0.200-0.044=0.156 & Used \ce{H2}. The same amount of \ce{I2} is used.\\
+{}[\ce{I2}]=0.044,\quad[\ce{HI}]=2(0.156)=0.312 & \\
+K_c=\cf{(0.312)^2}{(0.044)(0.044)}=50. & }
+
+\skill{Find the amounts from $K$}
+\ex{\ce{H2 + I2 <=> 2HI}, $K_c=50.0$. Start with 1.00 $M$ of each reactant. Find all concentrations.}{
+\begin{array}{|l|c|c|c|}\hline\text{R}&\ce{H2}&\ce{I2}&\ce{2HI}\\\hline\text{I}&1.00&1.00&0\\\text{C}&-x&-x&+2x\\\text{E}&1.00-x&1.00-x&2x\\\hline\end{array} & Fill in the table.\\
+\cf{(2x)^2}{(1.00-x)^2}=50.0 & Put the last row into $K$.\\
+\cf{2x}{1.00-x}=7.07 & Both sides are squares. Take the square root.\\
+2x=7.07-7.07x\;\to\;x=0.780 & \\
+{}[\ce{H2}]=[\ce{I2}]=0.220\,M,\;[\ce{HI}]=1.56\,M & Check: $\frac{1.56^2}{0.220^2}=50.3$. This is close to 50.0.}
+\ex{\ce{PCl5 <=> PCl3 + Cl2}, $K_c=0.0400$. Start with 0.500 $M$ \ce{PCl5}. Find $x$.}{
+\cf{x^2}{0.500-x}=0.0400 & It is not a perfect square.\\
+x^2+0.0400x-0.0200=0 & Multiply out and collect.\\
+x=\cf{-0.0400+\sqrt{0.0016+0.0800}}{2}=0.123 & Quadratic formula. The other root is negative.\\
+{}[\ce{PCl3}]=[\ce{Cl2}]=0.123\,M,\;[\ce{PCl5}]=0.377\,M & }
+
+\skill{When $K$ is very small}
+\ex{\cex{A <=> B + C}, $K=1.0\ten{-6}$, $[\ce{A}]_0=0.25\,M$. Find $x$.}{
+\cf{x^2}{0.25-x}=1.0\ten{-6} & \\
+0.25-x\approx0.25 & $K$ is tiny, so $x$ is tiny beside 0.25.\\
+x^2=2.5\ten{-7}\;\to\;x=5.0\ten{-4} & Easy to solve now\\
+\cf{5.0\ten{-4}}{0.25}\times100\%=0.20\% & Under 5\%, so the shortcut is good.}
+
+\skill{Gas pressures}
+\ex{\ce{NH4HS(s) <=> NH3(g) + H2S(g)}, $K_p=0.110$. The solid is put in an empty flask. Find the total pressure.}{
+P_{\ce{NH3}}=P_{\ce{H2S}}=x & The solid makes equal amounts of both gases.\\
+x^2=0.110\;\to\;x=0.332\un{atm} & The solid is not in $K_p$.\\
+P\inb{total}=2(0.332)=0.663\un{atm} & With no rounding on the way}
+
+\skill{Pictures}
+\exwfig{(Exam style) \cex{A2 <=> 2A} (pairs and single atoms). Box 1 is the start. $K$ from the counts is 4. Is box 2 at equilibrium?}{
+Box 2: 4 single A and 4 pairs & \\
+$Q=\frac{4^2}{4}=4=K$: yes & Compare $Q$ with $K$.\\
+Atoms: $4+8=12$ & Box 1 has 6 pairs, 12 atoms. Atoms are conserved.}{\begin{tikzpicture}[font=\scriptsize]\foreach \x/\n in {0/1,1.95/2} {\draw[navy,thick,fill=tint] (\x,0) rectangle +(1.75,1.8);\node at (\x+.87,-.25){\n};}\foreach \x/\y in {.3/.3,1.1/.4,.5/.8,1.2/1,.25/1.3,1/1.5} {\ball{orange!50}{.12}{(\x,\y),(\x+.24,\y)}}\foreach \x/\y in {2.2/.3,3.1/.7,2.2/1,3/1.5} {\ball{orange!50}{.12}{(\x,\y),(\x+.24,\y)}}\ball{orange!50}{.12}{(2.9,.25),(2.65,.65),(2.8,1.15),(2.3,1.5)}\end{tikzpicture}}
+
+\world{A methanol plant in Trinidad}{factory}{\ce{CO + 2H2 <=> CH3OH(g)}. In a 1.00 L test at one temperature, 0.100 mol of \ce{CO} and 0.200 mol of \ce{H2} react until 0.060 mol of \ce{CH3OH} forms. Find $K_c$.}{\ce{CO}: $0.100-0.060=0.040$. \ce{H2}: $0.200-0.120=0.080$. $K_c=\cf{0.060}{(0.040)(0.080)^2}=2.3\ten{2}$.}
+\storynote{Cato Guldberg, a mathematician, and his brother-in-law Peter Waage, a chemist, wrote the law of equilibrium together in Norway in 1864. Few people noticed until they published it again in German.}{Computers in factories solve the same tables for many reactions at once.}
+
+\begin{practice}
+\pr{For \ce{2SO2 + O2 <=> 2SO3}, \ce{O2} changes by $-x$. Write the changes of \ce{SO2} and \ce{SO3}.}{$-2x$ and $+2x$}
+\pr{\cex{A <=> B}, $K=3.0$. Start with 1.00 $M$ A. Find $[\ce{B}]$ at equilibrium.}{0.75 $M$}
+\pr{\cex{A <=> 2B}. Start with 0.50 $M$ A. At equilibrium $[\ce{A}]=0.30\,M$. Find $[\ce{B}]$.}{0.40 $M$}
+\pr{Find $K$ in problem 3.}{0.53}
+\pr{\ce{N2 + 3H2 <=> 2NH3}. Start: 1.00 $M$ \ce{N2}, 3.00 $M$ \ce{H2}. At equilibrium $[\ce{NH3}]=0.40\,M$. Find $[\ce{N2}]$ and $[\ce{H2}]$.}{0.80 $M$ and 2.40 $M$}
+\pr{Find $K_c$ in problem 5.}{0.014}
+\pr{\ce{H2 + I2 <=> 2HI}, $K=64$. Start with 0.50 $M$ of each reactant. Find $[\ce{HI}]$.}{0.80 $M$}
+\pr{\cex{A <=> B + C}, $K=1.0\ten{-8}$, $[\ce{A}]_0=1.0\,M$. Find $[\ce{B}]$.}{$1.0\ten{-4}\,M$}
+\pr{\ce{NH4Cl(s) <=> NH3(g) + HCl(g)}. The total pressure at equilibrium is 0.80 atm. Find $K_p$.}{0.16}
+\pr{\cex{A <=> B + C}, $K=0.10$, $[\ce{A}]_0=0.20\,M$. Find $x$.}{0.10 $M$}
+\pr{In a 2.00 L flask there are 0.40 mol \ce{PCl5}, 0.20 mol \ce{PCl3} and 0.20 mol \ce{Cl2} at equilibrium. Find $K_c$.}{0.050}
+\pr{\ce{CO + H2O <=> CO2 + H2} (all gases), $K=1.0$. Start with 0.60 $M$ of each reactant. Find $[\ce{CO2}]$.}{0.30 $M$}
+\pr{Which row of the table goes into $K$? \opts{initial}{reaction}{change}{equilibrium}}{D}
+\pr{In the change row the numbers follow \opts{the starting amounts}{the molar masses}{the coefficients}{the size of $K$}}{C}
+\pr{The shortcut $0.10-x\approx0.10$ is best when \opts{$K$ is very small}{$K=1$}{$x$ is near 0.10}{$K$ is very large}}{A}
+\pr{A solution of the quadratic gives $x=0.30$ or $x=-0.45$, and the start is 0.40 $M$ reactant with no product. Use \opts{0.45}{0.30}{both}{$-0.45$}}{B}
+\pr{\cex{2A <=> B}. $[\ce{A}]$ falls by 0.40 $M$. $[\ce{B}]$ rises by \opts{0.80 $M$}{0.40 $M$}{0.20 $M$}{0.10 $M$}}{C}
+\pr{\cex{A <=> B} has $K=1$. Start with 1.0 $M$ A and 3.0 $M$ B. At equilibrium $[\ce{A}]$ is \opts{4.0 $M$}{2.0 $M$}{1.0 $M$}{0.50 $M$}}{B: both are the same, and the total is 4.0}
+\pr{\ce{X(s) <=> Y(g)} is at equilibrium. More solid X is added. The pressure of Y \opts{stays the same}{doubles}{rises a little}{falls}}{A}
+\pr{Before you decide the sign of $x$ when all substances are present, find \opts{$\Delta H$}{the rate}{the mass}{$Q$}}{D}
+\pr{\cex{A <=> 2B}, $K=4.0$, and $[\ce{B}]=2.0\,M$ at equilibrium. $[\ce{A}]$ is \opts{16 $M$}{2.0 $M$}{1.0 $M$}{0.50 $M$}}{C: $\frac{2.0^2}{4.0}$}
+\pr{Equal moles of \ce{H2} and \ce{I2} start in a flask. At equilibrium it is always true that \opts{$[\ce{HI}]=2[\ce{H2}]$}{$[\ce{H2}]=[\ce{I2}]$}{$[\ce{HI}]=0$}{$[\ce{H2}]=[\ce{HI}]$}}{B}
+\end{practice}

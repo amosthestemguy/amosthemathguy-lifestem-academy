@@ -1,0 +1,151 @@
+\topic{117}{Areas of Regular Polygons}
+
+\begin{definitions}
+\defn{Regular polygon}{A polygon with all sides equal and all angles equal.}{}
+\defn{Apothem}{The perpendicular distance $a$ from the center to a side.}{}
+\defn{Central angle}{The angle at the center between two radii drawn to neighboring vertices.}{}
+\end{definitions}
+
+\key{Area: $A=\dfrac12aP$, where $a$ is the apothem and $P$ is the perimeter. \quad Central angle: $\dfrac{360^\circ}{n}$ for $n$ sides.
+The polygon is $n$ equal triangles. Each triangle has base $s$ and height $a$.}
+
+\skill{Central angles}
+\exfig{Find the central angle of a regular hexagon.}{
+\rule[-11pt]{0pt}{28pt}\dfrac{360^\circ}{n} & All the way around is $360^\circ$.\\
+\rule[-11pt]{0pt}{28pt}\dfrac{360^\circ}{6}=60^\circ & A hexagon has 6 sides.}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[fill=tint] (-0.675,-1.169)--(0.675,-1.169)--(1.35,0)--(0.675,1.169)--(-0.675,1.169)--(-1.35,0)--cycle;
+\draw[] (0,0)--(-0.675,-1.169);
+\draw[] (0,0)--(0.675,-1.169);
+\draw[thin] (-120:.3) arc(-120:-60:.3);
+\node[above,inner sep=2.5pt] at (0,0) {$60^\circ$};
+\fill (0,0) circle(1.4pt);
+\end{tikzpicture}}
+\ex{Find the central angle of a regular decagon.}{
+\rule[-11pt]{0pt}{28pt}\dfrac{360^\circ}{10}=36^\circ & A decagon has 10 sides.}
+\ex{A regular polygon has a $24^\circ$ central angle. How many sides does it have?}{
+\rule[-11pt]{0pt}{28pt}\dfrac{360^\circ}{n}=24^\circ \quad\Rightarrow\quad n=\dfrac{360}{24}=15 & Divide 360 by the angle.}
+
+\skill{Area with the apothem given}
+\exfig{The regular pentagon has side 8 cm and apothem 5.5 cm. Find the area.}{
+P=5(8)=40 & 5 equal sides.\\
+\rule[-11pt]{0pt}{28pt}A=\dfrac12aP & Write the formula.\\
+\rule[-11pt]{0pt}{28pt}A=\dfrac12(5.5)(40) & Apothem 5.5. Perimeter 40.\\
+A=110\text{ cm}^2 & $5.5\cdot20=110$}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[fill=tint] (-0.97,-1.335)--(0.97,-1.335)--(1.569,0.51)--(0,1.65)--(-1.569,0.51)--cycle;
+\draw[orange,dashed] (0,0)--(0,-1.335);
+\draw[thin] (0,-1.185)--(0.15,-1.185)--(0.15,-1.335);
+\node[right,inner sep=2.5pt,orange,inner sep=1.5pt] at (0,-0.481) {5.5 cm};
+\fill (0,0) circle(1.4pt);
+\node[inner sep=1pt] at (0,-1.575) {8 cm};
+\end{tikzpicture}}
+\exfig{The regular octagon has side 10 in and apothem 12.1 in. Find the area.}{
+P=8(10)=80 & 8 equal sides.\\
+\rule[-11pt]{0pt}{28pt}A=\dfrac12(12.1)(80) & $A=\tfrac12aP$\\
+A=484\text{ in}^2 & $12.1\cdot40=484$}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[fill=tint] (-0.555,-1.34)--(0.555,-1.34)--(1.34,-0.555)--(1.34,0.555)--(0.555,1.34)--(-0.555,1.34)--(-1.34,0.555)--(-1.34,-0.555)--cycle;
+\draw[orange,dashed] (0,0)--(0,-1.34);
+\draw[thin] (0,-1.19)--(0.15,-1.19)--(0.15,-1.34);
+\node[right,inner sep=2.5pt,orange,inner sep=1.5pt] at (0,-0.482) {12.1 in};
+\fill (0,0) circle(1.4pt);
+\node[inner sep=1pt] at (0,-1.58) {10 in};
+\end{tikzpicture}}
+\ex{A regular polygon has area $120\text{ m}^2$ and perimeter 40 m. Find the apothem.}{
+\rule[-11pt]{0pt}{28pt}120=\dfrac12a(40) & $A=\tfrac12aP$\\
+120=20a \quad\Rightarrow\quad a=6\text{ m} & Divide by 20.}
+\ex{A regular octagon has side 6 cm and apothem 7.2 cm. A student writes $A=\frac12(7.2)(6)=21.6$. What is wrong?}{
+P=8(6)=48 & 21.6 is only one of the 8 triangles.\\
+A=\tfrac12(7.2)(48)=172.8\text{ cm}^2 & Use the whole perimeter.}
+\ex{A regular polygon has area $150\text{ cm}^2$ and apothem 5 cm. Find the perimeter.}{
+150=\tfrac12(5)P & $A=\tfrac12aP$\\
+300=5P \quad\Rightarrow\quad P=60\text{ cm} & Multiply by 2. Divide by 5.}
+\ex{A table top is a regular hexagon with side 20 in and apothem 17.3 in. Find its area.}{
+P=6(20)=120 & 6 equal sides.\\
+A=\tfrac12(17.3)(120)=1{,}038\text{ in}^2 & $17.3\cdot60=1{,}038$}
+
+\skill{Finding the apothem first}
+\exfig{Find the exact area of the regular hexagon.}{
+r=8 & $60^\circ$ triangles are equilateral.\\
+a^2+4^2=8^2 & Right triangle. Half the side is 4.\\
+a=\sqrt{48}=4\sqrt3 & $64-16=48$\\
+P=6(8)=48 & 6 equal sides.\\
+\rule[-11pt]{0pt}{28pt}A=\dfrac12(4\sqrt3)(48) & $A=\tfrac12aP$\\
+A=96\sqrt3\text{ cm}^2 & $4\cdot24=96$}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[fill=tint] (-0.75,-1.299)--(0.75,-1.299)--(1.5,0)--(0.75,1.299)--(-0.75,1.299)--(-1.5,0)--cycle;
+\draw[] (0,0)--(-0.75,-1.299);
+\draw[] (0,0)--(0.75,-1.299);
+\draw[orange,dashed] (0,0)--(0,-1.299);
+\draw[thin] (0,-1.149)--(0.15,-1.149)--(0.15,-1.299);
+\node[right,inner sep=2.5pt,orange,inner sep=1.5pt] at (0,-0.714) {$a$};
+\node[inner sep=1pt] at (-0.747,-0.435) {8 cm};
+\fill (0,0) circle(1.4pt);
+\node[inner sep=1pt] at (0,-1.539) {8 cm};
+\end{tikzpicture}}
+\exfig{Find the exact area of the regular hexagon.}{
+a^2+6^2=12^2 & Half the side is 6.\\
+a=\sqrt{108}=6\sqrt3 & $144-36=108$\\
+\rule[-11pt]{0pt}{28pt}A=\dfrac12(6\sqrt3)(72) & $P=6(12)=72$\\
+A=216\sqrt3\text{ ft}^2 & $6\cdot36=216$}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[fill=tint] (-0.75,-1.299)--(0.75,-1.299)--(1.5,0)--(0.75,1.299)--(-0.75,1.299)--(-1.5,0)--cycle;
+\draw[] (0,0)--(-0.75,-1.299);
+\draw[] (0,0)--(0.75,-1.299);
+\draw[orange,dashed] (0,0)--(0,-1.299);
+\draw[thin] (0,-1.149)--(0.15,-1.149)--(0.15,-1.299);
+\node[right,inner sep=2.5pt,orange,inner sep=1.5pt] at (0,-0.714) {$a$};
+\node[inner sep=1pt] at (-0.803,-0.402) {12 ft};
+\fill (0,0) circle(1.4pt);
+\node[inner sep=1pt] at (0,-1.539) {12 ft};
+\end{tikzpicture}}
+\exfig{Find the area of the square with the formula $A=\frac12aP$.}{
+\rule[-11pt]{0pt}{28pt}a=\dfrac{10}{2}=5 & The apothem is half the side.\\
+\rule[-11pt]{0pt}{28pt}A=\dfrac12(5)(40) & $P=4(10)=40$\\
+A=100\text{ m}^2 & Check: $10^2=100$}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[fill=tint] (-0.955,-0.955)--(0.955,-0.955)--(0.955,0.955)--(-0.955,0.955)--cycle;
+\draw[orange,dashed] (0,0)--(0,-0.955);
+\draw[thin] (0,-0.805)--(0.15,-0.805)--(0.15,-0.955);
+\node[right,inner sep=2.5pt,orange,inner sep=1.5pt] at (0,-0.344) {5 m};
+\fill (0,0) circle(1.4pt);
+\node[inner sep=1pt] at (0,-1.195) {10 m};
+\end{tikzpicture}}
+\exfig{The equilateral triangle has side 6 in. Find the exact area.}{
+\rule[-11pt]{0pt}{28pt}\tan60^\circ=\dfrac3a & Half of $\tfrac{360^\circ}{3}$ is $60^\circ$. Half the side is 3.\\
+\rule[-11pt]{0pt}{28pt}a=\dfrac{3}{\sqrt3}=\sqrt3 & $\tan60^\circ=\sqrt3$\\
+\rule[-11pt]{0pt}{28pt}A=\dfrac12(\sqrt3)(18) & $P=3(6)=18$\\
+A=9\sqrt3\text{ in}^2 & $18\div2=9$}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[fill=tint] (-1.256,-0.725)--(1.256,-0.725)--(0,1.45)--cycle;
+\draw[] (0,0)--(-1.256,-0.725);
+\draw[] (0,0)--(1.256,-0.725);
+\draw[orange,dashed] (0,0)--(0,-0.725);
+\draw[thin] (0,-0.575)--(0.15,-0.575)--(0.15,-0.725);
+\node[right,inner sep=2.5pt,orange,inner sep=1.5pt] at (0,-0.399) {$a$};
+\node[inner sep=1pt] at (-0.732,-0.183) {};
+\fill (0,0) circle(1.4pt);
+\node[inner sep=1pt] at (0,-0.965) {6 in};
+\end{tikzpicture}}
+
+\story{vol3/18-117}{Volume 3, entry 117}
+\begin{practice}
+\pr{Central angle of a regular pentagon}{$72^\circ$}
+\pr{Central angle of a regular 12-gon}{$30^\circ$}
+\pr{A regular polygon has a $40^\circ$ central angle. How many sides?}{9}
+\pr{Apothem 5 cm, perimeter 40 cm. Find the area.}{$100\text{ cm}^2$}
+\pr{Regular pentagon: apothem 6.9 cm, perimeter 50 cm. Find the area.}{$172.5\text{ cm}^2$}
+\pr{Regular octagon: side 8 cm, apothem 9.7 cm. Find the area.}{$310.4\text{ cm}^2$}
+\pr{Regular decagon: side 4 m, apothem 6.2 m. Find the area.}{$124\text{ m}^2$}
+\pr{Regular polygon: area $110\text{ cm}^2$, perimeter 40 cm. Find the apothem.}{$5.5\text{ cm}$}
+\pr{Regular polygon: area $90\text{ in}^2$, apothem 5 in. Find the perimeter.}{$36\text{ in}$}
+\pr{Regular hexagon: side 10 ft. Find the apothem.}{$5\sqrt3\text{ ft}$}
+\pr{Find the exact area of the regular hexagon.\par\smallskip\centering \begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[fill=tint] (-0.625,-1.083)--(0.625,-1.083)--(1.25,0)--(0.625,1.083)--(-0.625,1.083)--(-1.25,0)--cycle;
+\draw[] (0,0)--(-0.625,-1.083);
+\draw[] (0,0)--(0.625,-1.083);
+\draw[orange,dashed] (0,0)--(0,-1.083);
+\draw[thin] (0,-0.933)--(0.15,-0.933)--(0.15,-1.083);
+\node[right,inner sep=2.5pt,orange,inner sep=1.5pt] at (0,-0.595) {$a$};
+\node[inner sep=1pt] at (-0.685,-0.326) {6 ft};
+\fill (0,0) circle(1.4pt);
+\node[inner sep=1pt] at (0,-1.323) {6 ft};
+\end{tikzpicture}}{$54\sqrt3\text{ ft}^2$}
+\pr{Regular hexagon: side 4 m. Find the area, exact and to two decimal places.}{$24\sqrt3\text{ m}^2\approx41.57\text{ m}^2$}
+\pr{A regular hexagon fits exactly inside a circle of radius 10 cm. All 6 vertices are on the circle. Find the exact area of the hexagon.}{$150\sqrt3\text{ cm}^2$}
+\pr{Equilateral triangle: side 12 in. Find the apothem and the area.}{$2\sqrt3\text{ in}$; $36\sqrt3\text{ in}^2$}
+\end{practice}

@@ -1,0 +1,20 @@
+\entry{94}{Solving Systems with Matrix Inverses}
+\begin{hist}
+Solving one system by hand is fine. But what if the left side stays the same and only the constants change, again and again? Then it pays to find $A^{-1}$ once. Each new set of constants takes one multiplication: $X=A^{-1}B$.
+
+Wassily Leontief, born to a Russian family and working at Harvard, needed just that. Industries feed each other. In the early 1930s he began to build tables showing what each American industry bought from every other one, for the years 1919 and 1929. By the 1940s he was using Harvard's early computers.
+
+Here is a tiny economy with two industries, energy and steel. Each dollar of energy output uses \$0.20 of energy and \$0.40 of steel. Each dollar of steel uses \$0.30 of energy and \$0.10 of steel. Families want \$60 million of energy and \$30 million of steel. If the totals are $x$ and $y$, then
+\[\begin{aligned}0.8x-0.3y&=60\\-0.4x+0.9y&=30\end{aligned}\qquad\begin{bmatrix}x\\y\end{bmatrix}=\frac1{0.6}\begin{bmatrix}0.9&0.3\\0.4&0.8\end{bmatrix}\begin{bmatrix}60\\30\end{bmatrix}=\begin{bmatrix}105\\80\end{bmatrix}.\]
+So the industries must make \$105 million of energy and \$80 million of steel. If families change their minds next year, only the last column changes. The inverse is ready to use again.
+\end{hist}
+\begin{people}
+\item[Wassily Leontief (1905--1999), Russia and United States] He created input-output analysis and won the Nobel Prize in economics in 1973.
+\end{people}
+\begin{used}
+\item The U.S. Bureau of Economic Analysis publishes input-output tables. Planners use them to estimate how spending in one industry spreads to others.
+\item Circuits: the wires and resistors give the matrix $A$, and the batteries give $B$. Try a new battery, and only $B$ changes.
+\item In a spreadsheet, \texttt{MINVERSE} finds the inverse and \texttt{MMULT} multiplies, so a system of 10 equations takes two commands.
+\end{used}
+\trythis{Use the inverse above to answer a new question. Families now want \$90 million of energy and \$30 million of steel. Find the new totals. (Check: \$150 million and \$100 million.)}
+\sources{Nobel Prize, ``Wassily Leontief: Biographical,'' \url{https://www.nobelprize.org/prizes/economic-sciences/1973/leontief/biographical/}; W. Leontief, \emph{The Structure of American Economy, 1919--1929} (Harvard University Press, 1941); U.S. Bureau of Economic Analysis, \emph{Input-Output Accounts}, \url{https://www.bea.gov/data/industries/input-output-accounts-data}.}

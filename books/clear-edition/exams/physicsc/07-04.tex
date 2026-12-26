@@ -1,0 +1,96 @@
+\input{exams/physicsc/pc}
+\topic{7.4}{Simple and Physical Pendulums}
+
+\begin{definitions}
+\defn{Simple pendulum}{A small mass on a light string.}{}
+\defn{Physical pendulum}{Any rigid body that swings about an axis.}{}
+\defn{Small-angle rule}{$\sin\theta\approx\theta$ for small angles in radians. At $10^\circ$ the error is about 0.5\%.}{}
+\defn{Torsion pendulum}{An object that twists on a wire with $\tau=-\kappa\theta$.}{}
+\end{definitions}
+
+\key{Write $\sum\tau=I\alpha$ about the axis and use $\sin\theta\approx\theta$. Simple pendulum: $T=2\pi\sqrt{\dfrac\ell g}$. Physical pendulum: $T=2\pi\sqrt{\dfrac{I}{mgd}}$, where $d$ is the distance from the axis to the center of mass and $I$ is about the axis.}
+
+\skill{Simple pendulum}
+\fx{Derive the period of a simple pendulum of length $\ell$.}{
+-mg\ell\sin\theta=m\ell^2\frac{d^2\theta}{dt^2} & \dr Torque about the top. The string force has none.\\
+\frac{d^2\theta}{dt^2}=-\frac g\ell\sin\theta & \lw Not SHM yet\\
+\approx-\frac g\ell\,\theta & \sv Small angles: now it is SHM.\\
+\omega=\sqrt{\frac g\ell},\ T=2\pi\sqrt{\frac\ell g} & \\
+\ell=1.0\un{m}:\ T=2.0\un{s} & \nm\\
+g\to0:\ T\to\infty & \ck The mass cancels.}{\begin{tikzpicture}[scale=.95]\fill[pattern=north east lines,pattern color=side](-1,2.6)rectangle(1,2.75);\draw[ln](-1,2.6)--(1,2.6);\draw[ld,dashed](0,2.6)--(0,.2);\draw[ln](0,2.6)--(1,.35);\draw[bk](1,.35)circle(.15);\draw[ld](0,1.8)arc(270:294:.8);\node[lb] at (.22,1.55){$\theta$};\node[lb] at (.75,1.5){$\ell$};\draw[F](1,.35)--(1,-.75)node[lb,right]{$mg$};\draw[F](1,.35)--(.62,1.2);\node[lb] at (.4,.85){$F_T$};\end{tikzpicture}}
+%! 2.0 ~ 2*pi*sqrt(.1)
+\ex{A clock pendulum must have $T=1.50$ s. Find its length.}{
+\ell=\frac{gT^2}{4\pi^2}=\frac{10(2.25)}{39.5}=0.57\un{m} & Solve $T=2\pi\sqrt{\ell/g}$ for $\ell$.}
+%! 0.57 ~ 22.5/(4*pi**2)
+\ex{A pendulum has $T=2.0$ s on the Earth. Find $T$ on the Moon, where $g$ is $\frac16$ as great, and in an elevator that accelerates up at $\frac g4$.}{
+\text{Moon: }T=2.0\sqrt6=4.9\un{s} & $T\propto\frac{1}{\sqrt g}$\\
+\text{elevator: }T=\frac{2.0}{\sqrt{1.25}}=1.8\un{s} & The effective field is $g+a=1.25g$.}
+%! 4.9 ~ 2*sqrt(6); 1.8 ~ 2/sqrt(1.25)
+
+\ex{A 1.6~m pendulum is let go from rest at $\theta=0.080$ rad. Write $\theta(t)$ and find the greatest speed of the bob.}{
+\omega=\sqrt{\frac{10}{1.6}}=2.5\un{rad/s} & \\
+\theta=0.080\cos(2.5t) & Starts from rest at the greatest angle: cosine\\
+v\inb{max}=\ell\,\theta\inb{max}\,\omega=0.32\un{m/s} & Do not mix up $\omega$ of the SHM (constant) with $\frac{d\theta}{dt}$ (it changes).}
+%! 2.5 ~ 2.5; 0.32 ~ .32
+
+\skill{Physical pendulum}
+\fx{A uniform rod of length $L$ swings about one end. Find its period.}{
+I=\tfrac13mL^2,\quad d=\tfrac L2 & $I$ about the axis, not the center\\
+T=2\pi\sqrt{\frac{\frac13mL^2}{mg\frac L2}} & \\
+=2\pi\sqrt{\frac{2L}{3g}} & \ck Shorter than a simple pendulum of length $L$: the mass is nearer to the axis.}{\begin{tikzpicture}[scale=.9]\draw[ld,dashed](0,2.5)--(0,0);\begin{scope}[rotate around={24:(0,2.5)}]\draw[bk](-.09,0)rectangle(.09,2.5);\fill[orange](0,1.25)circle(.07);\coordinate(c) at (0,1.25);\end{scope}\draw[bk,fill=white](0,2.5)circle(.12);\draw[F](c)--++(0,-1.05)node[lb,right]{$mg$};\draw[ld](0,1.7)arc(270:294:.8);\node[lb] at (.2,1.48){$\theta$};\node[lb] at (.55,2){$d$};\end{tikzpicture}}
+\ex{A hoop of radius $R$ hangs on a nail. Find its period.}{
+I=mR^2+mR^2=2mR^2 & Parallel axis theorem\\
+d=R & \\
+T=2\pi\sqrt{\frac{2R}{g}} & As a simple pendulum of length $2R$}
+\ex{A 2.0~kg object swings about an axis 0.30~m from its center of mass with $T=1.4$ s. Find $I\inb{cm}$.}{
+I=\frac{T^2mgd}{4\pi^2}=\frac{1.96(6.0)}{39.48}=0.298 & About the axis\\
+I\inb{cm}=0.298-2.0(0.090)=0.12\un{kg\,m^2} & Parallel axis theorem}
+%! 0.298 ~ 1.96*6/(4*pi**2); 0.12 ~ 1.96*6/(4*pi**2)-.18
+\ex{Where should the axis of a uniform rod be for the shortest period?}{
+T^2\propto\frac{I}{d}=m\left(\frac{L^2}{12d}+d\right) & $I=\frac1{12}mL^2+md^2$\\
+-\frac{L^2}{12d^2}+1=0 & Derivative is 0.\\
+d=\frac{L}{\sqrt{12}}=0.29L & From the center. At the center itself $T$ is infinite.}
+%! 0.29 ~ 1/sqrt(12)
+
+\skill{Torsion pendulum}
+\ex{A disk (2.0~kg, radius 0.10~m) hangs from a wire and twists with $T=3.0$ s. Find $\kappa$ of the wire.}{
+-\kappa\theta=I\alpha,\ \omega=\sqrt{\frac\kappa I} & Exact SHM: no small-angle rule is needed.\\
+I=0.010\un{kg\,m^2} & \\
+\kappa=\frac{4\pi^2I}{T^2}=0.044\un{N\,m/rad} & }
+%! 0.010 ~ .01; 0.044 ~ 4*pi**2*.01/9
+
+\skill{Measure $g$}
+\fx{(Exam style) Students measure $T$ for five lengths. The graph of $T^2$ against $\ell$ is a line with slope 4.03~s\textsuperscript{2}/m. Find $g$ and explain two good choices in the method.}{
+T^2=\frac{4\pi^2}{g}\,\ell & \\
+g=\frac{4\pi^2}{4.03}=9.80\un{m/s^2} & \\
+\text{time 20 swings} & Then divide by 20. The error of the hand also becomes $\frac1{20}$.\\
+\text{keep }\theta<10^\circ & So that $\sin\theta\approx\theta$ holds}{\gr[xmin=0,xmax=1.15,ymin=0,ymax=5,xtick={.4,.8},ytick={2,4}]{$\ell$ (m)}{$T^2$ (s\textsuperscript{2})}{\addplot[navy,domain=0:1.08]{4.03*x};\addplot[only marks,mark=*,mark size=1.4pt,orange]coordinates{(.2,.8)(.4,1.63)(.6,2.4)(.8,3.25)(1,4.02)};}}
+%! 9.80 ~ 4*pi**2/4.03
+
+\world{Playground swing, Ghana}{palm-tree}{A swing has ropes 2.5~m long. How many trips does a small child make in one minute? Would a heavier child be slower?}{$T=2\pi\sqrt{\frac{2.5}{10}}=3.1$ s, so about 19 trips. The mass does not matter.}
+%! 3.1 ~ pi; 19 ~~ 60/pi
+\storynote{Christiaan Huygens built the first good pendulum clock in 1656. It lost less than a minute a day, far better than the clocks before it.}{Small changes in the period of a pendulum were once used to look for heavy rock and oil under the ground.}
+
+\begin{practice}
+\pr{Find $T$ of a simple pendulum with $\ell=0.40$ m.}{1.3~s}
+\pr{Find $\ell$ for $T=3.0$ s.}{2.3~m}
+\pr{A pendulum has $T=1.6$ s. Its length is made 4 times as long. Find $T$.}{3.2~s}
+\pr{On a planet a 1.0~m pendulum has $T=3.1$ s. Find $g$.}{4.1~m/s\textsuperscript{2}}
+\pr{A uniform 1.2~m rod swings about its end. Find $T$.}{1.8~s}
+\pr{A hoop of radius 0.20~m hangs on a nail. Find $T$.}{1.3~s}
+\pr{A disk of radius $R$ swings about its edge (axis parallel to its own axis). Find $T$.}{$2\pi\sqrt{\frac{3R}{2g}}$}
+\pr{An object has $I=0.50$ kg\,m\textsuperscript{2} about its axis, $m=2.0$ kg and $d=0.25$ m. Find $T$.}{2.0~s}
+\pr{A torsion pendulum has $I=0.020$ kg\,m\textsuperscript{2} and $\kappa=0.080$ N\,m/rad. Find $T$.}{3.1~s}
+\pr{A simple pendulum hangs in a truck that accelerates at 7.5~m/s\textsuperscript{2} on a level road. The length is 0.50~m. Find $T$.}{1.3~s}
+\pr{Find the greatest angular speed of a 1.0~m pendulum that swings with $\theta\inb{max}=0.10$ rad.}{0.32~rad/s}
+%! 1.3 ~ 2*pi*.2; 2.3 ~ 90/(4*pi**2); 3.2 ~ 3.2; 4.1 ~ 4*pi**2/9.61; 1.8 ~ 2*pi*sqrt(.08); 1.3 ~ 2*pi*.2; 2.0 ~ 2*pi*sqrt(.1); 3.1 ~ pi; 1.3 ~ 2*pi*sqrt(.5/12.5); 0.32 ~ .1*sqrt(10)
+\pr{The mass of a simple pendulum is doubled. Its period \opts{stays the same}{is halved}{grows by $\sqrt2$}{doubles}}{A}
+\pr{A real pendulum swings with a very large angle. Compared with $2\pi\sqrt{\ell/g}$ its period is \opts{zero}{longer}{the same}{shorter}}{B. $\sin\theta<\theta$: the pull back is weaker.}
+\pr{A pendulum clock is taken up a high mountain. It \opts{gains time, because $g$ is smaller}{keeps the same time}{loses time, because $g$ is smaller}{stops}}{C}
+\pr{In $T=2\pi\sqrt{\frac{I}{mgd}}$, $I$ is taken about \opts{the center of mass}{any point}{the lowest point}{the axis of the swing}}{D}
+\pr{A rod of length $L$ and a small ball on a string of length $L$ swing from the same height. The rod's period is \opts{shorter}{the same}{twice as long}{longer}}{A}
+\pr{A simple pendulum with the period of a uniform rod ($L$, axis at the end) has the length \opts{$L$}{$\frac23L$}{$\frac13L$}{$\frac12L$}}{B}
+\pr{A pendulum hangs in a falling elevator (free fall). Its period is \opts{half as long}{0}{infinite: it does not swing}{the same as before}}{C}
+\pr{A child stands up on a swing. The period \opts{stays the same}{gets longer}{becomes 0}{gets shorter}}{D. The center of mass is nearer to the axis.}
+\pr{A graph with a straight line and slope $\frac{g}{4\pi^2}$ shows \opts{$T^2$ against $\ell$}{$T$ against $\ell$}{$\ell$ against $T$}{$\ell$ against $T^2$}}{D}
+\end{practice}

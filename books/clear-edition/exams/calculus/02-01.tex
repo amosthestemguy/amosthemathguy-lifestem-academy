@@ -1,0 +1,74 @@
+\input{exams/calculus/tools}\topic{2.1}{Average and Instantaneous Rate of Change}
+
+\begin{definitions}
+\defn{Average rate of change}{The change in output divided by the change in input: $\dfrac{f(b)-f(a)}{b-a}$. It is the slope of the secant line.}{}
+\defn{Secant line}{A line through two points of a graph.}{}
+\defn{Instantaneous rate of change}{The rate at one point. It is the limit of average rates over shorter and shorter intervals.}{}
+\defn{Tangent line}{The line through a point of the graph that has the same direction as the graph there.}{}
+\end{definitions}
+
+\key{The slope of the secant line is an average rate. Bring the two points together. The limit of the slopes is the slope of the tangent line: the instantaneous rate.}
+
+\skill{Average rate of change}
+\ex{Find the average rate of change of $f(x)=x^2+3x$ on $[1,4]$.}{
+f(4)=16+12=28 & Output at the end \\
+f(1)=1+3=4 & Output at the start \\
+\fr{28-4}{4-1}=\fr{24}{3}=8 & Change in output over change in input, in the same order}
+\ex{$W(t)$ is the water in a tank in liters after $t$ minutes. $W(2)=90$, $W(7)=60$. Find the average rate of change with units.}{
+\fr{60-90}{7-2}=\fr{-30}{5}=-6 & End minus start, on top and below \\
+-6\text{ liters per minute} & Units of output per unit of input. Negative: the water goes down.}
+\ex{Find the average rate of change of $g(x)=\sin x$ on $\left[0,\dfrac\pi2\right]$.\tall}{
+\fr{\sin\frac\pi2-\sin0}{\frac\pi2-0}=\fr{1}{\pi/2}=\fr2\pi & }
+
+\skill{From secant to tangent}
+\exfig{Find the slopes of the secant lines of $y=x^2$ from $P(1,1)$ to the points with $x=3$, $2$, $1.5$, $1.1$.}{
+\fr{9-1}{3-1}=4 & Rise over run \\
+\fr{4-1}{2-1}=3 & The second point moves toward $P$. \\
+\fr{2.25-1}{0.5}=2.5 &  \\
+\fr{1.21-1}{0.1}=2.1 & The slopes close in on 2: the slope of the tangent line at $P$.}{\gr[ytick={1,4,9},height=6cm]{-.7}{3.4}{-1.4}{10}{\addplot{x^2};\addplot[side,semithick,domain=.6:3.3]{4*x-3};\addplot[side,semithick,domain=.4:3]{3*x-2};\addplot[orange,very thick,domain=-.1:3.4]{2*x-1};\dotc{(1,1)(2,4)(3,9)}\lab[anchor=north west]{1.05,1}{$P$}\lab[orange,anchor=west]{2.45,3.1}{tangent}}}
+\ex{Find the instantaneous rate of change of $f(x)=x^2$ at $x=1$ with a limit.}{
+\fr{(1+h)^2-1}{h} & Average rate from 1 to $1+h$ \\
+=\fr{2h+h^2}{h}=2+h & Expand and cancel $h$. \\
+\lm h0(2+h)=2 & Let the second point move to the first.}
+\ex{Find the instantaneous rate of change of $f(x)=\dfrac6x$ at $x=2$.\tall}{
+\fr{f(x)-f(2)}{x-2}=\fr{\frac6x-3}{x-2} & Average rate from 2 to $x$ \\
+=\fr{6-3x}{x(x-2)}=\fr{-3}{x} & $6-3x=-3(x-2)$ \\
+\lm x2\fr{-3}{x}=-\fr32 & }
+
+\skill{Read rates from a graph}
+\exfig{Use the graph of $f$. Order these from least to greatest: the average rate on $[0,4]$, the rate at $x=0$, the rate at $x=4$.}{
+\text{average}=\fr{4-0}{4-0}=1 & Secant from $(0,0)$ to $(4,4)$ \\
+\text{at }x=0:\ 2 & The graph is steep there: more than the secant. \\
+\text{at }x=4:\ 0 & The graph is flat there. \\
+0<1<2 & Rate at 4, average rate, rate at 0}{\gr{-.6}{5.4}{-.6}{5.4}{\addplot[domain=-.4:5.4]{2*x-x^2/4};\addplot[orange,domain=0:4]{x};\dotc{(0,0)(4,4)}}}
+\ex{(Exam style) \calc $C(x)=0.02x^3+5x$ is the cost in dollars to make $x$ toys. Find the average cost rate on $[10,20]$ and estimate the rate at $x=10$ with $h=0.001$.}{
+C(20)=260,\ C(10)=70 & $0.02\cdot8000+100$ and $0.02\cdot1000+50$ \\
+\fr{260-70}{10}=19 & Dollars per toy, on average \\
+\fr{C(10.001)-C(10)}{0.001}\approx11.00 & About 11 dollars for each extra toy when 10 are made}
+\say{``The average rate of change of $W$ from $t=2$ to $t=7$ minutes is $-6$ liters per minute.'' Name the quantity, the interval and the units.}
+\world{A road trip}{automobile}{A car is 60 miles from home at 1:00 and 215 miles from home at 3:30. The speedometer shows 70 miles per hour at 2:00. Which number is an average rate? Which is instantaneous?}{Average: $\frac{215-60}{2.5}=62$ miles per hour. The speedometer reading, 70 miles per hour, is the rate at one moment.}
+\storynote{In the 1300s, scholars at Merton College, Oxford, compared motion at a steady speed with motion that speeds up. They already asked what ``speed at one moment'' should mean.}{A fitness watch shows both: your average pace for the run and your pace now.}
+
+\begin{practice}
+\pr{Find the average rate of change of $f(x)=x^2-2x$ on $[1,5]$.}{$4$}
+\pr{Find the average rate of change of $f(x)=x^3$ on $[-1,2]$.}{$3$}
+\pr{Find the average rate of change of $f(x)=\sqrt x$ on $[4,9]$.}{$\frac{1}{5}$}
+\pr{Find the average rate of change of $f(x)=\dfrac{12}{x}$ on $[2,6]$.}{$-1$}
+\pr{Find the average rate of change of $f(x)=2^x$ on $[0,3]$.}{$\frac{7}{3}$}
+\pr{Find the average rate of change of $\cos x$ on $[0,\pi]$.}{$-\frac{2}{\pi}$}
+\pr{$H(3)=20$ and $H(8)=45$, where $H$ is in centimeters and time is in days. Find the average rate with units.}{$5$ cm per day}
+\pr{The average rate of change of $f$ on $[2,6]$ is $-3$, and $f(2)=10$. Find $f(6)$.}{$-2$}
+\pr{Use a limit to find the instantaneous rate of change of $f(x)=x^2$ at $x=5$.}{$10$}
+\pr{Use a limit to find the instantaneous rate of change of $f(x)=3x^2-x$ at $x=2$.}{$11$}
+\pr{Use a limit to find the instantaneous rate of change of $f(x)=\dfrac1x$ at $x=3$.}{$- \frac{1}{9}$}
+\pr{Use a limit to find the instantaneous rate of change of $f(x)=\sqrt x$ at $x=9$.}{$\frac{1}{6}$}
+\pr{\calc $f(x)=x\ln x$. Estimate the rate at $x=2$ with $h=0.001$, to two decimal places.}{$1.69$}
+\pr{The average rate of change of $f(x)=x^2+1$ on $[0,k]$ is 7. Then $k$ is \opts{$6$}{$\sqrt6$}{$8$}{$7$}}{D. $\frac{k^2}{k}=k$}
+\pr{\nofigure The slope of the secant line through two points of a graph is \optl{the rate of change at the first point}{the average rate of change between the points}{the average of the two heights}{the area under the graph}}{B}
+\pr{$\lm h0\dfrac{(4+h)^3-64}{h}$ is the rate of change of \opts{$x^3$ at $x=64$}{$3x^2$ at $x=4$}{$x^3$ at $x=4$}{$x^4$ at $x=3$}}{C}
+\pr{\tb{4}{t&0&2&5&9\\\hline s(t)&3&11&20&44}\\ On which interval is the average rate of $s$ least? \opts{$[2,5]$}{$[0,2]$}{$[5,9]$}{$[0,9]$}}{A}
+\pr{$f$ is a line with slope $-2$. Its average rate of change on $[1,7]$ is \opts{$2$}{$-\dfrac13$}{$-2$}{$-12$}}{C}
+\pr{The rate of change of $x^2+4x$ at $x=3$ is \opts{$7$}{$10$}{$6$}{$21$}}{B}
+\pr{\nofigure $V(t)$ is a volume in cubic feet and $t$ is in hours. The unit of the rate of change of $V$ is \optl{cubic feet per hour}{cubic feet}{cubic feet per hour per hour}{hours per cubic foot}}{A}
+\pr{$f(1)=4$ and $f(1+h)=4+6h+2h^2$. The rate of change of $f$ at 1 is \opts{$2$}{$8$}{$4$}{$6$}}{D}
+\end{practice}

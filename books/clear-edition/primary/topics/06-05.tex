@@ -1,0 +1,75 @@
+\topic{6.5}{Rounding, Estimating and Significant Figures}
+% picture helpers for this part of the book
+\providecommand{\fl}{\lineskiplimit=2pt\lineskip=4pt\relax}
+
+\cpa{Measure your pencil with a ruler. Look at the end of the pencil. Which whole centimeter is nearer?}{\begin{tikzpicture}[x=.55cm,font=\small]\draw[navy,thick,fill=sun] (0,.5) rectangle (6.2,.85);\draw[navy,thick,fill=sun!30] (6.2,.5)--(6.7,.675)--(6.2,.85)--cycle;\draw[navy,thick,fill=sun!20] (-.3,-.65) rectangle (8.3,.35);\foreach \i in {0,...,8}\draw[navy] (\i,.35)--(\i,-.05) node[below]{\i};\foreach \i in {0,...,7}\draw[navy] (\i+.5,.35)--(\i+.5,.12);\end{tikzpicture}\par\vspace{4pt}The end is at 6.7. It is nearer to 7.}{{\large$6.7\approx 7$}\par\vspace{6pt}about 7 cm}
+
+\begin{definitions}
+\defn{Round}{Change a number to a close number that is shorter. $\approx$ means ``is about''.}{}
+\defn{Decimal places (d.p.)}{Count the digits after the point.}{}
+\defn{Significant figures (s.f.)}{Count the digits from the first one that is not 0. In 0.0408 they are 4, 0, 8.}{}
+\end{definitions}
+
+\key{Look at the first digit you will drop. 0, 1, 2, 3, 4: leave the digit before it. 5, 6, 7, 8, 9: make the digit before it one more.}
+
+\skill{Decimal places}
+\exfig{Round 2.34 to 1 decimal place.}{
+2.3|4 & Keep 1 digit after the point. The next digit is 4.\\
+2.34\approx 2.3 & 4 is less than 5. Leave the 3.}{\begin{tikzpicture}[x=.93cm,font=\footnotesize]\draw[navy,thick,<->,>=Stealth] (-.3,0)--(5.5,0);\foreach \i in {0,...,10}\draw[navy] (.52*\i,.08)--(.52*\i,-.08);\draw[navy,very thick] (0,.15)--(0,-.15) node[below]{2.3} (5.2,.15)--(5.2,-.15) node[below]{2.4};\node[below] at (2.6,-.08) {2.35};\fill[rose,draw=navy] (2.08,0) circle (.11cm) node[above=3pt,black]{2.34};\end{tikzpicture}}
+\exfig{Round 14.678 to 2 decimal places.}{
+14.67|8 & Keep 2 digits. The next digit is 8.\\
+14.678\approx 14.68 & 8 is 5 or more. The 7 becomes 8.}{\begin{tikzpicture}[x=.93cm,font=\footnotesize]\draw[navy,thick,<->,>=Stealth] (-.3,0)--(5.5,0);\foreach \i in {0,...,10}\draw[navy] (.52*\i,.08)--(.52*\i,-.08);\draw[navy,very thick] (0,.15)--(0,-.15) node[below]{14.67} (5.2,.15)--(5.2,-.15) node[below]{14.68};\node[below] at (2.6,-.08) {14.675};\fill[rose,draw=navy] (4.16,0) circle (.11cm) node[above=3pt,black]{14.678};\end{tikzpicture}}
+\ex{Round 12.96 to 1 decimal place.}{
+12.9|6 & The next digit is 6. Make the 9 one more.\\
+12.96\approx 13.0 & 9 tenths and 1 tenth make a whole. Keep the 0.}
+
+\skill{Estimating}
+\exfig{Estimate $48\times 21$.}{
+48\approx 50,\ 21\approx 20 & Round each number to one digit and zeros.\\
+50\times 20=1{,}000 & The exact answer is 1,008.}{\begin{tikzpicture}[x=.085cm,y=.085cm,font=\footnotesize]\draw[navy,thick,fill=sky!60] (0,0) rectangle (48,21);\draw[rose!80!black,thick,dashed] (0,0) rectangle (50,20);\node at (24,10.5) {$48\times 21$};\node[rose!70!black] at (25,-4) {about $50\times 20$};\end{tikzpicture}}
+\ex{19 books cost {\naira}395 each. Estimate the cost.}{
+19\approx 20,\ 395\approx 400 & Round each number.\\
+20\times 400=8{,}000 & About {\naira}8,000. The exact cost is {\naira}7,505.}
+\ex{Estimate $612\div 29$.}{
+600\div 30=20 & About 20}
+
+\skill{Significant figures in whole numbers}
+\exfig{Round 48,372 to 2 significant figures.}{
+4\,8\,|\,3\,7\,2 & Keep 2 digits. The next digit is 3.\\
+48{,}372\approx 48{,}000 & Leave the 8. Fill with zeros.}{\begin{tikzpicture}[x=.93cm,font=\footnotesize]\draw[navy,thick,<->,>=Stealth] (-.3,0)--(5.5,0);\foreach \i in {0,...,10}\draw[navy] (.52*\i,.08)--(.52*\i,-.08);\draw[navy,very thick] (0,.15)--(0,-.15) node[below]{48,000} (5.2,.15)--(5.2,-.15) node[below]{49,000};\node[below] at (2.6,-.08) {48,500};\fill[rose,draw=navy] (1.934,0) circle (.11cm) node[above=3pt,black]{48,372};\end{tikzpicture}}
+\ex{Round 63,850 to 2 significant figures.}{
+6\,3\,|\,8\,5\,0 & The next digit is 8. The 3 becomes 4.\\
+63{,}850\approx 64{,}000 & The zeros keep the size of the number.}
+
+\skill{Significant figures in decimals}
+\exfig{How many significant figures are in 0.0408?}{
+4,\ 0,\ 8 & Start at the first digit that is not 0.\\
+\text{3 s.f.} & Zeros in front do not count. A zero in the middle counts.}{\begin{tikzpicture}[font=\Large,x=.62cm]\foreach \d [count=\i] in {0,.,0,4,0,8}{\ifnum\i>3\fill[sun!70] (\i-.46,-.35) rectangle (\i+.46,.35);\fi\node[anchor=base] at (\i,-.19) {\d};}\foreach \i/\t in {4/1st,5/2nd,6/3rd}\node[font=\sffamily\scriptsize] at (\i,-.6) {\t};\end{tikzpicture}}
+\ex{Round 0.007265 to 2 significant figures.}{
+0.0072|65 & Count 7 and 2. The next digit is 6.\\
+0.007265\approx 0.0073 & Keep the zeros in front. Drop the digits at the end.}
+\exfig{Round 5.0496 to 3 significant figures. Then round it to 3 decimal places.}{
+5.04|96\approx 5.05 & 3 s.f.: count 5, 0, 4. Next is 9.\\
+5.049|6\approx 5.050 & 3 d.p.: count 0, 4, 9. Next is 6.}{\begin{tikzpicture}[font=\Large,x=.62cm]\foreach \d [count=\i] in {5,.,0,4,9,6}\node[anchor=base] at (\i,-.19) {\d};\draw[navy,thick] (.6,.42)--(4.4,.42) node[midway,above,font=\sffamily\scriptsize]{3 s.f.};\draw[c4,thick] (2.6,-.38)--(5.4,-.38) node[midway,below,font=\sffamily\scriptsize]{3 d.p.};\end{tikzpicture}}
+
+\sayit{Look at the next digit. Four or less, leave it. Five or more, add one.}
+\world{Doha, Qatar}{stadium}{A stadium holds 59,872 people. A reporter writes the number to 1 significant figure. Then she writes it to 2 significant figures. What does she write?}{The next digit after 5 is 9: 60,000. The next digit after 59 is 8: the 9 goes up, so 60,000 again.}
+\helper{Never round twice. To round 2.346 to 1 decimal place, look only at the 4: the answer is 2.3. Rounding to 2.35 first and then to 2.4 is wrong.}
+
+\begin{practice}
+\pr{\fl Round the number at the dot to 1 decimal place.\par\vspace{6pt}\begin{tikzpicture}[x=.93cm,font=\footnotesize]\draw[navy,thick,<->,>=Stealth] (-.3,0)--(5.3,0);\foreach \i in {0,...,10}\draw[navy] (.5*\i,.08)--(.5*\i,-.08);\node[below] at (0,-.08) {7.1};\node[below] at (5,-.08) {7.2};\fill[rose,draw=navy] (3.5,0) circle (.11cm);\end{tikzpicture}}{7.17; 7.2}
+\pr{Round 3.72 to 1 decimal place.}{3.7}
+\pr{Round 5.68 to 1 decimal place.}{5.7}
+\pr{Round 0.458 to 2 decimal places.}{0.46}
+\pr{Round 7.0349 to 2 decimal places.}{7.03}
+\pr{Estimate $39\times 52$.}{$40\times 50=2{,}000$}
+\pr{Estimate $498+307+196$.}{$500+300+200=1{,}000$}
+\pr{\fl How many significant figures are in this number?\par\vspace{6pt}{\Large 0.0705}}{3}
+\pr{Round 7,481 to 1 significant figure.}{7,000}
+\pr{Round 3,762 to 2 significant figures.}{3,800}
+\pr{Round 85,049 to 3 significant figures.}{85,000}
+\pr{Round 0.0596 to 2 significant figures.}{0.060}
+\pr{Round 9.996 to 2 decimal places.}{10.00}
+\pr{A shop buys 31 radios for {\naira}4,850 each. Estimate the total cost.}{$30\times 5{,}000$: about {\naira}150,000}
+\pr{One of these is $31\times 29$: 899, 989 or 8,099. Use an estimate and the last digits. Which one is it?}{899. $30\times 30=900$, and $1\times 9$ ends in 9.}
+\end{practice}

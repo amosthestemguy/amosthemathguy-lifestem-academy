@@ -1,0 +1,106 @@
+\topic{10.4}{Frustums of Cones and Pyramids}
+
+\begin{definitions}
+\defn{Frustum}{What is left when the top of a cone or a pyramid is cut off by a cut parallel to the base. A bucket and a lampshade are frustums.}{}
+\defn{Cone}{``A pyramid with a circular base.''}{Archimedes Standards}
+\defn{Similar solids}{Solids with the same shape. All their lengths are in the same ratio $k$. Their areas are in the ratio $k^2$ and their volumes are in the ratio $k^3$.}{}
+\defn{Slant height}{The straight distance up the sloping side.}{}
+\end{definitions}
+
+\key{Volume of a frustum $=$ whole cone $-$ the small cone that was cut off. The small cone is similar to the whole cone.}
+
+\skill{Volume by subtraction}
+\exfig{A cone of radius 6 cm and height 12 cm is cut parallel to its base. The small cone that is cut off has radius 3 cm and height 6 cm. Find the volume of the frustum in terms of $\pi$.}{
+\rule[-12pt]{0pt}{30pt}\dfrac13\pi\times 36\times 12=144\pi & Volume of the whole cone\\
+\rule[-12pt]{0pt}{30pt}\dfrac13\pi\times 9\times 6=18\pi & Volume of the small cone\\
+144\pi-18\pi=126\pi\text{ cm}^3 & Whole cone minus small cone}{\begin{tikzpicture}[font=\small,scale=.24]
+\draw[navy,thick](-5.957,0.173)--(-2.978,6.086)(5.957,0.173)--(2.978,6.086);\draw[navy,thick](-6.000,0.000)arc[start angle=180,end angle=360,x radius=6.000,y radius=1.440];\draw[navy,densely dashed,thin](6.000,0.000)arc[start angle=0,end angle=180,x radius=6.000,y radius=1.440];\draw[navy,thick](0.000,6.000)ellipse[x radius=3.000,y radius=0.720];\draw[navy,dashed](-2.9,6.2)--(0,12)--(2.9,6.2);\draw[orange,dashed](0,12)--(0,0)--(6,0);\draw[|-|,thin](0,-2.2)--(6.000,-2.2);\node[below] at (3.000,-2.2){6};\draw[orange](0,6)--(3,6);\draw[thin](4.6,7.6)--(2,6.1);\node[right] at (4.4,7.8){3};\draw[|-|,thin](8,0)--(8,12);\node[right] at (8,6){12};\end{tikzpicture}}
+\exfig{A frustum has radii 9 cm and 3 cm and height 8 cm. Find the height of the whole cone and the volume of the frustum.}{
+\rule[-12pt]{0pt}{30pt}\dfrac{x}{x+8}=\dfrac39 & Let the small cone have height $x$. The two cones are similar.\\
+3x=x+8,\ x=4 & Cross multiply and simplify.\\
+\text{Whole height}=4+8=12\text{ cm} & \\
+\rule[-12pt]{0pt}{30pt}\dfrac13\pi(81\times 12-9\times 4) & Whole cone minus small cone\\
+=312\pi\text{ cm}^3 & $\frac13(972-36)$}{\begin{tikzpicture}[font=\small,scale=.2]
+\draw[navy,thick](-8.853,0.389)--(-2.951,8.130)(8.853,0.389)--(2.951,8.130);\draw[navy,thick](-9.000,0.000)arc[start angle=180,end angle=360,x radius=9.000,y radius=2.160];\draw[navy,densely dashed,thin](9.000,0.000)arc[start angle=0,end angle=180,x radius=9.000,y radius=2.160];\draw[navy,thick](0.000,8.000)ellipse[x radius=3.000,y radius=0.720];\draw[navy,dashed](-2.8,8.2)--(0,12)--(2.8,8.2);\draw[orange,dashed](0,12)--(0,0)--(9,0);\draw[orange](0,8)--(3,8);\draw[|-|,thin](0,-3)--(9.000,-3);\node[below] at (4.500,-3){9};\draw[thin](-4.2,10)--(1.2,8.1);\node[left] at (-4,10.1){3};\node[left] at (0,4){8};\draw[|-|,thin](4.8,8)--(4.8,12);\node[right] at (4.8,10){$x$};\end{tikzpicture}}
+
+\skill{The formula}
+\key{For radii $R$ and $r$ and height $h$: $V=\frac13\pi h(R^2+Rr+r^2)$.}
+\ex{Use the formula for the frustum in Example 2: $R=9$, $r=3$, $h=8$.}{
+\rule[-12pt]{0pt}{30pt}\frac13\pi\times 8\times(9^2+9\times 3+3^2) & Put the numbers in the formula.\\
+\rule[-12pt]{0pt}{30pt}=\frac83\pi\times 117 & $81+27+9=117$\\
+=312\pi\text{ cm}^3 & The same answer as before}
+\ex{Find the volume of a frustum with $R=14$ cm, $r=7$ cm and $h=12$ cm. Take $\pi=\frac{22}7$.}{
+\rule[-12pt]{0pt}{30pt}\frac13\times\frac{22}7\times 12\times(196+98+49) & $R^2=196$, $Rr=98$, $r^2=49$\\
+\rule[-12pt]{0pt}{30pt}=\frac{88}7\times 343 & Add the bracket first.\\
+=4{,}312\text{ cm}^3 & }
+\exfig{(WAEC style) A plant pot is a frustum. The top has radius 21 cm, the bottom has radius 14 cm and the depth is 30 cm. How many litres does it hold? Take $\pi=\frac{22}7$.}{
+21^2+21\times 14+14^2=931 & The bracket\\
+\rule[-12pt]{0pt}{30pt}\dfrac13\times\dfrac{22}7\times 30\times 931 & \\
+=29{,}260\text{ cm}^3 & \\
+=29.26\text{ litres} & 1 litre $=1{,}000$ cm$^3$}{\begin{tikzpicture}[font=\small,scale=.085]
+\draw[navy,thick](-13.978,-0.188)--(-20.967,29.718)(13.978,-0.188)--(20.967,29.718);\draw[navy,thick](-14.000,0.000)arc[start angle=180,end angle=360,x radius=14.000,y radius=3.360];\draw[navy,densely dashed,thin](14.000,0.000)arc[start angle=0,end angle=180,x radius=14.000,y radius=3.360];\draw[navy,thick](0.000,30.000)ellipse[x radius=21.000,y radius=5.040];\draw[orange,dashed](0,30)--(21,30)(0,0)--(14,0)(0,0)--(0,30);\draw[|-|,thin](0,37)--(21,37);\node[above] at (10.5,37){21};\draw[|-|,thin](0,-5.5)--(14.000,-5.5);\node[below] at (7.000,-5.5){14};\node[left] at (0,15){30};\end{tikzpicture}}
+\ex{A frustum has volume $84\pi$ cm$^3$ and radii 5 cm and 1 cm. Find its height to 2 decimal places.}{
+\rule[-12pt]{0pt}{30pt}\frac13\pi h(25+5+1)=84\pi & \\
+31h=252 & Divide by $\pi$. Multiply by 3.\\
+h\approx 8.13\text{ cm} & }
+
+\skill{Slant height and surface area}
+\key{Slant height $l=\sqrt{h^2+(R-r)^2}$. Curved surface $=\pi(R+r)l$.}
+\exfig{A frustum has radii 11 cm and 5 cm and height 8 cm. Find its slant height.}{
+R-r=11-5=6 & The side goes in by 6 cm.\\
+l^2=8^2+6^2=100 & Pythagoras' theorem\\
+l=10\text{ cm} & }{\begin{tikzpicture}[font=\small,scale=.2]
+\draw[navy,thick](-10.820,0.475)--(-4.918,8.216)(10.820,0.475)--(4.918,8.216);\draw[navy,thick](-11.000,0.000)arc[start angle=180,end angle=360,x radius=11.000,y radius=2.640];\draw[navy,densely dashed,thin](11.000,0.000)arc[start angle=0,end angle=180,x radius=11.000,y radius=2.640];\draw[navy,thick](0.000,8.000)ellipse[x radius=5.000,y radius=1.200];\draw[orange,dashed](5,8)--(5,0)--(11,0);\node[left] at (5,3.6){8};\draw[|-|,thin](5,-3.6)--(11.000,-3.6);\node[below] at (8.000,-3.6){6};\node[above right=-1pt] at (8,4.4){$l$};\end{tikzpicture}}
+\ex{Find the curved surface of the frustum in Example 7. Then find the total surface area. Leave $\pi$ in the answers.}{
+\pi(11+5)\times 10=160\pi & Curved surface\\
+\pi\times 121=121\pi,\quad\pi\times 25=25\pi & The two circular ends\\
+160\pi+121\pi+25\pi=306\pi\text{ cm}^2 & Total surface}
+
+\skill{Frustum of a pyramid}
+\key{Volume of a pyramid $=\frac13\times$ base area $\times$ height. For a frustum with end areas $A$ and $B$: $V=\frac h3\left(A+\sqrt{AB}+B\right)$.}
+\ex{A pyramid has a square base of side 12 cm and height 10 cm. It is cut halfway up, parallel to the base. Find the volume of the frustum.}{
+\rule[-12pt]{0pt}{30pt}\frac13\times 144\times 10=480 & Whole pyramid\\
+\rule[-12pt]{0pt}{30pt}\frac13\times 36\times 5=60 & Small pyramid: every length is half, so side 6 and height 5\\
+480-60=420\text{ cm}^3 & Subtract.}
+\exfig{A frustum of a square pyramid has ends of side 10 cm and 4 cm. Its height is 6 cm. Find its volume.}{
+A=100,\ B=16 & Areas of the ends\\
+\sqrt{AB}=\sqrt{1600}=40 & \\
+\rule[-12pt]{0pt}{30pt}\dfrac63(100+40+16) & Put the numbers in the formula.\\
+=312\text{ cm}^3 & }{\begin{tikzpicture}[font=\small,scale=.3]
+\coordinate(A)at(-5,0);\coordinate(B)at(3.2,0);\coordinate(C)at(6.6,2.4);\coordinate(D)at(-1.6,2.4);\coordinate(E)at(-1.52,6.72);\coordinate(F)at(1.76,6.72);\coordinate(G)at(3.12,7.68);\coordinate(H)at(-.16,7.68);
+\draw[navy,thick](A)--(B)--(C)--(G)--(H)--(E)--cycle(E)--(F)--(G)(F)--(B);\draw[navy,dashed](A)--(D)--(C)(D)--(H);\node[below] at (-.9,0){10};\node[below] at (.3,6.72){4};\end{tikzpicture}}
+
+\skill{Ratio of the volumes}
+\key{If the small cone has $\frac1k$ of the height, it has $\frac1{k^3}$ of the volume.}
+\ex{A cone is cut halfway up, parallel to its base. Find the ratio of the small cone to the frustum by volume.}{
+\rule[-12pt]{0pt}{30pt}\left(\frac12\right)^3=\frac18 & The small cone is half as tall and half as wide.\\
+\rule[-12pt]{0pt}{30pt}1-\frac18=\frac78 & The frustum is the rest.\\
+1:7 & }
+\ex{(NECO style) A cone has height 15 cm and volume 540 cm$^3$. It is cut 5 cm below the tip, parallel to the base. Find the volume of the frustum.}{
+\rule[-12pt]{0pt}{30pt}\left(\frac5{15}\right)^3=\frac1{27} & Ratio of the volumes\\
+\rule[-12pt]{0pt}{30pt}\frac1{27}\times 540=20 & Volume of the small cone\\
+540-20=520\text{ cm}^3 & }
+
+\world{Harare, Zimbabwe}{bucket}{A bucket has radius 15 cm at the top and 10 cm at the bottom. It is 24 cm deep. How many full buckets of water are needed to fill a 200-litre drum? Take $\pi=3.142$.}{$\frac13\times 3.142\times 24\times(225+150+100)\approx 11{,}940$ cm$^3$, about 11.94 litres. $200\div 11.94\approx 16.75$, so 17 buckets are needed. The last one is not all used.}
+\storynote{An Egyptian papyrus from about 1850 BC, now in Moscow, works out the volume of a frustum of a square pyramid. The sides are 4 and 2 and the height is 6. The writer gets 56. That is correct.}{Paper cups are frustums, so that one cup fits inside the next.}
+
+\begin{practice}
+\pr{A cone of radius 6 cm and height 9 cm loses a small cone of radius 2 cm and height 3 cm from its top. Find the volume of the frustum in terms of $\pi$.}{$104\pi$ cm$^3$}
+\pr{Find the volume of a frustum with radii 10 cm and 5 cm and height 6 cm in terms of $\pi$.}{$350\pi$ cm$^3$}
+\pr{Find the volume of a frustum with radii 8 cm and 2 cm and height 9 cm in terms of $\pi$.}{$252\pi$ cm$^3$}
+\pr{Find the volume of a frustum with radii 7 cm and 3.5 cm and height 6 cm. Take $\pi=\frac{22}7$.}{539 cm$^3$}
+\pr{A frustum has radii 10 cm and 4 cm and height 9 cm. Find the height of the small cone that was cut off.}{6 cm}
+\pr{A frustum has radii 9 cm and 4 cm and height 12 cm. Find its slant height.}{13 cm}
+\pr{Find the curved surface of the frustum in Problem 6 in terms of $\pi$.}{$169\pi$ square cm}
+\pr{Find the total surface area of the frustum in Problem 6 in terms of $\pi$.}{$266\pi$ square cm}
+\pr{A frustum of a square pyramid has ends of side 8 cm and 2 cm and height 5 cm. Find its volume.}{140 cm$^3$}
+\pr{A pyramid has a square base of side 9 cm and height 12 cm. It is cut 4 cm below the tip, parallel to the base. Find the volume of the frustum.}{312 cm$^3$}
+\pr{A cone of volume 240 cm$^3$ is cut halfway up, parallel to its base. Find the volume of the frustum.}{210 cm$^3$}
+\pr{A cone of height 20 cm is cut 5 cm below the tip. Find the ratio of the small cone to the whole cone by volume.}{$1:64$}
+\pr{A frustum has volume $84\pi$ cm$^3$ and radii 4 cm and 2 cm. Find its height.}{9 cm}
+\pr{Find the slant height and the volume in terms of $\pi$.\par{\centering\begin{tikzpicture}[font=\small,scale=.27]
+\draw[navy,thick](-5.902,0.259)--(-2.951,4.130)(5.902,0.259)--(2.951,4.130);\draw[navy,thick](-6.000,0.000)arc[start angle=180,end angle=360,x radius=6.000,y radius=1.440];\draw[navy,densely dashed,thin](6.000,0.000)arc[start angle=0,end angle=180,x radius=6.000,y radius=1.440];\draw[navy,thick](0.000,4.000)ellipse[x radius=3.000,y radius=0.720];\draw[orange,dashed](0,0)--(0,4)--(3,4)(0,0)--(6,0);\draw[|-|,thin](0,-2.1)--(6.000,-2.1);\node[below] at (3.000,-2.1){6 cm};\node[above] at (0,4.8){3 cm};\draw[thin](.4,5)--(1.6,4.1);\node[left] at (0,2){4 cm};\end{tikzpicture}\par}}{5 cm, $84\pi$ cm$^3$}
+\pr{A bucket has radii 10.5 cm and 7 cm and depth 24 cm. How many litres does it hold, to 2 decimal places? Take $\pi=\frac{22}7$.}{5.85 litres}
+\pr{(WAEC style) A lampshade is a frustum with open ends. The radii are 20 cm and 8 cm and the height is 16 cm. Find the area of the cloth. Take $\pi=\frac{22}7$.}{1,760 square cm}
+\pr{(NECO style) A cone has volume 810 cm$^3$. It is cut parallel to the base at $\frac23$ of its height, measured from the tip. Find the volume of the frustum.}{570 cm$^3$}
+\end{practice}

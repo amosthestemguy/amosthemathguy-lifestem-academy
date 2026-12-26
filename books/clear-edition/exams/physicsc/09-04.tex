@@ -1,0 +1,90 @@
+\input{exams/physicsc/pc}
+\topic{9.4}{Conservation of Electric Energy}
+
+\begin{definitions}
+\defn{Conservation of energy}{If only electric forces do work, $K_1+qV_1=K_2+qV_2$.}{}
+\defn{Electron volt}{1~eV $=1.6\ten{-19}$ J: the energy that $e$ gets from 1~volt.}{}
+\defn{Closest approach}{The least distance between two charges; for a direct hit all $K$ has become $U$.}{}
+\end{definitions}
+
+\key{$\Delta K=-q\Delta V$. A positive charge speeds up as it goes to lower $V$; an electron speeds up as it goes to higher $V$. Use forces only when you need time or acceleration.}
+
+\skill{Speed from voltage}
+\fx{An electron starts from rest and moves through 500~V. Find its energy and its speed.}{
+K_1+qV_1=K_2+qV_2 & \dr It goes from the $-$ plate to the $+$ plate. \lw\\
+\tfrac12mv^2=e\Delta V & \kn $K_1=0$, $\Delta V=500$ V\\
+v=\sqrt{\frac{2e\Delta V}{m}} & \sv\\
+K=500\un{eV}=8.0\ten{-17}\un{J} & \nm\\
+v=1.3\ten7\un{m/s} & About 4\% of the speed of light\\
+\Delta V=0:\ v=0 & \ck}{\begin{tikzpicture}[scale=.9]\draw[bk,fill=c2!25](0,0)rectangle(.15,1.9);\draw[bk,fill=c4!25](2.5,0)rectangle(2.65,1.9);\node[mns,minimum size=9pt] at (.4,.95){};\draw[F](.6,.95)--(1.4,.95);\draw[F](1.6,.95)--(2.45,.95);\node[lb] at (0,2.15){0};\node[lb] at (2.6,2.15){500 V};\end{tikzpicture}}
+%! 8.0e-17 ~ 500*qe; 1.3e7 ~ sqrt(1000*qe/me)
+\ex{Compare the speeds of a proton and an electron after the same voltage.}{
+\frac{v_e}{v_p}=\sqrt{\frac{m_p}{m_e}}=43 & The same $K$ for the same $e\Delta V$\\
+ & \ck The electron is about 1800 times lighter. $\sqrt{1800}$ is about 42.}
+%! 43 ~~ sqrt(mp/me)
+\ex{An alpha particle (charge $+2e$) starts at 300~V with $K=100$~eV and arrives at a point at 50~V. Find its last kinetic energy.}{
+K_2=K_1+q(V_1-V_2) & \\
+=100+2(250)=600\un{eV} & Work in eV: charge in $e$, times volts.}
+%! 600 ~ 600
+\ex{A proton moves at $1.0\ten6$~m/s toward higher potential. Through what voltage can it go before it stops?}{
+\Delta V=\frac{mv^2}{2e} & All $K$ becomes $qV$.\\
+=5.2\ten3\un{V} & }
+%! 5.2e3 ~ mp*1e12/(2*qe)
+
+\skill{Point charges}
+\fx{An alpha particle ($+2e$, $K=5.0$~MeV) flies straight at a gold nucleus ($+79e$) that stays at rest. How close does it get?}{
+K=\frac{k(2e)(79e)}{r} & \dr Far away $U=0$. At the nearest point $K=0$. \lw\\
+r=\frac{158ke^2}{K} & \sv\\
+K=8.0\ten{-13}\un{J} & \nm $5.0\ten6\times1.6\ten{-19}$\\
+r=4.6\ten{-14}\un{m} & Much smaller than an atom ($10^{-10}$ m)\\
+K\to\infty:\ r\to0 & \ck Faster particles get closer.}{\begin{tikzpicture}[scale=.85]\node[pls,minimum size=20pt] at (3,0){$79$};\node[pls,minimum size=11pt] at (0,0){};\draw[vv](.25,0)--(1.2,0);\node[pls,minimum size=11pt,dashed] at (1.7,0){};\draw[dm](1.7,-.65)--(3,-.65);\node[lb] at (2.35,-.9){$r$};\node[lb] at (.6,.35){$v$};\end{tikzpicture}}
+%! 8.0e-13 ~ 8e-13; 4.6e-14 ~ 158*k*qe**2/8e-13
+\ex{Two equal balls ($m$, $+q$) are let go from rest at a distance $d$. Find their speed far apart.}{
+\frac{kq^2}{d}=2\cdot\tfrac12mv^2 & Both move, with equal speeds.\\
+v=q\sqrt{\frac{k}{md}} & If one ball is fixed, the other gets $\sqrt2$ times this speed.}
+\ex{A 2.0~g ball with $+1.0$~$\mu$C is let go 0.10~m from a fixed $+3.0$~$\mu$C on a smooth table. Find its speed at 0.30~m.}{
+\tfrac12mv^2=kqQ\left(\frac{1}{0.10}-\frac{1}{0.30}\right) & \lw\\
+=0.18\un{J} & \nm\\
+v=13\un{m/s} & }
+%! 0.18 ~ .027*(10-10/3); 13 ~~ sqrt(.36/.002)
+
+\skill{Rings, fields and gravity together}
+\fx{An electron is let go from rest at a far point on the axis of a ring ($+Q$, $R$). Find its speed at the center.}{
+0=\tfrac12mv^2-e\frac{kQ}{R} & At the center $V=\frac{kQ}{R}$.\\
+v=\sqrt{\frac{2keQ}{mR}} & The force changes on the way, so do not use $v^2=2ad$.\\
+\text{it goes on to the other side} & \ck At the center $E=0$, but it is moving.}{\begin{tikzpicture}[scale=.9]\draw[c4,line width=2pt](0,0)ellipse(.35 and 1);\draw[ld](-1.2,0)--(3,0);\node[mns,minimum size=9pt] at (2.6,0){};\draw[F](2.35,0)--(1.4,0);\draw[ld](0,0)--(0,1);\node[lb] at (-.15,.5){$R$};\end{tikzpicture}}
+\ex{A charged drop ($m$, $+q$) falls a distance $h$ between points with $V_1$ at the top and $V_2$ at the bottom. Find its speed from rest.}{
+\tfrac12mv^2=mgh+q(V_1-V_2) & Two potential energies\\
+v=\sqrt{2gh+\frac{2q(V_1-V_2)}{m}} & \ck $q=0$ gives $\sqrt{2gh}$.}
+\wx{(Exam style) Electrons are stopped by a voltage. Students measure the least stopping voltage $V_s$ for several speeds $v$. Which graph is straight, and what is its slope?}{
+$eV_s=\frac12mv^2$ & Energy\\
+Plot $V_s$ against $v^2$. & The line passes through the origin.\\
+Slope $=\frac{m}{2e}$ & With known $e$ this gives the mass.}
+
+\world{An X-ray machine in a hospital}{hospital}{Electrons are pushed through 60~kV and hit a metal target. The current brings $1.0\ten{17}$ electrons each second. Find the power.}{$P=(1.0\ten{17})(1.6\ten{-19})(6.0\ten4)=960$ W. Most of it becomes heat, so the target must be cooled.}
+%! 960 ~ 1e17*qe*6e4
+\storynote{From 1909 to 1913 Hans Geiger and Ernest Marsden shot alpha particles at gold foil in Ernest Rutherford's laboratory in Manchester. A few came almost straight back. Rutherford saw that the atom has a tiny, heavy nucleus.}{Hospitals speed up protons through high voltages to treat cancer.}
+
+\begin{practice}
+\pr{A proton starts from rest and moves through 1000~V. Find $K$ in eV and in J.}{1000~eV, $1.6\ten{-16}$ J}
+\pr{Find the speed of an electron after 100~V from rest.}{$5.9\ten6$ m/s}
+\pr{What voltage gives a proton from rest a speed of $2.0\ten5$~m/s?}{209~V}
+\pr{A charge of $+4.0$~$\mu$C with $K=1.0$~mJ goes from 100~V to 300~V. Find its new $K$.}{0.20~mJ}
+\pr{A 1.0~g ball with $+2.0$~$\mu$C moves from rest through 400~V. Find its speed.}{1.3~m/s}
+\pr{Two protons are let go from rest at $1.0\ten{-10}$~m. Find their total $K$ far apart, in eV.}{14~eV}
+\pr{A proton with $K=1.0$~MeV flies at a fixed nucleus with charge $+20e$. Find the least distance.}{$2.9\ten{-14}$ m}
+\pr{A ring has $V=200$~V at its center. An electron comes from rest far away on the axis. Find its $K$ at the center.}{200~eV}
+\pr{A charge $-q$ ($m$) is let go at $2R$ from the center of a fixed charge $+Q$. Find its speed at $R$.}{$\sqrt{\frac{kqQ}{mR}}$}
+\pr{The least speed to leave a fixed $+Q$ forever, for an electron at distance $r$, is what?}{$\sqrt{\frac{2keQ}{mr}}$}
+\pr{Change 2.0~MeV to joules.}{$3.2\ten{-13}$ J}
+%! 1.6e-16 ~ 1.6e-16; 5.9e6 ~ sqrt(200*qe/me); 209 ~~ mp*4e10/(2*qe); 0.20 ~ 1-.8; 1.3 ~ sqrt(2*8e-4/1e-3); 14 ~~ k*qe/1e-10; 2.9e-14 ~ k*20*qe/1e6; 200 ~ 200; 3.2e-13 ~ 3.2e-13
+\pr{An electron and a proton move from rest through the same voltage. They get the same \opts{momentum}{kinetic energy}{acceleration}{speed}}{B}
+\pr{The voltage that speeds up an electron from rest is made 4 times as great. Its last speed is \opts{doubled}{$\sqrt2$ times as great}{16 times as great}{4 times as great}}{A}
+\pr{A proton moves toward higher potential. Its kinetic energy \opts{stays the same}{becomes negative}{grows}{falls}}{D}
+\pr{Two equal charged balls fly apart from rest. Far away their total $K$ equals \opts{twice their first potential energy}{half of their first potential energy}{their first potential energy}{0}}{C}
+\pr{The energy of an alpha particle is doubled. Its closest distance to a nucleus becomes \opts{half}{$\frac{1}{\sqrt2}$}{double}{$\frac14$}}{A. $r\propto\frac1K$.}
+\pr{A charge moves from $A$ to $B$ along two different paths, from the same speed at $A$. At $B$ \opts{the shorter path gives more speed}{the speeds are equal}{the times are equal}{the longer path gives more speed}}{B}
+\pr{A helium nucleus ($+2e$) from rest passes 1000~V. It gets \opts{500~eV}{4000~eV}{2000~eV}{1000~eV}}{C}
+\pr{An electron orbits a proton in a circle. The total energy is \opts{0}{$-\frac{ke^2}{r}$}{$\frac{ke^2}{2r}$}{$-\frac{ke^2}{2r}$}}{D. $K=\frac{ke^2}{2r}$ and $U=-\frac{ke^2}{r}$.}
+\pr{To find the time of flight in a field that changes with position, conservation of energy gives \opts{nothing}{the time directly}{only the direction}{the speed at each point, not the time at once}}{D}
+\end{practice}

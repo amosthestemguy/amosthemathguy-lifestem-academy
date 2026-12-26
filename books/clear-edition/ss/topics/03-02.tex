@@ -1,0 +1,91 @@
+\topic{3.2}{Sets: Three-Set Venn Diagrams}
+
+\begin{definitions}
+\defn{Venn diagram}{Circles inside a rectangle. Each circle is a set. The rectangle is the universal set.}{}
+\defn{Region}{One part of the diagram. Three circles make 8 regions: the middle, three shared by exactly two sets, three ``only'' regions, and the outside.}{}
+\defn{$A$ and $B$ only}{In $A$ and in $B$ but \textbf{not} in $C$. ``$A$ and $B$'' without the word \emph{only} includes the middle.}{}
+\end{definitions}
+
+\key{Start in the \textbf{middle} and work outwards: all three, then two only, then one only, then outside. At each step subtract what you have already placed.}
+
+\skill{Fill in the diagram}
+\exfig{Of 60 students, 30 take Mathematics, 26 Physics and 24 Chemistry. 12 take $M$ and $P$, 10 take $M$ and $C$, 9 take $P$ and $C$, and 5 take all three. Fill in the diagram. How many take none?}{
+5 & All three: the middle first.\\
+12-5=7 & $M$ and $P$ only\\
+10-5=5 & $M$ and $C$ only\\
+9-5=4 & $P$ and $C$ only\\
+30-(7+5+5)=13 & $M$ only: take away the 3 parts of $M$ already filled.\\
+26-(7+5+4)=10 & $P$ only\\
+24-(5+5+4)=10 & $C$ only\\
+54\text{ in all; }60-54=6 & Add the 7 regions. 6 take none.}{\begin{tikzpicture}[font=\small]\draw[side] (-2.4,-2.3) rectangle (2.4,2.1);\foreach\p in {(-.65,.42),(.65,.42),(0,-.7)}\fill[tint] \p circle (1.2);\draw[navy,thick] (-.65,.42) circle (1.2) (.65,.42) circle (1.2) (0,-.7) circle (1.2);\node[navy] at (-1.65,1.65) {$M$};\node[navy] at (1.65,1.65) {$P$};\node[navy] at (-1.35,-1.55) {$C$};\node at (-1.15,0.75) {13};\node at (1.15,0.75) {10};\node at (0,-1.45) {10};\node at (0,0.85) {7};\node at (-0.72,-0.42) {5};\node at (0.72,-0.42) {4};\node at (0,0) {5};\node at (1.95,-1.95) {6};\end{tikzpicture}}
+\ex{Use the same diagram. How many take exactly one subject?}{
+13+10+10=33 & Add the three ``only'' regions.}
+\ex{How many take exactly two subjects? At least two?}{
+7+5+4=16 & Exactly two: the three ``two only'' regions\\
+16+5=21 & At least two: also add the middle.}
+\ex{How many take Mathematics but not Physics?}{
+13+5=18 & The parts of $M$ outside $P$: $M$ only, and $M$ and $C$ only}
+\ex{How many take Physics or Chemistry or both, but not Mathematics?}{
+10+4+10=24 & Every region inside $P$ or $C$ that is outside $M$}
+\exfig{$U=\{1,2,\ldots,12\}$, $A=\{\text{even numbers}\}$, $B=\{\text{multiples of 3}\}$, $C=\{\text{factors of 12}\}$. Put every number in its region.}{
+A\cap B\cap C=\{6,12\} & In all three\\
+A\cap C\text{ only: }2,4 & Not multiples of 3\\
+B\cap C\text{ only: }3 & 3 is not even.\\
+A\cap B\text{ only: none} & This region is empty.\\
+\text{Outside: }5,7,11 & In none of the sets}{\begin{tikzpicture}[font=\small]\draw[side] (-2.4,-2.3) rectangle (2.4,2.1);\foreach\p in {(-.65,.42),(.65,.42),(0,-.7)}\fill[tint] \p circle (1.2);\draw[navy,thick] (-.65,.42) circle (1.2) (.65,.42) circle (1.2) (0,-.7) circle (1.2);\node[navy] at (-1.65,1.65) {$A$};\node[navy] at (1.65,1.65) {$B$};\node[navy] at (-1.35,-1.55) {$C$};\node at (-1.15,0.75) {8\;\;10};\node at (1.15,0.75) {9};\node at (0,-1.45) {1};\node at (0,0.85) {$\emptyset$};\node at (-0.72,-0.42) {2\;4};\node at (0.72,-0.42) {3};\node at (0,0) {6\;12};\node at (1.95,-1.95) {\shortstack{5\\7\;11}};\end{tikzpicture}}
+
+\skill{Use the formula}
+\key{$n(A\cup B\cup C)=n(A)+n(B)+n(C)-n(A\cap B)-n(A\cap C)-n(B\cap C)+n(A\cap B\cap C)$. \quad Add singles, subtract pairs, add the triple.}
+\ex{$n(A)=22$, $n(B)=18$, $n(C)=15$, $n(A\cap B)=8$, $n(A\cap C)=6$, $n(B\cap C)=5$, $n(A\cap B\cap C)=3$. Find $n(A\cup B\cup C)$.}{
+22+18+15=55 & Add the three sets.\\
+8+6+5=19 & Add the three pairs.\\
+55-19+3=39 & Subtract the pairs. Add back the triple, because it was taken away once too often.}
+\ex{$n(A)=20$, $n(B)=18$, $n(C)=16$, the pairs are 8, 7 and 5, and $n(A\cup B\cup C)=37$. Find $n(A\cap B\cap C)$.}{
+37=(20+18+16)-(8+7+5)+x & Let $x$ be the triple.\\
+37=54-20+x & \\
+x=3 & }
+\ex{(WAEC style) Of 100 adults, 48 watch football, 45 watch news and 40 watch films. 18 watch football and news, 15 football and films, 14 news and films. 5 watch none. How many watch all three?}{
+100-5=95 & First find how many watch at least one.\\
+95=133-47+x & $48+45+40=133$ and $18+15+14=47$\\
+x=9 & 9 adults}
+
+\skill{Find an unknown region}
+\exfig{Each of 50 students plays at least one game. 12 play only $A$, 9 only $B$, 8 only $C$, 6 $A$ and $B$ only, 5 $A$ and $C$ only, 3 $B$ and $C$ only. How many play all three?}{
+12+9+8+6+5+3=43 & Add the six known regions.\\
+43+x=50 & All seven regions make 50.\\
+x=7 & 7 students}{\begin{tikzpicture}[font=\small]\draw[side] (-2.4,-2.3) rectangle (2.4,2.1);\foreach\p in {(-.65,.42),(.65,.42),(0,-.7)}\fill[tint] \p circle (1.2);\draw[navy,thick] (-.65,.42) circle (1.2) (.65,.42) circle (1.2) (0,-.7) circle (1.2);\node[navy] at (-1.65,1.65) {$A$};\node[navy] at (1.65,1.65) {$B$};\node[navy] at (-1.35,-1.55) {$C$};\node at (-1.15,0.75) {12};\node at (1.15,0.75) {9};\node at (0,-1.45) {8};\node at (0,0.85) {6};\node at (-0.72,-0.42) {5};\node at (0.72,-0.42) {3};\node at (0,0) {$x$};\node at (1.95,-1.95) {0};\end{tikzpicture}}
+\exfig{Of 80 farmers, 40 grow yam, 35 maize and 30 cassava. 15 grow $Y$ and $M$, 12 $Y$ and $C$, 10 $M$ and $C$. 7 grow none. Let $x$ grow all three. Find $x$.}{
+15-x,\;\;12-x,\;\;10-x & Two only\\
+40-15-12+x=13+x & $Y$ only\\
+35-15-10+x=10+x & $M$ only\\
+30-12-10+x=8+x & $C$ only\\
+68+x+7=80 & The seven regions add to $68+x$. The 3 extra $x$'s cancel the 3 minus $x$'s.\\
+x=5 & 5 farmers}{\begin{tikzpicture}[font=\small]\draw[side] (-2.4,-2.3) rectangle (2.4,2.1);\foreach\p in {(-.65,.42),(.65,.42),(0,-.7)}\fill[tint] \p circle (1.2);\draw[navy,thick] (-.65,.42) circle (1.2) (.65,.42) circle (1.2) (0,-.7) circle (1.2);\node[navy] at (-1.65,1.65) {$Y$};\node[navy] at (1.65,1.65) {$M$};\node[navy] at (-1.35,-1.55) {$C$};\node at (-1.15,0.75) {$13{+}x$};\node at (1.15,0.75) {$10{+}x$};\node at (0,-1.45) {$8{+}x$};\node at (0,0.85) {$15{-}x$};\node at (-0.72,-0.42) {{\scriptsize$12{-}x$}};\node at (0.72,-0.42) {{\scriptsize$10{-}x$}};\node at (0,0) {$x$};\node at (1.95,-1.95) {7};\end{tikzpicture}}
+\ex{(NECO style) 65 people each like at least one of three foods. 10, 12 and 8 like one food only. The number who like all three is $x$. Each ``two only'' region has $2x$ people. Find $x$, and the number who like exactly two foods.}{
+10+12+8+2x+2x+2x+x=65 & Add the seven regions.\\
+30+7x=65 & \\
+x=5 & All three\\
+3\times 2x=30 & 30 people like exactly two foods.}
+
+\world{Accra, Ghana}{drop-of-blood}{100 blood donors are tested for markers A, B and Rh. 27 have A, 23 B and 90 Rh. 4 have A and B, 24 A and Rh, 20 B and Rh, 3 all three. How many are O negative (none)?}{$27+23+90=140$ and $4+24+20=48$. At least one marker: $140-48+3=95$. So $100-95=5$ donors are O negative. Doctors can give their blood to almost anyone in an emergency.}
+\storynote{In 1901, in Vienna, Karl Landsteiner showed that human blood comes in different groups. We now call them A, B, AB and O. The Rh marker came later. With three markers there are eight blood types, the eight regions of a three-set Venn diagram.}{Hospitals match these types before every blood transfusion. Landsteiner won the Nobel Prize in 1930.}
+
+\begin{practice}
+\textbf{For Problems 1 to 7:} of 70 people, 34 like tea ($T$), 30 like cocoa ($C$) and 28 like fruit juice ($J$). 13 like $T$ and $C$, 11 like $T$ and $J$, 9 like $C$ and $J$, and 4 like all three.\par
+\pr{Find how many like tea and cocoa only.}{9}
+\pr{Find how many like tea only.}{14}
+\pr{Find how many like cocoa only.}{12}
+\pr{Find how many like exactly two drinks.}{21}
+\pr{Find how many like at least one drink.}{63}
+\pr{Find how many like none of the three.}{7}
+\pr{Find how many like juice but not tea.}{17}
+\pr{$n(A)=25$, $n(B)=20$, $n(C)=17$, the pairs are 9, 8 and 6, and the triple is 4. Find $n(A\cup B\cup C)$.}{43}
+\pr{$n(A)=19$, $n(B)=16$, $n(C)=14$, the pairs are 7, 5 and 6, and $n(A\cup B\cup C)=34$. Find $n(A\cap B\cap C)$.}{3}
+\pr{$U=\{1,2,\ldots,10\}$, $A=\{\text{odd numbers}\}$, $B=\{\text{primes}\}$, $C=\{\text{multiples of 5}\}$. List $A\cap B\cap C$ and $(A\cup B\cup C)'$.}{$\{5\}$ and $\{4,6,8\}$}
+\pr{Each of 48 students takes at least one of three subjects. The ``one only'' regions are 11, 9 and 10. The ``two only'' regions are 5, 4 and 3. How many take all three?}{6}
+\pr{(WAEC style) Each of 60 students studies at least one of Biology, Chemistry and Physics. 32 study Biology, 30 Chemistry and 27 Physics. 13 study $B$ and $C$, 12 $B$ and $P$, and 11 $C$ and $P$. How many study all three?}{7}
+\pr{Use Problem 12. How many study Biology only?}{14}
+\pr{Use Problem 12. How many study exactly one subject?}{38}
+\pr{(NECO style) Of 120 traders, 55 sell rice, 50 beans and 45 garri. 20 sell rice and beans, 18 rice and garri, 15 beans and garri. 14 sell none. How many sell all three?}{9}
+\pr{(JAMB style) 90 people each speak at least one of three languages. 30, 20 and 16 speak one language only. Each ``two only'' region has $x$ people, and $3x$ people speak all three. Find $x$.}{4}
+\end{practice}

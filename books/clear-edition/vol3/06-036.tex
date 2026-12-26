@@ -1,0 +1,89 @@
+\topic{36}{Parametric Equations}
+
+\begin{definitions}
+\defn{Parametric equation}{``A relationship where both the dependent variable $y$ and the independent variable $x$ are written as functions of a third variable $t$ (called a parameter).''}{Archimedes Standards}
+\plain{one equation gives $x$, another gives $y$. The same $t$ goes into both. Often $t$ is time.}
+\defn{Eliminate the parameter}{Combine the two equations into one equation with only $x$ and $y$.}{}
+\end{definitions}
+
+\key{\textbf{No sine or cosine:} solve one equation for $t$. Put it into the other.\\
+\textbf{Sine and cosine:} use $\cos^2t+\sin^2t=1$.\\
+Then check which values of $x$ and $y$ are possible.}
+
+\skill{Finding points}
+\ex{$x=t+1$, $y=2t$. Find the point at $t=2$.}{
+x=2+1=3 & Put 2 in for $t$.\\
+y=2(2)=4 & The same $t$.\\
+(3,4) & Write the point.}
+\ex{$x=t^2-1$, $y=4-t$. Find the point at $t=-3$.}{
+x=(-3)^2-1=8,\quad y=4-(-3)=7 & Put $-3$ in both.\\
+(8,7) & Write the point.}
+\ex{$x=2\cos t$, $y=2\sin t$. Find the points at $t=0$ and $t=\frac{\pi}{2}$.}{
+t=0:\;(2\cdot1,\;2\cdot0)=(2,0) & $\cos0=1$, \; $\sin0=0$\\
+t=\frac{\pi}{2}:\;(2\cdot0,\;2\cdot1)=(0,2) & $\cos\frac{\pi}{2}=0$, \; $\sin\frac{\pi}{2}=1$}
+\ex{$x=2t+1$, $y=t^2$. Which $t$ gives the point $(7,9)$?}{
+2t+1=7 \;\longrightarrow\; t=3 & Use the $x$ equation.\\
+y=3^2=9 & Check $y$ with the same $t$.}
+\ex{A ball is at $x=10t$, $y=20t-5t^2$ (meters) after $t$ seconds. Where does it land?}{
+20t-5t^2=0 \;\longrightarrow\; 5t(4-t)=0 & On the ground, $y=0$.\\
+t=4:\; x=10(4)=40\text{ m} & $t=0$ is the start.}
+\ex{$x=t^2+1$, $y=3t$. For $t=-2$ a student writes $(-3,-6)$. What is wrong?}{
+x=(-2)^2+1=5 & The square of $-2$ is $+4$.\\
+(5,-6) & $y=3(-2)=-6$ is right.}
+
+\skill{Eliminating the parameter: solve for $t$}
+\ex{$x=t+1$, $y=3t$}{
+t=x-1 & Solve the $x$ equation for $t$.\\
+y=3(x-1) & Put it into $y=3t$.\\
+y=3x-3 & A line.}
+\ex{$x=2t$, $y=t^2$}{
+t=\dfrac x2 \rule[-11pt]{0pt}{28pt}& Solve for $t$.\\
+y=\left(\dfrac x2\right)^2=\dfrac{x^2}{4} \rule[-11pt]{0pt}{28pt}& A parabola.}
+\ex{$x=2t-1$, $y=t^2+3$}{
+t=\dfrac{x+1}{2} \rule[-11pt]{0pt}{28pt}& Add 1. Divide by 2.\\
+y=\dfrac{(x+1)^2}{4}+3 \rule[-11pt]{0pt}{28pt}& A parabola, vertex $(-1,3)$.}
+\exfig{$x=\sqrt t$, $y=t-4$, \; $t\ge0$}{
+t=x^2 & Square both sides.\\
+y=x^2-4 & Substitute.\\
+x\ge0 & $\sqrt t$ is never negative.\\
+y=x^2-4,\quad x\ge0 & Only the right half.}{\begin{tikzpicture}\begin{axis}[ctc,axis equal image,scale only axis,width=3.7cm,height=3.7cm,xmin=-3.4,xmax=3.4,ymin=-4.6,ymax=3.4,xtick distance=2,ytick distance=2,clip mode=individual,tick label style={font=\tiny}]\addplot[dashed,side,thin,domain=-2.72:0]{x^2-4};\addplot[,domain=0:2.72]{x^2-4};\addplot[only marks,mark=*,mark size=1.6pt,orange,mark options={fill=orange}] coordinates{(0,-4)};\end{axis}\end{tikzpicture}}
+\ex{$x=t^2$, $y=t^2-3$}{
+y=x-3 & Replace $t^2$ with $x$.\\
+y=x-3,\quad x\ge0 & $t^2$ is never negative. A ray from $(0,-3)$.}
+
+\skill{Eliminating the parameter: sine and cosine}
+\exfig{$x=3\cos t$, $y=2\sin t$}{
+\cos t=\dfrac x3,\quad \sin t=\dfrac y2 \rule[-11pt]{0pt}{28pt}& Get $\cos t$ and $\sin t$ alone.\\
+\left(\dfrac x3\right)^2+\left(\dfrac y2\right)^2=1 \rule[-11pt]{0pt}{28pt}& $\cos^2t+\sin^2t=1$\\
+\dfrac{x^2}{9}+\dfrac{y^2}{4}=1 \rule[-11pt]{0pt}{28pt}& An ellipse.}{\begin{tikzpicture}\begin{axis}[ctc,axis equal image,scale only axis,width=4.5cm,height=4.5cm,xmin=-3.8,xmax=3.8,ymin=-2.9,ymax=2.9,xtick distance=1,ytick distance=1,clip mode=individual,tick label style={font=\tiny}]\addplot[,domain=0:360,samples=140,variable=t]({0+3*cos(t)},{0+2*sin(t)});\end{axis}\end{tikzpicture}}
+\ex{$x=3\cos t$, $y=3\sin t$}{
+\dfrac{x^2}{9}+\dfrac{y^2}{9}=1 \;\longrightarrow\; x^2+y^2=9 \rule[-11pt]{0pt}{28pt}& A circle, radius 3.}
+\ex{$x=4\cos t$, $y=3\sin t$}{
+\dfrac{x^2}{16}+\dfrac{y^2}{9}=1 \rule[-11pt]{0pt}{28pt}& An ellipse.}
+\ex{$x=2+5\cos t$, $y=-1+5\sin t$}{
+\cos t=\dfrac{x-2}{5},\quad \sin t=\dfrac{y+1}{5} \rule[-11pt]{0pt}{28pt}& Move the constant. Divide by 5.\\
+(x-2)^2+(y+1)^2=25 & A circle, center $(2,-1)$, radius 5.}
+\ex{$x=\sec t$, $y=\tan t$}{
+\sec^2t-\tan^2t=1 & Use the identity for secant and tangent.\\
+x^2-y^2=1 & A hyperbola.}
+
+\story{vol3/06-036}{Volume 3, entry 36}
+\begin{practice}
+\pr{$x=t-4$, $y=3t+1$. Find the point at $t=2$.}{$(-2,7)$}
+\pr{$x=5\cos t$, $y=5\sin t$. Find the point at $t=\pi$.}{$(-5,0)$}
+\end{practice}
+{\small\sffamily\color{side}Problems 3 to 14: eliminate the parameter. State any restriction on $x$.}
+\begin{multicols}{2}\raggedcolumns
+\pr{$x=t$, $y=3t$}{$y=3x$}
+\pr{$x=t+1$, $y=t$}{$y=x-1$}
+\pr{$x=t-2$, $y=5t$}{$y=5x+10$}
+\pr{$x=3t$, $y=t^2$}{$y=\frac{x^2}{9}$}
+\pr{$x=t+4$, $y=t^2-1$}{$y=(x-4)^2-1$}
+\pr{$x=\sqrt t$, $y=2t+1$}{$y=2x^2+1$, $x\ge0$}
+\pr{$x=t^2$, $y=t^2+5$}{$y=x+5$, $x\ge0$}
+\pr{$x=e^t$, $y=e^{2t}$}{$y=x^2$, $x>0$}
+\pr{$x=6\cos t$, $y=6\sin t$}{$x^2+y^2=36$, $-6\le x\le6$}
+\pr{$x=5\cos t$, $y=2\sin t$}{$\frac{x^2}{25}+\frac{y^2}{4}=1$, $-5\le x\le5$}
+\pr{$x=1+3\cos t$, $y=4+3\sin t$}{$(x-1)^2+(y-4)^2=9$, $-2\le x\le4$}
+\pr{$x=2\sec t$, $y=3\tan t$}{$\frac{x^2}{4}-\frac{y^2}{9}=1$, $x\le-2$ or $x\ge2$}
+\end{multicols}

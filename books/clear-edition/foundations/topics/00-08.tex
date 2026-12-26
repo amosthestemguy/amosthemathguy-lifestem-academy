@@ -1,0 +1,96 @@
+\topic{0.8}{Telling the Time and the Calendar}
+
+\begin{definitions}
+\defn{Hour hand}{The short hand. It shows the hour.}{}
+\defn{Minute hand}{The long hand. Each number on the clock is 5 more minutes.}{}
+\defn{Leap year}{A year with 366 days. February has 29 days.}{}
+\end{definitions}
+
+\key{Read the hour from the \textbf{short} hand: the number it has just passed. Then count in 5s to the \textbf{long} hand for the minutes.}
+
+\newcommand{\clockface}[3][1]{\begin{tikzpicture}[scale=#1]\draw[thick,navy,fill=white] (0,0) circle (1.28);\foreach \n in {1,...,12}\node[font=\scriptsize\sffamily] at (90-30*\n:1.03){\n};\foreach \n in {1,...,60}\draw[navy] (6*\n:1.28)--(6*\n:1.22);\draw[line width=2pt,navy,line cap=round] (0,0)--({90-30*#2-#3/2}:.52);\draw[line width=1.1pt,orange,line cap=round] (0,0)--({90-6*#3}:.82);\fill[navy] (0,0) circle (.06);\end{tikzpicture}}
+\begin{center}\small\begin{tabular}{@{}c@{\hspace{14pt}}c@{\hspace{14pt}}c@{\hspace{14pt}}c@{}}
+\clockface{3}{0}&\clockface{3}{15}&\clockface{3}{30}&\clockface{3}{45}\\[2pt]
+\textbf{3:00}&\textbf{3:15}&\textbf{3:30}&\textbf{3:45}\\
+3 o'clock&quarter past 3&half past 3&quarter to 4\end{tabular}\end{center}
+\words{quarter past 3 = quarter after 3; quarter to 4 = quarter of 4.}
+
+\skill{Reading a clock}
+\exfig{What time does the clock show?}{
+\text{hour: }7 & The short hand is just past 7.\\
+3\times 5=15 & The long hand is on 3.\\
+7{:}15 & Quarter past 7}{\clockface{7}{15}}
+\exfig{What time does the clock show?}{
+\text{hour: }9 & The short hand is between 9 and 10.\\
+8\times 5=40 & The long hand is on 8.\\
+9{:}40 & 20 minutes to 10}{\clockface{9}{40}}
+\ex{Write half past 9 in digits.}{
+60\div 2=30 & Half an hour is 30 minutes.\\
+9{:}30 & }
+\ex{Write 9:45 in words.}{
+60-45=15 & 15 minutes are left before 10.\\
+\text{quarter to ten} & }
+
+\skill{Time later}
+\ex{School starts at 8 o'clock. Recess is 2 hours later. What time is recess?}{
+8+2=10 & 10 o'clock}
+\ex{Practice starts at 9:30 and lasts 40 minutes. When does it end?}{
+9{:}30\;\longrightarrow\;10{:}00 & 30 minutes to the next hour\\
+40-30=10 & 10 minutes are left.\\
+10{:}10 & 10 minutes past 10}
+
+\skill{Days, weeks, months and years}
+\begin{center}\small\renewcommand{\arraystretch}{1.25}\begin{tabular}{|l|l|}\hline
+\rowcolor{tint}60 seconds = 1 minute \quad 60 minutes = 1 hour&24 hours = 1 day \quad 7 days = 1 week\\\hline
+1 year = 12 months = 365 days&Leap year = 366 days\\\hline
+\textbf{30 days:} April, June, September, November&\textbf{28 days (29 in a leap year):} February\\\hline
+\multicolumn{2}{|l|}{\textbf{31 days:} January, March, May, July, August, October, December}\\\hline
+\end{tabular}\end{center}
+\ex{How many days are in 3 weeks?}{
+3\times 7=21 & 1 week is 7 days.}
+\ex{Today is Wednesday. What day is it 10 days from today?}{
+10-7=3 & 7 days later is Wednesday again.\\
+\text{Saturday} & Count 3 more days: Thu, Fri, Sat.}
+\ex{How many days is it from October 1 to October 20?}{
+20-1=19 & Same month: subtract the dates.}
+\ex{What date is 10 days after May 25?}{
+31-25=6 & 6 days to the end of May\\
+10-6=4 & 4 days into June: June 4}
+\ex{How many days is it from April 28 to July 25? Is that more than 12 weeks?}{
+30-28=2 & To the end of April\\
+31+30=61 & All of May and June\\
+2+61+25=88 & Add the days in July.\\
+12\times 7=84 & Yes. 88 days is more than 12 weeks.}
+
+\skill{The school year and holidays}
+\begin{center}\small\renewcommand{\arraystretch}{1.25}\begin{tabular}{|>{\raggedright}p{.13\linewidth}|>{\raggedright}p{.37\linewidth}|>{\raggedright\arraybackslash}p{.37\linewidth}|}\hline
+\rowcolor{tint}&\textbf{Nigeria}&\textbf{United States}\\\hline
+School year&First Term, about September to December. Second Term, about January to April. Third Term, about April or May to July.&About August or September to May or June.\\\hline
+Dates that stay the same&New Year's Day, January 1. Workers' Day, May 1. Democracy Day, June 12. Independence Day, October 1. Christmas Day, December 25. Boxing Day, December 26.&New Year's Day, January 1. Juneteenth, June 19. Independence Day, July 4. Veterans Day, November 11. Christmas Day, December 25.\\\hline
+\end{tabular}\end{center}
+Some holidays move each year. Easter, Eid-el-Fitr, Eid-el-Kabir and Thanksgiving are four of them.
+\ex{How many days is it from Nigeria's Democracy Day, June 12, to America's Independence Day, July 4?}{
+30-12=18 & To the end of June\\
+18+4=22 & Add the days in July: 22 days}
+
+\world{Florida, USA, to the Moon}{rocket}{Apollo 11 took off on Wednesday, July 16, 1969. It landed on the Moon on July 20. It splashed down in the ocean on July 24. How many days after takeoff was the landing? How long was the whole trip? On what day did it splash down?}{$20-16=4$ days. $24-16=8$ days. 7 days after Wednesday is Wednesday, so 8 days after is Thursday.}
+\storynote{The Babylonians counted in sixties. That is why an hour has 60 minutes and a minute has 60 seconds. They lived in the land we now call Iraq.}{School bells, bus and plane timetables, games, and hospitals.}
+
+\begin{practice}
+\pr{\raisebox{-.5\height}{\clockface[.8]{5}{0}}\quad What time is it?}{5:00 (5 o'clock)}
+\pr{\raisebox{-.5\height}{\clockface[.8]{2}{50}}\quad What time is it?}{2:50 (10 minutes to 3)}
+\pr{Write quarter past 2 in digits.}{2:15}
+\pr{Write half past 11 in digits.}{11:30}
+\pr{Write 6:45 in words.}{quarter to seven}
+\pr{How many minutes are in 2 hours?}{120 minutes}
+\pr{How many days are in 5 weeks?}{35 days}
+\pr{How many weeks are 84 days?}{12 weeks}
+\pr{Which month comes after September? How many days does it have?}{October; 31 days}
+\pr{How many days is it from March 3 to March 17?}{14 days}
+\pr{A game starts at 4:45 and lasts 50 minutes. When does it end?}{5:35}
+\pr{October 1, 2026, is a Thursday. What day is October 8, 2026?}{Thursday}
+\pr{How many days is it from December 25 to January 1?}{7 days}
+\pr{A school term runs from September 7 to December 18. How many days is that?}{102 days}
+\pr{Today is Friday. A fishing trip is 16 days from today. What day is the trip?}{Sunday}
+\pr{October 1, 2026, is a Thursday. What day of the week is December 25, 2026?}{Friday (85 days later: 12 weeks and 1 day)}
+\end{practice}

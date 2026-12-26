@@ -1,0 +1,82 @@
+\topic{4.3}{Prime Numbers and Prime Factors}
+
+\cpa{Take 7 counters. Try to make a rectangle with more than one row. Now try with 6 counters. Which number works?}{\begin{tikzpicture}[x=0.42cm,y=0.42cm,font=\small]\fill[rose!50] (0,-0) rectangle (7,-1);\draw[navy,thin] (0,0) grid[step=1] (7,-1);\node[above] at (3.5,0) {7};\node[left] at (0,-0.5) {1};\end{tikzpicture}\par\vspace{5pt}\begin{tikzpicture}[x=0.42cm,y=0.42cm,font=\small]\fill[leaf!55] (0,-0) rectangle (3,-2);\draw[navy,thin] (0,0) grid[step=1] (3,-2);\node[above] at (1.5,0) {3};\node[left] at (0,-1.0) {2};\end{tikzpicture}}{7 has one rectangle: $1\times 7$. It is prime.\par\vspace{5pt}6 has two: $1\times 6$ and $2\times 3$.}
+
+\begin{definitions}
+\defn{Prime number}{``A prime number is that which is measured by a unit alone.''}{Euclid, \emph{Elements}, Book VII, Def.~11}
+\plain{A prime has exactly two factors: 1 and itself. The number 1 has only one factor. It is not prime.}
+\defn{Composite number}{A number with more than two factors, like 6.}{}
+\defn{Prime factorization}{Writing a number as primes multiplied together: $12=2\times 2\times 3$.}{}
+\end{definitions}
+
+\key{Every whole number bigger than 1 is prime, or it is made by multiplying primes.}
+
+\skill{Find the primes}
+\exfig{Find every prime number up to 50.}{
+\text{cross out 1} & It is not prime.\\
+\text{keep 2, cross out }4,6,8\ldots & They are multiples of 2.\\
+\text{keep 3, cross out }9,15,21\ldots & Multiples of 3\\
+\text{do the same for 5 and 7} & Then stop. The next prime is 11, and $11\times 11$ is more than 50.\\
+\text{15 primes are left} & They are colored.}{\begin{tikzpicture}[x=0.44cm,y=0.44cm,font=\scriptsize]\draw[rulec] (0,0) rectangle ++(1,1);\node[text=black!35] at (0.5,0.5) {1};\draw[rose,semithick] (0.15,0.15)--++(.7,.7);\draw[rulec,fill=sun!85] (1,0) rectangle ++(1,1);\node at (1.5,0.5) {2};\draw[rulec,fill=sun!85] (2,0) rectangle ++(1,1);\node at (2.5,0.5) {3};\draw[rulec] (3,0) rectangle ++(1,1);\node[text=black!35] at (3.5,0.5) {4};\draw[rose,semithick] (3.15,0.15)--++(.7,.7);\draw[rulec,fill=sun!85] (4,0) rectangle ++(1,1);\node at (4.5,0.5) {5};\draw[rulec] (5,0) rectangle ++(1,1);\node[text=black!35] at (5.5,0.5) {6};\draw[rose,semithick] (5.15,0.15)--++(.7,.7);\draw[rulec,fill=sun!85] (6,0) rectangle ++(1,1);\node at (6.5,0.5) {7};\draw[rulec] (7,0) rectangle ++(1,1);\node[text=black!35] at (7.5,0.5) {8};\draw[rose,semithick] (7.15,0.15)--++(.7,.7);\draw[rulec] (8,0) rectangle ++(1,1);\node[text=black!35] at (8.5,0.5) {9};\draw[rose,semithick] (8.15,0.15)--++(.7,.7);\draw[rulec] (9,0) rectangle ++(1,1);\node[text=black!35] at (9.5,0.5) {10};\draw[rose,semithick] (9.15,0.15)--++(.7,.7);\draw[rulec,fill=sun!85] (0,-1) rectangle ++(1,1);\node at (0.5,-0.5) {11};\draw[rulec] (1,-1) rectangle ++(1,1);\node[text=black!35] at (1.5,-0.5) {12};\draw[rose,semithick] (1.15,-0.85)--++(.7,.7);\draw[rulec,fill=sun!85] (2,-1) rectangle ++(1,1);\node at (2.5,-0.5) {13};\draw[rulec] (3,-1) rectangle ++(1,1);\node[text=black!35] at (3.5,-0.5) {14};\draw[rose,semithick] (3.15,-0.85)--++(.7,.7);\draw[rulec] (4,-1) rectangle ++(1,1);\node[text=black!35] at (4.5,-0.5) {15};\draw[rose,semithick] (4.15,-0.85)--++(.7,.7);\draw[rulec] (5,-1) rectangle ++(1,1);\node[text=black!35] at (5.5,-0.5) {16};\draw[rose,semithick] (5.15,-0.85)--++(.7,.7);\draw[rulec,fill=sun!85] (6,-1) rectangle ++(1,1);\node at (6.5,-0.5) {17};\draw[rulec] (7,-1) rectangle ++(1,1);\node[text=black!35] at (7.5,-0.5) {18};\draw[rose,semithick] (7.15,-0.85)--++(.7,.7);\draw[rulec,fill=sun!85] (8,-1) rectangle ++(1,1);\node at (8.5,-0.5) {19};\draw[rulec] (9,-1) rectangle ++(1,1);\node[text=black!35] at (9.5,-0.5) {20};\draw[rose,semithick] (9.15,-0.85)--++(.7,.7);\draw[rulec] (0,-2) rectangle ++(1,1);\node[text=black!35] at (0.5,-1.5) {21};\draw[rose,semithick] (0.15,-1.85)--++(.7,.7);\draw[rulec] (1,-2) rectangle ++(1,1);\node[text=black!35] at (1.5,-1.5) {22};\draw[rose,semithick] (1.15,-1.85)--++(.7,.7);\draw[rulec,fill=sun!85] (2,-2) rectangle ++(1,1);\node at (2.5,-1.5) {23};\draw[rulec] (3,-2) rectangle ++(1,1);\node[text=black!35] at (3.5,-1.5) {24};\draw[rose,semithick] (3.15,-1.85)--++(.7,.7);\draw[rulec] (4,-2) rectangle ++(1,1);\node[text=black!35] at (4.5,-1.5) {25};\draw[rose,semithick] (4.15,-1.85)--++(.7,.7);\draw[rulec] (5,-2) rectangle ++(1,1);\node[text=black!35] at (5.5,-1.5) {26};\draw[rose,semithick] (5.15,-1.85)--++(.7,.7);\draw[rulec] (6,-2) rectangle ++(1,1);\node[text=black!35] at (6.5,-1.5) {27};\draw[rose,semithick] (6.15,-1.85)--++(.7,.7);\draw[rulec] (7,-2) rectangle ++(1,1);\node[text=black!35] at (7.5,-1.5) {28};\draw[rose,semithick] (7.15,-1.85)--++(.7,.7);\draw[rulec,fill=sun!85] (8,-2) rectangle ++(1,1);\node at (8.5,-1.5) {29};\draw[rulec] (9,-2) rectangle ++(1,1);\node[text=black!35] at (9.5,-1.5) {30};\draw[rose,semithick] (9.15,-1.85)--++(.7,.7);\draw[rulec,fill=sun!85] (0,-3) rectangle ++(1,1);\node at (0.5,-2.5) {31};\draw[rulec] (1,-3) rectangle ++(1,1);\node[text=black!35] at (1.5,-2.5) {32};\draw[rose,semithick] (1.15,-2.85)--++(.7,.7);\draw[rulec] (2,-3) rectangle ++(1,1);\node[text=black!35] at (2.5,-2.5) {33};\draw[rose,semithick] (2.15,-2.85)--++(.7,.7);\draw[rulec] (3,-3) rectangle ++(1,1);\node[text=black!35] at (3.5,-2.5) {34};\draw[rose,semithick] (3.15,-2.85)--++(.7,.7);\draw[rulec] (4,-3) rectangle ++(1,1);\node[text=black!35] at (4.5,-2.5) {35};\draw[rose,semithick] (4.15,-2.85)--++(.7,.7);\draw[rulec] (5,-3) rectangle ++(1,1);\node[text=black!35] at (5.5,-2.5) {36};\draw[rose,semithick] (5.15,-2.85)--++(.7,.7);\draw[rulec,fill=sun!85] (6,-3) rectangle ++(1,1);\node at (6.5,-2.5) {37};\draw[rulec] (7,-3) rectangle ++(1,1);\node[text=black!35] at (7.5,-2.5) {38};\draw[rose,semithick] (7.15,-2.85)--++(.7,.7);\draw[rulec] (8,-3) rectangle ++(1,1);\node[text=black!35] at (8.5,-2.5) {39};\draw[rose,semithick] (8.15,-2.85)--++(.7,.7);\draw[rulec] (9,-3) rectangle ++(1,1);\node[text=black!35] at (9.5,-2.5) {40};\draw[rose,semithick] (9.15,-2.85)--++(.7,.7);\draw[rulec,fill=sun!85] (0,-4) rectangle ++(1,1);\node at (0.5,-3.5) {41};\draw[rulec] (1,-4) rectangle ++(1,1);\node[text=black!35] at (1.5,-3.5) {42};\draw[rose,semithick] (1.15,-3.85)--++(.7,.7);\draw[rulec,fill=sun!85] (2,-4) rectangle ++(1,1);\node at (2.5,-3.5) {43};\draw[rulec] (3,-4) rectangle ++(1,1);\node[text=black!35] at (3.5,-3.5) {44};\draw[rose,semithick] (3.15,-3.85)--++(.7,.7);\draw[rulec] (4,-4) rectangle ++(1,1);\node[text=black!35] at (4.5,-3.5) {45};\draw[rose,semithick] (4.15,-3.85)--++(.7,.7);\draw[rulec] (5,-4) rectangle ++(1,1);\node[text=black!35] at (5.5,-3.5) {46};\draw[rose,semithick] (5.15,-3.85)--++(.7,.7);\draw[rulec,fill=sun!85] (6,-4) rectangle ++(1,1);\node at (6.5,-3.5) {47};\draw[rulec] (7,-4) rectangle ++(1,1);\node[text=black!35] at (7.5,-3.5) {48};\draw[rose,semithick] (7.15,-3.85)--++(.7,.7);\draw[rulec] (8,-4) rectangle ++(1,1);\node[text=black!35] at (8.5,-3.5) {49};\draw[rose,semithick] (8.15,-3.85)--++(.7,.7);\draw[rulec] (9,-4) rectangle ++(1,1);\node[text=black!35] at (9.5,-3.5) {50};\draw[rose,semithick] (9.15,-3.85)--++(.7,.7);\draw[navy] (0,1) rectangle (10,-4);\end{tikzpicture}}
+
+\skill{Is it prime?}
+\exfig{Is 13 prime?}{
+2,\ 3 & 13 is odd, and $1+3=4$. So 2 and 3 do not divide it.\\
+\text{prime} & Only one rectangle}{\begin{tikzpicture}[x=0.40cm,y=0.40cm,font=\small]\fill[rose!50] (0,-0) rectangle (13,-1);\draw[navy,thin] (0,0) grid[step=1] (13,-1);\node[above] at (6.5,0) {13};\node[left] at (0,-0.5) {1};\end{tikzpicture}}
+\exfig{Is 15 prime?}{
+15=3\times 5 & It has another rectangle.\\
+\text{not prime} & 15 is composite.}{\begin{tikzpicture}[x=0.42cm,y=0.42cm,font=\small]\fill[leaf!55] (0,-0) rectangle (5,-3);\draw[navy,thin] (0,0) grid[step=1] (5,-3);\node[above] at (2.5,0) {5};\node[left] at (0,-1.5) {3};\end{tikzpicture}}
+\ex{Is 29 prime?}{
+2,\ 3,\ 5 & Test the small primes.\\
+\text{none divides 29} & 29 is odd. $2+9=11$. It does not end in 0 or 5.\\
+\text{prime} & Stop at 5, because $7\times 7=49$ is bigger than 29.}
+\ex{Is 51 prime?}{
+5+1=6 & 3 divides 6, so 3 divides 51.\\
+51=3\times 17 & Not prime. It only looks prime!}
+
+\skill{Factor trees}
+\exfig{Write 12 as a product of primes.}{
+12=2\times 6 & Split 12 in two.\\
+6=2\times 3 & 6 is not prime. Split it too.\\
+12=2\times 2\times 3 & All the ends are prime. Stop.}{\begin{tikzpicture}\node[inner sep=2pt](n0) at (1.08,-0.00){12};\node[draw=orange,circle,thick,minimum size=15pt,inner sep=1pt,font=\small\bfseries](n1) at (0.36,-0.80){2};\node[inner sep=2pt](n2) at (1.44,-0.80){6};\node[draw=orange,circle,thick,minimum size=15pt,inner sep=1pt,font=\small\bfseries](n3) at (1.08,-1.60){2};\node[draw=orange,circle,thick,minimum size=15pt,inner sep=1pt,font=\small\bfseries](n4) at (1.80,-1.60){3};\draw[navy](n2)--(n3) (n2)--(n4);\draw[navy](n0)--(n1) (n0)--(n2);\end{tikzpicture}}
+\exfig{Write 60 as a product of primes.}{
+60=2\times 30 & Start with any pair.\\
+30=2\times 15,\ 15=3\times 5 & Split until every end is prime.\\
+60=2\times 2\times 3\times 5 & Write the ends in order.\\
+60=2^2\times 3\times 5 & $2^2$ is a short way to write $2\times 2$.}{\begin{tikzpicture}\node[inner sep=2pt](n0) at (1.44,-0.00){60};\node[draw=orange,circle,thick,minimum size=15pt,inner sep=1pt,font=\small\bfseries](n1) at (0.36,-0.80){2};\node[inner sep=2pt](n2) at (1.80,-0.80){30};\node[draw=orange,circle,thick,minimum size=15pt,inner sep=1pt,font=\small\bfseries](n3) at (1.08,-1.60){2};\node[inner sep=2pt](n4) at (2.16,-1.60){15};\node[draw=orange,circle,thick,minimum size=15pt,inner sep=1pt,font=\small\bfseries](n5) at (1.80,-2.40){3};\node[draw=orange,circle,thick,minimum size=15pt,inner sep=1pt,font=\small\bfseries](n6) at (2.52,-2.40){5};\draw[navy](n4)--(n5) (n4)--(n6);\draw[navy](n2)--(n3) (n2)--(n4);\draw[navy](n0)--(n1) (n0)--(n2);\end{tikzpicture}}
+\exfig{Start 60 with a different pair. Do the ends change?}{
+60=6\times 10 & A different start\\
+6=2\times 3,\ 10=2\times 5 & \\
+60=2\times 2\times 3\times 5 & The ends are the same primes.}{\begin{tikzpicture}\node[inner sep=2pt](n0) at (1.44,-0.00){60};\node[inner sep=2pt](n1) at (0.72,-0.80){6};\node[draw=orange,circle,thick,minimum size=15pt,inner sep=1pt,font=\small\bfseries](n2) at (0.36,-1.60){2};\node[draw=orange,circle,thick,minimum size=15pt,inner sep=1pt,font=\small\bfseries](n3) at (1.08,-1.60){3};\draw[navy](n1)--(n2) (n1)--(n3);\node[inner sep=2pt](n4) at (2.16,-0.80){10};\node[draw=orange,circle,thick,minimum size=15pt,inner sep=1pt,font=\small\bfseries](n5) at (1.80,-1.60){2};\node[draw=orange,circle,thick,minimum size=15pt,inner sep=1pt,font=\small\bfseries](n6) at (2.52,-1.60){5};\draw[navy](n4)--(n5) (n4)--(n6);\draw[navy](n0)--(n1) (n0)--(n4);\end{tikzpicture}}
+
+\skill{Divide by primes}
+\ex{Write 126 as a product of primes.}{
+126\div 2=63 & Start with the smallest prime.\\
+63\div 3=21 & $6+3=9$, so 3 works.\\
+21\div 3=7 & 3 works again. 7 is prime. Stop.\\
+126=2\times 3\times 3\times 7 & Also written $2\times 3^2\times 7$}
+\ex{What number is $2\times 3^2\times 5$?}{
+3^2=3\times 3=9 & Work out the exponent first.\\
+2\times 9\times 5=90 & Multiply.}
+
+\sayit{A prime number has two factors: one and itself.}
+\words{factor tree = prime factor tree; $2^2$ = index form (Nigeria, Britain)}
+\storynote{Eratosthenes worked in Alexandria, Egypt, more than 2,200 years ago. The way of crossing out multiples is called his sieve. A sieve lets small things fall through and keeps the rest.}{Computers use very big primes to keep messages secret.}
+\world{Nashville, USA}{honeybee}{Cicadas are insects. Some of them come out of the ground every 13 years. Which of the numbers 2, 3, 4, 5 and 6 divide 13? What kind of number is 13?}{None of them. 13 is prime. Its only factors are 1 and 13.}
+\helper{Two usual mistakes: to call 1 prime, and to call every odd number prime. Ask your child to test 9, 15, 21 and 51 by making rectangles or by adding the digits.}
+
+\begin{practice}
+\pr{Which numbers are prime?\par\vspace{3pt}\begin{tikzpicture}[x=0.55cm,y=0.55cm,font=\scriptsize]\draw[rulec] (0,0) rectangle ++(1,1);\node at (0.5,0.5) {51};\draw[rulec] (1,0) rectangle ++(1,1);\node at (1.5,0.5) {52};\draw[rulec] (2,0) rectangle ++(1,1);\node at (2.5,0.5) {53};\draw[rulec] (3,0) rectangle ++(1,1);\node at (3.5,0.5) {54};\draw[rulec] (4,0) rectangle ++(1,1);\node at (4.5,0.5) {55};\draw[rulec] (5,0) rectangle ++(1,1);\node at (5.5,0.5) {56};\draw[rulec] (6,0) rectangle ++(1,1);\node at (6.5,0.5) {57};\draw[rulec] (7,0) rectangle ++(1,1);\node at (7.5,0.5) {58};\draw[rulec] (8,0) rectangle ++(1,1);\node at (8.5,0.5) {59};\draw[rulec] (9,0) rectangle ++(1,1);\node at (9.5,0.5) {60};\draw[navy] (0,1) rectangle (10,0);\end{tikzpicture}}{53 and 59}
+\pr{Fill in the tree.\par\vspace{3pt}\begin{tikzpicture}\node[inner sep=2pt](n0) at (1.08,-0.00){20};\node[draw=orange,circle,thick,minimum size=15pt,inner sep=1pt,font=\small\bfseries](n1) at (0.36,-0.80){2};\node[inner sep=2pt](n2) at (1.44,-0.80){?};\node[draw=orange,circle,thick,minimum size=15pt,inner sep=1pt,font=\small\bfseries](n3) at (1.08,-1.60){2};\node[draw=orange,circle,thick,minimum size=15pt,inner sep=1pt,font=\small\bfseries](n4) at (1.80,-1.60){?};\draw[navy](n2)--(n3) (n2)--(n4);\draw[navy](n0)--(n1) (n0)--(n2);\end{tikzpicture}}{10 and 5}
+\pr{Is 17 prime?}{yes}
+\pr{Is 27 prime?}{no: $27=3\times 9$}
+\pr{Is 37 prime?}{yes}
+\pr{Is 91 prime?}{no: $91=7\times 13$}
+\pr{Write 18 as a product of primes.}{$2\times 3\times 3$}
+\pr{Write 40 as a product of primes.}{$2\times 2\times 2\times 5$}
+\pr{Write 84 as a product of primes.}{$2\times 2\times 3\times 7$}
+\pr{Write 210 as a product of primes.}{$2\times 3\times 5\times 7$}
+\pr{What number is $2^3\times 3\times 5$?}{120}
+\pr{Two primes add up to 20. Find both pairs.}{3 and 17, 7 and 13}
+\pr{Find the smallest number with three different prime factors.}{30}
+\end{practice}

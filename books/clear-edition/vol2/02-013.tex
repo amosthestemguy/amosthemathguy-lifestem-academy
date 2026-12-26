@@ -1,0 +1,94 @@
+\topic{13}{Parallel and Perpendicular Lines}
+
+\begin{definitions}
+\defn{Parallel lines}{``Parallel straight lines are straight lines which, being in the same plane and being produced indefinitely in both directions, do not meet one another in either direction.''}{Euclid, \emph{Elements}, Book I, Def.~23}
+\plain{they are in the same plane and never cross.}
+\defn{Perpendicular lines}{``Lines that intersect at a right angle (90 degrees).''}{Archimedes Standards}
+\defn{Negative reciprocal}{Flip the fraction and change the sign.}{}
+\plain{the negative reciprocal of $\frac23$ is $-\frac32$. The negative reciprocal of 4 is $-\frac14$.}
+\end{definitions}
+
+\key{\textbf{Parallel:} the slopes are equal, $m_1=m_2$, and the lines are different. \; \textbf{Perpendicular:} the slopes are negative reciprocals, $m_1\cdot m_2=-1$. \; A vertical line and a horizontal line are also perpendicular.}
+
+\begin{center}\small
+\begin{tikzpicture}\begin{axis}[ctc,width=5.6cm,height=5.6cm,axis equal image,xmin=-4,xmax=4,ymin=-4,ymax=4,xtick={-3,-2,-1,0,1,2,3},xticklabels={{},$-2$,{},{},{},$2$,{}},ytick={-3,-2,-1,0,1,2,3},yticklabels={{},$-2$,{},{},{},$2$,{}}]\addplot[domain=-3:1]{2*x+2};\addplot[domain=-1:3,orange]{2*x-2};\end{axis}\node at (2,-.45){Parallel: slopes 2 and 2};\end{tikzpicture}\hspace{1.2cm}
+\begin{tikzpicture}\begin{axis}[ctc,width=5.6cm,height=5.6cm,axis equal image,xmin=-4,xmax=4,ymin=-4,ymax=4,xtick={-3,-2,-1,0,1,2,3},xticklabels={{},$-2$,{},{},{},$2$,{}},ytick={-3,-2,-1,0,1,2,3},yticklabels={{},$-2$,{},{},{},$2$,{}}]\addplot[domain=-1.8:1.8]{2*x};\addplot[domain=-3.7:3.7,orange]{-x/2};\draw[side] (axis cs:.268,.537)--(axis cs:.805,.268)--(axis cs:.537,-.268);\end{axis}\node at (2,-.45){Perpendicular: slopes 2 and $-\frac12$};\end{tikzpicture}
+\end{center}
+
+\skill{Find the slope}
+\ex{Find the slope of a line parallel to $y=4x-1$, and of a line perpendicular to it.}{
+m=4 & The slope of the given line.\\
+\text{parallel: }4 & The same slope.\\
+\text{perpendicular: }-\dfrac{1}{4}\rule[-11pt]{0pt}{31pt} & Flip 4 to get $\frac14$. Change the sign.}
+\ex{Find the slope of a line perpendicular to $y=-\dfrac{5}{2}x$.}{
+\dfrac{2}{5}\rule[-11pt]{0pt}{31pt} & Flip and change the sign. Check: $-\frac{5}{2}\cdot\frac{2}{5}=-1$}
+\ex{Find the slope of a line parallel to $x=4$.}{
+\text{undefined} & $x=4$ is vertical, so a parallel line is vertical.}
+\ex{Find the slope of a line perpendicular to $3x-y=4$.}{
+y=3x-4 & Solve for $y$. The given slope is 3.\\
+-\dfrac{1}{3}\rule[-11pt]{0pt}{31pt} & Flip 3 to get $\frac13$. Change the sign.}
+\ex{A line has slope $\dfrac{2}{3}$. A student says that a perpendicular line has slope $\dfrac{3}{2}$. What is wrong?}{
+\dfrac{2}{3}\cdot\dfrac{3}{2}=1\rule[-11pt]{0pt}{31pt} & The product must be $-1$, not 1.\\
+-\dfrac{3}{2}\rule[-11pt]{0pt}{31pt} & Flip \textbf{and} change the sign.\\
+\dfrac{2}{3}\cdot\left(-\dfrac{3}{2}\right)=-1\rule[-11pt]{0pt}{31pt} & Now the product is $-1$.}
+
+\skill{Parallel, perpendicular, or neither}
+\ex{Are $y=2x+1$ and $y=2x-7$ parallel, perpendicular, or neither?}{
+m_1=2, \quad m_2=2 & Read the slopes.\\
+\text{parallel} & Equal slopes, different $y$-intercepts.}
+\ex{Are $y=3x$ and $y=-\dfrac{1}{3}x$ parallel, perpendicular, or neither?}{
+3\cdot\left(-\dfrac{1}{3}\right)=-1\rule[-11pt]{0pt}{31pt} & Multiply the slopes.\\
+\text{perpendicular} & The product is $-1$.}
+\ex{Are $y=\dfrac{1}{2}x$ and $y=2x$ parallel, perpendicular, or neither?}{
+\dfrac{1}{2}\cdot 2=1\rule[-11pt]{0pt}{31pt} & Not equal. The product is 1, not $-1$.\\
+\text{neither} & }
+\ex{Are $2x-3y=6$ and $3x+2y=4$ parallel, perpendicular, or neither?}{
+y=\dfrac{2}{3}x-2\rule[-11pt]{0pt}{31pt} & Solve the first equation for $y$: $m_1=\frac23$.\\
+y=-\dfrac{3}{2}x+2\rule[-11pt]{0pt}{31pt} & Solve the second equation for $y$: $m_2=-\frac32$.\\
+\dfrac{2}{3}\cdot\left(-\dfrac{3}{2}\right)=-1\rule[-11pt]{0pt}{31pt} & The product is $-1$.\\
+\text{perpendicular} & }
+\ex{Are $x=-3$ and $y=5$ parallel, perpendicular, or neither?}{
+x=-3 & A vertical line.\\
+y=5 & A horizontal line.\\
+\text{perpendicular} & They meet at a right angle.}
+
+\skill{Write the equation}
+\key{Find the slope of the given line. Use it to get the slope you need. Then use point-slope form.}
+\ex{Write the equation of the line through $(-1,4)$ parallel to $y=3x-5$.}{
+m=3 & Parallel: use the same slope.\\
+y-4=3(x+1) & Point-slope form with $(-1,4)$.\\
+y=3x+7 & Distribute. Add 4.}
+\ex{Write the equation of the line through $(4,-3)$ perpendicular to $2x-5y=10$.}{
+y=\dfrac{2}{5}x-2\rule[-11pt]{0pt}{31pt} & Solve for $y$. The given slope is $\frac25$.\\
+m=-\dfrac{5}{2}\rule[-11pt]{0pt}{31pt} & Negative reciprocal.\\
+y+3=-\dfrac{5}{2}(x-4)\rule[-11pt]{0pt}{31pt} & Point-slope form with $(4,-3)$.\\
+y=-\dfrac{5}{2}x+7\rule[-11pt]{0pt}{31pt} & Distribute. Subtract 3.}
+\exfig{Write the equation of the line through $(3,4)$ perpendicular to $y=\dfrac{3}{5}x+1$.}{
+m=-\dfrac{5}{3}\rule[-11pt]{0pt}{31pt} & Negative reciprocal.\\
+y-4=-\dfrac{5}{3}(x-3)\rule[-11pt]{0pt}{31pt} & Point-slope form.\\
+y=-\dfrac{5}{3}x+9\rule[-11pt]{0pt}{31pt} & Distribute. Add 4.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=5.4cm,height=5.4cm,axis equal image,xmin=-2,xmax=8,ymin=-2,ymax=8,xtick={-1,0,1,2,3,4,5,6,7},xticklabels={{},{},{},$2$,{},$4$,{},$6$,{}},ytick={-1,0,1,2,3,4,5,6,7},yticklabels={{},{},{},$2$,{},$4$,{},$6$,{}}]\addplot[domain=-1.7:7.7]{3*x/5+1};\addplot[domain=.8:6.3,orange]{9-5*x/3};\addplot[only marks,mark=*,mark size=1.8pt,navy] coordinates{(3,4)};\node[left,font=\scriptsize] at (axis cs:3,4){$(3,4)$};\end{axis}\end{tikzpicture}}
+\ex{Write the equation of the line through $(2,7)$ perpendicular to $y=-3x+1$.}{
+m=\dfrac{1}{3}\rule[-11pt]{0pt}{31pt} & Negative reciprocal of $-3$.\\
+y-7=\dfrac{1}{3}(x-2)\rule[-11pt]{0pt}{31pt} & Point-slope form.\\
+y=\dfrac{1}{3}x+\dfrac{19}{3}\rule[-11pt]{0pt}{31pt} & $7-\frac23=\frac{21}{3}-\frac23=\frac{19}{3}$}
+\ex{Find $k$ so that $y=kx+1$ is perpendicular to $x+2y=6$.}{
+y=-\dfrac{1}{2}x+3\rule[-11pt]{0pt}{31pt} & Solve for $y$. The given slope is $-\frac12$.\\
+k=2 & Negative reciprocal. Check: $-\frac12\cdot 2=-1$}
+
+\story{vol2/02-013}{Volume 2, entry 13}
+\begin{practice}
+\pr{Find the slope of a line parallel to $y=-6x+2$.}{$-6$}
+\pr{Find the slope of a line perpendicular to $y=-6x+2$.}{$\dfrac{1}{6}$}
+\pr{Find the slope of a line perpendicular to $y=\tfrac{3}{7}x+2$.}{$-\dfrac{7}{3}$}
+\pr{Find the slope of a line parallel to $4x+2y=9$.}{$-2$}
+\pr{Are $y=5x+1$ and $y=5x-3$ parallel, perpendicular, or neither?}{parallel}
+\pr{Are $y=\tfrac{3}{4}x+2$ and $8x+6y=1$ parallel, perpendicular, or neither?}{perpendicular}
+\pr{Are $x+2y=6$ and $x-2y=5$ parallel, perpendicular, or neither?}{neither}
+\pr{Are $x=5$ and $y=-2$ parallel, perpendicular, or neither?}{perpendicular}
+\pr{Write the equation of the line through $(4,-1)$ parallel to $y=-2x+5$.}{$y=-2x+7$}
+\pr{Write the equation of the line through $(4,-1)$ perpendicular to $y=-2x+5$.}{$y=\dfrac{1}{2}x-3$}
+\pr{Write the equation of the line through $(6,2)$ parallel to $x-3y=9$.}{$y=\dfrac{1}{3}x$}
+\pr{Write the equation of the line through $(3,1)$ perpendicular to $3x+4y=8$.}{$y=\dfrac{4}{3}x-3$}
+\pr{Find $k$ so that $y=kx+2$ is parallel to $6x-3y=9$.}{$k=2$}
+\end{practice}

@@ -1,0 +1,82 @@
+\input{exams/natsci/ns}
+\topic{1.2}{Reading Graphs and Tables}
+
+\begin{definitions}
+\defn{Axis}{A number line at the edge of a graph. The independent variable goes across, the dependent variable goes up.}{}
+\defn{Slope}{How steeply a line rises. It is the change up divided by the change across.}{}
+\defn{Trend}{The general direction of the data: up, down, flat, or up and then down.}{}
+\defn{Extrapolate}{To guess beyond the measured data by following the trend.}{}
+\end{definitions}
+
+\key{Read the title, the axis labels and the units first. Then find the trend. Then answer the question. Use only what the graph shows.}
+
+\skill{Line graphs}
+\bfig[.42]{A plant is measured each week. How tall is it at week 3? When does it grow fastest?}{
+Across: weeks. Up: height in cm. & Read the labels first.\\
+Go up from 3 to the line, then left to 12. & At week 3 the height is 12 cm.\\
+Steepest part: week 2 to week 3 & A steep line means a fast change.\\
+Flat part: after week 5 & The plant has stopped growing.}{\begin{tikzpicture}\begin{axis}[ns,width=6.6cm,height=4.8cm,xmin=0,xmax=7,ymin=0,ymax=22,xtick={0,...,6},ytick={0,4,...,20},grid=both,grid style={rulec},xlabel={Time (weeks)},ylabel={Height (cm)}]\addplot[navy,mark=*,mark size=1.6pt]coordinates{(0,2)(1,3)(2,6)(3,12)(4,16)(5,18)(6,18)};\end{axis}\end{tikzpicture}}
+\bfig[.42]{Two mice cages have 10 mice each. Cage A gets more food than cage B. What does the graph show?}{
+Both start at 10. & Look at the left end of each line.\\
+A rises to 40 and stays there. & Its limit is about 40.\\
+B stays near 20. & Its limit is lower.\\
+More food, more mice & A conclusion needs both lines.}{\begin{tikzpicture}\begin{axis}[ns,width=6.6cm,height=4.8cm,xmin=0,xmax=11,ymin=0,ymax=48,xlabel={Time (months)},ylabel={Number of mice},ytick={0,10,...,40}]\addplot[navy,smooth]coordinates{(0,10)(2,16)(4,27)(6,36)(8,39.5)(10,40)};\addplot[orange,smooth]coordinates{(0,10)(2,14)(4,18)(6,19.6)(8,20)(10,20)};\node[lb]at(axis cs:8.5,43.5){A};\node[lb]at(axis cs:8.5,24){B};\end{axis}\end{tikzpicture}}
+\bfig[.42]{Enzyme speed is measured at many temperatures. Where does it work best?}{
+The curve goes up, then down. & The highest point is the \emph{optimum}.\\
+Highest point: near 37 $^\circ$C & Read straight down from the top.\\
+Near 60 $^\circ$C the speed is almost 0. & Too much heat spoils the enzyme.}{\begin{tikzpicture}\begin{axis}[ns,width=6.6cm,height=4.5cm,xmin=0,xmax=70,ymin=0,ymax=115,xlabel={Temperature ($^\circ$C)},ylabel={Speed (\% of best)}]\addplot[navy,smooth]coordinates{(0,5)(10,17)(20,42)(30,82)(37,100)(44,80)(50,38)(56,9)(62,1)};\draw[orange,dashed](axis cs:37,0)--(axis cs:37,100);\end{axis}\end{tikzpicture}}
+\skill{Tables}
+\bx{Read the table. Which metal is the best for a cooking pot handle, if a handle should not carry heat well?}{
+\tb{|l|c|}{Material&Heat carried\\\hline Copper&400\\\hline Steel&50\\\hline Glass&1\\\hline Wood&0.1} & Compare one column at a time. Bigger numbers carry heat better here.\\
+Steel is lowest of the metals: 50 & The question says \emph{metal}. Copper is 400.\\
+Wood would be better still: 0.1 & That is why many handles are wood.}
+\bx{Water is heated. The table gives time and temperature. When does it boil?}{
+\tb{|l|c|c|c|c|c|}{Minute&0&2&4&6&8\\\hline $^\circ$C&20&60&100&100&100} & Look for a pattern in the lower row.\\
+It rises 20 $^\circ$C each minute at first. & From 20 to 60 in 2 minutes\\
+It stops rising at minute 4. & A steady temperature means boiling.}
+\bx{In the same table, what was the temperature at minute 3?}{
+Minute 3 is halfway between 2 and 4. & You read \emph{between} data points.\\
+Halfway from 60 to 100 is 80 $^\circ$C. & This is \emph{interpolation}.}
+\skill{Bar graphs, circle graphs and shapes of trends}
+\bfig[.4]{The graph shows the gases in dry air. How much is not nitrogen?}{
+Nitrogen: 78\% & The tallest bar\\
+$100\%-78\%=22\%$ & The whole is always 100\%.\\
+Oxygen is 21\% of that 22\%. & About 1\% is left for all the others.}{\begin{tikzpicture}\begin{axis}[ns,ybar,bar width=.7cm,width=6cm,height=4.5cm,ymin=0,ymax=92,symbolic x coords={nitrogen,oxygen,others},xtick=data,enlarge x limits=.3,ylabel={Percent},nodes near coords,every node near coord/.style={font=\scriptsize}]\addplot[draw=navy,fill=navy!30]coordinates{(nitrogen,78)(oxygen,21)(others,1)};\end{axis}\end{tikzpicture}}
+\bfig[.46]{Name the kind of link in each graph.}{
+A: both rise in step. & \emph{Direct}: double one, double the other\\
+B: one rises, the other falls. & \emph{Inverse}: double one, halve the other\\
+C: no change & One does not affect the other.}{\begin{tikzpicture}[scale=.55]\foreach\s/\t in{0/A,4/B,8/C}{\begin{scope}[shift={(\s,0)}]\draw[ar](0,0)--(3.1,0);\draw[ar](0,0)--(0,3);\node[lb]at(1.5,-.5){\t};\end{scope}}\draw[orange,very thick](0,0)--(2.6,2.6);\draw[orange,very thick,domain=.3:2.8]plot({4+\x},{.8/\x});\draw[orange,very thick](8,1.5)--(10.8,1.5);\end{tikzpicture}}
+\bx{(Exam style) Over 5 days a pond's oxygen fell from 10 to 6 units, 1 unit a day. Predict day 7. Is the prediction safe?}{
+$10-7(1)=3$ units & The trend goes on: \emph{extrapolation}.\\
+It is less safe than reading between points. & Something new may happen after day 5.}
+\skill{Reading a passage}
+\bx{``Lake R had no fish. The water had pH 4.5. Lake S, 2 km away, had many fish and pH 6.8. No one had fished in either lake.'' What does the passage support?}{
+The lake with more acid has no fish. & pH 4.5 is more acid than 6.8.\\
+It fits the idea that acid harms fish. & A test in tanks would make it stronger.\\
+It does not say where the acid came from. & Do not add facts of your own.}
+
+\world{A weather office}{cloud-with-rain}{Rain fell on 3 days: 12 mm, 0 mm and 18 mm. The next day's report says ``mean rain 10 mm a day.'' Is it right, and does it tell the whole story?}{$(12+0+18)\div 3=10$ mm, so it is right. It hides the dry day. The table tells more than the mean.}
+\storynote{William Playfair of Scotland drew early line and bar graphs in 1786 to show trade between countries.}{Scientists, news writers and doctors use the same graphs today.}
+
+\begin{practice}
+\pr{On which axis does the independent variable usually go?}{the horizontal axis}
+\pr{A line on a height--time graph is flat. What is happening to the height?}{It is not changing.}
+\pr{Which is safer: reading between data points or beyond them?}{between them}
+\pr{Dry air is 78\% nitrogen and 21\% oxygen. What percent is left?}{1\%}
+\pr{A tank warms from 20 to 50 $^\circ$C in 6 minutes at a steady rate. How many degrees each minute?}{5 $^\circ$C}
+\pr{Find the mean of 4 g, 6 g and 11 g.}{7 g}
+\pr{One amount doubles and the other is cut in half. Name the kind of link.}{inverse}
+\pr{A lake loses 2 cm of depth each day. It is 90 cm deep. How deep is it after 10 days?}{70 cm}
+\pr{Plant heights are 5, 9, 13 and 17 cm on days 1, 2, 3 and 4. What height do you expect on day 6?}{25 cm}
+\pr{Which part of a graph shows the fastest change?}{the steepest part}
+\pr{A town had 200 birds in 2010 and 150 in 2020. By what percent did the number fall?}{25\%}
+\pr{From the table, light at 30 m is closest to \qpic{\tb{|l|c|c|c|}{Depth (m)&0&10&20\\\hline Light (\%)&100&40&16}} \opts{0\%}{6\%}{16\%}{40\%}}{B. Each 10 m keeps 40\% of the light: $0.4\times 16=6.4$.}
+\pr{The number grew fastest between hours \qpic{\begin{tikzpicture}\begin{axis}[ns,width=5.6cm,height=3.7cm,xmin=0,xmax=9,ymin=0,ymax=36,xlabel={Time (hours)},ylabel={Bacteria (thousands)}]\addplot[navy,mark=*,mark size=1.4pt]coordinates{(0,1)(2,2)(4,8)(6,24)(8,30)};\end{axis}\end{tikzpicture}} \opts{0 and 2}{6 and 8}{2 and 4}{4 and 6}}{D. It rose by 16 thousand.}
+\pr{A graph of reaction time against age has points scattered with no pattern. The best conclusion is that \opts{age causes slow reactions}{age causes fast reactions}{the data show no clear link}{the test was dishonest}}{C}
+\pr{A bar graph would be the best choice to show \opts{the number of each kind of tree in a park}{a child's height each year}{the speed of a car each second}{the temperature through one day}}{A. Kinds of things need bars. Change over time needs a line.}
+\pr{The speed of an enzyme is 10 at pH 5, 40 at pH 7 and 12 at pH 9. The best pH is near \opts{5}{7}{9}{14}}{B}
+\pr{A car's distance--time graph is a straight line that slopes up. The car \opts{is slowing down}{moves at a steady speed}{is standing still}{is speeding up}}{B}
+\pr{A passage says that frogs vanished from a pond after a road was built. It gives no other facts. A careful reader concludes that \opts{cars ate the insects}{frogs do not like ponds}{the road may have harmed the frogs, but more evidence is needed}{the road killed the frogs}}{C}
+\pr{Which group gained more mass? \qpic{\tb{|l|c|c|}{Group&Start (g)&End (g)\\\hline X&50&65\\\hline Y&40&58}} \opts{X, by 7 g more}{They gained the same.}{X, by 10 g more}{Y, by 3 g more}}{D. X gained 15 g and Y gained 18 g.}
+\pr{Extrapolation means that you \opts{remove a point that looks wrong}{predict beyond the measured data}{read between two data points}{find the mean}}{B}
+\end{practice}

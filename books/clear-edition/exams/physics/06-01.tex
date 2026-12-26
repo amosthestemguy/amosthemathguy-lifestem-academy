@@ -1,0 +1,86 @@
+\input{exams/physics/phys}
+\topic{6.1}{Rotational Energy and Work}
+
+\begin{definitions}
+\defn{Rotational kinetic energy}{The energy an object has because it turns: $K_{\text{rot}}=\frac12I\omega^2$.}{}
+\defn{Work done by a torque}{Energy moved by a torque that acts through an angle: $W=\tau\,\Delta\theta$ (radians).}{}
+\defn{Total kinetic energy}{The energy of moving plus the energy of turning.}{}
+\end{definitions}
+
+\key{$$K=\tfrac12Mv_{\text{cm}}^2+\tfrac12I_{\text{cm}}\omega^2\qquad W=\tau\,\Delta\theta=\Delta K_{\text{rot}}$$ Conservation of energy works as before. Only add a bar for turning.}
+\gten
+
+\skill{Energy of turning}
+\phx{A wheel with $I=0.50$\ensuremath{\,\mathrm{kg{\cdot}m^{2}}} turns at 10\ensuremath{\,\mathrm{rad/s}}. Find its rotational kinetic energy.}{
+\leavevmode\phl{Known} & $\displaystyle I=0.50\ensuremath{\,\mathrm{kg{\cdot}m^{2}}},\ \omega=10\ensuremath{\,\mathrm{rad/s}}$ & Like mass and speed \\
+\leavevmode\phl{Law} & $\displaystyle K_{\text{rot}}=\tfrac12I\omega^2$ & $I$ for $m$, $\omega$ for $v$ \\
+\leavevmode\phl{Numbers} & $\displaystyle K_{\text{rot}}=\tfrac12(0.50)(100)=25\ensuremath{\,\mathrm{J}}$ &  \\
+\leavevmode\phl{Check} & $\displaystyle \ensuremath{\,\mathrm{kg{\cdot}m^{2}}}\cdot\ensuremath{\,\mathrm{rad^{2}/s^{2}}}=\ensuremath{\,\mathrm{J}}$ & Radians have no real unit.}
+\phx{A 2.0\ensuremath{\,\mathrm{kg}} hoop and a 2.0\ensuremath{\,\mathrm{kg}} disk ($I=\frac12MR^2$) both have radius 0.50\ensuremath{\,\mathrm{m}} and turn at 4.0\ensuremath{\,\mathrm{rad/s}}. Find each energy.}{
+\leavevmode\phl{Numbers} & $\displaystyle I_{\text{hoop}}=(2.0)(0.25)=0.50\ensuremath{\,\mathrm{kg{\cdot}m^{2}}}$ & $I=MR^2$ \\
+\leavevmode\phl{Numbers} & $\displaystyle K_{\text{hoop}}=\tfrac12(0.50)(16)=4.0\ensuremath{\,\mathrm{J}}$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle K_{\text{disk}}=\tfrac12(0.25)(16)=2.0\ensuremath{\,\mathrm{J}}$ & Half of the $I$, half of the energy \\
+\leavevmode\phl{Check} & The hoop has more. & Its mass is far from the axis, so its mass moves faster.}
+\bx{The angular velocity of a wheel is tripled. What happens to its energy?}{
+It is 9 times as large. & $\omega$ is squared.}
+
+\skill{Work by a torque}
+\phf[.34]{A torque of 3.0\ensuremath{\,\mathrm{N{\cdot}m}} turns a wheel ($I=0.40$\ensuremath{\,\mathrm{kg{\cdot}m^{2}}}) from rest through 15\ensuremath{\,\mathrm{rad}}. Find the final angular velocity.}{
+\leavevmode\phl{Known} & $\displaystyle \tau=3.0\ensuremath{\,\mathrm{N{\cdot}m}},\ \Delta\theta=15\ensuremath{\,\mathrm{rad}},\ \omega_0=0$ & Torque and angle, no time: use energy. \\
+\leavevmode\phl{Law} & $\displaystyle \tau\,\Delta\theta=\tfrac12I\omega^2$ & Work equals the gain in energy. \\
+\leavevmode\phl{Numbers} & $\displaystyle W=(3.0)(15)=45\ensuremath{\,\mathrm{J}}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \omega=\sqrt{\frac{2(45)}{0.40}}=15\ensuremath{\,\mathrm{rad/s}}$ &  \\
+\leavevmode\phl{Check} & $\displaystyle \alpha=7.5,\ \omega^2=2(7.5)(15)=225$ & Kinematics gives 15 rad/s too.}{\ebars{start}{K/0,W/4.5}{end}{K_{r}/4.5}}
+\phf[.34]{The graph shows the torque on a wheel against the angle. Find the work from 0 to 6\ensuremath{\,\mathrm{rad}}.}{
+\leavevmode\phl{Law} & $\displaystyle W=\text{area under the graph}$ & Like force and distance \\
+\leavevmode\phl{Numbers} & $\displaystyle W=\tfrac12(2)(8)+(4)(8)=40\ensuremath{\,\mathrm{J}}$ & }{\begin{tikzpicture}\begin{axis}[phy,height=3.8cm,xmin=0,xmax=6,ymin=0,ymax=10,xtick={0,2,4,6},ytick={0,4,8},xlabel={angle (rad)},ylabel={torque (N$\cdot$m)}]\addplot[draw=none,fill=navy!14]coordinates{(0,0)(2,8)(6,8)(6,0)}\closedcycle;\pl{(0,0)(2,8)(6,8)}\end{axis}\end{tikzpicture}}
+\phx{A 5.0\ensuremath{\,\mathrm{N}} pull unwinds 2.0\ensuremath{\,\mathrm{m}} of string from a wheel at rest. How much energy does the wheel get?}{
+\leavevmode\phl{Numbers} & $\displaystyle W=Fd=(5.0)(2.0)=10\ensuremath{\,\mathrm{J}}$ & You do not need $R$ or $I$. \\
+\leavevmode\phl{Check} & \pfs$\displaystyle \tau\,\Delta\theta=(FR)\left(\frac dR\right)=Fd$ & The two ways to write the work are the same.}
+\phx{A motor turns a shaft at a steady 50\ensuremath{\,\mathrm{rad/s}} with a torque of 8.0\ensuremath{\,\mathrm{N{\cdot}m}}. Find its power.}{
+\leavevmode\phl{Law} & $\displaystyle P=\tau\omega$ & Like $P=Fv$ \\
+\leavevmode\phl{Numbers} & $\displaystyle P=(8.0)(50)=400\ensuremath{\,\mathrm{W}}$ & }
+
+\skill{Conservation of energy with turning}
+\phf[.34]{A 2.0\ensuremath{\,\mathrm{kg}} block hangs from a string around a 4.0\ensuremath{\,\mathrm{kg}} disk ($I=\frac12MR^2$). It falls 1.6\ensuremath{\,\mathrm{m}} from rest. Find its speed.}{
+\leavevmode\phl{Known} & $\displaystyle m=2.0\ensuremath{\,\mathrm{kg}},\ M=4.0\ensuremath{\,\mathrm{kg}},\ h=1.6\ensuremath{\,\mathrm{m}}$ & The system is block, disk and Earth. \\
+\leavevmode\phl{Law} & $\displaystyle mgh=\tfrac12mv^2+\tfrac12I\omega^2$ & One start bar, two end bars \\
+\leavevmode\phl{Solve} & $\displaystyle \tfrac12\left(\tfrac12MR^2\right)\left(\tfrac vR\right)^2=\tfrac14Mv^2$ & Put $\omega=\frac vR$. The radius cancels. \\
+\leavevmode\phl{Numbers} & $\displaystyle 32=1.0v^2+1.0v^2$ & $(2.0)(10)(1.6)=32$ J \\
+\leavevmode\phl{Numbers} & $\displaystyle v=4.0\ensuremath{\,\mathrm{m/s}}$ &  \\
+\leavevmode\phl{Check} & $\displaystyle a=5.0,\ v^2=2(5.0)(1.6)=16$ & It agrees with the second law in topic 5.5.}{\ebars{start}{K/0,U_g/5}{end}{K_{m}/2.5,K_{r}/2.5,U_g/0}}
+\phf[.34]{An even rod of length 1.2\ensuremath{\,\mathrm{m}} stands on a hinge and falls over ($I=\frac13ML^2$). Find $\omega$ as it hits the floor.}{
+\leavevmode\phl{Law} & $\displaystyle Mg\,\tfrac L2=\tfrac12\left(\tfrac13ML^2\right)\omega^2$ & The center of mass falls $\frac L2$. \\
+\leavevmode\phl{Solve} & \pfs$\displaystyle \omega=\sqrt{\frac{3g}{L}}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \omega=\sqrt{\frac{30}{1.2}}=5.0\ensuremath{\,\mathrm{rad/s}}$ & }{\begin{tikzpicture}[scale=.8]\grd{-.5}{3}{0}\draw[bk](-.07,0)rectangle(.07,2.6);\fill[orange](0,1.3)circle(.08);\draw[bk,opacity=.45](0,.02)rectangle(2.6,.16);\draw[-Stealth,side](.4,2.5)arc(80:15:2.5);\draw[dm](-.35,0)--node[left]{\scriptsize $\frac L2$}(-.35,1.3);\end{tikzpicture}}
+\bx{(Exam style) The same block falls the same distance from a string around a disk or a hoop of equal $M$ and $R$. In which case is the block faster?}{
+With the disk & The hoop takes a larger part of the energy, because its $I$ is larger. \\
+The total energy is the same: $mgh$. & Only the way it is shared is different.}
+
+\world{Munich, Germany}{battery}{A flywheel stores energy by spinning. One has $I=2.0$ kg$\cdot$m$^2$ and turns at 3000 rad/s. How much energy does it hold? For how long can it give 50 kW?}{$K=\frac12(2.0)(3000)^2=9.0\times10^6$ J. $t=\frac{9.0\times10^6}{50\,000}=180$ s.}
+\storynote{Potters have used heavy turning wheels for over 5000 years. The heavy wheel stores energy from each push and keeps the clay turning at a nearly steady rate.}{Some data centers use spinning wheels to keep computers running for the first seconds after the power fails.}
+
+\begin{practice}
+\pr{Find $K_{\text{rot}}$ for $I=2.0$ kg$\cdot$m$^2$ and $\omega=3.0$ rad/s.}{9.0 J}
+\pr{A wheel with $I=0.10$ kg$\cdot$m$^2$ has 20 J. Find $\omega$.}{20 rad/s}
+\pr{A 4.0 kg disk with $R=0.50$ m turns at 6.0 rad/s ($I=\frac12MR^2$). Find its energy.}{9.0 J}
+\pr{A torque of 5.0 N$\cdot$m acts through 8.0 rad. Find the work.}{40 J}
+\pr{The work in problem 4 acts on a wheel at rest with $I=0.20$ kg$\cdot$m$^2$. Find $\omega$.}{20 rad/s}
+\pr{A wheel with 90 J of energy stops in 30 rad. Find the friction torque.}{3.0 N$\cdot$m}
+\pr{An engine turns at 200 rad/s with a torque of 150 N$\cdot$m. Find its power.}{30 000 W}
+\pr{A 12 N force pulls 1.5 m of string off a wheel at rest. $I=0.090$ kg$\cdot$m$^2$. Find $\omega$.}{20 rad/s}
+\pr{A 3.0 kg block falls 1.0 m from rest on a string around a disk with $M=6.0$ kg. ($I=\frac12MR^2$) Find $v$.}{3.2 m/s}
+\pr{Find the kinetic energy of the disk alone in problem 9.}{15 J}
+\pr{Two 1.0 kg balls on a light rod, each 0.30 m from the axis, turn at 10 rad/s. Find the energy.}{9.0 J}
+\pr{A rod with $L=0.75$ m is hinged at one end and let go from level. Find $\omega$ at the lowest point. ($I=\frac13ML^2$)}{6.3 rad/s}
+\pr{How fast does the free end of the rod in problem 12 move at the lowest point?}{4.7 m/s}
+\pr{A grinding wheel slows from 100 to 50 rad/s. What part of its energy is lost?}{$\frac34$}
+\pr{A disk and a hoop with equal $M$, $R$ and $\omega$ turn about their centers. The energy of the disk is \opts{equal to that of the hoop}{twice that of the hoop}{one fourth that of the hoop}{half that of the hoop}}{D}
+\pr{The area under a graph of torque against angle is \opts{work}{power}{angular acceleration}{angular momentum}}{A}
+\pr{A torque $\tau$ turns a wheel through $\Delta\theta$ from rest, and it reaches $\omega$. To reach $2\omega$ from rest with the same torque, the angle must be \opts{$8\Delta\theta$}{$4\Delta\theta$}{$\sqrt2\,\Delta\theta$}{$2\Delta\theta$}}{B}
+\pr{A block falls on a string that unwinds from a massive pulley. The lost $U_g$ is \opts{equal to the block's kinetic energy}{less than the block's kinetic energy}{more than the block's kinetic energy}{zero}}{C. The pulley takes a part.}
+\pr{A wheel has $I=4$ kg$\cdot$m$^2$. A constant torque of 2 N$\cdot$m acts for 9 rad from rest. Then $\omega$ is \opts{3 rad/s}{4.5 rad/s}{9 rad/s}{18 rad/s}}{A. $18=\frac12(4)\omega^2$}
+\pr{Two masses on a turning light rod are moved to twice the distance from the axis. A motor keeps $\omega$ the same. The kinetic energy is \opts{the same}{half as large}{2 times as large}{4 times as large}}{D}
+\pr{A ball rolls along the floor. Its kinetic energy is \opts{$\frac12I\omega^2$ only}{$\frac12Mv^2+\frac12I\omega^2$}{$\frac12Mv^2$ only}{zero, because friction acts}}{B}
+\pr{A string pulls with the same force over the same length on two wheels at rest, $I$ and $2I$. Which is true at the end? \opts{Both have the same $\omega$.}{The wheel with $I$ has more energy.}{Both have the same kinetic energy.}{The wheel with $2I$ has more energy.}}{C. $W=Fd$ is the same.}
+\end{practice}

@@ -1,0 +1,109 @@
+T 3.4 | Conservation of Energy
+D Mechanical energy ($E$) | The kinetic energy plus all the potential energy of a system: $E=K+U$.
+D Conserved | The total stays the same as time passes.
+D Energy bar chart | A picture with one bar for each kind of energy, at the start and at the end.
+D Thermal energy | Energy spread among the particles of warm objects. Friction makes it.
+KEY If only gravity and springs do work, $K_1+U_1=K_2+U_2$. If friction acts, some mechanical energy becomes thermal energy: $$K_1+U_1=K_2+U_2+F_fd$$ Energy is never destroyed. It changes form.
+G
+S No friction: gravity
+E A 2.0 [kg] ball falls from rest from 5.0 [m]. Find its speed just before it lands.
+ k y_1=5.0 [m],\ v_1=0,\ y_2=0 | Choose the ground as zero.
+ l U_1=K_2 | At the start all the energy is $U_g$. At the end it is all $K$.
+ s mgy_1=\tfrac12mv^2\ \Rightarrow\ v=\sqrt{2gy_1} | The mass cancels.
+ n v=\sqrt{2(10)(5.0)}=10 [m/s] |
+ c "Start 100 J. End $\frac12(2.0)(100)=100$ J. | The bars have the same total height.
+ P \ebars{start}{K/0,U_g/5}{end}{K/5,U_g/0}
+= sqrt(100) = 10 ; 20*5 = 100
+E A cart rolls from rest at a height of 8.0 [m] down a smooth track, then up to a hill 3.0 [m] high. Find its speed at the top of the hill.
+ k y_1=8.0 [m],\ y_2=3.0 [m],\ v_1=0 | At the end there is some $K$ and some $U_g$.
+ l mgy_1=\tfrac12mv^2+mgy_2 | Write one term for each bar.
+ s v=\sqrt{2g(y_1-y_2)} | Only the drop in height matters, not the shape of the track.
+ n v=\sqrt{2(10)(5.0)}=10 [m/s] |
+ c "drop of 5.0 m | The same speed as a 5.0 m fall
+ P \begin{tikzpicture}[scale=.42]\draw[thick,navy](0,8)..controls(1.5,8)and(1.8,0)..(3.6,0)..controls(5.2,0)and(5,3)..(6.5,3)..controls(7.6,3)and(7.6,1.6)..(8.6,1.4);\draw[side,dashed](-.4,0)--(8.8,0);\fill[orange](0.1,8.3)circle(.3);\fill[orange](6.5,3.3)circle(.3);\draw[dm](-.5,0)--node[left]{\scriptsize 8.0}(-.5,8);\draw[dm](6.5,0)--node[right]{\scriptsize 3.0}(6.5,2.9);\draw[var](6.9,3.3)--(8.6,3.3)node[above]{\scriptsize $v$};\end{tikzpicture}
+= sqrt(100) = 10
+E A 0.50 [m] pendulum is let go from rest with the string level. Find the speed at the bottom.
+ l mgL=\tfrac12mv^2 | It drops by the length of the string. The tension does no work.
+ n v=\sqrt{2(10)(0.50)}=3.2 [m/s] |
+= sqrt(10) = 3.2
+S No friction: springs
+E A spring ($k=200$ [N/m]) is squeezed 0.10 [m] and pushes a 0.50 [kg] cart on a smooth level track. Find the cart's speed.
+ k k=200 [N/m],\ \Delta x=0.10 [m],\ m=0.50 [kg] | All the energy starts in the spring.
+ l \tfrac12k(\Delta x)^2=\tfrac12mv^2 | $U_s$ becomes $K$.
+ s v=\Delta x\sqrt{\frac km} | The halves cancel.
+ n v=0.10\sqrt{\frac{200}{0.50}}=2.0 [m/s] | $\sqrt{400}=20$
+ c "1.0 J and $\frac12(0.50)(4.0)=1.0$ J | The two bars match.
+ P \ebars{start}{K/0,U_s/4}{end}{K/4,U_s/0}
+= .1*20 = 2.0 ; 100*.01 = 1.0
+E The same spring now points straight up and shoots a 0.020 [kg] ball. How high above the start does the ball go?
+ l \tfrac12k(\Delta x)^2=mgh | At the start $U_s$. At the top $U_g$. $K=0$ at both.
+ n h=\frac{1.0}{(0.020)(10)}=5.0 [m] | You do not need the speed in the middle.
+= 1/.2 = 5.0
+S With friction
+E A 4.0 [kg] box slides from rest down a rough ramp 3.0 [m] high. At the bottom it moves at 6.0 [m/s]. How much energy became thermal?
+ k y_1=3.0 [m],\ v_2=6.0 [m/s],\ m=4.0 [kg] |
+ l mgy_1=\tfrac12mv^2+E_{\text{th}} | One more bar at the end
+ n 120=72+E_{\text{th}} | $\frac12(4.0)(36)=72$
+ n E_{\text{th}}=48 [J] |
+ c "Smooth ramp: 7.7 m/s | 6.0 m/s is less. Good.
+ P \ebars{start}{K/0,U_g/5}{end}{K/3,U_g/0,E_{th}/2}
+= 40*3 = 120 ; 2*36 = 72 ; 120-72 = 48 ; sqrt(60) = 7.7
+E The ramp in the last example is 6.0 [m] long. Find the friction force.
+ l E_{\text{th}}=F_fd | Use the distance along the \emph{path}.
+ n F_f=\frac{48}{6.0}=8.0 [N] |
+= 48/6 = 8.0
+E A 2.0 [kg] block at 5.0 [m/s] slides 3.0 [m] across a floor with $\mu_k=0.25$, then hits a spring with $k=80$ [N/m]. The floor under the spring is smooth. How far does the spring squeeze?
+ l \tfrac12mv^2=\mu_kmgd+\tfrac12k(\Delta x)^2 | Start: $K$. End: thermal and spring energy
+ n 25=15+40(\Delta x)^2 | $(0.25)(20)(3.0)=15$ J
+ n \Delta x=\sqrt{0.25}=0.50 [m] |
+ P (.36) \begin{tikzpicture}[scale=.8]\grd{0}{5}{0}\blk{.4}{0}{.6}{.5}{}\draw[var](.7,.7)--(1.5,.7)node[above]{\scriptsize 5.0};\draw[line width=2.4pt,side](1.1,-.02)--(2.8,-.02);\node[below,font=\scriptsize]at(1.95,-.15){rough, 3.0 m};\spr{3.4}{5}{.25}\draw[thick,navy](5,0)--(5,.8);\end{tikzpicture}
+= .25*20*3 = 15 ; sqrt(10/40) = 0.50
+S Choose the system, then draw the bars
+E A 60 [kg] student climbs a rope at a steady speed. Where does the energy come from?
+ t System: student and Earth. $U_g$ grows, $K$ does not. | No outside object gives this energy.
+ t It comes from food energy in the muscles. | Chemical energy becomes $U_g$ and thermal energy.
+E An outside force does work on a system. What changes in the equation?
+ l K_1+U_1+W_{\text{ext}}=K_2+U_2+E_{\text{th}} | Work from outside adds energy. This is the full law.
+E (Exam style) Two smooth slides start at the same height and end at the ground. Slide 1 is steep and slide 2 is gentle. Compare the final speeds and the times.
+ t The final speeds are equal. | The same drop gives the same $K$.
+ t Slide 1 takes less time. | It has a larger acceleration and a shorter path.
+W Ohio, USA | ferris-wheel | A roller coaster of mass 500 kg starts from rest 40 m above the ground. At the bottom it moves at 26 m/s. What percent of the energy became thermal energy or sound? | Start: $(500)(10)(40)=200\,000$ J. End: $\frac12(500)(26)^2=169\,000$ J. Lost to other forms: $31\,000$ J, about 16\%.
+= 250*676 = 169000 ; 31/200*100 = #15.5
+H In the 1840s three people reached the law of conservation of energy by different roads: Julius Mayer, a ship's doctor, James Joule, who measured heat, and Hermann von Helmholtz, who studied muscles. All were still young. | Electric cars turn some of their kinetic energy back into battery energy when they slow down.
+Q A ball falls from rest from 20 m. Find its speed just before it lands. | 20 m/s
+= sqrt(400) = 20
+Q A skater rolls from rest down a smooth ramp 1.8 m high. Find the final speed. | 6.0 m/s
+= sqrt(36) = 6.0
+Q A ball is thrown up at 8.0 m/s. Use energy to find how high it goes. | 3.2 m
+= 64/20 = 3.2
+Q A sled at 4.0 m/s goes down a smooth hill 6.0 m high. Find its final speed. | 11.7 m/s
+= sqrt(16+120) = 11.7
+Q A pendulum swings through its lowest point at 2.0 m/s. How high does it rise? | 0.20 m
+= 4/20 = 0.20
+Q A spring ($k=450$ N/m) squeezed 0.20 m pushes a 2.0 kg cart. Find its speed. | 3.0 m/s
+= .2*15 = 3.0
+Q A 3.0 kg block at 2.0 m/s hits a spring on a smooth floor with $k=1200$ N/m. How far does it squeeze the spring? | 0.10 m
+= sqrt(12/1200) = 0.10
+Q A 10 kg box slides from rest down a rough hill 5.0 m high and reaches 8.0 m/s. Find the thermal energy. | 180 J
+= 500-320 = 180
+Q The path in problem 8 is 12 m long. Find the friction. | 15 N
+= 180/12 = 15
+Q A 0.20 kg ball dropped from 2.0 m bounces to 1.5 m. How much mechanical energy is lost? | 1.0 J
+= 2*.5 = 1.0
+Q A 5.0 kg block at 6.0 m/s slides up a smooth ramp. How high does it go? | 1.8 m
+= 36/20 = 1.8
+Q A 50 kg child slides from rest down a 3.0 m high slide with 500 J of thermal energy made. Find the final speed. | 6.3 m/s
+= sqrt(1000*2/50) = 6.3
+Q A crane does 9000 J of work on a 200 kg load at rest and lifts it 4.0 m. Find the load's final kinetic energy. | 1000 J
+= 9000-8000 = 1000
+Q A coaster car starts from rest at height $h$ and goes through a loop of radius 10 m. Its speed at the top of the loop must be at least 10 m/s. Find the least $h$ (no friction). | 25 m
+= 20+100/20 = 25
+M A ball falls from rest from height $h$. At height $\frac h2$ its kinetic energy is | half of its final kinetic energy | one fourth of its final kinetic energy | equal to its final kinetic energy | twice its potential energy |
+M A 1 kg ball and a 2 kg ball slide from rest down the same smooth ramp. At the bottom | they have the same speed | the 2 kg ball is faster | the 1 kg ball is faster | they have the same kinetic energy |
+M A cart rolls down a smooth hill of height $h$ and reaches speed $v$. To reach $2v$ from rest, the hill must be | $4h$ | $2h$ | $\sqrt2\,h$ | $8h$ |
+M A block slides down a rough ramp at a steady speed. For the block-Earth system, the lost $U_g$ becomes | thermal energy | kinetic energy | spring energy | nothing: energy is destroyed |
+M A bar chart shows, at the start, $K=2$ and $U_g=6$ and, at the end, $K=5$ and $U_g=0$. The thermal energy is | 3 | 8 | 1 | 0 |
+= 8-5 = 3
+M A pendulum is let go from rest at height $h$ above its lowest point. With no air resistance, on the other side it rises to | $h$ | less than $h$ | more than $h$ | $\frac h2$ |
+M Balls 1, 2 and 3 are thrown from a roof at the same speed: up, level and down. Air resistance is small. Just before landing | all have the same speed | ball 1 is fastest | ball 3 is fastest | ball 2 is slowest | The same drop, the same start $K$
+M A spring shoots a ball straight up to height $h$. The spring is squeezed twice as far. The ball now goes up to | $4h$ | $2h$ | $h$ | $\sqrt2\,h$ | $U_s$ is 4 times as large.

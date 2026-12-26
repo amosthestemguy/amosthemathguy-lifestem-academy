@@ -1,0 +1,108 @@
+\chap[Geometry]{6}{Similarity}
+\topic{78}{Ratios, Proportions, and the Geometric Mean}
+
+\begin{definitions}
+\defn{Ratio}{``A ratio is a sort of relation in respect of size between two magnitudes of the same kind.''}{Euclid, \emph{Elements}, Book V, Def.~3}
+\plain{a ratio compares two quantities by division. We write $a:b$ or $\frac ab$, with $b\neq 0$ and the same units.}
+\defn{Proportion}{``An equation of two ratios.''}{Archimedes Standards}
+\defn{Extremes and means}{In \rule[-10pt]{0pt}{25pt}$\dfrac ab=\dfrac cd$, the extremes are $a$ and $d$. The means are $b$ and $c$.}{}
+\defn{Geometric mean}{The geometric mean of two positive numbers $a$ and $b$ is the positive number $x$ with \rule[-10pt]{0pt}{25pt}$\dfrac ax=\dfrac xb$, so $x=\sqrt{ab}$.}{}
+\end{definitions}
+
+\key{In every proportion, ``the product of the extremes is equal to the product of the means.'' {\footnotesize\color{side}(Euler, \emph{Elements of Algebra}, Part I, Art.~463)}
+\[\frac ab=\frac cd\quad\longrightarrow\quad ad=bc\qquad\text{(cross multiply)}\]}
+
+\skill{Simplifying a ratio}
+\ex{Simplify $18:24$.}{
+\tfrac{18}{24}=\tfrac{18\div 6}{24\div 6}=\tfrac34 & Divide both by the greatest common factor, 6.\\
+3:4 & Write it as a ratio.}
+\ex{Simplify $2\text{ ft}:8\text{ in}$.}{
+24\text{ in}:8\text{ in} & Same units first: $2\times12=24$ in.\\
+3:1 & Divide both by 8.}
+\ex{Simplify $45\text{ cm}:1.2\text{ m}$.}{
+45\text{ cm}:120\text{ cm}\;\longrightarrow\;3:8 & $1.2\times100=120$ cm. Divide both by 15.}
+\ex{Simplify $3\text{ min}:45\text{ s}$.}{
+180\text{ s}:45\text{ s}\;\longrightarrow\;4:1 & $3\times60=180$ s. Divide both by 45.}
+\ex{A student simplifies $2\text{ m}:50\text{ cm}$ and gets $1:25$. What is wrong?}{
+\text{The student divided 2 and 50 by 2.} & The units are not the same.\\
+200\text{ cm}:50\text{ cm}\;\longrightarrow\;4:1 & $2\times100=200$ cm. Divide both by 50.}
+\ex{A class has 12 girls and 18 boys. Find the ratio of girls to all students.}{
+12:(12+18)=12:30=2:5 & Add to find all students. Divide both by 6.}
+
+\skill{Solving a proportion}
+\ex{Solve \rule[-10pt]{0pt}{25pt}$\dfrac x6=\dfrac{10}{15}$.}{
+15x=6(10) & Cross multiply.\\
+15x=60 & Then divide by 15.\\
+x=4 & Divide by 15.}
+\ex{Solve \rule[-10pt]{0pt}{25pt}$\dfrac38=\dfrac x{20}$.}{
+8x=60\;\longrightarrow\;x=7.5 & $3(20)=60$}
+\ex{Solve \rule[-10pt]{0pt}{25pt}$\dfrac{x}{x+4}=\dfrac37$.}{
+7x=3(x+4) & Use parentheses.\\
+7x=3x+12,\quad 4x=12,\quad x=3 & }
+\ex{Solve \rule[-10pt]{0pt}{25pt}$\dfrac{x+4}{9}=\dfrac{x-1}{6}$.}{
+6(x+4)=9(x-1) & \\
+6x+24=9x-9 & Multiply.\\
+33=3x,\quad x=11 & Subtract $6x$. Add 9.}
+
+\skill{Sharing in a ratio}
+\key{Write the parts as $2x$, $3x$, $4x$. Add them. Set the sum equal to the total.}
+\ex{The angles of a triangle are in the ratio $2:3:4$. Find each angle.}{
+2x+3x+4x=180 & The angles add to $180^\circ$.\\
+9x=180,\quad x=20 & Divide by 9.\\
+2(20),\ 3(20),\ 4(20) & Put $x$ back.\\
+40^\circ,\ 60^\circ,\ 80^\circ & Check: $40+60+80=180$}
+\ex{The sides of a triangle are in the ratio $3:4:5$. The perimeter is 60 cm. Find the sides.}{
+3x+4x+5x=60,\quad x=5 & $12x=60$\\
+15\text{ cm},\ 20\text{ cm},\ 25\text{ cm} & $3(5)$, $4(5)$, $5(5)$}
+\ex{The length and width of a rectangle are in the ratio $5:3$. The perimeter is 64 cm. Find the length and width.}{
+2(5x)+2(3x)=64,\quad x=4 & $16x=64$\\
+20\text{ cm by }12\text{ cm} & }
+
+\skill{Geometric mean}
+\ex{Find the geometric mean of 4 and 9.}{
+\rule[-10pt]{0pt}{27pt}\frac4x=\frac x9 & Definition\\
+x^2=36 & Cross multiply.\\
+x=6 & Use the positive square root.}
+\ex{Find the geometric mean of 8 and 18.}{
+x=\sqrt{8\cdot 18}=\sqrt{144}=12 & $x=\sqrt{ab}$}
+\ex{Find the geometric mean of 5 and 15.}{
+x=\sqrt{5\cdot 15}=\sqrt{75}=5\sqrt3 & $75=25\cdot3$}
+\exfig{The altitude to the hypotenuse of a right triangle is the geometric mean of the two parts of the hypotenuse. Find $h$.}{
+h=\sqrt{5\cdot20} & Geometric mean of 5 and 20\\
+h=\sqrt{100}=10 & }{
+\begin{tikzpicture}
+\draw[thick,navy] (0.92,1.84)--(0,0)--(4.6,0)--cycle;
+\draw[thick,orange] (0.92,1.84)--(0.92,0);
+\draw[side] (0.83,1.66)--(1.01,1.57)--(1.1,1.75);
+\draw[side] (0.92,0.2)--(1.12,0.2)--(1.12,0);
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (0.46,0) {$5$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (2.76,0) {$20$};
+\node[font=\footnotesize,anchor=west,inner sep=2.5pt] at (0.92,0.7) {$h$};
+\end{tikzpicture}}
+
+\story{vol3/13-078}{Volume 3, entry 78}
+\begin{practice}
+\pr{Simplify $20:35$.}{$4:7$}
+\pr{Simplify $3\text{ ft}:9\text{ in}$.}{$4:1$}
+\pr{Solve \rule[-10pt]{0pt}{25pt}$\dfrac x9=\dfrac{8}{12}$.}{$x=6$}
+\pr{Solve \rule[-10pt]{0pt}{25pt}$\dfrac{5}{8}=\dfrac{x}{12}$.}{$x=7.5$}
+\pr{Solve \rule[-10pt]{0pt}{25pt}$\dfrac{x}{x+6}=\dfrac25$.}{$x=4$}
+\pr{Solve \rule[-10pt]{0pt}{25pt}$\dfrac{x+2}{10}=\dfrac{x-1}{4}$.}{$x=3$}
+\pr{The angles of a triangle are in the ratio $1:2:3$. Find each angle.}{$30^\circ$, $60^\circ$, $90^\circ$}
+\pr{The sides of a triangle are in the ratio $4:5:7$. The perimeter is 48 in. Find the sides.}{12 in, 15 in, 21 in}
+\pr{The length and width of a rectangle are in the ratio $7:2$. The perimeter is 54 m. Find the length and width.}{21 m by 6 m}
+\pr{Find the geometric mean of 2 and 8.}{4}
+\pr{Find the geometric mean of 3 and 12.}{6}
+\pr{Find the geometric mean of 6 and 15.}{$3\sqrt{10}$}
+\pr{Find $h$.\par\smallskip{\centering
+\begin{tikzpicture}
+\draw[thick,navy] (0.8,1.6)--(0,0)--(4,0)--cycle;
+\draw[thick,orange] (0.8,1.6)--(0.8,0);
+\draw[side] (0.71,1.42)--(0.89,1.33)--(0.98,1.51);
+\draw[side] (0.8,0.2)--(1,0.2)--(1,0);
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (0.4,0) {$4$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (2.4,0) {$16$};
+\node[font=\footnotesize,anchor=west,inner sep=2.5pt] at (0.8,0.61) {$h$};
+\end{tikzpicture}\par}}{8}
+\pr{10 is the geometric mean of 4 and $x$. Find $x$.}{$x=25$}
+\end{practice}

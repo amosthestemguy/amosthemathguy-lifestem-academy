@@ -1,0 +1,89 @@
+\chap[Precalculus]{6}{Further Applications of Trigonometry}
+\topic{31}{Non-right Triangles: Law of Sines}
+
+\begin{definitions}
+\defn{Triangle}{``A 2-dimensional polygon with three sides.''}{Archimedes Standards}
+\defn{Oblique triangle}{A triangle with no right angle. Side $a$ is across from angle $A$, side $b$ from angle $B$, side $c$ from angle $C$.}{}
+\defn{Obtuse angle}{``An obtuse angle is an angle greater than a right angle.''}{Euclid, \emph{Elements}, Book I, Def.~11}
+\plain{more than $90^\circ$ (and less than $180^\circ$).}
+\defn{Acute angle}{``An acute angle is an angle less than a right angle.''}{Euclid, \emph{Elements}, Book I, Def.~12}
+\end{definitions}
+
+\key{\textbf{Law of Sines:} \; $\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}$ \quad and \quad $A+B+C=180^\circ$.\\[3pt]
+Find one full pair (a side and the angle across from it). Use that pair to find the rest.}
+
+\skill{Two angles and a side}
+\exfig{In $\triangle ABC$, $A=40^\circ$, $B=60^\circ$, $a=10$. Solve the triangle. Round to hundredths.}{
+C=180^\circ-40^\circ-60^\circ=80^\circ & The angles add to $180^\circ$.\\
+\dfrac{b}{\sin 60^\circ}=\dfrac{10}{\sin 40^\circ} \rule[-11pt]{0pt}{28pt}& The full pair is $a$ and $A$.\\
+b=\dfrac{10\sin 60^\circ}{\sin 40^\circ}\approx 13.47 \rule[-11pt]{0pt}{28pt}& Multiply by $\sin 60^\circ$.\\
+c=\dfrac{10\sin 80^\circ}{\sin 40^\circ}\approx 15.32 \rule[-11pt]{0pt}{28pt}& Same pair, now with $C$.}{\begin{tikzpicture}[font=\footnotesize,line join=round]\coordinate (A) at (0,0);\coordinate (B) at (4.6,0);\coordinate (C) at (3.0988,2.6002);\pic["$40^\circ$"{text=orange,font=\scriptsize},draw=orange,angle radius=4.2mm,angle eccentricity=2.35]{angle=B--A--C};\pic["$60^\circ$"{text=orange,font=\scriptsize},draw=orange,angle radius=4.2mm,angle eccentricity=1.9]{angle=C--B--A};\draw[navy,thick] (A)--(B)--(C)--cycle;\node at (-0.2274,-0.0768) {$A$};\node at (4.8208,-0.0941) {$B$};\node at (3.1693,2.8296) {$C$};\node[anchor=south west,inner sep=2pt] at (3.8754,1.3151) {$10$};\node[anchor=south east,inner sep=2pt] at (1.5301,1.3231) {$b$};\node[anchor=north,inner sep=2pt] at (2.3,-0.03) {$c$};\end{tikzpicture}}
+\ex{In $\triangle ABC$, $A=52^\circ$, $B=61^\circ$, $a=14$. Solve the triangle.}{
+C=180^\circ-52^\circ-61^\circ=67^\circ & Third angle first.\\
+b=\dfrac{14\sin 61^\circ}{\sin 52^\circ}\approx 15.54 \rule[-11pt]{0pt}{28pt}& Pair: $14$ and $52^\circ$\\
+c=\dfrac{14\sin 67^\circ}{\sin 52^\circ}\approx 16.35 \rule[-11pt]{0pt}{28pt}& Same pair.}
+\exfig{In $\triangle ABC$, $A=50^\circ$, $B=70^\circ$, $c=20$. Solve the triangle.}{
+C=180^\circ-50^\circ-70^\circ=60^\circ & Now $c$ and $C$ are a pair.\\
+a=\dfrac{20\sin 50^\circ}{\sin 60^\circ}\approx 17.69 \rule[-11pt]{0pt}{28pt}& Pair: $20$ and $60^\circ$\\
+b=\dfrac{20\sin 70^\circ}{\sin 60^\circ}\approx 21.70 \rule[-11pt]{0pt}{28pt}& Same pair.}{\begin{tikzpicture}[font=\footnotesize,line join=round]\coordinate (A) at (0,0);\coordinate (B) at (3.4889,0);\coordinate (C) at (2.4334,2.9);\pic["$50^\circ$"{text=orange,font=\scriptsize},draw=orange,angle radius=4.2mm,angle eccentricity=1.9]{angle=B--A--C};\pic["$70^\circ$"{text=orange,font=\scriptsize},draw=orange,angle radius=4.2mm,angle eccentricity=1.9]{angle=C--B--A};\draw[navy,thick] (A)--(B)--(C)--cycle;\node at (-0.2155,-0.1055) {$A$};\node at (3.6912,-0.1291) {$B$};\node at (2.4888,3.1335) {$C$};\node[anchor=west,inner sep=2pt] at (2.9893,1.4603) {$a$};\node[anchor=south east,inner sep=2pt] at (1.1937,1.4693) {$b$};\node[anchor=north,inner sep=2pt] at (1.7445,-0.03) {$20$};\end{tikzpicture}}
+\exfig{In $\triangle ABC$, $B=110^\circ$, $C=30^\circ$, $b=18$. Solve the triangle.}{
+A=180^\circ-110^\circ-30^\circ=40^\circ & An obtuse angle works the same way.\\
+a=\dfrac{18\sin 40^\circ}{\sin 110^\circ}\approx 12.31 \rule[-11pt]{0pt}{28pt}& Pair: $18$ and $110^\circ$\\
+c=\dfrac{18\sin 30^\circ}{\sin 110^\circ}\approx 9.58 \rule[-11pt]{0pt}{28pt}& Same pair.}{\begin{tikzpicture}[font=\footnotesize,line join=round]\coordinate (A) at (0,0);\coordinate (B) at (2.6489,0);\coordinate (C) at (3.8133,3.2);\pic["$110^\circ$"{text=orange,font=\scriptsize},draw=orange,angle radius=4.2mm,angle eccentricity=1.9]{angle=C--B--A};\pic["$30^\circ$"{text=orange,font=\scriptsize},draw=orange,angle radius=4.2mm,angle eccentricity=2.7]{angle=A--C--B};\draw[navy,thick] (A)--(B)--(C)--cycle;\node at (-0.2151,-0.1065) {$A$};\node at (2.7499,-0.2177) {$B$};\node at (3.9606,3.3894) {$C$};\node[anchor=west,inner sep=2pt] at (3.2593,1.5897) {$a$};\node[anchor=south east,inner sep=2pt] at (1.8873,1.623) {$18$};\node[anchor=north,inner sep=2pt] at (1.3244,-0.03) {$c$};\end{tikzpicture}}
+\ex{You stand at $A$, a friend at $B$, 100 m apart. A tree $C$ is across the river. $A=70^\circ$ and $B=50^\circ$. How far is the tree from you?}{
+C=180^\circ-70^\circ-50^\circ=60^\circ & Now $c=100$ and $C$ are a pair.\\
+b=\dfrac{100\sin 50^\circ}{\sin 60^\circ}\approx 88.46\text{ m} \rule[-11pt]{0pt}{28pt}& Side $AC$ is $b$, across from $B$.}
+
+\skill{Two sides and an angle not between them (SSA)}
+\key{SSA can give two triangles, one, or none. Find $\sin B=\dfrac{b\sin A}{a}$.\\[2pt]
+\textbf{More than 1:} no triangle. \; \textbf{Otherwise:} $B_1=\sin^{-1}(\ldots)$ and $B_2=180^\circ-B_1$. Keep each $B$ only if $A+B<180^\circ$.}
+\exfig{In $\triangle ABC$, $a=8$, $b=10$, $A=35^\circ$. Solve the triangle.}{
+\sin B=\dfrac{10\sin 35^\circ}{8}\approx 0.7170 \rule[-11pt]{0pt}{28pt}& Less than 1.\\
+B_1\approx 45.8^\circ & From $\sin^{-1}$\\
+B_2\approx 180^\circ-45.8^\circ=134.2^\circ & Same sine.\\
+35^\circ+134.2^\circ=169.2^\circ<180^\circ & Both work: \textbf{two triangles}.\\
+C_1\approx 99.2^\circ,\; c_1\approx 13.8 \rule[-11pt]{0pt}{28pt}& $c=\dfrac{8\sin C}{\sin 35^\circ}$\\
+C_2\approx 10.8^\circ,\; c_2\approx 2.6 & Same formula.}{\begin{tikzpicture}[font=\footnotesize,line join=round]\coordinate (A) at (0,0);\coordinate (B) at (4.6,0);\coordinate (C) at (2.7368,1.9164);\pic["$35^\circ$"{text=orange,font=\scriptsize},draw=orange,angle radius=4.2mm,angle eccentricity=2.35]{angle=B--A--C};\pic["$45.8^\circ$"{text=orange,font=\scriptsize},draw=orange,angle radius=4.2mm,angle eccentricity=2.35]{angle=C--B--A};\draw[navy,thick] (A)--(B)--(C)--cycle;\node at (-0.2322,-0.0607) {$A$};\node at (4.8301,-0.0682) {$B$};\node at (2.7901,2.1504) {$C$};\node[anchor=south west,inner sep=2pt] at (3.6899,0.9791) {$8$};\node[anchor=south east,inner sep=2pt] at (1.3512,0.9828) {$10$};\node[anchor=north,inner sep=2pt] at (2.3,-0.03) {$c$};\end{tikzpicture}\par\medskip \begin{tikzpicture}[font=\footnotesize,line join=round]\coordinate (A) at (0,0);\coordinate (B) at (1.1396,0);\coordinate (C) at (3.5695,2.5);\pic["~"{text=orange,font=\scriptsize},draw=orange,angle radius=4.2mm,angle eccentricity=1.9]{angle=C--B--A};\draw[navy,thick] (A)--(B)--(C)--cycle;\node at (-0.212,-0.1125) {$A$};\node at (1.0295,-0.2133) {$B$};\node at (3.7539,2.6537) {$C$};\node[anchor=north,inner sep=2pt] at (2.3761,1.2291) {$8$};\node[anchor=south east,inner sep=2pt] at (1.7675,1.2746) {$10$};\node[anchor=north,inner sep=2pt] at (0.5698,-0.03) {$c$};\end{tikzpicture}}
+\ex{In $\triangle ABC$, $a=15$, $b=10$, $A=50^\circ$. How many triangles? Find $B$.}{
+\sin B=\dfrac{10\sin 50^\circ}{15}\approx 0.5107 \rule[-11pt]{0pt}{28pt}& Less than 1.\\
+B_1\approx 30.7^\circ,\quad B_2\approx 149.3^\circ & Test both.\\
+50^\circ+149.3^\circ=199.3^\circ>180^\circ & $B_2$ fails: \textbf{one triangle}, $B\approx 30.7^\circ$}
+\ex{In $\triangle ABC$, $a=5$, $b=12$, $A=35^\circ$. How many triangles?}{
+\sin B=\dfrac{12\sin 35^\circ}{5}\approx 1.377 \rule[-11pt]{0pt}{28pt}& No sine is more than 1: \textbf{no triangle}.}
+\ex{In $\triangle ABC$, $a=5$, $b=10$, $A=30^\circ$. How many triangles?}{
+\sin B=\dfrac{10\cdot\frac12}{5}=1 \;\longrightarrow\; B=90^\circ \rule[-11pt]{0pt}{28pt}& $180^\circ-90^\circ$ is $90^\circ$ again: \textbf{one triangle}.}
+\ex{$a=7$, $b=9$, $A=45^\circ$. A student finds $B\approx65.4^\circ$ and stops. What is missing?}{
+\sin B=\dfrac{9\sin 45^\circ}{7}\approx 0.9091 \rule[-11pt]{0pt}{28pt}& $B_1\approx 65.4^\circ$ is right.\\
+B_2\approx 180^\circ-65.4^\circ=114.6^\circ & Test it: $45^\circ+114.6^\circ=159.6^\circ<180^\circ$.\\
+\text{two triangles} & Always test $180^\circ-B_1$.}
+
+\skill{Area from two sides and the angle between them}
+\key{$\text{Area}=\tfrac12\,ab\sin C$ \quad (two sides and the angle \textbf{between} them).}
+\exfig{Find the area of a triangle with $a=7$, $b=9$, $C=52^\circ$.}{
+\text{Area}=\tfrac12(7)(9)\sin 52^\circ & $C$ is between $a$ and $b$.\\
+\text{Area}\approx 24.82 \text{ square units} & Use a calculator. Round last.}{\begin{tikzpicture}[font=\footnotesize,line join=round]\coordinate (A) at (0,0);\coordinate (B) at (2.7263,0);\coordinate (C) at (2.2053,2.6);\pic["$52^\circ$"{text=orange,font=\scriptsize},draw=orange,angle radius=4.2mm,angle eccentricity=1.9]{angle=A--C--B};\draw[navy,thick] (A)--(B)--(C)--cycle;\node at (-0.2123,-0.1119) {$A$};\node at (2.9137,-0.15) {$B$};\node at (2.2793,2.8283) {$C$};\node[anchor=west,inner sep=2pt] at (2.4952,1.3059) {$7$};\node[anchor=south east,inner sep=2pt] at (1.0798,1.3194) {$9$};\end{tikzpicture}}
+\ex{Find the area of a triangle with $b=11$, $c=14$, $A=48^\circ$.}{
+\text{Area}=\tfrac12(11)(14)\sin 48^\circ\approx 57.22 \text{ square units} & $A$ is between $b$ and $c$.}
+\ex{Two sides of a triangle are 18~m and 25~m. They meet at $110^\circ$. Find the area.}{
+\text{Area}=\tfrac12(18)(25)\sin 110^\circ\approx 211.4 \text{ m}^2 & $\sin 110^\circ$ is positive.}
+\ex{A triangle has $a=10$, $b=12$ and area 30. Find $C$.}{
+\tfrac12(10)(12)\sin C=30 \;\longrightarrow\; \sin C=\tfrac12 & Divide by 60.\\
+C=30^\circ \text{ or } C=150^\circ & Both angles have sine $\frac12$.}
+
+\story{vol3/06-031}{Volume 3, entry 31}
+\begin{practice}
+\pr{$A=40^\circ$, $B=75^\circ$. Find $C$.}{$65^\circ$}
+\pr{$a=10$, $A=30^\circ$, $B=45^\circ$. Find $b$ exactly.}{$10\sqrt2$}
+\pr{$a=12$, $A=50^\circ$, $B=70^\circ$. Find $b$.}{14.72}
+\pr{$A=48^\circ$, $B=70^\circ$, $a=12$. Solve the triangle.}{$C=62^\circ$, $b\approx15.17$, $c\approx14.26$}
+\pr{$A=45^\circ$, $B=60^\circ$, $c=10$. Solve the triangle.}{$C=75^\circ$, $a\approx7.32$, $b\approx8.97$}
+\pr{$B=100^\circ$, $C=25^\circ$, $b=20$. Solve the triangle.}{$A=55^\circ$, $a\approx16.64$, $c\approx8.58$}
+\pr{$a=9$, $b=12$, $A=35^\circ$. How many triangles? Find $B$ in each.}{two; $B\approx49.9^\circ$ or $130.1^\circ$}
+\pr{$a=6$, $b=14$, $A=40^\circ$. How many triangles?}{none}
+\pr{$a=12$, $b=7$, $A=65^\circ$. How many triangles? Find $B$.}{one; $B\approx31.9^\circ$}
+\pr{$a=4$, $b=8$, $A=30^\circ$. How many triangles? Find $B$.}{one; $B=90^\circ$}
+\pr{$a=8$, $b=10$, $A=40^\circ$. Solve both triangles. Round to tenths.}{$B\approx53.5^\circ$, $C\approx86.5^\circ$, $c\approx12.4$; or $B\approx126.5^\circ$, $C\approx13.5^\circ$, $c\approx2.9$}
+\pr{$a=9$, $b=14$, $C=40^\circ$. Find the area.}{40.50 square units}
+\pr{$a=10$, $b=6$, $C=150^\circ$. Find the area.}{15 square units}
+\pr{$b=8$, $c=5$, $A=60^\circ$. Find the exact area.}{$10\sqrt3$ square units}
+\end{practice}

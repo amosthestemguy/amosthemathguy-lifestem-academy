@@ -1,0 +1,68 @@
+\topic{6.11}{Joint and Partial Variation}
+
+\begin{definitions}
+\defn{Joint variation}{One amount depends on two or more others at the same time, such as $y=kxz$ or $y=\frac{kx}{z}$.}{}
+\defn{Partial variation}{One amount is the sum of two parts. One part is fixed and one part changes, such as $y=a+bx$.}{}
+\end{definitions}
+
+\key{\textbf{Joint:} there is one $k$. Use one set of numbers to find it.\\
+\textbf{Partial:} there are two unknown numbers, $a$ and $b$. Use two sets of numbers. Write two equations and subtract.}
+
+\skill{Joint variation}
+\ex{$y$ varies jointly as $x$ and $z$. $y=24$ when $x=2$ and $z=3$. Find $y$ when $x=5$ and $z=4$.}{
+y=kxz & Write the rule with one $k$.\\
+24=k\times 2\times 3,\quad k=4 & Divide 24 by 6.\\
+y=4\times 5\times 4=80 & Use the rule.}
+\ex{$P$ varies directly as $Q$ and inversely as $R$. $P=6$ when $Q=4$ and $R=2$. Find $P$ when $Q=9$ and $R=3$.}{
+\rule[-12pt]{0pt}{30pt}P=\dfrac{kQ}{R} & Direct goes on top. Inverse goes below.\\
+\rule[-12pt]{0pt}{30pt}6=\dfrac{4k}{2}=2k,\quad k=3 & Put in the first set of numbers.\\
+\rule[-12pt]{0pt}{30pt}P=\dfrac{3\times 9}{3}=9 & Put $k=3$ and the new numbers in.}
+\ex{The weight of a metal rod varies jointly as its length and the square of its width. A rod 2 m long and 5 mm wide weighs 600 g. Find the weight of a rod 5 m long and 6 mm wide.}{
+W=klw^2 & \\
+600=k\times 2\times 25,\quad k=12 & $600\div 50=12$\\
+W=12\times 5\times 36=2{,}160\text{ g} & }
+\ex{$F$ varies jointly as $m$ and $n$, and inversely as the square of $d$. What happens to $F$ if $m$, $n$ and $d$ are all doubled?}{
+\rule[-12pt]{0pt}{30pt}F=\dfrac{kmn}{d^2} & \\
+\rule[-12pt]{0pt}{30pt}\dfrac{2\times 2}{2^2}=\dfrac{4}{4}=1 & The top is 4 times as big. So is the bottom.\\
+F\text{ does not change} & }
+
+\skill{Partial variation}
+\exfig{A taxi charges a fixed \$5 plus an amount for each kilometer. A 10 km trip costs \$20. Find the rule. How far can you go for \$35?}{
+F=5+bd & The fixed part is 5.\\
+20=5+10b & Put in the trip.\\
+b=1.5 & \$1.50 for each kilometer\\
+F=5+1.5d & The rule\\
+35=5+1.5d & Now $F=35$.\\
+d=30\div 1.5=20 & 20 km}{%
+\begin{tikzpicture}\begin{axis}[ctc,width=5.5cm,height=5cm,xmin=0,xmax=24,ymin=0,ymax=42,xtick={0,5,...,20},ytick={0,5,20,35},clip=false,xlabel={$d$},ylabel={$F$}]\addplot[orange,very thick,domain=0:22.5]{5+1.5*x};\addplot[only marks,mark=*,mark size=1.6pt,navy]coordinates{(0,5)(10,20)(20,35)};\node[below,font=\scriptsize] at (axis cs:12,-6){kilometers};\node[above,font=\scriptsize] at (axis cs:0,42){dollars};\end{axis}\end{tikzpicture}}
+\ex{The cost of a party is partly fixed and partly depends on the number of guests. 100 guests cost \$500. 250 guests cost \$800. Find the cost for 180 guests.}{
+500=a+100b & First set of numbers\\
+800=a+250b & Second set of numbers\\
+300=150b,\quad b=2 & Subtract. Each guest costs \$2.\\
+a=500-200=300 & The fixed part is \$300.\\
+300+2\times 180=660 & \$660}
+\ex{$y$ is partly constant and partly varies inversely as $x$. $y=7$ when $x=1$, and $y=4$ when $x=2$. Find $y$ when $x=4$.}{
+\rule[-12pt]{0pt}{30pt}y=a+\dfrac{b}{x} & \\
+\rule[-12pt]{0pt}{30pt}7=a+b,\quad 4=a+\dfrac{b}{2} & Put in both pairs.\\
+\rule[-12pt]{0pt}{30pt}3=\dfrac{b}{2},\quad b=6,\quad a=1 & Subtract. Then $7-6=1$.\\
+\rule[-12pt]{0pt}{30pt}y=1+\dfrac{6}{4}=2.5 & }
+
+\world{Stuttgart, Germany}{mechanic}{A mechanic charges a fixed amount plus an amount for each hour. A 2-hour repair costs 150 euros. A 5-hour repair costs 300 euros. What does a 3-hour repair cost?}{$150=a+2b$ and $300=a+5b$. Subtract: $150=3b$, so $b=50$. Then $a=150-100=50$. For 3 hours: $50+3\times 50=200$ euros.}
+\storynote{In 1687 Isaac Newton published his law of gravity. The pull between two objects varies jointly as their masses, and inversely as the square of the distance between them. One rule explained a falling apple and the path of the Moon.}{Space teams use this rule to plan the path of every rocket.}
+
+\begin{practice}
+\pr{$y$ varies jointly as $x$ and $z$. $y=30$ when $x=2$ and $z=5$. Find $y$ when $x=4$ and $z=6$.}{72}
+\pr{$A$ varies jointly as $b$ and $h$. $A=12$ when $b=6$ and $h=4$. Find $k$.}{$\dfrac{1}{2}$}
+\pr{$P$ varies directly as $Q$ and inversely as $R$. $P=10$ when $Q=5$ and $R=2$. Find $P$ when $Q=9$ and $R=6$.}{6}
+\pr{$V$ varies jointly as $h$ and the square of $r$. $V=24$ when $h=2$ and $r=2$. Find $V$ when $h=5$ and $r=3$.}{135}
+\pr{$x$ varies directly as $y$ and inversely as the square of $z$. $x=3$ when $y=12$ and $z=2$. Find $x$ when $y=50$ and $z=5$.}{2}
+\pr{$y$ varies directly as $x$ and inversely as $z$. $x$ and $z$ are both tripled. What happens to $y$?}{it does not change}
+\pr{$y=a+bx$. $y=11$ when $x=2$, and $y=20$ when $x=5$. Find $a$ and $b$.}{$a=5$, $b=3$}
+\pr{Use your answer to problem 7. Find $y$ when $x=10$.}{35}
+\pr{$y$ is partly constant and partly varies inversely as $x$. $y=8$ when $x=1$, and $y=5$ when $x=2$. Find $y$ when $x=3$.}{4}
+\pr{$y$ is partly constant and partly varies as the square of $x$. $y=7$ when $x=1$, and $y=13$ when $x=2$. Find $y$ when $x=3$.}{23}
+\pr{A plumber charges {\naira}5,000 plus {\naira}2,000 for each hour. How long is a job that costs {\naira}13,000?}{4 hours}
+\pr{An advertisement costs a fixed amount plus an amount for each word. 20 words cost \$24. 50 words cost \$42. Find the cost of 35 words.}{\$33}
+\pr{A school trip costs \$450 for 20 students and \$600 for 35 students. Part of the cost is fixed. Find the cost for 50 students.}{\$750}
+\pr{The pay for a farm job varies jointly as the number of workers and the number of days. 4 workers get \$600 for 3 days. How much do 6 workers get for 5 days?}{\$1,500}
+\end{practice}

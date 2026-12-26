@@ -1,0 +1,93 @@
+\input{exams/physicsc/pc}
+\topic{12.2}{Magnetic Force on Moving Charges}
+
+\begin{definitions}
+\defn{Magnetic force}{$\V F=q\V v\times\V B$; its size is $|q|vB\sin\theta$, with $\theta$ between $\V v$ and $\V B$.}{}
+\defn{Right-hand rule}{Fingers along $\V v$, curl them to $\V B$; the thumb shows $\V F$ on a \emph{positive} charge. Turn it around for a negative charge.}{}
+\defn{Velocity selector}{Crossed $\V E$ and $\V B$ fields that let only one speed go straight.}{}
+\end{definitions}
+
+\key{The magnetic force is at $90^\circ$ to $\V v$, so it does no work: it changes the direction, never the speed. In a uniform field at $90^\circ$ to $\V v$ the path is a circle: $qvB=\dfrac{mv^2}{r}$, so $r=\dfrac{mv}{qB}$.}
+
+\skill{Size and direction}
+\fx{A proton moves to the right at $2.0\ten6$~m/s. $\V B=0.30$~T goes into the page. Find the force.}{
+F=qvB\sin90^\circ & \dr Crosses for $\V B$, arrow for $\V v$. \lw\\
+=9.6\ten{-14}\un{N} & \nm\\
+\ih\times(-\kh)=+\jh & $\V v$ right, $\V B$ in: force \emph{up} the page\\
+\text{electron: down} & Same size, opposite direction\\
+v=0:\ F=0 & \ck}{\begin{tikzpicture}[scale=.85]\foreach\x in{0,.6,...,3}\foreach\y in{0,.6,...,1.8}\node[lb] at (\x,\y){$\times$};\node[pls] at (.9,.75){$+$};\draw[vv](1.15,.75)--(2.3,.75)node[lb,above]{$\V v$};\draw[F](.9,1)--(.9,1.75)node[lb,right]{$\V F$};\end{tikzpicture}}
+%! 9.6e-14 ~ qe*2e6*.3
+\ex{Find the force if $\V v$ makes $30^\circ$ with $\V B$, and if it is along $\V B$.}{
+F=qvB\sin30^\circ=4.8\ten{-14}\un{N} & Only the part of $\V v$ at $90^\circ$ to $\V B$ counts.\\
+\text{along }\V B:\ F=0 & $\sin0=0$}
+%! 4.8e-14 ~ qe*1e6*.3
+\ex{$\V v=(2\ih+3\jh)\ten5$~m/s and $\V B=0.10\,\jh$~T for a charge of $+2.0$~$\mu$C. Find $\V F$.}{
+\ih\times\jh=\kh,\quad\jh\times\jh=0 & \lw\\
+\V F=q(2\ten5)(0.10)\kh=0.040\,\kh\un{N} & Only the $x$ part of $\V v$ counts.}
+%! 0.040 ~ 2e-6*2e5*.1
+
+\skill{Circles}
+\fx{That proton ($v=2.0\ten6$~m/s, $B=0.30$~T) stays in the field. Find the radius and the time for one turn.}{
+qvB=\frac{mv^2}{r} & \dr The force always points to the center. \lw\\
+r=\frac{mv}{qB}=0.070\un{m} & \sv \nm\\
+T=\frac{2\pi r}{v}=\frac{2\pi m}{qB} & The speed cancels!\\
+=2.2\ten{-7}\un{s} & \\
+B\to0:\ r\to\infty & \ck A straight line}{\begin{tikzpicture}[scale=.85]\foreach\x in{-1.4,-.7,...,1.4}\foreach\y in{-1.4,-.7,...,1.4}\node[lb] at (\x,\y){$\times$};\draw[c4,thick](0,0)circle(1.05);\node[pls,minimum size=9pt] at (0,-1.05){};\draw[vv](.18,-1.05)--(1.1,-1.05);\draw[F](0,-.88)--(0,-.2);\draw[ld](0,0)--(150:1.05);\node[lb] at (-.35,.4){$r$};\end{tikzpicture}}
+%! 0.070 ~ mp*2e6/(qe*.3); 2.2e-7 ~ 2*pi*mp/(qe*.3)
+\ex{An electron from rest passes 2000~V and enters $B=0.010$~T at $90^\circ$. Find $r$.}{
+v=\sqrt{\frac{2eV}{m}} & Energy (Lesson 2.4)\\
+r=\frac{mv}{eB}=\frac1B\sqrt{\frac{2mV}{e}} & \sv\\
+=0.015\un{m} & \nm}
+%! 0.015 ~ 100*sqrt(2*me*2000/qe)
+\ex{A charge enters $\V B$ with $v_\perp$ at $90^\circ$ and $v_\parallel$ along $\V B$. Describe the path.}{
+\text{a circle with }r=\frac{mv_\perp}{qB} & Only $v_\perp$ makes a force.\\
+\text{moved along }\V B\text{ with }v_\parallel & Together: a helix, like a spring}
+
+\skill{Electric and magnetic fields together}
+\fx{A beam goes straight through $E=6.0\ten4$~V/m (down) and $B=0.20$~T (into the page). Find the speed. What happens to faster ions?}{
+qE=qvB & \dr Positive ion: electric force down, magnetic force up. \lw\\
+v=\frac EB=3.0\ten5\un{m/s} & \sv \nm\\
+\text{faster: magnetic force wins} & They bend up.\\
+q\ \text{cancels} & \ck A negative ion with this speed also goes straight.}{\begin{tikzpicture}[scale=.85]\draw[bk,fill=c4!25](0,1.7)rectangle(3,1.85);\draw[bk,fill=c2!25](0,-.15)rectangle(3,0);\foreach\x in{.3,.9,...,2.8}\foreach\y in{.35,.85,1.35}\node[lb,gray] at (\x,\y){$\times$};\draw[ld,dashed](-.4,.6)--(3.4,.6);\node[pls,minimum size=9pt] at (1.2,.6){};\draw[F](1.2,.78)--(1.2,1.5)node[lb,right]{$qvB$};\draw[F](1.2,.42)--(1.2,-.1);\node[lb] at (1.5,.2){$qE$};\draw[vv](1.38,.6)--(2.2,.6);\end{tikzpicture}}
+%! 3.0e5 ~ 3e5
+\ex{These ions ($+e$) then enter a field of 0.20~T alone. They hit a screen 12.4~cm from the slit. Find the mass.}{
+r=\tfrac12(0.124)=0.062\un{m} & Half a circle: the distance is $2r$.\\
+m=\frac{qBr}{v}=6.6\ten{-27}\un{kg} & About 4 times a proton: helium}
+%! 0.062 ~ .062; 6.6e-27 ~ qe*.2*.062/3e5
+\wx{(Exam style) A student says: ``The magnetic force makes the proton faster.'' Is this right?}{
+No. $\V F\cdot\V v=0$ at each moment. & No work, so $K$ stays the same.\\
+The direction of $\V v$ changes. & So there is an acceleration $\frac{v^2}{r}$, but no change of speed.}
+
+\skill{Experiment}
+\wx{Electrons pass a voltage $V$ and make circles with radius $r$ in a known $B$. How can students find $\frac em$ from a straight line?}{
+$r^2=\frac{2m}{eB^2}\,V$ & From the example with 2000~V\\
+Keep $B$ fixed. Change $V$, measure $r$. & Plot $r^2$ against $V$.\\
+$\frac em=\frac{2}{B^2\cdot\text{slope}}$ & }
+
+\world{A machine for cancer care}{hospital}{A cyclotron makes protons go around in $B=1.5$~T. How many turns do they make each second?}{$f=\frac{qB}{2\pi m}=\frac{(1.6\ten{-19})(1.5)}{2\pi(1.67\ten{-27})}=2.3\ten7$ each second.}
+%! 2.3e7 ~ qe*1.5/(2*pi*mp)
+\storynote{In 1897~J. J. Thomson in Cambridge bent beams with electric and magnetic fields. He found a particle much lighter than any atom: the electron.}{The Earth's field turns many fast particles from the Sun away. Near the poles some come in and make the northern lights.}
+
+\begin{practice}
+\pr{An electron moves at $5.0\ten6$~m/s at $90^\circ$ to 0.20~T. Find the force.}{$1.6\ten{-13}$ N}
+\pr{A positive charge moves up the page. $\V B$ is out of the page. Which way is the force?}{to the right}
+\pr{An electron moves to the left. $\V B$ is into the page. Which way is the force?}{up the page}
+\pr{A proton moves at $1.0\ten6$~m/s in 0.50~T. Find $r$.}{2.1~cm}
+\pr{Find the time for one turn of an electron in 0.010~T.}{$3.6\ten{-9}$ s}
+\pr{Find the speed that goes straight through $E=3000$~V/m and $B=0.015$~T.}{$2.0\ten5$ m/s}
+\pr{A proton with kinetic energy $K$ has radius $r$. Find the radius with $4K$.}{$2r$}
+\pr{$\V v=4.0\ten5\,\ih$~m/s, $\V B=0.20\,\jh$~T, $q=-1.0$~$\mu$C. Find $\V F$.}{$-0.080\,\kh$ N}
+\pr{A proton and an alpha particle ($4m$, $2e$) have the same speed. Find $r_\alpha:r_p$.}{$2:1$}
+\pr{A graph of $r^2$ against $V$ for electrons has slope $m_0$ at a fixed $B$. Write $\frac em$.}{$\frac{2}{B^2m_0}$}
+\pr{How much work does a magnetic force of $2\ten{-13}$~N do in one turn with $r=0.1$~m?}{0}
+%! 1.6e-13 ~ qe*1e6; 2.1 ~ mp*1e6/(qe*.5)*100; 3.6e-9 ~ 2*pi*me/(qe*.01); 2.0e5 ~ 2e5; -0.080 ~ -.08
+\pr{A charge at rest is in a magnetic field. The magnetic force is \opts{at $90^\circ$ to $\V B$}{0}{along $\V B$}{$qB$}}{B}
+\pr{A magnetic force can change \opts{the kinetic energy}{the mass}{the speed}{the direction of motion}}{D}
+\pr{A charge moves in a circle in $\V B$. The speed is doubled. The time for one turn \opts{doubles}{becomes 4 times as long}{stays the same}{halves}}{C}
+\pr{A charge moves in a circle in $\V B$. The speed is doubled. The radius \opts{doubles}{halves}{stays the same}{becomes 4 times as great}}{A}
+\pr{A proton goes to the right and bends down the page. $\V B$ is \opts{into the page}{out of the page}{up the page}{to the right}}{B. $\ih\times\kh=-\jh$.}
+\pr{Which charge feels no magnetic force? \opts{one that moves along $\V B$}{one that moves at $45^\circ$ to $\V B$}{any negative charge}{one that moves at $90^\circ$ to $\V B$}}{A}
+\pr{An electron and a proton with the same speed enter a field. The electron's circle is \opts{the same}{smaller and turns the same way}{smaller and turns the other way}{larger and turns the other way}}{C}
+\pr{Ions go straight through crossed fields. $E$ is doubled. To let the same ions pass, $B$ must be \opts{the same}{4 times as great}{halved}{doubled}}{D}
+\pr{A charge has a velocity at $60^\circ$ to $\V B$. Its path is \opts{a straight line}{a helix}{a circle}{a parabola}}{B}
+\end{practice}

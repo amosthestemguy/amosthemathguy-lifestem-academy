@@ -1,0 +1,99 @@
+\input{exams/biology/bio}
+\topic{2.1}{Organelles}
+
+\begin{definitions}
+\defn{Cell}{The smallest unit of a living thing that can carry on life.}{}
+\defn{Organelle}{A part of a cell with its own job.}{}
+\defn{Nucleus}{The organelle that holds most of the DNA of a eukaryotic cell.}{}
+\defn{Ribosome}{The part, made of RNA and protein, that builds proteins. It has no membrane.}{}
+\defn{Cytoskeleton}{Protein fibers that hold the cell's shape and move things inside it.}{}
+\end{definitions}
+
+\key{Each organelle has one main job, and its structure fits that job. When a question names a cell, ask what that cell makes or does. Then find the organelle for that work.}
+
+\skill{Read an animal cell}
+\bfig[.45]{Name each numbered part and its job.}{
+1 Nucleus & Holds DNA. RNA is made here.\\
+2 Rough ER & Dotted with ribosomes. It makes proteins that will leave the cell or sit in membranes.\\
+3 Golgi & Changes, sorts and ships proteins.\\
+4 Mitochondrion & Makes most of the cell's ATP, its energy money.\\
+5 Lysosome & Breaks down worn parts and food. It is acid inside.\\
+6 Cell membrane & Controls what goes in and out.}{\begin{tikzpicture}[scale=.92]
+\draw[mem,fill=tint!60](0,0) ellipse(2.75 and 2.25);
+\draw[thick,navy,fill=c3!18](-.7,.35)circle(.85);\draw[fill=c3!50,draw=none](-.85,.5)circle(.25);\node[lb] at (-.55,-.05){1};
+\foreach \r/\a in {1.05/0,1.25/1}{\draw[thick,c2](-.7,.35)++(-60:\r) arc(-60:50:\r);\foreach \t in {-55,-35,...,45}\fill[c2]($(-.7,.35)+(\t:\r+.05)$)circle(.035);}\node[lb] at (.78,.55){2};
+\foreach \i in {0,.16,.32}\draw[line width=1.8pt,c0](1.25+\i*.6,-.35-\i) .. controls(1.6+\i*.5,-.55-\i)..(1.95-\i*.3,-.3-\i);\fill[c0](2.1,-.75)circle(.07)(1.95,-1)circle(.07);\node[lb] at (1.2,-.75){3};
+\begin{scope}[shift={(-1.15,-1.25)},rotate=15]\draw[thick,c4,fill=c4!12](0,0)ellipse(.65 and .32);\draw[thick,c4](-.5,0)\foreach \i in {1,...,5}{--++(.09,.17)--++(.09,-.17)};\end{scope}\node[lb] at (-.3,-1.35){4};
+\draw[thick,c6,fill=c6!25](.55,-1.45)circle(.22);\node[lb] at (.55,-1.45){5};\node[lb] at (2.3,1.65){6};\draw[ld](2.2,1.55)--(1.95,1.55);\end{tikzpicture}}
+\bfig[.42]{What does this plant cell have that an animal cell does not?}{
+Cell wall & Stiff cellulose outside the membrane. It gives support.\\
+Chloroplasts & They catch light and make sugar.\\
+One large central vacuole & It stores water and pushes out on the wall.\\
+It still has mitochondria. & Plants need ATP day and night.}{\begin{tikzpicture}[scale=.86]
+\draw[line width=3pt,c6,rounded corners=3pt](-2.4,-1.8)rectangle(2.4,1.8);\draw[thick,navy,fill=tint!60,rounded corners=3pt](-2.27,-1.67)rectangle(2.27,1.67);
+\draw[thick,c2,fill=c2!14,rounded corners=9pt](-.75,-1.2)rectangle(1.85,1.05);\node[lb] at (.6,0){central\\vacuole};
+\draw[thick,navy,fill=c3!18](-1.55,.55)circle(.55);\node[lb] at (-1.55,.55){nucleus};
+\foreach \x/\y in {-1.5/-1.2,.2/1.37,1.5/1.37}{\draw[thick,c6,fill=c6!30](\x,\y)ellipse(.42 and .2);\foreach \d in {-.18,0,.18}\draw[c6](\x+\d,\y-.1)--(\x+\d,\y+.1);}
+\draw[thick,c4,fill=c4!12](-1.45,-.4)ellipse(.4 and .2);\node[lb](w) at (-1.6,2.2){cell wall};\draw[ld](w)--(-1.6,1.82);\node[lb](h) at (1.1,2.2){chloroplast};\draw[ld](h)--(1.4,1.5);\node[lb](m) at (-.3,-2.2){mitochondrion};\draw[ld](m)--(-.9,-1.4)--(-1.2,-.55);\end{tikzpicture}}
+
+\skill{Follow a protein}
+\bx{A cell of the pancreas makes insulin and sends it out. List the path.}{
+Ribosome on the rough ER & The chain is built and goes into the ER.\\
+Rough ER, then a small sac (vesicle) & The chain folds. A vesicle carries it.\\
+Golgi & It is finished and sorted.\\
+Vesicle, then cell membrane & The vesicle joins the membrane. Insulin goes out.}
+\bx{Where are proteins built that stay in the cell fluid?}{
+On free ribosomes & They float in the cytosol, the fluid of the cell.\\
+Example: enzymes of glycolysis & These never pass through the ER or Golgi.}
+\bx{Scientists give cells radioactive amino acids for 3 minutes, then follow the radioactivity.
+\dt{\begin{tabular}{@{}lccc@{}}\toprule time&rough ER&Golgi&vesicles near the membrane\\\midrule 3 min&\textbf{82\%}&14\%&4\%\\20 min&26\%&\textbf{54\%}&20\%\\90 min&5\%&14\%&\textbf{81\%}\\\bottomrule\end{tabular}}What does the table show?}{
+The highest value moves from ER to Golgi to vesicles. & Read down each column. Find the largest number.\\
+Proteins pass through the parts in that order. & The label shows where the new proteins are.}
+
+\skill{Match the cell with its organelles}
+\bx{Which organelle would be plentiful in each cell? \ (1)~heart muscle \ (2)~a cell that makes antibodies \ (3)~a cell that makes steroid hormones}{
+(1) Mitochondria & The heart beats all the time, so it needs much ATP.\\
+(2) Rough ER and Golgi & Antibodies are proteins that leave the cell.\\
+(3) Smooth ER & Smooth ER makes lipids. It has no ribosomes.}
+\bx{Why does the inner membrane of a mitochondrion have many folds?}{
+Folds give more surface in the same space. & The folds are called \emph{cristae}.\\
+More surface holds more of the proteins that make ATP. & Structure fits function.}
+\bx{What is the job of the cytoskeleton? Name its three fibers.}{
+Microtubules: tracks for vesicles; they pull chromosomes & The thickest. They also move cilia and flagella.\\
+Microfilaments: made of actin & They help cells change shape and muscles contract.\\
+Intermediate filaments: hold shape & Tough, like ropes}
+\bx{Why does a cell benefit from having membranes inside it?}{
+Each part can have its own conditions. & Lysosome enzymes need acid. The rest of the cell does not.\\
+Reactions that would clash are kept apart. & This is \emph{compartmentalization}.\\
+Membranes give more surface for enzymes. & }
+\bx{(Exam style) In Tay--Sachs disease, one lysosome enzyme is missing. What do you expect to see in the cells?}{
+A lipid that is not broken down & That enzyme's job is to break it down.\\
+It piles up in the lysosomes. & Nerve cells swell and stop working.}
+
+\world{Madrid, Spain}{microscope}{A picture of a cell is made at 2000 times its real size. A mitochondrion is 6 mm long in the picture. How long is it really?}{$6\div 2000=0.003$ mm. There are 1000 micrometers in 1 mm, so this is 3 micrometers.}
+\storynote{In 1665 Robert Hooke of England looked at thin slices of cork with a microscope. He saw tiny boxes and called them \emph{cells}. In 1674 and after, Antonie van Leeuwenhoek of the Netherlands saw living single-celled creatures in water.}{Doctors look at organelles with electron microscopes to find some rare diseases.}
+
+\begin{practice}
+\pr{Which organelle holds most of the cell's DNA?}{nucleus}
+\pr{Which part builds proteins?}{ribosome}
+\pr{Which organelle sorts and ships proteins?}{Golgi}
+\pr{Which organelle makes most of the ATP in an animal cell?}{mitochondrion}
+\pr{Which organelle breaks down worn-out cell parts?}{lysosome}
+\pr{Name two parts found in plant cells but not in animal cells.}{cell wall, chloroplasts (or large central vacuole)}
+\pr{What are microfilaments made of?}{actin}
+\pr{Which kind of ER makes lipids?}{smooth ER}
+\pr{What is the name of the folds inside a mitochondrion?}{cristae}
+\pr{Name the organelles a hormone made of protein passes through, in order.}{rough ER, Golgi, vesicle, cell membrane}
+\pr{A part is 8 mm long in a picture magnified 4000 times. What is its real length in micrometers?}{2 micrometers}
+\pr{Why does rough ER look rough?}{Ribosomes sit on it.}
+\pr{A cell sends out large amounts of protein. It should have a lot of \opts{chloroplasts}{lysosomes}{smooth ER}{rough ER}}{D}
+\pr{Which has no membrane around it? \opts{nucleus}{ribosome}{Golgi}{lysosome}}{B}
+\pr{A poison stops microtubules from working. Which process stops first? \opts{lipids being made}{light being caught}{vesicles moving along tracks}{DNA being stored}}{C}
+\pr{Radioactive amino acids are found first in the rough ER and later in the \opts{Golgi}{smooth ER}{nucleus}{mitochondria}}{A}
+\pr{Root cells of a carrot grow in the dark. They usually do not have \opts{mitochondria}{ribosomes}{a cell wall}{green chloroplasts}}{D}
+\pr{The enzymes in lysosomes work best in acid. If one lysosome leaks, the cell is mostly safe because \opts{the nucleus takes the acid in}{the enzymes are lipids}{the cytosol is close to neutral}{the cytosol has no water}}{C}
+\pr{Which pair is wrong? \opts{nucleus: holds DNA}{Golgi: makes ATP}{lysosome: breaks down waste}{central vacuole: stores water}}{B}
+\pr{Sperm cells swim. Next to the tail they have many \opts{mitochondria}{central vacuoles}{chloroplasts}{Golgi stacks}}{A. Swimming uses much ATP.}
+\pr{The folds of a mitochondrion's inner membrane help because they \opts{keep out oxygen}{store DNA}{give more surface for making ATP}{make the cell stiff}}{C}
+\pr{A liver cell must break down many drugs and poisons. This work is done largely by enzymes in the \opts{smooth ER}{ribosomes}{nucleus}{cell wall}}{A}
+\end{practice}

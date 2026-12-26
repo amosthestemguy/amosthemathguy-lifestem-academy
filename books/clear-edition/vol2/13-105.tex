@@ -1,0 +1,106 @@
+\providecommand{\fr}[2]{\vcenter{\vskip2pt\hbox{$\dfrac{#1}{#2}$}\vskip2pt}}% fraction with space above and below
+\providecommand{\boxpl}[9][]{\begin{tikzpicture}[x=5cm/(#8-#7),y=1cm]\draw[-,side](#7,-.35)--(#8,-.35);\pgfmathsetmacro{\bxn}{#7+#9}\foreach \t in {#7,\bxn,...,#8}{\draw[side](\t,-.42)--(\t,-.28) node[below=2pt,font=\scriptsize]{\pgfmathprintnumber{\t}};}\draw[navy,thick](#2,.35)--(#3,.35)(#5,.35)--(#6,.35)(#2,.2)--(#2,.5)(#6,.2)--(#6,.5);\draw[navy,thick,fill=tint](#3,.05)rectangle(#5,.65);\draw[orange,very thick](#4,.05)--(#4,.65);\foreach \p in {#1}\fill[navy](\p,.35)circle(1.8pt);\end{tikzpicture}}% box plot: [outliers]{min}{Q1}{median}{Q3}{max}{axis start}{axis end}{step}
+\topic{105}{Quartiles, Box-and-Whisker Plots, and Outliers}
+
+\begin{definitions}
+\defn{Quartiles}{Three numbers that cut ordered data into four equal parts. $Q_2$ is the median. $Q_1$ is the median of the lower half. $Q_3$ is the median of the upper half.}{}
+\defn{Interquartile range}{$\text{IQR}=Q_3-Q_1$. It is the length of the middle half of the data.}{}
+\defn{Outlier}{``A value that is far from most of the others in a data set.''}{Archimedes Standards}
+\plain{below $Q_1-1.5(\text{IQR})$ or above $Q_3+1.5(\text{IQR})$. These two numbers are the \textbf{fences}.}
+\end{definitions}
+
+\key{Order the data. Find the median $Q_2$. Then find the median of each half. If the count is odd, leave $Q_2$ out of both halves.}
+
+\skill{Quartiles and IQR}
+\ex{Find the quartiles and the IQR: \; $2, 4, 6, 8, 10, 12, 14$}{
+2, 4, 6, \mathbf{8}, 10, 12, 14\;\longrightarrow\; Q_2=8 & 7 values: the 4th is the median.\\
+2, \mathbf{4}, 6\;\longrightarrow\; Q_1=4 & Lower half. Leave out the 8.\\
+10, \mathbf{12}, 14\;\longrightarrow\; Q_3=12 & Upper half. Leave out the 8.\\
+\text{IQR}=12-4=8 & $Q_3-Q_1$}
+\ex{Find the quartiles and the IQR: \; $3, 6, 7, 10, 12, 14, 21, 25$}{
+Q_2=\fr{10+12}{2}=11 & 8 values: two in the middle.\\
+3, \mathbf{6}, \mathbf{7}, 10\;\longrightarrow\; Q_1=6.5 & Lower half: 4 values.\\
+12, \mathbf{14}, \mathbf{21}, 25\;\longrightarrow\; Q_3=17.5 & Upper half: 4 values.\\
+\text{IQR}=17.5-6.5=11 & $Q_3-Q_1$}
+\ex{Find the quartiles and the IQR: \; $12, 15, 18, 22, 27, 31, 35$}{
+Q_1=15,\quad Q_2=22,\quad Q_3=31 & Halves: 12, 15, 18 and 27, 31, 35.\\
+\text{IQR}=31-15=16 & }
+\ex{Find the quartiles and the IQR: \; $9, 1, 7, 3, 5$}{
+1, 3, \mathbf{5}, 7, 9\;\longrightarrow\; Q_2=5 & Order first.\\
+Q_1=\fr{1+3}{2}=2,\qquad Q_3=\fr{7+9}{2}=8 & Halves: 1, 3 and 7, 9.\\
+\text{IQR}=8-2=6 & }
+\ex{Find the quartiles and the IQR: \; $1, 3, 4, 8, 9, 10, 12, 15, 17, 20$}{
+Q_2=\fr{9+10}{2}=9.5 & 10 values: two in the middle.\\
+Q_1=4,\quad Q_3=15 & Halves: 1, 3, 4, 8, 9 and 10, 12, 15, 17, 20.\\
+\text{IQR}=15-4=11 & $Q_3-Q_1$}
+\ex{For $4, 6, 9, 11, 15$, a student writes $Q_1=6$. What is wrong?}{
+4, 6, \mathbf{9}, 11, 15\;\longrightarrow\; Q_2=9 & The student kept the 9 in the lower half.\\
+Q_1=\fr{4+6}{2}=5 & Leave out the 9. Lower half: 4, 6.\\
+Q_3=\fr{11+15}{2}=13 & Upper half: 11, 15.}
+
+\skill{Outliers}
+\key{Lower fence: $Q_1-1.5(\text{IQR})$. \quad Upper fence: $Q_3+1.5(\text{IQR})$. \quad A value outside the fences is an outlier.}
+\ex{$Q_1=4$ and $Q_3=13$. Is 30 an outlier?}{
+\text{IQR}=13-4=9 & $Q_3-Q_1$\\
+1.5(9)=13.5 & Multiply the IQR by 1.5.\\
+4-13.5=-9.5,\qquad 13+13.5=26.5 & Lower fence, upper fence.\\
+30>26.5 & Yes. 30 is an outlier.}
+\ex{$Q_1=32$ and $Q_3=48$. Is 70 an outlier?}{
+\text{IQR}=48-32=16,\qquad 1.5(16)=24 & $Q_3-Q_1$. Then 1.5 times it.\\
+48+24=72 & Upper fence.\\
+70<72 & No.}
+\ex{Find any outliers: \; $0, 1, 2, 4, 5, 7, 9, 12, 30$}{
+Q_1=1.5,\quad Q_3=10.5,\quad\text{IQR}=9 & Halves: 0, 1, 2, 4 and 7, 9, 12, 30.\\
+1.5-13.5=-12,\qquad 10.5+13.5=24 & Fences.\\
+\text{30 is an outlier} & $30>24$}
+\ex{Find any outliers: \; $5, 8, 8, 11, 13, 14, 16, 19, 22, 24, 27, 40$}{
+Q_1=9.5,\quad Q_3=23,\quad\text{IQR}=13.5 & \\
+9.5-20.25=-10.75,\qquad 23+20.25=43.25 & $1.5(13.5)=20.25$\\
+\text{no outliers} & $40<43.25$}
+\ex{Find any outliers: \; $2, 20, 22, 23, 25, 27, 29$}{
+Q_1=20,\quad Q_3=27,\quad\text{IQR}=7 & Halves: 2, 20, 22 and 25, 27, 29.\\
+20-10.5=9.5,\qquad 27+10.5=37.5 & $1.5(7)=10.5$. The two fences.\\
+\text{2 is an outlier} & $2<9.5$. An outlier can be too small.}
+
+\skill{Box-and-whisker plots}
+\key{\textbf{Five-number summary}: minimum, $Q_1$, median, $Q_3$, maximum. Draw the box from $Q_1$ to $Q_3$, a line at the median, and whiskers to the minimum and maximum.}
+\exfig{Draw a box-and-whisker plot: \; $2, 4, 6, 8, 10, 12, 14$}{
+\text{min }2,\quad\text{max }14 & Ends of the whiskers.\\
+Q_1=4,\quad Q_3=12 & Ends of the box.\\
+Q_2=8 & Line in the box.}{\boxpl{2}{4}{8}{12}{14}{0}{16}{4}}
+\exfig{Draw a box-and-whisker plot: \; $3, 6, 7, 10, 12, 14, 21, 25$}{
+3,\; 6.5,\; 11,\; 17.5,\; 25 & Five-number summary, from Example 2.}{\boxpl{3}{6.5}{11}{17.5}{25}{0}{30}{5}}
+\exfig{Draw a box-and-whisker plot. Mark the outlier: \; $0, 1, 2, 4, 5, 7, 9, 12, 30$}{
+0,\; 1.5,\; 5,\; 10.5,\; 30 & Five-number summary.\\
+\text{30 is an outlier} & Mark 30 with a dot. Stop the whisker at 12, the last value that is not an outlier.}{\boxpl[30]{0}{1.5}{5}{10.5}{12}{0}{35}{5}}
+
+\skill{Reading a box-and-whisker plot}
+\exfig{Find the median, the range, and the IQR.}{
+\text{median }=35 & Line in the box.\\
+\text{range }=60-10=50 & Whisker end to whisker end.\\
+\text{IQR}=45-20=25 & Box end to box end.}{\boxpl{10}{20}{35}{45}{60}{0}{70}{10}}
+\ex{Use the plot in Example 15. About what percent of the data is between 20 and 45?}{
+25\%+25\%=50\% & Each of the 4 parts holds about 25\%. The box is 2 parts.}
+\ex{Use the plot in Example 15. About what percent of the data is above 20?}{
+25\%\times 3=75\% & Three of the 4 parts.}
+\ex{Use the plot in Example 15. About what percent of the data is less than 45?}{
+25\%\times 3=75\% & Three parts are to the left of $Q_3=45$.}
+
+\story{vol2/13-105}{Volume 2, entry 105}
+\begin{practice}
+\pr{Find $Q_1$, $Q_2$, $Q_3$: \; $1, 3, 5, 7, 9, 11, 13$}{3, 7, 11}
+\pr{Find $Q_1$, $Q_2$, $Q_3$: \; $4, 8, 10, 15, 20, 22$}{8, 12.5, 20}
+\pr{Find $Q_1$, $Q_2$, $Q_3$: \; $30, 10, 50, 20, 40$}{15, 30, 45}
+\pr{Find the IQR: \; $2, 5, 6, 9, 11, 14, 18, 20$}{10.5}
+\pr{$Q_1=14$, $Q_3=22$. Find the two fences.}{2 and 34}
+\pr{$Q_1=50$, $Q_3=70$. Is 15 an outlier?}{Yes. The lower fence is 20.}
+\pr{$Q_1=6$, $Q_3=18$. Is 35 an outlier?}{No. The upper fence is 36.}
+\pr{Find any outliers: \; $1, 12, 13, 15, 16, 18, 20$}{1 (the fences are 3 and 27)}
+\pr{Find any outliers: \; $5, 7, 8, 9, 10, 11, 13, 25$}{25 (the fences are 0.75 and 18.75)}
+\pr{Give the five-number summary: \\$6, 9, 11, 14, 17, 19, 24$}{6, 9, 14, 19, 24}
+\pr{Draw a box-and-whisker plot: \\$1, 2, 4, 6, 7, 9, 10, 15$}{\boxpl{1}{3}{6.5}{9.5}{15}{0}{16}{4}\; (1, 3, 6.5, 9.5, 15)}
+\pr{Use this plot. Find the median, the range, and the IQR.
+
+\centering\boxpl{4}{10}{14}{24}{30}{0}{32}{4}}{median 14, range 26, IQR 14}
+\pr{Use the plot in problem 12. About what percent of the data is less than 24?}{75\%}
+\end{practice}

@@ -1,0 +1,75 @@
+\input{exams/calculus/tools}\topic{3.5}{Inverse Trig Functions}
+
+\begin{definitions}
+\defn{$\arcsin x$}{The angle from $-\frac\pi2$ to $\frac\pi2$ whose sine is $x$. It is also written $\sin^{-1}x$.}{}
+\defn{$\arccos x$}{The angle from 0 to $\pi$ whose cosine is $x$.}{}
+\defn{$\arctan x$}{The angle between $-\frac\pi2$ and $\frac\pi2$ whose tangent is $x$.}{}
+\end{definitions}
+
+\key{$\Ddx\arcsin x=\dfrac{1}{\sqrt{1-x^2}}\qquad\Ddx\arccos x=-\dfrac1{\sqrt{1-x^2}}\qquad\Ddx\arctan x=\dfrac1{1+x^2}$\\ With an inside function $u$, put $u$ in the place of $x$ and multiply by $u'$.}
+
+\skill{Where the formulas come from}
+\exfig{Show that $(\arcsin x)'=\dfrac{1}{\sqrt{1-x^2}}$.\tall}{
+y=\arcsin x,\ \sin y=x & Say it with sine: $y$ is an angle. \\
+\cos y\,\Dydx=1 & Implicit differentiation \\
+\Dydx=\fr1{\cos y} &  \\
+\cos y=\sqrt{1-x^2} & From the triangle: $\sin y=\frac x1$ \\
+\Dydx=\fr{1}{\sqrt{1-x^2}} & }{\begin{tikzpicture}[scale=1.3,font=\small]\draw[navy,thick,fill=tint](0,0)--(2,0)--(2,1.4)--cycle;\draw(1.85,0)--(1.85,.15)--(2,.15);\draw[orange](.5,0)arc(0:35:.5);\node[orange]at(.72,.22){$y$};\node[right]at(2,.7){$x$};\node[above,rotate=35]at(1,.7){1};\node[below]at(1,0){$\sqrt{1-x^2}$};\end{tikzpicture}}
+\exfig{Show that $(\arctan x)'=\dfrac{1}{1+x^2}$.\tall}{
+y=\arctan x,\ \tan y=x &  \\
+\sec^2y\,\Dydx=1 &  \\
+\Dydx=\fr1{\sec^2y}=\fr{1}{1+\tan^2y} & $\sec^2y=1+\tan^2y$ \\
+=\fr1{1+x^2} & The slope is 1 at $x=0$ and goes to 0 far away.}{\gr[ytick={-1.571,1.571},yticklabels={$-\frac\pi2$,$\frac\pi2$}]{-5.4}{5.4}{-2.3}{2.3}{\addplot{atan(x)};\addplot[dashed,orange]{1.5708};\addplot[dashed,orange]{-1.5708};}}
+
+\skill{With the Chain Rule}
+\ex{Differentiate $y=\arctan(3x)$.}{
+\fr{1}{1+(3x)^2} & The inside is $u=3x$. Square all of it. \\
+\cdot3=\fr{3}{1+9x^2} & Multiply by $u'=3$.}
+\ex{Differentiate $y=\arcsin(x^2)$.}{
+\fr{1}{\sqrt{1-(x^2)^2}}\cdot2x=\fr{2x}{\sqrt{1-x^4}} & $u=x^2$, $u'=2x$, $u^2=x^4$}
+\ex{Differentiate $y=\arcsin\dfrac x5$.\tall}{
+\fr{1}{\sqrt{1-\frac{x^2}{25}}}\cdot\fr15 &  \\
+=\fr{1}{\sqrt{25-x^2}} & $5\sqrt{1-\frac{x^2}{25}}=\sqrt{25-x^2}$}
+\ex{Differentiate $y=\arctan(e^x)$.}{
+\fr{e^x}{1+e^{2x}} & $(e^x)^2=e^{2x}$}
+
+\skill{With other rules}
+\ex{Differentiate $y=x\arctan x$.}{
+\arctan x+\fr{x}{1+x^2} & Product Rule}
+\ex{Find the slope of $y=(\arcsin x)^2$ at $x=\dfrac12$.\tall}{
+\Dydx=2\arcsin x\cdot\fr1{\sqrt{1-x^2}} & Chain Rule: the square is outside. \\
+2\cdot\fr\pi6\cdot\fr{1}{\sqrt{3/4}}=\fr{2\pi}{3\sqrt3} & $\arcsin\frac12=\frac\pi6$}
+
+\skill{Exam work}
+\ex{Find the tangent line to $y=\arctan x$ at $x=1$.}{
+y=\fr\pi4,\quad\Dydx=\fr{1}{1+1}=\fr12 & $\tan\frac\pi4=1$ \\
+y-\fr\pi4=\fr12(x-1) & }
+\ex{(Exam style) Find $\lm h0\dfrac{\arctan(\sqrt3+h)-\frac\pi3}{h}$.\tall}{
+f'(\sqrt3)\text{ for }f(x)=\arctan x & $\arctan\sqrt3=\frac\pi3$ \\
+\fr1{1+3}=\fr14 & }
+\world{Watching a rocket}{rocket}{A camera stands 2 km from a launch pad. When the rocket is $h$ km high, the camera's angle is $\theta=\arctan\dfrac h2$. How fast does the angle change with height at $h=2$?}{$\dfrac{d\theta}{dh}=\dfrac{1}{1+\frac{h^2}{4}}\cdot\dfrac12=\dfrac{2}{4+h^2}$. At $h=2$ it is $\frac14$ radian per km.}
+\storynote{Madhava, who lived in Kerala in the south of India about 1400, and his followers found an endless sum for the arctangent. James Gregory of Scotland found it again in 1671.}{A phone finds the direction it points in with an arctangent.}
+
+\begin{practice}
+\pr{Differentiate $y=\arcsin(4x)$.}{$\frac{4}{\sqrt{1-16x^2}}$}
+\pr{Differentiate $y=\arctan(x^3)$.}{$\frac{3x^2}{1+x^6}$}
+\pr{Differentiate $y=\arctan\dfrac x2$.}{$\frac{2}{4+x^2}$}
+\pr{Differentiate $y=\arccos(2x)$.}{$-\frac{2}{\sqrt{1-4x^2}}$}
+\pr{Differentiate $y=\arcsin(e^{-x})$.}{$-\frac{e^{-x}}{\sqrt{1-e^{-2x}}}$}
+\pr{Differentiate $y=\arctan\sqrt x$.}{$\frac{1}{2\sqrt x(1+x)}$}
+\pr{Differentiate $y=e^{\arctan x}$.}{$\frac{e^{\arctan x}}{1+x^2}$}
+\pr{Differentiate $y=x\arcsin x$.}{$\arcsin x+\frac{x}{\sqrt{1-x^2}}$}
+\pr{Differentiate $y=\ln(\arctan x)$.}{$\frac{1}{(1+x^2)\arctan x}$}
+\pr{Differentiate $y=\arcsin x+\arccos x$.}{$0$}
+\pr{Find the slope of $y=\arcsin x$ at $x=\dfrac35$.}{$\frac{5}{4}$}
+\pr{Find the slope of $y=\arctan(2x)$ at $x=1$.}{$\frac{2}{5}$}
+\pr{Find the tangent line to $y=\arcsin x$ at $x=0$.}{$y=x$}
+\pr{$f(x)=\arctan(5x)$. Then $f'(x)$ is \opts{$\dfrac{5}{1+25x^2}$}{$\dfrac{5}{1+5x^2}$}{$\dfrac{1}{1+25x^2}$}{$\dfrac{5}{\sqrt{1-25x^2}}$}}{A}
+\pr{$f(x)=\arcsin x$. Then $f'\left(\frac12\right)$ is \opts{$\dfrac{4}{3}$}{$\dfrac{\pi}{6}$}{$\dfrac{\sqrt3}{2}$}{$\dfrac{2}{\sqrt3}$}}{D}
+\pr{$\Ddx\left(\sin^{-1}x\right)$ is \opts{$-\dfrac{\cos x}{\sin^2x}$}{$\cos^{-1}x$}{$\dfrac{1}{\sqrt{1-x^2}}$}{$\dfrac{1}{1+x^2}$}}{C. $\sin^{-1}$ is the inverse, not $\frac1{\sin x}$.}
+\pr{$\lm h0\dfrac{\arctan(1+h)-\frac\pi4}{h}$ is \opts{$0$}{$\dfrac{1}{2}$}{$\dfrac\pi4$}{$1$}}{B}
+\pr{$y=\arcsin(3x)$. The slope at $x=0$ is \opts{$1$}{$0$}{$3$}{$\dfrac13$}}{C}
+\pr{$f(x)=x^2\arctan x$. Then $f'(1)$ is \opts{$\dfrac\pi4+\dfrac12$}{$\dfrac\pi2+1$}{$1$}{$\dfrac\pi2+\dfrac12$}}{D}
+\pr{Which function has a positive derivative for all $x$ and the asymptote $y=\frac\pi2$? \opts{$\arctan x$}{$\tan x$}{$\arcsin x$}{$\ln x$}}{A}
+\pr{$\Ddx\arctan\dfrac1x$ for $x>0$ is \opts{$-\dfrac{1}{x^2}$}{$-\dfrac{1}{x^2+1}$}{$\dfrac{1}{x^2+1}$}{$\dfrac{x^2}{x^2+1}$}}{B}
+\end{practice}

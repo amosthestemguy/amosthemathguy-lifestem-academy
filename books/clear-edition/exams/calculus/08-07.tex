@@ -1,0 +1,66 @@
+\input{exams/calculus/tools}\topic{8.7}{Volumes by Discs}
+
+\begin{definitions}
+\defn{Solid of revolution}{The solid that a flat region makes when it turns once around a line.}{}
+\defn{Disc}{A cross section that is a full circle. It appears when the region touches the axis of rotation all along.}{}
+\end{definitions}
+
+\key{$V=\pi\dint_a^b\big(r(x)\big)^2dx$. The radius $r$ goes from the axis to the curve. Around the $x$-axis use $dx$. Around the $y$-axis use $dy$, and write $x$ in terms of $y$. Square $r$ \textbf{before} you integrate.}
+
+\skill{Around the $x$-axis}
+\exfig{The region under $y=\sqrt x$ from 0 to 4 turns around the $x$-axis. Find the volume.}{
+r=\sqrt x & A slice is a disc. Its radius is the height of the curve. \\
+A(x)=\pi r^2=\pi x & Area of the disc \\
+V=\pi\dint_0^4x\,dx=8\pi & }{\solid[.72]{0}{4}{sqrt(\x)}{0}{2.6}}
+\exfig{The region under $y=\dfrac x2$ from 0 to 4 turns around the $x$-axis.\tall}{
+V=\pi\dint_0^4\fr{x^2}4\,dx &  \\
+=\fr{16\pi}3 & Check with a cone: $\frac13\pi r^2h=\frac13\pi\cdot4\cdot4$.}{\solid[.72]{0}{4}{\x/2}{0}{2.6}}
+\ex{The region under $y=\sec x$ from 0 to $\dfrac\pi4$ turns around the $x$-axis.\tall}{
+V=\pi\dint_0^{\pi/4}\sec^2x\,dx &  \\
+=\pi\tan x\Bigv _0^{\pi/4}=\pi & }
+\ex{The region between $y=4-x^2$ and the $x$-axis turns around the $x$-axis.}{
+V=\pi\dint_{-2}^2(4-x^2)^2\,dx & It meets the axis at $\pm2$. \\
+=\pi\dint_{-2}^2(16-8x^2+x^4)\,dx=\fr{512\pi}{15} & }
+
+\skill{Around the $y$-axis}
+\exfig{The region between $y=x^2$, the $y$-axis and $y=4$ turns around the $y$-axis.}{
+x=\sqrt y & The radius is horizontal. Solve for $x$. \\
+V=\pi\dint_0^4(\sqrt y)^2\,dy=8\pi & The limits are $y$-values.}{\begin{tikzpicture}[scale=.62,font=\scriptsize]\path[fill=tint]plot[domain=-2:2,samples=60](\x,{\x*\x})--cycle;\draw[navy,thick]plot[domain=-2:2,samples=60](\x,{\x*\x});\draw[navy](0,4)ellipse(2 and .4);\draw[orange,thick,fill=orange!35](0,2)ellipse(1.414 and .3);\draw[-Stealth](0,2)--node[above=-1pt]{$r$}(1.414,2);\draw[-Stealth](0,-.4)--(0,5)node[right]{$y$};\draw[-Stealth](-2.3,0)--(2.6,0)node[right]{$x$};\end{tikzpicture}}
+\ex{The region between $y=\ln x$, the $y$-axis, $y=0$ and $y=1$ turns around the $y$-axis.}{
+x=e^y &  \\
+V=\pi\dint_0^1e^{2y}\,dy=\fr\pi2(e^2-1) & }
+
+\skill{With a calculator, and with an unknown}
+\ex{\calc The region under $y=e^{-x^2}$ from 0 to 1 turns around the $x$-axis.}{
+V=\pi\dint_0^1e^{-2x^2}\,dx & $\left(e^{-x^2}\right)^2=e^{-2x^2}$ \\
+\approx1.879 & }
+\ex{(Exam style) The region under $y=\dfrac kx$ from 1 to 3 turns around the $x$-axis. The volume is $6\pi$, and $k>0$. Find $k$.\tall}{
+\pi\dint_1^3\fr{k^2}{x^2}\,dx=\pi k^2\cdot\fr23 &  \\
+\fr23k^2=6,\ k=3 & }
+\say{On the exam ``set up, but do not evaluate'' means: write only the integral with limits, $\pi$, the square and $dx$. Do not spend time on the value.}
+\world{A clay vase}{potted-plant}{A potter shapes a vase with radius $r(h)=5+2\sin\dfrac{\pi h}{10}$ cm for $0\le h\le20$. Which integral gives the space inside?}{$\pi\dint_0^{20}\left(5+2\sin\dfrac{\pi h}{10}\right)^2dh$ cm$^3$. It is $540\pi\approx1696$ cm$^3$.}
+\storynote{Johannes Kepler wrote a book in 1615 about the volume of barrels. He cut each barrel in his mind in very thin discs.}{Lathes turn wood and metal around an axis. The program uses the radius at each point.}
+
+\begin{practice}
+\pr{The region under $y=x^2$ from 0 to 2 turns around the $x$-axis. Find the volume.}{$\frac{32 \pi}{5}$}
+\pr{The region under $y=3$ from 0 to 5 turns around the $x$-axis. Find the volume.}{$45 \pi$}
+\pr{The region under $y=e^x$ from 0 to 1 turns around the $x$-axis. Find the volume.}{$\frac\pi2(e^2-1)$}
+\pr{The region under $y=\dfrac1x$ from 1 to 4 turns around the $x$-axis. Find the volume.}{$\frac{3 \pi}{4}$}
+\pr{The region under $y=\sqrt{9-x^2}$ from $-3$ to 3 turns around the $x$-axis. Find the volume.}{$36 \pi$}
+\pr{The region under $y=\sqrt{\sin x}$ from 0 to $\pi$ turns around the $x$-axis. Find the volume.}{$2 \pi$}
+\pr{The region under $y=x+1$ from 0 to 2 turns around the $x$-axis. Find the volume.}{$\frac{26 \pi}{3}$}
+\pr{The region under $y=x-x^2$ from 0 to 1 turns around the $x$-axis. Find the volume.}{$\frac{\pi}{30}$}
+\pr{The region between $x=y^2$, $0\le y\le1$, and the $y$-axis turns around the $y$-axis. Find the volume.}{$\frac{\pi}{5}$}
+\pr{The region between $y=x^3$, $y=8$ and the $y$-axis turns around the $y$-axis. Find the volume.}{$\frac{96 \pi}{5}$}
+\pr{The region between $x=4-y^2$, $y\ge0$, and the $y$-axis turns around the $y$-axis. Find the volume.}{$\frac{256 \pi}{15}$}
+\pr{\calc The region under $y=\ln x$ from 1 to 3 turns around the $x$-axis. Find the volume to three decimal places.}{$3.233$}
+\pr{The region under $y=\sqrt x$ from 0 to $k$ turns around the $x$-axis. The volume is $18\pi$. Find $k$.}{$6$}
+\pr{The region under $y=2x$ from 0 to 3 turns around the $x$-axis. The volume is \opts{$9\pi$}{$36 \pi$}{$18\pi$}{$36$}}{B}
+\pr{Which integral is the volume when the region under $y=f(x)$ on $[a,b]$ turns around the $x$-axis? \opts{$\pi\dint_a^b\big(f(x)\big)^2dx$}{$\dint_a^b\big(f(x)\big)^2dx$}{$2\pi\dint_a^bf(x)\,dx$}{$\pi\left(\dint_a^bf(x)\,dx\right)^2$}}{A}
+\pr{The region under $y=\sec x$ from 0 to $\frac\pi3$ turns around the $x$-axis. The volume is \opts{$\dfrac{\pi}{\sqrt3}$}{$2\pi$}{$\sqrt3$}{$\pi\sqrt3$}}{D}
+\pr{The region between $y=x^2$, $y=9$ and the $y$-axis turns around the $y$-axis. The volume is \opts{$9\pi$}{$\dfrac{243\pi}{5}$}{$\dfrac{81 \pi}{2}$}{$81\pi$}}{C}
+\pr{$y=\sqrt{4-x^2}$ from 0 to 2 turns around the $x$-axis. The solid is \opts{a cone}{a full ball}{a cylinder}{half of a ball}}{D}
+\pr{To turn the region left of $y=e^x$ around the $y$-axis, the radius is \opts{$\ln y$}{$e^y$}{$e^x$}{$x^2$}}{A}
+\pr{All radii of a solid are doubled. The volume is multiplied by \opts{$8$}{$2\pi$}{$4$}{$2$}}{C}
+\pr{\calc The region under $y=\cos x$ from 0 to 1 turns around the $x$-axis. The volume is about \opts{$2.644$}{$2.285$}{$0.727$}{$2.224$}}{B}
+\end{practice}

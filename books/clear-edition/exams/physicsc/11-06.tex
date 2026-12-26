@@ -1,0 +1,97 @@
+\input{exams/physicsc/pc}
+\topic{11.6}{Kirchhoff's Rules}
+
+\begin{definitions}
+\defn{Junction rule}{The current into a junction equals the current out: charge is conserved.}{}
+\defn{Loop rule}{Around any closed loop the changes of $V$ add to 0: energy is conserved.}{}
+\defn{Branch}{A path between two junctions; it has one current.}{}
+\end{definitions}
+
+\key{1. Give each branch a current with an arrow. 2. Junction rule. 3. Loop rule, one loop for each current that is still unknown. 4. Solve. A negative answer means the current goes against your arrow.}
+
+\skill{Signs}
+\wf{Give the change of $V$ when you walk from left to right through each part.}{
+Resistor, \emph{with} the current: $-IR$ & \dr Mark the arrow of $I$. Current flows downhill.\\
+Resistor, \emph{against} the current: $+IR$ & You climb.\\
+Battery from $-$ to $+$: $+\emf$ & The long line is the $+$ side.\\
+Battery from $+$ to $-$: $-\emf$ & The direction of $I$ does not matter here.\\
+Capacitor from $-$ to $+$: $+\frac QC$ & \ck Walk back: all signs change.}{\begin{circuitikz}[scale=.78,transform shape]\draw(0,2.8)to[R,l=$R$,i>_=$I$,o-o](3,2.8);\draw(0,1.3)to[battery1,invert,l=$\emf$,o-o](3,1.3);\draw(0,-.4)to[C,l=$C$,o-o](3,-.4);\node[lb] at (1.05,-.1){$-$};\node[lb] at (1.95,-.1){$+$};\node[lb] at (1.05,1.55){$-$};\node[lb] at (1.95,1.55){$+$};\end{circuitikz}}
+\fx{Find the current. Which battery is being charged?}{
+\text{clockwise from the lower left:} & \dr Choose $I$ clockwise.\\
++12-2I-6-4I=0 & \lw Loop rule\\
+I=1.0\un{A} & \nm Positive: the arrow is right.\\
+\text{the 6~V battery} & The current enters its $+$ side.\\
+12(1.0)=6(1.0)+1.0^2(6) & \ck Power given $=$ power taken}{\begin{circuitikz}[scale=.78,transform shape]\draw(0,0)to[battery1,invert,l=12 V](0,2.6)to[R,l=2.0 $\Omega$,i>^=$I$](3,2.6)to[battery1,l=6.0 V](3,0)to[R,l=4.0 $\Omega$](0,0);\end{circuitikz}}
+%! 1.0 ~ 1
+
+\skill{Two loops}
+\fx{Find the three currents.}{
+I_1+I_2=I_3 & \dr Arrows as shown. \lw Junction\\
+10-2I_1-4I_3=0 & \lw Left loop\\
+8-1I_2-4I_3=0 & Right loop\\
+10-2I_1-4(I_1+I_2)=0 & \sv Put in $I_3$: $6I_1+4I_2=10$\\
+8-I_2-4(I_1+I_2)=0 & $4I_1+5I_2=8$\\
+I_1=1.3\un{A},\ I_2=0.57\un{A} & \nm\\
+I_3=1.9\un{A} & \ck $8-0.57-4(1.86)=0$}{\begin{circuitikz}[scale=.75,transform shape]\draw(0,0)to[battery1,invert,l=10 V](0,2.8)to[R,l=2.0 $\Omega$,i>^=$I_1$](2.3,2.8)to[R,l_=4.0 $\Omega$,i>_=$I_3$](2.3,0)to[short](0,0);\draw(4.6,0)to[battery1,invert,l_=8.0 V](4.6,2.8)to[R,l_=1.0 $\Omega$,i>_=$I_2$](2.3,2.8);\draw(4.6,0)to[short](2.3,0);\end{circuitikz}}
+%! x,y=sp.symbols('x y'); s=sp.solve([6*x+4*y-10,4*x+5*y-8],[x,y]); assert abs(float(s[x])-1.286)<.001 and abs(float(s[y])-.571)<.001; 1.3 ~ s[x]; 0.57 ~ s[y]; 1.9 ~ s[x]+s[y]
+\ex{Find the voltage across the 4.0~$\Omega$ resistor. Check with both batteries.}{
+4.0(1.86)=7.4\un{V} & \\
+10-2.0(1.29)=7.4\un{V} & \ck\\
+8.0-1.0(0.57)=7.4\un{V} & \ck All three branches have this voltage.}
+%! 7.4 ~ 52/7.; 7.4 ~ 10-18/7.; 7.4 ~ 8-4/7.
+\ex{The 8.0~V battery is now 5.0~V. Find $I_2$. What does the sign mean?}{
+6I_1+4I_2=10,\quad4I_1+5I_2=5 & Same steps\\
+I_2=-0.71\un{A} & The current goes \emph{into} the 5.0~V battery. It is being charged.}
+%! x,y=sp.symbols('x y'); s=sp.solve([6*x+4*y-10,4*x+5*y-5],[x,y]); -0.71 ~ s[y]
+\ex{How many equations do you need for a circuit with 2 junctions and 3 branches?}{
+\text{3 currents}\Rightarrow\text{3 equations} & 1 junction and 2 loops. A second junction gives nothing new.}
+
+\skill{Potential at points}
+\fx{Point $G$ is grounded. In this circuit $I=0.50$~A clockwise. Find $V$ at $A$ and $B$.}{
+V_G=0 & \dr Start at the ground.\\
+V_A=0+9.0=9.0\un{V} & Up through the battery\\
+V_B=9.0-0.50(10)=4.0\un{V} & Down through 10~$\Omega$\\
+4.0-0.50(8.0)=0 & \ck Back at $G$}{\begin{circuitikz}[scale=.78,transform shape]\draw(0,0)to[battery1,invert,l=9.0 V](0,2.6)to[R,l=10 $\Omega$](3,2.6)to[R,l=8.0 $\Omega$](3,0)to[short](0,0)node[ground]{};\node[lb] at (0,2.85){$A$};\node[lb] at (3,2.85){$B$};\node[lb] at (-.3,0){$G$};\end{circuitikz}}
+%! 9.0 ~ 9; 4.0 ~ 4
+\fx{Two dividers hang on 12~V. Find $V_P-V_Q$. When is it 0?}{
+V_P=12\cdot\frac{20}{10+20}=8.0\un{V} & Lower resistor over the sum\\
+V_Q=12\cdot\frac{30}{30+30}=6.0\un{V} & \\
+V_P-V_Q=2.0\un{V} & A voltmeter between them shows this.\\
+\frac{R_1}{R_2}=\frac{R_3}{R_4}:\ 0 & \ck A balanced bridge: no current from $P$ to $Q$}{\begin{circuitikz}[scale=.72,transform shape]\draw(0,0)to[battery1,invert,l=12 V](0,3.2)to[short](1.6,3.2)to[R,l_=10 $\Omega$](1.6,1.6)to[R,l_=20 $\Omega$](1.6,0)to[short](0,0);\draw(1.6,3.2)to[short](3.4,3.2)to[R,l=30 $\Omega$](3.4,1.6)to[R,l=30 $\Omega$](3.4,0)to[short](1.6,0);\fill(1.6,1.6)circle(2pt)(3.4,1.6)circle(2pt);\node[lb] at (1.9,1.6){$P$};\node[lb] at (3.1,1.6){$Q$};\end{circuitikz}}
+%! 8.0 ~ 8; 6.0 ~ 6; 2.0 ~ 2
+
+\skill{Explain}
+\wx{Why must the changes of $V$ around a loop add to 0?}{
+You come back to the same point. & One point has one potential.\\
+A charge that goes around has the same energy again. & Energy from the batteries $=$ energy used in the resistors}
+\wx{(Exam style) A student gets $I_1+I_2+I_3=0$ at a junction. Can this be right?}{
+Yes, if all three arrows point into the junction. & Then at least one answer is negative.\\
+The arrows are a choice. & The signs of the answers repair a wrong guess.}
+
+\world{Solar panel and battery in Rwanda}{sun}{A panel ($\emf=18$~V, $r=2.0\ \Omega$) charges a 12~V battery with $r=0.50\ \Omega$. Find the current.}{$18-2.0I-0.50I-12=0$, so $I=2.4$ A.}
+%! 2.4 ~ 2.4
+\storynote{Gustav Kirchhoff of Königsberg in Prussia published these two rules in 1845, while he was still a student.}{Computers use the same rules to test circuits with millions of parts before they are built.}
+
+\begin{practice}
+\pr{Currents of 2.0~A and 5.0~A enter a junction, 4.0~A leaves on one wire. Find the current in the fourth wire.}{3.0~A, out}
+\pr{One loop has 9.0~V and 3.0~V batteries that push the same way, and 6.0~$\Omega$. Find $I$.}{2.0~A}
+\pr{One loop has 9.0~V and 3.0~V batteries that push against each other, and 6.0~$\Omega$. Find $I$.}{1.0~A}
+\pr{You walk with a current of 2.0~A through 5.0~$\Omega$. Find the change of $V$.}{$-10$ V}
+\pr{Two branches, each with 6.0~V and $1.0\ \Omega$, feed 2.5~$\Omega$ together. Find the current in 2.5~$\Omega$.}{2.0~A}
+\pr{Solve: $I_1+I_2=I_3$, $6-I_1-2I_3=0$, $3-I_2-2I_3=0$ (A).}{$I_1=2.4$, $I_2=-0.60$, $I_3=1.8$}
+\pr{A 12~V divider has 3.0~k$\Omega$ on top and 1.0~k$\Omega$ below. Find $V$ at the middle.}{3.0~V}
+\pr{In a balanced bridge $R_1=100$, $R_2=200$ and $R_3=150$ ($\Omega$). Find $R_4$.}{300~$\Omega$}
+\pr{A 5.0~V battery takes in 0.40~A at its $+$ side. Does it give or take energy? Find the power.}{it takes 2.0~W}
+\pr{Point $A$ is at 7.0~V. A current of 0.20~A goes from $A$ through 50~$\Omega$ to $B$. Find $V_B$.}{$-3.0$ V}
+\pr{A circuit has 4 junctions and 6 branches. How many junction equations and how many loop equations are needed?}{3 and 3}
+%! x,y=sp.symbols('x y'); s=sp.solve([6-x-2*(x+y),3-y-2*(x+y)],[x,y]); 3.0 ~ 3; 2.0 ~ 2; 1.0 ~ 1; -10 ~ -10; 2.0 ~ 6/3.; 2.4 ~ s[x]; -0.60 ~ s[y]; 1.8 ~ s[x]+s[y]; 3.0 ~ 3; 300 ~ 300; 2.0 ~ 2; -3.0 ~ -3
+\pr{The junction rule comes from the conservation of \opts{energy}{momentum}{voltage}{charge}}{D}
+\pr{The loop rule comes from the conservation of \opts{charge}{energy}{power}{current}}{B}
+\pr{You walk through a battery from $+$ to $-$. The change of $V$ is \opts{$-\emf$}{0}{$+\emf$}{$-IR$}}{A}
+\pr{You solve a circuit and get $I_2=-0.3$~A. This means \opts{the battery is empty}{the current is 0}{the current goes against your arrow}{there is a mistake}}{C}
+\pr{No current flows between $P$ and $Q$ when they are joined by a wire. So \opts{$V_P=0$}{$V_P>V_Q$}{the wire has a large resistance}{$V_P=V_Q$}}{D}
+\pr{Two loops share a resistor $R$. Currents $I_a$ and $I_b$ go through it in opposite directions. Its voltage is \opts{$(I_a+I_b)R$}{$I_aI_bR$}{$|I_a-I_b|R$}{0}}{C}
+\pr{A battery is being charged when the current \opts{leaves its $+$ side}{enters its $+$ side}{is 0}{is very large}}{B}
+\pr{A loop has $\emf$, $R$ and a capacitor with charge $q$. The loop rule is \opts{$\emf-IR-\frac qC=0$}{$\emf+IR=\frac qC$}{$\emf-\frac IR-\frac qC=0$}{$\emf-IR-qC=0$}}{A}
+\pr{Three branches join the same two junctions. Which is the same for all three? \opts{the voltage}{the resistance}{the power}{the current}}{A}
+\end{practice}

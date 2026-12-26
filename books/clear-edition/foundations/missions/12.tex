@@ -1,0 +1,51 @@
+\mission{Build and Fuel a Rocket}{rocket}{You are the engineer. Measure, fill and paint this rocket, then send it to space. Its body is a cylinder and its nose is a cone.}
+
+\begin{center}\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\fill[tint] (-0.751,0) arc(180:360:0.751 and 0.195)--(0.751,5.004) arc(0:180:0.751 and 0.195)--cycle;
+\draw (-0.751,5.004)--(-0.751,0) arc(180:360:0.751 and 0.195)--(0.751,5.004);
+\draw[side!60,thin,dashed] (0.751,0) arc(0:180:0.751 and 0.195);
+\draw[fill=orange!25] (0,6.005)--(-0.751,5.004) arc(180:360:0.751 and 0.195)--cycle;
+\draw[orange,dashed] (0,5.004)--(0,6.005);
+\draw[orange] (0,0)--(0.751,0);
+\fill (0,0) circle(1.2pt);
+\draw[orange,thin,Stealth-Stealth] (-0.951,5.004)--(-0.951,6.005);
+\node[anchor=east,inner sep=3pt,orange] at (-0.951,5.504) {4 m};
+\node[anchor=west,inner sep=3pt] at (0.751,2.502) {20 m};
+\node[anchor=north,inner sep=3pt,orange] at (0.375,-0.176) {3 m};
+\node[anchor=south west,inner sep=3pt] at (0.375,5.504) {5 m};
+\end{tikzpicture}
+
+\smallskip{\small The rocket, to scale}\end{minipage}\hfill\begin{minipage}{.6\linewidth}
+\begin{facts}
+\renewcommand{\arraystretch}{1.3}\begin{tabular}{@{}p{.97\linewidth}@{}}
+\textbf{Body:} cylinder, radius 3 m, height 20 m.\\
+\textbf{Nose:} cone, height 4 m, slant height 5 m.\\
+\textbf{Fuel tank, inside the body:} a cylinder 12 m high with a hemisphere below it. Both have radius 3~m.\\
+\textbf{Fuel pump:} 1,200 liters each second.\\
+\textbf{Launch field:} a rectangle, 500 m by 300 m.\\
+\textbf{True facts:} Space begins about 100 km up. The Saturn V Moon rocket was 110.6 m tall.\\
+\end{tabular}\end{facts}\end{minipage}\end{center}
+
+\ex{How many liters of fuel fill the tank? Use $\pi=\frac{22}{7}$.}{
+\pi\times3\times3\times12=108\pi & Cylinder.\\
+\rule[-11pt]{0pt}{28pt}\dfrac23\times\pi\times3\times3\times3=18\pi & Hemisphere.\\
+108\pi+18\pi=126\pi & Add.\\
+\rule[-11pt]{0pt}{28pt}126\times\dfrac{22}{7}=396\text{ m$^3$} & Use $\pi=\frac{22}{7}$.\\
+396\times1{,}000=396{,}000\text{ liters} & 1 m$^3$ = 1,000 liters}
+\ex{You paint the curved outside of the body and the nose. What area is that? Use $\pi=3.14$.}{
+2\times\pi\times3\times20=120\pi & Body: $2\pi rh$.\\
+\pi\times3\times5=15\pi & Nose: $\pi rl$.\\
+135\times3.14=423.9\text{ m$^2$} & Add. Then use $\pi$.}
+
+\begin{practice}[1]
+\pr{Find the whole height of your rocket. How much taller was the Saturn V?}{24 m; 86.6 m taller}
+\pr{A fence goes round the launch field. How long is it? Find the area of the field in hectares.}{1,600 m; 15 hectares}
+\pr{The rocket has 4 fins. Each is a trapezoid with parallel sides of 2 m and 4 m, 3 m apart. Find the area of all 4 fins (one side of each).}{36 m$^2$}
+\pr{Find the exact volume of the nose cone.}{$12\pi$ m$^3$}
+\pr{Everyone must stay outside a safety circle of radius 700 m. How long is its edge? Use $\pi=\frac{22}{7}$.}{4,400 m}
+\pr{How long does the pump take to fill the fuel tank? Answer in minutes and seconds.}{5 minutes 30 seconds}
+\pr{Launch is at 7{:}45 a.m. in Lagos, Nigeria. New York is 6 hours behind. What time is it in New York?}{1{:}45 a.m.}
+\pr{A radar dish sees 35 km and turns through $72^\circ$. What area does it watch? Use $\pi=\frac{22}{7}$.}{770 km$^2$}
+\pr{The rocket climbs 100 km in 160 seconds. Find its average speed in meters per second.}{625 m/s}
+\end{practice}

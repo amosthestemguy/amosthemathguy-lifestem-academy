@@ -1,0 +1,92 @@
+\input{foundations/geo11}
+\topic{11.9}{Constructing Triangles, Copying Angles and Loci}
+
+\begin{definitions}
+\defn{Locus}{All the points that follow one rule. The plural is \emph{loci}.}{}
+\defn{Equidistant}{The same distance from two things.}{}
+\end{definitions}
+
+\key{An arc shows every point at one distance from its center. Where two arcs cross, the point fits \textbf{both} distances.}
+
+\skill{Construct a triangle}
+\newcommand{\tr}[1]{\begin{tikzpicture}[g,scale=.42]\useasboundingbox(-1,-1.1)rectangle(8.2,5.6);\coordinate(A)at(0,0);\coordinate(B)at(7,0);\coordinate(C)at(4.286,4.199);\draw[navy](A)--(B);\node[below]at(A){$A$};\node[below]at(B){$B$};\node[below,font=\footnotesize]at(3.5,0){7 cm};#1\end{tikzpicture}}%
+\newcommand{\tra}{\draw[cut]($(A)+(28:6)$)arc[start angle=28,end angle=60,radius=6];}%
+\newcommand{\trb}{\draw[cut]($(B)+(105:5)$)arc[start angle=105,end angle=140,radius=5];}%
+\exsteps{Three sides: construct triangle $ABC$ with $AB=7$ cm, $AC=6$ cm and $BC=5$ cm.}{%
+\gs{.235}{1}{\tr{}}{Draw the longest side, $AB=7$ cm.}%
+\gs{.235}{2}{\tr{\tra}}{Center $A$, compass at 6 cm: draw an arc.}%
+\gs{.235}{3}{\tr{\tra\trb\node[above,inner sep=8pt]at(C){$C$};}}{Center $B$, compass at 5 cm: cut it at $C$.}%
+\gs{.235}{4}{\tr{\tra\trb\draw[navy](A)--(C)--(B);\node[above,inner sep=8pt]at(C){$C$};\node[font=\footnotesize,above left,inner sep=1pt]at(2.1,2.1){6 cm};\node[font=\footnotesize,above right,inner sep=1pt]at(5.7,2.1){5 cm};}}{Join $AC$ and $BC$.}}
+
+\newcommand{\ts}[1]{\begin{tikzpicture}[g,scale=.4]\useasboundingbox(-1,-1.1)rectangle(9,6.2);\coordinate(A)at(0,0);\coordinate(B)at(8,0);\coordinate(C)at(60:6);\draw[navy](A)--(B);\node[below]at(A){$A$};\node[below]at(B){$B$};\node[below,font=\footnotesize]at(4,0){8 cm};#1\end{tikzpicture}}%
+\exsteps{Two sides and the angle between them: construct triangle $ABC$ with $AB=8$ cm, angle $A=60°$ and $AC=6$ cm.}{%
+\gs{.31}{1}{\ts{\draw[navy](A)--(60:6.8);\garc{A}{0}{60}{.75}{1.75}{$60°$}}}{Draw $AB=8$ cm. Make $60°$ at $A$.}%
+\gs{.31}{2}{\ts{\draw[navy](A)--(60:6.8);\draw[cut](50:6)arc[start angle=50,end angle=70,radius=6];\node[left,inner sep=8pt]at(C){$C$};}}{Center $A$, compass at 6 cm: mark $C$.}%
+\gs{.31}{3}{\ts{\draw[navy](A)--(C)--(B);\node[above]at(C){$C$};\node[font=\footnotesize,above left,inner sep=1pt]at(1.5,2.6){6 cm};\garc{A}{0}{60}{.75}{1.75}{$60°$}}}{Join $CB$.}}
+
+\exfig{Two angles and the side between them: construct triangle $PQR$ with $PQ=6$ cm, $P=50°$ and $Q=60°$. How big is $R$?}{
+PQ=6\text{ cm} & Draw the side first.\\
+P=50°,\ Q=60° & Draw an angle at each end.\\
+R & The point where the two arms cross.\\
+180-50-60=70° & Check: measure $R$.}{\begin{tikzpicture}[g,scale=.5]\coordinate(P)at(0,0);\coordinate(Q)at(6,0);\pgfmathsetmacro\q{6*sin(60)/sin(70)}\coordinate(R)at(50:\q);\draw[navy](P)--(Q);\draw[navy](P)--($(P)!1.15!(R)$)(Q)--($(Q)!1.15!(R)$);\garc{P}{0}{50}{.6}{1.5}{$50°$}\garc{Q}{120}{180}{.6}{1.35}{$60°$}\node[below]at(P){$P$};\node[below]at(Q){$Q$};\node[above,inner sep=9pt]at(R){$R$};\node[below]at(3,0){6 cm};\end{tikzpicture}}
+\exfig{Can you construct a triangle with sides 3 cm, 4 cm and 8 cm?}{
+3+4=7<8 & The two short sides are too short to meet.\\
+\text{no} & The arcs never cross.}{\begin{tikzpicture}[g,scale=.42]\draw[navy](0,0)--(8,0);\draw[cut](-20:3)arc[start angle=-20,end angle=60,radius=3]($(8,0)+(120:4)$)arc[start angle=120,end angle=200,radius=4];\node[below]at(5.9,0){8 cm};\node at(.9,1.6){3};\node at(7.2,2.2){4};\end{tikzpicture}}
+
+\skill{Copy an angle}
+\newcommand{\cpl}{\coordinate(O)at(0,0);\draw[navy](50:2)--(O)--(2,0);\draw[cut](-8:1.2)arc[start angle=-8,end angle=60,radius=1.2];\node[below left,inner sep=1pt]at(O){$O$};\node[below right,inner sep=3pt]at(1.2,0){$P$};\node[above left,inner sep=3pt]at(50:1.2){$Q$};}%
+\newcommand{\cp}[1]{\begin{tikzpicture}[g]\useasboundingbox(-.35,-.45)rectangle(2.2,1.8);#1\end{tikzpicture}}%
+\newcommand{\cpr}{\coordinate(A)at(0,0);\draw[navy](A)--(2,0);\draw[cut](-8:1.2)arc[start angle=-8,end angle=70,radius=1.2];\node[below left,inner sep=1pt]at(A){$A$};\node[below right,inner sep=3pt]at(1.2,0){$B$};}%
+\newcommand{\cpc}{\draw[cut]($(1.2,0)+(97:1.014)$)arc[start angle=97,end angle=133,radius=1.014];\node[left,inner sep=9pt]at(50:1.2){$C$};}%
+\exsteps{Copy angle $O$ without measuring it in degrees.}{%
+\gs{.235}{1}{\cp{\cpl}}{Center $O$: draw an arc that cuts the arms at $P$ and $Q$.}%
+\gs{.235}{2}{\cp{\cpr}}{Draw a new line. Center $A$, same width: draw an arc from $B$.}%
+\gs{.235}{3}{\cp{\cpr\cpc}}{Set the compass to $PQ$. Center $B$: cut the arc at $C$.}%
+\gs{.235}{4}{\cp{\cpr\cpc\draw[navy,line width=1pt](A)--(50:2);}}{Draw $AC$. Angle $A$ equals angle $O$.}}
+
+\skill{Four loci to know}
+\begin{center}\small
+\newcommand{\lk}[3]{\begin{minipage}[t]{.243\linewidth}\centering\begin{tikzpicture}[g]\useasboundingbox(-1.5,-1.15)rectangle(1.5,1.15);#1\end{tikzpicture}\\[2pt]\parbox[t]{.93\linewidth}{\raggedright\textbf{#2}\\#3}\end{minipage}}%
+\lk{\draw[orange,line width=1.2pt](0,0)circle(1);\fill[navy](0,0)circle(1.4pt);\draw[side](0,0)--(35:1)node[midway,above left,inner sep=1pt]{3 cm};\node[below]at(0,0){$O$};}{3 cm from a point $O$}{A circle, radius 3 cm.}%
+\lk{\draw[navy](-1.3,0)--(1.3,0);\draw[orange,line width=1.2pt](-1.3,.6)--(1.3,.6)(-1.3,-.6)--(1.3,-.6);\draw[side,Stealth-Stealth](.3,0)--(.3,.6)node[midway,right]{2 cm};\draw[side,Stealth-Stealth](.3,0)--(.3,-.6)node[midway,right]{2 cm};}{2 cm from a line}{Two parallel lines.}%
+\lk{\draw[navy](-1.1,0)--(1.1,0);\fill[navy](-1.1,0)circle(1.4pt)(1.1,0)circle(1.4pt);\draw[orange,line width=1.2pt](0,-1.05)--(0,1.05);\coordinate(M)at(0,0);\gsq{M}{0}\node[below]at(-1.1,0){$A$};\node[below]at(1.1,0){$B$};}{Equidistant from $A$ and $B$}{The perpendicular bisector of $AB$.}%
+\lk{\coordinate(V)at(-1.2,-.8);\draw[navy](V)--+(60:2.1)(V)--+(2.5,0);\draw[orange,line width=1.2pt](V)--+(30:2.6);}{Equidistant from two lines that meet}{The bisector of the angle.}%
+\end{center}
+
+\exfig{$A$ and $B$ are 8 cm apart. A point is 5 cm from $A$ and equidistant from $A$ and $B$. How far is it from the line $AB$?}{
+\text{5 cm from }A & A circle.\\
+\text{equidistant from }A,B & The perpendicular bisector, 4 cm from $A$.\\
+h^2=5^2-4^2=9 & The two loci cross at $P$ and $Q$. Use the Pythagorean theorem.\\
+h=3\text{ cm} & The height is the square root of 9.}{\begin{tikzpicture}[g,scale=.36]\coordinate(A)at(0,0);\coordinate(B)at(8,0);\draw[orange](-60:5)arc[start angle=-60,end angle=60,radius=5];\draw[orange,dashed](4,-4.6)--(4,4.6);\draw[navy](A)--(B);\draw[side](A)--(4,3)node[midway,above left,inner sep=1pt]{5};\coordinate(M)at(4,0);\gsq{M}{90}\node[below]at(2,0){4};\node[right,inner sep=2pt]at(4,1.3){$h$};\node[left]at(A){$A$};\node[right]at(B){$B$};\fill[orange](4,3)circle(5pt)(4,-3)circle(5pt);\node[right,inner sep=8pt]at(4,3.2){$P$};\node[right,inner sep=8pt]at(4,-3.2){$Q$};\end{tikzpicture}}
+\exfig{$AB$ is 6 cm long. Find the locus of points $P$ where angle $APB$ is $90°$.}{
+\text{a circle with diameter }AB & Every such $P$ makes a right angle.\\
+6\div2=3\text{ cm} & Its radius. $A$ and $B$ are left out.}{\begin{tikzpicture}[g,scale=.42]\coordinate(A)at(-3,0);\coordinate(B)at(3,0);\draw[orange](0,0)circle(3);\coordinate(P)at(110:3);\draw[navy](A)--(B)--(P)--cycle;\gsq{P}{235}\node[left]at(A){$A$};\node[right]at(B){$B$};\node[above]at(P){$P$};\end{tikzpicture}}
+\ex{The locus of points 5 units from $(0,0)$ is $x^2+y^2=25$. Is $(3,4)$ on it? Is $(4,2)$?}{
+3^2+4^2=25 & Yes, $(3,4)$ is on it.\\
+4^2+2^2=20\neq25 & No, $(4,2)$ is inside the circle.}
+
+\skill{A region}
+\exfig{A goat is tied to the corner of a field by a rope 4 m long. How much grass can it reach? Use $\pi\approx3.14$.}{
+\text{at most 4 m from the corner} & A quarter of a circle.\\
+\tfrac14\times3.14\times4^2 & A quarter of $\pi r^2$.\\
+12.56\text{ m}^2 & $3.14\times 16\div 4$}{\begin{tikzpicture}[g]\fill[orange!18](0,0)--(1.5,0)arc[start angle=0,end angle=90,radius=1.5]--cycle;\draw[orange](1.5,0)arc[start angle=0,end angle=90,radius=1.5];\draw[navy](0,2)--(0,0)--(2.6,0);\draw[side](0,0)--(55:1.5)node[midway,below right,inner sep=1pt]{4 m};\end{tikzpicture}}
+
+\world{Cape Town, South Africa}{ship}{Two lighthouses are 6 km apart on a straight shore. A ship's radar shows that it is 5 km from each one. How far is the ship from the shore?}{The ship is on the perpendicular bisector, 3 km along from each lighthouse. $5^2-3^2=16$, so it is $\sqrt{16}=4$ km from the shore.}
+\story{vol3/11-068}{Volume 3, entry 68}
+
+\begin{practice}
+\pr{Construct a triangle with sides of 5 cm, 6 cm and 8 cm. Which two sides meet at the biggest angle?}{the 5 cm and 6 cm sides}
+\pr{Construct a triangle with sides of 6 cm, 8 cm and 10 cm. Measure the biggest angle.}{$90°$}
+\pr{Can you construct a triangle with sides of 2 cm, 5 cm and 9 cm?}{No. $2+5<9$}
+\pr{Construct triangle $ABC$ with $AB=6$ cm, $A=60°$ and $AC=6$ cm. Measure $BC$.}{6 cm}
+\pr{Construct triangle $PQR$ with $PQ=5$ cm, $P=90°$ and $PR=12$ cm. Measure $QR$.}{13 cm}
+\pr{Construct triangle $DEF$ with $DE=7$ cm, $D=40°$ and $E=75°$. Find angle $F$.}{$65°$}
+\pr{Draw any angle. Copy it with a compass. Check both with a protractor.}{The two angles are equal.}
+\pr{What is the locus of points 4 cm from a point $O$?}{a circle with center $O$ and radius 4 cm}
+\pr{What is the locus of points equidistant from two points?}{the perpendicular bisector of the line that joins them}
+\pr{What is the locus of points equidistant from two parallel lines 10 cm apart?}{a parallel line halfway between, 5 cm from each}
+\pr{Two points are 24 cm apart. A point is 13 cm from each. How far is it from the line that joins them?}{5 cm}
+\pr{Is $(6,8)$ on the circle $x^2+y^2=100$?}{Yes. $36+64=100$}
+\pr{A garden sprinkler reaches 7 m all round. What area does it water? Use $\pi\approx\frac{22}{7}$.}{154 m$^2$}
+\pr{A family wants a new well the same distance from both of its two houses. Where can the well go?}{anywhere on the perpendicular bisector of the line between the houses}
+\end{practice}

@@ -1,0 +1,18 @@
+from _calc import *
+E(simplify(D(x**2/(x+3),x)-(x**2+6*x)/(x+3)**2)==0,simplify(D(exp(x)/x,x)-exp(x)*(x-1)/x**2)==0,simplify(D(log(x)/x**2,x)-(1-2*log(x))/x**3)==0,simplify(D(5/(x**2+1),x)+10*x/(x**2+1)**2)==0,simplify(D(tan(x),x)-sec(x)**2)==0,simplify(D(x*cot(x),x).subs(x,pi/4)-1+pi/2)==0,Q(30,9)==Q(10,3),set(solve(4-x**2))=={2,-2},Q(12-32,16)==-Q(5,4))
+c_=12*t/(t**2+9);E(D(c_,t).subs(t,1)==Q(96,100),D(c_,t).subs(t,3)==0)
+d=lambda q,s_,f:P(f'Differentiate ${q}$.',s_,D(f,x))
+d(r'y=\dfrac{x}{x+1}',r'\frac{1}{(x+1)^2}',x/(x+1));d(r'y=\dfrac{3x-1}{x^2+2}',r'\frac{-3x^2+2x+6}{(x^2+2)^2}',(3*x-1)/(x**2+2));d(r'y=\dfrac{\sin x}{x}',r'\frac{x\cos x-\sin x}{x^2}',sin(x)/x);d(r'y=\dfrac{x^2}{e^x}',r'\frac{2x-x^2}{e^x}',x**2/exp(x));d(r'y=\dfrac{1}{x^3+1}',r'-\frac{3x^2}{(x^3+1)^2}',1/(x**3+1));d(r'y=4\tan x+\cot x',r'4\sec^2x-\csc^2x',4*tan(x)+cot(x));d(r'y=x\sec x',r'\sec x+x\sec x\tan x',x*sec(x));d(r'y=\dfrac{\cos x}{1+\sin x}',r'-\frac{1}{1+\sin x}',cos(x)/(1+sin(x)));d(r'y=e^x\tan x',r'e^x(\tan x+\sec^2x)',exp(x)*tan(x))
+q=r"$f(2)=4$, $f'(2)=-1$, $g(2)=2$, $g'(2)=5$. "
+P(q+r"Find $\left(\dfrac fg\right)'(2)$.",Q(-1*2-4*5,4));P(q+r"Find $\left(\dfrac{x}{g}\right)'(2)$.",Q(2-10,4))
+P(r'Find the slope of $y=\sec x$ at $x=\dfrac\pi3$.',r'2\sqrt3',D(sec(x),x).subs(x,pi/3))
+P(r'Where does $y=\dfrac{x^2}{x-1}$ have horizontal tangents?','$0$ or $2$',set(solve(numer(together(D(x**2/(x-1),x))))))
+M(r"$f(x)=\dfrac{2x+1}{x-3}$. Then $f'(x)$ is",r'\frac{-7}{(x-3)^2}',['2',r'\frac{7}{(x-3)^2}',r'\frac{4x-5}{(x-3)^2}'],D((2*x+1)/(x-3),x))
+M(r"$f(x)=\tan x$. Then $f'\left(\dfrac\pi3\right)$ is",4,[r'\sqrt3','2',r'\frac43'],1/cos(pi/3)**2)
+M(r"$f(x)=\dfrac{e^x}{x^2+1}$. Then $f'(0)$ is",1,['0','2','-1'],D(exp(x)/(x**2+1),x).subs(x,0))
+M(r'$\Ddx(\csc x)$ is',r'-\csc x\cot x',[r'\csc x\cot x',r'-\csc^2x',r'\sec x\tan x'],D(csc(x),x))
+M(r"$u=6$, $u'=1$, $v=2$, $v'=4$ at $x=5$. Then $\left(\frac uv\right)'$ at 5 is",Q(2-24,4),['\\frac{11}{2}','\\frac14','-11'])
+M(r'$\lm h0\dfrac{\tan(\frac\pi4+h)-1}{h}$ is',2,['1',r'\sqrt2','0'],sec(pi/4)**2)
+M(r"$g(x)=\dfrac{1}{f(x)}$, $f(1)=3$, $f'(1)=6$. Then $g'(1)$ is",-Q(6,9),['\\frac16','-\\frac13','\\frac23'])
+M(r'The derivative of $\dfrac{x^2+x}{x}$ for $x\ne0$ is',1,['2x+1','\\frac{2x+1}{x}','-1'],1,'Divide first: $x+1$.')
+finish('02-08')

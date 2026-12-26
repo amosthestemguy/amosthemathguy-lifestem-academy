@@ -1,0 +1,107 @@
+\input{ss/figs-11-13.tex}\topic{13.5}{Stationary Points: Maxima and Minima}
+
+\begin{definitions}
+\defn{Stationary point}{A point where $\frac{dy}{dx}=0$. The tangent there is flat.}{}
+\defn{Maximum point}{A stationary point that is higher than the curve on both sides of it.}{}
+\defn{Minimum point}{A stationary point that is lower than the curve on both sides of it.}{}
+\defn{Second derivative}{The derivative of $\frac{dy}{dx}$. We write $\frac{d^2y}{dx^2}$.}{}
+\end{definitions}
+
+\key{Solve $\dfrac{dy}{dx}=0$. Then find $\dfrac{d^2y}{dx^2}$ at each answer:\\[2pt]
+\textbf{negative: maximum} \qquad \textbf{positive: minimum} \qquad zero: look at the sign of $\dfrac{dy}{dx}$ on each side.}
+
+\skill{One stationary point}
+\exfig{Find the stationary point of $y=x^2-4x+1$. Is it a maximum or a minimum?}{
+\dydx=2x-4=0 & The tangent is flat.\\
+x=2 & \\
+y=4-8+1=-3 & Use the curve to find $y$.\\
+\fr{d^2y}{dx^2}=2 & Differentiate $2x-4$. It is positive.\\
+\text{Minimum at }(2,-3) & The gradient goes $-$, 0, $+$: down, flat, up.}{\zcg[5cm]{-.8}{5}{-4.4}{4}{2,4}{-3,1}{\addplot[domain=-.5:4.5]{x^2-4*x+1};\addplot[zca,domain=.9:3.1,samples=2]{-3};\zcdot{2,-3}}}
+\ex{Find the stationary point of $y=6x-x^2$ and its nature.}{
+\dydx=6-2x=0,\quad x=3 & Make the gradient 0.\\
+y=18-9=9 & \\
+\fr{d^2y}{dx^2}=-2 & Negative: maximum\\
+\text{Maximum at }(3,9) & }
+
+\ex{Find the stationary point of $y=(x-3)(x+5)$ and its nature.}{
+y=x^2+2x-15 & Remove the brackets.\\
+\dydx=2x+2=0,\quad x=-1 & Halfway between the roots 3 and $-5$\\
+y=(-4)(4)=-16 & \\
+\text{Minimum at }(-1,-16) & The second derivative is 2, positive.}
+
+\skill{Cubic curves}
+\exfig{Find the stationary points of $y=x^3-3x+1$ and their nature.}{
+3x^2-3=0 & \\
+x=1\text{ or }x=-1 & Two stationary points\\
+(1,-1),\ (-1,3) & Put each $x$ in the curve.\\
+\fr{d^2y}{dx^2}=6x & \\
+x=1:\ 6 & Positive: minimum at $(1,-1)$\\
+x=-1:\ -6 & Negative: maximum at $(-1,3)$}{\zcg[5.2cm]{-2.6}{2.7}{-3}{5}{-1,1}{-1,3}{\addplot[domain=-2.1:2.1]{x^3-3*x+1};\addplot[zca,domain=-1.7:-.3,samples=2]{3};\addplot[zca,domain=.3:1.7,samples=2]{-1};\zcdot{-1,3}\zcdot{1,-1}\node[font=\scriptsize,anchor=south]at(axis cs:-1.2,3.1){maximum};\node[font=\scriptsize,anchor=north]at(axis cs:1.35,-1.1){minimum};}}
+\ex{Find the stationary points of $y=2x^3-9x^2+12x$ and their nature.}{
+6x^2-18x+12=6(x-1)(x-2)=0 & Factorise.\\
+x=1,\ y=5;\quad x=2,\ y=4 & \\
+\fr{d^2y}{dx^2}=12x-18 & \\
+x=1:\ -6,\quad x=2:\ 6 & Maximum at $(1,5)$, minimum at $(2,4)$}
+\exfig{Find the stationary point of $y=x^3$ and its nature.}{
+3x^2=0,\quad x=0 & \\
+\fr{d^2y}{dx^2}=6x=0 & The test does not decide.\\
+3x^2\text{ is positive} & on both sides of 0. The curve rises, is flat, then rises again.\\
+\text{Neither} & $(0,0)$ is a point of inflexion.}{\zcg[3.9cm]{-1.8}{1.8}{-4}{4}{-1,1}{}{\addplot[domain=-1.5:1.5]{x^3};\addplot[zca,domain=-.7:.7,samples=2]{0};\zcdot{0,0}}}
+
+\ex{Find the stationary point of $y=x^2+\dfrac{16}{x}$ and its nature.\rule[-9pt]{0pt}{24pt}}{
+2x-\fr{16}{x^2}=0 & $16x^{-1}$ gives $-16x^{-2}$.\\
+2x^3=16,\quad x=2 & Multiply by $x^2$. $x^3=8$\\
+y=4+8=12 & \\
+\fr{d^2y}{dx^2}=2+\fr{32}{x^3}=6 & Positive: minimum at $(2,12)$}
+
+\skill{Greatest and least values}
+\ex{Find the greatest value of $y=5+8x-2x^2$.}{
+\dydx=8-4x=0,\quad x=2 & \\
+\fr{d^2y}{dx^2}=-4 & Negative: maximum\\
+y=5+16-8=13 & The greatest \textbf{value} is $y$, not $x$.}
+\ex{Find the greatest and least values of $y=x^3-12x$ for $0\leq x\leq 5$.}{
+3x^2-12=0,\quad x=2 & $x=-2$ is outside the interval.\\
+x=2:\ 8-24=-16 & The stationary value\\
+x=0:\ 0;\quad x=5:\ 125-60=65 & Always test the two ends.\\
+\text{Greatest }65,\ \text{least }-16 & }
+
+\skill{Finding constants}
+\ex{$y=x^2-kx+7$ has a stationary point at $x=3$. Find $k$ and the least value of $y$.}{
+2x-k=0,\quad 6-k=0,\quad k=6 & Put $x=3$ in $\frac{dy}{dx}=0$.\\
+y=9-18+7=-2 & }
+\ex{$y=ax^2+bx+1$ has a maximum at $(2,9)$. Find $a$ and $b$.}{
+2ax+b=0:\ 4a+b=0 & Gradient 0 at $x=2$\\
+4a+2b+1=9 & The point is on the curve.\\
+b=8,\quad a=-2 & Subtract the first equation from $4a+2b=8$.}
+\ex{(WAEC style) For the curve $y=x^3-6x^2+9x-2$, find (a) the coordinates of the maximum and minimum points, (b) the values of $x$ for which $y$ is decreasing.}{
+3x^2-12x+9=3(x-1)(x-3)=0 & \\
+x=1,\ y=2;\quad x=3,\ y=-2 & \\
+\fr{d^2y}{dx^2}=6x-12 & $-6$ at $x=1$ and 6 at $x=3$\\
+\text{(a) Maximum }(1,2),\ \text{minimum }(3,-2) & \\
+\text{(b) }1<x<3 & Decreasing means $\frac{dy}{dx}<0$: between the two points}
+
+\world{Buenos Aires, Argentina}{soccer-ball}{A ball is kicked from the ground. Its height is $y=\frac{4x}{5}-\frac{x^2}{50}$ metres when it is $x$ metres away. Find its greatest height and how far away that is.}{$\frac{dy}{dx}=\frac45-\frac{x}{25}=0$ gives $x=20$. Then $y=16-8=8$. The ball reaches 8 m, 20 m from the kick. It lands at 40 m.}
+\storynote{Around 1630 the French lawyer Pierre de Fermat found greatest and least values by a clever idea. Near the top of a curve, a small step sideways hardly changes the height. This was more than thirty years before Newton's calculus.}{Engineers look for the strongest beam, the smallest cost and the best angle in this way. Computers learn by going down to the lowest point of an error curve.}
+
+\begin{practice}
+\zch{\textbf{Find the stationary point and its nature.}}
+\pr{$y=x^2-6x+2$}{$(3,-7)$, minimum}
+\pr{$y=x^2+2x$}{$(-1,-1)$, minimum}
+\pr{$y=8x-x^2$}{$(4,16)$, maximum}
+\pr{$y=3-12x-3x^2$}{$(-2,15)$, maximum}
+\pr{$y=2x^2-10x+3$}{$(2.5,-9.5)$, minimum}
+\zch{\textbf{Find the stationary points and their nature.}}
+\pr{$y=x^3-12x+4$}{$(2,-12)$ minimum; $(-2,20)$ maximum}
+\pr{$y=x^3-3x^2$}{$(0,0)$ maximum; $(2,-4)$ minimum}
+\pr{$y=2x^3-3x^2-12x$}{$(2,-20)$ minimum; $(-1,7)$ maximum}
+\pr{$y=x+\dfrac4x$}{$(2,4)$ minimum; $(-2,-4)$ maximum}
+\zch{\textbf{Answer these.}}
+\pr{Find the least value of $y=x^2-10x+30$.}{5}
+\pr{Find the greatest value of $y=7+4x-x^2$.}{11}
+\pr{Find the greatest and least values of $y=x^2-2x$ for $0\leq x\leq 4$.}{8 and $-1$}
+\pr{$y=x^2+kx-1$ has a stationary point at $x=-4$. Find $k$.}{8}
+\pr{$y=ax^2+bx$ has a maximum at $(1,3)$. Find $a$ and $b$.}{$a=-3$, $b=6$}
+\pr{$y=x^3-ax$ has a stationary point at $x=3$. Find $a$.}{27}
+\pr{(WAEC style) Find the maximum and minimum points of $y=x^3-9x^2+24x-10$.}{Maximum $(2,10)$, minimum $(4,6)$}
+\pr{(JAMB style) The minimum value of $y=x^2-4x+9$ is \opts{2}{4}{5}{9}}{C, 5}
+\end{practice}

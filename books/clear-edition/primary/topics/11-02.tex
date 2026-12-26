@@ -1,0 +1,86 @@
+\providecommand{\mqnl}[5][.42]{\begin{tikzpicture}[font=\footnotesize]\pgfmathtruncatemacro{\n}{#3-(#2)}\draw[navy,thick,<->,>=Stealth] (-.35,0)--({\n*#1+.35},0);\foreach \i in {0,...,\n}{\pgfmathtruncatemacro{\v}{abs(#2+\i)}\pgfmathtruncatemacro{\w}{#2+\i}\draw[navy,thick] ({\i*#1},.1)--({\i*#1},-.1) node[below,font=\scriptsize,inner xsep=0pt]{\ifnum\w<0\scalebox{.6}[1]{$-$}\fi$\v$};}\foreach \p/\k in {#4}{\fill[\k] ({(\p-(#2))*#1},0) circle (.1);}\foreach \a/\b/\t in {#5}{\ifdim\a pt=\b pt\else\ifdim\a pt<\b pt\def\bd{left}\else\def\bd{right}\fi\draw[orange,thick,-{Stealth}] ({(\a-(#2))*#1},.14) to[bend \bd=45] node[midway,above] {\t} ({(\b-(#2))*#1},.14);\fi}\end{tikzpicture}}
+\providecommand{\mqchips}[2]{\begin{tikzpicture}[font=\footnotesize\bfseries]\ifnum#1>0\foreach \i in {1,...,#1}{\draw[navy,fill=sun!80] (\i*.56,0) circle (.23);\node at (\i*.56,0) {$+$};}\fi\ifnum#2>0\foreach \i in {1,...,#2}{\draw[navy,fill=rose!80] (\i*.56,-.62) circle (.23);\node at (\i*.56,-.62) {$-$};}\fi\pgfmathtruncatemacro{\m}{min(#1,#2)}\ifnum\m>0\foreach \i in {1,...,\m}{\draw[navy!60,thin,rounded corners=4pt] (\i*.56-.265,.29) rectangle (\i*.56+.265,-.91);}\fi\end{tikzpicture}}
+\topic{11.2}{Adding and Subtracting Integers}
+
+\cpa{Use yellow tops for $+1$ and red tops for $-1$. One yellow and one red make zero. Put out 5 yellow and 3 red. What is left?}{\mqchips{5}{3}\par\vspace{3pt}3 pairs make 0}{$5+(-3)$\par\vspace{7pt}3 zeros and 2 more\par\vspace{7pt}{\large$5+(-3)=2$}}
+
+\begin{definitions}
+\defn{Zero pair}{One $+1$ and one $-1$. Together they are 0.}{}
+\defn{Debt}{Money you owe. Euler wrote that in counting what a man has, ``his debts are represented by negative numbers''.}{Euler, \emph{Elements of Algebra}, Part I, Art.~17}
+\plain{If you owe {\naira}5, write $-5$.}
+\end{definitions}
+
+\key{Add a positive: move right. Add a negative: move left. To \textbf{subtract} a number, add its opposite: $5-(-3)=5+3$.}
+
+\skill{Add a positive number}
+\exfig{Work out $-4+9$.}{
+\text{Start at $-4$} & Put your finger on $-4$.\\
+\text{Move 9 right} & Adding a positive goes right.\\
+-4+9=5 & Where you land}{\mqnl{-6}{6}{-4/sky,5/sun}{-4/5/$+9$}}
+\exfig{Work out $-6+2$.}{
+\text{Start at $-6$} & \\
+\text{Move 2 right} & \\
+-6+2=-4 & Still left of 0}{\mqnl{-7}{4}{-6/sky,-4/sun}{-6/-4/$+2$}}
+
+\skill{Add a negative number}
+\exfig{Work out $3+(-8)$.}{
+\text{Start at }3 & \\
+\text{Move 8 left} & Adding a negative goes left.\\
+3+(-8)=-5 & The same as $3-8$}{\mqnl{-6}{6}{3/sky,-5/sun}{3/-5/$-8$}}
+\exfig{Work out $4+(-6)$ with yellow and red tops.}{
+\text{4 zero pairs} & 4 yellow with 4 red\\
+\text{2 red left} & $6-4=2$\\
+4+(-6)=-2 & Red is negative.}{\mqchips{4}{6}}
+\exfig{Work out $-2+(-3)$.}{
+\text{2 red and 3 red} & No yellow, so no zero pairs\\
+-2+(-3)=-5 & A debt and a debt: a bigger debt}{\mqchips{0}{5}}
+
+\skill{Subtract a positive number}
+\exfig{Work out $2-6$.}{
+\text{Start at }2 & \\
+\text{Move 6 left} & Subtracting a positive goes left.\\
+2-6=-4 & }{\mqnl{-6}{6}{2/sky,-4/sun}{2/-4/$-6$}}
+\ex{Work out $-3-4$.}{
+-3+(-4) & Add the opposite of 4.\\
+=-7 & Start at $-3$ and move 4 left.}
+
+\skill{Subtract a negative number}
+\exfig{Work out $5-(-3)$.}{
+5+3 & The opposite of $-3$ is 3.\\
+=8 & Taking away a debt makes you richer.}{\mqnl[.5]{-1}{9}{5/sky,8/sun}{5/8/$+3$}}
+\ex{Work out $-6-(-2)$.}{
+-6+2 & Add the opposite of $-2$.\\
+=-4 & Move 2 right from $-6$.}
+\ex{Look at the pattern. $4-2=2,\ 4-1=3,\ 4-0=4$. What is $4-(-1)$?}{
+2,\ 3,\ 4,\ \ldots & The answers go up by 1.\\
+4-(-1)=5 & The same as $4+1$}
+
+\skill{Temperature and money}
+\ex{It is $-3$\ensuremath{^\circ}C at night and 6\ensuremath{^\circ}C at noon. Find the rise.}{
+6-(-3) & New take away old\\
+=6+3=9\text{ degrees} & Add the opposite.}
+\ex{Tunde owes {\naira}700. He earns {\naira}1{,}000. How much does he have now?}{
+-700+1{,}000=300 & Pay the debt first.\\
+\text{{\naira}}300 & }
+
+\sayit{Take away a negative? Add the opposite.}
+\world{Marsa Alam, Egypt}{turtle}{A turtle swims 9 m below the sea. It goes up 4 m, then down 7 m. Where is it now?}{$-9+4=-5$. Then $-5-7=-12$. The turtle is 12 m below the sea.}
+\storynote{In 628 the Indian mathematician Brahmagupta wrote rules for ``fortunes'' and ``debts''. Fortunes are positive numbers and debts are negative numbers.}{Bank statements and weather reports use his idea every day.}
+\helper{Use one picture at a time: tops or the number line. Let the child say ``left'' or ``right'' before moving. Usual mistake: $-3-4=-1$. Ask, ``Which way do you walk?''}
+
+\begin{practice}
+\pr{Write the sum and the answer.\par\vspace{3pt}\mqchips{3}{5}}{$3+(-5)=-2$}
+\pr{Write the sum and the answer.\par\vspace{3pt}\mqnl{-6}{6}{-5/sky,2/sun}{-5/2/$+7$}}{$-5+7=2$}
+\pr{$-7+3$}{$-4$}
+\pr{$-5+8$}{$3$}
+\pr{$4+(-9)$}{$-5$}
+\pr{$-6+(-2)$}{$-8$}
+\pr{$3-10$}{$-7$}
+\pr{$-3-5$}{$-8$}
+\pr{$2-(-5)$}{$7$}
+\pr{$-2-(-7)$}{$5$}
+\pr{$-8-(-3)$}{$-5$}
+\pr{$-4+4$}{$0$}
+\pr{It was $-4$\ensuremath{^\circ}C at 6 a.m. It rose 11 degrees by noon. Then it fell 9 degrees by midnight. Find the midnight temperature.}{$-2$\ensuremath{^\circ}C}
+\pr{A shop starts with a debt of {\naira}2{,}000. It makes a profit of {\naira}5{,}500, then a loss of {\naira}1{,}200. Write its money as an integer.}{$2{,}300$}
+\end{practice}

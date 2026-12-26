@@ -1,0 +1,97 @@
+\input{vol3/geotools}
+\topic{65}{Apply Congruence and Triangles}
+
+\begin{definitions}
+\defn{Congruent}{``Figures or objects that have the same size and shape.''}{Archimedes Standards}
+\defn{Corresponding parts}{The sides and angles that match when one figure is placed on top of the other.}{}
+\defn{Common Notion 4}{``Things which coincide with one another equal one another.''}{Euclid, \emph{Elements}, Book I}
+\plain{if one triangle fits exactly on the other, all the matching parts are equal.}
+\end{definitions}
+
+\key{In $\qt{ABC}\cong\qt{DEF}$ the order of the letters gives the matches: $A\to D$, $B\to E$, $C\to F$. Congruent triangles have 6 pairs of congruent parts: 3 sides and 3 angles.}
+
+\skill{Read and write a congruence statement}
+\exfig{$\qt{ABC}\cong\qt{DEF}$. List all the congruent parts.}{
+A\to D,\ B\to E,\ C\to F & Match the letters in order.\\
+\angle A\cong\angle D,\ \angle B\cong\angle E, & Three angles.\\
+\angle C\cong\angle F & Match the third letters.\\
+\qs{AB}\cong\qs{DE},\ \qs{BC}\cong\qs{EF}, & Three sides. Use the letters in the same places.\\
+\qs{AC}\cong\qs{DF} & Match the first and last letters.}{\begin{tikzpicture}[qpic]\qtri{2.1}{50}{65}{A}{B}{C}\qarc{B}{A}{C}\qarc[2]{A}{B}{C}\qarc[3]{A}{C}{B}\path[qt1](A)--(B);\path[qt2](B)--(C);\path[qt3](A)--(C);
+\begin{scope}[shift={(3.2,0)}]\qtri{2.1}{50}{65}{D}{E}{F}\qarc{E}{D}{F}\qarc[2]{D}{E}{F}\qarc[3]{D}{F}{E}\path[qt1](D)--(E);\path[qt2](E)--(F);\path[qt3](D)--(F);\end{scope}\end{tikzpicture}}
+\ex{$\qt{JKL}\cong\qt{STU}$. List all the congruent parts.}{
+\angle J\cong\angle S,\quad \angle K\cong\angle T,\quad \angle L\cong\angle U & $J\to S$, $K\to T$, $L\to U$\\
+\qs{JK}\cong\qs{ST},\quad \qs{KL}\cong\qs{TU},\quad \qs{JL}\cong\qs{SU} & First two, last two, first and last.}
+\ex{$\qt{PQR}\cong\qt{XYZ}$. Which side matches $\qs{QR}$? Which angle matches $\angle R$?}{
+\qs{QR}\cong\qs{YZ} & Letters 2 and 3.\\
+\angle R\cong\angle Z & Letter 3.}
+\exfig{Write a congruence statement.}{
+A\to F & Both have one arc.\\
+B\to D & Both have two arcs.\\
+C\to E & Both have three arcs.\\
+\qt{ABC}\cong\qt{FDE} & Keep the matching order.}{\begin{tikzpicture}[qpic]\qtri{2.1}{48}{62}{A}{B}{C}\qarc{B}{A}{C}\qarc[2]{A}{B}{C}\qarc[3]{A}{C}{B}
+\begin{scope}[shift={(3.2,0)}]\qtri{2.1}{62}{48}{D}{F}{E}\qarc{D}{F}{E}\qarc[2]{E}{D}{F}\qarc[3]{D}{E}{F}\end{scope}\end{tikzpicture}}
+\ex{$\qt{ABC}\cong\qt{DEF}$. Complete: $\qt{BCA}\cong\qt{\blank}$.}{
+B\to E,\quad C\to F,\quad A\to D & Match each letter.\\
+\qt{BCA}\cong\qt{EFD} & Keep the new order.}
+
+\skill{Find the missing measure}
+\ex{$\qt{ABC}\cong\qt{DEF}$, $\qm A=48^\circ$, $\qm E=62^\circ$. Find $\qm C$ and $\qm F$.}{
+\qm B=\qm E=62^\circ & $B$ matches $E$.\\
+\qm C=180^\circ-48^\circ-62^\circ=70^\circ & Triangle Sum Theorem\\
+\qm F=\qm C=70^\circ & $C$ matches $F$.}
+\ex{$\qt{PQR}\cong\qt{XYZ}$, $PQ=2x-3$, $XY=x+8$. Find $x$ and $PQ$.}{
+2x-3=x+8 & $\qs{PQ}\cong\qs{XY}$: both use letters 1 and 2.\\
+x=11 & Subtract $x$. Add 3.\\
+PQ=2(11)-3=19 & Check: $11+8=19$.}
+\ex{$\qt{PQR}\cong\qt{STU}$, $\qm P=55^\circ$, $\qm Q=65^\circ$, $ST=12$. Find $\qm U$ and $PQ$.}{
+\qm R=180^\circ-55^\circ-65^\circ=60^\circ & Triangle Sum Theorem\\
+\qm U=\qm R=60^\circ,\quad PQ=ST=12 & Match the letters.}
+\ex{$\qt{ABC}\cong\qt{DEF}$, $\qm B=(3x+5)^\circ$, $\qm E=(5x-21)^\circ$. Find $x$ and $\qm B$.}{
+3x+5=5x-21 & $\angle B\cong\angle E$\\
+26=2x,\quad x=13 & Subtract $3x$. Add 21. Divide by 2.\\
+\qm B=3(13)+5=44^\circ & Check: $5(13)-21=44$.}
+\ex{$\qt{ABC}\cong\qt{PQR}$, $AB=6$, $BC=8$, $AC=9$. A student writes $PR=8$. What is wrong?}{
+\qs{PR}\text{: letters 1 and 3} & The student used letters 2 and 3.\\
+\qs{PR}\text{ matches }\qs{AC} & Letters 1 and 3 again.\\
+PR=9 & $AC=9$}
+
+\skill{Third angles}
+\key{\textbf{Third Angles Theorem:} if two angles of one triangle are congruent to two angles of another triangle, then the third angles are congruent.}
+\exfig{Find $\qm C$ and $\qm F$.}{
+\qm C=180^\circ-40^\circ-75^\circ=65^\circ & Triangle Sum Theorem\\
+\qm F=65^\circ & Third Angles Theorem}{\begin{tikzpicture}[qpic]\qtri{2.2}{40}{75}{A}{B}{C}\qlab{B}{A}{C}{.62}{$40^\circ$}\qlab{A}{B}{C}{.45}{$75^\circ$}
+\begin{scope}[shift={(3.2,0)}]\qtri{2.2}{40}{75}{D}{E}{F}\qlab{E}{D}{F}{.62}{$40^\circ$}\qlab{D}{E}{F}{.45}{$75^\circ$}\end{scope}\end{tikzpicture}}
+\ex{$\angle A\cong\angle D$, $\angle B\cong\angle E$, $\qm A=50^\circ$, $\qm B=70^\circ$, $\qm F=(4x)^\circ$. Find $x$.}{
+\qm C=180^\circ-50^\circ-70^\circ=60^\circ & Triangle Sum Theorem\\
+\qm F=60^\circ & Third Angles Theorem\\
+4x=60,\quad x=15 & Divide by 4.}
+\ex{Given: $\angle A\cong\angle D$, $\angle B\cong\angle E$. Prove: $\angle C\cong\angle F$.}{\qhead
+1.\ \qm A=\qm D,\ \qm B=\qm E & Given\\
+2.\ \qm C=180^\circ-\qm A-\qm B & Triangle Sum Theorem\\
+3.\ \qm F=180^\circ-\qm D-\qm E & Triangle Sum Theorem\\
+4.\ \qm F=180^\circ-\qm A-\qm B & Substitution\\
+5.\ \qm C=\qm F & Both equal the same thing. (Euclid, Common Notion 1)}
+\exfig{Given: the marked parts are congruent. Prove: $\qt{ABD}\cong\qt{CBD}$.}{\qhead
+1.\ \qs{AB}\cong\qs{CB},\ \qs{AD}\cong\qs{CD} & Given\\
+2.\ \angle A\cong\angle C & Given\\
+3.\ \angle ABD\cong\angle CBD & Given\\
+4.\ \angle ADB\cong\angle CDB & Third Angles Theorem\\
+5.\ \qs{BD}\cong\qs{BD} & Reflexive property\\
+6.\ \qt{ABD}\cong\qt{CBD} & All 6 pairs of parts are congruent.}{\qkite{\path[qt1](A)--(B);\path[qt1](B)--(C);\path[qt2](A)--(D);\path[qt2](C)--(D);\qarc{B}{A}{D}\qarc{B}{C}{D}\qarc[2]{A}{B}{D}\qarc[2]{C}{B}{D}}}
+
+\story{vol3/11-065}{Volume 3, entry 65}
+\begin{practice}
+\pr{$\qt{RST}\cong\qt{MNP}$. Which side matches $\qs{ST}$?}{$\qs{NP}$}
+\pr{$\qt{RST}\cong\qt{MNP}$. Which angle matches $\angle R$?}{$\angle M$}
+\pr{$\qt{GHK}\cong\qt{VWX}$. List all the congruent parts.}{$\angle G\cong\angle V$, $\angle H\cong\angle W$, $\angle K\cong\angle X$, $\qs{GH}\cong\qs{VW}$, $\qs{HK}\cong\qs{WX}$, $\qs{GK}\cong\qs{VX}$}
+\pr{$A\to T$, $B\to R$, $C\to S$. Write a congruence statement.}{$\qt{ABC}\cong\qt{TRS}$}
+\pr{$\qt{ABC}\cong\qt{DEF}$, $AB=7$, $BC=10$, $AC=12$. Find $DE$, $EF$ and $DF$.}{$DE=7$, $EF=10$, $DF=12$}
+\pr{$\qt{ABC}\cong\qt{DEF}$, $\qm A=37^\circ$, $\qm E=81^\circ$. Find $\qm F$.}{$62^\circ$}
+\pr{$\qt{ABC}\cong\qt{DEF}$, $AB=3x-2$, $DE=x+8$, $BC=15$. Find $x$ and $EF$.}{$x=5$; $EF=15$}
+\pr{$\qt{PQR}\cong\qt{STU}$, $QR=5x-4$, $TU=3x+12$. Find $x$ and $QR$.}{$x=8$; $QR=36$}
+\pr{$\qt{JKL}\cong\qt{XYZ}$, $\qm L=(4x+6)^\circ$, $\qm Z=(6x-22)^\circ$. Find $x$ and $\qm L$.}{$x=14$; $62^\circ$}
+\pr{Two angles of one triangle are $33^\circ$ and $90^\circ$. Two angles of another are $33^\circ$ and $90^\circ$. Find both third angles.}{$57^\circ$ each}
+\pr{$\qt{ABC}\cong\qt{DEF}$ and the perimeter of $\qt{ABC}$ is 31 cm. $DE=9$ cm, $EF=12$ cm. Find $AC$.}{10 cm}
+\pr{$\qt{ABC}\cong\qt{DEF}$. Sam writes $\qs{AB}\cong\qs{EF}$. What is the mistake?}{$\qs{AB}$ uses letters 1 and 2, so it matches $\qs{DE}$.}
+\end{practice}
+\qend

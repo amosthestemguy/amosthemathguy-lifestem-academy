@@ -1,0 +1,84 @@
+\input{exams/physics/phys}
+\topic{14.5}{Diffraction and Slits}
+
+\begin{definitions}
+\defn{Diffraction}{Waves spread out when they pass an opening or an edge. It is strong when the opening is about as small as $\lambda$.}{}
+\defn{Path difference ($\Delta L$)}{How much farther one wave travels than the other.}{}
+\defn{Bright and dark fringes}{Places on a screen where the waves add or cancel.}{}
+\defn{Grating}{Very many slits with equal distances. It makes sharp, bright lines.}{}
+\end{definitions}
+
+\key{$$\text{two slits, bright: }d\sin\theta=m\lambda\qquad d\,\dfrac{y}{L}\approx m\lambda\qquad\text{one slit, dark: }a\sin\theta=m\lambda$$ $d$ is the distance between slits, $a$ the width of one slit, $L$ the distance to the screen, $y$ the distance from the middle. Bright: $\Delta L=0,\lambda,2\lambda,\dots$ Dark: $\Delta L=\frac\lambda2,\frac{3\lambda}2,\dots$ For one slit, $m=1,2,3,\dots$ gives \emph{dark} places.}
+
+\skill{Path difference}
+\phx{Two speakers send out the same sound with $\lambda=0.80$\ensuremath{\,\mathrm{m}}, in step. You are 5.0\ensuremath{\,\mathrm{m}} from one and 6.2\ensuremath{\,\mathrm{m}} from the other. Is it loud or quiet?}{
+\leavevmode\phl{Law} & $\displaystyle \Delta L=L_2-L_1$ & Only the difference counts. \\
+\leavevmode\phl{Numbers} & $\displaystyle \Delta L=6.2-5.0=1.2\ensuremath{\,\mathrm{m}}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \frac{\Delta L}{\lambda}=\frac{1.2}{0.80}=1.5$ & A whole number: loud. A half number: quiet. \\
+ & Quiet & The waves arrive half a cycle out of step.}
+
+\skill{Two slits}
+\phf[.34]{Light of 600\ensuremath{\,\mathrm{nm}} passes two slits that are 0.20\ensuremath{\,\mathrm{mm}} apart. The screen is 2.0\ensuremath{\,\mathrm{m}} away. Find the distance from the middle to the first bright fringe.}{
+\leavevmode\phl{Known} & $\displaystyle \lambda=6.00\times10^{-7}\ensuremath{\,\mathrm{m}},\ d=2.0\times10^{-4}\ensuremath{\,\mathrm{m}},\ L=2.0\ensuremath{\,\mathrm{m}}$ & Change all to meters. \\
+\leavevmode\phl{Law} & \pfs$\displaystyle d\,\frac yL=m\lambda$ & For small angles, $\sin\theta\approx\frac yL$. \\
+\leavevmode\phl{Solve} & \pfs$\displaystyle y=\frac{m\lambda L}{d}$ & $m=1$ for the first bright fringe beside the middle \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle y=\frac{(6.00\times10^{-7})(2.0)}{2.0\times10^{-4}}=6.0\times10^{-3}\ensuremath{\,\mathrm{m}}$ & 6.0 mm \\
+\leavevmode\phl{Check} & The next ones are at 12 mm, 18 mm, ... & They have equal distances.}{\begin{tikzpicture}[scale=.8]\draw[bk](0,-1.6)rectangle(.1,-.5);\draw[bk](0,-.3)rectangle(.1,.3);\draw[bk](0,.5)rectangle(.1,1.6);\draw[bk](4,-1.6)rectangle(4.1,1.6);\draw[orange](.1,.4)--(4,1);\draw[orange](.1,-.4)--(4,1);\draw[dsh](.1,0)--(4,0);\draw[dm](3.75,0)--node[left]{\scriptsize $y$}(3.75,.96);\draw[dm](-.3,-.4)--node[left]{\scriptsize $d$}(-.3,.4);\draw[dm](.1,-1.85)--node[below]{\scriptsize $L$}(4,-1.85);\foreach\y in{-1,0,1}\fill[orange](4.1,\y-.18)rectangle(4.35,\y+.18);\end{tikzpicture}}
+\bx{What happens to the pattern if (a) red light is replaced by blue, (b) the slits are moved closer together, (c) the screen is moved farther away?}{
+(a) The fringes move closer together. & $\lambda$ is smaller. \\
+(b) They move apart. & $d$ is on the bottom. \\
+(c) They move apart. & $L$ is on the top.}
+\phx{Find the angle of the third bright fringe for $d=5.0\times10^{-6}$\ensuremath{\,\mathrm{m}} and $\lambda=500$\ensuremath{\,\mathrm{nm}}.}{
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \sin\theta=\frac{3(5.00\times10^{-7})}{5.0\times10^{-6}}=0.30$ & Use the sine here. The angle is not small. \\
+\leavevmode\phl{Numbers} & $\displaystyle \theta=17^\circ$ & }
+
+\skill{One slit}
+\phf[.34]{Light of 500\ensuremath{\,\mathrm{nm}} passes one slit of width 0.10\ensuremath{\,\mathrm{mm}}. The screen is 3.0\ensuremath{\,\mathrm{m}} away. Find the width of the bright middle band.}{
+\leavevmode\phl{Law} & \pfs$\displaystyle a\,\frac yL=\lambda$ & The first \emph{dark} place on each side \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle y=\frac{(5.00\times10^{-7})(3.0)}{1.0\times10^{-4}}=0.015\ensuremath{\,\mathrm{m}}$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle \text{width}=2y=0.030\ensuremath{\,\mathrm{m}}$ & From dark to dark, on both sides of the middle}{\mg[height=3.8cm,xmin=-4.5,xmax=4.9,ymin=0,ymax=1.15,xtick={-3,-1.5,0,1.5,3},ytick=\empty]{place on the screen (cm)}{brightness}{\addplot[navy,very thick,domain=-4.4:4.4,samples=161]{(abs(x)<.01)?1:(sin(120*x)/(120*x*pi/180))^2};}}
+\bx{The slit is made narrower. What happens to the middle band?}{
+It gets wider and less bright. & A small $a$ gives a large angle. This is the surprise of diffraction.}
+\bx{Why can you hear a person around a corner, but not see the person?}{
+Sound has $\lambda\approx1$ m, about as wide as a door. & It spreads much. \\
+Light has $\lambda\approx5\times10^{-7}$ m. & It goes nearly straight through a door.}
+
+\skill{Gratings and experiments}
+\phx{A grating has 500 lines on each millimeter. Find the angle of the first bright line for 600\ensuremath{\,\mathrm{nm}}.}{
+\leavevmode\phl{Numbers} & \pfs$\displaystyle d=\frac{1.0\times10^{-3}}{500}=2.0\times10^{-6}\ensuremath{\,\mathrm{m}}$ & From one slit to the next \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \sin\theta=\frac{6.00\times10^{-7}}{2.0\times10^{-6}}=0.30,\quad\theta=17^\circ$ & A larger angle for red than for blue: the grating makes a spectrum.}
+\phx{Students shine a laser through two slits ($d=0.25$\ensuremath{\,\mathrm{mm}}) and measure $y$ of the first bright fringe for several $L$. The graph of $y$ against $L$ has a slope of $2.6\times10^{-3}$. Find $\lambda$.}{
+\leavevmode\phl{Law} & \pfs$\displaystyle y=\frac\lambda d\,L$ & Slope $=\frac\lambda d$ \\
+\leavevmode\phl{Numbers} & $\displaystyle \lambda=(2.6\times10^{-3})(2.5\times10^{-4})=6.5\times10^{-7}\ensuremath{\,\mathrm{m}}$ & 650 nm: red light \\
+ & Measure many fringes and divide. & From $m=-5$ to $m=5$ are 10 distances. This makes the error smaller.}
+\bx{(Exam style) One of the two slits is covered. What happens to the pattern?}{
+The narrow fringes disappear. & They need two waves. \\
+A wide band with dark places stays. & This is the pattern of one slit.}
+
+\world{Bangalore, India}{rainbow}{The tracks on a CD are $1.6\times10^{-6}$ m apart and act like a grating. At which angle is the first line for 640 nm light?}{$\sin\theta=\frac{6.40\times10^{-7}}{1.6\times10^{-6}}=0.40$, so $\theta=24^\circ$. Each color has its own angle, so you see a rainbow.}
+\storynote{In the early 1800s Thomas Young, an English doctor, showed that light from two small openings makes bright and dark bands. This was strong evidence that light is a wave.}{Scientists send X-rays through crystals and use the pattern to find how atoms are arranged.}
+
+\begin{practice}
+\pr{Two waves in step travel 3.0 m and 4.5 m, $\lambda=0.50$ m. Do they add or cancel?}{They add: $\Delta L=3\lambda$.}
+\pr{Two waves in step travel 2.0 m and 2.9 m, $\lambda=0.60$ m. Do they add or cancel?}{They cancel: $\Delta L=1.5\lambda$.}
+\pr{$\lambda=500$ nm, $d=0.10$ mm, $L=1.0$ m. Find $y$ of the first bright fringe.}{$5.0\times10^{-3}$ m}
+\pr{Find $y$ of the fourth bright fringe in problem 3.}{0.020 m}
+\pr{Bright fringes are 4.0 mm apart, $d=0.30$ mm, $L=2.0$ m. Find $\lambda$.}{600 nm}
+\pr{For $d=4.0\times10^{-6}$ m and $\lambda=600$ nm, find the angle for $m=2$.}{$17^\circ$}
+\pr{A slit of 0.20 mm and light of 600 nm give a pattern 2.0 m away. Find the distance from the middle to the first dark place.}{$6.0\times10^{-3}$ m}
+\pr{Find the width of the middle band in problem 7.}{0.012 m}
+\pr{A grating has 250 lines on each millimeter. Find $d$.}{$4.0\times10^{-6}$ m}
+\pr{The first line of a grating with $d=2.0\times10^{-6}$ m is at $15^\circ$. Find $\lambda$.}{518 nm}
+\pr{How many bright lines are possible on one side for $d=2.0\times10^{-6}$ m and 600 nm (not the middle one)?}{3, because $\sin\theta=0.3m$ must be less than 1}
+\pr{The two-slit experiment is done under water ($n=1.33$). Do the fringes move closer together or apart?}{closer together, because $\lambda$ is smaller}
+\pr{The distance between two slits is doubled. The first fringe was at 8.0 mm. Where is it now?}{4.0 mm}
+\pr{Why is the middle fringe always bright for two slits?}{The path difference is 0, so the waves arrive in step.}
+\pr{At the first dark fringe of two slits, the path difference is \opts{$\frac\lambda2$}{$\lambda$}{0}{$2\lambda$}}{A}
+\pr{Fringes from two slits get farther apart when \opts{the slits are farther apart}{the light is bluer}{the slits are closer together}{the screen is closer}}{C}
+\pr{A single slit is made wider. The bright middle band becomes \opts{wider}{narrower}{the same}{darker}}{B}
+\pr{Waves spread most when the opening is \opts{absent}{1000 wavelengths wide}{much wider than the wavelength}{about as wide as the wavelength}}{D}
+\pr{$a\sin\theta=\lambda$ for a single slit gives the place of the first \opts{bright fringe}{middle of the pattern}{dark place}{color change}}{C}
+\pr{White light goes through a grating. In the first-order spectrum, the light farthest from the middle is \opts{violet}{white}{green}{red}}{D}
+\pr{A two-slit pattern has bright fringes 3.0 mm apart. $L$ is doubled and $d$ is halved. The distance is now \opts{0.75 mm}{3.0 mm}{6.0 mm}{12 mm}}{D}
+\pr{The two-slit pattern is strong evidence that light \opts{is a wave}{is made of particles}{is longitudinal}{needs a material}}{A}
+\end{practice}

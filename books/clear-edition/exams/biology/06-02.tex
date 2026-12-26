@@ -1,0 +1,86 @@
+\input{exams/biology/bio}
+\topic{6.2}{Transcription and RNA Processing}
+
+\begin{definitions}
+\defn{Transcription}{The making of an RNA copy of a gene.}{}
+\defn{Promoter}{The place in DNA, just before a gene, where RNA polymerase attaches.}{}
+\defn{Template strand}{The DNA strand that RNA polymerase reads.}{}
+\defn{Messenger RNA (mRNA)}{RNA that carries the instructions for a protein.}{}
+\defn{Intron}{A part of the first RNA that is cut out. An \emph{exon} is a part that stays.}{}
+\end{definitions}
+
+\key{DNA $\to$ RNA $\to$ protein. \ RNA polymerase reads the template from $3'$ to $5'$ and builds RNA from $5'$ to $3'$. RNA has U where DNA has T.}
+
+\skill{Write the RNA}
+\bx{The template strand is $3'$-TACGGATTC-$5'$. Write the mRNA.}{
+T $\to$ A, \ A $\to$ U & A in the template calls for U.\\
+C $\to$ G, \ G $\to$ C & \\
+$5'$-AUGCCUAAG-$3'$ & The direction is opposite to the template.}
+\bx{The \emph{coding} strand is $5'$-ATGCCTAAG-$3'$. Write the mRNA the short way.}{
+$5'$-AUGCCUAAG-$3'$ & The coding strand is not read. It looks like the mRNA. Change each T to U.}
+\bx{Which DNA strand is the template for $5'$-AUGUUUGCA-$3'$?}{
+$3'$-TACAAACGT-$5'$ & Go backward: A $\to$ T, U $\to$ A, G $\to$ C, C $\to$ G.}
+
+\skill{The three steps}
+\bfig[.48]{Follow RNA polymerase along the gene.}{
+1. Start: it attaches at the promoter. & In eukaryotes, proteins called transcription factors help. Many promoters hold a TATA box.\\
+2. Lengthen: it opens the DNA and adds RNA bases. & No primer is needed.\\
+3. Stop: at a stop signal it lets go. & The DNA closes again. It is not changed.}{\begin{tikzpicture}[scale=.85]
+\draw[line width=2.2pt,c2](0,.18)--(1.9,.18)..controls(2.2,.75)and(3,.75)..(3.3,.18)--(5.6,.18);\draw[line width=2.2pt,c4](0,-.18)--(1.9,-.18)..controls(2.2,-.7)and(3,-.7)..(3.3,-.18)--(5.6,-.18);\draw[thick,navy,fill=c3!25,fill opacity=.45](2.6,-.05)ellipse(1.05 and .95);
+\draw[line width=2.2pt,orange](3.1,-.38)--(2.3,-.42)..controls(1.8,-.6)and(1.5,-1.2)..(.9,-1.35);\node[lb] at (.5,-1.35){$5'$};\node[lb] at (1.75,-1.35){RNA};\draw[ar](3.8,.75)--(4.8,.75);\draw[thick,fill=c7!45](.3,-.32)rectangle(1.1,.32);\node[lb] at (.7,.6){promoter};\node[lb] at (2.6,1.15){RNA polymerase};\node[lb,right] at (4.1,-.5){template $5'$};\node[lb] at (5.4,.5){$3'$};\end{tikzpicture}}
+\bx{Compare RNA polymerase with DNA polymerase.}{
+RNA polymerase: needs no primer, uses U & It copies one gene, on one strand.\\
+DNA polymerase: needs a primer, uses T & It copies all the DNA, both strands.\\
+Both build $5'\to3'$. & }
+
+\skill{Processing in eukaryotes}
+\bfig[.5]{What is done to the first RNA before it leaves the nucleus?}{
+A cap is put on the $5'$ end. & A changed G. It helps the ribosome attach and guards the end.\\
+A tail of many A's goes on the $3'$ end. & The poly-A tail slows its breakdown.\\
+Introns are cut out. Exons are joined. & The \emph{spliceosome} does this.}{\begin{tikzpicture}[scale=.8]
+\foreach \a/\b/\c in {0/1.2/orange!45,1.2/2.2/side!25,2.2/3.2/orange!45,3.2/4.4/side!25,4.4/5.6/orange!45}\draw[thick,navy,fill=\c](\a,1.4)rectangle(\b,1.85);\foreach \x/\t in {.6/exon 1,1.7/intron,2.7/exon 2,3.8/intron,5/exon 3}\node[font=\tiny] at (\x,1.62){\t};\node[lb] at (2.8,2.15){first RNA};\draw[ar](2.8,1.25)--(2.8,.6);
+\foreach \a/\t in {1.1/1,2.2/2,3.3/3}\draw[thick,navy,fill=orange!45](\a,0)rectangle(\a+1.1,.45);\foreach \x/\t in {1.65/exon 1,2.75/exon 2,3.85/exon 3}\node[font=\tiny] at (\x,.22){\t};\draw[thick,navy,fill=c4!40](.85,.22)circle(.2);\node[lb] at (.75,-.3){cap};\node[font=\scriptsize] at (5.02,.22){AAAAA};\node[lb] at (5.02,-.3){tail};\node[lb] at (2.8,-.4){mRNA};\end{tikzpicture}}
+\bx{A gene has exons 1, 2, 3 and 4. A muscle cell keeps 1, 2, 4. A nerve cell keeps 1, 3, 4. What is this called, and what does it give?}{
+Alternative splicing & One gene, two different proteins\\
+People have about 20{,}000 genes but many more kinds of protein. & Splicing is one reason.}
+\bx{A first RNA has exons of 150, 300 and 210 bases and introns of 900 and 1500. How long is it before and after splicing (no cap or tail)?}{
+Before: $150+300+210+900+1500=3060$ & Add everything.\\
+After: $150+300+210=660$ & Exons only}
+\bx{Bacteria have no nucleus. How does this change things?}{
+Ribosomes start on the mRNA while it is still being made. & The two steps happen at the same time and place.\\
+Bacterial mRNA has no cap and no introns to remove (almost always). & }
+
+\skill{Three kinds of RNA}
+\bx{What does each kind do?}{
+mRNA: carries the message & \\
+tRNA: brings the amino acids & Transfer RNA\\
+rRNA: makes up most of the ribosome & Ribosomal RNA. It also joins the amino acids.}
+\bx{(Exam style) Scientists put a human gene into bacteria. The bacteria make a protein that is too long and does not work. Explain, and give a fix.}{
+Bacteria cannot cut out introns. & So introns are read as if they were exons.\\
+Fix: use DNA made from the finished mRNA. & Reverse transcriptase copies mRNA into DNA. This DNA, called cDNA, has no introns.}
+
+\world{Mainz, Germany}{syringe}{Some vaccines hold mRNA for one harmless piece of a virus. The mRNA in a vaccine has a cap and a tail. Why are they needed? Does this mRNA change a person's DNA?}{The cap helps ribosomes attach, and both ends slow its breakdown. It does not enter the nucleus or turn into DNA. The cell breaks it down within weeks.}
+\storynote{In 1977 the teams of Phillip Sharp and Richard Roberts found that genes come in pieces. When they paired mRNA with its DNA, loops of DNA stuck out: the introns. They shared the Nobel Prize in 1993.}{Doctors treat one muscle disease, spinal muscular atrophy, with a drug that changes how an RNA is spliced.}
+
+\begin{practice}
+\pr{Which enzyme makes RNA from DNA?}{RNA polymerase}
+\pr{Where on the DNA does this enzyme attach?}{the promoter}
+\pr{Write the mRNA for the template $3'$-TACCGT-$5'$.}{$5'$-AUGGCA-$3'$}
+\pr{Write the mRNA for the template $3'$-AATGCC-$5'$.}{$5'$-UUACGG-$3'$}
+\pr{The coding strand is $5'$-GGATTC-$3'$. Write the mRNA.}{$5'$-GGAUUC-$3'$}
+\pr{Which parts of the first RNA are cut out?}{introns}
+\pr{What is added to the $5'$ end of eukaryotic mRNA?}{a cap}
+\pr{What is added to the $3'$ end of eukaryotic mRNA?}{a poly-A tail}
+\pr{Which RNA brings amino acids to the ribosome?}{tRNA}
+\pr{Where does transcription happen in a eukaryotic cell?}{in the nucleus}
+\pr{Exons are 120, 90 and 240 bases. How long is the spliced RNA?}{450 bases}
+\pr{In which direction is RNA built?}{$5'$ to $3'$}
+\pr{Which base is never in RNA? \opts{A}{U}{T}{G}}{C}
+\pr{The template strand has 12\% A. The RNA made from it has 12\% \opts{T}{A}{G}{U}}{D}
+\pr{A mutation destroys the promoter of a gene. The most likely result is \opts{an mRNA with extra introns}{little or no mRNA}{a faster ribosome}{a longer protein}}{B}
+\pr{One gene leads to three different proteins in three tissues. The best reason is \opts{alternative splicing}{three different genomes}{DNA replication}{a frameshift in every tissue}}{A}
+\pr{Transcription and translation happen at the same time in \opts{yeast}{human cells}{plant cells}{bacteria}}{D}
+\pr{An mRNA with no poly-A tail will probably \opts{never be made}{enter the nucleus again}{be broken down sooner}{become DNA}}{C}
+\pr{Which is the usual order of information in a cell? \opts{DNA, RNA, protein}{DNA, protein, RNA}{protein, RNA, DNA}{RNA, protein, DNA}}{A}
+\pr{Splicing takes place \opts{in the mitochondria only}{in the nucleus, before the mRNA leaves}{at the ribosome}{in the Golgi}}{B}
+\end{practice}

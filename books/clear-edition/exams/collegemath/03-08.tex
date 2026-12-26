@@ -1,0 +1,91 @@
+\providecommand{\fs}{\rule[-10pt]{0pt}{27pt}}
+\topic{3.8}{Linear Growth and Exponential Growth}
+
+\begin{definitions}
+\defn{Linear growth}{The same amount is \textbf{added} in each equal step of time.}{}
+\defn{Exponential growth}{The amount is \textbf{multiplied} by the same number in each equal step of time.}{}
+\defn{Growth factor}{The number we multiply by in each step. Growth of 5\% has the factor $1.05$.}{}
+\defn{Starting value}{The amount at time 0.}{}
+\end{definitions}
+
+\key{Linear: $y=mx+b$. Add $m$ each step. \qquad Exponential: $y=a\cdot b^x$. Multiply by $b$ each step.\\
+Look at a table with equal steps. Equal \textbf{differences} mean linear. Equal \textbf{ratios} mean exponential.}
+
+\skill{Which kind of growth?}
+\ex{Is this linear or exponential? \; $x$: 0, 1, 2, 3 \quad $y$: 5, 8, 11, 14}{
+8-5=3,\quad 11-8=3,\quad 14-11=3 & Subtract neighbors. The differences are equal.\\
+\text{linear} & 3 is added each time.\\
+y=3x+5 & Slope 3. Starting value 5.}
+\ex{Is this linear or exponential? \; $x$: 0, 1, 2, 3 \quad $y$: 5, 10, 20, 40}{
+10-5=5,\quad 20-10=10 & The differences are not equal.\\
+\fs \frac{10}{5}=2,\quad\frac{20}{10}=2,\quad\frac{40}{20}=2 & Divide neighbors. The ratios are equal.\\
+\text{exponential},\quad y=5\cdot2^x & It is multiplied by 2 each time.}
+\ex{Is this linear or exponential? \; $x$: 0, 1, 2, 3 \quad $y$: 80, 40, 20, 10}{
+\fs \frac{40}{80}=\frac{20}{40}=\frac{10}{20}=\frac12 & Equal ratios\\
+\fs \text{exponential},\quad y=80\left(\frac12\right)^x & The ratio is less than 1, so it is decay.}
+\ex{Is $y$: 1, 4, 9, 16 linear, exponential, or neither?}{
+\text{differences }3,5,7 & Not equal\\
+\text{ratios }4,\;2.25,\;1.78 & Not equal\\
+\text{neither} & It is $y=x^2$: quadratic.}
+
+\skill{Write and use the model}
+\ex{A town has 12,000 people. It grows by 300 people each year. Find the number after 10 years.}{
+P=12{,}000+300t & The same \textbf{number} is added each year: linear.\\
+P=12{,}000+300(10) & Put in $t=10$.\\
+P=15{,}000 & }
+\ex{A town has 12,000 people. It grows by 3\% each year. Find the number after 10 years.}{
+P=12{,}000(1.03)^t & The same \textbf{percent} is added each year: exponential.\\
+P=12{,}000(1.03)^{10} & Put in $t=10$. $100\%+3\%=103\%=1.03$\\
+P\approx16{,}127 & Work out the power first. Round to a whole person.}
+\ex{A \$24,000 car loses 15\% of its value each year. Find its value after 4 years.}{
+V=24{,}000(0.85)^4 & $100\%-15\%=85\%$ is left each year.\\
+V\approx\$12{,}528.15 & }
+\ex{A culture has 200 cells. The number doubles every 3 hours. How many cells are there after 12 hours?}{
+12\div3=4\text{ doublings} & Count the steps, not the hours.\\
+200\cdot2^4=3{,}200 & }
+
+\skill{Compare the two}
+\exfig{Plan A gives \$100 more each year. Plan B grows 10\% each year. Both start at \$500. When is Plan B larger?}{
+A=500+100t & Linear: a straight line\\
+B=500(1.1)^t & Exponential: a curve that gets steeper\\
+t=5:\;1{,}000,\;805.26 & A is ahead at first.\\
+t=15:\;2{,}000,\;2{,}088.62 & B has passed A.\\
+\text{from year }15 & At $t=14$: $1{,}900$ and $1{,}898.75$}{
+\begin{tikzpicture}\begin{axis}[ctc,width=5.9cm,height=5.4cm,xmin=0,xmax=21,ymin=0,ymax=3600,xlabel={$t$},ylabel={\$},xtick={5,10,15,20},ytick={1000,2000,3000},yticklabels={1000,2000,3000},scaled y ticks=false]
+\addplot[domain=0:20]{500+100*x};\addplot[orange,domain=0:20]{500*1.1^x};\node[font=\scriptsize,navy] at (axis cs:8,1600){A};\node[font=\scriptsize,orange] at (axis cs:18.6,3400){B};\end{axis}\end{tikzpicture}}
+\ex{Which is larger in the long run, $y=1{,}000x$ or $y=2^x$?}{
+x=10:\;10{,}000\text{ and }1{,}024 & The line is far ahead at first.\\
+x=14:\;14{,}000\text{ and }16{,}384 & Now the power is ahead.\\
+y=2^x & Exponential growth always passes linear growth in the end.}
+\ex{(Exam style) $f$ is linear with $f(0)=4$ and $f(1)=12$. $g$ is exponential with $g(0)=4$ and $g(1)=12$. Find $f(3)$ and $g(3)$.}{
+f(3)=4+3(8)=28 & Add 8 each step.\\
+g(3)=4\cdot3^3=108 & Multiply by 3 each step.}
+\ex{(Exam style) What does the 1.06 mean in $V=900(1.06)^t$?}{
+1.06=1+0.06 & The amount grows 6\% in each step of time.}
+
+\world{Lily pads on a pond}{water-wave}{Lily pads cover 1 square meter of a pond. The covered area doubles every week. The pond is 64 square meters. After how many weeks is it full? When was it half full?}{$2^t=64$, so $t=6$ weeks. It was half full one week before, after 5 weeks.}
+\storynote{In 1798 Thomas Malthus of England wrote that the number of people grows by multiplying, but food grows only by adding. Farming has improved much more than he expected.}{Public health teams check early if an illness is spreading in a linear or an exponential way.}
+
+\begin{practice}
+\pr{Is $y$: 7, 11, 15, 19 linear or exponential?}{linear}
+\pr{Is $y$: 3, 12, 48, 192 linear or exponential?}{exponential}
+\pr{Write the rule for $x$: 0, 1, 2 and $y$: 10, 7, 4.}{$y=-3x+10$}
+\pr{Write the rule for $x$: 0, 1, 2 and $y$: 6, 18, 54.}{$y=6\cdot3^x$}
+\pr{A plant is 20 cm tall and grows 4 cm each week. How tall is it after 9 weeks?}{56 cm}
+\pr{A \$600 deposit grows 5\% each year. Find its value after 3 years.}{\$694.58}
+\pr{A herd of 80 deer grows by a factor of 1.25 each year. How many deer are there after 2 years?}{125}
+\pr{What is the growth factor for growth of 8.5\% each year?}{1.085}
+\pr{What is the yearly factor when a value falls by 12\% each year?}{0.88}
+\pr{Cells double every 20 minutes. There are 50 cells. How many are there after 2 hours?}{3,200}
+\pr{$f$ is exponential, $f(0)=5$ and $f(2)=45$. Its factor is positive. Find $f(3)$.}{135}
+\pr{$f$ is linear, $f(0)=5$ and $f(2)=45$. Find $f(3)$.}{65}
+\pr{Which model is exponential? \opts{$y=4x+1.2$}{$y=4(1.2)^x$}{$y=4x^2$}{$y=\frac{4}{x}$}}{B}
+\pr{Which story is linear growth? \opts{A price rises 3\% each year.}{Cells double each hour.}{A debt triples each year.}{A taxi adds \$3 for each mile.}}{D}
+\pr{$y=250(0.7)^x$ shows \opts{decay of 30\%}{decay of 70\%}{growth of 70\%}{growth of 7\%}}{A}
+\pr{A \$20,000 truck loses \$1,500 of value each year. Its value after $t$ years is \opts{$20{,}000(0.925)^t$}{$20{,}000+1{,}500t$}{$1{,}500t$}{$20{,}000-1{,}500t$}}{D}
+\pr{2,000 birds decrease by 10\% each year. About how many are left after 3 years? \opts{1,400}{1,800}{1,458}{600}}{C}
+\pr{The missing number in the exponential pattern 2, 10, \blank, 250 is \opts{50}{130}{18}{100}}{A}
+\pr{The missing number in the linear pattern 2, 10, \blank, 26 is \opts{50}{20}{18}{16}}{C}
+\pr{A culture grows from 100 to 800 cells by doubling. How many doublings is that? \opts{8}{4}{3}{7}}{C}
+\pr{Which is the largest when $x=20$? \opts{$1{,}000x$}{$2^x$}{$x^2$}{$500x+5{,}000$}}{B}
+\end{practice}

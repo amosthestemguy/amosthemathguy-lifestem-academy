@@ -1,0 +1,83 @@
+\input{exams/physics/phys}
+\topic{15.2}{The Photoelectric Effect}
+
+\begin{definitions}
+\defn{Photoelectric effect}{Light knocks electrons out of a metal.}{}
+\defn{Work function ($\phi$)}{The least energy needed to free an electron from the metal.}{}
+\defn{Threshold frequency ($f_0$)}{The lowest frequency that frees electrons: $hf_0=\phi$.}{}
+\defn{Stopping voltage ($V_s$)}{The voltage that just stops the fastest electrons: $eV_s=K_{\max}$.}{}
+\end{definitions}
+
+\key{$$K_{\max}=hf-\phi=\dfrac{hc}\lambda-\phi$$ One photon gives all its energy to one electron. The frequency sets the energy of each electron. The brightness only sets how \emph{many} electrons come out.}
+
+\skill{One photon, one electron}
+\phf[.34]{Light of 310\ensuremath{\,\mathrm{nm}} hits sodium with $\phi=2.3$\ensuremath{\,\mathrm{eV}}. Find the largest kinetic energy of the electrons.}{
+\leavevmode\phl{Known} & $\displaystyle \lambda=310\ensuremath{\,\mathrm{nm}},\ \phi=2.3\ensuremath{\,\mathrm{eV}}$ &  \\
+\leavevmode\phl{Law} & \pfs$\displaystyle K_{\max}=\frac{hc}{\lambda}-\phi$ & The photon pays $\phi$. The rest is motion. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \frac{1240}{310}=4.0\ensuremath{\,\mathrm{eV}}$ & First find the photon energy. \\
+\leavevmode\phl{Numbers} & $\displaystyle K_{\max}=4.0-2.3=1.7\ensuremath{\,\mathrm{eV}}$ &  \\
+\leavevmode\phl{Check} & Stopping voltage: 1.7 V & In eV and volts the numbers are equal.}{\begin{tikzpicture}[scale=.85]\draw[bk](0,-1)rectangle(.35,1.2);\draw[orange,thick,decorate,decoration={snake,amplitude=2pt,segment length=6pt}](1.8,1.4)--(.45,.5);\draw[orange,thick,-Stealth](.52,.55)--(.38,.44);\fill[navy](.5,.1)circle(.08);\draw[far](.6,.05)--(1.8,-.55);\node[font=\scriptsize]at(2.1,1.55){photon};\node[font=\scriptsize]at(2.2,-.7){electron};\node[font=\scriptsize]at(.17,-1.25){metal};\end{tikzpicture}}
+\phx{Find the longest wavelength that frees electrons from this sodium. Does red light of 650\ensuremath{\,\mathrm{nm}} work if it is very bright?}{
+\leavevmode\phl{Law} & \pfs$\displaystyle \frac{hc}{\lambda_0}=\phi$ & At the limit, $K_{\max}=0$. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \lambda_0=\frac{1240}{2.3}=539\ensuremath{\,\mathrm{nm}}$ & A \emph{longer} wavelength has too little energy. \\
+ & No. 650 nm is longer than 539 nm. & More photons do not help. Each one alone is too weak.}
+\phx{Find the threshold frequency for $\phi=4.0$\ensuremath{\,\mathrm{eV}}.}{
+\leavevmode\phl{Numbers} & $\displaystyle \phi=(4.0)(1.60\times10^{-19})=6.4\times10^{-19}\ensuremath{\,\mathrm{J}}$ & $h$ in J·s needs joules. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle f_0=\frac{6.4\times10^{-19}}{6.63\times10^{-34}}=9.7\times10^{14}\ensuremath{\,\mathrm{Hz}}$ & Ultraviolet}
+\phx{Find the speed of an electron with $K=1.7$\ensuremath{\,\mathrm{eV}}. Its mass is $9.11\times10^{-31}$\ensuremath{\,\mathrm{kg}}.}{
+\leavevmode\phl{Numbers} & $\displaystyle K=(1.7)(1.60\times10^{-19})=2.72\times10^{-19}\ensuremath{\,\mathrm{J}}$ &  \\
+\leavevmode\phl{Law} & \pfs$\displaystyle v=\sqrt{\frac{2K}{m}}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle v=\sqrt{\frac{2(2.72\times10^{-19})}{9.11\times10^{-31}}}=7.7\times10^5\ensuremath{\,\mathrm{m/s}}$ & }
+
+\skill{Change the light}
+\bx{Light above the threshold hits a metal. What happens to the number of electrons and to $K_{\max}$ when the light is (a) made brighter, (b) changed to a higher frequency?}{
+(a) More electrons, the same $K_{\max}$ & More photons, each with the same energy \\
+(b) A larger $K_{\max}$ & Each photon carries more energy.}
+\phx{The frequency is doubled. Is $K_{\max}$ doubled?}{
+ & It is \emph{more} than doubled. & $K=hf-\phi$: $hf$ doubles, but $\phi$ stays. \\
+\leavevmode\phl{Numbers} & $\displaystyle hf=3.0\ensuremath{\,\mathrm{eV}},\ \phi=2.0\ensuremath{\,\mathrm{eV}}:\ K=1.0\to4.0\ensuremath{\,\mathrm{eV}}$ & Here it is 4 times as large.}
+\bx{Why could the wave model of light not explain the experiment? Give two reasons.}{
+A bright wave of any color should free electrons. & But below $f_0$ none come out. \\
+A weak wave should need time to fill up the electron. & But electrons come out at once.}
+
+\skill{Read the graph}
+\phf[.34]{Students measure the stopping voltage for several frequencies and draw $K_{\max}$ against $f$. Find $h$, $f_0$ and $\phi$.}{
+\leavevmode\phl{Law} & $\displaystyle K_{\max}=h\,f-\phi$ & $y=mx+b$: the slope is $h$. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle h=\frac{2.0-0}{(9.8-5.0)\times10^{14}}$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle h=4.2\times10^{-15}\ensuremath{\,\mathrm{eV{\cdot}s}}$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle f_0=5.0\times10^{14}\ensuremath{\,\mathrm{Hz}}$ & Where the line meets the $f$ axis \\
+\leavevmode\phl{Numbers} & $\displaystyle \phi=hf_0=2.1\ensuremath{\,\mathrm{eV}}$ & The same as the size of the $y$-intercept}{\mg[phm,height=5cm,xmin=0,xmax=11.8,ymin=-2.6,ymax=2.8,xtick={5,10},ytick={-2,-1,1,2}]{$f$ ($10^{14}$ Hz)}{$K_{\max}$ (eV)}{\pl{(5,0)(11,2.5)}\pl[dashed]{(0,-2.083)(5,0)}\dt{(5.96,.4)(7.4,1)(8.6,1.5)(9.8,2)}}}
+\bx{A second metal has a larger $\phi$. How does its line look in the same graph?}{
+Parallel to the first, farther right & The slope is $h$ for every metal.}
+\phx{(Exam style) Metal X has $\phi=2.0$\ensuremath{\,\mathrm{eV}} and Y has $\phi=4.5$\ensuremath{\,\mathrm{eV}}. Light of 354\ensuremath{\,\mathrm{nm}} hits both. What happens?}{
+\leavevmode\phl{Numbers} & \pfs$\displaystyle E=\frac{1240}{354}=3.5\ensuremath{\,\mathrm{eV}}$ &  \\
+ & X: electrons with up to 1.5 eV & $3.5-2.0$ \\
+ & Y: no electrons & $3.5<4.5$. The light only heats the metal.}
+
+\world{A solar farm near Benban, Egypt}{sun}{In a silicon solar cell a photon needs at least 1.1 eV to free an electron. Which wavelengths work?}{$\lambda=\frac{1240}{1.1}=1127$ nm or shorter. All visible light and a part of the infrared work.}
+\storynote{In 1887 Heinrich Hertz saw that ultraviolet light helps sparks jump. Einstein explained the effect in 1905, and he received the 1921 Nobel Prize in Physics for it.}{Light sensors in night cameras use this effect.}
+
+\begin{practice}
+\pr{A photon of 5.0 eV hits a metal with $\phi=3.2$ eV. Find $K_{\max}$.}{1.8 eV}
+\pr{Find the stopping voltage in problem 1.}{1.8 V}
+\pr{Light of 248 nm hits a metal with $\phi=4.3$ eV. Find $K_{\max}$.}{0.70 eV}
+\pr{Find the longest wavelength that frees electrons from a metal with $\phi=3.1$ eV.}{400 nm}
+\pr{The stopping voltage is 2.2 V for photons of 4.6 eV. Find $\phi$.}{2.4 eV}
+\pr{Light of 400 nm gives $K_{\max}=0.80$ eV. Find $\phi$.}{2.3 eV}
+\pr{Find $K_{\max}$ of the metal in problem 6 with light of 310 nm.}{1.7 eV}
+\pr{A metal has $f_0=6.0\times10^{14}$ Hz. Find $\phi$ in joules.}{$4.0\times10^{-19}$ J}
+\pr{Does light of $5.0\times10^{14}$ Hz free electrons from a metal with $f_0=6.0\times10^{14}$ Hz?}{no}
+\pr{$K_{\max}=2.0$ eV for photons of 5.0 eV. The frequency is doubled. Find the new $K_{\max}$.}{7.0 eV}
+\pr{What does the slope of a graph of $K_{\max}$ against $f$ give?}{Planck's constant $h$}
+\pr{What does the place where this line meets the $f$ axis give?}{the threshold frequency $f_0$}
+\pr{Why do most electrons leave with less than $K_{\max}$?}{They come from deeper in the metal or are held more strongly, so they need more energy than $\phi$.}
+\pr{Weak blue light frees electrons, but strong red light does not. Explain.}{One blue photon has more energy than $\phi$. One red photon has less, and electrons take in one photon at a time.}
+\pr{Light below the threshold frequency is made 10 times as bright. The number of free electrons is \opts{$\frac1{10}$ as large}{still zero}{100 times as large}{10 times as large}}{B}
+\pr{To raise the kinetic energy of the electrons, use light with a \opts{shorter wavelength}{longer wavelength}{greater brightness}{lower frequency}}{A}
+\pr{The unit of the work function is that of \opts{frequency}{power}{energy}{force}}{C}
+\pr{Photons of 6.0 eV give electrons with up to 2.5 eV. The work function is \opts{2.4 eV}{2.5 eV}{3.5 eV}{8.5 eV}}{C}
+\pr{Lines of $K_{\max}$ against $f$ for two metals \opts{cross at $f_0$}{have the same $y$-intercept}{have the same $f$-intercept}{are parallel}}{D}
+\pr{Light above $f_0$ is made 2 times as bright. $K_{\max}$ \opts{is 4 times as large}{is half as large}{doubles}{stays the same}}{D}
+\pr{The photoelectric effect shows that light \opts{gives its energy in packets}{has mass}{needs a material}{is a longitudinal wave}}{A}
+\pr{Light of wavelength $\lambda$ just frees electrons. Light of wavelength $\frac\lambda2$ gives $K_{\max}=$ \opts{0}{$\phi$}{$\frac\phi2$}{$2\phi$}}{B. $hf=2\phi$, and $2\phi-\phi=\phi$}
+\end{practice}

@@ -1,0 +1,101 @@
+\input{exams/physicsc/pc}
+\topic{5.4}{Rotational Equilibrium}
+
+\begin{definitions}
+\defn{Rotational equilibrium}{The net torque is 0, so $\omega$ is constant.}{}
+\defn{Static equilibrium}{The object is at rest, with net force 0 \emph{and} net torque 0.}{}
+\defn{Pivot}{The point you choose for the axis when you add torques.}{}
+\end{definitions}
+
+\key{For an object at rest, $\sum F_x=0$, $\sum F_y=0$ and $\sum\tau=0$ about \textbf{any} point. Choose the pivot where an unknown force acts: that force then has no torque and drops out.}
+
+\skill{Balance with torques}
+\fx{A uniform 20~kg beam, 6.0~m long, rests on supports at its two ends. A 50~kg person stands 2.0~m from the left end. Find the support forces.}{
+\sum\tau_A=0 & \dr All forces. Pivot at $A$, so $N_A$ drops out.\\
+6.0N_B-3.0(200)-2.0(500)=0 & \lw The beam's weight acts at its center.\\
+N_B=267\un{N} & \nm\\
+N_A+N_B=700 & $\sum F_y=0$\\
+N_A=433\un{N} & \ck The person is nearer to $A$, so $A$ holds more.}{\begin{tikzpicture}[scale=.8]\draw[bk](0,0)rectangle(4.2,.2);\draw[F](0,-.95)--(0,0);\draw[F](4.2,-.95)--(4.2,0);\node[lb] at (0,-1.2){$N_A$};\node[lb] at (4.2,-1.2){$N_B$};\draw[F](2.1,.1)--(2.1,-.7)node[lb,below]{200 N};\draw[F](1.4,1.3)--(1.4,.2);\node[lb] at (1.4,1.55){500 N};\end{tikzpicture}}
+%! 267 ~ 1600/6; 433 ~ 700-1600/6
+\ex{A uniform 2.0~kg meter stick balances on a finger at the 30~cm mark when a mass $m$ hangs at the 10~cm mark. Find $m$.}{
+\sum\tau=0\text{ about the finger} & The finger's force drops out.\\
+mg(20)=(2.0)g(20) & The stick's weight acts at 50~cm, 20~cm away.\\
+m=2.0\un{kg} & You may leave the lengths in cm: they appear on both sides.}
+%! 2.0 ~ 2
+
+\skill{Beams with cables}
+\fx{A uniform 10~kg beam of length $L$ is hinged to a wall. A cable at $30^\circ$ holds the far end, and the beam is level. Find the tension and the hinge force.}{
+\sum\tau\inb{hinge}=0 & The hinge force has no torque there.\\
+TL\sin30^\circ-Mg\tfrac L2=0 & \\
+T=\frac{Mg}{2\sin30^\circ}=100\un{N} & $L$ cancels.\\
+H_x=T\cos30^\circ=87\un{N} & $\sum F_x=0$\\
+H_y=Mg-T\sin30^\circ=50\un{N} & $\sum F_y=0$\\
+\theta\to0:\ T\to\infty & \ck A level cable cannot hold the beam up.}{\begin{tikzpicture}[scale=.85]\fill[pattern=north east lines,pattern color=side](-.2,-.8)rectangle(0,2.3);\draw[ln](0,-.8)--(0,2.3);\draw[bk](0,-.1)rectangle(3.4,.1);\draw[ln,thick](3.4,.1)--(0,2.06);\draw[F](3.4,.1)--++(150:1.3)node[lb,above right]{$T$};\draw[F](1.7,0)--(1.7,-1)node[lb,right]{$Mg$};\draw[ld](2.7,.1)arc(180:150:.7);\node[lb] at (2.45,.32){$30^\circ$};\fill[navy](0,0)circle(.07);\end{tikzpicture}}
+%! 100 ~ 100; 87 ~~ 100*cos(pi/6); 50 ~ 50
+\ex{A 15~kg sign now hangs from the far end of that beam. Find the new tension.}{
+TL\sin30^\circ=Mg\tfrac L2+mgL & One more torque\\
+T=\frac{50+150}{0.50}=400\un{N} & }
+%! 400 ~ 400
+
+\skill{Ladders and tipping}
+\fx{A uniform ladder (mass $m$, length $L$) leans on a smooth wall at angle $\theta$ with the floor. Find the least $\mu_s$ of the floor.}{
+N_f=mg,\ f=N_w & Forces: up and down, left and right\\
+N_wL\sin\theta=mg\tfrac L2\cos\theta & Torques about the foot\\
+N_w=\frac{mg}{2\tan\theta} & \\
+f\le\mu_sN_f & \\
+\mu_s\ge\frac{1}{2\tan\theta} & \ck A steep ladder needs little friction. At $60^\circ$: 0.29.}{\begin{tikzpicture}[scale=.9]\fill[pattern=north east lines,pattern color=side](2,0)rectangle(2.2,3);\draw[ln](2,0)--(2,3);\grd{-.6}{2}{0}\draw[ln,line width=2pt](.5,0)--(2,2.6);\draw[F](.5,0)--(.5,1)node[lb,left]{$N_f$};\draw[F](.5,0)--(1.2,0);\node[lb] at (1,-.38){$f$};\draw[F](1.25,1.3)--(1.25,.35)node[lb,right]{$mg$};\draw[F](2,2.6)--(1.1,2.6)node[lb,above]{$N_w$};\end{tikzpicture}}
+%! 0.29 ~ 1/(2*tan(pi/3))
+\fx{A crate of width $w$ and height $h$ sits on a rough slope that is slowly raised. At what angle does it tip, if it does not slide?}{
+N\text{ acts at the corner} & The crate is about to turn about that corner.\\
+mg\text{ points at the corner} & Net torque 0\\
+\tan\theta=\frac{w/2}{h/2}=\frac wh & \\
+\text{slides first if }\mu_s<\frac wh & \ck A tall, thin crate tips early.}{\begin{tikzpicture}[scale=.95]\draw[ln,fill=tint](0,0)--(3.4,0)--(3.4,1.96)--cycle;\begin{scope}[shift={(1.3,.75)},rotate=30]\draw[bk,fill=white](0,0)rectangle(.8,1.39);\coordinate(q) at (.4,.695);\coordinate(k) at (0,0);\node[lb] at (.4,1.6){$w$};\node[lb] at (1.02,.7){$h$};\end{scope}\draw[F](q)--++(0,-1.4)node[lb,below]{$mg$};\fill[orange](k)circle(.07);\end{tikzpicture}}
+\ex{A person pushes a 40~kg box, 1.0~m wide and 2.0~m high, with a horizontal force at height $y$. It slides at constant speed with $\mu_k=0.40$. What is the greatest $y$ without tipping?}{
+F=\mu_kmg=160\un{N} & Constant speed\\
+Fy=mg\left(\tfrac w2\right) & Torques about the front lower edge, at the limit\\
+y=\frac{400(0.50)}{160}=1.25\un{m} & Push lower than this.}
+%! 160 ~ 160; 1.25 ~ 200/160
+
+\ex{A uniform 3.0~m, 24~kg plank lies on a table and sticks out 1.0~m. How large a mass can stand on the free end?}{
+\text{pivot: the table edge} & At the limit the plank touches only there.\\
+m(1.0)=24(0.50) & The center of the plank is 1.5~m from its end, so 0.50~m inside the edge.\\
+m=12\un{kg} & \ck If it stuck out 1.5~m, no mass could stand there.}
+%! 12 ~ 12
+
+\skill{Choose and explain}
+\wx{Must you put the pivot at the real hinge?}{
+No. For an object at rest, any point works. & $\sum\tau=0$ about every point.\\
+A good choice removes an unknown force. & Less algebra}
+\wx{(Exam style) Design an experiment to find the mass of a meter stick with one known mass and a pivot.}{
+Put the pivot off the center, at a distance $d$ from the middle. & Balance it with the known mass $m$ at a distance $x$ from the pivot, on the short side.\\
+At balance $mx=Md$. & Torques about the pivot\\
+Change $d$ and find $x$ each time. Plot $x$ against $d$. & A straight line\\
+Slope $=\frac Mm$, so $M=m(\text{slope})$. & Many points are better than one.}
+
+\world{Construction site, Lagos}{building-construction}{A crane arm holds a 2000~kg load 30~m from its tower. On the other side a counterweight sits 12~m from the tower. How heavy must it be to balance the load?}{$2000(30)=M(12)$, so $M=5000$ kg.}
+%! 5000 ~ 60000/12
+\storynote{Simon Stevin of Flanders published a book on the balance of weights in 1586. He drew forces as lines with lengths, before vectors had a name.}{Engineers use $\sum\V F=0$ and $\sum\tau=0$ for every bridge, roof and crane.}
+
+\begin{practice}
+\pr{A 300~N child sits 1.5~m from the pivot of a seesaw. Where must a 450~N child sit?}{1.0~m, other side}
+\pr{A light bar 4.0~m long is held at its ends. An 80~N load hangs 1.0~m from the left end. Find both forces.}{60~N left, 20~N right}
+\pr{A uniform 6.0~kg shelf 1.0~m long is hinged at the wall. A vertical wire holds the outer end. Find the tension.}{30~N}
+\prx{A 2.0~kg book is put in the middle of that shelf. Find the new tension.}{40~N}
+\pr{A uniform 5.0~m, 30~kg plank lies on a roof and sticks out 2.0~m past the edge. How far out can a 60~kg person walk?}{0.25~m past the edge}
+\pr{A uniform beam of weight $W$ is hinged at a wall and held level by a cable at $37^\circ$ from its end ($\sin37^\circ=0.60$). Find $T$.}{$0.83W$}
+\pr{A ladder on a smooth wall stands at $45^\circ$. Find the least $\mu_s$.}{0.50}
+\pr{A crate is 0.60~m wide and 1.5~m high. At what slope angle does it tip?}{$22^\circ$}
+\pr{Two people carry a uniform 200~N log, 4.0~m long. One holds an end. The other holds a point 1.0~m from the other end. Find the two forces.}{67~N at the end, 133~N}
+\pr{An arm holds a 40~N ball 0.35~m from the elbow. The muscle pulls straight up 0.050~m from the elbow. Leave out the weight of the arm. Find the muscle force.}{280~N}
+\prx{Find the force of the upper arm bone on the elbow in that problem.}{240~N, down}
+%! 1.0 ~ 1; 60 ~ 60; 20 ~ 20; 30 ~ 30; 40 ~ 40; 0.25 ~ 30*.5/60; 0.83 ~ 1/1.2; 0.50 ~ .5; 22 ~~ degrees(atan(.4)); 67 ~~ 200-400/3; 133 ~ 400/3; 280 ~ 14/.05; 240 ~ 240
+\pr{A wheel turns at constant $\omega$. The net torque on it is \opts{0}{negative}{positive}{equal to $I\omega$}}{A}
+\pr{A uniform rod rests on two supports, at its left end and at $\frac34$ of its length. The support at $\frac34$ carries \opts{$\frac13$ of the weight}{$\frac23$ of the weight}{$\frac12$ of the weight}{$\frac34$ of the weight}}{B. $N\cdot\frac34L=W\cdot\frac L2$.}
+\pr{The best pivot for a hinged beam with one cable and an unknown hinge force is \opts{a point far away}{the end of the cable at the wall}{the center of the beam}{the hinge}}{D}
+\pr{A ladder on a smooth wall and rough floor: a person climbs up. The friction at the floor \opts{stays the same}{decreases}{increases}{becomes 0}}{C. The torque of the person grows, so $N_w=f$ grows.}
+\pr{Can an object with zero net force have an angular acceleration? \opts{only if it has no mass}{no, never}{yes, but only if it is moving}{yes, if the forces do not act along one line}}{D}
+\pr{The cable on a beam is moved from $30^\circ$ to $90^\circ$ above the beam. The tension \opts{falls to half}{doubles}{does not change}{falls to one fourth}}{A. $T\propto\frac{1}{\sin\theta}$.}
+\pr{A meter stick balances at the 50~cm mark. With a 0.10~kg mass at 0~cm it balances at 40~cm. The stick's mass is \opts{0.025~kg}{0.40~kg}{0.25~kg}{0.10~kg}}{B. $0.10(40)=M(10)$.}
+\pr{A box on a level floor is pushed at its top. It tips without sliding if \opts{the push acts at the floor}{the box is very wide}{the push is large enough before $f_s$ reaches $\mu_sN$}{the floor is smooth}}{C}
+\pr{Static equilibrium needs \opts{only $\sum\V F=0$}{only $\sum\V\tau=0$}{$\sum\V F=0$ and $\sum\V\tau=0$}{$\sum\V F=\sum\V\tau$}}{C}
+\end{practice}

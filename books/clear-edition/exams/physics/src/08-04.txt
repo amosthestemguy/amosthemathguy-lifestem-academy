@@ -1,0 +1,93 @@
+T 8.4 | Bernoulli's Equation
+D Bernoulli's equation | Conservation of energy for each cubic meter of an ideal fluid that flows.
+D $\rho gy$ | The potential energy of one cubic meter.
+D $\frac12\rho v^2$ | The kinetic energy of one cubic meter.
+D Torricelli's law | The speed of a fluid that leaves a small hole at depth $h$: $v=\sqrt{2gh}$.
+KEY $$P_1+\rho gy_1+\tfrac12\rho v_1^2=P_2+\rho gy_2+\tfrac12\rho v_2^2$$ At one height, where the fluid is \emph{faster} its pressure is \emph{lower}. Often you need the continuity equation first, to find $v_2$.
+G
+S Level pipes
+E Water moves at 1.0 [m/s] in a level pipe at $2.0\times10^5$ [Pa]. In a narrow part it moves at 5.0 [m/s]. Find the pressure there.
+ k v_1=1.0,\ v_2=5.0 [m/s],\ P_1=2.0\times10^5 [Pa] | $y_1=y_2$, so the two $\rho gy$ terms cancel.
+ l P_1+\tfrac12\rho v_1^2=P_2+\tfrac12\rho v_2^2 |
+ s P_2=P_1+\tfrac12\rho(v_1^2-v_2^2) |
+ n P_2=2.0\times10^5+500(1.0-25) |
+ n P_2=1.88\times10^5 [Pa] | Lower by 12\,000 Pa
+ c "faster, so lower pressure | The water needs a net push forward to speed up. So the push behind it is greater.
+ P \begin{tikzpicture}[scale=.75]\fill[navy!14](0,-.75)--(1.6,-.75)--(2.2,-.3)--(4,-.3)--(4,.3)--(2.2,.3)--(1.6,.75)--(0,.75)--cycle(.7,.7)rectangle(.9,2.3)(3,.25)rectangle(3.2,1.3);\draw[thick,navy](0,.75)--(.7,.75)--(.7,2.6)(.9,2.6)--(.9,.75)--(1.6,.75)--(2.2,.3)--(3,.3)--(3,2.6)(3.2,2.6)--(3.2,.3)--(4,.3)(0,-.75)--(1.6,-.75)--(2.2,-.3)--(4,-.3);\draw[var](.2,0)--(.6,0);\draw[var](2.3,0)--(3.8,0);\end{tikzpicture}
+= 2e5-500*24 = 1.88e5 ; 500*24/1000 = 12
+E A level pipe narrows from 0.040 [m^2] to 0.010 [m^2]. The water enters at 2.0 [m/s]. Find the drop in pressure.
+ n v_2=\frac{0.040}{0.010}(2.0)=8.0 [m/s] | Continuity first
+ n \Delta P=\tfrac12(1000)(64-4.0)=3.0\times10^4 [Pa] | Then Bernoulli
+= 4*2 = 8.0 ; 500*60 = 3.0e4
+S Flow from a tank
+E An open tank has a small hole 1.8 [m] below the surface. How fast does the water leave?
+ k P_1=P_2=P_0 | Both the surface and the jet touch the air.
+ k v_1\approx0 | The tank is wide, so its surface falls slowly.
+ l \rho gh=\tfrac12\rho v^2 | What is left of Bernoulli's equation
+ s v=\sqrt{2gh} | The density cancels.
+ n v=\sqrt{2(10)(1.8)}=6.0 [m/s] |
+ c "A stone that falls 1.8 m also has 6.0 m/s. | The same conservation of energy
+ P \begin{tikzpicture}[scale=.75]\fill[navy!14](0,.6)rectangle(1.8,3);\draw[thick,navy](0,3.4)--(0,.6)--(1.8,.6)--(1.8,1.1)(1.8,1.25)--(1.8,3.4);\draw[navy](0,3)--(1.8,3);\grd{-.4}{4.2}{-.4}\draw[thick,navy](0.2,.6)--(.2,-.4)(1.6,.6)--(1.6,-.4);\draw[thick,navy!60](1.8,1.17)parabola(3.8,-.4);\draw[dm](-.35,3)--node[left]{\scriptsize $h$}(-.35,1.17);\draw[dsh](-.4,1.17)--(1.8,1.17);\draw[var](1.9,1.35)--(2.8,1.35)node[right]{\scriptsize $v$};\end{tikzpicture}
+= sqrt(36) = 6.0
+E The hole of that tank is 0.80 [m] above the floor. How far away does the water land?
+ n t=\sqrt{\frac{2(0.80)}{10}}=0.40 [s] | Now it is a projectile.
+ n x=(6.0)(0.40)=2.4 [m] |
+= sqrt(.16) = 0.40 ; 2.4 = 2.4
+E The hole has an area of $1.0\times10^{-4}$ [m^2]. How much water leaves in 10 [s]?
+ n V=Avt=(1.0\times10^{-4})(6.0)(10)=6.0\times10^{-3} [m^3] | 6 liters. The speed changes very little in this time.
+= 6e-3 = 6.0e-3
+S All three terms
+E Water flows up a pipe. At the bottom $v_1=2.0$ [m/s] and $P_1=3.0\times10^5$ [Pa]. The top is 10 [m] higher and has half of the area. Find $P_2$.
+ n v_2=4.0 [m/s] | Half of the area, twice the speed
+ l P_2=P_1-\rho g(y_2-y_1)-\tfrac12\rho(v_2^2-v_1^2) | Going up and going faster both lower the pressure.
+ n P_2=3.0\times10^5-1.0\times10^5-6.0\times10^3 | $500(16-4.0)=6000$
+ n P_2=1.94\times10^5 [Pa] |
+ P \begin{tikzpicture}[scale=.75]\fill[navy!14](0,-.45)--(1.4,-.45)to[out=0,in=180](2.9,1.6)--(4,1.6)--(4,2.05)--(2.7,2.05)to[out=180,in=0](1.1,.45)--(0,.45)--cycle;\draw[thick,navy](0,-.45)--(1.4,-.45)to[out=0,in=180](2.9,1.6)--(4,1.6)(4,2.05)--(2.7,2.05)to[out=180,in=0](1.1,.45)--(0,.45);\draw[var](.2,0)--(.8,0)node[above right=-2pt]{\scriptsize $v_1$};\draw[var](2.8,1.83)--(3.9,1.83)node[right]{\scriptsize $v_2$};\draw[dm](3.6,0)--node[right]{\scriptsize 10 m}(3.6,1.6);\draw[dsh](1.4,0)--(3.8,0);\end{tikzpicture}
+= 3e5-1e5-6e3 = 1.94e5 ; 500*12 = 6000
+E Air ($\rho=1.2$ [kg/m^3]) moves at 40 [m/s] over a flat roof of 100 [m^2]. Inside the air is still. Find the lift on the roof.
+ n \Delta P=\tfrac12(1.2)(1600)=960 [Pa] | The fast air has the lower pressure.
+ n F=\Delta P\,A=9.6\times10^4 [N] | Up. Strong winds can lift a roof.
+= .6*1600 = 960 ; 960*100 = 9.6e4
+S Explain
+E Hold a strip of paper below your lips and blow over the top. The paper rises. A student says that the breath pulls it up. Give a better answer.
+ t The still air below pushes it up. | The pressure in the moving stream above it is lower than the pressure below.
+E (Exam style) Water flows through a level pipe with a wide part and a narrow part. Thin open tubes stand on each part. In which tube is the water higher?
+ t On the wide part | The water is slower there, so its pressure is higher.
+ t The height shows the pressure. | $P-P_0=\rho gh$ in the tube
+W Rome, Italy | classical-building | An old stone channel brings water to an open tank, and a fountain in the square is 5.0 m lower than the surface of the tank. How fast can the water leave the fountain, and how high can it rise? | $v=\sqrt{2(10)(5.0)}=10$ m/s. With no friction it rises 5.0 m, back to the level of the tank. Friction makes the real height smaller.
+= sqrt(100) = 10
+H Daniel Bernoulli of Switzerland published ``Hydrodynamica'' in 1738. He put a thin straw into the wall of a pipe, watched how high the water rose, and joined pressure and speed. | A tube with a narrow part (a Venturi tube) measures the flow of water, gas and fuel.
+Q Water leaves a hole 5.0 m below the surface of an open tank. Find its speed. | 10 m/s
+= sqrt(100) = 10
+Q How deep must a hole be for the water to leave at 4.0 m/s? | 0.80 m
+= 16/20 = 0.80
+Q In a level pipe water goes from 2.0 m/s to 6.0 m/s. Find the drop in pressure. | 16 000 Pa
+= 500*32/1000 = 16
+Q The first pressure in problem 3 is $1.50\times10^5$ Pa. Find the second. | $1.34\times10^5$ Pa
+= 1.5e5-1.6e4 = 1.34e5
+Q A level pipe's area falls to $\frac13$. Water enters at 1.0 m/s. Find the drop in pressure. | 4000 Pa
+= 500*8 = 4000
+Q Water at rest: point 2 is 3.0 m above point 1. Find $P_1-P_2$. | 30 000 Pa
+= 30 = 30
+Q Water flows at a steady speed in a pipe of one size that goes up 4.0 m. How does the pressure change? | It falls by 40 000 Pa.
+= 40 = 40
+Q Wind at 20 m/s ($\rho=1.2$ kg/m$^3$) blows over a roof. Find the pressure difference to the still air inside. | 240 Pa
+= .6*400 = 240
+Q Find the lift on a 50 m$^2$ roof in problem 8. | 12 000 N
+= 240*50/1000 = 12
+Q Water leaves a hole at 3.0 m/s, 0.20 m above the floor. How far does it land? | 0.60 m
+= 3*sqrt(.04) = 0.60
+Q A closed tank has air at $3.0\times10^5$ Pa above the water. A hole in the side is at the water's surface level, just below it. Find the speed of the jet. ($P_0=1.0\times10^5$ Pa) | 20 m/s
+= sqrt(2*2e5/1000) = 20
+Q Water at the ground has $v=3.0$ m/s and $P=4.0\times10^5$ Pa. The pipe has one size. Find $P$ on a floor 15 m higher. | $2.5\times10^5$ Pa
+= 4e5-1.5e5 = 2.5e5
+Q Which law does Bernoulli's equation come from? | conservation of energy (the work-energy theorem)
+Q Two boats sail side by side, close together. Why are they pushed toward each other? | The water between them moves faster, so the pressure between them is lower than on the outer sides.
+M In a level pipe, where the pipe is narrow the water has | a higher speed and a lower pressure | a higher speed and a higher pressure | a lower speed and a lower pressure | a lower speed and a higher pressure |
+M A hole is made at depth $h$ and another at depth $4h$ in an open tank. The speed of the lower jet is | 2 times that of the upper | 4 times that of the upper | equal to that of the upper | 16 times that of the upper |
+M The term $\rho gy$ in Bernoulli's equation is | potential energy for each unit of volume | the kinetic energy of the fluid | the force on the fluid | the flow rate |
+M Two open tanks, one with water and one with oil, have holes at the same depth. The jets leave | at the same speed | faster from the oil tank | faster from the water tank | at a speed that depends on the tank's width |
+M Water flows up in a pipe that has the same size everywhere. The pressure at the top is | lower, because of the height | lower, because the water is faster | higher | the same |
+M A tank's hole is covered, and the water is at rest. The gauge pressure at the hole, at depth $h$, is | $\rho gh$ | $\frac12\rho v^2$ | 0 | $P_0$ |
+M The drop in pressure in a narrow part of a level pipe is found with $\frac12\rho(v_2^2-v_1^2)$. If all speeds double, the drop is | 4 times as large | 2 times as large | the same | 8 times as large |
+M To make a jet from a tank go farther, a student should | add water to raise the surface | make the hole a little wider | use a denser liquid | use a wider tank at the same depth |

@@ -1,0 +1,102 @@
+\topic{85}{Graphs of Logarithmic Functions}
+
+\begin{definitions}
+\defn{Logarithmic function}{``A function with a variable in the argument of a logarithm.''}{Archimedes Standards}
+\plain{$f(x)=\log_b x$. The argument is what we take the logarithm of.}
+\defn{Inverse of a function}{``The correspondence from the function's range back to its domain.''}{Archimedes Standards}
+\plain{the inverse swaps $x$ and $y$. The graph is reflected in the line $y=x$.}
+\end{definitions}
+
+\key{$y=\log_b x$ is the inverse of $y=b^x$. Every graph $y=\log_b x$ has domain $x>0$, range all real numbers, asymptote $x=0$ and $x$-intercept $(1,0)$.}
+
+\skill{Graphs}
+\exfig{Graph $y=\log_2 x$. Give the asymptote and $x$-intercept.}{
+\begin{array}{r|l}x&y\\\hline \frac14&-2\\[2pt] \frac12&-1\\[2pt] 1&0\\ 2&1\\ 4&2\\ 8&3\end{array} & Choose $x$ to be powers of 2.\newline $y$ is the exponent.\\
+x=0 & Asymptote: the $y$-axis.\\
+(1,0) & $x$-intercept: $\log_2 1=0$}{%
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.8cm,xmin=-1.5,xmax=9,ymin=-4,ymax=4.5,xtick={2,4,6,8},ytick={-2,2,4}]
+\addplot[domain=.07:8.6]{ln(x)/ln(2)};\addplot[only marks,mark size=1.6pt] coordinates{(.25,-2)(.5,-1)(1,0)(2,1)(4,2)(8,3)};
+\draw[orange,dashed,thick](axis cs:0,-3.9)--(axis cs:0,3.8);\end{axis}\end{tikzpicture}}
+\exfig{Graph $y=2^x$ and $y=\log_2 x$ together.}{
+(-1,\tfrac12)\to(\tfrac12,-1) & Swap $x$ and $y$.\\
+(0,1)\to(1,0) & Points on $2^x$ go to points on $\log_2 x$.\\
+(1,2)\to(2,1) & Trade $x$ and $y$ every time.\\
+(2,4)\to(4,2) & The dashed line is $y=x$.}{%
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6cm,xmin=-3,xmax=5,ymin=-3,ymax=5,xtick={-2,2,4},ytick={-2,2,4}]
+\addplot[domain=-2.9:2.25]{2^x};\addplot[orange,domain=.14:4.8]{ln(x)/ln(2)};\addplot[black,thin,dashed,domain=-2.8:4.6]{x};
+\addplot[only marks,mark size=1.4pt] coordinates{(-1,.5)(0,1)(1,2)(2,4)};\addplot[orange,only marks,mark size=1.4pt,mark options={fill=orange}] coordinates{(.5,-1)(1,0)(2,1)(4,2)};
+\node[font=\scriptsize,navy] at (axis cs:1,3.7) {$2^x$};\node[font=\scriptsize,orange] at (axis cs:3.5,1.1) {$\log_2 x$};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y=\log_{1/2}x$.}{
+\begin{array}{r|l}x&y\\\hline \frac12&1\\[2pt] 1&0\\ 2&-1\\ 4&-2\\ 8&-3\end{array} & $\left(\frac12\right)^{-1}=2$, so $\log_{1/2}2=-1$.\\
+\text{falls} & The base is between 0 and 1.\\
+x=0,\ (1,0) & Same asymptote and intercept.}{%
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.8cm,xmin=-1.5,xmax=9,ymin=-4,ymax=4.5,xtick={2,4,6,8},ytick={-2,2,4}]
+\addplot[domain=.07:8.6]{-ln(x)/ln(2)};\addplot[only marks,mark size=1.6pt] coordinates{(.5,1)(1,0)(2,-1)(4,-2)(8,-3)};
+\draw[orange,dashed,thick](axis cs:0,-3.9)--(axis cs:0,3.8);\end{axis}\end{tikzpicture}}
+\ex{The point $(4,81)$ is on $y=3^x$. Which point is on $y=\log_3 x$?}{
+(4,81)\to(81,4) & Swap $x$ and $y$. \; $\log_3 81=4$}
+
+\skill{Domain and asymptote}
+\key{The argument must be positive. Solve \textbf{argument $>0$} for the domain. The asymptote is where the argument $=0$.}
+\ex{Find the domain and asymptote of $y=\log_3(x-4)$.}{
+x-4>0 & The argument must be positive.\\
+x>4 & Domain\\
+x=4 & Asymptote. The graph moves right 4.}
+\ex{Find the domain and asymptote of $y=\log_2(x+3)$.}{
+x+3>0,\quad x>-3 & Domain\\
+x=-3 & Asymptote. The graph moves left 3.}
+\ex{Find the domain and asymptote of $y=\log(5-x)$.}{
+5-x>0,\quad x<5 & Domain\\
+x=5 & Asymptote}
+\ex{A student says the domain of $y=\log_2(x+6)$ is $x>6$. What is wrong?}{
+x+6>0 & The whole argument must be positive.\\
+x>-6 & Subtract 6. The asymptote is $x=-6$.}
+
+\skill{Intercepts and shifts}
+\exfig{Graph $y=\ln(x+2)$. Give the asymptote and both intercepts.}{
+x=-2 & Asymptote: $x+2=0$\\
+x+2=1 & $\ln 1=0$, so set the argument equal to 1.\\
+(-1,0) & $x$-intercept\\
+y=\ln 2 & Put in $x=0$.\\
+(0,0.693) & $y$-intercept}{%
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.6cm,xmin=-3.5,xmax=5,ymin=-3.5,ymax=3.5,xtick={-2,2,4},ytick={-2,2}]
+\addplot[domain=-1.96:4.7]{ln(x+2)};\addplot[only marks,mark size=1.6pt] coordinates{(-1,0)(0,.693)};
+\draw[orange,dashed,thick](axis cs:-2,-3.4)--(axis cs:-2,3.2);\end{axis}\end{tikzpicture}}
+\ex{Find the $x$-intercept of $y=\log(2x-6)$.}{
+2x-6=1 & Set the argument equal to 1.\\
+2x=7,\quad x=3.5 & The $x$-intercept is $(3.5,0)$.}
+\ex{Find the $x$-intercept of $y=\log_2 x-3$.}{
+\log_2 x-3=0,\quad \log_2 x=3 & Set $y=0$. Then add 3.\\
+x=2^3=8 & The $x$-intercept is $(8,0)$.}
+\ex{The graph of $y=\log_b x$ passes through $(9,2)$. Find $b$.}{
+\log_b 9=2\;\longrightarrow\;b^2=9 & Write in exponential form.\\
+b=3 & The base must be positive.}
+\ex{Find the $y$-intercept of $y=\log_3(x+9)$.}{
+y=\log_3(0+9)=\log_3 9=2 & Put in $x=0$. \; The $y$-intercept is $(0,2)$.}
+\exfig{Graph $y=\log_2(x-1)$. Give the asymptote and $x$-intercept.}{
+\begin{array}{r|l}x&y\\\hline 1\frac12&-1\\[2pt] 2&0\\ 3&1\\ 5&2\\ 9&3\end{array} & Every point of $\log_2 x$ moves right 1.\\
+x=1 & Asymptote: $x-1=0$\\
+(2,0) & $x$-intercept: $x-1=1$}{%
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.8cm,xmin=-1.5,xmax=10,ymin=-4,ymax=4.5,xtick={2,4,6,8},ytick={-2,2,4}]
+\addplot[domain=1.07:9.5]{ln(x-1)/ln(2)};\addplot[only marks,mark size=1.6pt] coordinates{(1.5,-1)(2,0)(3,1)(5,2)(9,3)};
+\draw[orange,dashed,thick](axis cs:1,-3.9)--(axis cs:1,3.8);\end{axis}\end{tikzpicture}}
+
+\story{vol2/10-085}{Volume 2, entry 85}
+\begin{practice}
+\pr{Domain of $y=\log_2 x$}{$x>0$}
+\pr{Range of $y=\log_5 x$}{all real numbers}
+\pr{$x$-intercept of $y=\log_7 x$}{$(1,0)$}
+\pr{Does $y=\log_{1/3}x$ rise or fall?}{falls}
+\pr{Domain and asymptote of $y=\ln(x-4)$}{$x>4$; $x=4$}
+\pr{Domain and asymptote of $y=\log_2(x+7)$}{$x>-7$; $x=-7$}
+\pr{Domain and asymptote of $y=\log(8-2x)$}{$x<4$; $x=4$}
+\pr{Make a table for $y=\log_3 x$ with $x=\frac13,1,3,9$. Then graph it.}{$y=-1,0,1,2$; asymptote $x=0$}
+\pr{$(5,32)$ is on $y=2^x$. Which point is on $y=\log_2 x$?}{$(32,5)$}
+\pr{$x$-intercept of $y=\log_4(x-5)$}{$(6,0)$}
+\pr{$x$-intercept of $y=\ln(3x+4)$}{$(-1,0)$}
+\pr{$x$-intercept of $y=\log_3 x-2$}{$(9,0)$}
+\pr{$y$-intercept of $y=\log_2(x+8)$}{$(0,3)$}
+\pr{$y=\log_b x$ passes through $(64,3)$. Find $b$.}{$b=4$}
+\pr{How far right must the graph of $y=\log_2 x$ go to reach a height of 10?}{$x=1{,}024$}
+\pr{Write the inverse of $y=5^x$.}{$y=\log_5 x$}
+\end{practice}

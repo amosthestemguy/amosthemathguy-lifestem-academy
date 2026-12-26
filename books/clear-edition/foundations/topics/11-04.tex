@@ -1,0 +1,98 @@
+\input{foundations/geo11}
+\topic{11.4}{Triangles: Types and Angles}
+
+\begin{definitions}
+\defn{Triangle}{``A 2-dimensional polygon with three sides.''}{Archimedes Standards}
+\defn{Exterior angle}{Make one side longer. The angle outside the triangle, beside the inside angle, is an exterior angle.}{}
+\end{definitions}
+
+\begin{center}\small
+\newcommand{\tk}[3]{\begin{minipage}[b]{.163\linewidth}\centering\begin{tikzpicture}[g]#1\end{tikzpicture}\\[2pt]\textbf{#2}\\#3\end{minipage}}%
+\tk{\coordinate(A)at(0,0);\coordinate(B)at(1.4,0);\coordinate(C)at(60:1.4);\draw[navy](A)--(B)--(C)--cycle;\path[gt1](A)--(B);\path[gt1](B)--(C);\path[gt1](A)--(C);}{equilateral}{3 equal sides}%
+\tk{\coordinate(A)at(0,0);\coordinate(B)at(1.1,0);\coordinate(C)at(.55,1.4);\draw[navy](A)--(B)--(C)--cycle;\path[gt1](B)--(C);\path[gt1](A)--(C);}{isosceles}{2 equal sides}%
+\tk{\coordinate(A)at(0,0);\coordinate(B)at(1.7,0);\coordinate(C)at(.5,1.1);\draw[navy](A)--(B)--(C)--cycle;\path[gt1](A)--(C);\path[gt2](B)--(C);\path[gt3](A)--(B);}{scalene}{no equal sides}%
+\tk{\gtri{1.4}{70}{60}\garc{A}{0}{70}{.22}{.4}{}\garc{B}{120}{180}{.22}{.4}{}\garc{C}{250}{300}{.22}{.4}{}}{acute}{all less than $90°$}%
+\tk{\gtri{1.5}{90}{42}\gsq{A}{0}}{right}{one angle is $90°$}%
+\tk{\gtri{1.2}{120}{28}\garc{A}{0}{120}{.2}{.4}{}}{obtuse}{one above $90°$}%
+\end{center}
+
+\key{The three angles of a triangle add to $180°$. Tear off the corners of a paper triangle and put them together: they make a straight line.}
+
+\begin{center}\begin{tikzpicture}[g]
+\gtri{3}{60}{50}\foreach \p/\a/\b/\c in {A/0/60/orange!45,B/130/180/navy!30,C/240/310/side!15}{\fill[\c](\p)--($(\p)+(\a:.55)$)arc[start angle=\a,end angle=\b,radius=.55]--cycle;}\draw[navy](A)--(B)--(C)--cycle;
+\node at($(A)+(30:.85)$){$60°$};\node at($(B)+(155:.88)$){$50°$};\node at($(C)+(275:.8)$){$70°$};
+\draw[-Stealth,side](3.7,.8)--(4.9,.8);
+\begin{scope}[xshift=7.3cm,yshift=.35cm]\foreach \a/\b/\c in {0/60/orange!45,60/130/side!15,130/180/navy!30}{\filldraw[draw=navy,fill=\c](0,0)--(\a:.9)arc[start angle=\a,end angle=\b,radius=.9]--cycle;}\draw[navy](-1.7,0)--(1.7,0);\node at(30:1.25){$60°$};\node at(95:1.13){$70°$};\node at(155:1.27){$50°$};\node[below]at(0,0){$60+70+50=180$};\end{scope}
+\end{tikzpicture}\end{center}
+
+\skill{Name the triangle}
+\ex{A triangle has sides of 5 cm, 6 cm and 7 cm. Name it by its sides.}{
+5,\ 6,\ 7 & No equal sides.\\
+\text{scalene} & That is what scalene means.}
+\exfig{Name the triangle by its sides and by its angles.}{
+40=40 & Two equal angles, so two equal sides: isosceles.\\
+100>90 & One angle is more than $90°$: obtuse.\\
+\text{obtuse isosceles} & Two equal sides: isosceles}{\begin{tikzpicture}[g]\gtri{4}{40}{40}\path[gt1](A)--(C);\path[gt1](B)--(C);\gA{$40°$}\gB{$40°$}\gC{$100°$}\end{tikzpicture}}
+
+\skill{Find the missing angle}
+\exfig{Find $x$.}{
+50+60+x=180 & The angles add to $180°$.\\
+110+x=180 & Add the angles you know.\\
+x=70 & Subtract 110.}{\begin{tikzpicture}[g]\gtri{3.3}{50}{60}\gA{$50°$}\gB{$60°$}\gC{$x°$}\end{tikzpicture}}
+\exfig{Find $x$.}{
+90+35+x=180 & A right angle is $90°$.\\
+x=55 & Add. Subtract 125.}{\begin{tikzpicture}[g]\gtri{3.2}{90}{35}\gsq{A}{0}\gB{$35°$}\garc{C}{270}{325}{.3}{.72}{$x°$}\end{tikzpicture}}
+\exfig{Two sides are equal. Find $x$.}{
+180-40=140 & The two base angles together.\\
+140\div2=70 & Base angles are equal, so halve.\\
+x=70 & }{\begin{tikzpicture}[g]\gtri{1.9}{70}{70}\path[gt1](A)--(C);\path[gt1](B)--(C);\garc{A}{0}{70}{.25}{.55}{$x°$}\garc{B}{110}{180}{.25}{.55}{$x°$}\garc{C}{250}{290}{.35}{1.1}{$40°$}\end{tikzpicture}}
+\ex{How big is each angle of an equilateral triangle?}{
+180\div3=60° & Three equal angles.}
+
+\skill{Triangles with letters}
+\exfig{Find $x$. What kind of triangle is it?}{
+(x+10)+2x+50=180 & The angles add to $180°$.\\
+3x+60=180 & Add like terms.\\
+x=40 & Subtract 60. Divide by 3.\\
+50°,\ 80°,\ 50° & Two equal angles: isosceles.}{\begin{tikzpicture}[g]\gtri{3.6}{50}{50}\garc{A}{0}{50}{.3}{.4}{}\node at(1.14,.24){$(x+10)°$};\gB{$50°$}\gC{$2x°$}\end{tikzpicture}}
+\ex{The angles of a triangle are in the ratio $2:3:4$. Find them.}{
+2+3+4=9\text{ parts} & Add the parts of the ratio.\\
+180\div9=20° & One part.\\
+40°,\ 60°,\ 80° & $2\times20$, $3\times20$, $4\times20$}
+
+\skill{Exterior angles}
+\exfig{Find $x$ and the exterior angle $y$.}{
+x=180-45-65=70 & The angles add to $180°$.\\
+y=180-70=110 & $x$ and $y$ are on a line.\\
+45+65=110 & \textbf{Shortcut:} the exterior angle equals the two far inside angles added.}{\begin{tikzpicture}[g]\gtri{2.8}{45}{70}\draw[navy](B)--+(1.3,0);\gA{$45°$}\gB{$x°$}\gC{$65°$}\garc{B}{0}{110}{.3}{.6}{$y°$}\end{tikzpicture}}
+\exfig{Find $x$ and both angles.}{
+x+(2x-20)=130 & Exterior angle: add the two far angles.\\
+3x=150,\quad x=50 & Add 20. Divide by 3.\\
+50°\text{ and }80° & Check: $50+80=130$.}{\begin{tikzpicture}[g]\gtri{4.1}{50}{50}\draw[navy](B)--+(1.2,0);\gA{$x°$}\garc{C}{230}{310}{.3}{1.2}{$(2x-20)°$}\garc{B}{0}{130}{.3}{.72}{$130°$}\end{tikzpicture}}
+
+\skill{A triangle in half a circle}
+\exfig{$AB$ goes through the center of the circle. $C$ is on the circle. Find angle $B$.}{
+C=90° & Always true when $AB$ is a diameter.\\
+B=180-90-35=55° & The angles add to $180°$.}{\begin{tikzpicture}[g]\coordinate(A)at(-1.5,0);\coordinate(B)at(1.5,0);\coordinate(C)at(70:1.5);\draw[side](0,0)circle(1.5);\draw[navy](A)--(B)--(C)--cycle;\fill[navy](0,0)circle(1.3pt);\gsq{C}{215}\garc{A}{0}{35}{.35}{1.05}{$35°$}\garc{B}{125}{180}{.3}{.45}{}\node[left]at(A){$A$};\node[right]at(B){$B$};\node[above right,inner sep=1.5pt]at(C){$C$};\end{tikzpicture}}
+
+\world{Black Forest, Germany}{construction-worker}{A builder makes a roof frame: a triangle with two equal rafters that meet at $110°$ at the top. What angle does each rafter make with the flat beam at the bottom?}{The two bottom angles are equal. $180-110=70$, and $70\div2=35°$ each.}
+\story{vol3/11-064}{Volume 3, entry 64}
+
+\begin{practice}
+\pr{Sides 4 cm, 4 cm, 4 cm. Name the triangle by its sides.}{equilateral}
+\pr{Angles $20°$, $30°$, $130°$. Name the triangle by its angles.}{obtuse}
+\pr{Angles $45°$, $45°$, $90°$. Name it by its sides and by its angles.}{right isosceles}
+\pr{Two angles are $25°$ and $115°$. Find the third angle.}{$40°$}
+\pr{One angle of a right triangle is $52°$. Find the third angle.}{$38°$}
+\pr{Find $x$.\gp{\begin{tikzpicture}[g]\gtri{3}{64}{58}\gA{$64°$}\gB{$58°$}\gC{$x°$}\end{tikzpicture}}}{$x=58$}
+\pr{Find $x$.\gp{\begin{tikzpicture}[g]\gtri{2.2}{65}{65}\path[gt1](A)--(C);\path[gt1](B)--(C);\garc{A}{0}{65}{.25}{.65}{$65°$}\garc{C}{245}{295}{.3}{.8}{$x°$}\end{tikzpicture}}}{$x=50$}
+\pr{Find $x$.\gp{\begin{tikzpicture}[g]\gtri{2.5}{45}{65}\draw[navy](B)--+(1.2,0);\gA{$45°$}\gC{$x°$}\garc{B}{0}{115}{.3}{.68}{$115°$}\end{tikzpicture}}}{$x=70$}
+\pr{The top angle of an isosceles triangle is $100°$. Find each base angle.}{$40°$}
+\pr{The angles of a triangle are $x°$, $2x°$ and $3x°$. Find all three.}{$30°$, $60°$, $90°$}
+\pr{The angles are $(x+10)°$, $2x°$ and $(x+30)°$. Find $x$ and the largest angle.}{$x=35$; $70°$}
+\pr{Each base angle of an isosceles triangle is twice the third angle. Find all three.}{$72°$, $72°$, $36°$}
+\pr{In triangle $ABC$, angle $A$ is twice angle $B$, and angle $C$ is $20°$ more than angle $B$. Find all three.}{$A=80°$, $B=40°$, $C=60°$}
+\pr{$AB$ is a diameter of a circle and $C$ is on the circle. Angle $A=28°$. Find angle $B$.}{$62°$}
+\pr{A ladder leans on a wall and makes $62°$ with the flat ground. What angle does it make with the wall?}{$28°$}
+\pr{Can a triangle have angles of $95°$ and $90°$? Why?}{No. $95+90=185$ is already more than 180.}
+\end{practice}

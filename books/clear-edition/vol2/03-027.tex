@@ -1,0 +1,114 @@
+\providecommand{\nline}[2][]{\begin{tikzpicture}[x=.32cm,y=.32cm,every node/.style={font=\scriptsize},#1]\draw[Stealth-Stealth] (-8.9,0)--(8.9,0);\foreach \t in {-8,...,8}\draw (\t,.25)--(\t,-.25);\foreach \t in {-8,-6,...,8}\node[below] at (\t,-.2) {$\t$};#2\end{tikzpicture}}
+\providecommand{\nseg}[2]{\draw[navy,line width=2pt] (#1,0)--(#2,0);}
+\providecommand{\nright}[1]{\draw[navy,line width=2pt,-Stealth] (#1,0)--(8.9,0);}
+\providecommand{\nleft}[1]{\draw[navy,line width=2pt,-Stealth] (#1,0)--(-8.9,0);}
+\providecommand{\nfull}[1]{\filldraw[orange] (#1,0) circle[radius=3pt];}
+\providecommand{\nopen}[1]{\filldraw[draw=orange,fill=white,thick] (#1,0) circle[radius=3pt];}
+\topic{27}{Absolute Value Inequalities}
+
+\begin{definitions}
+\defn{Absolute value}{``The distance of a rational number from zero on a number line.''}{Archimedes Standards}
+\plain{this works for every real number. $|x|<3$ means $x$ is less than 3 units from 0. $|x|>3$ means $x$ is more than 3 units from 0.}
+\end{definitions}
+
+\key{First get the bars alone. Then, for $a>0$:
+\par\smallskip \textbf{Less than is ``and'':}\; $|X|<a$ becomes $-a<X<a$.
+\par\smallskip \textbf{Greater than is ``or'':}\; $|X|>a$ becomes $X<-a$ or $X>a$.
+\par\smallskip It is the same for $\leq$ and $\geq$.}
+
+\skill{Less than: between}
+\exfig{Solve and graph: \; $|x|<3$}{
+-3<x<3 & Less than 3 units from 0.\\
+(-3,3) & Shade between.}{\nline{\nseg{-3}{3}\nopen{-3}\nopen{3}}}
+\exfig{Solve and graph: \; $|x-1|\leq2$}{
+-2\leq x-1\leq2 & Write the three parts.\\
+-1\leq x\leq3 & Add 1 to all parts.\\
+{}[-1,3] & Closed ends: brackets}{\nline{\nseg{-1}{3}\nfull{-1}\nfull{3}}}
+\exfig{Solve and graph: \; $|x-3|<5$}{
+-5<x-3<5 & \\
+-2<x<8 & Add 3.\\
+(-2,8) & }{\nline{\nseg{-2}{8}\nopen{-2}\nopen{8}}}
+\exfig{Solve and graph: \; $|2x+5|\leq9$}{
+-9\leq2x+5\leq9 & \\
+-14\leq2x\leq4 & Subtract 5.\\
+-7\leq x\leq2 & Divide by 2.\\
+{}[-7,2] & }{\nline{\nseg{-7}{2}\nfull{-7}\nfull{2}}}
+\exfig{Solve and graph: \; $|4-x|<3$}{
+-3<4-x<3 & Write the three parts.\\
+-7<-x<-1 & Subtract 4.\\
+7>x>1 & Divide by $-1$. Reverse both.\\
+(1,7) & Smaller number first: $1<x<7$}{\nline{\nseg{1}{7}\nopen{1}\nopen{7}}}
+\ex{A bag of rice should weigh 1,000 g. It may be off by 15 g at most. Write an absolute value inequality. Find the limits.}{
+|w-1000|\leq15 & The distance from 1,000 is 15 or less.\\
+-15\leq w-1000\leq15 & Less than: and.\\
+985\leq w\leq1015 & Add 1,000. From 985 g to 1,015 g.}
+
+\skill{Greater than: two parts}
+\exfig{Solve and graph: \; $|x|\geq5$}{
+x\leq-5\;\text{ or }\;x\geq5 & 5 or more units from 0.\\
+(-\infty,-5]\cup[5,\infty) & Shade outside.}{\nline{\nleft{-5}\nfull{-5}\nright{5}\nfull{5}}}
+\exfig{Solve and graph: \; $|x+2|>4$}{
+x+2<-4\;\text{ or }\;x+2>4 & Write two parts.\\
+x<-6\;\text{ or }\;x>2 & Subtract 2 in each.\\
+(-\infty,-6)\cup(2,\infty) & Join the two parts with $\cup$.}{\nline{\nleft{-6}\nopen{-6}\nright{2}\nopen{2}}}
+\exfig{Solve and graph: \; $|2x+1|\geq7$}{
+2x+1\leq-7\;\text{ or }\;2x+1\geq7 & \\
+2x\leq-8\;\text{ or }\;2x\geq6 & Subtract 1.\\
+x\leq-4\;\text{ or }\;x\geq3 & Divide by 2.\\
+(-\infty,-4]\cup[3,\infty) & }{\nline{\nleft{-4}\nfull{-4}\nright{3}\nfull{3}}}
+\exfig{A student writes $|x-1|>3$ as $-3>x-1>3$. What is wrong?}{
+x-1<-3\;\text{ or }\;x-1>3 & Greater than is ``or'': two parts.\\
+x<-2\;\text{ or }\;x>4 & Add 1 in each.\\
+(-\infty,-2)\cup(4,\infty) & No number is less than $-2$ and more than 4.}{\nline{\nleft{-2}\nopen{-2}\nright{4}\nopen{4}}}
+\exfig{Solve and graph: \; $\left|\dfrac{x}{2}-1\right|\geq2$}{
+\tfrac x2-1\leq-2\;\text{ or }\;\tfrac x2-1\geq2 & Write two parts.\\
+\tfrac x2\leq-1\;\text{ or }\;\tfrac x2\geq3 & Add 1 in each.\\
+x\leq-2\;\text{ or }\;x\geq6 & Multiply by 2.\\
+(-\infty,-2]\cup[6,\infty) & Closed ends: brackets}{\nline{\nleft{-2}\nfull{-2}\nright{6}\nfull{6}}}
+
+\skill{Get the bars alone first}
+\exfig{Solve and graph: \; $3|x+2|-4\leq11$}{
+3|x+2|\leq15 & Add 4.\\
+|x+2|\leq5 & Divide by 3. Bars alone.\\
+-5\leq x+2\leq5 & Less than: and.\\
+-7\leq x\leq3 & Subtract 2.\\
+{}[-7,3] & Closed ends: brackets}{\nline{\nseg{-7}{3}\nfull{-7}\nfull{3}}}
+\exfig{Solve and graph: \; $3|x-2|+1>10$}{
+|x-2|>3 & Subtract 1. Divide by 3.\\
+x-2<-3\;\text{ or }\;x-2>3 & Greater than: or.\\
+x<-1\;\text{ or }\;x>5 & Add 2.\\
+(-\infty,-1)\cup(5,\infty) & Join the two parts with $\cup$.}{\nline{\nleft{-1}\nopen{-1}\nright{5}\nopen{5}}}
+\exfig{Solve and graph: \; $-2|x+3|+5>-3$}{
+-2|x+3|>-8 & Subtract 5.\\
+|x+3|<4 & Divide by $-2$. \textbf{Reverse.}\\
+-4<x+3<4 & Now it is less than: and.\\
+-7<x<1 & Subtract 3.\\
+(-7,1) & }{\nline{\nseg{-7}{1}\nopen{-7}\nopen{1}}}
+
+\skill{Special answers}
+\key{An absolute value is never negative. It is always 0 or more.}
+\ex{Solve: \; $|x|<-1$}{\text{no solution} & 0 or more is never less than $-1$.}
+\ex{Solve: \; $|x|>-1$}{\text{all real numbers: }(-\infty,\infty) & 0 or more is always greater than $-1$.}
+\ex{Solve: \; $|3x-4|+6\leq2$}{
+|3x-4|\leq-4\;\longrightarrow\;\text{no solution} & Subtract 6. Then stop: never negative.}
+
+\story{vol2/03-027}{Volume 2, entry 27}
+\prhead{Practice}Solve. Graph each solution. Write it in interval notation.
+\begin{multicols}{2}\raggedcolumns
+\pr{$|x|\leq4$}{$-4\leq x\leq4$; $[-4,4]$}
+\pr{$|x|>3$}{$x<-3$ or $x>3$; $(-\infty,-3)\cup(3,\infty)$}
+\pr{$|x+1|<6$}{$-7<x<5$; $(-7,5)$}
+\pr{$|x-4|\leq3$}{$1\leq x\leq7$; $[1,7]$}
+\pr{$|x-2|\geq5$}{$x\leq-3$ or $x\geq7$; $(-\infty,-3]\cup[7,\infty)$}
+\pr{$|2x-3|<7$}{$-2<x<5$; $(-2,5)$}
+\pr{$|3x+6|>9$}{$x<-5$ or $x>1$; $(-\infty,-5)\cup(1,\infty)$}
+\pr{$|x|-3\geq1$}{$x\leq-4$ or $x\geq4$; $(-\infty,-4]\cup[4,\infty)$}
+\pr{$2|x-1|+3<9$}{$-2<x<4$; $(-2,4)$}
+\pr{$4|x+1|-5\geq7$}{$x\leq-4$ or $x\geq2$; $(-\infty,-4]\cup[2,\infty)$}
+\pr{$-3|x|+8\geq2$}{$-2\leq x\leq2$; $[-2,2]$}
+\pr{$|5-x|\leq2$}{$3\leq x\leq7$; $[3,7]$}
+\pr{$|x+9|<-2$}{no solution}
+\pr{$|2x-5|\geq-3$}{all real numbers; $(-\infty,\infty)$}
+\pr{$\left|\dfrac{x}{2}+1\right|<3$}{$-8<x<4$; $(-8,4)$}
+\pr{Write an absolute value inequality for this graph.\\[2pt]\nline{\nseg{-6}{6}\nfull{-6}\nfull{6}}}{$|x|\leq6$}
+\end{multicols}

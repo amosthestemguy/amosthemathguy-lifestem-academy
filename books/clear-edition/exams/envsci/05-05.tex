@@ -1,0 +1,91 @@
+\input{exams/envsci/env}
+\topic{5.5}{Controlling Pests}
+
+\begin{definitions}
+\defn{Pest}{Any living thing that harms crops, animals, goods or health.}{}
+\defn{Pesticide}{A substance that kills pests. Herbicides kill weeds, insecticides kill insects, fungicides kill fungi, and rodenticides kill rats and mice.}{}
+\defn{Pesticide resistance}{A pest population is no longer killed by a pesticide, because the resistant ones lived and bred.}{}
+\defn{Integrated pest management (IPM)}{A plan that joins many methods and uses the least chemical that will do the work.}{}
+\defn{Biological control}{Using a living enemy of a pest, such as a predator or a parasite.}{}
+\end{definitions}
+
+\key{A pesticide does not make one insect resistant. It \textbf{kills the others}. The few that live have young like themselves. IPM slows this by using chemicals last, not first.}
+
+\skill{How resistance grows}
+\pic{\begin{tikzpicture}[scale=.85]\foreach \X/\n in {0/{Before: 1 in 20},4.7/{After spray 1},9.4/{They breed: 1 in 4},14.1/{Many sprays later}}{\draw[side,fill=c6!12,rounded corners=3pt](\X,0)rectangle(\X+3.6,2.4);\node[lb] at (\X+1.8,-.35){\n};}
+\foreach \i in {0,...,19}{\pgfmathsetmacro\x{.45+mod(\i,5)*.68}\pgfmathsetmacro\y{.35+floor(\i/5)*.56}\ifnum\i=7\fill[c4](\x,\y)circle(.13);\else\draw[navy,fill=white](\x,\y)circle(.13);\fi
+\ifnum\i=7\fill[c4](\x+4.7,\y)circle(.13);\else\ifnum\i=13\draw[navy,fill=white](\x+4.7,\y)circle(.13);\else\ifnum\i=2\draw[navy,fill=white](\x+4.7,\y)circle(.13);\fi\fi\fi
+\pgfmathtruncatemacro\r{mod(\i*7,20)<5?1:0}\ifnum\r=1\fill[c4](\x+9.4,\y)circle(.13);\else\draw[navy,fill=white](\x+9.4,\y)circle(.13);\fi
+\pgfmathtruncatemacro\r{mod(\i*7,20)<18?1:0}\ifnum\r=1\fill[c4](\x+14.1,\y)circle(.13);\else\draw[navy,fill=white](\x+14.1,\y)circle(.13);\fi}
+\foreach \X in {3.75,8.45,13.15}\draw[ar](\X,1.2)--(\X+.8,1.2);\node[lb] at (8.8,2.75){red: resistant \quad white: not resistant};\end{tikzpicture}}
+\bx{Use the picture. Why does the same spray fail after some years?}{
+1. A few insects are resistant by chance. & Their genes differ. This is so before any spray.\\
+2. The spray kills most of the others. & The resistant ones live.\\
+3. The survivors breed. & Their young get the genes.\\
+4. After many sprays, most are resistant. & This is natural selection.}
+\bx{A farmer then sprays more often. Why is this called the pesticide treadmill?}{
+More spray selects more resistant insects. & Then the farmer needs still more spray or a new kind.\\
+Costs go up, but the pest stays. & On a treadmill you walk and do not move ahead.}
+\ex{A field has 40{,}000 insects. 0.5\% are resistant. A spray kills all the others. How many are left?}{
+40{,}000\times0.005=200 & All 200 are resistant.}
+\ex{The 200 insects double each week. How many are there after 6 weeks?}{
+200\times2^6 & Double six times.\\ =200\times64=12{,}800 & Nearly all are resistant now.}
+
+\skill{Gains and harms of pesticides}
+\bx{List two gains and three harms.}{
+Gains: more food; fewer diseases carried by insects & Sprays and treated nets have saved many lives from malaria.\\
+Harm: helpful insects die & Bees and pest-eating beetles die as well.\\
+Harm: farm workers can become sick & They need masks, gloves and training.\\
+Harm: it washes into water & It can harm fish and frogs.}
+
+\skill{Integrated pest management}
+\bfig[.4]{Read the IPM steps from the bottom to the top. Why is spray at the top?}{
+Most work is done at the wide base. & Healthy soil and clean seed prevent trouble.\\
+Go up only if the step below is not enough. & Watch and count the pests first.\\
+Spray is last, and only where needed. & It costs money, harms other life and brings resistance.}{\begin{tikzpicture}[scale=.8]\foreach \i/\w/\t/\c in {0/3.2/{prevent: rotate crops, clean seed}/c6!45,1/2.5/{watch and count pests}/c6!25,2/1.9/{traps, weeding}/c7!35,3/1.35/{natural enemies}/c7!50,4/.75/{spray}/c4!45}{\pgfmathsetmacro\u{max(\w-.5,.45)}\draw[navy,fill=\c](-\w,\i*.8)--(\w,\i*.8)--({\u},\i*.8+.8)--(-\u,\i*.8+.8)--cycle;\node[font=\scriptsize] at (0,\i*.8+.4){\t};}\end{tikzpicture}}
+\bx{Sort each as biological, physical or chemical: \ (1)~ladybird beetles eat aphids \ (2)~a net keeps moths out \ (3)~a spray \ (4)~sticky traps}{
+(1) Biological & A living enemy does the work.\\ (2), (4) Physical & They block or catch the pest.\\ (3) Chemical & }
+\bx{A farmer sprays only when there are more than 8 pests on a plant. Why?}{
+Below 8, the harm costs less than the spray. & This number is called a threshold.\\
+Fewer sprays also slow resistance. & And helpful insects live.}
+\bx{In 1935 cane toads were brought to Australia to eat beetles in sugar cane. The toads did not control the beetles. They spread and poisoned native animals. What is the lesson?}{
+A new predator can become a pest. & Test it first: will it eat only the pest?\\
+Good biological control uses a specific enemy. & A tiny wasp from South America saved the cassava crop in much of Africa from a mealybug.}
+\ex{Spraying costs \$90 per hectare and saves \$210 of crop. IPM costs \$60 and saves \$200. Which gives the larger net gain?}{
+210-90=\$120 & Spray\\ 200-60=\$140 & IPM is better by \$20 per hectare, and it slows resistance.}
+\bx{(Exam style) Describe one benefit and one drawback of IPM for a farmer.}{
+Benefit: less pesticide in food, soil and water & Costs can fall over time.\\
+Drawback: it takes skill and time & The farmer must know each pest and check the field often.}
+
+\fixes{Pests destroy crops, and sprays harm other life}{
+Grow flowers at the field edge for helpful insects. & A little land makes no crop.\\
+Change the kind of pesticide from year to year. & The farmer must keep records and buy new products.\\
+Train farmers in field schools. & Teachers and time cost money at first.}
+\world{Indonesia's rice fields}{sheaf-of-rice}{In the 1970s and 1980s heavy spraying killed the spiders that ate a rice insect. The insect then destroyed much rice. In 1986 the government banned many rice sprays and began to teach IPM. What would you expect?}{Spray use fell by about half, and rice harvests kept rising. The spiders came back. The cost was years of training for more than a million farmers.}
+\storynote{In 1962 Rachel Carson wrote \emph{Silent Spring}. She showed that DDT was building up in birds and other animals. Companies attacked her work, but a science panel for President Kennedy supported it. The United States ended most uses of DDT in 1972.}{Bald eagles have recovered. A few countries still use DDT inside homes against malaria mosquitoes, under strict rules.}
+
+\begin{practice}
+\pr{What does a herbicide kill?}{weeds (plants)}
+\pr{What does IPM stand for?}{integrated pest management}
+\pr{Wasps are released to attack a crop pest. What kind of control is this?}{biological control}
+\pr{Is a net over a crop physical or chemical control?}{physical}
+\pr{Which natural process makes a pest population resistant?}{natural selection}
+\pr{A field has 60{,}000 insects and 1\% are resistant. How many live after a spray kills all others?}{600}
+\pr{300 resistant insects double each week. How many are there after 5 weeks?}{9600}
+\pr{A farm cuts its sprays from 12 to 3 a year. Find the percent decrease.}{75\%}
+\pr{Spray costs \$70 per hectare and saves \$190 of crop. Find the net gain.}{\$120 per hectare}
+\pr{In IPM, is chemical spray the first or the last choice?}{the last}
+\pr{Why can a broad insecticide make a pest problem worse later?}{It kills the predators that ate the pest.}
+\pr{Name one risk of bringing in a foreign predator to eat a pest.}{It may spread and eat native species.}
+\pr{Why do some insects live through the first spray? \opts{They learn to avoid it.}{The spray changes their genes to help them.}{They are older than the others.}{They already have genes that protect them.}}{D}
+\pr{Which action best slows resistance? \opts{using different methods in turn}{spraying before any pest is seen}{using half the dose each week}{using the same spray more often}}{A}
+\pr{A farmer hangs traps and counts moths each week before acting. This step of IPM is \opts{biological control}{fertilizing}{monitoring}{genetic change}}{C}
+\pr{The pesticide treadmill means that \opts{pests walk to the next field}{more and more pesticide is needed to get the same result}{pesticide moves on belts}{pesticides break down in a day}}{B}
+\pset{3}{Percent of a pest killed by one spray over the years:\intab{lccccc}{year&1&3&5&7&9\\\midrule killed (\%)&98&90&71&45&22}}
+\pr{What explains the trend? \opts{The crop changed its genes.}{Farmers used less spray.}{The insects became extinct.}{Resistant insects became more common.}}{D}
+\pr{In year 9, how many of 5000 insects survive one spray? \opts{1100}{2200}{3900}{4890}}{C. $5000\times0.78$}
+\pr{Between which years did the percent killed fall most? \opts{1 and 3}{3 and 5}{5 and 7}{7 and 9}}{C. It fell by 26 points.}
+\pr{Which is a true benefit of using pesticides? \opts{cleaner streams}{higher crop yield}{more bees}{less natural selection}}{B}
+\pr{Beetles that eat only one weed are tested for years before release. The tests make sure that \opts{they will not eat other plants}{they are large}{they need pesticide}{they can fly far}}{A}
+\pr{Which is a drawback of IPM? \opts{It always uses more spray.}{It speeds up resistance.}{It needs more knowledge and time.}{It kills all insects.}}{C}
+\end{practice}

@@ -1,0 +1,139 @@
+\topic{118}{Use Geometric Probability}
+
+\begin{definitions}
+\defn{Probability}{``The likelihood or chance of an event occurring.''}{Archimedes Standards}
+\plain{a number from 0 (cannot happen) to 1 (must happen).}
+\defn{Geometric probability}{A probability found by comparing lengths, areas or times. Every point is equally likely.}{}
+\end{definitions}
+
+\key{$P=\dfrac{\text{part you want}}{\text{whole}}$. \quad Points on a line: compare lengths. Points in a region: compare areas.}
+
+\skill{Length and time}
+\exfig{A point is chosen at random on $\overline{AB}$. Find the probability that it is between 6 and 11.}{
+\rule[-11pt]{0pt}{28pt}P=\dfrac{\text{part}}{\text{whole}} & Compare lengths.\\
+\rule[-11pt]{0pt}{28pt}P=\dfrac{11-6}{20-0} & Part: 6 to 11. Whole: 0 to 20.\\
+\rule[-11pt]{0pt}{28pt}P=\dfrac{5}{20}=\dfrac14 & Simplify.}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw (0,0)--(4.6,0);
+\draw[orange,line width=2.4pt] (1.38,0)--(2.53,0);
+\draw (0,-.1)--(0,.1) node[below=5pt] {0};
+\draw (1.38,-.1)--(1.38,.1) node[below=5pt] {6};
+\draw (2.53,-.1)--(2.53,.1) node[below=5pt] {11};
+\draw (4.6,-.1)--(4.6,.1) node[below=5pt] {20};
+\node[above=3pt] at (0,0) {$A$};
+\node[above=3pt] at (4.6,0) {$B$};
+\end{tikzpicture}}
+\exfig{A point is chosen at random on $\overline{PS}$. Find the probability that it is on $\overline{QR}$.}{
+PS=4+6+5=15 & Whole length.\\
+\rule[-11pt]{0pt}{28pt}P=\dfrac{6}{15}=\dfrac25 & Part over whole.}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw (0,0)--(4.6,0);
+\draw[orange,line width=2.4pt] (1.227,0)--(3.067,0);
+\draw (0,-.1)--(0,.1) node[below=5pt] {$P$};
+\draw (1.227,-.1)--(1.227,.1) node[below=5pt] {$Q$};
+\draw (3.067,-.1)--(3.067,.1) node[below=5pt] {$R$};
+\draw (4.6,-.1)--(4.6,.1) node[below=5pt] {$S$};
+\node[above=3pt] at (0.613,0) {4 cm};
+\node[above=3pt] at (2.147,0) {6 cm};
+\node[above=3pt] at (3.833,0) {5 cm};
+\end{tikzpicture}}
+\exfig{A bus comes every 15 minutes. You arrive at a random time. Find the probability that you wait 4 minutes or less.}{
+\rule[-11pt]{0pt}{28pt}P=\dfrac{4}{15} & Good waiting times: 0 to 4 minutes. All times: 0 to 15.}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw (0,0)--(4.6,0);
+\draw[orange,line width=2.4pt] (0,0)--(1.227,0);
+\draw (0,-.1)--(0,.1) node[below=5pt] {0};
+\draw (1.227,-.1)--(1.227,.1) node[below=5pt] {4};
+\draw (4.6,-.1)--(4.6,.1) node[below=5pt] {15 min};
+\end{tikzpicture}}
+\exfig{A bus comes every 18 minutes. Find the probability that you wait between 4 and 10 minutes.}{
+\rule[-11pt]{0pt}{28pt}P=\dfrac{10-4}{18}=\dfrac{6}{18}=\dfrac13 & Part: 4 to 10. Whole: 0 to 18.}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw (0,0)--(4.6,0);
+\draw[orange,line width=2.4pt] (1.022,0)--(2.556,0);
+\draw (0,-.1)--(0,.1) node[below=5pt] {0};
+\draw (1.022,-.1)--(1.022,.1) node[below=5pt] {4};
+\draw (2.556,-.1)--(2.556,.1) node[below=5pt] {10};
+\draw (4.6,-.1)--(4.6,.1) node[below=5pt] {18 min};
+\end{tikzpicture}}
+\ex{A train comes every 12 minutes. Find the probability that you wait more than 9 minutes.}{
+\rule[-11pt]{0pt}{28pt}P=\dfrac{12-9}{12}=\dfrac{3}{12}=\dfrac14 & Part: 9 to 12. Whole: 0 to 12.}
+
+\skill{Area}
+\exfig{A dart hits the board at random. Find the probability that it hits the shaded rectangle.}{
+\text{part}=(3)(2)=6 & Area of the shaded rectangle.\\
+\text{whole}=(8)(6)=48 & Area of the board.\\
+\rule[-11pt]{0pt}{28pt}P=\dfrac{6}{48}=\dfrac18 & Part over whole.}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[fill=tint] (0,0)--(3.467,0)--(3.467,2.6)--(0,2.6)--cycle;
+\draw[fill=orange!30] (1.083,0.867)--(2.383,0.867)--(2.383,1.733)--(1.083,1.733)--cycle;
+\node[inner sep=2.5pt] at (1.733,1.3) {$3\times2$};
+\node[inner sep=1pt] at (1.733,-0.24) {8 ft};
+\node[inner sep=1pt] at (4.007,1.3) {6 ft};
+\end{tikzpicture}}
+\ex{A floor is 12 ft by 10 ft. A rug on it is 5 ft by 4 ft. A coin falls at random. Find the probability that it misses the rug.}{
+\text{part}=120-20=100 & Floor minus rug.\\
+P=\tfrac{100}{120}=\tfrac56 & Part over whole.}
+\exfig{A dart hits the square at random. Find the exact probability that it hits the circle.}{
+\text{part}=\pi(3)^2=9\pi & Area of the circle.\\
+\text{whole}=(10)(10)=100 & Area of the square.\\
+\rule[-11pt]{0pt}{28pt}P=\dfrac{9\pi}{100} & About 0.283}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[fill=tint] (0,0)--(2.6,0)--(2.6,2.6)--(0,2.6)--cycle;
+\draw[fill=orange!30] (1.3,1.3) circle(0.78);
+\fill (1.3,1.3) circle(1.4pt);
+\draw[] (1.3,1.3)--(2.08,1.3);
+\node[above,inner sep=2.5pt,inner sep=1.5pt] at (1.69,1.3) {3 in};
+\node[inner sep=1pt] at (1.3,-0.24) {10 in};
+\node[inner sep=1pt] at (3.215,1.3) {10 in};
+\end{tikzpicture}}
+\ex{A target has radius 8 in. Its center circle has radius 4 in. A student says $P=\frac48=\frac12$. What is wrong?}{
+P=\tfrac{\pi(4)^2}{\pi(8)^2}=\tfrac{16}{64}=\tfrac14 & Compare areas, not radii.}
+\exfig{A dart hits the target at random. Find the probability that it hits the shaded center.}{
+\rule[-11pt]{0pt}{28pt}P=\dfrac{\pi(2)^2}{\pi(10)^2} & Small circle over large circle.\\
+\rule[-11pt]{0pt}{28pt}P=\dfrac{4\pi}{100\pi}=\dfrac{1}{25} & $\pi$ cancels.}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[fill=tint] (0,0) circle(1.25);\draw[fill=orange!40] (0,0) circle(0.25);
+\fill (0,0) circle(1.4pt);
+\draw[] (0,0)--(0.25,0);
+\node[right,inner sep=2.5pt,inner sep=2pt] at (0.25,0) {2 in};
+\draw[] (0,0)--(-0.717,1.024);
+\node[inner sep=1pt] at (0.057,0.803) {10 in};
+\end{tikzpicture}}
+\exfig{A point is chosen at random in the square. Find the exact probability that it is \emph{not} in the circle.}{
+\text{part}=8^2-\pi(4)^2 & Square minus circle.\\
+\rule[-11pt]{0pt}{28pt}P=\dfrac{64-16\pi}{64} & Part over whole.\\
+\rule[-11pt]{0pt}{28pt}P=1-\dfrac{\pi}{4} & Divide by 64. About 0.215}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[fill=orange!30] (0,0)--(2.6,0)--(2.6,2.6)--(0,2.6)--cycle;
+\draw[fill=white] (1.3,1.3) circle(1.3);
+\fill (1.3,1.3) circle(1.4pt);
+\draw[] (1.3,1.3)--(2.6,1.3);
+\node[above,inner sep=2.5pt,inner sep=1.5pt] at (1.95,1.3) {4 m};
+\node[inner sep=1pt] at (1.3,-0.24) {8 m};
+\node[inner sep=1pt] at (3.065,1.3) {8 m};
+\end{tikzpicture}}
+
+\story{vol3/18-118}{Volume 3, entry 118}
+\begin{practice}
+\pr{A point is chosen at random on a 10 cm segment. Find the probability that it is on a given 4 cm part.}{$\dfrac25$}
+\pr{A number line runs from 0 to 12. Find the probability that a random point is between 3 and 7.}{$\dfrac13$}
+\pr{A point is chosen at random on the segment. Find the probability that it is on the orange part.\par\smallskip\centering \begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw (0,0)--(4.8,0);
+\draw[orange,line width=2.4pt] (0.6,0)--(3.6,0);
+\draw (0,-.1)--(0,.1) node[below=5pt] {0};
+\draw (0.6,-.1)--(0.6,.1) node[below=5pt] {2};
+\draw (3.6,-.1)--(3.6,.1) node[below=5pt] {12};
+\draw (4.8,-.1)--(4.8,.1) node[below=5pt] {16};
+\end{tikzpicture}}{$\dfrac58$}
+\pr{A bus comes every 20 minutes. Find the probability that you wait 5 minutes or less.}{$\dfrac14$}
+\pr{A train comes every 24 minutes. Find the probability that you wait more than 15 minutes.}{$\dfrac38$}
+\pr{A traffic light is green for 40 s, yellow for 5 s and red for 45 s. Find the probability that it is green when you arrive.}{$\dfrac49$}
+\pr{A board is 5 ft by 4 ft. A shaded square on it has side 2 ft. Find the probability that a random dart hits the square.}{$\dfrac15$}
+\pr{A circle of radius 4 in is inside a 12 in by 12 in square. Find the exact probability that a random dart hits the circle.}{$\dfrac{\pi}{9}$}
+\pr{Find the exact probability that a random point in the square is in the circle.\par\smallskip\centering \begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[fill=tint] (0,0)--(2.2,0)--(2.2,2.2)--(0,2.2)--cycle;
+\draw[fill=orange!30] (1.1,1.1) circle(1.1);
+\fill (1.1,1.1) circle(1.4pt);
+\draw[] (1.1,1.1)--(2.2,1.1);
+\node[above,inner sep=2.5pt,inner sep=1.5pt] at (1.65,1.1) {3 cm};
+\node[inner sep=1pt] at (1.1,-0.24) {6 cm};
+\end{tikzpicture}}{$\dfrac{\pi}{4}$}
+\pr{A target has radius 12 in. The center circle has radius 3 in. Find the probability that a random hit lands in the center circle.}{$\dfrac{1}{16}$}
+\pr{A target has radius 6 in. The center circle has radius 2 in. Find the probability that a random hit lands \emph{outside} the center circle.}{$\dfrac89$}
+\pr{A regular hexagon is cut into 6 equal triangles. Two of them are shaded. Find the probability that a random point is in a shaded triangle.}{$\dfrac13$}
+\pr{A point is chosen at random in a square of side 10 m. Find the probability that it is more than 2 m from every side.}{$\dfrac{9}{25}$}
+\pr{A garden is 20 ft by 15 ft. It has a round pond of radius 5 ft. Find the exact probability that a random point is \emph{not} in the pond.}{$1-\dfrac{\pi}{12}$}
+\end{practice}

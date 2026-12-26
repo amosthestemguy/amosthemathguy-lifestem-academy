@@ -1,0 +1,86 @@
+\providecommand{\mqtl}[2]{\begin{tikzpicture}[font=\footnotesize]\xdef\bx{0}\draw[navy,thick] (0,.1)--(0,-.1) node[below] {#1};\foreach \l/\t/\e in {#2}{\pgfmathsetmacro{\nx}{\bx+\l}\draw[navy,thick] (\bx,0)--(\nx,0);\draw[orange,thick,-{Stealth}] (\bx,.12) to[bend left=45] node[midway,above] {\t} (\nx,.12);\draw[navy,thick] (\nx,.1)--(\nx,-.1) node[below] {\e};\xdef\bx{\nx}}\end{tikzpicture}}
+\providecommand{\mqtri}[1]{\begin{tikzpicture}[x=.33cm,y=.33cm,font=\footnotesize]\xdef\bx{0}\foreach \n in {#1}{\foreach \r in {1,...,\n}{\foreach \c in {1,...,\r}{\fill[sky,draw=navy,thin] ({\bx+\c},{\n-\r}) circle (.42);}}\pgfmathtruncatemacro{\v}{\n*(\n+1)/2}\node at ({\bx+(\n+1)/2},-1.1) {\v};\pgfmathsetmacro{\nx}{\bx+\n+1}\xdef\bx{\nx}}\end{tikzpicture}}
+\providecommand{\mqsq}[1]{\begin{tikzpicture}[x=.33cm,y=.33cm,font=\footnotesize]\xdef\bx{0}\foreach \n in {#1}{\foreach \r in {1,...,\n}{\foreach \c in {1,...,\n}{\fill[sky,draw=navy,thin] ({\bx+\c},{\n-\r}) circle (.42);}}\pgfmathtruncatemacro{\v}{\n*\n}\node at ({\bx+(\n+1)/2},-1.1) {\v};\pgfmathsetmacro{\nx}{\bx+\n+1}\xdef\bx{\nx}}\end{tikzpicture}}
+\topic{10.9}{Patterns and Sequences}
+
+\cpa{Put down 2 beans. Next put down 5, then 8. How many beans come next? What do you add each time?}{\cnt{2}{2}{sun}\par\vspace{6pt}\cnt{5}{5}{sun}\par\vspace{6pt}\cnt{8}{8}{sun}}{$2,\ 5,\ 8,\ \ldots$\par\vspace{7pt}add 3 each time\par\vspace{7pt}next: $8+3=11$}
+
+\begin{definitions}
+\defn{Sequence}{``A list of numbers or objects in a particular order.''}{Archimedes Standards}
+\defn{Term}{Each number in the list. In $2,5,8$ the 1st term is 2.}{}
+\defn{Rule}{What you do to go from one term to the next.}{}
+\defn{Unit of repeat}{The part of a pattern that comes again and again.}{}
+\end{definitions}
+
+\key{Look at the jump from each term to the next. If you add the same number $d$ each time, the rule for term number $n$ is $d\times n$ plus or minus a number.}
+
+\skill{Patterns that repeat}
+\exfig{What comes next?}{
+\text{blue, blue, yellow} & Find the part that repeats.\\
+\text{Next: blue} & After yellow it starts again.}{\begin{tikzpicture}\foreach \i in {0,...,8}{\pgfmathtruncatemacro{\r}{mod(\i,3)}\ifnum\r=2\def\kk{sun}\else\def\kk{sky}\fi\draw[navy,fill=\kk] (\i*.56,0) circle (.23);}\foreach \i in {0,1,2}\draw[navy,thin] (\i*1.68-.25,-.36)--++(0,-.1)--++(1.62,0)--++(0,.1);\node at (5.05,0) {\ldots};\end{tikzpicture}}
+\exfig{The beads go red, green, green, again and again. What color is bead 10?}{
+10\div 3=3\text{ r }1 & 3 beads in each unit\\
+3\times 3=9 & 9 beads make 3 whole units.\\
+\text{Bead 10 is red.} & Remainder 1: the first in the unit}{\begin{tikzpicture}[font=\footnotesize]\foreach \i in {1,...,10}{\pgfmathtruncatemacro{\r}{mod(\i,3)}\ifnum\r=1\def\kk{rose}\else\def\kk{leaf}\fi\draw[navy,fill=\kk] (\i*.52,0) circle (.22);\node at (\i*.52,0) {\i};}\end{tikzpicture}}
+\ex{The pattern is $1,2,3,4,1,2,3,4,\ldots$ What is the 30th number?}{
+30\div 4=7\text{ r }2 & 4 numbers in each unit\\
+\text{The 30th number is }2. & Remainder 2: the second in the unit}
+
+\skill{Find the rule and the next terms}
+\exfig{Find the next two terms: $5,8,11,14,\ldots$}{
+8-5=3,\ 11-8=3 & The jump is always 3.\\
+14+3=17 & Add 3.\\
+17+3=20 & Add 3 again.}{\mqtl{5}{1.2/$+3$/8,1.2/$+3$/11,1.2/$+3$/14,1.2/$+3$/?}}
+\exfig{Find the next two terms: $50,44,38,32,\ldots$}{
+50-44=6 & It goes down by 6.\\
+32-6=26 & Take away 6.\\
+26-6=20 & Take away 6 again.}{\mqtl{50}{1.2/$-6$/44,1.2/$-6$/38,1.2/$-6$/32,1.2/$-6$/?}}
+\exfig{Find the next two terms: $2,6,18,54,\ldots$}{
+6\div 2=3,\ 18\div 6=3 & The jumps are not equal. Try dividing.\\
+54\times 3=162 & Multiply by 3.\\
+162\times 3=486 & Multiply by 3 again.}{\mqtl{2}{1.2/$\times 3$/6,1.2/$\times 3$/18,1.2/$\times 3$/54,1.2/$\times 3$/?}}
+
+\skill{Patterns you can draw}
+\exfig{These are \textbf{square numbers}. Find the next one.}{
+1,\ 4,\ 9,\ 16 & $1\times 1$, $2\times 2$, $3\times 3$, $4\times 4$\\
+5\times 5=25 & 5 rows of 5}{\mqsq{1,2,3,4}}
+\exfig{These are \textbf{triangular numbers}. Find the next two.}{
+2,\ 3,\ 4 & The jumps grow by 1.\\
+10+5=15 & A new row of 5\\
+15+6=21 & A new row of 6}{\mqtri{1,2,3,4}}
+\ex{Find the next two terms: $1,1,2,3,5,8,\ldots$}{
+5+8=13 & Add the last two terms.\\
+8+13=21 & These are \emph{Fibonacci numbers}.}
+
+\skill{A rule for any term}
+\ex{The rule is $5n-2$. Find the first three terms and the 10th term.}{
+5\times 1-2=3 & Put 1 for $n$.\\
+5\times 2-2=8,\ 5\times 3-2=13 & Put 2, then 3.\\
+5\times 10-2=48 & Put 10 for the 10th term.}
+\exfig{Find the rule for $5,8,11,14,\ldots$ Then find the 20th term.}{
+3n & It goes up in threes.\\
+3\times 1=3,\text{ but we need }5 & Test $n=1$. Add 2 more.\\
+3n+2 & Check $n=4$: $12+2=14$.\\
+3\times 20+2=62 & Put 20 for $n$.}{\begin{tabular}{l|cccc}$n$&1&2&3&4\\\hline $3n$&3&6&9&12\\term&5&8&11&14\end{tabular}}
+
+\sayit{I look at the jumps. The jumps tell me the rule.}
+\words{The rule for term number $n$ is also called the \emph{nth term}.}
+\world{Kumasi, Ghana}{yarn}{A weaver of kente cloth repeats gold, green, red, green. What color is stripe 22?}{There are 4 stripes in a unit. $22\div 4=5$ remainder 2. The second stripe is green, so stripe 22 is green.}
+\storynote{In 1202 Leonardo of Pisa, called Fibonacci, wrote a puzzle about rabbits. The numbers of pairs are 1, 1, 2, 3, 5, 8 and so on. Writers in India knew these numbers before him.}{Count the spirals on a pine cone or a sunflower. You often find Fibonacci numbers.}
+\helper{Let the child build three terms with beans before writing. Ask, ``What did you put on this time?'' Usual mistake: saying the rule for $5,8,11$ is $3n$. Test it with $n=1$.}
+
+\begin{practice}
+\pr{How many dots come next?\par\vspace{3pt}\mqtri{2,3,4,5}}{21}
+\pr{How many dots are in the 6th square?\par\vspace{3pt}\mqsq{1,2,3}}{36}
+\pr{Next two terms: $4,9,14,19,\ldots$}{24, 29}
+\pr{Next two terms: $40,37,34,31,\ldots$}{28, 25}
+\pr{Next two terms: $1,2,4,8,\ldots$}{16, 32}
+\pr{Next two terms: $2,3,5,8,12,\ldots$}{17, 23}
+\pr{What is the unit of repeat: clap, clap, stamp, clap, clap, stamp?}{clap, clap, stamp}
+\pr{Beads go red, red, yellow, again and again. What color is bead 20?}{red}
+\pr{The rule is $2n+1$. Write the first four terms.}{3, 5, 7, 9}
+\pr{Find the rule for $4,8,12,16,\ldots$}{$4n$}
+\pr{Find the rule for $7,10,13,16,\ldots$}{$3n+4$}
+\pr{The rule is $4n+3$. Which term is 83?}{the 20th term}
+\pr{Ada saves {\naira}500 in week 1, {\naira}1{,}000 in week 2 and {\naira}1{,}500 in week 3. The pattern goes on. How much does she save in week 8?}{{\naira}4{,}000}
+\end{practice}

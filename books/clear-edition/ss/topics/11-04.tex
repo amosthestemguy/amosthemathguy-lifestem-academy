@@ -1,0 +1,84 @@
+\input{ss/figs-11-13.tex}\topic{11.4}{Graphs of Sine and Cosine}
+
+\begin{definitions}
+\defn{Periodic function}{``A function that repeats its values at regular intervals or periods''}{Archimedes Standards}
+\defn{Period}{The length of one complete wave. For $y=\sin x$ and $y=\cos x$ it is $360^\circ$.}{}
+\defn{Amplitude}{The greatest height of the wave above its middle line.}{}
+\end{definitions}
+
+\key{For $y=a\sin bx$ and $y=a\cos bx$ (with $a$ and $b$ positive): amplitude $=a$ and period $=\dfrac{360^\circ}{b}$.}
+
+\skill{Drawing the graphs}
+\exfig{Make a table for $y=\sin x$ from $0^\circ$ to $360^\circ$ and draw the graph.}{
+\sin 0^\circ=0,\ \sin 30^\circ=0.5 & Use steps of $30^\circ$ or $90^\circ$.\\
+\sin 60^\circ=0.87,\ \sin 90^\circ=1 & The top of the wave\\
+\sin 120^\circ=0.87,\ \sin 150^\circ=0.5 & 2nd quadrant: still positive\\
+\sin 180^\circ=0 & Back on the $x$-axis\\
+\sin 210^\circ=-0.5,\ \sin 270^\circ=-1 & Below the axis; the bottom\\
+\sin 360^\circ=0 & Join with a smooth curve, not a zig-zag.}{\zcwave{-1.3}{1.3}{\addplot[domain=0:360]{sin(x)};\addplot[only marks,mark=*,mark size=1.2pt]coordinates{(0,0)(30,.5)(60,.866)(90,1)(120,.866)(150,.5)(180,0)(210,-.5)(240,-.866)(270,-1)(300,-.866)(330,-.5)(360,0)};}}
+\exfig{Make a table for $y=\cos x$ from $0^\circ$ to $360^\circ$ and draw the graph.}{
+\cos 0^\circ=1,\ \cos 60^\circ=0.5 & It starts at the top.\\
+\cos 90^\circ=0 & Crosses the axis\\
+\cos 120^\circ=-0.5,\ \cos 180^\circ=-1 & The bottom\\
+\cos 270^\circ=0 & Crosses again\\
+\cos 300^\circ=0.5,\ \cos 360^\circ=1 & Back to the top. It is the sine wave moved $90^\circ$ to the left.}{\zcwave{-1.3}{1.3}{\addplot[domain=0:360]{cos(x)};\addplot[only marks,mark=*,mark size=1.2pt]coordinates{(0,1)(30,.866)(60,.5)(90,0)(120,-.5)(150,-.866)(180,-1)(210,-.866)(240,-.5)(270,0)(300,.5)(330,.866)(360,1)};}}
+
+\skill{Reading the graphs}
+\ex{Use the graph of $y=\sin x$. State its greatest value, its least value and where it crosses the $x$-axis.}{
+\text{Greatest value }1\text{, at }x=90^\circ & The highest point of the wave\\
+\text{Least value }-1\text{, at }x=270^\circ & The lowest point\\
+x=0^\circ,\ 180^\circ,\ 360^\circ & Where the curve meets the $x$-axis}
+\exfig{Use the graph of $y=\sin x$ to solve $\sin x=0.5$ for $0^\circ\le x\le 360^\circ$.}{
+\text{Draw }y=0.5 & A horizontal line, halfway up to the top\\
+x=30^\circ\text{ and }x=150^\circ & Read down from the two crossing points.}{\zcwave{-1.3}{1.3}{\addplot[domain=0:360]{sin(x)};\addplot[domain=0:360,orange]{.5};\addplot[only marks,mark=*,mark size=1.4pt,orange]coordinates{(30,.5)(150,.5)};\draw[side,dashed](axis cs:30,.5)--(axis cs:30,0)node[below,font=\tiny,fill=white,inner sep=1pt]{$30^\circ$};\draw[side,dashed](axis cs:150,.5)--(axis cs:150,0)node[below,font=\tiny,fill=white,inner sep=1pt]{$150^\circ$};}}
+\exfig{Use the graph of $y=\cos x$ to solve $\cos x=-0.4$ for $0^\circ\le x\le 360^\circ$.}{
+\text{Draw }y=-0.4 & A horizontal line below the axis\\
+x\approx 114^\circ\text{ and }x\approx 246^\circ & From a graph the answers are approximate.}{\zcwave{-1.3}{1.3}{\addplot[domain=0:360]{cos(x)};\addplot[domain=0:360,orange]{-.4};\addplot[only marks,mark=*,mark size=1.4pt,orange]coordinates{(113.58,-.4)(246.42,-.4)};\draw[side,dashed](axis cs:113.58,-.4)--(axis cs:113.58,0)node[above,font=\tiny,fill=white,inner sep=1pt]{$114^\circ$};\draw[side,dashed](axis cs:246.42,-.4)--(axis cs:246.42,0)node[above,font=\tiny,fill=white,inner sep=1pt]{$246^\circ$};}}
+\exfig{Use graphs to solve $\sin x=\cos x$ for $0^\circ\le x\le 360^\circ$.}{
+\text{Draw both on the same axes} & The curves cross where the values are equal.\\
+x=45^\circ\text{ and }x=225^\circ & Check: $\tan x=1$}{\zcwave{-1.3}{1.3}{\addplot[domain=0:360]{sin(x)};\addplot[domain=0:360,orange]{cos(x)};\addplot[only marks,mark=*,mark size=1.4pt,black]coordinates{(45,.7071)(225,-.7071)};\node[font=\scriptsize]at(axis cs:125,1.12){$\sin x$};\node[font=\scriptsize,orange]at(axis cs:330,1.18){$\cos x$};}}
+
+\skill{Amplitude and period}
+\exfig{State the amplitude and period of $y=2\sin x$.}{
+a=2,\ b=1 & Compare with $y=a\sin bx$.\\
+\text{amplitude}=2 & Every height is doubled.\\
+\text{period}=360^\circ & $360^\circ\div 1$. The length does not change.}{\zcwave{-2.4}{2.4}{\addplot[domain=0:360,rulec!60!side,dashed]{sin(x)};\addplot[domain=0:360]{2*sin(x)};\node[font=\scriptsize]at(axis cs:165,1.9){$2\sin x$};\node[font=\scriptsize,side]at(axis cs:90,.6){$\sin x$};}}
+\exfig{State the amplitude and period of $y=\sin 2x$.}{
+a=1,\ b=2 & Compare with $y=a\sin bx$.\\
+\text{amplitude}=1 & The height does not change.\\
+\text{period}=\fr{360^\circ}{2}=180^\circ & Two complete waves fit into $360^\circ$.}{\zcwave{-1.3}{1.3}{\addplot[domain=0:360]{sin(2*x)};\draw[orange,Stealth-Stealth](axis cs:0,1.2)--node[above,font=\scriptsize,inner sep=1pt]{$180^\circ$}(axis cs:180,1.2);}}
+\ex{State the amplitude and period of $y=4\cos 3x$.}{
+\text{amplitude}=4,\quad\text{period}=\fr{360^\circ}{3}=120^\circ & $a=4$, $b=3$}
+\ex{State the period of $y=\sin\dfrac{x}{2}$.\rule[-9pt]{0pt}{22pt}}{
+360^\circ\div\fr{1}{2}=720^\circ & $b=\frac12$. A small $b$ makes a long wave.}
+\ex{Find the greatest and least values of $y=3\cos x+2$.}{
+3\times 1+2=5 & $\cos x$ is never more than 1.\\
+3\times(-1)+2=-1 & $\cos x$ is never less than $-1$.}
+\exfig{(WAEC style) (a) Make a table for $y=2\sin x+\cos x$ in steps of $30^\circ$. (b) Draw the graph. (c) Use it to solve $2\sin x+\cos x=0$ for $0^\circ\le x\le 180^\circ$.}{
+x=30^\circ:\ 2(0.5)+0.87=1.87 & Work out each column.\\
+x=120^\circ:\ 2(0.87)-0.5=1.23 & $\cos 120^\circ=-0.5$\\
+x\approx 153^\circ & Where the curve crosses the $x$-axis}{{\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{|c|c|c|c|c|c|c|c|}\hline$x$&0&30&60&90&120&150&180\\\hline$y$&1&1.87&2.23&2&1.23&0.13&$-1$\\\hline\end{tabular}}\\[3pt]\begin{tikzpicture}\begin{axis}[ctc,width=6.2cm,height=4.7cm,axis x line=bottom,axis y line=left,xmin=0,xmax=195,ymin=-1.3,ymax=2.6,xtick={30,60,90,120,150,180},xticklabel style={font=\tiny},xlabel style={anchor=west},ylabel style={at={(axis description cs:0,1)},anchor=south},clip=false]\draw[black!70,line width=.6pt](axis cs:0,0)--(axis cs:195,0);\addplot[domain=0:180]{2*sin(x)+cos(x)};\addplot[only marks,mark=*,mark size=1.2pt]coordinates{(0,1)(30,1.866)(60,2.232)(90,2)(120,1.232)(150,.134)(180,-1)};\addplot[only marks,mark=*,mark size=1.6pt,orange]coordinates{(153.43,0)};\end{axis}\end{tikzpicture}}
+
+\world{Mombasa, Kenya}{water-wave}{The depth of water in a harbour is modelled by $d=3+1.5\sin(30t)^\circ$ metres, $t$ hours after midnight. Find the greatest depth, the least depth, the first time of high water and the period.}{Greatest: $3+1.5=4.5$ m. Least: $3-1.5=1.5$ m. High water: $30t=90$, so $t=3$, at 3 a.m. Period: $360\div 30=12$ hours.}
+\story{vol3/04-023}{Volume 3, entry 23}
+
+\begin{practice}
+\pr{What is the greatest value of $\cos x$?}{1}
+\pr{For which values of $x$ from $0^\circ$ to $360^\circ$ is $\cos x=0$?}{$90^\circ$ and $270^\circ$}
+\pr{Read $\sin 270^\circ$ from the graph.}{$-1$}
+\pr{For which values of $x$ from $0^\circ$ to $360^\circ$ is $\sin x=1$?}{$90^\circ$}
+\pr{What is the period of $y=\sin x$?}{$360^\circ$}
+\pr{What is the amplitude of $y=3\cos x$?}{3}
+\pr{What is the period of $y=\cos 2x$?}{$180^\circ$}
+\pr{State the amplitude and period of $y=5\sin 4x$.}{5 and $90^\circ$}
+\pr{State the period of $y=\cos\frac{x}{3}$.}{$1080^\circ$}
+\pr{Use the graph of $y=\cos x$ to solve $\cos x=0.5$ for $0^\circ\le x\le 360^\circ$.}{$60^\circ$ and $300^\circ$}
+\pr{Use the graph of $y=\sin x$ to solve $\sin x=-0.5$ for $0^\circ\le x\le 360^\circ$.}{$210^\circ$ and $330^\circ$}
+\pr{Find the greatest and least values of $y=2\sin x+1$.}{3 and $-1$}
+\pr{Find the greatest and least values of $y=5-2\cos x$.}{7 and 3}
+\pr{For which values of $x$ between $0^\circ$ and $360^\circ$ is $\sin x$ greater than 0.5?}{$30^\circ<x<150^\circ$}
+\pr{How many times does $y=\sin 3x$ reach the value 1 from $0^\circ$ to $360^\circ$?}{3}
+\pr{The graph shows $y=a\sin bx$. Find $a$ and $b$.\\\zcwave[5.6cm]{-3.6}{3.6}{\addplot[domain=0:360]{3*sin(2*x)};}}{$a=3$, $b=2$}
+\pr{(WAEC style) For $y=3\sin x-\cos x$, find $y$ to 2 decimal places when $x=0^\circ$, $60^\circ$, $90^\circ$ and $180^\circ$. The graph crosses the $x$-axis once between $0^\circ$ and $90^\circ$. Find where, to the nearest degree.}{$-1$, 2.10, 3, 1; at $18^\circ$}
+\pr{(JAMB style) The least value of $4\cos x-3$ is \opts{$-7$}{$-3$}{$-1$}{1}}{A, $-7$}
+\end{practice}

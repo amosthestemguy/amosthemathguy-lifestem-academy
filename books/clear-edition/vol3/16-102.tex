@@ -1,0 +1,98 @@
+\topic{102}{Apply Compositions of Transformations}
+
+\begin{definitions}
+\defn{Composition}{``The application of one function to the results of another function.''}{Archimedes Standards}
+\plain{do one transformation, then do the next one to the image.}
+\defn{Glide reflection}{A translation, then a reflection in a line parallel to the direction of the translation.}{}
+\end{definitions}
+
+\key{Do the steps in the order given. Use the result of step 1 in step 2. A different order can give a different answer.}
+
+\Needspace{6.3cm}\skill{Two steps in order}
+\exfig{Translate $P(2,-3)$ by $\langle 3,4\rangle$. Then reflect in the $x$-axis.}{
+(2+3,\;-3+4)=(5,1) & Step 1: translate.\\
+(5,1)\to(5,-1) & Step 2: reflect the new point.\\
+P''(5,-1) & $P''$ is the image after two steps.}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.62cm,y=0.62cm,xmin=-1,xmax=7,ymin=-4,ymax=3,xtick distance=1,ytick distance=1,tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[thick,side,-Stealth](2,-3)--(5,1);
+\draw[side,dashed](5,1)--(5,-1);
+\fill[navy](2,-3) circle[radius=1.7pt];\node[font=\scriptsize,text=navy,inner sep=2.5pt,anchor=380] at (2,-3) {$P$};
+\fill[side](5,1) circle[radius=1.7pt];\node[font=\scriptsize,text=side,inner sep=2.5pt,anchor=225] at (5,1) {$P'$};
+\fill[orange](5,-1) circle[radius=1.7pt];\node[font=\scriptsize,text=orange,inner sep=2.5pt,anchor=135] at (5,-1) {$P''$};
+\end{axis}\end{tikzpicture}}
+\ex{Reflect $(1,2)$ in the $x$-axis. Then translate by $\langle 2,0\rangle$.}{
+(1,2)\to(1,-2)\to(3,-2) & Reflect, then move 2 right.}
+\ex{Rotate $(3,1)$ by $90^\circ$ counterclockwise. Then reflect in the $y$-axis.}{
+(3,1)\to(-1,3)\to(1,3) & $(-y,x)$, then change the sign of $x$.}
+\ex{Reflect $(4,1)$ in the $y$-axis. Then translate by $\langle 1,-3\rangle$.}{
+(4,1)\to(-4,1)\to(-3,-2) & Reflect first.}
+\ex{Translate $(4,1)$ by $\langle 1,-3\rangle$. Then reflect in the $y$-axis.}{
+(4,1)\to(5,-2)\to(-5,-2) & Same steps as Example 4, other order. The answer is different.}
+\exfig{Glide reflection: translate $A(-3,2)$, $B(-1,2)$, $C(-1,3)$ by $\langle 4,0\rangle$, then reflect in the $x$-axis.}{
+A(-3,2)\to(1,2)\to(1,-2) & 4 right, then flip.\\
+B(-1,2)\to(3,2)\to(3,-2)\\
+C(-1,3)\to(3,3)\to(3,-3)}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.533cm,y=0.533cm,xmin=-4,xmax=5,ymin=-4,ymax=4,xtick distance=1,ytick distance=1,tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[thick,navy,fill=navy,fill opacity=.13](-3,2)--(-1,2)--(-1,3)--cycle;\fill[navy](-3,2) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=14.036] at (-3,2) {$A$};\fill[navy](-1,2) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=153.435] at (-1,2) {$B$};\fill[navy](-1,3) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=225] at (-1,3) {$C$};
+\draw[thick,side](1,2)--(3,2)--(3,3)--cycle;\fill[side](1,2) circle[radius=1.4pt];\fill[side](3,2) circle[radius=1.4pt];\fill[side](3,3) circle[radius=1.4pt];
+\draw[thick,orange,fill=orange,fill opacity=.13](1,-2)--(3,-2)--(3,-3)--cycle;\fill[orange](1,-2) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=340] at (1,-2) {$A''$};\fill[orange](3,-2) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=225] at (3,-2) {$B''$};\fill[orange](3,-3) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=135] at (3,-3) {$C''$};
+\end{axis}\end{tikzpicture}}
+\ex{Translate $(2,4)$ by $\langle3,0\rangle$. Then reflect in the $x$-axis. A student writes $(2,4)\to(5,4)\to(2,-4)$. What is wrong?}{
+(2,4)\to(5,4)\to(5,-4) & Reflect the \emph{new} point, not the first one.}
+
+\Needspace{7.6cm}\skill{Two reflections}
+\key{Two reflections in \textbf{parallel} lines make a \textbf{translation}. The distance is 2 times the distance between the lines.
+Two reflections in \textbf{intersecting} lines make a \textbf{rotation} about the point where they meet. The angle is 2 times the angle between the lines. The direction is from the first line to the second.}
+\exfig{Reflect $P(2,3)$ in $x=1$, then in $x=5$. What single transformation is this?}{
+(2,3)\to(0,3) & Reflect in $x=1$.\\
+(0,3)\to(10,3) & Reflect in $x=5$.\\
+(2,3)\to(10,3) & 8 right.\\
+\text{translation by }\langle 8,0\rangle & Check: $2(5-1)=8$}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.417cm,y=0.417cm,xmin=-1,xmax=11,ymin=-1,ymax=5,xtick distance=2,ytick distance=2,minor tick num=1,minor grid style={rulec!60},tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[orange,very thick](1,-1)--(1,5) node[anchor=south,font=\scriptsize]{$x=1$};\draw[orange,very thick](5,-1)--(5,5) node[anchor=south,font=\scriptsize]{$x=5$};
+\fill[navy](2,3) circle[radius=1.7pt];\node[font=\scriptsize,text=navy,inner sep=2.5pt,anchor=270] at (2,3) {$P$};
+\fill[side](0,3) circle[radius=1.7pt];\node[font=\scriptsize,text=side,inner sep=2.5pt,anchor=315] at (0,3) {$P'$};
+\fill[orange](10,3) circle[radius=1.7pt];\node[font=\scriptsize,text=orange,inner sep=2.5pt,anchor=270] at (10,3) {$P''$};
+\draw[thick,orange,-Stealth](2,3)--(9.7,3);
+\end{axis}\end{tikzpicture}}
+\exfig{Reflect $P(5,2)$ in the $x$-axis, then in the $y$-axis. What single transformation is this?}{
+(5,2)\to(5,-2)\to(-5,-2) & Two reflections.\\
+\text{rotation of }180^\circ & Both signs changed.\\
+2(90^\circ)=180^\circ & The axes meet at $90^\circ$.}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.357cm,y=0.357cm,xmin=-7,xmax=7,ymin=-4,ymax=4,xtick distance=2,ytick distance=2,minor tick num=1,minor grid style={rulec!60},tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[side,dashed](5,2)--(5,-2);
+\draw[side,dashed](5,-2)--(-5,-2);
+\draw[thick,navy,-Stealth](0,0)--(5,2);
+\draw[thick,orange,-Stealth](0,0)--(-5,-2);
+\fill[navy](5,2) circle[radius=1.7pt];\node[font=\scriptsize,text=navy,inner sep=2.5pt,anchor=225] at (5,2) {$P$};
+\fill[side](5,-2) circle[radius=1.7pt];\node[font=\scriptsize,text=side,inner sep=2.5pt,anchor=135] at (5,-2) {$P'$};
+\fill[orange](-5,-2) circle[radius=1.7pt];\node[font=\scriptsize,text=orange,inner sep=2.5pt,anchor=405] at (-5,-2) {$P''$};
+\end{axis}\end{tikzpicture}}
+\ex{Lines $m$ and $n$ are parallel and 6 cm apart. A figure is reflected in $m$, then in $n$. Describe the single transformation.}{
+2(6)=12 & 2 times the distance.\\
+\text{a translation of 12 cm} & Direction: from $m$ toward $n$.}
+\ex{Two mirrors stand side by side, 3 m apart, facing each other. You see an image made by both. How far is it from you?}{
+2(3)=6\text{ m} & Parallel mirrors: 2 times the distance.}
+\ex{Two lines meet at a $35^\circ$ angle. A figure is reflected in one line, then in the other. Describe the single transformation.}{
+2(35^\circ)=70^\circ & 2 times the angle.\\
+\text{a }70^\circ\text{ rotation} & Center: the point where the lines meet.}
+\ex{Rotate a figure $90^\circ$, then $90^\circ$ again about the same center. What single rotation is this?}{
+90^\circ+90^\circ=180^\circ & Same center: add the angles.}
+\ex{Rotate $(1,4)$ by $90^\circ$, then by $180^\circ$ about the origin. What single rotation is this?}{
+(1,4)\to(-4,1)\to(4,-1) & Do each turn.\\
+90^\circ+180^\circ=270^\circ & Check: $270^\circ$ sends $(1,4)$ to $(4,-1)$.}
+
+\story{vol3/16-102}{Volume 3, entry 102}
+\begin{practice}
+\pr{\raggedright{}Translate $(1,5)$ by $\langle 2,-3\rangle$. Then reflect in the $x$-axis.}{$(3,-2)$}
+\pr{\raggedright{}Reflect $(-4,2)$ in the $y$-axis. Then translate by $\langle 0,6\rangle$.}{$(4,8)$}
+\pr{\raggedright{}Rotate $(5,1)$ by $90^\circ$ counterclockwise. Then translate by $\langle 1,1\rangle$.}{$(0,6)$}
+\pr{\raggedright{}Reflect $(3,8)$ in the line $y=x$. Then rotate by $180^\circ$ about the origin.}{$(-8,-3)$}
+\pr{\raggedright{}Glide reflection: translate $(-2,4)$ by $\langle 5,0\rangle$. Then reflect in the $x$-axis.}{$(3,-4)$}
+\pr{\raggedright{}Glide reflection: translate $(3,-1)$ by $\langle 0,-4\rangle$. Then reflect in the $y$-axis.}{$(-3,-5)$}
+\pr{\raggedright{}Translate $(6,-2)$ by $\langle -1,5\rangle$. Then reflect in the $y$-axis.}{$(-5,3)$}
+\pr{\raggedright{}Do problem 7 in the other order.}{$(-7,3)$}
+\pr{\raggedright{}Reflect $(3,2)$ in $x=1$, then in $x=5$. What single transformation is this?}{$(11,2)$; translation by $\langle 8,0\rangle$}
+\pr{\raggedright{}Reflect $(4,1)$ in $y=2$, then in $y=5$. What single transformation is this?}{$(4,7)$; translation by $\langle 0,6\rangle$}
+\pr{\raggedright{}Reflect $(-3,7)$ in the $y$-axis, then in the $x$-axis. What single transformation is this?}{$(3,-7)$; $180^\circ$ rotation about the origin}
+\pr{\raggedright{}Two parallel lines are 9 in. apart. A figure is reflected in one, then in the other. How far does each point move?}{18 in.}
+\pr{\raggedright{}Two lines meet at $60^\circ$. A figure is reflected in one, then in the other. Describe the single transformation.}{$120^\circ$ rotation about the point where the lines meet}
+\pr{\raggedright{}Two reflections in parallel lines move each point 30 cm. How far apart are the lines?}{15 cm}
+\pr{\raggedright{}Two reflections in intersecting lines make a $50^\circ$ rotation. What is the acute angle between the lines?}{$25^\circ$}
+\end{practice}

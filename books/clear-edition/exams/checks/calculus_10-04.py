@@ -1,0 +1,16 @@
+from _calc import *
+n=symbols('n');a=lambda f0:limit(sympify(f0).subs(n,x),x,oo)
+E(con(1/(n**2+3*n)),not con(1/(sqrt(n)-1),2),a((3*n+1)*n**2/(n**3-2*n+4))==3,a(n/sqrt(n**2+5))==1,a(n*sin(1/n))==1,su(1/(n**2+n))==1,all(z**3-2*z+4>0 for z in range(1,9)))
+def G_(s_,b_,L,c_,a_=1,name=None):
+    P(r'Converge or diverge? $\sm%s{}%s$\tall'%('' if a_==1 else '[%d]'%a_,s_),('converges' if c_ else 'diverges')+', compare with $%s$'%b_,L)
+G_(r'\dfrac{1}{n^3+5}',r'\frac{1}{n^3}',con(n**-3) and a(n**3/(n**3+5))==1,True);G_(r'\dfrac{n+2}{n^2}',r'\frac1n',a((n+2)/n)==1,False);G_(r'\dfrac{1}{3^n+2}',r'\frac{1}{3^n}',True,True);G_(r'\dfrac{\sqrt n}{n^2+1}',r'\frac{1}{n^{3/2}}',a(n**2/(n**2+1))==1,True);G_(r'\dfrac{2n^2-1}{n^4+n}',r'\frac{1}{n^2}',a((2*n**2-1)*n**2/(n**4+n))==2,True);G_(r'\dfrac{1}{2n-1}',r'\frac1n',a(n/(2*n-1))==Q(1,2),False);G_(r'\dfrac{\ln n}{n}',r'\frac1n',True,False,3);G_(r'\dfrac{\sin^2n}{n^2}',r'\frac{1}{n^2}',True,True);G_(r'\dfrac{4^n}{3^n+1}',r'\left(\frac43\right)^n',True,False);G_(r'\dfrac{1}{\sqrt{n^3+n}}',r'\frac{1}{n^{3/2}}',True,True);G_(r'\tan\dfrac{1}{n^2}',r'\frac{1}{n^2}',a(n**2*tan(1/n**2))==1,True)
+P(r'Which $b_n$ do you compare $\dfrac{5n^3+n}{2n^4-1}$ with? Give the limit.\tall',r'$\frac1n$, limit $\frac52$',a((5*n**3+n)*n/(2*n**4-1))==Q(5,2));P(r'$0\le a_n\le\dfrac1n$. What do you know about $\sm a_n$?\tall','nothing','hand')
+M(r'$\sm\dfrac{1}{n^2+n+1}$ converges by comparison with\tall',r'\sm\frac{1}{n^2}',[r'\sm\frac1n',r'\sm\frac{1}{n+1}',r'\sm n^2'],'hand')
+M(r'$0<a_n<b_n$ and $\sm b_n$ diverges. Then $\sm a_n$\tall','can converge or diverge',['diverges','converges','is greater than $\\sm b_n$'],'hand')
+M(r'For $\sm\dfrac{n^2+1}{n^{7/2}}$ the best limit comparison is with\tall',r'\frac{1}{n^{3/2}}',[r'\frac{1}{n^{7/2}}',r'\frac{1}{n^{1/2}}',r'\frac{1}{n^2}'],a((n**2+1)*n**Q(3,2)/n**Q(7,2))==1)
+M(r'Which series diverges?',r'\sm\frac{n}{n^2+2}',[r'\sm\frac{1}{n^2+2}',r'\sm\frac{1}{2^n+n}',r'\sm\frac{n}{n^3+2}'],not con(n/(n**2+2)))
+M(r'$\lm{n}{\infty}\dfrac{a_n}{b_n}=4$, all terms positive, $\sm b_n$ converges. Then $\sm a_n$\tall','converges',['diverges','converges to $4\\sm b_n$','can converge or diverge'],'hand')
+M(r'$\sm\dfrac{2+\cos n}{n}$ diverges because\tall',r'\frac{2+\cos n}{n}\ge\frac1n',[r'\frac{2+\cos n}{n}\le\frac3n',r'\lm{n}{\infty}\cos n=1',r'\frac{2+\cos n}{n}\ge\frac{1}{n^2}'],'hand')
+M(r'Which inequality proves convergence of $\sm\dfrac{1}{n\,2^n}$?\tall',r'\frac{1}{n2^n}\le\frac{1}{2^n}',[r'\frac{1}{n2^n}\le\frac1n',r'\frac{1}{n2^n}\ge\frac{1}{4^n}',r'\frac{1}{n2^n}\ge0'],'hand')
+M(r'$\sm\dfrac{k}{n^2+k}$, $k>0$,\tall','converges for all $k>0$',['converges only for $k<1$','diverges for all $k>0$','converges only for $k>1$'],'hand')
+finish('10-04')

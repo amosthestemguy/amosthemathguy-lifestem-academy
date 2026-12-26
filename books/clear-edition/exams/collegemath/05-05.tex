@@ -1,0 +1,77 @@
+\providecommand{\fs}{\rule[-10pt]{0pt}{27pt}}
+\topic{5.5}{Present Value and Future Value}
+
+\begin{definitions}
+\defn{Future value ($FV$)}{What money today will be worth later, after interest.}{}
+\defn{Present value ($PV$)}{The money you must put in today to have a given amount later.}{}
+\defn{To discount}{To work backward from a future value to a present value.}{}
+\end{definitions}
+
+\key{Forward in time: \textbf{multiply} by the growth factor. \; $FV=PV\left(1+\dfrac{r}{n}\right)^{nt}$\\[3pt]
+Backward in time: \textbf{divide} by the growth factor. \; $PV=\dfrac{FV}{(1+\frac{r}{n})^{nt}}$ \; Continuous: $PV=FV\,e^{-rt}$.}
+
+\begin{center}\begin{tikzpicture}[font=\small]\draw[navy,thick,-Stealth](0,0)--(11,0)node[right]{time};\foreach \x/\a/\b in {1/today/\$1{,}000.00,9/in 4 years/\$1{,}215.51}{\fill[navy](\x,0)circle(2.2pt);\node[below=3pt]at(\x,0){\a};\node[above=3pt]at(\x,0){\b};}
+\draw[orange,thick,-Stealth](1.9,.75)to[bend left=12]node[above]{$\times(1.05)^4$}(8.1,.75);\draw[side,thick,-Stealth](8.1,-.75)to[bend left=12]node[below]{$\div(1.05)^4$}(1.9,-.75);\end{tikzpicture}\end{center}
+
+\skill{Which one is it?}
+\ex{You put \$1,000 in the bank now at 5\% yearly. What will you have in 4 years?}{
+\text{known: today. Unknown: later.} & Ask: do I know the money now or the money later?\\
+\text{future value: multiply} & Going forward, money grows.\\
+1{,}000(1.05)^4\approx\$1{,}215.51 & }
+\ex{You need \$1,000 in 4 years. The bank pays 5\% yearly. What must you put in now?}{
+\text{known: later. Unknown: today.} & \$1,000 is the money at the end.\\
+\text{present value: divide} & Going back, the amount is smaller.\\
+\fs \frac{1{,}000}{(1.05)^4}\approx\$822.70 & Check: $822.70\times(1.05)^4\approx1{,}000$}
+
+\skill{Find the present value}
+\ex{Find the present value of \$5,000 due in 3 years at 6\% compounded monthly.}{
+\fs PV=\frac{5{,}000}{\left(1+\frac{0.06}{12}\right)^{36}} & $n=12$ and $nt=12\times3=36$\\
+\fs =\frac{5{,}000}{(1.005)^{36}} & One period: $0.06\div12=0.005$\\
+\fs \approx\frac{5{,}000}{1.196681}\approx\$4{,}178.22 & Divide last. Keep all the digits in the calculator.}
+\ex{Find the present value of \$2,000 due in 10 years at 7\% compounded yearly.}{
+\fs PV=\frac{2{,}000}{(1.07)^{10}}\approx\$1{,}016.70 & About half. Money doubles in about 10 years at 7\%.}
+\ex{Find the present value of \$10,000 due in 5 years at 4\% compounded continuously.}{
+PV=10{,}000\,e^{-0.04\cdot5} & Continuous: change the sign of the exponent.\\
+=10{,}000\,e^{-0.2}\approx\$8{,}187.31 & }
+\ex{Find the present value of \$1,320 due in 2 years at 5\% \textbf{simple} interest.}{
+\fs PV=\frac{1{,}320}{1+0.05\cdot2}=\frac{1{,}320}{1.10}=\$1{,}200 & For simple interest the factor is $1+rt$.}
+
+\skill{Compare money at different times}
+\ex{Which is worth more at 6\% yearly: \$900 today or \$1,050 in 3 years?}{
+\fs \frac{1{,}050}{(1.06)^3}\approx\$881.60 & Bring both to the same time: today.\\
+900>881.60\;\longrightarrow\;\$900\text{ today} & Compare.}
+\ex{A buyer offers \$4,000 now and \$4,000 in 2 years. Money earns 5\% yearly. What is the offer worth today?}{
+\fs 4{,}000+\frac{4{,}000}{(1.05)^2} & The first payment is already at today.\\
+\approx4{,}000+3{,}628.12=\$7{,}628.12 & The second one is worth less today.}
+\ex{(Exam style) The rate goes up. What happens to the present value of \$1,000 due in 5 years?}{
+\text{it goes down} & We divide by a larger number. Less money is needed today.}
+\ex{(Exam style) \$3,000 grows to \$3,630 in 2 years, compounded yearly. Find the rate.}{
+\fs (1+r)^2=\frac{3{,}630}{3{,}000}=1.21 & Divide by the present value.\\
+1+r=1.1\;\longrightarrow\;r=10\% & Take the square root.}
+
+\world{Saving for a well}{bucket}{A village will need \$12,000 for a new well in 4 years. A bank pays 5\% compounded quarterly. How much should it deposit today, to the nearest dollar?}{$\dfrac{12{,}000}{(1.0125)^{16}}\approx\$9{,}837$. Interest will add about \$2,163.}
+\storynote{In 1582 Simon Stevin, who worked in the Low Countries, printed tables of interest. Before that, bankers often kept their tables secret.}{Governments and engineers find the present value of a bridge or a school before they decide to build it.}
+
+\begin{practice}
+\pr{\$700 at 4\% yearly. Find the future value after 5 years.}{\$851.66}
+\pr{Find the present value of \$851.66 due in 5 years at 4\% yearly.}{\$700}
+\pr{Find the present value of \$3,000 due in 6 years at 5\% yearly.}{\$2,238.65}
+\pr{Find the present value of \$8,000 due in 2 years at 9\% monthly.}{\$6,686.65}
+\pr{Find the present value of \$1,000 due in 4 years at 8\% quarterly.}{\$728.45}
+\pr{Find the present value of \$6,000 due in 10 years at 3\% continuously.}{\$4,444.91}
+\pr{Find the present value of \$560 due in 3 years at 4\% simple interest.}{\$500}
+\pr{Find the future value of \$2,400 in 3 years at 6\% semiannually.}{\$2,865.73}
+\pr{\$5,000 grows to \$5,408 in 2 years, compounded yearly. Find the rate.}{4\%}
+\pr{Which is worth more at 5\% yearly: \$500 today or \$600 in 4 years?}{\$500 today (\$600 is worth \$493.62 today)}
+\pr{You will get \$1,000 in 1 year and \$1,000 in 2 years. Money earns 4\% yearly. Find the value today.}{\$1,886.09}
+\pr{You need \$20,000 in 18 years. A bank pays 6\% yearly. How much must you put in today?}{\$7,006.88}
+\pr{The present value of \$900 due in 3 years at 5\% yearly is \opts{$\frac{900}{(1.05)^3}$}{$900(1.05)^3$}{$\frac{900}{1.15}$}{$900(0.95)^3$}}{A}
+\pr{A present value problem asks for the money \opts{at the end}{earned each year}{paid in tax}{today}}{D}
+\pr{Find $PV$ if $FV=\$1{,}210$, $r=10\%$ yearly, $t=2$. \opts{\$968}{\$1,000}{\$1,008.33}{\$1,464.10}}{B}
+\pr{At 7\%, the present value of \$1 due in 10 years is about \opts{\$1.97}{\$0.30}{\$0.51}{\$0.93}}{C}
+\pr{The payment date moves from 5 years to 8 years. The present value \opts{goes up}{stays the same}{doubles}{goes down}}{D}
+\pr{The present value of \$F at rate $r$ continuously for $t$ years is \opts{$Fe^{rt}$}{$Fe^{-rt}$}{$F-e^{rt}$}{$\frac{F}{rt}$}}{B}
+\pr{\$P doubles in 9 years. The present value of \$4,000 due in 9 years is \opts{\$2,000}{\$8,000}{\$1,000}{\$4,000}}{A}
+\pr{In $\frac{2{,}500}{(1.02)^{12}}$ with quarterly periods, the time is \opts{12 years}{4 years}{48 years}{3 years}}{D}
+\pr{In the same expression, the yearly rate is \opts{2\%}{24\%}{8\%}{4\%}}{C}
+\end{practice}

@@ -1,0 +1,104 @@
+\providecommand{\fr}[2]{\vcenter{\vskip2pt\hbox{$\dfrac{#1}{#2}$}\vskip2pt}}% fraction with space above and below
+\providecommand{\mx}[1]{\vcenter{\vskip2pt\hbox{$\begin{bmatrix}#1\end{bmatrix}$}\vskip2pt}}% matrix
+\providecommand{\dtm}[1]{\vcenter{\vskip2pt\hbox{$\begin{vmatrix}#1\end{vmatrix}$}\vskip2pt}}% determinant
+\providecommand{\amx}[2]{\vcenter{\vskip2pt\hbox{$\left[\begin{array}{#1}#2\end{array}\right]$}\vskip2pt}}% augmented matrix
+\topic{95}{Cramer's Rule}
+
+\begin{definitions}
+\defn{$D$}{The determinant of the coefficients.}{}
+\defn{$D_x$}{The determinant $D$ with the $x$ column replaced by the constants.}{}
+\defn{$D_y$}{The determinant $D$ with the $y$ column replaced by the constants.}{}
+\end{definitions}
+
+\key{If $D\neq 0$, then $x=\fr{D_x}{D}$ and $y=\fr{D_y}{D}$.}
+\[\begin{aligned}ax+by&=e\\cx+dy&=f\end{aligned}\qquad\longrightarrow\qquad D=\dtm{a&b\\c&d}\qquad D_x=\dtm{\mathbf{e}&b\\\mathbf{f}&d}\qquad D_y=\dtm{a&\mathbf{e}\\c&\mathbf{f}}\]
+
+\skill{Two equations}
+\ex{Solve: \; $2x+3y=12$, \; $x-y=1$}{
+D=\dtm{2&3\\1&-1}=-2-3=-5 & Coefficients of $x$ and $y$.\\
+D_x=\dtm{\mathbf{12}&3\\\mathbf{1}&-1}=-12-3=-15 & Constants replace the $x$ column.\\
+D_y=\dtm{2&\mathbf{12}\\1&\mathbf{1}}=2-12=-10 & Constants replace the $y$ column.\\
+x=\fr{D_x}{D}=\fr{-15}{-5}=3 & Divide by $D$.\\
+y=\fr{D_y}{D}=\fr{-10}{-5}=2 & Check: $2(3)+3(2)=12$ and $3-2=1$.}
+\ex{Solve: \; $3x+y=9$, \; $x+2y=8$}{
+D=\dtm{3&1\\1&2}=6-1=5 & The numbers in front of $x$ and $y$\\
+D_x=\dtm{9&1\\8&2}=18-8=10 & $x=\frac{10}{5}=2$\\
+D_y=\dtm{3&9\\1&8}=24-9=15 & $y=\frac{15}{5}=3$}
+\ex{Solve: \; $5x-2y=16$, \; $3x+4y=-6$}{
+D=\dtm{5&-2\\3&4}=20+6=26 & \\
+D_x=\dtm{16&-2\\-6&4}=64-12=52 & $x=\frac{52}{26}=2$\\
+D_y=\dtm{5&16\\3&-6}=-30-48=-78 & $y=\frac{-78}{26}=-3$}
+\ex{Solve: \; $4x+3y=5$, \; $2x-6y=-5$}{
+D=\dtm{4&3\\2&-6}=-24-6=-30 & \\
+D_x=\dtm{5&3\\-5&-6}=-30+15=-15 & $x=\frac{-15}{-30}=\frac12$\\
+D_y=\dtm{4&5\\2&-5}=-20-10=-30 & $y=\frac{-30}{-30}=1$}
+\ex{Solve: \; $3x=2y+1$, \; $y=x+1$}{
+3x-2y=1,\qquad -x+y=1 & Put $x$ and $y$ on the left first.\\
+D=\dtm{3&-2\\-1&1}=3-2=1 & \\
+D_x=\dtm{1&-2\\1&1}=1+2=3 & $x=\frac31=3$\\
+D_y=\dtm{3&1\\-1&1}=3+1=4 & $y=\frac41=4$}
+\ex{For $3x+y=5$, $x+2y=5$, a student uses $D_x=\dtm{3&5\\1&5}$. What is wrong?}{
+D_x=\dtm{5&1\\5&2}=10-5=5 & Constants replace the $x$ column, not the $y$ column.\\
+D_y=\dtm{3&5\\1&5}=15-5=10 & The student found $D_y$.\\
+D=\dtm{3&1\\1&2}=6-1=5 & $x=\frac55=1$, \; $y=\frac{10}{5}=2$}
+\ex{2 notebooks and 3 pens cost \$12. 4 notebooks and 1 pen cost \$14. Find each price.}{
+2x+3y=12,\qquad 4x+y=14 & $x$ is a notebook, $y$ is a pen.\\
+D=\dtm{2&3\\4&1}=2-12=-10 & Coefficients of $x$ and $y$.\\
+D_x=\dtm{12&3\\14&1}=12-42=-30 & $x=\frac{-30}{-10}=3$. A notebook costs \$3.\\
+D_y=\dtm{2&12\\4&14}=28-48=-20 & $y=\frac{-20}{-10}=2$. A pen costs \$2.}
+
+\skill{When $D=0$}
+\key{$D=0$: there is no single solution. If $D_x$ or $D_y$ is not 0, there is \textbf{no solution}. For two lines, if $D_x$ and $D_y$ are also 0, there are \textbf{infinitely many solutions}.}
+\ex{Solve: \; $2x+4y=6$, \; $x+2y=5$}{
+D=\dtm{2&4\\1&2}=4-4=0 & $D=0$: no single answer\\
+D_x=\dtm{6&4\\5&2}=12-20=-8 & Not 0: no solution (parallel lines).}
+\ex{Solve: \; $2x+4y=6$, \; $x+2y=3$}{
+D=\dtm{2&4\\1&2}=4-4=0 & $D=0$: no single answer\\
+D_x=\dtm{6&4\\3&2}=12-12=0,\quad D_y=\dtm{2&6\\1&3}=6-6=0 & All 0: infinitely many solutions (same line).}
+\ex{Solve: \; $3x-y=4$, \; $-6x+2y=1$}{
+D=\dtm{3&-1\\-6&2}=6-6=0 & \\
+D_x=\dtm{4&-1\\1&2}=8+1=9 & Not 0: no solution.}
+\ex{Solve: \; $x-2y=3$, \; $3x-6y=9$}{
+D=\dtm{1&-2\\3&-6}=-6+6=0 & $D=0$: no single answer\\
+D_x=\dtm{3&-2\\9&-6}=-18+18=0 & Constants replace the $x$ column.\\
+D_y=\dtm{1&3\\3&9}=9-9=0 & All 0: infinitely many solutions.}
+
+\skill{Three equations}
+\key{Same rule: $x=\fr{D_x}{D}$, \; $y=\fr{D_y}{D}$, \; $z=\fr{D_z}{D}$.}
+\ex{Solve: \; $x+y+z=6$, \; $x-y+z=2$, \; $2x+y-z=1$}{
+D=\dtm{1&1&1\\1&-1&1\\2&1&-1}=1(0)-1(-3)+1(3)=6 & Top row signs: $+\;-\;+$\\
+D_x=\dtm{\mathbf{6}&1&1\\\mathbf{2}&-1&1\\\mathbf{1}&1&-1}=6(0)-1(-3)+1(3)=6 & $x=\frac66=1$\\
+D_y=\dtm{1&\mathbf{6}&1\\1&\mathbf{2}&1\\2&\mathbf{1}&-1}=1(-3)-6(-3)+1(-3)=12 & $y=\frac{12}{6}=2$\\
+D_z=\dtm{1&1&\mathbf{6}\\1&-1&\mathbf{2}\\2&1&\mathbf{1}}=1(-3)-1(-3)+6(3)=18 & $z=\frac{18}{6}=3$}
+\ex{Solve: \; $2x+y+z=4$, \; $x-y+2z=5$, \; $3x+2y-z=3$}{
+D=\dtm{2&1&1\\1&-1&2\\3&2&-1}=2(-3)-1(-7)+1(5)=6 & Expand along the top row.\\
+D_x=\dtm{4&1&1\\5&-1&2\\3&2&-1}=4(-3)-1(-11)+1(13)=12 & $x=\frac{12}{6}=2$\\
+D_y=\dtm{2&4&1\\1&5&2\\3&3&-1}=2(-11)-4(-7)+1(-12)=-6 & $y=\frac{-6}{6}=-1$\\
+D_z=\dtm{2&1&4\\1&-1&5\\3&2&3}=2(-13)-1(-12)+4(5)=6 & $z=\frac66=1$}
+\ex{Solve: \; $x+2y=4$, \; $y-z=3$, \; $x+z=0$}{
+D=\dtm{1&2&0\\0&1&-1\\1&0&1}=1(1)-2(1)+0=-1 & A missing variable has coefficient 0.\\
+D_x=\dtm{4&2&0\\3&1&-1\\0&0&1}=4(1)-2(3)+0=-2 & $x=\frac{-2}{-1}=2$\\
+D_y=\dtm{1&4&0\\0&3&-1\\1&0&1}=1(3)-4(1)+0=-1 & $y=\frac{-1}{-1}=1$\\
+D_z=\dtm{1&2&4\\0&1&3\\1&0&0}=1(0)-2(-3)+4(-1)=2 & $z=\frac{2}{-1}=-2$}
+\ex{Solve: \; $x+y=5$, \; $y+z=7$, \; $x+z=6$}{
+D=\dtm{1&1&0\\0&1&1\\1&0&1}=1(1)-1(-1)+0=2 & Put 0 for each missing variable.\\
+D_x=\dtm{5&1&0\\7&1&1\\6&0&1}=5(1)-1(1)+0=4 & $x=\frac42=2$\\
+D_y=\dtm{1&5&0\\0&7&1\\1&6&1}=1(1)-5(-1)+0=6 & $y=\frac62=3$\\
+D_z=\dtm{1&1&5\\0&1&7\\1&0&6}=1(6)-1(-7)+5(-1)=8 & $z=\frac82=4$}
+
+\story{vol2/11-095}{Volume 2, entry 95}
+\begin{practice}
+\pr{For $4x+y=2$, $3x+2y=9$, find $D$, $D_x$, and $D_y$.}{$D=5$, $D_x=-5$, $D_y=30$}
+\pr{Use problem 1. Find $x$ and $y$.}{$x=-1$, $y=6$}
+\pr{Solve: $x+y=7$, $2x-y=8$}{$x=5$, $y=2$}
+\pr{Solve: $2x+5y=1$, $x+3y=0$}{$x=3$, $y=-1$}
+\pr{Solve: $3x-2y=4$, $5x+2y=12$}{$x=2$, $y=1$}
+\pr{Solve: $4x+3y=-1$, $2x-5y=19$}{$x=2$, $y=-3$}
+\pr{Solve: $6x+4y=5$, $2x-4y=-1$}{$x=\frac{1}{2}$, $y=\frac{1}{2}$}
+\pr{Solve: $2x=3y-4$, $x+y=3$}{$x=1$, $y=2$}
+\pr{Solve: $x-3y=2$, $2x-6y=5$}{no solution}
+\pr{Solve: $x-3y=2$, $2x-6y=4$}{infinitely many solutions}
+\pr{Solve: $x+y+z=4$, $x-y+z=2$, \\$x+y-z=0$}{$x=1$, $y=1$, $z=2$}
+\pr{Solve: $2x-y+z=3$, $x+y+z=6$, \\$x-y+2z=5$}{$x=1$, $y=2$, $z=3$}
+\pr{Solve: $x+y=1$, $y+z=4$, $x+z=7$}{$x=2$, $y=-1$, $z=5$}
+\end{practice}

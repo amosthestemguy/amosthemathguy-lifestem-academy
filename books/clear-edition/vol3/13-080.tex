@@ -1,0 +1,152 @@
+\topic{80}{Use Similar Polygons}
+
+\begin{definitions}
+\defn{Similar figures}{``Similar rectilinear figures are such as have their angles severally equal and the sides about the equal angles proportional.''}{Euclid, \emph{Elements}, Book VI, Def.~1}
+\plain{same shape. Matching angles are equal, and matching sides have the same ratio. The symbol is $\sim$.}
+\defn{Scale factor ($k$)}{The ratio of a side of one figure to the matching side of the other.}{}
+\end{definitions}
+
+\key{The order of the letters shows what matches. In $ABCD\sim EFGH$: $A$ with $E$, $B$ with $F$, $C$ with $G$, $D$ with $H$. If the scale factor is $k$, then
+\[\text{every length}\times k\qquad\quad \text{perimeter}\times k\qquad\quad \text{area}\times k^2\qquad\quad\text{angles stay the same}\]}
+
+\skill{Missing sides and angles}
+\exfig{$ABCD\sim EFGH$. Find the scale factor of $ABCD$ to $EFGH$. Then find $FG$.}{
+\rule[-10pt]{0pt}{27pt}\frac{AB}{EF}=\frac{12}{8}=\frac32 & \ensuremath{\overline{AB}} matches \ensuremath{\overline{EF}}.\\
+\rule[-10pt]{0pt}{27pt}\frac{BC}{FG}=\frac32 & Same ratio for every pair\\
+\rule[-10pt]{0pt}{27pt}\frac{9}{FG}=\frac32 & $BC=9$\\
+3\cdot FG=18 & Cross multiply.\\
+FG=6 & Divide by 3.}{
+\begin{tikzpicture}
+\draw[thick,navy] (0,0)--(2.71,0)--(2.15,1.95)--(0.68,1.95)--cycle;
+\draw[thick,navy] (3.39,0)--(5.2,0)--(4.82,1.3)--(3.84,1.3)--cycle;
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (1.36,0) {$12$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (2.43,0.98) {$9$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (4.3,0) {$8$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (5.01,0.65) {$?$};
+\node[font=\footnotesize,anchor=70,inner sep=2.5pt] at (0,0) {$A$};
+\node[font=\footnotesize,anchor=110,inner sep=2.5pt] at (2.71,0) {$B$};
+\node[font=\footnotesize,anchor=232.02,inner sep=2.5pt] at (2.15,1.95) {$C$};
+\node[font=\footnotesize,anchor=305.86,inner sep=2.5pt] at (0.68,1.95) {$D$};
+\node[font=\footnotesize,anchor=70,inner sep=2.5pt] at (3.39,0) {$E$};
+\node[font=\footnotesize,anchor=110,inner sep=2.5pt] at (5.2,0) {$F$};
+\node[font=\footnotesize,anchor=232.02,inner sep=2.5pt] at (4.82,1.3) {$G$};
+\node[font=\footnotesize,anchor=305.86,inner sep=2.5pt] at (3.84,1.3) {$H$};
+\end{tikzpicture}}
+\exfig{$\triangle ABC\sim\triangle DEF$. Find $EF$.}{
+\rule[-10pt]{0pt}{27pt}\frac{AB}{DE}=\frac{BC}{EF} & Matching sides\\
+\rule[-10pt]{0pt}{27pt}\frac{8}{12}=\frac{12}{EF} & Put in the numbers.\\
+8\cdot EF=144 & Cross multiply.\\
+EF=18 & Divide by 8.}{
+\begin{tikzpicture}
+\draw[thick,navy] (0.84,0.95)--(0,0)--(1.91,0)--cycle;
+\draw[thick,navy] (3.8,1.43)--(2.54,0)--(5.4,0)--cycle;
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (0.42,0.48) {$8$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (0.95,0) {$12$};
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (3.17,0.71) {$12$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (3.97,0) {$?$};
+\node[font=\footnotesize,anchor=276.73,inner sep=2.5pt] at (0.84,0.95) {$A$};
+\node[font=\footnotesize,anchor=70,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=110,inner sep=2.5pt] at (1.91,0) {$C$};
+\node[font=\footnotesize,anchor=276.73,inner sep=2.5pt] at (3.8,1.43) {$D$};
+\node[font=\footnotesize,anchor=70,inner sep=2.5pt] at (2.54,0) {$E$};
+\node[font=\footnotesize,anchor=110,inner sep=2.5pt] at (5.4,0) {$F$};
+\end{tikzpicture}}
+\ex{$\triangle ABC\sim\triangle XYZ$, $m\angle A=50^\circ$, $m\angle B=60^\circ$. Find $m\angle Z$.}{
+m\angle C=180^\circ-50^\circ-60^\circ=70^\circ & \\
+m\angle Z=m\angle C=70^\circ & $C$ matches $Z$. Angles stay the same.}
+\ex{$\triangle ABC\sim\triangle DEF$, $AB=6$, $DE=9$, $BC=8$. A student writes $EF=8+3=11$. What is wrong?}{
+\rule[-10pt]{0pt}{27pt}k=\frac{DE}{AB}=\frac96=\frac32 & Similar figures \emph{multiply}. They do not add.\\
+\rule[-10pt]{0pt}{27pt}EF=8\cdot\frac32=12 & Multiply by $k$.}
+
+\skill{Are they similar?}
+\key{Check two things: matching angles are equal, \textbf{and} all ratios of matching sides are equal.}
+\exfig{Is a $6\times10$ rectangle similar to a $9\times15$ rectangle?}{
+\text{angles: all }90^\circ & Equal\\
+\rule[-10pt]{0pt}{27pt}\frac69=\frac23,\qquad \frac{10}{15}=\frac23 & Equal ratios\\
+\rule[-10pt]{0pt}{27pt}\text{yes},\ k=\frac23 & All sides have the same ratio.}{
+\begin{tikzpicture}
+\draw[thick,navy] (0,1.07)--(1.79,1.07)--(1.79,0)--(0,0)--cycle;
+\draw[thick,navy] (2.32,1.61)--(5,1.61)--(5,0)--(2.32,0)--cycle;
+\node[font=\footnotesize,anchor=east,inner sep=2.5pt] at (0,0.54) {$6$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (0.89,0) {$10$};
+\node[font=\footnotesize,anchor=east,inner sep=2.5pt] at (2.32,0.8) {$9$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (3.66,0) {$15$};
+\end{tikzpicture}}
+\ex{Two regular hexagons have sides 3 and 5. Are they similar?}{
+\text{angles: all }120^\circ & Every regular hexagon has the same angles.\\
+\rule[-10pt]{0pt}{27pt}\text{sides: }\frac35\text{ for every pair}\;\longrightarrow\;\text{yes} & Equal angles and equal ratios}
+\exfig{Is a $6\times10$ rectangle similar to an $8\times12$ rectangle?}{
+\rule[-10pt]{0pt}{27pt}\frac68=\frac34,\qquad \frac{10}{12}=\frac56 & Different ratios\\
+\text{no} & The sides do not match.}{
+\begin{tikzpicture}
+\draw[thick,navy] (0,1.06)--(1.76,1.06)--(1.76,0)--(0,0)--cycle;
+\draw[thick,navy] (2.29,1.41)--(4.4,1.41)--(4.4,0)--(2.29,0)--cycle;
+\node[font=\footnotesize,anchor=east,inner sep=2.5pt] at (0,0.53) {$6$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (0.88,0) {$10$};
+\node[font=\footnotesize,anchor=east,inner sep=2.5pt] at (2.29,0.7) {$8$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (3.34,0) {$12$};
+\end{tikzpicture}}
+\exfig{Is a square with side 5 similar to this rhombus with side 5?}{
+\rule[-10pt]{0pt}{27pt}\text{sides: }\frac55\text{ for every pair} & Equal ratios\\
+90^\circ\neq 60^\circ & Different angles\\
+\text{no} & Both conditions are needed.}{
+\begin{tikzpicture}
+\draw[thick,navy] (0,1.42)--(1.42,1.42)--(1.42,0)--(0,0)--cycle;
+\draw[thick,navy] (2.27,0)--(3.69,0)--(4.4,1.23)--(2.98,1.23)--cycle;
+\draw[side] (0,0.2)--(0.2,0.2)--(0.2,0);
+\draw[orange] (2.27,0)++(0:0.35) arc(0:60:0.35);
+\node[font=\scriptsize,anchor=210,inner sep=1.5pt] at (2.27,0) [shift={(30:0.35)}] {$60^\circ$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (0.71,0) {$5$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (2.98,0) {$5$};
+\end{tikzpicture}}
+
+\skill{Perimeters and areas}
+\ex{Two similar triangles have perimeters 36 and 48. The shortest side of the smaller triangle is 9. Find the shortest side of the larger.}{
+\rule[-10pt]{0pt}{27pt}\frac{36}{48}=\frac34 & Perimeters have the same ratio as sides.\\
+\rule[-10pt]{0pt}{27pt}\frac9x=\frac34 & Shortest side over shortest side\\
+3x=36,\quad x=12 & Cross multiply.}
+\ex{Two similar triangles have scale factor $4:7$. The smaller has perimeter 36 cm and area 32 cm$^2$. Find both for the larger.}{
+\rule[-10pt]{0pt}{27pt}\text{perimeter: }36\cdot\frac74=63\text{ cm} & Multiply by $k$.\\
+\rule[-10pt]{0pt}{27pt}\text{area: }32\cdot\left(\frac74\right)^2=32\cdot\frac{49}{16}=98\text{ cm}^2 & Multiply by $k^2$.}
+\ex{Two similar figures have sides in the ratio $3:5$. Find the ratio of the perimeters and the ratio of the areas.}{
+\text{perimeters }3:5,\qquad\text{areas }3^2:5^2=9:25 & Square for areas.}
+\ex{Two similar polygons have areas 50 and 128. Find the ratio of their perimeters.}{
+\rule[-10pt]{0pt}{27pt}\frac{50}{128}=\frac{25}{64} & Simplify the area ratio. This is $k^2$.\\
+\rule[-10pt]{0pt}{27pt}k=\sqrt{\frac{25}{64}}=\frac58 & Square root gives $k$.\\
+\text{perimeters }5:8 & }
+\ex{A 10-inch square pizza costs \$8. The price goes by area. How much is a 15-inch square pizza?}{
+\rule[-10pt]{0pt}{27pt}k=\frac{15}{10}=\frac32,\qquad k^2=\frac94 & Sides first. Then square.\\
+\rule[-10pt]{0pt}{27pt}8\cdot\frac94=\$18 & Area goes by $k^2$.}
+
+\story{vol3/13-080}{Volume 3, entry 80}
+\begin{practice}
+\pr{$ABCD\sim PQRS$, $AB=10$, $PQ=15$, $BC=8$. Find $QR$.}{12}
+\pr{$\triangle ABC\sim\triangle XYZ$, $AB=10$, $XY=15$, $BC=14$. Find $YZ$.}{21}
+\pr{The triangles are similar, $\triangle ABC\sim\triangle DEF$. Find $x$ and $y$.\par\smallskip{\centering
+\begin{tikzpicture}
+\draw[thick,navy] (0.64,1.14)--(0,0)--(1.97,0)--cycle;
+\draw[thick,navy] (3.81,1.72)--(2.85,0)--(5.8,0)--cycle;
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (0.32,0.57) {$6$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (0.98,0) {$9$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (1.31,0.57) {$8$};
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (3.33,0.86) {$9$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (4.32,0) {$x$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (4.81,0.86) {$y$};
+\node[font=\footnotesize,anchor=286.57,inner sep=2.5pt] at (0.64,1.14) {$A$};
+\node[font=\footnotesize,anchor=70,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=110,inner sep=2.5pt] at (1.97,0) {$C$};
+\node[font=\footnotesize,anchor=286.57,inner sep=2.5pt] at (3.81,1.72) {$D$};
+\node[font=\footnotesize,anchor=70,inner sep=2.5pt] at (2.85,0) {$E$};
+\node[font=\footnotesize,anchor=110,inner sep=2.5pt] at (5.8,0) {$F$};
+\end{tikzpicture}\par}}{$x=13.5$, $y=12$}
+\pr{$\triangle ABC\sim\triangle DEF$, $m\angle A=35^\circ$, $m\angle E=80^\circ$. Find $m\angle C$.}{$65^\circ$}
+\pr{Is a $4\times6$ rectangle similar to a $10\times15$ rectangle?}{yes, $\frac{4}{10}=\frac{6}{15}=\frac25$}
+\pr{Is a $3\times5$ rectangle similar to a $6\times8$ rectangle?}{no, $\frac36\neq\frac58$}
+\pr{Are all squares similar? Are all rectangles similar?}{squares: yes; rectangles: no}
+\pr{Two similar hexagons have sides in the ratio $3:4$. The smaller has perimeter 27 in. Find the perimeter of the larger.}{36 in}
+\pr{Two similar figures have sides in the ratio $2:5$. Find the ratio of the areas.}{$4:25$}
+\pr{The scale factor is 2. The smaller figure has area $7\text{ cm}^2$. Find the area of the larger.}{$28\text{ cm}^2$}
+\pr{Two similar gardens have sides in the ratio $5:2$. The smaller has area $40\text{ ft}^2$. Find the area of the larger.}{$250\text{ ft}^2$}
+\pr{Two similar triangles have areas 45 and 80. Find the ratio of their perimeters.}{$3:4$}
+\pr{Two similar triangles have areas $18\text{ cm}^2$ and $50\text{ cm}^2$. The smaller has perimeter 24 cm. Find the perimeter of the larger.}{40 cm}
+\end{practice}

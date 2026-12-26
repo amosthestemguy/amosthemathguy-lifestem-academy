@@ -1,0 +1,13 @@
+from _calc import *
+def i_(f0,a_,b_):return simplify(Int(f0,(x,a_,b_)).doit())
+E(i_(x**2,1,3)==Q(26,3),i_(sin(x),0,pi)==2,i_(1/sqrt(x)+2,1,4)==8,i_(3/x,1,e)==3,i_(4/(1+x**2),0,1)==pi,near(NI(exp(-x**2/4),0,2),1.494),7+i_(6*x**2,2,4)==119,i_(2*x-3,0,4)==4,i_(2+x/10,0,10)==25)
+def J(s_,f0,a_,b_,sa=None,sb=None):P(r'Find $\dint_{%s}^{%s}%s\,dx$.\tall'%(sa or a_,sb or b_,s_),i_(f0,a_,b_))
+J('(3x^2-2x)',3*x**2-2*x,0,2);J(r'\sqrt x',sqrt(x),0,9);J(r'\dfrac{1}{x^2}',1/x**2,1,2);J(r'\cos x',cos(x),0,pi/2,None,r'\pi/2');J('e^x',exp(x),0,log(3),None,r'\ln3');J(r'\sec^2x',sec(x)**2,0,pi/4,None,r'\pi/4');J(r'\dfrac{x^2+1}x',(x**2+1)/x,1,e,None,'e');J(r'(x-1)(x+2)',(x-1)*(x+2),-1,1);J(r'\dfrac{1}{\sqrt{1-x^2}}',1/sqrt(1-x**2),0,Q(1,2),None,'1/2');P(r'Find $\dint_{-1}^3|x|\,dx$.\tall',5)
+P(r"$f(1)=10$ and $f'(x)=4x-1$. Find $f(3)$.",10+i_(4*x-1,1,3));P(r"\calc $f'(x)=\sqrt{x^2+1}$ and $f(0)=2$. Find $f(3)$ to three decimal places.",F(2+NI(sqrt(x**2+1),0,3),'',3));P(r'For which $k>0$ is $\dint_1^k\dfrac1x\,dx=2$?\tall','e^2',exp(2))
+def K_(s_,ans,w,f0,a_,b_,sb=None):M(r'$\dint_{%s}^{%s}%s\,dx$ is\tall'%(a_,sb or b_,s_),ans,w,i_(f0,a_,b_))
+K_('(2x+1)',12,['8','9','7'],2*x+1,0,3);K_(r'\sin x',Q(1,2),['-\\frac12','\\frac32',r'\frac{\sqrt3}2'],sin(x),0,pi/3,r'\pi/3');K_(r'\dfrac{1}{x^3}',Q(3,8),['\\frac78','-\\frac38','\\frac{15}{64}'],1/x**3,1,2);K_('2^x',r'\frac{3}{\ln2}',['3',r'3\ln2',r'\frac{4}{\ln2}'],2**x,0,2)
+M(r"$\dint_2^6f'(x)\,dx=9$ and $f(6)=4$. Then $f(2)$ is\tall",-5,['5','13','-13'],4-9)
+M(r"The table gives $f$. \tb{3}{x&0&1&4\\\hline f(x)&3&8&-2}\par $\dint_0^43f'(x)\,dx$ is",-15,['-5','15','3'],3*(-2-3))
+M(r'$\dint_0^k3x^2\,dx=27$. Then $k$ is\tall',3,['9','\\sqrt{27}','27'],3)
+M(r'For which integral does the theorem not apply?',r'\dint_{-2}^{1}\frac{1}{x}\,dx',[r'\dint_1^2\frac{1}{x}\,dx',r'\dint_{-2}^1|x|\,dx',r'\dint_{-2}^1x^{1/3}\,dx'],'hand')
+finish('06-08')

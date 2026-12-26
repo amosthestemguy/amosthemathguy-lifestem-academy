@@ -1,0 +1,82 @@
+\input{exams/chemistry/macros}
+\topic{3.5}{Kinetic Theory and Real Gases}
+
+\begin{definitions}
+\defn{Kinetic molecular theory}{Gas particles move in straight lines, hit the walls and each other without losing energy, take up almost no room and do not attract each other.}{}
+\defn{Average kinetic energy}{The average energy of motion, $\frac12mv^2$. It depends only on the kelvin temperature.}{}
+\defn{Maxwell-Boltzmann distribution}{A graph of how many particles have each speed (or energy).}{}
+\defn{Real gas}{A true gas. Its particles do take up room and do attract each other.}{}
+\end{definitions}
+
+\key{Same temperature, same average kinetic energy, for every gas. Light particles move faster.\\
+A gas is \textbf{least ideal} at low temperature and high pressure, and when its particles are large or attract strongly.}
+
+\skill{Temperature, energy and speed}
+\exw{\ce{He} and \ce{Xe} are both at 300 K. Compare their average kinetic energy and average speed.}{
+Kinetic energy: equal & Temperature alone decides it.\\
+$\frac12mv^2$ is equal, and \ce{Xe} has the larger $m$. & So \ce{Xe} must have the smaller $v$.\\
+\ce{He} moves faster. & Light particles are fast.}
+\ex{How many times faster do \ce{H2} molecules (2.016 g/mol) move than \ce{O2} molecules (32.00 g/mol) at the same temperature?}{
+\cf{v_{\ce{H2}}}{v_{\ce{O2}}}=\sqrt{\cf{M_{\ce{O2}}}{M_{\ce{H2}}}} & From equal $\frac12mv^2$. The heavier mass goes on top.\\
+=\sqrt{\cf{32.00}{2.016}}=3.98 & About 4 times. This also gives how fast a gas leaks through a small hole (Graham's law).}
+\ex{Find the root mean square speed of \ce{N2} (0.02802 kg/mol) at 298 K.}{
+v=\sqrt{\cf{3RT}{M}}=\sqrt{\cf{3(8.314)(298)}{0.02802}} & Use $R=8.314\un{J/(mol}\cdot\text{K)}$ and $M$ in \textbf{kilograms} per mole.\\
+=515\un{m/s} & Faster than sound in air}
+\exw{Use the theory to explain: heating a gas in a rigid tank raises its pressure.}{
+Hotter particles move faster. & Average kinetic energy rises with $T$.\\
+They hit the walls more often and harder. & Pressure is the push of all these hits.}
+
+\skill{Read a Maxwell-Boltzmann graph}
+\exwfig{The curves show one gas at 300 K and at 600 K. Which is which?}{
+P: 300 K. Q: 600 K & Heating moves the peak to the right, to higher speeds.\\
+Q is lower and wider. & The number of particles is the same, so the area is the same. The speeds are more spread out.}{\begin{tikzpicture}\begin{axis}[width=6cm,height=4.8cm,axis lines=left,xmin=0,xmax=1700,ymin=0,ymax=1.15,xtick=\empty,ytick=\empty,xlabel={speed},ylabel={number of particles},label style={font=\scriptsize}]\addplot[navy,thick,domain=0:1650,samples=90]{2.718*(x/420)^2*exp(-(x/420)^2)};\addplot[orange,thick,domain=0:1650,samples=90]{.707*2.718*(x/594)^2*exp(-(x/594)^2)};\node[font=\scriptsize] at (axis cs:420,1.08){P};\node[font=\scriptsize] at (axis cs:800,.72){Q};\end{axis}\end{tikzpicture}}
+\exwfig{These curves show \ce{He}, \ce{Ne} and \ce{Ar} at the same temperature. Which curve is argon?}{
+Heavy atoms move slowly. & Same average kinetic energy\\
+X: the peak farthest left & \\
+X is argon. Z is helium. & The lightest gas has the flattest, widest curve.}{\begin{tikzpicture}\begin{axis}[width=6cm,height=4.8cm,axis lines=left,xmin=0,xmax=2600,ymin=0,ymax=1.15,xtick=\empty,ytick=\empty,xlabel={speed},ylabel={number of atoms},label style={font=\scriptsize}]\addplot[navy,thick,domain=0:1500,samples=90]{2.718*(x/353)^2*exp(-(x/353)^2)};\addplot[orange,thick,domain=0:2000,samples=90]{.711*2.718*(x/497)^2*exp(-(x/497)^2)};\addplot[side,thick,dashed,domain=0:2550,samples=90]{.316*2.718*(x/1116)^2*exp(-(x/1116)^2)};\node[font=\scriptsize] at (axis cs:353,1.08){X};\node[font=\scriptsize] at (axis cs:680,.72){Y};\node[font=\scriptsize] at (axis cs:1400,.36){Z};\end{axis}\end{tikzpicture}}
+
+\skill{Real gases}
+\exw{Why does a real gas at low temperature push less than an ideal gas?}{
+The particles are slow. & Now the attractions between them matter.\\
+They pull each other back from the walls. & Fewer and softer hits: the real pressure is lower than $\frac{nRT}{V}$.}
+\exw{Why does a gas at very high pressure take more room than an ideal gas?}{
+The particles are close together. & Their own volume is no longer small beside the container.\\
+They cannot be squeezed into zero room. & The real volume is larger than $\frac{nRT}{P}$.}
+\exw{Which gas is most ideal at 300 K and 1 atm: \ce{He}, \ce{NH3} or \ce{SO2}?}{
+\ce{He} & Tiny atoms with very weak dispersion forces. \ce{NH3} has hydrogen bonds. \ce{SO2} is large and polar.}
+\ex{1.00 mol of \ce{CO2} is in 0.500 L at 300. K. Find the ideal pressure, and the real pressure from the van der Waals equation ($a=3.59$, $b=0.0427$).}{
+P\inb{ideal}=\cf{(1.00)(0.08206)(300.)}{0.500}=49.2\un{atm} & $\frac{nRT}{V}$\\
+P=\cf{nRT}{V-nb}-\cf{an^2}{V^2} & $b$ corrects for the size of the particles. $a$ corrects for attractions.\\
+=\cf{24.62}{0.4573}-\cf{3.59}{0.250}=53.8-14.4=39.5\un{atm} & With no rounding on the way. Attractions win here, so the real pressure is lower.}
+\exw{(Exam style) A sample of \ce{NH3} in a rigid tank is cooled toward its boiling point. The measured pressure falls below the ideal value. Explain with forces.}{
+\ce{NH3} molecules form hydrogen bonds. & Name the force.\\
+At low temperature they move slowly and stick together for a moment. & Link the force to the motion.\\
+They hit the walls less often and less hard. & Link the motion to the pressure.}
+
+\world{Birthday balloons}{star}{A rubber balloon of helium is small the next morning. A balloon of air stays large longer. Explain.}{Helium atoms are light, so they move about 2.7 times faster than air molecules at the same temperature. They leak through tiny holes in the rubber faster: $\sqrt{29.0/4.00}=2.69$.}
+\storynote{James Clerk Maxwell of Scotland worked out the spread of speeds in a gas in 1860. Ludwig Boltzmann of Austria built on his work. In 1873 Johannes van der Waals wrote an equation for real gases.}{Engineers need the real gas equations for fuel tanks, refrigerators and scuba tanks, where the pressure is high.}
+
+\begin{practice}
+\pr{Which has the higher average kinetic energy at 400 K, \ce{Ne} or \ce{Kr}?}{They are equal.}
+\pr{Which moves faster at 400 K, \ce{Ne} or \ce{Kr}?}{\ce{Ne}}
+\pr{How many times faster does \ce{He} leak than \ce{CH4}?}{2.00 times}
+\pr{How many times faster does \ce{NH3} (17.03) move than \ce{HCl} (36.46)?}{1.46 times}
+\pr{A gas leaks half as fast as \ce{O2}. Find its molar mass.}{128 g/mol}
+\pr{Find the root mean square speed of \ce{He} (0.00400 kg/mol) at 300. K.}{1370 m/s}
+\pr{Find the root mean square speed of \ce{CO2} (0.04401 kg/mol) at 300. K.}{412 m/s}
+\pr{The kelvin temperature doubles. By what factor does the average kinetic energy change?}{2}
+\pr{The kelvin temperature becomes 4 times as large. By what factor does the root mean square speed change?}{2}
+\pr{Which is less ideal at the same $T$ and $P$, \ce{H2} or \ce{H2O} vapor? Why?}{\ce{H2O}. It has hydrogen bonds.}
+\pr{Find the ideal pressure of 2.00 mol of gas in 1.00 L at 300. K.}{49.2 atm}
+\pr{At which conditions is a gas most ideal?}{high temperature and low pressure}
+\pr{Which statement about ideal gas particles is \textbf{not} true? \optsl{They move all the time.}{They take up almost no room.}{They attract each other strongly.}{They lose no energy when they hit.}}{C}
+\pr{Four gases are at 25 degrees Celsius. Which has the greatest average speed? \opts{\ce{He}}{\ce{CO2}}{\ce{N2}}{\ce{H2}}}{D: the smallest molar mass}
+\pr{A gas is heated. Its Maxwell-Boltzmann curve becomes \optsl{lower and wider, with its peak farther right}{lower, with its peak farther left}{taller, with its peak farther right}{taller, with its peak farther left}}{A}
+\pr{At the same temperature the curve of a heavier gas is \opts{the same}{taller and narrower}{moved to the right}{lower and wider}}{B}
+\pr{A gas is least ideal at \opts{500 K and 50 atm}{500 K and 1 atm}{100 K and 50 atm}{100 K and 1 atm}}{C}
+\pr{Attractions between particles make the pressure of a real gas \opts{zero}{lower than ideal}{equal to ideal}{higher than ideal}}{B}
+\pr{Gas pressure comes from \optsl{particles that hit the walls}{particles that hit each other}{particles that attract the walls}{the weight of the container}}{A}
+\pr{Which gas has the largest difference from ideal at 1 atm and 300 K? \opts{\ce{Ne}}{\ce{H2}}{\ce{He}}{\ce{C4H10}}}{D: large and polarizable}
+\pr{Flask A has \ce{He} at 300 K. Flask B has \ce{He} at 600 K. The average speed in B is \opts{2 times that in A}{equal to that in A}{1.4 times that in A}{4 times that in A}}{C: $\sqrt2$}
+\pr{In the van der Waals equation the constant $b$ stands for \optsl{the attractions}{the temperature}{the speed}{the volume of the particles}}{D}
+\end{practice}

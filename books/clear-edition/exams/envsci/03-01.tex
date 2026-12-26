@@ -1,0 +1,89 @@
+\input{exams/envsci/env}
+\topic{3.1}{Specialists, Generalists and Survivorship}
+
+\begin{definitions}
+\defn{Generalist}{A species that eats many foods and lives in many conditions.}{}
+\defn{Specialist}{A species that needs one kind of food or habitat.}{}
+\defn{r-selected species}{A species that has many small young and gives little care.}{}
+\defn{K-selected species}{A species that has few young, gives much care and lives long.}{}
+\defn{Survivorship curve}{A graph of how many of a group are still alive at each age.}{}
+\end{definitions}
+
+\key{When a place changes, generalists and r-selected species do well. When a place is steady, specialists and K-selected species do well. K-selected species recover slowly after a loss.}
+
+\skill{Generalist or specialist}
+\bx{Sort: a raccoon eats fruit, eggs, fish and trash. A koala eats almost only eucalyptus leaves.}{
+Raccoon: generalist & Many foods. It lives in forests and in cities.\\
+Koala: specialist & One kind of food. No eucalyptus means no koala.}
+\bx{A disease kills most bamboo in a valley. Which is hurt more, a giant panda or a rat? Why?}{
+The panda & It eats almost only bamboo. It is a specialist.\\
+The rat changes its food. & It is a generalist.}
+\bx{Why do specialists do well in a steady place?}{
+They use one resource very well. & A generalist does many things, but none as well.\\
+They meet little competition for it. & This is their \emph{niche}, the way of life of a species.}
+
+\skill{r-selected and K-selected species}
+\pic{\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{lcc}\toprule &\textbf{r-selected}&\textbf{K-selected}\\\midrule number of young&many&few\\ care for young&little or none&much\\ time to grow up&short&long\\ size and length of life&small, short&large, long\\ example&mosquito, dandelion, mouse&elephant, whale, human\\ recovery after a loss&fast&slow\\\bottomrule\end{tabular}}
+\bx{A frog lays 4000 eggs and leaves. A whale has one calf every 3 years and feeds it for months. Name each strategy.}{
+Frog: r-selected & Many young, no care\\
+Whale: K-selected & One young, much care\\
+Many species lie between the two. & A sea turtle lives long but lays many eggs.}
+\bx{Why are most invasive species r-selected?}{
+They have many young quickly. & A few arrivals soon become thousands.\\
+They live in many conditions. & They are often generalists too.}
+\ex{A mouse pair can raise 6 litters of 5 young a year. An elephant has 1 calf in about 4 years. How many young does each have in 4 years?}{
+6\times5\times4=120\un{mice} & Litters per year, times young in each, times years\\
+1\un{elephant} & This is why hunting harms elephants for so long.}
+
+\skill{Survivorship curves}
+\bfig[.42]{Match each curve with a species: human, songbird, oyster.}{
+Type I: most live to old age & The curve stays high, then drops. Human. Much care.\\
+Type II: a steady loss at each age & The line is straight on this scale. Songbird.\\
+Type III: most die young & The curve drops at once. Oyster. No care.}{\begin{tikzpicture}\begin{axis}[es,width=6cm,height=5cm,ymode=log,ymin=1,ymax=1500,xmin=0,xmax=108,xlabel={percent of greatest age},ylabel={alive, of 1000},xtick={0,50,100},ytick={1,10,100,1000},yticklabels={1,10,100,1000}]\addplot[c2,smooth]coordinates{(0,1000)(30,960)(50,900)(65,740)(75,500)(85,200)(93,30)(100,1)};\addplot[c6,domain=0:100]{1000*10^(-3*x/100)};\addplot[c4,smooth]coordinates{(0,1000)(3,160)(8,40)(20,14)(45,6)(75,2.4)(100,1)};\node[c2,font=\scriptsize] at (axis cs:80,800){I};\node[c6,font=\scriptsize] at (axis cs:55,45){II};\node[c4,font=\scriptsize] at (axis cs:14,9){III};\end{axis}\end{tikzpicture}}
+\bx{The scale on the left goes 1, 10, 100, 1000. Why?}{
+Each step is 10 times the last. & This is a \emph{logarithmic} scale.\\
+Equal percent losses then make a straight line. & Type II loses the same percent at every age.}
+\ex{1000 fish eggs hatch. After 30 days, 20 are alive. What percent died?}{
+1000-20=980 & Number that died\\
+\fs\dfrac{980}{1000}\times100=98\% & This fits Type III. }
+\ex{A bird species loses 40\% of each group every year. Begin with 500 birds. How many are left after 1, 2 and 3 years?}{
+500\times0.60=300 & 40\% die, so 60\% live.\\
+300\times0.60=180 & Use the new number each year.\\
+180\times0.60=108 & The loss is a steady percent: Type II.}
+\bx{(Exam style) A species of shark is K-selected. Fishers want to double the catch. What would you tell them?}{
+Sharks have few young and grow up late. & Give the trait.\\
+Lost sharks are not replaced quickly. & Link the trait to the result.\\
+Set a low limit, or a smallest size that may be kept. & Give a step. Fishers earn less now, but the catch can go on.}
+
+\fixes{K-selected animals are hunted faster than they breed}{
+Ban trade in ivory and horn between countries (CITES). & Illegal trade goes on. Guards risk their lives.\\
+Share income from tourists with villages near the park. & Tourism can fall in a bad year.\\
+Put lights or bells on fishing nets to keep turtles away. & Fishers must buy and mend them.}
+\world{Namibia}{elephant}{In Namibia, many village groups manage the wildlife on their own land. They earn money from visitors and from some limited hunting. Elephant numbers rose. Name one benefit and one problem.}{Benefit: villages have a reason to protect the animals. Problem: elephants sometimes break fences and eat crops, so farmers need help and payment. Some people also object to any hunting.}
+\storynote{In 1967 Robert MacArthur and Edward Wilson used the letters $r$ and $K$ from the equation for growth: $r$ is the growth rate and $K$ is the carrying capacity. Later work showed that many species do not fit neatly into two groups.}{Wildlife managers use survivorship curves to find the age at which protection helps most. For sea turtles, nets that let adults escape help greatly.}
+
+\begin{practice}
+\pr{Is a cockroach a generalist or a specialist?}{generalist}
+\pr{A butterfly lays eggs on only one kind of plant. Is it a generalist or a specialist?}{specialist}
+\pr{Which strategy has few young and much care?}{K-selected}
+\pr{Which strategy fits a dandelion with 200 seeds that blow away?}{r-selected}
+\pr{Which survivorship curve fits an elephant?}{Type I}
+\pr{Which survivorship curve fits a tree with a million seeds, most of which die?}{Type III}
+\pr{Which survivorship curve is a straight line on a log scale?}{Type II}
+\pr{A salmon lays 5000 eggs. 10 become adults. What percent live?}{0.2\%}
+\pr{A group of 800 lizards loses 25\% each year. How many are left after 2 years?}{450}
+\pr{1000 oysters: 30 live to 1 month. What percent died?}{97\%}
+\pr{Which kind of species is usually harmed more by a sudden change, a specialist or a generalist?}{a specialist}
+\pr{Why does a K-selected species recover slowly after hunting? Give two traits.}{It has few young and takes long to grow up.}
+\pr{Which list describes an r-selected species? \opts{few young, late breeding, much care}{Type I survivorship}{many young, early breeding, little care}{large body, long life}}{C}
+\pr{A forest is cleared for a city. Which animal will most likely do well there? \opts{an owl that hunts only in deep forest}{a frog that needs one kind of pool}{a woodpecker that needs old dead trees}{a crow that eats many foods}}{D}
+\pr{Which curve belongs to a species with much parental care? \opts{Type II}{Type I}{none}{Type III}}{B}
+\pset{3}{Alive at each age, from a group of 1000:\intab{lccccc}{age (years)&0&1&2&3&4\\\midrule species P&1000&500&250&125&62\\ species Q&1000&40&20&15&12}}
+\pr{Species P has a survivorship curve of \opts{Type II}{Type I}{Type III}{no type}}{A. It loses half each year.}
+\pr{What percent of species Q die in the first year? \opts{4\%}{40\%}{50\%}{96\%}}{D}
+\pr{Species Q is most likely \opts{a human group}{a whale}{a gorilla}{a clam with millions of eggs}}{D}
+\pr{Sea turtles lay about 100 eggs, give no care and live for decades. This shows that \opts{all reptiles have Type I curves}{some species have traits of both strategies}{turtles are purely K-selected}{turtles are mammals}}{B}
+\pr{A lake becomes acid. Which fish population will most likely be the first to disappear? \opts{one found in all lakes}{one with many young each year}{one with a narrow diet and a narrow range of pH}{one that eats many foods}}{C}
+\pr{Which action helps a K-selected bird most? \opts{protecting the adults}{removing half of the old birds}{collecting its eggs for food}{moving it every year}}{A. Each adult breeds for many years.}
+\pr{Pests such as mice return quickly after poison is used because they \opts{are specialists}{live very long}{have many young in a short time}{give much care for many years}}{C}
+\end{practice}

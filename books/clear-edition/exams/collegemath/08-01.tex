@@ -1,0 +1,78 @@
+\topic{8.1}{Statements, And, Or, Not}
+
+\begin{definitions}
+\defn{Statement}{A sentence that is either true or false, but not both.}{}
+\defn{Negation}{The statement that says the opposite. We write ${\sim} p$ and read ``not $p$.''}{}
+\defn{Conjunction}{Two statements joined by \emph{and}. We write $p\wedge q$.}{}
+\defn{Disjunction}{Two statements joined by \emph{or}. We write $p\vee q$.}{}
+\defn{Quantifier}{A word such as \emph{all}, \emph{some} or \emph{no} that says how many. In logic, \emph{some} means at least one.}{}
+\end{definitions}
+
+\key{$p\wedge q$ is true only when \textbf{both} parts are true. \; $p\vee q$ is false only when \textbf{both} parts are false.\\
+${\sim} p$ is true when $p$ is false, and false when $p$ is true.}
+
+\skill{Is it a statement?}
+\ex{Which are statements: ``$7+5=12$'', ``Close the door.'', ``9 is prime.''?}{
+7+5=12:\text{ a statement, true} & It is true, so it is a statement.\\
+\text{Close the door.: not a statement} & An order is not true or false.\\
+\text{9 is prime.: a statement, false} & $9=3\times3$. A false sentence is still a statement.}
+\ex{Is ``$x+2=6$'' a statement?}{
+x=4:\text{ true},\quad x=5:\text{ false} & It depends on $x$.\\
+\text{not a statement yet} & It becomes one when $x$ is known.}
+
+\skill{And, or}
+\ex{$p$: 6 is even. \; $q$: 6 is prime. Find the truth value of $p\wedge q$ and $p\vee q$.}{
+p\text{ is true},\quad q\text{ is false} & 6 is $2\times3$. It is not prime.\\
+p\wedge q\text{ is false} & ``And'' needs both to be true.\\
+p\vee q\text{ is true} & ``Or'' needs at least one to be true.}
+\ex{$p$: $3<5$. \; $q$: 10 is a multiple of 5. Find the truth value of $p\wedge q$ and $p\vee q$.}{
+p\text{ is true},\quad q\text{ is true} & \\
+p\wedge q\text{ is true},\quad p\vee q\text{ is true} & In logic, ``or'' allows both.}
+\ex{$p$ is true and $q$ is false. Find the truth value of ${\sim} p\vee q$.}{
+{\sim} p\text{ is false} & ``Not'' joins only to $p$. Do it first.\\
+\text{false}\vee\text{false}=\text{false} & Both parts are false.}
+\ex{$p$ is true and $q$ is false. Find the truth value of ${\sim}(p\wedge q)$.}{
+p\wedge q\text{ is false} & Parentheses first.\\
+{\sim}(\text{false})=\text{true} & Then the ``not.''}
+\ex{$p$: It is raining. \; $q$: It is cold. Write $p\wedge{\sim} q$ in words.}{
+\text{It is raining and it is not cold.} & ``But'' means the same as ``and'' in logic.}
+
+\skill{Negate ``all'', ``some'' and ``no''}
+\begin{center}\renewcommand{\arraystretch}{1.2}\begin{tabular}{|l|l|}\hline\rowcolor{tint}\textbf{Statement}&\textbf{Negation}\\\hline All $A$ are $B$.&Some $A$ are not $B$.\\\hline Some $A$ are $B$.&No $A$ are $B$.\\\hline No $A$ are $B$.&Some $A$ are $B$.\\\hline Some $A$ are not $B$.&All $A$ are $B$.\\\hline\end{tabular}\end{center}
+\ex{Negate ``All birds can fly.''}{
+\text{Some birds cannot fly.} & One bird that cannot fly makes the first sentence false.\\
+\text{not: No birds can fly.} & ``All'' and ``no'' can both be false, so they are not opposites.}
+\ex{Negate ``Some doors are locked.''}{
+\text{No doors are locked.} & ``Some'' is false only when there are none.\\
+\text{All doors are unlocked.} & This says the same thing.}
+\ex{Negate ``$x>8$.''}{
+x\le8 & Do not forget $x=8$. The opposite of $>$ is $\le$.}
+\ex{(Exam style) ``No students are late.'' Which is the negation: ``All students are late'' or ``At least one student is late''?}{
+\text{At least one student is late.} & One late student makes the sentence false.}
+
+\world{A security light}{light-bulb}{A light turns on when it is dark \emph{and} something moves. Tonight it is dark and nothing moves. Is the light on? Another light turns on when it is dark \emph{or} something moves. Is it on?}{First light: true $\wedge$ false $=$ false, so it is off. Second light: true $\vee$ false $=$ true, so it is on.}
+\storynote{In 1847 George Boole, a teacher in England, showed that ``and'', ``or'' and ``not'' can be worked with like algebra.}{Every computer chip is made of tiny parts that do ``and'', ``or'' and ``not.''}
+
+\begin{practice}
+\pr{Is ``Are you ready?'' a statement?}{no, a question is not true or false}
+\pr{Is ``$4\times6=20$'' a statement?}{yes, a false one}
+\pr{$p$ is true, $q$ is true. Find the truth value of $p\wedge{\sim} q$.}{false}
+\pr{$p$ is false, $q$ is true. Find the truth value of ${\sim} p\wedge q$.}{true}
+\pr{$p$ is false, $q$ is false. Find the truth value of ${\sim}(p\vee q)$.}{true}
+\pr{$p$ is true, $q$ is false. Find the truth value of ${\sim} p\vee{\sim} q$.}{true}
+\pr{``8 is even and 8 is a perfect square.'' True or false?}{false}
+\pr{``15 is prime or 15 is odd.'' True or false?}{true}
+\pr{Negate ``$x\le3$.''}{$x>3$}
+\pr{Negate ``All squares are rectangles.''}{Some squares are not rectangles.}
+\pr{Negate ``Some cats are white.''}{No cats are white.}
+\pr{Negate ``The bus is not late.''}{The bus is late.}
+\pr{Which is a statement? \opts{Open the window.}{5 is greater than 9.}{What time is it?}{$x$ is even.}}{B}
+\pr{The negation of ``All doors are open'' is \opts{Some doors are not open.}{No doors are open.}{All doors are closed.}{Some doors are open.}}{A}
+\pr{The negation of ``No dogs bark'' is \opts{Some dogs bark.}{All dogs bark.}{Some dogs do not bark.}{No dogs are quiet.}}{A}
+\pr{$p\wedge q$ is true. Then \opts{only $p$ is true}{$p$ and $q$ are both true}{exactly one is true}{$q$ may be false}}{B}
+\pr{$p\vee q$ is false. Then \opts{both are true}{exactly one is false}{only $q$ is false}{both are false}}{D}
+\pr{$p$: I read. $q$: I write. ``I write but I do not read'' is \opts{$p\wedge{\sim} q$}{${\sim} q\vee p$}{$q\wedge{\sim} p$}{${\sim}(p\wedge q)$}}{C}
+\pr{$p$ is true and $q$ is false. Which is true? \opts{$p\wedge q$}{${\sim} p$}{${\sim} p\wedge q$}{$p\vee q$}}{D}
+\pr{The negation of ``$x<10$'' is \opts{$x\ge10$}{$x>10$}{$x\le10$}{$x=10$}}{A}
+\pr{In logic, ``some'' means \opts{exactly one}{more than two}{at least one}{most}}{C}
+\end{practice}

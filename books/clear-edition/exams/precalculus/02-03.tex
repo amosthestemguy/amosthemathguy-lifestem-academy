@@ -1,0 +1,87 @@
+\input{exams/precalculus/tools}
+\topic{2.3}{Holes and Vertical Asymptotes with Limits}
+
+\begin{definitions}
+\defn{Hole}{One missing point in a graph. The graph comes to the same height from both sides, but there is no point there.}{}
+\defn{Vertical asymptote}{A line $x=a$ where the outputs grow without bound, up or down, when $x$ comes close to $a$.}{}
+\defn{One-sided limit}{$x\to a^-$ means $x$ comes to $a$ from the left. $x\to a^+$ means from the right.}{}
+\defn{Multiplicity}{How many times a factor appears. In $(x-3)^2$ the factor $x-3$ has multiplicity 2.}{}
+\end{definitions}
+
+\key{Factor the top and the bottom. Look at a zero $a$ of the bottom.
+If all of its factors $(x-a)$ in the bottom cancel, there is a \textbf{hole}. If any are left in the bottom, there is a \textbf{vertical asymptote}.}
+
+\skill{Hole or asymptote?}
+\exfig{Find the holes and vertical asymptotes of $f(x)=\dfrac{x^2-x-2}{x^2-4}$.}{
+\pfs\frac{(x-2)(x+1)}{(x-2)(x+2)} & Factor both.\\
+x=2,\ x=-2 & Zeros of the bottom.\\
+\pfs\frac{x+1}{x+2} & $(x-2)$ cancels: a hole at $x=2$.\\
+\pfs\frac{2+1}{2+2}=\frac34 & Height of the hole: put 2 into the simplified form.\\
+\text{hole }\left(2,\tfrac34\right) & \\
+\text{asymptote }x=-2 & $(x+2)$ is still in the bottom.}{\pgx[xmin=-7,xmax=6,ymin=-5,ymax=7,xtick={-6,-4,-2,2,4},ytick={-4,-2,2,4,6}]{\addplot[domain=-6.8:-2.17]{(x+1)/(x+2)};\addplot[domain=-1.83:5.8]{(x+1)/(x+2)};\draw[orange,dashed,thick](axis cs:-2,-5)--(axis cs:-2,7);\phole{(2,.75)}}}
+\ex{Find the holes and vertical asymptotes of $g(x)=\dfrac{x-5}{(x-5)^2}$.}{
+\pfs\frac{1}{x-5} & One factor cancels. One is left in the bottom.\\
+\text{asymptote }x=5 & A factor is left, so there is no hole.}
+\ex{Find the holes and vertical asymptotes of $h(x)=\dfrac{(x+3)^2}{x^2+3x}$.}{
+\pfs\frac{(x+3)^2}{x(x+3)}=\frac{x+3}{x} & The bottom has no $(x+3)$ left.\\
+\text{hole at }x=-3\text{: height }\tfrac{0}{-3}=0 & The hole is $(-3,0)$. So $-3$ is not a zero of $h$.\\
+\text{asymptote }x=0 & }
+\ex{A student says $\dfrac{x^2+9}{x-3}$ has a hole at $x=3$. What is wrong?}{
+x^2+9\text{ does not factor} & Only $x^2-9$ has the factor $x-3$.\\
+\text{asymptote }x=3 & At $x=3$ the top is 18, not 0.}
+
+\skill{Limits at a hole}
+\ex{Find $\displaystyle\lim_{x\to4}\frac{x^2-16}{x-4}$.}{
+\pfs\frac{(x-4)(x+4)}{x-4}=x+4 & Factor and cancel ($x$ is close to 4, not equal to 4).\\
+4+4=8 & Put in 4. The outputs come close to 8 from both sides.}
+\ex{Find $\displaystyle\lim_{x\to-1}\frac{x^2+x}{x^2-1}$.}{
+\pfs\frac{x(x+1)}{(x-1)(x+1)}=\frac{x}{x-1} & Factor and cancel.\\
+\pfs\frac{-1}{-2}=\frac12 & The hole is $\left(-1,\frac12\right)$.}
+\ex{$f(x)=\dfrac{x^2-9}{x-3}$. What value for $f(3)$ would fill the hole?}{
+\lim_{x\to3}f(x)=\lim_{x\to3}(x+3)=6 & Give $f(3)$ the value 6. Then the graph has no break.}
+
+\skill{Limits at a vertical asymptote}
+\exfig{Find the one-sided limits of $f(x)=\dfrac{x}{x-2}$ at $x=2$.}{
+\pfs x=2.01\text{: }\frac{2.01}{0.01}=201 & A little to the right of 2.\\
+\lim_{x\to2^+}f(x)=\infty & Positive and very large.\\
+\pfs x=1.99\text{: }\frac{1.99}{-0.01}=-199 & A little to the left of 2.\\
+\lim_{x\to2^-}f(x)=-\infty & Negative and very large.}{\pgx[xmin=-4,xmax=8,ymin=-7,ymax=9,xtick={-2,2,4,6},ytick={-6,-3,3,6}]{\addplot[domain=-3.8:1.74]{x/(x-2)};\addplot[domain=2.26:7.8]{x/(x-2)};\draw[orange,dashed,thick](axis cs:2,-7)--(axis cs:2,9);}}
+\ex{Find both one-sided limits of $\dfrac{5}{(x+1)^2}$ at $x=-1$.}{
+(x+1)^2>0 & A square is positive on both sides.\\
+\lim_{x\to-1^-}=\infty,\quad\lim_{x\to-1^+}=\infty & An even power: both sides go the same way.}
+\ex{Find $\displaystyle\lim_{x\to3^-}\frac{x-7}{x-3}$.}{
+\text{top near }3-7=-4 & Negative.\\
+\text{bottom: }2.99-3=-0.01 & Small and negative.\\
+\infty & Negative divided by negative is positive.}
+\ex{(Exam style) $\displaystyle\lim_{x\to1^-}r(x)=\infty$ and $\displaystyle\lim_{x\to1^+}r(x)=-\infty$. Could $r(x)=\dfrac{2}{1-x}$?}{
+x=0.99\text{: }\tfrac{2}{0.01}=200 & Left side: up. It fits.\\
+x=1.01\text{: }\tfrac{2}{-0.01}=-200 & Right side: down. It fits.\\
+\text{yes} & }
+
+\world{A camera lens}{magnifying-glass-tilted-left}{For a lens of focal length 5 cm, an object $x$ cm away gives an image $\frac{5x}{x-5}$ cm from the lens. What happens when the object moves in from far away toward 5 cm?}{The bottom comes to 0 from the right and the top comes to 25, so $\lim_{x\to5^+}\frac{5x}{x-5}=\infty$. The image moves farther and farther away. At exactly 5 cm no image forms.}
+\storynote{Division by zero puzzled people for a long time. Brahmagupta of India wrote rules for zero in the year 628, but he could not settle division by zero. A limit gives the careful answer: look near the point, not at it.}{A computer stops with an error when it divides by 0. Programmers must find the holes first.}
+
+\begin{practice}
+\pr{Find the hole of $y=\dfrac{x^2-25}{x-5}$.}{$(5,10)$}
+\pr{Find the vertical asymptote of $y=\dfrac{x+2}{x-7}$.}{$x=7$}
+\pr{Find the hole and the vertical asymptote of $y=\dfrac{x-1}{x^2-1}$.}{hole $\left(1,\frac12\right)$; $x=-1$}
+\pr{Find the hole and the vertical asymptote of $y=\dfrac{x^2+2x}{x^2-x-6}$.}{hole $\left(-2,\frac25\right)$; $x=3$}
+\pr{Find the vertical asymptotes of $y=\dfrac{3}{x^2+5x}$.}{$x=0$, $x=-5$}
+\pr{Has $y=\dfrac{x}{x^2+4}$ a vertical asymptote?}{no: $x^2+4$ is never 0}
+\pr{Find $\displaystyle\lim_{x\to6}\frac{x^2-36}{x-6}$.}{12}
+\pr{Find $\displaystyle\lim_{x\to2}\frac{x^2-5x+6}{x-2}$.}{$-1$}
+\pr{Find $\displaystyle\lim_{x\to0}\frac{x^3+4x}{x}$.}{4}
+\pr{Find $\displaystyle\lim_{x\to4^+}\frac{1}{x-4}$.}{$\infty$}
+\pr{Find $\displaystyle\lim_{x\to4^-}\frac{1}{x-4}$.}{$-\infty$}
+\pr{Find $\displaystyle\lim_{x\to2^+}\frac{x-5}{x-2}$.}{$-\infty$}
+\pr{Find $\displaystyle\lim_{x\to0^-}\frac{3}{x^2}$.}{$\infty$}
+\pr{Write a function with a hole at $x=1$ and a vertical asymptote at $x=4$.}{for example $\frac{x-1}{(x-1)(x-4)}$}
+\pr{$f(x)=\frac{x-3}{x^2-9}$ has \optl{an asymptote $x=3$ and a hole at $x=-3$}{a hole at $x=3$ and an asymptote $x=-3$}{asymptotes $x=3$ and $x=-3$}{holes at $x=3$ and $x=-3$}}{B. Only $(x-3)$ cancels.}
+\pr{The hole of $y=\frac{x^2-x-6}{x-3}$ is \opts{$(3,-6)$}{$(-2,0)$}{$(3,5)$}{$(3,0)$}}{C. $x+2$ at $x=3$}
+\pr{$f(x)=\frac{(x-1)^2}{(x-1)^3}$ has \opts{an asymptote $x=1$}{no break}{a zero at $x=1$}{a hole at $x=1$}}{A. One factor is left in the bottom.}
+\pr{$\displaystyle\lim_{x\to-2^+}\frac{x}{x+2}=$ \opts{0}{1}{$\infty$}{$-\infty$}}{D. Top near $-2$, bottom small and positive.}
+\pr{$\displaystyle\lim_{x\to5}\frac{x^2-5x}{x-5}=$ \opts{0}{5}{10}{$\infty$}}{B. It is $x$ after canceling.}
+\pr{Near $x=7$ both sides of the graph go up. The rule could be \opts{$\frac{1}{(x-7)^2}$}{$\frac{1}{x-7}$}{$\frac{-1}{(x-7)^2}$}{$\frac{(x-7)^2}{x-7}$}}{A. Even power left, positive top.}
+\pr{$f(x)=\frac{(x-2)(x+k)}{(x-2)(x-6)}$ has a hole at height 3. Then $k=$ \opts{14}{$-10$}{10}{$-14$}}{D. $\frac{2+k}{-4}=3$}
+\pr{The domain of $y=\frac{x^2-4}{x-2}$ is \optl{all real numbers except 2 and $-2$}{all real numbers except $-2$}{all real numbers except 2}{all real numbers}}{C. A hole is not in the domain.}
+\end{practice}
