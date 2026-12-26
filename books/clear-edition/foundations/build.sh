@@ -7,7 +7,7 @@ for c in $(seq -w 0 14); do
   for f in $( (ls vol1/$c-[0-8]*.tex; ls foundations/topics/$c-*.tex) 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort | cut -d' ' -f2); do L $f; done
   [ -f vol1/$c-99.tex ] && L vol1/$c-99.tex; L foundations/missions/$c.tex
 done
-echo "\\input{foundations/back/careers}\\input{foundations/back/warmups}\\input{foundations/back/reference}\\printanswers\\input{foundations/back/exam_$e}\\input{foundations/back/end}\\input{foundations/back/license}\\end{document}"; } > out/$n.tex
+echo "\\input{foundations/back/careers}\\input{foundations/back/warmups}\\input{foundations/back/reference}\\printanswers\\input{foundations/back/exam_$e}\\input{foundations/back/end}\\input{foundations/back/certificate}\\input{foundations/back/license}\\end{document}"; } > out/$n.tex
 for i in $(seq ${2:-3}); do pdflatex -interaction=nonstopmode -file-line-error -output-directory=out out/$n.tex > out/$n.txt; done
 grep -E '^[^ ]+:[0-9]+:|^!|Undefined|not found' out/$n.txt | sort -u | head -30; grep -E 'Overfull .hbox \(([5-9]|[0-9]{2,})[.0-9]*pt' out/$n.txt | sort -u | head -40
 pdfinfo out/$n.pdf | grep -E 'Pages|File size'

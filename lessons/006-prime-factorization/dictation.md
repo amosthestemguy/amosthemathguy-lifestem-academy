@@ -1,4 +1,4 @@
-Dictated 25 December 2026 (sound "Prime Factorization", 12 minutes). Kept word for word, with times. Words the software misheard are corrected.
+Dictated 25 December 2026 (sound "Prime Factorization", 12 minutes, and the video of the same take). Kept word for word, with times. Words the software misheard are corrected.
 
 [0:03] Welcome to a world where every child can master mathematics like never before. Our goal is to inspire students to reach their full math potential in mathematics and science.
 

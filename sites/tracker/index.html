@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson tracker</title>
+<meta name="claude:search" content="A project tracker for a mathematics video and textbook series. One row per sub-skill shows whether the sound, transcript and camera video have arrived, and whether the slides, finished video, thumbnail, book chapter, handbook entry, YouTube video and Shorts are made. People open a lesson to set each status and paste the link to its file. A shared list keeps links to books and folders. Also called a production board, content inventory or file checklist.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#24211e);--ink:light-dark(#141210,#f3efe9);--soft:light-dark(#5c564f,#b5ada3);--line:light-dark(#cfcac2,#3d3833);--brick:light-dark(#c8371e,#f0745c);--fill:light-dark(#141210,#f3efe9);--onfill:light-dark(#fff,#171513);--top:light-dark(#141210,#0c0b0a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0 0 8px;letter-spacing:-.02em}h2{font-size:24px;line-height:1.15;margin:0 0 12px}h3{font-size:17px;margin:0}
+p{margin:0 0 10px;max-width:68ch}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,input{min-height:44px;border:1.5px solid var(--ink);background:var(--panel);padding:6px 14px;border-radius:0}
+button{cursor:pointer;font-weight:700}button.go{background:var(--brick);border-color:var(--brick);color:light-dark(#fff,#171513)}button[aria-pressed=true]{background:var(--fill);color:var(--onfill)}
+:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.top{background:var(--top);color:#f3efe9;padding-block:28px 30px}
+.top .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:end}
+.top p{color:#cfc8be;margin:0}
+.now{background:#c8371e;color:#fff;padding:18px 20px}.now b.t{display:block;font-size:22px;line-height:1.15;margin:2px 0 12px}
+.ask{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ask button{border-color:#fff;background:transparent;color:#fff;text-align:left;padding:8px 12px;line-height:1.25}.ask button.yes{background:#fff;color:#8f2412}
+.ask small{display:block;font-weight:500;font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1.5px solid var(--ink)}
+.figs div{padding:16px 16px 14px 0}.figs b{display:block;font-size:32px;line-height:1;font-weight:800}.figs span{color:var(--soft);font-size:15px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding-block:18px}.bar input{flex:1 1 200px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);padding-bottom:12px}.key span{display:flex;gap:7px;align-items:center}
+i.m{width:22px;height:22px;display:inline-grid;place-items:center;border:1.5px solid var(--line);font-style:normal;font-size:13px;line-height:1;flex:none}
+i.done{background:var(--fill);color:var(--onfill);border-color:var(--fill)}i.doing{background:linear-gradient(to top,var(--brick) 50%,transparent 50%);border-color:var(--brick)}i.no{border-color:transparent;color:var(--soft)}
+.sheet{background:var(--panel);margin-bottom:28px}
+.r{display:grid;grid-template-columns:minmax(210px,1fr) repeat(10,68px);border-top:1px solid var(--line);align-items:stretch}
+.hd{border-top:0;border-bottom:1.5px solid var(--ink);font-size:13px;font-weight:700;line-height:1.15;position:sticky;top:0;background:var(--panel);z-index:2}.hd>*{padding:9px 3px;text-align:center;align-self:end}.hd>:first-child{text-align:left;padding-left:14px}
+.sp{border-left:1.5px solid var(--ink)}
+.ch{padding:16px 14px 8px;border-top:1.5px solid var(--ink);font-weight:800;font-size:18px}
+.ch:first-child{border-top:0}
+.n{border:0;background:none;text-align:left;padding:9px 14px;font-weight:500;line-height:1.3;width:100%}.n:hover{text-decoration:underline}.n b{margin-right:6px}.n small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.c{display:grid;place-items:center;min-height:48px;text-decoration:none}.c em{display:none;font-style:normal}a.c:hover i,button.c:hover i{outline:2px solid var(--brick)}button.c{border:0;background:none;padding:0;width:100%;font-weight:400}
+a.c i::after{content:"";}
+.empty{padding:28px 16px;color:var(--soft)}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:16px}.files div{background:var(--panel);padding:12px 14px;display:flex;gap:8px;justify-content:space-between;align-items:center}.files a{font-weight:700;overflow-wrap:anywhere}.files small{display:block;color:var(--soft);font-size:14px}.files button{border:0;padding:4px 8px;font-weight:500;background:none;text-decoration:underline}
+dialog{border:0;padding:0;width:min(720px,100vw);max-width:100vw;max-height:94dvh;background:var(--panel);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog form{padding:20px clamp(16px,4vw,28px) 24px}
+.f{display:grid;grid-template-columns:140px 180px minmax(0,1fr);gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.f select,.f input,textarea{width:100%}.f span{font-weight:700;line-height:1.2}
+.g{font-weight:800;padding:16px 0 8px}textarea{min-height:80px;border:1.5px solid var(--ink);background:var(--panel);padding:10px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}#msg{min-height:24px;font-weight:700;color:var(--brick);margin:8px 0 0}
+#stat{padding:14px 0;font-weight:700}
+footer{padding:8px 0 40px;color:var(--soft)}
+@media(max-width:1000px){.r{grid-template-columns:repeat(5,minmax(0,1fr));padding:4px 6px 10px}.hd{display:none}.r .n{grid-column:1/-1;padding:9px 8px}.sp{border-left:0}.c{gap:3px;padding:5px 0;align-content:start}.c em{display:block;font-size:13px;line-height:1.1;text-align:center;color:var(--soft)}.top .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.figs{grid-template-columns:1fr 1fr}.f{grid-template-columns:minmax(0,1fr) 180px}.f input{grid-column:1/-1}.ask button{padding:8px}}
+</style></head><body>
+<header class="top"><div class="w"><div><h1>Lesson tracker</h1><p>Counting to Calculus, Volume 1, which is also the Primary 1 to JSS 3 book. Every sub-skill, what has come in, what has been made, and where each file is.</p></div>
+<section class="now" aria-live="polite"><span>Working on now</span><b class="t" id="nowt">Loading…</b><div class="ask" id="ask"></div></section></div></header>
+<main class="w">
+<div class="figs" id="figs"></div>
+<div class="bar"><button data-v="started" aria-pressed="true">Started</button><button data-v="core">Core 48</button><button data-v="all">All sub-skills</button><button data-v="need">Waiting for a recording</button>
+<select id="chap" aria-label="Chapter"></select><input id="q" type="search" placeholder="Find a sub-skill" aria-label="Find a sub-skill"></div>
+<div class="key"><span><i class="m done">✓</i>Done (tap to open the file)</span><span><i class="m doing"></i>Started or draft</span><span><i class="m"></i>Still needed</span><span><i class="m no">–</i>Not needed</span></div>
+<div id="stat" role="status"></div>
+<div class="sheet"><div class="r hd" id="hd"></div><div id="rows"></div></div>
+<h2>Books, folders and channels</h2><div class="files" id="files"></div>
+<div class="bar"><button id="addf">Add a link</button><button id="addl">Add a sub-skill</button></div>
+<footer><p>Tap a lesson name to change it. Changes save for everyone who can open this page. Anyone with edit access can update it. A file opens only if its owner has shared it.</p></footer>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><form id="fm"></form></dialog>
+<dialog id="fdlg" aria-labelledby="ft"><form id="ff"></form></dialog>
+<script>
+{
+const TOPICS=[
+["0.1", "Counting, Tens and Ones, and Comparing to 100", 0],
+["0.2", "Numbers to 999 and the Number Line", 0],
+["0.3", "Odd and Even Numbers", 0],
+["0.4", "Number Bonds, Fact Families and the Equals Sign", 0],
+["0.5", "Multiplication: Equal Groups, Arrays and Tables", 0],
+["0.6", "Division: Sharing, Grouping and Remainders", 0],
+["0.7", "Halves, Quarters and Fractions of a Quantity", 0],
+["0.8", "Telling the Time and the Calendar", 0],
+["0.9", "Money Around the World: Coins, Notes and Change", 0],
+["1.1", "Introduction to Whole Numbers", 1],
+["1.2", "Adding and Subtracting Whole Numbers", 1],
+["1.3", "Multiplication and Division of Whole Numbers", 1],
+["1.4", "Prime Factorization", 1],
+["1.5", "Order of Operations", 1],
+["1.6", "Solving Equations by Addition and Subtraction", 1],
+["1.7", "Solving Equations by Multiplication and Division", 1],
+["1.8", "Mean, Median, and Mode", 1],
+["1.9", "Rounding and Estimating", 0],
+["1.10", "Roman Numerals", 0],
+["1.11", "Divisibility Rules", 0],
+["1.12", "GCF and LCM Word Problems", 0],
+["1.13", "Choosing the Operation and Two-Step Problems", 0],
+["1.14", "Squares, Cubes and Their Roots", 0],
+["2.1", "An Introduction to Integers", 1],
+["2.2", "Adding Integers", 1],
+["2.3", "Subtracting Integers", 1],
+["2.4", "Multiplying and Dividing Integers", 1],
+["2.5", "Order of Operations with Integers", 1],
+["2.6", "Solving Equations Involving Integers", 1],
+["3.1", "Mathematical Expressions", 1],
+["3.2", "Evaluating Algebraic Expressions", 1],
+["3.3", "Simplifying Algebraic Expressions", 1],
+["3.4", "Combining Like Terms", 1],
+["3.5", "Solving Equations Involving Integers", 1],
+["3.6", "Equations with Brackets and Fractions; Cross Multiplication", 0],
+["3.7", "Word Problems with Equations", 0],
+["3.8", "Sequences and Patterns", 0],
+["3.9", "Quantitative Reasoning", 0],
+["3.10", "Changing the Subject of a Formula", 0],
+["3.11", "Linear Inequalities", 0],
+["4.1", "Equivalent Fractions", 1],
+["4.2", "Multiplying Fractions", 1],
+["4.3", "Dividing Fractions", 1],
+["4.4", "Adding and Subtracting Fractions", 1],
+["4.5", "Multiplying and Dividing Mixed Numbers", 1],
+["4.6", "Adding and Subtracting Mixed Numbers", 1],
+["4.7", "Order of Operations with Fractions", 1],
+["4.8", "Solving Equations with Fractions", 1],
+["4.9", "Fractions on a Number Line and the Fraction Wall", 0],
+["4.10", "Fraction Problems: The Remainder, and Complex Fractions", 0],
+["5.1", "Introduction to Decimals", 1],
+["5.2", "Adding and Subtracting Decimals", 1],
+["5.3", "Multiplying Decimals", 1],
+["5.4", "Dividing Decimals", 1],
+["5.5", "Fractions and Decimals", 1],
+["5.6", "Equations with Decimals", 1],
+["5.7", "Introduction to Square Roots", 1],
+["5.8", "The Pythagorean Theorem", 1],
+["5.9", "Decimal Places and Significant Figures", 0],
+["5.10", "Rational and Irrational Numbers", 0],
+["6.1", "Introduction to Ratios and Rates", 1],
+["6.2", "Introduction to Proportions", 1],
+["6.3", "Unit Conversions: American System", 1],
+["6.4", "Unit Conversion: Metric System", 1],
+["6.5", "Converting Between American and Metric Units", 1],
+["6.6", "Sharing, Increasing and Decreasing in a Ratio", 0],
+["6.7", "Direct and Inverse Proportion, and Best Buys", 0],
+["6.8", "Speed, Distance and Time", 0],
+["6.9", "Map Scales and Exchange Rates", 0],
+["6.10", "Direct and Inverse Variation", 0],
+["6.11", "Joint and Partial Variation", 0],
+["7.1", "Percent, Decimals, and Fractions", 1],
+["7.2", "Solving Basic Percent Problems", 1],
+["7.3", "General Application of Percent", 1],
+["7.4", "Percent Increase or Decrease", 1],
+["7.5", "Interest", 1],
+["7.6", "Pie Charts", 1],
+["7.7", "Percents over 100%, Repeated Changes and Working Backward", 0],
+["7.8", "Profit and Loss", 0],
+["7.9", "Depreciation and Appreciation", 0],
+["7.10", "Deposits, Installments and Household Bills", 0],
+["7.11", "Budgets, Saving and Giving", 0],
+["8.1", "The Cartesian Coordinate System", 1],
+["8.2", "Graphing Linear Equations", 1],
+["8.3", "Line Graphs and Conversion Graphs", 0],
+["8.4", "Travel Graphs", 0],
+["8.5", "Graphing Inequalities on the Plane", 0],
+["9.1", "Laws of Exponents", 0],
+["9.2", "Zero, Negative and Fractional Exponents", 0],
+["9.3", "Standard Form (Scientific Notation)", 0],
+["9.4", "Number Bases: Base Ten and Base Two", 0],
+["9.5", "Number Bases: Converting Between Any Bases", 0],
+["9.6", "Number Bases: Add, Subtract, Multiply and Divide", 0],
+["9.7", "Introduction to Logarithms", 0],
+["9.8", "Laws of Logarithms", 0],
+["9.9", "Equations with Exponents and Logarithms", 0],
+["10.1", "Expanding, and Factoring by Common Factor", 0],
+["10.2", "Factoring by Grouping", 0],
+["10.3", "Expanding Two Brackets", 0],
+["10.4", "Factoring Quadratic Expressions", 0],
+["10.5", "Factoring When a Is Not 1, and the Difference of Two Squares", 0],
+["10.6", "Algebraic Fractions", 0],
+["10.7", "Solving Quadratic Equations by Factoring", 0],
+["10.8", "Simultaneous Equations: Substitution", 0],
+["10.9", "Simultaneous Equations: Elimination", 0],
+["10.10", "Simultaneous Equations: Graphs", 0],
+["10.11", "Word Problems with Simultaneous Equations", 0],
+["11.1", "Lines, Angles, Turns and Compass Directions", 0],
+["11.2", "Angles on a Line, at a Point and Vertically Opposite", 0],
+["11.3", "Angles and Parallel Lines", 0],
+["11.4", "Triangles: Types and Angles", 0],
+["11.5", "Quadrilaterals", 0],
+["11.6", "Angles in Polygons", 0],
+["11.7", "Shapes, Symmetry and Mirror Images", 0],
+["11.8", "Constructions: Bisectors and Special Angles", 0],
+["11.9", "Constructing Triangles, Copying Angles and Loci", 0],
+["11.10", "Scale Drawings", 0],
+["11.11", "Congruent Triangles", 0],
+["11.12", "Similar Triangles and the Intercept Theorem", 0],
+["11.13", "Scale Factor: Length, Area and Volume", 0],
+["12.1", "Measuring Length, Mass, Capacity and Temperature", 0],
+["12.2", "The 24-Hour Clock, Timetables and Time Zones", 0],
+["12.3", "Perimeter", 0],
+["12.4", "Area of Rectangles and Compound Shapes", 0],
+["12.5", "Area of Triangles, Parallelograms and Trapezoids", 0],
+["12.6", "Circles: Circumference and Area", 0],
+["12.7", "Arcs and Sectors", 0],
+["12.8", "Solid Shapes and Nets", 0],
+["12.9", "Surface Area of Cuboids and Prisms", 0],
+["12.10", "Volume of Cuboids and Prisms; Capacity", 0],
+["12.11", "Cylinders", 0],
+["12.12", "Pyramids and Cones", 0],
+["12.13", "Spheres and Composite Solids", 0],
+["13.1", "Bearings", 0],
+["13.2", "Trigonometric Ratios: Finding Sides", 0],
+["13.3", "Trigonometric Ratios: Finding Angles", 0],
+["13.4", "Angles of Elevation and Depression", 0],
+["13.5", "Bearings and Distances", 0],
+["14.1", "Collecting Data: Tally Tables and Pictograms", 0],
+["14.2", "Bar Charts and Two-Way Tables", 0],
+["14.3", "Averages from Tables, Range and Outliers", 0],
+["14.4", "Grouped Data and Histograms", 0],
+["14.5", "Sets and Venn Diagrams", 0],
+["14.6", "Probability", 0],
+["14.7", "Experiments and Combined Events", 0]
+];
+const CH=["First years of school, quick review", "Whole numbers", "Integers", "Expressions and equations", "Fractions", "Decimals and roots", "Ratio, rate and proportion", "Percent and money", "Graphs", "Exponents, bases and logarithms", "Factoring and simultaneous equations", "Angles, shapes and construction", "Measurement", "Trigonometry and bearings", "Data, sets and probability"];
+const K=[['sound','Sound','in'],['script','Transcript','in'],['camera','Camera video','in'],['slides','Slides','out'],['video','Finished video','out'],['thumb','Thumbnail','out'],['book','Book chapter','out'],['handbook','Handbook','out'],['youtube','YouTube','out'],['shorts','Shorts','out']];
+const S=[['','Still needed'],['doing','Started or draft'],['done','Done'],['no','Not needed']];
+const $=i=>document.getElementById(i),h=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),safe=u=>/^https:\/\/\S+$/i.test(u||'')?u:'';
+let db=null,L={},V={},F=[],now={},view='started',loaded=false,openId='';
+const vk=n=>n.split('.').map(Number);
+const all=()=>[...TOPICS.map(([n,t,c])=>({id:n.replace('.','-'),n,t,c,ch:+n.split('.')[0]})),...Object.entries(L).filter(([,d])=>d.custom).map(([id,d])=>({id,n:d.n||'',t:d.t||'Untitled',c:0,ch:99}))];
+// Every topic already has a drafted chapter; only the 48 core topics have a Handbook entry.
+const get=(x,k)=>L[x.id]?.k?.[k]||{s:k==='book'&&x.ch<99?'doing':k==='handbook'&&x.c?'doing':'',u:''};
+const mark=s=>`<i class="m ${s==='done'||s==='doing'||s==='no'?s:''}">${s==='done'?'✓':s==='no'?'–':''}</i>`;
+const word=s=>(S.find(a=>a[0]===s)||S[0])[1];
+$('hd').innerHTML='<div>Sub-skill</div>'+K.map(([k,n],i)=>`<div${i===3?' class="sp"':''}>${n}</div>`).join('');
+$('chap').innerHTML='<option value="">Every chapter</option>'+CH.map((c,i)=>`<option value="${i}">${i}. ${c}</option>`).join('')+'<option value="99">Other lessons</option>';
+function draw(){
+ const A=all(),x=A.find(a=>a.id===now.id)||A.find(a=>a.n==='1.7');
+ $('nowt').textContent=loaded?x.n+' '+x.t:'Loading…';
+ $('ask').innerHTML=loaded?[['sound','Do we have the sound?'],['script','Do we have the transcript?'],['camera','Do we have the video?']].map(([k,q])=>{const s=get(x,k).s;return `<button data-open="${h(x.id)}" class="${s==='done'?'yes':''}">${q}<small>${s==='done'?'Yes':s==='doing'?'On its way':s==='no'?'Not needed':'Not yet'}</small></button>`}).join(''):'';
+ const n=k=>A.filter(a=>get(a,k).s==='done').length;
+ $('figs').innerHTML=loaded?[[A.filter(a=>get(a,'sound').s==='done').length,'lessons recorded'],[n('video'),'finished videos'],[n('book'),'chapters in Amos’s words'],[n('youtube'),'live on YouTube']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join(''):'';
+ const q=$('q').value.trim().toLowerCase(),c=$('chap').value;
+ const R=A.filter(a=>(q||c!==''||view==='all'||(view==='core'&&a.c)||(view==='started'&&(L[a.id]||a.id===x.id))||(view==='need'&&L[a.id]&&['sound','script','camera'].some(k=>['','doing'].includes(get(a,k).s))))&&(c===''||a.ch==c)&&(!q||(a.n+' '+a.t).toLowerCase().includes(q)));
+ let ch=null,o='';
+ for(const a of loaded?R:[]){
+  if(a.ch!==ch){ch=a.ch;o+=`<div class="ch">${ch===99?'Other lessons':ch+'. '+CH[ch]}</div>`}
+  const d=L[a.id]||{};
+  o+=`<div class="r"><button class="n" data-open="${h(a.id)}"><b>${h(a.n)}</b>${h(a.t)}${d.note?`<small>${h(d.note)}</small>`:''}</button>`+K.map(([k,n],i)=>{const v=get(a,k),u=safe(v.u),l=`${h(a.n)} ${n}: ${word(v.s)}`,b=mark(v.s)+`<em>${n}</em>`,cl='c'+(i===3?' sp':'');return u?`<a class="${cl}" href="${h(u)}" target="_blank" rel="noopener" title="${l}" aria-label="${l}, open file">${b}</a>`:`<button class="${cl}" data-open="${h(a.id)}" title="${l}" aria-label="${l}">${b}</button>`}).join('')+'</div>'}
+ $('rows').innerHTML=o||(loaded?'<p class="empty">Nothing matches. Try All sub-skills or clear the search.</p>':'<p class="empty">Loading the lessons…</p>');
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view&&!q&&c===''));
+ $('files').innerHTML=F.map(f=>`<div><span><a href="${h(safe(f.u)||'#')}" target="_blank" rel="noopener">${h(f.t)}</a><small>${h(f.g)}</small></span><button data-file="${h(f.id)}" aria-label="Change ${h(f.t)}">Change</button></div>`).join('')||'<div>No links yet.</div>';
+}
+function edit(id,draft){
+ const x=all().find(a=>a.id===id);if(!x)return;openId=id;const d=L[id]||{},cu=d.custom;
+ const line=([k,n])=>{const v=get(x,k);return `<label class="f"><span>${n}</span><select id="s-${k}">${S.map(([a,b])=>`<option value="${a}"${a===v.s?' selected':''}>${b}</option>`).join('')}</select><input id="u-${k}" type="url" placeholder="Paste the link to the file" aria-label="Link to ${n}" value="${h(v.u)}"></label>`};
+ $('fm').innerHTML=`<h2 id="dt">${h(x.n)} ${h(x.t)}</h2><div class="g">What comes in</div>${K.slice(0,3).map(line).join('')}<div class="g">What is made</div>${K.slice(3).map(line).join('')}<label class="g" for="note" style="display:block">Note</label><textarea id="note" maxlength="400">${h(d.note)}</textarea><p id="msg" role="alert"></p><div class="act"><button class="go" type="submit">Save</button><button type="button" id="setnow">Make this the current lesson</button><button type="button" id="cl">Close</button>${cu?'<button type="button" id="dl">Remove this sub-skill</button>':''}</div>`;
+ if(draft)for(const [i,v] of draft)if($(i))$(i).value=v;
+ K.forEach(([k])=>$('u-'+k).addEventListener('change',()=>{if(safe($('u-'+k).value.trim())&&!$('s-'+k).value)$('s-'+k).value='done'}));
+ $('cl').onclick=()=>$('dlg').close();
+ $('setnow').onclick=()=>run(()=>db.doc('board/now').set({id}));
+ if(cu){let sure=0;$('dl').onclick=e=>{if(!sure++){e.target.textContent='Tap again to remove';return}run(()=>db.doc('lessons/'+id).delete())}}
+ if(!$('dlg').open)$('dlg').showModal();
+}
+async function run(f,m='msg',g='dlg'){const M=$(m);if(!db){M.textContent='Sign in to Claude to save changes.';return}M.textContent='Saving…';try{await f();$(g).close()}catch(e){M.textContent='That did not save. You may have view-only access. Ask the owner for edit access, then try again.'}}
+$('fm').onsubmit=e=>{e.preventDefault();const id=openId,k={};
+ for(const [a,n] of K){const u=$('u-'+a).value.trim();if(u&&!safe(u)){$('msg').textContent=n+': the link must start with https://';$('u-'+a).focus();return}k[a]={s:$('s-'+a).value,u}}
+ const d=L[id]||{},o={k,note:$('note').value.trim()};if(d.custom)Object.assign(o,{custom:true,n:d.n||'',t:d.t||''});
+ run(()=>db.doc('lessons/'+id).set(o))};
+$('dlg').addEventListener('close',()=>openId='');
+function editFile(id){const f=F.find(a=>a.id===id)||{};$('ff').innerHTML=`<h2 id="ft">${id?'Change this link':'Add a link'}</h2><label class="g" for="f-t">Name</label><input id="f-t" required maxlength="120" style="width:100%" value="${h(f.t)}"><label class="g" for="f-u" style="display:block">Link</label><input id="f-u" type="url" required style="width:100%" value="${h(f.u)}" placeholder="https://"><label class="g" for="f-g" style="display:block">What it is</label><input id="f-g" maxlength="120" style="width:100%" value="${h(f.g)}"><p id="fmsg" role="alert"></p><div class="act"><button class="go" type="submit">Save</button><button type="button" id="fc">Close</button>${id?'<button type="button" id="fd">Remove</button>':''}</div>`;
+ $('fc').onclick=()=>$('fdlg').close();let sure=0;if(id)$('fd').onclick=e=>{if(!sure++){e.target.textContent='Tap again to remove';return}run(()=>db.doc('files/'+id).delete(),'fmsg','fdlg')};
+ $('ff').onsubmit=e=>{e.preventDefault();const u=$('f-u').value.trim();if(!safe(u)){$('fmsg').textContent='The link must start with https://';return}run(()=>db.doc('files/'+(id||'f'+Date.now().toString(36))).set({t:$('f-t').value.trim(),u,g:$('f-g').value.trim(),o:f.o??Date.now()}),'fmsg','fdlg')};$('fdlg').showModal()}
+function addLesson(){$('ff').innerHTML=`<h2 id="ft">Add a sub-skill</h2><label class="g" for="f-n" style="display:block">Number, if it has one</label><input id="f-n" maxlength="12"><label class="g" for="f-t" style="display:block">Name</label><input id="f-t" required maxlength="120" style="width:100%"><p id="fmsg" role="alert"></p><div class="act"><button class="go" type="submit">Add</button><button type="button" id="fc">Close</button></div>`;
+ $('fc').onclick=()=>$('fdlg').close();$('ff').onsubmit=e=>{e.preventDefault();run(()=>db.doc('lessons/x'+Date.now().toString(36)).set({custom:true,n:$('f-n').value.trim(),t:$('f-t').value.trim(),note:'',k:{}}),'fmsg','fdlg')};$('fdlg').showModal()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.open)edit(b.dataset.open);else if(b.dataset.file)editFile(b.dataset.file);else if(b.dataset.v){view=b.dataset.v;$('q').value='';$('chap').value='';keep();draw()}});
+$('addf').onclick=()=>editFile('');$('addl').onclick=addLesson;$('q').oninput=draw;$('chap').onchange=draw;
+const keep=()=>{try{localStorage.setItem('lt-view',view)}catch{}};try{view=localStorage.getItem('lt-view')||view}catch{}
+window.claude?.hot?.snapshot(()=>openId?{id:openId,f:[...$('fm').querySelectorAll('select,input,textarea')].map(e=>[e.id,e.value])}:{});
+let pend=null;const back=d=>{pend=d?.id?d:null;if(pend&&loaded){edit(pend.id,pend.f);pend=null}};
+if(window.claude?.hot?.ready)window.claude.hot.ready(back);
+draw();
+(async()=>{
+ const t=setTimeout(()=>{if(!loaded)$('stat').textContent='Still loading. If nothing appears, check that you are signed in to Claude, then reload.'},10000);
+ db=await (window.claude?.use?.('db')??null);
+ if(!db){clearTimeout(t);loaded=true;$('stat').textContent='Sign in to Claude to see and change the saved status.';draw();return}
+ const bad=()=>{clearTimeout(t);$('stat').textContent='The saved status could not be loaded. Reload the page to try again.'};
+ db.collection('lessons').onSnapshot(s=>{clearTimeout(t);L=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));loaded=true;$('stat').textContent='';draw();if(pend){edit(pend.id,pend.f);pend=null}},bad);
+ db.collection('files').onSnapshot(s=>{F=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.o||0)-(b.o||0));draw()},bad);
+ db.doc('board/now').onSnapshot(s=>{now=s.exists?s.data():{};draw()},bad);
+})();
+}
+</script></body></html>

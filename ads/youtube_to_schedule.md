@@ -67,22 +67,25 @@ Open the link, check the video, press **Schedule**. Times are US Eastern.
 
 ## Monday 4 January
 
-- [ ] 10 AM: **Whole Numbers, Lesson 1.2, Adding and Subtracting** · saved as a draft in Posty (open the calendar on 4 January and press Schedule)
+- [ ] 10 AM: **Whole Numbers, Lesson 1.2, Adding and Subtracting** · [open in Posty](https://posty.hu/studio?group=5f627057-1aa1-4c87-8e8d-f72d2136510b)
 - [ ] 12 PM: Factor tree vs ladder · [open in Posty](https://posty.hu/studio?group=5205cc57-4eb5-4da2-b325-4aa8c36d650c)
 - [ ] 4 PM: Schools invitation · [open in Posty](https://posty.hu/studio?group=c1132f50-1bff-4226-a268-2d5b511065e6)
 
 ## Tuesday 5 January
 
+- [ ] 10 AM: **Whole Numbers, Lesson 1.3, Multiplying and Dividing** · [open in Posty](https://posty.hu/studio?group=64ea72e6-8fda-4be0-a460-13c491a94f7a)
 - [ ] 12 PM: Prime factorize 100 · [open in Posty](https://posty.hu/studio?group=bbedbb03-534e-4942-87c4-066350d4363b)
 - [ ] 4 PM: GCF of 18 and 24 · [open in Posty](https://posty.hu/studio?group=c9f77686-3f71-4a0b-8e54-5de9d86da2a6)
 
 ## Wednesday 6 January
 
+- [ ] 10 AM: **Whole Numbers, Lesson 1.4, Prime Factorization** · [open in Posty](https://posty.hu/studio?group=92d34608-87da-4e2b-acc7-31481cb38866)
 - [ ] 12 PM: LCM of 18 and 24 · [open in Posty](https://posty.hu/studio?group=c46fa4a2-8fb5-4c08-a225-acd89a443c84)
 - [ ] 4 PM: What gives me permission? · [open in Posty](https://posty.hu/studio?group=ee54e09e-ebf7-4856-837f-7b8b011ff64b)
 
 ## Thursday 7 January
 
+- [ ] 10 AM: **Whole Numbers, Lesson 1.5, Order of Operations** · [open in Posty](https://posty.hu/studio?group=efabd7bb-df9a-4a48-864f-ebcf13468f0d)
 - [ ] 12 PM: PEMDAS vs BODMAS · [open in Posty](https://posty.hu/studio?group=a9934405-16e3-4dae-b4d2-b6a2cbb33933)
 - [ ] 4 PM: 6 + 3 × 4 · [open in Posty](https://posty.hu/studio?group=440c5550-bad1-43eb-b439-c0de904054a5)
 
