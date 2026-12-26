@@ -99,7 +99,7 @@ K=[
 ('closed under division, if we never',lambda c:c=={}.get(0,'the nonzero rational numbers') and (sqrt(2)/sqrt(2))==1),
 ('which number must be odd',lambda c:all(val(c).subs(n,u)%2==1 for u in range(-4,5))),
 (r'\sqrt[3]{x^5}',near(x**Rational(5,3))),(r'Simplify $\sqrt{x^2}$',lambda c:r'\pm' not in c and all(val(c).subs(x,u)==sqrt(S(u)**2) for u in(-3,4))),
-(r'a real number? {02-99}',lambda c:{r'$\sqrt[4]{-16}$':(-16,4),r'$\sqrt[3]{-8}$':(-8,3),r'$-\sqrt{16}$':(16,2),r'$\sqrt[5]{-1}$':(-1,5)}[c][0]<0 and {r'$\sqrt[4]{-16}$':4,r'$\sqrt[3]{-8}$':3,r'$-\sqrt{16}$':2,r'$\sqrt[5]{-1}$':5}[c]%2==0),
+(r'a real number? {02-99}',lambda c:{r'$\sqrt[4]{-16}$':(-16,4),r'$\sqrt[3]{-8}$':(-8,3),r'$-\sqrt{16}$':(16,2),r'$\sqrt[5]{-1}$':(-1,5),r'$-\sqrt[4]{16}$':(16,4)}[c][0]<0 and {r'$\sqrt[4]{-16}$':4,r'$\sqrt[3]{-8}$':3,r'$-\sqrt{16}$':2,r'$\sqrt[5]{-1}$':5,r'$-\sqrt[4]{16}$':4}[c]%2==0),
 (r'Solve $A=\frac12h(b+c)$',lambda c:abs(N(eval(re.sub(r'^b=','',c.strip('$')).replace(r'\frac{2A}{h}','(2*A/h)').replace(r'\frac{A}{2h}','(A/2/h)').replace(r'\frac{2A-c}{h}','((2*A-c)/h)').replace('2A','2*A'),{'A':Rational(1,2)*7*(5+3),'h':7,'c':3})-5))<1e-9),
 ('Solve $|x-4|<3$',SET(lambda u:abs(u-4)<3)),('distance from 5 is at most 2',ABS(lambda u:3<=u<=7)),
 ('$-3-5i$ in the complex plane',VAL((-3,-5))),
@@ -147,7 +147,7 @@ K=[
 ('possible rational zero of $2x^3-3x+5$',lambda c:abs(val(c)) not in {Rational(u,v) for u in(1,5) for v in(1,2)}),
 ('have a hole?',lambda c:[S(q) for q in re.findall(r'=(-?\d+)',c)]==[q for q in(1,6,-3) if not real((x-1)*(x+3)/((x-1)*(x-6)))(q) and abs(limit((x+3)/(x-6),x,q))<oo] or (c=='at $x=1$' and limit((x+3)/(x-6),x,1)==-Rational(4,5))),
 # ---- 11-99
-(r'Expand $\log\dfrac{x^3}{y}$',lambda c:abs(eval(c.strip('$').replace(r'\dfrac{3\log x}{\log y}','3*LX/LY').replace('3(','3*(').replace(r'\log x','LX').replace(r'\log y','LY').replace('3LX','3*LX'),{'LX':math.log10(7),'LY':math.log10(3)})-math.log10(343/3))<1e-9),
+(r'Expand $\log\dfrac{x^3}{y}$',lambda c:abs(eval(c.strip('$').replace(r'\dfrac{3\log x}{\log y}','3*LX/LY').replace('3(','3*(').replace(r'\log 3x','math.log10(21)').replace(r'\log x','LX').replace(r'\log y','LY').replace('3LX','3*LX'),{'math':math,'LX':math.log10(7),'LY':math.log10(3)})-math.log10(343/3))<1e-9),
 ('Solve $5^x=12$',lambda c:abs(N(5**val(c))-12)<1e-9),('Solve $e^{2x}=7$',lambda c:abs(N(exp(2*val(c)))-7)<1e-9),
 ('range of $y=3^x-2$',RNG(3**X-2)),(r'domain of $y=\ln(2x-6)$',DOM(log(2*x-6))),
 ('$y=b^x$ for every',lambda c:all(S(u)**val(c)[0]==val(c)[1] for u in(2,3,Rational(1,2)))),
@@ -155,8 +155,8 @@ K=[
 # ---- tests
 ('Which number is rational?',lambda c:(lambda q:nsimplify(q).is_rational is True)(sqrt(Rational(re.search(r'\{([\d.]+)\}',c)[1])) if re.search(r'sqrt\{[\d.]+\}',c) else val(c))),
 (r'$-\frac{12}{4}$ belong',SAY('the integers')),('$(5+x)+y=5+(x+y)$',SAY('associative')),
-(r'2\ln x-\ln(x+1)',lambda c:abs({r'$\ln\dfrac{x^2}{x+1}$':math.log(9/4),r'$\ln\dfrac{2x}{x+1}$':math.log(6/4),r'$\dfrac{\ln x^2}{\ln(x+1)}$':math.log(9)/math.log(4),r'$\ln(x^2-x-1)$':math.log(5)}[c]-(2*math.log(3)-math.log(4)))<1e-12),
-('Solve $x^2-2x>15$',SET(lambda u:u*u-2*u>15)),('give $y$ as a function of $x$',lambda c:{'$x=y^2$':lambda u,v:u==v*v,'$y=x^2$':lambda u,v:v==u*u,'$y=|x|$':lambda u,v:v==abs(u),'$x+y=1$':lambda u,v:u+v==1}[c](4,2) and {'$x=y^2$':1}.get(c,0)==1),
+(r'2\ln x-\ln(x+1)',lambda c:abs({r'$\ln\dfrac{x^2}{x+1}$':math.log(9/4),r'$\ln\dfrac{2x}{x+1}$':math.log(6/4),r'$\dfrac{\ln x^2}{\ln(x+1)}$':math.log(9)/math.log(4),r'$\ln(x^2-x-1)$':math.log(5),r'$2\ln\dfrac{x}{x+1}$':2*math.log(3/4)}[c]-(2*math.log(3)-math.log(4)))<1e-12),
+('Solve $x^2-2x>15$',SET(lambda u:u*u-2*u>15)),('give $y$ as a function of $x$',lambda c:{'$x=y^2$':lambda u,v:u==v*v,'$y=x^2$':lambda u,v:v==u*u,'$y=|x|$':lambda u,v:v==abs(u),'$x+y=1$':lambda u,v:u+v==1,'$y=x^3$':lambda u,v:v==u**3}[c](4,2) and {'$x=y^2$':1}.get(c,0)==1),
 (r'\dfrac{\sqrt{x+3}}{x-1}',DOM(sqrt(x+3)/(x-1))),(r'reflected over the $x$-axis and then moved up 3',near(-sqrt(x)+3)),
 ('$y=ax^5+',lambda c:c=='negative' and limit(-x**5,x,-oo)==oo),
 ('has zeros $-2$, $1$ and $1$',lambda c:roots(expand(val(c)),x)=={-2:1,1:2}),

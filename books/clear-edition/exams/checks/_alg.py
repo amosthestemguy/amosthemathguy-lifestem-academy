@@ -1,6 +1,6 @@
 """Shared tool for the College Algebra checks (exams/algebra, exams/books/clep-college-algebra/tests.tex).
 Every problem is listed once with a value v computed from the problem itself.
-  M(question, right, [wrong, wrong, wrong], v, why)   four-choice question     P(question, answer, v)   open question
+  M(question, right, [wrong, wrong, wrong], v, why)   four-choice question (four wrong choices: a five-choice question, as on the CLEP exam)     P(question, answer, v)   open question
 v is a sympy value, set, tuple or list (the printed answer is read back from LaTeX and compared, and the wrong choices must differ),
 or True (an assertion worked out in Python), or 'hand' (an idea or picture answer, solved again by hand).
 finish(FILE): checks the values and that the .tex holds exactly these problems.  `python3 exams/checks/NAME.py write` writes them into the .tex."""
@@ -113,22 +113,22 @@ def chk(q,s,v,wrong=()):
             if lhs[i] and lhs[j] and lhs[i][1]!=lhs[j][1]:continue
             if vs[i] is not None and vs[j] is not None and same(vs[i],vs[j]):say('two equal choices',q,i,j)
 def M(q,right,wrong,v,why='',topic=''):
-    assert len(set([right]+wrong))==4,q
+    assert len(wrong) in(3,4) and len(set([right]+wrong))==1+len(wrong),q
     chk(q,right,v,wrong);L.append((q,right,wrong,why,topic))
 def P(q,ans,v,topic=''):chk(q,ans,v);L.append((q,ans,None,'',topic))
 def T(topic,q,right,wrong,v,why=''):M(q,right,wrong,v,why,topic)
 def lay(items,seed,cmd):
-    R=random.Random(seed);nm=sum(1 for q in items if q[2]);lt=[]
+    R=random.Random(seed);W=[q[2] for q in items if q[2]];nm=len(W);lt=[];AZ='ABCDE'[:1+len(W[0])] if W else '';assert all(len(w)==len(W[0]) for w in W)
     while len(lt)<nm:
-        b4=list('ABCD');R.shuffle(b4)
+        b4=list(AZ);R.shuffle(b4)
         if lt and lt[-1]==b4[0]:continue
         lt+=b4
     o=[];g=0
     for q,s,w,why,tp in items:
         if w is None:an=s;Q=q
         else:
-            l=lt[g];g+=1;w=w[:];R.shuffle(w);w.insert('ABCD'.index(l),s)
-            Q=q+('\\rule[-11pt]{0pt}{0pt}' if 'dfrac' in q[-45:] or 'cases' in q[-60:] else '\\rule[-5pt]{0pt}{0pt}')+' \\opts'+''.join('{%s}'%u for u in w);an=l+(('. ' if cmd=='q' else ': ')+why if why else '')
+            l=lt[g];g+=1;w=w[:];R.shuffle(w);w.insert(AZ.index(l),s)
+            Q=q+('\\rule[-11pt]{0pt}{0pt}' if 'dfrac' in q[-45:] or 'cases' in q[-60:] else '\\rule[-5pt]{0pt}{0pt}')+(' \\optsv' if len(AZ)==5 else ' \\opts')+''.join('{%s}'%u for u in w);an=l+(('. ' if cmd=='q' else ': ')+why if why else '')
         o.append(f'\\q{{{tp}}}{{{Q}}}{{{an}}}' if cmd=='q' else f'\\pr{{{Q}}}{{{an}}}')
     return o
 def bars(s):
@@ -154,4 +154,4 @@ def finish(file,seed=1,cols=2):
     new=bars(new)
     if sys.argv[1:]==['write']:open(f,'w').write(new)
     elif open(f).read()!=new:say(file,'is not the same as this list')
-    nm=[q for q in L if q[2]];print(file,len(L),'problems,',len(nm),'four-choice,',bad,'problems found' if bad else 'mistakes: all right');sys.exit(bool(bad))
+    nm=[q for q in L if q[2]];print(file,len(L),'problems,',len(nm),'five-choice,' if nm and len(nm[0][2])==4 else 'four-choice,',bad,'problems found' if bad else 'mistakes: all right');sys.exit(bool(bad))

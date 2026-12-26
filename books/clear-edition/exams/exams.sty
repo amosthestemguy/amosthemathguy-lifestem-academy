@@ -6,6 +6,10 @@
 \providecommand{\fs}{\rule[-10pt]{0pt}{27pt}}\providecommand{\inb}[1]{_{\text{#1}}}
 \definecolor{c15}{HTML}{5B6B1F}\newcommand{\srcbook}{}\newcommand{\srcnum}{}
 \IfFileExists{vol3/geotools.tex}{\input{vol3/geotools}}{}
+% five choices, for CLEP exams whose questions have five: \optsv short choices in a row (as \opts), \optlv long ones stacked (as \optl)
+\newcommand{\optsv}[5]{\par\vspace{2pt}\hspace*{1.9em}\begin{minipage}{\dimexpr\linewidth-1.9em}\raggedright\linespread{1.25}\selectfont\mbox{\textsf{A}~~#1}\quad\allowbreak\mbox{\textsf{B}~~#2}\quad\allowbreak\mbox{\textsf{C}~~#3}\quad\allowbreak\mbox{\textsf{D}~~#4}\quad\allowbreak\mbox{\textsf{E}~~#5}\end{minipage}}
+\newcommand{\optrv}[2]{\par\noindent\hangindent=1.35em\hangafter=1\makebox[1.35em][l]{\textsf{#1}}\ignorespaces#2}
+\newcommand{\optlv}[5]{\par\vspace{3pt}\hspace*{1.9em}\begin{minipage}{\dimexpr\linewidth-1.9em}\raggedright\setlength{\parskip}{1.5pt}\linespread{1.12}\selectfont\optrv{A}{#1}\optrv{B}{#2}\optrv{C}{#3}\optrv{D}{#4}\optrv{E}{#5}\end{minipage}}
 \newcommand{\fronthead}[1]{\clearpage\renewcommand{\topicname}{#1}{\sffamily\bfseries\LARGE\color{navy}#1\par}\vspace{3pt}{\color{navy}\hrule height 1.2pt}\vspace{10pt}}
 \newcommand{\fsub}[1]{\par\vspace{10pt}{\sffamily\bfseries\large\color{orange}#1\par}\vspace{2pt}}
 % \examcover{brand}{title}{subtitle}{counts}{n/icon list}
