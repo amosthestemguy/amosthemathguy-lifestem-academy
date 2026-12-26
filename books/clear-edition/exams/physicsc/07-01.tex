@@ -1,0 +1,92 @@
+\input{exams/physicsc/pc}
+\topic{7.1}{Simple Harmonic Motion and Its Period}
+
+\begin{definitions}
+\defn{Restoring force}{A force that always points back to the equilibrium position.}{}
+\defn{Simple harmonic motion (SHM)}{Motion with $F=-kx$, so that $a=-\omega^2x$.}{}
+\defn{Period}{$T$, the time for one full back-and-forth trip.}{}
+\defn{Frequency}{$f=\dfrac1T$, the number of trips each second, in hertz (Hz).}{}
+\defn{Angular frequency}{$\omega=2\pi f=\dfrac{2\pi}{T}$, in rad/s.}{}
+\end{definitions}
+
+\key{If the second law gives $\displaystyle\frac{d^2x}{dt^2}=-(\text{number})\,x$, the motion is simple harmonic and the number is $\omega^2$. For a mass on a spring: $\omega=\sqrt{\dfrac km}$ and $T=2\pi\sqrt{\dfrac mk}$. The period does not depend on how far you pull.}
+
+\skill{A mass on a spring}
+\fx{A 0.50~kg block on a smooth table is joined to a spring with $k=200$ N/m. Show that the motion is simple harmonic. Find $\omega$, $T$ and $f$.}{
+-kx=m\frac{d^2x}{dt^2} & \dr The spring force is the net force. \lw\\
+\frac{d^2x}{dt^2}=-\frac km\,x & \sv The form $a=-\omega^2x$\\
+\omega=\sqrt{\frac km}=20\un{rad/s} & \nm\\
+T=\frac{2\pi}{\omega}=0.31\un{s} & \\
+f=\frac1T=3.2\un{Hz} & \\
+m\to\infty:\ T\to\infty & \ck A heavy block is slow. A stiff spring is quick.}{\begin{tikzpicture}[scale=.9]\grd{0}{4}{0}\fill[pattern=north east lines,pattern color=side](-.15,0)rectangle(0,1);\draw[ln](0,0)--(0,1);\draw[spr](0,.4)--(2.4,.4);\draw[bk](2.4,0)rectangle(3.2,.8);\draw[F](2.4,.6)--(1.5,.6);\node[lb] at (1.8,.88){$-kx$};\draw[ld,dashed](1.7,-.7)--(1.7,.1);\draw[dm](1.7,-.5)--(2.8,-.5);\node[lb] at (2.25,-.75){$x$};\end{tikzpicture}}
+%! 20 ~ 20; 0.31 ~ 2*pi/20; 3.2 ~ 20/(2*pi)
+\ex{A block on a spring has $T=0.80$ s. A second block of 3 times the mass is used. Find the new period.}{
+T\propto\sqrt m & From $T=2\pi\sqrt{m/k}$\\
+T=0.80\sqrt3=1.4\un{s} & Not 3 times}
+%! 1.4 ~ .8*sqrt(3)
+\fx{A mass $m$ hangs from a vertical spring. Show that gravity does not change the period.}{
+kd=mg & At equilibrium the spring is stretched by $d$.\\
+ma=mg-k(d+y) & $y$ is measured down from equilibrium.\\
+ma=-ky & $mg$ and $kd$ cancel.\\
+\omega=\sqrt{\frac km} & The same as on a table\\
+\frac km=\frac gd:\ T=2\pi\sqrt{\frac dg} & \ck You can find $T$ from the stretch alone.}{\begin{tikzpicture}[scale=.85]\fill[pattern=north east lines,pattern color=side](-.6,2.8)rectangle(2.6,2.95);\draw[ln](-.6,2.8)--(2.6,2.8);\draw[spr](0,2.8)--(0,1.7);\draw[spr](1.8,2.8)--(1.8,.9);\draw[bk](1.5,.4)rectangle(2.1,.9);\draw[ld,dashed](-.2,1.7)--(1.3,1.7)(.7,.9)--(1.5,.9);\draw[dm](.9,1.7)--(.9,.9);\node[lb,left] at (.85,1.3){$d$};\end{tikzpicture}}
+\ex{A mass stretches a spring by 0.10~m when it hangs at rest. Find its period when it moves up and down.}{
+T=2\pi\sqrt{\frac{0.10}{10}}=0.63\un{s} & You need neither $m$ nor $k$.}
+%! 0.63 ~ .2*pi
+
+\skill{Springs together}
+\ex{A mass $m$ is held by two springs $k_1$ and $k_2$, one on each side. Find $\omega$.}{
+F=-k_1x-k_2x & If one is stretched, the other is pressed. Both push back.\\
+\omega=\sqrt{\frac{k_1+k_2}{m}} & Like springs side by side}
+\ex{A spring ($k$) is cut into two equal halves. One half holds the same mass. How does $T$ change?}{
+k'=2k & Half the length stretches half as much for the same force.\\
+T'=\frac{T}{\sqrt2} & }
+
+\skill{Find SHM in new places}
+\ex{A block of wood (mass $m$, area $A$) floats in water with density $\rho$. It is pushed down by $y$ and let go. Find $\omega$.}{
+F=-\rho gA\,y & The extra push of the water: weight of the extra water moved\\
+\frac{d^2y}{dt^2}=-\frac{\rho gA}{m}y & The form $a=-\omega^2y$\\
+\omega=\sqrt{\frac{\rho gA}{m}} & }
+\ex{A stone falls through a tunnel along a diameter of a uniform planet. Show that its motion is SHM and find the period for the Earth.}{
+F=-\frac{GMm}{R^3}\,r & Lesson 2.5: inside, the force grows with $r$.\\
+\omega=\sqrt{\frac{GM}{R^3}} & \\
+T=2\pi\sqrt{\frac{R^3}{GM}}=5060\un{s} & About 84 minutes, the period of a satellite at ground level}
+%! 5060 ~ 2*pi*sqrt(RE**3/(G*ME)); 84 ~~ 2*pi*sqrt(RE**3/(G*ME))/60
+\wx{Is this SHM? (a) $F=-5x^3$, (b) $F=-5(x-2)$, (c) a ball that bounces on the floor.}{
+(a) No. & The force must be proportional to the distance.\\
+(b) Yes, about $x=2$. & Let $u=x-2$. Then $F=-5u$.\\
+(c) No. & Gravity is constant while the ball is in the air.}
+\fx{(Exam style) A student changes the mass on a spring and measures $T$. The graph of $T^2$ against $m$ has slope 0.79~s\textsuperscript{2}/kg. Find $k$. Why does the line miss the origin?}{
+T^2=\frac{4\pi^2}{k}m & Straight line in $m$\\
+k=\frac{4\pi^2}{0.79} & \\
+=50\un{N/m} & \\
+\text{the spring has mass} & Part of the spring moves too. The line is $T^2=\frac{4\pi^2}{k}(m+m_0)$.}{\gr[xmin=0,xmax=.68,ymin=0,ymax=.6,xtick={.2,.4,.6},ytick={.2,.4}]{$m$ (kg)}{$T^2$ (s\textsuperscript{2})}{\addplot[navy,domain=0:.64]{.79*x+.04};\addplot[only marks,mark=*,mark size=1.4pt,orange]coordinates{(.1,.12)(.2,.2)(.3,.275)(.4,.36)(.5,.435)(.6,.51)};}}
+%! 50 ~ 4*pi**2/.79
+
+\world{Astronaut's scale}{woman-astronaut}{In orbit a normal scale does not work. An astronaut sits in a chair on springs ($k=600$ N/m). The empty chair (12~kg) with the astronaut has a period of 2.1~s. Find the astronaut's mass.}{$m=\frac{kT^2}{4\pi^2}=67$ kg in total, so the astronaut has 55~kg.}
+%! 67 ~~ 600*2.1**2/(4*pi**2); 55 ~~ 600*2.1**2/(4*pi**2)-12
+\storynote{In the 1580s Galileo noticed that the period of a swinging weight hardly depends on the size of its swing. In 1673 Christiaan Huygens explained this kind of motion in his book on clocks.}{Quartz watches count a crystal that vibrates 32\,768 times each second.}
+
+\begin{practice}
+\pr{Find $T$ for $m=2.0$ kg and $k=50$ N/m.}{1.3~s}
+\pr{Find $\omega$ for $m=0.25$ kg and $k=100$ N/m.}{20~rad/s}
+\pr{A swing makes 15 trips in 45~s. Find $T$ and $f$.}{3.0~s and 0.33~Hz}
+\pr{A 1.0~kg mass has $T=0.50$ s. Find $k$.}{158~N/m}
+\pr{$a=-36x$. Find $\omega$ and $T$.}{6.0~rad/s and 1.0~s}
+\pr{A mass stretches a spring by 0.40~m at rest. Find $T$ for up-and-down motion.}{1.3~s}
+\pr{$T=1.2$ s with mass $m$. Find $T$ with mass $4m$.}{2.4~s}
+\pr{Find the net force on a 0.20~kg mass with $\omega=10$ rad/s at $x=0.050$ m.}{$-1.0$ N}
+\pr{Two springs of 80~N/m and 120~N/m hold a 2.0~kg block, one on each side. Find $\omega$.}{10~rad/s}
+\pr{Four equal springs of 20\,000~N/m carry a 1000~kg car. Find the frequency of its bounce.}{1.4~Hz}
+\pr{A particle has $U=8x^2$ (J) and $m=1.0$ kg. Find $\omega$.}{4.0~rad/s}
+%! 1.3 ~ 2*pi*.2; 20 ~ 20; 3.0 ~ 3; 0.33 ~ 1/3; 158 ~ 16*pi**2; 6.0 ~ 6; 1.0 ~ 2*pi/6; 1.3 ~ 2*pi*.2; 2.4 ~ 2.4; -1.0 ~ -1; 10 ~ 10; 1.4 ~ sqrt(80)/(2*pi); 4.0 ~ 4
+\pr{The period of a mass on a spring does \emph{not} depend on \opts{how far it is pulled}{the mass and the spring constant}{the spring constant}{the mass}}{A}
+\pr{A spring clock and its mass are taken to the Moon. The period \opts{becomes infinite}{falls}{stays the same}{grows}}{C. $T=2\pi\sqrt{m/k}$ has no $g$.}
+\pr{In SHM the acceleration is greatest \opts{at equilibrium}{halfway}{nowhere: it is constant}{at the turning points}}{D}
+\pr{To double the frequency of a mass on a spring, the mass must be \opts{4 times as great}{one fourth as great}{twice as great}{half as great}}{B}
+\pr{Which equation describes SHM? \opts{$\frac{d^2x}{dt^2}=-9x$}{$\frac{d^2x}{dt^2}=-9$}{$\frac{d^2x}{dt^2}=9x$}{$\frac{dx}{dt}=-9x$}}{A}
+\pr{For $\frac{d^2x}{dt^2}=-9x$ the period is \opts{$\frac{2\pi}{9}$ s}{$6\pi$ s}{3~s}{$\frac{2\pi}{3}$ s}}{D}
+\pr{Two equal springs in a line hold mass $m$. Compared with one spring, $T$ is \opts{the same}{$\sqrt2$ times as long}{2 times as long}{$\frac{1}{\sqrt2}$ as long}}{B. $k'=\frac k2$.}
+\pr{Near a minimum of $U(x)$ at $x_0$, a particle moves with SHM. The effective $k$ is \opts{$-U''(x_0)$}{$U(x_0)$}{$U''(x_0)$}{$U'(x_0)$}}{C. $U\approx U_0+\frac12U''(x_0)(x-x_0)^2$.}
+\pr{The slope of a graph of force against $x$ for a mass on a spring is \opts{$-\frac km$}{$k$}{$-k$}{$\frac1k$}}{C}
+\end{practice}

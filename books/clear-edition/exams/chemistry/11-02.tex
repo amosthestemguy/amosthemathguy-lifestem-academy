@@ -1,0 +1,84 @@
+\input{exams/chemistry/macros}
+\topic{11.2}{Measurement, Error and Experiments}
+
+\begin{definitions}
+\defn{Accurate}{Close to the true value.}{}
+\defn{Precise}{Repeated values are close to each other.}{}
+\defn{Significant figures}{All the digits that are measured, with one that is estimated.}{}
+\defn{Systematic error}{An error that pushes every result the same way.}{}
+\defn{Random error}{Small changes up and down that you cannot control. A mean of many trials makes it smaller.}{}
+\end{definitions}
+
+\key{Multiply or divide: keep the \textbf{fewest significant figures}. \; Add or subtract: keep the \textbf{fewest decimal places}.\\
+percent error $=\dfrac{|\text{measured}-\text{true}|}{\text{true}}\times100\%$}
+
+\skill{Accurate or precise?}
+\exwfig{The dots are the results of four tests. Describe A, B and C.}{
+A: accurate and precise & Near the center and near each other\\
+B: precise, not accurate & Near each other but off to one side: a systematic error\\
+C: not precise & Spread out: random error}{\begin{tikzpicture}[font=\scriptsize]\foreach \x/\L in {0/A,1.8/B,3.6/C} {\foreach \r in {.75,.5,.25} \draw[navy] (\x,0) circle(\r);\node at (\x,-1){\L};}\foreach \p in {(.05,.08),(-.08,.02),(.03,-.1),(.13,-.02),(2.2,.42),(2.28,.35),(2.17,.32),(2.27,.47),(3.15,.4),(4.1,.2),(3.7,-.55),(3.3,-.3)} \fill[orange] \p circle(.055);\end{tikzpicture}}
+
+\skill{Significant figures}
+\exw{How many significant figures have 0.00450, 1200. and 60.03?}{
+0.00450: 3 & Zeros at the start do not count. A zero at the end after the point does.\\
+1200.: 4 & The point shows that the zeros were measured. Without it, 1200 has 2.\\
+60.03: 4 & Zeros between digits count.}
+\ex{Find the density of 12.65 g of a solid with a volume of 4.7 mL.}{
+D=\cf{12.65\un{g}}{4.7\un{mL}}=2.7\un{g/mL} & 4.7 has 2 significant figures, so the answer has 2.}
+\ex{Add 25.1 g, 3.456 g and 0.02 g.}{
+25.1+3.456+0.02=28.576\to28.6\un{g} & 25.1 has one decimal place, so the sum has one.}
+
+\skill{Glassware}
+\exw{25 mL is measured in a beaker, a graduated cylinder and a pipet. How do you write each?}{
+Beaker: 25 mL & Marks every 10 or 25 mL\\
+Cylinder: 25.0 mL & Marks every 1 mL. Estimate one more digit.\\
+Pipet or buret: 25.00 mL & Good to 0.01 or 0.02 mL}
+\ex{A buret reads 2.35 mL at the start and 27.10 mL at the end. Find the volume used.}{
+27.10-2.35=24.75\un{mL} & A buret is read from the top down, so subtract.}
+
+\skill{Find the effect of an error}
+\ex{A student finds 60.8 g/mol for a gas. The true value is 58.12 g/mol. Find the percent error.}{
+\cf{|60.8-58.12|}{58.12}\times100\%=4.6\% & Use the true value in the bottom.}
+\exw{A solid is weighed while it is still wet. Is the calculated percent yield too high or too low?}{
+Too high & Water adds mass, so the product seems to be more. Dry it, weigh it, and repeat until the mass does not change.}
+\exw{(Exam style) A buret is washed with water but not with the \ce{NaOH} solution. What happens to the calculated acid concentration?}{
+The \ce{NaOH} is a little diluted. & Water stays inside the buret.\\
+More volume is needed. & So the moles of \ce{NaOH} seem larger.\\
+The result is too high. & Go step by step from the error to the answer.}
+
+\skill{Plan and read an experiment}
+\exw{You test how temperature changes the rate of a reaction. What do you change, measure, and keep the same?}{
+Change only the temperature. & The \emph{independent} variable, on the $x$ axis\\
+Measure the time or rate. & The \emph{dependent} variable, on the $y$ axis\\
+Keep the same: concentration, volume, solid size & If two things change, you do not know which one was the cause.}
+\exwfig{(Exam style) The graph shows mass against volume for one metal. What metal is it?}{
+Slope $=\cf{\text{27.0 g}}{\text{10.0 mL}}=2.70$ g/mL & Use two points on the line, not the data points.\\
+Aluminum & Its density is 2.70 g/mL. The line uses all the data, so random errors become smaller.}{\begin{tikzpicture}\begin{axis}[width=5.8cm,height=4.7cm,axis lines=left,xmin=0,xmax=11,ymin=0,ymax=31,xtick={0,5,10},ytick={0,13.5,27},xlabel={volume (mL)},ylabel={mass (g)},label style={font=\scriptsize},tick label style={font=\scriptsize}]\addplot[navy,thick,domain=0:10.8]{2.7*x};\addplot[only marks,mark=*,mark size=1.6pt,orange] coordinates{(2,5.8)(4,10.4)(6,16.6)(8,21.1)(9,24.8)};\draw[densely dashed,side] (axis cs:10,0)--(axis cs:10,27)--(axis cs:0,27);\end{axis}\end{tikzpicture}}
+
+\world{Gold in the market of Dubai}{gem-stone}{A ring has a mass of 9.65 g. It moves the water in a cylinder from 20.0 to 20.5 mL. Pure gold has 19.3 g/mL. Can this test prove that the ring is pure gold?}{$9.65\div0.5=19.3$, but 0.5 mL has only one significant figure. The density is $2\ten{1}$ g/mL, so the test is too rough. A more exact way to measure the volume is needed.}
+\storynote{Antoine and Marie-Anne Lavoisier used a very good balance in Paris in the 1770s and 1780s. They weighed everything before and after a reaction. This showed that mass is not lost. Marie-Anne drew the equipment and wrote the notes.}{Every medicine is made with careful limits on the error of its mass.}
+
+\begin{practice}
+\pr{How many significant figures has 0.0307?}{3}
+\pr{How many significant figures has 5.200?}{4}
+\pr{Multiply $3.24\times1.5$ with correct significant figures.}{4.9}
+\pr{Add $12.5+1.27$ with correct decimal places.}{13.8}
+\pr{Divide 45.00 g by 5.00 mL.}{9.00 g/mL}
+\pr{A buret reads 0.50 mL, then 18.32 mL. Find the volume used.}{17.82 mL}
+\pr{Measured 9.6, true 10.0. Find the percent error.}{4\%}
+\pr{Find the mean of 24.31, 24.28 and 24.34 mL.}{24.31 mL}
+\pr{Results of 5.01, 5.02 and 5.01 g. The true value is 4.50 g. Are they accurate? Precise?}{precise, not accurate}
+\pr{A balance always shows 0.10 g too much. What kind of error is it?}{systematic}
+\pr{A crucible has mass 30.12 g. With solid it has 32.57 g. Find the mass of the solid.}{2.45 g}
+\pr{In a test of concentration on rate, which variable goes on the $x$ axis?}{concentration}
+\pr{Which is read to 0.01 mL? \opts{250 mL graduated cylinder}{buret}{conical flask}{beaker}}{B}
+\pr{Which number has 3 significant figures? \opts{0.0250}{2.500}{0.025}{1.0250}}{A}
+\pr{$6.02\times2.0=$ \opts{12.0}{10}{12.04}{12}}{D: 2.0 has 2 significant figures}
+\pr{More trials make which error smaller in the mean? \opts{systematic}{both}{random}{neither}}{C}
+\pr{A titration goes past the end point. The volume of base is \opts{zero}{too small}{too large}{correct}}{C}
+\pr{Some solid product stays on the filter paper. The percent yield is \opts{over 100\%}{too low}{too high}{correct}}{B}
+\pr{A hydrate is not heated long enough. The calculated amount of water is \opts{correct}{too high}{zero}{too low}}{D: some water is still inside}
+\pr{A good control experiment \optsl{changes nothing but the one thing tested}{has no measurements}{uses only one trial}{changes two things at once}}{A}
+\pr{In a calorimeter some heat goes to the room. The calculated $|\Delta H|$ is \opts{correct}{negative}{too large}{too small}}{D}
+\pr{The slope of a graph of mass (g) against volume (mL) has the unit \opts{no unit}{mL/g}{g/mL}{g\,mL}}{C}
+\end{practice}

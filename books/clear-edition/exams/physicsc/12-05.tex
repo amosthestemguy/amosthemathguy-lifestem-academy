@@ -1,0 +1,90 @@
+\input{exams/physicsc/pc}
+\topic{12.5}{Ampere's Law}
+
+\begin{definitions}
+\defn{Ampere's law}{$\displaystyle\oint\V B\cdot d\V\ell=\mu_0I\inb{in}$: add $\V B$ along a closed path; the result depends only on the current through the path.}{}
+\defn{Amperian loop}{A closed path that you choose, so that $B$ is constant on it or at $90^\circ$ to it.}{}
+\defn{Solenoid}{A long coil with $n$ turns for each meter.}{}
+\end{definitions}
+
+\key{Ampere's law is always true. It gives $B$ quickly only with much symmetry: long wires, long cables, wide sheets, long solenoids and toroids. Long wire: $B=\dfrac{\mu_0I}{2\pi r}$. Long solenoid: $B=\mu_0nI$ inside, about 0 outside.}
+
+\skill{Wires and cables}
+\fx{Use Ampere's law for a long thin wire.}{
+\oint\V B\cdot d\V\ell=B(2\pi r) & \dr A circle around the wire. $\V B$ is along it, with constant size.\\
+B(2\pi r)=\mu_0I & \lw\\
+B=\frac{\mu_0I}{2\pi r} & \sv The same as with Biot-Savart, in two lines\\
+r\to\infty:\ 0 & \ck}{\begin{tikzpicture}[scale=.85]\draw[ln](0,0)circle(.16);\fill[navy](0,0)circle(1.6pt);\draw[c4,dashed,thick](0,0)circle(1.15);\draw[F](1.15,0)--(1.15,.8)node[lb,right]{$\V B$};\draw[ld](.16,0)--(1.15,0);\node[lb] at (.65,-.18){$r$};\node[lb] at (-.3,.25){$I$};\end{tikzpicture}}
+\fx{A thick wire (radius $R$) carries $I$, spread evenly. Find $B$ inside and outside.}{
+r<R:\ I\inb{in}=I\,\frac{\pi r^2}{\pi R^2} & \dr Only the current inside the loop counts.\\
+B(2\pi r)=\mu_0I\frac{r^2}{R^2} & \lw\\
+B=\frac{\mu_0Ir}{2\pi R^2} & \sv Grows with $r$\\
+r>R:\ B=\frac{\mu_0I}{2\pi r} & All of $I$\\
+r=R:\ \text{both }\frac{\mu_0I}{2\pi R} & \ck}{\gr[xmin=0,xmax=3.4,ymin=0,ymax=1.25,xtick={1,2,3},xticklabels={$R$,$2R$,$3R$},ytick={1},yticklabels={$\frac{\mu_0I}{2\pi R}$}]{$r$}{$B$}{\addplot[navy,domain=0:1]{x};\addplot[navy,domain=1:3.2]{1/x};}}
+\ex{A cable has a core with $+I$ and an outer tube with $-I$. Find $B$ between them and outside.}{
+\text{between: }\frac{\mu_0I}{2\pi r} & Only the core is inside the loop.\\
+\text{outside: }0 & $I\inb{in}=I-I=0$. The cable does not disturb other parts.}
+\ex{In a wire $J=cr$. Find $B$ for $r<R$.}{
+I\inb{in}=\int_0^rcr'\,2\pi r'\,dr'=\tfrac23\pi cr^3 & Rings (Lesson 4.1)\\
+B=\frac{\mu_0I\inb{in}}{2\pi r}=\tfrac13\mu_0cr^2 & }
+
+\skill{Many turns}
+\fx{Find $B$ inside a long solenoid. Then find it for 400 turns on 0.20~m with 2.0~A.}{
+\text{inside part: }B\ell & \dr A rectangle, half inside. $\V B$ is along the axis.\\
+\text{other three parts: }0 & Outside $B\approx0$; the short sides are at $90^\circ$ to $\V B$.\\
+B\ell=\mu_0(n\ell)I & \lw $n\ell$ turns go through it.\\
+B=\mu_0nI & \sv\\
+n=2000\un{m^{-1}},\ B=5.0\ten{-3}\un{T} & \nm\\
+\text{the radius cancels} & \ck The field inside is uniform.}{\begin{tikzpicture}[scale=.85]\foreach\x in{0,.4,...,3.2}{\draw[ln,fill=white](\x,.75)circle(.14);\fill[navy](\x,.75)circle(1.2pt);\draw[ln,fill=white](\x,-.75)circle(.14);\node[lb] at (\x,-.75){$\times$};}\foreach\y in{-.3,.05}\draw[vv](-.3,\y)--(3.5,\y);\draw[c4,dashed,thick](.6,.3)rectangle(2.2,1.3);\node[lb] at (1.4,1.5){$\ell$};\node[lb] at (3.75,-.1){$\V B$};\end{tikzpicture}}
+%! 2000 ~ 2000; 5.0e-3 ~ mu0*4000
+\fx{A toroid is a solenoid bent into a ring, with $N$ turns. Find $B$ inside the ring at the radius $r$.}{
+B(2\pi r)=\mu_0NI & \dr A circle inside the coil. Each turn goes through it one time.\\
+B=\frac{\mu_0NI}{2\pi r} & \sv\\
+\text{in the hole, and outside: }0 & \ck There $I\inb{in}=0$.}{\begin{tikzpicture}[scale=.85]\draw[ln](0,0)circle(.65)(0,0)circle(1.35);\foreach\a in{0,24,...,336}\draw[c2,thick](\a:.62)--(\a+7:1.38);\draw[c4,dashed,thick](0,0)circle(1);\draw[ld](0,0)--(100:1);\node[lb] at (.12,.35){$r$};\end{tikzpicture}}
+
+\skill{Wires that act on each other}
+\fx{Two long wires, a distance $d$ apart, carry $I_1$ and $I_2$ the same way. Find the force on each meter. Which direction?}{
+B_1=\frac{\mu_0I_1}{2\pi d} & \dr Field of wire 1 at wire 2: into the page\\
+F=I_2LB_1 & \lw\\
+\frac FL=\frac{\mu_0I_1I_2}{2\pi d} & \sv\\
+\text{toward each other} & Up $\times$ into the page $=$ left\\
+\text{opposite currents: apart} & \ck}{\begin{tikzpicture}[scale=.85]\draw[navy,line width=1.6pt](0,-1.1)--(0,1.1);\draw[navy,line width=1.6pt](2,-1.1)--(2,1.1);\draw[vv](-.2,.3)--(-.2,1)node[lb,left]{$I_1$};\draw[vv](2.2,.3)--(2.2,1)node[lb,right]{$I_2$};\draw[F](1.95,0)--(1.25,0);\draw[F](.05,0)--(.75,0);\draw[dm](0,-1.3)--(2,-1.3);\node[lb] at (1,-1.52){$d$};\end{tikzpicture}}
+\ex{Two wires in a house cable are 3.0~mm apart, with 10~A in opposite directions. Find the force on 1.0~m.}{
+F=\frac{\mu_0(10)(10)}{2\pi(0.0030)}=6.7\ten{-3}\un{N} & Very small. The wires push each other away.}
+%! 6.7e-3 ~ mu0*100/(2*pi*.003)
+
+\skill{Think and measure}
+\wx{(Exam style) $\oint\V B\cdot d\V\ell=0$ on a path. Is $B=0$ everywhere on it?}{
+No. Only $I\inb{in}=0$. & A wire \emph{outside} the path makes a field on it, but the sum around the path is 0.}
+\wx{Design an experiment to find $\mu_0$ with a long wire and a field sensor.}{
+Hold $I$ fixed. Read $B$ at 6 distances $r$. & First read $B$ with $I=0$, and take it away.\\
+Plot $B$ against $\frac1r$. & Slope $=\frac{\mu_0I}{2\pi}$\\
+Keep the sensor far from the ends and other wires. & The law is for a long wire.}
+
+\world{An MRI machine in Seoul}{hospital}{A coil in an MRI machine needs 1.5~T with 500~A. How many turns for each meter?}{$n=\frac{B}{\mu_0I}=\frac{1.5}{4\pi\ten{-7}(500)}=2390$ turns. The wire must be very cold, so that it has no resistance.}
+%! 2390 ~ 2387.3
+\storynote{In 1865 James Clerk Maxwell joined the laws of electricity and magnetism. He added one more term to Ampere's law, for electric fields that change. The new equations showed that light is an electromagnetic wave.}{Radio, phones and radar all follow from these equations.}
+
+\begin{practice}
+\pr{Find $B$ at 5.0~cm from a long wire with 20~A.}{$8.0\ten{-5}$ T}
+\pr{A path goes around three wires with 3.0~A up, 5.0~A up and 2.0~A down. Find $\oint\V B\cdot d\V\ell$.}{$7.5\ten{-6}$ T\,m}
+\pr{A thick wire ($R=2.0$~mm) carries 50~A evenly. Find $B$ at $r=1.0$~mm.}{$2.5\ten{-3}$ T}
+\prx{Find $B$ at $r=4.0$~mm for the same wire.}{$2.5\ten{-3}$ T}
+\pr{A solenoid has 1500 turns on 0.50~m and 0.80~A. Find $B$ inside.}{$3.0\ten{-3}$ T}
+\pr{A toroid has 200 turns, 3.0~A and $r=0.12$~m. Find $B$.}{$1.0\ten{-3}$ T}
+\pr{Two parallel wires, 4.0~cm apart, carry 30~A and 20~A. Find the force on each meter.}{$3.0\ten{-3}$ N}
+\pr{Two long wires 10~cm apart carry 5.0~A in opposite directions. Find $B$ halfway.}{$4.0\ten{-5}$ T}
+\pr{Two long wires with equal currents the same way: find $B$ halfway.}{0}
+\pr{$J=J_0\left(1-\frac rR\right)$. Find $B$ for $r<R$.}{$\mu_0J_0\left(\frac r2-\frac{r^2}{3R}\right)$}
+\pr{A graph of $B$ against $\frac1r$ has slope $1.6\ten{-6}$~T\,m. Find $I$.}{8.0~A}
+%! 8.0e-5 ~ mu0*20/(2*pi*.05); 7.5e-6 ~ 6*mu0; 2.5e-3 ~ mu0*50*1e-3/(2*pi*4e-6); 2.5e-3 ~ mu0*50/(2*pi*4e-3); 3.0e-3 ~ mu0*3000*.8; 1.0e-3 ~ mu0*600/(2*pi*.12); 3.0e-3 ~ mu0*600/(2*pi*.04); 4.0e-5 ~ 2*mu0*5/(2*pi*.05); 8.0 ~ 1.6e-6*2*pi/mu0
+\pr{Ampere's law gives $B$ easily for \opts{a short wire}{a square loop}{a half circle}{a long straight wire}}{D}
+\pr{Inside a thick wire with an even current, $B$ is proportional to \opts{$\frac1r$}{$r^2$}{$r$}{a constant}}{C}
+\pr{A solenoid keeps $N$ and $I$, but its length is doubled. $B$ inside \opts{stays the same}{halves}{doubles}{becomes $\frac14$}}{B}
+\pr{The radius of a long solenoid is doubled ($n$, $I$ fixed). $B$ inside \opts{stays the same}{halves}{becomes 4 times as great}{doubles}}{A}
+\pr{Parallel currents in the same direction \opts{pull each other}{turn each other around}{push each other away}{do nothing}}{A}
+\pr{A hollow tube carries an even current along its length. In the empty space inside, $B$ is \opts{greatest at the center}{$\mu_0nI$}{$\frac{\mu_0I}{2\pi r}$}{0}}{D}
+\pr{The Amperian loop for a toroid is \opts{a straight line}{a circle inside the coil}{a rectangle}{a square around one turn}}{B}
+\pr{A wire outside a closed path adds to $\oint\V B\cdot d\V\ell$ \opts{$\mu_0I$}{$-\mu_0I$}{0}{$\frac{\mu_0I}{2\pi r}$}}{C}
+\pr{The distance between two parallel wires is doubled and both currents are doubled. The force on each meter \opts{doubles}{halves}{becomes 4 times as great}{stays the same}}{A}
+\end{practice}

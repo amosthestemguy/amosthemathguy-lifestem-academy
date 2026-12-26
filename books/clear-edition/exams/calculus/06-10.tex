@@ -1,0 +1,68 @@
+\input{exams/calculus/tools}\topic{6.10}{Long Division and Completing the Square}
+
+\begin{definitions}
+\defn{Long division}{Divide the denominator into the numerator when the degree of the top is not less than the degree of the bottom.}{}
+\defn{Completing the square}{Writing $x^2+bx+c$ as $\left(x+\dfrac b2\right)^2+\left(c-\dfrac{b^2}4\right)$.}{}
+\end{definitions}
+
+\key{Look at the fraction. Top degree $\ge$ bottom degree: divide first. Quadratic at the bottom with no real zeros: complete the square, then use $\dint\dfrac{du}{u^2+a^2}=\dfrac1a\arctan\dfrac ua+C$. A quadratic in a root: use $\dint\dfrac{du}{\sqrt{a^2-u^2}}=\arcsin\dfrac ua+C$.}
+
+\skill{Divide first}
+\ex{Find $\dint\dfrac{x^2+3x+5}{x+1}\,dx$.\tall}{
+x^2+3x+5=(x+1)(x+2)+3 & Divide: $x^2\div x=x$, then $2x\div x=2$. The remainder is 3. \\
+\dint\left(x+2+\fr{3}{x+1}\right)dx & Quotient plus remainder over $x+1$ \\
+\fr{x^2}2+2x+3\ln|x+1|+C & }
+\ex{Find $\dint\dfrac{x}{x+4}\,dx$.\tall}{
+\fr{x}{x+4}=\fr{(x+4)-4}{x+4}=1-\fr4{x+4} & A short way: add and subtract 4. \\
+x-4\ln|x+4|+C & }
+\ex{Find $\dint_0^1\dfrac{x^3}{x^2+1}\,dx$.\tall}{
+\fr{x^3}{x^2+1}=x-\fr{x}{x^2+1} & $x^3=x(x^2+1)-x$ \\
+\left(\fr{x^2}2-\fr12\ln(x^2+1)\right)\Bigv _0^1=\fr12-\fr12\ln2 & }
+
+\skill{Complete the square: arctangent}
+\ex{Find $\dint\dfrac{dx}{x^2+6x+13}$.\tall}{
+x^2+6x+13=(x+3)^2+4 & Half of 6 is 3, $3^2=9$, and $13-9=4$. \\
+\dint\fr{du}{u^2+2^2} & $u=x+3$, $du=dx$ \\
+\fr12\arctan\fr{x+3}2+C & }
+\ex{Find $\dint_1^3\dfrac{dx}{x^2-2x+5}$.\tall}{
+(x-1)^2+4 &  \\
+\fr12\arctan\fr{x-1}2\Bigv _1^3=\fr12\cdot\fr\pi4=\fr\pi8 & $\arctan1=\frac\pi4$}
+
+\skill{Complete the square: arcsine}
+\ex{Find $\dint\dfrac{dx}{\sqrt{5+4x-x^2}}$.\tall}{
+5+4x-x^2=9-(x-2)^2 & $-(x^2-4x)+5=-(x-2)^2+4+5$ \\
+\arcsin\fr{x-2}3+C & $a=3$, $u=x-2$}
+
+\skill{Two parts}
+\ex{Find $\dint\dfrac{2x+7}{x^2+9}\,dx$.\tall}{
+\dint\fr{2x}{x^2+9}\,dx+\dint\fr{7}{x^2+9}\,dx & Split the top. \\
+\ln(x^2+9)+\fr73\arctan\fr x3+C & A logarithm and an arctangent}
+\ex{(Exam style) Which method fits? (a) $\dint\dfrac{x+2}{x^2+4x+8}\,dx$\tall{} \ (b) $\dint\dfrac{1}{x^2+4x+8}\,dx$}{
+\text{(a) }\fr12\ln(x^2+4x+8)+C & Substitution: the top is half of the derivative of the bottom. \\
+\text{(b) }\fr12\arctan\fr{x+2}2+C & Complete the square: $(x+2)^2+4$}
+\world{Mixing juice}{bucket}{The strength of a drink after adding $x$ liters of juice is $\dfrac{x}{x+4}$. Find its average from $x=0$ to $x=4$.}{$\dfrac14\dint_0^4\left(1-\dfrac4{x+4}\right)dx=\dfrac14\left(4-4\ln8+4\ln4\right)=1-\ln2\approx0.307$.}
+\storynote{Muhammad ibn Musa al-Khwarizmi, who worked in Baghdad about 820, completed squares with real drawn squares. The word ``algorithm'' comes from his name.}{Computer algebra systems still start with division when they integrate a fraction.}
+
+\begin{practice}
+\pr{Find $\dint \dfrac{x^2}{x+1}\,dx$\tall{}.}{$\frac{x^2}2-x+\ln|x+1|+C$}
+\pr{Find $\dint \dfrac{x-1}{x+1}\,dx$\tall{}.}{$x-2\ln|x+1|+C$}
+\pr{Find $\dint \dfrac{2x^2+x+4}{x-1}\,dx$\tall{}.}{$x^2+3x+7\ln|x-1|+C$}
+\pr{Find $\dint \dfrac{x^2}{x^2+1}\,dx$\tall{}.}{$x-\arctan x+C$}
+\pr{Find $\dint \dfrac{x^3+4x+1}{x^2+4}\,dx$\tall{}.}{$\frac{x^2}2+\frac12\arctan\frac x2+C$}
+\pr{Find $\dint \dfrac{1}{x^2+2x+2}\,dx$\tall{}.}{$\arctan(x+1)+C$}
+\pr{Find $\dint \dfrac{1}{x^2-8x+25}\,dx$\tall{}.}{$\frac13\arctan\frac{x-4}3+C$}
+\pr{Find $\dint \dfrac{1}{\sqrt{6x-x^2}}\,dx$\tall{}.}{$\arcsin\frac{x-3}{3}+C$}
+\pr{Find $\dint \dfrac{1}{\sqrt{3-2x-x^2}}\,dx$\tall{}.}{$\arcsin\frac{x+1}2+C$}
+\pr{Find $\dint \dfrac{x+1}{x^2+1}\,dx$\tall{}.}{$\frac12\ln(x^2+1)+\arctan x+C$}
+\pr{Find $\dint_0^2\dfrac{x^2+1}{x+1}\,dx$\tall{}.}{$2\ln3$}
+\pr{Find $\dint_{-2}^{-1}\dfrac{dx}{x^2+4x+5}$\tall{}.}{$\frac\pi4$}
+\pr{Write $x^2-10x+30$ in the form $(x-p)^2+q$.}{$(x-5)^2+5$}
+\pr{$\dint \dfrac{x+3}{x}\,dx$\tall{} is \opts{$x+3\ln|x|+C$}{$x+3+C$}{$\dfrac{x^2+6x}{x^2}+C$}{$\ln|x|+3+C$}}{A}
+\pr{$\dint \dfrac{x}{x-2}\,dx$\tall{} is \opts{$\ln|x-2|+C$}{$x-2\ln|x-2|+C$}{$x+2\ln|x-2|+C$}{$\dfrac{x^2}{2}\ln|x-2|+C$}}{C}
+\pr{$\dint \dfrac{1}{x^2+4x+5}\,dx$\tall{} is \opts{$\dfrac12\arctan(x+2)+C$}{$\arctan(x+2)+C$}{$-\dfrac{1}{x+2}+C$}{$\ln(x^2+4x+5)+C$}}{B}
+\pr{$\dint \dfrac{1}{\sqrt{8x-x^2}}\,dx$\tall{} is \opts{$\dfrac14\arcsin\dfrac{x-4}{4}+C$}{$2\sqrt{8x-x^2}+C$}{$\arcsin\dfrac{x}{8}+C$}{$\arcsin\dfrac{x-4}4+C$}}{D}
+\pr{\nofigure The first step for $\dint\dfrac{x^3-2}{x^2+1}\,dx$\tall{} is \optl{long division}{$u=x^2+1$}{complete the square}{split into $x^3$ and $\dfrac{-2}{x^2+1}$}}{A}
+\pr{$\dint_0^1\dfrac{x}{x+1}\,dx$\tall{} is \opts{$\dfrac12\ln2$}{$1+\ln2$}{$\ln2$}{$1-\ln2$}}{D}
+\pr{$x^2+5x+7$ is equal to \opts{$(x+5)^2-18$}{$\left(x+\dfrac52\right)^2+\dfrac34$}{$\left(x+\dfrac52\right)^2-\dfrac34$}{$\left(x+\dfrac52\right)^2+7$}}{B}
+\pr{Which integral gives an arctangent? \opts{$\dint\dfrac{(x+1)\,dx}{x^2+2x+10}$}{$\dint\dfrac{dx}{(x+1)^2}$}{$\dint\dfrac{dx}{x^2+2x+10}$}{$\dint\dfrac{dx}{x+10}$}}{C}
+\end{practice}

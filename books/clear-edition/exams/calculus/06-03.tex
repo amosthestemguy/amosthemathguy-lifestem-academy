@@ -1,0 +1,74 @@
+\input{exams/calculus/tools}\topic{6.3}{The Definite Integral as a Limit}
+
+\begin{definitions}
+\defn{Definite integral}{$\dint_a^bf(x)\,dx=\lm n\infty\sum_{k=1}^nf(x_k)\,\Delta x$, with $\Delta x=\dfrac{b-a}n$. The number that the Riemann sums approach.}{Integral}
+\defn{Limits of integration}{The numbers $a$ (lower) and $b$ (upper).}{}
+\defn{Integrand}{The function $f(x)$ inside the integral.}{}
+\defn{$\sum_{k=1}^{n}$}{Add the terms for $k=1$, $k=2$, and so on to $k=n$.}{}
+\end{definitions}
+
+\key{With right ends, $x_k=a+k\Delta x$. To read a limit of sums: \textbf{1.}~find $\Delta x=\dfrac{b-a}n$, \textbf{2.}~find $x_k=a+k\Delta x$, \textbf{3.}~the rest is $f(x_k)$.}
+
+\skill{From an integral to a limit}
+\exfig{Write $\dint_0^2x^2\,dx$ as a limit of right sums.\tall}{
+\Delta x=\fr{2-0}n=\fr2n & Cut $[0,2]$ in $n$ equal parts. \\
+x_k=0+k\cdot\fr2n=\fr{2k}n & The right end of part number $k$ \\
+\lm n\infty\sum_{k=1}^n\left(\fr{2k}n\right)^2\fr2n & Height times width, all added. As $n$ grows, the rectangles fill the area.}{\gr{-.4}{2.4}{-.6}{4.9}{\rects{0:2}{9}{(x+.25)^2}\addplot{x^2};}}
+\ex{Write $\dint_1^4\sqrt x\,dx$ as a limit of right sums.\tall}{
+\Delta x=\fr3n,\quad x_k=1+\fr{3k}n & Start at $a=1$. \\
+\lm n\infty\sum_{k=1}^n\sqrt{1+\fr{3k}n}\cdot\fr3n & }
+
+\skill{From a limit to an integral}
+\ex{Write $\lm n\infty\displaystyle\sum_{k=1}^n\left(3+\fr{5k}n\right)^4\fr5n$ as an integral.\Tall}{
+\Delta x=\fr5n & The interval has length 5. \\
+x_k=3+\fr{5k}n,\ a=3,\ b=8 & Then $f(x_k)=x_k^4$. \\
+\dint_3^8x^4\,dx & }
+\ex{Write $\lm n\infty\dfrac1n\displaystyle\sum_{k=1}^n\cos\fr kn$ as an integral.\Tall}{
+\Delta x=\fr1n,\ x_k=\fr kn & $a=0$, $b=1$ \\
+\dint_0^1\cos x\,dx & }
+\ex{Write $\lm n\infty\displaystyle\sum_{k=1}^n\fr{4}{n}\cdot\fr{1}{2+\frac{4k}n}$\Tall{} as an integral.}{
+\Delta x=\fr4n,\ x_k=2+\fr{4k}n & $a=2$, $b=6$ \\
+\dint_2^6\fr1x\,dx & }
+
+\skill{Values from geometry}
+\exfig{Find $\dint_0^6f(x)\,dx$ from the graph.\tall}{
+0\text{ to }2:\ \fr12\cdot2\cdot3=3 & Triangle above \\
+2\text{ to }6:\ -\fr12\cdot4\cdot2=-4 & Triangle below: negative \\
+\dint_0^6f(x)\,dx=3-4=-1 & }{\gr[xtick={2,4,6},ytick={-2,3}]{-.6}{6.9}{-3}{4}{\under{0:2}{3-1.5*x}\addplot[draw=none,fill=orange!25]coordinates{(2,0)(4,-2)(6,0)};\addplot coordinates{(0,3)(2,0)(4,-2)(6,0)};}}
+\ex{Find $\dint_0^5\sqrt{25-x^2}\,dx$ and $\dint_{-1}^4(x-1)\,dx$.\tall}{
+\fr14\pi(25)=\fr{25\pi}4 & A quarter of a circle with radius 5 \\
+-\fr12\cdot2\cdot2+\fr12\cdot3\cdot3=\fr52 & Two triangles: the line crosses the axis at 1.}
+
+\skill{A limit worked out}
+\ex{Use $\displaystyle\sum_{k=1}^nk=\fr{n(n+1)}2$\Tall{} to find $\dint_0^1x\,dx$ from the definition.}{
+\sum_{k=1}^n\fr kn\cdot\fr1n=\fr1{n^2}\cdot\fr{n(n+1)}2 & $\Delta x=\frac1n$, $x_k=\frac kn$ \\
+\fr{n+1}{2n}\to\fr12 & A triangle with base 1 and height 1 has area $\frac12$ too.}
+\ex{(Exam style) \calc Find $\lm n\infty\displaystyle\sum_{k=1}^n\sqrt{1+\left(\fr{2k}n\right)^3}\cdot\fr2n$\Tall{} to three decimal places.}{
+\Delta x=\fr2n,\ x_k=\fr{2k}n & $a=0$, $b=2$ \\
+\dint_0^2\sqrt{1+x^3}\,dx\approx3.241 & Use the numerical integral of the calculator.}
+\world{A scan of the body}{hospital}{A scanner cuts the body into thin slices. Why are 200 slices better than 20 for the volume of an organ?}{The volume is a Riemann sum of (area) $\times$ (thickness). With thinner slices the sum is closer to the integral.}
+\storynote{Leibniz first wrote $\int$ on October 29, 1675. It is a long S for the Latin word ``summa'', a sum. The $dx$ shows the tiny width.}{Computers still find most integrals as very long sums.}
+
+\begin{practice}
+\pr{Write $\dint_{0}^{4}x^3\,dx$\Tall{} as a limit of right sums.}{$\lm n\infty\sum\left(\frac{4k}{n}\right)^3\frac4n$}
+\pr{Write $\dint_{2}^{5}x^2\,dx$\Tall{} as a limit of right sums.}{$\lm n\infty\sum\left(2+\frac{3k}{n}\right)^2\frac3n$}
+\pr{Write $\dint_{-1}^{1}e^x\,dx$\Tall{} as a limit of right sums.}{$\lm n\infty\sum e^{-1+2k/n}\,\frac2n$}
+\pr{Write as an integral: $\lm n\infty\displaystyle\sum_{k=1}^n\left(\fr{3k}n\right)^2\fr3n$\Tall{}.}{$\int_0^3x^2\,dx$}
+\pr{Write as an integral: $\lm n\infty\displaystyle\sum_{k=1}^n\sin\left(\fr{\pi k}n\right)\fr\pi n$\Tall{}.}{$\int_0^\pi\sin x\,dx$}
+\pr{Write as an integral: $\lm n\infty\displaystyle\sum_{k=1}^n\sqrt{4+\fr{5k}n}\cdot\fr5n$\Tall{}.}{$\int_4^9\sqrt x\,dx$}
+\pr{Write as an integral: $\lm n\infty\displaystyle\sum_{k=1}^n\fr1n\ln\left(1+\fr kn\right)$\Tall{}.}{$\int_1^2\ln x\,dx$}
+\pr{Find $\dint_{-3}^3\sqrt{9-x^2}\,dx$.}{$\frac{9 \pi}{2}$}
+\pr{Find $\dint_0^4(6-2x)\,dx$ from geometry.}{$8$}
+\pr{Find $\dint_{-2}^3|x|\,dx$.}{$\frac{13}{2}$}
+\pr{Find $\dint_1^73\,dx$.}{$18$}
+\pr{Use $\sum k=\frac{n(n+1)}2$ to find $\dint_0^22x\,dx$ from the definition.}{$4$}
+\pr{\calc Find $\lm n\infty\displaystyle\sum_{k=1}^ne^{-(k/n)^2}\cdot\fr1n$\Tall{} to three decimal places.}{$0.747$}
+\pr{$\lm n\infty\displaystyle\sum_{k=1}^n\left(1+\fr{2k}n\right)^3\fr2n$ is \opts{$\dint_1^3x^3\,dx$}{$\dint_0^2x^3\,dx$}{$\dint_1^2x^3\,dx$}{$\dint_1^3(1+x)^3\,dx$}}{A}
+\pr{In a right sum for $\dint_2^7f(x)\,dx$ with $n$ parts, $\Delta x$ and $x_k$ are \opts{$\dfrac5n$ and $\dfrac{5k}n$}{$\dfrac7n$ and $\dfrac{7k}n$}{$\dfrac2n$ and $7+\dfrac{2k}n$}{$\dfrac5n$ and $2+\dfrac{5k}n$}}{D}
+\pr{$\lm n\infty\displaystyle\sum_{k=1}^n\fr kn\cdot\fr1n$ is \opts{$\infty$}{$0$}{$\dfrac{1}{2}$}{$1$}}{C}
+\pr{$\dint_0^4f(x)\,dx$, where the graph of $f$ is a line from $(0,-2)$ to $(4,6)$, is \opts{$10$}{$8$}{$16$}{$4$}}{B}
+\pr{$\dint_{-1}^1\left(1+\sqrt{1-x^2}\right)dx$ is \opts{$2+\pi$}{$1+\dfrac\pi2$}{$\dfrac{\pi}{2} + 2$}{$\dfrac\pi2$}}{C}
+\pr{$\lm n\infty\dfrac{3}{n}\displaystyle\sum_{k=1}^nf\left(\fr{3k}n\right)$ is \opts{$\dint_0^1f(3x)\,dx$}{$3\dint_0^3f(x)\,dx$}{$\dint_0^1f(x)\,dx$}{$\dint_0^3f(x)\,dx$}}{D}
+\pr{Which integral is equal to a limit with $\Delta x=\frac4n$ and $x_k=-1+\frac{4k}n$? \opts{$\dint_0^4f(x)\,dx$}{$\dint_{-1}^3f(x)\,dx$}{$\dint_1^5f(x)\,dx$}{$\dint_{-1}^4f(x)\,dx$}}{B}
+\pr{\nofigure $\dint_a^bf(x)\,dx$ is negative. Then on $[a,b]$ \optl{more area is below the axis than above}{$f$ is decreasing}{$a<0$}{$f(x)<0$ for all $x$}}{A}
+\end{practice}

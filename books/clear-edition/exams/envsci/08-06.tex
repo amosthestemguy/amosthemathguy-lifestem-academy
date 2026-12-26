@@ -1,0 +1,77 @@
+\input{exams/envsci/env}
+\topic{8.6}{Doses, Diseases and Health}
+
+\begin{definitions}
+\defn{Dose}{How much of a substance enters the body, often in mg for each kg of body mass.}{}
+\defn{LD$_{50}$}{The dose that kills half (50\%) of the test animals. A low LD$_{50}$ means a strong poison.}{}
+\defn{Threshold}{The dose below which no effect is seen.}{}
+\defn{Pathogen}{A living thing or virus that causes disease.}{}
+\defn{Vector}{An animal, such as a mosquito or tick, that carries a pathogen to people.}{}
+\end{definitions}
+
+\key{\textbf{The dose makes the poison.} Always divide by body mass. For disease, find the path (water, air, insect, touch) and \textbf{break the path}.}
+
+\skill{Dose and response}
+\bfig[.44]{Read the curve: threshold, LD$_{50}$, and the dose that kills nearly all.}{
+Threshold: about 10 mg/kg & Below it, no deaths\\
+LD$_{50}$: 40 mg/kg & Go across from 50\%, then down.\\
+Nearly all: about 80 mg/kg & The curve has an S shape, since animals differ.}{\begin{tikzpicture}\begin{axis}[es,width=6cm,height=4.5cm,xlabel={dose (mg/kg)},ylabel={deaths (\%)},xmin=0,xmax=100,ymax=112,xtick={0,20,40,60,80,100},ytick={0,25,50,75,100}]\addplot[c4,smooth]coordinates{(0,0)(10,0)(20,9)(30,26)(40,50)(50,74)(60,90)(70,97)(80,99.5)(100,100)};\draw[dashed,navy](axis cs:0,50)--(axis cs:40,50)--(axis cs:40,0);\node[font=\tiny,navy,anchor=west] at (axis cs:42,12){LD$_{50}$};\end{axis}\end{tikzpicture}}
+\ex{A 25 g mouse gets 0.5 mg of a substance. Find the dose in mg/kg.}{
+25\un{g}=0.025\un{kg} & \\ 0.5\div0.025=20\un{mg/kg} & Mass of substance over body mass}
+\ex{The LD$_{50}$ of caffeine in rats is about 200 mg/kg. If people were the same, what dose is this for a 70 kg person? One cup of coffee has 100 mg.}{
+200\times70=14{,}000\un{mg} & LD$_{50}$ times body mass\\ 14{,}000\div100=140\un{cups} & People are not rats, and far less can harm. So we use a safety factor.}
+\ex{Animal tests show no harm at 5 mg/kg a day. A safety factor of 100 is used. Find the limit for a 20 kg child.}{
+5\div100=0.05\un{mg/kg} & Divide by 10 for animals to people, and by 10 because people differ.\\ 0.05\times20=1\un{mg a day} & }
+\bx{Poison P has an LD$_{50}$ of 3 mg/kg and Q has 900 mg/kg. Which is stronger?}{
+P & A smaller dose kills half. P is 300 times stronger.}
+\bx{Acute or chronic? \ (1)~one large spill makes a worker ill the same day \ (2)~30 years of dirty air}{
+(1) Acute: short, high exposure & \\ (2) Chronic: long, low exposure & It is harder to prove, because many other causes act too.}
+\bx{Two studies: 10 rats and high doses in a laboratory; 50{,}000 people for 20 years. Compare.}{
+Rats: other conditions are controlled. & It can show cause, but rats differ from us.\\ People: real life & It shows a link, but other causes may mix in. We need both.}
+
+\skill{Pathogens and their paths}
+\bx{For each disease give the path and one way to break it: cholera, malaria, tuberculosis, West Nile virus, Zika.}{
+Cholera (bacteria): dirty water & Clean water, toilets, salt-and-sugar drink for the sick\\
+Malaria (parasite): mosquito & Treated nets, no still water, medicine, a vaccine for children\\
+Tuberculosis (bacteria): air from coughs & Fresh air, and medicine for at least four to six months\\
+West Nile (virus): birds, then mosquitoes & Empty old tires and buckets.\\
+Zika (virus): mosquito, also from person to person & Nets and long sleeves}
+\bx{How can the environment make disease spread? Give three ways.}{
+Warmer climate: mosquitoes live higher and farther north & \\ Cleared forest: people meet wild animals & A virus can jump to people. SARS and Ebola came from animals.\\ Poor, crowded housing without clean water & Germs move from person to person.}
+\bfig[.42]{A country gave out mosquito nets from 2004. Describe the change.}{
+Before: about 48 cases per 1000 & \\ By 2012: 12 per 1000 & $(48-12)\div48=75\%$ lower\\ Then it levels off. & Some mosquitoes resist the spray on the nets. New nets are needed.}{\begin{tikzpicture}\begin{axis}[es,width=5.9cm,height=4.2cm,/pgf/number format/1000 sep={},xlabel={year},ylabel={cases per 1000},xmin=2000,xmax=2020,ymax=60,xtick={2000,2004,2012,2020}]\addplot[c4]coordinates{(2000,47)(2002,49)(2004,48)(2006,37)(2008,25)(2010,16)(2012,12)(2016,11)(2020,12)};\draw[dashed,navy](axis cs:2004,0)--(axis cs:2004,56);\node[font=\tiny] at (axis cs:2007,55){nets begin};\end{axis}\end{tikzpicture}}
+\bx{(Exam style) After a flood, a town has many cases of severe diarrhea. Name the likely path, a test and two steps.}{
+Path: sewage has reached the drinking water. & \\ Test: count fecal bacteria (\emph{E.~coli}) in wells & These bacteria show that sewage is there.\\ Boil or chlorinate water; repair wells. & Fuel for boiling costs money and smoke. Chlorine must be kept in stock.}
+
+\fixes{Dirty water, insects and poisons make people ill}{
+Clean water, toilets and soap & Pipes and pumps must be repaired for years, not only built.\\
+Nets and medicine against malaria & New nets every three years or so. Resistance must be watched.\\
+Labels with clear limits, and safe clothes at work & Tests take time. Good gear costs money and is hot.}
+\world{Bangladesh}{drop-of-blood}{Cholera and other diarrhea kill by loss of water. In the 1970s health workers taught families to mix clean water, salt and sugar. A trial in camps in 1971 cut deaths from about 30\% to under 4\%. Why does such a cheap drink work?}{Sugar helps the gut take in salt, and water follows. It costs a few cents and needs no hospital. Women of the group BRAC later taught over 12 million homes. It has saved tens of millions of lives in the world.}
+\storynote{In 1854 John Snow marked cholera deaths on a map of London. They stood close around one water pump in Broad Street. He had the handle taken off. People then thought that bad air caused cholera. A priest, Henry Whitehead, first doubted Snow, then helped to prove him right.}{Health workers still map cases to find the source. Clean water and sewers have added years to our lives.}
+
+\begin{practice}
+\pr{What does LD$_{50}$ mean?}{the dose that kills half of the test animals}
+\pr{Which is stronger: LD$_{50}$ of 5 mg/kg or 500 mg/kg?}{5 mg/kg}
+\pr{A 60 kg person takes 300 mg. Find the dose in mg/kg.}{5 mg/kg}
+\pr{A 20 g mouse gets 0.4 mg. Find the dose in mg/kg.}{20 mg/kg}
+\pr{A safe dose is 0.02 mg/kg a day. How much is safe for a 50 kg person each day?}{1 mg}
+\pr{Which insect carries malaria?}{the mosquito}
+\pr{Is cholera spread by water, by air or by ticks?}{by dirty water}
+\pr{What do we call an animal that carries a pathogen to people?}{a vector}
+\pr{Cases fall from 80 to 28 per 1000. Find the percent decrease.}{65\%}
+\pr{One dose makes a worker ill the same day. Is this acute or chronic?}{acute}
+\pr{Why do people empty old tires in a yard?}{Mosquitoes breed in still water.}
+\pr{Why is a safety factor used after animal tests?}{People differ from test animals and from each other.}
+\pr{A dose-response curve is mostly used to find \opts{the cost of a drug}{the half-life of radon}{the LD$_{50}$ and the threshold}{the pH of water}}{C}
+\pr{Which disease is a bacterial lung infection that spreads by coughs? \opts{malaria}{West Nile virus}{cholera}{tuberculosis}}{D}
+\pr{Mosquitoes that carry disease now live higher in the mountains. The best explanation is \opts{warmer temperatures}{more snow}{thinner ozone}{less rain at sea level}}{A}
+\pr{\emph{E.~coli} is counted in a river because it shows \opts{the amount of lead}{that sewage has entered}{the pH}{the age of the fish}}{B}
+\pset{3}{A test of a new insecticide on fish:\intab{lcccccc}{dose (mg/kg)&0&2&4&6&8&10\\\midrule deaths (\%)&0&0&20&50&85&100}}
+\pr{The LD$_{50}$ is \opts{4 mg/kg}{6 mg/kg}{8 mg/kg}{10 mg/kg}}{B}
+\pr{The threshold lies between \opts{0 and 1 mg/kg}{2 and 4 mg/kg}{4 and 6 mg/kg}{8 and 10 mg/kg}}{B}
+\pr{The group with dose 0 is the \opts{dependent variable}{control}{vector}{threshold}}{B}
+\pr{Another insecticide has an LD$_{50}$ of 0.6 mg/kg. Compared with the first it is \opts{equal}{6 times weaker}{10 times weaker}{10 times stronger}}{D}
+\pr{A study finds more asthma near a highway. The best next step is to \opts{test only one person}{stop the study}{compare people alike in age, smoking and income}{say that the highway is the only cause}}{C}
+\pr{Which step breaks the path of malaria? \opts{sleeping under a treated net}{washing fruit}{wearing a dust mask}{boiling milk}}{A}
+\end{practice}

@@ -1,0 +1,96 @@
+\input{exams/physicsc/pc}
+\topic{8.2}{Electric Charge and Coulomb's Law}
+
+\begin{definitions}
+\defn{Electric charge}{A property of matter that comes in two kinds, positive and negative. Its unit is the coulomb (C).}{}
+\defn{Elementary charge}{$e=1.6\ten{-19}$ C, the charge of a proton; an electron has $-e$.}{}
+\defn{Point charge}{A charged object so small that its size does not matter.}{}
+\defn{Coulomb's law}{$F=\dfrac{k|q_1q_2|}{r^2}$ with $k=\dfrac{1}{4\pi\ez}=9.0\ten9$ N\,m\textsuperscript{2}/C\textsuperscript{2}.}{}
+\end{definitions}
+
+\key{Equal signs push apart. Different signs pull together. Use sizes in Coulomb's law and choose the direction from the picture. With several charges, add the forces as vectors.}
+
+\skill{Two charges}
+\fx{Charges of $+2.0$ $\mu$C and $-3.0$ $\mu$C are 0.30~m apart. Find the force on each.}{
+q_1=2.0\ten{-6},\ q_2=3.0\ten{-6} & \dr Different signs: they pull. \kn Change $\mu$C to C.\\
+F=\frac{k|q_1q_2|}{r^2} & \lw\\
+=\frac{(9.0\ten9)(6.0\ten{-12})}{(0.30)^2} & \nm Square the distance.\\
+=0.60\un{N} & The same size on both: third law\\
+r\to\infty:\ F\to0 & \ck}{\begin{tikzpicture}[scale=.85]\node[pls](a) at (0,0){$+$};\node[mns](b) at (3.4,0){$-$};\draw[F](.35,0)--(1.25,0);\draw[F](3.05,0)--(2.15,0);\draw[dm](0,-.55)--(3.4,-.55);\node[lb] at (1.7,-.8){0.30 m};\end{tikzpicture}}
+%! 0.60 ~ k*6e-12/.09
+\ex{Compare the electric and the gravitational force between the proton and the electron in a hydrogen atom ($r=5.3\ten{-11}$ m).}{
+F_e=\frac{ke^2}{r^2}=8.2\ten{-8}\un{N} & \lw Coulomb\\
+F_g=\frac{Gm_pm_e}{r^2}=3.6\ten{-47}\un{N} & \lw Newton\\
+\frac{F_e}{F_g}=2.3\ten{39} & $r$ cancels, so the ratio is the same at every distance.\\
+ & \ck In atoms you may leave out gravity.}
+%! 8.2e-8 ~ k*qe**2/(5.3e-11)**2; 3.6e-47 ~ G*mp*me/(5.3e-11)**2; 2.3e39 ~ k*qe**2/(G*mp*me)
+\ex{Two equal charges push with 0.10~N. One charge is doubled and the distance is halved. Find the new force.}{
+F'=\frac{k(2q)q}{(r/2)^2}=8F & 2 from the charge, 4 from the distance\\
+=0.80\un{N} & }
+%! 0.80 ~ .8
+\ex{How many electrons must be taken from a neutral coin to give it $+1.0$~$\mu$C?}{
+n=\frac qe=\frac{1.0\ten{-6}}{1.6\ten{-19}} & Charge comes in whole steps of $e$.\\
+=6.3\ten{12} & }
+%! 6.3e12 ~~ 1e-6/qe
+
+\skill{Several charges}
+\fx{Three charges are on a line: $+4.0$~$\mu$C at $x=0$, $+1.0$~$\mu$C at $x=0.20$~m, and $-2.0$~$\mu$C at $x=0.50$~m. Find the force on the middle one.}{
+F_1=\frac{k(4.0\ten{-12})}{(0.20)^2}=0.90\un{N} & \dr It is pushed to the right by the first.\\
+F_2=\frac{k(2.0\ten{-12})}{(0.30)^2}=0.20\un{N} & It is pulled to the right by the third.\\
+F=+1.1\un{N},\ \text{right} & Same direction: add.}{\begin{tikzpicture}[scale=.85]\node[pls] at (0,0){$+$};\node[pls] at (1.6,0){$+$};\node[mns] at (4,0){$-$};\draw[F](1.6,.35)--(2.9,.35)node[lb,right]{$F_1$};\draw[F](1.6,-.35)--(2.1,-.35)node[lb,right]{$F_2$};\node[lb] at (0,-.8){0};\node[lb] at (1.6,-.8){0.20};\node[lb] at (4,-.8){0.50 m};\end{tikzpicture}}
+%! 0.90 ~ k*4e-12/.04; 0.20 ~ k*2e-12/.09; 1.1 ~ 1.1
+\fx{Charges $+q$ sit at $(0,a)$ and $(0,-a)$. Find the force on $+Q$ at $(x,0)$.}{
+r=\sqrt{x^2+a^2} & \dr The two forces have the same size.\\
+F_y=0 & The $y$ parts cancel. Use this symmetry.\\
+F_x=2\cdot\frac{kqQ}{r^2}\cdot\frac xr & $\cos\theta=\frac xr$\\
+F=\frac{2kqQx}{(x^2+a^2)^{3/2}} & \sv\\
+x=0:\ 0;\quad x\gg a:\ \frac{2kqQ}{x^2} & \ck Far away it is one charge $2q$.}{\begin{tikzpicture}[scale=.95]\draw[ld,-Stealth](-.3,0)--(3.4,0);\draw[ld](0,-1.3)--(0,1.3);\node[pls] at (0,1){$+$};\node[pls] at (0,-1){$+$};\node[pls] at (2,0){$+$};\draw[ld,dashed](0,1)--(2,0)--(0,-1);\draw[F](2,0)--(2.9,-.45);\draw[F](2,0)--(2.9,.45);\node[lb] at (-.35,.5){$a$};\node[lb] at (1,.2){$x$};\node[lb] at (1.2,.72){$r$};\end{tikzpicture}}
+\ex{Charges $+9q$ at $x=0$ and $+q$ at $x=d$ are fixed. Where does a third charge feel no net force?}{
+\frac{9}{x^2}=\frac{1}{(d-x)^2} & Between them the two pushes are opposite.\\
+3(d-x)=x & Take square roots.\\
+x=\frac34d & Closer to the smaller charge}
+
+\skill{Charge with other forces}
+\fx{Two 0.10~g balls hang from one point on threads 0.50~m long. They get equal charges, and each thread makes $10^\circ$ with the vertical. Find $q$.}{
+T\cos\theta=mg,\ T\sin\theta=F & \dr Three forces on each ball. \lw Equilibrium\\
+F=mg\tan\theta=1.76\ten{-4}\un{N} & Divide the two lines.\\
+r=2(0.50)\sin10^\circ=0.174\un{m} & \\
+q=r\sqrt{\frac Fk}=2.4\ten{-8}\un{C} & \nm From $F=\frac{kq^2}{r^2}$\\
+q=0:\ \theta=0 & \ck}{\begin{tikzpicture}[scale=.9]\grd{-1}{1}{0}\fill[white](-1.1,0)rectangle(1.1,-.17);\draw[ln](0,0)--(-.8,-2.3)(0,0)--(.8,-2.3);\draw[ld,dashed](0,0)--(0,-2.3);\node[pls] at (-.8,-2.3){$+$};\node[pls] at (.8,-2.3){$+$};\draw[F](1,-2.3)--(1.8,-2.3)node[lb,above]{$F$};\draw[F](.8,-2.5)--(.8,-3.2)node[lb,right]{$mg$};\node[lb] at (.17,-.95){$\theta$};\end{tikzpicture}}
+%! 1.76e-4 ~ 1e-3*tan(pi/18); 0.174 ~ sin(pi/18); 2.4e-8 ~ sin(pi/18)*sqrt(1e-3*tan(pi/18)/k)
+\ex{In a simple model an electron circles a proton at $r=5.3\ten{-11}$~m. Find its speed.}{
+\frac{ke^2}{r^2}=\frac{mv^2}{r} & The electric pull is the center force.\\
+v=\sqrt{\frac{ke^2}{mr}}=2.2\ten6\un{m/s} & About 0.7\% of the speed of light}
+%! 2.2e6 ~ sqrt(k*qe**2/(me*5.3e-11)); 0.7 ~ 100*sqrt(k*qe**2/(me*5.3e-11))/3e8
+\wx{(Exam style) Students hang one charged ball near a fixed one and measure the force $F$ for several distances $r$. Which graph gives a straight line? What does its slope tell?}{
+Plot $F$ against $\frac{1}{r^2}$. & From $F=(kq_1q_2)\cdot\frac{1}{r^2}$\\
+Slope $=kq_1q_2$ & Divide by $k$ to get the product of the charges.\\
+A curve near $r=0$ warns you. & The balls are too close: they are no longer points.}
+
+\world{A sheet of plastic in a shop}{shopping-bags}{A sheet and a paper bag have charges $+40$~nC and $-40$~nC, about 3.0~cm apart. Treat them as points. How large is the pull?}{$F=\frac{(9.0\ten9)(4.0\ten{-8})^2}{(0.030)^2}=0.016$ N. This lifts 1.6~g of paper.}
+%! 0.016 ~ k*(4e-8)**2/.0009; 1.6 ~ 100*k*(4e-8)**2/.0009
+\storynote{In 1785 Charles-Augustin de Coulomb of France measured the force between charged balls with a thin twisting wire. Henry Cavendish later used a similar balance for gravity.}{Laser printers and paint sprayers use electric forces to put powder and drops in the right place.}
+
+\begin{practice}
+\pr{Find the force between two charges of 1.0~$\mu$C that are 1.0~m apart.}{$9.0\ten{-3}$ N}
+\pr{Charges of 5.0~nC and 8.0~nC are 2.0~cm apart. Find the force.}{$9.0\ten{-4}$ N}
+\pr{At what distance do two protons push each other with 1.0~N?}{$1.5\ten{-14}$ m}
+\pr{Two equal charges 0.10~m apart push with 0.40~N. Find each charge.}{0.67~$\mu$C}
+\pr{Two charges pull with force $F$. Both charges are tripled. The distance is tripled too. Find the force.}{$F$}
+\pr{Charges $+q$ sit at $x=0$ and at $x=d$. Find the force on a charge $+q$ at $x=2d$.}{$\frac{5kq^2}{4d^2}$, away from them}
+\pr{Three equal charges $q$ sit at the corners of an equilateral triangle with side $s$. Find the size of the force on one.}{$\sqrt3\,\frac{kq^2}{s^2}$}
+\pr{Charges $+4q$ and $+q$ are 3.0~m apart. How far from $+4q$ is the point of zero force on a third charge?}{2.0~m}
+\pr{A 1.0~g ball with $+0.10$~$\mu$C floats above a fixed charge of $+0.10$~$\mu$C. Find the height.}{0.095~m}
+\pr{How many electrons have a total charge of $-3.2$ nC?}{$2.0\ten{10}$}
+\pr{Two 2.0~kg balls carry 1.0~$\mu$C each, 1.0~m apart, in empty space. One is let go. Find its first acceleration.}{$4.5\ten{-3}$ m/s\textsuperscript{2}}
+%! 9.0e-3 ~ 9e-3; 9.0e-4 ~ k*40e-18/4e-4; 1.5e-14 ~ sqrt(k)*qe; 0.67 ~ 1e6*.1*sqrt(.4/k); 2.0 ~ 2; 0.095 ~ sqrt(k*1e-14/.01); 2.0e10 ~ 3.2e-9/qe; 4.5e-3 ~ 9e-3/2
+\pr{The distance between two charges is doubled. The force becomes \opts{$\frac14F$}{$\frac12F$}{$4F$}{$2F$}}{A}
+\pr{Charge $+Q$ pulls on $-2Q$ with a force $F$. The charge $-2Q$ pulls on $+Q$ with \opts{$\frac F2$}{0}{$F$}{$2F$}}{C. Third law.}
+\pr{Which charge can an object \emph{not} have? \opts{0}{$-1.6\ten{-19}$ C}{$3.2\ten{-19}$ C}{$2.4\ten{-19}$ C}}{D. It is $1.5e$.}
+\pr{A charge $q$ is exactly in the middle between two equal charges $Q$. The net force on it is \opts{$\frac{kqQ}{r^2}$}{0}{different for $+q$ and $-q$}{$\frac{2kqQ}{r^2}$}}{B}
+\pr{Charges $+q$ and $-q$ are at $(0,a)$ and $(0,-a)$. The force on a positive charge on the $+x$ axis points \opts{in the $+y$ direction}{in the $+x$ direction}{nowhere: it is 0}{in the $-y$ direction}}{D. The $x$ parts cancel.}
+\pr{A graph of $F$ against $r$ for two point charges is replaced by $\ln F$ against $\ln r$. Its slope is \opts{$kq_1q_2$}{$-2$}{$-1$}{$2$}}{B}
+\pr{Four charges $+q$ sit at the corners of a square. The force on a charge in the center is \opts{0}{$\frac{4kqQ}{r^2}$}{toward a corner}{$\frac{2\sqrt2kqQ}{r^2}$}}{A. Opposite corners cancel.}
+\pr{A total charge $Q$ is divided between two small balls at a fixed distance. The force is greatest when one ball has \opts{$\frac Q4$}{$\frac Q3$}{$\frac Q2$}{$Q$}}{C. Make $q(Q-q)$ as large as possible.}
+\pr{A charge is fixed. A second charge is let go near it and is pushed away. Its acceleration \opts{falls while its speed grows}{falls while its speed falls}{is constant}{grows while its speed grows}}{A}
+\end{practice}

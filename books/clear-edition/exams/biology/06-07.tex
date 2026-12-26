@@ -1,0 +1,91 @@
+\input{exams/biology/bio}
+\topic{6.7}{Biotechnology}
+
+\begin{definitions}
+\defn{Restriction enzyme}{A protein from bacteria that cuts DNA at one short sequence.}{}
+\defn{Recombinant DNA}{DNA made by joining pieces from different sources.}{}
+\defn{Gel electrophoresis}{A way to sort DNA pieces by size with an electric field.}{}
+\defn{PCR}{Polymerase chain reaction. A way to copy one piece of DNA many times in a tube.}{}
+\defn{DNA sequencing}{Reading the order of the bases.}{}
+\end{definitions}
+
+\key{Cut with restriction enzymes. Join with ligase. Copy with PCR. Sort with a gel. Read by sequencing. \ In a gel, small pieces go farther.}
+
+\skill{Cutting and joining}
+\bx{The enzyme \emph{Eco}RI cuts between G and A in GAATTC on both strands. Cut this DNA.}{
+\begin{tabular}{@{}l@{}}$5'$-CCG$|$AATTCTT-$3'$\\$3'$-GGCTTAA$|$GAA-$5'$\end{tabular} & Find GAATTC on the top. Read from $5'$, the bottom has GAATTC too.\\
+Left piece ends in AATT, unpaired. & A \emph{sticky end}\\
+Right piece has a matching AATT end. & Any DNA cut by the same enzyme can pair with it.}
+\bfig[.5]{Put a human gene into a bacterium.}{
+1. Cut the plasmid and the gene with the same enzyme. & So the sticky ends match.\\
+2. Mix them. Add ligase. & It seals the backbones.\\
+3. Bacteria take up the plasmid. & Transformation\\
+4. Grow them on a drug that the plasmid resists. & Only cells with the plasmid live.}{\begin{tikzpicture}[scale=.85]
+\draw[line width=2.4pt,c2](.8,0)+(70:.65)arc(70:-250:.65);\node[lb] at (.8,0){cut\\plasmid};\draw[line width=2.4pt,orange](.45,1.4)--(1.25,1.4);\node[lb,right] at (1.3,1.45){gene};\draw[ar](1.75,.1)--node[above,lb]{ligase}(2.75,.1);
+\draw[line width=2.4pt,c2](3.6,0)+(60:.65)arc(60:-240:.65);\draw[line width=2.4pt,orange](3.6,0)+(60:.65)arc(60:120:.65);\draw[ar](3.6,-.85)--(3.6,-1.45);\draw[thick,c6,fill=tint,rounded corners=10pt](2.3,-2.75)rectangle(4.9,-1.55);\draw[thick,c2](3.1,-2.15)ellipse(.5 and .28);\draw[thick,c2](4.3,-2.15)circle(.22);\draw[line width=2pt,orange](4.3,-2.15)+(50:.22)arc(50:130:.22);\node[lb] at (1.3,-2.15){bacterium};\end{tikzpicture}}
+\bx{A circular plasmid of 5000 pairs is cut at 3 places: positions 500, 2000 and 4200. Find the sizes.}{
+$2000-500=1500$; \ $4200-2000=2200$ & Between neighbors\\
+$5000-4200+500=1300$ & Across the start of the circle\\
+$1500+2200+1300=5000$ & Check. A circle with 3 cuts gives 3 pieces. A straight DNA with 3 cuts gives 4.}
+
+\skill{Read a gel}
+\bfig[.42]{Lane M holds pieces of known size. What sizes are in lanes 1 and 2? Which end is positive?}{
+DNA has negative phosphate groups. & It moves to the positive end.\\
+Small pieces slip through the gel faster. & They go farther.\\
+Lane 1: 1000 and 200 & Look across to lane M.\\
+Lane 2: 700 only & }{\begin{tikzpicture}[scale=.85]
+\draw[thick,navy,fill=tint](0,0)rectangle(3.4,3.6);\foreach \x/\t in {.6/M,1.7/1,2.8/2}{\draw[thick,navy,fill=white](\x-.32,3.25)rectangle(\x+.32,3.42);\node[lb] at (\x,3.85){\t};}
+\foreach \y/\t in {2.8/1000,2.2/700,1.5/400,.6/200}{\draw[line width=2.4pt,c2](.3,\y)--(.9,\y);\node[lb,left] at (-.05,\y){\t};}\draw[line width=2.4pt,c2](1.4,2.8)--(2,2.8)(1.4,.6)--(2,.6)(2.5,2.2)--(3.1,2.2);\node[font=\small] at (3.7,3.4){$-$};\node[font=\small] at (3.7,.2){$+$};\draw[ar](3.7,3)--(3.7,.6);\end{tikzpicture}}
+\bx{A piece of 1200 pairs has one cut site, 300 from an end. A person's alleles are $A$ (has the site) and $a$ (no site). Which bands come from $AA$, $Aa$ and $aa$?}{
+$AA$: 300 and 900 & Both copies are cut.\\
+$Aa$: 300, 900 and 1200 & One copy is cut and one is whole.\\
+$aa$: 1200 & }
+
+\skill{Copy and read DNA}
+\bx{Give the three steps of one PCR cycle.}{
+Heat to about 95\,\textdegree C: strands separate. & Heat breaks hydrogen bonds.\\
+Cool to about 55\,\textdegree C: primers pair. & Primers mark the piece to copy.\\
+Warm to about 72\,\textdegree C: polymerase builds. & It comes from bacteria that live in hot springs, so heat does not destroy it.}
+\bx{PCR starts with 10 DNA molecules. How many are there after 5 cycles? After 20?}{
+$10\times2^5=320$ & It doubles each cycle.\\
+$10\times2^{20}\approx10{,}500{,}000$ & $2^{20}\approx1.05$ million}
+\bx{Compare part of one gene: person 1 has ACGTTA, person 2 has ACGATA. What does sequencing show?}{
+One base differs, at position 4. & T in one, A in the other\\
+Compared with people, species differ more. & Sequences help to find mutations and to build family trees.}
+
+\skill{Uses}
+\bx{Match: insulin from bacteria, corn that resists insects, finding a father, repairing a gene.}{
+Insulin: recombinant DNA & Used since 1982\\
+Corn: a transgenic plant & It carries a gene from another species.\\
+Father: DNA profile on a gel & Every band of the child comes from the mother or the father.\\
+Repair: gene editing with CRISPR & A guide RNA leads the Cas9 enzyme to the place to cut.}
+\bx{(Exam style) A child's bands: 900, 600, 350, 200. The mother's: 900, 500, 350, 150. Man 1: 700, 600, 250, 200. Man 2: 900, 600, 300, 150. Who can be the father?}{
+From the mother: 900 and 350 & Take these away.\\
+Left: 600 and 200 & These must come from the father.\\
+Man 1 has both. Man 2 lacks 200. & Man 1 can be the father. Man 2 cannot.}
+
+\world{Los Ba\~nos, Philippines}{sheaf-of-rice}{Golden rice has added genes from corn and from a soil bacterium. They make beta-carotene, which the body turns into vitamin~A. Which tools were used to make this rice?}{The genes were joined to other DNA with cutting enzymes and ligase and then put into rice cells. The plant's ribosomes make the new enzymes because the genetic code is shared.}
+\storynote{In 1973 Stanley Cohen and Herbert Boyer, in California, put new genes into bacteria with a plasmid. In 1983 Kary Mullis thought of PCR. In 2020 Emmanuelle Charpentier and Jennifer Doudna won the Nobel Prize for CRISPR.}{Laboratories use PCR to find the genes of a virus in a sample from the nose.}
+
+\begin{practice}
+\pr{Which enzyme joins two pieces of DNA?}{ligase}
+\pr{In a gel, do small or large pieces go farther?}{small}
+\pr{Toward which end of a gel does DNA move?}{the positive end}
+\pr{A circular plasmid has 2 cut sites. How many pieces come from it?}{2}
+\pr{A straight DNA has 4 cut sites. How many pieces come from it?}{5}
+\pr{A straight DNA of 3000 pairs is cut at 800 and 1900. Find the sizes.}{800, 1100, 1100}
+\pr{A circle of 4000 pairs is cut at 1000 and 1600. Find the sizes.}{600 and 3400}
+\pr{One DNA molecule goes through 10 PCR cycles. How many are there?}{1024}
+\pr{How many PCR cycles turn 1 molecule into 64?}{6}
+\pr{What small ring of bacterial DNA carries genes into a cell?}{a plasmid}
+\pr{Why is a polymerase from hot-spring bacteria used in PCR?}{Heat does not destroy it.}
+\pr{What do we call a plant or animal with a gene from another species?}{transgenic}
+\pr{Why cut a plasmid and a gene with the same enzyme? \opts{The plasmid will become RNA.}{The gene will be copied.}{They will be the same length.}{Their sticky ends will match.}}{D}
+\pr{A lane of a gel shows one band. The sample most likely has \opts{no DNA}{pieces of every size}{DNA pieces of one size}{only RNA}}{C}
+\pr{Bacteria are mixed with a plasmid that resists a drug. They grow on a plate with the drug. The colonies are cells that \opts{took up the plasmid}{have no plasmid}{have no ribosomes}{are human}}{A}
+\pr{Which is needed for PCR? \opts{helicase and ligase}{primers}{ribosomes}{a living cell}}{B. Heat opens the strands.}
+\pr{An $aa$ person lacks a cut site, and a carrier has it on one copy. The carrier's lane shows \opts{the same bands as the $aa$ lane}{fewer bands than the $aa$ lane}{no bands}{more bands than the $aa$ lane}}{D}
+\pr{A human gene for a bacterium is made from mRNA, not from the chromosome, because it then has no \opts{introns}{start codon}{exons}{codons}}{A}
+\pr{Two DNA pieces are 500 and 505 pairs long. On a normal gel the bands will be \opts{on the positive electrode}{at opposite ends}{very close together}{invisible because they are short}}{C}
+\pr{In CRISPR, what leads Cas9 to the right place? \opts{a plasmid only}{a guide RNA}{a promoter}{a ribosome}}{B}
+\end{practice}

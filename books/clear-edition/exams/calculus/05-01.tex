@@ -1,0 +1,76 @@
+\input{exams/calculus/tools}\topic{5.1}{The Mean Value Theorem}
+
+\begin{definitions}
+\defn{Mean Value Theorem (MVT)}{If $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$, then there is at least one $c$ in $(a,b)$ with $f'(c)=\dfrac{f(b)-f(a)}{b-a}$.}{}
+\defn{Rolle's Theorem}{The same theorem when $f(a)=f(b)$: then $f'(c)=0$ for some $c$ in $(a,b)$.}{}
+\end{definitions}
+
+\key{Somewhere the instantaneous rate equals the average rate. Somewhere a tangent line is parallel to the secant line. Check \textbf{both} conditions first: continuous on the closed interval, differentiable on the open interval.}
+
+\skill{Find the number $c$}
+\exfig{Find the $c$ that the MVT promises for $f(x)=x^2$ on $[0,3]$.}{
+f\text{ is a polynomial} & So it is continuous on $[0,3]$ and differentiable on $(0,3)$. Say this first. \\
+\fr{f(3)-f(0)}{3-0}=\fr93=3 & The average rate: the slope of the secant line \\
+f'(c)=2c=3 & The instantaneous rate must be equal to 3. \\
+c=1.5 & It is inside $(0,3)$.}{\gr{-.9}{3.6}{-2.9}{10}{\addplot{x^2};\addplot[side]{3*x};\addplot[orange]{3*x-2.25};\dotc{(0,0)(3,9)(1.5,2.25)}\lab[orange,anchor=west]{1.6,1.6}{$c=1.5$}}}
+\ex{Find $c$ for $f(x)=x^3-3x$ on $[0,2]$.}{
+\text{polynomial: both conditions hold} &  \\
+\fr{2-0}{2}=1 & $f(2)=8-6=2$, $f(0)=0$ \\
+3c^2-3=1,\ c=\pm\fr{2}{\sqrt3} & $c^2=\frac43$ \\
+c=\fr2{\sqrt3}\approx1.155 & Only the positive one is in $(0,2)$.}
+\ex{Find $c$ for $f(x)=\ln x$ on $[1,e]$.}{
+\fr{1-0}{e-1}=\fr1{e-1} & $\ln x$ is continuous and differentiable for $x>0$. \\
+\fr1c=\fr{1}{e-1},\ c=e-1\approx1.718 & }
+
+\skill{Rolle's Theorem}
+\ex{Show that $f(x)=x^2-6x+8$ has a horizontal tangent between its zeros.}{
+f(2)=f(4)=0 & Polynomial: continuous and differentiable \\
+f'(c)=0\text{ for some }c\text{ in }(2,4) & Rolle's Theorem \\
+2c-6=0,\ c=3 & }
+
+\skill{When the theorem does not apply}
+\exfig{Why does the MVT not apply to $f(x)=|x-2|$ on $[0,3]$?}{
+\text{continuous on }[0,3] & The first condition holds. \\
+f'(2)\ \dne & A corner inside the interval \\
+\fr{1-2}{3}=-\fr13 & The slopes of $f$ are only $-1$ and 1. No $c$ exists.}{\gr{-.6}{4.4}{-.6}{3.4}{\addplot{abs(x-2)};\addplot[orange,domain=0:3]{2-x/3};\dotc{(0,2)(3,1)}}}
+\ex{Does the MVT apply to $f(x)=\dfrac1x$ on $[-1,2]$? On $[1,2]$?\tall}{
+{}[-1,2]:\ \text{no} & $f$ is not continuous at 0. \\
+{}[1,2]:\ \text{yes} & Continuous and differentiable for $x>0$}
+
+\skill{Use it in a table and in words}
+\ex{$f$ is differentiable for all $x$. \tb{4}{x&0&3&5&9\\\hline f(x)&2&8&4&4} Show that $f'(c)=2$ and $f'(d)=0$ for some $c$ and $d$.}{
+\fr{8-2}{3-0}=2 & $f$ is differentiable, so it is continuous. By the MVT, $f'(c)=2$ for some $c$ in $(0,3)$. \\
+\fr{4-4}{9-5}=0 & By the MVT, $f'(d)=0$ for some $d$ in $(5,9)$.}
+\ex{$f(1)=5$ and $f'(x)\le3$ for all $x$. How large can $f(4)$ be?}{
+\fr{f(4)-5}{3}=f'(c)\le3 & MVT on $[1,4]$ \\
+f(4)\le14 & }
+\ex{(Exam style) $v$ is a differentiable velocity in m/s, $v(2)=6$, $v(7)=21$. Must the acceleration be 3 m/s$^2$ at some time?}{
+\fr{21-6}{7-2}=3 &  \\
+\text{yes} & $v$ is differentiable, so it is continuous. By the MVT, $v'(c)=a(c)=3$ for some $c$ in $(2,7)$.}
+\say{``$f$ is differentiable, so $f$ is continuous on $[0,3]$. $\dfrac{f(3)-f(0)}{3-0}=2$. By the Mean Value Theorem there is a $c$ in $(0,3)$ with $f'(c)=2$.'' Three parts: conditions, quotient, conclusion.}
+\world{Average speed cameras}{police-car}{A car passes a camera at 1:00 and another camera 45 miles away at 1:36. The limit is 65 miles per hour. How do the police know that the car was speeding?}{36 minutes is 0.6 hour. The average speed is $\frac{45}{0.6}=75$ miles per hour. By the MVT, at some moment the car's speed was exactly 75.}
+\storynote{Michel Rolle of France printed his theorem in 1691, for polynomials. Joseph-Louis Lagrange gave the general theorem in the 1790s.}{The MVT is the reason that a positive derivative means an increasing function.}
+
+\begin{practice}
+\pr{Find each $c$ that the MVT promises for $f(x)=x^2+2x$ on $[1,5]$.}{$3$}
+\pr{Find each $c$ that the MVT promises for $f(x)=x^3$ on $[0,3]$.}{$\sqrt{3}$}
+\pr{Find each $c$ that the MVT promises for $f(x)=\sqrt x$ on $[0,16]$.}{$4$}
+\pr{Find each $c$ that the MVT promises for $f(x)=\dfrac1x$ on $[1,4]$.}{$2$}
+\pr{Find each $c$ that the MVT promises for $f(x)=x^3-x$ on $[-2,2]$.}{$- \frac{2 \sqrt{3}}{3}$ or $\frac{2 \sqrt{3}}{3}$}
+\pr{Find each $c$ that the MVT promises for $f(x)=x+\dfrac4x$ on $[1,4]$.}{$2$}
+\pr{Find the $c$ of Rolle's Theorem for $f(x)=\sin x$ on $[0,\pi]$.}{$\frac{\pi}{2}$}
+\pr{Why does the MVT not apply to $f(x)=x^{2/3}$ on $[-1,1]$?}{$f'(0)$ does not exist (cusp)}
+\pr{Why does the MVT not apply to $f(x)=\dfrac{x}{x-1}$ on $[0,2]$?}{$f$ is not continuous at $x=1$}
+\pr{$f$ is differentiable, $f(2)=9$, $f(6)=1$. What value must $f'$ take in $(2,6)$?}{$-2$}
+\pr{$f(0)=4$ and $f'(x)\ge2$ for all $x$. What is the least possible $f(5)$?}{$14$}
+\pr{\calc Find the $c$ of the MVT for $f(x)=e^x$ on $[0,2]$, to three decimal places.}{$1.161$}
+\pr{A runner goes 10 miles in 80 minutes. Show that at some time the speed was exactly 7.5 miles per hour.}{position is continuous and differentiable; average speed $\frac{10}{4/3}=7.5$; MVT}
+\pr{\nofigure Which conditions does the MVT need on $[a,b]$? \optl{continuous on $[a,b]$ and differentiable on $(a,b)$}{$f(a)=f(b)$ and continuous on $[a,b]$}{differentiable at $a$ and at $b$ only}{increasing on $[a,b]$}}{A}
+\pr{$f(x)=x^2-x$ on $[1,3]$. The $c$ of the MVT is \opts{$0.5$}{$2$}{$2.5$}{$1.5$}}{B}
+\pr{$f$ is differentiable, $f(1)=f(8)$. Then in $(1,8)$ \opts{$f(c)=0$ for some $c$}{$f'(x)>0$ for all $x$}{$f$ is constant}{$f'(c)=0$ for some $c$}}{D}
+\pr{For which function on $[-1,1]$ do the conditions of the MVT hold? \opts{$|x|$}{$\dfrac1x$}{$x^3$}{$\sqrt[3]x$}}{C}
+\pr{\tb{4}{x&1&2&5&7\\\hline g(x)&3&6&0&10}\\ $g$ is differentiable. Which value must $g'$ take in $(1,7)$? \opts{$-2$}{$4$}{$-6$}{$7$}}{A. $\frac{0-6}{5-2}=-2$}
+\pr{$f(3)=2$ and $1\le f'(x)\le4$. Then $f(5)$ is between \opts{$2$ and 8}{$3$ and 6}{$1$ and 4}{$4$ and 10}}{D}
+\pr{\nofigure The MVT says that a tangent line is parallel to \optl{the normal line at $a$}{the $x$-axis}{the secant line through the end points}{the $y$-axis}}{C}
+\pr{$f'(x)=0$ for all $x$ in an interval. Then on the interval $f$ is \opts{not continuous}{constant}{increasing}{$0$}}{B}
+\end{practice}

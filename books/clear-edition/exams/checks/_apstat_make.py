@@ -24,6 +24,7 @@ def make(src,out,check=None):
     def mc(m):
         tp,q=m[1] or '',m[2].strip();L=m[3].strip('\n').split('\n');r=[x[2:].strip() for x in L if x[:2]=='= '];w=[x[2:].strip() for x in L if x[:2]=='- '];why=' '.join(x[2:].strip() for x in L if x[:2]=='! ')
         assert len(r)==1 and len(w)==3,(q[:60],len(r),len(w),L);assert len(set(r+w))==4,('same choice twice',q[:80],r+w)
+        r,w=[[re.sub(r'^-(?=[\d.])(.*)$',r'$-\1$',x) for x in y] for y in (r,w)]
         rnd.shuffle(w);k=letter();n[0]+=1;c=w[:];c.insert('ABCD'.index(k),r[0]);keys.append(k)
         pic=any('tikz' in x for x in c);cmd='opts' if pic or (max(map(len,map(cut,c)))<=22 and sum(map(len,map(cut,c)))<=64) else 'optsl'
         body=q+f' \\{cmd}'+''.join('{'+x+'}' for x in c);a=k+(f'. {why}' if why else '')

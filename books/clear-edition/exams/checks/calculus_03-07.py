@@ -1,5 +1,5 @@
 from _calc import *
-E(D(x**4-5*x**3+2*x,x,2)==12*x**2-30*x,D(exp(3*x),x,3)==27*exp(3*x),same(D(log(x**2+1),x,2),(2-2*x**2)/(x**2+1)**2),D(x*sin(x),x,2).subs(x,pi/2)==-pi/2,D(sin(x),x,50)==-sin(x),D(x**5,x,5)==120,same(D(sqrt(25-x**2),x,2).subs(x,3),-Q(25,64)),D(6/x,x,2).subs(x,2)==Q(3,2))
+E(same(D(x**4-5*x**3+2*x,x,2),12*x**2-30*x),D(exp(3*x),x,3)==27*exp(3*x),same(D(log(x**2+1),x,2),(2-2*x**2)/(x**2+1)**2),D(x*sin(x),x,2).subs(x,pi/2)==-pi/2,D(sin(x),x,50)==-sin(x),D(x**5,x,5)==120,same(D(sqrt(25-x**2),x,2).subs(x,3),-Q(25,64)),D(6/x,x,2).subs(x,2)==Q(3,2))
 s_=t**3/2-t**4/16;E(D(s_,t).subs(t,4)==8,D(s_,t,2).subs(t,4)==0)
 d=lambda q,s_,f,n_=2:P(f"Find $f{chr(39)*n_}(x)$ for $f(x)={q}$.",s_,D(f,x,n_))
 d('3x^5-x^2','60x^3-2',3*x**5-x**2);d(r'\cos4x',r'-16\cos4x',cos(4*x));d(r'\dfrac1x',r'\frac{2}{x^3}',1/x);d(r'xe^x','e^x(x+2)',x*exp(x));d(r'x^2\ln x',r'2\ln x+3',x**2*log(x));d(r'\sqrt x',r'\frac{3}{8x^{5/2}}',sqrt(x),3);d(r'e^{-2x}','-8e^{-2x}',exp(-2*x),3);d(r'\tan x',r'2\sec^2x\tan x',tan(x))

@@ -1,0 +1,83 @@
+\input{exams/biology/bio}
+\topic{7.3}{Alternation of Generations}
+
+\begin{definitions}
+\defn{Alternation of generations}{A life cycle with two bodies that take turns: one has $n$ chromosomes and one has $2n$.}{}
+\defn{Sporophyte}{The $2n$ plant. It makes spores by meiosis.}{}
+\defn{Gametophyte}{The $n$ plant. It makes eggs and sperm by mitosis.}{}
+\defn{Spore}{One $n$ cell that can grow into a new body without joining another cell.}{}
+\end{definitions}
+
+\key{Sporophyte ($2n$) $\to$ meiosis $\to$ spores ($n$) $\to$ gametophyte ($n$) $\to$ mitosis $\to$ gametes ($n$) $\to$ fertilization $\to$ zygote ($2n$) $\to$ sporophyte.}
+
+\skill{The cycle}
+\pic{\begin{tikzpicture}[scale=.95]
+\fill[c2!10](-4.6,0)rectangle(4.6,2.1);\fill[c6!12](-4.6,-2.1)rectangle(4.6,0);\draw[dashed,navy](-4.6,0)--(4.6,0);
+\node[bx](a) at (0,1.45){sporophyte ($2n$)};\node[bx](b) at (3.3,-.9){spores ($n$)};\node[bx](c) at (0,-1.55){gametophyte ($n$)};\node[bx](d) at (-3.3,-.9){egg and sperm ($n$)};\node[bx](e) at (-3.3,.95){zygote ($2n$)};
+\draw[ar](a)to[bend left=20]node[lb,right,pos=.35]{\ \textbf{meiosis}}(b);\draw[ar](b)to[bend left=12]node[lb,below right]{mitosis}(c);\draw[ar](c)to[bend left=12]node[lb,below left]{mitosis}(d);\draw[ar](d)--node[lb,right,pos=.72]{\textbf{fertilization}}(e);\draw[ar](e)to[bend left=12]node[lb,above left]{mitosis}(a);\end{tikzpicture}}
+\bx{Use the picture. Where does the number of chromosomes halve? Where does it double?}{
+Halves: at meiosis, when spores form & $2n\to n$\\
+Doubles: at fertilization & $n+n=2n$\\
+All other steps are mitosis. & The number stays the same.}
+\bx{How is this different from animals?}{
+In animals meiosis makes gametes. & Eggs and sperm are the only $n$ cells.\\
+In plants meiosis makes spores. & The spore grows into a small body first, and that body makes gametes.}
+\bx{A fern leaf cell has 48 chromosomes. How many are in its spore, gametophyte cell, sperm and zygote?}{
+Fern leaf: sporophyte, $2n=48$ & \\
+Spore 24, gametophyte 24, sperm 24 & All are $n$.\\
+Zygote $24+24=48$ & $2n$}
+
+\skill{Four groups of land plants}
+\bx{Compare the groups.}{
+\begin{tabular}{@{}l@{\ \ }l@{\ \ }l@{\ \ }l@{\ \ }l@{}}&\textbf{Moss}&\textbf{Fern}&\textbf{Conifer}&\textbf{Flowering}\\the plant you see&$n$&$2n$&$2n$&$2n$\\xylem, phloem&no&yes&yes&yes\\seeds&no&no&yes&yes\\flowers, fruit&no&no&no&yes\\sperm swims&yes&yes&no&no\end{tabular} & Go down the list: the $2n$ body gets larger, the $n$ body smaller, and water is needed less.}
+\bfig[.42]{Which part of a moss is $n$, and which is $2n$?}{
+Green leafy part: gametophyte, $n$ & It lives on its own.\\
+Stalk and capsule: sporophyte, $2n$ & It grows out of the green part and is fed by it.\\
+The capsule opens and lets out spores ($n$). & }{\begin{tikzpicture}[scale=.85]
+\foreach \x in {-.5,0,.5}{\draw[line width=1.6pt,c6](\x,0)--(\x,1.2);\foreach \y in {.25,.5,...,1.1}\draw[thick,c6](\x,\y)--(\x-.2,\y+.16)(\x,\y)--(\x+.2,\y+.16);}
+\draw[thick,c7!70!black](0,1.2)--(0,2.6);\draw[thick,c7!70!black,fill=c7!45](0,2.8)ellipse(.14 and .27);\foreach \x/\y in {.35/3.1,.6/2.95,.5/3.3}\fill[c7!80!black](\x,\y)circle(.035);\draw[decorate,decoration={brace,mirror,amplitude=4pt}](.95,0)--(.95,1.2)node[midway,right=5pt,lb]{gametophyte ($n$)};\draw[decorate,decoration={brace,mirror,amplitude=4pt}](.95,1.3)--(.95,3.05)node[midway,right=5pt,lb]{sporophyte ($2n$)};\end{tikzpicture}}
+\bx{Why are mosses small, and why do they live in damp places?}{
+No xylem: water moves only from cell to cell. & So they cannot be tall.\\
+Sperm must swim to the egg. & A film of water is needed.}
+\bx{Brown dots on the underside of a fern leaf: are they a disease?}{
+No. They are \emph{sori}, groups of spore cases. & The leaf is $2n$. The spores are $n$.\\
+A spore grows into a green heart-shaped gametophyte, smaller than a fingernail. & }
+
+\skill{Seed plants}
+\bx{Where is the gametophyte of a flowering plant?}{
+Male: the pollen grain & Two or three cells\\
+Female: inside the ovule & Usually 7 cells with 8 nuclei. One is the egg.\\
+Both live inside or on the sporophyte. & }
+\bx{Give three ways seed plants are fitted for dry land.}{
+Pollen: sperm need no water to swim in. & Wind or animals carry it.\\
+Seeds: a coat and stored food & The embryo can wait for rain.\\
+Xylem, cuticle and stomata & They move and save water.}
+\bx{(Exam style) A leaf cell of a plant has 34 chromosomes. A student finds a free-living green plant of the same species with 17 in each cell. Which group could it be: fern or pine?}{
+Fern & A fern gametophyte lives on its own in the soil.\\
+Not pine & A pine's $n$ body stays inside the cone or the pollen.}
+
+\world{Dehradun, India}{national-park}{One fern leaf has 300 sori. Each sorus has 40 spore cases with 64 spores in each. How many spores does the leaf make? Why so many?}{$300\times40\times64=768{,}000$. Very few land in a damp, shady place, so most never grow.}
+\storynote{In 1851 Wilhelm Hofmeister, a German music seller who taught himself botany, showed that mosses, ferns and conifers all share this cycle. He studied plants before work, from four to six in the morning.}{Growers raise orchids and ferns from spores and tiny seeds on clean jelly in glass jars.}
+
+\begin{practice}
+\pr{Is a sporophyte $n$ or $2n$?}{$2n$}
+\pr{Which body makes gametes?}{the gametophyte}
+\pr{In plants, which cells does meiosis make?}{spores}
+\pr{By which kind of division does a gametophyte make sperm?}{mitosis}
+\pr{A pine needle cell has 24 chromosomes. How many are in its egg?}{12}
+\pr{A moss leaf cell has 13 chromosomes. How many are in a cell of its stalk?}{26}
+\pr{Which land plants have no xylem?}{mosses}
+\pr{Which land plants have fruits?}{flowering plants}
+\pr{Name two groups whose sperm must swim.}{mosses and ferns}
+\pr{What is the male gametophyte of a seed plant called?}{a pollen grain}
+\pr{What are the brown dots under a fern leaf?}{sori, groups of spore cases}
+\pr{A fern spore has 30 chromosomes. How many has the fern leaf?}{60}
+\pr{In which plant is the $n$ body the one you usually see? \opts{fern}{rose}{pine}{moss}}{D}
+\pr{A cell goes through meiosis in a fern leaf. The result is \opts{sperm}{spores}{seeds}{eggs}}{B}
+\pr{What lets conifers reproduce far from water? \opts{pollen}{sori}{swimming sperm}{fruits}}{A}
+\pr{The zygote of a moss grows into \opts{a leafy green plant}{a spore}{a stalk and capsule}{pollen}}{C}
+\pr{Over the groups from moss to flowering plant, the gametophyte \opts{gets larger}{stays the same}{gets smaller}{disappears completely}}{C}
+\pr{A spore differs from a gamete because a spore \opts{can grow alone into a new body}{must join another cell}{is $2n$}{is made only by animals}}{A}
+\pr{Which is shared by ferns and pines but not by mosses? \opts{flowers}{xylem and phloem}{spores}{seeds}}{B}
+\pr{A plant has seeds in cones and no flowers. It is \opts{a moss}{a monocot}{a fern}{a conifer}}{D}
+\end{practice}

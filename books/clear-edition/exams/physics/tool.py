@@ -8,10 +8,10 @@
 # [unit] prints a unit.  "=" lines become the check file, and the value must also be printed in the item above.
 import sys,re,os,random,subprocess,glob
 os.chdir(os.path.dirname(os.path.abspath(__file__))+'/../..')
-U=re.compile(r'[ ~]*(?<![\\a-z])(?<!sqrt)\[((?:[A-Za-zΩµ·/^°%0-9{}\- ]|\\circ|\\mu|\\Omega|\\cdot)+)\]')
+U=re.compile(r'[ ~]*(?<![\\a-z])(?<!sqrt)\[((?:[A-Za-zΩµ·/^°%0-9{}\- ]|\\circ|\\mu|\\Omega|\\cdot|/\([A-Za-z·]+\))+)\]')
 def unit(s):
     def f(m):
-        u=m[1].replace('Ω','\\Omega ').replace('µ','\\mu ').replace('·','{\\cdot}').replace('°','{}^\\circ ').replace('%','\\%')
+        u=m[1].replace('Ω','\\mbox{$\\Omega$}').replace('µ','\\mbox{$\\mu$}').replace('·','{\\cdot}').replace('°','{}^\\circ ').replace('%','\\%')
         u=re.sub(r'\^(-?\d+)',r'^{\1}',u);return '\\ensuremath{\\,\\mathrm{'+u+'}}'
     return U.sub(f,s)
 def sp(s,n=None):
@@ -44,12 +44,29 @@ def topics(book):
 def conv(name):
     tst='/' in name;src='exams/physics/src/'+name.replace('/','_')+'.txt';L=read(src);R=random.Random(name);bag=[];o=[];chk=[];hand=[];last='';lastk='';T=topics(name.split('/')[0]) if tst else {}
     noc=[]
+    if tst:
+        # shuffle each run of X items (with the picture and check lines that belong to them)
+        N=[];run=[]
+        for l in L+[['END','']]:
+            if l[0]=='X':run.append([l])
+            elif l[0] in 'P=' and run:run[-1].append(l)
+            else:
+                R.shuffle(run);N+=[y for x in run for y in x];run=[]
+                if l[0]!='END':N.append(l)
+        L=N
     i=0;inp=False;ex=pr=mc=0;state={'c':0};key=''
     def mcq(p):
         nonlocal bag,mc,key
         q,o4,why=p[0],p[1:5],p[5];assert len(set(o4))==4,q
         v=[num(x) for x in o4]
-        if None not in v and len(set(v))==4:z=sorted(o4,key=num)
+        full=tst or name.endswith('-99');N4=len([1 for l in L if l[0] in 'MX'])/4*(0.5 if tst else 1)
+        kk=key[-(mc%42):] if tst and mc%42 else '' if tst else key
+        if None not in v and len(set(v))==4 and not(full and kk.count('ABCD'[sorted(o4,key=num).index(o4[0])])>=N4+.6):z=sorted(o4,key=num)
+        elif full:
+            m=min(kk.count(l) for l in 'ABCD');j=R.choice([i for i in range(4) if kk.count('ABCD'[i])==m]);w=o4[1:]
+            if None not in v:w.sort(key=num)
+            else:R.shuffle(w)
+            z=w[:j]+[o4[0]]+w[j:]
         else:
             if not bag:bag=[0,1,2,3];R.shuffle(bag)
             j=bag.pop();w=o4[1:];R.shuffle(w);z=w[:j]+[o4[0]]+w[j:]
@@ -111,6 +128,8 @@ def conv(name):
             else:
                 a=sp(r,3 if tst else 2);tp=a.pop(0) if tst else '';body=a[0]+pp;ans=a[1]
                 if not nx:(noc if re.match(r'^[^A-Za-z]*\d',ans) and 'left' not in ans else hand).append(t+' '+raw[:100])
+            m=re.search(r'\\sco\{(\d+)\}',raw)
+            if m and sum(map(int,re.findall(r'\\pt(\d)',raw)))!=int(m[1]):print('  SCORING SUM',raw[:60],sum(map(int,re.findall(r'\\pt(\d)',raw))))
             last=raw
             if tst:
                 tp=', '.join(T.get(x.strip(),x.strip()) for x in tp.split(','))

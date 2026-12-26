@@ -1,0 +1,23 @@
+from _calc import *
+s_=t**3-6*t**2+9*t;v_=D(s_,t);a__=D(v_,t);E(s_.subs(t,2)==2,v_.subs(t,2)==-3,a__.subs(t,2)==0,solve(v_)==[1,3],s_.subs(t,1)==4,s_.subs(t,3)==0,v_.subs(t,Q(3,2))==-Q(9,4),v_.subs(t,Q(5,2))==-Q(9,4),a__.subs(t,Q(3,2))==-3)
+q=-16*t**2+64*t+80;E(q.subs(t,2)==144,set(solve(q))=={5,-1},D(q,t).subs(t,5)==-96);w_=t*cos(t**2);E(near(w_.subs(t,1.5),-.942),near(D(w_,t).subs(t,1.5),-4.130),48*60-.4*3600==1440)
+q=r'$s(t)=t^3-9t^2+24t$ feet, $t\ge0$ seconds. ';s1=t**3-9*t**2+24*t
+P(q+r'Find $v(1)$ and $a(1)$.','9 ft/s and $-12$ ft/s$^2$',D(s1,t).subs(t,1)==9 and D(s1,t,2).subs(t,1)==-12)
+P(q+r'When is the particle at rest?','$t=2$ and $t=4$',solve(D(s1,t))==[2,4]);P(q+r'When does it move left?','$2<t<4$',D(s1,t).subs(t,3)<0);P(q+r'When is it speeding up?','$2<t<3$ and $t>4$',D(s1,t,2).subs(t,3)==0)
+P(r'$s(t)=2t^2-12t+5$. When does the particle turn around? Where is it then?',r'$t=3$, $s=-13$',(2*t**2-12*t+5).subs(t,3)==-13)
+P(r'$v(t)=e^{t}-3$. Find the acceleration when the velocity is 0.',3)
+P(r'$s(t)=\sin2t$. Find the acceleration at $t=\dfrac\pi4$.',D(sin(2*t),t,2).subs(t,pi/4))
+P(r'$v(3)=-5$ and $a(3)=2$. Is the particle speeding up or slowing down at $t=3$?','slowing down: $v$ and $a$ have opposite signs','hand')
+P(r'A stone is dropped: $s(t)=144-16t^2$ feet. How fast is it moving when it lands?',F(96,'ft/s'),-D(144-16*t**2,t).subs(t,3))
+P(r'\calc $s(t)=t^2e^{-t}$. Find $v(1.2)$ to three decimal places.',F(D(t**2*exp(-t),t).subs(t,1.2),'',3))
+G_=r'\gr[xlabel={$t$},ylabel={$v$},xtick={1,2,3,5,6},ytick={-2,4}]{-.6}{6.9}{-3.4}{5}{\addplot coordinates{(0,4)(1,4)(3,-2)(5,-2)(6,0)};\dotc{(0,4)(1,4)(3,-2)(5,-2)(6,0)}}'
+P('Problems 11 to 13 use this graph of $v$.\\par '+G_+r'\par Find $a(2)$.',Q(-6,2));P('When does the particle change direction?',r'$t=\frac73$',1+Q(4,3)==Q(7,3));P('On which open interval inside $(0,6)$ is the particle slowing down while it moves left?','$5<t<6$','hand')
+M(r'$s(t)=t^3-3t$. The particle moves left when','$0<t<1$',['$t>1$','$0<t<3$','$t>0$'],D(t**3-3*t,t).subs(t,.5)<0)
+M(r'$v(2)<0$ and $a(2)<0$. At $t=2$ the particle is','moving left and speeding up',['moving left and slowing down','moving right and slowing down','moving right and speeding up'],'hand')
+M(r'$v(t)=t^2-4t+3$. The acceleration at the first time the particle is at rest is',-2,['2','0','-4'],D(t**2-4*t+3,t).subs(t,1))
+M(r'$v(t)=(t-2)^2$. At $t=2$ the particle','stops for a moment and goes on in the same direction',['turns around','has acceleration 2','moves left'],'hand','$v$ does not change sign.')
+M(r'The speed of a particle with $v(t)=5-t^2$ at $t=3$ is',4,['-4','14','6'],4)
+M(r'$s(t)=\ln(t+1)$. The acceleration at $t=1$ is',D(log(t+1),t,2).subs(t,1),['\\frac12','\\frac14','-\\frac12'])
+M(r'A ball has $s(t)=-16t^2+96t$ feet. Its greatest height is',F((-16*t**2+96*t).subs(t,3),'ft'),['96 ft','288 ft','128 ft'],144)
+M(r'On a graph of position, the particle is at rest where the graph','has a horizontal tangent',['crosses the $t$-axis','is highest above the $t$-axis only','has a vertical tangent'],'hand')
+finish('04-02')

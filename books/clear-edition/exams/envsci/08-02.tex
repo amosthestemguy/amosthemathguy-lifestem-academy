@@ -1,0 +1,86 @@
+\input{exams/envsci/env}
+\topic{8.2}{Dead Zones and Warm Water}
+
+\begin{definitions}
+\defn{Eutrophication}{Too many nutrients enter water. Algae grow, die and rot, and the oxygen falls.}{}
+\defn{Hypoxic}{Having very little oxygen, less than about 2 mg/L. Such a place is called a dead zone.}{}
+\defn{Biochemical oxygen demand (BOD)}{The oxygen that bacteria need to break down the waste in water. Dirty water has a high BOD.}{}
+\defn{Oxygen sag curve}{A graph of oxygen along a river below a source of waste. It dips, then rises.}{}
+\defn{Thermal pollution}{Warm water sent into a river or lake.}{}
+\end{definitions}
+
+\key{Algae do not take the oxygen by growing. \textbf{Bacteria take it when they eat the dead algae.} Warm water holds less oxygen to begin with.}
+
+\skill{Eutrophication}
+\pic{\begin{tikzpicture}[scale=.88,every node/.style={font=\scriptsize,align=center}]\foreach \X/\n in {0/{1. nitrate and\\phosphate wash in},4/{2. algae cover\\the water},8/{3. algae die;\\bacteria eat them},12/{4. oxygen is gone;\\fish die}}{\begin{scope}[shift={(\X,0)}]\draw[navy,thick,fill=c2!28](0,2)--(0,.3)..controls(0,0)..(.4,0)--(3,0)..controls(3.4,0)..(3.4,.3)--(3.4,2)--cycle;\node[anchor=north] at (1.7,-.1){\n};\end{scope}}
+\draw[ar,c0,line width=1.5pt](-.3,2.6)--(.7,1.7);\draw[c2!60!black,thick,fill=c2!60](1.6,.9)ellipse(.35 and .16);\fill[c2!60](1.95,.9)--(2.2,1.06)--(2.2,.74)--cycle;\foreach \x in {.3,.9,2.4,3}\draw[c6,thick](\x,0)--(\x,.7);
+\fill[c6!75](4,1.72)rectangle(7.4,2.05);\draw[ar,c7,thick](5.2,2.8)--(5.2,2.1);\node at (6.3,2.6){light blocked};\foreach \x in {4.4,5.2,6.2,7}\draw[c14,thick](\x,0)--(\x+.12,.3);\fill[c2!60](5.7,.9)ellipse(.35 and .16);\fill[c2!60](6.05,.9)--(6.3,1.06)--(6.3,.74)--cycle;
+\fill[c6!40](8,1.85)rectangle(11.4,2.05);\foreach \x/\y in {8.5/1.4,9.1/.9,9.8/1.3,10.5/.8,10.9/1.4,9.4/.4,8.7/.25,10.2/.25,11/.3}\fill[c14](\x,\y)circle(.08);
+\foreach \x in {12.8,14.2}{\fill[c4!40](\x,1.8)ellipse(.35 and .14);\fill[c4!40](\x+.35,1.8)--(\x+.6,1.95)--(\x+.6,1.65)--cycle;\node[font=\tiny] at (\x-.18,1.82){x};}\node at (13.7,.8){\ce{O2} below 2 mg/L};\end{tikzpicture}}
+\bx{Fertilizer washes into a lake in June. In August fish float dead. Tell the steps.}{
+1. Nitrate and phosphate feed algae. & An algal bloom turns the water green.\\
+2. Algae block the light. & Plants below die.\\
+3. Algae die and sink. & \\
+4. Bacteria eat them and use up oxygen. & This is the step that kills.\\
+5. Fish cannot breathe. & }
+\bx{Compare an oligotrophic and a eutrophic lake.}{
+Oligotrophic: few nutrients, clear, much oxygen & Often deep and cold. Trout live there.\\
+Eutrophic: many nutrients, green, little oxygen in deep water & Carp and catfish can stand it.}
+\ex{A dead zone covered 12{,}000 km$^2$. The goal is 5000 km$^2$. Find the percent it must fall.}{
+\fs\dfrac{12{,}000-5000}{12{,}000}\times100\approx58\% & }
+
+\skill{Oxygen along a river}
+\bfig[.46]{Sewage enters at km 0. Read the oxygen sag curve.}{
+Clean zone before km 0: 9 mg/L & Trout and mayflies live here.\\
+Oxygen falls to 1.5 at km 20. & Bacteria eat the waste. Only worms and a few hardy fish live here.\\
+It rises again: recovery & Waste is used up. Air and plants add oxygen.\\
+Clean again near km 65 & }{\begin{tikzpicture}\begin{axis}[es,width=6.2cm,height=4.4cm,xlabel={km from the sewage pipe},ylabel={mg/L},xmin=-10,xmax=80,ymax=11,xtick={0,20,40,60,80}]\addplot[c2,smooth]coordinates{(-10,9)(0,9)(6,5.6)(13,2.4)(20,1.5)(30,3)(42,6)(55,8.2)(65,9)(80,9)};\addplot[c4,dashed,smooth]coordinates{(-10,1)(0,1)(1,9)(10,7.2)(20,5)(35,2.8)(50,1.6)(65,1)(80,1)};\node[font=\tiny,c2] at (axis cs:66,9.9){oxygen};\node[font=\tiny,c4] at (axis cs:15,8.4){BOD};\end{axis}\end{tikzpicture}}
+\bx{Why does BOD fall as you go downstream?}{
+Bacteria have used up the waste. & Less food for them means less oxygen needed.}
+\ex{A bottle of river water has 9.2 mg/L of oxygen. After 5 days in the dark it has 3.7. Find the BOD. Clean water has a BOD below 2.}{
+9.2-3.7=5.5\un{mg/L} & BOD = start minus end\\ 5.5>2 & The water is polluted. (Dark, so that algae make no oxygen.)}
+
+\skill{Thermal pollution}
+\bfig[.42]{Read the graph. How much oxygen can water hold at 10$^\circ$C and at 30$^\circ$C?}{
+10$^\circ$C: about 11.3 mg/L & \\ 30$^\circ$C: about 7.6 mg/L & A loss of about a third\\
+Fish need more oxygen when warm. & Their bodies work faster. So they are hurt twice.}{\begin{tikzpicture}\begin{axis}[es,width=5.8cm,height=4.2cm,xlabel={water temperature ($^\circ$C)},ylabel={most \ce{O2} (mg/L)},xmin=0,xmax=36,ymax=16]\addplot[c4]coordinates{(0,14.6)(5,12.8)(10,11.3)(15,10.1)(20,9.1)(25,8.3)(30,7.6)(35,7)};\end{axis}\end{tikzpicture}}
+\bx{A power plant takes river water at 16$^\circ$C and puts it back at 26$^\circ$C. Give two effects and one repair.}{
+Oxygen falls, and trout leave. & Warm-water fish and algae may take their place.\\
+A sudden change can kill. & This is called thermal shock.\\
+Cool the water in a tower or pond first. & Some water evaporates, and the tower costs much.}
+\bx{(Exam style) A bay has a dead zone each summer. Propose one step on farms and one in cities, each with a trade-off.}{
+Farms: plant cover crops & They hold nitrate. Seed and time cost money.\\
+Cities: add a last step to sewage plants that takes out nitrogen & Water bills go up.}
+
+\fixes{Too many nutrients in water}{
+Test soil and use only the fertilizer needed. & Tests cost a little. Farmers fear a smaller harvest.\\
+Use soaps with no phosphate. & Makers had to change recipes. Some clean less well in hard water.\\
+Grow oysters and mussels, which filter water. & Reefs grow slowly and need clean, salty water.}
+\world{Lake Erie, North America}{fish}{In the 1960s people said that Lake Erie was dead. In 1972 Canada and the United States agreed to cut phosphate from sewage and soap. The lake got much better by the 1980s. Why did green blooms return after about 2000?}{Now most phosphate comes from farm fields (nonpoint), with heavier spring rains. In 2014 a bloom made the tap water of Toledo unsafe for about three days. Farmers now test soil and plant strips. It works, but only if many join.}
+\storynote{David Schindler divided a small lake in Canada in two with a plastic curtain in 1973. He put nitrogen and carbon in both halves, but phosphorus in only one. That half turned green in weeks. A photograph from the air convinced lawmakers.}{Canada, many U.S. states and Europe then cut phosphate in laundry soap.}
+
+\begin{practice}
+\pr{Name the two nutrients that cause most algal blooms.}{nitrogen (nitrate) and phosphorus (phosphate)}
+\pr{Which living things use up the oxygen when algae die?}{bacteria}
+\pr{What does BOD stand for?}{biochemical oxygen demand}
+\pr{What do we call water with less than about 2 mg/L of oxygen?}{hypoxic (a dead zone)}
+\pr{Does polluted water have a high or a low BOD?}{high}
+\pr{Oxygen in a dark bottle falls from 8.8 to 4.1 mg/L in 5 days. Find the BOD.}{4.7 mg/L}
+\pr{A dead zone shrinks from 15{,}000 to 9000 km$^2$. Find the percent decrease.}{40\%}
+\pr{Oxygen falls from 10 to 3 mg/L. Find the percent decrease.}{70\%}
+\pr{What do we call harm from warm water sent into a river?}{thermal pollution}
+\pr{Which lake is clear with few nutrients: oligotrophic or eutrophic?}{oligotrophic}
+\pr{Why do algae in a bloom kill plants on the lake floor?}{They block the light.}
+\pr{Why is a BOD bottle kept in the dark?}{so that algae make no oxygen}
+\pr{The direct cause of fish death in a dead zone is \opts{cold water}{lack of oxygen}{too much light}{toxic nitrate gas}}{B}
+\pr{Which is the correct order? \opts{low oxygen, bloom, nutrients, decay}{decay, nutrients, low oxygen, bloom}{bloom, nutrients, low oxygen, decay}{nutrients, bloom, decay, low oxygen}}{D}
+\pr{A river is richest in trout \opts{at the lowest point of the oxygen curve}{where the BOD is highest}{above the sewage pipe}{at the pipe}}{C}
+\pr{Warm water is sent into a lake. The dissolved oxygen will \opts{fall}{turn into nitrate}{rise}{stay the same}}{A}
+\pset{3}{A river below a food factory:\intab{lccccc}{km&0&10&20&40&60\\\midrule oxygen (mg/L)&8&4&2&5&8}}
+\pr{The lowest oxygen is at km 20 and not at km 0 because \opts{fish live only at km 0}{the river is colder there}{the pipe is at km 20}{bacteria need time to grow and eat the waste}}{D}
+\pr{Fish that need 5 mg/L or more can live at \opts{km 0 only}{km 0, 40 and 60}{all places}{km 10 and 20}}{B}
+\pr{The percent fall in oxygen from km 0 to km 20 is \opts{6\%}{25\%}{60\%}{75\%}}{D}
+\pr{Which step best prevents a summer dead zone at a river's mouth? \opts{more boats}{a taller dam gate}{less fertilizer runoff upstream}{adding fish to the dead zone}}{C}
+\pr{Oysters help a bay because they \opts{filter algae and particles from the water}{make nitrate}{warm the water}{eat fish}}{A}
+\pr{A cooling tower at a power plant lowers \opts{thermal pollution}{\ce{SO2} in the smoke}{the need for fuel}{radon}}{A}
+\end{practice}

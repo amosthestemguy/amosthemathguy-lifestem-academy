@@ -41,7 +41,7 @@ tight=set(open(D+'/tight.txt').read().split()) if os.path.exists(D+'/tight.txt')
 o=[r'\documentclass[11pt,twoside]{article}\newcommand{\edition}{us}\usepackage{exams/exams}\renewcommand{\brandhead}{'+J['brand']+r'}\begin{document}',f'\\input{{{D}/openers}}']
 ic=''.join(f'\\node at ({i*1.12},0){{\\icon[.62in]{{{x}}}}};' for i,x in enumerate(J['icons'][:6]))
 o.append(r'\examcover{%s}{%s}{%s}{%d chapters \quad %d topics \quad %s}{%s}'%(J['brand'],J['title'],J['sub'],c,ntop,J.get('note','Definitions, examples, practice, full practice tests'),','.join(f'{i}/{x}' for i,x in enumerate(J['icons'][:6]))))
-o.append(r'\input{exams/howto}');o.append(f'\\input{{{D}/exam}}');o.append(r'\examcontents\renewcommand{\lbfile}{none}')
+o.append(r'\newif\ifclepbook\newif\ifmathbook'+(r'\clepbooktrue' if b.startswith('clep') else '')+(r'\mathbooktrue' if 'CALCULUS' in J['brand'] else ''));o.append(r'\input{exams/howto}');o.append(f'\\input{{{D}/exam}}');o.append(r'\examcontents\renewcommand{\lbfile}{none}')
 seen=0
 for k,x in body:
     if k=='t':

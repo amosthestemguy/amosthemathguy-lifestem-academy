@@ -24,9 +24,9 @@ c(21.2*4.24,90,'90')  # Hyderabad, India | cricket-game | A cricket ball is hit 
 c(2*.5,1.0,'1.0')  # A ball rolls off a shelf at 2.0 m/s and falls for 0.50 s. How far from
 c(5*.25,1.25,'1.25')  # How high is the shelf in problem 1? | 1.25 m
 c(sqrt(9),3.0,'3.0')  # A stone is thrown level at 12 m/s from a cliff 45 m high. How long is 
-c(36,36,'36')  # How far from the cliff does it land? | 36 m
-c(30,30,'30')  # What is its vertical velocity just before it lands? | 30 m/s down
-c(hypot(12,30),32,'32')  # Find its speed just before it lands, to the nearest m/s. | 32 m/s
+c(36,36,'36')  # How far from the cliff in problem 3 does the stone land? | 36 m
+c(30,30,'30')  # What is the vertical velocity of the stone in problem 3 just before it
+c(hypot(12,30),32,'32')  # Find the speed of the stone in problem 3 just before it lands, to the 
 c(40*sind(30),20,'20')  # A ball is launched at 40 m/s at $30^/circ$. Find $v_{0y}$ and the time
 c(20/10,2.0,'2.0')  # A ball is launched at 40 m/s at $30^/circ$. Find $v_{0y}$ and the time
 c(40*cosd(30)*4,139,'139')  # Find the range of the ball in problem 7 on level ground, to the neares

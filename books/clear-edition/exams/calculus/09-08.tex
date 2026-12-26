@@ -1,0 +1,63 @@
+\input{exams/calculus/tools}\topic{9.8}{Area Between Two Polar Curves}
+
+\begin{definitions}
+\defn{Area between two polar curves}{$A=\dfrac12\dint_\alpha^\beta\big(R^2-r^2\big)\,d\theta$, where $R$ is the outer and $r$ the inner curve\Tall}{}
+\defn{Region inside both curves}{At each angle use the curve that is \textbf{closer} to the pole.}{}
+\end{definitions}
+
+\key{Draw. Solve $r_1=r_2$ for the angles. Ask at each angle: which curve is the outer border? Square each $r$ \textbf{before} you subtract.}
+
+\skill{Inside one, outside the other}
+\exfig{Find the area inside $r=3\sin\theta$ and outside $r=1+\sin\theta$.}{
+3\sin\theta=1+\sin\theta & Where do they meet? \\
+\sin\theta=\fr12:\ \theta=\fr\pi6,\ \fr{5\pi}6 & Between them $3\sin\theta$ is the outer curve. \\
+9\sin^2\theta-(1+\sin\theta)^2 & $R^2-r^2$ \\
+=8\sin^2\theta-1-2\sin\theta &  \\
+\fr12\dint_{\pi/6}^{5\pi/6}(\dots)\,d\theta=\pi & Use $\sin^2\theta=\frac{1-\cos2\theta}2$.}{\gr[axis equal image,xtick={-1,1},ytick={1,2,3}]{-2}{2.1}{-.8}{3.5}{\psec{.5236:2.618}{3*sin(\x)}\addplot[draw=none,fill=white,domain=.5236:2.618,samples=121,variable=\x]({(1+sin(\x))*cos(\x)},{(1+sin(\x))*sin(\x)})--(axis cs:0,0)--cycle;\pol{0:3.1416}{3*sin(\x)}\pol[side,dashed]{0:6.2832}{1+sin(\x)}\dotc{(1.299,.75)(-1.299,.75)}}}
+\ex{Find the area inside $r=2\cos\theta$ and outside $r=1$.}{
+\cos\theta=\fr12:\ \theta=\pm\fr\pi3 &  \\
+\fr12\dint_{-\pi/3}^{\pi/3}(4\cos^2\theta-1)\,d\theta &  \\
+=\fr\pi3+\fr{\sqrt3}2\approx1.913 & }
+
+\skill{Inside both}
+\exfig{Find the area inside both $r=1$ and $r=2\cos\theta$.}{
+|\theta|\le\fr\pi3:\ r=1\text{ is closer} & $2\cos\theta\ge1$ there \\
+\fr\pi3\le|\theta|\le\fr\pi2:\ 2\cos\theta & Closer to the pole \\
+\dint_0^{\pi/3}1\,d\theta+\dint_{\pi/3}^{\pi/2}4\cos^2\theta\,d\theta & Two equal halves: $2\cdot\frac12$ \\
+=\fr{2\pi}3-\fr{\sqrt3}2\approx1.228 & Check: $\pi-1.913\approx1.228$}{\gr[axis equal image,xtick={-1,1,2},ytick={-1,1}]{-1.4}{2.5}{-1.5}{1.6}{\psec{-1.0472:1.0472}{1}\psec{1.0472:1.5708}{2*cos(\x)}\psec{-1.5708:-1.0472}{2*cos(\x)}\pol{0:6.2832}{1}\pol[side,dashed]{0:3.1416}{2*cos(\x)}\dotc{(.5,.866)(.5,-.866)}}}
+
+\skill{With a calculator}
+\ex{\calc Find the area inside $r=4$ and outside $r=3+2\sin2\theta$ for $0\le\theta\le\frac\pi2$.}{
+\sin2\theta=\fr12:\ \theta\approx0.262,\ 1.309 & In between, $3+2\sin2\theta>4$: no area there. \\
+\fr12\left(\dint_0^{0.262}+\dint_{1.309}^{1.571}\right)\big(16-(3+2\sin2\theta)^2\big)\,d\theta & Two pieces \\
+\approx0.938 & }
+\ex{(Exam style) For $0\le\theta\le\frac\pi3$, $f(\theta)\ge g(\theta)>0$. Write the area between them and the average distance between the curves.}{
+\fr12\dint_0^{\pi/3}\big(f^2-g^2\big)\,d\theta & Area: squares \\
+\fr1{\pi/3}\dint_0^{\pi/3}\big(f-g\big)\,d\theta & Average of the distance along each ray: no squares}
+\say{$\frac12\int(R-r)^2\,d\theta$ is wrong and gets no point for the integrand. Write $R^2-r^2$.}
+\world{A path around a pond}{national-park}{A pond is inside $r=6+\sin\theta$ m. A path goes around it to $r=8+\sin\theta$. How large is the path?}{$(8+\sin\theta)^2-(6+\sin\theta)^2=28+4\sin\theta$. Area: $\dfrac12\cdot28\cdot2\pi=28\pi\approx88$ square meters.}
+\storynote{About 430 BC Hippocrates of Chios found the exact area of a region between two circle arcs, a lune. It was the first curved region with a known area.}{Lenses are parts that lie inside two circles.}
+
+\begin{practice}
+\pr{Find the area between $r=2$ and $r=5$.}{$21 \pi$}
+\pr{Find the area inside $r=4\cos\theta$ and outside $r=2$.}{$2 \sqrt{3} + \frac{4 \pi}{3}$}
+\pr{Find the area inside $r=1+\cos\theta$ and outside $r=1$.}{$\frac{\pi}{4} + 2$}
+\pr{Find the area inside $r=1$ and outside $r=1+\cos\theta$.}{$2 - \frac{\pi}{4}$}
+\pr{Find the area inside $r=3\cos\theta$ and outside $r=1+\cos\theta$.}{$\pi$}
+\pr{Find the area inside both $r=2$ and $r=4\cos\theta$.}{$- 2 \sqrt{3} + \frac{8 \pi}{3}$}
+\pr{Find the area inside both $r=\sin\theta$ and $r=\cos\theta$.}{$- \frac{1}{4} + \frac{\pi}{8}$}
+\pr{Find the area inside both $r=1$ and $r=1+\cos\theta$.}{$-2 + \frac{5 \pi}{4}$}
+\pr{Find the area between $r=2\theta$ and $r=\theta$ for $0\le\theta\le\pi$.}{$\frac{\pi^{3}}{2}$}
+\pr{Find the area inside $r=3+\cos\theta$ and outside $r=2$.}{$\frac{11 \pi}{2}$}
+\pr{\calc $r=2+\sin\theta$ and $r=3\cos\theta$. Find $\theta$ in $\left[0,\frac\pi2\right]$ where they meet.}{$0.564$}
+\pr{\calc Find the area inside $r=3\cos\theta$ and outside $r=2+\sin\theta$ in quadrant I.}{$0.820$}
+\pr{\calc Find the area inside $r=3+\sin2\theta$ and outside $r=3$ for $0\le\theta\le\frac\pi2$.}{$3.393$}
+\pr{The area inside $r=5\sin\theta$ and outside $r=2+\sin\theta$ is \opts{$\dfrac12\dint_{\pi/6}^{5\pi/6}(4\sin\theta-2)^2d\theta$}{$\dfrac12\dint_{0}^{\pi}\big(25\sin^2\theta-(2+\sin\theta)^2\big)d\theta$}{$\dfrac12\dint_{\pi/6}^{5\pi/6}\big(25\sin^2\theta-(2+\sin\theta)^2\big)d\theta$}{$\dint_{\pi/6}^{5\pi/6}(4\sin\theta-2)\,d\theta$}}{C}
+\pr{$r=2$ and $r=4\sin\theta$ meet at $\theta=\frac\pi6$ and \opts{$\dfrac{7\pi}{6}$}{$\dfrac{\pi}{3}$}{$\dfrac{2\pi}{3}$}{$\dfrac{5\pi}{6}$}}{D}
+\pr{The area between $r=3$ and $r=1$ for $0\le\theta\le\frac\pi2$ is \opts{$\pi$}{$2\pi$}{$4\pi$}{$8\pi$}}{B}
+\pr{For the region inside both $r=1$ and $r=2\sin\theta$, for $\frac\pi6\le\theta\le\frac{5\pi}{6}$ use \opts{$r=1$}{$r=2\sin\theta-1$}{both, one minus the other}{$r=2\sin\theta$}}{A}
+\pr{$r=1+\cos\theta$ lies outside $r=1$ for \opts{$-\dfrac\pi3<\theta<\dfrac\pi3$}{$\dfrac\pi2<\theta<\dfrac{3\pi}{2}$}{$0<\theta<\pi$}{$-\dfrac\pi2<\theta<\dfrac\pi2$}}{D}
+\pr{On the ray $\theta=1$ one curve has $r=5$ and the other $r=3$. The distance between them along the ray is \opts{$8$}{$1$}{$2$}{$16$}}{C}
+\pr{The area inside $r=2\cos\theta$ and outside $r=\cos\theta$ is \opts{$\dfrac{3\pi}{2}$}{$\dfrac{3\pi}{4}$}{$\pi$}{$\dfrac\pi4$}}{B}
+\pr{\nofigure Two curves can also meet at the pole, and the equation $r_1=r_2$ does not show it, because \optl{they reach the pole at different angles}{$r$ cannot be 0}{one curve is always outside}{the pole is not a point of a polar curve}}{A}
+\end{practice}

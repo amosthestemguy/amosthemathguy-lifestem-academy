@@ -10,7 +10,7 @@
 \providecommand{\gten}{}\renewcommand{\gten}{\par\vspace{2pt}{\small\sffamily\color{side}\textbf{In this lesson} $g=10\,\mathrm{m/s^2}$, which the exam allows. When a question gives $9.8\,\mathrm{m/s^2}$, use 9.8.\par}\vspace{2pt}}
 \tikzset{far/.style={-{Stealth[length=6pt]},line width=1.3pt,orange},var/.style={-{Stealth[length=6pt]},line width=1.1pt,navy},dm/.style={{Stealth[length=4pt]}-{Stealth[length=4pt]},side,thin},bk/.style={draw=navy,fill=navy!14,thick},dsh/.style={dashed,side},lb/.append style={font=\footnotesize}}
 \pgfplotsset{phy/.style={axis lines=left,width=5.6cm,height=4.4cm,grid=major,grid style={rulec},tick label style={font=\scriptsize},label style={font=\scriptsize},every axis plot/.append style={very thick,navy,samples=80},axis line style={-Stealth},enlarge x limits={upper,value=.06},enlarge y limits={upper,value=.1}},
- phm/.style={phy,axis x line=middle,axis y line=left,xlabel style={at={(ticklabel* cs:1)},anchor=south east},enlarge y limits=.08}}
+ phm/.style={phy,axis x line=middle,axis y line=left,xlabel style={at={(axis description cs:1,0)},anchor=north east},enlarge y limits=.08}}
 % \mg[axis options]{x label}{y label}{plots}: a graph.  \pl points joined, \fn a function, \dt dots
 \providecommand{\mg}{}\renewcommand{\mg}[4][phy]{\begin{tikzpicture}\begin{axis}[phy,#1,xlabel={#2},ylabel={#3}]#4\end{axis}\end{tikzpicture}}
 \providecommand{\pl}{}\renewcommand{\pl}[2][]{\addplot[#1] coordinates{#2};}
@@ -32,6 +32,9 @@
  \begin{scope}[shift={({.56*#1},{.56*#1*tan(#2)})},rotate=#2]\begin{scope}[shift={(0,.28)}]\draw[bk](-.38,-.28)rectangle(.38,.28);#3\end{scope}\end{scope}\end{tikzpicture}}
 \ctikzset{bipoles/length=.85cm,label/align=smart}
 % written questions: \prt{a}{text} one part;  \sco{10}{(a) \pt1 ... } scoring list
-\providecommand{\prt}{}\renewcommand{\prt}[2]{\par\vspace{3pt}\hangindent=3.2em\hangafter=1\hspace*{1.9em}\makebox[1.3em][l]{(#1)}#2}
+\providecommand{\prt}{}\renewcommand{\prt}[2]{\par\vspace{3pt}\hangindent=3.6em\hangafter=1\hspace*{1.9em}\makebox[1.7em][l]{(#1)}#2}
 \providecommand{\sco}{}\renewcommand{\sco}[2]{\par\textbf{Scoring, #1 points.} #2\par}
 \providecommand{\pt}{}\renewcommand{\pt}[1]{\textbf{[#1]}~}
+% magnetic field into (\bin) or out of (\bout) the page: {x list}{y list}
+\providecommand{\bin}{}\renewcommand{\bin}[2]{\foreach\x in{#1}\foreach\y in{#2}\node[side,font=\scriptsize]at(\x,\y){$\times$};}
+\providecommand{\bout}{}\renewcommand{\bout}[2]{\foreach\x in{#1}\foreach\y in{#2}\fill[side](\x,\y)circle(.05);}

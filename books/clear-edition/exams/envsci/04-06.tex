@@ -1,0 +1,84 @@
+\input{exams/envsci/env}
+\topic{4.6}{Watersheds}
+
+\begin{definitions}
+\defn{Watershed}{All the land that drains into one river, lake or sea.}{}
+\defn{Divide}{The high ground that separates one watershed from the next.}{}
+\defn{Runoff}{Water that flows over the ground into streams.}{}
+\defn{Tributary}{A small stream that joins a larger one.}{}
+\defn{Turbidity}{How cloudy water is. Mud and algae raise it.}{}
+\end{definitions}
+
+\key{Everyone lives in a watershed. What happens on the land \textbf{upstream} reaches the water \textbf{downstream}. Area, slope, soil and plants decide how fast the water comes and what it carries.}
+
+\skill{Read a watershed map}
+\bfig[.46]{The dashed line is the divide. Rain falls at X and at Y. Where does each go?}{
+X is inside the dashed line. & Its water runs downhill to the stream, then to the lake.\\
+Y is outside. & Its water goes to another river.\\
+A town at T can be harmed by a spill at X. & T is downstream of X.\\
+A spill at Y cannot reach T by the river. & It is in another watershed.}{\begin{tikzpicture}[scale=.9]\fill[c6!16](0,0)rectangle(6,4.4);\draw[c14,dashed,very thick,fill=c14!14](.9,.7)..controls(.2,2.2)and(.8,3.8)..(2.4,4)..controls(4,4.2)and(4.9,3.2)..(4.7,2)..controls(4.6,1)and(3.6,.5)..(2.9,.45)..controls(2,.3)and(1.3,.3)..cycle;\fill[c2!50](2.6,.6)ellipse(.6 and .25);\draw[c2,line width=2pt](2.6,.8)..controls(2.5,1.6)and(3,2)..(2.6,3.4);\draw[c2,line width=1.2pt](2.62,1.7)..controls(2,2)..(1.4,2.9);\draw[c2,line width=1.2pt](2.8,2.2)..controls(3.4,2.4)..(4,3);\draw[c2,line width=1.5pt](5.6,4.3)..controls(5.3,2.5)..(5.7,.2);\node[font=\bfseries\small,c4] at (1.3,2.2){X};\node[font=\bfseries\small,c4] at (5.15,3.3){Y};\fill[navy](3.05,1.25)rectangle(3.25,1.45);\node[font=\bfseries\small] at (3.5,1.35){T};\node[lb] at (2.6,.6){lake};\node[lb,c14] at (1.05,4.1){divide};\end{tikzpicture}}
+\bx{Name four features of a watershed that change how water flows in it.}{
+Area & A large watershed collects more water.\\ Slope & Steep land makes fast runoff.\\ Soil & Sand soaks up more than clay.\\ Plants & Leaves and roots slow the water.}
+\bx{Two watersheds have the same area and rain. One is steep with bare clay. One is flat with forest. Compare their floods.}{
+Steep, bare clay: high, sudden flood & Little water soaks in. The water also carries mud.\\ Flat forest: low, slow rise & Much of the water soaks in and comes out later.}
+
+\skill{Read a flow graph}
+\bfig[.44]{The same storm hit a watershed before and after a town was built. Compare the lines.}{
+Before (solid): peak 30 m$^3$/s at hour 10 & Much water soaked in and came slowly.\\
+After (dashed): peak 70 m$^3$/s at hour 5 & Roofs and streets sent it to the stream at once.\\
+Higher and sooner & People have less time to leave. Fast water also cuts the banks.}{\begin{tikzpicture}\begin{axis}[es,width=6.1cm,height=4.6cm,xlabel={hours after the rain began},ylabel={flow (m$^3$/s)},xmin=0,xmax=24,ymax=85,xtick={0,5,10,15,20}]\addplot[c6,smooth]coordinates{(0,8)(4,13)(7,24)(10,30)(14,25)(19,16)(24,11)};\addplot[c4,dashed,smooth]coordinates{(0,6)(2.5,30)(5,70)(8,38)(12,14)(18,6)(24,5)};\end{axis}\end{tikzpicture}}
+\ex{A watershed of 5 km$^2$ gets 20 mm of rain. 30\% runs off. Find the volume of runoff in m$^3$.}{
+5\un{km}^2=5{,}000{,}000\un{m}^2 & 1 km$^2$ is 1{,}000{,}000 m$^2$.\\
+20\un{mm}=0.020\un{m} & Change to meters.\\
+5{,}000{,}000\times0.020=100{,}000\un{m}^3 & Volume of rain\\
+100{,}000\times0.30=30{,}000\un{m}^3 & The part that runs off}
+\ex{Paving raises the runoff to 60\%. How much more water reaches the stream?}{
+100{,}000\times0.60=60{,}000\un{m}^3 & \\ 60{,}000-30{,}000=30{,}000\un{m}^3 & The runoff has doubled.}
+
+\skill{Water quality from land to stream}
+\bx{A class tests a stream above a farm and below it. Match each result with a cause.
+\intab{lcc}{test&above&below\\\midrule nitrate (mg/L)&1&9\\ turbidity (NTU)&4&35\\ dissolved oxygen (mg/L)&9&5}}{
+Nitrate went up. & Fertilizer or manure washed in.\\
+Turbidity went up. & Soil washed off bare fields. NTU is the unit of cloudiness.\\
+Oxygen went down. & Algae grew on the nitrate and rotted. Bacteria used the oxygen.}
+\bx{Why did the class test above the farm too?}{
+It is the control. & Without it, no one can say that the farm caused the change.}
+\ex{A river flows at 12 m$^3$/s and carries 80 g of mud in each m$^3$. How much mud goes by in one hour?}{
+12\times80=960\un{g/s} & Mud each second\\ 960\times3600=3{,}456{,}000\un{g} & There are 3600 s in an hour.\\ =3456\un{kg} & Divide by 1000. That is a full truck of topsoil, about 3.5 tons.}
+\bx{(Exam style) The Chesapeake Bay watershed covers parts of six states. Why is it hard to clean the bay?}{
+Pollution comes from many places. & Farms, streets, sewers and even dirty air all add nitrogen.\\
+The states must agree. & An upstream state pays, and a downstream state gains.\\
+So they share limits and costs. & Each state has a yearly limit, and grants help farmers.}
+
+\fixes{Dirty water flows from land to rivers}{
+Leave a strip of trees along each stream. & Some land makes no crop. Trees need years to grow.\\
+Keep cattle out of streams with fences. & The farmer must build water tanks and gates.\\
+Join towns in one watershed council. & Meetings are slow. Upstream towns may ask for payment.}
+\world{Danube River, Europe}{ship}{The Danube flows through ten countries. In 1994 they and their neighbors signed an agreement to share data, warn each other of spills and cut pollution. Why can no country fix the river alone?}{Water from each country flows to the next. The country at the mouth gets what all the others send. Shared warnings help everyone, but each country must pay for its own sewage plants.}
+\storynote{In 1869 John Wesley Powell led boats down the Colorado River. He later asked leaders to draw the borders of new states in the dry West along watersheds, so that each river would have one government. They did not do so. States still argue over that river today.}{Many towns put signs at the divide: ``You are entering the ... watershed.'' The signs help people see the land that feeds their tap.}
+
+\begin{practice}
+\pr{What do we call all the land that drains to one river?}{a watershed}
+\pr{What do we call the high line between two watersheds?}{a divide}
+\pr{What do we call a small stream that joins a river?}{a tributary}
+\pr{Does a steep slope make runoff faster or slower?}{faster}
+\pr{Which word means how cloudy water is?}{turbidity}
+\pr{A watershed of 2 km$^2$ gets 10 mm of rain. Find the volume of rain in m$^3$.}{20{,}000 m$^3$}
+\pr{Rain brings 80{,}000 m$^3$ to a valley. 25\% runs off. How much soaks in or evaporates?}{60{,}000 m$^3$}
+\pr{Runoff rises from 20\% to 50\% of a 40{,}000 m$^3$ rain. How many more m$^3$ run off?}{12{,}000 m$^3$}
+\pr{A stream carries 50 g/m$^3$ of mud at 4 m$^3$/s. How many kg pass in one hour?}{720 kg}
+\pr{Nitrate is 2 mg/L above a town and 7 mg/L below it. Where does the extra nitrate come from?}{from the land or pipes of the town}
+\pr{Name two features of a watershed that affect runoff.}{slope and plants (also area, soil)}
+\pr{Why does a paved watershed flood sooner after rain?}{Water cannot soak in, so it runs to the stream at once.}
+\pr{A spill at a factory reaches the river. Which place can it harm? \opts{a town downstream}{a town upstream}{a town in the next watershed}{a farm above the factory}}{A}
+\pr{Which watershed will have the least runoff? \opts{steep, clay and bare}{flat, sandy and forested}{flat and paved}{steep and paved}}{B}
+\pr{Turbidity rises after a storm. The best first place to look is \opts{a deep, clear lake}{a field of tall grass}{a forest}{a building site with bare soil}}{D}
+\pset{3}{A graph shows stream flow after equal storms in Valley A and Valley B. A peaks at 45 m$^3$/s after 4 hours. B peaks at 18 m$^3$/s after 11 hours.}
+\pr{Valley A is most likely \opts{flatter than B}{more forested than B}{more paved than B}{drier than B}}{C}
+\pr{Which valley sends more water into the ground? \opts{B}{both the same}{A}{neither}}{A}
+\pr{Which change in Valley A would make its graph more like that of B? \opts{a straight concrete channel}{larger pipes that take water to the stream}{wider parking lots}{ponds and tree strips that slow the water}}{D}
+\pr{A watershed of 10 km$^2$ gets 30 mm of rain and 40\% runs off. The runoff is \opts{1200 m$^3$}{12{,}000 m$^3$}{120{,}000 m$^3$}{300{,}000 m$^3$}}{C. $10{,}000{,}000\times0.030\times0.40$}
+\pr{Cows walk in a stream. Which result is most likely below that point? \opts{more oxygen}{clearer water}{more bacteria and nitrate}{colder water}}{C}
+\pr{Why should a test site be chosen above a farm as well as below it? \opts{to find the river's length}{to compare and find the farm's effect}{to use more bottles}{to make the river cleaner}}{B}
+\pr{Three cities share one river. The upstream city takes half of the water. The fairest first step is \opts{to build a wall around the river}{to let the upstream city take more}{to stop measuring the flow}{to share data and agree on limits for each city}}{D}
+\end{practice}

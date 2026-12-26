@@ -1,0 +1,80 @@
+\input{exams/physics/phys}
+\topic{10.6}{Capacitors}
+
+\begin{definitions}
+\defn{Capacitor}{Two metal plates close together that hold equal and opposite charges, $+Q$ and $-Q$.}{}
+\defn{Capacitance ($C$)}{The charge held for each volt, in farads (F). 1 F $=$ 1 C/V.}{}
+\defn{Dielectric}{An insulator put between the plates. It makes $C$ larger by the factor $\kappa$ (kappa).}{}
+\end{definitions}
+
+\key{$$C=\dfrac{Q}{\Delta V}\qquad C=\dfrac{\kappa\varepsilon_0A}{d}\qquad U_C=\tfrac12Q\,\Delta V=\tfrac12C(\Delta V)^2$$ $\varepsilon_0=8.85\times10^{-12}$ C$^2$/(N$\cdot$m$^2$). $C$ depends only on the shape and the material, not on $Q$ or $\Delta V$. Joined to a battery, $\Delta V$ stays the same. Taken off the battery, $Q$ stays the same.}
+
+\skill{Charge and shape}
+\phf[.34]{A 20\ensuremath{\,\mathrm{\mbox{$\mu$}F}} capacitor is joined to a 12\ensuremath{\,\mathrm{V}} battery. Find the charge on each plate.}{
+\leavevmode\phl{Known} & $\displaystyle C=20\times10^{-6}\ensuremath{\,\mathrm{F}},\ \Delta V=12\ensuremath{\,\mathrm{V}}$ & One plate gets $+Q$ and the other $-Q$. \\
+\leavevmode\phl{Law} & $\displaystyle Q=C\,\Delta V$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle Q=(20\times10^{-6})(12)=2.4\times10^{-4}\ensuremath{\,\mathrm{C}}$ & 240 $\mu$C on each plate, plus and minus \\
+\leavevmode\phl{Check} & Total charge: 0 & The battery only moves electrons from one plate to the other.}{\begin{circuitikz}[scale=.8]\draw(0,0)to[battery1,invert,l=12 V](0,2)--(2.6,2)to[C,l=$20\,\mu$F](2.6,0)--(0,0);\end{circuitikz}}
+\phx{Two plates of 0.020\ensuremath{\,\mathrm{m^{2}}} are 1.0\ensuremath{\,\mathrm{mm}} apart in air. Find $C$.}{
+\leavevmode\phl{Law} & \pfs$\displaystyle C=\frac{\kappa\varepsilon_0A}{d}$ & $\kappa=1$ for air \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle C=\frac{(8.85\times10^{-12})(0.020)}{1.0\times10^{-3}}=1.8\times10^{-10}\ensuremath{\,\mathrm{F}}$ & 180 pF \\
+\leavevmode\phl{Check} & Large plates, close together: large $C$ & $A$ is on the top and $d$ on the bottom.}
+\phf[.34]{A graph of $Q$ against $\Delta V$ is a line through $(10\text{ V},50\text{ µC})$. What are the slope and the area under it?}{
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \text{slope}=C=\frac{50}{10}=5.0\ensuremath{\,\mathrm{\mbox{$\mu$}F}}$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle \text{area}=\tfrac12(50\times10^{-6})(10)=2.5\times10^{-4}\ensuremath{\,\mathrm{J}}$ & The stored energy}{\mg[height=4cm,xmin=0,xmax=11,ymin=0,ymax=60,xtick={0,2,...,10},ytick={0,10,...,50}]{potential difference (V)}{charge ($\mu$C)}{\pl{(0,0)(10,50)}}}
+
+\skill{Energy and field}
+\phx{How much energy does a 100\ensuremath{\,\mathrm{\mbox{$\mu$}F}} capacitor store at 300\ensuremath{\,\mathrm{V}}?}{
+\leavevmode\phl{Law} & $\displaystyle U_C=\tfrac12C(\Delta V)^2$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle U_C=\tfrac12(100\times10^{-6})(300)^2=4.5\ensuremath{\,\mathrm{J}}$ & A camera flash uses about this much.}
+\bx{Why is the energy $\frac12Q\,\Delta V$ and not $Q\,\Delta V$?}{
+The first charge moves through 0 V. & The last one moves through the full $\Delta V$. \\
+The mean voltage is $\frac12\Delta V$. & }
+\phx{A capacitor in air has 40\ensuremath{\,\mathrm{nC}} on plates of 0.010\ensuremath{\,\mathrm{m^{2}}}. Find the field between the plates.}{
+\leavevmode\phl{Law} & \pfs$\displaystyle E=\frac{Q}{\kappa\varepsilon_0A}$ & From $E=\frac{\Delta V}d$ and $\Delta V=\frac QC$ \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle E=\frac{40\times10^{-9}}{(8.85\times10^{-12})(0.010)}=4.5\times10^5\ensuremath{\,\mathrm{V/m}}$ & The distance $d$ does not matter here.}
+
+\skill{What stays the same?}
+\bx{A capacitor stays joined to a battery. The plates are pulled to twice the distance. What happens to $C$, $\Delta V$, $Q$, $E$ and $U_C$?}{
+$C$: half & $d$ is on the bottom. \\
+$\Delta V$: same & The battery keeps it. \\
+$Q=C\,\Delta V$: half & Charge flows back to the battery. \\
+$E=\frac{\Delta V}{d}$: half; $U_C$: half & $\frac12C(\Delta V)^2$}
+\bx{Now the capacitor is charged and \emph{taken off} the battery. Then the plates are pulled to twice the distance. What happens?}{
+$Q$: same & The charge cannot leave. \\
+$C$: half; $\Delta V=\frac QC$: double &  \\
+$E$: same; $U_C$: double & You did work to pull the opposite plates apart.}
+\phx{A slab with $\kappa=3.0$ is pushed into a charged capacitor that is off the battery. The voltage was 90\ensuremath{\,\mathrm{V}}. Find the new voltage.}{
+ & $Q$ stays, $C$ is 3 times as large. &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \Delta V=\frac{90}{3.0}=30\ensuremath{\,\mathrm{V}}$ & Polarized molecules make the field weaker.}
+\bx{(Exam style) In the last example, does the stored energy rise or fall? Where does the difference go?}{
+It falls to $\frac13$. & $U_C=\frac{Q^2}{2C}$ with the same $Q$ \\
+The capacitor pulls the slab in. & The field does work on the slab.}
+
+\world{Any city hospital}{hospital}{A heart machine (defibrillator) stores energy in a 150 $\mu$F capacitor at 2000 V. How much energy is ready?}{$U_C=\frac12(150\times10^{-6})(2000)^2=300$ J, given to the patient in a few thousandths of a second.}
+\storynote{In 1745 and 1746 Ewald von Kleist and Pieter van Musschenbroek found that a glass jar with metal on both sides can hold much charge. It is called the Leyden jar, after a city in the Netherlands.}{A phone screen feels your finger because the finger changes the capacitance at one place.}
+
+\begin{practice}
+\pr{Find $Q$ on a 5.0 $\mu$F capacitor at 9.0 V.}{45 $\mu$C}
+\pr{A capacitor holds 60 $\mu$C at 15 V. Find $C$.}{4.0 $\mu$F}
+\pr{What voltage puts 0.30 mC on a 25 $\mu$F capacitor?}{12 V}
+\pr{Find $C$ of plates of 0.050 m$^2$, 0.50 mm apart, in air.}{$8.9\times10^{-10}$ F}
+\pr{Paper with $\kappa=3.5$ fills the space in problem 4. Find $C$.}{$3.1\times10^{-9}$ F}
+\pr{Find the energy in a 10 $\mu$F capacitor at 100 V.}{0.050 J}
+\pr{A capacitor has $Q=2.0$ mC and $\Delta V=50$ V. Find the energy.}{0.050 J}
+\pr{The voltage on a capacitor is tripled. How does its energy change?}{9 times as large}
+\pr{The area of the plates is doubled and the distance is halved. How does $C$ change?}{4 times as large}
+\pr{Plates 2.0 mm apart have 50 V between them. Find the field.}{$2.5\times10^4$ V/m}
+\pr{A charged capacitor is off the battery. Its plates are pushed to half the distance. $\Delta V$ was 80 V. Find the new $\Delta V$.}{40 V}
+\pr{A slab with $\kappa=2.0$ is put in a capacitor that stays on a 12 V battery. $Q$ was 30 $\mu$C. Find the new $Q$.}{60 $\mu$C}
+\pr{Does the capacitance change when the voltage is raised?}{No. It depends only on the plates and the material.}
+\pr{Why can a capacitor in a machine be dangerous after the power is off?}{It still holds charge and energy, which can pass quickly through a person.}
+\pr{The charge on a capacitor is doubled. Its capacitance \opts{is half as large}{is 4 times as large}{stays the same}{doubles}}{C}
+\pr{A capacitor is joined to a battery and the plates are moved closer. The charge \opts{stays the same}{rises}{becomes zero}{falls}}{B}
+\pr{A charged capacitor off the battery has its plates pulled apart. The stored energy \opts{rises}{stays the same}{becomes zero}{falls}}{A}
+\pr{A 2.0 $\mu$F and a 6.0 $\mu$F capacitor are each joined to 10 V. The 6.0 $\mu$F one has \opts{$\frac13$ of the charge}{the same charge}{3 times the charge and 9 times the energy}{3 times the charge and 3 times the energy}}{D}
+\pr{The slope of a graph of $Q$ against $\Delta V$ is \opts{the energy}{the field}{the distance between the plates}{the capacitance}}{D}
+\pr{A slab is put into a capacitor that is off the battery. The field between the plates \opts{becomes stronger}{changes direction}{becomes weaker}{stays the same}}{C}
+\pr{A capacitor at 6.0 V stores 0.18 J. At 12 V it stores \opts{0.045 J}{0.18 J}{0.36 J}{0.72 J}}{D}
+\pr{To make the capacitance larger, one can \opts{move the plates closer together}{use smaller plates}{take out the dielectric}{raise the voltage}}{A}
+\end{practice}

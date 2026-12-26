@@ -1,0 +1,100 @@
+\input{exams/physicsc/pc}
+\topic{3.4}{Conservation of Energy}
+
+\begin{definitions}
+\defn{Mechanical energy}{$E=K+U$, the kinetic energy and potential energy of a system together.}{}
+\defn{Closed system}{A system in which no outside force does work.}{}
+\defn{Dissipated energy}{Mechanical energy that friction changes into thermal energy. For a steady friction force it is $f_kd$.}{}
+\end{definitions}
+
+\key{If only conservative forces do work, $K_1+U_1=K_2+U_2$. With friction: $K_1+U_1-f_kd=K_2+U_2$. Choose the system, choose two moments, choose where $U=0$, then write one equation.}
+
+\skill{No friction}
+\fx{A cart is released from rest at height $h=1.8$ m on a smooth track. Find its speed at the bottom.}{
+\text{system: cart and Earth} & \dr Mark the start (1) and the end (2). $U=0$ at the bottom.\\
+K_1+U_1=K_2+U_2 & \lw The track pushes at $90^\circ$ to the motion. It does no work.\\
+0+mgh=\tfrac12mv^2+0 & \\
+v=\sqrt{2gh} & \sv The mass cancels. The shape of the track does not matter.\\
+=\sqrt{36}=6.0\un{m/s} & \nm\\
+h=0:\ v=0 & \ck}{\begin{tikzpicture}[scale=.9]\grd{0}{4}{0}\draw[ln](.1,1.9)..controls(1.2,1.7)and(1.2,0)..(2.6,0)--(4,0);\draw[bk,rotate around={-15:(.35,1.87)}](.15,1.89)rectangle(.6,2.15);\draw[bk](3,0)rectangle(3.45,.26);\draw[vv](3.45,.14)--(4,.14)node[lb,above]{$v$};\draw[dm](-.15,0)--(-.15,1.9);\node[lb,left] at (-.2,.95){$h$};\end{tikzpicture}}
+%! 6.0 ~ sqrt(2*g*1.8)
+\fx{A pendulum bob on a 0.90~m string is released from rest at $60^\circ$ from the vertical. Find its speed and the string tension at the lowest point. The mass is 0.20~kg.}{
+h=L-L\cos\theta & How far the bob drops\\
+=0.90(1-0.50)=0.45\un{m} & \\
+v=\sqrt{2gh}=3.0\un{m/s} & Energy gives the speed.\\
+T-mg=\frac{mv^2}{L} & Then use the second law for a circle.\\
+T=2.0+2.0=4.0\un{N} & \ck $T=mg(3-2\cos\theta)$. At $\theta=0$ it is $mg$.}{\begin{tikzpicture}[scale=.95]\fill[navy](0,2)circle(.05);\draw[ld,dashed](0,2)--(0,0);\draw[ln](0,2)--($(0,2)+(210:2)$);\draw[bk]($(0,2)+(210:2)$)circle(.14);\draw[bk,dashed](0,0)circle(.14);\draw[ld](0,1.35)arc(270:210:.65);\node[lb] at (-.45,1.25){$\theta$};\draw[ld,dashed](-1.73,1)--(.55,1);\draw[dm](.45,0)--(.45,1);\node[lb,right] at (.48,.5){$h$};\node[lb] at (-1,1.75){$L$};\end{tikzpicture}}
+%! 0.45 ~ .9*.5; 3.0 ~ sqrt(9); 4.0 ~ 2+.2*9/.9
+\ex{A 0.50~kg ball is pressed 0.10~m against a vertical spring ($k=1000$ N/m) and let go. How high above the release point does it rise?}{
+\tfrac12kx^2=mgh & Spring energy changes to gravitational energy. $K=0$ at both moments.\\
+h=\frac{kx^2}{2mg}=\frac{10}{2(5.0)}=1.0\un{m} & Measured from the pressed position}
+%! 1.0 ~ 1000*.01/10
+\fx{A block slides from height $h$ and goes around a loop of radius $R$ without friction. Find the least $h$ that keeps it on the track.}{
+\text{top of loop: }mg=\frac{mv^2}{R} & At the limit the track does not push.\\
+v^2=gR & \\
+mgh=mg(2R)+\tfrac12m(gR) & Energy from the start to the top of the loop\\
+h=\tfrac52R & \ck Higher than the loop, because it still needs speed at the top}{\begin{tikzpicture}[scale=.85]\grd{-1.6}{2.7}{0}\draw[ln](-1.5,2.2)..controls(-.8,2.1)and(-.8,0)..(.4,0)--(2.6,0);\draw[ln](1,.88)circle(.88);\draw[bk](-1.5,2.2)rectangle(-1.15,2.45);\draw[dm](-1.75,0)--(-1.75,2.2);\node[lb,left] at (-1.78,1.1){$h$};\draw[ld](1,.88)--(1.88,.88);\node[lb] at (1.4,1.03){$R$};\end{tikzpicture}}
+
+\ex{Masses of 3.0~kg and 1.0~kg hang from a string over an ideal pulley. They are released from rest. Find their speed after each has moved 0.80~m.}{
+m_1gh-m_2gh=\tfrac12(m_1+m_2)v^2 & One loses potential energy, the other gains some. Both move.\\
+30(0.80)-10(0.80)=\tfrac12(4.0)v^2 & Tension is inside the system. Its total work is 0.\\
+v=\sqrt{8.0}=2.8\un{m/s} & \ck $a=\frac g2=5.0$, and $v^2=2(5.0)(0.80)=8.0$}
+%! 2.8 ~ sqrt(8)
+
+\skill{With friction}
+\ex{A 2.0~kg block slides from rest down a rough track, 1.25~m high. Its speed at the bottom is 4.0~m/s. How much energy did friction take? Then it stops on a level floor after 2.0~m. Find $\mu_k$ of the floor.}{
+mgh-\tfrac12mv^2=25-16=9.0\un{J} & Energy at the start minus energy at the end\\
+\mu_kmgd=\tfrac12mv^2 & On the floor, friction takes the other 16~J.\\
+\mu_k=\frac{16}{20(2.0)}=0.40 & }
+%! 9.0 ~ 25-16; 0.40 ~ 16/40
+\fx{A 1.0~kg block at 4.0~m/s hits a spring ($k=100$ N/m) on a floor with $\mu_k=0.20$. Find the greatest compression $x$.}{
+\tfrac12mv^2-\mu_kmgx=\tfrac12kx^2 & Friction acts while the spring is pressed.\\
+8.0-2.0x=50x^2 & \nm\\
+50x^2+2.0x-8.0=0 & \\
+x=0.38\un{m} & Use the positive root.\\
+\mu_k=0:\ x=0.40 & \ck Friction makes it a little less.}{\begin{tikzpicture}[scale=.9]\grd{0}{4}{0}\fill[pattern=north east lines,pattern color=side](3.85,0)rectangle(4,1);\draw[ln](3.85,0)--(3.85,1);\draw[spr](2.3,.35)--(3.85,.35);\draw[bk](.6,0)rectangle(1.3,.65);\draw[vv](1.3,.35)--(2,.35)node[lb,above]{$v$};\end{tikzpicture}}
+%! 0.38 ~ (-2+sqrt(4+1600))/100; 0.40 ~ sqrt(16/100)
+\ex{Then the spring pushes the block back. Find its speed as it leaves the spring.}{
+\tfrac12kx^2-\mu_kmgx=\tfrac12mv'^2 & The same distance again, with friction again\\
+\tfrac12(100)(0.3805)^2-2.0(0.3805)=6.48 & \\
+v'=3.6\un{m/s} & \ck $8.0-2(0.761)=6.48$ J}
+%! X=(-2+sqrt(4+1600))/100; 6.48 ~ 50*X*X-2*X; 3.6 ~ sqrt(2*(50*X*X-2*X))
+
+\skill{Energy far from the Earth}
+\ex{Find the least speed to leave a planet forever (the \emph{escape speed}).}{
+\tfrac12mv^2-\frac{GMm}{R}=0+0 & Far away $U=0$. The least speed means $K=0$ there.\\
+v\inb{esc}=\sqrt{\frac{2GM}{R}} & The mass of the rocket cancels.\\
+\text{Earth: }1.12\ten4\un{m/s} & About 11~km/s}
+%! 1.12e4 ~ sqrt(2*G*ME/RE)
+\wx{(Exam style) A block slides down a rough ramp. Student $A$ says that energy is not conserved. Student $B$ says that it is. How can both be partly right?}{
+System of block and Earth: mechanical energy falls. & Friction does negative work.\\
+Block, Earth and ramp together: total energy is the same. & The ramp and the block get warmer.\\
+$\Delta K+\Delta U+f_kd=0$ & Name the system before you speak of its energy.}
+
+\world{Roller coaster, Ohio}{ferris-wheel}{A coaster goes over its first hill, 65~m high, at almost zero speed. How fast could it be at the bottom without friction?}{$v=\sqrt{2(10)(65)}=36$ m/s, about 130~km/h. Friction and air make it less.}
+%! 36 ~~ sqrt(1300); 130 ~~ 3.6*sqrt(1300)
+\storynote{In the 1840s James Joule of Manchester let falling weights turn a paddle in water and measured how much warmer the water became. The lost potential energy and the heat always matched.}{Electric cars turn part of their kinetic energy back into stored energy when they slow down.}
+
+\begin{practice}
+\pr{A ball falls 5.0~m from rest. Use energy to find its speed.}{10~m/s}
+\pr{A ball is thrown up at 8.0~m/s. How high does it rise?}{3.2~m}
+\pr{A skier at 5.0~m/s goes down a smooth hill 10~m high. Find the speed at the bottom.}{15~m/s}
+\pr{A spring ($k=200$ N/m, pressed 0.20~m) pushes a 2.0~kg cart from rest. Find its speed.}{2.0~m/s}
+\pr{A pendulum 1.0~m long is released from $90^\circ$. Find its speed at the bottom.}{4.5~m/s}
+\prx{Find the tension at the bottom, if the mass is 0.30~kg.}{9.0~N}
+\pr{A 3.0~kg block slides down a 2.0~m high ramp and reaches 5.0~m/s. How much energy did friction take?}{22.5~J}
+\pr{A block at 6.0~m/s slides up a smooth $30^\circ$ ramp. How far along the ramp does it go?}{3.6~m}
+\pr{A loop has radius 2.0~m. From what least height must a small block start?}{5.0~m}
+\pr{A 0.10~kg ball falls 1.0~m onto a spring ($k=220$ N/m). Write the energy equation for the greatest compression $x$, then solve.}{$mg(1.0+x)=\frac12kx^2$; 0.10~m}
+\pr{A planet has $M=6.0\ten{23}$ kg and $R=3.0\ten6$ m. Find its escape speed.}{5170~m/s}
+%! 10 ~ sqrt(100); 3.2 ~ 64/20; 15 ~ sqrt(225); 2.0 ~ sqrt(4); 4.5 ~ sqrt(20); 9.0 ~ .3*30; 22.5 ~ 60-37.5; 3.6 ~ 36/20/.5; 5.0 ~ 2.5*2; 0.10 ~ (1+sqrt(1+4*110))/220; 5170 ~ sqrt(2*G*6e23/3e6)
+\pr{Two identical balls slide from the same height, one down a steep smooth ramp and one down a gentle one. At the bottom they have \opts{different kinetic energies}{the same time of travel}{the same speed}{the same acceleration}}{C}
+\pr{A pendulum swings. Its mechanical energy is constant because the tension \opts{is zero at the bottom}{equals the weight}{is constant}{does no work}}{D. Tension is at $90^\circ$ to the motion.}
+\pr{A ball is thrown at the same speed from a roof: up, down or sideways. Without air, its speed at the ground is \opts{greatest when thrown up}{the same in all three cases}{greatest when thrown sideways}{greatest when thrown down}}{B}
+\pr{A block falls a height $h$ and presses a spring by $x$. If $h$ is measured to the top of the relaxed spring, then \opts{$mg(h+x)=\frac12kx^2$}{$mg(h-x)=\frac12kx^2$}{$mgx=\frac12kx^2$}{$mgh=\frac12kx^2$}}{A. The block also falls the distance $x$.}
+\pr{A mass is hung on a relaxed spring and let go. The greatest stretch is \opts{$\frac{mg}{2k}$}{$\frac{4mg}{k}$}{$\frac{mg}{k}$}{$\frac{2mg}{k}$}}{D. $mgx=\frac12kx^2$.}
+\pr{Friction takes 20\% of the energy of a ball in each bounce. A drop from 1.0~m rises after 2 bounces to \opts{0.64~m}{0.60~m}{0.80~m}{0.36~m}}{A. $0.8^2$.}
+\pr{The escape speed from a planet depends on \opts{the direction of launch}{$\frac MR$}{the mass of the rocket}{$MR$}}{B}
+\pr{A block slides over a rough patch of length $d$ on a smooth floor. Its speed drops from $v$ to $\frac v2$. Then $\mu_k$ is \opts{$\frac{v^2}{4gd}$}{$\frac{v^2}{8gd}$}{$\frac{3v^2}{8gd}$}{$\frac{3v^2}{4gd}$}}{C. $\mu_kgd=\frac12\left(v^2-\frac{v^2}{4}\right)$.}
+\pr{A satellite moves farther from the Earth on a long orbit, with its motor off. Then \opts{$K$ falls and $U$ rises}{both fall}{$K$ rises and $U$ falls}{both rise}}{A. $K+U$ is constant.}
+\end{practice}

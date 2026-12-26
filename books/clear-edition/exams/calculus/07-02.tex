@@ -1,0 +1,67 @@
+\input{exams/calculus/tools}\topic{7.2}{Slope Fields}
+
+\begin{definitions}
+\defn{Slope field}{A picture with a short line segment at many points $(x,y)$. The slope of each segment is $\Dydx$ at that point.}{}
+\defn{Solution curve}{A curve that follows the segments. It is the graph of one particular solution.}{}
+\end{definitions}
+
+\key{To draw: put $x$ and $y$ into $\Dydx$ and draw that slope. To match an equation: look where the slopes are 0, and ask if they depend only on $x$ (all columns alike), only on $y$ (all rows alike), or on both.}
+
+\skill{Draw the segments}
+\exfig{Draw the slope field of $\Dydx=x$ and the solution through $(0,-1)$.\tall}{
+x=0:\ \text{slope }0 & All points with $x=0$ have flat segments. \\
+x=1:\ \text{slope }1 & $x=-1$: slope $-1$. $x=2$: slope 2. \\
+\text{columns alike} & $y$ is not in the formula. So all segments in a column are parallel. \\
+y=\fr{x^2}2-1 & Start at $(0,-1)$ and follow the segments.}{\slopes{-3}{3}{-2}{3}{\x}{\draw[orange,very thick,domain=-2.75:2.75,samples=50]plot(\x,{\x*\x/2-1});\fill[orange](0,-1)circle(2.5pt);}}
+\exfig{Draw the slope field of $\Dydx=\dfrac y2$ and the solution through $(0,1)$.\tall}{
+y=0:\ \text{slope }0 &  \\
+y=2:\ \text{slope }1 & $y=-2$: slope $-1$ \\
+\text{rows alike} & $x$ is not in the formula. \\
+y=e^{x/2} & The curve gets steeper as $y$ grows.}{\slopes{-3}{3}{-2}{3}{\y/2}{\draw[orange,very thick,domain=-3:2.2,samples=50]plot(\x,{exp(\x/2)});\fill[orange](0,1)circle(2.5pt);}}
+
+\skill{Match a field and an equation}
+\exfig{Which equation has this field: $\Dydx=x+y$, $\Dydx=x-y$ or $\Dydx=xy$?\tall}{
+\text{flat on }y=x & The segments at $(1,1)$ and $(2,2)$ are flat. \\
+x-y=0\text{ there} & So $\Dydx=x-y$ fits. $x+y$ would be flat on $y=-x$, and $xy$ on both axes.}{\slopes{-3}{3}{-2}{3}{\x-\y}{}}
+\exfig{Match: $\Dydx=-\dfrac xy$, $\Dydx=\dfrac xy$ or $\Dydx=\dfrac yx$?\tall}{
+\text{flat at }x=0 & So the top is $x$. \\
+\text{at }(1,1):\ \text{slope }-1 & So there is a minus sign. \\
+\Dydx=-\fr xy & The solutions are parts of circles $x^2+y^2=C$.}{\slopes{-3}{3}{-3}{3}{(abs(\y)<.1)?100:-\x*\y/max(\y*\y,.02)}{\draw[orange,very thick,domain=0:180,samples=50]plot({2*cos(\x)},{2*sin(\x)});}}
+
+\skill{Read a field without solving}
+\ex{$\Dydx=y(3-y)$. What happens to the solution with $y(0)=1$ as $x$ grows?\tall}{
+y=0,\ y=3:\ \text{slope }0 & Two constant solutions \\
+0<y<3:\ \text{slope}>0 & The solution rises and gets close to $y=3$. It never crosses it.}
+\ex{For $\Dydx=x^2(y-1)$, where are the slopes positive? Where 0?\tall}{
+y>1,\ x\ne0:\ \text{positive} & $x^2$ is never negative. \\
+x=0\text{ or }y=1:\ 0 & }
+\ex{(Exam style) $\Dydx=2x-y$\tall{}. Show that a solution through $(1,2)$ has a relative minimum there, and describe the concavity below the line $y=2x-2$.}{
+\Dydx=0,\ \fr{d^2y}{dx^2}=2-\Dydx=2>0 & Relative minimum \\
+\fr{d^2y}{dx^2}=2-2x+y & Below the line, $y<2x-2$: this is negative. Concave down.}
+\say{On the exam, draw a solution curve only through the given point, from one side of the field to the other. It must follow the segments. It must not cross itself or another solution.}
+\world{Wind maps}{sailboat}{A weather map shows small arrows for the wind at many places. How is it like a slope field?}{Each arrow gives a direction at one point. A balloon that floats with the wind draws a solution curve.}
+\storynote{Johann Bernoulli drew the first slope fields about 1694, to see solutions of equations that he could not solve.}{Most real equations have no simple formula. Computers follow the slopes in small steps.}
+
+\begin{practice}
+\pr{$\Dydx=x-2y$\tall{}. Find the slope at $(3,1)$ and at $(0,-1)$.}{$1$ and 2}
+\pr{$\Dydx=\dfrac{x^2}{y}$\tall{}. Find the slope at $(2,-1)$.}{$-4$}
+\pr{$\Dydx=xy-1$\tall{}. Where is the slope 0?}{on the curve $y=\frac1x$}
+\pr{$\Dydx=\sin x$\tall{}. Are the rows or the columns alike?}{the columns}
+\pr{$\Dydx=y^2-4$\tall{}. Which constant solutions are there?}{$y=2$ and $y=-2$}
+\pr{$\Dydx=y^2-4$\tall{} and $y(0)=0$. Does the solution rise or fall? What does it approach?}{it falls toward $y=-2$}
+\pr{Give the slope at $(1,1)$ in this field, and an equation $\Dydx=ax+by$ with small whole numbers.\\ \slopes[.5]{-2}{2}{-2}{2}{\x+\y}{}}{2; $\Dydx=x+y$}
+\pr{Which points have flat segments in the field of $\Dydx=x(y-1)$\tall{}?}{the line $x=0$ and the line $y=1$}
+\pr{$\Dydx=x+y$\tall{}. Is the solution through $(1,1)$ concave up or down there?}{up; $\frac{d^2y}{dx^2}=1+x+y=3$}
+\pr{$\Dydx=\dfrac{x}{y}$\tall{}. Where are the segments vertical?}{on the $x$-axis, except at $(0,0)$}
+\pr{$\Dydx=2$\tall{}. Describe the field.}{all segments are parallel, with slope 2}
+\pr{$\Dydx=-y$\tall{}. Describe the solution with $y(0)=2$.}{it falls toward $y=0$; $y=2e^{-x}$}
+\pr{$\Dydx=x-y$\tall{} has a line as a solution. Find it.}{$y=x-1$}
+\pr{Which equation has this field?\\ \slopes[.5]{-2}{2}{-2}{2}{\x*\x/2}{} \opts{$\Dydx=\dfrac{y^2}{2}$}{$\Dydx=\dfrac{x^2}{2}$}{$\Dydx=-\dfrac{x^2}{2}$}{$\Dydx=\dfrac x2$}}{B}
+\pr{Which equation has this field?\\ \slopes[.5]{-2}{2}{-2}{2}{-\y}{} \opts{$\Dydx=-xy$}{$\Dydx=-x$}{$\Dydx=-y$}{$\Dydx=y$}}{C}
+\pr{Which equation has this field?\\ \slopes[.5]{-2}{2}{-2}{2}{\x*\y}{} \opts{$\Dydx=x-y$}{$\Dydx=x^2y$}{$\Dydx=x+y$}{$\Dydx=xy$}}{D}
+\pr{All segments in each row are parallel. Then $\Dydx$ depends \opts{only on $y$}{on neither}{only on $x$}{on $x$ and $y$}}{A}
+\pr{The segments are flat along $y=2x$. The equation can be \opts{$\Dydx=2xy$}{$\Dydx=2x+y$}{$\Dydx=x-2y$}{$\Dydx=2x-y$}}{D}
+\pr{$\Dydx=y(y-5)$\tall{} and $y(0)=2$. As $x$ grows, $y$ approaches \opts{$5$}{$0$}{$\infty$}{$2$}}{B}
+\pr{\nofigure In which quadrants are the slopes of $\Dydx=-\dfrac xy$\tall{} positive? \optl{the second and the fourth}{the third and the fourth}{the first and the third}{the first and the second}}{A}
+\pr{\nofigure A solution of $\Dydx=1+y^2$\tall{} is \optl{constant}{always decreasing}{always increasing}{increasing only for $y>0$}}{C}
+\end{practice}

@@ -1,0 +1,84 @@
+\input{exams/biology/bio}
+\topic{13.1}{Human Population and the Biosphere}
+
+\begin{definitions}
+\defn{Biosphere}{All parts of the earth where life is found.}{}
+\defn{Growth rate}{Births minus deaths, plus those who move in, minus those who move out, for each person in a year.}{}
+\defn{Demographic transition}{The change from high birth and death rates to low ones.}{}
+\defn{Biological magnification}{A poison gets more concentrated at each step up a food chain.}{}
+\defn{Greenhouse effect}{Gases in the air, such as \ce{CO2} and water vapor, hold heat near the ground.}{}
+\end{definitions}
+
+\key{World population: about 1 billion in 1800, 2 billion in 1927, 4 billion in 1974, 8 billion in 2022. The number still rises, but the \emph{rate} of growth has fallen since the 1960s.}
+
+\skill{Counting people}
+\bx{A town of 50{,}000 has 1100 births and 400 deaths. 250 people move in and 200 move out. Find the growth rate.}{
+$1100-400+250-200=750$ & \\
+$750\div50{,}000=0.015=1.5\%$ & }
+\bx{A quick rule: doubling time is about $70\div$ percent growth. Use it for 2\% and 0.5\%.}{
+$70\div2=35$ years & \\
+$70\div0.5=140$ years & A small change in rate makes a large change in time.}
+\bfig[.48]{Read the curve. How long did each doubling take?}{
+1 to 2 billion: 127 years & 1800 to 1927\\
+2 to 4 billion: 47 years & 1927 to 1974\\
+4 to 8 billion: 48 years & 1974 to 2022\\
+Why so fast: clean water, vaccines, more food & Fewer children die.}{\begin{tikzpicture}\begin{axis}[bio,width=6.8cm,height=4.8cm,xmin=1800,xmax=2032,ymin=0,ymax=9,xlabel={year},ylabel={billions},xtick={1800,1850,1900,1950,2000},x tick label style={/pgf/number format/1000 sep={}},ytick={0,2,4,6,8}]\addplot[very thick,orange,mark=*,mark size=1.4pt]coordinates{(1800,1)(1927,2)(1960,3)(1974,4)(1987,5)(1999,6)(2011,7)(2022,8)};\end{axis}\end{tikzpicture}}
+
+\skill{Birth rates, death rates and age}
+\bfig[.48]{Describe the four stages of the demographic transition.}{
+1. Births and deaths both high: steady & \\
+2. Deaths fall first: fast growth & Better food, water, medicine\\
+3. Births fall: growth slows & Schooling, cities, fewer child deaths\\
+4. Both low: steady again & }{\begin{tikzpicture}\begin{axis}[bio,width=6.8cm,height=4.7cm,xmin=0,xmax=4,ymin=0,ymax=52,xlabel={stage},ylabel={per 1000 people},xtick={.5,1.5,2.5,3.5},xticklabels={1,2,3,4},ytick={0,20,40},clip=false]\addplot[very thick,orange,smooth]coordinates{(0,42)(1,42)(1.8,40)(2.5,26)(3.1,14)(4,11)};\addplot[very thick,c4,smooth]coordinates{(0,39)(.9,38)(1.5,24)(2.1,13)(3,10)(4,10)};\node[lb,anchor=west] at (axis cs:2.4,33){births};\node[lb,anchor=east,text=c4] at (axis cs:1.2,20){deaths};\draw[dotted,navy](axis cs:1,0)--(axis cs:1,50);\draw[dotted,navy](axis cs:2,0)--(axis cs:2,50);\draw[dotted,navy](axis cs:3,0)--(axis cs:3,50);\end{axis}\end{tikzpicture}}
+\bfig[.52]{Which country will grow fastest?}{
+Left: wide base & Many children will soon be parents: fast growth\\
+Middle: straight sides & Slow growth, or none\\
+Right: narrow base & It will shrink unless people move in.}{\begin{tikzpicture}[scale=.8]
+\foreach \oo/\lst in {0/{1.25,1,.78,.55,.35,.16},3/{.85,.85,.84,.78,.62,.35},6/{.55,.68,.85,.95,.8,.5}}{\foreach \w [count=\i from 0] in \lst{\draw[navy,fill=c2!35](\oo-\w,\i*.4)rectangle(\oo,\i*.4+.36);\draw[navy,fill=orange!35](\oo,\i*.4)rectangle(\oo+\w,\i*.4+.36);}}\node[lb] at (0,-.3){males $|$ females};\node[lb,left] at (-1.3,2.1){old};\node[lb,left] at (-1.3,.2){young};\end{tikzpicture}}
+
+\skill{Effects on the biosphere}
+\bx{The water of a lake holds 0.000003 parts per million (ppm) of the insect poison DDT, tiny animals 0.04, small fish 0.5, large fish 2 and fish hawks 25. How many times more do hawks hold than small fish? Why does this happen?}{
+$25\div0.5=50$ times & \\
+DDT stays in fat and does not break down. & Each eater keeps the poison of many meals. Egg shells became thin.}
+\bx{Match cause and effect: (a)~\ce{SO2} and nitrogen oxides from burning, (b)~CFC gases from old cooling machines, (c)~\ce{CO2} and methane, (d)~cutting forests.}{
+(a) Acid rain & It harms lakes and trees.\\
+(b) A thinner ozone layer & More ultraviolet light. A treaty in 1987 cut CFCs, and the layer is slowly healing.\\
+(c) A stronger greenhouse effect & A warmer climate, higher seas\\
+(d) Loss of species and soil & }
+\bx{Is the greenhouse effect itself bad?}{
+No. Without it the earth would be frozen. & About 33\,\textdegree C colder\\
+Adding more gas makes it stronger. & The mean has risen by more than 1\,\textdegree C since the 1800s.}
+\bx{(Exam style) An ecological footprint is the land needed to support one person. A country has 20 million people with 5 hectares each, and it has 60 million hectares. Does its land support it?}{
+$20\times5=100$ million hectares needed & More than 60\\
+It uses land in other places, or uses up its own. & $100\div60\approx1.7$ times its land}
+\bx{Name four things a family or a town can do.}{
+Use less energy, walk or share rides & Less \ce{CO2}\\
+Waste less food & About one third of food is lost or wasted.\\
+Repair, reuse and recycle & \\
+Keep some wild ground & Food for bees and birds}
+
+\world{Curitiba, Brazil}{cityscape}{A bus carries 160 people and uses 0.8 liter of fuel for each km. A car carries 1.6 people on average and uses 0.08 liter. Compare the fuel for each person.}{Bus: $0.8\div160=0.005$ L. Car: $0.08\div1.6=0.05$ L. The bus uses one tenth of the fuel per person.}
+\storynote{In 1962 the American biologist Rachel Carson published \emph{Silent Spring}, about birds and poisons such as DDT. The United States stopped most use of DDT in 1972. Bald eagles went from 417 nesting pairs in the lower 48 states in 1963 to more than 70{,}000 pairs by 2019.}{Countries plan schools and hospitals from graphs of age.}
+
+\begin{practice}
+\pr{A town of 20{,}000 has 500 births and 200 deaths, and no one moves. Find the growth rate.}{1.5\%}
+\pr{Growth is 1\% a year. Use the rule of 70 to find the doubling time.}{70 years}
+\pr{Growth is 3.5\% a year. Use the rule of 70 to find the doubling time.}{20 years}
+\pr{About how many billion people were there in 2022?}{8 billion}
+\pr{Which rate falls first in the demographic transition: births or deaths?}{deaths}
+\pr{What do we call the rise of a poison up a food chain?}{biological magnification}
+\pr{Which gases thinned the ozone layer?}{CFCs}
+\pr{Name two greenhouse gases.}{\ce{CO2} and methane (or water vapor)}
+\pr{Which layer of the air stops most ultraviolet light?}{the ozone layer}
+\pr{Water has 0.02 ppm of a poison and fish have 5 ppm. How many times more is this?}{250 times}
+\pr{All of the earth where life is found is called what?}{the biosphere}
+\pr{30 million people need 4 hectares each. How much land is this?}{120 million hectares}
+\pr{A country has very many children and few old people. In the next 20 years it will most likely \opts{grow quickly}{lose its young people to old age}{stay the same size}{shrink}}{A}
+\pr{Which animal is most harmed by biological magnification? \opts{a snail}{algae}{a small fish}{an eagle that eats fish}}{D}
+\pr{World population grew fast after 1900 mostly because \opts{birth rates rose everywhere}{death rates fell}{people moved}{the earth became larger}}{B}
+\pr{Acid rain comes mostly from \opts{the ozone layer}{plastic in the sea}{burning coal and oil}{volcanoes only}}{C}
+\pr{Human growth has not yet leveled off as other animals' does because people have \opts{no death rate}{stopped using land}{raised the carrying capacity with farming and medicine}{no need of resources}}{C}
+\pr{A rise in \ce{CO2} makes the sea \opts{less salty}{more acid}{colder}{more basic}}{B}
+\pr{Which would lower a country's growth rate? \opts{fewer births}{more people moving in}{longer lives}{fewer deaths of babies}}{A}
+\pr{A renewable resource is \opts{coal}{oil}{natural gas}{sunlight}}{D}
+\end{practice}

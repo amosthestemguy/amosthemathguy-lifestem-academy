@@ -1,0 +1,82 @@
+\input{exams/chemistry/macros}
+\topic{6.2}{Heating Curves and Phase Changes}
+
+\begin{definitions}
+\defn{Heat of fusion ($\Delta H\inb{fus}$)}{The heat that melts 1 mol of a solid at its melting point.}{}
+\defn{Heat of vaporization ($\Delta H\inb{vap}$)}{The heat that boils away 1 mol of a liquid at its boiling point.}{}
+\defn{Heating curve}{A graph of temperature against heat added.}{}
+\defn{Sublimation}{A change from solid straight to gas.}{}
+\end{definitions}
+
+\key{One phase: the temperature changes. Use $q=mc\Delta T$.\\
+Changing phase: the temperature stays the same. Use $q=n\Delta H$. The heat goes into pulling particles apart.}
+
+{\small\begin{center}\renewcommand{\arraystretch}{1.1}\begin{tabular}{|c|c|c|c|}\hline
+$c$ of ice&$c$ of liquid&$c$ of steam&$\Delta H\inb{fus}$, \; $\Delta H\inb{vap}$\\\hline
+2.09 J/(g$\cdot$\textdegree C)&4.18 J/(g$\cdot$\textdegree C)&2.0 J/(g$\cdot$\textdegree C)&6.01, \; 40.7 kJ/mol\\\hline\end{tabular}\end{center}}
+
+\skill{Read a heating curve}
+\exwfig{What happens in each part of the curve for water?}{
+1: ice warms & It slopes up, $mc\Delta T$.\\
+2: ice melts at 0 & It is flat. Ice and liquid are together.\\
+3: liquid warms & The slope is less steep than for ice, because $c$ is larger.\\
+4: liquid boils at 100 & The longest part. Molecules must separate completely.\\
+5: steam warms & It slopes up again.}{\begin{tikzpicture}\begin{axis}[width=6.2cm,height=5.6cm,axis lines=left,xmin=0,xmax=13.5,ymin=-35,ymax=150,xtick=\empty,ytick={0,100},xlabel={heat added},ylabel={temperature (\textdegree C)},label style={font=\scriptsize},tick label style={font=\scriptsize}]\addplot[navy,very thick] coordinates{(0,-30)(.7,0)(2.5,0)(4.7,100)(12.2,100)(13,140)};\node[font=\scriptsize] at (axis cs:1,-19){1};\node[font=\scriptsize] at (axis cs:1.6,10){2};\node[font=\scriptsize] at (axis cs:3.1,52){3};\node[font=\scriptsize] at (axis cs:8.4,110){4};\node[font=\scriptsize] at (axis cs:12.1,125){5};\end{axis}\end{tikzpicture}}
+
+\skill{Heat for a phase change}
+\ex{How much heat melts 36.0 g of ice at 0 degrees Celsius?}{
+n=36.0\cu{g}\times\cf{1\un{mol}}{18.02\cu{g}}=2.00\un{mol} & Change grams to moles.\\
+q=2.00\cu{mol}\times\cf{6.01\un{kJ}}{1\cu{mol}}=12.0\un{kJ} & There is no $\Delta T$ while it melts.}
+\ex{How much heat is given out when 9.01 g of steam condenses at 100 degrees Celsius?}{
+n=\cf{9.01}{18.02}=0.500\un{mol} & \\
+q=-(0.500)(40.7)=-20.4\un{kJ} & Condensing is the reverse of boiling, so $\Delta H$ is negative.}
+
+\skill{Several steps}
+\ex{How much heat changes 18.02 g of ice at $-10.0$ degrees Celsius into liquid water at 25.0 degrees?}{
+q_1=(18.02)(2.09)(10.0)=377\un{J}=0.377\un{kJ} & Warm the ice to 0.\\
+q_2=(1.000)(6.01)=6.01\un{kJ} & Melt it.\\
+q_3=(18.02)(4.18)(25.0)=1880\un{J}=1.88\un{kJ} & Warm the water to 25.0.\\
+q=0.377+6.01+1.88=8.27\un{kJ} & Put all in kJ, then add.}
+\ex{50.0 g of ice at 0 degrees is put in 200. g of water at 30.0 degrees. What is the final temperature?}{
+\text{melt: }\cf{50.0}{18.02}(6.01)=16.7\un{kJ} & Heat to melt all the ice\\
+\text{water to 0: }200.(4.18)(30.0)=25.1\un{kJ} & More than 16.7, so all the ice melts.\\
+25.1-16.7=8.4\un{kJ left} & This warms all 250. g from 0.\\
+\Delta T=\cf{8400}{(250.)(4.18)}=8.0 & Final temperature 8.0 degrees Celsius}
+
+\skill{Explain with particles}
+\exw{Why is $\Delta H\inb{vap}$ of water much larger than $\Delta H\inb{fus}$?}{
+Melting loosens only some of the attractions. & The molecules stay close.\\
+Boiling must break nearly all of them. & In a gas the molecules are far apart.}
+\exw{(Exam style) While ice melts, heat goes in but the temperature stays the same. Where does the energy go?}{
+Into potential energy & It moves molecules away from each other, against the attractions.\\
+The average kinetic energy is the same. & Temperature measures average kinetic energy.}
+\exw{(Exam style) Steam at 100 degrees burns skin more than water at 100 degrees. Why?}{
+Steam condenses on the skin first. & It gives out 40.7 kJ/mol, and then the hot water cools too.}
+
+\world{Clay pots in the Sahel}{potted-plant}{Water slowly evaporates through the wall of a clay pot and cools the food inside. How much heat does 90.1 g of water take away when it evaporates? Use 40.7 kJ/mol.}{$\cf{90.1}{18.02}=5.00$ mol. $5.00\times40.7=204$ kJ. Sweat cools your body in the same way.}
+\storynote{Joseph Black of Scotland noticed in the 1760s that melting ice takes in heat but does not get warmer. He called it \emph{latent} (hidden) heat. His work helped James Watt to improve the steam engine.}{Refrigerators work by a liquid that evaporates inside and condenses outside.}
+
+\begin{practice}
+\pr{How much heat melts 3.00 mol of ice at 0 degrees Celsius?}{18.0 kJ}
+\pr{How much heat boils away 45.1 g of water at 100 degrees Celsius?}{102 kJ}
+\pr{How much heat leaves when 90.1 g of water freezes at 0 degrees Celsius?}{30.1 kJ}
+\pr{How much heat warms 20.0 g of ice from $-15.0$ to $-5.0$ degrees Celsius?}{418 J}
+\pr{How much heat changes 18.02 g of water at 25.0 degrees into steam at 100.0 degrees?}{46.3 kJ}
+\pr{On a heating curve, which part shows liquid and gas together?}{the second flat part, at the boiling point}
+\pr{Name the phase change from gas to solid.}{deposition}
+\pr{Is condensation exothermic or endothermic?}{exothermic}
+\pr{Benzene (78.11 g/mol) has $\Delta H\inb{vap}=30.8$ kJ/mol. How much heat boils 39.1 g at its boiling point?}{15.4 kJ}
+\pr{10.0 kJ is added to 50.0 g of ice at 0 degrees. What mass melts?}{30.0 g}
+\pr{Why does the temperature of boiling water not rise on a hotter flame?}{The extra heat only makes it boil faster. All of it goes into the phase change.}
+\pr{$\Delta H\inb{fus}=6.0$ and $\Delta H\inb{vap}=41$ kJ/mol. Estimate $\Delta H$ of sublimation.}{about 47 kJ/mol}
+\pr{During melting, which stays the same? \opts{total energy}{potential energy}{average kinetic energy}{amount of solid}}{C}
+\pr{A flat part of a heating curve is longer when \optsl{the specific heat is larger}{the heat for the phase change is larger}{the flame is hotter}{the melting point is higher}}{B}
+\pr{The liquid part of a curve is less steep than the solid part. The liquid has \opts{a larger specific heat}{a smaller specific heat}{no specific heat}{a larger mass}}{A}
+\pr{Which releases the most heat? \optsl{1 mol of ice cooling by 10 degrees}{1 mol of water freezing}{1 mol of water cooling by 10 degrees}{1 mol of steam condensing}}{D}
+\pr{Which has the largest $\Delta H\inb{vap}$? \opts{\ce{CH4}}{\ce{H2O}}{\ce{H2S}}{\ce{Ne}}}{B: hydrogen bonds}
+\pr{Ice at 0 and water at 0 are in a closed bottle that loses no heat. After an hour there is \opts{only ice}{only water}{the same amount of ice}{warmer water}}{C}
+\pr{A cooling curve of a pure liquid is flat at 80 degrees Celsius. This is its \opts{boiling point}{room temperature}{specific heat}{freezing point}}{D: the liquid was cooling into a solid}
+\pr{Which calculation gives the heat to melt $m$ grams at the melting point? \opts{$\frac{m}{M}\Delta H\inb{fus}$}{$m\Delta T$}{$mc\Delta T$}{$\frac{m}{M}\Delta H\inb{vap}$}}{A: $M$ is the molar mass}
+\pr{Which change makes the particles gain the most potential energy? \opts{gas to liquid}{liquid to gas}{solid to liquid}{warming a gas}}{B}
+\pr{Sweat cools the skin because evaporation is \opts{endothermic}{the reverse of melting}{a chemical change}{exothermic}}{A}
+\end{practice}

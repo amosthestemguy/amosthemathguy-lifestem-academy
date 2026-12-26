@@ -1,0 +1,66 @@
+\input{exams/calculus/tools}\topic{10.10}{Power Series: Radius and Interval of Convergence}
+
+\begin{definitions}
+\defn{Power series}{$\sm[0]c_n(x-a)^n$, a polynomial without an end, with \textbf{center} $a$\Tall}{}
+\defn{Radius of convergence $R$}{The series converges for $|x-a|<R$ and diverges for $|x-a|>R$. Also possible: $R=0$ (only $x=a$) or $R=\infty$ (all $x$).}{}
+\defn{Interval of convergence}{All $x$ where the series converges. Test the two \textbf{end points} separately.}{}
+\end{definitions}
+
+\key{\textbf{1.}~Ratio Test: $L<1$ gives $R$. \textbf{2.}~Put each end point into the series and use another test, because there $L=1$.}
+
+\skill{Radius}
+\ex{Find the radius of $\sm\dfrac{(x-2)^n}{n\,3^n}$.\tall}{
+\left|\fr{(x-2)^{n+1}}{(n+1)3^{n+1}}\cdot\fr{n\,3^n}{(x-2)^n}\right| & The Ratio Test \\
+=\fr{|x-2|}3\cdot\fr n{n+1}\to\fr{|x-2|}3 &  \\
+\fr{|x-2|}3<1:\ |x-2|<3 & $R=3$, center 2}
+\ex{Find the radius of (a) $\sm[0]\dfrac{x^n}{n!}$ \ (b) $\sm[0]n!\,x^n$.\tall}{
+\text{(a) }\fr{|x|}{n+1}\to0<1 & For every $x$: $R=\infty$ \\
+\text{(b) }(n+1)|x|\to\infty & For every $x\ne0$: $R=0$}
+
+\skill{Interval}
+\exfig{Find the interval of convergence in Example 1.}{
+-1<x<5 & From $|x-2|<3$ \\
+x=5:\ \sm\fr{3^n}{n3^n}=\sm\fr1n & Diverges: harmonic \\
+x=-1:\ \sm\fr{(-1)^n}n & Converges: Alternating Series Test \\
+-1\le x<5 & }{\begin{tikzpicture}[scale=.62,font=\scriptsize]\draw[-Stealth](-2,0)--(6.2,0)node[right]{$x$};\foreach\k in{-1,0,...,5}\draw(\k,.1)--(\k,-.1)node[below]{\k};\draw[orange,line width=2pt](-1,0)--(5,0);\fill[orange](-1,0)circle(4pt);\filldraw[fill=white,draw=orange,thick](5,0)circle(4pt);\node[above=5pt]at(2,0){center 2, $R=3$};\end{tikzpicture}}
+\ex{Find the interval of $\sm\dfrac{x^n}{n^2}$.\tall}{
+|x|<1 & Ratio Test: $R=1$ \\
+x=1:\ \sm\fr1{n^2};\quad x=-1:\ \sm\fr{(-1)^n}{n^2} & Both converge. \\
+-1\le x\le1 & }
+\ex{Find the interval of $\sm[0]\dfrac{(-1)^n(x+1)^{2n}}{4^n}$.\tall}{
+\fr{|x+1|^2}4<1:\ |x+1|<2 & The square: take the root. $R=2$ \\
+x=1\text{ and }x=-3:\ \sm[0](-1)^n & Diverges at both ends \\
+-3<x<1 & }
+
+\skill{Use the center}
+\ex{(Exam style) $\sm[0]c_n(x-3)^n$ converges at $x=7$ and diverges at $x=-3$. What about $x=0$ and $x=10$?\tall}{
+4\le R\le6 & Distances from the center 3: $7-3=4$, $3-(-3)=6$ \\
+x=0:\ \text{distance }3<4 & Converges \\
+x=10:\ \text{distance }7>6 & Diverges}
+\say{Show the work at \textbf{both} end points and name the test for each. Without it you lose points, even if the interval is right.}
+\world{A model with a limit}{triangular-ruler}{An engineer uses $\dfrac1{1+x}\approx1-x+x^2-x^3$ for a stretch $x$. For which $x$ can more terms help?}{Only for $|x|<1$: this geometric series has $R=1$. At $x=2$ the partial sums run away.}
+\storynote{Niels Henrik Abel of Norway studied in 1826 what a power series does at the ends of its interval. He died at the age of 26.}{Phones find $\sin x$ and $e^x$ with a few terms, used only near the center.}
+
+\begin{practice}
+\pr{Find the radius: $\sm{}\dfrac{x^n}{5^n}$\tall{}}{$5$}
+\pr{Find the radius: $\sm{}n\,x^n$\tall}{$1$}
+\pr{Find the radius: $\sm{}\dfrac{(x-1)^n}{n\,2^n}$\tall{}}{$2$}
+\pr{Find the radius: $\sm{}\dfrac{2^nx^n}{n^3}$\tall{}}{$\frac{1}{2}$}
+\pr{Find the radius: $\sm{}\dfrac{x^{2n}}{(2n)!}$\tall{}}{$\infty$}
+\pr{Find the radius: $\sm{}\dfrac{x^{2n}}{9^n}$\tall{}}{$3$}
+\pr{Find the interval of convergence: $\sm\dfrac{x^n}{n}$\tall{}}{$-1\le x<1$}
+\pr{Find the interval of convergence: $\sm\dfrac{(x-4)^n}{n^2}$\tall{}}{$3\le x\le5$}
+\pr{Find the interval of convergence: $\sm\dfrac{(x+2)^n}{3^n}$\tall{}}{$-5<x<1$}
+\pr{Find the interval of convergence: $\sm\dfrac{(-1)^nx^n}{\sqrt n}$\tall{}}{$-1<x\le1$}
+\pr{Find the interval of convergence: $\sm\dfrac{(x-1)^n}{n\,4^n}$\tall{}}{$-3\le x<5$}
+\pr{$\sm[0]c_nx^n$ converges at $x=-5$. Does it converge at $x=3$?\tall}{yes}
+\pr{$\sm[0]c_n(x-1)^n$ has $R=4$. Where does it surely converge?\tall}{$-3<x<5$}
+\pr{The interval of $\sm[0]\left(\dfrac{x-3}{2}\right)^n$\tall{} is \opts{$-2<x<2$}{$2<x<4$}{$1\le x\le5$}{$1<x<5$}}{D}
+\pr{The interval of $\sm\dfrac{(-1)^n(x-1)^n}{n}$\tall{} is \opts{$0<x\le2$}{$-1<x\le1$}{$0\le x<2$}{$0<x<2$}}{A}
+\pr{The radius of $\sm\dfrac{n\,x^n}{7^n}$\tall{} is \opts{$\infty$}{$1$}{$7$}{$\dfrac17$}}{C}
+\pr{$\sm[0]c_n(x-2)^n$ converges at $x=6$. It must converge at\tall \opts{$x=7$}{$x=-1$}{$x=-2$}{$x=-3$}}{B}
+\pr{Which can \emph{not} be an interval of convergence? \opts{$x>0$}{$-1<x<1$}{only $x=2$}{all real numbers}}{A}
+\pr{\nofigure At an end point of the interval the Ratio Test \optl{shows convergence}{shows divergence}{gives $L=1$ and says nothing}{gives $L=0$}}{C}
+\pr{The radius of $\sm\dfrac{(3x)^n}{n}$\tall{} is \opts{$1$}{$\dfrac{1}{3}$}{$3$}{$\dfrac19$}}{B}
+\pr{The interval of $\sm\dfrac{x^n}{n\sqrt n}$\tall{} is \opts{$-1<x\le1$}{$-1\le x<1$}{$-1<x<1$}{$-1\le x\le1$}}{D}
+\end{practice}

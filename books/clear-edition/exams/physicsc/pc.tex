@@ -1,6 +1,6 @@
 % Physics C topics: helpers. Safe to input many times.
 \ifx\pcw\undefined\newdimen\pcw\newdimen\pca\newbox\pcbox\usetikzlibrary{decorations.pathmorphing,decorations.markings}\fi
-\providecommand{\un}{}\renewcommand{\un}[1]{\ensuremath{\,\mathrm{#1}}}
+\providecommand{\un}{}\ifx\pcmu\undefined\let\pcmu\mu\fi\renewcommand{\un}[1]{\ensuremath{\,{\def\oh{\mbox{$\Omega$}}\def\mu{\mathnormal{\pcmu}}\mathrm{#1}}}}
 \providecommand{\ten}{}\renewcommand{\ten}[1]{\ensuremath{\times10^{#1}}}
 \providecommand{\dd}{}\renewcommand{\dd}{\ensuremath{\,d}}
 \providecommand{\V}{}\renewcommand{\V}[1]{\ensuremath{\vec{#1}}}
@@ -19,6 +19,7 @@
 \providecommand{\fx}{}\renewcommand{\fx}[4][.33]{\par\vspace{\exgap}\noindent\begin{minipage}{\linewidth}\exhead{#2}\vspace{1pt}\renewcommand{\arraystretch}{1.1}\hspace*{1.2em}\begin{minipage}[c]{\dimexpr.96\linewidth-#1\linewidth}\begin{tabular}{@{}>{\pcin}p{.53\linewidth}<{\pcout}@{\hspace{7pt}}>{\leavevmode\small\color{side}\raggedright\arraybackslash\ignorespaces}p{.43\linewidth}@{}}#3\end{tabular}\end{minipage}\hfill\begin{minipage}[c]{#1\linewidth}\centering #4\end{minipage}\end{minipage}\par}
 \providecommand{\wx}{}\renewcommand{\wx}[2]{\par\vspace{\exgap}\noindent\begin{minipage}{\linewidth}\exhead{#1}\vspace{1pt}\renewcommand{\arraystretch}{1.22}\hspace*{1.2em}\begin{tabular}{@{}>{\raggedright\arraybackslash\ignorespaces}p{.51\linewidth}@{\hspace{12pt}}>{\leavevmode\small\color{side}\raggedright\arraybackslash\ignorespaces}p{.41\linewidth}@{}}#2\end{tabular}\end{minipage}\par}
 \providecommand{\wf}{}\renewcommand{\wf}[4][.33]{\par\vspace{\exgap}\noindent\begin{minipage}{\linewidth}\exhead{#2}\vspace{1pt}\renewcommand{\arraystretch}{1.2}\hspace*{1.2em}\begin{minipage}[c]{\dimexpr.96\linewidth-#1\linewidth}\begin{tabular}{@{}>{\raggedright\arraybackslash\ignorespaces}p{.51\linewidth}@{\hspace{8pt}}>{\leavevmode\small\color{side}\raggedright\arraybackslash\ignorespaces}p{.45\linewidth}@{}}#3\end{tabular}\end{minipage}\hfill\begin{minipage}[c]{#1\linewidth}\centering #4\end{minipage}\end{minipage}\par}
+\providecommand{\exwide}{}\renewcommand{\exwide}[2]{\par\vspace{\exgap}\noindent\begin{minipage}{\linewidth}\exhead{#1}\par\vspace{3pt}#2\end{minipage}\par}
 \providecommand{\pic}{}\renewcommand{\pic}[1]{\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\centering #1\end{minipage}\par\vspace{4pt}}
 % four choices: one row, two rows or four rows, whichever fits
 \providecommand{\pco}{}\renewcommand{\pco}[3]{\makebox[#1\pca][l]{\makebox[1.4em][l]{\textsf{#2}}#3}}
@@ -30,7 +31,9 @@
   \else\pcv{A}{#1}\pcv{B}{#2}\pcv{C}{#3}\pcv{D}{#4}\fi\fi\par}
 % written questions: \part{a}{text}; scoring list: \scoring{points}{\pt{1}{what earns it}...}
 \providecommand{\prt}{}\renewcommand{\prt}[2]{\par\vspace{2pt}\hangindent=3.6em\hangafter=1\hspace*{1.9em}\makebox[1.7em][l]{(#1)}#2\par}
-\providecommand{\pt}{}\renewcommand{\pt}[2]{\textbf{#1}~#2;\ }\providecommand{\scoring}{}\renewcommand{\scoring}[2]{{\sffamily\bfseries\scriptsize SCORING (#1 points)}\enspace #2}
+\providecommand{\pt}{}\providecommand{\ptsep}{}\renewcommand{\pt}[2]{\ptsep\def\ptsep{;\ }\textbf{#1}~#2}\providecommand{\scoring}{}\renewcommand{\scoring}[2]{{{\sffamily\bfseries\scriptsize SCORING (#1 points)}\enspace\def\ptsep{}#2.}}
+% \prx: a problem that needs the one before it. It works like \pr, but the Look Back and Mixed Review sets do not take it.
+\let\prx\pr
 % pictures
 \tikzset{lb/.style={font=\scriptsize,inner sep=1.5pt,align=center},F/.style={-{Stealth[length=5pt]},very thick,orange},vv/.style={-{Stealth[length=5pt]},thick,c2},ld/.style={side,thin},dm/.style={side,thin,{Stealth[length=3pt]}-{Stealth[length=3pt]}},bk/.style={draw=navy,fill=tint,thick,font=\scriptsize},ln/.style={navy,thick},spr/.style={navy,thick,decorate,decoration={coil,aspect=.45,segment length=3.2pt,amplitude=3.2pt}},pls/.style={circle,draw=c4,fill=c4!20,thick,inner sep=1pt,minimum size=13pt,font=\scriptsize},mns/.style={circle,draw=c2,fill=c2!20,thick,inner sep=1pt,minimum size=13pt,font=\scriptsize}}
 \providecommand{\grd}{}\renewcommand{\grd}[3]{\fill[pattern=north east lines,pattern color=side] (#1,#3) rectangle (#2,#3-.15);\draw[ln] (#1,#3)--(#2,#3);}
@@ -39,7 +42,7 @@
 % \gr[axis options]{x label}{y label}{plots}: a graph
 \pgfplotsset{pc/.style={axis lines=left,width=5.7cm,height=4.4cm,grid=both,grid style={rulec},tick label style={font=\scriptsize},label style={font=\scriptsize},legend style={font=\tiny,draw=none,fill=white,fill opacity=.8,text opacity=1},every axis plot/.append style={very thick,samples=80},axis line style={-Stealth},scaled ticks=false}}
 \providecommand{\gr}{}\renewcommand{\gr}[4][]{\begin{tikzpicture}\begin{axis}[pc,xlabel={#2},ylabel={#3},#1]#4\end{axis}\end{tikzpicture}}
-\lineskiplimit=1.5pt\lineskip=3pt
+\lineskiplimit=1.5pt\lineskip=3pt\normallineskiplimit=1.5pt\normallineskip=3pt
 % Exam Practice pages: \begin{epmc} 20 questions \end{epmc} \begin{epwr} 2 written questions \end{epwr}
 \def\epmc{\prhead{Multiple Choice: 20 questions, 40 minutes}\begin{multicols}{2}\raggedcolumns}\def\endepmc{\end{multicols}}
 \def\epwr{\prhead{Written Questions: 2 questions, 45 minutes}}\def\endepwr{}

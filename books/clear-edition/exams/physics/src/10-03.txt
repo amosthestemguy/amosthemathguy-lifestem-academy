@@ -1,0 +1,94 @@
+T 10.3 | Electric Fields
+D Electric field ($\vec E$) | The electric force on each coulomb at a place, in N/C.
+D Field lines | Lines that show the direction of the field. They leave positive charges and end on negative charges.
+D Uniform field | A field with the same size and direction everywhere, as between two charged plates.
+KEY $$\vec E=\dfrac{\vec F_E}{q}\qquad\qquad|\vec E|=\dfrac{k|q|}{r^2}\text{ (point charge)}$$ $\vec E$ points the way a positive charge would be pushed. A negative charge feels a force \emph{against} the field. Where the lines are close, the field is strong.
+S Field and force
+E A charge of $+2.0$ [µC] feels a force of 0.050 [N] to the east. Find the field. Then find the force on $-6.0$ [µC] at the same place.
+ k q=2.0\times10^{-6} [C],\ F=0.050 [N] | A small test charge
+ l E=\frac Fq | Force on each coulomb
+ n E=\frac{0.050}{2.0\times10^{-6}}=2.5\times10^4 [N/C]\text{ east} | Positive charge: same direction as the force
+ n F=(6.0\times10^{-6})(2.5\times10^4)=0.15 [N]\text{ west} | The field is the same. The negative charge is pushed against it.
+ c 3\times0.050=0.15 | 3 times the charge, 3 times the force
+= .05/2e-6 = 2.5e4 ; 6e-6*2.5e4 = 0.15
+E An electron is in a uniform field of 1000 [N/C]. Find its acceleration.
+ l a=\frac{F}{m}=\frac{eE}{m} | Newton's second law with $F=qE$
+ n a=\frac{(1.6\times10^{-19})(1000)}{9.11\times10^{-31}}=1.8\times10^{14} [m/s^2] | Gravity is far too small to matter.
+= e*1000/me = 1.8e14
+S Field of a point charge
+E Find the field 0.20 [m] from a charge of $+8.0$ [nC].
+ k q=8.0\times10^{-9} [C],\ r=0.20 [m] |
+ l E=\frac{k|q|}{r^2} | Coulomb's law with the test charge divided out
+ n E=\frac{(9.0\times10^9)(8.0\times10^{-9})}{0.20^2}=1800 [N/C] | Away from the positive charge
+= k*8e-9/.04 = 1800
+E Read the picture. Which charge is larger? What are the signs? Where is the field strongest?
+ t Left: $+$, right: $-$ | Lines leave the left charge and end on the right one.
+ t Equal sizes | The number of lines is the same: 8 at each charge.
+ t Strongest near the charges | There the lines are closest.
+ P \begin{tikzpicture}[scale=.85]\begin{scope}[decoration={markings,mark=at position .55 with{\arrow{Stealth}}}]\foreach\b in{0,.45,1.1}{\draw[navy,postaction={decorate}](0,0)..controls(.8,\b*1.4)and(2.2,\b*1.4)..(3,0);}\foreach\b in{.45,1.1}\draw[navy,postaction={decorate}](0,0)..controls(.8,-\b*1.4)and(2.2,-\b*1.4)..(3,0);\draw[navy,postaction={decorate}](0,0)--(-1,0);\draw[navy,postaction={decorate}](4,0)--(3,0);\draw[navy,postaction={decorate}](0,0)..controls(-.4,.6)..(-.6,1.1);\draw[navy,postaction={decorate}](0,0)..controls(-.4,-.6)..(-.6,-1.1);\draw[navy,postaction={decorate}](3.6,1.1)..controls(3.4,.6)..(3,0);\draw[navy,postaction={decorate}](3.6,-1.1)..controls(3.4,-.6)..(3,0);\end{scope}\fill[orange](0,0)circle(.2);\fill[navy](3,0)circle(.2);\node[white,font=\scriptsize]at(0,0){$+$};\node[white,font=\scriptsize]at(3,0){$-$};\end{tikzpicture}
+S Add fields
+E Charges $+4.0$ [nC] and $-4.0$ [nC] are 0.20 [m] apart. Find the field at the middle.
+ n E_1=\frac{(9.0\times10^9)(4.0\times10^{-9})}{0.10^2}=3600 [N/C] | From each charge, at 0.10 m
+ n E=3600+3600=7200 [N/C] | Both point from $+$ to $-$. Add.
+ c "If both were $+$: $E=0$ | Then they would be opposite.
+= k*4e-9/.01 = 3600 ; 2*3600 = 7200
+E Two equal charges $+q$ sit at $(-a,0)$ and $(a,0)$. In which direction is the field at a point on the $y$-axis above them?
+ t Straight up | The sideways parts cancel. The upward parts add.
+ P \begin{tikzpicture}[scale=.8]\foreach\x in{-1.3,1.3}{\fill[orange](\x,0)circle(.2);\node[white,font=\scriptsize]at(\x,0){$+$};}\draw[dsh](-1.3,0)--(0,1.5)(1.3,0)--(0,1.5);\draw[var](0,1.5)--(.65,2.25);\draw[var](0,1.5)--(-.65,2.25);\draw[far](0,1.5)--(0,3)node[right,font=\scriptsize]{$\vec E$};\end{tikzpicture}
+S Uniform fields
+E An electron enters the field between two plates with a level velocity of $2.0\times10^7$ [m/s]. The plates are 0.040 [m] long and $a=5.0\times10^{14}$ [m/s^2] toward the positive plate. How far does it move sideways?
+ k v_x\text{ stays the same} | Like a ball thrown level: the force acts only across.
+ n t=\frac{0.040}{2.0\times10^7}=2.0\times10^{-9} [s] | Time between the plates
+ l y=\tfrac12at^2 |
+ n y=\tfrac12(5.0\times10^{14})(2.0\times10^{-9})^2=1.0\times10^{-3} [m] | 1.0 mm. The path is a parabola.
+ P \begin{tikzpicture}[scale=.8]\draw[bk](0,1.8)rectangle(3,1.95);\draw[bk](0,0)rectangle(3,-.15);\node[font=\scriptsize]at(1.5,2.15){$+\quad+\quad+$};\node[font=\scriptsize]at(1.5,-.4){$-\quad-\quad-$};\foreach\x in{.4,1.1,1.8,2.5}\draw[-Stealth,side](\x,1.75)--(\x,.05);\draw[orange,very thick,-Stealth](-.8,.8)--(0,.8)parabola(3,1.6);\node[font=\scriptsize]at(-.6,1.05){$e^-$};\end{tikzpicture}
+= .04/2e7 = 2.0e-9 ; .5*5e14*4e-18 = 1.0e-3
+E A drop of oil with mass $3.2\times10^{-15}$ [kg] floats at rest in an upward field of $1.0\times10^5$ [N/C]. Find its charge, in $e$. Use $g=10$ [m/s^2].
+ l qE=mg | At rest: up and down forces are equal.
+ n q=\frac{3.2\times10^{-14}}{1.0\times10^5}=3.2\times10^{-19} [C]=+2e | Positive: the force is along the field.
+= 3.2e-14/1e5 = 3.2e-19
+E Why is the field inside a conductor at rest equal to zero?
+ t Free electrons would move. | They stop only when no field is left inside.
+ t Extra charge is on the surface. | Just outside, the field is at $90^\circ$ to the surface.
+E (Exam style) A point is $r$ from charge $+Q$ and $2r$ from charge $+4Q$, between them. Find the field there.
+ m E_1=\frac{kQ}{r^2},\quad E_2=\frac{k(4Q)}{(2r)^2}=\frac{kQ}{r^2} | Equal in size
+ t $E=0$ | They point in opposite directions between two positive charges.
+W Colorado, USA | snow-capped-mountain | Under a storm cloud a field of about $1.0\times10^4$ N/C can act near the ground. Find the force on an electron there and its acceleration. | $F=eE=1.6\times10^{-15}$ N. $a=\frac Fm=1.8\times10^{15}$ m/s$^2$.
+= e*1e4 = 1.6e-15 ; e*1e4/me = 1.8e15
+H Michael Faraday of England thought of lines of force in the first half of the 1800s. He had little school mathematics, so he used pictures. James Clerk Maxwell turned them into equations. | From 1909 on, Robert Millikan and Harvey Fletcher used oil drops in an electric field to measure the charge of one electron.
+Q A charge of $+5.0$ $\mu$C feels 0.020 N. Find $E$. | 4000 N/C
+= .02/5e-6 = 4000
+Q Find the force on $-3.0$ $\mu$C in a field of 2000 N/C to the north. | $6.0\times10^{-3}$ N south
+= 6e-3 = 6.0e-3
+Q Find the field 0.30 m from $+2.0$ nC. | 200 N/C, away
+= k*2e-9/.09 = 200
+Q Find the field 0.050 m from $-1.0$ nC. | 3600 N/C, toward the charge
+= k*1e-9/.0025 = 3600
+Q The field at $r$ is 800 N/C. Find it at $2r$ from the same point charge. | 200 N/C
+= 800/4 = 200
+Q The field 0.10 m from a charge is 4500 N/C. Find the size of the charge. | 5.0 nC
+= 4500*.01/k*1e9 = 5.0
+Q Find the acceleration of a proton in a field of 500 N/C. | $4.8\times10^{10}$ m/s$^2$
+= e*500/mp = 4.8e10
+Q Charges $+2.0$ nC and $+2.0$ nC are 0.40 m apart. Find the field at the middle. | 0
+= 0 = 0
+Q Charges $+2.0$ nC and $-2.0$ nC are 0.40 m apart. Find the field at the middle. | 900 N/C, toward the negative charge
+= 2*k*2e-9/.04 = 900
+Q A drop with charge $4.8\times10^{-19}$ C floats at rest in a field of $5.0\times10^4$ N/C. Find its weight. | $2.4\times10^{-14}$ N
+= 4.8e-19*5e4 = 2.4e-14
+Q Fields of 300 N/C east and 400 N/C north act at one point. Find the size of the total field. | 500 N/C
+= hypot(300,400) = 500
+Q A proton and an electron are let go in the same uniform field. Compare the forces and the accelerations. | The forces are equal in size and opposite. The electron's acceleration is about 1800 times larger.
+= mp/me = #1833
+Q Can two field lines cross? Explain. | No. The field at one point has only one direction.
+Q Charge $+Q$ has 6 field lines and charge B has 18 lines that end on it. Find B. | $-3Q$
+= 18/6 = 3
+M The field at a point is 200 N/C with a test charge $q$. With a test charge $2q$ the field is | 200 N/C | 400 N/C | 100 N/C | 0 N/C |
+= 200 = 200
+M An electron in a field that points east is pushed | west | east | north | not at all |
+M The field at 1.0 m from a point charge is $E$. The field is $9E$ at | $\frac13$ m | $\frac19$ m | 3 m | 9 m |
+M Between two charged plates, away from the edges, the field is | the same everywhere | strongest in the middle | strongest near the positive plate | zero |
+M Field lines point toward an object from all sides. The object is | negative | positive | neutral | a magnet |
+M Charges $+Q$ and $+4Q$ are on a line. The point where $E=0$ is | between them, closer to $+Q$ | between them, closer to $+4Q$ | exactly in the middle | outside, on the side of $+4Q$ |
+M An electron moves in the same direction as the field. Its speed | falls | rises | stays the same | is zero at once |
+M A hollow metal box is placed in an electric field. Inside the empty box the field is | zero | the same as outside | twice as large | opposite to the outside field |

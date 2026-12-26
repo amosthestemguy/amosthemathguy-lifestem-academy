@@ -1,0 +1,58 @@
+\input{exams/calculus/tools}\topic{10.7}{Absolute Convergence and Choosing a Test}
+
+\begin{definitions}
+\defn{Converges absolutely}{$\sm|a_n|$ converges. Then $\sm a_n$ converges too.\Tall}{}
+\defn{Converges conditionally}{$\sm a_n$ converges, but $\sm|a_n|$ diverges.\Tall}{}
+\end{definitions}
+
+\key{Test $\sm|a_n|$ first. If it converges, you are finished. If it diverges, test the series with its signs.}
+
+\skill{Absolute or conditional}
+\ex{Test $\sm\dfrac{(-1)^n}{n^2}$.\tall}{
+\sm\left|\fr{(-1)^n}{n^2}\right|=\sm\fr1{n^2}\text{ converges} & $p=2$ \\
+\text{converges absolutely} & }
+\ex{Test $\sm\dfrac{(-1)^n}{\sqrt n}$.\tall}{
+\sm\fr1{\sqrt n}\text{ diverges} & $p=\frac12$: not absolutely \\
+\fr1{\sqrt n}\text{ decreases to }0 & The Alternating Series Test: the series converges. \\
+\text{converges conditionally} & }
+\ex{Test $\sm\dfrac{\sin n}{n^2}$.\tall}{
+0\le\left|\fr{\sin n}{n^2}\right|\le\fr1{n^2} & The signs have no simple pattern. \\
+\text{converges absolutely} & By the Comparison Test}
+
+\skill{Choose a test}
+\par\smallskip{\small\renewcommand{\arraystretch}{1.55}\begin{tabular}{@{}p{.5\linewidth}p{.44\linewidth}@{}}\textbf{You see}&\textbf{Try}\\\hline terms that do not go to 0&$n$th Term Test: diverges\\ one number to the power $n$: $\left(\frac25\right)^n$&geometric series\\ $\frac1{n^p}$&$p$-series\\ quotient of powers of $n$: $\frac{n+1}{n^3-2}$&Limit Comparison Test\\ $n!$, or $n$ in an exponent together with $n$&Ratio Test\\ $(-1)^n$&absolute value first, then the Alternating Series Test\\ $\ln n$ and an easy integral&Integral Test\\\hline\end{tabular}}\par\medskip
+\ex{Choose: (a) $\sm\dfrac{n^3}{4^n}$ \ (b) $\sm\dfrac{n^2}{3n^2+1}$ \ (c) $\sm\dfrac{\sqrt n}{n^3+1}$\tall}{
+\text{(a) Ratio: }L=\fr14,\text{ converges} &  \\
+\text{(b) $n$th Term: }\to\fr13,\text{ diverges} &  \\
+\text{(c) Limit Comparison: converges} & With $\frac1{n^{5/2}}$}
+\ex{(Exam style) For which $p$ does $\sm\dfrac{(-1)^n}{n^p}$ converge conditionally?\tall}{
+\text{absolutely for }p>1 & $p$-series \\
+\text{converges for }p>0 & Alternating Series Test \\
+0<p\le1 & }
+\say{Three parts: the name of the test, the check of its conditions, the answer. ``Converges conditionally'' needs two tests.}
+\world{Steps to the right and left}{person-running}{A person walks $1,\frac12,\frac13,\dots$ m, right and left in turn. Do they come to a point? How far do they walk?}{The place converges to $1-\frac12+\frac13-\cdots=\ln2\approx0.69$ m. But the walk has no finite length: conditional convergence.}
+\storynote{Bernhard Riemann of Germany showed in the 1850s that a conditionally convergent series can get any sum at all if you change the order of its terms.}{Programs add the small terms first. The order can change the rounding error.}
+
+\begin{practice}
+\pr{Absolutely, conditionally or divergent? $\sm \dfrac{(-1)^n}{n}$\tall{}}{converges conditionally}
+\pr{Absolutely, conditionally or divergent? $\sm \dfrac{(-1)^n}{n^3}$\tall{}}{converges absolutely}
+\pr{Absolutely, conditionally or divergent? $\sm \dfrac{(-1)^nn}{n+1}$\tall{}}{diverges}
+\pr{Absolutely, conditionally or divergent? $\sm \dfrac{(-1)^n}{2^n}$\tall{}}{converges absolutely}
+\pr{Absolutely, conditionally or divergent? $\sm \dfrac{(-1)^n}{\sqrt[3]{n}}$\tall{}}{converges conditionally}
+\pr{Absolutely, conditionally or divergent? $\sm \dfrac{(-1)^nn}{n^2+4}$\tall{}}{converges conditionally}
+\pr{Absolutely, conditionally or divergent? $\sm\dfrac{(-3)^n}{n!}$\tall{}}{converges absolutely}
+\pr{Absolutely, conditionally or divergent? $\sm\dfrac{\cos n}{n^4}$\tall{}}{converges absolutely}
+\pr{Name a test and the result: $\sm \dfrac{2^n}{7^n}$\tall{}}{geometric, converges}
+\pr{Name a test and the result: $\sm \dfrac{n!}{8^n}$\tall{}}{Ratio Test, diverges}
+\pr{Name a test and the result: $\sm \dfrac{4n^2}{n^3+1}$\tall{}}{Limit Comparison Test, diverges}
+\pr{Name a test and the result: $\sm \left(1-\dfrac1n\right)^n$\tall{}}{$n$th Term Test, diverges}
+\pr{Name a test and the result: $\sm \dfrac{e^{1/n}}{n^2}$\tall{}}{Integral or Comparison Test, converges}
+\pr{Which series converges conditionally? \opts{$\sm\dfrac{(-1)^nn}{n+3}$}{$\sm\dfrac{(-1)^n}{n+3}$}{$\sm\dfrac{(-1)^n}{3^n}$}{$\sm\dfrac{(-1)^n}{n^2+3}$}}{B}
+\pr{\nofigure $\sm|a_n|$ converges. Then $\sm a_n$\tall \optl{can converge or diverge}{diverges}{converges conditionally}{converges}}{D}
+\pr{\nofigure $\sm a_n$ converges and $\sm|a_n|$ diverges. Then the $a_n$\tall \optl{do not go to 0}{are all positive}{have infinitely many positive and infinitely many negative terms}{decrease}}{C}
+\pr{The best test for $\sm\dfrac{n\,3^n}{n!}$\tall{} is \opts{the Ratio Test}{the Integral Test}{the $p$-series rule}{the $n$th Term Test}}{A}
+\pr{$\sm\dfrac{(-1)^n}{n^{2k}}$\tall{} converges absolutely for \opts{$k>1$}{$k>\dfrac12$}{$k>0$}{$k\ge\dfrac12$}}{B}
+\pr{Which series converges absolutely? \opts{$\sm\dfrac{(-1)^n}{n\sqrt n}$}{$\sm(-1)^n$}{$\sm\dfrac{(-1)^n}{n}$}{$\sm\dfrac{(-1)^n}{\sqrt n}$}}{A}
+\pr{\nofigure $\sm\dfrac{(-1)^n\ln n}{n}$\tall{} \optl{diverges}{converges to 0}{converges absolutely}{converges conditionally}}{D}
+\pr{\nofigure $0\le a_n$ and $\sm a_n$ converges. Then $\sm(-1)^na_n$\tall \optl{diverges}{converges conditionally}{converges absolutely}{can converge or diverge}}{C}
+\end{practice}

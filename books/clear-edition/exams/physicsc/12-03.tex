@@ -1,0 +1,88 @@
+\input{exams/physicsc/pc}
+\topic{12.3}{Magnetic Force on Wires and Loops}
+
+\begin{definitions}
+\defn{Force on a wire}{$d\V F=I\,d\V\ell\times\V B$; for a straight wire in a uniform field $F=ILB\sin\theta$.}{}
+\defn{Magnetic moment}{$\mu=NIA$ for a coil with $N$ turns; its direction is that of the right thumb when the fingers follow the current.}{}
+\defn{Torque on a coil}{$\V\tau=\V\mu\times\V B$, with size $NIAB\sin\theta$, where $\theta$ is between $\V\mu$ and $\V B$.}{}
+\end{definitions}
+
+\key{Direction: fingers along $I$, curl to $\V B$, thumb shows $\V F$. In a uniform field the net force on a closed loop is 0, but there can be a torque. It turns the loop until $\V\mu$ is along $\V B$.}
+
+\skill{Straight wires}
+\fx{A wire of 0.40~m carries 5.0~A to the right. $\V B=0.30$~T goes into the page. Find the force.}{
+F=ILB\sin90^\circ & \dr \lw\\
+=0.60\un{N} & \nm\\
+\text{up the page} & $\ih\times(-\kh)=+\jh$\\
+\V L\parallel\V B:\ F=0 & \ck}{\begin{tikzpicture}[scale=.85]\foreach\x in{0,.6,...,3}\foreach\y in{0,.6,...,1.8}\node[lb] at (\x,\y){$\times$};\draw[navy,line width=1.8pt](0,.9)--(3,.9);\draw[vv](.4,1.05)--(1.1,1.05)node[lb,above]{$I$};\draw[F](2,.95)--(2,1.75)node[lb,right]{$\V F$};\end{tikzpicture}}
+%! 0.60 ~ .6
+\fx{A wire has a mass of 12~g and a length of 0.50~m. It lies horizontally in 0.40~T. Which current makes it float?}{
+ILB=mg & \dr Force up, weight down. \lw\\
+I=\frac{mg}{LB}=0.60\un{A} & \sv \nm\\
+B\to2B:\ I\to\tfrac12I & \ck}{\begin{tikzpicture}[scale=.85]\draw[navy,line width=1.8pt](0,0)--(3,0);\draw[F](1.5,.05)--(1.5,1)node[lb,right]{$ILB$};\draw[F](1.5,-.05)--(1.5,-1)node[lb,right]{$mg$};\draw[vv](.2,.2)--(.9,.2)node[lb,above]{$I$};\end{tikzpicture}}
+%! 0.60 ~ .12/.2
+\ex{A bar of mass $m$ lies on two level rails, a distance $L$ apart, in a vertical field $B$. A current $I$ flows through it. It starts from rest. Find its speed after the distance $d$ (no friction).}{
+a=\frac{ILB}{m} & The force is along the rails.\\
+v=\sqrt{2ad}=\sqrt{\frac{2ILBd}{m}} & The battery gives the energy.}
+
+\skill{Curved wires and changing fields}
+\fx{A half circle of radius $R$ carries $I$ in a uniform field $\V B$ into the page. Find the force on it.}{
+dF_y=IB\,R\,d\theta\sin\theta & \dr Each piece is pushed away from the center. The $x$ parts cancel.\\
+F=IBR\int_0^\pi\sin\theta\,d\theta & \lw\\
+=2IBR & \sv\\
+=I(2R)B & \ck The same as a straight wire between the ends}{\begin{tikzpicture}[scale=.85]\foreach\x in{-1.5,-.75,...,1.5}\foreach\y in{-.2,.5,1.2}\node[lb,gray] at (\x,\y){$\times$};\draw[navy,line width=1.8pt](1.2,0)arc(0:180:1.2);\foreach\a in{40,90,140}\draw[F](\a:1.25)--(\a:1.9);\draw[ld](0,0)--(25:1.2);\node[lb] at (.65,.08){$R$};\draw[vv](170:1.38)arc(170:148:1.38);\node[lb] at (-1.65,.45){$I$};\end{tikzpicture}}
+%! t=sp.Symbol('t'); assert sp.integrate(sp.sin(t),(t,0,sp.pi))==2
+\ex{Along a wire on the $x$ axis from 0 to $L$ the field is $B=cx$ at $90^\circ$ to it. Find the force.}{
+dF=I\,B\,dx=Icx\,dx & Each piece feels its own field.\\
+F=\tfrac12cIL^2 & \ck $IL$ times the average field $\frac12cL$}
+
+\skill{Loops and torque}
+\fx{A loop ($a$ wide, $b$ high) carries $I$ in a uniform field to the right. The plane of the loop is along $\V B$. Find the net force and the torque.}{
+\text{top, bottom: }0 & \dr These sides are along $\V B$.\\
+\text{left, right: }IbB & Left into the page, right out of it\\
+\V F\inb{net}=0 & \\
+\tau=2\cdot IbB\cdot\frac a2=IabB & \lw Each force has the arm $\frac a2$.\\
+=IAB & \ck This is $\mu B\sin90^\circ$.}{\begin{tikzpicture}[scale=.85]\foreach\y in{-.3,.5,1.3,2.1}\draw[vv,gray](-.7,\y)--(3,\y);\draw[navy,line width=1.6pt](.3,.1)rectangle(1.9,1.7);\draw[vv](.6,1.85)--(1.3,1.85)node[lb,above]{$I$};\draw[ld,dashed](1.1,-.1)--(1.1,2);\node[lb,fill=white] at (1.9,.9){$\odot$};\node[lb,fill=white] at (.3,.9){$\otimes$};\node[lb] at (1.1,-.5){$a$};\node[lb] at (2.3,.9){$b$};\node[lb] at (3.2,1.3){$\V B$};\end{tikzpicture}}
+\ex{A coil has 50 turns, $A=20$~cm\textsuperscript{2} and 0.30~A. Find $\mu$ and the greatest torque in 0.50~T.}{
+\mu=NIA=0.030\un{A\,m^2} & $20\un{cm^2}=2.0\ten{-3}\un{m^2}$\\
+\tau=\mu B=0.015\un{N\,m} & At $\theta=90^\circ$}
+%! 0.030 ~ .03; 0.015 ~ .015
+\ex{How much work does the field do when $\V\mu$ turns from $90^\circ$ to $0^\circ$ with $\V B$?}{
+W=\int_0^{\pi/2}\mu B\sin\theta\,d\theta=\mu B & So $U=-\V\mu\cdot\V B$, as for a dipole in $\V E$.}
+\wx{Why does a simple motor need a part that turns the current around?}{
+The torque pulls $\V\mu$ toward $\V B$. & There the coil would stop.\\
+At this moment the current is reversed. & Now $\V\mu$ points the wrong way again, and the coil turns on.}
+
+\skill{Experiment}
+\wx{(Exam style) Students have a balance, a strong magnet and a wire. How do they find $B$?}{
+Put the magnet on the balance. Hold the wire fixed between its poles. & The wire pushes the magnet: Newton's third law.\\
+Change $I$ in 6 steps. Read the balance ($\Delta m$). & $\Delta m\,g=ILB$\\
+Plot $\Delta m\,g$ against $I$. & Slope $=LB$; divide by $L$.}
+
+\world{A loudspeaker}{musical-notes}{A speaker coil has 80 turns with a radius of 1.5~cm in a field of 0.90~T that points outward everywhere. Find the force at 0.50~A.}{Wire length $L=80\cdot2\pi(0.015)=7.5$ m. $F=ILB=3.4$ N along the axis. When the current changes direction, the cone moves back and makes sound.}
+%! 7.5 ~ 160*pi*.015; 3.4 ~ .5*.9*160*pi*.015
+\storynote{In 1821 Michael Faraday made a wire with a current move in circles around a magnet. It was the first electric motor.}{Motors in cars, fans and trains still use the force on a wire in a field.}
+
+\begin{practice}
+\pr{A wire of 2.0~m with 3.0~A is at $90^\circ$ to 0.10~T. Find the force.}{0.60~N}
+\pr{A wire (2.0~m, 3.0~A) is at $30^\circ$ to a field of 0.10~T. Find the force.}{0.30~N}
+\pr{A current goes up the page, $\V B$ to the right. Which way is the force?}{into the page}
+\pr{A current goes out of the page, $\V B$ up the page. Which way is the force?}{to the left}
+\pr{A wire with 5.0~g/m floats in 0.20~T. Find the current.}{0.25~A}
+\pr{A coil has 200 turns, $A=1.0\ten{-3}$~m\textsuperscript{2} and 2.0~A. Find $\mu$.}{0.40~A\,m\textsuperscript{2}}
+\prx{Find its torque in 0.30~T when $\V\mu$ is at $30^\circ$ to $\V B$.}{0.060~N\,m}
+\pr{A quarter circle ($R$) with current $I$ is in a plane at $90^\circ$ to $\V B$. Find the size of the force.}{$\sqrt2\,IRB$}
+\pr{$B=B_0e^{-x/a}$ at $90^\circ$ to a wire along $x$ from 0 to $\infty$. Find the force.}{$IB_0a$}
+\pr{A bar (0.10~kg, 0.20~m) on smooth rails has 10~A in 0.50~T. Find its acceleration.}{10~m/s\textsuperscript{2}}
+\pr{A graph of $\Delta m\,g$ against $I$ has slope 0.036~N/A for a wire of 6.0~cm. Find $B$.}{0.60~T}
+%! 0.60 ~ .6; 0.30 ~ .3; 0.25 ~ .25; 0.40 ~ .4; 0.060 ~ .06; 10 ~ 10; 0.60 ~ .6
+\pr{The net force of a uniform field on a closed loop with a current is \opts{$ILB$}{0}{along $\V B$}{$IAB$}}{B}
+\pr{A coil has the greatest torque when its plane is \opts{at $45^\circ$ to $\V B$}{turning fast}{along $\V B$}{at $90^\circ$ to $\V B$}}{C. Then $\V\mu\perp\V B$.}
+\pr{A wire is along $\V B$. The force on it is \opts{0}{at $90^\circ$ to $\V B$}{$\frac12ILB$}{$ILB$}}{A}
+\pr{The current and the field are both turned around. The force on the wire \opts{turns around}{doubles}{becomes 0}{stays the same}}{D}
+\pr{A square and a circle of wire have the same length and the same current. The greater $\mu$ belongs to \opts{the square}{neither: they are equal}{the one with less area}{the circle}}{D}
+\pr{A coil in a field is free to turn. It comes to rest with $\V\mu$ \opts{at $90^\circ$ to $\V B$}{at any angle}{along $\V B$}{opposite to $\V B$}}{C}
+\pr{A wire of length $L$ is wound into $N$ equal circular turns. With more turns, $\mu$ \opts{becomes 0}{falls}{stays the same}{grows}}{B. $\mu=\frac{IL^2}{4\pi N}$.}
+\pr{Any wire from $P$ to $Q$ in a uniform field at $90^\circ$ to its plane feels a force that depends on \opts{the straight distance $PQ$}{the length of the wire}{the area under the wire}{the shape of the wire}}{A}
+\pr{A current goes to the right and the force is out of the page. $\V B$ can be \opts{to the right}{into the page}{up the page}{down the page}}{C. $\ih\times\jh=\kh$.}
+\end{practice}

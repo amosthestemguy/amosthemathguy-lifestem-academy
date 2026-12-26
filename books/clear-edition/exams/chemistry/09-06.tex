@@ -1,0 +1,80 @@
+\input{exams/chemistry/macros}
+\topic{9.6}{Electrolysis}
+
+\begin{definitions}
+\defn{Electrolysis}{Using electric energy to push a redox reaction that is not favorable.}{}
+\defn{Electrolytic cell}{A cell with a power supply. Oxidation is still at the anode and reduction at the cathode.}{}
+\defn{Current ($I$)}{Charge that passes each second. $1\un{ampere (A)}=1\un{C/s}$.}{}
+\defn{Electroplating}{Covering an object with a thin layer of metal by electrolysis.}{}
+\end{definitions}
+
+\key{charge $q=It$ (time in seconds). \; Then: \textbf{coulombs $\to$ mol of electrons $\to$ mol of substance $\to$ grams.}\\
+$F=96\,485$ C for 1 mol of electrons.}
+
+{\small\begin{center}\renewcommand{\arraystretch}{1.1}\begin{tabular}{|l|c|c|}\hline
+&\textbf{Galvanic cell}&\textbf{Electrolytic cell}\\\hline
+energy&makes electric energy&uses electric energy\\
+$\Delta G$ and $E$&$\Delta G<0$, $E>0$&$\Delta G>0$, $E<0$\\
+anode is&negative ($-$)&positive ($+$)\\
+oxidation at&anode&anode\\\hline\end{tabular}\end{center}}
+
+\skill{What forms at each electrode?}
+\exwfig{Melted \ce{NaCl} is electrolyzed. What forms?}{
+Cathode ($-$): \ce{Na+ + e- -> Na} & Positive ions go to the negative electrode and take electrons.\\
+Anode ($+$): \ce{2Cl- -> Cl2 + 2e-} & Negative ions give electrons.\\
+\ce{2NaCl(l) -> 2Na + Cl2} & It takes at least $1.36+2.71=4.07$ V.}{\begin{tikzpicture}[font=\scriptsize]\beaker{0}{0}{orange!15}{1.2}\fill[side!70] (-.45,.25) rectangle (-.3,2);\fill[side!70] (.3,.25) rectangle (.45,2);\draw[thick] (-.375,2)--(-.375,2.6)--(-.12,2.6) (.375,2)--(.375,2.6)--(.12,2.6);\draw[thick,navy] (-.12,2.45)--(-.12,2.75);\draw[thick,navy] (.12,2.3)--(.12,2.9);\node at (-.75,2.2){$-$};\node at (.75,2.2){$+$};\node[left] at (-.8,1.2){cathode: Na};\node[right] at (.8,1.2){anode: \ce{Cl2}};\node at (0,-.25){melted \ce{NaCl}};\end{tikzpicture}}
+\exw{Water with a little \ce{Na2SO4} is electrolyzed. What forms?}{
+Cathode: \ce{2H2O + 2e- -> H2 + 2OH-} & Water is easier to reduce than \ce{Na+} ($-0.83$ against $-2.71$ V).\\
+Anode: \ce{2H2O -> O2 + 4H+ + 4e-} & Water is oxidized. \ce{SO4^2-} does not react.\\
+\ce{2H2O -> 2H2 + O2} & Twice as much \ce{H2} as \ce{O2} by volume. The salt only carries the current.}
+\exw{\ce{CuSO4} solution is electrolyzed with carbon electrodes. What forms at the cathode?}{
+Cu & \ce{Cu^2+} (0.34 V) is easier to reduce than water ($-0.83$ V).}
+
+\skill{How much?}
+\ex{A current of 2.00 A passes through \ce{CuSO4} solution for 1.00 hour. What mass of Cu forms?}{
+t=1.00\cu{h}\times\cf{3600\un{s}}{1\cu{h}}=3600\un{s} & Time in seconds\\
+q=2.00\cf{\text{C}}{\cancel{\text{s}}}\times3600\cu{s}=7200\un{C} & $q=It$\\
+7200\cu{C}\times\cf{1\un{mol \ce{e-}}}{96\,485\cu{C}}=0.0746\un{mol \ce{e-}} & Faraday constant\\
+0.0746\cu{mol \ce{e-}}\times\cf{1\un{mol Cu}}{2\cu{mol \ce{e-}}}=0.0373\un{mol Cu} & \ce{Cu^2+ + 2e- -> Cu}\\
+0.0373\times63.55=2.37\un{g Cu} & }
+\ex{How long does it take 5.00 A to make 10.0 g of Al from \ce{Al^3+}?}{
+\cf{10.0}{26.98}=0.371\un{mol Al} & Work backward.\\
+0.371\times3=1.11\un{mol \ce{e-}} & 3 electrons for each Al\\
+1.112\times96\,485=107\,000\un{C} & \\
+t=\cf{107\,000\un{C}}{5.00\un{C/s}}=21\,500\un{s} & About 6.0 hours}
+\exw{The same charge passes through solutions of \ce{Ag+}, \ce{Cu^2+} and \ce{Cr^3+}. Which makes the most moles of metal?}{
+Ag & It needs only 1 electron. For 6 mol of electrons: 6 mol Ag, 3 mol Cu, 2 mol Cr.}
+
+\skill{Electroplating}
+\exw{(Exam style) A spoon is to be covered with silver. What is the cathode? The anode? The solution?}{
+Cathode: the spoon & \ce{Ag+ + e- -> Ag} on it\\
+Anode: a silver bar & \ce{Ag -> Ag+ + e-}. It gives new ions.\\
+Solution: with \ce{Ag+} ions & Its concentration stays the same.}
+
+\world{Aluminum from Iceland}{mountain}{Making 1.00 kg of Al from \ce{Al^3+} needs how many moles of electrons? Why is the metal made near cheap electric power?}{$\cf{1000}{26.98}=37.1$ mol Al, $\times3=111$ mol of electrons, $1.07\ten{7}$ C. It takes much energy. Recycling a can saves about 95\% of it.}
+\storynote{Humphry Davy used a big battery in 1807 and 1808 to discover Na, K, Mg, Ca and other metals. Michael Faraday, his assistant, then found the laws of electrolysis. In 1886 Charles Hall and Paul H\'eroult, both 22, found the cheap way to make aluminum.}{Electrolysis makes chlorine, cleans copper for wires and charges every battery.}
+
+\begin{practice}
+\pr{How much charge passes when 3.00 A flows for 200. s?}{600. C}
+\pr{How many moles of electrons are 48\,240 C?}{0.500 mol}
+\pr{How many moles of Ag form from 0.500 mol of electrons?}{0.500 mol}
+\pr{How many moles of \ce{Cl2} form from 0.500 mol of electrons?}{0.250 mol}
+\pr{What mass of Ag forms when 1.50 A flows for 20.0 min?}{2.01 g}
+\pr{What mass of Zn forms when 4.00 A flows for 30.0 min?}{2.44 g}
+\pr{How long does 2.50 A take to make 5.00 g of Cu?}{6070 s}
+\pr{What volume of \ce{H2} at STP forms from 9650 C? (\ce{2H+ + 2e- -> H2})}{1.12 L}
+\pr{Melted \ce{MgBr2} is electrolyzed. What forms at the anode?}{\ce{Br2}}
+\pr{In problem 9, write the cathode reaction.}{\ce{Mg^2+ + 2e- -> Mg}}
+\pr{A current makes 0.0400 mol of \ce{O2} from water. How many moles of electrons pass?}{0.160 mol}
+\pr{The same charge makes 10.8 g of Ag. What mass of Cu does it make?}{3.18 g}
+\pr{In an electrolytic cell, reduction happens at \opts{the anode}{both electrodes}{the power supply}{the cathode}}{D}
+\pr{Which energy change happens in electrolysis? \opts{nuclear to electric}{heat to light}{electric to chemical}{chemical to electric}}{C}
+\pr{In electrolysis of water, the ratio of volumes \ce{H2} to \ce{O2} is \opts{$2:1$}{$1:1$}{$8:1$}{$1:2$}}{A}
+\pr{Na metal cannot be made from \ce{NaCl} in water because \optsl{Na is a gas}{water is reduced more easily than \ce{Na+}}{\ce{NaCl} is not soluble}{\ce{Cl-} is reduced}}{B}
+\pr{The current is doubled and the time is halved. The mass of metal \opts{is halved}{stays the same}{doubles}{is 4 times as large}}{B}
+\pr{Which needs the most charge for 1 mol of metal? \opts{\ce{Cu^2+}}{\ce{Zn^2+}}{\ce{Ag+}}{\ce{Al^3+}}}{D}
+\pr{To plate a key with nickel, the key must be \optsl{the cathode, connected to $-$}{in pure water}{the anode, connected to $+$}{the salt bridge}}{A}
+\pr{In an electrolytic cell the reaction has \opts{$\Delta G>0$ and $E>0$}{$\Delta G<0$ and $E>0$}{$\Delta G>0$ and $E<0$}{$\Delta G=0$}}{C}
+\pr{A car battery is being charged. During this time it is \opts{at equilibrium}{a salt bridge}{a galvanic cell}{an electrolytic cell}}{D}
+\pr{A graph of the mass of Cu against time at constant current is \optsl{a horizontal line}{a straight line through 0}{a curve that becomes flat at once}{a curve that falls}}{B}
+\end{practice}

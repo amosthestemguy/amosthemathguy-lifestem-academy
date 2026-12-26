@@ -20,7 +20,7 @@ def num(t):
         try:return float(m[1])*10**int(m[2] or 0)
         except ValueError:return None
 def fix(f):
-    s=open(f).read();R=random.Random(zlib.crc32(os.path.basename(f).encode()));cnt=dict(zip('ABCD',[0]*4));out='';p=0
+    s=open(f).read();s=re.sub(r'\\\\(\s*)\[(?![\d.]+(?:pt|em|ex)\])',r'\\\\\1{}[',s);R=random.Random(zlib.crc32(os.path.basename(f).encode()));cnt=dict(zip('ABCD',[0]*4));out='';p=0
     for m in re.finditer(r'\\(pr|q)\s*(?=\{)',s):
         if m.start()<p:continue
         i=m.end();a=[]

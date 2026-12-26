@@ -1,0 +1,88 @@
+\input{exams/biology/bio}
+\topic{8.6}{The Immune System}
+
+\begin{definitions}
+\defn{Pathogen}{Something that causes disease, such as a virus, a bacterium or a fungus.}{}
+\defn{Antigen}{A molecule, often on a pathogen, that the immune system can recognize.}{}
+\defn{Antibody}{A Y-shaped protein that fits one antigen.}{}
+\defn{Innate immunity}{Defense that is there from birth and is the same for all germs.}{}
+\defn{Adaptive immunity}{Defense that is made for one antigen and remembers it.}{}
+\end{definitions}
+
+\key{B cells make antibodies that act in blood and fluids. Killer T cells destroy infected body cells. Helper T cells turn both on. Memory cells make the second response faster and stronger.}
+
+\skill{The first defenses}
+\bx{Name the walls that keep germs out.}{
+Skin & Dry, tough, a little acid\\
+Mucus and tiny hairs & They trap germs in the airways and sweep them out.\\
+Tears and saliva & An enzyme, lysozyme, breaks bacterial cell walls.\\
+Stomach acid & }
+\bx{A thorn breaks the skin. The place becomes red, warm and swollen. Why?}{
+Cells there give off \emph{histamine}. & \emph{Inflammation}\\
+Vessels widen and leak. & Red, warm, swollen\\
+White cells come and eat the germs. & \emph{Phagocytes}, such as macrophages, do this by phagocytosis.}
+
+\skill{The adaptive response}
+\bfig[.42]{Draw an antibody. How does it work?}{
+Two long chains and two short ones & Proteins\\
+The two tips fit one antigen. & Each kind of antibody has its own tips.\\
+It covers germs and joins them in clumps. & Then phagocytes eat them easily.\\
+It can block a virus from entering a cell. & }{\begin{tikzpicture}[scale=.9]
+\draw[line width=5pt,c2](-.12,-1.2)--(-.12,.2)--(-1,1.35);\draw[line width=5pt,c2](.12,-1.2)--(.12,.2)--(1,1.35);\draw[line width=5pt,c3!70](-.42,.18)--(-1.27,1.27);\draw[line width=5pt,c3!70](.42,.18)--(1.27,1.27);\foreach \s in {-1,1}\draw[thick,navy,fill=c4!60](\s*1.27,1.62)circle(.2);
+\node[lb,right](a) at (1.7,1.75){antigen};\draw[ld](a)--(1.47,1.66);\node[lb,right](b) at (1.7,1){binding site};\draw[ld](b)--(1.24,1.32);\node[lb,right](c) at (1.7,.35){short chain};\draw[ld](c)--(.75,.52);\node[lb,right](d) at (1.7,-.6){long chain};\draw[ld](d)--(.2,-.6);\end{tikzpicture}}
+\pic{\begin{tikzpicture}[scale=.95]
+\node[bx](a) at (0,0){macrophage eats a germ\\and shows its antigen};\node[bx,fill=c7!30](b) at (4.2,0){helper T cell};\node[bx,fill=c2!20](c) at (7.6,1){B cell};\node[bx,fill=c4!20](d) at (7.6,-1){killer T cell};\node[bx](e) at (11,1.5){plasma cells: antibodies};\node[bx](f) at (11,.45){memory B cells};\node[bx](g) at (11,-.55){kill infected cells};\node[bx](h) at (11,-1.55){memory T cells};\draw[ar](a)--(b);\draw[ar](b)--(c);\draw[ar](b)--(d);\draw[ar](c)--(e);\draw[ar](c)--(f);\draw[ar](d)--(g);\draw[ar](d)--(h);\end{tikzpicture}}
+\bx{Use the chart. HIV destroys helper T cells. Why is this so serious?}{
+Helper T cells turn on both B cells and killer T cells. & Both arms fail.\\
+The body cannot fight other infections. & This stage is AIDS. Drugs can now keep it away.}
+\bx{A virus is inside a lung cell. Can antibodies reach it? What can help?}{
+No. Antibodies stay outside cells. & \\
+Killer T cells & The sick cell shows pieces of the virus on its surface. The killer T cell makes it burst or die.}
+
+\skill{Memory and vaccines}
+\bfig[.48]{Describe the graph.}{
+First time: slow and low & About 1 to 2 weeks. The right B cell must be found and copied.\\
+Second time: fast and high & Memory cells are ready.\\
+Often you do not feel sick at all. & }{\begin{tikzpicture}\begin{axis}[bio,width=6.8cm,height=4.8cm,xmin=0,xmax=60,ymin=0,ymax=110,xlabel={days},ylabel={antibody level},xtick={0,10,20,30,40,50,60},ytick=\empty,clip=false]\addplot[very thick,orange,smooth,tension=.5]coordinates{(0,1)(5,2)(9,10)(14,24)(20,15)(28,7)(30,7)(33,25)(37,88)(41,98)(48,84)(60,64)};\draw[ar](axis cs:0,24)--(axis cs:0,6);\draw[ar](axis cs:30,28)--(axis cs:30,11);\node[lb,anchor=west] at (axis cs:.5,34){first contact};\node[lb,anchor=east] at (axis cs:31,48){second contact};\end{axis}\end{tikzpicture}}
+\bx{How does a vaccine work?}{
+It holds a dead or weak germ, a piece of it, or instructions for a piece. & It shows the antigen.\\
+The body makes memory cells. & The person does not have to get the disease.}
+\bx{Tell active from passive immunity: (a)~a vaccine, (b)~antibodies in a mother's milk, (c)~having had measles, (d)~a shot of antibodies after a snake bite.}{
+Active: (a) and (c) & The body makes its own memory cells. It lasts long.\\
+Passive: (b) and (d) & The antibodies are a gift. They last weeks or months.}
+
+\skill{When it goes wrong}
+\bx{Explain: hay fever, type 1 diabetes, a rejected kidney.}{
+Hay fever: an allergy & It attacks harmless pollen. Histamine is let out.\\
+Type 1 diabetes: autoimmune & It attacks the body's own insulin cells.\\
+Rejected kidney & Its markers look foreign. Drugs hold the immune system back.}
+\bx{(Exam style) A mouse gets antigen A on day 0. On day 28 it gets A and B together. Compare the two responses after day 28.}{
+A: fast and high & Memory cells for A\\
+B: slow and low & A first response. Memory for A does not help with B.\\
+So memory is \emph{specific}. & }
+
+\world{Gloucestershire, England}{cow}{Measles spreads so easily that about 95\% of a town must be immune to stop it. A town has 8000 people. How many can be without protection?}{$5\%$ of 8000 is 400. If more than 400 are not immune, the disease can spread, also to babies who are too young for the vaccine.}
+\storynote{In 1796 Edward Jenner, a doctor in Gloucestershire, saw that milkmaids who had cowpox did not get smallpox. He gave a boy cowpox on purpose, and the boy was then safe from smallpox. \emph{Vacca} is Latin for cow. Smallpox was declared gone from the world in 1980.}{Clinics give vaccines against measles, polio, tetanus and many more.}
+
+\begin{practice}
+\pr{Which cells make antibodies?}{B cells (plasma cells)}
+\pr{Which cells destroy infected body cells?}{killer (cytotoxic) T cells}
+\pr{Which cells turn on both B cells and killer T cells?}{helper T cells}
+\pr{Which cells make the second response fast?}{memory cells}
+\pr{What is the shape of an antibody?}{like the letter Y}
+\pr{What do we call a molecule that an antibody fits?}{an antigen}
+\pr{What do we call cells that eat germs?}{phagocytes}
+\pr{Which chemical makes vessels widen in inflammation?}{histamine}
+\pr{Which cells does HIV destroy?}{helper T cells}
+\pr{A vaccine gives immunity. Is it active or passive?}{active}
+\pr{Antibodies pass from mother to baby. Is this active or passive?}{passive}
+\pr{How many antigen-binding sites does one Y-shaped antibody have?}{two}
+\pr{Which is part of innate immunity? \opts{stomach acid}{helper T cells}{memory cells}{antibodies}}{A}
+\pr{Why does having had chickenpox usually guard you from it for life? \opts{Phagocytes learn its DNA.}{Memory cells remain.}{Skin becomes thicker.}{The virus dies out everywhere.}}{B}
+\pr{Why must flu vaccines be changed so often? \opts{Flu is caused by bacteria.}{Antibodies turn into viruses.}{Memory cells kill the vaccine.}{The antigens of the virus change.}}{D}
+\pr{A person has the immune system attack the cover of nerve cells. This is \opts{an allergy}{passive immunity}{an autoimmune disease}{inflammation from a cut}}{C}
+\pr{A test for a disease looks for antibodies in the blood. A person infected yesterday tests negative because \opts{antibodies take days to form}{the person is immune}{antibodies are too big to find}{the virus has no antigens}}{A}
+\pr{Antibodies from a horse are given after a snake bite because they \opts{last for life}{make memory cells}{work at once}{kill the snake's cells}}{C}
+\pr{Killer T cells are most important against \opts{poison in food}{cells with a virus inside}{bacteria in the blood}{pollen}}{B}
+\pr{People who take drugs against rejection of a kidney \opts{never get sick}{have no blood type}{make more antibodies}{get infections more easily}}{D}
+\end{practice}

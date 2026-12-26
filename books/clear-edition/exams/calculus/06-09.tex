@@ -1,0 +1,79 @@
+\input{exams/calculus/tools}\topic{6.9}{Integration by Substitution}
+
+\begin{definitions}
+\defn{Substitution}{A change of variable that reverses the Chain Rule: $\dint f\big(g(x)\big)g'(x)\,dx=\dint f(u)\,du$, with $u=g(x)$ and $du=g'(x)\,dx$.}{}
+\end{definitions}
+
+\key{\textbf{1.}~Choose $u$: often the inside of a power, a root, an exponent, or a denominator. \textbf{2.}~Write $du=u'\,dx$. \textbf{3.}~Replace \emph{everything} with $x$. \textbf{4.}~Integrate in $u$. \textbf{5.}~For a definite integral, change the limits to $u$ too.}
+
+\skill{The inside derivative is there}
+\ex{Find $\dint2x(x^2+1)^5\,dx$.\tall}{
+u=x^2+1,\ du=2x\,dx & $u$ is the inside of the power. Its derivative $2x$ is in the integral. \\
+\dint u^5\,du=\fr{u^6}6+C & Replace $x^2+1$ by $u$ and $2x\,dx$ by $du$. \\
+=\fr{(x^2+1)^6}6+C & Go back to $x$. Check by the Chain Rule.}
+\ex{Find $\dint x^2e^{x^3}\,dx$.\tall}{
+u=x^3,\ du=3x^2\,dx & We have $x^2\,dx$, not $3x^2\,dx$. \\
+x^2\,dx=\fr13\,du & Only a constant may be added in this way. \\
+\fr13\dint e^u\,du=\fr13e^{x^3}+C & }
+\ex{Find $\dint\dfrac{x}{x^2+4}\,dx$ and $\dint\tan x\,dx$.\tall}{
+\fr12\dint\fr{du}u=\fr12\ln(x^2+4)+C & $u=x^2+4$, $x\,dx=\frac12\,du$ \\
+\dint\fr{\sin x}{\cos x}\,dx=-\ln|\cos x|+C & $u=\cos x$, $du=-\sin x\,dx$}
+\ex{Find $\dint\cos5x\,dx$ and $\dint\dfrac{(\ln x)^3}x\,dx$.\tall}{
+\fr15\sin5x+C & $u=5x$: divide by 5. \\
+\fr{(\ln x)^4}4+C & $u=\ln x$, $du=\frac1x\,dx$}
+
+\skill{Definite integrals: change the limits}
+\exfig{Find $\dint_0^2x\sqrt{x^2+1}\,dx$ by changing the limits.\tall}{
+u=x^2+1,\ x\,dx=\fr12\,du &  \\
+0\to1,\quad2\to5 & Put the old limits in $u=x^2+1$. \\
+\fr12\dint_1^5\sqrt u\,du & Do not go back to $x$. \\
+=\fr13u^{3/2}\Bigv _1^5=\fr{5\sqrt5-1}3 & }{\gr[xlabel={$u$},xtick={1,5},ytick=\empty]{-.6}{6}{-.4}{1.6}{\under{1:5}{.5*sqrt(x)}\addplot[domain=0:6,samples=200]{.5*sqrt(x)};}}
+\ex{Find $\dint_0^{\pi/2}\sin^3x\cos x\,dx$.\tall}{
+u=\sin x:\ 0\to0,\ \fr\pi2\to1 & $du=\cos x\,dx$ \\
+\dint_0^1u^3\,du=\fr14 & }
+
+\skill{With an identity}
+\ex{Find $\dint\sin^2x\,dx$.\tall}{
+\sin^2x=\fr{1-\cos2x}2 & A double angle identity removes the square. \\
+\fr x2-\fr{\sin2x}4+C & }
+\ex{Find $\dint\cos^3x\,dx$.\tall}{
+\dint(1-\sin^2x)\cos x\,dx & $\cos^2x=1-\sin^2x$ \\
+=\sin x-\fr{\sin^3x}3+C & $u=\sin x$}
+
+\skill{Solve for $x$, and inverse trig}
+\ex{Find $\dint x\sqrt{x+1}\,dx$.\tall}{
+u=x+1,\ x=u-1,\ dx=du & The extra $x$ becomes $u-1$. \\
+\dint(u^{3/2}-u^{1/2})\,du &  \\
+\fr25(x+1)^{5/2}-\fr23(x+1)^{3/2}+C & }
+\ex{Find $\dint\dfrac{dx}{9+x^2}$ and $\dint\dfrac{dx}{\sqrt{4-x^2}}$.\tall}{
+\fr13\arctan\fr x3+C & $u=\frac x3$, $9+x^2=9(1+u^2)$ \\
+\arcsin\fr x2+C & $u=\frac x2$}
+\ex{(Exam style) $\dint_0^6f(x)\,dx=10$. Find $\dint_0^2f(3x)\,dx$.\tall}{
+u=3x,\ dx=\fr13\,du & $0\to0$, $2\to6$ \\
+\fr13\dint_0^6f(u)\,du=\fr{10}3 & }
+\world{A cooling engine}{gear}{An engine gives off heat at $50e^{-t/10}$ kilojoules per minute. How much in the first 10 minutes?}{$\dint_0^{10}50e^{-t/10}\,dt=-500e^{-t/10}\Bigv _0^{10}=500\left(1-\frac1e\right)\approx316$ kilojoules.}
+\storynote{Leibniz chose the notation $dx$ so that a change of variable works like a fraction: $du=\dfrac{du}{dx}\,dx$. This is one reason that his signs won over Newton's.}{Every computer algebra program tries substitution first.}
+
+\begin{practice}
+\pr{Find $\dint (3x+2)^4\,dx$\tall{}.}{$\frac{(3x+2)^5}{15}+C$}
+\pr{Find $\dint x\sqrt{x^2+9}\,dx$\tall{}.}{$\frac13(x^2+9)^{3/2}+C$}
+\pr{Find $\dint e^{-4x}\,dx$\tall{}.}{$-\frac14e^{-4x}+C$}
+\pr{Find $\dint \dfrac{e^x}{e^x+3}\,dx$\tall{}.}{$\ln(e^x+3)+C$}
+\pr{Find $\dint \sin^4x\cos x\,dx$\tall{}.}{$\frac{\sin^5x}5+C$}
+\pr{Find $\dint \dfrac{\cos\sqrt x}{\sqrt x}\,dx$\tall{}.}{$2\sin\sqrt x+C$}
+\pr{Find $\dint \cos^2x\,dx$\tall{}.}{$\frac x2+\frac{\sin2x}{4}+C$}
+\pr{Find $\dint \dfrac{1}{16+x^2}\,dx$\tall{}.}{$\frac14\arctan\frac x4+C$}
+\pr{Find $\dint x(x-2)^5\,dx$\tall{}.}{$\frac{(x-2)^7}7+\frac{(x-2)^6}3+C$}
+\pr{Find $\dint_{0}^{2}x(x^2-1)^3\,dx$\tall{}.}{$10$}
+\pr{Find $\dint_{1}^{e}\dfrac{\ln x}{x}\,dx$\tall{}.}{$\frac{1}{2}$}
+\pr{Find $\dint_{0}^{3}\dfrac{x}{\sqrt{x^2+16}}\,dx$\tall{}.}{$1$}
+\pr{$\dint_1^9f(x)\,dx=12$\tall{}. Find $\dint_0^4f(2x+1)\,dx$.}{$6$}
+\pr{$\dint \sin3x\,dx$\tall{} is \opts{$-\cos3x+C$}{$-\dfrac13\cos3x+C$}{$-3\cos3x+C$}{$\dfrac13\cos3x+C$}}{B}
+\pr{$\dint xe^{x^2}\,dx$\tall{} is \opts{$2e^{x^2}+C$}{$e^{x^2}+C$}{$\dfrac{x^2}{2}e^{x^2}+C$}{$\dfrac12e^{x^2}+C$}}{D}
+\pr{$\dint \dfrac{x^2}{x^3+1}\,dx$\tall{} is \opts{$\dfrac13\ln|x^3+1|+C$}{$\ln|x^3+1|+C$}{$3\ln|x^3+1|+C$}{$\dfrac{x^3}{3}\ln|x^3+1|+C$}}{A}
+\pr{With $u=x^2+1$, $\dint_1^3x(x^2+1)^4\,dx$\tall{} becomes \opts{$\dfrac12\dint_1^3u^4\,du$}{$2\dint_2^{10}u^4\,du$}{$\dfrac12\dint_2^{10}u^4\,du$}{$\dint_2^{10}u^4\,du$}}{C}
+\pr{$\dint_0^{\pi/4}\tan x\sec^2x\,dx$\tall{} is \opts{$1$}{$\sqrt2$}{$\dfrac13$}{$\dfrac{1}{2}$}}{D}
+\pr{$\dint_0^{8}f(x)\,dx=20$\tall{}. Then $\dint_0^2f(4x)\,dx$ is \opts{$80$}{$10$}{$5$}{$20$}}{C}
+\pr{$\dint \dfrac{1}{\sqrt{25-x^2}}\,dx$\tall{} is \opts{$\arcsin\dfrac x5+C$}{$2\sqrt{25-x^2}+C$}{$5\arcsin x+C$}{$\dfrac15\arcsin\dfrac x5+C$}}{A}
+\pr{$\dint_0^1\dfrac{x}{x^2+1}\,dx$\tall{} is \opts{$2\ln2$}{$\dfrac12\ln2$}{$\ln2$}{$\dfrac\pi4$}}{B}
+\end{practice}

@@ -1,0 +1,77 @@
+\input{exams/calculus/tools}\topic{7.4}{Particular Solutions}
+
+\begin{definitions}
+\defn{Initial condition}{One known point of the solution, such as $y(0)=4$. It fixes the constant $C$.}{}
+\defn{Domain of a solution}{The largest interval that contains the starting $x$, where the solution exists and the equation makes sense.}{}
+\end{definitions}
+
+\key{\textbf{1.}~Separate and integrate, with $+C$. \textbf{2.}~Put in the initial condition \emph{at once} to find $C$. \textbf{3.}~Solve for $y$. \textbf{4.}~Choose the sign ($\pm$) that fits the initial condition.}
+
+\skill{Find the constant}
+\exfig{Solve $\Dydx=\dfrac xy$, $y(0)=-2$.\tall}{
+y\,dy=x\,dx &  \\
+\fr{y^2}2=\fr{x^2}2+C &  \\
+\fr{4}{2}=0+C,\ C=2 & Put in $x=0$, $y=-2$ now. \\
+y^2=x^2+4 &  \\
+y=-\sqrt{x^2+4} & $y(0)$ is negative: choose the minus sign.}{\gr{-3.4}{3.4}{-4.9}{4.9}{\addplot[dashed,side]{sqrt(x^2+4)};\addplot[orange]{-sqrt(x^2+4)};\dotc{(0,-2)}}}
+\ex{Solve $\Dydx=2xy$, $y(0)=5$.\tall}{
+\ln|y|=x^2+C &  \\
+\ln5=0+C &  \\
+|y|=e^{x^2+\ln5}=5e^{x^2} &  \\
+y=5e^{x^2} & $y(0)=5>0$, so $y$ stays positive.}
+\ex{Solve $\Dydx=y^2$, $y(1)=1$. Give the domain.\tall}{
+-\fr1y=x+C &  \\
+-1=1+C,\ C=-2 &  \\
+-\fr1y=x-2,\ y=\fr{1}{2-x} &  \\
+x<2 & Not defined at $x=2$. The interval must contain $x=1$.}
+
+\skill{With a factor}
+\ex{Solve $\Dydx=x(y-3)$, $y(0)=1$.\tall}{
+\fr{dy}{y-3}=x\,dx &  \\
+\ln|y-3|=\fr{x^2}2+C &  \\
+\ln2=C & $|1-3|=2$ \\
+|y-3|=2e^{x^2/2} &  \\
+y=3-2e^{x^2/2} & $y-3$ is negative at the start, so $y-3=-2e^{x^2/2}$.}
+\ex{Solve $\Dydx=\dfrac{e^x}{2y}$, $y(0)=3$.\tall}{
+y^2=e^x+C &  \\
+9=1+C,\ C=8 &  \\
+y=\sqrt{e^x+8} & Positive root}
+
+\skill{When you cannot find the integral}
+\ex{$\Dydx=\sin(x^2)$ and $y(1)=4$. Write the solution with an integral.\tall}{
+y=4+\dint_1^x\sin(t^2)\,dt & Start value plus accumulated change. Check: $y(1)=4$, and $\Dydx=\sin(x^2)$.}
+
+\skill{The whole question}
+\ex{(Exam style) $\Dydx=\dfrac{x^2}{y}$ and $y(0)=2$. (a) Use a tangent line at $x=0$ to estimate $y(0.3)$. (b) Solve.\tall}{
+\text{(a) slope }\fr{0}{2}=0:\ y(0.3)\approx2 &  \\
+\text{(b) }y\,dy=x^2\,dx & 1 point for separating \\
+\fr{y^2}{2}=\fr{x^3}3+C & Points for both antiderivatives and $C$ \\
+2=0+C & 1 point for using $y(0)=2$ \\
+y=\sqrt{\fr{2x^3}3+4} & 1 point for the solution. At 0.3 it is about 2.004.}
+\say{Find $C$ before you remove the logarithm or the square. It is easier, and you do not lose the sign. Always show the line with $+C$ and the line where you use the initial condition.}
+\world{A cup of tea}{hourglass-done}{Tea at 90$\,^\circ$C stands in a room at 20$\,^\circ$C: $\dfrac{dT}{dt}=-0.1(T-20)$, $t$ in minutes. Find $T$ after 10 minutes.}{$\ln|T-20|=-0.1t+\ln70$, so $T=20+70e^{-0.1t}$. $T(10)=20+\dfrac{70}e\approx45.8\,^\circ$C.}
+\storynote{Newton wrote in 1701 that a hot body loses heat at a rate proportional to the temperature difference.}{The same equation is used to find how long a food stays safe, and how fast an engine cools.}
+
+\begin{practice}
+\pr{Solve $\Dydx=3y$\tall{}, $y(0)=2$.}{$y=2e^{3x}$}
+\pr{Solve $\Dydx=\dfrac{x}{y}$\tall{}, $y(2)=3$.}{$y=\sqrt{x^2+5}$}
+\pr{Solve $\Dydx=\dfrac{y}{x}$\tall{}, $y(1)=3$.}{$y=3x$}
+\pr{Solve $\Dydx=xy^2$\tall{}, $y(0)=1$.}{$y=\frac{2}{2-x^2}$}
+\pr{Solve $\Dydx=y-4$\tall{}, $y(0)=5$.}{$y=4+e^x$}
+\pr{Solve $\Dydx=y-4$\tall{}, $y(0)=1$.}{$y=4-3e^x$}
+\pr{Solve $\Dydx=e^{-y}$\tall{}, $y(0)=0$.}{$y=\ln(x+1)$}
+\pr{Solve $\Dydx=y\cos x$\tall{}, $y(0)=4$.}{$y=4e^{\sin x}$}
+\pr{Solve $\Dydx=\dfrac{3x^2}{2y}$\tall{}, $y(1)=-3$.}{$y=-\sqrt{x^3+8}$}
+\pr{Solve $\Dydx=1+y^2$\tall{}, $y(0)=1$.}{$y=\tan\left(x+\frac\pi4\right)$}
+\pr{\nofigure Give the domain of the solution of $\Dydx=xy^2$\tall{}, $y(0)=1$ (problem 4).}{$-\sqrt2<x<\sqrt2$}
+\pr{$\Dydx=\sqrt{1+x^4}$\tall{}, $y(2)=7$. Write $y$ with an integral.}{$y=7+\dint_2^x\sqrt{1+t^4}\,dt$}
+\pr{\nofigure \calc For the last problem, find $y(3)$ to three decimal places.}{$13.416$}
+\pr{$\Dydx=-2y$\tall{} and $y(0)=6$. Then $y$ is \opts{$6e^{-2x}$}{$e^{-2x}+5$}{$6-2x$}{$-2e^{6x}$}}{A}
+\pr{$\Dydx=\dfrac{1}{y}$\tall{} and $y(0)=-4$. Then $y$ is \opts{$\sqrt{2x}-4$}{$-\sqrt{2x+16}$}{$\sqrt{2x+16}$}{$-\sqrt{2x}-4$}}{B}
+\pr{$\Dydx=y^2$\tall{} and $y(0)=2$. Then $y(0.25)$ is \opts{$2.5$}{$1$}{$3$}{$4$}}{D}
+\pr{$\Dydx=\dfrac{\ln x}{x}$\tall{} and $y(1)=3$. Then $y(e)$ is \opts{$\dfrac12$}{$3$}{$\dfrac{7}{2}$}{$4$}}{C}
+\pr{$\ln|y-5|=2x+C$ and $y(0)=2$. Then\tall \opts{$y=5-3e^{2x}$}{$y=5-2e^{2x}$}{$y=5+3e^{2x}$}{$y=2+3e^{2x}$}}{A}
+\pr{$y'=f(x)$ and $y(2)=9$. Then $y(5)$ is \opts{$9+f(5)-f(2)$}{$9-\dint_2^5f(x)\,dx$}{$\dint_2^5f(x)\,dx$}{$9+\dint_2^5f(x)\,dx$}}{D}
+\pr{The solution of $\Dydx=\dfrac{-x}{y}$\tall{} through $(3,4)$ is \opts{$y=-\sqrt{25-x^2}$}{$y=\sqrt{25-x^2}$}{$y=25-x^2$}{$y=\sqrt{x^2+7}$}}{B}
+\pr{\nofigure The solution $y=\sqrt{25-x^2}$ of the last problem has the domain \opts{$(0,5)$}{all real numbers}{$(-5,5)$}{$(-25,25)$}}{C. At $x=\pm5$, $y=0$ and $\frac{-x}y$ is not defined.}
+\end{practice}

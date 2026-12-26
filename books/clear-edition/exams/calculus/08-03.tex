@@ -1,0 +1,66 @@
+\input{exams/calculus/tools}\topic{8.3}{Rate In, Rate Out}
+
+\begin{definitions}
+\defn{Rate in, rate out}{$R_{\text{in}}(t)$ and $R_{\text{out}}(t)$: how fast something enters and leaves.}{}
+\defn{Amount}{$A(t)=A(0)+\dint_0^t\big(R_{\text{in}}(x)-R_{\text{out}}(x)\big)dx$}{}
+\end{definitions}
+
+\key{The amount changes at the rate $A'(t)=R_{\text{in}}(t)-R_{\text{out}}(t)$. It grows when more comes in than goes out. It is greatest where $A'$ changes from positive to negative, or at an end point.}
+
+\skill{One rate}
+\ex{Oil leaks at $r(t)=12-2t$ liters per hour, $0\le t\le6$. How much leaks from $t=1$ to $t=4$? What does $\dint_0^3r(t)\,dt=27$ mean?\tall}{
+\dint_1^4(12-2t)\,dt=36-15=21\text{ liters} & Integrate the rate to get an amount. \\
+\dint_0^3r(t)\,dt=27 & 27 liters of oil leak in the first 3 hours. Tell the amount, the unit and the time interval.}
+
+\skill{In and out}
+\exfig{Water enters a tank at 8 gallons per minute and leaves at $2t$ gallons per minute. At $t=0$ there are 10 gallons. How much is there at $t=6$? When is there most?}{
+A'(t)=8-2t & In minus out \\
+A(6)=10+\dint_0^6(8-2t)\,dt &  \\
+=10+48-36=22\text{ gallons} &  \\
+A'=0:\ t=4 & Positive before 4, negative after \\
+A(4)=10+32-16=26 & The most: 26 gallons}{\gr[xlabel={$t$},xtick={4,6},ytick={8}]{-.6}{6.9}{-1.6}{14}{\addplot[draw=none,fill=orange!28]coordinates{(0,0)(0,8)(4,8)}--cycle;\addplot[domain=0:6.9]{8};\addplot[orange,domain=0:6.9]{2*x};\lab[anchor=south]{1.2,8.2}{enters}\lab[orange,anchor=west]{5.4,9.5}{leaves}}}
+
+\skill{With a calculator}
+\ex{\calc People enter a park at $I(t)=20+10\sin\dfrac{t^2}{10}$ and leave at $O(t)=12+\dfrac{t^2}2$ (people per hour), $0\le t\le6$ hours. 30 people are there at $t=0$. How many enter in the 6 hours?\tall}{
+\dint_0^6I(t)\,dt\approx147.417 & Save $I$ and $O$ as functions in the calculator. \\
+\text{about }147\text{ people} & }
+\ex{\calc How many people are in the park at $t=6$? Is the number growing at $t=2$?}{
+30+\dint_0^6\big(I(t)-O(t)\big)dt\approx69.417 & About 69 people \\
+I(2)\approx23.894>O(2)=14 &  \\
+\text{growing} & More people enter than leave at $t=2$.}
+\ex{\calc When is the number of people greatest, and what is it?}{
+I(t)=O(t):\ t\approx5.110 & Find the intersection of the graphs. \\
+A(0)=30,\ A(6)\approx69.417 & End points \\
+A(5.110)\approx75.637 & Critical point: the largest \\
+\text{about }76\text{ people} & At $t\approx5.110$ hours}
+\ex{(Exam style) \calc For the same park, is the number of people increasing at an increasing rate at $t=3$?}{
+A''(3)=I'(3)-O'(3) & Numerical derivative of $I$ \\
+\approx3.730-3=0.730>0 &  \\
+\text{yes} & $A'(3)>0$ and $A''(3)>0$.}
+\say{Three sentences get most of the points: ``$A(t)=30+\dint_0^t(I-O)\,dx$''; ``$A'(t)=I(t)-O(t)=0$ at $t\approx5.110$''; and a table with $A$ at 0, 5.110 and 6. In the table compare amounts, not rates.}
+\world{A bakery shop}{bread}{A shop bakes 30 loaves an hour, and sells $6t$ loaves an hour. It opens with 15 loaves at $t=0$. When does it have the most loaves?}{$30-6t=0$ at $t=5$ hours: $15+150-75=90$ loaves.}
+\storynote{Water clocks in ancient Egypt, more than 3000 years ago, used a slow flow of water out of a vessel. The makers had to think about a rate that changes when the vessel empties.}{Airports, hospitals and web servers all plan with rates in and rates out.}
+
+\begin{practice}
+\pr{Snow falls at $r(t)=3+t$ cm per hour. How much falls from $t=0$ to $t=4$?}{$20$ cm}
+\pr{A pump moves $6\sqrt t$ liters per minute. How much from $t=0$ to $t=9$?}{$108$ liters}
+\pr{\nofigure Problems 3 to 7: A tank has 40 liters at $t=0$. Water enters at $10$ and leaves at $4+t$ liters per hour, $0\le t\le10$. \\ Write $A^\prime(t)$.}{$6-t$}
+\pr{\nofigure Find $A(4)$.}{$56$}
+\pr{\nofigure When is there the most water, and how much?}{at $t=6$, 58 liters}
+\pr{\nofigure How much water leaves in the 10 hours?}{$90$ liters}
+\pr{\nofigure Compare the amounts at $t=0$ and $t=10$. When is there the least?}{40 and 50 liters; least at $t=0$}
+\pr{What does $\dint_2^5R(t)\,dt=80$\tall{} mean, if $R$ is in cars per hour?}{$80$ cars pass from hour 2 to hour 5}
+\pr{\nofigure \calc Problems 9 to 11: sand arrives at $9e^{-t/5}$ and is taken away at $t$ tons per hour, $0\le t\le6$. There are 5 tons at $t=0$.\\ When is there the most sand? Three decimal places.}{$4.024$ hours}
+\pr{\nofigure \calc How much sand is there then?}{$21.781$ tons}
+\pr{\nofigure \calc How much sand is there at $t=6$?}{$18.446$ tons}
+\pr{$A(0)=12$, $A^\prime(t)=e^{t}$. Find $A(2)$.}{$11+e^2$}
+\pr{$R_{\text{in}}(3)=7$ and $R_{\text{out}}(3)=9$. Is the amount growing or falling at $t=3$? How fast?}{falling at 2 per unit of time}
+\pr{Water enters at $6t$ and leaves at 12 liters per minute. The amount is least at $t$ equal to \opts{$6$}{$0$}{$2$}{$72$}}{C}
+\pr{A tank starts with 20 gallons. In: 5 per minute. Out: 3 per minute. After 8 minutes there are \opts{$84$ gallons}{$36$ gallons}{$60$ gallons}{$16$ gallons}}{B}
+\pr{$A(t)$ is an amount. The total that \emph{enters} from 0 to 5 is \opts{$A(5)-A(0)$}{$\dint_0^5\big(R_{\text{in}}(t)-R_{\text{out}}(t)\big)dt$}{$R_{\text{in}}(5)-R_{\text{in}}(0)$}{$\dint_0^5R_{\text{in}}(t)\,dt$}}{D}
+\pr{$R_{\text{in}}(t)=t^2$, $R_{\text{out}}(t)=2t$, $A(0)=8$. Then $A(3)$ is \opts{$8$}{$0$}{$17$}{$11$}}{A}
+\pr{\nofigure The amount has a relative maximum where $R_{\text{in}}-R_{\text{out}}$ \optl{is greatest}{changes from positive to negative}{changes from negative to positive}{is 0 and does not change sign}}{B}
+\pr{$R_{\text{in}}$ is always larger than $R_{\text{out}}$ on $[0,9]$. The greatest amount is at \opts{$t=4.5$}{the $t$ where $R_{\text{in}}$ is greatest}{$t=9$}{$t=0$}}{C}
+\pr{Ice melts at $r(t)=\dfrac{8}{t+1}$ kg per hour. From $t=0$ to $t=3$ the melted mass is \opts{$8\ln4$}{$8\ln3$}{$\ln4$}{$6$}}{A}
+\pr{\calc Cars arrive at $15+5\cos t$ per minute. The number that arrive from $t=0$ to $t=4$ is about \opts{$12$}{$47$}{$60$}{$56$}}{D}
+\end{practice}

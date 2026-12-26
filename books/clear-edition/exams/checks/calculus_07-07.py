@@ -1,0 +1,18 @@
+from _calc import *
+E(same(3*x*(1-x/300),3*x-x**2/100),(3*x-x**2/100).subs(x,150)==225,Q(1,2)*100*Q(7,8)==Q(175,4),same(D(5*log(9)/2,x),0),near(500/(1+9*exp(-.4*5.4931)),250,1))
+Pp=lambda f0:solve(f0,x)
+q=r'$\dfrac{dP}{dt}=0.2P\left(1-\dfrac{P}{900}\right)$, $P(0)=100$. '
+P(q+r'Find $\lm{t}{\infty}P(t)$.\tall',900);P(q+r'At which $P$ is the growth fastest?\tall',450);P(q+r'Find the greatest growth rate.\tall',45,(x/5*(1-x/900)).subs(x,450))
+P(r'$\dfrac{dP}{dt}=0.01P(50-P)$. Find the carrying capacity and $k$.\tall','$M=50$, $k=0.5$',Q(1,100)*50==Q(1,2));P(r'$\dfrac{dy}{dt}=6y-2y^2$, $y(0)=1$. Find the limit of $y$.\tall',3);P(r'$\dfrac{dy}{dt}=6y-2y^2$, $y(0)=5$. Does $y$ rise or fall at first?\tall','it falls',30-50<0)
+P(r'$\dfrac{dP}{dt}=P\left(2-\dfrac{P}{100}\right)$. Find the carrying capacity.\tall',200);P(r'$\dfrac{dP}{dt}=P\left(2-\dfrac{P}{100}\right)$, $P(0)=20$. For which $P$ is the graph concave up?\tall','$20\\le P<100$','hand')
+P(r'A logistic population has $M=600$ and $k=0.3$. Write the equation.',r'\frac{dP}{dt}=0.3P\left(1-\frac{P}{600}\right)','hand');P(r'An illness spreads in a town of 5000. The rate is proportional to the product of the sick, $S$, and the others. Write the equation.',r'\frac{dS}{dt}=cS(5000-S)','hand')
+P(r'$P(t)=\dfrac{500}{1+4e^{-0.3t}}$. Find $P(0)$ and $\lm{t}{\infty}P(t)$.\tall','100 and 500',(Q(500,5),500)==(100,500));P(r'\calc $P(t)=\dfrac{500}{1+4e^{-0.3t}}$. When is $P$ growing fastest? Three decimal places.\tall',F(log(4)/.3,'',3));P(r'Which constant solutions has $\dfrac{dP}{dt}=2P\left(1-\dfrac P7\right)$?\tall','$P=0$ and $P=7$',set(solve(2*x*(1-x/7)))=={0,7})
+M(r'$\dfrac{dP}{dt}=3P\left(1-\dfrac{P}{80}\right)$, $P(0)=10$. $P$ grows fastest when $P$ is\tall',40,['80','10','3'],40)
+M(r'Which equation is logistic?',r"P'=0.1P(20-P)",[r"P'=0.1P",r"P'=0.1(20-P)",r"P'=0.1P^2"],'hand')
+M(r'$\dfrac{dP}{dt}=P(12-3P)$, $P(0)=1$. Then $\lm{t}{\infty}P(t)$ is\tall',4,['12','3',r'\infty'],4)
+M(r'$\dfrac{dP}{dt}=0.5P\left(1-\dfrac{P}{200}\right)$, $P(0)=250$. Then $P$\tall','falls toward 200',['grows without end','falls toward 0','grows toward 500'],'hand')
+M(r'The graph of a logistic function with $M=90$ has a point of inflection at $P=$',45,['90','30','0'],45)
+M(r'$\dfrac{dP}{dt}=0.04P(100-P)$. The greatest growth rate is\tall',100,['50','4','400'],(Q(4,100)*x*(100-x)).subs(x,50))
+M(r'$\dfrac{dP}{dt}=kP\left(1-\dfrac PM\right)$, $0<P(0)<\frac M2$. At first the graph of $P$ is\tall','increasing and concave up',['increasing and concave down','decreasing and concave up','a line'],'hand')
+M(r'For very small $P$, a logistic population grows nearly like',r'e^{kt}',['kt',r'\ln t','M'],'hand')
+finish('07-07')

@@ -12,9 +12,11 @@
 \providecommand{\calc}[1]{\par\vspace{5pt}\noindent\begin{minipage}{\linewidth}\begin{tcolorbox}[enhanced,colback=navy!5,colframe=navy!5,arc=3pt,boxrule=0pt,left=9pt,right=9pt,top=4pt,bottom=4pt,before skip=0pt,after skip=0pt]\raggedright{\sffamily\bfseries\footnotesize\color{navy}WHAT TO TYPE}\enspace{\small #1}\end{tcolorbox}\end{minipage}\par}
 \providecommand{\ky}[1]{\textsf{\small #1}}
 % the four steps of an inference answer: \four{name the method}{check conditions}{calculate}{conclude in context}
-\providecommand{\fstep}[3]{\noindent\begin{minipage}[t]{1.05in}\raggedright\sffamily\bfseries\footnotesize\color{orange}#1.~#2\end{minipage}\begin{minipage}[t]{\dimexpr\linewidth-1.1in}\raggedright\setlength{\parskip}{2pt}#3\end{minipage}\par}
-\providecommand{\four}[4]{\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\begin{tcolorbox}[enhanced,colback=white,colframe=orange!60,sharp corners,boxrule=.7pt,left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=0pt,after skip=0pt]\setlength{\parskip}{5pt}{\sffamily\bfseries\footnotesize\color{navy}MODEL WRITTEN ANSWER\par}\fstep{1}{Name the method}{#1}\fstep{2}{Check the conditions}{#2}\fstep{3}{Calculate}{#3}\fstep{4}{Conclude in context}{#4}\end{tcolorbox}\end{minipage}\par}
-\providecommand{\plan}[4]{\par\vspace{2pt}\noindent{\small\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\sffamily\bfseries\color{orange}\raggedright\arraybackslash}p{1.45in}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-1.65in}@{}}1. Name the method&#1\\2. Check the conditions&#2\\3. Calculate&#3\\4. Conclude in context&#4\end{tabular}}\par\vspace{4pt}}
+\providecommand{\fstep}[3]{\par\noindent\begin{minipage}[t]{1.36in}\vspace{0pt}\raggedright\strut{\sffamily\bfseries\footnotesize\color{orange}#1.~#2}\end{minipage}\begin{minipage}[t]{\dimexpr\linewidth-1.4in}\vspace{0pt}\raggedright\setlength{\parskip}{2pt}\strut #3\strut\end{minipage}\par}
+\providecommand{\four}[4]{\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\begin{tcolorbox}[enhanced,colback=white,colframe=orange!60,sharp corners,boxrule=.7pt,left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=0pt,after skip=0pt]\setlength{\parskip}{5pt}{\sffamily\bfseries\footnotesize\color{navy}MODEL WRITTEN ANSWER\par}\fstep{1}{Name the method}{#1}\fstep{2}{Check conditions}{#2}\fstep{3}{Calculate}{#3}\fstep{4}{Conclude in context}{#4}\end{tcolorbox}\end{minipage}\par}
+\providecommand{\plan}[4]{\par\vspace{2pt}{\small\setlength{\parskip}{3pt}\fstep{1}{Name the method}{#1}\fstep{2}{Check conditions}{#2}\fstep{3}{Calculate}{#3}\fstep{4}{Conclude in context}{#4}}\par\vspace{4pt}}
 % scoring list: \scoring{total}{\pt{points}{what earns it}...}
-\providecommand{\pt}[2]{\textbf{#1}~#2;\ }
-\providecommand{\scoring}[2]{\par\vspace{3pt}{\small\raggedright{\sffamily\bfseries\footnotesize\color{navy}SCORING LIST (#1 points)}\enspace #2\par}}
+\providecommand{\ptsep}{}\providecommand{\pt}[2]{\ptsep\textbf{#1}~#2\gdef\ptsep{; }\ignorespaces}
+\providecommand{\scoring}[2]{\par\vspace{3pt}{\small\raggedright{\sffamily\bfseries\footnotesize\color{navy}SCORING LIST (#1 points)}\enspace\gdef\ptsep{}#2.\par}}
+% marks a problem that uses data given earlier on the page, so that the review pages do not take it out alone
+\providecommand{\needstable}{}

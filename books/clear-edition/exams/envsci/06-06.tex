@@ -1,0 +1,84 @@
+\input{exams/envsci/env}
+\topic{6.6}{Saving Energy and Doing the Sums}
+
+\begin{definitions}
+\defn{Energy conservation}{Using less energy: by habits or by better machines.}{}
+\defn{Energy efficiency}{Getting the same work from less energy.}{}
+\defn{Phantom load}{Power used by devices that are off but still plugged in.}{}
+\defn{Payback time}{How long until the money saved equals the cost.}{}
+\defn{Smart grid}{A power network that uses sensors and prices to match supply and use.}{}
+\end{definitions}
+
+\key{The cheapest and cleanest energy is the energy you do not need. For sums: write the \textbf{units}, and place each fact so that the unwanted unit cancels.}
+
+\skill{At home}
+\bfig[.42]{The bars show how a home in a cold place uses energy. Where should it save first?}{
+Heating and cooling: about half & Start here: close gaps, add insulation, set the heat lower at night.\\
+Hot water: about a fifth & Shorter showers and a cover for the tank\\
+Lights: a small part & LEDs are cheap, so change them too.}{\begin{tikzpicture}\begin{axis}[esb,width=6cm,height=4.2cm,ylabel={share (\%)},ymax=60,xtick={1,2,3,4},xticklabels={heat and\\cooling,hot\\water,machines,lights},xticklabel style={align=center,font=\tiny},xmin=.4,xmax=4.6,bar width=15pt]\addplot[fill=c4!45,draw=c4]coordinates{(1,51)(2,19)(3,25)(4,5)};\end{axis}\end{tikzpicture}}
+\ex{A TV box uses 12 W while ``off'' for 20 hours a day. Find the yearly energy and the cost at \$0.15 per kWh.}{
+12\times20\times365=87{,}600\un{Wh} & Watts $\times$ hours a day $\times$ days\\
+=87.6\un{kWh} & Divide by 1000.\\
+87.6\times0.15\approx\$13.14 & Unplug it, or use a strip with a switch.}
+\ex{Insulation costs \$1500. It lowers a \$1250 heating bill by 24\%. Find the payback time.}{
+1250\times0.24=\$300 & Saved each year\\ 1500\div300=5\un{years} & Then the saving goes on.}
+
+\skill{Change units step by step}
+\ex{A car goes 12 km on 1 L. It drives 18{,}000 km a year. How many kg of \ce{CO2} does it give if 1 L makes 2.3 kg?}{
+\fs18{,}000\cu{km}\times\dfrac{1\cu{L}}{12\cu{km}}\times\dfrac{2.3\un{kg}}{1\cu{L}} & Set each fact so that km and then L cancel.\\
+=1500\times2.3 & 18{,}000 over 12\\ =3450\un{kg} & }
+\ex{A new car goes 20 km per liter. How much \ce{CO2} does it save in that year?}{
+18{,}000\div20\times2.3=2070\un{kg} & New car\\ 3450-2070=1380\un{kg} & A saving of 40\%}
+\ex{A bus burns 40 L for 100 km with 50 riders. A car burns 8 L for 100 km with 1 rider. Compare liters for each rider.}{
+40\div50=0.8\un{L} & Bus, for each rider\\ 8\div1=8\un{L} & The car uses ten times as much. With 4 riders it is 2 L.}
+\ex{A town of 30{,}000 homes changes 10 lamps each from 60 W to 9 W. They burn 3 hours a day. Find the energy saved in a year in kWh.}{
+60-9=51\un{W} & Saved by each lamp\\
+51\times10\times30{,}000=1.53\times10^7\un{W} & All lamps\\
+1.53\times10^7\times3\times365\approx1.68\times10^{10}\un{Wh} & Hours in a year: 1095\\
+\approx1.68\times10^7\un{kWh} & Divide by $10^3$.}
+
+\skill{Energy lost on the way}
+\bfig[.44]{100 units of coal energy go in. How many units become light in an old bulb and in an LED?}{
+Plant: $100\times0.35=35$ & 35\% becomes electricity.\\
+Lines: $35\times0.94=32.9$ & 6\% is lost on the way.\\
+Old bulb: $32.9\times0.05\approx1.6$ & 5\% becomes light.\\
+LED: $32.9\times0.40\approx13.2$ & Eight times as much light}{\begin{tikzpicture}[scale=.9]\foreach \x/\w/\t/\c in {0/2/{100\\coal}/black!45,1.5/.7/{35\\power}/c7!60,3/.66/{32.9\\at home}/c7!40,4.5/.26/{13.2\\light (LED)}/c6!50}{\fill[\c](\x,-\w/2)rectangle(\x+1,\w/2);\node[lb,anchor=north] at (\x+.5,-1.1){\t};}\foreach \x in {1.05,2.55,4.05}\draw[ar](\x,0)--(\x+.42,0);\draw[ar,c4](.7,1)--(1.2,1.6);\node[lb,c4,anchor=west] at (1.2,1.6){waste heat 65};\end{tikzpicture}}
+\bx{When you save 1 kWh at home, a coal plant saves about 3 kWh of fuel. Why?}{
+$0.35\times0.94\approx0.33$ & Only a third of the fuel energy reaches the house.\\ $1\div0.33\approx3$ & }
+\ex{(Exam style) A school uses 400{,}000 kWh a year. It cuts use by 15\%. Power costs \$0.12 per kWh and makes 0.7 kg of \ce{CO2} per kWh. Find the money and the \ce{CO2} saved.}{
+400{,}000\times0.15=60{,}000\un{kWh} & Energy saved\\
+60{,}000\times0.12=\$7200 & \\ 60{,}000\times0.7=42{,}000\un{kg} & 42 tons of \ce{CO2} each year}
+
+\fixes{Homes and cars waste energy}{
+Labels that show the use of each machine & Good machines cost more at first.\\
+Rules for new cars: more km per liter & Car prices rise a little. Drivers save on fuel.\\
+Loans to insulate old homes & Owners pay, but renters save, so both must agree.\\
+Safe paths to walk and ride & Streets lose some lanes and parking.}
+\world{Rwanda}{house-with-garden}{In 2007 Rwanda began to give out compact fluorescent lamps to save power, because its power was scarce and came partly from diesel. 800{,}000 lamps of 60 W were changed to 11 W. How much power is saved at a time when half of them are on?}{Each lamp saves 49 W. $400{,}000\times49=19{,}600{,}000$ W, or 19.6 MW. That is like a whole small power plant that the country did not have to build. Old lamps with mercury must be collected with care.}
+\storynote{In 1973 some oil states stopped sales to the United States and others. Prices rose about four times. People waited in lines for gasoline. In 1975 Congress set the first rules for how far new cars must go on a gallon.}{New cars then went about twice as far on a gallon within ten years. Fridges today use about a quarter of the power of those from 1973.}
+
+\begin{practice}
+\pr{What do we call power used by devices that are turned off but plugged in?}{phantom load}
+\pr{Which uses the most energy in most cold-climate homes: heating or lights?}{heating}
+\pr{Give one habit that saves hot water.}{shorter showers}
+\pr{A 1200 W heater runs 5 hours a day for 30 days. How many kWh is that?}{180 kWh}
+\pr{A device uses 5 W all day and night. How many kWh is that in 365 days?}{43.8 kWh}
+\pr{A new fridge costs \$700 and saves \$100 a year. Find the payback time.}{7 years}
+\pr{A car goes 15 km per liter. How many liters does it need for 600 km?}{40 L}
+\pr{1 L of gasoline makes 2.3 kg of \ce{CO2}. How much do 50 L make?}{115 kg}
+\pr{A home cuts its use from 900 to 720 kWh a month. Find the percent decrease.}{20\%}
+\pr{A bus with 40 riders burns 30 L for 100 km. How many liters is that for each rider?}{0.75 L}
+\pr{A plant is 40\% efficient and a motor 90\%. What percent of the fuel energy does useful work?}{36\%}
+\pr{What does a smart grid do?}{It uses sensors and prices to match power supply with use.}
+\pr{Which saves the most energy in a leaky, cold house? \opts{unplugging one phone charger}{sealing gaps and adding insulation}{changing one lamp}{painting the door}}{B}
+\pr{A programmable thermostat saves energy because it \opts{lowers heating when no one needs it}{cleans the air}{makes heat from cold air}{raises the heat at night}}{A}
+\pr{A 90 W lamp is changed to 15 W for 1000 hours. The energy saved is \opts{7.5 kWh}{75 kWh}{105 kWh}{75{,}000 kWh}}{B}
+\pset{3}{A family compares two cars. Each drives 15{,}000 km a year. Gasoline costs \$1.00 a liter.\intab{lcc}{car&km per liter&price\\\midrule P&10&\$20{,}000\\ Q&25&\$24{,}500}}
+\pr{How many liters does car Q use in a year? \opts{375 L}{600 L}{900 L}{1500 L}}{B}
+\pr{How long does the extra price of Q take to pay back? \opts{3 years}{5 years}{7.5 years}{27 years}}{B. $4500\div900$}
+\pr{At 2.3 kg of \ce{CO2} per liter, Q saves how much \ce{CO2} each year? \opts{900 kg}{1380 kg}{2070 kg}{3450 kg}}{C. $900\times2.3$}
+\pr{Which is conservation by habit, not by a better machine? \opts{triple windows}{an LED lamp}{taking the bus}{a hybrid car}}{C}
+\pr{A power company charges less at noon than at 7 p.m. The goal is to \opts{raise use in the evening}{close wind farms}{sell more lamps}{move use to hours with more solar power}}{D}
+\pr{A plant sends out $4\times10^8$ kWh a year. A city uses $1.6\times10^8$. What percent is this? \opts{4\%}{25\%}{40\%}{250\%}}{C}
+\pr{Cogeneration raises efficiency from 35\% to 80\% because \opts{no fuel is burned}{the turbine turns slower}{waste heat is used to warm buildings}{more smoke is made}}{C}
+\end{practice}

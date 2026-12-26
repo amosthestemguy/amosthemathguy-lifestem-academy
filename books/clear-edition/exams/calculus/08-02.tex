@@ -1,0 +1,71 @@
+\input{exams/calculus/tools}\topic{8.2}{Motion with Integrals}
+
+\begin{definitions}
+\defn{Displacement}{Change of position: $s(b)-s(a)=\dint_a^bv(t)\,dt$. It can be negative.}{}
+\defn{Total distance}{The whole path traveled: $\dint_a^b|v(t)|\,dt$.}{}
+\end{definitions}
+
+\key{Integrate acceleration to get the change of velocity. Integrate velocity to get the change of position. \textbf{Position at the end} = position at the start $+\dint_a^bv\,dt$. For distance, split where $v=0$ and make every part positive.}
+
+\skill{Displacement and distance}
+\exfig{$v(t)=t^2-4t+3$ m/s on $[0,3]$. Find the displacement and the total distance.}{
+\dint_0^3(t^2-4t+3)\,dt=0 & Displacement: $9-18+9=0$. It comes back to its start. \\
+v=(t-1)(t-3) & Changes sign at $t=1$ (and at 3, the end). \\
+\dint_0^1v\,dt=\fr43,\ \dint_1^3v\,dt=-\fr43 & Integrate each part. \\
+\fr43+\fr43=\fr83\text{ m} & Total distance: make each part positive.}{\gr[xlabel={$t$},ylabel={$v$},xtick={1,3},ytick={-1,3}]{-.5}{3.9}{-1.6}{3.8}{\under{0:1}{x^2-4*x+3}\under[orange]{1:3}{x^2-4*x+3}\addplot{x^2-4*x+3};}}
+\ex{The same particle has position $s(0)=5$. Where is it at $t=2$?}{
+s(2)=5+\dint_0^2v\,dt & Start plus displacement \\
+=5+\left(\fr83-8+6\right)=\fr{17}3\text{ m} & }
+
+\skill{From acceleration}
+\ex{$a(t)=6t-4$, $v(0)=1$, $s(0)=2$. Find $v(t)$ and $s(t)$.}{
+v(t)=3t^2-4t+C,\ C=1 & Integrate $a$. Use $v(0)=1$. \\
+s(t)=t^3-2t^2+t+K,\ K=2 & Integrate $v$. Use $s(0)=2$. A second constant.}
+\ex{A car brakes from 30 m/s with constant acceleration $-5$ m/s$^2$. How far does it go before it stops?}{
+v(t)=30-5t=0,\ t=6 &  \\
+\dint_0^6(30-5t)\,dt=180-90=90\text{ m} & }
+
+\skill{With a calculator}
+\ex{\calc $v(t)=t\cos\dfrac{t^2}3$ on $[0,4]$. Find the displacement and the total distance.\tall}{
+\dint_0^4v(t)\,dt\approx-1.220 &  \\
+\dint_0^4|v(t)|\,dt\approx4.780 & Enter the absolute value. No splitting is needed.}
+\ex{\calc For the same particle, when is it farthest to the right on $[0,4]$? $s(0)=0$.}{
+v=0:\ t\approx2.171,\ 3.760 & At $2.171$, $v$ changes from $+$ to $-$. \\
+s(0)=0,\ s(2.171)=1.5 & Candidates: ends and turning points \\
+s(3.760)=-1.5,\ s(4)\approx-1.220 &  \\
+t\approx2.171 & }
+
+\skill{From a graph or a table}
+\ex{\tb{4}{t&0&2&6&8\\\hline v(t)&5&9&7&3} $v$ is in ft/s and positive. Estimate the distance with a trapezoidal sum with three parts.}{
+\fr{5+9}2\cdot2+\fr{9+7}2\cdot4+\fr{7+3}2\cdot2 &  \\
+=14+32+10=56\text{ ft} & }
+\ex{(Exam style) A particle has $s(1)=4$ and $v(t)=\dfrac2t$. Find its position at $t=e$. Which way does it move?\tall}{
+4+\dint_1^e\fr2t\,dt=4+2=6 &  \\
+\text{right} & $v(t)>0$ for $t>0$.}
+\say{``Total distance $=\dint_0^4|v(t)|\,dt\approx4.780$ meters.'' Write the integral first, then the number. Three correct decimal places are enough: do not round earlier.}
+\world{A dog and a ball}{dog}{A dog runs along a line: $v(t)=4-t$ m/s for $0\le t\le6$ s. How far from the start does it end? How far did it run?}{$\dint_0^6(4-t)\,dt=24-18=6$ m from the start. It ran $8+2=10$ m: 8 m forward and 2 m back.}
+\storynote{About 1330 to 1350 scholars at Merton College in Oxford found that with even speeding up, the distance equals the average of the first and last speed times the time.}{A phone without a signal finds your place from its motion sensor, by integrating twice.}
+
+\begin{practice}
+\pr{$v(t)=6t-3t^2$ m/s, $0\le t\le3$. Find the displacement.}{$0$ m}
+\pr{$v(t)=6t-3t^2$ m/s, $0\le t\le3$. Find the total distance.}{$8$ m}
+\pr{$v(t)=6t-3t^2$ m/s, $0\le t\le3$. $s(0)=1$. Find $s(2)$.}{$5$ m}
+\pr{$v(t)=\sin t$ on $[0,2\pi]$. Find the total distance.}{$4$}
+\pr{$v(t)=4-2t$ on $[0,5]$. Find the displacement and the total distance.}{$-5$ and 13}
+\pr{$a(t)=12t$, $v(0)=-2$, $s(0)=3$. Find $s(t)$.}{$2t^3-2t+3$}
+\pr{$a(t)=-32$ ft/s$^2$, $v(0)=64$, $s(0)=0$. Find the greatest height.}{$64$ ft}
+\pr{$a(t)=e^t$ and $v(0)=5$. Find $v(t)$.}{$e^t+4$}
+\pr{A train brakes from 40 m/s at $-0.8$ m/s$^2$. How far does it go before it stops?}{$1000$ m}
+\pr{\calc $v(t)=\ln(t+1)-1$ on $[0,4]$. Find the total distance to three decimal places.}{$1.484$}
+\pr{$s(2)=7$ and $\dint_2^5v(t)\,dt=-4$\tall{}. Find $s(5)$.}{$3$}
+\pr{$\dint_0^3v=6$\tall{}, $\dint_3^8v=-10$, $v$ changes sign only at 3. Find the displacement and the total distance on $[0,8]$.}{$-4$ and 16}
+\pr{$v(t)=3\sqrt t$ and $s(0)=2$. Find $s(4)$.}{$18$}
+\pr{$v(t)=2t-6$ on $[0,4]$. The total distance is \opts{$10$}{$8$}{$-8$}{$9$}}{A}
+\pr{The total distance from $t=0$ to $t=5$ is \opts{$\left|\dint_0^5v(t)\,dt\right|$}{$\dint_0^5v(t)\,dt$}{$|s(5)-s(0)|$}{$\dint_0^5|v(t)|\,dt$}}{D}
+\pr{$a(t)=6$, $v(1)=2$. Then $v(4)$ is \opts{$24$}{$18$}{$20$}{$26$}}{C}
+\pr{$v(t)=3t^2$ and $s(1)=5$. Then $s(2)$ is \opts{$13$}{$12$}{$7$}{$8$}}{B}
+\pr{\tb{4}{t&0&1&4&6\\\hline v(t)&2&4&6&4}\\ With a right sum with three parts, the displacement from 0 to 6 is about \opts{$28$}{$26$}{$14$}{$30$}}{D}
+\pr{\nofigure $s(b)-s(a)=0$ and $v$ is not always 0. Then the particle \optl{has returned to its position}{has $v(b)=v(a)$}{did not move}{moved in one direction}}{A}
+\pr{$v(t)=\cos t$, $s(0)=3$. The greatest position on $[0,2\pi]$ is \opts{$3$}{$4$}{$1$}{$5$}}{B}
+\pr{\calc $v(t)=e^{\sin t}$ and $s(0)=1$. Then $s(3)$ is about \opts{$1.152$}{$6.057$}{$7.057$}{$2.152$}}{C}
+\end{practice}

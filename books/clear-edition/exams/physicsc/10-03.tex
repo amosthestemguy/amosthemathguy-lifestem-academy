@@ -1,0 +1,90 @@
+\input{exams/physicsc/pc}
+\topic{10.3}{Capacitors}
+
+\begin{definitions}
+\defn{Capacitor}{Two conductors close together with charges $+Q$ and $-Q$.}{}
+\defn{Capacitance}{$C=\dfrac{Q}{\Delta V}$: charge stored for each volt. Its unit is the farad, 1~F $=$ 1~C/V.}{}
+\defn{Energy density}{$u=\frac12\ez E^2$: the energy in each cubic meter of a field.}{}
+\end{definitions}
+
+\key{$C$ depends only on shape and material. To find it: put $\pm Q$ on the parts, find $E$ with Gauss's law, find $\Delta V=\displaystyle\int E\,dr$, then divide. Flat plates: $C=\dfrac{\ez A}{d}$. Energy: $U=\frac12QV=\frac12CV^2=\dfrac{Q^2}{2C}$.}
+
+\skill{Find a capacitance}
+\fx{Two flat plates have area $A$ and distance $d$. Derive $C$. Then find it for $A=0.020$~m\textsuperscript{2} and $d=1.0$~mm.}{
+E=\frac{\sigma}{\ez}=\frac{Q}{\ez A} & \dr Put $+Q$ and $-Q$ on the plates. \lw Gauss\\
+\Delta V=Ed=\frac{Qd}{\ez A} & Uniform field\\
+C=\frac{Q}{\Delta V}=\frac{\ez A}{d} & \sv $Q$ cancels.\\
+=1.8\ten{-10}\un{F} & \nm\\
+d\to0:\ C\to\infty & \ck Closer plates hold more charge for each volt.}{\begin{tikzpicture}[scale=.9]\draw[bk,fill=c4!25](0,1.1)rectangle(2.8,1.25);\draw[bk,fill=c2!25](0,0)rectangle(2.8,.15);\foreach\x in{.3,.95,1.6,2.25}\draw[vv](\x+.1,1.1)--(\x+.1,.15);\node[lb] at (1.4,1.45){$+Q$, area $A$};\node[lb] at (1.4,-.2){$-Q$};\draw[dm](3.1,.1)--(3.1,1.15);\node[lb] at (3.3,.6){$d$};\end{tikzpicture}}
+%! 1.8e-10 ~ e0*20
+\fx{A cable has an inner wire of radius $a$ and an outer tube of radius $b$. Find the capacitance of a length $L$.}{
+E=\frac{\lambda}{2\pi\ez r},\ \lambda=\frac QL & \dr A Gaussian cylinder between them\\
+\Delta V=\int_a^bE\,dr=\frac{Q}{2\pi\ez L}\ln\frac ba & \lw\\
+C=\frac{2\pi\ez L}{\ln(b/a)} & \sv\\
+b\to a:\ C\to\infty & \ck As for close plates}{\begin{tikzpicture}[scale=.9]\draw[c2,line width=2pt](0,0)circle(1.2);\draw[ln,fill=c4!40](0,0)circle(.35);\foreach\a in{0,60,...,300}\draw[vv](\a:.4)--(\a:1.12);\draw[ld](0,0)--(30:.35);\node[lb] at (.55,.12){$a$};\draw[ld](0,0)--(210:1.2);\node[lb] at (-1.2,-.75){$b$};\end{tikzpicture}}
+\ex{Two thin metal spheres with radii $a<b$ have the same center. Find $C$. Then let $b\to\infty$.}{
+\Delta V=kQ\left(\frac1a-\frac1b\right) & Lesson 3.2\\
+C=\frac{4\pi\ez ab}{b-a} & \\
+b\to\infty:\ C=4\pi\ez a & One ball alone. For the Earth this is only 708~$\mu$F.}
+%! 708 ~ 4*pi*e0*RE*1e6
+
+\skill{Charge and energy}
+\fx{A 20~$\mu$F capacitor is joined to a 12~V battery. Find its charge and its energy.}{
+Q=CV=240\un{\mu C} & \lw \kn $C$, $V$\\
+U=\int_0^Q\frac{q}{C}\,dq=\frac{Q^2}{2C} & Each new piece $dq$ meets a higher voltage.\\
+=\tfrac12CV^2=1.4\ten{-3}\un{J} & \nm Area of a triangle on the graph\\
+\text{battery gives }QV=2U & \ck The other half becomes heat.}{\gr[xmin=0,xmax=1.25,ymin=0,ymax=1.25,xtick={1},xticklabels={$Q$},ytick={1},yticklabels={$V$},height=3.8cm,width=4.9cm]{charge}{voltage}{\addplot[draw=none,fill=c4!25]coordinates{(0,0)(1,1)(1,0)}\closedcycle;\addplot[navy]coordinates{(0,0)(1.15,1.15)};\node[lb] at (axis cs:.7,.28){$U$};}}
+%! 240 ~ 240; 1.4e-3 ~~ .5*20e-6*144
+\ex{Find the energy density of a field of $3.0\ten6$~V/m in air.}{
+u=\tfrac12\ez E^2=40\un{J/m^3} & This is the most that air can hold before a spark.}
+%! 40 ~~ .5*e0*9e12
+\ex{Show that $\frac12CV^2$ agrees with $u=\frac12\ez E^2$ for flat plates.}{
+\tfrac12\cdot\frac{\ez A}{d}(Ed)^2 & Put in $C$ and $V=Ed$.\\
+=\tfrac12\ez E^2\cdot Ad & Energy density times the volume between the plates}
+
+\skill{Change something}
+\fx{The plates of a charged capacitor are pulled to twice the distance. Compare $Q$, $C$, $V$, $E$ and $U$ (a) with the battery taken away first, (b) with the battery still joined.}{
+C\to\tfrac12C & \lw In both cases\\
+\text{(a) }Q\text{ same},\ V\to2V & The charge has nowhere to go.\\
+E\text{ same},\ U\to2U & You do work to pull the plates apart.\\
+\text{(b) }V\text{ same},\ Q\to\tfrac12Q & The battery keeps $V$.\\
+E\to\tfrac12E,\ U\to\tfrac12U & \ck Charge went back to the battery.}{\begin{circuitikz}[scale=.75,transform shape]\draw(0,0)to[battery1,invert,l=$V$](0,2.2)to[short](2.4,2.2)to[C,l=$C$](2.4,0)to[short](0,0);\end{circuitikz}}
+\ex{Flat plates have charge $\pm Q$ and area $A$. Find the force between them.}{
+F=Q\cdot\frac{\sigma}{2\ez} & Use only the field of the \emph{other} plate.\\
+=\frac{Q^2}{2\ez A} & \ck $F=\frac{dU}{dx}$ with $U=\frac{Q^2x}{2\ez A}$}
+\wx{(Exam style) Design an experiment to find $\ez$ with two metal plates, plastic spacers and a capacitance meter.}{
+Change $d$ with 1, 2, 3, 4, 5 thin spacers. & Measure $d$ and $C$ each time.\\
+Keep $A$ the same and measure it. & \\
+Plot $C$ against $\frac1d$. & $C=\ez A\cdot\frac1d$\\
+Slope $=\ez A$, so $\ez=\frac{\text{slope}}{A}$. & The meter's cables add an intercept.}
+\ex{How large must square plates be for 1.0~F with $d=1.0$~mm in air?}{
+A=\frac{Cd}{\ez}=1.1\ten8\un{m^2} & A square with a side of about 11~km. One farad is huge.}
+%! 1.1e8 ~ 1e-3/e0; 11 ~~ sqrt(1e-3/e0)/1000
+
+\world{A heart starter in an airport}{anatomical-heart}{A defibrillator has a 150~$\mu$F capacitor, charged to 1.6~kV. Find its energy. It gives this in 8.0~ms. Find the average power.}{$U=\frac12CV^2=192$ J. $P=\frac{192}{0.0080}=24$ kW.}
+%! 192 ~ 192; 24 ~ 24
+\storynote{In 1745 and 1746 Ewald von Kleist in Pomerania and Pieter van Musschenbroek in Leiden found that a glass jar with metal inside and outside stores charge. It became known as the Leyden jar.}{Every phone and computer holds many millions of tiny capacitors.}
+
+\begin{practice}
+\pr{A capacitor holds 60~$\mu$C at 12~V. Find $C$.}{5.0~$\mu$F}
+\pr{Find the energy in a 100~$\mu$F capacitor at 50~V.}{0.13~J}
+\pr{Flat plates: $A=0.010$~m\textsuperscript{2}, $d=0.50$~mm, air. Find $C$.}{$1.8\ten{-10}$ F}
+\prx{Find the charge on those plates at 100~V.}{$1.8\ten{-8}$ C}
+\pr{A 2.0~$\mu$F capacitor stores 4.0~mJ. Find its voltage.}{63~V}
+\pr{Both $A$ and $d$ of a flat capacitor are doubled. What happens to $C$?}{it stays the same}
+\pr{A charged capacitor is taken off its battery. $d$ is made 3 times as great. By what factor does $U$ change?}{3}
+\pr{Find the capacitance of a metal ball with a radius of 0.10~m.}{$1.1\ten{-11}$ F}
+\pr{Find the energy density of a field of $1.0\ten5$~V/m.}{0.044~J/m\textsuperscript{3}}
+\pr{A 10~$\mu$F capacitor is charged from 5.0~V to 10~V. How much does its energy grow?}{$3.8\ten{-4}$ J}
+\pr{How much energy does a 12~V battery give to charge a 20~$\mu$F capacitor fully?}{$2.9\ten{-3}$ J}
+%! 5.0 ~ 5; 0.13 ~~ .125; 1.8e-10 ~ e0*20; 1.8e-8 ~ e0*2000; 63 ~~ sqrt(4000); 3 ~ 3; 1.1e-11 ~ .1/k; 0.044 ~ .5*e0*1e10; 3.8e-4 ~~ 5e-6*75; 2.9e-3 ~ 20e-6*144
+\pr{The voltage on a capacitor is doubled. Its capacitance \opts{stays the same}{halves}{doubles}{becomes 4 times as great}}{A}
+\pr{The charge on a capacitor is tripled. Its energy becomes \opts{6 times as great}{3 times as great}{9 times as great}{$\frac13$ as great}}{C}
+\pr{A capacitor stays joined to a battery. The plates are moved closer. Which statement is true? \opts{$E$ falls}{$C$ falls}{$V$ grows}{$Q$ grows}}{D}
+\pr{The slope of a graph of $Q$ against $V$ for a capacitor is \opts{$\frac12C$}{$C$}{$U$}{$\frac1C$}}{B}
+\pr{The area under a graph of $V$ against $Q$ is \opts{the current}{the field}{the capacitance}{the energy}}{D}
+\pr{A capacitor is off its battery. The plates are pulled apart. The field between them \opts{stays the same}{falls}{grows}{becomes 0}}{A. $E=\frac{Q}{\ez A}$.}
+\pr{A flat capacitor has $C$. A second has twice the area and half the distance. Its capacitance is \opts{$2C$}{$4C$}{$\frac C4$}{$C$}}{B}
+\pr{The net charge of a charged capacitor (both plates together) is \opts{$Q$}{$CV$}{0}{$2Q$}}{C}
+\pr{For a coaxial cable, $C$ is proportional to \opts{$L^2$}{$\ln L$}{its length $L$}{$\frac1L$}}{C}
+\end{practice}

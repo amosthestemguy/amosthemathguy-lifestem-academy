@@ -1,0 +1,89 @@
+\input{exams/envsci/env}
+\topic{6.2}{Fossil Fuels}
+
+\begin{definitions}
+\defn{Fossil fuel}{Coal, oil or natural gas. It formed from living things that were buried long ago.}{}
+\defn{Combustion}{Burning: fuel joins with oxygen and gives off heat.}{}
+\defn{Turbine}{A wheel with blades. Moving steam, gas, water or wind turns it.}{}
+\defn{Efficiency}{The part of the energy put in that comes out in a useful form.}{}
+\defn{Hydraulic fracturing (fracking)}{Pumping water, sand and chemicals at high pressure into rock to free gas or oil.}{}
+\end{definitions}
+
+\key{Most power plants are the same machine: \textbf{heat makes steam, steam turns a turbine, the turbine turns a generator}. Only the source of the heat differs.}
+
+\skill{From fuel to electricity}
+\pic{\begin{tikzpicture}[scale=.92,every node/.style={font=\scriptsize}]
+\draw[navy,thick,fill=c4!12](0,0)rectangle(2.4,2.4);\node at (1.2,2.15){boiler};\fill[c0!70](.5,.15)..controls(.4,.7)and(.9,.6)..(.8,1.1)..controls(1.3,.8)and(1.1,.5)..(1.5,.9)..controls(1.9,.5)and(1.7,.2)..(1.8,.15)--cycle;\draw[c2,very thick](2.4,.5)--(1.9,.5)--(1.9,1.3)--(.5,1.3)--(.5,1.6)--(1.9,1.6)--(2.4,1.6);
+\draw[navy,thick,fill=black!12](.25,2.4)rectangle(.75,3.4);\draw[ar,side](.5,3.45)--(1.1,4);\node[anchor=west] at (1.15,4){smoke: \ce{CO2}, \ce{SO2}, \ce{NO_x}, ash};
+\draw[ar](-1.2,.5)--(0,.5);\node at (-.7,.8){fuel, air};
+\draw[c4,very thick,-Stealth](2.4,1.6)--(3.9,1.6);\node at (3.15,1.85){steam};
+\draw[navy,thick,fill=c7!35](3.9,1.25)--(5.4,.85)--(5.4,2.35)--(3.9,1.95)--cycle;\node at (4.65,1.6){turbine};\draw[navy,line width=2pt](5.4,1.6)--(6.2,1.6);
+\draw[navy,thick,fill=c6!30](6.2,1.1)rectangle(7.8,2.1);\node at (7,1.6){generator};\draw[ar](7.8,1.6)--(8.9,1.6);\node[anchor=west] at (8.9,1.6){electricity};
+\draw[c4,very thick](4.7,1.03)--(4.7,.5);\draw[navy,thick,fill=c2!25](3.9,-.4)rectangle(5.7,.5);\node at (4.8,.05){condenser};\draw[c2,very thick,-Stealth](3.9,0)--(3.1,0)--(3.1,.5)--(2.42,.5);\node at (3.1,-.25){water};
+\draw[c2,thick,-Stealth](8.2,-.2)--(5.7,-.2);\draw[c4,thick,-Stealth](5.7,.25)--(8.2,.25);\node[anchor=west] at (8.25,.03){cool water in, warm water out (river or tower)};\end{tikzpicture}}
+\bx{Follow the energy from coal to a lamp.}{
+Chemical energy in coal & Burning turns it into heat.\\
+Heat boils water into steam. & \\
+Steam turns the turbine. & Energy of motion\\
+The generator makes electricity. & A magnet and a coil turn past each other.\\
+The condenser cools steam to water. & The water goes around again. Much heat is lost here.}
+\ex{A plant burns fuel with 9000 MJ and makes 3150 MJ of electricity. Find its efficiency.}{
+\fs\dfrac{3150}{9000}\times100=35\% & Useful out over total in\\
+100\%-35\%=65\% & The rest leaves as waste heat.}
+\ex{A plant with efficiency 40\% must give 600 MJ of electricity. How much fuel energy does it need?}{
+600\div0.40=1500\un{MJ} & Output over efficiency}
+\bx{Write what goes in and what comes out when methane burns.}{
+\ce{CH4 + 2O2 -> CO2 + 2H2O} & Fuel and oxygen make carbon dioxide, water and heat.\\
+With too little oxygen, CO forms. & Carbon monoxide is a poison without smell.}
+
+\skill{Compare the fuels}
+\bfig[.42]{The bars show \ce{CO2} for each kWh of electricity. Compare coal and gas.}{
+Coal: about 1000 g & Coal is mostly carbon.\\ Gas: about 430 g & Less than half of coal\\
+Gas also gives far less sulfur and ash. & But methane that leaks before it burns traps much heat.}{\begin{tikzpicture}\begin{axis}[esb,width=5.6cm,height=4.1cm,ylabel={g \ce{CO2} per kWh},ymax=1200,xtick={1,2,3},xticklabels={coal,oil,gas},xmin=.4,xmax=3.6,bar width=16pt]\addplot[fill=black!45,draw=navy]coordinates{(1,1000)(2,800)(3,430)};\end{axis}\end{tikzpicture}}
+\ex{A home uses 10{,}000 kWh a year. How much less \ce{CO2} is made if its power comes from gas and not coal?}{
+1000-430=570\un{g} & Difference for each kWh\\
+570\times10{,}000=5{,}700{,}000\un{g} & \\ =5.7\un{tons} & One ton is 1{,}000{,}000 g.}
+
+\skill{Getting fuel out of the ground}
+\bfig[.46]{How does fracking work, and what can go wrong?}{
+1. Drill down, then sideways in shale. & Shale is tight rock. Gas cannot move through it.\\
+2. Pump in water, sand and chemicals. & The rock cracks. Sand holds the cracks open.\\
+3. Gas flows up. & It gives cheap fuel and jobs.\\
+Risks: leaks through a bad well wall; salty waste water & Much water is used. Waste pumped deep down has caused small earthquakes.}{\begin{tikzpicture}[scale=.78]\fill[c14!25](0,-4.4)rectangle(6,0);\fill[c2!40](0,-1)rectangle(6,-.55);\fill[black!45](0,-4)rectangle(6,-3);\node[lb] at (4.5,-.78){aquifer};\node[lb,white] at (1.1,-3.75){shale};\draw[navy,line width=2.6pt](1.5,.1)--(1.5,-3)..controls(1.5,-3.5)..(2.1,-3.5)--(5.6,-3.5);\foreach \x in {2.6,3.3,4,4.7,5.3}{\draw[c7,thick](\x,-3.4)--(\x+.12,-3.08)(\x,-3.6)--(\x-.1,-3.92);}\draw[navy](1.1,0)--(1.5,.9)--(1.9,0);\node[lb,anchor=west] at (1.9,.5){water, sand, chemicals down; gas up};\draw[Stealth-Stealth](.6,-.02)--(.6,-3);\node[lb,fill=c14!25] at (.65,-1.8){1--3 km};\end{tikzpicture}}
+\bx{(Exam style) A country wants to change from coal to gas. Give one gain, one risk and one better step for the climate.}{
+Gain: about half the \ce{CO2}, little sulfur & City air gets cleaner too.\\
+Risk: methane leaks & Methane warms far more than \ce{CO2} for each kg.\\
+Better for the climate: wind, sun, water or nuclear & These need lines, storage or long building times.}
+
+\fixes{Burning fossil fuel heats the planet and dirties the air}{
+Use waste heat for homes (cogeneration). & Homes must be near. Pipes are costly.\\
+Find and fix methane leaks with cameras. & Teams must check often. Saved gas pays for part of it.\\
+Move to wind and sun and help miners train for new work. & Towns lose tax and jobs at first. Training takes years.}
+\world{United Kingdom}{factory}{In 1882 a coal power station opened in London. In 1990 coal still made about two thirds of Britain's electricity. On 30 September 2024 the last coal plant closed. What took its place?}{Gas first, then wind, and also nuclear, sun, wood and power from near countries. The change took more than 30 years. New lines, wind farms at sea and help for old coal towns cost much money.}
+\storynote{In 1859 Edwin Drake drilled an oil well in Titusville, Pennsylvania. He set an iron pipe in the ground so that the hole did not fall in. Oil was at 21 m. It was sold for lamps, not for cars, which did not yet exist.}{Oil also becomes plastic, medicine and fertilizer. Finding other sources for these goods is part of the work ahead.}
+
+\begin{practice}
+\pr{What turns the turbine in a coal power plant?}{steam}
+\pr{What does the generator make?}{electricity}
+\pr{Which fossil fuel gives the most \ce{CO2} for each kWh?}{coal}
+\pr{Which gas is the main part of natural gas?}{methane}
+\pr{What are the two products when methane burns with plenty of oxygen?}{carbon dioxide and water}
+\pr{Fuel with 5000 MJ gives 1900 MJ of electricity. Find the efficiency.}{38\%}
+\pr{A plant has an efficiency of 30\%. How much fuel energy gives 900 MJ of electricity?}{3000 MJ}
+\pr{A plant takes in 2000 MJ at 45\% efficiency. How much energy is wasted?}{1100 MJ}
+\pr{Coal gives 1000 g \ce{CO2} per kWh. How many kg come from 250 kWh?}{250 kg}
+\pr{Why does a power plant need cool water?}{to turn the used steam back into water}
+\pr{Name one risk of fracking for water.}{leaks into groundwater, waste water, or heavy use of water}
+\pr{Name the use of waste heat from a power plant to warm buildings.}{cogeneration}
+\pr{In a coal plant, most of the energy in the fuel ends as \opts{sound}{waste heat}{electricity}{light}}{B}
+\pr{Which order is correct? \opts{boiler, turbine, generator}{boiler, generator, turbine}{generator, turbine, boiler}{turbine, boiler, generator}}{A}
+\pr{Sand is used in fracking to \opts{clean the gas}{cool the drill}{hold cracks open}{stop earthquakes}}{C}
+\pr{Changing from coal to natural gas lowers all of these at the power plant EXCEPT \opts{ash}{\ce{CO2} per kWh}{sulfur dioxide}{water vapor}}{D. Burning methane makes more water vapor.}
+\pr{A plant makes 2400 MJ of power from 6000 MJ of fuel. A new one makes 3300 MJ from the same fuel. The efficiency rose by \opts{9 percentage points}{15 percentage points}{37.5 percentage points}{55 percentage points}}{B. 40\% to 55\%}
+\pset{3}{Two plants each make 1000 kWh.\intab{lccc}{plant&fuel energy&\ce{CO2}&ash\\\midrule R&10{,}000 MJ&980 kg&40 kg\\ S&7200 MJ&410 kg&0 kg}}
+\pr{1000 kWh is 3600 MJ. The efficiency of S is \opts{28\%}{36\%}{50\%}{72\%}}{C. $3600\div7200$}
+\pr{Plant R most likely burns \opts{hydrogen}{natural gas}{uranium}{coal}}{D}
+\pr{Find the percent less \ce{CO2} from S than from R. \opts{28\%}{42\%}{58\%}{72\%}}{C. $570\div980$}
+\pr{A gas furnace burns with too little air in a closed room. The most urgent danger is \opts{nitrogen}{carbon monoxide}{radon}{ozone}}{B}
+\pr{Coal, oil and gas are nonrenewable because they \opts{form far more slowly than we use them}{come from under the ground}{cannot be burned twice in one plant}{give off \ce{CO2}}}{A}
+\end{practice}

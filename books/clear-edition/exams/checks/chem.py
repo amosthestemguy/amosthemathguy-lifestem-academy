@@ -39,7 +39,7 @@ def rxn(d,reac,prod):
     return sum(n*d[k] for k,n in prod.items())-sum(n*d[k] for k,n in reac.items())
 _txt='';_n=0;_file=''
 def use(f):
-    global _txt,_file;_file=f if '/' in f and f.endswith('.tex') else f'exams/chemistry/{f}.tex';_txt=open(_file).read().replace('{,}','').replace(' ','')
+    global _txt,_file;_file=f if '/' in f and f.endswith('.tex') else f'exams/chemistry/{f}.tex';_txt=open(_file).read().replace('{,}','').replace('\\,','').replace(' ','')
 def ck(x,*s):
     """x (computed) must round to each typed value s ('0.250', '1.2e-3') and s must be in the topic file"""
     global _n

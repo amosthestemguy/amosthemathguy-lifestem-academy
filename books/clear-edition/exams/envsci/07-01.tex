@@ -1,0 +1,86 @@
+\input{exams/envsci/env}
+\topic{7.1}{Air Pollutants and Smog}
+
+\begin{definitions}
+\defn{Primary pollutant}{It comes straight from a source, such as a tailpipe.}{}
+\defn{Secondary pollutant}{It forms in the air from primary pollutants.}{}
+\defn{Particulate matter (PM)}{Tiny solid bits or drops in the air. PM$_{2.5}$ is smaller than 2.5 millionths of a meter and goes deep into the lungs.}{}
+\defn{Volatile organic compounds (VOCs)}{Carbon compounds that turn into gas fast, such as gasoline vapor. Trees give off some too.}{}
+\defn{Photochemical smog}{Brown haze that forms when sunlight acts on \ce{NO_x} and VOCs. Its main harmful part is ozone.}{}
+\end{definitions}
+
+\key{Most outdoor air pollution begins with \textbf{burning}. Ask: did it come out of a pipe (primary), or did it form in the air (secondary)? Sunlight, heat, \ce{NO_x} and VOCs together make ozone.}
+
+\skill{Know the pollutants}
+\bx{Give the main source and harm of each: CO, \ce{SO2}, \ce{NO_x}, PM, lead.}{
+CO: burning with too little air & It blocks the blood from carrying oxygen.\\
+\ce{SO2}: burning coal & It hurts the lungs and makes acid rain.\\
+\ce{NO_x}: hot engines and power plants & It hurts the lungs, and makes smog and acid rain.\\
+PM: smoke, dust, diesel & It brings asthma, heart and lung disease.\\
+Lead: once in gasoline, now smelters and old paint & It harms the brain, most of all in children.}
+\bx{Sort as primary or secondary: CO, ozone, \ce{SO2}, sulfuric acid, soot.}{
+Primary: CO, \ce{SO2}, soot & They leave the pipe in this form.\\
+Secondary: ozone, sulfuric acid & They form in the air.}
+\bx{Ozone is good in one place and bad in another. Explain.}{
+High in the stratosphere it shields us. & It absorbs ultraviolet light.\\
+Near the ground it hurts lungs and leaves. & It is a pollutant there.}
+\bx{The U.S. Clean Air Act (1970) names six common pollutants. Which?}{
+CO, lead, \ce{NO2}, ozone, PM, \ce{SO2} & The Environmental Protection Agency (EPA) sets limits for each.}
+
+\skill{Photochemical smog}
+\pic{\begin{tikzpicture}[every node/.style={font=\scriptsize}]\node[bx] (a) at (0,0) {cars, trucks,\\power plants};\node[bx] (b) at (3.4,.6) {\ce{NO_x}};\node[bx] (c) at (3.4,-.6) {VOCs};\node[bx,fill=c7!30] (d) at (7,0) {sunlight and heat\\act on the mix};\node[bx,fill=c4!18] (e) at (10.8,0) {ozone and\\other smog gases};\draw[ar](a)--(b);\draw[ar](a)--(c);\draw[ar](b)--(d);\draw[ar](c)--(d);\draw[ar](d)--(e);\node at (3.4,-1.2){(also from fuel, paint, trees)};\end{tikzpicture}}
+\bx{In sunlight, \ce{NO2} gives off an oxygen atom. How does this make ozone?}{
+\ce{NO2 ->[sunlight] NO + O} & Light breaks the molecule.\\
+\ce{O + O2 -> O3} & The atom joins oxygen gas.\\
+VOCs take the NO away. & Without them, NO would turn the ozone back into oxygen.}
+\bfig[.44]{Explain the order of the peaks on a sunny day in a city.}{
+7:00--8:00: \ce{NO_x} peaks & People drive to work.\\
+13:00--15:00: ozone peaks & The Sun is strong. The reaction takes hours.\\
+At night ozone falls. & There is no light to make more.}{\begin{tikzpicture}\begin{axis}[es,width=6.1cm,height=4.3cm,xlabel={hour of the day},ylabel={amount (ppb)},xmin=0,xmax=24,ymax=120,xtick={0,6,12,18,24}]\addplot[c0,smooth]coordinates{(0,20)(4,24)(6,58)(7.5,82)(10,42)(13,18)(17,30)(20,32)(24,21)};\addplot[c13,dashed,smooth]coordinates{(0,16)(5,8)(8,16)(11,62)(14,96)(17,68)(20,32)(24,17)};\node[font=\scriptsize,c0] at (axis cs:4.4,78){\ce{NO_x}};\node[font=\scriptsize,c13] at (axis cs:17.6,96){ozone};\end{axis}\end{tikzpicture}}
+\bx{On which day will ozone be highest: a cold gray Sunday, or a hot sunny Tuesday with no wind?}{
+The hot, sunny Tuesday & More light, more heat, more traffic, and no wind to carry it off}
+\bx{Smog in old London was different. How?}{
+It was gray smog from coal: soot and \ce{SO2}. & It is called industrial smog. It is worst in cold, wet, still weather.\\
+Los Angeles had brown, photochemical smog. & It is worst in warm sun.}
+
+\skill{Calculate}
+\ex{PM$_{2.5}$ in a city falls from 60 to 21 micrograms per m$^3$. Find the percent decrease.}{
+\fs\dfrac{60-21}{60}\times100=65\% & Change over the start}
+\ex{A person breathes 15 m$^3$ of air a day with 40 micrograms of PM$_{2.5}$ per m$^3$. How much is breathed in 30 days, in mg?}{
+15\times40=600 & Micrograms each day\\ 600\times30=18{,}000 & Micrograms in 30 days\\ 18{,}000\div1000=18\un{mg} & 1 mg is 1000 micrograms.}
+\bx{(Exam style) Propose one way to lower ozone in a sunny city. Say how it works and give a drawback.}{
+Run clean electric buses in place of old diesel ones. & Less \ce{NO_x} means less ozone forms.\\
+Drawback: high price of buses and chargers & }
+
+\fixes{City air makes people sick}{
+Take lead out of gasoline and sulfur out of diesel. & Refineries had to be rebuilt. Fuel cost a little more.\\
+Fill cars in the evening; use a cap that traps vapor. & People must change habits. Pumps must be refitted.\\
+Close school streets to cars at drop-off. & Parents must walk the last part.}
+\world{Beijing, China}{cityscape}{In 2013 PM$_{2.5}$ in Beijing averaged about 90 micrograms per m$^3$. By 2021 it was about 33. The city had closed coal boilers, moved factories and set strict rules for cars. Find the percent change.}{$(33-90)\div90\approx-63\%$. Some factories moved to other provinces, some workers lost jobs, and some homes were cold in the first winter without coal. Lives were saved, and the work goes on.}
+\storynote{Clair Patterson set out to find the age of rocks in the 1940s and 1950s. Lead was everywhere, even in his laboratory. He showed that it came mostly from gasoline. Oil companies fought him, but he went on.}{The United States ended leaded gasoline for cars by 1996. In 2021 the last country, Algeria, stopped selling it for cars. Lead in the blood of children has fallen by more than 90\% in the United States.}
+
+\begin{practice}
+\pr{Is carbon monoxide a primary or a secondary pollutant?}{primary}
+\pr{Is ozone near the ground a primary or a secondary pollutant?}{secondary}
+\pr{Name the two groups of gases that make ozone in sunlight.}{\ce{NO_x} and VOCs}
+\pr{Which fuel is the main source of sulfur dioxide?}{coal}
+\pr{What does PM stand for?}{particulate matter}
+\pr{Which pollutant harms the brain of children: lead or ozone?}{lead}
+\pr{What U.S. law of 1970 sets limits for common air pollutants?}{the Clean Air Act}
+\pr{PM falls from 50 to 35 units. Find the percent decrease.}{30\%}
+\pr{Air has 25 micrograms of PM per m$^3$. How many are in 12 m$^3$?}{300 micrograms}
+\pr{At about what time of day does city ozone peak: 7 a.m., 2 p.m. or 11 p.m.?}{2 p.m.}
+\pr{Name one natural source of VOCs.}{trees}
+\pr{Why does ozone fall at night?}{No sunlight to make it, and NO breaks it down.}
+\pr{Which set of conditions makes the most photochemical smog? \opts{hot, sunny, still, heavy traffic}{rainy, windy, heavy traffic}{cold, sunny, windy, no traffic}{cold, cloudy, windy, light traffic}}{A}
+\pr{Which is a secondary pollutant? \opts{soot}{sulfuric acid}{carbon monoxide}{lead}}{B}
+\pr{Gray smog of soot and \ce{SO2} comes mostly from \opts{paint}{nuclear plants}{burning coal}{trees}}{C}
+\pr{Carbon monoxide is dangerous because it \opts{has a strong smell that burns}{turns to lead}{makes skin cancer}{keeps blood from carrying oxygen}}{D}
+\pset{3}{Readings on one sunny day (ppb):\intab{lcccccc}{hour&6&8&11&14&17&20\\\midrule \ce{NO_x}&50&80&35&18&28&30\\ ozone&10&15&60&95&70&30}}
+\pr{\ce{NO_x} is highest at 8 because of \opts{strong sunlight}{night cooling}{morning traffic}{lunch}}{C}
+\pr{Ozone rises between 8 and 14 because \opts{cars give off ozone}{sunlight acts on \ce{NO_x} and VOCs}{ozone falls from the stratosphere at noon}{the wind stops}}{B}
+\pr{By what factor did ozone rise from hour 8 to hour 14? \opts{about 80}{about 0.16}{about 1.2}{about 6.3}}{D. $95\div15$}
+\pr{Which step lowers both CO and \ce{NO_x} in a city? \opts{more people on electric trains}{taller chimneys}{selling more fuel at noon}{more shade trees that give off VOCs}}{A}
+\pr{PM$_{2.5}$ is more harmful than PM$_{10}$ mostly because it \opts{goes deeper into the lungs}{is always lead}{falls to the ground at once}{is heavier}}{A}
+\pr{Lead in the air fell greatly in the United States after 1980 mostly because \opts{people drove less}{rain washed it out}{coal was banned}{lead was removed from gasoline}}{D}
+\end{practice}

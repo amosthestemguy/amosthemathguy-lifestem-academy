@@ -167,7 +167,7 @@ def norm(m=0,s=1,shade=(),lab='',ticks=None,w=5.4,h=1.9,text='',R=3.4,dec='4z',d
     for t in (ticks if ticks is not None else [m+i*s for i in range(-3,4)]):
         z=(t-m)/s;o+=f'\\draw[side]({(z+R)*k:.3f},.05)--({(z+R)*k:.3f},-.05) node[below=1pt,font=\\scriptsize,black]{{${show(t,dec)}$}};'
     if text:o+=f'\\node[font=\\scriptsize,align=center] at {text};'
-    if lab:o+=f'\\node[font=\\scriptsize] at ({w/2},-.55) {{{lab}}};'
+    if lab:o+=f'\\node[font=\\scriptsize] at ({w/2},-.72) {{{lab}}};'
     return '\\begin{tikzpicture}'+o+'\\end{tikzpicture}'
 def curves(L,lo=-4,hi=4,w=5.4,h=2,lab='',step=1):
     """L: (kind, parameter, colour, name, where)"""

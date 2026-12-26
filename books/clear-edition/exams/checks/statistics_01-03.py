@@ -27,7 +27,7 @@ B2=bins(w,10,5,10)
 rf=[.10,.25,.35,.20,.10]
 chk(.2+.1,'2','0.30')
 chk(.3*80,'','24')
-# picture or table drawn from the data: hist(0,10,rf,.4,.1,'Length (cm)','Relative frequency')
+# picture or table drawn from the data: hist(0,10,rf,.4,.1,'Length (cm)','Rel. frequency',w=4)
 chk(8/12,'2','0.67')
 p=[0,1,1,1,2,2,3,3,5,8,0,1]
 # picture or table drawn from the data: dot(p,0,8,1,'Pets')

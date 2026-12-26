@@ -1,0 +1,86 @@
+\input{exams/biology/bio}
+\topic{10.4}{Evidence for Common Ancestry}
+
+\begin{definitions}
+\defn{Common ancestor}{An older group from which two or more later groups come.}{}
+\defn{Homologous structures}{Parts with the same basic plan, from a common ancestor, even if they do different work.}{}
+\defn{Analogous structures}{Parts that do the same work but have a different plan.}{}
+\defn{Vestigial structure}{A small part that has lost most or all of its old work.}{}
+\defn{Half-life}{The time in which half of a radioactive substance changes.}{}
+\end{definitions}
+
+\key{Biologists compare fossils, bodies, embryos, DNA and places. When different kinds of evidence point to the same family tree, the case is strong.}
+
+\skill{Fossils and their age}
+\bfig[.42]{Layers of rock hold fossils A to D. Order them by age. Find a limit for the age of B.}{
+Lowest is oldest: D, C, B, A & Lower layers were laid down first. This gives \emph{relative} age.\\
+Ash layers can be dated by radioactivity. & This gives \emph{absolute} age.\\
+B lies between the ash layers: 50 to 66 million years by this method & The exam expects you to read numbers in this way.}{\begin{tikzpicture}[scale=.86]
+\foreach \y/\h/\c in {0/.8/c7!45,.8/.8/c0!25,1.6/.25/side!50,1.85/.8/c7!20,2.65/.25/side!50,2.9/.7/c6!20}\draw[thick,navy,fill=\c](0,\y)rectangle(3,\y+\h);\foreach \y/\t in {.4/D,1.2/C,2.25/B,3.25/A}\node[draw,thick,circle,fill=white,inner sep=1.5pt,font=\scriptsize] at (1.5,\y){\t};\node[lb,right] at (3.1,2.78){ash, 50};\node[lb,right] at (3.1,1.72){ash, 66};\node[lb,right] at (3.1,2.25){(million years)};\end{tikzpicture}}
+\bx{Carbon-14 has a half-life of about 5700 years. A piece of wood has $\frac18$ of its carbon-14 left. How old is it?}{
+$1\to\frac12\to\frac14\to\frac18$: 3 half-lives & Halve until you reach $\frac18$.\\
+$3\times5700=17{,}100$ years & Carbon-14 works only for things less than about 50{,}000 years old. Older rocks need other elements.}
+\bx{What is a \emph{transitional} fossil? Give one.}{
+It has traits of an older group and of a later group. & \\
+\emph{Archaeopteryx}: feathers and wings, with teeth, claws and a long bony tail & Between reptile-like and bird forms}
+
+\skill{Bodies}
+\pic{\begin{tikzpicture}[scale=.86,b/.style={line cap=round}]
+\foreach \x/\t/\u/\l/\w in {0/human arm/1.1/1/.5,3.3/bat wing/.9/1.3/.35,6.6/whale flipper/.55/.5/.6,9.9/cat leg/.9/.9/.45}{\node[lb] at (\x,-3.4){\t};
+\draw[b,line width=6pt,c2!75](\x,0)--(\x,-\u);\draw[b,line width=3.2pt,c4!75](\x-.1,-\u-.18)--(\x-.1,-\u-\l);\draw[b,line width=3.2pt,c4!75](\x+.1,-\u-.18)--(\x+.1,-\u-\l);\draw[b,line width=5pt,c7](\x-.14,-\u-\l-.18)--(\x+.14,-\u-\l-.18);\foreach \k in {-2,...,2}\draw[b,line width=1.8pt,c6](\x+\k*.1,-\u-\l-.35)--({\x+\k*\w*.42},{-\u-\l-.75-\w*.7+.09*abs(\k)});}
+\node[lb,right](a) at (11.2,-.3){upper bone};\draw[ld](a)--(10.05,-.4);\node[lb,right](b) at (11.2,-1.2){two bones};\draw[ld](b)--(10.1,-1.35);\node[lb,right](c) at (11.2,-2){wrist};\draw[ld](c)--(10.15,-2);\node[lb,right](d) at (11.2,-2.7){fingers};\draw[ld](d)--(10.25,-2.55);\end{tikzpicture}}
+\bx{Use the picture. Are these limbs homologous or analogous? What about a bat's wing and a butterfly's wing?}{
+Homologous & One bone, two bones, wrist, five fingers. Same plan, different work\\
+Bat and butterfly wings: analogous & Both fly, but one has bones and the other has none.\\
+\emph{Convergent evolution} & Like surroundings led to like shapes in groups that are not close.}
+\bx{Give three vestigial structures.}{
+Hip bones deep in a whale & It has no back legs.\\
+Tiny leg bones in some snakes & \\
+Eyes that cannot see in cave fish & Vestigial does not always mean useless.}
+\bx{Early embryos of fish, chickens and people all have pouches at the throat and a tail. What is this taken to show?}{
+A shared plan of growth from a common ancestor & The pouches become gills in fish, and parts of the ear and throat in people.}
+
+\skill{Molecules}
+\bx{Hemoglobin's beta chain has 146 amino acids. Differences from the human chain: gorilla 1, rhesus monkey 8, mouse 27, chicken 45. Which is closest to human? Find the percent that is the same in the mouse.}{
+Gorilla: only 1 difference & Fewer differences: a more recent common ancestor\\
+$146-27=119$ the same & \\
+$119\div146\approx82\%$ & This order agrees with the evidence from bones.}
+\bx{A gene changes at about 2 bases in each million years. Two species differ at 24 bases. How long ago did they part, by this \emph{molecular clock}?}{
+Each line changes: $2+2=4$ per million years & Both lines collect changes.\\
+$24\div4=6$ million years & An estimate. It rests on a steady rate and is checked against fossils.}
+\bx{All living things use DNA, RNA, ribosomes and nearly the same genetic code. What do biologists conclude?}{
+All life shares a common ancestor. & Eukaryotes also share membrane-bound organelles, linear chromosomes and genes with introns.}
+
+\skill{Places, and change we can watch}
+\bx{The Gal\'apagos finches look most like finches from South America, the nearest mainland. Why does this count as evidence?}{
+A few birds came from there and changed. & \emph{Biogeography}\\
+If islands got birds only to suit their climate, they would look like birds of other dry islands far away. & }
+\bx{(Exam style) A scientist finds the same rare virus DNA at the same place in the genome of two species. Why is this strong evidence of common ancestry?}{
+A virus can join DNA at millions of places. & The same place twice by chance is very unlikely.\\
+It joined once, in a common ancestor. & Both species inherited it.}
+
+\world{Nunavut, Canada}{mountain}{In 2004 scientists found \emph{Tiktaalik}, a fossil fish with scales and fins, but also a neck and strong bones in its fins. They had looked in rock of a chosen age. Why there?}{Older rock had only fish, and younger rock had four-legged animals. They looked at an age between the two and in rock from shallow streams. The find matched the prediction.}
+\storynote{In 1861, two years after Darwin's book, workers in a stone quarry in Bavaria, Germany, found the first skeleton of \emph{Archaeopteryx}, with the marks of its feathers.}{Doctors compare the DNA of viruses in the same way, to find where an outbreak began.}
+
+\begin{practice}
+\pr{Which layer of rock is usually the oldest?}{the lowest}
+\pr{A sample has $\frac14$ of its carbon-14. How many half-lives have passed?}{2}
+\pr{A half-life is 5700 years. How old is a sample with $\frac14$ left?}{11{,}400 years}
+\pr{What fraction is left after 5 half-lives?}{$\frac1{32}$}
+\pr{A whale's flipper and a human arm: homologous or analogous?}{homologous}
+\pr{A bird's wing and an insect's wing: homologous or analogous?}{analogous}
+\pr{What do we call a part that has lost its old work?}{vestigial}
+\pr{Species A and B differ in 3 amino acids, A and C in 20. Which is closer to A?}{B}
+\pr{A chain has 104 amino acids and 10 differ. What percent is the same?}{about 90\%}
+\pr{Unrelated groups become alike in like surroundings. What is this called?}{convergent evolution}
+\pr{Two lines each change 3 bases per million years. They differ by 30. Estimate the time.}{5 million years}
+\pr{What do we call the study of where species live?}{biogeography}
+\pr{Which is the best evidence that two species are close relatives? \opts{the same color}{the same size}{very similar DNA sequences}{the same food}}{C}
+\pr{Sharks and dolphins have like shapes because they \opts{are both fish}{share a recent common ancestor}{have the same bones}{both swim fast in water}}{D}
+\pr{A fossil lies between ash dated 30 and ash dated 40 million years. By this method its age is \opts{between 30 and 40}{less than 30}{more than 40}{exactly 35}}{A}
+\pr{Whales have small hip bones. The best explanation is that their ancestors \opts{could fly}{had back legs}{had no bones}{were fish}}{B}
+\pr{Ribosomes are found in \opts{viruses}{animals only}{all cells}{eukaryotes only}}{C. This points to common ancestry.}
+\pr{Why can carbon-14 not date a very old rock? \opts{Almost none of it is left.}{It is found only in metals.}{Rocks were never radioactive.}{Its half-life changes each year.}}{A}
+\pr{Which pair is homologous? \opts{a bee's wing and a bird's wing}{a bat's wing and a cat's front leg}{a fish's fin and a squid's fin}{a cactus spine and a hedgehog spine}}{B}
+\pr{Which trait is shared by all eukaryotes? \opts{chloroplasts}{cell walls}{a backbone}{membrane-bound organelles}}{D}
+\end{practice}

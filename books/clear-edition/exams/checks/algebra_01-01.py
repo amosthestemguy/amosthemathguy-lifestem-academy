@@ -7,7 +7,6 @@ irr=lambda s:val(s).is_rational is False
 P('Name every set that contains 0: whole, integer, rational, irrational, real.','whole, integer, rational, real','hand')
 P(r'Name every set that contains $-\frac34$: whole, integer, rational, irrational, real.','rational, real','hand')
 P(r'Rational or irrational? \; $\sqrt{81}$','rational; it is 9',sqrt(81)==9)
-P(r'Rational or irrational? \; $\sqrt{27}$',r'irrational; it is $3\sqrt3$',sqrt(27)==3*sqrt(3))
 P(r'Rational or irrational? \; $\sqrt[3]{-64}$',r'rational; it is $-4$',(-4)**3==-64)
 P('Write 0.85 as a fraction in lowest terms.',r'$\frac{17}{20}$',Rational(85,100))
 P(r'Write $0.555\ldots$ as a fraction.',r'$\frac59$',Rational(5,9))
@@ -25,5 +24,4 @@ M('Which statement is true?','Every integer is a rational number.',['Every ratio
 M('Which number is an integer but not a whole number?','$-8$',['0','$-0.8$','8'],lambda s:val(s).is_integer is True and val(s)<0)
 M(r'Which number is between $\frac13$ and $\frac25$?',r'$\frac38$',[r'$\frac12$',r'$\frac{3}{10}$',r'$\frac{1}{4}$'],lambda s:Rational(1,3)<val(s)<Rational(2,5))
 M(r'If $p$ and $q$ are both irrational, which statement is always true?','None of the others is always true.',['$p+q$ is irrational.','$pq$ is irrational.','$pq$ is rational.'],'hand',r'$\sqrt2+(-\sqrt2)=0$ and $\sqrt2\cdot\sqrt2=2$ are rational; $\sqrt2\cdot\sqrt3$ is irrational')
-M(r'Which list is in order, least first?',r'$-\sqrt6,\ -2.4,\ 2.4,\ \sqrt6$',[r'$-2.4,\ -\sqrt6,\ 2.4,\ \sqrt6$',r'$-\sqrt6,\ -2.4,\ \sqrt6,\ 2.4$',r'$2.4,\ -2.4,\ \sqrt6,\ -\sqrt6$'],bool(-sqrt(6)<-2.4 and 2.4<sqrt(6)))
 finish('exams/algebra/01-01.tex',11)

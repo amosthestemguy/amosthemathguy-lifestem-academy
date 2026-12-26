@@ -12,3 +12,4 @@ def c(got,want,txt):
             z=len(m)-len(m.rstrip('0'));tol=max(.51 if abs(got-round(got))>1e-9 else 1e-6,0.0) if z==0 else .51*10**max(0,z-1) if z>2 else .51
     else:tol=1e-6*max(1,abs(want))
     assert abs(got-want)<=tol*1.0001+1e-12*abs(want),(got,want,txt)
+from numpy import polyfit

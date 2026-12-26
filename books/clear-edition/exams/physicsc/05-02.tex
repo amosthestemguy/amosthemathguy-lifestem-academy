@@ -1,0 +1,94 @@
+\input{exams/physicsc/pc}
+\topic{5.2}{Torque}
+
+\begin{definitions}
+\defn{Torque}{$\V\tau=\V r\times\V F$: how strongly a force turns an object about an axis, in N\,m.}{}
+\defn{Lever arm}{$r_\perp$: the shortest distance from the axis to the line along which the force acts.}{}
+\defn{Line of action}{The line through the point where the force acts, in the direction of the force.}{}
+\end{definitions}
+
+\key{The size of a torque is $\tau=rF\sin\theta=r_\perp F=rF_\perp$, where $\theta$ is the angle between $\V r$ and $\V F$. Counterclockwise is positive and clockwise is negative. A force that points through the axis gives no torque.}
+
+\skill{Find one torque}
+\fx{A 40~N force pulls on the end of a 0.30~m wrench, at $60^\circ$ to the wrench. Find the torque in three ways.}{
+\tau=rF\sin\theta & \dr $\V r$ goes from the axis to the point of the force.\\
+=0.30(40)(0.866)=10\un{N\,m} & \lw \nm\\
+F_\perp=40\sin60^\circ=34.6\un{N} & Second way: the part of $F$ at $90^\circ$\\
+0.30(34.6)=10\un{N\,m} & \\
+r_\perp=0.30\sin60^\circ=0.26\un{m} & Third way: the lever arm\\
+0.26(40)=10\un{N\,m} & \ck All agree. At $\theta=0$ the torque is 0.}{\begin{tikzpicture}[scale=.95]\draw[bk](0,-.12)rectangle(3,.12);\draw[bk,fill=white](0,0)circle(.25);\fill[navy](0,0)circle(.05);\draw[F](3,0)--++(120:1.5)node[lb,above]{40 N};\draw[ld](2.45,.12)arc(180:120:.5);\node[lb] at (2.35,.5){$60^\circ$};\draw[dm](0,-.4)--(3,-.4);\node[lb] at (1.5,-.62){0.30 m};\end{tikzpicture}}
+%! 10 ~~ 12*sin(pi/3); 34.6 ~ 40*sin(pi/3); 0.26 ~ .3*sin(pi/3)
+\ex{A door is 0.80~m wide. You push with 20~N at $90^\circ$, at the edge or at 0.20~m from the hinge. Compare the torques.}{
+\tau_1=0.80(20)=16\un{N\,m} & At the edge\\
+\tau_2=0.20(20)=4.0\un{N\,m} & Near the hinge: one fourth. This is why handles are far from hinges.}
+%! 16 ~ 16; 4.0 ~ 4
+
+\skill{Net torque}
+\fx{A disk has two forces: 15~N at radius 0.40~m, clockwise, and 25~N at radius 0.20~m, counterclockwise. Find the net torque.}{
+\tau_1=-0.40(15)=-6.0 & Clockwise: negative\\
+\tau_2=+0.20(25)=+5.0 & Counterclockwise: positive\\
+\tau\inb{net}=-1.0\un{N\,m} & Clockwise. The smaller force wins, because it has the longer arm.}{\begin{tikzpicture}[scale=.8]\draw[bk](0,0)circle(1.4);\draw[ln](0,0)circle(.7);\fill[navy](0,0)circle(.05);\draw[F](1.4,0)--(1.4,-1.1)node[lb,right]{15 N};\draw[F](.7,0)--(.7,1.5)node[lb,above]{25 N};\end{tikzpicture}}
+%! -1.0 ~ -6+5
+\fx{A uniform 4.0~kg board, 3.0~m long, is hinged at its left end and held level. Find the torque of its weight about the hinge.}{
+r=1.5\un{m} & The weight acts at the center of mass.\\
+\tau=-r\,mg & Clockwise\\
+=-1.5(40)=-60\un{N\,m} & }{\begin{tikzpicture}[scale=.85]\draw[bk](0,0)rectangle(3.6,.22);\draw[bk,fill=white](0,.11)circle(.14);\draw[F](1.8,.11)--(1.8,-1)node[lb,right]{$mg$};\draw[dm](0,.5)--(1.8,.5);\node[lb] at (.9,.75){1.5 m};\end{tikzpicture}}
+%! -60 ~ -60
+\ex{The board is let go. Find the torque of its weight when it makes an angle $\phi$ below the horizontal.}{
+\tau=-\frac L2mg\cos\phi & The lever arm is the horizontal distance, $\frac L2\cos\phi$.\\
+\phi=90^\circ:\ \tau=0 & \ck It hangs straight down. The line of the weight goes through the hinge.}
+
+\ex{A rope pulls with 60~N on the top of a 5.0~m pole that stands on a hinge. The rope makes $53^\circ$ with the pole ($\sin53^\circ=0.80$). Find the torque about the foot.}{
+\tau=rF\sin\theta=5.0(60)(0.80)=240\un{N\,m} & Only the part at $90^\circ$ to the pole turns it.\\
+60\cos53^\circ=36\un{N} & This part pushes down along the pole, through the hinge.}
+%! 240 ~ 240; 36 ~ 36
+
+\skill{Torque as a cross product}
+\ex{$\V r=2\ih+3\jh$ (m) and $\V F=4\ih-5\jh$ (N). Find the torque about the origin.}{
+\V\tau=\V r\times\V F=(xF_y-yF_x)\kh & For vectors in the plane\\
+=\left[2(-5)-3(4)\right]\kh & \\
+=-22\,\kh\un{N\,m} & $-\kh$: clockwise}
+%! -22 ~ -10-12
+\ex{Use the right-hand rule: $\V r$ points right and $\V F$ points up. Which way is $\V\tau$?}{
+\ih\times\jh=\kh & Point the fingers along $\V r$. Turn them toward $\V F$.\\
+\V\tau\text{ is out of the page} & The thumb shows it: counterclockwise.}
+
+\skill{Torque from a spread-out force}
+\fx{Water pushes on a gate of length $L$, hinged at the top. The force on each meter is $w=cy$, with $y$ measured down from the hinge. Find the total torque.}{
+dF=cy\,dy & Force on a thin strip\\
+d\tau=y\,dF=cy^2dy & Lever arm $y$\\
+\tau=\int_0^Lcy^2dy=\frac{cL^3}{3} & \\
+F=\frac{cL^2}{2},\ \frac\tau F=\frac{2L}{3} & \ck The push acts as if at $\frac23L$, nearer the deep end.}{\begin{tikzpicture}[scale=.85]\draw[bk](-.1,0)rectangle(.1,-2.5);\fill[navy](0,0)circle(.07);\foreach\y in {.5,1,1.5,2,2.5}{\draw[F](-.15-.55*\y,-\y)--(-.13,-\y);}\draw[dm](.45,0)--(.45,-1.5);\node[lb,right] at (.5,-.75){$y$};\end{tikzpicture}}
+%! c,y,L=symbols('c y L',positive=True); assert simplify(integrate(c*y**2,(y,0,L))/integrate(c*y,(y,0,L))-2*L/3)==0
+\wx{(Exam style) Two forces of 10~N act on a rod in opposite directions, at its two ends. The net force is 0. Can the rod start to turn?}{
+Yes. Both forces turn it the same way. & The torques add: $\frac L2F+\frac L2F=FL$.\\
+The center of mass stays at rest. & Net force is 0.\\
+Such a pair of forces is called a couple. & Its torque is the same about every axis.}
+
+\world{Bicycle repair, Amsterdam}{person-biking}{A 65~kg rider stands on a pedal. The crank is 0.17~m long. Find the greatest torque and the torque when the crank is $30^\circ$ from the vertical.}{Level crank: $\tau=0.17(650)=110$ N\,m. At $30^\circ$: the arm is $0.17\sin30^\circ$, so $\tau=55$ N\,m.}
+%! 110 ~~ 110.4; 55 ~~ 55.25
+\storynote{Archimedes of Syracuse wrote the law of the lever more than 2200 years ago: weights balance at distances that are in the opposite ratio to the weights.}{A torque wrench clicks when the torque on a bolt reaches the value the maker asks for.}
+
+\begin{practice}
+\pr{Find the torque of a 50~N force at $90^\circ$ to a 0.20~m handle.}{10~N\,m}
+\prx{Find it if the force makes $30^\circ$ with the handle.}{5.0~N\,m}
+\pr{A 30~N force has a lever arm of 0.15~m. Find $\tau$.}{4.5~N\,m}
+\pr{A bolt needs 60~N\,m. The wrench is 0.40~m long. Find the least force.}{150~N}
+\pr{$\V r=3\ih$ m and $\V F=4\jh$ N. Find $\V\tau$.}{$12\kh$ N\,m}
+\pr{$\V r=\ih+2\jh$ and $\V F=3\ih+\jh$. Find $\V\tau$.}{$-5\kh$ N\,m}
+\pr{$+12$ N\,m and $-7$ N\,m act on a wheel, and a 10~N force clockwise at 0.30~m. Find the net torque.}{$+2.0$ N\,m}
+\pr{A 2.0~kg uniform rod, 1.2~m long, is held level by a hinge at one end. Find the torque of its weight.}{12~N\,m}
+\pr{A 5.0~kg ball hangs from the end of a 2.0~m arm that points $60^\circ$ above the horizontal. Find the torque of the ball's weight about the lower end of the arm.}{50~N\,m}
+\pr{A pendulum of length $L$ and mass $m$ is at angle $\theta$ from the vertical. Find the torque of gravity about the top.}{$-mgL\sin\theta$}
+\pr{A force of $w$ newtons on each meter acts at $90^\circ$ along a rod of length $L$, hinged at one end. Find the torque.}{$\frac{wL^2}{2}$}
+%! 10 ~ 10; 5.0 ~ 5; 4.5 ~ 4.5; 150 ~ 150; 12 ~ 12; -5 ~ 1-6; 2.0 ~ 12-7-3; 12 ~ .6*20; 50 ~ 50*2*.5
+\pr{A force acts on a door along the line toward the hinge. Its torque is \opts{the largest possible}{0}{negative}{$rF$}}{B}
+\pr{Torque and work have the same basic unit. They differ because \opts{torque is a vector and work is a scalar}{they are the same quantity}{work needs a rotation}{torque has no direction}}{A}
+\pr{A seesaw has a 30~kg child 2.0~m from the center. A 40~kg child balances it at \opts{1.0~m}{2.0~m}{2.7~m}{1.5~m}}{D. $30(2.0)=40x$.}
+\pr{Doubling both the length of a wrench and the force makes the torque \opts{the same}{8 times as great}{4 times as great}{2 times as great}}{C}
+\pr{A 10~N force acts at the end of a 0.5~m rod. Which torque is not possible? \opts{6~N\,m}{0}{3~N\,m}{5~N\,m}}{A. The greatest is $rF=5$.}
+\pr{A clockwise torque in the plane of the page points \opts{out of the page}{down the page}{to the right}{into the page}}{D}
+\pr{The weight of a uniform rod turns it as if all the weight acted at \opts{$\frac23$ of its length}{its center}{the hinge}{its far end}}{B}
+\pr{Two equal and opposite forces $F$ act a distance $d$ apart. The net torque about any axis is \opts{$\frac{Fd}{2}$}{$2Fd$}{$Fd$}{0}}{C}
+\pr{The angle between $\V r$ and $\V F$ grows from $90^\circ$ to $150^\circ$. The torque \opts{falls to half}{does not change}{doubles}{falls to 0}}{A. $\sin150^\circ=\frac12$.}
+\end{practice}

@@ -3,8 +3,8 @@
 from _apstat import *
 topic('exams/statistics/05-04.tex')
 # picture or table drawn from the data: norm(50,4,(),'Height (cm)',[38,42,46,50,54,58,62],w=5)
-# picture or table drawn from the data: curves([('n',(0,1),'navy','P',(1.0,.36)),('n',(0,2),'orange','Q',(3.2,.13))],-5,5,w=4.8,h=2)
-# picture or table drawn from the data: norm(50,4,((42,58),),'Height (cm)',[38,42,46,50,54,58,62],w=5,text='95\\%')
+# picture or table drawn from the data: curves([('n',(0,1),'navy','P','(3.05,1.6)'),('n',(0,2),'orange','Q','(3.75,.75)')],-5,5,w=4.8,h=2)
+# picture or table drawn from the data: norm(50,4,((42,58),),'Height (cm)',[38,42,46,50,54,58,62],w=5,text='(2.5,.75) {95\\%}')
 chk(16,'','16')
 # picture or table drawn from the data: norm(50,4,((54,70),),'Height (cm)',[38,42,46,50,54,58,62],w=5)
 chk(2.5,'1','2.5')

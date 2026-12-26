@@ -1,0 +1,105 @@
+T 6.2 | Angular Momentum
+D Angular momentum ($L$) | How much turning motion an object has: $L=I\omega$, in kg$\cdot$m$^2$/s.
+D Angular impulse | Torque times the time it acts. It equals the change in angular momentum.
+D Conserved | $L$ of a system stays the same when no net external torque acts on it.
+KEY $$L=I\omega\qquad L=mvr\sin\theta\ \text{(one small object)}\qquad \tau\,\Delta t=\Delta L$$ With no net external torque, $I_1\omega_1=I_2\omega_2$. If $I$ gets smaller, $\omega$ gets larger.
+S Find angular momentum
+E A disk with $I=0.20$ [kg·m^2] turns at 15 [rad/s]. Find its angular momentum.
+ k I=0.20 [kg·m^2],\ \omega=15 [rad/s] |
+ l L=I\omega | Like $p=mv$
+ n L=(0.20)(15)=3.0 [kg·m^2/s] | Counterclockwise is positive.
+ c [kg·m^2/s]=[N·m·s] | Torque times time has the same unit.
+= .2*15 = 3.0
+E A 2.0 [kg] ball moves at 3.0 [m/s] in a circle of radius 0.50 [m]. Find its angular momentum about the center.
+ k m=2.0 [kg],\ v=3.0 [m/s],\ r=0.50 [m] | $v$ is at a right angle to $r$, so $\sin90^\circ=1$.
+ l L=mvr\sin\theta |
+ n L=(2.0)(3.0)(0.50)=3.0 [kg·m^2/s] |
+ c I\omega=(0.50)(6.0)=3.0 | $I=mr^2=0.50$ and $\omega=\frac vr=6.0$. It agrees.
+= 3 = 3.0 ; 2*.25 = 0.50 ; 3/.5 = 6.0
+E A 0.10 [kg] ball flies in a straight line at 20 [m/s]. The line passes 0.60 [m] from a post. Find its angular momentum about the post.
+ l L=mvr_\perp | A ball on a straight line has $L$ too, if the line misses the axis.
+ n L=(0.10)(20)(0.60)=1.2 [kg·m^2/s] | It stays the same all along the line.
+ P \begin{tikzpicture}[scale=.9]\fill[orange](0,0)circle(.1)node[below,black,font=\scriptsize]{post};\fill[navy](-2,1)circle(.09);\draw[var](-1.9,1)--(-.9,1)node[above]{\scriptsize $v$};\draw[dsh](-2,1)--(1.6,1);\draw[dm](0,.1)--node[right]{\scriptsize $r_\perp$}(0,1);\draw[side](0,0)--node[below left=-2pt]{\scriptsize $r$}(-2,1);\end{tikzpicture}
+= .1*20*.6 = 1.2
+S Change it with a torque
+E A torque of 4.0 [N·m] acts for 3.0 [s] on a wheel at rest with $I=0.60$ [kg·m^2]. Find $\omega$.
+ l \tau\,\Delta t=\Delta L | Like $F\Delta t=\Delta p$
+ n \Delta L=(4.0)(3.0)=12 [kg·m^2/s] |
+ n \omega=\frac{12}{0.60}=20 [rad/s] |
+ c \alpha=6.7,\ \omega=(6.7)(3.0)=20 | The second law agrees.
+= 12 = 12 ; 12/.6 = 20 ; 4/.6 = 6.7
+E The graph shows the angular momentum of a wheel. Find the net torque.
+ l \tau=\text{slope of the }L\text{-}t\text{ graph} |
+ n \tau=\frac{2-10}{4-0}=-2.0 [N·m] | It works against the turning.
+ P \mg[height=3.8cm,xmin=0,xmax=5,ymin=0,ymax=12,xtick={0,...,5},ytick={0,2,...,12}]{time (s)}{$L$ (kg$\cdot$m$^2$/s)}{\pl{(0,10)(5,0)}}
+= -8/4 = -2.0
+S Conservation
+E A skater turns at 2.0 [rad/s] with arms out ($I=4.0$ [kg·m^2]). The skater pulls the arms in, and $I$ becomes 1.6 [kg·m^2]. Find the new $\omega$.
+ k I_1=4.0,\ \omega_1=2.0,\ I_2=1.6 | The ice is smooth, so there is almost no external torque.
+ l I_1\omega_1=I_2\omega_2 | $L$ stays the same.
+ s \omega_2=\frac{I_1\omega_1}{I_2} |
+ n \omega_2=\frac{8.0}{1.6}=5.0 [rad/s] |
+ c 5.0>2.0 | Smaller $I$, faster turning
+= 8/1.6 = 5.0
+E Find the skater's kinetic energy before and after. Where does the change come from?
+ n K_1=\tfrac12(4.0)(4.0)=8.0 [J] |
+ n K_2=\tfrac12(1.6)(25)=20 [J] | $K$ is \emph{not} conserved.
+ t The arms do 12 J of work. | The skater must pull hard to bring the arms in.
+= 2*4 = 8.0 ; .8*25 = 20 ; 20-8 = 12
+E A disk ($I=0.30$ [kg·m^2]) turns at 8.0 [rad/s]. A second disk ($I=0.10$ [kg·m^2]) at rest is dropped onto it and they turn together. Find $\omega$.
+ l I_1\omega_1=(I_1+I_2)\omega | Like two carts that stick
+ n \omega=\frac{(0.30)(8.0)}{0.40}=6.0 [rad/s] | Friction between the disks is internal.
+ P \begin{tikzpicture}[scale=.85]\draw[bk](0,0)ellipse(1.3 and .33);\draw[bk](0,1.1)ellipse(.8 and .2);\draw[dsh](0,-.5)--(0,1.9);\draw[var](.95,.75)--(.95,.3);\draw[-Stealth,side](-1.5,.05)arc(170:320:1.5 and .5);\end{tikzpicture}
+= 2.4/.4 = 6.0
+E A 30 [kg] child runs at 4.0 [m/s] and jumps onto the rim of a turning platform at rest. The platform has radius 2.0 [m] and $I=180$ [kg·m^2]. The child runs along a line that just touches the rim. Find $\omega$ after.
+ k L=mvr=(30)(4.0)(2.0)=240 | The child has angular momentum before the jump.
+ l mvr=(I+mr^2)\omega | After: platform and child turn together.
+ n \omega=\frac{240}{180+120}=0.80 [rad/s] |
+ P \begin{tikzpicture}[scale=.8]\draw[bk](0,0)circle(1.1);\fill(0,0)circle(1.5pt);\draw[navy](0,0)--node[left]{\scriptsize $r$}(0,1.1);\fill[orange](-1.9,1.1)circle(.12);\draw[var](-1.75,1.1)--(-.3,1.1)node[above,midway]{\scriptsize $v$};\end{tikzpicture}
+= 240/300 = 0.80 ; 30*4*2 = 240
+S Ideas
+E When a comet comes closer to the Sun, it moves faster. Use angular momentum to explain.
+ t Gravity points straight to the Sun, so its torque about the Sun is 0. | $L$ stays the same.
+ t $L=mvr$ at the nearest and farthest points | Smaller $r$ needs larger $v$.
+E (Exam style) A ball of clay flies and sticks to the end of a rod at rest that is hinged at the other end. Which is conserved in the hit: linear momentum, angular momentum about the hinge, or kinetic energy?
+ t Only angular momentum about the hinge | The hinge pushes on the rod. That force has no torque about the hinge.
+ t Linear momentum is not. | The hinge force is external.
+ t Kinetic energy is not. | The clay sticks, so energy becomes thermal.
+W A diving pool in Toronto | person-swimming | A diver leaves the board turning at 3.0 rad/s with $I=15$ kg$\cdot$m$^2$. In a tight ball, $I=3.6$ kg$\cdot$m$^2$. How fast does the diver turn, and how many turns happen in 0.80 s? | $\omega=\frac{(15)(3.0)}{3.6}=12.5$ rad/s. In 0.80 s: 10 rad, about 1.6 turns.
+= 45/3.6 = 12.5 ; 12.5*.8 = 10 ; 10/(2*pi) = 1.6
+H Johannes Kepler found in 1609 that the line from the Sun to a planet sweeps equal areas in equal times. Newton later showed that this is conservation of angular momentum. | Space telescopes turn small wheels inside them. As a wheel turns one way, the telescope turns the other way.
+Q Find $L$ for $I=0.50$ kg$\cdot$m$^2$ and $\omega=12$ rad/s. | 6.0 kg$\cdot$m$^2$/s
+= 6 = 6.0
+Q A 0.20 kg ball circles at 5.0 m/s with $r=0.40$ m. Find $L$. | 0.40 kg$\cdot$m$^2$/s
+= .2*5*.4 = 0.40
+Q A torque of 6.0 N$\cdot$m acts for 0.50 s. Find $\Delta L$. | 3.0 kg$\cdot$m$^2$/s
+= 3 = 3.0
+Q A wheel has $L=20$ kg$\cdot$m$^2$/s. A friction torque of 4.0 N$\cdot$m acts on it. How long until it stops? | 5.0 s
+= 20/4 = 5.0
+Q $I$ changes from 6.0 to 2.0 kg$\cdot$m$^2$ with no external torque. $\omega_1=1.5$ rad/s. Find $\omega_2$. | 4.5 rad/s
+= 9/2 = 4.5
+Q Find the kinetic energy before and after in problem 5. | 6.75 J and 20.25 J
+= 3*1.5**2 = 6.75 ; 4.5**2 = 20.25
+Q Disk A ($I=0.20$ kg$\cdot$m$^2$, 9.0 rad/s) is joined to disk B ($I=0.40$ kg$\cdot$m$^2$, at rest). Find the final $\omega$. | 3.0 rad/s
+= 1.8/.6 = 3.0
+Q Disk B in problem 7 now turns at 6.0 rad/s the \emph{other} way before they join. Find the final $\omega$. | $-1.0$ rad/s (the way of B)
+= (1.8-2.4)/.6 = -1.0
+Q A 50 kg child stands at the rim ($r=2.0$ m) of a platform with $I=300$ kg$\cdot$m$^2$ that turns at 1.2 rad/s. The child walks to the center. Find the new $\omega$. | 2.0 rad/s
+= 500*1.2/300 = 2.0
+Q A comet is $1.0\times10^{11}$ m from the Sun at its nearest point and moves at 50 km/s. Find its speed at its farthest point, $5.0\times10^{11}$ m. | 10 km/s
+= 50/5 = 10
+Q A 0.050 kg ball at 12 m/s hits the free end of a light rod, $L=0.80$ m, hinged at the top, with a 0.55 kg ball at its end. They stick. Find $\omega$. | 1.25 rad/s
+= .05*12*.8/(.6*.64) = 1.25
+Q The slope of an $L$-$t$ graph is 3.5 N$\cdot$m. What does this tell you? | The net torque is 3.5 N$\cdot$m.
+= 3.5 = 3.5
+Q A person holds a spinning wheel while sitting on a stool that can turn. The wheel is stopped by hand. What happens? | The person and the stool start to turn the way the wheel was turning, so that $L$ stays the same.
+Q Why does a helicopter need a small second rotor on its tail? | Without it, the body would turn the opposite way to the main rotor, to keep the total $L$.
+M A skater pulls in the arms. Which stays the same? | angular momentum | rotational kinetic energy | angular velocity | rotational inertia |
+M A turning star shrinks to $\frac12$ of its radius and keeps its mass. ($I$ is proportional to $MR^2$.) Its $\omega$ becomes | 4 times as large | 2 times as large | half as large | 8 times as large |
+M A ball moves in a straight line past a point. Its angular momentum about that point | stays the same | grows as it comes closer | is always zero | grows as it moves away | $r_\perp$ does not change.
+M A net torque of 2 N$\cdot$m acts for 5 s on a wheel with $L=4$ kg$\cdot$m$^2$/s, in the direction it turns. The new $L$ is | 14 kg$\cdot$m$^2$/s | 10 kg$\cdot$m$^2$/s | 6 kg$\cdot$m$^2$/s | 40 kg$\cdot$m$^2$/s |
+= 4+10 = 14
+M Two wheels have the same $L$. Wheel 1 has the smaller $I$. The one with more kinetic energy is | wheel 1 | wheel 2 | neither: they are equal | the one with the larger radius | $K=\frac{L^2}{2I}$
+M Sand falls straight down onto a freely turning disk and stays there. The disk's $\omega$ | falls | rises | stays the same | becomes zero at once |
+M A planet's speed is greatest where it is nearest to its star because | the star's pull has no torque about the star | the star's pull is zero there | the planet's mass is less there | the planet's angular momentum is greatest there |
+M A disk is dropped onto a turning disk, and they turn together. The system's kinetic energy | falls, because of friction between them | rises | stays the same | is zero |

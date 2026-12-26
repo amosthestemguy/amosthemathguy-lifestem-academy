@@ -1,0 +1,87 @@
+\input{exams/biology/bio}
+\topic{11.6}{Biodiversity and Disruptions}
+
+\begin{definitions}
+\defn{Biodiversity}{The variety of life: of genes, of species and of ecosystems.}{}
+\defn{Species richness}{The number of species. \emph{Evenness} tells how equal their numbers are.}{}
+\defn{Resilience}{The power to recover after a change.}{}
+\defn{Invasive species}{A species brought to a new place that spreads fast and does harm.}{}
+\end{definitions}
+
+\key{Simpson's diversity index: $D=1-\sum\left(\dfrac nN\right)^2$. \ $n$ is the count of one species and $N$ is the total. Near 0: little variety. Near 1: much variety.}
+
+\skill{Measure diversity}
+\bx{A field has 6 oak, 3 pine and 1 elm. Find $D$.}{
+$N=6+3+1=10$ & Total first\\
+$\left(\frac6{10}\right)^2=0.36$, \ $\left(\frac3{10}\right)^2=0.09$, \ $\left(\frac1{10}\right)^2=0.01$ & Square each share.\\
+Sum: $0.46$ & \\
+$D=1-0.46=0.54$ & Subtract from 1.}
+\bx{Pond X has 25 of each of 4 snails. Pond Y has 85, 5, 5 and 5. Compare.}{
+X: $4\times0.25^2=0.25$, so $D=0.75$ & Even\\
+Y: $0.7225+3(0.0025)=0.73$, so $D=0.27$ & One species takes nearly all.\\
+Richness is the same (4). Diversity is not. & Evenness matters.}
+\bx{A plot has only one species. Find $D$. Four equal species give 0.75. What do ten equal species give?}{
+One species: $1-1^2=0$ & The lowest value\\
+Ten: $1-10(0.1)^2=0.9$ & It comes near 1 but never reaches it.}
+\bfig[.46]{Trees were counted in a wood before and after a storm. How did $D$ change?}{
+Before (40, 30, 30): $1-(0.16+0.09+0.09)=0.66$ & Shares 0.4, 0.3, 0.3\\
+After (72, 4, 4): shares 0.9, 0.05, 0.05 & Total 80\\
+$1-(0.81+0.0025+0.0025)=0.185$ & \\
+Diversity fell. & }{\begin{tikzpicture}\begin{axis}[bio,ybar,bar width=9pt,width=6.6cm,height=4.6cm,xmin=.4,xmax=2.6,ymin=0,ymax=85,xtick={1,2},xticklabels={before,after},ylabel={trees},legend style={font=\scriptsize,draw=none,at={(.02,1.02)},anchor=north west,legend columns=1,area legend}]\addplot[draw=navy,fill=orange!55]coordinates{(1,40)(2,72)};\addplot[draw=navy,fill=c7!50]coordinates{(1,30)(2,4)};\addplot[draw=navy,fill=c2!40]coordinates{(1,30)(2,4)};\legend{birch,oak,ash}\end{axis}\end{tikzpicture}}
+
+\skill{Why variety matters}
+\bx{Two wheat fields: one with a single kind, one with five kinds. A new rust fungus comes. Which is safer?}{
+The field with five kinds & Some kinds are likely to resist.\\
+More diversity, more resilience & The same holds for genes in a species and for species in an ecosystem.}
+\bx{Plots with 1, 4 and 16 prairie plants made 90, 170 and 260 g of new growth per square meter. Describe the result and give a cause.}{
+More species, more growth & Different plants use light, water and soil at different depths and times.}
+
+\skill{What breaks the balance}
+\bx{Why do invasive species grow so fast? Give an example.}{
+Their old enemies are not there. & \\
+Local species have no defense against them. & Zebra mussels in the Great Lakes of North America came in ships' water.\\
+They take food or space. & }
+\bx{Name the human action behind each: (a)~a forest becomes farms, (b)~cod became rare off Canada, (c)~new disease in frogs, (d)~corals turn white.}{
+(a) Habitat loss & The largest cause of extinction on land\\
+(b) Taking too many & \\
+(c) Moving species around the world & A fungus\\
+(d) Warmer sea & Climate change}
+\bx{Can nature alone disrupt an ecosystem?}{
+Yes: volcanoes, storms, ice ages, El Ni\~no & El Ni\~no warms the eastern Pacific every few years, so there is less food for fish and sea birds.\\
+Life may then change, move or die out. & }
+
+\skill{Reading a study}
+\bx{(Exam style) Bees were counted on farms at three distances from wild land: 0 km, 48 visits an hour; 1 km, 30; 3 km, 12. Error bars are $\pm4$. Is 0 km different from 1 km? What should farmers do?}{
+$48-4=44$ and $30+4=34$ & The bars do not meet.\\
+Yes, a real difference is likely. & \\
+Keep strips of wild land near the crops. & More bees, more fruit}
+\bx{A lake's $D$ was 0.80, 0.78, 0.41 and 0.62 in four summers. Waste spilled before the third. What do you conclude?}{
+$D$ fell by about half after the spill. & $0.78\to0.41$\\
+It then rose in part. & Resilience\\
+To be sure of the cause, look at a like lake with no spill. & A control}
+
+\world{Madagascar}{leaf-fluttering-in-wind}{A team counts lemurs in two forests. Forest 1: 10, 10, 10, 10. Forest 2: 34, 2, 2, 2. Which should be protected first for its variety? Find both values of $D$.}{Forest 1: $1-4(0.25)^2=0.75$. Forest 2: $1-(0.7225+3(0.0025))=0.27$. Forest 1 has far more variety. Forest 2 may need help if its rare lemurs are found nowhere else.}
+\storynote{Edward Simpson worked on secret codes in England in the Second World War. In 1949, as a young statistician, he published his index in one page.}{City planners use the same index to compare parks and streams.}
+
+\begin{practice}
+\pr{Counts are 5 and 5. Find Simpson's $D$.}{0.5}
+\pr{Counts are 8 and 2. Find Simpson's $D$.}{0.32}
+\pr{Counts are 10, 6 and 4. Find Simpson's $D$.}{0.62}
+\pr{Counts are 7, 1, 1 and 1. Find Simpson's $D$.}{0.48}
+\pr{Five species have equal numbers. Find Simpson's $D$.}{0.8}
+\pr{What is $D$ when there is only one species?}{0}
+\pr{What do we call the number of species in a place?}{species richness}
+\pr{What do we call a harmful species brought from another region?}{invasive}
+\pr{What is the largest cause of species loss on land?}{habitat loss}
+\pr{$D$ goes from 0.75 to 0.30. Did diversity rise or fall?}{fall}
+\pr{What word means the power to recover after a change?}{resilience}
+\pr{Counts are 50, 30 and 20. Find Simpson's $D$.}{0.62}
+\pr{Which community has the highest diversity? \opts{20, 20, 20, 20}{40, 40}{77, 1, 1, 1}{80}}{A}
+\pr{Two woods each have 5 species. Wood 1 has $D=0.79$ and wood 2 has $D=0.35$. Wood 2 has \opts{less evenness}{more species}{fewer trees for certain}{more evenness}}{A}
+\pr{A crop of one variety is at risk because \opts{it cannot do photosynthesis}{it is an invasive species}{it has too many alleles}{one disease could kill all of it}}{D}
+\pr{An invasive fish has no predator in a lake. At first its growth is \opts{zero}{logistic at $K$}{nearly exponential}{negative}}{C}
+\pr{Which would lower diversity most in a stream? \opts{shade trees on its banks}{a poison spill}{a small new pool}{clean rain}}{B}
+\pr{Which is the best first step to save a species with 40 animals left in 2 groups? \opts{move them all to one cage}{allow more hunting}{remove the plants they eat}{let the groups exchange animals}}{D. It adds gene flow.}
+\pr{A keystone species is lost. The community will most likely \opts{stay the same}{lose more species}{become a biome}{gain diversity at once}}{B}
+\pr{Which can recover best from drought? \opts{a prairie with 30 plant species}{a pine farm}{a lawn of one grass}{a field of one corn variety}}{A}
+\end{practice}

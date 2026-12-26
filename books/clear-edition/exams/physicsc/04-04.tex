@@ -1,0 +1,99 @@
+\input{exams/physicsc/pc}
+\topic{4.4}{Momentum in Two Dimensions}
+
+\begin{definitions}
+\defn{Head-on collision}{A collision on one line.}{}
+\defn{Glancing collision}{A collision after which the objects move at angles.}{}
+\defn{Component equation}{One equation for $x$ and another for $y$. Momentum is conserved in each.}{}
+\end{definitions}
+
+\key{Momentum is a vector. Write one equation for each axis: $\sum p_x$ before $=\sum p_x$ after, and $\sum p_y$ before $=\sum p_y$ after. Pick the $x$ axis along the first velocity. Kinetic energy is a scalar: never break it into components.}
+
+\skill{Objects that stick}
+\fx{A 1000~kg car at 20~m/s east and a 1500~kg car at 10~m/s north meet at a crossing and stick. Find their velocity after.}{
+p_x=1000(20)=20\,000 & \dr Two arrows at a right angle\\
+p_y=1500(10)=15\,000 & \lw Each axis keeps its own total.\\
+v_x=\frac{20\,000}{2500}=8.0\un{m/s} & \nm Divide by the total mass.\\
+v_y=\frac{15\,000}{2500}=6.0\un{m/s} & \\
+v=\sqrt{8.0^2+6.0^2}=10\un{m/s} & \\
+\theta=\tan^{-1}\tfrac{6.0}{8.0}=37^\circ & North of east. \ck Between the two first directions}{\begin{tikzpicture}[scale=.85]\draw[ld,dashed](-1.7,0)--(1.8,0)(0,-1.6)--(0,1.7);\draw[bk](-1.7,-.17)rectangle(-1.2,.17);\draw[vv](-1.2,0)--(-.45,0)node[lb,above left]{20};\draw[bk](-.18,-1.6)rectangle(.18,-1.1);\draw[vv](0,-1.1)--(0,-.45)node[lb,right]{10};\draw[F](0,0)--(37:1.6)node[lb,right]{$v$};\draw[ld](.55,0)arc(0:37:.55);\node[lb] at (18:.8){$\theta$};\end{tikzpicture}}
+%! 10 ~ 10; 37 ~~ degrees(atan(.75))
+\ex{How much kinetic energy was lost in that crash?}{
+K_1=200\,000+75\,000=275\,000\un{J} & Add the two kinetic energies. No components.\\
+K_2=\tfrac12(2500)(100)=125\,000\un{J} & \\
+\text{lost: }150\,000\un{J} & }
+%! 150000 ~ .5*1000*400+.5*1500*100-.5*2500*100
+
+\skill{Glancing collisions}
+\fx{A 2.0~kg puck at 5.0~m/s along $+x$ hits an equal puck at rest. After, puck 1 moves at 4.0~m/s at $37^\circ$ above $x$ ($\cos37^\circ=0.80$, $\sin37^\circ=0.60$). Find the velocity of puck 2.}{
+x:\ 5.0=4.0(0.80)+v_{2x} & \lw The equal masses cancel.\\
+v_{2x}=1.8\un{m/s} & \nm\\
+y:\ 0=4.0(0.60)+v_{2y} & There was no $y$ momentum at the start.\\
+v_{2y}=-2.4\un{m/s} & Below the $x$ axis\\
+v_2=3.0\un{m/s},\ 53^\circ\text{ below }x & \\
+25=16+9 & \ck $v^2$ adds up: this one was elastic.}{\begin{tikzpicture}[scale=.85]\draw[ld,dashed](-1.6,0)--(2.2,0);\draw[bk](-1.6,0)circle(.15);\draw[vv](-1.42,0)--(-.5,0)node[lb,above left]{5.0};\draw[bk](0,0)circle(.15);\draw[F](37:.18)--(37:1.75)node[lb,right]{4.0};\draw[F](-53:.18)--(-53:1.35)node[lb,right]{$v_2$};\node[lb] at (16:.95){$37^\circ$};\end{tikzpicture}}
+%! 1.8 ~ 5-3.2; -2.4 ~ -2.4; 3.0 ~ hypot(1.8,2.4); 53 ~~ degrees(atan(2.4/1.8))
+\ex{Show that two equal masses, one at rest at first, leave an elastic glancing collision at $90^\circ$ to each other.}{
+\V v_1=\V v_1{}'+\V v_2{}' & Momentum, with equal masses\\
+v_1^2=v_1'^2+v_2'^2+2\,\V v_1{}'\cdot\V v_2{}' & Dot each side with itself.\\
+v_1^2=v_1'^2+v_2'^2 & Kinetic energy, for an elastic hit\\
+\V v_1{}'\cdot\V v_2{}'=0 & Compare the lines. A dot product of 0 means $90^\circ$.}
+\ex{A 3.0~kg shell at rest breaks into three 1.0~kg parts. Two have velocities $4\ih$ and $3\jh$ (m/s). Find the third.}{
+0=4\ih+3\jh+\V v_3 & Equal masses cancel.\\
+\V v_3=-4\ih-3\jh\un{m/s} & Speed 5.0~m/s, opposite to the sum of the other two}
+%! 5.0 ~ hypot(4,3)
+
+\skill{Impulse in one direction only}
+\ex{A 0.50~kg ball hits a smooth floor at $\V v=6\ih-8\jh$ and leaves at $6\ih+5\jh$ (m/s). Find the impulse from the floor.}{
+\V J=m\,\Delta\V v=0.50(13\,\jh)=6.5\,\jh\un{N\,s} & Only the $y$ part changes: a smooth floor pushes at $90^\circ$.}
+%! 6.5 ~ .5*13
+
+\ex{A 1.0~kg puck at $6\ih$ (m/s) gets a push $\V F=2t\,\jh$ (N) from $t=0$ to 3.0~s. Find its velocity and speed after.}{
+\V J=\int_0^32t\,\jh\,dt=9.0\,\jh\un{N\,s} & The impulse is only along $y$.\\
+\V v=6\ih+9\jh\un{m/s} & $v_x$ does not change.\\
+v=10.8\un{m/s} & }
+%! 9.0 ~ 9; 10.8 ~ hypot(6,9)
+
+\skill{Motion of the center of mass}
+\fx{A shell is fired and would land 120~m away. At the top of its path it breaks into two equal parts. One part falls straight down from there. Where does the other land?}{
+x\inb{cm}=120\un{m} & Internal forces do not change the path of the center of mass.\\
+x_1=60\un{m} & Below the highest point\\
+\frac{60+x_2}{2}=120 & Equal masses land at the same time.\\
+x_2=180\un{m} & \ck Right after the break its speed is $2v_x$.}{\gr[xmin=0,xmax=200,ymin=0,ymax=50,xtick={60,120,180},ytick=\empty,height=3.9cm]{$x$ (m)}{$y$}{\addplot[navy,domain=0:60]{40-(x-60)^2/90};\addplot[side,dashed,thin,domain=60:120]{40-(x-60)^2/90};\addplot[orange,domain=60:180]{40-(x-60)^2/360};\addplot[orange]coordinates{(60,40)(60,0)};}}
+%! 180 ~ 240-60
+\ex{A 2.0~kg puck with $\V v=3\ih$ and a 4.0~kg puck with $\V v=3\jh$ (m/s) move freely. Find $\V v\inb{cm}$. Does a collision change it?}{
+\V v\inb{cm}=\frac{6\ih+12\jh}{6.0}=1\ih+2\jh\un{m/s} & \\
+\text{no} & Only an external force can change it.}
+\wx{(Exam style) A student films two pucks on an air table from above. How can the video test that momentum is conserved in a glancing collision?}{
+Measure the mass of each puck. & Scale\\
+Find $x$ and $y$ of each puck in each frame, before and after. & A ruler in the picture gives the scale.\\
+Velocity: slope of $x$ against $t$ and of $y$ against $t$. & Four slopes before and four after\\
+Compare $\sum mv_x$ and $\sum mv_y$. & Two separate tests. The difference should be within the uncertainty.}
+
+\world{Traffic investigation, Dallas}{oncoming-police-car}{Two equal cars, one going east and one going north, stick together and slide off at $60^\circ$ north of east. The eastbound driver was going 12~m/s. How fast was the other?}{$\tan60^\circ=\frac{p_y}{p_x}=\frac{v_N}{12}$. $v_N=21$ m/s.}
+%! 21 ~~ 12*tan(pi/3)
+\storynote{In 1932 James Chadwick of England found the neutron. He measured how fast it knocked other particles forward, and used momentum and energy to find its mass.}{Particle laboratories still find hidden particles by adding up momentum and seeing what is missing.}
+
+\begin{practice}
+\pr{A 2.0~kg puck at $3\ih$ and a 1.0~kg puck at $6\jh$ (m/s) stick. Find $\V v$.}{$2\ih+2\jh$ m/s}
+\prx{Find the size of that velocity.}{2.8~m/s}
+\pr{A shell at rest breaks into equal thirds. Two have velocities $5\ih$ and $-2\ih+6\jh$. Find the third.}{$-3\ih-6\jh$ m/s}
+\pr{Equal pucks: one at 10~m/s along $x$, one at rest. After, the first has $6\ih+4\jh$. Find the second.}{$4\ih-4\jh$ m/s}
+\prx{Was that collision elastic?}{no: $52+32\ne100$}
+\pr{A 1200~kg car at 15~m/s east and an 800~kg car at 30~m/s north stick. Find the speed after.}{15~m/s}
+\prx{Find the direction of the wreck.}{$53^\circ$ north of east}
+\pr{A 0.20~kg ball changes from $4\ih$ to $-3\jh$ (m/s). Find the size of the impulse.}{1.0~N\,s}
+\pr{Equal balls collide elastically, one at rest at first. One leaves at $25^\circ$ to the first direction. Find the angle of the other.}{$65^\circ$ on the other side}
+\prx{In that collision the first speed was 10~m/s. Find the speed of the ball at $25^\circ$.}{9.1~m/s}
+\pr{A projectile would land at 80~m. It breaks at the top into equal parts, and one part lands at 50~m at the same time as the other. Where does the other land?}{110~m}
+%! 2.8 ~ sqrt(8); 15 ~ hypot(9,12); 53 ~~ degrees(atan(12/9)); 1.0 ~ .2*5; 9.1 ~ 10*cos(radians(25)); 110 ~ 160-50
+\pr{A puck moving along $x$ hits a puck at rest. After, the total $y$ momentum is \opts{0}{positive}{negative}{equal to the $x$ momentum}}{A}
+\pr{In a glancing collision on a smooth table, how many momentum equations can you write? \opts{1}{2}{3}{4}}{B. One for each axis.}
+\pr{Two equal cars, at the same speed $v$, meet at a right angle and stick. The speed after is \opts{$\frac v2$}{$\sqrt2v$}{$\frac{v}{\sqrt2}$}{$v$}}{C. Each component is $\frac v2$.}
+\pr{In that crash the part of the kinetic energy lost is \opts{$\frac{1}{\sqrt2}$}{$\frac12$}{$\frac14$}{$\frac34$}}{B. $\frac12(2m)\frac{v^2}{2}$ is left, from $mv^2$.}
+\pr{A firework at rest breaks into two parts of masses $m$ and $2m$. They fly \opts{at a right angle}{in the same direction}{in opposite directions, with equal speeds}{in opposite directions, with speeds $2:1$}}{D}
+\pr{A ball bounces from a smooth wall at an angle. The impulse on the ball is \opts{zero}{at a right angle to the wall}{along the wall}{along the first velocity}}{B}
+\pr{A shell breaks up in the air. Which path does the center of mass follow until the first part lands? \opts{the path of the largest part}{a straight line forward}{a straight line down}{the old parabola}}{D}
+\pr{Momentum is conserved along $x$ but not along $y$. The net external force is \opts{zero}{at $45^\circ$}{along $y$}{along $x$}}{C}
+\pr{A 1~kg puck at $4\ih$ hits a 1~kg puck at rest. After, one has $2\ih+2\jh$. The other has \opts{$2\ih-2\jh$}{$-2\jh$}{$2\ih+2\jh$}{$4\ih-2\jh$}}{A}
+\end{practice}

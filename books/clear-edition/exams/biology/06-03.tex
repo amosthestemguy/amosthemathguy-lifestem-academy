@@ -1,0 +1,95 @@
+\input{exams/biology/bio}
+\topic{6.3}{Translation}
+
+\begin{definitions}
+\defn{Translation}{The making of a protein from the message in mRNA.}{}
+\defn{Codon}{Three bases of mRNA that stand for one amino acid or for stop.}{}
+\defn{Anticodon}{Three bases of a tRNA that pair with a codon.}{}
+\defn{Ribosome}{The machine of rRNA and protein that reads mRNA and joins amino acids.}{}
+\end{definitions}
+
+\key{Read the mRNA from $5'$ to $3'$, three bases at a time. Begin at AUG. End at UAA, UAG or UGA. The stop codon adds no amino acid.}
+
+\skill{Use the code}
+\pic{{\fontsize{8.2}{10}\selectfont\renewcommand{\arraystretch}{1.02}\begin{tabular}{@{}c|llll|c@{}}\multicolumn{6}{c}{\textbf{The genetic code (mRNA codons)}}\\[2pt]
+1st&\multicolumn{1}{c}{U}&\multicolumn{1}{c}{C}&\multicolumn{1}{c}{A}&\multicolumn{1}{c|}{G}&3rd\\\hline
+U&UUU, UUC Phe&UCU, UCC Ser&UAU, UAC Tyr&UGU, UGC Cys&U, C\\&UUA, UUG Leu&UCA, UCG Ser&UAA, UAG \textbf{stop}&UGA \textbf{stop}; UGG Trp&A, G\\\hline
+C&CUU, CUC Leu&CCU, CCC Pro&CAU, CAC His&CGU, CGC Arg&U, C\\&CUA, CUG Leu&CCA, CCG Pro&CAA, CAG Gln&CGA, CGG Arg&A, G\\\hline
+A&AUU, AUC Ile&ACU, ACC Thr&AAU, AAC Asn&AGU, AGC Ser&U, C\\&AUA Ile; AUG \textbf{Met, start}&ACA, ACG Thr&AAA, AAG Lys&AGA, AGG Arg&A, G\\\hline
+G&GUU, GUC Val&GCU, GCC Ala&GAU, GAC Asp&GGU, GGC Gly&U, C\\&GUA, GUG Val&GCA, GCG Ala&GAA, GAG Glu&GGA, GGG Gly&A, G\end{tabular}}}
+\bx{Translate the mRNA $5'$-AUGCCUAAGUGA-$3'$.}{
+AUG \ CCU \ AAG \ UGA & Mark off threes from the start codon.\\
+Met & A row, U column\\
+Pro & C row, C column\\
+Lys & A row, A column\\
+stop & The protein is Met--Pro--Lys: 3 amino acids.}
+\bx{Translate $5'$-GGCAUGUUUGGAUAACC-$3'$.}{
+Find AUG first: GGC \textbf{AUG} UUU GGA UAA CC & Bases before AUG are not translated.\\
+Met--Phe--Gly, stop & Ignore what comes after the stop.}
+\bx{Start from DNA. The template is $3'$-TACTCGGTAATT-$5'$. Find the protein.}{
+mRNA: $5'$-AUGAGCCAUUAA-$3'$ & Transcribe first.\\
+AUG \ AGC \ CAU \ UAA & Threes\\
+Met--Ser--His & UAA is stop.}
+\bx{How many bases of mRNA code for a protein of 150 amino acids, with the stop codon?}{
+$150\times3=450$ & Three for each amino acid\\
+$450+3=453$ & The stop codon has 3 bases too.}
+
+\skill{Facts about the code}
+\bx{Why must a codon have three bases? Would two be enough?}{
+Two bases: $4^2=16$ & Too few for 20 amino acids\\
+Three bases: $4^3=64$ & 61 for amino acids and 3 stops}
+\bx{CCU, CCC, CCA and CCG all mean proline. What does this do for a cell?}{
+A change in the third base often changes nothing. & The code is \emph{redundant}: more than one codon for most amino acids.\\
+But no codon has two meanings. & It is not \emph{ambiguous}.}
+\bx{Nearly all living things use the same code. Give two results of this fact.}{
+Bacteria can make human insulin. & They read the human gene the same way.\\
+It is evidence for common ancestry. & One code, passed down}
+
+\skill{At the ribosome}
+\bfig[.48]{Follow one step.}{
+A site: a new tRNA arrives. & Its anticodon pairs with the codon.\\
+P site: holds the growing chain. & The chain moves onto the new amino acid. A peptide bond forms.\\
+E site: the empty tRNA leaves. & E for exit\\
+The ribosome moves one codon toward $3'$. & }{\begin{tikzpicture}[scale=.85]
+\draw[thick,navy,fill=orange!18,rounded corners=12pt](.4,.35)rectangle(4.3,2.6);\draw[thick,navy,fill=orange!30,rounded corners=8pt](.1,-.65)rectangle(4.6,.3);
+\draw[line width=2pt,c4](-.4,0)--(5.4,0);\foreach \x/\t in {1/GCU,2.35/AAG,3.7/GGA}\node[font=\scriptsize,fill=white,inner sep=1.5pt] at (\x,-.02){\t};\foreach \x/\t in {1/E,2.35/P,3.7/A}\node[lb] at (\x,-.42){\textbf{\t}};
+\foreach \x/\t in {2.35/UUC,3.7/CCU}{\draw[thick,c3,fill=c3!25](\x-.32,.38)rectangle(\x+.32,.72);\node[font=\tiny] at (\x,.55){\t};\draw[thick,c3](\x,.72)--(\x,1.5);}
+\draw[thick,c3,fill=c3!25](.2,1.6)--(.2,1.94)--(-.44,1.94)--(-.44,1.6)--cycle;\node[font=\tiny] at (-.12,1.77){CGA};\node[lb] at (-.15,2.25){tRNA};\draw[ar](.85,1.2)--(.3,1.5);
+\foreach \x/\y/\t in {2.35/1.7/Lys,1.95/2.1/Ala,1.4/2.45/Met,3.7/1.7/Gly}\draw[thick,c6,fill=c6!30](\x,\y)circle(.25)node[font=\tiny,text=black]{\t};\node[lb,left] at (-.4,0){$5'$};\node[lb,right] at (5.4,0){$3'$};\end{tikzpicture}}
+\bx{A tRNA has the anticodon $3'$-UAC-$5'$. Which codon does it read? Which amino acid does it carry?}{
+Codon: $5'$-AUG-$3'$ & Pair U with A, A with U, C with G.\\
+Met & Look up the \emph{codon}, not the anticodon.}
+\bx{What ends translation?}{
+A stop codon enters the A site. & No tRNA fits it.\\
+A release factor fits it. & The chain is cut free. The ribosome comes apart.}
+\bx{(Exam style) An antibiotic keeps tRNA out of the A site of bacterial ribosomes. What stops first: transcription, translation or replication?}{
+Translation & No new amino acids arrive.\\
+The others go on for a time. & They fail later, because they need enzymes that wear out.\\
+People are hurt little. & Our ribosomes have a different shape.}
+
+\world{South San Francisco, USA}{test-tube}{Factories grow bacteria that carry the human gene for growth hormone. The hormone has 191 amino acids. A ribosome in these bacteria joins about 15 amino acids a second. How long does one molecule take?}{$191\div15\approx12.7$ seconds. Many ribosomes read one mRNA at the same time.}
+\storynote{In 1961 Marshall Nirenberg and Heinrich Matthaei, in the United States, put an RNA made only of U into cell juice. It made a chain of only one amino acid, phenylalanine. So UUU means Phe. By 1966 the whole code was known.}{Drug makers write their own mRNA to have cells build a chosen protein.}
+
+\begin{practice}
+\pr{How many bases are in one codon?}{3}
+\pr{Which codon starts nearly every protein?}{AUG}
+\pr{Name the three stop codons.}{UAA, UAG, UGA}
+\pr{Use the code to translate AUG GCU UGG UAG.}{Met--Ala--Trp}
+\pr{Use the code to translate AUG AAA GAU CAC UGA.}{Met--Lys--Asp--His}
+\pr{The template is $3'$-TACAAACCGATC-$5'$. Give the mRNA.}{$5'$-AUGUUUGGCUAG-$3'$}
+\pr{Give the protein for $5'$-AUGUUUGGCUAG-$3'$.}{Met--Phe--Gly}
+\pr{How many codons code for amino acids?}{61}
+\pr{A protein has 80 amino acids. How many mRNA bases code for it, with the stop codon?}{243}
+\pr{An mRNA has 303 bases from start codon to the end of the stop codon. How many amino acids?}{100}
+\pr{Which codon pairs with the anticodon $3'$-GGA-$5'$?}{$5'$-CCU-$3'$}
+\pr{Which site of the ribosome does a new tRNA enter?}{the A site}
+\pr{What kind of bond joins two amino acids?}{a peptide bond}
+\pr{The code is called redundant because \opts{it repeats along the DNA}{every codon is used twice}{several codons can mean one amino acid}{one codon can mean several amino acids}}{C}
+\pr{Which molecule carries an anticodon? \opts{tRNA}{mRNA}{rRNA}{DNA polymerase}}{A}
+\pr{If codons had only 2 bases, there could be \opts{8 codons}{16 codons}{20 codons}{64 codons}}{B}
+\pr{A human gene works in a bacterium because \opts{the genes are identical in all species}{both use the same genetic code}{both have a nucleus}{ribosomes are not needed}}{B}
+\pr{Where is a protein made that will leave the cell? \opts{in the nucleus}{on the smooth ER}{in the Golgi}{on ribosomes of the rough ER}}{D}
+\pr{During translation the ribosome moves along the mRNA \opts{only when DNA is copied}{from $3'$ to $5'$}{in both directions}{from $5'$ to $3'$}}{D}
+\pr{The mRNA codon is GAG. The DNA template triplet is \opts{CAC}{GAG}{CTC}{CUC}}{C}
+\pr{Ten ribosomes sit on one mRNA. The use of this is that \opts{the protein is ten times longer}{many copies of the protein are made quickly}{ten different proteins are made}{the mRNA is copied}}{B}
+\end{practice}

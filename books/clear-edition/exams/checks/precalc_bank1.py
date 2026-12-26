@@ -1,5 +1,6 @@
 # Question bank 1: functions, polynomials, rational functions, models. Every answer is computed.
 from precalc_engine import *
+import re
 @q('2/02-015','',(2,-3,1,-2),(3,1,-4,-1),(1,5,-2,-3),(4,-1,-3,-2))
 def _(a,b,c,k):
     f=[a,b,c];r=ev(f,k);return f'If $f(x)={pl(f)}$, find $f({k})$.',r,[-a*k*k+b*k+c,a*k*k-b*k+c,-r,r+2*abs(c)],f'${m(a*k*k)}{sg(b*k)}{sg(c)}={r}$'
@@ -65,12 +66,12 @@ def _(s,e):
 def _(k_):
     # polyline (-3,-2)(-1,2)(1,-2)(3,2)(4,1): count f(x)=k
     V=[(-3,-2),(-1,2),(1,-2),(3,2),(4,1)];n_=len({p+R(k_-u,w-u)*(r_-p) for (p,u),(r_,w) in zip(V,V[1:]) if min(u,w)<=k_<=max(u,w)})
-    return f'The graph of $f$ is shown. How many solutions has $f(x)={k_}$?'+G(r'\addplot[curve,navy] coordinates {(-3,-2)(-1,2)(1,-2)(3,2)(4,1)};','xmin=-3.6,xmax=4.6,ymin=-2.8,ymax=2.8,xtick={-3,...,4},ytick={-2,...,2},height=4.6cm'),str(n_),[str(j) for j in(3,2,4,1,0) if j!=n_],f'Draw the line $y={k_}$ and count the points.'
+    return f'The graph of $f$ is shown. How many solutions has $f(x)={k_}$?'+G(r'\addplot[navy,thick] coordinates {(-3,-2)(-1,2)(1,-2)(3,2)(4,1)};','xmin=-3.6,xmax=4.6,ymin=-2.8,ymax=2.8,xtick={-3,...,4},ytick={-2,...,2},height=4.6cm'),n_,[j for j in(3,2,4,1,0) if j!=n_],f'Draw the line $y={k_}$ and count the points.'
 @q('P01-04','',(3,-1,2,1),(-2,5,1,2),(4,0,3,-1),(1,6,2,3))
 def _(a,b,c,p):
     lo=lambda v:a*v+b;hi=lambda v:v*v+c;s=lo(p-3)+hi(p+1)
     return rf'$f(x)=\begin{{cases}}{pl([a,b])}&x<{p}\\{pl([1,0,c])}&x\ge{p}\end{{cases}}$\newline Find $f({p-3})+f({p+1})$.',s,[lo(p-3)+lo(p+1),hi(p-3)+hi(p+1),lo(p+1)+hi(p-3),lo(p-3)*hi(p+1),s+c],f'${lo(p-3)}{sg(hi(p+1))}$. Choose the rule by the input.'
-@q('P01-04','n',(3,2),(5,1),(4,3))
+@q('P01-04','n',(3,2),(11,5),(4,3))
 def _(a,p):
     k_=R(p*p+a-1,p);return rf'For which $k$ is $f$ continuous? $f(x)=\begin{{cases}}kx+1&x<{p}\\{pl([1,0,a])}&x\ge{p}\end{{cases}}$',k_,[p*p+a-1,R(p*p+a,p),R(p*p+a+1,p),a,k_+p],f'The two rules must agree at $x={p}$.'
 @q('P01-04','',(60,.4,100,130),(45,.25,200,280),(30,.5,50,90),(25,.2,150,220),ty=1)
@@ -83,7 +84,7 @@ def _(h_,k_,a):
 @q('2/02-019','n',(2,),(3,),(4,))
 def _(b):
     return f'The graph of $y=f({b}x)$ is the graph of $y=f(x)$',f'!made narrower: each $x$ is divided by {b}',[f'!made wider: each $x$ is multiplied by {b}',f'!made taller: each $y$ is multiplied by {b}',f'!moved {b} units to the left'],f'The output at $x$ is $f$ at ${b}x$.'
-@q('2/02-019','n',(3,2),(1,4),(2,5))
+@q('2/02-019','n',(3,2),(5,4),(2,5))
 def _(h_,k_):
     return f'The graph of $y=x^2$ is moved {h_} units left and {k_} units down. Then it is reflected over the $x$-axis. Its equation is',f'y=-(x+{h_})^2+{k_}',[f'y=-(x+{h_})^2-{k_}',f'y=-(x-{h_})^2+{k_}',f'y=(-x+{h_})^2-{k_}'],'The reflection changes the sign of the whole rule.'
 # --- polynomials
@@ -93,7 +94,7 @@ def _(a,n_):
     return f'What are the ends of the graph of $f(x)={pl([a]+[0]*n_)}+7x^2-x$?',z(l,r),[z(p,s) for p in(1,-1) for s in(1,-1) if (p,s)!=(sign(l),sign(r))],f'The leading term is ${pl([a]+[0]*n_)}$.'
 @q('3/01-003','n',(4,3,2),(2,5,1),(3,2,4))
 def _(a,b,c):
-    n_=a+b+c;return f'What are the degree and the greatest possible number of turning points of $f(x)=(x-1)^{a}(x+2)^{b}(x-5)^{c}$?'.replace('^1$','$'),f'!degree {n_}, {n_-1} turning points',[f'!degree {n_}, {n_} turning points','!degree 3, 2 turning points',f'!degree {a*b*c}, {a*b*c-1} turning points',f'!degree {n_-1}, {n_-2} turning points'],'Add the powers. Then subtract 1.'
+    n_=a+b+c;return f'What is the degree of $f(x)=(x-1)^{a}(x+2)^{b}(x-5)^{c}$? What is the greatest number of turning points that a polynomial of this degree can have?'.replace('^1$','$'),f'!degree {n_}, {n_-1} turning points',[f'!degree {n_}, {n_} turning points','!degree 3, 2 turning points',f'!degree {a*b*c}, {a*b*c-1} turning points',f'!degree {n_-1}, {n_-2} turning points'],'Add the powers. Then subtract 1.'
 @q('3/01-004','n',(-3,1,2),(2,-1,3),(-2,4,1))
 def _(p,r_,s):
     # f=(x-p)^2 (x-r)(x-s)
@@ -153,7 +154,7 @@ def _(a):
     return rf'Near $x={a}$, $\displaystyle\lim_{{x\to{a}^-}}f(x)=\infty$ and $\displaystyle\lim_{{x\to{a}^+}}f(x)=\infty$. Which $f$ fits?',fr(3,f'({sh(a)})^2'),[fr(3,sh(a)),fr(-3,f'({sh(a)})^2'),fr(3,f'x+{a}')],'Both sides go up, so the factor has an even power.'
 @q('P02-02','n',((6,-1,2),(2,0,5)),((-4,3),(5,1)),((9,0,1),(-3,2,0)),((2,7),(8,-3)))
 def _(n_,d):
-    r=R(n_[0],d[0]);assert end(ev(n_,x)/ev(d,x))==r;return f'What is the horizontal asymptote of $y={df(pl(n_),pl(d))}$?','y='+m(r),['y='+m(1/r),'y=0','!none','y='+m(-r)],f'Equal degrees: ${n_[0]}\\div({d[0]})$.'
+    r=R(n_[0],d[0]);assert end(ev(n_,x)/ev(d,x))==r;return f'What is the horizontal asymptote of $y={df(pl(n_),pl(d))}$?','y='+m(r),['y='+m(1/r),'y=0','!none','y='+m(-r)],f'Equal degrees: divide ${n_[0]}$ by ${d[0]}$.'
 @q('P02-02','n',((1,3,-5),(1,2)),((2,1,4),(1,-1)),((1,-6,2),(1,-3)),((3,2,0),(1,1)))
 def _(n_,d):
     Q,Rm=div(Poly(n_,x),Poly(d,x));c=Q.all_coeffs();return f'What is the slant asymptote of $y={df(pl(n_),pl(d))}$?','y='+pl(c),['y='+pl([c[0],-c[1]]),'y='+pl([c[0],n_[1]]),'y='+pl([c[0],0]),'y='+pl([c[0],c[1]+2])],f'Divide. The remainder is ${Rm.as_expr()}$.'
@@ -178,7 +179,7 @@ def _(a,n_,k_):
 @q('P02-04','n',(2,-3,5),(1,4,-2),(3,1,4),ty=0)
 def _(a,h_,k_):
     c=[a,-2*a*h_,a*h_*h_+k_];return f'Which form of $f(x)={pl(c)}$ shows the least value of $f$ at once?',f'{pl([a],"")}({sh(h_)})^2{sg(k_)}'.replace('1(','(') if a==1 else f'{a}({sh(h_)})^2{sg(k_)}',[f'x({pl([a,c[1]])}){sg(c[2])}',pl(c),f'{pl([a,0,0])}+({pl([c[1],c[2]])})'],f'Vertex form. The least value is ${k_}$.'
-@q('P02-04','n',(4,1,3),(2,-5,1),(3,7,-2))
+@q('P02-04','n',(4,1,3),(2,-1,3),(3,8,-2))
 def _(a,b,d):
     r=b+a*d;return f'${df(pl([a,b]),sh(d))}={a}+$',fr(r,sh(d)) if r>0 else '-'+fr(-r,sh(d)),[fr(abs(b) if abs(b)!=r else b+1,sh(d)),fr(b-a*d,sh(d)),fr(r,'x')],f'${a}({sh(d)})={pl([a,-a*d])}$. What is left is ${r}$.'
 # --- models
@@ -188,7 +189,7 @@ def _(i):
 @q('P02-05','',(0,),(1,),(2,))
 def _(i):
     A=[('$h(t)=40t-5t^2$ is the height of a ball in meters after $t$ seconds.',r'0\le t\le 8',['t\\ge 0','!all real numbers',r'0\le t\le 40'],'$h=0$ at $t=0$ and $t=8$.'),('$C(n)=4n$ is the cost in dollars of $n$ notebooks. A shop has 60 notebooks.','!whole numbers from 0 to 60',[r'!all real numbers from 0 to 60',r'n\ge 0','!whole numbers from 0 to 240'],'You cannot buy part of a notebook.'),('$A(w)=w(18-w)$ is the area of a rectangle of width $w$.','0<w<18',['w>0','0<w<9','!all real numbers'],'Both sides must be positive.')][i];return A[0]+' Which domain makes sense?',A[1],A[2],A[3]
-@q('P02-05','',(12,30,6),(20,50,5),(15,45,9))
+@q('P02-05','',(12,30,6),(20,50,5),(15,42,9))
 def _(a,b,n_):
     r=R(b-a,n_);assert r.is_integer;return f'A plant was {a} cm tall in week 0 and {b} cm tall in week {n_}. The model $h={a}+{r}t$ is used for week 200. What is the main problem?',f'!It assumes the plant grows {r} cm every week forever.',[f'!The slope should be {b-a}.','!A linear model never has units.','!The model is wrong at week 0.'],'The data says nothing about week 200.'
 @q('P02-06','',(100,),(80,),(60,),(120,))
@@ -206,7 +207,7 @@ def _(c,_i):
 @q('P05-02','c',(2,5),(3,8),(1.5,6))
 def _(b,c):
     r=fsol(lambda v:b**v-c+v,-1,9)[0];s=f'{r:.3f}';return f'To 3 decimal places, the solution of ${b}^x={c}-x$ is',s,[f'{math.log(c)/math.log(b):.3f}',f'{r+.25:.3f}',f'{c-r:.3f}',f'{r/2:.3f}'],'Graph both sides. Read $x$ where they meet.'
-@q('P05-02','c',(1,-3,-2),(1,-6,5),(2,-9,4),ty=0)
+@q('P05-02','c',(1,-4,1),(1,-5,3),(2,-5,1))
 def _(a,b,d):
     # local minimum of a x^3 + b x^2 + d
     X=R(-2*b,3*a);f=lambda v:a*v**3+b*v**2+d;Y=f(X);return f'What is the local minimum value of $f(x)={pl([a,b,0,d])}$, to 3 decimal places?',f'{float(Y):.3f}',[f'{float(X):.3f}',f'{float(d):.3f}',f'{float(Y)+1:.3f}',f'{-float(Y):.3f}'],f'It is at $x\\approx{float(X):.3f}$. The value is the $y$.'

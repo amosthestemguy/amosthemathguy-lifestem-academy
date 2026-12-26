@@ -1,0 +1,89 @@
+\input{exams/chemistry/macros}
+\topic{5.2}{Concentration and Time}
+
+\begin{definitions}
+\defn{Integrated rate law}{An equation that gives the concentration at any time.}{}
+\defn{Half-life ($t_{1/2}$)}{The time for half of a reactant to be used up.}{}
+\defn{Initial concentration ($[\ce{A}]_0$)}{The concentration at time 0.}{}
+\end{definitions}
+
+\key{Draw three graphs against time. The one that is a \textbf{straight line} tells the order.\\
+$[\ce{A}]$ straight: zero order. \quad $\ln[\ce{A}]$ straight: first order. \quad $\frac{1}{[\ce{A}]}$ straight: second order.}
+
+{\small\begin{center}\renewcommand{\arraystretch}{1.25}\begin{tabular}{|c|c|c|c|}\hline
+order&zero&first&second\\\hline
+rate law&$k$&$k[\ce{A}]$&$k[\ce{A}]^2$\\
+with time&$[\ce{A}]_t=-kt+[\ce{A}]_0$&$\ln[\ce{A}]_t=-kt+\ln[\ce{A}]_0$&$\frac{1}{[\ce{A}]_t}=kt+\frac{1}{[\ce{A}]_0}$\\[4pt]
+slope of the line&$-k$&$-k$&$+k$\\
+half-life&$\frac{[\ce{A}]_0}{2k}$&$\frac{0.693}{k}$ (always the same)&$\frac{1}{k[\ce{A}]_0}$\\[4pt]\hline\end{tabular}\end{center}}
+
+\skill{First order}
+\ex{A first-order reaction has $k=0.0200\un{s}^{-1}$ and $[\ce{A}]_0=0.500\,M$. Find $[\ce{A}]$ after 60.0 s.}{
+\ln[\ce{A}]_t=-kt+\ln[\ce{A}]_0 & Choose the first-order equation.\\
+=-(0.0200)(60.0)+\ln(0.500) & Put in the numbers. Seconds cancel.\\
+=-1.200-0.693=-1.893 & \\
+{}[\ce{A}]_t=e^{-1.893}=0.151\,M & Undo $\ln$ with $e^x$.}
+\ex{How long does it take $[\ce{A}]$ to fall from 0.500 $M$ to 0.100 $M$ in the same reaction?}{
+\ln\cf{[\ce{A}]_t}{[\ce{A}]_0}=-kt & The same equation in another form\\
+\ln\cf{0.100}{0.500}=-1.609=-0.0200\,t & \\
+t=80.5\un{s} & Divide by $-0.0200$.}
+\ex{Find the half-life of this reaction.}{
+t_{1/2}=\cf{0.693}{0.0200\un{s}^{-1}}=34.7\un{s} & It does not depend on the concentration.}
+\ex{A first-order reaction has a half-life of 25 min. What part is left after 75 min?}{
+75\div25=3\text{ half-lives} & \\
+\left(\tfrac12\right)^3=\tfrac18=12.5\% & Half, half, half}
+
+\skill{Second and zero order}
+\ex{A second-order reaction has $k=0.40\,M^{-1}\text{s}^{-1}$ and $[\ce{A}]_0=0.50\,M$. Find $[\ce{A}]$ after 10. s.}{
+\cf{1}{[\ce{A}]_t}=(0.40)(10.)+\cf{1}{0.50}=4.0+2.0=6.0 & Second-order equation\\
+{}[\ce{A}]_t=\cf{1}{6.0}=0.17\,M & Turn the fraction over.}
+\ex{A zero-order reaction has $k=0.0030\,M$/s and $[\ce{A}]_0=0.90\,M$. When is it all used up?}{
+0=-(0.0030)t+0.90 & $[\ce{A}]_t=0$\\
+t=300\un{s} & The rate is the same all the way.}
+
+\skill{Find the order from data}
+\exw{Find the order and $k$.\par\smallskip{\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{|l|c|c|c|c|}\hline $t$ (s)&0&10&20&30\\\hline$[\ce{A}]$ ($M$)&0.400&0.200&0.100&0.050\\\hline\end{tabular}}}{
+Half is gone every 10 s. & The half-life does not change.\\
+First order & Check: $\ln[\ce{A}]$ falls by 0.693 each time.\\
+$k=\cf{0.693}{10\un{s}}=0.069\un{s}^{-1}$ & }
+\exwfig{(Exam style) The three graphs come from one reaction. Find the order. What is $k$?}{
+$\frac{1}{[\ce{A}]}$ is the straight line. & The other two are curves.\\
+Second order & rate $=k[\ce{A}]^2$\\
+$k=$ slope $=\cf{10-2}{40}=0.20\,M^{-1}\text{s}^{-1}$ & For second order the slope is $+k$.}{\begin{tikzpicture}\begin{axis}[width=3.3cm,height=3.2cm,axis lines=left,xmin=0,xmax=42,ymin=0,ymax=.55,xtick=\empty,ytick=\empty,title={$[\ce{A}]$},title style={font=\scriptsize,yshift=-6pt}]\addplot[navy,thick,domain=0:40]{1/(2+.2*x)};\end{axis}\begin{axis}[at={(2.5cm,0)},width=3.3cm,height=3.2cm,axis lines=left,xmin=0,xmax=42,ymin=-2.5,ymax=-.5,xtick=\empty,ytick=\empty,title={$\ln[\ce{A}]$},title style={font=\scriptsize,yshift=-6pt}]\addplot[navy,thick,domain=0:40]{-ln(2+.2*x)};\end{axis}\begin{axis}[at={(.6cm,-3cm)},width=4.6cm,height=3.7cm,axis lines=left,xmin=0,xmax=44,ymin=0,ymax=11,xtick={0,20,40},ytick={2,6,10},title={$1/[\ce{A}]$},title style={font=\scriptsize,yshift=-6pt},tick label style={font=\tiny},xlabel={time (s)},xlabel style={font=\scriptsize,yshift=3pt}]\addplot[orange,very thick,domain=0:40]{2+.2*x};\end{axis}\end{tikzpicture}}
+
+\skill{Radioactive decay is first order}
+\ex{Iodine-131 has a half-life of 8.02 days. What percent is left after 30.0 days?}{
+k=\cf{0.693}{8.02\un{d}}=0.0864\un{d}^{-1} & Decay is always first order.\\
+\ln\cf{N}{N_0}=-(0.0864)(30.0)=-2.59 & \\
+\cf{N}{N_0}=e^{-2.59}=0.075=7.5\% & }
+\ex{A piece of wood has 25\% of the carbon-14 of living wood. The half-life is 5730 years. Find its age.}{
+25\%=\left(\tfrac12\right)^2 & Two half-lives\\
+2\times5730=11\,460\un{years} & }
+
+\world{A medicine in the blood}{hospital}{A medicine leaves the blood by a first-order process with a half-life of 6.0 h. A patient has 8.0 mg/L now. The medicine works above 2.0 mg/L. For how long does it work?}{$8.0\to4.0\to2.0$: two half-lives, $2\times6.0=12$ h. This is why the label says one pill every 12 hours.}
+\storynote{Ernest Rutherford noticed in 1900 that the activity of a radioactive gas falls to half again and again in equal times. This gave the idea of a half-life.}{Doctors, food scientists and people who study old objects use first-order equations.}
+
+\begin{practice}
+\pr{A first-order reaction has $k=0.0100$ s$^{-1}$. Find the half-life.}{69.3 s}
+\pr{A first-order reaction has a half-life of 5.0 min. Find $k$.}{0.14 min$^{-1}$}
+\pr{First order, $k=0.050$ min$^{-1}$, $[\ce{A}]_0=1.00\,M$. Find $[\ce{A}]$ after 20. min.}{0.37 $M$}
+\pr{What part of a first-order reactant is left after 4 half-lives?}{$\frac{1}{16}$, or 6.25\%}
+\pr{Second order, $k=0.10\,M^{-1}$s$^{-1}$, $[\ce{A}]_0=0.20\,M$. Find $[\ce{A}]$ after 50. s.}{0.10 $M$}
+\pr{Find the first half-life in problem 5.}{50. s}
+\pr{Zero order, $k=0.020\,M$/s, $[\ce{A}]_0=1.0\,M$. Find $[\ce{A}]$ after 15 s.}{0.70 $M$}
+\pr{A graph of $\ln[\ce{A}]$ against $t$ is a line with slope $-0.035$ s$^{-1}$. Give the order and $k$.}{first order, 0.035 s$^{-1}$}
+\pr{A first-order reactant falls from 0.80 $M$ to 0.20 $M$ in 30. min. Find the half-life.}{15 min}
+\pr{A first-order reaction is 90.\% complete in 100. s. Find $k$.}{0.023 s$^{-1}$}
+\pr{A sample has 80. mg of a substance with a half-life of 3.0 days. How much is left after 12 days?}{5.0 mg}
+\pr{Data: at 0, 5, 10 s, $[\ce{A}]=0.60$, 0.45, 0.30 $M$. Find the order and $k$.}{zero order, 0.030 $M$/s}
+\pr{Which graph is a straight line for a first-order reaction? \opts{$\frac{1}{[\ce{A}]}$ against $t$}{$\ln[\ce{A}]$ against $t$}{$[\ce{A}]^2$ against $t$}{$[\ce{A}]$ against $t$}}{B}
+\pr{Which half-life does not depend on the starting concentration? \opts{second order}{zero order}{first order}{all of them}}{C}
+\pr{In a second-order reaction each half-life is \optsl{zero}{the same}{shorter than the one before}{longer than the one before}}{D: $\frac{1}{k[\ce{A}]_0}$ grows as the concentration falls}
+\pr{After 3 half-lives of a first-order reaction, how much has \textbf{reacted}? \opts{87.5\%}{75\%}{66.7\%}{12.5\%}}{A}
+\pr{A line of $\frac{1}{[\ce{A}]}$ against $t$ crosses the vertical axis at 4.0 $M^{-1}$. $[\ce{A}]_0$ is \opts{4.0 $M$}{2.0 $M$}{0.40 $M$}{0.25 $M$}}{D}
+\pr{Half-lives in an experiment are 10 s, 10 s, 10 s. The order is \opts{3}{2}{1}{0}}{C}
+\pr{The rate of a zero-order reaction depends on \opts{$[\ce{A}]$}{$k$ only}{$\ln[\ce{A}]$}{$[\ce{A}]^2$}}{B}
+\pr{A bone has 12.5\% of the carbon-14 of a living bone. Its age is about \opts{45\,800 years}{17\,200 years}{11\,500 years}{5730 years}}{B: three half-lives}
+\pr{For a first-order reaction, doubling $[\ce{A}]_0$ makes the half-life \opts{stay the same}{4 times as long}{half as long}{double}}{A}
+\pr{The slope of the straight line for a second-order reaction is \opts{$\frac1k$}{$-k$}{$0.693k$}{$k$}}{D}
+\end{practice}

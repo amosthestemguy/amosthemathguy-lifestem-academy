@@ -1,0 +1,81 @@
+\input{exams/chemistry/macros}
+\topic{8.4}{Buffers}
+
+\begin{definitions}
+\defn{Buffer}{A solution whose pH changes only a little when some acid or base is added. It holds a weak acid \textbf{and} its conjugate base, both in large amounts.}{}
+\defn{Henderson-Hasselbalch equation}{$\text{pH}=\text{p}K_a+\log\frac{[\ce{A-}]}{[\ce{HA}]}$}{}
+\defn{Buffer capacity}{How much acid or base a buffer can take before its pH changes much.}{}
+\end{definitions}
+
+\key{\ce{HA} takes care of added base: \ce{HA + OH- -> A- + H2O}. \; \ce{A-} takes care of added acid: \ce{A- + H+ -> HA}.\\
+When $[\ce{HA}]=[\ce{A-}]$, $\text{pH}=\text{p}K_a$.}
+
+\skill{What makes a buffer?}
+\exw{Which mixtures are buffers: (a) \ce{HF} and \ce{NaF}, (b) \ce{HCl} and \ce{NaCl}, (c) \ce{NH3} and \ce{NH4Cl}?}{
+(a) and (c) & A weak acid with its conjugate base: \ce{HF}/\ce{F-} and \ce{NH4+}/\ce{NH3}\\
+(b) is not. & \ce{HCl} is strong. \ce{Cl-} cannot take \ce{H+}.}
+\exw{0.10 mol \ce{CH3COOH} is mixed with 0.05 mol \ce{NaOH}. Is this a buffer?}{
+Yes & \ce{OH-} turns half of the acid into \ce{CH3COO-}. Now there are 0.05 mol of each.}
+
+\skill{Find the pH}
+\ex{Find the pH of 0.20 $M$ \ce{CH3COOH} with 0.30 $M$ \ce{CH3COONa}. ($K_a=1.8\ten{-5}$)}{
+\text{p}K_a=-\log(1.8\ten{-5})=4.74 & \\
+\text{pH}=4.74+\log\cf{0.30}{0.20} & Base over acid\\
+=4.74+0.18=4.92 & More base than acid, so the pH is above $\text{p}K_a$.}
+\ex{Find the pH of 0.25 $M$ \ce{NH3} with 0.50 $M$ \ce{NH4Cl}. ($K_b=1.8\ten{-5}$)}{
+K_a=\cf{1.0\ten{-14}}{1.8\ten{-5}}=5.6\ten{-10} & The acid of the pair is \ce{NH4+}.\\
+\text{p}K_a=9.26 & \\
+\text{pH}=9.26+\log\cf{0.25}{0.50}=9.26-0.30=8.96 & More acid than base, so the pH is below $\text{p}K_a$. (8.95 with no rounding on the way)}
+
+\skill{Add acid or base}
+\ex{1.00 L of buffer has 0.200 mol \ce{CH3COOH} and 0.200 mol \ce{CH3COO-}. Add 0.020 mol \ce{NaOH}. Find the new pH.}{
+\ce{CH3COOH + OH- -> CH3COO- + H2O} & Step 1: the reaction, in moles. It goes to the end.\\
+\ce{CH3COOH}\text{: }0.200-0.020=0.180 & \\
+\ce{CH3COO-}\text{: }0.200+0.020=0.220 & \\
+\text{pH}=4.74+\log\cf{0.220}{0.180}=4.74+0.09=4.83 & Step 2: the equation. The volume cancels, so moles are fine.}
+\ex{The same 0.020 mol \ce{NaOH} goes into 1.00 L of pure water. Find the pH.}{
+[\ce{OH-}]=0.020\,M,\quad\text{pOH}=1.70 & \\
+\text{pH}=12.30 & From 7.00 to 12.30. In the buffer the change was only 0.09.}
+
+\skill{Design a buffer}
+\exw{You need a buffer of pH 3.5. Which acid is best: \ce{HF} ($\text{p}K_a$ 3.17), \ce{CH3COOH} (4.74) or \ce{HClO} (7.52)?}{
+\ce{HF} & Choose a $\text{p}K_a$ within 1 of the pH that you need.}
+\ex{Find the ratio $\frac{[\ce{F-}]}{[\ce{HF}]}$ for pH 3.50.}{
+3.50=3.17+\log\cf{[\ce{F-}]}{[\ce{HF}]} & \\
+\cf{[\ce{F-}]}{[\ce{HF}]}=10^{0.33}=2.1 & Undo the log.}
+
+\skill{Buffer capacity and pictures}
+\exwfig{(Exam style) The boxes show HA (light with a dark dot) and \ce{A-} (light). Which buffer has pH $=\text{p}K_a$? Which can take the most added acid?}{
+Box 1: 3 HA and 3 \ce{A-} & Equal amounts, so pH $=\text{p}K_a$.\\
+Box 2: 1 HA and 5 \ce{A-} & \ce{A-} takes the acid, and box 2 has the most \ce{A-}.}{\begin{tikzpicture}[font=\scriptsize]\foreach \x/\n in {0/1,2/2} {\draw[navy,thick,fill=tint] (\x,0) rectangle +(1.75,1.8);\node at (\x+.87,-.25){\n};}\foreach \x/\y in {.35/.4,1.2/.9,.4/1.45,2.4/.45} {\ball{orange!40}{.16}{(\x,\y)}\ball{navy!85}{.07}{(\x+.2,\y)}}\ball{orange!40}{.16}{(1.2,.35),(.45,.95),(1.25,1.45),(3.2,.4),(2.4,.95),(3.25,.95),(2.45,1.45),(3.2,1.5)}\end{tikzpicture}}
+\exw{(Exam style) A buffer is diluted to twice its volume. What happens to its pH and its capacity?}{
+pH: the same & The ratio $\frac{[\ce{A-}]}{[\ce{HA}]}$ does not change.\\
+Capacity of each liter: smaller & Each liter holds fewer moles of HA and \ce{A-}.}
+
+\world{Your blood}{drop-of-blood}{Blood has pH 7.40. The pair is \ce{H2CO3} ($\text{p}K_a=6.37$ here) and \ce{HCO3-}. Find the ratio of base to acid.}{$7.40=6.37+\log r$, so $r=10^{1.03}=11$. There is much more \ce{HCO3-}, because the body makes acids all day. (In the body, at 37 degrees Celsius, $\text{p}K_a$ is a little different.)}
+\storynote{Lawrence Henderson, an American doctor and chemist, studied how blood stays at one pH. In 1916 Karl Hasselbalch of Denmark wrote his equation with logs.}{Shampoo, eye drops, soft drinks and swimming pools are all buffered.}
+
+\begin{practice}
+\pr{Is a mixture of \ce{HNO2} and \ce{KNO2} a buffer?}{yes}
+\pr{Is a mixture of \ce{HNO3} and \ce{KNO3} a buffer?}{no}
+\pr{Find the pH of a buffer with 0.10 $M$ \ce{HF} and 0.10 $M$ \ce{NaF}.}{3.17}
+\pr{Find the pH of a buffer with 0.10 $M$ \ce{HF} and 0.20 $M$ \ce{NaF}.}{3.47}
+\pr{Find the pH of a buffer with 0.50 $M$ \ce{CH3COOH} and 0.25 $M$ \ce{CH3COO-}.}{4.44}
+\pr{Find the pH of a buffer with 0.30 $M$ \ce{NH3} and 0.30 $M$ \ce{NH4+}.}{9.26}
+\pr{A buffer has $\text{p}K_a=5.00$ and pH 6.00. Find $\frac{[\ce{A-}]}{[\ce{HA}]}$.}{10.}
+\pr{Write the reaction when \ce{HCl} is added to a \ce{HF}/\ce{F-} buffer.}{\ce{F- + H+ -> HF}}
+\pr{1.0 L of buffer has 0.50 mol \ce{CH3COOH} and 0.50 mol \ce{CH3COO-}. Add 0.10 mol \ce{HCl}. Find the pH.}{4.57}
+\pr{Add 0.10 mol \ce{NaOH} to the first buffer in problem 9. Find the pH.}{4.92}
+\pr{How many moles of \ce{NaF} go into 1.0 L of 0.20 $M$ \ce{HF} to make pH 3.17?}{0.20 mol}
+\pr{0.40 mol \ce{CH3COOH} and 0.10 mol \ce{NaOH} are mixed in 1.0 L. Find the pH.}{4.27}
+\pr{Which mixture makes a buffer? \opts{1 mol \ce{NaOH} and 1 mol \ce{HCl}}{0.5 mol \ce{NH3} and 1 mol \ce{HCl}}{1 mol \ce{NH3} and 0.5 mol \ce{HCl}}{1 mol \ce{HCl} and 1 mol \ce{NaCl}}}{C: half of the \ce{NH3} becomes \ce{NH4+}}
+\pr{A buffer works best when \opts{the pH is 7}{the acid is strong}{it is very dilute}{the pH is near $\text{p}K_a$}}{D}
+\pr{Which buffer has the largest capacity? \opts{1.0 $M$ HA, 1.0 $M$ \ce{A-}}{0.10 $M$ HA, 0.10 $M$ \ce{A-}}{0.01 $M$ HA, 0.01 $M$ \ce{A-}}{1.0 $M$ HA, 0.01 $M$ \ce{A-}}}{A}
+\pr{A little strong base is added to a buffer. Which falls? \opts{pH}{$[\ce{HA}]$}{$[\ce{A-}]$}{$K_a$}}{B}
+\pr{A buffer has more HA than \ce{A-}. Its pH is \opts{always below 7}{below $\text{p}K_a$}{above $\text{p}K_a$}{equal to $\text{p}K_a$}}{B}
+\pr{You need a buffer of pH 9. Choose \opts{\ce{HF}/\ce{F-} (3.17)}{\ce{HClO}/\ce{ClO-} (7.52)}{\ce{NH4+}/\ce{NH3} ($\text{p}K_a$ 9.26)}{\ce{CH3COOH}/\ce{CH3COO-} (4.74)}}{C}
+\pr{When $\frac{[\ce{A-}]}{[\ce{HA}]}=\frac{1}{10}$, the pH is \opts{$\text{p}K_a-1$}{$\text{p}K_a$}{$\text{p}K_a-10$}{$\text{p}K_a+1$}}{A}
+\pr{The moles of added \ce{HCl} are larger than the moles of \ce{A-} in the buffer. The pH then \opts{stays the same}{equals $\text{p}K_a$}{rises}{falls sharply}}{D: no \ce{A-} is left}
+\pr{A buffer made from \ce{HCOOH} ($\text{p}K_a=3.74$) has pH 3.74. $[\ce{HCOO-}]$ is \opts{zero}{twice $[\ce{HCOOH}]$}{equal to $[\ce{HCOOH}]$}{half of $[\ce{HCOOH}]$}}{C}
+\pr{Pure water is not a buffer because \optsl{it has too little \ce{H+} and \ce{OH-} to react with added acid or base}{its pH is 7}{it is neutral}{it is a molecule}}{A}
+\end{practice}

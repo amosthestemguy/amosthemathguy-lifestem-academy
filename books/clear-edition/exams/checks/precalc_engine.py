@@ -10,7 +10,7 @@ def q(topic,calc,*params,ty=0,book=''):      # calc: 'n' no calculator, 'c' calc
     return d
 def tex(o):                                  # option -> LaTeX. '!' marks plain words, a string is math, sympy is printed
     if isinstance(o,str):return o[1:] if o[0]=='!' else f'${o}$'
-    if isinstance(o,float):return f'${o}$'
+    if isinstance(o,float):return f'${o:g}$'
     s=latex(sympify(o)).replace('- \\frac','-\\frac').replace('- ','-').replace(' + ','+').replace(' \\pi','\\pi');return f'${s}$'
 def m(o):return tex(o)[1:-1]
 def pl(c,v='x'):                             # coefficients -> polynomial
@@ -29,7 +29,7 @@ def fr(p,q_):return rf'\frac{{{p}}}{{{q_}}}'
 def sg(a):return f'+{m(a)}' if a>=0 else m(a)          # signed number
 def sh(a,v='x'):return v if a==0 else f'{v}{sg(-a)}'   # x-a
 def G(plots,o=''):return rf'\newline\pgx[{o}]{{{plots}}}'
-def P(f,o='',):return rf'\addplot[curve,navy,{o}]{{{f}}};'
+def P(f,o='',):return rf'\addplot[navy,thick,samples=121,{o}]{{{f}}};'
 def same(p,q_):
     if isinstance(p,str) or isinstance(q_,str):return tex(p)==tex(q_)
     return simplify(sympify(p)-sympify(q_))==0

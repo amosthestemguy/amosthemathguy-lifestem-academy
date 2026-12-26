@@ -1,0 +1,88 @@
+\input{exams/chemistry/macros}
+\topic{3.8}{Colligative Properties and Raoult's Law}
+
+\begin{definitions}
+\defn{Colligative property}{A property that depends on how many solute particles there are, not on what they are.}{}
+\defn{Molality ($m$)}{Moles of solute for each kilogram of \textbf{solvent}.}{}
+\defn{Van 't Hoff factor ($i$)}{The number of particles that one formula unit gives in solution. Sugar 1, \ce{NaCl} 2, \ce{CaCl2} 3.}{}
+\defn{Osmosis}{Solvent moves through a thin membrane toward the more concentrated solution.}{}
+\defn{Volatile}{Able to evaporate easily.}{}
+\end{definitions}
+
+\key{$\Delta T_f=iK_fm$ \;(freezes lower)\qquad $\Delta T_b=iK_bm$ \;(boils higher)\qquad $\Pi=iMRT$ \;(osmotic pressure)\\
+Raoult: $P_A=X_A\,P_A^{\circ}$. \quad Water: $K_f=1.86$ and $K_b=0.51$ \textdegree C$\cdot$kg/mol.}
+
+\skill{Molality}
+\ex{Find the molality of 18.0 g of glucose (180.16 g/mol) in 250. g of water.}{
+18.0\cu{g}\times\cf{1\un{mol}}{180.16\cu{g}}=0.0999\un{mol} & Moles of solute\\
+250.\un{g}=0.250\un{kg} & Kilograms of solvent, not of solution\\
+m=\cf{0.0999\un{mol}}{0.250\un{kg}}=0.400\,m & }
+\ex{A solution is 10.0\% \ce{NaCl} by mass. Find its molality.}{
+10.0\un{g NaCl}\text{ and }90.0\un{g water} & Take 100 g of solution.\\
+\cf{10.0}{58.44}=0.171\un{mol} & \\
+\cf{0.171\un{mol}}{0.0900\un{kg}}=1.90\,m & }
+
+\skill{Freezing and boiling points}
+\ex{Find the freezing point of 0.400 $m$ glucose in water.}{
+i=1 & Glucose does not split into ions.\\
+\Delta T_f=(1)(1.86)(0.400)=0.744 & Degrees Celsius. This is how far the freezing point falls.\\
+0-0.744=-0.744\un{\textdegree C} & Subtract from the freezing point of pure water.}
+\ex{Find the freezing and boiling points of 0.500 $m$ \ce{CaCl2} in water.}{
+i=3 & \ce{Ca^2+} and two \ce{Cl-}\\
+\Delta T_f=(3)(1.86)(0.500)=2.79 & Freezes at $-2.79$ degrees Celsius.\\
+\Delta T_b=(3)(0.51)(0.500)=0.77 & Boils at $100+0.77=100.77$ degrees Celsius.}
+\ex{5.00 g of an unknown molecular solid lowers the freezing point of 100. g of water by 0.517 degrees. Find its molar mass.}{
+m=\cf{0.517}{1.86}=0.278\un{mol/kg} & Solve $\Delta T_f=K_fm$ for $m$, with $i=1$.\\
+0.278\times0.100\un{kg}=0.0278\un{mol} & Moles in this sample\\
+\cf{5.00\un{g}}{0.0278\un{mol}}=180.\un{g/mol} & }
+\exw{Which solution freezes at the lowest temperature: 0.10 $m$ sugar, 0.10 $m$ \ce{NaCl} or 0.10 $m$ \ce{MgCl2}?}{
+Particles: 0.10, 0.20, 0.30 & Multiply $i\times m$.\\
+\ce{MgCl2} & The most particles, the largest change}
+
+\skill{Vapor pressure and Raoult's law}
+\ex{1.00 mol of sugar is dissolved in 9.00 mol of water at 25 degrees Celsius. Pure water has a vapor pressure of 23.8 torr. Find the vapor pressure of the solution.}{
+X\inb{water}=\cf{9.00}{9.00+1.00}=0.900 & Mole fraction of the \textbf{solvent}\\
+P=0.900\times23.8\un{torr}=21.4\un{torr} & Lower than pure water. Fewer water molecules are at the surface.}
+\ex{A mixture has 2.00 mol of benzene ($P\std=95$ torr) and 3.00 mol of toluene ($P\std=28$ torr). Find the total vapor pressure.}{
+P\inb{benzene}=\cf{2.00}{5.00}\times95=38\un{torr} & Both liquids are volatile. Use Raoult's law for each.\\
+P\inb{toluene}=\cf{3.00}{5.00}\times28=17\un{torr} & \\
+P\inb{total}=38+17=55\un{torr} & Then add (Dalton).}
+\exw{Acetone and chloroform attract each other more than they attract themselves. Is the vapor pressure of the mixture above or below Raoult's law?}{
+Below (a negative deviation) & Stronger attractions hold the molecules in the liquid. Weaker ones would give a positive deviation.}
+
+\skill{Osmosis}
+\ex{Find the osmotic pressure of 0.100 $M$ sugar at 298 K.}{
+\Pi=iMRT=(1)(0.100)(0.08206)(298) & Molarity here, not molality\\
+=2.45\un{atm} & Enough to push up a column of water about 25 m tall}
+\exwfig{(Exam style) A membrane lets only water pass. The left side has pure water. The right side has salt water. What happens to the levels?}{
+Water moves to the right. & Toward the side with more solute\\
+The right side rises. & It stops when the extra weight balances the osmotic pressure.\\
+Pressure on the right can push water back. & This is reverse osmosis. It makes fresh water from the sea.}{\begin{tikzpicture}[font=\scriptsize]\fill[navy!10] (0,0) rectangle (1.2,1.5);\fill[navy!25] (1.2,0) rectangle (2.4,1.5);\draw[navy,thick] (0,2.4)--(0,0)--(2.4,0)--(2.4,2.4);\draw[orange,very thick,dashed] (1.2,0)--(1.2,2.4);\ball{orange}{.06}{(1.5,.3),(1.8,.9),(2.1,.4),(1.6,1.2),(2.2,1.2)}\draw[-Stealth,navy,very thick] (.6,.7)--(1.5,.7);\node at (.6,1.75){water};\node at (1.8,1.75){salt water};\node[orange] at (1.2,2.6){membrane};\end{tikzpicture}}
+
+\world{Winter roads in Canada}{automobile}{Workers spread salt on icy roads. Enough \ce{NaCl} dissolves to make a 3.00 $m$ solution. Find the freezing point if $i=2$.}{$\Delta T_f=(2)(1.86)(3.00)=11.2$. The water now freezes at about $-11$ degrees Celsius, so the ice melts at any temperature above that.}
+\storynote{Fran\c{c}ois-Marie Raoult of France measured hundreds of solutions in the 1880s. Jacobus van 't Hoff of the Netherlands won the first Nobel Prize in Chemistry in 1901, partly for his law of osmotic pressure.}{Antifreeze protects car engines. Many cities by the sea drink water made by reverse osmosis.}
+
+\begin{practice}
+\pr{Find the molality of 2.00 mol of solute in 4.00 kg of solvent.}{0.500 $m$}
+\pr{Find the molality of 5.85 g of \ce{NaCl} in 200. g of water.}{0.501 $m$}
+\pr{What is $i$ for \ce{K3PO4}, if it splits completely?}{4}
+\pr{What is $i$ for \ce{C2H5OH}?}{1}
+\pr{Find the freezing point of 1.00 $m$ \ce{NaCl} in water.}{$-3.72$ degrees Celsius}
+\pr{Find the boiling point of 2.00 $m$ sugar in water.}{101.02 degrees Celsius}
+\pr{How far does 0.250 mol of glucose lower the freezing point of 500. g of water?}{0.930 degrees}
+\pr{6.00 g of a molecular solid in 200. g of water freezes at $-0.930$ degrees Celsius. Find its molar mass.}{60.0 g/mol}
+\pr{Find the vapor pressure of a solution with 0.500 mol of glucose and 4.50 mol of water at 25 degrees Celsius ($P\std=23.8$ torr).}{21.4 torr}
+\pr{Hexane ($P\std=150$ torr) and heptane ($P\std=46$ torr) are mixed in equal moles. Find the total vapor pressure.}{98 torr}
+\pr{Find the osmotic pressure of 0.0500 $M$ \ce{NaCl} at 300. K.}{2.46 atm}
+\pr{Which boils higher, 1 $m$ \ce{NaCl} or 1 $m$ glucose? Why?}{\ce{NaCl}. It gives twice as many particles.}
+\pr{Which property is colligative? \opts{odor}{density}{freezing point lowering}{color}}{C}
+\pr{Which 0.1 $m$ solution has the lowest vapor pressure? \opts{\ce{FeCl3}}{\ce{NaCl}}{\ce{CaCl2}}{sugar}}{A: 4 particles from each unit}
+\pr{Adding a solute that does not evaporate makes the vapor pressure of water \opts{the same}{lower}{higher}{zero}}{B}
+\pr{A red blood cell is put in pure water. It \optsl{shrinks, because water leaves}{stays the same}{loses its salt at once}{swells, because water enters}}{D}
+\pr{Molality is used for freezing points and not molarity because molality \optsl{has no unit}{is always larger}{does not change with temperature}{uses the volume of solution}}{C: mass does not change when a solution warms}
+\pr{Equal masses of these go into 1 kg of water. Which lowers the freezing point most? \opts{\ce{NaCl} (58.4 g/mol)}{sucrose (342 g/mol)}{\ce{KCl} (74.6 g/mol)}{glucose (180 g/mol)}}{A: two ions and the smallest molar mass}
+\pr{The measured $i$ of 0.1 $m$ \ce{MgSO4} is 1.2, not 2. The best reason is that \optsl{the ions react with the glass}{the salt is not soluble}{water splits too}{many ions stay in pairs}}{D: the $2+$ and $2-$ ions attract strongly}
+\pr{A solution of two liquids has a higher vapor pressure than Raoult's law gives. The attractions between unlike molecules are \optsl{ionic}{weaker than between like molecules}{stronger than between like molecules}{equal}}{B}
+\pr{In reverse osmosis, pressure is put on \opts{the salt water side}{the fresh water side}{both sides equally}{the membrane from below}}{A}
+\pr{A solution of 0.10 mol of \ce{X} in 1.0 kg of water freezes at $-0.56$ degrees Celsius. X could be \opts{\ce{NaCl}}{glucose}{\ce{CaCl2}}{\ce{AlCl3}}}{C: $0.56\div0.186=3$ particles}
+\end{practice}

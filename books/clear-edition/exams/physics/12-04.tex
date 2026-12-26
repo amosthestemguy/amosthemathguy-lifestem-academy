@@ -1,0 +1,87 @@
+\input{exams/physics/phys}
+\topic{12.4}{Electromagnetic Induction}
+
+\begin{definitions}
+\defn{Magnetic flux ($\Phi_B$)}{How much field passes through an area, in webers (Wb). 1 Wb $=$ 1 T$\cdot$m$^2$.}{}
+\defn{Induced emf}{A voltage that appears when the flux through a loop changes.}{}
+\defn{Lenz's law}{The induced current makes a field that works against the \emph{change} of the flux.}{}
+\end{definitions}
+
+\key{$$\Phi_B=BA\cos\theta\qquad|\mathcal E|=\left|\dfrac{\Delta\Phi_B}{\Delta t}\right|\qquad\mathcal E=B\ell v$$ $\theta$ is the angle between the field and the line at $90^\circ$ to the loop. No change of flux means no emf, even if the field is strong. For $N$ loops, multiply by $N$.}
+
+\skill{Flux}
+\phf[.34]{A loop of area 0.040\ensuremath{\,\mathrm{m^{2}}} is in a field of 0.50\ensuremath{\,\mathrm{T}}. Find the flux when the field goes straight through the loop, and when the loop is turned by $60^\circ$.}{
+\leavevmode\phl{Known} & $\displaystyle A=0.040\ensuremath{\,\mathrm{m^{2}}},\ B=0.50\ensuremath{\,\mathrm{T}}$ &  \\
+\leavevmode\phl{Law} & $\displaystyle \Phi_B=BA\cos\theta$ & $\theta=0^\circ$ when the field goes straight through. \\
+\leavevmode\phl{Numbers} & $\displaystyle \Phi_B=(0.50)(0.040)=0.020\ensuremath{\,\mathrm{Wb}}$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle \Phi_B=(0.020)\cos60^\circ=0.010\ensuremath{\,\mathrm{Wb}}$ & Fewer lines pass through. \\
+\leavevmode\phl{Check} & At $90^\circ$: 0 & The field runs along the loop.}{\begin{tikzpicture}[scale=.8]\foreach\y in{-.8,-.3,.2,.7}{\draw[-Stealth,side](-1.3,\y)--(1.3,\y);\draw[-Stealth,side](2.2,\y)--(4.8,\y);}\draw[orange,very thick](0,0)ellipse(.22 and 1.1);\draw[orange,very thick,rotate around={-60:(3.5,0)}](3.5,0)ellipse(.22 and 1.1);\node[font=\scriptsize]at(0,-1.4){$\theta=0^\circ$};\node[font=\scriptsize]at(3.5,-1.4){$\theta=60^\circ$};\end{tikzpicture}}
+
+\skill{Faraday's law}
+\phx{The field through this loop ($\theta=0^\circ$) falls from 0.50\ensuremath{\,\mathrm{T}} to 0.10\ensuremath{\,\mathrm{T}} in 0.20\ensuremath{\,\mathrm{s}}. Find the emf. The loop has a resistance of 0.40\ensuremath{\,\mathrm{\mbox{$\Omega$}}}. Find the current.}{
+\leavevmode\phl{Law} & \pfs$\displaystyle |\mathcal E|=\frac{\Delta\Phi_B}{\Delta t}$ & Only $B$ changes. \\
+\leavevmode\phl{Numbers} & $\displaystyle \Delta\Phi_B=(0.40)(0.040)=0.016\ensuremath{\,\mathrm{Wb}}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle |\mathcal E|=\frac{0.016}{0.20}=0.080\ensuremath{\,\mathrm{V}}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle I=\frac{0.080}{0.40}=0.20\ensuremath{\,\mathrm{A}}$ & Ohm's law}
+\phx{A coil of 200 loops is used in place of the single loop. Find the emf.}{
+\leavevmode\phl{Numbers} & $\displaystyle |\mathcal E|=200(0.080)=16\ensuremath{\,\mathrm{V}}$ & The loops are in series, so the emfs add.}
+\phf[.34]{The graph shows the flux through a loop. When is the emf greatest? When is it zero? Find it from 0 to 2\ensuremath{\,\mathrm{s}}.}{
+\leavevmode\phl{Law} & $\displaystyle |\mathcal E|=|\text{slope}|$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle 0\text{ to }2\ensuremath{\,\mathrm{s}}:\ \frac{6.0-0}{2.0}=3.0\ensuremath{\,\mathrm{V}}$ &  \\
+ & Zero from 2 s to 5 s & The flux is large, but it does not change. \\
+ & Greatest from 5 s to 6 s: 6.0 V & The steepest part}{\mg[height=4cm,xmin=0,xmax=7,ymin=0,ymax=7,xtick={0,1,...,7},ytick={0,2,4,6}]{time (s)}{flux (Wb)}{\pl{(0,0)(2,6)(5,6)(6,0)}}}
+
+\skill{Lenz's law}
+\bfig[.36]{The field through a loop goes into the page and grows. Find the direction of the induced current.}{
+The flux into the page grows. & This is the change. \\
+The induced field goes out of the page. & It works against the change. \\
+Current: counterclockwise & Right hand: thumb out of the page}{\begin{tikzpicture}[scale=.8]\bin{-1.4,-.7,0,.7,1.4}{-1.2,-.4,.4,1.2}\draw[orange,very thick](0,0)circle(1);\draw[orange,very thick,-Stealth](1,-.1)--(1,.12);\node[right,font=\scriptsize]at(1.02,.05){$I$};\end{tikzpicture}}
+\bx{The same field now gets weaker. Which way is the current?}{
+Clockwise & The loop tries to keep the flux. Its own field goes into the page.}
+\bx{A magnet falls through a copper pipe. Copper is not magnetic. Why does the magnet fall slowly?}{
+The flux in each ring of the pipe changes. & So currents flow in the copper. \\
+Their fields push the magnet up. & Lenz's law. The lost $U_g$ becomes heat in the pipe.}
+
+\skill{A moving bar}
+\phf[.34]{A bar of 0.30\ensuremath{\,\mathrm{m}} slides at 4.0\ensuremath{\,\mathrm{m/s}} on two rails in a field of 0.50\ensuremath{\,\mathrm{T}} into the page. The resistance is 2.0\ensuremath{\,\mathrm{\mbox{$\Omega$}}}. Find the emf, the current, and the force needed to keep the speed.}{
+\leavevmode\phl{Law} & $\displaystyle \mathcal E=B\ell v$ & The area of the loop grows by $\ell v$ each second. \\
+\leavevmode\phl{Numbers} & $\displaystyle \mathcal E=(0.50)(0.30)(4.0)=0.60\ensuremath{\,\mathrm{V}}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle I=\frac{0.60}{2.0}=0.30\ensuremath{\,\mathrm{A}}$ & Counterclockwise: the flux into the page grows \\
+\leavevmode\phl{Numbers} & $\displaystyle F=I\ell B=(0.30)(0.30)(0.50)=0.045\ensuremath{\,\mathrm{N}}$ & The field pulls the bar back. You must push with this force. \\
+\leavevmode\phl{Check} & $\displaystyle Fv=0.18\ensuremath{\,\mathrm{W}}=I^2R$ & Your work each second becomes heat in the resistor.}{\begin{circuitikz}[scale=.8]\bin{.5,1.2,1.9,3.1}{.4,1.6}\draw(3.4,2)--(0,2)to[R,l_=$2.0\,\Omega$](0,0)--(3.4,0);\draw[orange,line width=2.5pt](2.4,-.15)--(2.4,2.15);\draw[var](2.45,1)--(3.4,1)node[right,font=\scriptsize]{$\vec v$};\end{circuitikz}}
+\bx{A square loop moves at a steady speed into a field, through it, and out again. When does a current flow?}{
+While it enters and while it leaves & Then the flux changes. \\
+Not while it is fully inside & The flux is constant. \\
+The two currents have opposite directions. & Enter: the flux grows. Leave: the flux falls.}
+\bx{(Exam style) Name three ways to make an emf in a loop.}{
+Change the field $B$. &  \\
+Change the area $A$ inside the field. &  \\
+Turn the loop. & This is a generator: $\theta$ changes all the time.}
+
+\world{Three Gorges, China}{factory}{In a generator a coil of 100 loops with area 0.50 m$^2$ turns in a field of 0.20 T. It turns by $90^\circ$ in 0.0050 s, from full flux to none. Find the mean emf.}{$\Delta\Phi=(0.20)(0.50)=0.10$ Wb. $|\mathcal E|=100\cdot\frac{0.10}{0.0050}=2000$ V.}
+\storynote{In 1831 Michael Faraday in London found that a changing magnetic field makes a current. Joseph Henry in the United States found the same at about the same time. In 1834 Heinrich Lenz gave the rule for the direction.}{A wireless phone charger is a coil with a changing current. It induces a current in a second coil in the phone.}
+
+\begin{practice}
+\pr{Find the flux of 0.30 T straight through 0.20 m$^2$.}{0.060 Wb}
+\pr{The loop in problem 1 is turned to $\theta=60^\circ$. Find the flux.}{0.030 Wb}
+\pr{The flux through a loop changes from 0.080 Wb to 0.020 Wb in 0.30 s. Find the emf.}{0.20 V}
+\pr{A coil of 50 loops has a change of flux of 0.0040 Wb in 0.10 s. Find the emf.}{2.0 V}
+\pr{A bar of 0.50 m moves at 6.0 m/s across 0.20 T. Find the emf.}{0.60 V}
+\pr{The bar in problem 5 is in a circuit with 3.0 $\Omega$. Find the current.}{0.20 A}
+\pr{Find the force needed to keep the bar in problem 6 moving.}{0.020 N}
+\pr{Which speed gives 1.2 V in a 0.80 m bar in 0.30 T?}{5.0 m/s}
+\pr{A loop with a field out of the page is pulled out of the field. Which way is the current?}{counterclockwise}
+\pr{The north pole of a magnet moves toward a loop. Does the loop push or pull the magnet?}{It pushes, against the motion.}
+\pr{The field through a loop of 0.10 m$^2$ grows by 0.50 T each second. $R=0.25$ $\Omega$. Find $I$.}{0.20 A}
+\pr{A strong magnet lies at rest in a coil. Find the emf.}{0: the flux does not change}
+\pr{A loop with a small gap is in a changing field. Is there an emf? Is there a current?}{There is an emf but no current.}
+\pr{Where does the energy of an induced current come from?}{From the work done to move the magnet or the loop against the magnetic force.}
+\pr{The emf in a loop depends on \opts{the resistance of the loop}{how fast the flux changes}{the mass of the loop}{how large the flux is}}{B}
+\pr{A loop is in a uniform field and moves without turning, fully inside the field. The emf is \opts{zero}{$BA$}{$2B\ell v$}{$B\ell v$}}{A}
+\pr{The same change of flux happens in half the time. The emf is \opts{the same}{half as large}{2 times as large}{4 times as large}}{C}
+\pr{A field out of the page grows. The current in the loop is \opts{counterclockwise}{zero}{first clockwise and then counterclockwise}{clockwise}}{D}
+\pr{A bar on rails moves 2 times as fast. The power that becomes heat is \opts{half as large}{2 times as large}{4 times as large}{the same}}{C}
+\pr{A magnet falls through a copper ring. As it enters, the ring's force on it is \opts{zero}{up}{sideways}{down}}{B}
+\pr{A coil turns in a field. The emf is greatest when the \opts{coil is at rest}{flux is greatest}{field goes straight through the coil}{flux changes fastest}}{D}
+\pr{The unit 1 Wb/s is the same as \opts{1 V}{1 T}{1 N}{1 A}}{A}
+\end{practice}

@@ -1,0 +1,92 @@
+T 10.5 | Equipotential Lines and Moving Charges
+D Equipotential line | A line on which the potential is the same everywhere. No work is needed to move a charge along it.
+D Uniform field | Here the potential changes by the same amount for each meter.
+KEY $$|E|=\left|\dfrac{\Delta V}{\Delta r}\right|\qquad\qquad\Delta K=-q\,\Delta V$$ Field lines cross equipotential lines at $90^\circ$ and point to lower potential. Where equipotential lines are close together, the field is strong. A field in N/C is the same as in V/m.
+S Read a map
+E The map shows equipotential lines around a positive charge. Give the direction of the field at A. Is the field stronger at A or at B?
+ t Away from the charge | From high to low potential, at $90^\circ$ to the line
+ t Stronger at A | The lines are closer together there.
+ P \begin{tikzpicture}[scale=.62]\foreach\r/\l in{.8/400,1.07/300,1.6/200,3.2/100}{\draw[orange](0,0)circle(\r);\node[font=\tiny,fill=white,inner sep=.5pt]at(90:\r){\l\ V};}\fill[navy](0,0)circle(.25);\node[white,font=\scriptsize]at(0,0){$+$};\fill[navy](.93,0)circle(.07)node[below,font=\scriptsize]{A};\fill[navy](2.5,0)circle(.07)node[below,font=\scriptsize]{B};\end{tikzpicture}
+E How much work is needed to move $+5.0$ [nC] from the 100 [V] line to the 300 [V] line? And once around the 300 [V] line?
+ l W=q\,\Delta V | The path does not matter. Only the two ends count.
+ n W=(5.0\times10^{-9})(200)=1.0\times10^{-6} [J] |
+ t Around the line: 0 | $\Delta V=0$
+= 5e-9*200 = 1.0e-6
+S Uniform field
+E Two plates are 0.020 [m] apart and have a potential difference of 600 [V]. Find the field between them.
+ k \Delta V=600 [V],\ \Delta r=0.020 [m] |
+ l |E|=\frac{\Delta V}{\Delta r} | The field is uniform between the plates.
+ n |E|=\frac{600}{0.020}=3.0\times10^4 [V/m] | The same as N/C. It points from $+$ to $-$.
+ P \begin{tikzpicture}[scale=.8]\draw[bk](0,0)rectangle(.15,2.4);\draw[bk](3.6,0)rectangle(3.75,2.4);\foreach\y in{.4,1.2,2}\draw[-Stealth,navy](.15,\y)--(3.55,\y);\foreach\x/\l in{1/450,1.85/300,2.7/150}{\draw[orange,dashed](\x,0)--(\x,2.4);\node[above,font=\tiny]at(\x,2.4){\l\ V};}\node[above,font=\tiny]at(.07,2.4){600 V};\node[above,font=\tiny]at(3.67,2.4){0 V};\end{tikzpicture}
+= 600/.02 = 3.0e4
+E What is the potential 0.0050 [m] from the positive plate?
+ n \text{drop}=(3.0\times10^4)(0.0050)=150 [V] | $E$ times the distance
+ n V=600-150=450 [V] | $\frac14$ of the way, $\frac14$ of the drop
+= 3e4*.005 = 150 ; 600-150 = 450
+E On a map, the 20 [V] and 26 [V] lines are 3.0 [mm] apart. Estimate the field there.
+ n |E|\approx\frac{6.0}{3.0\times10^{-3}}=2000 [V/m] | Toward the 20 V line
+= 6/3e-3 = 2000
+E The graph shows the potential along a line. Find the field at $x=0.02$ [m] and at $x=0.05$ [m].
+ l E_x=-(\text{slope}) | The field points down the hill.
+ n x=0.02:\ E=\frac{100}{0.04}=2500 [V/m] | In the $+x$ direction, because $V$ falls
+ n x=0.05:\ E=0 | A flat graph has no field.
+ P \mg[height=4cm,xmin=0,xmax=.065,ymin=0,ymax=115,xtick={0,.02,.04,.06},xticklabels={0,0.02,0.04,0.06},scaled x ticks=false,ytick={0,50,100}]{$x$ (m)}{potential (V)}{\pl{(0,100)(.04,0)(.06,0)}}
+= 100/.04 = 2500
+S Energy of moving charges
+E A proton starts from rest and moves through a potential difference of $-500$ [V]. Find its kinetic energy and its speed.
+ l K_1+U_1=K_2+U_2 | Only the electric force acts.
+ s \Delta K=-q\,\Delta V |
+ n K=(1.6\times10^{-19})(500)=8.0\times10^{-17} [J] | 500 eV
+ s v=\sqrt{\frac{2K}{m}} |
+ n v=\sqrt{\frac{2(8.0\times10^{-17})}{1.67\times10^{-27}}}=3.1\times10^5 [m/s] |
+ c "Much less than $3\times10^8$ m/s | So we may use $\frac12mv^2$.
+= 500*e = 8.0e-17 ; sqrt(1000*e/mp) = 3.1e5
+E An electron goes through the same size of voltage. Compare its kinetic energy and its speed with the proton's.
+ t Same kinetic energy: 500 eV | $|q|$ is the same.
+ n \frac{v_e}{v_p}=\sqrt{\frac{m_p}{m_e}}=43 | The electron is much lighter, so it is faster.
+= sqrt(mp/me) = 43
+E An electron moves at $4.0\times10^6$ [m/s] toward a negative plate. What voltage stops it?
+ l e\,\Delta V=\tfrac12mv^2 | All kinetic energy becomes $U_E$.
+ n \Delta V=\frac{(9.11\times10^{-31})(4.0\times10^6)^2}{2(1.6\times10^{-19})}=46 [V] | It must climb 46 V down in potential.
+= me*16e12/(2*e) = 46
+E (Exam style) Two charges of $+1.0$ [µC] and mass 0.010 [kg] are held 0.10 [m] apart and let go. Find the speed of each when they are very far apart.
+ l \frac{kq^2}{r}=2\left(\tfrac12mv^2\right) | Both move, with equal speeds.
+ n v=\sqrt{\frac{0.090}{0.010}}=3.0 [m/s] | $U_E=0.090$ J at the start
+= k*1e-12/.1 = 0.090 ; sqrt(9) = 3.0
+W Geneva, Switzerland | gear | At CERN a first machine gives protons kinetic energy with electric fields. Through what total voltage must a proton pass to get 160 MeV? What is this energy in joules? | 160 million volts, in many small steps. $K=(1.6\times10^{-19})(1.6\times10^8)=2.6\times10^{-11}$ J.
+= e*1.6e8 = 2.6e-11
+H In 1897 J. J. Thomson in England bent beams from a hot tube with electric and magnetic fields. He showed that they are made of tiny negative particles: electrons. | X-ray tubes in hospitals speed up electrons through about 100 000 V.
+Q Plates with 120 V between them are 0.0040 m apart. Find $E$. | $3.0\times10^4$ V/m
+= 120/.004 = 3.0e4
+Q A uniform field of 500 V/m acts over 0.20 m along the field. Find the size of $\Delta V$. | 100 V
+= 100 = 100
+Q Air sparks at about $3.0\times10^6$ V/m. What voltage makes a spark over 2.0 mm? | 6000 V
+= 3e6*.002 = 6000
+Q Find the work needed to move $+3.0$ $\mu$C from a 50 V line to a 250 V line. | $6.0\times10^{-4}$ J
+= 3e-6*200 = 6.0e-4
+Q How much work does it take to move the charge in problem 4 along the 250 V line? | 0
+= 0 = 0
+Q Two lines, 80 V and 60 V, are 0.010 m apart. Estimate $E$. | 2000 V/m
+= 20/.01 = 2000
+Q An electron starts from rest and moves through $+200$ V. Find its kinetic energy in eV and in joules. | 200 eV; $3.2\times10^{-17}$ J
+= 200*e = 3.2e-17
+Q Find the speed of the electron in problem 7. | $8.4\times10^6$ m/s
+= sqrt(400*e/me) = 8.4e6
+Q A helium nucleus ($+2e$) moves from rest through $-1000$ V. Find $K$ in eV. | 2000 eV
+= 2000 = 2000
+Q A proton with $K=300$ eV moves to a place where $V$ is 100 V higher. Find its new $K$. | 200 eV
+= 300-100 = 200
+Q A 0.0020 kg ball with $+4.0$ $\mu$C moves from rest through $-1000$ V. Find its speed. | 2.0 m/s
+= sqrt(2*4e-3/.002) = 2.0
+Q The voltage between two plates stays the same. The distance is halved. How does $E$ change? | It is 2 times as large.
+Q Why must the field be at $90^\circ$ to an equipotential line? | If a part of the field were along the line, moving along it would need work, and $V$ would change.
+Q An electron is let go from rest near a map line of 40 V, between lines of 20 V and 60 V. Toward which line does it go? | toward 60 V
+M Close equipotential lines mean that the field is | strong | weak | zero | uniform everywhere |
+M The field points | from high to low potential | from low to high potential | along the equipotential lines | toward positive charges |
+M A proton and a helium nucleus ($+2e$, 4 times the mass) start from rest and go through the same voltage. The proton's kinetic energy is | half as large | equal | twice as large | one fourth as large |
+M On a graph of $V$ against $x$, the field is the | negative of the slope | area under the line | height | negative of the height |
+M An electron is let go from rest. It moves to a place where | $V$ is higher and $U_E$ is lower | $V$ is lower and $U_E$ is lower | $V$ is higher and $U_E$ is higher | $V$ is lower and $U_E$ is higher |
+M The voltage that speeds up an electron from rest is made 4 times as large. The final speed is | 2 times as large | 4 times as large | 16 times as large | $\sqrt2$ times as large |
+M The surface of a conductor at rest is | an equipotential surface | at zero potential in every case | parallel to the field lines | a place with zero charge |
+M Between plates 0.10 m apart with 200 V, a charge of $+2.0$ $\mu$C feels a force of | $4.0\times10^{-3}$ N | $4.0\times10^{-5}$ N | $4.0\times10^{-4}$ N | $2.0\times10^{-3}$ N |
+= 2e-6*2000 = 4.0e-3

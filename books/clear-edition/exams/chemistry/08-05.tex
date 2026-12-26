@@ -1,0 +1,76 @@
+\input{exams/chemistry/macros}
+\topic{8.5}{Titration Curves}
+
+\begin{definitions}
+\defn{Titration curve}{A graph of pH against the volume of titrant.}{}
+\defn{Equivalence point}{The middle of the steep part. The moles of acid and base are equal.}{}
+\defn{Half-equivalence point}{Half of the volume. Here $[\ce{HA}]=[\ce{A-}]$, so $\text{pH}=\text{p}K_a$.}{}
+\defn{Indicator}{A weak acid that has one color as HIn and another color as \ce{In-}. It changes near its $\text{p}K_a$.}{}
+\end{definitions}
+
+\key{pH at the equivalence point: strong acid $+$ strong base: 7. \; Weak acid $+$ strong base: above 7. \; Strong acid $+$ weak base: below 7.}
+
+\skill{Read a curve}
+\exwfig{25.0 mL of 0.100 $M$ acid is titrated with 0.100 $M$ \ce{NaOH}. Compare the two acids.}{
+Both: equivalence at 25.0 mL & The same moles of acid need the same base.\\
+\ce{HCl}: starts at 1.00, equivalence at 7.00 & Only \ce{Na+} and \ce{Cl-} are left.\\
+\ce{CH3COOH}: starts at 2.87, equivalence at 8.72 & \ce{CH3COO-} is left. It is a weak base.\\
+At 12.5 mL the pH is 4.74. & Half-equivalence: pH $=\text{p}K_a$}{\begin{tikzpicture}\begin{axis}[width=6.2cm,height=6.4cm,axis lines=left,xmin=0,xmax=52,ymin=0,ymax=14,xtick={0,12.5,25,37.5,50},ytick={0,2,...,14},grid=both,grid style={rulec},xlabel={mL of \ce{NaOH}},ylabel={pH},label style={font=\scriptsize},tick label style={font=\tiny}]\addplot[orange,thick,domain=0:24.95,samples=120]{-log10((25-x)*.1/(25+x))};\addplot[orange,thick] coordinates{(24.95,4)(25,7)(25.05,10)};\addplot[orange,thick,domain=25.05:50,samples=120]{14+log10((x-25)*.1/(25+x))};\addplot[navy,thick,domain=0.4:24.9,samples=100]{4.745+log10((x+.02)/(25-x))};\addplot[navy,thick] coordinates{(0,2.87)(.4,3.1)};\addplot[navy,thick] coordinates{(24.9,7.14)(25,8.72)(25.05,10)};\addplot[only marks,mark=*,mark size=1.7pt] coordinates{(12.5,4.74)(25,7)(25,8.72)};\node[font=\scriptsize,navy] at (axis cs:9,5.6){\ce{CH3COOH}};\node[font=\scriptsize,orange] at (axis cs:9,2.2){\ce{HCl}};\end{axis}\end{tikzpicture}}
+
+\skill{Calculate points on the curve}
+\ex{25.0 mL of 0.100 $M$ \ce{CH3COOH} with 0.100 $M$ \ce{NaOH}. Find the pH after 10.0 mL.}{
+\text{acid: }2.50\un{mmol},\quad\text{base added: }1.00\un{mmol} & mL $\times M=$ millimoles (mmol)\\
+\text{left HA: }1.50,\quad\text{made }\ce{A-}\text{: }1.00 & \ce{HA + OH- -> A- + H2O}\\
+\text{pH}=4.74+\log\cf{1.00}{1.50}=4.57 & Before the equivalence point it is a buffer.}
+\ex{Find the pH after 25.0 mL.}{
+[\ce{CH3COO-}]=\cf{2.50\un{mmol}}{50.0\un{mL}}=0.0500\,M & All HA is now \ce{A-}. The total volume is 50.0 mL.\\
+{}[\ce{OH-}]=\sqrt{(5.6\ten{-10})(0.0500)}=5.3\ten{-6}\,M & A weak base. Use $K_b=\frac{K_w}{K_a}$.\\
+\text{pOH}=5.28,\quad\text{pH}=8.72 & }
+\ex{Find the pH after 30.0 mL.}{
+\text{extra \ce{OH-}: }3.00-2.50=0.50\un{mmol} & After the equivalence point only the extra strong base matters.\\
+{}[\ce{OH-}]=\cf{0.50}{55.0}=0.0091\,M & \\
+\text{pOH}=2.04,\quad\text{pH}=11.96 & }
+
+\skill{Choose an indicator}
+\exw{Methyl red changes at pH 4.4 to 6.2, bromothymol blue at 6.0 to 7.6, phenolphthalein at 8.2 to 10. Which fits \ce{CH3COOH} with \ce{NaOH}?}{
+Phenolphthalein & The equivalence point is at 8.72. The color must change in the steep part.\\
+\ce{NH3} with \ce{HCl}: methyl red & Its equivalence point is near 5.3.}
+
+\skill{Other shapes}
+\exwfig{(Exam style) What does this curve show?}{
+Two steep parts & The acid has two \ce{H+} to give, \ce{H2A}.\\
+First p$K_a$ at 10 mL: 3.0. Second at 30 mL: 7.0 & Halfway to each equivalence point (20 mL and 40 mL)\\
+At 30 mL: \ce{HA-} and \ce{A^2-} are equal & }{\begin{tikzpicture}\begin{axis}[width=6.1cm,height=5.4cm,axis lines=left,xmin=0,xmax=52,ymin=0,ymax=13.5,xtick={0,10,...,50},ytick={1,3,5,7,9,11},grid=both,grid style={rulec},xlabel={mL of \ce{NaOH}},ylabel={pH},label style={font=\scriptsize},tick label style={font=\tiny}]\addplot[navy,very thick,smooth,tension=.5] coordinates{(0,2)(3,2.35)(6,2.65)(10,3)(14,3.4)(17,3.8)(19,4.35)(20,5)(21,5.65)(23,6.2)(26,6.6)(30,7)(34,7.4)(37,7.8)(39,8.5)(40,9.7)(41,10.9)(43,11.4)(46,11.7)(50,11.9)};\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates{(10,3)(30,7)};\end{axis}\end{tikzpicture}}
+\exw{(Exam style) A weak base is titrated with a strong acid. Describe the curve.}{
+It starts above 7 and falls. & Then a flat buffer part, a steep fall, and a flat acid end.\\
+Equivalence: below 7 & The conjugate acid, such as \ce{NH4+}, is left.}
+\exw{(Exam style) The same acid is used at 0.0100 $M$ and not 0.100 $M$. What happens to the half-equivalence pH?}{
+Nothing & It is p$K_a$, which does not depend on concentration.}
+
+\world{Orange juice in Florida}{tangerine}{10.0 mL of juice needs 14.5 mL of 0.100 $M$ \ce{NaOH}. The acid is citric acid, \ce{H3C6H5O7}, with three acid H. Find its molarity.}{\ce{NaOH}: 1.45 mmol. Citric acid: $\cf{1.45}{3}=0.483$ mmol. $\cf{0.483}{10.0}=0.0483\,M$. Juice makers use this to decide when fruit is ripe.}
+\storynote{Red cabbage, violets and lichens change color with acid. Robert Boyle described such plant dyes in 1664. Litmus paper still uses a dye from lichens.}{A machine now adds the titrant and draws the curve by itself.}
+
+\begin{practice}
+\pr{20.0 mL of 0.150 $M$ \ce{HNO3} is titrated with 0.100 $M$ \ce{KOH}. Find the volume at the equivalence point.}{30.0 mL}
+\pr{Find the pH at the equivalence point in problem 1.}{7.00}
+\pr{A weak acid needs 40.0 mL of base. The pH at 20.0 mL is 4.20. Find $\text{p}K_a$.}{4.20}
+\pr{Find $K_a$ in problem 3.}{$6.3\ten{-5}$}
+\pr{25.0 mL of 0.100 $M$ \ce{HCl} with 0.100 $M$ \ce{NaOH}. Find the pH after 15.0 mL.}{1.60}
+\pr{In problem 5, find the pH after 35.0 mL.}{12.22}
+\pr{25.0 mL of 0.100 $M$ \ce{CH3COOH} with 0.100 $M$ \ce{NaOH}. Find the pH after 20.0 mL.}{5.35}
+\pr{50.0 mL of 0.100 $M$ \ce{NH3} with 0.100 $M$ \ce{HCl}. Find the pH after 25.0 mL.}{9.26}
+\pr{In problem 8, find the pH at the equivalence point.}{5.28}
+\pr{A diprotic acid has its first equivalence point at 15 mL. Where is the second?}{30 mL}
+\pr{Which color has an indicator at a pH far above its $\text{p}K_a$: the color of HIn or of \ce{In-}?}{of \ce{In-}}
+\pr{0.244 g of a weak acid HA needs 20.0 mL of 0.100 $M$ \ce{NaOH}. Find its molar mass.}{122 g/mol}
+\pr{At the equivalence point of \ce{HF} with \ce{NaOH}, the pH is \opts{equal to $\text{p}K_a$}{7}{below 7}{above 7}}{D: \ce{F-} is a weak base}
+\pr{At the half-equivalence point of a weak acid \opts{all HA is gone}{$[\ce{H+}]=[\ce{OH-}]$}{$[\ce{HA}]=[\ce{A-}]$}{pH $=7$}}{C}
+\pr{A curve starts at pH 11.1 and ends near 1.5. It shows \optsl{a strong base with water}{a weak base with a strong acid}{a weak acid with a strong base}{a strong acid with a strong base}}{B}
+\pr{In which part of the curve of a weak acid is the pH hardest to change? \optsl{near the half-equivalence point}{near the equivalence point}{at the start}{just after the equivalence point}}{A: the best buffer}
+\pr{The steep part of the curve is shorter when the acid is \opts{more concentrated}{heated with base}{weaker}{stronger}}{C}
+\pr{An indicator with $\text{p}K_a=5$ is best for \opts{\ce{NH3} with \ce{HCl}}{\ce{CH3COOH} with \ce{NaOH}}{\ce{HF} with \ce{KOH}}{\ce{HCN} with \ce{NaOH}}}{A: its equivalence point is near 5.3}
+\pr{HA and HB have the same molarity and volume. HA has the smaller $K_a$. To reach equivalence, HA needs \opts{less base}{the same volume of base}{more base}{no base}}{B}
+\pr{At the equivalence point of \ce{HCl} with \ce{NH3} the main ion that changes the pH is \opts{\ce{OH-}}{\ce{Cl-}}{\ce{Na+}}{\ce{NH4+}}}{D}
+\pr{For \ce{H2A}, between the first and the second equivalence points the buffer pair is \opts{\ce{HA-} and \ce{A^2-}}{\ce{H+} and \ce{OH-}}{\ce{H2A} and \ce{HA-}}{\ce{H2A} and \ce{A^2-}}}{A}
+\pr{Five drops of indicator work, but 5 mL does not, because the indicator \optsl{is a catalyst}{is an acid too and uses base}{is a strong base}{evaporates}}{B}
+\end{practice}

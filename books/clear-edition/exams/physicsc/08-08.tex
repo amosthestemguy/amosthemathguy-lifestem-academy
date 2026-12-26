@@ -1,0 +1,90 @@
+\input{exams/physicsc/pc}
+\topic{8.8}{Gauss's Law: Lines, Cylinders, and Sheets}
+
+\begin{definitions}
+\defn{Line of charge}{A very long thin wire with $\lambda$ coulombs on each meter.}{}
+\defn{Sheet of charge}{A very wide flat surface with $\sigma$ coulombs on each square meter.}{}
+\defn{Coaxial}{Two cylinders with the same axis, as in a TV cable.}{}
+\end{definitions}
+
+\key{Line or long cylinder: use a cylinder of radius $r$ and length $L$, so $E\cdot2\pi rL=\dfrac{q\inb{in}}{\ez}$. Wide sheet: use a small box through the sheet, so $E\cdot2A=\dfrac{\sigma A}{\ez}$.}
+
+\skill{Lines and long cylinders}
+\fx{Find the field at a distance $r$ from a very long wire with uniform $\lambda$.}{
+\text{side: }E\cdot2\pi rL & \dr A cylinder around the wire. $\V E$ points straight out.\\
+\text{ends: }0 & There $\V E$ is parallel to the surface.\\
+E\cdot2\pi rL=\frac{\lambda L}{\ez} & \lw \kn $q\inb{in}=\lambda L$\\
+E=\frac{\lambda}{2\pi\ez r}=\frac{2k\lambda}{r} & \sv $L$ cancels.\\
+\text{agrees with Lesson 1.5} & \ck There we needed a long integral.}{\begin{tikzpicture}[scale=.9]\draw[c4,line width=2pt](-2,0)--(2,0);\draw[ln,dashed](-1.1,.8)--(1.1,.8)(-1.1,-.8)--(1.1,-.8);\draw[ln,dashed](1.1,0)ellipse(.22 and .8);\draw[ln,dashed](-1.1,0)ellipse(.22 and .8);\draw[ld,-Stealth](0,0)--(0,.8);\node[lb] at (.17,.4){$r$};\draw[F](.5,.8)--(.5,1.5)node[lb,right]{$\V E$};\draw[F](-.5,.8)--(-.5,1.5);\draw[F](0,-.8)--(0,-1.5);\draw[dm](-1.1,-1.75)--(1.1,-1.75);\node[lb] at (.3,-1.97){$L$};\end{tikzpicture}}
+\ex{A wire has $\lambda=5.0$~nC/m. Find $E$ at 3.0~cm. How far away is the field one third of this?}{
+E=\frac{2(9.0\ten9)(5.0\ten{-9})}{0.030}=3.0\ten3\un{N/C} & \nm\\
+r=9.0\un{cm} & $E\propto\frac1r$: three times as far}
+%! 3.0e3 ~ 90/.03; 9.0 ~ 9
+\fx{A long solid cylinder of radius $R$ has uniform $\rho$. Find $E$ inside and outside.}{
+r<R:\ q\inb{in}=\rho\pi r^2L & \\
+E\cdot2\pi rL=\frac{\rho\pi r^2L}{\ez} & \\
+E=\frac{\rho r}{2\ez} & Inside\\
+r>R:\ q\inb{in}=\rho\pi R^2L & Only the charge that is there\\
+E=\frac{\rho R^2}{2\ez r} & \ck At $r=R$ both give $\frac{\rho R}{2\ez}$.}{\gr[xmin=0,xmax=3.4,ymin=0,ymax=1.25,xtick={1,2,3},xticklabels={$R$,$2R$,$3R$},ytick={1},yticklabels={$\frac{\rho R}{2\ez}$}]{$r$}{$E$}{\addplot[navy,domain=0:1]{x};\addplot[navy,domain=1:3.2]{1/x};}}
+\ex{A long cylinder has $\rho=br$. Find $E$ inside.}{
+q\inb{in}=\int_0^rbr'\,2\pi r'L\,dr'=\frac23\pi bLr^3 & Thin tubes\\
+E=\frac{q\inb{in}}{2\pi\ez rL}=\frac{br^2}{3\ez} & }
+\fx{A cable has an inner wire with $+\lambda$ and an outer thin tube of radius $b$ with $-\lambda$. Find $E$ between them and outside.}{
+r<b:\ E=\frac{\lambda}{2\pi\ez r} & Only the wire is inside.\\
+r>b:\ q\inb{in}=\lambda L-\lambda L=0 & \\
+E=0 & \ck The cable does not disturb things near it.}{\begin{tikzpicture}[scale=.9]\draw[c2,line width=2pt](0,0)circle(1.2);\draw[ln,fill=c4!40](0,0)circle(.25);\foreach\a in{0,60,...,300}\draw[vv](\a:.3)--(\a:1.12);\draw[ld](0,0)--(30:1.2);\node[lb] at (30:1.45){$b$};\end{tikzpicture}}
+
+\skill{Sheets}
+\fx{Find the field of a very wide sheet with uniform $\sigma$.}{
+\text{two ends: }E\cdot2A & \dr A small box through the sheet. $\V E$ points away on both sides.\\
+\text{sides: }0 & \\
+2EA=\frac{\sigma A}{\ez} & \lw\\
+E=\frac{\sigma}{2\ez} & \sv It does not depend on the distance!\\
+\text{disk, }x\to0:\ \text{the same} & \ck Lesson 1.5}{\begin{tikzpicture}[scale=.9]\draw[bk,fill=c4!25](-.07,-1.4)rectangle(.07,1.4);\draw[ln,dashed](-1,-.4)rectangle(1,.4);\draw[F](1,0)--(1.8,0)node[lb,above]{$\V E$};\draw[F](-1,0)--(-1.8,0)node[lb,above]{$\V E$};\node[lb] at (.55,.6){$A$};\node[lb] at (.3,-1.3){$\sigma$};\end{tikzpicture}}
+\fx{Two wide sheets have $+\sigma$ and $-\sigma$. Find the field between them and outside.}{
+\text{between: }\frac{\sigma}{2\ez}+\frac{\sigma}{2\ez}=\frac\sigma\ez & \dr Both fields point from $+$ to $-$.\\
+\text{outside: }\frac{\sigma}{2\ez}-\frac{\sigma}{2\ez}=0 & There they are opposite.\\
+\sigma=8.85\un{nC/m^2}:\ 1.0\ten3\un{N/C} & \nm Between them}{\begin{tikzpicture}[scale=.85]\draw[bk,fill=c4!25](0,-1.2)rectangle(.14,1.2);\draw[bk,fill=c2!25](2.2,-1.2)rectangle(2.34,1.2);\foreach\y in{-.9,-.3,.3,.9}\draw[vv](.14,\y)--(2.2,\y);\node[lb] at (0,1.45){$+\sigma$};\node[lb] at (2.3,1.45){$-\sigma$};\node[lb] at (-.7,0){$E=0$};\node[lb] at (3,0){$E=0$};\end{tikzpicture}}
+%! 1.0e3 ~ 8.85e-9/e0
+\ex{A thick wide slab of thickness $2d$ has uniform $\rho$. Find $E$ at a distance $x<d$ from its middle plane.}{
+2EA=\frac{\rho\cdot2xA}{\ez} & A box from $-x$ to $+x$. By symmetry $E=0$ at the middle.\\
+E=\frac{\rho x}{\ez} & \\
+x=d:\ E=\frac{\rho d}{\ez} & \ck As a sheet with $\sigma=2\rho d$}
+
+\skill{Use the fields}
+\ex{An electron circles a long wire with $+\lambda$. Show that its speed does not depend on $r$.}{
+\frac{e\lambda}{2\pi\ez r}=\frac{mv^2}{r} & Electric pull = center force\\
+v=\sqrt{\frac{e\lambda}{2\pi\ez m}} & $r$ cancels.}
+\ex{(Exam style) A 1.0~g ball with $+2.0$~nC hangs on a thread beside a wide vertical sheet. The thread makes $10^\circ$ with the vertical. Find $\sigma$.}{
+qE=mg\tan\theta & \lw Three forces in equilibrium\\
+\sigma=\frac{2\ez mg\tan\theta}{q} & With $E=\frac{\sigma}{2\ez}$\\
+=1.6\ten{-5}\un{C/m^2} & \nm}
+%! 1.6e-5 ~ 2*e0*.01*tan(pi/18)/2e-9
+
+\world{A power line near Accra}{sun}{A long wire has $\lambda=0.30$~$\mu$C/m. Air begins to give sparks at $3.0\ten6$~N/C. Within what distance of the wire's center would air spark?}{$r=\frac{2k\lambda}{E}=1.8\ten{-3}$ m. The wire is thicker than this, so there are no sparks.}
+%! 1.8e-3 ~ 2*k*.3e-6/3e6
+\storynote{Gauss's law is one of the four laws that James Clerk Maxwell put together in the 1860s to describe all of electricity and magnetism.}{The screen around a TV cable keeps signals in and noise out.}
+
+\begin{practice}
+\pr{A long wire has $\lambda=2.0$~nC/m. Find $E$ at 0.40~m.}{90~N/C}
+\pr{At 0.10~m from a long wire $E=540$ N/C. Find $\lambda$.}{3.0~nC/m}
+\pr{A wide sheet has $\sigma=17.7$~nC/m\textsuperscript{2}. Find $E$.}{$1.0\ten3$ N/C}
+\prx{Find the field of that sheet 3 times as far away.}{$1.0\ten3$ N/C}
+\pr{Between two wide plates with $\pm\sigma$ the field is $5.0\ten4$~N/C. Find $\sigma$.}{$4.4\ten{-7}$ C/m\textsuperscript{2}}
+\pr{Two wide sheets each have $+\sigma$. Find $E$ between them.}{0}
+\prx{Find $E$ outside those two sheets.}{$\frac\sigma\ez$, away from them}
+\pr{A long cylinder of radius $R$ with uniform $\rho$ has 400~N/C at $r=\frac R2$. Find $E$ at $r=4R$.}{200~N/C}
+\pr{A long hollow tube of radius $R$ has $\lambda$ on its surface. Find $E$ inside.}{0}
+\pr{A cable has $+3.0$~nC/m on the wire and $-5.0$~nC/m on the tube. Find $E$ outside at 0.20~m.}{180~N/C, inward}
+\pr{A proton is let go beside a sheet with $\sigma=8.85$~nC/m\textsuperscript{2}. Find its acceleration.}{$4.8\ten{10}$ m/s\textsuperscript{2}}
+%! 90 ~ 36/.4; 3.0 ~ 54/18; 1.0e3 ~ 17.7e-9/(2*e0); 4.4e-7 ~ 5e4*e0; 200 ~ 800/4; 180 ~ 36/.2; 4.8e10 ~ 500*qe/mp
+\pr{The field of a very long wire is halved when the distance is \opts{doubled}{4 times as great}{halved}{multiplied by $\sqrt2$}}{A}
+\pr{The field of a very wide sheet \opts{falls as $\frac{1}{r^2}$}{is the same at every distance}{grows with the distance}{falls as $\frac1r$}}{B}
+\pr{For a long wire, the flux through the flat ends of the Gaussian cylinder is 0 because there \opts{$E=0$}{no charge is inside}{$\V E$ is at $90^\circ$ to $d\V A$}{the area is 0}}{C}
+\pr{The Gaussian cylinder around a wire is made twice as long. The value found for $E$ \opts{becomes 4 times as great}{doubles}{halves}{stays the same}}{D. Both the flux and the charge double.}
+\pr{Sheets with $+2\sigma$ and $-\sigma$ are parallel. The field between them is \opts{$\frac{3\sigma}{2\ez}$}{$\frac{3\sigma}{\ez}$}{$\frac{\sigma}{2\ez}$}{$\frac{\sigma}{\ez}$}}{A. $\frac{2\sigma}{2\ez}+\frac{\sigma}{2\ez}$.}
+\pr{Inside a long solid cylinder with uniform $\rho$, $E$ is proportional to \opts{$\frac{1}{r^2}$}{$r^2$}{$\frac1r$}{$r$}}{D}
+\pr{Which surface is best for a long charged cylinder? \opts{a cube}{a coaxial cylinder}{a sphere}{a flat disk}}{B}
+\pr{A cable has $+\lambda$ on its wire and $-\lambda$ on its tube. The field is not zero only \opts{at the center of the wire}{outside the tube}{between the wire and the tube}{everywhere}}{C}
+\pr{Students plot $E$ of a long wire against $\frac1r$. The slope is \opts{$k\lambda$}{$2k\lambda$}{$2\pi\ez\lambda$}{$\frac{\lambda}{\ez}$}}{B}
+\end{practice}

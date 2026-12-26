@@ -1,0 +1,82 @@
+\input{exams/biology/bio}
+\topic{11.4}{Communities, Niches and Succession}
+
+\begin{definitions}
+\defn{Community}{All the populations of different species in one place.}{}
+\defn{Niche}{The way of life of a species: where it lives, what it uses and when.}{}
+\defn{Symbiosis}{Two species living in close contact.}{}
+\defn{Keystone species}{A species with a much larger effect than its numbers suggest.}{}
+\defn{Succession}{The change of a community over time.}{}
+\end{definitions}
+
+\key{Two species cannot use exactly the same niche in the same place for long. One dies out there, or they divide what they use.}
+
+\skill{How species affect each other}
+\bx{Learn the table. A plus means that the species gains, and a minus that it loses.}{
+\begin{tabular}{@{}lll@{}}\textbf{Kind}&\textbf{Effect}&\textbf{Example}\\competition&$-\,/\,-$&lion, hyena\\predation&$+\,/\,-$&owl, mouse\\herbivory&$+\,/\,-$&goat, grass\\parasitism&$+\,/\,-$&tick, dog\\mutualism&$+\,/\,+$&bee, flower\\commensalism&$+\,/\,0$&barnacle, whale\end{tabular} & A parasite lives on or in its host and usually does not kill it at once.}
+\bx{Name the kind: (a)~ants live in an acacia's thorns, eat its sugar and drive off other insects, (b)~a fungus on plant roots takes sugar and brings water, (c)~a tapeworm in a cow.}{
+(a) Mutualism & Food and a home for defense\\
+(b) Mutualism & Mycorrhiza. Most land plants have it.\\
+(c) Parasitism & The cow loses food.}
+
+\skill{Niches}
+\bfig[.48]{Two barnacles live on a rocky shore. When Species 1 is taken away, Species 2 spreads down. When 2 is taken away, 1 stays below. Explain.}{
+Species 2 \emph{can} live high and low. & \emph{Fundamental niche}\\
+With 1 there, it lives only high. & \emph{Realized niche}\\
+Species 1 cannot stand drying out. & So it is held by the dry air, not by species 2.}{\begin{tikzpicture}[scale=.85]
+\foreach \o/\t in {0/both,2/1 removed,4/2 removed}{\draw[thick,navy](\o,0)rectangle(\o+1.4,3);\node[lb] at (\o+.7,-.3){\t};}
+\fill[c4!45](.05,2)rectangle(1.35,2.9);\fill[c2!45](.05,.05)rectangle(1.35,1.95);\fill[c4!45](2.05,.05)rectangle(3.35,2.9);\fill[c2!45](4.05,.05)rectangle(5.35,1.95);\node[font=\small] at (.7,2.45){2};\node[font=\small] at (.7,1){1};\node[font=\small] at (2.7,1.5){2};\node[font=\small] at (4.7,1){1};\node[lb,left] at (-.1,2.8){high\\tide};\node[lb,left] at (-.1,.2){low\\tide};\end{tikzpicture}}
+\bx{\emph{Paramecium} A alone reaches 200 per mL and B alone reaches 100. Together A reaches 190 and B dies out. What rule does this show?}{
+Competitive exclusion & Same food, same place: one wins.\\
+In nature they often divide what they use. & \emph{Resource partitioning}: five kinds of small birds feed in different parts of one spruce tree.}
+\bx{Give two ways in which prey escape being eaten.}{
+Hide: a moth that looks like bark & Camouflage\\
+Warn: a poison frog with bright colors & A harmless kind can copy this look (Batesian mimicry).}
+
+\skill{Predators and prey}
+\bfig[.48]{Describe the cycle.}{
+Hares rise first. Lynx rise later. & More food for lynx\\
+Many lynx, so hares fall. Then lynx fall. & The peak of the predator comes after the peak of the prey.\\
+The cycle is about 10 years. & The hares' own food also plays a part.}{\begin{tikzpicture}\begin{axis}[bio,width=6.8cm,height=4.6cm,xmin=0,xmax=30,ymin=0,ymax=108,xlabel={years},ylabel={number},xtick={0,10,20,30},ytick=\empty,clip=false]\addplot[very thick,orange,domain=0:30,samples=100]{45+38*sin(deg(2*pi*(x-2.5)/10))};\addplot[very thick,c4,domain=0:30,samples=100]{28+20*sin(deg(2*pi*(x-4.7)/10))};\node[lb,anchor=west] at (axis cs:5.6,92){hares};\node[lb,anchor=west,text=c4] at (axis cs:8.6,54){lynx};\end{axis}\end{tikzpicture}}
+\bx{Sea otters eat sea urchins, and urchins eat kelp. The otters were hunted. What happened to the kelp?}{
+Urchins grew in number. Kelp forests were eaten away. & A \emph{trophic cascade}\\
+Fish that hid in the kelp left. & So the otter is a keystone species.}
+
+\skill{Succession}
+\bx{Put in order after a glacier melts and leaves bare rock: grasses and small bushes, lichens and mosses, spruce forest, alder trees.}{
+Lichens and mosses $\to$ grasses, bushes $\to$ alder $\to$ spruce & \emph{Primary succession}: there is no soil at first.\\
+The first ones are \emph{pioneers}. & They break rock and make soil. Alder adds nitrogen.}
+\bx{A fire burns a forest, but the soil stays. How is this different?}{
+\emph{Secondary succession} & \\
+Faster & Soil, seeds and roots are already there.}
+\bx{Which place has the most species: one never disturbed, one disturbed a little, one disturbed all the time?}{
+Often the one disturbed a little & Strong competitors do not take over, and tough pioneers find room too.}
+\bx{(Exam style) A scientist removes the starfish \emph{Pisaster} from one shore and leaves a second shore alone. Species fall from 15 to 8 in the first and stay at 15 in the second. What was the starfish doing?}{
+It ate mussels. & Mussels are the best at taking space.\\
+Without it the mussels crowded out other species. & Keystone predator. The second shore is the control.}
+
+\world{Yellowstone, USA}{national-park}{Wolves were brought back in 1995. Elk numbers in the north fell from about 17{,}000 to about 5000 by 2013. Find the percent fall. What would you expect of young willow trees?}{$\dfrac{12{,}000}{17{,}000}\approx71\%$. In many places willows grew taller, because fewer elk ate them. Drought and bears also played a part.}
+\storynote{In the 1960s Robert Paine threw starfish off a stretch of rocky shore in Washington State, again and again, for years. His results gave biology the idea of the keystone species.}{Growers let small wasps and ladybugs eat pests, so they need less poison.}
+
+\begin{practice}
+\pr{Both species gain. Name the relationship.}{mutualism}
+\pr{One gains and the other is not changed. Name the relationship.}{commensalism}
+\pr{A flea on a cat: name the relationship.}{parasitism}
+\pr{Two hawks of different species hunt the same mice. Name the relationship.}{competition}
+\pr{What do we call the full way of life of a species?}{its niche}
+\pr{What do we call the first species on bare rock?}{pioneer species}
+\pr{Succession begins on new lava. Is it primary or secondary?}{primary}
+\pr{Succession begins on an old farm field. Is it primary or secondary?}{secondary}
+\pr{What do we call a species with a very large effect for its numbers?}{a keystone species}
+\pr{A harmless snake looks like a poisonous one. What is this called?}{(Batesian) mimicry}
+\pr{Species fall from 20 to 13 on a shore. Find the percent fall.}{35\%}
+\pr{Which peaks first in a cycle: predator or prey?}{prey}
+\pr{Two bird species eat the same seeds in the same place. Over a long time you would expect \opts{both to grow without limit}{them to become one species}{no effect}{one to leave or both to change what they use}}{D}
+\pr{A bird eats insects that a cow stirs up. The cow is not changed. This is \opts{competition}{predation on the cow}{commensalism}{parasitism}}{C}
+\pr{The realized niche of a species is usually \opts{larger than its fundamental niche}{smaller than its fundamental niche}{the same as its habitat}{without limits}}{B}
+\pr{All wolves are removed from a forest. After some years there may be \opts{fewer young trees}{fewer deer}{more grass}{more young trees}}{A. More deer eat them.}
+\pr{Lichens are good pioneers because they \opts{grow tall and shade others}{need deep soil}{can live on bare rock}{eat other plants}}{C}
+\pr{Bright red and black stripes on an insect most likely \opts{call its prey}{warn that it tastes bad}{hide it in grass}{keep it warm}}{B}
+\pr{Which speeds up secondary succession compared with primary? \opts{soil is already there}{there are no seeds}{there is no rain}{the rock is new}}{A}
+\pr{Two lizards eat the same insects, but one hunts by day and one by night. This is \opts{mutualism}{competitive exclusion}{succession}{resource partitioning}}{D}
+\end{practice}

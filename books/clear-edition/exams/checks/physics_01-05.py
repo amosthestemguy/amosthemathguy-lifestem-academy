@@ -13,14 +13,14 @@ c(5+3,8,'8')  # A ball is thrown up at 5 [m/s] in an elevator that rises at a st
 c(5.4e6/300/3600,5.0,'5.0')  # The North Atlantic | airplane | A plane flies at 250 m/s through the a
 c(5.4e6/200/3600,7.5,'7.5')  # The North Atlantic | airplane | A plane flies at 250 m/s through the a
 c(1.5+.8,2.3,'2.3')  # You walk at 1.5 m/s along a moving walkway that goes at 0.8 m/s the sa
-c(1.5-.8,0.7,'0.7')  # You walk at 1.5 m/s against that walkway. Find your velocity relative 
+c(1.5-.8,0.7,'0.7')  # You walk at 1.5 m/s against the walkway of problem 1. Find your veloci
 c(22-18,4,'4')  # Car P goes north at 22 m/s. Car Q goes north at 18 m/s. Find the veloc
 c(22-18,4,'4')  # Find the velocity of Q relative to P in problem 3. | 4 m/s south
 c(150/10,15,'15')  # Two runners go toward each other at 4 m/s and 6 m/s. They are 150 m ap
 c(120/8,15,'15')  # A police car at 40 m/s chases a car at 32 m/s. The gap is 120 m. How l
 c(hypot(1.2,.5),1.3,'1.3')  # A swimmer points straight across a stream at 1.2 m/s. The stream flows
 c(24/1.2,20,'20')  # The stream in problem 7 is 24 m wide. How long does the crossing take?
-c(20*.5,10,'10')  # How far downstream does that swimmer land? | 10 m
+c(20*.5,10,'10')  # How far downstream does the swimmer in problem 7 land? | 10 m
 c(hypot(120,50),130,'130')  # A plane points north at 120 m/s. The wind blows east at 50 m/s. Find i
 c(240/4+240/8,90,'90')  # A boat goes 6 m/s in still water. The river flows at 2 m/s. How long d
 c(hypot(8,6),10,'10')  # Rain falls straight down at 8 m/s. A car drives at 6 m/s. How fast do 

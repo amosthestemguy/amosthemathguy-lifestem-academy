@@ -46,6 +46,10 @@ def expand(path):
             i=bag.pop();w=o[1:];R.shuffle(w);p=w[:i]+[o[0]]+w[i:]
         L='ABCD'[p.index(o[0])];body=q+' \\opts'+''.join('{'+x+'}' for x in p);ans=L+(f'. {why}' if why else '')
         s=s[:m.start()]+(f'\\q{{{T[tp]}}}{{{body}}}{{{ans}}}' if k else f'\\pr{{{body}}}{{{ans}}}')+s[e:];n+=1
+    while 1:  # a picture that stands before the question text goes after it
+        m=re.search(r'(\\pr|\\q\{[\d.]+\})\{\s*\\qp(?=\{)',s)
+        if not m:break
+        a,e=args(s,m.end(),1);j=s.index('\\opts',e);s=s[:m.start()]+m[1]+'{'+s[e:j].strip()+' \\qp{'+a[0]+'}'+s[j:];n+=1
     s=re.sub(r'\\tp\{(\d\d-\d\d)\}',lambda m:T.get(m[1],m[0]),s)
     U=r'(?:km|cm|mm|nm|m|s|ms|kg|g|N|J|kJ|W|kW|V|A|mA|C|T|H|F|Pa|rad|rev|Hz|h|min|L|N/m|m/s|rad/s|kg/m)'
     z='\n'.join(l if l.lstrip().startswith('%') or 'draw' in l else re.sub(r'(?<=\d) (?='+U+r'(?![A-Za-z]))','~',l) for l in s.split('\n'))
@@ -71,7 +75,7 @@ def checks(path):
             z=re.match(r'^(-?[\d.]+(?:e-?\d+)?)\s*(~~?)\s*(.*)$',st)
             if z:
                 a=z[1].lower().split('e')[0].lstrip('-')
-                b=re.sub(r'\{,\}|(?<=\d),(?=\d{3})','',txt)
+                b=re.sub(r'\{,\}|(?<=\d)\\?,(?=\d{3})','',txt)
                 if not re.search(r'(?<![\d.])'+re.escape(a)+r'(?![\d]|\.\d)',b):print('  NOT PRINTED:',st);bad+=1
                 o.append(f'near({z[1]!r},{z[3]}{",1" if z[2]=="~~" else ""})')
             else:o.append(st)
@@ -89,7 +93,7 @@ def build(path):
     if e:print(e)
     for f in glob.glob(f'out/{n}-*.png'):os.remove(f)
     subprocess.run(f'pdftoppm -r 64 -png out/{n}.pdf out/{n}',shell=True)
-    ex=len(re.findall(r'\\(?:ex|fx|wx|wf)\b',s));pr=len(re.findall(r'\\pr\b|\\q\{',s));mc=len(re.findall(r'\\opts',s))
+    ex=len(re.findall(r'\\(?:ex|fx|wx|wf)\b',s));pr=len(re.findall(r'\\prx?\b|\\q\{',s));mc=len(re.findall(r'\\opts',s))
     pg=len(glob.glob(f'out/{n}-*.png'));key=''.join(re.findall(r'\}\{([ABCD])(?=[.}])',s))
     fl=' '.join(x for x,y in((f'FEW EX',ex<10),('FEW PR',pr<20),('FEW MC',mc<8)) if y and '-99' not in path and 'books' not in path)
     print(n,'pages',pg,'ex',ex,'pr',pr,'mc',mc,{l:key.count(l) for l in 'ABCD'},'checks',nc,fl)

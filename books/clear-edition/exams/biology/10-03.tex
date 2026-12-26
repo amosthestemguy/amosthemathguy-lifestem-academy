@@ -1,0 +1,93 @@
+\input{exams/biology/bio}
+\topic{10.3}{Hardy-Weinberg}
+
+\begin{definitions}
+\defn{Allele frequency}{The share of all copies of a gene that are one allele. We write $p$ for $A$ and $q$ for $a$.}{}
+\defn{Genotype frequency}{The share of individuals with one genotype.}{}
+\defn{Hardy-Weinberg equilibrium}{The state of a population whose allele frequencies do not change.}{}
+\end{definitions}
+
+\key{$p+q=1$ \quad and \quad $p^2+2pq+q^2=1$. \ Here $p^2$ is the share of $AA$, $2pq$ of $Aa$ and $q^2$ of $aa$. Start with $q^2$: you can see the recessive individuals.}
+
+\skill{From the recessive trait}
+\bx{In a population 9\% have the recessive trait. Find $q$, $p$ and the share of carriers.}{
+$q^2=0.09$ & The recessive individuals are $aa$.\\
+$q=\sqrt{0.09}=0.3$ & Take the square root.\\
+$p=1-0.3=0.7$ & $p+q=1$\\
+$2pq=2(0.7)(0.3)=0.42$ & Carriers: 42\%}
+\bx{Of 500 sheep, 20 have black wool, a recessive trait. How many are carriers? How many are $AA$?}{
+$q^2=\frac{20}{500}=0.04$ & Turn the count into a decimal.\\
+$q=0.2$, $p=0.8$ & \\
+$2pq=2(0.8)(0.2)=0.32$ & \\
+Carriers: $0.32\times500=160$ & \\
+$AA$: $0.64\times500=320$ & Check: $320+160+20=500$}
+\bx{84\% of a population can taste a chemical (dominant). Find $p$.}{
+Cannot taste: $1-0.84=0.16=q^2$ & Do not take the square root of 0.84. It holds $AA$ and $Aa$.\\
+$q=0.4$, so $p=0.6$ & }
+\bx{A recessive disease is seen in 1 of 2500 births. About how many people are carriers?}{
+$q^2=\frac{1}{2500}=0.0004$, $q=0.02$ & \\
+$2pq=2(0.98)(0.02)=0.0392$ & About 1 in 25\\
+Carriers are far more common than the sick. & So selection against a rare recessive allele is slow.}
+
+\skill{From counts of genotypes}
+\bx{A population has 60 $AA$, 80 $Aa$ and 60 $aa$. Find $p$ and $q$. Is it in equilibrium?}{
+Alleles: $2\times200=400$ & Two for each\\
+$A$: $2(60)+80=200$, so $p=0.5$ & Count the alleles. This always works.\\
+Expected: $AA$ 50, $Aa$ 100, $aa$ 50 & $p^2$, $2pq$, $q^2$ times 200\\
+Observed: 60, 80, 60 & Too few heterozygotes. Test with chi-square.}
+\bx{Test it: $\chi^2$ with critical value 3.84.}{
+$\dfrac{10^2}{50}+\dfrac{20^2}{100}+\dfrac{10^2}{50}=2+4+2=8$ & \\
+$8>3.84$: not in equilibrium & Degrees of freedom are $3-1-1=1$, because $p$ came from the same data.}
+
+\skill{The picture and the five conditions}
+\bfig[.42]{Show $p=0.7$ and $q=0.3$ as a square.}{
+Each side is 1 long. & It is a large Punnett square.\\
+$AA$: $0.7\times0.7=0.49$ & \\
+$Aa$: two parts, $0.21+0.21=0.42$ & That is why it is $2pq$.\\
+$aa$: $0.3\times0.3=0.09$ & }{\begin{tikzpicture}[scale=3]
+\draw[thick,navy,fill=orange!35](0,.3)rectangle(.7,1);\draw[thick,navy,fill=orange!16](.7,.3)rectangle(1,1);\draw[thick,navy,fill=orange!16](0,0)rectangle(.7,.3);\draw[thick,navy,fill=c4!30](.7,0)rectangle(1,.3);\node[font=\small] at (.35,.65){$AA$ 0.49};\node[lb] at (.85,.65){$Aa$\\0.21};\node[lb] at (.35,.15){$Aa$ 0.21};\node[lb] at (.85,.15){$aa$\\0.09};\node[lb] at (.35,1.08){$p=0.7$};\node[lb] at (.85,1.08){$q=0.3$};\node[lb,left] at (-.02,.65){0.7};\node[lb,left] at (-.02,.15){0.3};\end{tikzpicture}}
+\bx{Give the five conditions for equilibrium.}{
+1. No mutation & No new alleles\\
+2. Random mating & \\
+3. No selection & All genotypes do equally well.\\
+4. Very large population & No drift\\
+5. No gene flow & No one comes or goes.}
+\bx{No real population meets all five. Why do we use the rule?}{
+It tells what to expect if \emph{nothing} happens. & It is a null hypothesis.\\
+If the data differ, some force is at work. & Then we look for which one.}
+
+\skill{Watch it change}
+\bx{$q$ is 0.5. Then a disease kills every $aa$ before it can breed. Find $q$ in the next generation.}{
+Left: $AA$ 0.25, $Aa$ 0.50, total 0.75 & $aa$ is gone.\\
+$q=\dfrac{0.50\div2}{0.75}=\dfrac{0.25}{0.75}\approx0.33$ & Half of the alleles of each $Aa$ are $a$.\\
+Next: $q^2\approx0.11$ $aa$ young & The allele hides in the carriers.}
+\bx{(Exam style) In year 1, 36\% of flies have the recessive trait. In year 10, 16\% have it. Find the change in $q$. Give a cause.}{
+Year 1: $q=\sqrt{0.36}=0.6$ & \\
+Year 10: $q=\sqrt{0.16}=0.4$ & Assume equilibrium in each year.\\
+Change: $-0.2$ & The population changed: perhaps selection against $aa$. In a small group it could be drift.}
+
+\world{Kisumu, Kenya}{drop-of-blood}{Where malaria is common, 4\% of babies in one district have sickle cell disease ($q^2$). What percent carry one copy? Why does the allele not disappear?}{$q=0.2$, $p=0.8$, $2pq=0.32$. So 32\% are carriers. They are mostly healthy, and they resist malaria better, so they keep the allele in the population.}
+\storynote{In 1908 the English mathematician G.\,H. Hardy and the German doctor Wilhelm Weinberg each showed the rule, without knowing of the other. Hardy was asked why dominant traits do not take over. He answered with a few lines of algebra.}{Health workers use the rule to tell how many people carry a disease allele.}
+
+\begin{practice}
+\pr{$q=0.4$. Find $p$.}{0.6}
+\pr{$q^2=0.25$. Find $q$.}{0.5}
+\pr{$q^2=0.01$. Find the share of carriers.}{$2(0.9)(0.1)=0.18$}
+\pr{$p=0.8$. Find the share of $AA$.}{0.64}
+\pr{$p=0.6$. Find the share of heterozygotes.}{0.48}
+\pr{In 1000 people 160 show a recessive trait. Find $q$.}{0.4}
+\pr{In 1000 people 160 show a recessive trait. How many are carriers?}{480}
+\pr{A dominant trait shows in 75\% of a population. Find $q$.}{0.5}
+\pr{A dominant trait shows in 51\% of a population. Find $p$.}{0.3}
+\pr{Counts: 30 $AA$, 40 $Aa$, 30 $aa$. Find the frequency of $A$.}{0.5}
+\pr{Counts: 45 $AA$, 30 $Aa$, 25 $aa$. Find the frequency of $A$.}{0.6}
+\pr{A recessive disease is seen in 1 of 10{,}000 births. Find $q$.}{0.01}
+\pr{In $p^2+2pq+q^2=1$, the term $2pq$ is the share of \opts{dominant individuals}{homozygotes}{recessive alleles}{heterozygotes}}{D}
+\pr{Which would keep a population in Hardy-Weinberg equilibrium? \opts{strong selection}{random mating in a very large group}{many newcomers each year}{a group of 10 animals}}{B}
+\pr{A trait has $q=0.1$. Of 200 animals, about how many show the recessive trait? \opts{2}{20}{36}{162}}{A. $0.01\times200$}
+\pr{A population has 0.49 $AA$, 0.42 $Aa$ and 0.09 $aa$. It \opts{fits Hardy-Weinberg}{has too few heterozygotes}{has too many heterozygotes}{has $q=0.09$}}{A. $p=0.7$, $q=0.3$}
+\pr{Which first step is right if 64\% show the dominant trait? \opts{$p^2=0.64$}{$p=0.64$}{$q^2=0.36$}{$2pq=0.64$}}{C}
+\pr{A population has far fewer heterozygotes than expected. A likely cause is \opts{heterozygote advantage}{a very large population}{random mating}{mating among relatives}}{D}
+\pr{A harmful recessive allele is rare. It stays for a long time because most copies are in \opts{sick homozygotes}{the Y chromosome}{healthy heterozygotes}{dead individuals}}{C}
+\pr{$p$ goes from 0.50 to 0.62 in 20 generations. The population is \opts{evolving}{without mutation}{two species}{in equilibrium}}{A}
+\end{practice}

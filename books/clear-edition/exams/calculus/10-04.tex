@@ -1,0 +1,66 @@
+\input{exams/calculus/tools}\topic{10.4}{Comparison Tests}
+
+\begin{definitions}
+\defn{Comparison Test}{For $0\le a_n\le b_n$: if $\sm b_n$ converges, then $\sm a_n$ converges. If $\sm a_n$ diverges, then $\sm b_n$ diverges.}{}
+\defn{Limit Comparison Test}{$a_n>0$, $b_n>0$ and $\lm n\infty\dfrac{a_n}{b_n}=L$ with $0<L<\infty$. Then both converge or both diverge.\Tall}{}
+\end{definitions}
+
+\key{\textbf{Smaller than convergent: converges. Larger than divergent: diverges.} The other two cases say nothing. Compare with a $p$-series or a geometric series.}
+
+\skill{Direct comparison}
+\ex{Does $\sm\dfrac1{n^2+3n}$ converge?\tall}{
+0<\fr1{n^2+3n}<\fr1{n^2} & A larger bottom gives a smaller fraction. \\
+\sm\fr1{n^2}\text{ converges} & $p=2>1$ \\
+\text{converges} & By the Comparison Test}
+\ex{Does $\sm[2]\dfrac1{\sqrt n-1}$ converge?\tall}{
+\fr1{\sqrt n-1}>\fr1{\sqrt n}>0 & A smaller bottom gives a larger fraction. \\
+\sm[2]\fr1{\sqrt n}\text{ diverges} & $p=\frac12\le1$ \\
+\text{diverges} & By the Comparison Test}
+\ex{Does $\sm\dfrac{5}{2^n+n}$ converge?\tall}{
+0<\fr5{2^n+n}<5\left(\fr12\right)^n & Geometric with $r=\frac12$: converges \\
+\text{converges} & By the Comparison Test}
+
+\skill{Limit comparison}
+\ex{Does $\sm\dfrac{3n+1}{n^3-2n+4}$ converge?\tall}{
+b_n=\fr n{n^3}=\fr1{n^2} & Keep only the strongest powers. \\
+\lm n\infty\fr{3n+1}{n^3-2n+4}\cdot n^2=3 & A positive number \\
+\text{converges} & By the Limit Comparison Test with $\sm\frac1{n^2}$}
+\ex{Does $\sm\dfrac1{\sqrt{n^2+5}}$ converge?\tall}{
+b_n=\fr1n & Direct comparison goes the wrong way here. \\
+\lm n\infty\fr n{\sqrt{n^2+5}}=1 &  \\
+\text{diverges} & By the Limit Comparison Test with the harmonic series}
+\ex{Does $\sm\sin\dfrac1n$ converge?\tall}{
+\lm n\infty\fr{\sin\frac1n}{\frac1n}=1 & $\lm x0\frac{\sin x}x=1$ \\
+\text{diverges} & Same behavior as $\sm\frac1n$}
+
+\skill{Say nothing}
+\ex{(Exam style) A student says: ``$\dfrac1{n+1}<\dfrac1n$ and $\sm\dfrac1n$ diverges, so $\sm\dfrac1{n+1}$ diverges.'' Is this right?\tall}{
+\text{the reason is wrong} & Smaller than divergent says nothing. \\
+\sm\fr1{n+1}\text{ does diverge} & Reason: the harmonic series without its first term}
+\say{Write three things: the inequality (or the limit), the series you compare with and why it converges or diverges, and the name of the test.}
+\world{Two savings plans}{money-bag}{On day $n$ you save $\dfrac{100}{n^2+n}$ dollars. Can the total ever pass 200 dollars?\tall}{No. $\dfrac{100}{n^2+n}<\dfrac{100}{n^2}$ converges. The exact total is $100\sm\left(\dfrac1n-\dfrac1{n+1}\right)=100$ dollars.}
+\storynote{Carl Friedrich Gauss studied in 1812 exactly when a certain series converges. His work was one of the first careful studies of this question.}{Engineers compare a hard sum with an easy one to be sure that an error stays small.}
+
+\begin{practice}
+\pr{Converge or diverge? $\sm{}\dfrac{1}{n^3+5}$\tall{}}{converges, compare with $\frac{1}{n^3}$}
+\pr{Converge or diverge? $\sm{}\dfrac{n+2}{n^2}$\tall{}}{diverges, compare with $\frac1n$}
+\pr{Converge or diverge? $\sm{}\dfrac{1}{3^n+2}$\tall{}}{converges, compare with $\frac{1}{3^n}$}
+\pr{Converge or diverge? $\sm{}\dfrac{\sqrt n}{n^2+1}$\tall{}}{converges, compare with $\frac{1}{n^{3/2}}$}
+\pr{Converge or diverge? $\sm{}\dfrac{2n^2-1}{n^4+n}$\tall{}}{converges, compare with $\frac{1}{n^2}$}
+\pr{Converge or diverge? $\sm{}\dfrac{1}{2n-1}$\tall{}}{diverges, compare with $\frac1n$}
+\pr{Converge or diverge? $\sm[3]{}\dfrac{\ln n}{n}$\tall{}}{diverges, compare with $\frac1n$}
+\pr{Converge or diverge? $\sm{}\dfrac{\sin^2n}{n^2}$\tall{}}{converges, compare with $\frac{1}{n^2}$}
+\pr{Converge or diverge? $\sm{}\dfrac{4^n}{3^n+1}$\tall{}}{diverges, compare with $\left(\frac43\right)^n$}
+\pr{Converge or diverge? $\sm{}\dfrac{1}{\sqrt{n^3+n}}$\tall{}}{converges, compare with $\frac{1}{n^{3/2}}$}
+\pr{Converge or diverge? $\sm{}\tan\dfrac{1}{n^2}$\tall{}}{converges, compare with $\frac{1}{n^2}$}
+\pr{Which $b_n$ do you compare $\dfrac{5n^3+n}{2n^4-1}$\tall{} with? Give the limit.}{$\frac1n$, limit $\frac52$}
+\pr{$0\le a_n\le\dfrac1n$\tall{}. What do you know about $\sm a_n$?}{nothing}
+\pr{$\sm\dfrac{1}{n^2+n+1}$\tall{} converges by comparison with \opts{$\sm\dfrac{1}{n+1}$}{$\sm\dfrac{1}{n^2}$}{$\sm\dfrac1n$}{$\sm n^2$}}{B}
+\pr{\nofigure $0<a_n<b_n$ and $\sm b_n$ diverges. Then $\sm a_n$\tall \optl{diverges}{converges}{can converge or diverge}{is greater than $\sm b_n$}}{C}
+\pr{For $\sm\dfrac{n^2+1}{n^{7/2}}$\tall{} the best limit comparison is with \opts{$\dfrac{1}{n^{3/2}}$}{$\dfrac{1}{n^{1/2}}$}{$\dfrac{1}{n^2}$}{$\dfrac{1}{n^{7/2}}$}}{A}
+\pr{Which series diverges? \opts{$\sm\dfrac{1}{2^n+n}$}{$\sm\dfrac{1}{n^2+2}$}{$\sm\dfrac{n}{n^3+2}$}{$\sm\dfrac{n}{n^2+2}$}}{D}
+\pr{\nofigure $\lm{n}{\infty}\dfrac{a_n}{b_n}=4$\tall{}, all terms positive, $\sm b_n$ converges. Then $\sm a_n$ \optl{converges to $4\sm b_n$}{can converge or diverge}{converges}{diverges}}{C}
+\pr{$\sm\dfrac{2+\cos n}{n}$\tall{} diverges because \opts{$\dfrac{2+\cos n}{n}\ge\dfrac1n$}{$\lm{n}{\infty}\cos n=1$}{$\dfrac{2+\cos n}{n}\ge\dfrac{1}{n^2}$}{$\dfrac{2+\cos n}{n}\le\dfrac3n$}}{A}
+\pr{Which inequality proves convergence of $\sm\dfrac{1}{n\,2^n}$\tall{}? \opts{$\dfrac{1}{n2^n}\ge0$}{$\dfrac{1}{n2^n}\ge\dfrac{1}{4^n}$}{$\dfrac{1}{n2^n}\le\dfrac1n$}{$\dfrac{1}{n2^n}\le\dfrac{1}{2^n}$}}{D}
+\pr{\nofigure $\sm\dfrac{k}{n^2+k}$\tall{}, $k>0$, \optl{converges only for $k<1$}{converges for all $k>0$}{converges only for $k>1$}{diverges for all $k>0$}}{B}
+\end{practice}

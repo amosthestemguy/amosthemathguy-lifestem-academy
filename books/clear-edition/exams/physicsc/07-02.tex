@@ -1,0 +1,95 @@
+\input{exams/physicsc/pc}
+\topic{7.2}{Equations and Graphs of Simple Harmonic Motion}
+
+\begin{definitions}
+\defn{Amplitude}{$A$, the greatest distance from equilibrium.}{}
+\defn{Phase constant}{$\phi$, the angle that tells where the motion is at $t=0$.}{}
+\end{definitions}
+
+\key{$x=A\cos(\omega t+\phi)$, $\ v=\dfrac{dx}{dt}=-A\omega\sin(\omega t+\phi)$, $\ a=\dfrac{dv}{dt}=-A\omega^2\cos(\omega t+\phi)=-\omega^2x$. So $v\inb{max}=A\omega$ at the center and $a\inb{max}=A\omega^2$ at the ends. If it starts at rest at $x=A$, then $\phi=0$.}
+
+\skill{Read an equation}
+\ex{$x=0.20\cos(5.0t)$ (m, s). Find $A$, $T$, $v\inb{max}$ and $a\inb{max}$.}{
+A=0.20\un{m},\ \omega=5.0\un{rad/s} & \kn Compare with $x=A\cos(\omega t+\phi)$.\\
+T=\frac{2\pi}{\omega}=1.3\un{s} & \lw\\
+v\inb{max}=A\omega=1.0\un{m/s} & \nm The sine is at most 1.\\
+a\inb{max}=A\omega^2=5.0\un{m/s^2} & \ck Units: $\mathrm{m}\cdot\mathrm{s}^{-2}$}
+%! 1.3 ~ 2*pi/5; 1.0 ~ 1; 5.0 ~ 5
+\ex{Find $x$, $v$ and $a$ of that object at $t=0.40$ s.}{
+\omega t=2.0\un{rad} & Set the calculator to radians.\\
+x=0.20\cos2.0=-0.083\un{m} & \\
+v=-1.0\sin2.0=-0.91\un{m/s} & It moves in the negative direction.\\
+a=-\omega^2x=-25(-0.083)=2.1\un{m/s^2} & Opposite to $x$}
+%! -0.083 ~ .2*cos(2); -0.91 ~ -sin(2); 2.1 ~ -5*cos(2)
+\ex{Show that $x=A\cos(\omega t+\phi)$ solves $\dfrac{d^2x}{dt^2}=-\omega^2x$.}{
+\frac{dx}{dt}=-A\omega\sin(\omega t+\phi) & Chain rule: one factor $\omega$\\
+\frac{d^2x}{dt^2}=-A\omega^2\cos(\omega t+\phi) & One more\\
+=-\omega^2x & True for every $A$ and $\phi$}
+
+\skill{Write an equation}
+\ex{A 0.50~kg block on a spring ($k=32$ N/m) is pulled to $x=+0.10$ m and let go from rest. Write $x(t)$ and $v(t)$.}{
+\omega=\sqrt{\frac{32}{0.50}}=8.0\un{rad/s} & \\
+x=0.10\cos(8.0t) & Starts at the greatest $x$: cosine\\
+v=-0.80\sin(8.0t) & \ck $v(0)=0$}
+%! 8.0 ~ 8; 0.80 ~ .8
+\ex{The same block is at $x=0$ and gets a push to $+1.2$ m/s at $t=0$. Write $x(t)$.}{
+x=A\sin(8.0t) & Starts at 0 and moves up: sine\\
+A=\frac{v\inb{max}}{\omega}=\frac{1.2}{8.0}=0.15\un{m} & At $x=0$ the speed is the greatest.}
+%! 0.15 ~ .15
+\ex{At $t=0$ an object with $\omega=4.0$ rad/s is at $x=0.30$ m with $v=-1.6$ m/s. Find $A$ and $\phi$.}{
+A\cos\phi=0.30,\quad -A\omega\sin\phi=-1.6 & Put $t=0$ into both equations.\\
+A\sin\phi=0.40 & \\
+A=\sqrt{0.30^2+0.40^2}=0.50\un{m} & Square and add.\\
+\phi=\tan^{-1}\tfrac{0.40}{0.30}=0.93\un{rad} & }
+%! 0.50 ~ .5; 0.93 ~ atan(4/3)
+
+\skill{Read graphs}
+\fx{The graph shows $x(t)$ of a block. Find $A$, $T$, $\omega$ and $v\inb{max}$. When is $v$ zero?}{
+A=4\un{cm},\ T=2.0\un{s} & Highest point; one full wave\\
+\omega=\frac{2\pi}{2.0}=3.14\un{rad/s} & \\
+v\inb{max}=A\omega=13\un{cm/s} & At $t=0.5$, 1.5, 2.5~s, where the graph is steepest\\
+v=0\text{ at }t=0,1,2,3\un{s} & Where the graph is flat}{\gr[xmin=0,xmax=3.4,ymin=-5.5,ymax=5.5,xtick={1,2,3},ytick={-4,0,4},axis x line=middle]{}{$x$ (cm)}{\addplot[navy,domain=0:3.2]{4*cos(deg(pi*x))};\node[lb] at (axis cs:3.15,1){$t$ (s)};}}
+%! 3.14 ~ pi; 13 ~~ 4*pi
+\fx{Draw $x$, $v$ and $a$ for one period, starting from rest at $x=A$. Describe how they are shifted.}{
+x:\ \text{cosine} & \\
+v:\ -\text{sine} & $v$ reaches its peaks $\frac T4$ before $x$ does.\\
+a:\ -\text{cosine} & $a$ is opposite to $x$ at every moment.}{\begin{tikzpicture}\begin{axis}[pc,height=4.6cm,xmin=0,xmax=1.12,ymin=-1.3,ymax=1.3,xtick={.25,.5,.75,1},xticklabels={$\frac T4$,$\frac T2$,$\frac{3T}4$,$T$},ytick=\empty,axis x line=middle]\addplot[navy,domain=0:1]{cos(360*x)};\addplot[orange,domain=0:1]{-.8*sin(360*x)};\addplot[c2,dashed,domain=0:1]{-.6*cos(360*x)};\node[lb] at (axis cs:.1,1.12){$x$};\node[lb] at (axis cs:.75,1.02){$v$};\node[lb] at (axis cs:.5,.78){$a$};\end{axis}\end{tikzpicture}}
+\fx{The graph shows $a$ against $x$ for an object in SHM. Find its period.}{
+a=-\omega^2x & Straight line through the origin\\
+\omega^2=-\text{slope}=\frac{8}{0.50}=16 & \\
+\omega=4.0\un{rad/s} & \\
+T=1.6\un{s} & The ends of the line show $A=0.50$ m.}{\gr[xmin=-.68,xmax=.75,ymin=-10.5,ymax=12,xtick={-.5,.5},ytick={-8,8},axis lines=middle,height=4.2cm]{}{}{\addplot[navy]coordinates{(-.5,8)(.5,-8)};\node[lb] at (axis cs:.2,10.3){$a$ (m/s\textsuperscript{2})};\node[lb] at (axis cs:.6,2){$x$ (m)};}}
+%! 4.0 ~ 4; 1.6 ~ 2*pi/4
+\wx{(Exam style) A motion sensor records $x(t)$ of a cart between two springs. The cart starts from rest at $t=0$. How long does it take to go from $x=A$ to $x=\frac A2$, and from $\frac A2$ to 0?}{
+$\cos\omega t=\frac12$ gives $\omega t=\frac\pi3$, so $t=\frac T6$. & It starts slowly.\\
+From $A$ to 0 takes $\frac T4$. & One fourth of the period\\
+From $\frac A2$ to 0: $\frac T4-\frac T6=\frac T{12}$. & Half of the time, for the same distance: it is faster there.}
+
+\world{A tall building in wind}{cityscape}{The top of a tower sways with $A=0.30$ m and $T=6.0$ s. Find the greatest speed and acceleration. Can people feel it?}{$\omega=1.05$ rad/s, $v\inb{max}=0.31$ m/s, $a\inb{max}=0.33$ m/s\textsuperscript{2}, about 3\% of $g$. Many people can feel that.}
+%! 1.05 ~ pi/3; 0.31 ~ .1*pi; 0.33 ~ .3*(pi/3)**2; 3 ~~ 3.3
+\storynote{Robert Hooke and Christiaan Huygens both worked on spring clocks in the 1670s. They argued about who had the idea first.}{Engineers put huge masses on springs near the top of tall towers to make the sway smaller.}
+
+\begin{practice}
+\pr{$x=0.10\cos(20t)$. Find $v\inb{max}$.}{2.0~m/s}
+\prx{Find $a\inb{max}$ for that motion.}{40~m/s\textsuperscript{2}}
+\pr{$x=3\cos(\pi t)$ (cm). Find $T$.}{2.0~s}
+\prx{Find $x$ of that object at $t=\frac13$ s.}{1.5~cm}
+\pr{An object has $A=0.050$ m and $f=2.0$ Hz. Find $v\inb{max}$.}{0.63~m/s}
+\pr{An object has $v\inb{max}=0.60$ m/s and $a\inb{max}=3.0$ m/s\textsuperscript{2}. Find $\omega$.}{5.0~rad/s}
+\prx{Find the amplitude in that problem.}{0.12~m}
+\pr{An object starts at rest at $x=-0.20$ m with $\omega=3$ rad/s. Write $x(t)$.}{$-0.20\cos3t$}
+\pr{An object passes $x=0$ at $t=0$ with $v=+2.0$ m/s and $\omega=10$ rad/s. Write $x(t)$.}{$0.20\sin10t$}
+\pr{A plate moves up and down with $A=0.10$ m. Above which $\omega$ does a coin on it leave the plate?}{10~rad/s}
+\pr{$x=A\cos\omega t$. In terms of $T$, find the first time when $x=-\frac A2$.}{$\frac T3$}
+%! 2.0 ~ 2; 40 ~ 40; 2.0 ~ 2; 1.5 ~ 3*cos(pi/3); 0.63 ~ .05*4*pi; 5.0 ~ 5; 0.12 ~ .12; 0.20 ~ .2; 10 ~ sqrt(100); assert abs(cos(2*pi/3)+.5)<1e-9
+\pr{At the center of SHM \opts{both are greatest}{the speed is 0 and $a$ is greatest}{both are 0}{the speed is greatest and $a=0$}}{D}
+\pr{The amplitude is doubled with the same spring and mass. Then \opts{$v\inb{max}$ is 4 times as great}{$v\inb{max}$ and $T$ double}{$v\inb{max}$ doubles and $T$ stays the same}{$T$ doubles and $v\inb{max}$ stays the same}}{C}
+\pr{In one period an object in SHM travels a distance of \opts{$A$}{$4A$}{$2A$}{0}}{B}
+\pr{An object in SHM is at $x>0$ and moves toward the center. Then \opts{$v<0$ and $a<0$}{$v<0$ and $a>0$}{$v>0$ and $a<0$}{$v>0$ and $a>0$}}{A}
+\pr{A graph of $v$ against $t$ for SHM crosses zero when the object is at \opts{$x=\pm A$}{$x=0$}{any place}{$x=\pm\frac A2$}}{A}
+\pr{$x=5\sin(4t)$. The acceleration at any time is \opts{$-4x$}{$16x$}{$-80x$}{$-16x$}}{D}
+\pr{The time from $x=0$ to $x=\frac A2$ is \opts{$\frac T8$}{$\frac T4$}{$\frac{T}{12}$}{$\frac T6$}}{C. $\sin\omega t=\frac12$.}
+\pr{The slope of a graph of $a$ against $x$ is $-25$ s\textsuperscript{$-2$}. The period is closest to \opts{0.25~s}{0.80~s}{1.3~s}{5.0~s}}{C. $\omega=5$.}
+%! 1.3 ~ 2*pi/5
+\pr{At $t=0$, $x=0$ and $v<0$. With $x=A\cos(\omega t+\phi)$, $\phi$ is \opts{0}{$\frac\pi2$}{$-\frac\pi2$}{$\pi$}}{B. $v=-A\omega\sin\phi<0$.}
+\end{practice}

@@ -1,0 +1,80 @@
+\input{exams/chemistry/macros}
+\topic{9.5}{Cell Potential, Free Energy and Concentration}
+
+\begin{definitions}
+\defn{Faraday constant ($F$)}{The charge of 1 mol of electrons: 96\,485 coulombs (C).}{}
+\defn{Volt}{One joule for each coulomb: $1\un{V}=1\un{J/C}$.}{}
+\defn{Nernst equation}{The equation that gives the cell potential $E$ for real concentrations.}{}
+\defn{Concentration cell}{A cell with the same metal on both sides, but different concentrations.}{}
+\end{definitions}
+
+\key{$\Delta G\std=-nFE\std$ \qquad $E=E\std-\dfrac{RT}{nF}\ln Q$ \qquad at 298 K: $E=E\std-\dfrac{0.0592}{n}\log Q$\\[4pt]
+$n$ is the number of moles of electrons in the balanced equation. At equilibrium $E=0$ and $Q=K$.}
+
+\skill{From $E\std$ to $\Delta G\std$}
+\ex{Find $\Delta G\std$ for \ce{Zn + Cu^2+ -> Zn^2+ + Cu}, $E\std=1.10$ V.}{
+n=2 & Each Zn gives 2 electrons.\\
+\Delta G\std=-(2\un{mol})\left(96\,485\cf{\cancel{\text{C}}}{\text{mol}}\right)\left(1.10\cf{\text{J}}{\cancel{\text{C}}}\right) & A volt is a joule per coulomb.\\
+=-212\,000\un{J}=-212\un{kJ} & Positive $E\std$ gives negative $\Delta G\std$: favorable.}
+\ex{A reaction with $n=3$ has $\Delta G\std=+145$ kJ. Find $E\std$.}{
+E\std=\cf{-\Delta G\std}{nF}=\cf{-145\,000}{(3)(96\,485)}=-0.501\un{V} & Not favorable}
+
+\skill{From $E\std$ to $K$}
+\ex{Find $K$ for the zinc and copper cell at 298 K.}{
+\log K=\cf{nE\std}{0.0592}=\cf{(2)(1.10)}{0.0592}=37.2 & At equilibrium $E=0$, so $E\std=\frac{0.0592}{n}\log K$.\\
+K=10^{37.2}\approx10^{37} & The reaction goes to the end.}
+
+\exwfig{See how the three numbers fit together.}{
+$\Delta G\std=-RT\ln K$ & Walk along any side of the triangle.\\
+$\Delta G\std=-nFE\std$ & \\
+$E\std=\frac{0.0592}{n}\log K$ & At 298 K}{\begin{tikzpicture}[font=\small]\node[draw=navy,thick,fill=tint] (g) at (1.7,2){$\Delta G\std$};\node[draw=navy,thick,fill=tint] (k) at (0,0){$K$};\node[draw=navy,thick,fill=tint] (e) at (3.4,0){$E\std$};\draw[<->,orange,thick] (g)--(k);\draw[<->,orange,thick] (g)--(e);\draw[<->,orange,thick] (k)--(e);\end{tikzpicture}}
+
+\skill{Change the concentrations}
+\ex{Find $E$ for the zinc and copper cell with $[\ce{Zn^2+}]=1.0\,M$ and $[\ce{Cu^2+}]=0.010\,M$.}{
+Q=\cf{[\ce{Zn^2+}]}{[\ce{Cu^2+}]}=\cf{1.0}{0.010}=100 & Products over reactants. The metals are solids.\\
+E=1.10-\cf{0.0592}{2}\log100 & \\
+=1.10-0.059=1.04\un{V} & Less reactant ion, lower voltage}
+\exw{Without numbers: \ce{Zn + Cu^2+ -> Zn^2+ + Cu}. What happens to $E$ when (a) $[\ce{Cu^2+}]$ is raised, (b) water is added to the zinc side, (c) the zinc strip is made larger?}{
+(a) $E$ rises & $Q$ is smaller. The reaction is farther from equilibrium.\\
+(b) $E$ rises & $[\ce{Zn^2+}]$ is lower, so $Q$ is smaller.\\
+(c) no change & A solid is not in $Q$. The cell only lasts longer.}
+
+\skill{Concentration cells}
+\ex{Two silver strips are in 0.0010 $M$ and 1.0 $M$ \ce{Ag+}. Find $E$.}{
+E\std=0 & The same metal on both sides\\
+Q=\cf{0.0010}{1.0}=1.0\ten{-3} & \ce{Ag+} goes from the strong to the weak side. The product is the weak side.\\
+E=0-\cf{0.0592}{1}\log(1.0\ten{-3})=0.178\un{V} & The side with less \ce{Ag+} is the anode.}
+
+\skill{Over time}
+\exwfig{(Exam style) The graph shows the voltage of a battery in use. Explain.}{
+$E$ falls slowly. & Reactants are used, so $Q$ grows.\\
+Then it falls to 0. & $Q=K$: equilibrium, a dead battery\\
+Units & $E$ is not a rate. A cell can have a high voltage and a small current.}{\begin{tikzpicture}\begin{axis}[width=6cm,height=4.4cm,axis lines=left,xmin=0,xmax=10.4,ymin=0,ymax=1.3,xtick=\empty,ytick={0,1.1},xlabel={time in use},ylabel={$E$ (V)},label style={font=\scriptsize},tick label style={font=\scriptsize}]\addplot[navy,very thick,smooth] coordinates{(0,1.1)(3,1.07)(6,1.02)(8,.94)(9,.75)(9.6,.3)(9.8,0)};\end{axis}\end{tikzpicture}}
+
+\world{Nerves in your body}{brain}{Inside a nerve cell $[\ce{K+}]$ is about 0.14 $M$. Outside it is 0.0050 $M$. At 298 K, find the size of the potential of this concentration cell ($n=1$).}{$E=0.0592\log\cf{0.14}{0.0050}=0.0592\times1.447=0.086$ V, about 86 millivolts. Your nerves work on such small voltages.}
+\storynote{Walther Nernst wrote his equation in 1889, when he was 25. Later he helped to state the third law of thermodynamics.}{A pH meter is a cell. Its voltage changes by 0.059 V for each step of pH.}
+
+\begin{practice}
+\pr{$n=2$, $E\std=0.50$ V. Find $\Delta G\std$.}{$-96$ kJ}
+\pr{$n=1$, $E\std=-0.20$ V. Find $\Delta G\std$.}{$+19$ kJ}
+\pr{$n=2$, $\Delta G\std=-300.$ kJ. Find $E\std$.}{1.55 V}
+\pr{How many moles of electrons move in \ce{2Al + 3Cu^2+ -> 2Al^3+ + 3Cu}?}{6}
+\pr{Find $E\std$ and $\Delta G\std$ for problem 4. (Al $-1.66$, Cu 0.34)}{2.00 V, $-1160$ kJ}
+\pr{$n=1$, $E\std=0.296$ V at 298 K. Find $K$.}{$1.0\ten{5}$}
+\pr{$n=2$, $K=1.0\ten{10}$ at 298 K. Find $E\std$.}{0.296 V}
+\pr{$E\std=0.46$ V for \ce{Cu + 2Ag+ -> Cu^2+ + 2Ag}. $[\ce{Ag+}]=0.10\,M$, $[\ce{Cu^2+}]=1.0\,M$. Find $E$.}{0.40 V}
+\pr{\ce{Zn + 2H+ -> Zn^2+ + H2}, $E\std=0.76$ V. $[\ce{Zn^2+}]$ and $P_{\ce{H2}}$ are 1, and pH $=3.00$. Find $E$.}{0.58 V}
+\pr{Two copper strips are in 0.010 $M$ and 1.0 $M$ \ce{Cu^2+}. Find $E$.}{0.059 V}
+\pr{What are $E$ and $\Delta G$ of a dead battery?}{both 0}
+\pr{In \ce{Ni + 2Ag+ -> Ni^2+ + 2Ag}, $[\ce{Ni^2+}]$ is raised. What happens to $E$?}{It falls.}
+\pr{Which signs go together? \opts{$E\std>0$, $\Delta G\std>0$, $K>1$}{$E\std>0$, $\Delta G\std<0$, $K>1$}{$E\std<0$, $\Delta G\std<0$, $K<1$}{$E\std>0$, $\Delta G\std<0$, $K<1$}}{B}
+\pr{When all concentrations are 1 $M$, \opts{$E=E\std$}{$Q=0$}{$K=1$}{$E=0$}}{A: $\log1=0$}
+\pr{A cell runs. $Q$ grows and $E$ \opts{rises}{becomes $E\std$}{falls}{stays the same}}{C}
+\pr{In a concentration cell, electrons flow in the wire \optsl{from the stronger to the weaker}{both ways equally}{not at all, because $E\std=0$}{from the weaker solution's electrode to the stronger's}}{D}
+\pr{Both ion concentrations in \ce{Zn + Cu^2+ -> Zn^2+ + Cu} are made 10 times smaller. $E$ \opts{falls to 0}{stays the same}{falls by 0.059 V}{rises by 0.059 V}}{B: $Q$ does not change}
+\pr{One volt is \opts{1 C/J}{1 J/mol}{1 C/s}{1 J/C}}{D}
+\pr{For $E\std=1.0$ V, which $n$ gives the most negative $\Delta G\std$? \opts{4}{3}{2}{1}}{A}
+\pr{Making a copper electrode twice as large \opts{doubles $E$}{halves $E$}{does not change $E$}{reverses the cell}}{C}
+\pr{\ce{NaCl} is added to the \ce{Ag+} side of a Cu and Ag cell. \ce{AgCl} forms and $E$ \opts{stays the same}{rises}{doubles}{falls}}{D: $[\ce{Ag+}]$ falls and $Q$ grows}
+\pr{The slope of a graph of $E$ against $\log Q$ at 298 K for $n=2$ is \opts{$-0.118$ V}{$-0.0592$ V}{$-0.0296$ V}{$+0.0296$ V}}{C}
+\end{practice}

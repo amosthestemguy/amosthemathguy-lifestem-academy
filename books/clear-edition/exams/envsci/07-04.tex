@@ -1,0 +1,89 @@
+\input{exams/envsci/env}
+\topic{7.4}{Acid Rain and Noise}
+
+\begin{definitions}
+\defn{Acid deposition}{Acid that falls from the air as rain, snow, fog, gas or dry dust.}{}
+\defn{pH}{A scale from 0 to 14. Below 7 is acid, 7 is neutral, above 7 is basic. One step is a factor of 10.}{}
+\defn{Buffer}{A substance, such as limestone, that uses up acid so that the pH changes little.}{}
+\defn{Leaching}{Water carries nutrients or metals out of the soil.}{}
+\defn{Noise pollution}{Sound that is loud or long enough to harm people or animals.}{}
+\end{definitions}
+
+\key{\ce{SO2} and \ce{NO_x} turn into sulfuric and nitric acid in the air. Wind can carry them over borders. Clean rain has a pH near 5.6. \textbf{Each step down in pH means 10 times more acid.}}
+
+\skill{How acid rain forms}
+\pic{\begin{tikzpicture}[scale=.95]\fill[c6!35](0,-.25)rectangle(14,0);\fill[c14!40](9.2,-.6)rectangle(14,-.25);\fill[c2!50](11.6,-.25)--(11.9,-.5)--(13.4,-.5)--(13.7,-.25)--cycle;\fill[navy!60](.6,0)rectangle(1.9,.8);\fill[navy!60](1.3,.8)rectangle(1.6,1.7);\draw[ar,side](1.5,1.8)--(2.6,2.5);\node[lb] at (1.2,2.4){\ce{SO2}, \ce{NO_x}};\node[draw=side,fill=white,rounded corners=8pt,minimum width=3cm,minimum height=.75cm,font=\scriptsize] (k) at (6.4,2.6){\ce{H2SO4}, \ce{HNO3}};\draw[ar,line width=1.2pt](2.8,2.6)--(k.west);\node[lb] at (3.6,3.3){wind, water, oxygen};\draw[ar,line width=1.2pt](k.east)--(9.3,2.6);\node[lb] at (8.6,3.3){hundreds of km};\node[draw=side,fill=white,rounded corners=8pt,minimum width=3cm,minimum height=.7cm] at (11,2.6){};\foreach \x in {9.9,10.5,11.1,11.7,12.3}\draw[c2,thick](\x,2.2)--(\x-.25,1.4);\node[lb] at (13.1,1.8){acid rain};\foreach \x in {9.6,10.3,11}{\fill[c14](\x-.05,0)rectangle(\x+.05,.3);\fill[c6](\x-.3,.25)--(\x+.3,.25)--(\x,1.05)--cycle;}\node[lb] at (12.65,-.38){lake};\end{tikzpicture}}
+\bx{Trace acid rain from coal to a lake.}{
+Coal burns: sulfur becomes \ce{SO2}. & Hot air also makes \ce{NO_x}.\\
+In the air they turn into acids. & They join water and oxygen.\\
+Wind carries them. & So one region can harm another.\\
+Rain brings them down. & Forests, lakes, stone and metal are hurt.}
+\bx{Why is clean rain already a little acid?}{
+\ce{CO2} in the air dissolves in rain. & It makes weak carbonic acid, so the pH is about 5.6.\\
+Rain below about 5 is called acid rain. & }
+
+\skill{Use pH}
+\ex{Rain has pH 4 and a lake has pH 6. How many times more acid is the rain?}{
+6-4=2\un{steps} & Subtract.\\ 10^2=100\text{ times} & 10 for each step}
+\ex{A lake goes from pH 6.5 to pH 4.5, and then lime raises it to 5.5. Compare its acid at the end with the start.}{
+6.5-5.5=1 & One step lower than at the start\\ 10^1=10\text{ times more acid} & The repair is not complete.}
+
+\skill{Harm to lakes, trees and stone}
+\bfig[.46]{The bars show the lowest pH each animal can live in. Which are lost when a lake goes from 6.5 to 5.0?}{
+Lost: clams (6.0) and bass (5.5) & Their lowest pH is above 5.0.\\
+At its limit: trout (5.0) & Eggs and young often die first.\\
+Alive: perch (4.5) and frogs (4.0) & But frogs lose their food if insects die.}{\begin{tikzpicture}\begin{axis}[esb,width=6.1cm,height=4.2cm,ylabel={lowest pH},ymin=3,ymax=7,ytick={3,4,5,6,7},xtick={1,2,3,4,5},xticklabels={clams,bass,trout,perch,frogs},xmin=.4,xmax=5.6,bar width=12pt]\addplot[fill=c2!50,draw=c2]coordinates{(1,6)(2,5.5)(3,5)(4,4.5)(5,4)};\draw[c4,dashed,thick](axis cs:.4,5)--(axis cs:5.6,5);\end{axis}\end{tikzpicture}}
+\bx{How does acid rain harm a forest?}{
+It leaches calcium and magnesium from soil. & Trees need them.\\
+It frees aluminum. & Aluminum harms roots and washes into lakes, where it clogs gills.\\
+Leaves are damaged on high, foggy mountains. & Weak trees then die of cold or insects.}
+\bx{Two lakes get the same acid rain. One lies on limestone, one on granite. Which is harmed more?}{
+The one on granite & Granite does not use up acid.\\
+Limestone is a buffer. & \ce{CaCO3 + 2H+ -> Ca^2+ + CO2 + H2O}}
+\bx{Name two harms of acid rain to a city.}{
+Marble and limestone dissolve. & Faces on old statues are lost.\\ Metal rusts faster. & Bridges and cars need more repair.}
+
+\skill{Noise}
+\bfig[.42]{Read the chart. Which sounds can harm hearing over a working day?}{
+85 dB and over & A lawn mower, a train nearby, a siren\\
+10 dB more is 10 times the energy. & 100 dB carries 1000 times the energy of 70 dB.\\
+Use ear covers, or stay less time. & Lost hearing does not come back.}{\begin{tikzpicture}\begin{axis}[es,xbar,width=6cm,height=4.7cm,xmin=0,xmax=135,ymin=.4,ymax=6.6,xlabel={sound level (dB)},ytick={1,...,6},yticklabels={whisper,speech,traffic,mower,train,siren},xtick={0,30,60,85,120},bar width=8pt]\addplot[fill=c7!55,draw=c7]coordinates{(30,1)(60,2)(75,3)(90,4)(100,5)(120,6)};\draw[c4,dashed,thick](axis cs:85,.4)--(axis cs:85,6.6);\end{axis}\end{tikzpicture}}
+\bx{How does noise harm animals? Give one on land and one in the sea.}{
+Birds near roads cannot hear mates or danger. & Some sing higher or at night.\\
+Whales call over long distances. & Ship engines hide the calls. Some whales leave feeding places.}
+\bx{(Exam style) Acid rain falls on country Q, but the smoke comes from country P. Propose a fair plan and one problem.}{
+Both sign a limit on \ce{SO2}. & The United States and Canada did this in 1991.\\
+P adds scrubbers. Q helps to pay. & Problem: P must spend money while Q gains most.}
+
+\fixes{Acid rain and noise}{
+Set a cap on \ce{SO2} and let firms trade permits. & Power costs a little more. The gain in health was far larger.\\
+Spread lime on lakes. & It works for a few years only and does not stop the source.\\
+Slow ships near whales; build walls beside highways. & Goods arrive later. Walls cost much and block the view.}
+\world{Sudbury, Canada}{deer}{Nickel smelters at Sudbury had turned the hills black and bare, and thousands of lakes were acid. From 1978 people, many of them students, spread lime by hand and planted trees. The firms cut \ce{SO2} by over 90\%. What came back?}{More than 10 million trees now grow there, and fish have returned to many lakes. It took over 40 years, much money, and rules that made the firms act. Some lakes are still too acid.}
+\storynote{In 1872 Robert Angus Smith of Scotland used the words \emph{acid rain} for the rain near English factories. In 1963 Gene Likens and others took samples in a New Hampshire forest and found rain far more acid than they expected.}{In 1990 the U.S. set a cap on \ce{SO2} from power plants. By 2020 these plants gave off over 90\% less than in 1990.}
+
+\begin{practice}
+\pr{Name the two groups of gases that cause acid rain.}{\ce{SO2} and \ce{NO_x}}
+\pr{What is the pH of clean rain?}{about 5.6}
+\pr{How many times more acid is pH 3 than pH 5?}{100}
+\pr{How many times more acid is pH 4.2 than pH 5.2?}{10}
+\pr{Which rock protects a lake from acid: limestone or granite?}{limestone}
+\pr{Which metal, freed from soil by acid, harms fish gills?}{aluminum}
+\pr{Name two acids in acid rain.}{sulfuric acid and nitric acid}
+\pr{Sound rises from 60 to 80 dB. How many times the energy is this?}{100}
+\pr{At about what level can sound harm hearing over a working day?}{85 dB}
+\pr{\ce{SO2} from a region falls from 16 to 2 million tons. Find the percent decrease.}{87.5\%}
+\pr{Name one way to protect a building site worker from noise.}{ear covers, or less time near the noise}
+\pr{Why can a lake far from any factory become acid?}{Wind carries the gases hundreds of km before they fall.}
+\pr{Most \ce{SO2} from people comes from \opts{farming}{landfills}{refrigerators}{burning coal}}{D}
+\pr{Which body of water will be harmed most by acid rain? \opts{a well in chalk}{a mountain lake on granite}{a pond on limestone}{the open ocean}}{B}
+\pr{Rain at pH 3.6 is how many times more acid than clean rain at 5.6? \opts{2}{20}{100}{1000}}{C}
+\pr{Adding lime to a lake \opts{raises the pH for some years}{adds aluminum}{stops \ce{SO2} at its source}{lowers the pH}}{A}
+\pr{Which step best stops acid rain? \opts{liming each lake each year}{painting statues}{removing sulfur from fuel or smoke}{planting other trees}}{C}
+\pset{3}{A lake was tested for 40 years.\intab{lccccc}{year&1980&1990&2000&2010&2020\\\midrule pH&4.6&4.7&5.0&5.5&5.9\\ kinds of fish&1&1&3&5&8}}
+\pr{What does the table support? \opts{pH has no link with fish.}{The lake became more acid.}{Fish make the lake acid.}{Fish return as the pH rises.}}{D}
+\pr{A likely cause of the change is \opts{more coal burned upwind}{more noise}{less \ce{SO2} from power plants}{a warmer lake}}{C}
+\pr{Between which years did the pH rise the most? \opts{1980 and 1990}{1990 and 2000}{2000 and 2010}{2010 and 2020}}{C}
+\pr{Ship noise harms whales mostly because it \opts{heats the water}{hides their calls}{adds oil}{lowers the pH}}{B}
+\pr{A concert is 105 dB and a street is 75 dB. The energy of the concert sound is \opts{1.4 times larger}{3 times larger}{30 times larger}{1000 times larger}}{D. 30 dB is three tens.}
+\end{practice}

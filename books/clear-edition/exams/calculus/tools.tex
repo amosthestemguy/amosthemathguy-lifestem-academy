@@ -16,7 +16,7 @@
 \providecommand{\holec}[1]{\addplot[only marks,mark=*,mark size=1.9pt,mark options={fill=white,draw=navy,thick},forget plot] coordinates {#1};}
 \providecommand{\lab}[3][]{\node[font=\scriptsize,#1] at (axis cs:#2) {#3};}
 \providecommand{\under}[3][orange!28]{\addplot[draw=none,fill=#1,domain=#2,samples=80]{#3}\closedcycle;}
-\providecommand{\between}[3]{\addplot[draw=none,name path=PA,domain=#1,samples=120]{#2};\addplot[draw=none,name path=PB,domain=#1,samples=120]{#3};\addplot[orange!30] fill between[of=PA and PB];}
+\providecommand{\betw}[3]{\addplot[draw=none,name path=PA,domain=#1,samples=120]{#2};\addplot[draw=none,name path=PB,domain=#1,samples=120]{#3};\addplot[orange!30] fill between[of=PA and PB];}
 % rectangles: \rects{a:b}{number+1}{function whose value at the left end is the height}
 \providecommand{\rects}[3]{\addplot[ybar interval,draw=orange,thin,fill=orange!22,domain=#1,samples=#2]{#3};}
 % slope field: \slopes[scale]{xmin}{xmax}{ymin}{ymax}{slope in \x and \y}{extra drawing}
@@ -27,3 +27,24 @@
 \providecommand{\tb}[2]{\leavevmode\begingroup\renewcommand{\arraystretch}{1.25}\small\setlength{\arraycolsep}{4.5pt}\setbox0\hbox{$\begin{array}{|c|*{#1}{c|}}\hline #2\\\hline\end{array}$}\dp0=\dimexpr\dp0+6pt\relax\ht0=\dimexpr\ht0+3pt\relax\box0\endgroup}
 \providecommand{\optr}[2]{\par\noindent\hangindent=1.35em\hangafter=1\makebox[1.35em][l]{\textsf{#1}}\ignorespaces#2}
 \providecommand{\optl}[4]{\par\vspace{2pt}\hspace*{1.9em}\begin{minipage}{\dimexpr\linewidth-1.9em}\raggedright\setlength{\parskip}{1.5pt}\linespread{1.12}\selectfont\optr{A}{#1}\optr{B}{#2}\optr{C}{#3}\optr{D}{#4}\end{minipage}}
+% new page if less than #1 is left (before a practice that opens with a graph)
+\providecommand{\room}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax\newpage\fi}
+\providecommand{\Bigv}{\Big\vert}
+% solid of revolution about the x-axis: \solid[scale]{a}{b}{outer f(\x)}{inner g(\x) or 0}{x of the slice}
+\providecommand{\solid}[6][1]{\begin{tikzpicture}[scale=#1,font=\scriptsize]
+\path[fill=tint]plot[domain=#2:#3,samples=60](\x,{#4})--plot[domain=#3:#2,samples=60](\x,{-(#4)})--cycle;
+\draw[navy,thick]plot[domain=#2:#3,samples=60](\x,{#4});\draw[navy,thick]plot[domain=#2:#3,samples=60](\x,{-(#4)});
+\def\x{#3}\pgfmathsetmacro\Ra{#4}\draw[navy](#3,0)ellipse[x radius=.22*\Ra,y radius=\Ra];
+\draw[-Stealth](#2-.4/#1,0)--(#3+.8/#1,0)node[right]{$x$};
+\def\x{#6}\pgfmathsetmacro\Ra{#4}\pgfmathsetmacro\Rb{#5}
+\path[draw=orange,thick,fill=orange!35,even odd rule](#6,0)ellipse[x radius=.22*\Ra,y radius=\Ra](#6,0)ellipse[x radius=.22*\Rb+.0001,y radius=\Rb+.0001];
+\ifdim\Rb pt>.01pt\draw[side,thick,dashed]plot[domain=#2:#3,samples=60](\x,{#5});\draw[side,thick,dashed]plot[domain=#2:#3,samples=60](\x,{-(#5)});\fi
+\end{tikzpicture}}
+% marks a question that needs the question before it (the review pages do not take it)
+\providecommand{\nofigure}{}
+% polar curve r(x), angle x in radians: \pol[options]{a:b}{r}   sector from the pole: \psec[color]{a:b}{r}
+\providecommand{\pol}[3][]{\addplot[domain=#2,samples=241,variable=\x,#1]({(#3)*cos(\x)},{(#3)*sin(\x)});}
+\providecommand{\psec}[3][orange!30]{\addplot[draw=none,fill=#1,domain=#2,samples=121,variable=\x]({(#3)*cos(\x)},{(#3)*sin(\x)})--(axis cs:0,0)--cycle;}
+\providecommand{\para}[4][]{\addplot[domain=#2,samples=161,variable=\t,#1]({#3},{#4});}
+% infinite sum over n: \sm (from 1) or \sm[0]
+\providecommand{\sm}[1][1]{\displaystyle\sum_{n=#1}^{\infty}}

@@ -1,0 +1,62 @@
+\input{exams/calculus/tools}\topic{10.2}{Geometric Series}
+
+\begin{definitions}
+\defn{Geometric series}{$a+ar+ar^2+\cdots$: each term is the one before times the \textbf{ratio} $r$, with $a\ne0$.}{}
+\defn{Sum}{If $|r|<1$: $S=\dfrac{a}{1-r}$, where $a$ is the \textbf{first term}. If $|r|\ge1$, it diverges.\Tall}{From $S_n=a\frac{1-r^n}{1-r}$ and $r^n\to0$}
+\end{definitions}
+
+\key{Two numbers are enough: the first term and the ratio. Write the first two terms to find them.}
+
+\skill{Find the sum}
+\ex{Find $5+\dfrac52+\dfrac54+\cdots$\tall}{
+a=5,\quad r=\fr12 & Second term divided by first term \\
+S=\fr5{1-\frac12}=10 & $|r|<1$, so it converges.}
+\ex{Find $\sm[0]\dfrac{3\cdot2^n}{5^n}$.\tall}{
+=\sm[0]3\left(\fr25\right)^n & One power: $\frac{2^n}{5^n}=\left(\frac25\right)^n$ \\
+S=\fr3{1-\frac25}=5 & First term at $n=0$: 3}
+\ex{Find $\sm[2]\dfrac{4}{(-3)^n}$.\tall}{
+a=\fr49,\quad r=-\fr13 & The first term is at $n=2$. \\
+S=\fr{4/9}{4/3}=\fr13 & }
+\ex{Does $\sm\dfrac{3^{n+1}}{2^n}$ converge?\tall}{
+r=\fr32>1 &  \\
+\text{diverges} & A geometric series with $|r|\ge1$}
+
+\skill{Find an unknown}
+\ex{For which $x$ does $\sm[0]\left(\dfrac{x-1}4\right)^n$ converge? Find its sum.\tall}{
+\left|\fr{x-1}4\right|<1:\ -3<x<5 & $r=\frac{x-1}4$ \\
+S=\fr1{1-\frac{x-1}4}=\fr4{5-x} & }
+\ex{(Exam style) $\sm[0]a\,r^n=12$ and the first term is 9. Find $r$.\tall}{
+\fr9{1-r}=12 &  \\
+r=\fr14 & }
+
+\skill{Decimals}
+\ex{Write $0.363636\ldots$ as a fraction.}{
+0.36+0.0036+\cdots & $a=0.36$, $r=0.01$ \\
+\fr{0.36}{0.99}=\fr4{11} & }
+\say{``This is a geometric series with $|r|=\frac25<1$, so it converges.'' Name the kind of series and the number $r$.}
+\world{A ball that bounces}{basketball}{A ball falls 3 m. Each bounce goes back to $\frac23$ of the height before. How far does it travel in all?}{Down: $\dfrac3{1-\frac23}=9$ m. Up: the same without the first 3 m, 6 m. Together 15 m.}
+\storynote{Archimedes proved that $1+\frac14+\frac1{16}+\cdots$ gives $\frac43$, for the area of a part of a parabola. He never used an infinite sum: he showed that the area can be neither more nor less.}{Banks use a geometric series to find the price of equal payments.}
+
+\begin{practice}
+\pr{Find $6+2+\dfrac23+\cdots$\tall{}}{$9$}
+\pr{Find $8-4+2-1+\cdots$}{$\frac{16}{3}$}
+\pr{Find $\sm[0]\left(\dfrac34\right)^n$\tall{}.}{$4$}
+\pr{Find $\sm\left(\dfrac34\right)^n$\tall{}.}{$3$}
+\pr{Find $\sm\dfrac{5}{6^n}$\tall{}.}{$1$}
+\pr{Find $\sm[0]\dfrac{2^n+3^n}{6^n}$\tall{}.}{$\frac{7}{2}$}
+\pr{Find $\sm[0]\dfrac{(-2)^n}{7^n}$\tall{}.}{$\frac{7}{9}$}
+\pr{Does $\sm[0]\left(-\dfrac54\right)^n$\tall{} converge?}{no, $|r|=\frac54>1$}
+\pr{Find $\sm[0]e^{-n}$.\tall}{$\frac{e}{e-1}$}
+\pr{For which $x$ does $\sm[0](3x)^n$ converge?\tall}{$-\frac13<x<\frac13$}
+\pr{Find $\sm[0](5x)^n$ for $|x|<\frac15$\tall{}.}{$\frac{1}{1-5x}$}
+\pr{Write $0.777\ldots$ as a fraction.}{$\frac{7}{9}$}
+\pr{The first term is 10 and the sum is 8. Find $r$.}{$- \frac{1}{4}$}
+\pr{$\sm\dfrac{2}{3^n}=$\tall{} \opts{$\dfrac32$}{$1$}{$2$}{$3$}}{B}
+\pr{Which series converges? \opts{$\sm\left(\dfrac{4}{\pi}\right)^n$}{$\sm\left(\dfrac{e}{2}\right)^n$}{$\sm\left(\dfrac{\pi}{4}\right)^n$}{$\sm(-1)^n$}}{C}
+\pr{$\sm[0]\dfrac{4^{n}}{5^{n+1}}=$\tall{} \opts{$1$}{$\dfrac45$}{$5$}{$4$}}{A}
+\pr{$\sm[0]\left(\dfrac x2\right)^n$\tall{} converges for \opts{$-\dfrac12<x<\dfrac12$}{$x<2$}{$-1<x<1$}{$-2<x<2$}}{D}
+\pr{$9-3+1-\frac13+\cdots=$ \opts{$\dfrac{27}{4}$}{$\dfrac{9}{4}$}{$6$}{$\dfrac{27}{2}$}}{A}
+\pr{The sum of a geometric series is 4 times its first term. Then $r$ is \opts{$4$}{$\dfrac13$}{$\dfrac{3}{4}$}{$\dfrac14$}}{C}
+\pr{$\sm[3]\dfrac{1}{2^n}=$\tall{} \opts{$2$}{$\dfrac18$}{$\dfrac12$}{$\dfrac{1}{4}$}}{D}
+\pr{$\sm[0](-1)^nx^{2n}$ for $|x|<1$ equals\tall \opts{$\dfrac{1}{1-x^2}$}{$\dfrac{1}{1+x^2}$}{$\dfrac{x}{1+x^2}$}{$\dfrac{1}{1+x}$}}{B}
+\end{practice}

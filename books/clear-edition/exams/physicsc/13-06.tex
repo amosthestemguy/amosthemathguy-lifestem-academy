@@ -1,0 +1,91 @@
+\input{exams/physicsc/pc}
+\topic{13.6}{Inductor-Capacitor Circuits}
+
+\begin{definitions}
+\defn{LC circuit}{A coil and a capacitor in one loop; charge goes back and forth.}{}
+\defn{Oscillation}{A change that repeats after each period $T$.}{}
+\defn{Angular frequency}{$\omega=\dfrac{1}{\sqrt{LC}}$, and $T=2\pi\sqrt{LC}$.}{}
+\end{definitions}
+
+\key{An LC circuit is like a mass on a spring: $q$ acts like $x$, $I$ like $v$, $L$ like $m$, and $\dfrac1C$ like $k$. Energy goes from the capacitor to the coil and back, but the sum $\dfrac{q^2}{2C}+\frac12LI^2$ stays the same.}
+
+\skill{The equation}
+\fx{A capacitor with charge $Q$ is joined to a coil $L$ at $t=0$. Derive the equation for $q(t)$ and solve it.}{
+\frac qC+L\frac{d^2q}{dt^2}=0 & \dr \lw Loop rule with $I=\frac{dq}{dt}$\\
+\frac{d^2q}{dt^2}=-\frac{1}{LC}\,q & \sv The same form as $a=-\frac km x$\\
+\omega=\frac{1}{\sqrt{LC}} & \\
+q=Q\cos\omega t & At $t=0$ all charge is on $C$.\\
+I=\frac{dq}{dt}=-Q\omega\sin\omega t & \\
+t=0:\ I=0 & \ck The coil stops a jump.}{\begin{circuitikz}[scale=.78,transform shape]\draw(0,0)to[C,l=$C$](0,2.4)to[nos,l=$S$](2.6,2.4)to[L,l=$L$](2.6,0)to[short](0,0);\node[lb] at (.35,1.45){$+$};\node[lb] at (.35,.95){$-$};\end{circuitikz}}
+%! t,L,C,Q=sp.symbols('t L C Q',positive=True); q=Q*sp.cos(t/sp.sqrt(L*C)); assert sp.simplify(q/C+L*sp.diff(q,t,2))==0
+\fx{$L=20$~mH, $C=5.0$~$\mu$F and $Q=60$~$\mu$C. Find $\omega$, $T$ and the greatest current.}{
+\omega=\frac{1}{\sqrt{(0.020)(5.0\ten{-6})}} & \lw \kn In H and F\\
+=3.2\ten3\un{s^{-1}} & \nm\\
+T=\frac{2\pi}{\omega}=2.0\un{ms} & \\
+I\inb{max}=Q\omega=0.19\un{A} & \\
+\text{at }t=\tfrac T4 & \ck When $q=0$}{\gr[xmin=0,xmax=1.12,ymin=-1.25,ymax=1.35,xtick={.25,.5,.75,1},xticklabels={$\frac T4$,$\frac T2$,$\frac{3T}{4}$,$T$},ytick={-1,0,1},yticklabels={$-$,0,max}]{$t$}{}{\addplot[navy,domain=0:1.05,samples=80]{cos(360*x)};\addplot[orange,domain=0:1.05,samples=80]{-sin(360*x)};\node[lb] at (axis cs:.12,1.1){$q$};\node[lb] at (axis cs:.75,1.17){$I$};}}
+%! 3.2e3 ~ 1/sqrt(1e-7); 2.0 ~ 2*pi*sqrt(1e-7)*1000; 0.19 ~ 60e-6/sqrt(1e-7)
+
+\skill{Energy}
+\fx{Find the greatest current from energy. Then find the charge when both energies are equal.}{
+\frac{Q^2}{2C}=\tfrac12LI\inb{max}^2 & \dr Draw energy bars. \lw\\
+I\inb{max}=\frac{Q}{\sqrt{LC}} & \sv \ck The same as $Q\omega$\\
+\frac{q^2}{2C}=\tfrac12\cdot\frac{Q^2}{2C} & Half of the energy on $C$\\
+q=\frac{Q}{\sqrt2} & Not $\frac Q2$}{\begin{tikzpicture}[scale=.85]\foreach\x/\a/\b/\t in{0/1.4/0/0,1.2/.7/.7/\frac T8,2.4/0/1.4/\frac T4}{\draw[ln,fill=c2!40](\x,0)rectangle(\x+.32,\a);\draw[ln,fill=c4!40](\x+.4,0)rectangle(\x+.72,\b);\node[lb] at (\x+.36,-.75){$t=\t$};\node[lb] at (\x+.16,-.22){$U_C$};\node[lb] at (\x+.6,-.22){$U_L$};}\draw[ln](-.1,0)--(3.3,0);\end{tikzpicture}}
+\ex{A 2.0~$\mu$F capacitor at 100~V is joined to 50~mH. Find the energy and the current when $q=0$.}{
+U=\tfrac12CV^2=0.010\un{J} & \\
+I=\sqrt{\frac{2U}{L}}=0.63\un{A} & All energy is in the coil.}
+%! 0.010 ~ .01; 0.63 ~ sqrt(.4)
+\ex{How often does the energy of the capacitor reach its greatest value in one period?}{
+U_C=\frac{Q^2}{2C}\cos^2\omega t & \\
+\text{2 times} & At $q=+Q$ and at $q=-Q$. The period of the energy is $\frac T2$.}
+
+\skill{Change the circuit}
+\ex{$C$ is made 4 times as great. What happens to $T$ and, for the same $Q$, to $I\inb{max}$?}{
+T=2\pi\sqrt{LC}\to2T & \\
+I\inb{max}=Q\omega\to\tfrac12I\inb{max} & }
+\ex{A radio needs $f=1.0$~MHz with $L=0.10$~mH. Find $C$.}{
+C=\frac{1}{4\pi^2f^2L}=2.5\ten{-10}\un{F} & Turning the knob changes $C$ and so $f$.}
+%! 2.5e-10 ~ 1/(4*pi**2*1e12*1e-4)
+
+\skill{Real circuits}
+\fx{Every real coil has some resistance. Sketch $q(t)$. Where does the energy go?}{
+\frac{dU}{dt}=-I^2R & \dr Heat in the resistance\\
+\text{the highest points fall} & \\
+\text{small }R:\ \omega\text{ hardly changes} & Like a spring with a little friction\\
+\text{large }R:\ \text{no oscillation} & \ck The charge only falls to 0.}{\gr[xmin=0,xmax=4.4,ymin=-1.1,ymax=1.3,xtick={1,2,3,4},xticklabels={$T$,$2T$,$3T$,$4T$},ytick={0,1},yticklabels={0,$Q$}]{$t$}{$q$}{\addplot[navy,domain=0:4.2,samples=160]{exp(-.45*x)*cos(360*x)};\addplot[orange,dashed,domain=0:4.2]{exp(-.45*x)};}}
+\wx{(Exam style) Explain with Faraday's law why the current does not stop when the capacitor is empty.}{
+At $q=0$ the current is greatest. & The coil has a large flux.\\
+If $I$ fell at once, $\frac{dI}{dt}$ and the emf would be very large. & The coil keeps the current going.\\
+So the other plate becomes positive. & Then all runs back.}
+\wx{Students have one coil and five known capacitors. A sensor shows $V_C$ against $t$. How do they find $L$ from a straight line?}{
+Measure 10 periods for each $C$ and divide by 10. & A smaller error than with one period\\
+$T^2=4\pi^2L\cdot C$: plot $T^2$ against $C$. & Slope $=4\pi^2L$}
+
+\world{Opening a door with a card}{identification-card}{A card for doors has a coil of 2.5~mH and works at 125~kHz. Which capacitor does it need?}{$C=\frac{1}{4\pi^2f^2L}=6.5\ten{-10}$ F. The reader sends a field that changes at the same rate, and the card answers.}
+%! 6.5e-10 ~ 1/(4*pi**2*125e3**2*2.5e-3)
+\storynote{In 1887 Heinrich Hertz of Germany made such oscillations very fast and received the waves they sent across a room. This was the proof that Maxwell's electromagnetic waves are real.}{Radios and phones choose their station or channel with circuits of this kind.}
+
+\begin{practice}
+\pr{Find $\omega$ for $L=0.10$~H and $C=10$~$\mu$F.}{$1.0\ten3$ s\textsuperscript{$-1$}}
+\pr{Find $T$ for $L=4.0$~mH and $C=1.0$~$\mu$F.}{0.40~ms}
+\pr{$Q=20$~$\mu$C and $\omega=5000$~s\textsuperscript{$-1$}. Find $I\inb{max}$.}{0.10~A}
+\pr{$L=2.0$~H and $I\inb{max}=0.30$~A in an LC circuit. Find the total energy.}{0.090~J}
+\pr{$q=Q\cos\omega t$. Find $q$ at $t=\frac T8$.}{$\frac{Q}{\sqrt2}$}
+\pr{Find $I$ in terms of $I\inb{max}$ when $q=\frac Q2$.}{$\frac{\sqrt3}{2}I\inb{max}$}
+\pr{A graph of $T^2$ against $C$ has slope 0.79~s\textsuperscript{2}/F. Find $L$.}{0.020~H}
+\pr{$L$ and $C$ are both doubled. By what factor does $T$ change?}{2}
+\pr{A 5.0~$\mu$F capacitor at 40~V is joined to 8.0~mH. Find $I\inb{max}$.}{1.0~A}
+\pr{What is the first time after $t=0$ at which the capacitor has $-Q$?}{$\frac T2$}
+\pr{In an LC circuit, what is the voltage on the coil when $q=Q$?}{$\frac QC$ (size)}
+%! 1.0e3 ~ 1000; 0.40 ~ 2*pi*sqrt(4e-9)*1000; 0.10 ~ .1; 0.090 ~ .09; 0.020 ~ .79/(4*pi**2); 2 ~ 2; 1.0 ~ 40*sqrt(5e-6/8e-3)
+\pr{In an LC circuit, $L$ acts like \opts{the mass of a block on a spring}{the spring constant}{the speed}{friction}}{A}
+\pr{When the charge on the capacitor is greatest, the current is \opts{negative}{greatest}{half of the greatest}{0}}{D}
+\pr{The equation $\frac{d^2q}{dt^2}=-9q$ (SI units) has $\omega=$ \opts{81~s\textsuperscript{$-1$}}{3~s\textsuperscript{$-1$}}{$\frac13$~s\textsuperscript{$-1$}}{9~s\textsuperscript{$-1$}}}{B}
+\pr{In an ideal LC circuit, which stays constant? \opts{the current}{the charge}{the total energy}{the energy in the coil}}{C}
+\pr{The time from full charge to the first greatest current is \opts{$\frac T8$}{$\frac T4$}{$T$}{$\frac T2$}}{B}
+\pr{The first charge $Q$ is doubled. The period \opts{stays the same}{becomes $\sqrt2T$}{halves}{doubles}}{A}
+\pr{At $q=\frac Q2$ the part of the energy in the coil is \opts{$\frac14$}{1}{$\frac34$}{$\frac12$}}{C}
+\pr{To make $f$ three times as great, $C$ must be \opts{3 times as great}{9 times as great}{$\frac13$ as great}{$\frac19$ as great}}{D}
+\pr{A small resistance is in the LC circuit. With time the greatest charge \opts{stays the same}{falls}{grows}{changes its sign only}}{B}
+\end{practice}

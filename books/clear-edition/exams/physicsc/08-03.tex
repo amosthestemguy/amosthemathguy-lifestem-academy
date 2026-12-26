@@ -1,0 +1,89 @@
+\input{exams/physicsc/pc}
+\topic{8.3}{Conservation of Charge and Charging}
+
+\begin{definitions}
+\defn{Conservation of charge}{The total charge of a closed system never changes.}{}
+\defn{Conductor}{A material in which charge moves freely, such as a metal.}{}
+\defn{Insulator}{A material in which charge stays where it is put, such as glass or plastic.}{}
+\defn{Induction}{A charge nearby moves the charge inside an object, without touching it.}{}
+\defn{Ground}{A very large conductor, such as the Earth, that can give or take electrons.}{}
+\end{definitions}
+
+\key{Rubbing, touching and induction only \emph{move} charge. In solids the electrons move, not the protons. Add the charges before and after: the totals are equal.}
+
+\skill{Three ways to charge}
+\fx{A rod is rubbed with cloth and gets $-8.0$~nC. Find the charge of the cloth and the number of electrons that moved.}{
+0=q\inb{rod}+q\inb{cloth} & \lw Total charge is conserved. It was 0.\\
+q\inb{cloth}=+8.0\un{nC} & It lost the electrons that the rod got.\\
+n=\frac{8.0\ten{-9}}{1.6\ten{-19}}=5.0\ten{10} & \nm\\
+q\inb{rod}+q\inb{cloth}=0 & \ck}{\begin{tikzpicture}[scale=.85]\draw[bk,rounded corners=3pt](0,.6)rectangle(3.4,1);\foreach\x in{.4,1,1.6,2.2}\node[lb] at (\x,.8){$-$};\draw[bk,fill=c4!15,rounded corners=6pt](.3,-.5)rectangle(2.2,.3);\foreach\x in{.6,1.1,1.6}\node[lb] at (\x,-.1){$+$};\draw[F](2,-.1)to[bend right=35](2.7,.55);\node[lb] at (3.4,-.1){electrons};\end{tikzpicture}}
+%! 5.0e10 ~ 8e-9/qe
+\fx{A negative rod comes near a neutral metal ball on a plastic stand. A wire joins the ball to the ground. The wire is taken away first, then the rod. What charge does the ball have?}{
+\text{near side: }+ & \dr The rod pushes electrons away.\\
+\text{electrons go to the ground} & They leave through the wire.\\
+\text{cut the wire} & Now the electrons cannot come back.\\
+\text{take the rod away: ball is }+ & The charge spreads over the ball.\\
+\text{rod: unchanged} & \ck No charge came from the rod.}{\begin{tikzpicture}[scale=.8]\draw[bk,rounded corners=3pt](-3,.1)rectangle(-1.4,.45);\foreach\x in{-2.6,-2.2,-1.8}\node[lb] at (\x,.27){$-$};\draw[ln,fill=tint](0,.25)circle(.9);\foreach\a in{150,180,210}\node[lb] at ([shift={(0,.25)}]\a:.65){$+$};\draw[ln](0,-.65)--(0,-1.5);\draw[ln](.88,.05)--(1.6,.05)--(1.6,-1.1);\draw[ln](1.3,-1.1)--(1.9,-1.1)(1.4,-1.22)--(1.8,-1.22)(1.5,-1.34)--(1.7,-1.34);\draw[F](1.85,-.1)--(1.85,-.9);\node[lb] at (2.15,-.5){$e^-$};\end{tikzpicture}}
+\wx{A positive rod touches a neutral metal ball. Compare with induction.}{
+By touch, the ball becomes positive. & Some electrons go from the ball to the rod. Same sign as the rod\\
+By induction, it becomes negative. & Opposite sign to the rod\\
+The rod loses some charge by touch. & By induction it loses none.}
+
+\skill{Share charge}
+\ex{Two equal metal balls have $+6.0$~nC and $-2.0$~nC. They touch and are moved apart. Find the charge of each.}{
+Q=6.0-2.0=4.0\un{nC} & \lw Add, with signs.\\
+q=\frac{4.0}{2}=2.0\un{nC}\text{ each} & \nm Equal balls share equally.}
+\ex{Before they touch, those balls pull with force $F$ at a distance $r$. Find the force afterward at the same distance.}{
+F\propto|q_1q_2| & \\
+\frac{F'}{F}=\frac{2.0(2.0)}{6.0(2.0)}=\frac13 & Now it is a push, not a pull.}
+\ex{A ball with charge $Q$ touches an equal neutral ball, then a second one, then a third. Find its last charge.}{
+Q\to\frac Q2\to\frac Q4\to\frac Q8 & Half stays each time.\\
+\frac Q2+\frac Q4+\frac Q8+\frac Q8=Q & \ck All four balls together}
+\ex{A nucleus of uranium-238 (92 protons) gives off a helium nucleus (2 protons). How many protons are left?}{
+92=2+Z & Charge is conserved in nuclear changes too.\\
+Z=90 & The element is thorium.}
+%! 90 ~ 90
+
+\skill{Neutral objects can be pulled}
+\wf{A charged balloon sticks to a dry wall. The wall is neutral. Why is there a pull?}{
+The balloon is negative. & \dr Electrons in each molecule of the wall shift a little away.\\
+The wall's near face is slightly positive. & This is called \emph{polarization}.\\
+The near charge is pulled. The far charge is pushed. & The near one is closer, so the pull wins.\\
+Uncharged and uncharged: no force & \ck}{\begin{tikzpicture}[scale=.8]\draw[ln,fill=c2!15](-1.1,0)ellipse(.8 and 1);\foreach\y in{-.5,0,.5}\node[lb] at (-.5,\y){$-$};\draw[bk](0,-1.3)rectangle(1.6,1.3);\foreach\y in{-.8,0,.8}{\draw[ld](.5,\y)ellipse(.36 and .22);\node[lb] at (.3,\y){$+$};\node[lb] at (.7,\y){$-$};}\end{tikzpicture}}
+\wx{A test ball is pulled by a positive rod. Is the ball surely negative?}{
+No. It may be negative or neutral. & A neutral ball is pulled too.\\
+Bring a second rod that is negative. & If the ball is now \emph{pushed}, it is negative.\\
+Only a push proves that both are charged. & }
+\wx{(Exam style) Design a test: does the charge given by rubbing grow with the number of rubs?}{
+Rub 5, 10, 15 and 20 times. & The variable you change\\
+Hold the rod 2.0~cm from a charge sensor. & Measure. Keep the distance the same.\\
+Touch the rod to the ground before each trial. & It must start with no charge.\\
+Same cloth, same day, 3 trials each & Damp air carries charge away. Keep it constant.}
+
+\world{Filling a fuel truck}{delivery-truck}{Fuel that flows through a pipe can leave $-3.0$~$\mu$C on a truck. Before filling, a worker joins the truck to the ground with a wire. What happens to this charge? How many electrons move?}{They go to the ground: $\frac{3.0\ten{-6}}{1.6\ten{-19}}=1.9\ten{13}$ electrons. No spark can start a fire.}
+%! 1.9e13 ~ 3e-6/qe
+\storynote{In the 1740s and 1750s Benjamin Franklin of Philadelphia used the words positive and negative for charge. He said that charge is moved and not made.}{Workers who build computer chips wear a wire on the wrist, so that no charge can collect.}
+
+\begin{practice}
+\pr{A neutral cloth loses $2.0\ten{12}$ electrons. Find its charge.}{$+0.32$~$\mu$C}
+\pr{Equal metal balls with $+10$~nC and $+4$~nC touch. Find the charge of each.}{$+7$~nC}
+\pr{Equal metal balls with $+3.0$~$\mu$C and $-9.0$~$\mu$C touch. Find the charge of each.}{$-3.0$ $\mu$C}
+\prx{How many electrons moved in that touch?}{$3.8\ten{13}$}
+\pr{Three equal metal balls have $+6$, $-1$ and $+1$~nC. All three touch at one time. Find the charge of each.}{$+2$~nC}
+\pr{A ball with 16~nC touches equal neutral balls, one after the other. After how many touches does it have 2~nC?}{3}
+\pr{A negative rod is held near a neutral metal can. What is the sign of the can's near side?}{positive}
+\pr{A positive rod charges a ball by induction. What is the sign of the ball?}{negative}
+\pr{A neutron changes into a proton and two other particles. One of the two is neutral. What is the charge of the other?}{$-e$}
+\pr{Name the particles that move when a metal is charged.}{electrons}
+\pr{A closed box holds $+5.0$~nC and $-7.0$~nC. The objects inside touch and mix. What is the total charge of the box?}{$-2.0$~nC}
+%! 0.32 ~ 1e6*2e12*qe; 7 ~ 7; 3.0 ~ 3; 3.8e13 ~ 6e-6/qe; 2 ~ 2; 3 ~ 3; 2.0 ~ 2
+\pr{An object becomes positive when it \opts{loses protons}{gains protons}{gains electrons}{loses electrons}}{D}
+\pr{A neutral object has \opts{no charges inside}{as many positive as negative charges}{no electrons}{only neutrons}}{B}
+\pr{Metal balls $A$ and $B$ touch each other. A negative rod is held near $A$. The balls are moved apart, then the rod is taken away. The charges are \opts{both neutral}{$A$ negative, $B$ positive}{$A$ positive, $B$ negative}{both positive}}{C. Electrons went from $A$ to $B$.}
+\pr{To charge a ball by induction you must take away \opts{the ground wire first, then the rod}{only the rod}{both at the same time}{the rod first, then the ground wire}}{A}
+\pr{Ball 1 pushes ball 2. Ball 2 pulls ball 3. Ball 3 may be \opts{of the same sign as ball 1}{only opposite to ball 2}{only neutral}{neutral or opposite to ball 2}}{D}
+\pr{Charge is put on one spot of a plastic plate. It \opts{spreads over the whole plate}{goes to the center}{stays near that spot}{disappears}}{C. Plastic is an insulator.}
+\pr{Equal balls with $+Q$ and $-Q$ touch. The force between them after they are moved apart is \opts{the same as before}{0}{$\frac14$ of the force before}{twice the force before}}{B. Both are neutral.}
+\pr{Ball $A$ ($+4q$) touches equal ball $B$ (0). Then $B$ touches equal ball $C$ (0). The charges of $A$, $B$, $C$ are \opts{$2q,\ q,\ q$}{$q,\ q,\ 2q$}{$\frac43q$ each}{$2q,\ 2q,\ 0$}}{A}
+\pr{Rubbing charges plastic better on a dry day because damp air \opts{carries the charge away}{is colder}{is a perfect insulator}{has no electrons}}{A}
+\end{practice}

@@ -1,0 +1,89 @@
+\input{exams/physicsc/pc}
+\topic{8.6}{Electric Flux}
+
+\begin{definitions}
+\defn{Electric flux}{$\Phi_E=\displaystyle\int\V E\cdot d\V A$: how much field passes through a surface, in N\,m\textsuperscript{2}/C.}{}
+\defn{Area vector}{$\V A$: its size is the area, and it points along the normal of the surface.}{}
+\defn{Closed surface}{A surface with no opening, such as a sphere or a box; $d\V A$ then points outward.}{}
+\end{definitions}
+
+\key{For a uniform field and a flat area, $\Phi=EA\cos\theta$, with $\theta$ between $\V E$ and the \emph{normal}. Through a closed surface, field that goes out counts as positive and field that goes in as negative.}
+
+\skill{Flat surfaces}
+\fx{A field of 500~N/C passes through a flat window of 0.20~m\textsuperscript{2}. The field makes $30^\circ$ with the \emph{surface}. Find the flux.}{
+\theta=90^\circ-30^\circ=60^\circ & \dr Draw the normal first. \kn $E$, $A$\\
+\Phi=EA\cos\theta & \lw\\
+=500(0.20)(0.50)=50\un{N\,m^2/C} & \nm\\
+\text{field along the surface}:\ 0 & \ck Nothing passes through.}{\begin{tikzpicture}[scale=.9]\foreach\y in{-.8,-.3,.2,.7,1.2}\draw[vv](-1.6,\y)--(1.9,\y);\begin{scope}[shift={(0,.2)},rotate=30]\draw[line width=2.2pt,navy](-1,0)--(1,0);\draw[F](0,0)--(0,1.15)node[lb,above]{normal};\end{scope}\node[lb] at (.68,.37){$30^\circ$};\node[lb] at (2.1,.2){$\V E$};\end{tikzpicture}}
+%! 50 ~ 50
+\ex{$\V E=3\ih+4\jh$ (N/C). Find the flux through a 2.0~m\textsuperscript{2} square in the $yz$ plane and one in the $xz$ plane.}{
+\V A=2.0\,\ih:\ \Phi=3(2.0)=6.0 & \lw Use the dot product.\\
+\V A=2.0\,\jh:\ \Phi=4(2.0)=8.0 & The normal of the $xz$ plane is $\jh$. Units: N\,m\textsuperscript{2}/C}
+%! 6.0 ~ 6; 8.0 ~ 8
+\ex{A field $E=6x$ (N/C) points in the $z$ direction. Find the flux through a square in the $xy$ plane from $x=0$ to 2~m and $y=0$ to 2~m.}{
+dA=2\,dx & $E$ is the same along a strip at $x$.\\
+\Phi=\int_0^26x\cdot2\,dx=\left[6x^2\right]_0^2 & The field is not uniform: integrate.\\
+=24\un{N\,m^2/C} & \ck Average field 6~N/C times 4~m\textsuperscript{2}}
+%! 24 ~ 24
+
+\skill{Closed surfaces}
+\fx{A box is in a uniform field along $+x$. Find the flux through each face and the total. The faces have area $A$.}{
+\text{left: }-EA & \dr The normal points outward, to the left. $\cos180^\circ=-1$\\
+\text{right: }+EA & $\cos0^\circ=1$\\
+\text{the other four: }0 & Their normals are at $90^\circ$ to $\V E$.\\
+\Phi\inb{net}=0 & \ck Each line that goes in comes out.}{\begin{tikzpicture}[scale=.85]\draw[ln,fill=tint](0,0)rectangle(1.5,1.5);\draw[ln](0,1.5)--(.5,2)--(2,2)--(1.5,1.5)(2,2)--(2,.5)--(1.5,0);\foreach\y in{.2,.6}\draw[vv](-.8,\y)--(2.8,\y);\draw[F](0,1.05)--(-.7,1.05)node[lb,above]{$d\V A$};\draw[F](1.75,1.05)--(2.6,1.05)node[lb,above]{$d\V A$};\end{tikzpicture}}
+\fx{A point charge $q$ sits at the center of a sphere of radius $r$. Find the flux through the sphere.}{
+E=\frac{kq}{r^2} & \dr $\V E$ and $d\V A$ both point outward.\\
+\Phi=E\oint dA=\frac{kq}{r^2}\cdot4\pi r^2 & $E$ is the same everywhere on the sphere.\\
+=4\pi kq=\frac{q}{\ez} & The radius cancels!\\
+q=0:\ \Phi=0 & \ck}{\begin{tikzpicture}[scale=.85]\draw[ln,dashed](0,0)circle(1.2);\foreach\a in{0,45,...,315}\draw[vv](\a:.3)--(\a:1.75);\node[pls] at (0,0){$+$};\end{tikzpicture}}
+\ex{Find the flux through any closed surface around $+3.0$~nC. Then find it through one face of a cube with that charge at its center.}{
+\Phi=\frac{q}{\ez}=\frac{3.0\ten{-9}}{8.85\ten{-12}} & Shape and size do not matter.\\
+=339\un{N\,m^2/C} & \\
+\text{one face: }\frac{339}{6}=57\un{N\,m^2/C} & Six equal faces share it.}
+%! 339 ~ 3e-9/e0; 57 ~~ 3e-9/e0/6
+\ex{A field $\V E=5x\,\ih$ (N/C) passes through a cube from $x=0$ to $x=2$~m with side 2~m. Find the net flux and the charge inside.}{
+x=0:\ E=0;\quad x=2:\ E=10 & \\
+\Phi=10(4)-0=40\un{N\,m^2/C} & More goes out than in.\\
+q=\ez\Phi=3.5\ten{-10}\un{C} & Charge inside makes the difference.}
+%! 40 ~ 40; 3.5e-10 ~ 40*e0
+
+\skill{Use symmetry}
+\ex{A charge $q$ is just above the center of a flat, endless floor. Find the flux through the floor.}{
+\Phi\inb{total}=\frac q\ez & In all directions\\
+\Phi\inb{floor}=\frac{q}{2\ez} & By symmetry, half of the lines go down.}
+\ex{A half sphere of radius $R$ stands in a uniform field $\V E$ along its axis. Find the flux through the curved part.}{
+\Phi\inb{closed}=0 & Close it with the flat disk. There is no charge inside.\\
+\Phi\inb{curved}=E\pi R^2 & What goes in through the disk comes out through the curved part.}
+\wx{(Exam style) A closed surface has zero net flux. A student says: ``Then the field is zero on it.'' Give a case against this.}{
+A box in a uniform field & Net flux 0, but $E$ is not 0.\\
+A surface around a whole dipole & Net charge 0, but there is a field everywhere on it.\\
+Zero flux means zero \emph{net charge} inside. & No more than that.}
+
+\world{A window in a storm}{house}{Under a storm cloud the field is $1.0\ten4$~N/C, straight down. Find the flux through a flat roof of 80~m\textsuperscript{2}, and through a roof side of 80~m\textsuperscript{2} that slopes at $37^\circ$ ($\cos37^\circ=0.80$).}{$8.0\ten5$ N\,m\textsuperscript{2}/C and $6.4\ten5$ N\,m\textsuperscript{2}/C.}
+%! 8.0e5 ~ 8e5; 6.4e5 ~ 6.4e5
+\storynote{Carl Friedrich Gauss of Germany studied how gravity and electric force pass through closed surfaces. He did this work in the first half of the 1800s.}{Engineers use flux for heat, water and light as well.}
+
+\begin{practice}
+\pr{$E=300$ N/C is at a right angle to a 0.50~m\textsuperscript{2} sheet. Find the flux.}{150~N\,m\textsuperscript{2}/C}
+\pr{A field of 200~N/C makes $60^\circ$ with the normal of a 0.10~m\textsuperscript{2} loop. Find the flux.}{10~N\,m\textsuperscript{2}/C}
+\pr{$\V E=2\ih-5\kh$ (N/C) and $\V A=3\kh$ (m\textsuperscript{2}). Find the flux.}{$-15$ N\,m\textsuperscript{2}/C}
+\pr{Find the flux through a closed surface that holds $+8.85$~nC.}{$1.0\ten3$ N\,m\textsuperscript{2}/C}
+\pr{The net flux out of a box is $-200$ N\,m\textsuperscript{2}/C. Find the charge inside.}{$-1.8$~nC}
+\pr{A charge $q$ is at the center of a cube. Find the flux through two faces together.}{$\frac{q}{3\ez}$}
+\pr{A box holds $+5$~nC and $-5$~nC. Find the net flux.}{0}
+\pr{$E=4y$ (N/C) points along $z$. Find the flux through the rectangle $0<x<3$, $0<y<1$ (m) in the $xy$ plane.}{6.0~N\,m\textsuperscript{2}/C}
+\pr{A uniform field $E$ meets a closed cylinder (radius $R$) along its axis. Find the flux into the cylinder.}{$\pi R^2E$}
+\pr{A cube of side 1.0~m from $x=1.0$ to $x=2.0$~m is in $\V E=3x^2\ih$ (N/C). Find the net flux.}{9.0~N\,m\textsuperscript{2}/C}
+\pr{A charge is at the center of a sphere with flux $\Phi$. The radius is doubled. Find the flux.}{$\Phi$}
+%! 150 ~ 150; 10 ~ 10; -15 ~ -15; 1.0e3 ~ 8.85e-9/e0; -1.8 ~ -200*e0*1e9; 6.0 ~ 6; 9.0 ~ 9
+\pr{The flux through a flat area is greatest when the field is \opts{parallel to its surface}{parallel to its normal}{at $45^\circ$}{zero}}{B}
+\pr{A charge outside a closed surface gives a net flux through it of \opts{$\frac{q}{2\ez}$}{$\frac q\ez$}{0}{$-\frac q\ez$}}{C. Lines that enter also leave.}
+\pr{A sphere and a cube each hold a charge $+q$. The flux through the sphere is \opts{smaller}{equal only if $q$ is at the center}{greater}{equal to that through the cube}}{D}
+\pr{The unit of flux may also be written as \opts{V\,m}{V/m}{C/m\textsuperscript{2}}{N/C}}{A}
+\pr{A flat loop is turned until its flux is half of the greatest value. The angle between its normal and $\V E$ is \opts{$90^\circ$}{$45^\circ$}{$60^\circ$}{$30^\circ$}}{C}
+\pr{A charge $q$ is at one corner of a cube. The flux through the cube is \opts{$\frac{q}{4\ez}$}{$\frac{q}{6\ez}$}{$\frac q\ez$}{$\frac{q}{8\ez}$}}{D. Eight such cubes fit around the charge.}
+\pr{The net flux through a closed surface is negative. Then \opts{the net charge inside is negative}{the charge is outside}{there are no positive charges inside}{the field points in everywhere}}{A}
+\pr{A charge moves from the center of a sphere to a point near its inside wall. The net flux \opts{grows}{does not change}{becomes 0}{falls}}{B}
+\pr{For which surface is $\int\V E\cdot d\V A=EA$ with one value of $E$? \opts{a cube with a point charge at its center}{a sphere with a point charge at its center}{a sphere with a charge near its edge}{a sphere in a uniform field}}{B}
+\end{practice}

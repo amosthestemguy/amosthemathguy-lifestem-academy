@@ -1,0 +1,65 @@
+\input{exams/calculus/tools}\topic{8.6}{Volumes with Known Cross Sections}
+
+\begin{definitions}
+\defn{Cross section}{The flat shape you see when you cut a solid with a straight cut.}{}
+\defn{Volume by cross sections}{$V=\dint_a^bA(x)\,dx$, where $A(x)$ is the area of the cross section at $x$.}{Volume}
+\end{definitions}
+
+\key{The base is a region between two curves. The side $s(x)$ of each cross section is top minus bottom. Square: $s^2$. Half circle with diameter $s$: $\dfrac\pi8s^2$. Equilateral triangle: $\dfrac{\sqrt3}4s^2$. Rectangle with height $h$: $s\,h$.}
+
+\skill{Squares}
+\exfig{The base of a solid is the region under $y=\sqrt x$ from 0 to 4. Cross sections perpendicular to the $x$-axis are squares. Find the volume.}{
+s=\sqrt x & The side of the square lies in the base: top minus bottom. \\
+A(x)=(\sqrt x)^2=x & Area of the square \\
+V=\dint_0^4x\,dx=8 & Add all slices $A(x)\,dx$.}{\begin{tikzpicture}[font=\scriptsize,x={(.62cm,-.16cm)},y={(.36cm,.3cm)},z={(0cm,.55cm)}]\draw[fill=tint,draw=navy](0,0,0)plot[domain=0:4,samples=40](\x,{sqrt(\x)},0)--(4,0,0)--cycle;\foreach\a in{1,2,3,4}{\draw[orange,fill=orange!25,fill opacity=.75](\a,0,0)--(\a,{sqrt(\a)},0)--(\a,{sqrt(\a)},{sqrt(\a)})--(\a,0,{sqrt(\a)})--cycle;}\draw[-Stealth](0,0,0)--(5.2,0,0)node[right]{$x$};\draw[-Stealth](0,0,0)--(0,3,0)node[right]{$y$};\end{tikzpicture}}
+\ex{The base is the region between $y=x$ and $y=x^2$. Cross sections perpendicular to the $x$-axis are squares.}{
+s=x-x^2 & Top minus bottom. The curves meet at 0 and 1. \\
+V=\dint_0^1(x-x^2)^2\,dx & Square the whole difference. \\
+=\dint_0^1(x^2-2x^3+x^4)\,dx=\fr1{30} & }
+
+\skill{Half circles and triangles}
+\exfig{The base is the circle $x^2+y^2\le4$. Cross sections perpendicular to the $x$-axis are equilateral triangles.}{
+s=2\sqrt{4-x^2} & From the bottom to the top of the circle \\
+A=\fr{\sqrt3}4s^2=\sqrt3(4-x^2) &  \\
+V=\dint_{-2}^2\sqrt3(4-x^2)\,dx &  \\
+=\fr{32\sqrt3}{3} & }{\begin{tikzpicture}[font=\scriptsize,x={(.66cm,-.12cm)},y={(.3cm,.26cm)},z={(0cm,.62cm)}]\draw[fill=tint,draw=navy]plot[domain=0:360,samples=70]({2*cos(\x)},{2*sin(\x)},0)--cycle;\foreach\a in{-1.5,-.5,.5,1.5}{\pgfmathsetmacro\h{sqrt(4-\a*\a)}\draw[orange,fill=orange!25,fill opacity=.75](\a,-\h,0)--(\a,\h,0)--(\a,0,{1.732*\h})--cycle;}\draw[-Stealth](2,0,0)--(3.2,0,0)node[right]{$x$};\end{tikzpicture}}
+\ex{The base is the region under $y=e^{-x}$ from 0 to 1. Cross sections are half circles with the diameter in the base.}{
+r=\fr{e^{-x}}2,\ A=\fr12\pi r^2=\fr\pi8e^{-2x} & Half of the diameter is the radius. \\
+V=\dint_0^1\fr\pi8e^{-2x}\,dx=\fr{\pi}{16}(1-e^{-2}) & }
+
+\skill{Rectangles, and slices perpendicular to the $y$-axis}
+\ex{The base is the region under $y=4-x^2$ in the first quadrant. Cross sections perpendicular to the $y$-axis are squares.}{
+x=\sqrt{4-y},\ s=\sqrt{4-y} & Slices perpendicular to the $y$-axis: use $y$. \\
+V=\dint_0^4(4-y)\,dy=8 & }
+\ex{\calc The base is enclosed by $y=\cos x$ and $y=x^2$. Cross sections perpendicular to the $x$-axis are rectangles with height $3s$.}{
+A=s\cdot3s=3(\cos x-x^2)^2 & $s=\cos x-x^2$ \\
+V=3\dint_{-A}^A(\cos x-x^2)^2\,dx\approx2.623 & $A\approx0.824$, saved in the calculator}
+\ex{(Exam style) The area of the cross section at height $h$ ft of a tank is given. \tb{4}{h&0&2&5&10\\\hline A(h)&50&14&6&3} Estimate the volume with a left sum. Too much or too little?}{
+2\cdot50+3\cdot14+5\cdot6=172\text{ ft}^3 & The unit is ft$^2$ times ft. \\
+\text{too much} & $A$ is decreasing.}
+\world{Bread slices}{bread}{A loaf is 30 cm long. Each slice is a square with side $10+0.02x(30-x)$ cm. Which integral gives the volume?}{$V=\dint_0^{30}\big(10+0.02x(30-x)\big)^2dx$ cubic cm.}
+\storynote{Archimedes imagined solids as piles of thin slices and weighed them in his mind on a lever. His text, ``The Method'', was lost for centuries and found again in 1906 in an old prayer book.}{Medical scanners measure an organ slice by slice and add the volumes.}
+
+\begin{practice}
+\pr{The base is the region under $y=2x$ from 0 to 3. Cross sections perpendicular to the $x$-axis are squares. Find the volume.}{$36$}
+\pr{The base is the region between $y=4-x^2$ and the $x$-axis. Cross sections perpendicular to the $x$-axis are squares. Find the volume.}{$\frac{512}{15}$}
+\pr{The base is the region under $y=\sqrt x$ from 0 to 4. Cross sections perpendicular to the $x$-axis are half circles. Find the volume.}{$\pi$}
+\pr{The base is the region under $y=\sqrt{\sin x}$ from 0 to $\pi$. Cross sections perpendicular to the $x$-axis are equilateral triangles. Find the volume.}{$\frac{\sqrt{3}}{2}$}
+\pr{The base is the circle $x^2+y^2\le9$. Cross sections perpendicular to the $x$-axis are squares. Find the volume.}{$144$}
+\pr{The base is the region under $y=e^x$ from 0 to 1. Cross sections perpendicular to the $x$-axis are rectangles with height 2. Find the volume.}{$-2 + 2 e$}
+\pr{The base is the triangle under $y=6-x$ in the first quadrant. Cross sections perpendicular to the $x$-axis are half circles. Find the volume.}{$9 \pi$}
+\pr{The base is the region under $y=\dfrac1x$ from 1 to 4. Cross sections perpendicular to the $x$-axis are squares. Find the volume.}{$\frac{3}{4}$}
+\pr{The base is the triangle under $y=6-2x$ in the first quadrant. Cross sections perpendicular to the $y$-axis are squares. Find the volume.}{$18$}
+\pr{The base is enclosed by $y=x^2$ and $y=1$. Cross sections perpendicular to the $y$-axis are squares. Find the volume.}{$2$}
+\pr{\calc The base is between $y=2\ln(x+1)$ and $y=\dfrac{x^2}2$. Cross sections perpendicular to the $x$-axis are squares. Find the volume to three decimal places.}{$0.905$}
+\pr{The cross section of a solid at $x$ has the area $A(x)=3x^2+2$ for $0\le x\le2$. Find the volume.}{$12$}
+\pr{The side of an isosceles right triangle, a leg, is $s$. Give its area.}{$\frac{s^2}{2}$}
+\pr{The base is between $f$ and $g$, $f\ge g$. The cross sections are squares. The volume is \opts{$\left(\dint_a^b(f-g)\,dx\right)^2$}{$\pi\dint_a^b(f-g)^2\,dx$}{$\dint_a^b(f-g)^2\,dx$}{$\dint_a^b(f^2-g^2)\,dx$}}{C}
+\pr{A half circle has the diameter $s$. Its area is \opts{$\pi s^2$}{$\dfrac{\pi s^2}{8}$}{$\dfrac{\pi s^2}{4}$}{$\dfrac{\pi s^2}{2}$}}{B}
+\pr{The base is the region under $y=x$ from 0 to 3. Cross sections perpendicular to the $x$-axis are squares. The volume is \opts{$9$}{$27$}{$9\pi$}{$\dfrac92$}}{A}
+\pr{The base is the region under $y=x$ from 0 to 3. Cross sections perpendicular to the $x$-axis are rectangles with height 4. The volume is \opts{$36$}{$12$}{$9$}{$18$}}{D}
+\pr{The base is the circle $x^2+y^2\le r^2$. The side of the cross section at $x$ is \opts{$2\sqrt{r^2-x^2}$}{$2(r^2-x^2)$}{$2r$}{$\sqrt{r^2-x^2}$}}{A}
+\pr{The base is the region between $y=\sqrt x$ and the $x$-axis, $0\le x\le1$. The cross sections are equilateral triangles. The volume is \opts{$\dfrac{\sqrt3}{2}$}{$\dfrac{\sqrt3}{8}$}{$\dfrac{\sqrt3}{4}$}{$\dfrac{\sqrt3}{6}$}}{B}
+\pr{Cross sections are perpendicular to the $y$-axis. The integral uses \opts{$A(y)\,dx$}{$A(x)\,dy$}{$A(x)\,dx$}{$A(y)\,dy$}}{D}
+\pr{\nofigure Two solids have the same base. One has squares as cross sections, the other rectangles of half that height. The volume of the second is \opts{$\dfrac14$ of the first}{twice the first}{$\dfrac12$ of the first}{the same}}{C}
+\end{practice}

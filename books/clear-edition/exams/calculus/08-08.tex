@@ -1,0 +1,67 @@
+\input{exams/calculus/tools}\topic{8.8}{Volumes by Washers}
+
+\begin{definitions}
+\defn{Washer}{A disc with a hole. It appears when there is a gap between the region and the axis of rotation.}{}
+\defn{Outer radius $R$, inner radius $r$}{The distances from the axis to the far curve and to the near curve.}{}
+\end{definitions}
+
+\key{$V=\pi\dint_a^b\big(R^2-r^2\big)\,dx$. Square each radius \textbf{first}, then subtract. $(R-r)^2$ is wrong: it is a different number.}
+
+\skill{Around the $x$-axis}
+\exfig{The region between $y=x$ and $y=x^2$ turns around the $x$-axis.}{
+x=x^2:\ x=0,\ 1 & The limits \\
+R=x,\ r=x^2 & Far curve: $y=x$. Near curve: $y=x^2$. \\
+V=\pi\dint_0^1\big(x^2-x^4\big)\,dx & $R^2-r^2=x^2-(x^2)^2$ \\
+=\pi\left(\fr13-\fr15\right)=\fr{2\pi}{15} & }{\solid[2.6]{0}{1}{\x}{\x*\x}{.7}}
+\ex{What does the wrong formula $\pi\dint_0^1(x-x^2)^2\,dx$ give?\tall}{
+\fr{\pi}{30} & Four times too small. It would be a solid without a hole.}
+\ex{The region between $y=\sqrt x$ and $y=\dfrac x2$ turns around the $x$-axis.\tall}{
+\sqrt x=\fr x2:\ x=0,\ 4 &  \\
+V=\pi\dint_0^4\left(x-\fr{x^2}4\right)dx & $R=\sqrt x$, $r=\frac x2$ \\
+=\pi\left(8-\fr{16}3\right)=\fr{8\pi}3 & }
+\ex{The region between $y=2$ and $y=e^x$, $x\ge0$, turns around the $x$-axis.}{
+e^x=2:\ x=\ln2 &  \\
+V=\pi\dint_0^{\ln2}(4-e^{2x})\,dx & $y=2$ is farther from the axis. \\
+=\pi\left(4\ln2-\fr32\right) & }
+
+\skill{Around the $y$-axis}
+\exfig{The region between $y=x^2$ and $y=2x$ turns around the $y$-axis.}{
+x=\sqrt y,\ x=\fr y2 & Solve both for $x$. They meet at $y=0$ and $y=4$. \\
+R=\sqrt y,\ r=\fr y2 & At $y=1$: $1>\frac12$ \\
+V=\pi\dint_0^4\left(y-\fr{y^2}4\right)dy=\fr{8\pi}3 & }{\gr[xtick={2},ytick={4}]{-.6}{2.9}{-.9}{5}{\betw{0:2}{2*x}{x^2}\addplot{x^2};\addplot[orange]{2*x};\dotc{(2,4)}\addplot[side,very thick]coordinates{(1,2)(1.414,2)};}}
+\ex{The region under $y=x^2$ from 0 to 2 (down to the $x$-axis) turns around the $y$-axis.}{
+R=2,\ r=\sqrt y & The far border is the line $x=2$. The near border is the curve. \\
+V=\pi\dint_0^4(4-y)\,dy=8\pi & }
+
+\skill{With a calculator}
+\ex{(Exam style) \calc The region enclosed by $y=\cos x$ and $y=x^2$ turns around the $x$-axis. Find the volume.}{
+\cos x=x^2:\ x=\pm A,\ A\approx0.824 &  \\
+V=\pi\dint_{-A}^A(\cos^2x-x^4)\,dx &  \\
+\approx3.677 & }
+\say{Write $\pi\dint\left(R^2-r^2\right)$ with your functions in brackets: $\pi\dint_0^1\left((x)^2-(x^2)^2\right)dx$. The graders give points for the integrand, for the limits with $\pi$, and for the answer.}
+\world{A metal ring}{nut-and-bolt}{A ring is made by turning the region between $y=3$ and $y=2$, $0\le x\le1$ (cm), around the $x$-axis. One cm$^3$ of steel weighs about 7.8 g. What is its weight?}{$V=\pi(9-4)\cdot1=5\pi\approx15.7$ cm$^3$. The ring weighs about 123 g.}
+\storynote{Around 1640 Evangelista Torricelli of Italy turned the curve $y=\frac1x$, $x\ge1$, around the axis. He found a solid with no end but with a finite volume, and people could hardly believe it.}{Pipes, tires and wheels are washers all along their axis.}
+
+\begin{practice}
+\pr{The region between $y=2x$ and $y=x^2$ turns around the $x$-axis. Find the volume.}{$\frac{64 \pi}{15}$}
+\pr{The region between $y=x^2$ and $y=1$ turns around the $x$-axis. Find the volume.}{$\frac{8 \pi}{5}$}
+\pr{The region between $y=\sqrt x$ and $y=x$ turns around the $x$-axis. Find the volume.}{$\frac{\pi}{6}$}
+\pr{The region between $y=\sqrt x$ and $y=x^3$ turns around the $x$-axis. Find the volume.}{$\frac{5 \pi}{14}$}
+\pr{The region between $y=x+3$ and $y=x$, $0\le x\le2$, turns around the $x$-axis. Find the volume.}{$30 \pi$}
+\pr{The region between $y=\cos x$ and $y=\sin x$, $0\le x\le\frac\pi4$, turns around the $x$-axis. Find the volume.}{$\frac{\pi}{2}$}
+\pr{The region between $y=e^x$ and $y=1$, $0\le x\le1$, turns around the $x$-axis. Find the volume.}{$\frac\pi2(e^2-3)$}
+\pr{The region between $y=4$ and $y=x^2$, $x\ge0$, turns around the $x$-axis. Find the volume.}{$\frac{128 \pi}{5}$}
+\pr{The region between $y=x$ and $y=x^2$ turns around the $y$-axis. Find the volume.}{$\frac{\pi}{6}$}
+\pr{The region between $y=x^2$ and the $x$-axis, $0\le x\le3$, turns around the $y$-axis. Find the volume.}{$\frac{81 \pi}{2}$}
+\pr{The region between $x=y^2$ and $x=y+2$ turns around the $y$-axis. Find the volume.}{$\frac{72 \pi}{5}$}
+\pr{\calc The region between $y=2\ln(x+1)$ and $y=\dfrac{x^2}2$ turns around the $x$-axis. Find the volume to three decimal places.}{$8.096$}
+\pr{A ball with radius 5 has a round hole with radius 3 through its center. The rest is the region between $y=\sqrt{25-x^2}$ and $y=3$, turned around the $x$-axis. Find its volume.}{$\frac{256 \pi}{3}$}
+\pr{The region between $f$ and $g$, $f\ge g\ge0$, turns around the $x$-axis. The volume is \opts{$\pi\dint_a^b(f^2-g^2)\,dx$}{$\dint_a^b(f^2-g^2)\,dx$}{$\pi\dint_a^b(g^2-f^2)\,dx$}{$\pi\dint_a^b(f-g)^2\,dx$}}{A}
+\pr{The region between $y=3$ and $y=1$ from 0 to 2 turns around the $x$-axis. The volume is \opts{$18\pi$}{$4\pi$}{$8\pi$}{$16 \pi$}}{D}
+\pr{The region between $y=x$ and $y=x^3$, $x\ge0$, turns around the $x$-axis. The volume is \opts{$\dfrac{4\pi}{15}$}{$\dfrac{4 \pi}{21}$}{$\dfrac{8\pi}{105}$}{$\dfrac{\pi}{4}$}}{B}
+\pr{The region under $y=\sqrt x$ from 0 to 4 turns around the $y$-axis. The outer radius is \opts{$\sqrt x$}{$2$}{$4$}{$y^2$}}{C}
+\pr{The region under $y=\sqrt x$ from 0 to 4 turns around the $y$-axis. The volume is \opts{$\dfrac{128 \pi}{5}$}{$32\pi$}{$8\pi$}{$\dfrac{32\pi}{5}$}}{A}
+\pr{\nofigure Which solid needs a washer? \optl{The region under $y=2$, turned around the $x$-axis}{The region under $y=x$, turned around the $x$-axis}{The region under $y=\sin x$, turned around the $x$-axis}{The region between $y=2$ and $y=1$, turned around the $x$-axis}}{D}
+\pr{The region between $y=x^2$ and $y=2x$ turns around the $y$-axis. One correct integral is \opts{$\pi\dint_0^4\left(\sqrt y-\dfrac y2\right)^2dy$}{$\pi\dint_0^4\left(y-\dfrac{y^2}{4}\right)dy$}{$\pi\dint_0^2\left(4x^2-x^4\right)dx$}{$\pi\dint_0^2\left(y-\dfrac{y^2}{4}\right)dy$}}{B}
+\pr{$R=5$ and $r=3$ at one slice. The area of the washer is \opts{$8\pi$}{$4\pi$}{$16 \pi$}{$34\pi$}}{C}
+\end{practice}

@@ -1,0 +1,78 @@
+\input{exams/calculus/tools}\topic{4.2}{Motion on a Line}
+
+\begin{definitions}
+\defn{Position $s(t)$}{Where the particle is on the line at time $t$.}{}
+\defn{Velocity $v(t)$}{The rate of change of position: $v(t)=s'(t)$. Positive means right or up. Negative means left or down.}{}
+\defn{Speed}{$\lvert v(t)\rvert$. How fast, without direction. It is never negative.}{}
+\defn{Acceleration $a(t)$}{The rate of change of velocity: $a(t)=v'(t)=s''(t)$.}{}
+\end{definitions}
+
+\key{At rest: $v=0$. The particle turns where $v$ \textbf{changes sign}. It speeds up when $v$ and $a$ have the \textbf{same} sign. It slows down when they have \textbf{opposite} signs.}
+
+\skill{Position, velocity, acceleration}
+\ex{$s(t)=t^3-6t^2+9t$ meters, $t\ge0$ seconds. Find the position, velocity, speed and acceleration at $t=2$.}{
+s(2)=8-24+18=2\text{ m} & Position: put $t=2$ in $s$. \\
+v(t)=3t^2-12t+9 & Velocity is the derivative of position. \\
+v(2)=12-24+9=-3\text{ m/s} & Negative: it moves left. \\
+|v(2)|=3\text{ m/s} & Speed has no sign. \\
+a(t)=6t-12,\ a(2)=0\text{ m/s}^2 & Acceleration is the derivative of velocity.}
+\exfig{For the same particle, when is it at rest? When does it move right? When left?}{
+3(t-1)(t-3)=0 & At rest: $v=0$ at $t=1$ and $t=3$. \\
+0<t<1:\ v>0 & Test $t=0$: $v=9$. Moves right. \\
+1<t<3:\ v<0 & Test $t=2$: $v=-3$. Moves left. \\
+t>3:\ v>0 & Test $t=4$: $v=9$. Moves right.}{\begin{tikzpicture}[scale=.92,font=\scriptsize]\draw[-Stealth,navy](-.4,0)--(5,0)node[right]{$s$};\foreach\x in{0,...,4}{\draw(\x,.07)--(\x,-.07)node[below]{\x};}\draw[orange,very thick,-Stealth](0,.35)--(4,.35);\draw[orange,very thick](4,.35)arc(-90:90:.12);\draw[orange,very thick,-Stealth](4,.59)--(0,.59);\draw[orange,very thick](0,.59)arc(270:90:.12);\draw[orange,very thick,-Stealth](0,.83)--(4.7,.83);\node at(2,1.15){$t=0$ to $1$ right, to $3$ left, then right};\end{tikzpicture}}
+\ex{When does the same particle turn around?}{
+t=1\text{ and }t=3 & $v$ changes sign there. ``$v=0$'' alone is not enough.}
+
+\skill{Speeding up or slowing down}
+\ex{For the same particle, is it speeding up or slowing down at $t=1.5$ and at $t=2.5$?}{
+v(1.5)=-2.25,\ a(1.5)=-3 & Same sign: speeding up \\
+v(2.5)=-2.25,\ a(2.5)=3 & Opposite signs: slowing down}
+\ex{On what intervals is the same particle speeding up?}{
+v>0:\ t<1\text{ and }t>3 & $v<0$ between 1 and 3 \\
+a>0:\ t>2 & $a<0$ before 2 \\
+1<t<2\text{ and }t>3 & The signs are the same there.}
+
+\skill{Read a velocity graph}
+\exfig{The graph shows $v(t)$. When does the particle move left? When is its acceleration 0? When is its speed greatest?}{
+4<t<7:\ \text{left} & $v$ is below the axis. \\
+2<t<3:\ a=0 & $a$ is the slope of $v$. Here it is flat. \\
+t=5:\ \text{speed }4 & The farthest from the axis: $|-4|=4$}{\gr[xlabel={$t$},ylabel={$v$},xtick={2,3,4,5,7},ytick={-4,3}]{-.6}{7.9}{-5.4}{4.4}{\addplot coordinates{(0,0)(2,3)(3,3)(4,0)(5,-4)(7,0)};\dotc{(2,3)(3,3)(5,-4)}}}
+
+\skill{Free fall and calculators}
+\ex{A ball is thrown up: $s(t)=-16t^2+64t+80$ feet. Find its greatest height and its speed when it hits the ground.}{
+v(t)=-32t+64=0,\ t=2 & At the top $v=0$. \\
+s(2)=-64+128+80=144\text{ ft} &  \\
+-16(t-5)(t+1)=0,\ t=5 & Ground: $s=0$, $t>0$ \\
+v(5)=-96:\ \text{speed }96\text{ ft/s} & }
+\ex{(Exam style) \calc $v(t)=t\cos(t^2)$ for $0\le t\le2$. Is the speed increasing or decreasing at $t=1.5$? Give a reason.}{
+v(1.5)\approx-0.942 &  \\
+a(1.5)\approx-4.130 & Numerical derivative of $v$ \\
+\text{increasing} & $v(1.5)<0$ and $a(1.5)<0$: the same sign.}
+\say{``The speed is increasing at $t=1.5$ because $v(1.5)$ and $a(1.5)$ have the same sign.'' Never decide from the acceleration alone.}
+\world{Braking a train}{bullet-train}{A train passes a signal and brakes. Its distance from the signal is $s(t)=48t-0.4t^2$ meters. When does it stop, and how far away?}{$v(t)=48-0.8t=0$ at $t=60$ s. $s(60)=2880-1440=1440$ m. The acceleration is always $-0.8$ m/s$^2$.}
+\storynote{Galileo Galilei of Italy rolled balls down ramps in the early 1600s. He found that the distance grows with the square of the time, and that the speed grows evenly.}{A car's air bag opens when its sensor measures a very large negative acceleration.}
+
+\begin{practice}
+\pr{$s(t)=t^3-9t^2+24t$ feet, $t\ge0$ seconds. Find $v(1)$ and $a(1)$.}{9 ft/s and $-12$ ft/s$^2$}
+\pr{$s(t)=t^3-9t^2+24t$ feet, $t\ge0$ seconds. When is the particle at rest?}{$t=2$ and $t=4$}
+\pr{$s(t)=t^3-9t^2+24t$ feet, $t\ge0$ seconds. When does it move left?}{$2<t<4$}
+\pr{$s(t)=t^3-9t^2+24t$ feet, $t\ge0$ seconds. When is it speeding up?}{$2<t<3$ and $t>4$}
+\pr{$s(t)=2t^2-12t+5$. When does the particle turn around? Where is it then?}{$t=3$, $s=-13$}
+\pr{$v(t)=e^{t}-3$. Find the acceleration when the velocity is 0.}{$3$}
+\pr{$s(t)=\sin2t$. Find the acceleration at $t=\dfrac\pi4$.}{$-4$}
+\pr{$v(3)=-5$ and $a(3)=2$. Is the particle speeding up or slowing down at $t=3$?}{slowing down: $v$ and $a$ have opposite signs}
+\pr{A stone is dropped: $s(t)=144-16t^2$ feet. How fast is it moving when it lands?}{$96$ ft/s}
+\pr{\calc $s(t)=t^2e^{-t}$. Find $v(1.2)$ to three decimal places.}{$0.289$}
+\pr{\nofigure Problems 11 to 13 use this graph of $v$.\\ \gr[xlabel={$t$},ylabel={$v$},xtick={1,2,3,5,6},ytick={-2,4}]{-.6}{6.9}{-3.4}{5}{\addplot coordinates{(0,4)(1,4)(3,-2)(5,-2)(6,0)};\dotc{(0,4)(1,4)(3,-2)(5,-2)(6,0)}}\\ Find $a(2)$.}{$-3$}
+\pr{\nofigure When does the particle change direction?}{$t=\frac73$}
+\pr{\nofigure On which open interval inside $(0,6)$ is the particle slowing down while it moves left?}{$5<t<6$}
+\pr{$s(t)=t^3-3t$. The particle moves left when \opts{$t>1$}{$t>0$}{$0<t<1$}{$0<t<3$}}{C}
+\pr{\nofigure $v(2)<0$ and $a(2)<0$. At $t=2$ the particle is \optl{moving right and slowing down}{moving left and speeding up}{moving left and slowing down}{moving right and speeding up}}{B}
+\pr{$v(t)=t^2-4t+3$. The acceleration at the first time the particle is at rest is \opts{$-2$}{$-4$}{$0$}{$2$}}{A}
+\pr{\nofigure $v(t)=(t-2)^2$. At $t=2$ the particle \optl{turns around}{has acceleration 2}{moves left}{stops for a moment and goes on in the same direction}}{D. $v$ does not change sign.}
+\pr{The speed of a particle with $v(t)=5-t^2$ at $t=3$ is \opts{$4$}{$14$}{$6$}{$-4$}}{A}
+\pr{$s(t)=\ln(t+1)$. The acceleration at $t=1$ is \opts{$\dfrac12$}{$\dfrac14$}{$- \dfrac{1}{4}$}{$-\dfrac12$}}{C}
+\pr{A ball has $s(t)=-16t^2+96t$ feet. Its greatest height is \opts{$128$ ft}{$144$ ft}{$96$ ft}{$288$ ft}}{B}
+\pr{\nofigure On a graph of position, the particle is at rest where the graph \optl{has a vertical tangent}{is highest above the $t$-axis only}{crosses the $t$-axis}{has a horizontal tangent}}{D}
+\end{practice}

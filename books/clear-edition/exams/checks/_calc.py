@@ -25,6 +25,8 @@ def lim(f,at,d='+-',v=x):
         l,g=limit(f,v,at,'-'),limit(f,v,at,'+');return l if simplify(l-g)==0 else None
     return limit(f,v,at,d)
 def NI(f,lo,hi,v=x):
+    f=sympify(f)
+    if len(f.free_symbols)==1:v=list(f.free_symbols)[0]
     g=lambdify(v,f,'mpmath');lo,hi=mp.mpf(N(lo,20)),mp.mpf(N(hi,20));return float(mp.quad(g,mp.linspace(lo,hi,9)))
 def rt(f,g0,v=x):return float(nsolve(f,v,g0))
 def near(a,b,d=3):return abs(float(a)-float(b))<=.5001*10**-d
@@ -60,6 +62,7 @@ def show(v):
     """what is printed"""
     if isinstance(v,F):return str(v)
     if not isinstance(v,str):o='$'+lt(v)+'$';AUTO.append(o);return o
+    if '$' not in v and re.match(r'-?[\d.,]+ [a-z]',v) and not re.search(r'[+=^\\]| - ',v):q_,_,g_=v.partition(' ');return '$'+q_.replace(',','{,}')+'$ '+g_
     if '$' in v or '~' in v:return v
     if re.search(r'(?<![\\a-zA-Z{])(?:[a-zA-Z]{3,}|is|no|at|in|of|an|to|up|or|by|it|if|as)(?![a-zA-Z])',re.sub(r'\\(?:text|mathrm)\{[^}]*\}|dx|dy|dt|du','',v)):return v
     return '$'+v+'$'
@@ -182,7 +185,7 @@ def chk(q,s_,v,wrong=()):
     elif isinstance(v,str):
         if v!='hand':say('v is a string',q)
     elif isinstance(v,AD):
-        good=lambda z_:same(D(val(z_).subs(C,0),v.x),v.f)
+        good=lambda z_:same(D(val(z_).subs(C,0).replace(Abs,lambda q_:q_),v.x),v.f)
         try:
             if not good(s_):say('derivative of',s_,'is not the integrand:',q)
             for z_ in wrong:
@@ -213,16 +216,23 @@ def pv(a_,v):
     if isinstance(a_,F):return show(a_),(a_.v if v is None else v)
     if not isinstance(a_,str):return show(a_),(a_ if v is None else v)
     return show(a_),v
+def mvt(q):                                            # put the strut next to the tall formula, not at the end
+    m=re.search(r'\\[tT]all$',q)
+    if not m:return q
+    b=q[:m.start()]
+    for g_ in re.finditer(r'\$[^$]*\$',b):
+        if re.search(r'\\(dfrac|fr\b|fr\d|fr.|D?dydx|Dydx|Ddx|dint|displaystyle|lm)',g_[0]):return b[:g_.end()]+m[0]+'{}'+b[g_.end():]
+    return q
 def M(q,right,wrong,v=None,why='',topic='',grp=''):
     right,v=pv(right,v);wrong=[show(z_) for z_ in wrong];assert len(wrong)==3,q
-    if len(set([right]+wrong))<4:say('two choices printed the same',q,right,wrong)
-    chk(q,right,v,wrong);L.append((q,right,wrong,why,topic))
+    if len(set(z_.replace('$','').replace('{,}',',') for z_ in [right]+wrong))<4:say('two choices printed the same',q,right,wrong)
+    chk(q,right,v,wrong);L.append((mvt(q),right,wrong,why,topic))
 def P(q,ans,v=None,topic=''):
-    ans,v=pv(ans,v);chk(q,ans,v);L.append((q,ans,None,'',topic))
+    ans,v=pv(ans,v);chk(q,ans,v);L.append((mvt(q),ans,None,'',topic))
 def T(topic,q,right,wrong,v=None,why=''):M(q,right,wrong,v,why,topic)
 def W(q,ans,v,topic=''):
     if not (v is True or v=='hand' or v==True):say('written question',q[:60])
-    L.append((q,ans,0,'',topic))
+    L.append((mvt(q),ans,0,'',topic))
 def top(z_):                                         # \frac at the outer level becomes \dfrac
     o='';d=0;i=0
     while i<len(z_):
@@ -235,13 +245,20 @@ def width(z_):
     z_=re.sub(r'\\begin\{tikz.*?\\end\{tikzpicture\}','',z_,flags=re.S);z_=re.sub(r'\\frac\{([^{}]*)\}\{([^{}]*)\}',lambda m_:max(m_[1],m_[2],key=len),z_);z_=re.sub(r'\\(?:sin|cos|tan|sec|csc|cot|ln)','www',z_);z_=re.sub(r'\\(?:arcsin|arctan)','wwwwww',z_)
     return len(re.sub(r'\\[a-zA-Z]+|[{}$^_\\]','',z_))
 ONE=0
+def alone(items):                                      # True for each question that needs a question before it: the review pages must not take it
+    o=[];end=-1
+    for i,q in enumerate(items):
+        m_=re.search(r'Problems?\s*(\d+)\s*(?:to|and)\s*(\d+)',q[0])
+        if m_:end=max(end,int(m_[2])-1)
+        o.append(i<=end or bool(re.search(r'(last|previous|next) (problem|question)|[Qq]uestions? \d|[Pp]roblems? \d|table above|same',q[0])))
+    return o
 def lay(items,seed,cmd,cols=2):
     R=random.Random(seed);nm=sum(1 for q in items if q[2]);l_=[]
     while len(l_)<nm:
         b4=list('ABCD');R.shuffle(b4)
         if l_ and l_[-1]==b4[0]:continue
         l_+=b4
-    o=[];g=0;W_=38 if cols==2 else 92
+    AL=alone(items);o=[];g=0;W_=38 if cols==2 else 92
     for q,s_,w_,why,tp in items:
         if not w_:an=s_;Q_=q
         else:
@@ -252,6 +269,7 @@ def lay(items,seed,cmd,cols=2):
             R.shuffle(w_);w_.insert('ABCD'.index(z_),s_);mw=max(map(width,w_))
             Q_=q+(' \\optl' if mw>W_ or (mw>19 and re.search('[a-z]{3}',re.sub(r'\$[^$]*\$','',w_[0]))) else ' \\opts')+''.join('{%s}'%top(u_) for u_ in w_);an=z_+('. '+why if why else '')
         Q_=Q_.replace(r'\par ',r'\\ ')
+        if cmd=='pr' and (AL[len(o)] or ' \\optl' in Q_):Q_=r'\nofigure '+Q_
         o.append(f'\\q{{{tp}}}{{{Q_}}}{{{an}}}' if cmd=='q' else f'\\pr{{{Q_}}}{{{an}}}')
     return o
 def put(file,new):
@@ -264,3 +282,10 @@ def finish(name,seed=None):
     put(f,re.sub(r'\\begin\{practice\}.*?\\end\{practice\}|%PRACTICE',lambda m_:blk,z_,flags=re.S))
     nq=len(re.findall(r'\\ex(?:fig)?\{',z_));nm=sum(1 for q in L if q[2])
     print(name,nq,'examples,',len(L),'problems,',nm,'four-choice,',f'{bad} PROBLEMS' if bad else 'all right');sys.exit(bool(bad))
+# series: does it converge? abs: does the series of absolute values converge?
+n_=Symbol('n',integer=True,positive=True)
+def con(f,a=1):
+    f=sympify(f);s=[z for z in f.free_symbols if z.name=='n'];f=f.subs(s[0],n_) if s else f
+    return bool(Sum(f,(n_,a,oo)).is_convergent())
+def su(f,a=1):
+    f=sympify(f);s=[z for z in f.free_symbols if z.name=='n'];return simplify(Sum(f.subs(s[0],n_),(n_,a,oo)).doit())

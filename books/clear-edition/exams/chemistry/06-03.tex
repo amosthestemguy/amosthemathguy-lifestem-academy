@@ -1,0 +1,81 @@
+\input{exams/chemistry/macros}
+\topic{6.3}{Enthalpy of Reaction and Bond Energies}
+
+\begin{definitions}
+\defn{Thermochemical equation}{A balanced equation with its $\Delta H$. The value belongs to the moles in the equation.}{}
+\defn{Bond energy}{The energy needed to break 1 mol of a bond in the gas state. It is always positive.}{}
+\defn{Standard state ($^{\circ}$)}{The pure substance at 1 atm, and solutions at 1 $M$.}{}
+\end{definitions}
+
+\key{Breaking bonds \textbf{takes} energy. Making bonds \textbf{gives out} energy.\\
+$\Delta H=\text{sum of bonds broken}-\text{sum of bonds made}$}
+
+{\small\begin{center}\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4.5pt}\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}\hline
+bond&\ce{H-H}&\ce{C-H}&\ce{N-H}&\ce{O-H}&\ce{H-Cl}&\ce{C-C}&\ce{C=C}&\ce{C=O}&\ce{O-O}&\ce{O=O}&\ce{N#N}&\ce{Cl-Cl}&\ce{C-Cl}\\\hline
+kJ/mol&436&413&391&463&431&348&614&799&146&495&941&242&328\\\hline\end{tabular}
+
+\footnotesize Average values. \ce{C=O} is the value in \ce{CO2}.\end{center}}
+
+\skill{Use the $\Delta H$ of an equation}
+\ex{\ce{CH4 + 2O2 -> CO2 + 2H2O}, $\Delta H=-890.$ kJ. How much heat is given out when 4.01 g of \ce{CH4} burns?}{
+n=4.01\cu{g}\times\cf{1\un{mol}}{16.04\cu{g}}=0.250\un{mol} & Grams to moles\\
+q=0.250\cu{mol \ce{CH4}}\times\cf{-890.\un{kJ}}{1\cu{mol \ce{CH4}}} & The equation has 1 mol of \ce{CH4}, so 890. kJ goes with 1 mol.\\
+=-223\un{kJ} & 223 kJ is given out.}
+\ex{How much heat is given out when 1.00 mol of \ce{H2O} forms in the same reaction?}{
+1.00\cu{mol \ce{H2O}}\times\cf{-890.\un{kJ}}{2\cu{mol \ce{H2O}}}=-445\un{kJ} & The equation has 2 mol of \ce{H2O}.}
+\ex{\ce{N2 + 3H2 -> 2NH3} has $\Delta H=-92$ kJ. Find $\Delta H$ for \ce{4NH3 -> 2N2 + 6H2}.}{
+\Delta H=(-1)(2)(-92) & Turn it around: change the sign. Double it: double the value.\\
+=+184\un{kJ} & }
+
+\skill{Use bond energies}
+\ex{Find $\Delta H$ for \ce{H2 + Cl2 -> 2HCl}.}{
+\text{broken: }436+242=678\un{kJ} & One \ce{H-H} and one \ce{Cl-Cl}\\
+\text{made: }2(431)=862\un{kJ} & Two \ce{H-Cl}\\
+\Delta H=678-862=-184\un{kJ} & More energy is given out than taken in: exothermic.}
+\exwfig{Find $\Delta H$ for \ce{CH4 + 2O2 -> CO2 + 2H2O(g)}.}{
+Broken: $4(413)+2(495)=2642$ & Draw every bond first. Four \ce{C-H} and two \ce{O=O}\\
+Made: $2(799)+4(463)=3450$ & Two \ce{C=O} and four \ce{O-H}\\
+$2642-3450=-808$ kJ & It is an estimate, because the values are averages.}{\begin{tikzpicture}[scale=.8]\At{c}{0,0}{C}\At{a}{0,.8}{H}\At{b}{0,-.8}{H}\At{d}{-.8,0}{H}\At{e}{.8,0}{H}\Bo{c}{a}\Bo{c}{b}\Bo{c}{d}\Bo{c}{e}\node at (1.3,0){$+\,2$};\At{o}{2,0}{O}\At{p}{2.9,0}{O}\Bd{o}{p}\draw[-Stealth,thick] (1.2,-1.1)--(1.2,-1.6);\At{x}{-.7,-2.2}{O}\At{y}{.1,-2.2}{C}\At{z}{.9,-2.2}{O}\Bd{x}{y}\Bd{y}{z}\node at (1.5,-2.2){$+\,2$};\At{g}{2.1,-2.5}{H}\At{h}{2.6,-2}{O}\At{i}{3.1,-2.5}{H}\Bo{g}{h}\Bo{h}{i}\end{tikzpicture}}
+\ex{Find $\Delta H$ for \ce{C2H4 + H2 -> C2H6}.}{
+\text{broken: }614+436=1050\un{kJ} & \ce{C=C} and \ce{H-H}. The four \ce{C-H} do not change, so leave them out.\\
+\text{made: }348+2(413)=1174\un{kJ} & \ce{C-C} and two new \ce{C-H}\\
+\Delta H=1050-1174=-124\un{kJ} & }
+\ex{(Exam style) \ce{N2 + 3H2 -> 2NH3} has $\Delta H=-92$ kJ. Use it to find the \ce{N-H} bond energy.}{
+941+3(436)-6x=-92 & Each \ce{NH3} has three \ce{N-H}, so six in all.\\
+2249-6x=-92 & \\
+x=\cf{2341}{6}=390.\un{kJ/mol} & The table has 391, an average over many compounds.}
+
+\skill{Explain}
+\exw{(Exam style) A student says, ``Energy is stored in bonds and comes out when they break.'' Correct the student.}{
+Breaking a bond always takes energy. & Bonded atoms attract each other. You must pull them apart.\\
+Heat comes out because the new bonds are stronger. & Making them gives out more energy than breaking the old ones took.}
+\exw{(Exam style) \ce{2H2 + O2 -> 2H2O(l)} gives out more heat than \ce{2H2 + O2 -> 2H2O(g)}. Why?}{
+Steam also gives out heat when it condenses. & The state is part of the equation. Always check (l) or (g).}
+
+\world{Cooking gas in Bolivia}{cooking}{Propane gives out 2219 kJ for each mole (44.09 g). A family uses 200. g a day. How much heat is this?}{$\cf{200.}{44.09}=4.54$ mol. $4.54\times2219=1.01\ten{4}$ kJ each day.}
+\storynote{Linus Pauling collected bond energies in the 1930s and used them to build the scale of electronegativity.}{Engineers use $\Delta H$ to compare fuels and to choose the size of a cooling system.}
+
+\begin{practice}
+\pr{\ce{C + O2 -> CO2}, $\Delta H=-393.5$ kJ. How much heat comes from 2.00 mol of C?}{787 kJ}
+\pr{How much heat comes from burning 6.00 g of C?}{197 kJ}
+\pr{\ce{2H2O(l) -> 2H2 + O2}, $\Delta H=+572$ kJ. How much energy makes 3.00 mol of \ce{H2}?}{858 kJ}
+\pr{\ce{2Al + Fe2O3 -> Al2O3 + 2Fe}, $\Delta H=-852$ kJ. How much heat comes from 27.0 g of \ce{Al}?}{426 kJ}
+\pr{Find $\Delta H$ from bond energies: \ce{H2 + Br2 -> 2HBr}. (\ce{Br-Br} 193, \ce{H-Br} 366)}{$-103$ kJ}
+\pr{Find $\Delta H$ from bond energies: \ce{CH4 + Cl2 -> CH3Cl + HCl}.}{$-104$ kJ}
+\pr{Find $\Delta H$ from bond energies: \ce{2H2 + O2 -> 2H2O(g)}.}{$-485$ kJ}
+\pr{Find $\Delta H$ from bond energies: \ce{2H2O2(g) -> 2H2O(g) + O2}.}{$-203$ kJ}
+\pr{\ce{2SO2 + O2 -> 2SO3}, $\Delta H=-198$ kJ. Find $\Delta H$ for \ce{SO3 -> SO2 + 1/2O2}.}{$+99$ kJ}
+\pr{Is $\Delta H$ positive or negative for \ce{Cl2 -> 2Cl}? Give the value.}{positive, $+242$ kJ}
+\pr{Which bond is the strongest in the table?}{\ce{N#N}}
+\pr{Find $\Delta H$ from bond energies: \ce{C2H4 + Cl2 -> C2H4Cl2}.}{$-148$ kJ}
+\pr{A reaction is exothermic when \optsl{the bonds broken are stronger}{more bonds are broken than made}{no bonds are broken}{the bonds made give out more than the bonds broken take}}{D}
+\pr{Which step gives out energy? \opts{\ce{H2O(l) -> H2O(g)}}{\ce{2H -> H2}}{\ce{Na -> Na+ + e-}}{\ce{Cl2 -> 2Cl}}}{B: a bond is made}
+\pr{$\Delta H$ for \ce{X -> Y} is $+40$ kJ. For \ce{2Y -> 2X} it is \opts{$-80$ kJ}{$-40$ kJ}{$-20$ kJ}{$+80$ kJ}}{A}
+\pr{\ce{N2} reacts slowly because \optsl{it is polar}{it has no electrons}{its triple bond is very strong}{it is heavy}}{C}
+\pr{Which statement about \ce{C-C}, \ce{C=C} is true? \optsl{\ce{C-C} is stronger}{\ce{C=C} is stronger but not twice as strong}{They are equal}{\ce{C=C} is exactly twice as strong}}{B: 614 and 348}
+\pr{Bond energies give only an estimate because \optsl{$\Delta H$ depends on the path}{atoms are lost}{bonds have no energy}{they are averages over many molecules}}{D}
+\pr{0.500 mol of a fuel gives out 700. kJ. $\Delta H$ for 1 mol is \opts{$-1400$ kJ}{$-700$ kJ}{$-350$ kJ}{$+1400$ kJ}}{A}
+\pr{Bonds broken add up to 1500 kJ. Bonds made add up to 1300 kJ. The reaction is \opts{exothermic, $-200$ kJ}{exothermic, $-2800$ kJ}{endothermic, $+200$ kJ}{endothermic, $+2800$ kJ}}{C}
+\pr{On an enthalpy diagram for an exothermic reaction, the separate atoms are \optsl{below both}{between them}{at the level of the products}{above both reactants and products}}{D}
+\pr{How many moles of \ce{O=O} bonds break when 1 mol of \ce{C3H8} burns completely? \opts{3}{5}{7}{10}}{B}
+\end{practice}

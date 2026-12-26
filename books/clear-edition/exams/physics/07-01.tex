@@ -1,0 +1,86 @@
+\input{exams/physics/phys}
+\topic{7.1}{Simple Harmonic Motion and Period}
+
+\begin{definitions}
+\defn{Oscillation}{A motion back and forth that repeats.}{}
+\defn{Simple harmonic motion (SHM)}{An oscillation in which the force always points back to the middle and is proportional to the distance from it.}{}
+\defn{Amplitude ($A$)}{The greatest distance from the middle (the equilibrium position).}{}
+\defn{Period ($T$) and frequency ($f$)}{$T$ is the time for one full back-and-forth trip, in seconds. $f=\frac1T$ is the number of trips each second, in hertz (Hz).}{}
+\end{definitions}
+
+\key{$$T_{\text{spring}}=2\pi\sqrt{\dfrac mk}\qquad\qquad T_{\text{pendulum}}=2\pi\sqrt{\dfrac Lg}$$ The amplitude does not change the period. (For a pendulum this is true when the angle is small.)}
+\gten
+
+\skill{Period and frequency}
+\phx{A block makes 10 full oscillations in 8.0\ensuremath{\,\mathrm{s}}. Find its period and frequency.}{
+\leavevmode\phl{Known} & $\displaystyle 10\text{ trips in }8.0\ensuremath{\,\mathrm{s}}$ & One trip is there \emph{and} back. \\
+\leavevmode\phl{Law} & \pfs$\displaystyle T=\frac{\text{time}}{\text{trips}},\quad f=\frac1T$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle T=\frac{8.0}{10}=0.80\ensuremath{\,\mathrm{s}}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle f=\frac{1}{0.80}=1.25\ensuremath{\,\mathrm{Hz}}$ & A little more than one trip each second \\
+\leavevmode\phl{Check} & $\displaystyle 1.25\times8.0=10$ & It gives the 10 trips back.}
+\phx{A block on a spring has an amplitude of 0.10\ensuremath{\,\mathrm{m}}. How far does it travel in one period?}{
+\leavevmode\phl{Known} & $\displaystyle A=0.10\ensuremath{\,\mathrm{m}}$ & Out and back on one side, then out and back on the other side \\
+\leavevmode\phl{Numbers} & $\displaystyle 4A=0.40\ensuremath{\,\mathrm{m}}$ & Its displacement in one period is 0.}
+
+\skill{A mass on a spring}
+\phf[.34]{A 0.50\ensuremath{\,\mathrm{kg}} block is on a spring with $k=200$\ensuremath{\,\mathrm{N/m}}. Find its period.}{
+\leavevmode\phl{Known} & $\displaystyle m=0.50\ensuremath{\,\mathrm{kg}},\ k=200\ensuremath{\,\mathrm{N/m}}$ &  \\
+\leavevmode\phl{Law} & \pfs$\displaystyle T=2\pi\sqrt{\frac mk}$ & A heavy mass is slow. A stiff spring is fast. \\
+\leavevmode\phl{Numbers} & $\displaystyle T=2\pi\sqrt{0.0025}$ & $\frac{0.50}{200}=0.0025$. Take the root: 0.050. \\
+\leavevmode\phl{Numbers} & $\displaystyle T=0.31\ensuremath{\,\mathrm{s}}$ &  \\
+\leavevmode\phl{Check} & $\displaystyle f=3.2\ensuremath{\,\mathrm{Hz}}$ & About 3 trips each second: quick, as expected for a stiff spring}{\begin{tikzpicture}[scale=.85]\draw[thick,navy](-2.6,0)--(-2.6,.9);\grd{-2.6}{1.9}{0}\spr{-2.6}{-.3}{.3}\blk{0}{0}{.6}{.6}{$m$}\draw[dsh](0,-.1)--(0,-.6);\draw[dsh](-1.1,-.3)--(-1.1,-.6)(1.1,-.3)--(1.1,-.6);\node[font=\scriptsize]at(-1.1,-.8){$-A$};\node[font=\scriptsize]at(0,-.8){0};\node[font=\scriptsize]at(1.1,-.8){$+A$};\end{tikzpicture}}
+\bx{The mass is made 4 times as large. What happens to the period? What if the amplitude is doubled?}{
+4 times the mass: $T$ is 2 times as long. & $\sqrt4=2$ \\
+Twice the amplitude: $T$ is the same. & The path is longer, but the force and the speed are greater too.}
+\phx{A 2.0\ensuremath{\,\mathrm{kg}} block on a spring has a period of 1.0\ensuremath{\,\mathrm{s}}. Find $k$.}{
+\leavevmode\phl{Solve} & \pfs$\displaystyle k=\frac{4\pi^2m}{T^2}$ & Square both sides first. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle k=\frac{4\pi^2(2.0)}{1.0}=79\ensuremath{\,\mathrm{N/m}}$ & }
+\phx{A 0.40\ensuremath{\,\mathrm{kg}} mass hangs from a spring and stretches it 0.10\ensuremath{\,\mathrm{m}}. It is then pulled down and let go. Find $T$.}{
+\leavevmode\phl{Numbers} & \pfs$\displaystyle k=\frac{mg}{\Delta x}=\frac{4.0}{0.10}=40\ensuremath{\,\mathrm{N/m}}$ & At rest the forces balance. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle T=2\pi\sqrt{\frac{0.40}{40}}=0.63\ensuremath{\,\mathrm{s}}$ & A hanging spring has the same period as a level one.}
+
+\skill{A pendulum}
+\phf[.34]{Find the period of a 1.0\ensuremath{\,\mathrm{m}} pendulum. Use $g=9.8$\ensuremath{\,\mathrm{m/s^{2}}} here.}{
+\leavevmode\phl{Law} & \pfs$\displaystyle T=2\pi\sqrt{\frac Lg}$ & The mass is not in the formula. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle T=2\pi\sqrt{\frac{1.0}{9.8}}=2.0\ensuremath{\,\mathrm{s}}$ & One second each way}{\begin{tikzpicture}[scale=.8]\fill[pattern=north east lines,pattern color=side](-.8,2.4)rectangle(.8,2.55);\draw[thick,navy](-.8,2.4)--(.8,2.4);\draw[navy](0,2.4)--(.62,.2);\draw[dsh](0,2.4)--(0,.1);\fill[orange](.62,.2)circle(.16);\node[right,font=\scriptsize]at(.4,1.4){$L$};\draw[dsh](-.62,.2)to[bend right=15](.5,.15);\end{tikzpicture}}
+\bx{On the Moon $g$ is about $\frac16$ of the value on the Earth. How does the period of a pendulum change? And a mass on a spring?}{
+Pendulum: $\sqrt6\approx2.4$ times as long & $g$ is under the root, on the bottom. \\
+Spring: no change & $g$ is not in its formula.}
+
+\skill{Why it repeats}
+\phx{Where is the acceleration of a block on a spring greatest? Where is it zero?}{
+\leavevmode\phl{Law} & \pfs$\displaystyle a=-\frac{k}{m}x$ & The force of the spring over the mass \\
+ & Greatest at the ends, $x=\pm A$ & There the spring is stretched or squeezed most. \\
+ & Zero in the middle, $x=0$ & The block does not stop there, because it is moving fast.}
+\phx{(Exam style) Students measure the period of a pendulum for five lengths. How can they find $g$ from a straight line?}{
+\leavevmode\phl{Law} & \pfs$\displaystyle T^2=\frac{4\pi^2}{g}\,L$ & Square the formula. \\
+ & Plot $T^2$ against $L$. The slope is $\frac{4\pi^2}{g}$. & So $g=\frac{4\pi^2}{\text{slope}}$. \\
+ & Time 20 swings and divide by 20. & This makes the error of the start and stop much smaller.}
+
+\world{Paris, France}{satellite-antenna}{In 1851 a pendulum 67 m long hung from the roof of the Panth\'eon. Find its period. ($g=9.8$ m/s$^2$)}{$T=2\pi\sqrt{\frac{67}{9.8}}=16.4$ s. The line of its swing seemed to turn slowly during the day. This showed people that the Earth turns.}
+\storynote{Galileo noticed that a pendulum keeps nearly the same time for small and larger swings. In 1656 Christiaan Huygens used this to build the first good pendulum clock.}{Watches count the oscillations of a tiny quartz crystal, usually 32\,768 each second.}
+
+\begin{practice}
+\pr{A swing goes back and forth 15 times in 45 s. Find $T$.}{3.0 s}
+\pr{Find $f$ for the swing in problem 1, to 2 figures.}{0.33 Hz}
+\pr{A heart beats 72 times each minute. Find its frequency.}{1.2 Hz}
+\pr{Find the period for $m=0.25$ kg and $k=100$ N/m.}{0.31 s}
+\pr{Find the period for $m=4.0$ kg and $k=100$ N/m.}{1.3 s}
+\pr{A spring with $k=50$ N/m gives $T=0.50$ s. Find the mass.}{0.32 kg}
+\pr{Find the period of a pendulum with $L=0.40$ m. ($g=10$ m/s$^2$)}{1.3 s}
+\pr{How long is a pendulum with $T=1.0$ s? ($g=9.8$ m/s$^2$)}{0.25 m}
+\pr{A 0.20 kg mass stretches a hanging spring by 0.050 m. Find $k$.}{40 N/m}
+\pr{Find the period when the mass in problem 9 bounces.}{0.44 s}
+\pr{A pendulum's length is made 9 times as long. How does $T$ change?}{3 times as long}
+\pr{A 0.50 kg block on a spring with $k=80$ N/m is at $x=+0.10$ m. Find its acceleration.}{$-16$ m/s$^2$}
+\pr{On a planet a 1.0 m pendulum has $T=3.14$ s. Find $g$.}{4.0 m/s$^2$}
+\pr{A graph of $T^2$ against $m$ for a spring has slope 0.20 s$^2$/kg. Find $k$.}{197 N/m}
+\pr{To make the period of a pendulum longer \opts{use a heavier ball}{pull it back farther}{use a lighter ball}{make the string longer}}{D}
+\pr{A block on a spring has period $T$. With twice the amplitude the period is \opts{$\frac T2$}{$2T$}{$T$}{$\sqrt2\,T$}}{C}
+\pr{A spring is replaced by one with 4 times the $k$. The frequency is \opts{4 times as large}{2 times as large}{half as large}{the same}}{B}
+\pr{In SHM, the acceleration is zero \opts{at the middle}{never}{at one end only}{at both ends}}{A}
+\pr{A pendulum clock is taken from sea level to a high mountain, where $g$ is a little smaller. The clock \opts{runs fast}{runs slow}{stops}{keeps the same time}}{B. A longer period}
+\pr{A mass on a spring and a pendulum both have $T=1$ s on the Earth. On the Moon \opts{only the spring's period is still 1 s}{only the pendulum's period is still 1 s}{neither is 1 s}{both are still 1 s}}{A}
+\pr{A block on a spring goes from one end to the middle in 0.30 s. Its period is \opts{0.30 s}{0.60 s}{0.90 s}{1.2 s}}{D. A quarter of a trip}
+\pr{Which force gives SHM? \opts{$F=5x$}{$F=-5$}{$F=-5x$}{$F=-5x^2$}}{C}
+\end{practice}
