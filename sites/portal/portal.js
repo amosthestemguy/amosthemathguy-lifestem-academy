@@ -17,12 +17,12 @@ const words=e=>{const c=e?.code||'',m=e?.message||'';
  return'Something went wrong. Please try again.'};
 
 const FORMS={
- login:{h:'Log in',b:'Log in',f:'ep',l:[['join','Create an account'],['forgot','Forgot password?']]},
- join:{h:'Create an account',b:'Create account',f:'ep',note:'For parents, teachers and students 13 or older. For a younger child, a parent makes the account and logs in with them.',l:[['login','I already have an account']]},
+ login:{h:'Log in',b:'Log in',f:'ep',l:[['join','Create a free account'],['forgot','Forgot password?']]},
+ join:{h:'Create a free account',b:'Create account',f:'ep',note:'For parents, teachers and students 13 or older. For a younger child, a parent makes the account and logs in with them.',l:[['login','I already have an account']]},
  forgot:{h:'Reset your password',b:'Email me a link',f:'e',l:[['login','Back to log in']]},
  newpass:{h:'Choose a new password',b:'Save password',f:'p',l:[]}};
 function door(k,note){const F=FORMS[k];out.hidden=true;document.title='Counting to Calculus Portal';
- main.innerHTML=`<div class="door"><div><h1>Learn mathematics from counting to calculus</h1><p>Watch each lesson with Amos Tarfa. Then open the slides, notes and practice for the same topic.</p><p>Work through one topic at a time. Score 9 out of 10 on your own, then move on.</p></div>
+ main.innerHTML=`<div class="door"><div><h1>Learn mathematics from counting to calculus</h1><p>Watch each lesson with Amos Tarfa. Then open the slides, notes and practice for the same topic. It’s free.</p><p>Work through one topic at a time. Score 9 out of 10 on your own, then move on.</p></div>
  <form novalidate><h2>${F.h}</h2>${F.note?`<small>${F.note}</small>`:''}
  ${F.f.includes('e')?'<label>Email (your username)<input name="email" type="email" autocomplete="username" required></label>':''}
  ${F.f.includes('p')?`<label>Password<input name="password" type="password" autocomplete="${k==='login'?'current':'new'}-password" minlength="8" required>${k==='login'?'':'<small>At least 8 characters</small>'}</label>`:''}

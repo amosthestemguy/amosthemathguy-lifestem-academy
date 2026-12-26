@@ -9,6 +9,8 @@ Students log in with an email and password, open a topic, watch the video, use i
 - Files in `files/` and the worksheet PDFs open for anyone who has the exact address. Keep paid files and book PDFs out of here. They need private storage.
 - Accounts are for parents, teachers and students 13 or older. A parent makes the account for a younger child.
 
+Amos decided on 26 December 2026: the portal is free with a login. Books and live classes are the paid part.
+
 Before families can sign up: connect an email service in Supabase (Authentication, SMTP) and set the Site URL and Redirect URL to the portal's address. Until then Supabase emails only the project's own team.
 
 ## The loop for each topic
