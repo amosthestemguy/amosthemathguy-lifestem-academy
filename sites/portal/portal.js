@@ -2,7 +2,7 @@
 const db=supabase.createClient('https://nwwaavrorxzeclqlelew.supabase.co','sb_publishable_eyVFRNk3exOPTyhDrM17yw_HvFB5MRq',{auth:{flowType:'implicit'}});
 const $=s=>document.querySelector(s),main=$('#main'),out=$('#out'),nav=$('#nav'),PASS=9;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let H={},user=null,T=null,C=[],V=new Set(),P={},resetting=/type=recovery/.test(location.hash),linkError=/error_code=/.test(location.hash);
+let H={},user=null,T=null,C=[],V=new Set(),P={},L=null,resetting=/type=recovery/.test(location.hash),linkError=/error_code=/.test(location.hash);
 
 const words=e=>{const c=e?.code||'',m=e?.message||'';
  if(c==='invalid_credentials')return'That email and password don’t match. Check both, or reset your password.';
@@ -17,7 +17,7 @@ const words=e=>{const c=e?.code||'',m=e?.message||'';
  return'Something went wrong. Please try again.'};
 
 const FORMS={
- login:{h:'Log in',b:'Log in',f:'ep',l:[['join','Create a free account'],['forgot','Forgot password?']]},
+ login:{h:'Log in',b:'Log in',f:'ep',l:[['join','Create a free account'],['forgot','Forgot password?'],['place','Take the free placement test']]},
  join:{h:'Create a free account',b:'Create account',f:'ep',note:'For parents, teachers and students 13 or older. For a younger child, a parent makes the account and logs in with them.',l:[['login','I already have an account']]},
  forgot:{h:'Reset your password',b:'Email me a link',f:'e',l:[['login','Back to log in']]},
  newpass:{h:'Choose a new password',b:'Save password',f:'p',l:[]}};
@@ -30,7 +30,7 @@ function door(k,note){const F=FORMS[k];nav.hidden=true;document.title='Counting 
  const form=main.querySelector('form'),msg=form.querySelector('.msg'),go=form.querySelector('.btn');
  const say=(t,ok)=>{msg.textContent=t;msg.className='msg '+(ok?'ok':'bad');msg.hidden=false};
  if(note)say(...note);
- form.onclick=e=>{const b=e.target.closest('[data-k]');if(b){door(b.dataset.k);main.querySelector('input').focus()}};
+ form.onclick=e=>{const b=e.target.closest('[data-k]');if(b?.dataset.k==='place'){location.hash='#place';return}if(b){door(b.dataset.k);main.querySelector('input').focus()}};
  form.onsubmit=async e=>{e.preventDefault();const email=form.email?.value.trim(),password=form.password?.value;
   if(form.email&&!form.email.checkValidity()){say('Enter your email address.');return form.email.focus()}
   if(form.password&&(k==='login'?!password:password.length<8)){say(k==='login'?'Enter your password.':'Use at least 8 characters.');return form.password.focus()}
@@ -50,10 +50,11 @@ function door(k,note){const F=FORMS[k];nav.hidden=true;document.title='Counting 
 
 const ok=t=>(P[t.id]?.score??-1)>=PASS;
 const embed=u=>{const m=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m&&`https://www.youtube-nocookie.com/embed/${m[1]}?rel=0`};
-async function load(){const r=await Promise.all([db.from('portal_topics').select('*').order('pos'),db.from('portal_materials').select('topic_id').eq('kind','video'),db.from('portal_progress').select('topic_id,watched,score,updated_at'),db.storage.from('portal').download('text/history.json'),db.from('portal_courses').select('*').order('pos')]);
+async function load(){const r=await Promise.all([db.from('portal_topics').select('*').order('pos'),db.from('portal_materials').select('topic_id').eq('kind','video'),db.from('portal_progress').select('topic_id,watched,score,updated_at'),db.storage.from('portal').download('text/history.json'),db.from('portal_courses').select('*').order('pos'),db.from('portal_placement').select('*').order('taken_at',{ascending:false}).limit(1)]);
  const bad=r.find(x=>x.error);if(bad)throw bad.error;
- T=r[0].data;V=new Set(r[1].data.map(m=>m.topic_id));P={};C=r[4].data.filter(c=>T.some(t=>t.course===c.id));r[2].data.forEach(p=>P[p.topic_id]=p);H=JSON.parse(await r[3].data.text())}
+ T=r[0].data;V=new Set(r[1].data.map(m=>m.topic_id));P={};C=r[4].data.filter(c=>T.some(t=>t.course===c.id));r[2].data.forEach(p=>P[p.topic_id]=p);H=JSON.parse(await r[3].data.text());L=r[5].data[0]||null;await keep()}
 function nextUp(){const last=Object.values(P).sort((a,b)=>b.updated_at.localeCompare(a.updated_at))[0];
+ if(L&&(!last||new Date(L.taken_at)>new Date(last.updated_at))){const t=T.find(t=>t.id===L.start_topic);if(t)return t}
  let i=T.findIndex(t=>t.id===(last?.topic_id||'1.1'));if(last)while(i<T.length-1&&ok(T[i]))i++;return T[Math.max(i,0)]}
 const state=t=>ok(t)?'<small class="done">Mastered</small>':P[t.id]?.score!=null?`<small>${P[t.id].score} of 10</small>`:P[t.id]?.watched?'<small>Watched</small>':V.has(t.id)?'<small>Video</small>':'';
 const li=(t,where)=>`<li><a href="#t=${t.id}"><b>${esc(t.label)}</b><span>${esc(t.title)}${where?`<small>${esc(vol(t))}</small>`:''}</span>${state(t)}</a></li>`;
@@ -70,6 +71,7 @@ function progress(){document.title='My progress · Counting to Calculus';const n
  ${C.map(c=>{const cs=T.filter(t=>t.course===c.id);return`<details class="course"${c.id===x.course?' open':''}><summary><b>${esc(c.title)}</b><small>${cs.filter(ok).length} of ${cs.length} mastered</small></summary>${bar(cs)}${chapters(cs).map(ts=>`<section class="chap"><header><h3>${esc(ts[0].chapter_label)}: ${esc(ts[0].chapter_title)}</h3><small>${ts.filter(ok).length} of ${ts.length} mastered</small></header><div class="tiles">${ts.map(t=>`<a class="s${stage(t)}" href="#t=${t.id}" title="${esc(t.title)}" aria-label="${esc(t.label)} ${esc(t.title)}, ${['not started','started','mastered'][stage(t)]}">${esc(t.label)}</a>`).join('')}</div></section>`).join('')}</details>`}).join('')}`}
 function home(){document.title='Your lessons · Counting to Calculus';const n=nextUp(),d=T.filter(ok).length;
  main.innerHTML=`<section class="next"><div><p>${Object.keys(P).length?'Continue with':'Start here'}: ${esc(vol(n))}</p><h1>${esc(n.label)} ${esc(n.title)}</h1>${bar(T)}</div><a class="btn" href="#t=${n.id}">Open lesson</a></section>
+ ${L||!PLACE?'':'<p class="tip"><b>Not sure where to start?</b> The placement test finds the right lesson for you. <a href="#place">Take the placement test</a></p>'}
  <label class="find">Find a topic<input id="q" type="search" placeholder="fractions" autocomplete="off"></label>
  <p id="count">${d} of ${T.length} topics mastered. <a href="#progress">See my progress</a></p><div id="list"></div>`;
  const list=$('#list'),all=()=>C.map(c=>{const cs=T.filter(t=>t.course===c.id);return`<details class="course"${c.id===n.course?' open':''}><summary><b>${esc(c.title)}</b><small>${cs.filter(ok).length} of ${cs.length}</small></summary>${chapters(cs).map(x=>`<details${x.includes(n)?' open':''}><summary><b>${esc(x[0].chapter_label)}: ${esc(x[0].chapter_title)}</b><small>${x.filter(ok).length} of ${x.length}</small></summary><ul class="topics">${x.map(t=>li(t)).join('')}</ul></details>`).join('')}</details>`}).join('');
@@ -91,6 +93,38 @@ function join(){document.title='Join a class · Counting to Calculus';let n=1,ho
  main.querySelector('.how').onclick=e=>{const b=e.target.closest('[data-h]');if(b){how=b.dataset.h;draw()}};
  main.querySelector('.score').onclick=e=>{const b=e.target.closest('[data-k]');if(b){n=+b.dataset.k;num.value='';draw()}};
  num.oninput=()=>{n=num.value===''&&!num.validity.badInput?1:Number.isInteger(+num.value)&&num.value!==''?+num.value:0;draw()};draw()}
+// The placement test. The questions and the marking are in place.js. Answers stay on this device until the test ends, then go to the account.
+const KEY='ctc-placement',held=()=>{try{const p=JSON.parse(localStorage.getItem(KEY));return p?.v===PLACE.VERSION&&Array.isArray(p.ans)?p:null}catch{return null}},hold=p=>{try{localStorage.setItem(KEY,JSON.stringify(p))}catch{}now=p},drop=()=>{try{localStorage.removeItem(KEY)}catch{}now=null};
+let now=null;const first=r=>r.start||'v2-1';
+async function keep(){const p=held()||now;if(!user||!p)return true;const r=PLACE.run({seed:p.seed,from:p.from,ans:p.ans});if(r.next)return true;
+ const row={version:p.v,seed:p.seed,from_chapter:p.from,answers:p.ans,start_topic:first(r),chapters:r.ch.map(x=>({c:x.c,ready:x.ready}))};
+ const{data,error}=await db.from('portal_placement').insert(row).select().single().then(r=>r,e=>({error:e}));if(error)return false;L=data;drop();return true}
+function place(again){document.title='Placement test · Counting to Calculus';const p=again?null:held()||now;
+ if(p){const r=PLACE.run({seed:p.seed,from:p.from,ans:p.ans});return r.next?ask(p,r):result(p,r,true)}
+ if(L&&!again){if(L.version===PLACE.VERSION){const q={seed:L.seed,from:L.from_chapter,ans:L.answers};return result(q,PLACE.run(q),false)}}
+ main.innerHTML=`${user?'':'<a href="#">Log in or create an account</a>'}<h1>Find your starting lesson</h1><p>Answer some questions and we’ll show you which lesson to start with. The questions go from arithmetic to early algebra, geometry and data. It is not a grade.</p>
+ <ul class="how-to"><li>Use paper and a pencil. Do not use a calculator.</li><li>There is no time limit. If you stop, you can carry on later on this device.</li><li>If you have not learned something, say so. That helps us find the right lesson.</li><li>Parents: let your child answer alone.</li></ul>
+ <h2>Do you know your times tables up to 9 × 9?</h2><div class="how"><button data-f="1">Yes, I know them<small>Up to about 40 questions. It stops early once we find your place.</small></button><button data-f="0">Not all of them yet<small>We’ll start with a few easier questions.</small></button></div>`;
+ main.querySelector('.how').onclick=e=>{const b=e.target.closest('[data-f]');if(b){hold({v:PLACE.VERSION,seed:Math.floor(Math.random()*2147483647),from:+b.dataset.f,ans:[]});place();scrollTo(0,0)}}}
+function ask(p,r){const q=r.next,all=PLACE.BANK.length-p.from,at=r.c-p.from;
+ main.innerHTML=`<div class="quiz"><p class="where">Question ${p.ans.length+1}</p><div class="bar" role="img" aria-label="Part ${at+1} of ${all}"><i style="width:${100*at/all}%"></i></div>
+ <form novalidate><h1 class="q" id="qq" tabindex="-1">${q.q}</h1>${q.o?`<div class="opts" role="group" aria-labelledby="qq">${q.o.map((o,i)=>`<button type="button" data-o="${i}">${o}</button>`).join('')}</div>`:`<label>Your answer<input name="a" autocomplete="off" autocapitalize="off" spellcheck="false" ${q.h&&/fraction/.test(q.h)?'placeholder="3/4"':''}>${q.h?`<small>${q.h}</small>`:''}</label><p class="msg bad" role="status" hidden></p><button class="btn">Next</button>`}
+ <div class="links"><button type="button" class="plain" id="skip">I haven’t learned this yet</button>${p.ans.length?'<button type="button" class="plain" id="undo">Go back one question</button>':''}</div></form></div>`;
+ const f=main.querySelector('form'),go=x=>{hold({...p,ans:[...p.ans,x]});place();scrollTo(0,0)};
+ f.onsubmit=e=>{e.preventDefault();if(q.o)return;const v=f.a.value.trim().slice(0,40);if(PLACE.read(v)==null){const m=f.querySelector('.msg');m.textContent=v?'Type a number, such as 12, −5, 0.75 or 3/4.':'Type your answer, or press “I haven’t learned this yet”.';m.hidden=false;return f.a.focus()}go(v)};
+ f.onclick=e=>{const b=e.target.closest('[data-o]');if(b)go(q.o[+b.dataset.o])};
+ $('#skip').onclick=()=>go(null);if($('#undo'))$('#undo').onclick=()=>{hold({...p,ans:p.ans.slice(0,-1)});place()};
+ (f.a||$('#qq')).focus({preventScroll:true})}
+function result(p,r,fresh){const id=first(r),t=T?.find(t=>t.id===id),name=r.start?`${r.start} ${PLACE.title(r.start)}`:'Volume 2, Algebra 1 and 2',st=Object.fromEntries(r.ch.map(x=>[x.c,x])),link=l=>user?`<a href="#t=${l}">${l} ${esc(PLACE.title(l))}</a>`:`${l} ${esc(PLACE.title(l))}`,wrong=r.done.filter(d=>!d.ok);
+ main.innerHTML=`<section class="next"><div><p>${r.start?'Your starting lesson':'You’re ready to move on'}</p><h1>${esc(name)}</h1></div>${user?`<a class="btn" href="#t=${id}">Open lesson</a>`:'<button class="btn" id="acct">Create a free account</button>'}</section>
+ ${user?(fresh?'<p class="msg" id="kept" role="status">Saving your result…</p>':`<p>You took this test on ${new Date(L.taken_at).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}.</p>`):'<p>Your account is free. It saves this result and opens the lesson, with its textbook pages and slides.</p>'}
+ <h2>What we found</h2><p>${r.start?`Work through ${esc(r.start)} and the lessons after it. Move on from each one when you score 9 out of 10.`:'You answered questions from every chapter we tested in Volume 1. Start Volume 2 with confidence.'} We asked two or three questions from each chapter, so this is a guide, not a grade.</p>
+ <ul class="found">${PLACE.BANK.map((b,c)=>{const x=st[c],k=x?(x.ready?'Ready':c===r.gap?'Start here':'Learn this too'):c<p.from?'Not tested':'Coming up';return`<li class="${x?(x.ready?'yes':'no'):''}"><span>Chapter ${c}: ${b[0]}</span><b>${k}</b></li>`}).join('')}</ul>
+ ${r.look.length?`<h2>Quick lessons to look at again</h2><p>You’re ready in these chapters, but you missed one question from each lesson here.</p><ul class="files again">${r.look.map(l=>`<li>${link(l)}</li>`).join('')}</ul>`:''}
+ ${wrong.length?`<details class="miss"><summary>See the ${wrong.length} question${wrong.length>1?'s':''} to learn from</summary><ol>${wrong.map(d=>`<li><div>${d.q.q}</div><p>${d.x==null?'You said you haven’t learned this yet.':`Your answer: ${d.q.o?d.q.o.find(o=>o===d.x)||'':esc(d.x)}`}<br><b>Answer: ${d.q.a.includes('/')&&!d.q.o?d.q.a:d.q.o?d.q.a:d.q.a.replace(/^-/,'−')}</b><br>Lesson: ${link(d.q.l)}</p></li>`).join('')}</ol></details>`:''}
+ <div class="links"><button class="plain" id="pr">Print this result</button><button class="plain" id="redo">Take the test again with new questions</button></div>`;
+ if($('#acct'))$('#acct').onclick=()=>{door('join');scrollTo(0,0)};$('#pr').onclick=()=>{main.querySelectorAll('details').forEach(d=>d.open=true);print()};$('#redo').onclick=()=>{if(user&&!fresh||!user||!held()&&!now){drop();place(true)}else keep().then(k=>{if(k)place(true)});scrollTo(0,0)};
+ if(user&&fresh){const tell=async()=>{const k=await keep(),m=$('#kept');if(!m)return;m.className='msg '+(k?'ok':'bad');m.textContent=k?'Your result is saved to your account.':'Your result is safe on this device, but it didn’t save to your account. Check your internet and open this page again.'};tell()}}
 async function topic(id){const i=T.findIndex(t=>t.id===id),t=T[i];if(!t){location.hash='';return}
  document.title=`${t.label} ${t.title} · Counting to Calculus`;main.innerHTML='<p class="wait">Opening the lesson…</p>';
  const at=location.hash,{data:m,error:me}=await db.from('portal_materials').select('kind,title,url').eq('topic_id',id).order('pos').then(r=>r,e=>({error:e}));if(location.hash!==at||!T)return;
@@ -120,12 +154,12 @@ async function links(){const as=[...main.querySelectorAll('[data-f]')];as.forEac
  if(error){const f=$('#ferr');if(f&&as[0]?.isConnected)f.textContent='The files didn’t load. Check your internet and refresh the page.';return}
  as.forEach((a,i)=>{const u=data[i]?.signedUrl;if(!u)return;a.href=/\.pptx$/.test(a.dataset.f)?u+'&download=Lesson-'+a.dataset.f.split('/').pop():u;a.dataset.ready='1'});
  if(as[0]?.isConnected)$('#ferr').textContent=''}
-function show(){if(!user||!T||resetting)return;nav.querySelectorAll('a').forEach(a=>{const here=location.hash==='#progress'?'progress':location.hash==='#join'?'join':location.hash?'':'home';a.dataset.p===here?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});const m=location.hash.match(/^#t=([\w.-]+)$/);m?topic(m[1]):location.hash==='#progress'?progress():location.hash==='#join'?join():home();scrollTo(0,0);main.focus({preventScroll:true})}
+function show(){if(resetting)return;if(!user)return start();if(!T)return;nav.querySelectorAll('a').forEach(a=>{const here=location.hash==='#progress'?'progress':location.hash==='#join'?'join':location.hash==='#place'?'place':location.hash?'':'home';a.dataset.p===here?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});const m=location.hash.match(/^#t=([\w.-]+)$/);m?topic(m[1]):location.hash==='#progress'?progress():location.hash==='#join'?join():location.hash==='#place'?place():home();scrollTo(0,0);main.focus({preventScroll:true})}
 async function start(){const{data:{session}}=await db.auth.getSession();
  if(resetting&&session)return door('newpass');
- if(!session){user=T=null;const n=linkError?['That link has expired. Log in, or ask for a new one.']:undefined;linkError=false;return door('login',n)}
+ if(!session){user=T=L=null;if(location.hash==='#place'&&!linkError){nav.hidden=true;place();return scrollTo(0,0)}const n=linkError?['That link has expired. Log in, or ask for a new one.']:undefined;linkError=false;return door('login',n)}
  if(user?.id===session.user.id)return;user=session.user;T=null;nav.hidden=false;main.innerHTML='<p class="wait">Opening your lessons…</p>';
  try{await load();show()}catch(e){T=null;user=null;main.innerHTML='<h1>We can’t open your lessons</h1><p>Check your internet, then try again.</p><button class="btn" id="again">Try again</button>';$('#again').onclick=start}}
 db.auth.onAuthStateChange(e=>{if(e==='PASSWORD_RECOVERY')resetting=true;if(['SIGNED_IN','SIGNED_OUT','PASSWORD_RECOVERY'].includes(e))setTimeout(start)});
-out.onclick=async()=>{await db.auth.signOut({scope:'local'});T=user=null;P={};history.replaceState(null,'',location.pathname);start()};
+out.onclick=async()=>{await db.auth.signOut({scope:'local'});T=user=L=null;P={};drop();history.replaceState(null,'',location.pathname);start()};
 addEventListener('hashchange',show);start();
