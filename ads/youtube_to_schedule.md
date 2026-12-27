@@ -1,6 +1,6 @@
 # YouTube: press Schedule on each of these
 
-**Lessons 1.1 to 1.6 are already scheduled, three a day (10 AM, 2 PM, 6 PM Eastern). Nothing to press for them.** The Shorts below are still drafts.
+**Lessons 1.1 to 1.6 are already scheduled, three a day (10 AM, 2 PM, 6 PM Eastern). Nothing to press for them.** Twelve Shorts are also scheduled, 28 December to 2 January, 12 PM and 4 PM Eastern (checked 27 December). Any other Short below is still a draft.
 
 Open the link, check the video, press **Schedule**. Times are US Eastern.
 
@@ -39,36 +39,36 @@ Open the link, check the video, press **Schedule**. Times are US Eastern.
 ## Monday 28 December
 
 - [x] 10 AM: **LESSON 2 FULL: Addition and Subtraction** · scheduled
-- [ ] 12 PM: Times-table grid · [open in Posty](https://posty.hu/studio?group=d7dd300e-bad4-4f18-88f0-24558e22f99f)
-- [ ] 4 PM: Dividend, divisor, quotient · [open in Posty](https://posty.hu/studio?group=797ca72e-162f-4f21-b07a-279570c99a97)
+- [x] 12 PM: Times-table grid · [open in Posty](https://posty.hu/studio?group=d7dd300e-bad4-4f18-88f0-24558e22f99f)
+- [x] 4 PM: Dividend, divisor, quotient · [open in Posty](https://posty.hu/studio?group=797ca72e-162f-4f21-b07a-279570c99a97)
 - [x] 2 PM: **CLIP: Newton's Secret** · scheduled
 - [x] 6 PM: **CLIP: Math Is Beautiful** · scheduled
 
 ## Tuesday 29 December
 
 - [x] 10 AM: **LESSON 5 FULL: Order of Operations** · went out on 23 December: https://www.youtube.com/watch?v=zLB3pUyXkQU
-- [ ] 12 PM: How far to learn times tables · [open in Posty](https://posty.hu/studio?group=afb8fa15-1d43-4047-b6b3-c924d869dbc7)
-- [ ] 4 PM: Know your squares · [open in Posty](https://posty.hu/studio?group=541fe864-eae2-4c5f-8bb8-0779c18967b8)
+- [x] 12 PM: How far to learn times tables · [open in Posty](https://posty.hu/studio?group=afb8fa15-1d43-4047-b6b3-c924d869dbc7)
+- [x] 4 PM: Know your squares · [open in Posty](https://posty.hu/studio?group=541fe864-eae2-4c5f-8bb8-0779c18967b8)
 
 ## Wednesday 30 December
 
-- [ ] 12 PM: Long division: 95 ÷ 4 · [open in Posty](https://posty.hu/studio?group=b5af418a-06ea-4ec2-be5b-508737fb61a8)
-- [ ] 4 PM: Division every day · [open in Posty](https://posty.hu/studio?group=58601746-e3fd-45fd-9aa8-4291ded54b13)
+- [x] 12 PM: Long division: 95 ÷ 4 · [open in Posty](https://posty.hu/studio?group=b5af418a-06ea-4ec2-be5b-508737fb61a8)
+- [x] 4 PM: Division every day · [open in Posty](https://posty.hu/studio?group=58601746-e3fd-45fd-9aa8-4291ded54b13)
 
 ## Thursday 31 December
 
-- [ ] 12 PM: Math history: the Babylonians · [open in Posty](https://posty.hu/studio?group=83e710a8-c3d6-452f-acd4-cf799af8b7c0)
-- [ ] 4 PM: Riemann hypothesis · [open in Posty](https://posty.hu/studio?group=f12bcd36-5684-49f8-b536-dc46d2c552cc)
+- [x] 12 PM: Math history: the Babylonians · [open in Posty](https://posty.hu/studio?group=83e710a8-c3d6-452f-acd4-cf799af8b7c0)
+- [x] 4 PM: Riemann hypothesis · [open in Posty](https://posty.hu/studio?group=f12bcd36-5684-49f8-b536-dc46d2c552cc)
 
 ## Friday 1 January
 
-- [ ] 12 PM: Sieve of Eratosthenes · [open in Posty](https://posty.hu/studio?group=3eca8e14-b021-48a5-8240-f2125d3fe404)
-- [ ] 4 PM: What makes a number prime? · [open in Posty](https://posty.hu/studio?group=9add5141-c1da-4db6-abb1-645f343c3046)
+- [x] 12 PM: Sieve of Eratosthenes · [open in Posty](https://posty.hu/studio?group=3eca8e14-b021-48a5-8240-f2125d3fe404)
+- [x] 4 PM: What makes a number prime? · [open in Posty](https://posty.hu/studio?group=9add5141-c1da-4db6-abb1-645f343c3046)
 
 ## Saturday 2 January
 
-- [ ] 12 PM: Factors of 36 · [open in Posty](https://posty.hu/studio?group=808d4b1e-c923-4d78-bee1-1041333ee5cc)
-- [ ] 4 PM: Euclid, primes and your bank card · [open in Posty](https://posty.hu/studio?group=e9858cfc-fc72-4f22-80ae-22d1cbf66a2a)
+- [x] 12 PM: Factors of 36 · [open in Posty](https://posty.hu/studio?group=808d4b1e-c923-4d78-bee1-1041333ee5cc)
+- [x] 4 PM: Euclid, primes and your bank card · [open in Posty](https://posty.hu/studio?group=e9858cfc-fc72-4f22-80ae-22d1cbf66a2a)
 
 ## Sunday 3 January
 

@@ -36,9 +36,9 @@ def verb(book,num,q):
     if re.search('[a-z]',re.sub(r'\\(?:text|inb)\{[^}]*\}','',m)) and not re.search(r'\\(?:sum|sin|cos|tan|log|ln|mx)',q):return 'Simplify '+q
     return q
 def files(book):
-    if book.startswith('exams/'):
+    if book.startswith(('exams/','themes/')):
         ch={}
-        for f in sorted(glob.glob(f'exams/gen/{book[6:]}/[0-9]*.tex')):
+        for f in sorted(glob.glob(book.replace('/','/gen/',1)+'/[0-9]*.tex')):
             if not f.endswith(('-99.tex','-90.tex')):ch.setdefault(os.path.basename(f)[:2],[]).append(f)
         return sorted(ch.items())
     if book in('us','ng'):

@@ -1,0 +1,25 @@
+% The theme series: the Clear Edition lesson, then two workbook pages, for one theme from end to end
+\ProvidesPackage{themes/theme}
+\renewcommand{\brandhead}{TOOLS FOR MASTERING MATHEMATICS}
+% \thopener{n}{icons}{big question}{list of lessons}
+\newcommand{\thopener}[4]{\expandafter\gdef\csname op@#1\endcsname{\oprow{The big question}{#3}\oprow{In this chapter}{\begin{description}[leftmargin=2.9em,labelwidth=2.4em,labelsep=.5em,itemsep=2pt,topsep=2pt,font=\normalfont\sffamily\bfseries\color{navy}]#4\end{description}}%
+  \par\vfill{\centering\thicons{#2}\par}\vspace*{.4in}}}
+\makeatletter\newcommand{\thicons}[1]{\@for\x:=#1\do{\hspace{12pt}\icon[1.9cm]{\x}\hspace{12pt}}}\makeatother
+% \thsheet{number}{title}: the workbook pages
+\newcommand{\thsheet}[2]{\clearpage\setcounter{wq}{0}\renewcommand{\topicname}{Workbook #1\enspace #2}\noindent\begin{minipage}[b]{\dimexpr\linewidth-1.7in}\raggedright\sffamily\bfseries\Large\color{navy}\textcolor{orange}{Workbook #1}\enspace #2\end{minipage}\hfill\begin{minipage}[b]{1.6in}\sffamily\small\color{side}\raggedleft Date \rule{1.2in}{.5pt}\end{minipage}\par\vspace{3pt}{\color{navy}\hrule height 1.2pt}\vspace{7pt}}
+\newcommand{\answb}{\par{\sffamily\bfseries\scriptsize\color{orange}Workbook}\enspace}
+\newcommand{\thcover}[4]{\hypersetup{pdftitle={#1},pdfauthor={Amos Tarfa}}
+\begin{titlepage}\sffamily\begin{tikzpicture}[remember picture,overlay]
+\fill[navy] (current page.north west) rectangle ([yshift=-6.2in]current page.north east);
+\node[anchor=north west,white,align=left,text width=6.6in] at ([xshift=.95in,yshift=-1.05in]current page.north west) {{\large\bfseries\color{orange!45}TOOLS FOR MASTERING MATHEMATICS\par}\vspace{22pt}{\fontsize{44}{50}\selectfont\bfseries\spaceskip=.3em\raggedright #1\par}\vspace{20pt}{\Large #2\par}};
+\foreach \n/\i in {#4} \node at ([xshift={1.55in+\n*1.08in},yshift=-6.2in]current page.north west) [circle,fill=white,inner sep=1pt] {\raisebox{6pt}{\icon[1.7cm]{\i}}};
+\node[anchor=south west,navy,align=left,text width=6.8in] at ([xshift=.95in,yshift=.9in]current page.south west) {{\large \ifnum\nsheets>10 Textbook and workbook in one\else Lessons, examples and practice\fi\par}\vspace{6pt}{#3\par}\vspace{34pt}{\Large\bfseries Amos Tarfa\par}\vspace{5pt}{\small\color{side}CountingToCalculus.org\par}};
+\end{tikzpicture}\end{titlepage}
+\pagenumbering{roman}\setcounter{page}{2}\thispagestyle{empty}\vspace*{\fill}{\small\raggedright\setlength{\parskip}{6pt}
+\textbf{#1: #2}\par Copyright \copyright\ 2026 Learning Institute for Excellence. All rights reserved.\par A family may copy the practice pages for the children in its own home. Schools: please write to us.\par CountingToCalculus.org \qquad Support@CountingToCalculus.org\par
+\textbf{Definitions.} A name or number beside a definition shows where it comes from. The References are at the back.\par
+\textbf{Pictures.} The small color pictures are Fluent Emoji, copyright \copyright\ Microsoft Corporation, used under the MIT License. The full license is on the last page.\par}}
+\newcommand{\thstart}[1]{\fronthead{Find Your Starting Point}Try these without help. Take your time. The number in the answers is the lesson each problem comes from. \textbf{Begin at the first lesson you miss.} If you miss none, go to the Mastery Test.\par\startexam{st}\begin{multicols}{2}\raggedcolumns#1\end{multicols}\clearpage\fronthead{Answers: Where to Begin}\showanswers{st}}
+\newcommand{\thtest}[2]{\clearpage\renewcommand{\chapname}{}\colorlet{orange}{c0}\renewcommand{\topicname}{Mastery Test}\phantomsection\addcontentsline{toc}{section}{Mastery Test}{\sffamily\bfseries\LARGE\color{navy}Mastery Test\par}\vspace{3pt}{\color{navy}\hrule height 1.2pt}\vspace{8pt}Take this when you have finished the book. There are #1 problems from the whole theme, and most of them are new. Write every step on paper. The answers name the lesson to study again. When you can do 9 out of every 10 on your own, you have mastered this theme.\par\startexam{mt}\begin{multicols}{2}\raggedcolumns#2\end{multicols}}
+\newcommand{\thtestans}{\par\vspace{12pt}{\sffamily\bfseries\Large\color{navy}Answers to the Mastery Test\par}\vspace{2pt}{\color{navy}\hrule height .8pt}\vspace{4pt}\showanswers{mt}}
+\newcommand{\thend}{\clearpage\renewcommand{\topicname}{References}}

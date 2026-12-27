@@ -57,3 +57,10 @@ def problems(n):
     import re
     t = open(f'out/kdp-{n}.ans').read()
     return len(re.findall(r'\\ans\s*\{', t))
+
+# the theme series (themes/series.py)
+import sys as _s; _s.path.append('themes')
+from series import kdp_books
+B.update(kdp_books())
+_p=problems
+def problems(n): return B[n]['problems'] if 'problems' in B[n] else _p(n)

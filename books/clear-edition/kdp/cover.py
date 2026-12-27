@@ -5,6 +5,8 @@ sys.path.insert(0,'kdp'); from books import B, NSM, problems, WBBACK, WBPTS, WBW
 CMYK = {k:(v,w) for k,v,w in [('A8431A', '.18,.96,.80,.24', '.30,1,.85,.55'), ('14623B', '.88,.28,.88,.28', '.92,.42,.92,.55'), ('1B2A6B', '1,.90,.18,.12', '1,.95,.30,.42'), ('14335C', '1,.78,.28,.30', '1,.82,.40,.58'), ('0F5560', '.95,.38,.42,.30', '1,.50,.52,.58'), ('4A2A5E', '.78,.95,.22,.18', '.85,1,.35,.48')]}  # (background, band), mixed for print
 n = sys.argv[1]; b = dict(B[n]); WB = 'wb' in sys.argv; doc = ('kdp-wb-' if WB else 'kdp-')+n; pages = len(PdfReader(f'out/{doc}.pdf').pages)
 S = pages*(0.002347 if 'premium' in sys.argv else 0.002252); W = 17.25+S; H = 11.25; F = 8.625+S; cx = F+4.25
+def theme():
+    sc=1; a(rf'\begin{{scope}}[shift={{({cx-3.4},{2.0 if L3 else 2.2})}},scale={.92 if L3 else 1}]'); o.extend(b['art']); a(r'\end{scope}')
 WBN = int(open(f'out/{doc}.count').read()) if WB else 0
 o = []; a = o.append
 def cards():
@@ -59,7 +61,7 @@ if WB:   # the workbook: same family and colour, but the lower front is light, l
     hi = 6.42 if L3 else 6.85; lo = 1.61; mid = (hi+lo)/2; old = {'array':4.55,'pythagoras':4.98,'sieve':4.45,'envelope':4.75,'parabolas':4.95,'circle':4.9}[b['motif']]
     sc = {'array':.98,'pythagoras':.80,'sieve':.86,'envelope':.86,'parabolas':.84,'circle':1}[b['motif']]
     a(rf'\fill[paper] ({F},{lo}) rectangle ({W},{hi});\begin{{scope}}[shift={{({cx},{mid})}},scale={sc},shift={{({-cx},{-old})}}]'); k0 = len(o)
-{'array':cards,'pythagoras':pythagoras,'sieve':sieve,'envelope':envelope,'parabolas':parabolas,'circle':circle}[b['motif']]()
+{'array':cards,'pythagoras':pythagoras,'sieve':sieve,'envelope':envelope,'parabolas':parabolas,'circle':circle,'theme':theme}[b['motif']]()
 if WB:
     if b['motif']!='array': o[k0:] = [q.replace('[white','[ink').replace('white,line','ink,line').replace('{white}','{ink}').replace('tile2','ptile2').replace('tile','ptile').replace('pptile','ptile').replace('soft','psoft').replace('base','paper') for q in o[k0:]]
     a(r'\end{scope}')
