@@ -67,8 +67,8 @@ def finish(file,seed=1,cols=2,key=''):
     else:
         blk=blk.replace('Which choice makes the text correct in standard English?','Which choice is correct standard English?')
         s=open(f).read();assert '%PRACTICE' in s or '\\begin{practice}' in s,file
-        new=re.sub(r'\\begin\{practice\}.*?\\end\{practice\}|%PRACTICE',lambda m:blk,s,flags=re.S)
-    if not RW:new=bars(new)
+        blk=('\\Needspace{3.5in}\n' if RW and not any(q[2] is None for q in L) else '')+blk;new=re.sub(r'(\\[nN]eedspace\{3.5in\}\n)?\\begin\{practice\}.*?\\end\{practice\}|%PRACTICE',lambda m:blk,s,flags=re.S)
+    if not RW:new=bars(re.sub(r'(?m)^(?!\\fs)(?=[^&\n]*\\frac[^&\n]*&)(?!\\(pr|ex|world|key|defn))',r'\\fs ',new.replace('\\begin{tabular}','\\begin{tabular}')))
     if 'write' in sys.argv[1:]:open(f,'w').write(new)
     elif open(f).read()!=new:say(file,'is not the same as this list')
     dump(os.path.basename(file)[:5]);b=_alg.bad

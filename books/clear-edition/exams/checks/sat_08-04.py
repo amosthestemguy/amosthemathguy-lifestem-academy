@@ -1,0 +1,25 @@
+from _sat import *
+F=Rational
+t1=tb([['','Yes','No','Total'],['Adults','30','50','80'],['Children','45','75','120'],['Total','75','125','200']],'Can you swim?')
+t2=tb([['','Cat','Dog','Total'],['City','36','24','60'],['Village','14','66','80'],['Total','50','90','140']],'One pet for each family')
+br='\\par\\vspace{2pt}'
+P("A box has 4 red and 6 blue pens. One is taken at random. Find the probability of red.","$\\frac25$",F(4,10))
+P("The probability of rain is 0.35. Find the probability of no rain.","0.65",1-F(35,100))
+P("In a class, 12 of 30 students sing, and 5 of those 12 dance. One of the singers is chosen. Find the probability that this student dances.","$\\frac{5}{12}$",F(5,12))
+P("A number from 1 to 20 is chosen at random. Find the probability that it is a multiple of 6.","$\\frac{3}{20}$",F(len([q for q in range(1,21) if q%6==0]),20))
+P("The probability of green is 0.3. There are 150 tiles. How many are green?","45",F(3,10)*150)
+M(t1+br+"One of the 200 people is chosen. What is the probability that the person can swim?","$\\frac38$",["$\\frac35$","$\\frac{3}{20}$","$\\frac58$"],F(75,200),'$\\frac{75}{200}$')
+M(t1+br+"A child is chosen. What is the probability that the child can swim?","$\\frac38$",["$\\frac35$","$\\frac{9}{40}$","$\\frac58$"],F(45,120),'the bottom is 120')
+M(t1+br+"One person who can swim is chosen. What is the probability that the person is an adult?","$\\frac25$",["$\\frac38$","$\\frac{3}{20}$","$\\frac35$"],F(30,75),'the bottom is 75')
+M(t2+br+"One family is chosen from all 140. What is the probability that it lives in the city and has a dog?","$\\frac{6}{35}$",["$\\frac25$","$\\frac{4}{15}$","$\\frac{9}{14}$"],F(24,140),'one cell over the grand total')
+M(t2+br+"What fraction of the village families have a cat?","$\\frac{7}{40}$",["$\\frac{7}{25}$","$\\frac{1}{10}$","$\\frac{7}{33}$"],F(14,80),'the bottom is 80')
+M(t2+br+"One family is chosen from all 140. What is the probability that it lives in the village or has a cat?","$\\frac{29}{35}$",["$\\frac{13}{14}$","$\\frac{1}{10}$","$\\frac47$"],F(80+36,140),'$80+36$; do not count 14 twice')
+M(t2+br+"Given that a family has a dog, what is the probability that it lives in the city?","$\\frac{4}{15}$",["$\\frac25$","$\\frac{6}{35}$","$\\frac{11}{15}$"],F(24,90),'the bottom is 90')
+M("Of 90 students, 50 study French, 30 study Spanish and 18 study both. How many study neither?","28",["10","8","72"],90-(50+30-18),'$50+30-18=62$')
+M("A bag has 5 red tiles and some blue ones. The probability of red is $\\frac14$. How many blue tiles are there?","15",["20","5","10"],5*4-5,'20 tiles in all')
+M("70\\% of the boats in a harbor are white. 20\\% of the white boats have two masts. What is the probability that a boat is white with two masts?","0.14",["0.9","0.2","0.5"],F(7,10)*F(2,10),'$0.7\\cdot0.2$')
+M("Of 60 machines, 25 are old. 9 machines are broken, and 7 of these are old. A machine that is \\emph{not} old is chosen. What is the probability that it is broken?","$\\frac{2}{35}$",["$\\frac{2}{9}$","$\\frac{1}{30}$","$\\frac{7}{25}$"],F(9-7,60-25),'2 of 35')
+M("There are $w$ white and 12 black stones. The probability of white is $\\frac25$. What is $w$?","8",["5","30","18"],solve(5*x-2*(x+12),x)[0],'$\\frac{w}{w+12}=\\frac25$')
+M("A test finds 45 of 50 bad parts, and calls 30 of 950 good parts bad. A part is called bad. What is the probability that it really is bad?","0.6",["0.9","0.045","0.4"],F(45,75),'$\\frac{45}{45+30}$')
+assert F(142,200)==F(71,100) and round(18/67,2)==.27
+finish('exams/sat/08-04.tex',84)

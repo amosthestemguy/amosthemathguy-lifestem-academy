@@ -1,0 +1,22 @@
+from _sat import *
+F=Rational
+P("18 of 120 lamps in a random sample are broken. About how many of 3,000 lamps are broken?","450",F(18,120)*3000)
+P("A result is 47\\% with a margin of error of 4\\%. Give the interval.","43\\% to 51\\%",True)
+P("An interval goes from 61\\% to 69\\%. Find the margin of error.","4\\%",F(69-61,2)==4)
+P("Which gives a smaller margin of error: a random sample of 50 or of 500?","500",True)
+P("People choose for themselves whether to take a vitamin. Can the study show cause?","no",True)
+P("A random sample has 60 of a town's people. 45 like the new road. The town has 8,000 people. About how many like it?","6,000",F(45,60)*8000)
+M("A school wants to know how much its students read. Which sample is best?","50 names drawn at random from the list of all students",["50 students in the library","the 50 students with the best marks","50 students who offer to answer"],True,'everyone has the same chance')
+M("A random sample of a city's adults gives 62\\% with a margin of error of 5\\%. Which is the best conclusion?","It is likely that between 57\\% and 67\\% of the city's adults agree.",["Exactly 62\\% of the city's adults agree.","At least 67\\% of the city's adults agree.","The sample was too small to say anything."],(62-5,62+5)==(57,67),'add and subtract the margin')
+M("How could the margin of error be made smaller?","by asking more people, chosen at random",["by asking fewer people","by asking only people who agree","by asking the same people twice"],True,'larger random sample, smaller margin')
+M("120 people with headaches were put at random into two groups. One got a new medicine. It had fewer headaches. What can be concluded?","The medicine probably caused the change in these people.",["The medicine will help every person in the world.","Nothing, because the groups were random.","Headaches cause people to take medicine."],True,'random groups allow \\emph{cause}, for people like these')
+M("In a random sample of a town's homes, those with more books had children with better marks. Which conclusion is allowed?","In this town, more books and better marks go together.",["Books cause better marks.","Better marks cause parents to buy books.","This is true in every town."],True,'nobody was given books at random')
+M("A machine makes 20,000 screws a day. In a random sample of 400, 6 are bad. About how many bad screws does it make a day?","300",["120","50","1,200"],F(6,400)*20000,'1.5\\%')
+M("A random sample of 90 bees from one hive has a mean mass of 98 mg, with a margin of error of 3 mg. Which is most likely true?","The mean mass of all the bees in the hive is from 95 to 101 mg.",["Every bee in the hive has a mass from 95 to 101 mg.","The mean mass of all bees in the world is 98 mg.","Exactly half of the bees have a mass over 98 mg."],True,'the interval is for the mean, and for this hive')
+M("Two random samples were taken from the same lake. Sample 1 gave a mean fish length of 21 cm with a margin of 4 cm. Sample 2 gave 22 cm with a margin of 1.5 cm. Why might the margins differ?","Sample 2 had more fish.",["Sample 1 had more fish.","Sample 2 was not random.","The fish grew between the samples."],True,'more fish, smaller margin')
+M("A radio host asks listeners to call and say whether they like the host's program. 95\\% say yes. Why can we not trust this for the whole city?","People who call are not a random sample of the city.",["95\\% is too large to be true.","A radio cannot be used in a study.","The question has only two answers."],True,'fans are more likely to listen and to call')
+M("A random sample of 250 of the 1,500 workers in a factory was asked. 40\\% come by train. To whom can this result be applied?","all 1,500 workers of the factory",["all workers in the country","only the 250 workers","all people who use trains"],True,'the sample came from the factory')
+M("An interval for a share is 0.28 to 0.36. What was the share in the sample?","0.32",["0.08","0.04","0.64"],F(28+36,200),'the middle')
+M("Which study can show that a new way of teaching causes better results?","Students are put at random into two groups; one group gets the new way.",["Students choose the way that they like.","One school uses the new way, and another school does not.","Teachers are asked which way is better."],True,'only random groups make the groups alike at the start')
+assert F(24,150)*4000==640
+finish('exams/sat/08-05.tex',85)

@@ -1,0 +1,141 @@
+T Exam Practice
+K 20 questions, 22 minutes. A calculator is allowed.
+P 2
+?? If $5(x-2)=3x+8$, what is $x$?
+*9
+-5
+-$-1$
+-1
+!$5x-10=3x+8$
+= solve(5*(x-2)-3*x-8,x)[0]
+?? Solve $A=\frac12h(b+c)$ for $b$.
+*$b=\frac{2A}{h}-c$
+-$b=\frac{2A-c}{h}$
+-$b=\frac{A}{2h}-c$
+-$b=2Ah-c$
+!Multiply by 2, divide by $h$, then take away $c$.
+?? What is the slope of the line $3x-4y=12$?
+*$\frac34$
+-$-\frac34$
+-$\frac43$
+-3
+!$y=\frac34x-3$
+= Rational(3,4)
+?? Which line is perpendicular to $y=2x+5$ and passes through $(4,1)$?
+*$y=-\frac12x+3$
+-$y=2x-7$
+-$y=-\frac12x+1$
+-$y=-2x+9$
+!Slope $-\frac12$; $1=-2+3$
+= -Rational(1,2)*4+3==1
+?? What is the solution of $-3x+7>19$?
+*$x<-4$
+-$x>-4$
+-$x<4$
+-$x>4$
+!Divide by $-3$: the sign turns.
+= -3*(-5)+7>19 and not -3*(-3)+7>19
+?? Which values of $x$ make $|2x-3|\leq7$ true?
+*$-2\leq x\leq5$
+-$x\leq5$
+-$x\leq-2$ or $x\geq5$
+-$-5\leq x\leq2$
+!$-7\leq2x-3\leq7$
+= [q for q in range(-9,10) if abs(2*q-3)<=7]==list(range(-2,6))
+?? If $2x+y=11$ and $x-y=4$, what is $y$?
+*1
+-5
+-7
+-$-1$
+!Add: $3x=15$, so $x=5$.
+= solve([2*x+y-11,x-y-4],[x,y])[y]
+?? A company charges \$35 a day and \$0.20 a mile for a van. You keep it 2 days and pay \$94. How many miles did you drive?
+*120
+-295
+-470
+-24
+!$70+0.20m=94$
+= (94-70)/.2
+?? A line passes through $(-2,5)$ and $(4,-7)$. Where does it meet the $y$-axis?
+*$(0,1)$
+-$(0,3)$
+-$(0,-2)$
+-$(0,9)$
+!Slope $-2$; $5=-2(-2)+b$
+= 5+2*(-2)==1 and -7+2*4==1
+?? For which $k$ does the system $2x+3y=6$ and $4x+ky=10$ have no solution?
+*6
+-3
+-$-6$
+-5
+!The slopes must be equal: twice $2x+3y$.
+= 2*3
+?? The sum of two numbers is 50. Three times the smaller is 10 more than the larger. What is the smaller?
+*15
+-35
+-20
+-10
+!$3x=(50-x)+10$
+= solve(3*x-60+x,x)[0]
+?? Which point is in the region $y>x-1$ and $y\leq-x+3$?
+*$(0,2)$
+-$(3,1)$
+-$(2,2)$
+-$(4,0)$
+!$2>-1$ and $2\leq3$
+= [q for q in [(0,2),(3,1),(2,2),(4,0)] if q[1]>q[0]-1 and q[1]<=-q[0]+3]==[(0,2)]
+?? What is the sum of the solutions of $|x-6|=10$?
+*12
+-16
+-20
+-$-4$
+!16 and $-4$
+= 16-4
+?? Tickets cost \$8 for adults and \$5 for children. 60 tickets bring in \$378. How many adult tickets were sold?
+*26
+-34
+-30
+-24
+!$8a+5(60-a)=378$
+= solve(8*x+5*(60-x)-378,x)[0]
+?? If $\frac{x}{3}+\frac{x}{4}=14$, what is $x$?
+*24
+-98
+-12
+-2
+!$\frac{7x}{12}=14$
+= solve(x/3+x/4-14,x)[0]
+?? The line $y=mx+4$ passes through $(6,-5)$. What is $m$?
+*$-\frac32$
+-$-\frac16$
+-$\frac32$
+-$-\frac23$
+!$-5=6m+4$
+= Rational(-9,6)
+?? You have \$60. You buy a bag for \$18 and as many \$4 pens as you can. Which inequality shows the number of pens, $p$?
+*$18+4p\leq60$
+-$18+4p\geq60$
+-$22p\leq60$
+-$4+18p\leq60$
+!Money spent is at most 60.
+?? What is the solution set of $4x-2(x+3)=2x-6$?
+*All real numbers
+-No solution
+-$x=0$ only
+-$x=3$ only
+!Both sides are $2x-6$.
+= expand(4*x-2*(x+3)-(2*x-6))==0
+?? The graph of which line rises from left to right and passes below $(0,0)$?
+*$y=2x-3$
+-$y=2x+3$
+-$y=-2x-3$
+-$y=-2x+3$
+!Slope positive; $y$-intercept negative
+?? If $3x+2y=17$ and $x+2y=7$, what is $x+y$?
+*6
+-5
+-10
+-12
+!Subtract: $2x=10$, $x=5$, $y=1$. Or add all: $4x+4y=24$.
+= sum(solve([3*x+2*y-17,x+2*y-7],[x,y]).values())
+/P

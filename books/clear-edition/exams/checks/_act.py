@@ -11,6 +11,8 @@ x,y,z,t,n,k,a,b,c,r,h,w,m,p=symbols('x y z t n k a b c r h w m p',real=True)
 i=I;ceil=ceiling
 N=[0]
 def num(s):
+    q=re.match(r'(\d[\d.,{}]*) [A-Za-z/]+(\$.*\$)?\.?$',s)
+    if q:s=q[1]
     s=s.split('. ')[0] if '. ' in s else s
     s=re.sub(r'\\text\{[^}]*\}|\\?;|\\,|\\ |\^\\circ|\\degree|\\left|\\right|\\!','',s)
     pc='\\%' in s;s=s.replace('\\%','').replace('\\$','').replace('$','').replace('{,}','').replace('\\cdot','*').replace('\\times','*').replace('\\pi','pi')

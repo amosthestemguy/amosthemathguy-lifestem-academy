@@ -1,0 +1,41 @@
+% SAT book only. Loaded with \input from exams/books/sat/openers.tex (after \begin{document}).
+% The SAT has no written answers, so the "How to Use" page takes the same line out as in the CLEP books.
+\let\satfronthead\fronthead\renewcommand{\fronthead}[1]{\csname clepbooktrue\endcsname\satfronthead{#1}}
+\newcommand{\bl}{\underline{\hspace{3.2em}}}
+% a short passage: thin rule on the left
+\newsavebox{\psgbox}
+\newcommand{\psgin}[2]{\setbox\psgbox\vtop{\hsize#1\raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}\linespread{1.02}\selectfont\strut #2\strut\par}{\color{navy!40}\vrule width 1.6pt height\ht\psgbox depth\dp\psgbox}\hspace{6pt}\box\psgbox}
+\newcommand{\psg}[1]{\ifhmode\else\noindent\hspace*{1.9em}\fi\psgin{\dimexpr\linewidth-1.9em-7.6pt\relax}{#1}\par\vspace{2pt}}
+\newcommand{\ask}[1]{\par\hspace*{1.9em}\begin{minipage}{\dimexpr\linewidth-1.9em}\raggedright #1\end{minipage}\par}
+\newcommand{\hd}[1]{{\sffamily\bfseries\footnotesize\color{side}#1}\enspace}
+% four long choices, one under the other
+\newcommand{\optr}[2]{\par\noindent\hangindent=1.35em\hangafter=1\makebox[1.35em][l]{\textsf{#1}}\ignorespaces#2}
+\newcommand{\optsl}[4]{\par\vspace{3pt}\hspace*{1.9em}\begin{minipage}{\dimexpr\linewidth-1.9em}\raggedright\setlength{\parskip}{1.5pt}\linespread{1.05}\selectfont\optr{A}{#1}\optr{B}{#2}\optr{C}{#3}\optr{D}{#4}\end{minipage}}
+% notes for the note-taking questions
+\newcommand{\notes}[1]{\def\item{\par\hangindent=.9em\hangafter=1\makebox[.9em][l]{\textbullet}\ignorespaces}#1}
+% example for reading and writing: \rx{passage, question, choices}{the reason, on the right}
+\newcommand{\rx}[2]{\par\vspace{\exgap}\noindent\begin{minipage}{\linewidth}\refstepcounter{ex}\begin{minipage}[t]{.575\linewidth}{\sffamily\bfseries\footnotesize\color{navy}Example \theex}\raggedright\par\vspace{1pt}\renewcommand{\psg}[1]{\par\vspace{1pt}\noindent\psgin{\dimexpr\linewidth-8pt\relax}{##1}\par\vspace{3pt}}\renewcommand{\ask}[1]{\par ##1\par}\renewcommand{\optsl}[4]{\par\vspace{2pt}{\setlength{\parskip}{1.5pt}\optr{A}{##1}\optr{B}{##2}\optr{C}{##3}\optr{D}{##4}\par}}\renewcommand{\opts}[4]{\par\vspace{2pt}\mbox{\textsf{A}~~##1}\quad\allowbreak\mbox{\textsf{B}~~##2}\quad\allowbreak\mbox{\textsf{C}~~##3}\quad\allowbreak\mbox{\textsf{D}~~##4}\par}#1\end{minipage}\hfill\begin{minipage}[t]{.385\linewidth}\vspace{2pt}\small\color{side}\raggedright\setlength{\parskip}{3.5pt}#2\end{minipage}\end{minipage}\par\vspace{3pt}}
+% one sentence and one reason: \gx{sentence}{reason}
+\newcommand{\gx}[2]{\par\vspace{\exgap}\noindent\begin{minipage}{\linewidth}\refstepcounter{ex}\begin{minipage}[t]{.575\linewidth}\raggedright\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{\sffamily\bfseries\footnotesize\color{navy}\theex.}#1\end{minipage}\hfill\begin{minipage}[t]{.385\linewidth}\small\raggedright\leavevmode\color{side}#2\end{minipage}\end{minipage}\par}
+\newcommand{\no}{\makebox[1.15em][l]{\color{red!70!black}$\boldsymbol{\times}$}}
+\newcommand{\ok}{\makebox[1.15em][l]{\color{green!45!black}$\checkmark$}}
+\newcommand{\hl}[1]{\textbf{\color{orange}#1}}
+\newcommand{\typeans}{ {\footnotesize\sffamily\color{side}(type the answer)}}
+\hyphenation{SAT}
+
+\pgfplotsset{satleg/.style={legend image code/.code={\path[##1](0cm,-.06cm)rectangle(.24cm,.11cm);}}}
+\providecommand{\fs}{\rule[-10pt]{0pt}{27pt}}
+\hyphenation{Inequalities Trigonometry Polynomial}
+% a small heading stays with the lines below it
+\let\satfsub\fsub
+\renewcommand{\fsub}[1]{\ifmmode\else\par\penalty0\vskip 0pt plus 3\baselineskip\penalty-50\vskip 0pt plus -3\baselineskip\fi\Needspace{5\baselineskip}\satfsub{#1}\nopagebreak}
+% the last page: the shared list speaks of college credit, which the SAT does not give, so this book prints its own list
+\let\satbackpart\backpart\def\satnext{What Comes Next}
+\newcommand{\satlist}[1]{\begin{enumerate}[leftmargin=1.6em,itemsep=5pt]
+\item \textbf{Mend the weak spots.} Study again every lesson you missed on the practice tests.
+\item \textbf{Read the official page} for the exam: the date, the calculator, the app and what to bring.
+\item \textbf{Ask each college} whether it asks for the SAT, and by what date. Each college decides.
+\item \textbf{Teach someone.} Explain one lesson each week. You will know it better.
+\end{enumerate}}
+\long\def\satskip#1\end{\satlist}
+\renewcommand{\backpart}[1]{\satbackpart{#1}\def\satnow{#1}\ifx\satnow\satnext\expandafter\satskip\fi}

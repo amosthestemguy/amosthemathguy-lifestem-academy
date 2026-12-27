@@ -1,0 +1,77 @@
+\topic{10.4}{Arcs, Sectors, Radians and Hidden Circle Equations}
+
+\begin{definitions}
+\defn{Arc}{A part of a circle.}{}
+\defn{Sector}{A slice of a circle, like a slice of pie.}{}
+\defn{Central angle}{An angle with its vertex at the center.}{}
+\defn{Inscribed angle}{An angle with its vertex \emph{on} the circle. It is half of the central angle on the same arc.}{}
+\defn{Radian}{A unit for angles. $180^\circ=\pi$ radians.}{}
+\end{definitions}
+
+\key{An arc or a sector is a \emph{fraction} of the circle: $\dfrac{\text{angle}}{360^\circ}=\dfrac{\text{arc length}}{2\pi r}=\dfrac{\text{sector area}}{\pi r^2}$. \; In radians: arc length $=r\theta$, \; sector area $=\frac12r^2\theta$.}
+
+\skill{Arc length and sector area}
+\ex{A circle has radius 12. Find the length of the arc and the area of the sector for a central angle of $150^\circ$.}{
+\fs\frac{150}{360}=\frac5{12} & The fraction of the circle\\
+\tfrac5{12}\cdot2\pi(12)=10\pi & Arc: a part of the circumference\\
+\tfrac5{12}\cdot\pi(12)^2=60\pi & Sector: a part of the area}
+\ex{An arc of length $4\pi$ belongs to a central angle of $80^\circ$. Find the radius.}{
+\fs\frac{80}{360}=\frac{4\pi}{2\pi r} & \\
+\tfrac29=\tfrac2r,\quad r=9 & }
+
+\skill{Radians}
+\ex{Change $135^\circ$ to radians, and $\frac{5\pi}6$ to degrees.}{
+\fs135\cdot\frac{\pi}{180}=\frac{3\pi}4 & To radians: times $\frac{\pi}{180}$\\
+\fs\frac56\cdot180=150^\circ & $\pi$ radians are $180^\circ$.}
+\ex{Find the arc length for $r=10$ and $\theta=\frac{2\pi}5$.}{
+r\theta=10\cdot\tfrac{2\pi}5=4\pi & }
+
+\skill{Angles and tangents}
+\exfig{$O$ is the center. The arc $AB$ is $110^\circ$. Find angles $AOB$ and $ACB$.}{
+AOB=110^\circ & Central angle $=$ arc\\
+ACB=55^\circ & Inscribed angle: half}{
+\begin{tikzpicture}[scale=.95,font=\scriptsize]\draw[navy,thick](0,0)circle(1);\coordinate(A)at(-145:1);\coordinate(B)at(-35:1);\coordinate(C)at(80:1);\draw(0,0)--(A)(0,0)--(B);\draw[orange,thick](A)--(C)--(B);\fill(0,0)circle(1.2pt)node[above]{$O$};\node[below left]at(A){$A$};\node[below right]at(B){$B$};\node[above]at(C){$C$};\end{tikzpicture}}
+\ex{A tangent touches a circle of radius 5 at $T$. $P$ is on the tangent, and $PT=12$. How far is $P$ from the center?}{
+OT\perp PT & A radius meets a tangent at a right angle.\\
+\sqrt{5^2+12^2}=13 & }
+
+\skill{Find the center in $x^2+y^2+\ldots=0$}
+\ex{Find the center and the radius: $x^2+y^2-10x+4y=7$.}{
+(x^2-10x)+(y^2+4y)=7 & Put the $x$ terms together and the $y$ terms together.\\
+(x^2-10x+25)+(y^2+4y+4)=7+25+4 & Half of $-10$ is $-5$: add 25. Half of 4 is 2: add 4. Add them on \emph{both} sides.\\
+(x-5)^2+(y+2)^2=36 & \\
+(5,-2),\quad r=6 & }
+
+\skill{Written like the exam}
+\ex{(Exam style) A sector has area $24\pi$ and a central angle of $\frac{3\pi}4$. What is the radius?}{
+\tfrac12r^2\cdot\tfrac{3\pi}4=24\pi & $\frac12r^2\theta$\\
+r^2=64,\quad r=8 & $24\cdot\frac83$}
+\ex{(Exam style) A circle has center $(4,1)$ and passes through $(7,5)$. Which is its equation?}{
+r^2=(7-4)^2+(5-1)^2=25 & The square of the distance\\
+(x-4)^2+(y-1)^2=25 & }
+
+\world{A garden sprinkler}{potted-plant}{A sprinkler throws water 6 m and turns through $120^\circ$. What area does it water?}{$\frac{120}{360}\cdot\pi\cdot6^2=12\pi\approx37.7$ m$^2$.}
+\storynote{More than 3,500 years ago, scribes in Babylon counted in groups of 60. From them we have 360 degrees in a circle and 60 minutes in an hour.}{Engineers use radians, because the arc is then the radius times the angle.}
+
+\begin{practice}
+\pr{Change $60^\circ$ to radians.}{$\frac{\pi}{3}$}
+\pr{Change $\frac{7\pi}{4}$ radians to degrees.}{315}
+\pr{A circle has radius 9. Find the length of the arc for a central angle of $40^\circ$.}{$2\pi$}
+\pr{A circle has radius 6. Find the area of the sector for a central angle of $90^\circ$.}{$9\pi$}
+\pr{A central angle is $76^\circ$. Find the inscribed angle on the same arc, in degrees.}{38}
+\pr{Find the center of $x^2+y^2-2x+8y=0$.}{$(1,-4)$}
+\pr{Find the radius of $x^2+y^2+6x=16$.}{5}
+\pr{An arc of $5\pi$ lies on a circle of radius 15. What is its central angle?\rule[-5pt]{0pt}{0pt} \opts{$75^\circ$}{$60^\circ$}{$30^\circ$}{$120^\circ$}}{B: $\frac{5\pi}{30\pi}=\frac16$}
+\pr{A sector is $\frac38$ of a circle with radius 4. What is its area?\rule[-5pt]{0pt}{0pt} \opts{$12\pi$}{$\frac32\pi$}{$6\pi$}{$3\pi$}}{C: $\frac38\cdot16\pi$}
+\pr{What is the arc length for $r=8$ and a central angle of $\frac{3\pi}{4}$ radians?\rule[-5pt]{0pt}{0pt} \opts{$12\pi$}{$3\pi$}{$24\pi$}{$6\pi$}}{D: $r\theta$}
+\pr{$AB$ is a diameter of a circle, and $C$ is on the circle. Angle $CAB$ is $35^\circ$. What is angle $ABC$?\rule[-5pt]{0pt}{0pt} \opts{$55^\circ$}{$70^\circ$}{$35^\circ$}{$145^\circ$}}{A: the angle at $C$ is $90^\circ$}
+\pr{$x^2+y^2+12x-2y=12$ is a circle. What is its radius?\rule[-5pt]{0pt}{0pt} \opts{$\sqrt{12}$}{49}{7}{6}}{C: $(x+6)^2+(y-1)^2=49$}
+\pr{Which circle has center $(-3,5)$ and radius 4?\rule[-5pt]{0pt}{0pt} \opts{$(x+3)^2+(y-5)^2=16$}{$(x+3)^2+(y-5)^2=8$}{$(x-3)^2+(y+5)^2=16$}{$(x+3)^2+(y-5)^2=4$}}{A: $x-(-3)=x+3$; $4^2=16$}
+\pr{$P$ is 10 from the center of a circle with radius 6. A tangent from $P$ touches the circle at $T$. How long is $PT$?\rule[-5pt]{0pt}{0pt} \opts{4}{8}{$\sqrt{136}$}{16}}{B: right angle at $T$}
+\pr{The area of a circle is $49\pi$. What is its circumference?\rule[-5pt]{0pt}{0pt} \opts{$49\pi$}{$7\pi$}{$98\pi$}{$14\pi$}}{D: $r=7$}
+\pr{A circle has center $(2,-1)$ and passes through $(2,6)$. Which point is also on it?\rule[-5pt]{0pt}{0pt} \opts{$(8,0)$}{$(9,-1)$}{$(7,-1)$}{$(2,-7)$}}{B: $r=7$}
+\pr{A sector with a central angle of $45^\circ$ has area $2\pi$. What is the radius?\rule[-5pt]{0pt}{0pt} \opts{2}{16}{4}{8}}{C: the whole circle has area $16\pi$}
+\pr{The hand of a clock is 10 cm long. How far, in cm, does its tip move in 24 minutes, if it goes around once in 60 minutes?\rule[-5pt]{0pt}{0pt} \opts{$20\pi$}{$40\pi$}{$4\pi$}{$8\pi$}}{D: $\frac25$ of $20\pi$}
+\pr{$x^2+y^2-6x-8y+k=0$ is a circle with radius 2. What is $k$?\rule[-5pt]{0pt}{0pt} \opts{21}{29}{25}{$-21$}}{A: $25-k=4$}
+\pr{In a circle, a central angle of $\frac{\pi}{3}$ belongs to an arc of length 7. What is the circumference?\rule[-5pt]{0pt}{0pt} \opts{14}{$7\pi$}{21}{42}}{D: $\frac\pi3$ is $\frac16$ of $2\pi$}
+\end{practice}

@@ -1,0 +1,87 @@
+\input{exams/act/act.sty}
+\topic{7.4}{Graphs of Quadratics and Polynomials}
+\begin{definitions}
+\defn{Zero (root)}{A value of $x$ that makes $y=0$. The graph crosses or touches the $x$-axis there.}{}
+\defn{Vertex}{The highest or lowest point of a parabola.}{}
+\defn{Factor form}{$y=a(x-r)(x-s)$. It shows the zeros $r$ and $s$.}{}
+\defn{Vertex form}{$y=a(x-h)^2+k$. It shows the vertex $(h,k)$.}{}
+\defn{Degree}{The highest power of $x$ in a polynomial.}{}
+\end{definitions}
+\key{If $x-r$ is a factor, then $r$ is a zero. The sign changes: $(x-3)$ gives 3, and $(x+3)$ gives $-3$.}
+
+\skill{From factors to zeros, and back}
+\ex{Find the zeros of $y=x^2-2x-15$.}{
+x^2-2x-15=0 & On the $x$-axis, $y=0$.\\
+(x-5)(x+3)=0 & Two numbers with product $-15$ and sum $-2$: $-5$ and 3\\
+x=5\text{ or }x=-3 & One factor must be 0.}
+
+\ex{The zeros of a quadratic are $-2$ and 6, and $a=1$. Write it as $y=x^2+bx+c$.}{
+y=(x+2)(x-6) & Zero $-2$ gives $x+2$. Zero 6 gives $x-6$.\\
+y=x^2-4x-12 & Multiply out.}
+
+\ex{Find all zeros of $y=x^3-9x$.}{
+x(x^2-9)=x(x-3)(x+3) & Take out the common $x$ first.\\
+x=0,\ 3,\ -3 & A cubic can have up to 3 zeros.}
+
+\skill{The vertex}
+\key{From $y=ax^2+bx+c$: the vertex has $x=-\dfrac{b}{2a}$. It is halfway between the zeros. If $a>0$ the vertex is the lowest point. If $a<0$ it is the highest.}
+\exfig{Find the vertex of $y=x^2-4x+1$.}{
+\fs x=-\frac{-4}{2(1)}=2 & $a=1$, $b=-4$\\
+y=4-8+1=-3 & Put 2 in place of $x$.\\
+(2,-3) & The lowest point, because $a>0$}{ \begin{tikzpicture}\begin{axis}[ctc,width=5.4cm,height=4.6cm,xmin=-1.5,xmax=5.5,ymin=-4,ymax=4.5,xtick={2,4},ytick={-3,3}]\addplot[domain=-.65:4.65]{x^2-4*x+1};\addplot[only marks,orange] coordinates{(2,-3)};\end{axis}\end{tikzpicture}}
+
+\ex{A ball's height after $t$ seconds is $h=-16t^2+48t+4$ feet. How high does it go?}{
+\fs t=-\frac{48}{2(-16)}=1.5 & The time of the highest point\\
+h=-16(2.25)+48(1.5)+4=40\text{ ft} & The question asks for the height, not the time.}
+
+\ex{What is the vertex of $y=-2(x+1)^2+7$?}{
+(-1,7) & Vertex form: $h=-1$ (the sign changes) and $k=7$.}
+
+\skill{Read a graph}
+\exfig{Write the equation of this parabola.}{
+y=a(x+1)(x-3) & Zeros: $-1$ and 3\\
+-6=a(1)(-3) & It passes through $(0,-6)$.\\
+a=2 & \\
+y=2(x+1)(x-3) & }{ \begin{tikzpicture}\begin{axis}[ctc,width=5.4cm,height=5cm,xmin=-2.5,xmax=4.5,ymin=-9,ymax=5,xtick={-1,3},ytick={-6}]\addplot[domain=-1.75:3.75]{2*(x+1)*(x-3)};\addplot[only marks,orange] coordinates{(-1,0)(3,0)(0,-6)};\end{axis}\end{tikzpicture}}
+
+\exfig{What do we know about the degree of this polynomial?}{
+\text{zeros: }-2,\ 0,\ 2 & It crosses three times, so the degree is at least 3.\\
+\text{left end down, right end up} & Opposite ends: the degree is odd, and $a>0$.}{ \begin{tikzpicture}\begin{axis}[ctc,width=5.4cm,height=4.6cm,xmin=-3,xmax=3,ymin=-5,ymax=5,xtick={-2,2},ytick=\empty]\addplot[domain=-2.4:2.4]{x^3-4*x};\end{axis}\end{tikzpicture}}
+
+\ex{Where does $y=(x-1)^2(x+4)$ touch the $x$-axis, and where does it cross?}{
+\text{touches at }1 & A squared factor: it touches and turns back.\\
+\text{crosses at }-4 & A single factor: it crosses.}
+
+\skill{Written like the exam}
+\ex{If $x=4$ is a solution of $x^2+kx-8=0$, what is the other solution?\par A~~$-4$\quad B~~$-2$\quad C~~2\quad D~~8}{
+16+4k-8=0 \;\longrightarrow\; k=-2 & A solution makes the equation true. Put 4 in.\\
+x^2-2x-8=(x-4)(x+2) & Factor.\\
+x=-2 & \textbf{B}. Shortcut: the two solutions have product $-8$.}
+
+\world{The Gateway Arch, St. Louis}{bridge-at-night}{A small model of an arch follows $y=-0.5x^2+4x$, in feet. How wide is it at the ground, and how high?}{$-0.5x(x-8)=0$, so it touches the ground at 0 and 8: 8 feet wide. At $x=4$, $y=-8+16=8$ feet high. (The real arch has a different curve, but it is also as wide as it is high: 630 feet.)}
+\storynote{About 1600, Galileo rolled balls down ramps and studied how they fall. He showed that a thrown ball follows a parabola when the air does not slow it.}{Satellite dishes and car headlights are parabolas. They gather light at one point.}
+\begin{practice}[2]
+\pr{Find the zeros of $y=x^2-7x+12$.}{3 and 4}
+\pr{Find the zeros of $y=2x^2+5x-3$.}{$\frac12$ and $-3$}
+\pr{Find the zeros of $y=x^3-4x^2$.}{0 and 4}
+\pr{Find the vertex of $y=x^2+6x+5$.}{$(-3,-4)$}
+\pr{Find the vertex of $y=(x-5)^2-2$.}{$(5,-2)$}
+\pr{Is the vertex of $y=3-x^2$ the highest or the lowest point?}{The highest: $a<0$}
+\pr{Find the greatest value of $y=-x^2+8x-7$.}{9}
+\pr{Write a quadratic with zeros $-1$ and 8 and $a=1$, multiplied out.}{$x^2-7x-8$}
+\pr{The zeros of a parabola are $-4$ and 10. Find the $x$-value of its vertex.}{3}
+\pr{Where does $y=x^2-3x-10$ meet the $y$-axis?}{$(0,-10)$}
+\pr{A quadratic has $a=3$ and zeros 1 and 2. Find $y$ when $x=4$.}{18}
+\pr{What is the greatest number of zeros that a polynomial of degree 5 can have?}{5}
+\pr{Which equation has solutions $x=\frac23$ and $x=-5$?\optst{$(2x-3)(x+5)=0$}{$(3x+2)(x-5)=0$}{$(x-2)(3x+5)=0$}{$(3x-2)(x+5)=0$}}{D: $3x-2=0$ gives $\frac23$.}
+\pr{What is the sum of the solutions of $x^2-9x+14=0$?\rule[-5pt]{0pt}{0pt} \opts{9}{5}{14}{$-9$}}{A: $2+7$}
+\pr{The height of a rocket is $h=-5t^2+30t$ meters after $t$ seconds. For how many seconds is it in the air?\rule[-5pt]{0pt}{0pt} \opts{45}{3}{6}{30}}{C: $-5t(t-6)=0$. At 3 seconds it is at the top.}
+\pr{Which equation has this graph?\par\centerline{\begin{tikzpicture}\begin{axis}[ctc,width=5cm,height=4.2cm,xmin=-4,xmax=3,ymin=-3,ymax=6,xtick={-3,1},ytick={3}]\addplot[domain=-3.6:1.6]{-(x+3)*(x-1)};\end{axis}\end{tikzpicture}}\optst{$y=(x+3)(x-1)$}{$y=-(x+3)(x-1)$}{$y=(x-3)(x+1)$}{$y=-(x-3)(x+1)$}}{B: Zeros $-3$ and 1; it opens down; it passes through $(0,3)$.}
+\pr{What is the least value of $f(x)=x^2-10x+30$?\rule[-5pt]{0pt}{0pt} \opts{30}{$-5$}{25}{5}}{D: $f(5)=25-50+30$}
+\pr{For which $k$ does $x^2+6x+k=0$ have exactly one real solution?\rule[-5pt]{0pt}{0pt} \opts{9}{3}{6}{36}}{A: $6^2-4k=0$}
+\pr{A polynomial has zeros $-3$, 0 and 5 only, each one time. Which could it be?\optst{$x(x-3)(x+5)$}{$x(x+3)(x-5)$}{$(x+3)(x-5)$}{$x^2(x+3)(x-5)$}}{B: Three factors, one for each zero}
+\pr{The parabola $y=(x-2)^2+3$ is moved 5 units left. What is the new vertex?\rule[-5pt]{0pt}{0pt} \opts{$(2,-2)$}{$(7,3)$}{$(-3,3)$}{$(-3,-2)$}}{C: $2-5=-3$. The height stays the same.}
+\pr{How many times does $y=x^2+4$ cross the $x$-axis?\rule[-5pt]{0pt}{0pt} \opts{4}{1}{2}{0}}{D: $x^2=-4$ has no real solution.}
+\pr{A farmer has 60 m of fence for three sides of a yard. The fourth side is a wall. What is the greatest area, in square meters?\rule[-5pt]{0pt}{0pt} \opts{400}{225}{450}{900}}{C: $A=w(60-2w)$ has its top at $w=15$: $15\times30$.}
+\end{practice}
+

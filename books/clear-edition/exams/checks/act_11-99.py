@@ -17,9 +17,9 @@ T('56',lambda A:(comb(8,3)),['336', '24', '512'])
 T('1, 5, 9, 13',lambda A:(pstdev([1,5,9,13])>max(pstdev([6,7,7,8]),pstdev([11,12,13,14]))),['7, 7, 7, 7', '6, 7, 7, 8', '11, 12, 13, 14'])
 # A line of best fit is $y=4.2x+31$, where $x$ is hours of study and $y$ is a mark. Which mark does it predict for 10 hours?
 T('73',lambda A:(42+31),['35.2', '46.2', '352'])
-# \centerline{\begin{tabular}{r|cc}&Pass&Fail\\\hline Course A&36&4\\Course B&45&15\end{tabular}}\par Given that a student is in Course B, what is the p
+# Given that a student is in Course B, what is the probability that the student passed?\par\centerline{\begin{tabular}{r|cc}&Pass&Fail\\\hline Course A&
 T('$\\frac34$',lambda A:(Rational(45,60)),['$\\frac{5}{9}$', '$\\frac{9}{20}$', '$\\frac{81}{100}$'])
-# \centerline{\begin{tabular}{r|cc}&Pass&Fail\\\hline Course A&36&4\\Course B&45&15\end{tabular}}\par Given that a student passed, what is the probabili
+# Given that a student passed, what is the probability that the student is in Course A?\par\centerline{\begin{tabular}{r|cc}&Pass&Fail\\\hline Course A&
 T('$\\frac49$',lambda A:(Rational(36,81)),['$\\frac{9}{10}$', '$\\frac{9}{25}$', '$\\frac45$'])
 # The probability of rain is 0.2 on Saturday and 0.5 on Sunday, independently. What is the probability of no rain on both days?
 T('0.4',lambda A:(.8*.5),['0.1', '0.3', '0.6'])
@@ -29,7 +29,7 @@ T('It does not change.',lambda A:(abs(pstdev([1,5,9])-pstdev([11,15,19]))<1e-9),
 T('3.5',lambda A:(.3*5+.1*20),['8.3', '25', '2.5'])
 # In a random sample of 90 trees, 18 are ill. There are 2{,}500 trees in the forest. About how many are ill?
 T('500',lambda A:(18/90*2500),['450', '200', '1{,}250'])
-# A password has 2 letters and then 2 digits. Letters and digits may repeat. How many are possible? (26 letters, 10 digits)
+# A password has 2 letters and then 2 digits. Letters and digits may repeat. How many are possible?
 T('67{,}600',lambda A:(26**2*100),['65{,}000', '72', '6{,}760'])
 # A class has a mean of 72 for 20 students. One more student gets 93. What is the new mean?
 T('73',lambda A:((1440+93)/21),['82.5', '72', '76.65'])

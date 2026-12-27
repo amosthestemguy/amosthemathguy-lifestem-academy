@@ -1,0 +1,151 @@
+T 11.7 Surveys, Experiments, and Expected Value
+D Population: The whole group you want to know about.
+D Sample: The part of the group that you really ask or measure.
+D Random sample: A sample in which every member of the population has the same chance.
+D Biased: A sample is biased when it leans to one side, so it does not stand for the whole group.
+D Expected value: The mean result over a very large number of tries.
+K A random sample lets you speak about the whole population. An experiment with groups made by chance lets you speak about a cause. Without them, you cannot.
+
+S Is the sample fair?
+@w A town wants to know if people like the new park. It asks 50 people who are in the park on Sunday. Is the sample fair?
+Population: everybody in the town || Who do we want to know about?
+Sample: people already in the park || Who was asked?
+\textbf{Biased} || People who dislike the park are not there. They have no chance to be asked.
+
+@w How can the town choose a fair sample of 50?
+Take the list of all people in the town. || Everybody must have a chance.
+Let a computer pick 50 names at random. || Then no person or group is favored.
+
+@w A radio host says, "Call us: should the tax go up?" 900 people call. Is it better than a random sample of 100?
+\textbf{No} || Only people with strong feelings call. A large biased sample is still biased.
+
+S From the sample to the whole
+@m In a random sample of 80 students, 28 ride a bike to school. The school has 1,200 students. About how many ride a bike?
+\frac{28}{80}=0.35 || The share in the sample
+0.35\times 1200=420 || Use the same share for the whole school.
+= 28/80*1200==420
+
+@m A worker catches 60 fish, marks them and lets them go. Later she catches 50, and 4 have marks. About how many fish are in the lake?
+\frac{4}{50}=\frac{60}{N} || Marked fish in the sample = marked fish in the lake
+N=\frac{60\cdot 50}{4}=750 || 
+= 60*50/4==750
+
+S Can we say "cause"?
+@w People who own more books live longer. Do books cause a longer life?
+Nobody was given books by chance. || This is only a look at people as they are: an \emph{observational study}.
+\textbf{We cannot say.} || Richer people may buy more books \emph{and} see more doctors.
+
+@w 100 patients are put into two groups by chance. One gets the new cream. The other gets a plain cream that looks the same. The first group heals faster. Can we say "cause"?
+Groups made by chance || The groups are alike at the start.
+Only the cream is different. || The plain cream is the \emph{control}.
+\textbf{Yes} || A real experiment can show a cause.
+
+S Expected value
+K Multiply each result by its probability. Then add.
+@m A spinner gives 0, 5 or 10 points with probabilities 0.5, 0.3 and 0.2. Find the expected value.
+0(0.5)+5(0.3)+10(0.2) || Each result times its probability
+0+1.5+2=3.5\text{ points} || You never get 3.5 on one spin. It is the mean over many spins.
+= abs(5*.3+10*.2-3.5)<1e-9
+
+@m A store expects 0, 1 or 2 broken cups in a box, with probabilities 0.80, 0.15 and 0.05. How many broken cups should it expect in 400 boxes?
+0(0.80)+1(0.15)+2(0.05)=0.25 || Expected number in one box
+400\times 0.25=100 || Times the number of boxes
+= abs(400*.25-100)<1e-9
+
+@m A game costs nothing. You win 12 points with probability $\frac14$ and lose 3 points if you do not. Find the expected value.
+12\cdot\frac14+(-3)\cdot\frac34=3-\frac94=\frac34 || The other probability is $1-\frac14=\frac34$. A loss is negative.
+= 12*Rational(1,4)-3*Rational(3,4)==Rational(3,4)
+
+S Written like the exam
+@w A school wants to know how much its students read. Which way gives the most useful sample?\par A~~Ask every student in the library at noon.\quad B~~Ask the 30 members of the book club.\quad C~~Ask 60 names picked at random from the list of all students.\quad D~~Put a form online and wait for answers.
+A and B ask people who like books. || Biased toward readers
+D: people choose themselves. || Only some will answer.
+\textbf{C} || Every student has the same chance.
+
+\world{A street count in Mexico City}{bus}{In a random sample of 500 bus riders, 215 pay with a card. About 40,000 people ride the line each day. About how many pay with a card?}{$\frac{215}{500}=0.43$, and $0.43\times40{,}000=17{,}200$ riders.}
+\storynote{In 1936 a magazine in the United States asked for votes on more than two million cards and named the wrong next president. Its lists had too many rich people. A smaller, better chosen sample got it right.}{Factories test a random sample from each batch, because testing every egg or match would break them all.}
+P 1
+Q Population or sample? \emph{A nurse tests 5 mL of blood to learn about all the blood.} The 5 mL is the \dots => Sample
+Q Fair or biased? \emph{To learn what the city eats, we ask people at a fish market.} => Biased toward people who buy fish
+Q Fair or biased? \emph{A computer picks 200 names from the list of all voters.} => Fair
+Q In a random sample of 40 lamps, 3 do not work. About how many of 2{,}000 lamps do not work? => 150
+= 3/40*2000
+Q 45 birds are marked. Later 60 are caught, and 9 have marks. About how many birds are there? => 300
+= 45*60/9
+Q A result is 4 with probability 0.6 and 9 with probability 0.4. Find the expected value. => 6
+= 4*.6+9*.4
+Q A number cube has faces 1 to 6. Find the expected value of one roll. => 3.5
+= mean([1,2,3,4,5,6])
+Q A machine makes 0, 1 or 2 mistakes with probabilities 0.7, 0.2 and 0.1. Find the expected number of mistakes. => 0.4
+= .2+.2
+Q Study or experiment? \emph{We ask 300 people how much they sleep and test their memory.} => Observational study
+Q Study or experiment? \emph{We put 300 people into two groups by chance and change the sleep of one.} => Experiment
+Q What is the group called that does not get the new treatment? => The control group
+Q In a random sample, 62\% like a plan. The town has 15{,}000 people. About how many like it? => 9{,}300
+= .62*15000
+?? A gym asks its members, "How often do you exercise?" It says, "Adults in this city exercise 3 times a week." What is the main problem?
+*Gym members do not stand for all adults.
+-The question has a number in it.
+-The gym should ask only new members.
+-A sample can never tell about a city.
+!People in a gym exercise more than others.
+?? In a random sample of 150 voters, 63 support a new road. There are 20{,}000 voters. Which is the best estimate of the number who support it?
+*8{,}400
+-6{,}300
+-12{,}600
+-9{,}450
+!42\% of 20,000
+= 63/150*20000
+?? Children who eat breakfast get higher marks in a survey of 5{,}000 children. Which conclusion is right?
+*Breakfast and higher marks go together, but the survey does not show a cause.
+-Breakfast causes higher marks.
+-Higher marks cause children to eat breakfast.
+-The survey is too small to show anything.
+!No groups were made by chance.
+?? A ticket wins \$20 with probability 0.05, \$5 with probability 0.10, and nothing if not. What is the expected win for one ticket?
+*\$1.50
+-\$12.50
+-\$25.00
+-\$3.75
+!$1.00+0.50$
+= 20*.05+5*.1
+?? Which sample is random?
+*Every member gets a number, and a computer picks 25 numbers.
+-The first 25 members who come in
+-The 25 members who live nearest
+-25 members who offer to help
+!Only here does each member have the same chance.
+?? A farmer wants to test if a new food makes hens lay more eggs. What should he do with his 60 hens?
+*Split them by chance into two groups, and change only the food of one group.
+-Give the new food to all 60 and count the eggs.
+-Give the new food to the 30 largest hens.
+-Ask other farmers what they think.
+!A control group, made by chance
+?? The expected number of points for one shot is 1.2. About how many points should a player expect from 50 shots?
+*60
+-51.2
+-42
+-120
+!$50\times1.2$
+= 50*1.2
+?? $X$ is 1, 2 or 3. $P(1)=0.2$ and $P(2)=0.5$. What is the expected value of $X$?
+*2.1
+-2
+-1.2
+-3
+!$P(3)=0.3$: $0.2+1.0+0.9$
+= .2+1+.9
+?? A lake has 120 marked fish. In a random catch of 80 fish, 6 are marked. Which is the best estimate of the number of fish in the lake?
+*1{,}600
+-720
+-960
+-9{,}600
+!$\frac{6}{80}=\frac{120}{N}$
+= 120*80/6
+?? Two polls ask about the same vote. Poll 1 has a random sample of 400. Poll 2 has 9{,}000 people who sent in a form from a newspaper. Which is better, and why?
+*Poll 1, because its people were chosen by chance
+-Poll 2, because it has more people
+-Poll 1, because small samples are always better
+-Poll 2, because its people wanted to answer
+!Chance is more important than size.
+/P

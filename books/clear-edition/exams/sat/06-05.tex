@@ -1,0 +1,78 @@
+\topic{6.5}{Exponential Growth and Decay}
+
+\begin{definitions}
+\defn{Exponential function}{$f(x)=a\cdot b^x$, with $b>0$ and $b\ne1$. Each step in $x$ \emph{multiplies} by $b$.}{}
+\defn{Growth factor}{The number $b$. If $b>1$, the amount grows. If $0<b<1$, it falls (decay).}{}
+\defn{Initial value}{The value $a$, when $x=0$.}{}
+\end{definitions}
+
+\key{Growth of $r$ percent: multiply by $1+\dfrac{r}{100}$. \quad Loss of $r$ percent: multiply by $1-\dfrac r{100}$.\\
+\textbf{Linear}: adds the same \emph{amount} each time. \quad \textbf{Exponential}: multiplies by the same \emph{number} each time.}
+
+\skill{Write the function}
+\ex{A town has 5,000 people and grows 4\% each year. Write its size after $t$ years.}{
+b=1+0.04=1.04 & Each year it keeps 100\% and adds 4\%.\\
+P=5{,}000(1.04)^t & Start 5,000}
+\ex{A machine costs \$8,000 and loses 15\% of its value each year. What is it worth after 2 years?}{
+b=1-0.15=0.85 & 85\% is left each year.\\
+8{,}000(0.85)^2=5{,}780 & \$5,780. (Not 30\% less: the second 15\% is of a smaller number.)}
+\ex{What does each number mean in $N=250(3)^t$, where $t$ is in days?}{
+250 & at the start\\
+3 & It becomes 3 times as large each day.}
+
+\skill{Doubling and halving}
+\ex{Cells double every 5 hours. At the start there are 200. How many are there after $h$ hours? After 20 hours?}{
+N=200\cdot2^{h/5} & $\frac h5$ counts the doublings.\\
+200\cdot2^4=3{,}200 & 20 hours is 4 doublings.}
+\ex{A medicine has 80 mg in the blood. Half is gone every 6 hours. How much is left after 18 hours?}{
+18\div6=3 & Three halvings\\
+80\left(\tfrac12\right)^3=10\text{ mg} & }
+
+\skill{From a table or two points}
+\ex{Linear or exponential? $x$: 0, 1, 2, 3. \; $y$: 5, 15, 45, 135.}{
+15-5=10,\ 45-15=30 & Not the same amount\\
+\fs\frac{15}{5}=3,\ \frac{45}{15}=3 & The same factor: exponential\\
+y=5\cdot3^x & }
+\ex{$f(x)=a\cdot b^x$, $f(0)=6$ and $f(2)=54$. Find $f(x)$. ($b>0$)}{
+a=6 & $b^0=1$\\
+6b^2=54,\quad b=3 & $b^2=9$\\
+f(x)=6\cdot3^x & }
+
+\skill{Change the time step}
+\ex{$V=900(1.21)^t$, with $t$ in years. By what percent does $V$ grow each \emph{half} year?}{
+1.21^{1/2}=1.1 & Half a year: the square root\\
+10\% & Because $1.1\cdot1.1=1.21$}
+
+\skill{Written like the exam}
+\ex{(Exam style) $f(t)=64(0.75)^t$. Which is true: $f$ falls by 75\% or by 25\% each time $t$ grows by 1?}{
+1-0.75=0.25 & 75\% is what is \emph{left}.\\
+25\% & }
+\ex{(Exam style) The graph of $y=2^x+5$: what is its $y$-intercept, and which value does $y$ never reach?}{
+y(0)=1+5=6 & $2^0=1$, not 0\\
+y>5 & $2^x$ is always positive, so $y$ never reaches 5.}
+
+\world{Savings}{money-bag}{You put \$1,000 in a bank at 5\% a year. Your friend puts \$1,000 in a box and adds \$50 each year. Who has more after 10 years?}{You: $1{,}000(1.05)^{10}\approx\$1{,}629$. Your friend: \$1,500. The first grows by a percent, the second by an amount.}
+\storynote{In the 1600s Jacob Bernoulli of Switzerland asked what happens when interest is added more and more often. His question led to the number $e\approx2.718$.}{Populations, medicines and loans are described by exponential functions.}
+
+\begin{practice}
+\pr{Growth of 7\% each year: what is the growth factor?}{1.07}
+\pr{A loss of 12\% each year: what is the factor?}{0.88}
+\pr{$f(x)=4\cdot3^x$. Find $f(2)$.}{36}
+\pr{$f(x)=80\left(\frac12\right)^x$. Find $f(4)$.}{5}
+\pr{Write the function: start 30, doubles each day, after $t$ days.}{$y=30\cdot2^t$}
+\pr{Linear or exponential? \$20 is added each month.}{linear}
+\pr{Linear or exponential? 2\% is lost each month.}{exponential}
+\pr{$f(x)=a\cdot b^x$, $f(0)=7$ and $f(1)=35$. Find $b$.}{5}
+\pr{A pond has 600 fish and loses 10\% each year. Which gives the number after $t$ years?\rule[-5pt]{0pt}{0pt} \opts{$600(0.9)^t$}{$600(0.1)^t$}{$600(1.1)^t$}{$600-0.1t$}}{A: 90\% stay}
+\pr{$P=1{,}500(1.03)^t$ is the size of a town after $t$ years. By what percent does it grow each year?\rule[-5pt]{0pt}{0pt} \opts{30\%}{103\%}{3\%}{1.03\%}}{C: $1.03=1+0.03$}
+\pr{A sample of 160 g loses half of its mass every 8 days. How many grams are left after 32 days?\rule[-5pt]{0pt}{0pt} \opts{20}{10}{40}{5}}{B: 4 halvings}
+\pr{$x$: 0, 1, 2. $y$: 8, 12, 18. Which equation fits?\rule[-5pt]{0pt}{0pt} \opts{$y=12(1.5)^x$}{$y=8+4x$}{$y=8(4)^x$}{$y=8(1.5)^x$}}{D: $\frac{12}8=\frac{18}{12}=1.5$}
+\pr{Bacteria triple every 4 hours. There are 50 at the start. Which gives the number after $h$ hours?\rule[-5pt]{0pt}{0pt} \opts{$50\cdot3^{h/4}$}{$50\cdot3^{4h}$}{$50\cdot4^{h/3}$}{$150\cdot h$}}{A: $\frac h4$ counts the steps}
+\pr{What is the $y$-intercept of $y=5\cdot2^x-3$?\rule[-5pt]{0pt}{0pt} \opts{$-3$}{5}{2}{7}}{C: $5\cdot1-3$}
+\pr{$f(x)=a\cdot b^x$ with $b>0$, $f(1)=6$ and $f(3)=24$. What is $a$?\rule[-5pt]{0pt}{0pt} \opts{4}{2}{6}{3}}{D: $b^2=4$, $b=2$}
+\pr{A price rises 20\% in one year and 20\% in the next. By what percent has it risen in all?\rule[-5pt]{0pt}{0pt} \opts{20\%}{44\%}{144\%}{40\%}}{B: $1.2^2=1.44$}
+\pr{$N=300(1.44)^t$, with $t$ in years. Which form shows the growth for each half year?\rule[-5pt]{0pt}{0pt} \opts{$300(1.2)^{2t}$}{$300(0.72)^{2t}$}{$300(1.2)^{t/2}$}{$600(1.2)^t$}}{A: $1.44=1.2^2$}
+\pr{Which describes an exponential function?\rule[-5pt]{0pt}{0pt} \optsl{a candle loses 1 cm every hour}{the number of cells doubles every hour}{a car goes 60 km every hour}{a tank gains 5 L every minute}}{B: it multiplies; the others add or take away}
+\pr{$g(x)=9\left(\frac13\right)^x$. For which $x$ is $g(x)=\frac19$?\rule[-5pt]{0pt}{0pt} \opts{3}{$-4$}{4}{2}}{C: $3^{2-x}=3^{-2}$}
+\pr{A car is worth \$20,000 and loses \$1,500 a year. A van is worth \$20,000 and loses 10\% a year. Which is worth more after 2 years?\rule[-5pt]{0pt}{0pt} \opts{the car, by \$1,000}{the van, by \$800}{they are equal}{the car, by \$800}}{D: \$17,000 and \$16,200}
+\end{practice}

@@ -17,7 +17,7 @@ T('6.7',r'$\dint\sec^2(4x)\,dx=$\tall',r'\frac14\tan(4x)+C',[r'4\tan(4x)+C',r'\t
 T('6.8',r'$\dint_1^4\dfrac{x+1}{\sqrt x}\,dx=$\tall',Q(20,3),[r'\frac{14}{3}','4',r'\frac{32}{3}',r'\frac83'],J((x+1)/sqrt(x),1,4))
 T('6.8',r"$f'(x)=6x^2-4$ and $f(1)=3$. Then $f(2)$ is",13,['10','16','20','7'],3+J(6*x**2-4,1,2))
 T('6.9',r'$\dint_0^2x\,e^{x^2}\,dx=$\tall',r'\frac12(e^4-1)',['e^4-1',r'\frac12e^4','2(e^4-1)',r'\frac12(e^2-1)'],J(x*exp(x**2),0,2))
-T('6.9',r'With $u=1+\cos x$, the integral $\dint_0^{\pi/2}\dfrac{\sin x}{1+\cos x}\,dx$ becomes\tall',r'\dint_1^2\frac{du}{u}',[r'\dint_0^{\pi/2}\frac{du}{u}',r'-\dint_1^2\frac{du}{u}',r'\dint_0^1\frac{du}{u}',r'\dint_2^1\frac{du}{u}'],J(sin(x)/(1+cos(x)),0,pi/2).equals(log(2)))
+T('6.9',r'With $u=1+\cos x$, the integral $\dint_0^{\pi/2}\dfrac{\sin x}{1+\cos x}\,dx$ becomes\tall',r'\dint_1^2\frac{du}{u}',[r'\dint_0^{\pi/2}\frac{du}{u}',r'-\dint_1^2\frac{du}{u}',r'\dint_0^1\frac{du}{u}',r'\dint_1^2\frac{du}{1+u}'],J(sin(x)/(1+cos(x)),0,pi/2).equals(log(2)))
 T('6.10',r'$\dint\dfrac{dx}{x^2+6x+10}=$\tall',r'\arctan(x+3)+C',[r'\ln(x^2+6x+10)+C',r'\arctan(x)+3+C',r'\frac{1}{2x+6}+C'],AD(1/(x**2+6*x+10)))
 T('6.8',r"\calc $f'(x)=\sin(x^2)$ and $f(1)=2$. Then $f(3)$ is about",F(2+NI(sin(x**2),1,3),'',3),[F(NI(sin(x**2),1,3),'',3),'2.412',F(2+NI(sin(x**2),0,3),'',3),'1.537'],2+NI(sin(x**2),1,3))
 T('6.6',r"\calc $g(x)=\dint_0^x(\ln(t+1)-1)\,dt$. For $x>0$, $g$ has a relative minimum at\tall",F(e-1,'',3),['2.718','1.000','3.922','0.718'],e-1)

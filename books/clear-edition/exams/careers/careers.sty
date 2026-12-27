@@ -1,0 +1,50 @@
+% Career book: the exams look, plus career pages. Used only by exams/careers and exams/books/career-prep.
+\ProvidesPackage{exams/careers/careers}
+\hyphenation{Service}
+\RequirePackage{exams/exams}
+\renewcommand{\brandhead}{STEM EXCELLENCE}
+\setlength{\headwidth}{\textwidth}\AtBeginDocument{\setlength{\headwidth}{\textwidth}\renewcommand{\fs}{\rule[-13pt]{0pt}{33pt}}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{M}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcommand{\lab}[1]{\par\vspace{7pt}{\sffamily\bfseries\color{orange}\strut #1\par}\nobreak\vspace{0pt}}
+% a page with a title that writes nothing in the answers
+\newcommand{\cpage}[2]{\clearpage\renewcommand{\topicname}{#1\quad #2}\setcounter{ex}{0}\setcounter{pr}{0}\phantomsection\addcontentsline{toc}{subsection}{\if\relax\detokenize{#1}\relax\else#1\quad\fi #2}{\sffamily\bfseries\LARGE\color{navy}\raggedright\if\relax\detokenize{#1}\relax\else{\color{orange}#1}\enspace\fi #2\par}\vspace{3pt}{\color{navy}\hrule height 1.2pt}\vspace{8pt}}
+% every chapter opens on a right-hand page; an empty left page becomes a page for notes
+\newcommand{\notespage}{\thispagestyle{fancy}\renewcommand{\topicname}{My notes}{\sffamily\bfseries\LARGE\color{navy}My Notes and Questions\par}\vspace{3pt}{\color{navy}\hrule height 1.2pt}\vspace{8pt}Write what surprised you. Write a question for a parent, a teacher or a worker.\par\vspace{16pt}\foreach \i in {1,...,17}{\noindent{\color{rulec}\rule{\linewidth}{.6pt}}\par\vspace{16pt}}\clearpage}
+\newcommand{\oddstart}{\clearpage\ifodd\value{page}\else\notespage\fi}
+% ---- chapter opener: \famop{n}{title}{question}{around the world}{cells} ; \cell{icon}{name}{problem}
+\newcommand{\cell}[3]{\rule[-26pt]{0pt}{58pt}\begin{minipage}[c]{1.15cm}\icon[1.05cm]{#1}\end{minipage}\hspace{6pt}\begin{minipage}[c]{\dimexpr\linewidth-1.15cm-8pt}\raggedright{\sffamily\bfseries\color{navy}#2\par}\vspace{1pt}{\small #3\par}\end{minipage}}
+\newcommand{\famop}[5]{\oddstart\expandafter\gdef\csname op@#1\endcsname{\oprow{The big question}{#3}\oprow{A story from history}{#4}\par\vspace{15pt}{\sffamily\bfseries\color{orange}\ifnum#1<3 In this chapter\else\ifnum#1>12 In this chapter\else The careers\fi\fi\par}\vspace{6pt}{\renewcommand{\arraystretch}{1}\noindent\begin{tabular}{@{}m{.485\linewidth}@{\hspace{.03\linewidth}}m{.485\linewidth}@{}}#5\end{tabular}\par}}\chap{#1}{#2}}
+% ---- career page 1 ----
+\newcommand{\career}[4]{\topic{#1}{#2}\noindent\begin{minipage}[c]{1.75cm}\icon[1.65cm]{#3}\end{minipage}\begin{minipage}[c]{\dimexpr\linewidth-1.8cm}\raggedright\large #4\end{minipage}\par\vspace{1pt}}
+\newcommand{\aday}[1]{\lab{What a day is like}#1\par}
+\newcommand{\solve}[1]{\lab{The problem they solve for people}#1\par}
+\newcommand{\inside}[2]{\lab{The maths and science inside}\begin{tcolorbox}[enhanced,colback=tint,colframe=tint,sharp corners,boxrule=0pt,borderline west={2.5pt}{0pt}{navy},left=10pt,right=8pt,top=4pt,bottom=4pt,before skip=2pt,after skip=3pt]\raggedright\textbf{\color{navy}Maths:} #1\par\textbf{\color{navy}Science:} #2\end{tcolorbox}}
+\newcommand{\tagx}[1]{{\sffamily\footnotesize\color{orange}#1}\enspace}
+\newcommand{\exa}[3]{\ex{\tagx{START HERE \textbullet\ #1}#2}{#3}}
+\newcommand{\exb}[3]{\ex{\tagx{GO FURTHER \textbullet\ #1}#2}{#3}}
+\newcommand{\exbfig}[4]{\exfig{\tagx{GO FURTHER \textbullet\ #1}#2}{#3}{#4}}
+\newcommand{\exafig}[4]{\exfig{\tagx{START HERE \textbullet\ #1}#2}{#3}{#4}}
+\newcommand{\turn}[4]{\par\vspace{7pt}\noindent\begin{minipage}{\linewidth}{\sffamily\bfseries\color{navy}\strut Your turn\par}\vspace{1pt}{\color{navy}\hrule height .8pt}\vspace{1pt}\pr{#1}{#2}\pr{#3}{#4}\end{minipage}\par}
+% ---- career page 2 ----
+\newcommand{\study}[3]{\clearpage\lab{What to study now}{\renewcommand{\arraystretch}{1.3}\noindent\begin{tabular}{@{}>{\leavevmode\sffamily\bfseries\small\color{navy}}L{.155\linewidth}L{.81\linewidth}@{}}\hline Ages 10 to 12&#1\\\hline Ages 13 to 15&#2\\\hline Ages 16 to 18&#3\\\hline\end{tabular}\par}}
+\newcommand{\routes}[2]{\lab{Roads into this work}\begin{tcbraster}[raster columns=2,raster equal height=rows,raster column skip=10pt,raster before skip=2pt,raster after skip=4pt,enhanced,sharp corners,boxrule=0pt,colback=tint,colframe=tint,left=9pt,right=8pt,top=5pt,bottom=6pt]
+\begin{tcolorbox}[borderline north={2.5pt}{0pt}{c11}]\raggedright\setlength{\parskip}{3pt}{\sffamily\bfseries\color{c11}In Nigeria\par}#1\end{tcolorbox}\begin{tcolorbox}[borderline north={2.5pt}{0pt}{c2}]\raggedright\setlength{\parskip}{3pt}{\sffamily\bfseries\color{c2}In the United States\par}#2\end{tcolorbox}\end{tcbraster}}
+% \usnum{median pay May 2025}{will grow 5.6\%}{usual first step}{who the numbers are for}
+\newcommand{\usnum}[4]{\par\vspace{3pt}{\small\raggedright\color{side}\textbf{United States numbers} (#4). In May 2025 the middle worker earned \$#1 a year: half earned more and half earned less. From 2025 to 2035, the number of jobs is expected to #2. The usual first step is #3.\par}}
+\newcommand{\aichange}[1]{\lab{How AI is changing it}#1\par}
+\newcommand{\trynow}[1]{\par\vspace{9pt}\noindent\begin{tcolorbox}[enhanced,colback=orange!7,colframe=orange!7,arc=4pt,boxrule=0pt,left=10pt,right=10pt,top=6pt,bottom=7pt,before skip=0pt,after skip=0pt]{\sffamily\bfseries\color{orange}Try this week, for free\par}\vspace{2pt}\raggedright #1\end{tcolorbox}\par}
+\newcommand{\tick}{\raisebox{-1pt}{\tikz\draw[navy,line width=.7pt](0,0)rectangle(.3,.3);}}
+\newcommand{\forme}{\par\vfill\noindent\begin{minipage}{\linewidth}{\color{rulec}\hrule height .6pt}\vspace{6pt}{\sffamily\bfseries\color{navy}Is this for me?}\quad \tick~Yes\quad \tick~Maybe\quad \tick~Not now\quad Because:\par\vspace{15pt}{\color{rulec}\hrule height .6pt}\vspace{20pt}{\color{rulec}\hrule height .6pt}\end{minipage}\par}
+\newcommand{\mixed}{\topic{}{Mixed Practice}Different careers, one page. Say which topic each problem uses before you start. The answers are at the back.\par}
+\newcommand{\lines}[1]{\par\vspace{15pt}\foreach \i in {1,...,#1}{\noindent{\color{rulec}\rule{\linewidth}{.6pt}}\par\vspace{15pt}}}
+\newcommand{\thinktalk}[1]{\lab{Think and talk}#1\lines{5}}
+\newcommand{\mapintro}[1]{#1\par\vspace{6pt}}
+\newenvironment{topicmap}{\renewcommand{\arraystretch}{1.42}\small\noindent\begin{tabular}{@{}>{\leavevmode\sffamily\bfseries\footnotesize\color{navy}}L{.215\linewidth}@{\hspace{8pt}}>{\leavevmode}L{.38\linewidth}@{\hspace{8pt}}>{\leavevmode}L{\dimexpr.405\linewidth-16pt}@{}}\hline Topic&\sffamily\bfseries\footnotesize\color{navy}Who uses it&\sffamily\bfseries\footnotesize\color{navy}On what\\\hline}{\hline\end{tabular}\par}
+\newenvironment{idea}{\begin{tcolorbox}[enhanced,colback=tint,colframe=tint,sharp corners,boxrule=0pt,borderline west={3pt}{0pt}{orange},left=11pt,right=8pt,top=5pt,bottom=5pt,before skip=9pt,after skip=5pt]\raggedright{\sffamily\bfseries\color{orange}Remember\enspace}}{\end{tcolorbox}}
+\newenvironment{watch}{\begin{tcolorbox}[enhanced,colback=orange!7,colframe=orange!7,sharp corners,boxrule=0pt,borderline west={3pt}{0pt}{navy},left=11pt,right=8pt,top=5pt,bottom=5pt,before skip=9pt,after skip=5pt]\raggedright{\sffamily\bfseries\color{navy}Watch out\enspace}}{\end{tcolorbox}}
+% contents: ragged right margin; answers: no heading for the two chapters that have no problems
+\renewcommand{\examcontents}{\fronthead{Contents}\makeatletter\def\@tocrmarg{2.6em plus 1fil}\renewcommand{\tableofcontents}{\@starttoc{toc}}\makeatother\setcounter{tocdepth}{2}{\small\setlength{\parskip}{1pt}\begin{multicols}{2}\raggedright\tableofcontents\end{multicols}}\clearpage\pagenumbering{arabic}}
+\def\noansA{Chapter 1}\def\noansB{Chapter 2}
+\let\anschapold\anschap
+\renewcommand{\anschap}[2]{\def\anstmp{#1}\ifx\anstmp\noansA\else\ifx\anstmp\noansB\else\anschapold{#1}{#2}\fi\fi}

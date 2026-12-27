@@ -147,7 +147,8 @@ def bars(s):
 def finish(file,seed=1,cols=2):
     """Practice block of a topic file, or a whole Exam Practice file."""
     f=ROOT+file;o='\n'.join(lay(L,seed,'pr'));env='' if cols==2 else f'[{cols}]'
-    blk=f'\\begin{{practice}}{env}\n{o}\n\\end{{practice}}'
+    gap='\\renewcommand{\\optgap}{\\hspace{.6em}}' if re.search('/(04|07|09|10)-99',file) else ''   # full pages: choices closer together
+    blk=f'\\begin{{practice}}{env}{gap}\n{o}\n\\end{{practice}}'
     if file.endswith('-99.tex'):new='\\topic{}{Exam Practice}\n\n\\key{20 questions, 30 minutes, with your calculator. Do the ones you know first. The answers are at the back.}\n'+blk+'\n'
     else:
         s=open(f).read();new=re.sub(r'\\begin\{practice\}.*?\\end\{practice\}|%PRACTICE',lambda m:blk,s,flags=re.S)

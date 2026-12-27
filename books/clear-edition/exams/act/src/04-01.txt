@@ -1,0 +1,171 @@
+T 4.1 Factors, Multiples and Remainders
+D Factor: A whole number that divides another with nothing left. The factors of 12 are 1, 2, 3, 4, 6 and 12.
+D Multiple: A number times a whole number. The multiples of 12 are 12, 24, 36, 48, \dots
+D Prime number: A whole number greater than 1 with exactly two factors, 1 and itself: 2, 3, 5, 7, 11, 13, \dots
+D Remainder: What is left after a division. $17\div5$ is 3 with remainder 2.
+K Factors are small: they go \emph{into} the number. Multiples are large: the number goes into \emph{them}.
+
+S Prime factors, GCF and LCM
+@m Write 360 as a product of primes.
+360=36\cdot 10 || Split it any way you like.
+=(4\cdot 9)(2\cdot 5) || Keep splitting.
+=2^3\cdot 3^2\cdot 5 || Stop when every number is prime. Collect the equal ones.
+= 2**3*3**2*5==360
+
+@m Find the greatest common factor and the least common multiple of 24 and 90.
+24=2^3\cdot 3 || Prime factors of each
+90=2\cdot 3^2\cdot 5 || 
+\text{GCF}=2\cdot 3=6 || The primes they share, with the \emph{smaller} power
+\text{LCM}=2^3\cdot 3^2\cdot 5=360 || Every prime, with the \emph{larger} power
+= gcd(24,90)==6 and lcm(24,90)==360
+
+@m How many factors does 72 have?
+72=2^3\cdot 3^2 || Prime factors
+(3+1)(2+1)=12 || Add 1 to each power and multiply.
+= len(divisors(72))==12
+
+@m Two lights flash every 18 s and every 24 s. They flash together now. When will they flash together again?
+\text{LCM}(18,24)=72 || "Together again" asks for a common multiple.
+\text{after 72 seconds} || 
+= lcm(18,24)==72
+
+@m You have 42 pens and 70 pads. You make equal bags with none left over. What is the greatest number of bags?
+\text{GCF}(42,70)=14 || "Split equally" asks for a common factor.
+\text{14 bags: 3 pens and 5 pads in each} || 
+= gcd(42,70)==14
+
+S Remainders and patterns
+K To find what happens far down a repeating pattern, divide by the length of the pattern. Use the remainder.
+@m The pattern $\triangle\ \square\ \circ\ \star$ repeats. What is the 90th shape?
+\text{length}=4 || Count the shapes in one round.
+90\div 4=22\text{ remainder }2 || 22 full rounds, then 2 more
+\text{the 2nd shape: }\square || Remainder 0 would mean the last shape, $\star$.
+= 90%4==2
+
+@m What is the units digit of $7^{50}$?
+7,\ 49,\ 343,\ 2401,\ 16807 || Look only at the last digits.
+7,\ 9,\ 3,\ 1\text{ repeats} || Length 4
+50\div 4=12\text{ remainder }2 || 
+\text{units digit }9 || The 2nd in the pattern
+= 7**50%10==9
+
+@m A number $n$ leaves remainder 5 when it is divided by 8. What is the remainder when $3n$ is divided by 8?
+\text{try }n=5 || Choose the smallest number that fits. ($5\div8=0$ remainder 5)
+3n=15 || 
+15\div 8=1\text{ remainder }7 || The remainder is 7. Check with $n=13$: $39\div8=4$ remainder 7.
+= 15%8==7 and 39%8==7
+
+S Odd, even, positive, negative
+@m If $a$ is odd and $b$ is even, is $a^2+3b$ odd or even?
+a=3,\ b=2 || Put in small numbers that fit.
+9+6=15\text{: odd} || odd $\times$ odd = odd; any $\times$ even = even; odd + even = odd
+
+@m If $x<0<y$, which must be positive: $xy$, $x+y$, $y-x$ or $x^3$?
+x=-3,\ y=2 || Try numbers that fit.
+xy=-6,\ x+y=-1,\ x^3=-27 || These can be negative.
+y-x=5 || Taking away a negative number makes it greater. $y-x$ is always positive.
+
+S Written like the exam
+@m What is the least positive number that has remainder 1 when divided by 4, by 5 and by 6?\par A~~31\quad B~~61\quad C~~91\quad D~~121
+\text{LCM}(4,5,6)=60 || First find a number that has remainder 0 with all three.
+60+1=61 || Then add 1. The answer is \textbf{B}. (D works too, but it is not the least.)
+= min(q for q in range(2,200) if q%4==q%5==q%6==1)==61
+
+\world{Cicadas in the eastern United States}{sun}{Some insects called cicadas come out of the ground every 13 years. Others come out every 17 years. In 2024 one large group of each kind came out together. When will those two groups come out together again?}{13 and 17 are prime, so the LCM is $13\times17=221$ years. $2024+221=2245$.}
+\storynote{About 300 BC Euclid proved in his \emph{Elements} that there is no last prime number. However many you list, there is always another.}{Safe messages on the internet are locked with the product of two very large primes.}
+P 2
+Q Write 84 as a product of primes. => $2^2\cdot 3\cdot 7$
+= 4*21==84
+Q Find the GCF of 36 and 60. => 12
+= gcd(36,60)
+Q Find the LCM of 12 and 15. => 60
+= lcm(12,15)
+Q How many factors does 48 have? => 10
+= len(divisors(48))
+Q What is the remainder when 100 is divided by 7? => 2
+= 100%7
+Q What is the units digit of $3^{23}$? => 7
+= 3**23%10
+Q What is the units digit of $2^{40}$? => 6
+= 2**40%10
+Q List the prime numbers between 20 and 40. => 23, 29, 31, 37
+= list(primerange(20,40))==[23,29,31,37]
+Q Today is Tuesday. What day will it be in 100 days? => Thursday
+= 100%7==2
+Q If $n$ is odd, is $n^2+n$ odd or even? => Even
+= all((q*q+q)%2==0 for q in range(1,20,2))
+Q Find the greatest prime factor of 210. => 7
+= max(primefactors(210))
+Q Two buses leave together at 8:00. One leaves every 12 minutes, the other every 20. When do they next leave together? => 9:00
+= lcm(12,20)==60
+?? What is the least common multiple of 8, 12 and 30?
+*120
+-60
+-240
+-2{,}880
+!$2^3\cdot3\cdot5$
+= lcm(8,12,30)
+?? Which number is a factor of 90 but not a factor of 60?
+*18
+-15
+-30
+-12
+!$90=18\cdot5$, and 60 is not a multiple of 18.
+= 90%18==0 and 60%18!=0
+?? A gardener has 48 roses and 72 lilies. She makes equal bunches with no flowers left. What is the greatest number of bunches?
+*24
+-12
+-144
+-6
+!GCF
+= gcd(48,72)
+?? The digits of $\frac{4}{11}=0.363636\dots$ repeat. What is the 75th digit after the decimal point?
+*3
+-6
+-0
+-4
+!75 is odd, and the odd places hold 3.
+= int(4*10**75//11)%10
+?? When $n$ is divided by 6, the remainder is 4. What is the remainder when $n+5$ is divided by 6?
+*3
+-9
+-5
+-1
+!$4+5=9$ and $9\div6=1$ remainder 3
+= (10+5)%6
+?? If $p$ and $q$ are different primes, how many factors does $pq$ have?
+*4
+-2
+-3
+-1
+!$1,\ p,\ q,\ pq$
+= len(divisors(15))
+?? If $k$ is any whole number, which is always odd?
+*$4k+3$
+-$3k$
+-$k+1$
+-$k^2$
+!$4k$ is even. Add 3: odd.
+= all((4*q+3)%2==1 for q in range(9))
+?? What is the least number that must be multiplied by 54 to make a perfect square?
+*6
+-2
+-3
+-54
+!$54=2\cdot3^3$. It needs one more 2 and one more 3: $324=18^2$.
+= min(q for q in range(1,60) if sqrt(54*q).is_integer)
+?? If $a<0$ and $b<0$, which must be negative?
+*$a+b$
+-$ab$
+-$a-b$
+-$\frac{a}{b}$
+!Try $a=-2$, $b=-5$: $a-b=3$.
+= -2-5<0 and (-2)*(-5)>0 and -2+5>0
+?? How many multiples of 7 are there from 1 to 200?
+*28
+-29
+-27
+-30
+!$200\div7=28$ remainder 4
+= 200//7
+/P

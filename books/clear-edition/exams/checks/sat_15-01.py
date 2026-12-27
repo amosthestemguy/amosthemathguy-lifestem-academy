@@ -1,0 +1,16 @@
+from _sat import *
+for s,a in [("It rained. (Therefore, However), the match was stopped.",'Therefore'),("It rained. (Therefore, However), the match went on.",'However'),("He is kind. (Moreover, Instead), he is honest.",'Moreover'),("She did not write. (Instead, Likewise), she called.",'Instead'),("The shop was full. (Consequently, Nevertheless), we waited an hour.",'Consequently'),("He was ill. (Nevertheless, Similarly), he came.",'Nevertheless')]:
+    G("Choose the word: ``"+s.replace('(','(\\emph{').replace(')','})')+"''",a)
+R(r"Glass is easy to clean and does not change the taste of food. \bl\ it can be melted and used again and again.",'t','In addition,',['However,','As a result,','Instead,'],'a third good point')
+R(r"The Arctic tern flies farther each year than any other bird. \bl\ it weighs only about 100 grams.",'t','Yet',['Therefore','Likewise,','For this reason,'],'we do not expect it of so small a bird')
+R(r"The old well was close to a drain. \bl\ the water was not safe to drink.",'t','Consequently,',['Similarly,','On the other hand,','Regardless,'],'close to a drain, so not safe')
+R(r"Tu Youyou's team did not trust the medicine until it had been tried by a person. \bl\ Tu took it herself first.",'t','For this reason,',['By contrast,','Nevertheless,','Likewise,'],'the need led to the act')
+R(r"Early readers of \emph{Their Eyes Were Watching God} were divided. Some praised its language. Richard Wright, \bl\ thought that it had nothing serious to say.",'t','on the other hand,',['therefore,','moreover,','as a result,'],'some praised; Wright did not')
+R(r"A desert is not always hot. The Gobi has icy winters. \bl\ Antarctica, where almost no rain or snow falls, is counted as a desert.",'t','Similarly,',['However,','Instead,','Therefore,'],'a second example of the same kind')
+R(r"The committee did not build the paths at once. \bl\ it waited a year to see where people walked.",'t','Instead,',['Moreover,','Likewise,','Consequently,'],'waiting in place of building')
+R(r"Fallingwater's terraces began to sag, and water came through its roof. \bl\ the owners loved the house and kept it for more than twenty years.",'t','Still,',['Thus,','For this reason,','In addition,'],'the faults did not stop them')
+R(r"Tardigrades can dry out and wait for years. \bl\ they can live in places where water comes and goes.",'t','Thus,',['However,','Nevertheless,','By contrast,'],'the skill makes such a life possible')
+R(r"Semmelweis had numbers to show that washing hands saved lives. \bl\ many doctors refused to believe him.",'t','Nevertheless,',['Accordingly,','Furthermore,','Therefore,'],'the numbers should have been enough')
+R(r"The new trains are quieter than the old ones. \bl\ they use a third less power.",'t','Moreover,',['Instead,','Even so,','Conversely,'],'a second good point')
+R(r"When the price of coffee rises, farmers plant more of it. \bl\ when the price falls, they pull the bushes out.",'t','Conversely,',['As a result,','Furthermore,','For this reason,'],'the opposite case')
+finish('exams/sat/15-01.tex',151)

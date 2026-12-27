@@ -1,0 +1,84 @@
+\input{exams/act/act.sty}
+\topic{11.4}{Probability from a Two-Way Table}
+\begin{definitions}
+\defn{Two-way table}{A table that sorts each person or thing in two ways at once.}{}
+\defn{Probability}{The number of ways that fit, divided by the number of all possible ways.}{}
+\defn{Conditional probability}{A probability inside one group only. The words \emph{given that}, \emph{of the} or \emph{if} name the group.}{}
+\defn{Independent}{Two events are independent when one does not change the chance of the other.}{}
+\end{definitions}
+\key{Ask first: \emph{out of whom?} The group you choose from is the bottom number. ``Given that'' makes the group smaller.}
+
+\begin{center}\renewcommand{\arraystretch}{1.2}\begin{tabular}{r|cc|c}\multicolumn{4}{c}{\sffamily\footnotesize\color{side}200 students, one answer each (invented data)}\\[2pt]&\textbf{Bus}&\textbf{Walk}&\textbf{Total}\\\hline\textbf{Grade 9}&48&32&80\\\textbf{Grade 10}&78&42&120\\\hline\textbf{Total}&126&74&200\end{tabular}\end{center}
+
+\skill{Out of whom?}
+Examples 1 to 6 use the table above. One student is chosen at random.
+\ex{Find the probability that the student walks.}{
+\text{group: all }200 & Out of whom? Nothing is given, so out of everybody.\\
+\fs \frac{74}{200}=\frac{37}{100} & 74 of the 200 walk. Read the total.}
+
+\ex{Find the probability that the student is in grade 9 \emph{and} walks.}{
+\fs \frac{32}{200}=\frac{4}{25} & One box: where grade 9 meets walk. Still out of all 200.}
+
+\ex{\emph{Given that} the student is in grade 9, find the probability that the student walks.}{
+\text{group: the }80\text{ in grade 9} & ``Given that'' names the group. Cover the other row.\\
+\fs \frac{32}{80}=\frac25 & 32 of these 80 walk.}
+
+\ex{\emph{Of the} students who walk, what fraction are in grade 9?}{
+\fs \frac{32}{74}=\frac{16}{37} & Now the group is the 74 who walk. Same box, new group.}
+
+\ex{Find the probability that the student is in grade 9 \emph{or} walks.}{
+\fs \frac{80+74-32}{200}=\frac{122}{200}=\frac{61}{100} & The 32 were counted twice, once in the row and once in the column. Take them away one time.}
+
+\ex{Is walking independent of grade in this table?}{
+\fs \frac{32}{80}=0.40,\quad \frac{42}{120}=0.35 & Compare the chance in the two grades.\\
+\text{not the same: not independent} & Grade changes the chance.}
+
+\skill{Fill in a table}
+\ex{Of 90 people, 50 own a cat, 36 own a dog, and 14 own both. How many own neither?}{
+50+36-14=72 & Own at least one: take the both-group away once.\\
+90-72=18 & The rest own neither.}
+
+\skill{Two events}
+\ex{A bag has 5 red and 3 blue tiles. Two are taken, one after the other, and not put back. Find the probability that both are red.}{
+\fs \frac58\cdot\frac47=\frac{20}{56}=\frac{5}{14} & After one red is gone, 4 red are left of 7.}
+
+\ex{The same bag, but the first tile is put back. Find the probability of two reds.}{
+\fs \frac58\cdot\frac58=\frac{25}{64} & Now the second draw is independent of the first.}
+
+\ex{The chance of rain is 0.3 each day, and the days are independent. Find the chance of rain on at least one of two days.}{
+0.7\times 0.7=0.49 & ``At least one'' is the opposite of ``none.'' Find none first.\\
+1-0.49=0.51 & }
+
+\skill{Written like the exam}
+\ex{In a clinic, 60 people had a test. 24 were ill. The test was positive for 21 of the ill and for 4 of the others. Given a positive test, what is the probability that the person is ill?\par A~~$\frac{21}{60}$\quad B~~$\frac{21}{25}$\quad C~~$\frac{21}{24}$\quad D~~$\frac{25}{60}$}{
+21+4=25\text{ positive tests} & ``Given a positive test'': the group is the 25.\\
+\fs \frac{21}{25} & \textbf{B}. Choice C is out of the ill people, a different question.}
+
+\world{A bird count in Colombia}{bird}{A helper lists 40 birds: 25 in trees (15 green), 15 on the ground (3 green). A bird is green. What is the chance that it was in a tree?}{There are $15+3=18$ green birds, and 15 of them were in trees: $\frac{15}{18}=\frac56$.}
+\storynote{The study of chance grew from letters between two French thinkers, Blaise Pascal and Pierre de Fermat, in 1654.}{Doctors use ``given that'' to read a test. Phones use it to guess your next word.}
+\begin{practice}[2]
+{\small Use this table for problems 1 to 8 (invented data).\par\centerline{\begin{tabular}{r|cc|c}&Tea&Coffee&Total\\\hline Adults&30&50&80\\Teens&25&15&40\\\hline Total&55&65&120\end{tabular}}}
+\prn{P(tea)}{$\frac{11}{24}$}
+\prn{P(teen)}{$\frac13$}
+\prn{P(teen and coffee)}{$\frac18$}
+\prn{P(coffee, given adult)}{$\frac58$}
+\prn{P(adult, given coffee)}{$\frac{10}{13}$}
+\prn{P(teen or tea)}{$\frac{7}{12}$}
+\prn{P(tea, given teen)}{$\frac58$}
+\prn{Are \emph{teen} and \emph{tea} independent?}{No: $\frac{25}{40}$ is not $\frac{55}{120}$}
+\pr{Of 50 students, 30 play football, 20 play chess and 8 play both. How many play neither?}{8}
+\pr{A bag has 4 red and 6 green tiles. Two are taken and not put back. Find P(both green).}{$\frac13$}
+\pr{A fair coin is tossed 3 times. Find P(at least one head).}{$\frac78$}
+\prn{P(late) is 0.08. Find P(not late).}{0.92}
+\pr{In a school, 45 of the 150 girls and 30 of the 120 boys play an instrument. Given that a student plays, what is the probability that the student is a girl?\rule[-5pt]{0pt}{0pt} \opts{$\frac16$}{$\frac{3}{10}$}{$\frac59$}{$\frac35$}}{D: $\frac{45}{75}$}
+\pr{Of 80 phones, 20 have a cracked screen, 12 have a weak battery, and 5 have both. How many have at least one problem?\rule[-5pt]{0pt}{0pt} \opts{37}{27}{53}{32}}{B: $20+12-5$}
+\pr{A number cube with faces 1 to 6 is rolled twice. What is the probability that both rolls are greater than 4?\rule[-5pt]{0pt}{0pt} \opts{$\frac{1}{36}$}{$\frac14$}{$\frac19$}{$\frac13$}}{C: $\frac26\cdot\frac26$}
+\pr{Events $A$ and $B$ are independent. $P(A)=0.4$ and $P(B)=0.5$. What is $P(A\text{ or }B)$?\rule[-5pt]{0pt}{0pt} \opts{0.1}{0.7}{0.2}{0.9}}{B: $0.4+0.5-0.2$}
+\pr{A box has 3 good and 2 bad bulbs. You take two at random without putting back. What is the probability that both are good?\rule[-5pt]{0pt}{0pt} \opts{$\frac{3}{10}$}{$\frac35$}{$\frac12$}{$\frac{9}{25}$}}{A: $\frac35\cdot\frac24$}
+\pr{Of 200 seeds, 120 had light and 80 did not. 90 of the first group and 20 of the second grew. What is the probability that a seed grew, given that it had light?\rule[-5pt]{0pt}{0pt} \opts{$\frac{11}{20}$}{$\frac{9}{20}$}{$\frac34$}{$\frac{9}{11}$}}{C: $\frac{90}{120}$}
+\pr{The probability that a bus is late is $\frac15$ each day, independently. What is the probability that it is on time on both of two days?\rule[-5pt]{0pt}{0pt} \opts{$\frac{1}{25}$}{$\frac{16}{25}$}{$\frac{24}{25}$}{$\frac{8}{5}$}}{B: $\frac45\cdot\frac45$}
+\pr{In a group, 60\% own a bike. Of those, 30\% also own skates. What percent own both?\rule[-5pt]{0pt}{0pt} \opts{18\%}{90\%}{30\%}{50\%}}{A: $0.6\times0.3$}
+\pr{A bag has only red, white and black tiles. $P(\text{red})=\frac14$ and $P(\text{white})=\frac13$. There are 24 tiles. How many are black?\rule[-5pt]{0pt}{0pt} \opts{10}{5}{12}{14}}{A: $6+8=14$ are not black.}
+\pr{$P(A)=0.5$, $P(B)=0.4$ and $P(A\text{ and }B)=0.1$. What is $P(B\text{, given }A)$?\rule[-5pt]{0pt}{0pt} \opts{0.25}{0.4}{0.8}{0.2}}{D: $\frac{0.1}{0.5}$}
+\end{practice}
+

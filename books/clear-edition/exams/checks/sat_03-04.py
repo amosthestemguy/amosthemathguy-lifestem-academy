@@ -1,0 +1,26 @@
+from _sat import *
+F=Rational
+def sy(e1,e2):s=solve([e1,e2],[x,y]);return s[x],s[y]
+P("Two numbers have a sum of 50 and a difference of 14. Find the larger number.","32",sy(x+y-50,x-y-14)[0])
+P("A box has 20 coins, all 5 cents or 10 cents. They are worth \\$1.45. How many are 10-cent coins?","9",sy(x+y-20,5*x+10*y-145)[1])
+P("5 cups and 2 plates cost \\$31. 5 cups and 6 plates cost \\$63. What does a plate cost?","\\$8",sy(5*x+2*y-31,5*x+6*y-63)[1])
+P("A yard has bicycles and tricycles: 15 seats and 37 wheels. How many tricycles are there?","7",sy(x+y-15,2*x+3*y-37)[1])
+P("A father is 28 years older than his son. Together they are 50. How old is the son?","11",sy(x-y-28,x+y-50)[1])
+P("$2a+3b=17$ and $3a+2b=18$. What is $a+b$?","7",sum(sy(2*x+3*y-17,3*x+2*y-18)))
+M("A class of 31 sits at tables of 4 and tables of 3. There are 9 tables, all full. How many tables have 4 seats?","4",["5","3","6"],sy(x+y-9,4*x+3*y-31)[0],'$4f+3(9-f)=31$')
+M("Apples cost \\$2 and pears cost \\$3. A bag of 14 fruits costs \\$34. Which system gives $a$ and $p$?","$a+p=14$, $2a+3p=34$",["$a+p=34$, $2a+3p=14$","$2a+3p=14$, $a+p=5$","$a+p=14$, $3a+2p=34$"],True,'fruits with fruits; dollars with dollars')
+M("Apples cost \\$2 and pears cost \\$3. A bag of 14 fruits costs \\$34. How many pears are in it?","6",["8","4","7"],sy(x+y-14,2*x+3*y-34)[1],'$2\\cdot14=28$; 6 dollars more')
+M("7 adults and 4 children pay \\$83. 4 adults and 7 children pay \\$71. What do 1 adult and 1 child pay together?","\\$14",["\\$12","\\$9","\\$22"],F(83+71,11),'add: $11a+11c=154$')
+M("How many liters of a 30\\% acid solution must be mixed with 10 L of a 12\\% acid solution to make a 20\\% solution?","8",["10","6","12.5"],solve(F(3,10)*x+F(12,10)-F(1,5)*(x+10),x)[0],'$0.3x+1.2=0.2(x+10)$')
+M("A plane flies 1,800 km with the wind in 3 hours and back against it in 4 hours. How fast is the wind?","75 km/h",["150 km/h","525 km/h","50 km/h"],sy(x+y-600,x-y-450)[1]==75,'$p+w=600$, $p-w=450$')
+M("The perimeter of a rectangle is 54 cm. The length is 3 cm more than twice the width. What is the length?","19 cm",["8 cm","16 cm","21 cm"],sy(2*x+2*y-54,x-2*y-3)[0]==19,'$2w+2(2w+3)=54$, $w=8$')
+M("A shop sold 60 lamps. Small lamps bring \\$12 and large lamps bring \\$20. The total was \\$960. How many more small lamps than large lamps were sold?","0",["30","10","20"],sy(x+y-60,12*x+20*y-960)[0]-sy(x+y-60,12*x+20*y-960)[1],'30 of each')
+M("Ola runs at 9 km/h and walks at 5 km/h. In 2 hours Ola covers 14 km. For how many hours does Ola run?","1",["1.5","0.5","1.4"],sy(x+y-2,9*x+5*y-14)[0],'$9r+5(2-r)=14$')
+M("One truck carries 3 tons and another carries 5 tons. In 26 trips they carry 100 tons. How many trips does the 5-ton truck make?","11",["15","13","20"],sy(x+y-26,3*x+5*y-100)[1],'$2f=100-78$')
+M("Plan A costs \\$30 and \\$4 a visit. Plan B costs \\$54 and \\$1 a visit. For how many visits is the cost the same, and what is it?","8 visits, \\$62",["8 visits, \\$32","6 visits, \\$54","24 visits, \\$126"],sy(y-30-4*x,y-54-x)==(8,62),'$30+4v=54+v$')
+M("Tea at \\$9 a kg is mixed with tea at \\$14 a kg. The mixture is 10 kg and costs \\$11 a kg. How much of the \\$14 tea is used?","4 kg",["6 kg","5 kg","2 kg"],sy(x+y-10,9*x+14*y-110)[1]==4,'$9x+14y=110$')
+M("$3x+2y=5n$ and $x-2y=3n$. What is $x$ in terms of $n$?","$2n$",["$4n$","$8n$","$\\frac n2$"],solve([3*x+2*y-5*n,x-2*y-3*n],[x,y])[x],'add: $4x=8n$')
+M("In a test each right answer brings 5 points and each wrong answer takes away 2. Sam answers all 30 questions and has 101 points. How many are right?","23",["21","20","7"],sy(x+y-30,5*x-2*y-101)[0],'$5r-2(30-r)=101$')
+assert sy(x+y-90,8*x+5*y-597)==(49,41) and sy(3*x+2*y-21,x+4*y-27)==(3,6) and sy(x+y-15,F(1,10)*x+F(4,10)*y-3)==(10,5) and sy(x+y-35,4*x+7*y-200)==(15,20) and sy(x+y-300,F(4,100)*x+F(1,10)*y-15)==(250,50) and sy(x+y-35,2*x+4*y-94)==(23,12)
+z1=sy(4*x+3*y-38,3*x+4*y-46);assert sum(z1)==12 and min(z1)>0
+finish('exams/sat/03-04.tex',34)

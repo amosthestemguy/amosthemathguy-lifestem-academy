@@ -1,0 +1,26 @@
+from _sat import *
+s1=lambda e,v=x:solve(e,v)[0]
+P("Six more than twice a number is 40. Find the number.","17",s1(Eq(2*x+6,40)))
+P("A tree is 120 cm tall and grows 15 cm each year. In how many years will it be 210 cm tall?","6",s1(Eq(120+15*x,210)))
+P("Five less than four times a number is equal to the number plus 16. Find the number.","7",s1(Eq(4*x-5,x+16)))
+P("Two numbers have a sum of 61. One is 13 more than the other. Find the smaller number.","24",s1(Eq(2*x+13,61)))
+P("A driver pays \\$30 a day and 20 cents for each mile. One day costs \\$47. How many miles was the drive?","85",s1(Eq(30+Rational(1,5)*x,47)))
+P("If $6(x-1)=42$, what is $3(x-1)$?","21",Rational(42,2))
+P("A third of a number, plus 4, is 13. Find the number.","27",s1(Eq(x/3+4,13)))
+P("The three sides of a triangle are $x$, $x+3$ and $2x$. The perimeter is 35. Find $x$.","8",s1(Eq(4*x+3,35)))
+M("A candle is 24 cm long. It burns down 1.5 cm each hour. Which equation gives its length $L$ after $h$ hours?","$L=24-1.5h$",["$L=1.5h-24$","$L=24h-1.5$","$L=24+1.5h$"],24-Rational(3,2)*h,'the length goes down from 24')
+M("Bus tickets cost \\$4 for an adult and \\$2.50 for a child. Which expression is the cost for $a$ adults and $c$ children?","$4a+2.5c$",["$6.5(a+c)$","$2.5a+4c$","$6.5ac$"],4*a+Rational(5,2)*c,'price times number, for each kind')
+M("The price of a repair is $p=55h+30$ dollars for $h$ hours of work. What does 30 mean?","\\$30 is paid even for 0 hours",["\\$30 is paid for each hour","the work takes 30 hours","the price rises by \\$30 each hour"],True,'the value when $h=0$')
+M("A pool has 5,000 L of water. A pump takes out 80 L each minute. After how many minutes are 3,400 L left?","20",["42.5","62.5","16"],s1(Eq(5000-80*x,3400)),'$5{,}000-80t=3{,}400$')
+M("A parking garage costs \\$5 for the first hour and \\$2 for each hour after it. Which equation gives the cost $C$ of $h$ whole hours, for $h\\ge1$?","$C=2h+3$",["$C=2h+5$","$C=5h+2$","$C=7h$"],expand(5+2*(h-1)),'$5+2(h-1)$')
+M("Dara has 3 times as many stamps as Ivo. Together they have 124. How many does Dara have?","93",["31","41","62"],3*s1(Eq(4*x,124)),'$4s=124$, $s=31$; the question asks for $3s$')
+M("If $5x+2=23$, what is the value of $5x-4$?","17",["4.2","19","27"],21-4,'$5x=21$')
+M("The number $n$ is 8 less than one half of $m$. Which equation says this?","$n=\\frac12m-8$",["$n=8-\\frac12m$","$n=\\frac12(m-8)$","$m=\\frac12n-8$"],m/2-8,'start with half of $m$, then take 8 away')
+M("A worker earns \\$14 an hour, and \\$21 for each hour after 40 hours. One week the pay was \\$665. How many hours did the worker work?","45",["47.5","44","31.7"],40+Rational(665-560,21),'$560+21e=665$, $e=5$')
+M("A club buys shirts for \\$9 each and pays \\$45 for shipping. It sells each shirt for \\$15. How many shirts must it sell to get its money back?","8",["5","3","2"],True,'$15n=9n+45$ gives $n=7.5$; it must sell a whole number, so 8')
+assert s1(Eq(15*x,9*x+45))==Rational(15,2)
+M("When 7 is added to a number and the result is multiplied by 3, the answer is 6 more than 5 times the number. What is the number?","$\\frac{15}{2}$",["$\\frac12$","$\\frac{27}{2}$","2"],s1(Eq(3*(x+7),5*x+6)),'$3(n+7)=5n+6$')
+M("A trip has two parts. The first takes $t$ hours at 60 km/h. The second takes 2 hours less, at 90 km/h. The trip is 420 km. What is $t$?","4",["2","6","2.8"],s1(Eq(60*t+90*(t-2),420),t),'$60t+90(t-2)=420$')
+# examples
+assert s1(Eq(25+18*x,133))==6 and s1(Eq(3*x-7,x+15))==11 and s1(Eq(x/2-6,11))==34 and s1(Eq(x/4-x/5,9))==180 and s1(Eq(40+Rational(6,100)*x,73))==550 and s1(Eq(12+Rational(5,100)*x,20+Rational(1,100)*x))==200
+finish('exams/sat/01-02.tex',12)

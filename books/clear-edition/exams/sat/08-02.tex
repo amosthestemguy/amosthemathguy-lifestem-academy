@@ -1,0 +1,79 @@
+\topic{8.2}{Comparing Data Sets: Center and Spread}
+
+\begin{definitions}
+\defn{Center}{A typical value. Mean: sum divided by how many. Median: the middle value of the ordered list.}{}
+\defn{Spread}{How far apart the values are.}{}
+\defn{Range}{Greatest value minus least value.}{}
+\defn{Standard deviation}{A number that tells how far the values are, typically, from the mean. More spread, larger standard deviation. You compare it. You do not calculate it on this exam.}{}
+\defn{Outlier}{A value far away from the rest.}{}
+\end{definitions}
+
+\key{An outlier pulls the \textbf{mean} toward it. It hardly moves the \textbf{median}. If you add the same number to every value, the center moves and the spread stays the same.}
+
+\skill{Read a frequency table or a dot plot}
+\exfig{Each dot is one family. The line shows the number of pets. Find the median and the mean.}{
+1+4+3+1+1=10 & Count the dots.\\
+\text{5th and 6th: }1\text{ and }2 & The first dot is 0, and the next four are 1. So the 5th is 1 and the 6th is 2.\\
+\text{median}=1.5 & Halfway between 1 and 2\\
+\fs\frac{0+4+6+3+6}{10}=1.9 & Value times number of dots}{
+\begin{tikzpicture}[x=.6cm,y=.35cm,font=\scriptsize]\draw[navy,thick](-.5,0)--(6.6,0);\foreach \x in {0,...,6}{\draw(\x,.12)--(\x,-.12)node[below]{\x};}\foreach \x/\n in {0/1,1/4,2/3,3/1,6/1}{\foreach \k in {1,...,\n}{\fill[orange](\x,\k*.8)circle(2.3pt);}}\end{tikzpicture}}
+
+\skill{Compare two sets}
+\ex{Set A: 4, 5, 5, 6. \; Set B: 1, 3, 7, 9. Compare the means and the standard deviations.}{
+\text{means: }5\text{ and }5 & $20\div4$ for both\\
+\text{B has the larger one} & In A all values are within 1 of the mean. In B they are 2 to 4 away.}
+\ex{Set C is Set A with 10 added to each value. Compare C with A.}{
+\text{mean: }5\to15 & Every value moves up by 10.\\
+\text{range: }2\to2 & 16 minus 14 is still 2.\\
+\text{standard deviation: the same} & The distances have not changed.}
+\exfig{Two classes took a test. Compare the medians and the ranges.}{
+\text{medians }70\text{ and }75 & The line inside each box\\
+\text{A: }95-45=50 & Range: end to end\\
+\text{B: }90-60=30 & Class B: higher and closer together}{
+\begin{tikzpicture}[x=.055cm,y=.7cm,font=\scriptsize]\draw[navy](40,0)--(100,0);\foreach \x in {40,50,...,100}{\draw(\x,.08)--(\x,-.08)node[below]{\x};}
+\foreach \y/\a/\b/\c/\d/\e/\n in {1/45/60/70/80/95/A,2.1/60/70/75/85/90/B}{\draw[navy,thick](\a,\y)--(\b,\y)(\d,\y)--(\e,\y);\draw[navy,thick,fill=tint](\b,\y-.28)rectangle(\d,\y+.28);\draw[orange,very thick](\c,\y-.28)--(\c,\y+.28);\node at(37,\y){\n};}\end{tikzpicture}}
+
+\skill{Outliers and missing values}
+\ex{Pay in a shop: \$400, \$420, \$430, \$450, \$2,300. Which is larger, the mean or the median?}{
+\text{median}=430 & The middle one\\
+\text{mean}=4{,}000\div5=800 & The outlier pulls the mean up.}
+\ex{Five numbers have mean 12. A sixth number is added, and the mean becomes 14. What is the sixth number?}{
+5\times12=60 & The sum of the five\\
+6\times14=84 & The sum of the six\\
+84-60=24 & }
+\ex{Class A: 20 students, mean 70. Class B: 30 students, mean 80. Find the mean of all 50.}{
+\fs \frac{20\cdot70+30\cdot80}{50}=76 & Not 75: Class B counts more, because it is larger.}
+
+\skill{Written like the exam}
+\ex{(Exam style) A list has 9 different numbers. The greatest number is replaced with a number 50 larger. Which changes: the mean, the median, or both?}{
+\text{mean changes} & The sum grows by 50.\\
+\text{median stays} & The middle number is still in the middle.}
+\ex{(Exam style) Two bakers' loaves both have a mean of 500 g. The standard deviations are 4 g and 15 g. Whose loaves are more alike?}{
+4<15 & Small standard deviation: close to the mean.\\
+\text{the first baker's} & }
+
+\world{House prices}{house-with-garden}{In a small town nine houses cost about \$200,000 and one costs \$5,000,000. Which number should a newspaper print?}{The median, about \$200,000. The mean is about \$680,000, and no house costs that.}
+\storynote{In 1894 Karl Pearson, in London, used the name \emph{standard deviation} for a measure of spread. The idea is older: astronomers had used something close to it to judge their errors.}{Factories watch the standard deviation: a machine that begins to vary more is about to break.}
+
+\begin{practice}
+\pr{Find the median of 8, 3, 12, 5, 9.}{8}
+\pr{Find the range of 14, 22, 9, 17.}{13}
+\pr{Find the mean of 6, 7, 11, 16.}{10}
+\pr{Four numbers have a mean of 9. Three of them are 5, 8 and 10. Find the fourth.}{13}
+\pr{Which has the larger standard deviation: 1, 5, 9 or 4, 5, 6?}{1, 5, 9}
+\pr{Every value in a list grows by 3. By how much does the standard deviation change?}{0}
+\pr{A list is 2, 2, 3, 3, 40. Which is larger, the mean or the median?}{the mean}
+\pr{Value: 1, 2, 3, 4. Number of times: 3, 5, 1, 1. What is the mean?\rule[-5pt]{0pt}{0pt} \opts{2}{1.8}{5}{2.5}}{A: $\frac{3+10+3+4}{10}$}
+\pr{Value: 1, 2, 3, 4. Number of times: 6, 2, 2, 1. What is the median?\rule[-5pt]{0pt}{0pt} \opts{1.8}{2.5}{1}{2}}{C: 11 values; the 6th is 1}
+\pr{Set P: 10, 20, 30. Set Q: 110, 120, 130. Which is true?\rule[-5pt]{0pt}{0pt} \optsl{The means are equal.}{P has the larger range.}{Q has the larger standard deviation.}{The standard deviations are equal.}}{D: Q is P moved by 100}
+\pr{A list of 7 numbers has mean 20. The number 26 is taken away. What is the new mean?\rule[-5pt]{0pt}{0pt} \opts{14}{19}{21}{20}}{B: $\frac{140-26}{6}$}
+\pr{The heights of 11 plants are all different. The least height is measured again and is even smaller. Which does not change?\rule[-5pt]{0pt}{0pt} \opts{the range}{the standard deviation}{the median}{the mean}}{C: the middle plant is still the same}
+\pr{Group 1 has 10 people with mean age 30. Group 2 has 40 people with mean age 20. What is the mean age of all 50?\rule[-5pt]{0pt}{0pt} \opts{28}{24}{25}{22}}{D: $\frac{300+800}{50}$}
+\pr{Which list has a mean equal to its median?\rule[-5pt]{0pt}{0pt} \opts{3, 6, 9}{1, 2, 9}{2, 3, 10}{0, 5, 7}}{A: both are 6}
+\pr{Box plot X has median 40 and goes from 30 to 60. Box plot Y has median 45 and goes from 40 to 55. Which is true?\rule[-5pt]{0pt}{0pt} \optsl{X and Y have the same range.}{Y has the greater median and the smaller range.}{Y has the greater range.}{X has the greater median.}}{B: ranges 30 and 15}
+\pr{Three numbers have mean $m$. A fourth number, 8, is added and the mean does not change. What is $m$?\rule[-5pt]{0pt}{0pt} \opts{2}{6}{8}{24}}{C: the new number must equal the mean}
+\pr{The temperatures of City A are 18, 19, 20, 21, 22. Those of City B are 5, 12, 20, 28, 35. Which statement is right?\rule[-5pt]{0pt}{0pt} \optsl{Same mean; A has the larger standard deviation.}{Both have the same range.}{B has the larger mean.}{Same mean; B has the larger standard deviation.}}{D: both means are 20}
+\pr{Every value in a list is multiplied by 2. What happens to the range?\rule[-5pt]{0pt}{0pt} \opts{It is multiplied by 2.}{It stays the same.}{It is multiplied by 4.}{It grows by 2.}}{A: $2a-2b=2(a-b)$}
+\pr{The mean of $x$, $x+4$ and $x+11$ is 25. What is $x$?\rule[-5pt]{0pt}{0pt} \opts{25}{20}{10}{60}}{B: $x+5=25$}
+\pr{A teacher adds 5 points to the highest of 21 different scores. Which is true?\rule[-5pt]{0pt}{0pt} \optsl{Neither one changes.}{The mean stays and the median rises.}{The mean rises and the median stays.}{Both the mean and the median rise.}}{C: the middle score has not changed}
+\end{practice}

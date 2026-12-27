@@ -1,0 +1,144 @@
+T 8.5 Reading the Graph and the Table of a Function
+D Function value: $f(3)$ is the height of the graph when $x=3$.
+D Increasing: The graph goes up as you move right.
+D Rate of change: How much $y$ changes for each 1 unit of $x$. Between two points it is the slope.
+D Piecewise function: A function with different rules for different parts of the $x$-axis.
+K $f(a)=b$ and the point $(a,b)$ say the same thing. If you know $a$, go up or down to the graph and read $y$. If you know $b$, go across and read $x$.
+
+S Read values
+These four examples use this graph of $y=f(x)$.
+\begin{center}\begin{tikzpicture}\begin{axis}[ctc,width=8.6cm,height=6cm,xmin=-4.6,xmax=6.6,ymin=-3.6,ymax=5.6,xtick={-4,...,6},ytick={-3,...,5}]\addplot[very thick] coordinates{(-4,-2)(-1,4)(2,1)(4,1)(6,-3)};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(-4,-2)(-1,4)(2,1)(4,1)(6,-3)};\end{axis}\end{tikzpicture}\end{center}
+@m Find $f(-1)$ and $f(5)$.
+f(-1)=4 || Go to $x=-1$ on the bottom axis. Go up to the graph. Read the height.
+f(5)=-1 || At $x=5$ the graph is below the axis, halfway from 1 to $-3$.
+= (1-3)/2==-1
+
+@m For which $x$ is $f(x)=1$?
+y=1 || Now the height is known. Draw a flat line at 1.
+-2.5\text{ and all }x\text{ from 2 to 4} || Read every $x$ where the line meets the graph. On the first piece the slope is 2: $4-2(1.5)=1$.
+= -2+2*1.5==1
+
+@m Where is $f$ increasing? What is its greatest value?
+-4<x<-1 || Give $x$-values: from where to where does it rise?
+\text{greatest value }4 || Give the $y$-value of the top point.
+
+@m Find the average rate of change of $f$ from $x=-1$ to $x=6$.
+\frac{f(6)-f(-1)}{6-(-1)}=\frac{-3-4}{7}=-1 || Change in $y$ over change in $x$. The middle points do not matter.
+= Rational(-3-4,6+1)==-1
+
+S Tables
+@m Is the function linear? Find its rule.\par\centerline{\begin{tabular}{c|cccc}$x$&1&3&5&7\\\hline$y$&10&16&22&28\end{tabular}}
+\frac{16-10}{3-1}=3,\quad \frac{22-16}{5-3}=3 || The rate is the same each time: linear.
+y=3x+b\text{: }10=3+b,\ b=7 || Use one point to find $b$.
+y=3x+7 || Check: $3(7)+7=28$.
+= all(3*u+7==v for u,v in [(1,10),(3,16),(5,22),(7,28)])
+
+@m From the table, find $f(g(2))$.\par\centerline{\begin{tabular}{c|cccc}$x$&1&2&3&4\\\hline$f(x)$&5&3&8&0\\$g(x)$&2&4&1&3\end{tabular}}
+g(2)=4 || Start inside.
+f(4)=0 || Then use the answer in $f$.
+
+S Two rules
+@m $f(x)=\begin{cases}x^2+1&\text{if }x<2\\3x-4&\text{if }x\geq2\end{cases}$\quad Find $f(-3)$ and $f(2)$.
+-3<2\text{: }f(-3)=(-3)^2+1=10 || First decide which rule. Then put the number in.
+2\geq2\text{: }f(2)=3(2)-4=2 || The sign $\geq$ gives 2 to the second rule.
+= (-3)**2+1==10 and 3*2-4==2
+
+@m Parking costs \$4 for the first hour or less, and \$3 for each hour after that. What do 5 hours cost?
+4+3(5-1)=\$16 || The first hour has its own rule. Four hours are left.
+= 4+3*4==16
+
+S Written like the exam
+@f The graph shows water in a tank. During which hours does it fall fastest?\par A~~0 to 2\quad B~~2 to 3\quad C~~3 to 5\quad D~~5 to 8
+0\text{ to }2\text{: rises} || Only parts that go down count.
+3\text{ to }5\text{: }\frac{20-60}{2}=-20 || 20 gallons an hour
+5\text{ to }8\text{: }\frac{5-20}{3}=-5 || Less steep
+\text{C} || The steepest part that goes down
+FIG \begin{tikzpicture}\begin{axis}[sci,width=5.6cm,height=4.6cm,xmin=0,xmax=8,ymin=0,ymax=70,xlabel={hours},ylabel={gallons},xtick={0,2,3,5,8},ytick={20,40,60}]\addplot[navy,mark=*,mark size=1.3pt] coordinates{(0,30)(2,60)(3,60)(5,20)(8,5)};\end{axis}\end{tikzpicture}
+
+\world{A walk in Cape Town}{hiking-boot}{A graph shows the distance from home. From 0 to 20 minutes it rises to 1.5 km. From 20 to 50 minutes it is flat. From 50 to 65 minutes it falls to 0. What happened?}{The walker went 1.5 km away, stayed for 30 minutes, and came home in 15 minutes. The way home was faster: the line is steeper.}
+\storynote{In 1786 William Playfair of Scotland printed line graphs and bar graphs of trade. He wanted readers to see a change at once.}{Doctors read heart graphs, and pilots read height graphs, in the same way.}
+P 2
+Q The point $(4,-7)$ is on the graph of $f$. Find $f(4)$. => $-7$
+Q $f(-2)=9$. Which point is on the graph of $f$? => $(-2,9)$
+Q Use the graph in this lesson: find $f(-4)$. => $-2$
+Q Use the graph in this lesson: find $f(3)$. => 1
+Q Use the graph in this lesson: how many zeros does $f$ have? => 2 (at $-3$ and 4.5)
+= -2+2*1==0 and 1-2*.5==0
+Q Find the average rate of change of $f(x)=x^2$ from $x=1$ to $x=5$. => 6
+= (25-1)/4
+Q A line passes through $(0,8)$ and $(2,2)$. Find $y$ when $x=5$. => $-7$
+= 8-3*5
+Q $f(x)=2x$ if $x<0$, and $f(x)=x+5$ if $x\geq0$. Find $f(0)$. => 5
+Q $f(x)=2x$ if $x<0$, and $f(x)=x+5$ if $x\geq0$. Find $f(-3)+f(3)$. => 2
+= 2*(-3)+3+5
+Q $f(1)=6$, $f(2)=1$, $f(6)=9$. Find $f(f(1))$. => 9
+Q A plant is 5 cm high and grows 2 cm each week. Write its height $h$ after $w$ weeks. => $h=2w+5$
+Q In a table, $x$ goes 0, 1, 2, 3 and $y$ goes 3, 6, 12, 24. Linear or not? => Not linear: $y$ doubles each time
+?? Which rule fits the table?\par\centerline{\begin{tabular}{c|cccc}$x$&0&2&4&6\\\hline$y$&11&7&3&$-1$\end{tabular}}
+*$y=-2x+11$
+-$y=-4x+11$
+-$y=2x+11$
+-$y=-2x+7$
+!$y$ falls 4 when $x$ rises 2.
+= all(-2*u+11==v for u,v in [(0,11),(2,7),(4,3),(6,-1)])
+?? The graph of $f$ is a line through $(1,4)$ and $(4,-2)$. For which $x$ is $f(x)=0$?
+*3
+-6
+-$-2$
+-2
+!Slope $-2$: from $(1,4)$ go right 2.
+= solve(4-2*(x-1),x)[0]
+?? $f(x)=\begin{cases}5&\text{if }x<1\\x^2-2&\text{if }x\geq1\end{cases}$\quad What is $f(1)$?
+*$-1$
+-5
+-4
+-1
+!1 belongs to the second rule.
+= 1-2
+?? A graph shows distance from home against time. What does a flat part mean?
+*The person is not moving away or back.
+-The person is moving at a steady speed.
+-The person is going home.
+-The person has reached home.
+!The distance does not change.
+?? A car's value falls from \$24{,}000 to \$15{,}000 in 6 years. What is the average rate of change, in dollars per year?
+*$-1{,}500$
+-$1{,}500$
+-$-9{,}000$
+-$-2{,}500$
+!$\frac{-9000}{6}$
+= (15000-24000)/6
+?? For which $x$ is $f(f(x))=3$?\par\centerline{\begin{tabular}{c|cccc}$x$&1&2&3&4\\\hline$f(x)$&4&1&2&3\end{tabular}}
+*1
+-2
+-3
+-4
+!$f(x)$ must be 4, and $f(1)=4$.
+= [q for q in (1,2,3,4) if {1:4,2:1,3:2,4:3}[{1:4,2:1,3:2,4:3}[q]]==3]==[1]
+?? A plan costs \$12 for up to 3 GB, and \$5 for each GB above 3. What do 7 GB cost?
+*\$32
+-\$35
+-\$47
+-\$20
+!$12+5(4)$
+= 12+5*4
+?? The function $f$ increases for all $x$. Which must be true?
+*$f(5)>f(2)$
+-$f(5)>0$
+-$f(5)>5$
+-$f(2)<0$
+!Farther right means higher.
+?? The graph shows $f$ from $-3$ to 3. What is the range?\par\centerline{\begin{tikzpicture}\begin{axis}[ctc,width=5cm,height=4.2cm,xmin=-3.5,xmax=3.5,ymin=-2.5,ymax=4.5,xtick={-2,2},ytick={2,4}]\addplot[navy] coordinates{(-3,-2)(0,4)(3,1)};\end{axis}\end{tikzpicture}}
+*$-2\leq y\leq4$
+-$-3\leq y\leq3$
+-$-2\leq y\leq1$
+-$1\leq y\leq4$
+!Lowest $-2$, highest 4
+?? $f(x)=3x+c$ and $f(2)=11$. What is $f(-1)$?
+*2
+-5
+-$-3$
+-8
+!$c=5$
+= 3*(-1)+5
+/P

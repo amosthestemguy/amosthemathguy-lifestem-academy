@@ -4,7 +4,7 @@ for s,a in [("It rained, we stayed.",'error: comma splice'),("It rained, so we s
     G(f"Correct, or an error? ``{s}''",a)
 R(r"The desert is hot by \bl\ it can be freezing at night.",g,'day, but',['day','day,','day but,'],'two sentences: comma + \\emph{but}')
 R(r"An octopus has no \bl\ it can slip through a gap not much wider than its eye.",g,'bones; therefore,',['bones, therefore,','bones therefore','bones, therefore'],'semicolon before \\emph{therefore}, comma after it')
-R(r"Hurston collected folk tales in \bl\ published them in a book called \emph{Mules and Men}.",g,'Florida and',['Florida; and','Florida, and she','Florida. And'],'one subject, two verbs: no mark')
+R(r"Hurston collected folk tales in \bl\ published them in a book called \emph{Mules and Men}.",g,'Florida and',['Florida; and','Florida, she','Florida. And'],'one subject, two verbs: no mark')
 R(r"The first tower \bl\ the second, built on rock, still stands.",g,'fell;',['fell,','fell','fell, however'],'two sentences')
 R(r"The glass was too thick at the \bl\ light could not pass through it.",g,'center, so',['center so,','center,','center'],'comma before \\emph{so}')
 R(r"Quipus were not \bl\ they held numbers in knots.",g,'decorations;',['decorations,','decorations','decorations, which'],'two complete sentences')

@@ -15,7 +15,7 @@ T('7',lambda A:(sqrt(49)),['24.5', '98', '$\\sqrt7$'])
 T('149',lambda A:(4+29*5),['154', '150', '145'])
 # The first term of a geometric sequence is 2 and the ratio is 3. What is the 5th term?
 T('162',lambda A:(2*3**4),['486', '54', '14'])
-# \begin{tabular}{c|cccc}$x$&1&2&3&4\\\hline$f(x)$&3&4&1&2\end{tabular}\par From the table, what is $f(f(1))$?
+# From the table, what is $f(f(1))$?\par\centerline{\begin{tabular}{c|cccc}$x$&1&2&3&4\\\hline$f(x)$&3&4&1&2\end{tabular}}
 T('1',lambda A:({1:3,2:4,3:1,4:2}[3]),['3', '2', '4'])
 # A 200-mg dose of a medicine falls by half every 6 hours. How many mg are left after 24 hours?
 T('12.5',lambda A:(200/2**4),['50', '25', '8.3'])
@@ -33,6 +33,6 @@ T('$(3,8)$',lambda A:(3+2==5),['$(7,8)$', '$(5,10)$', '$(5,6)$'])
 T('3{,}240',lambda A:(sum(range(81))),['6{,}480', '3{,}200', '3{,}160'])
 # Which function has $f(0)=4$ and doubles when $x$ goes up by 1?
 T('$f(x)=4\\cdot2^x$',lambda A:([4*2**q for q in range(3)]==[4,8,16]),['$f(x)=2\\cdot4^x$', '$f(x)=2x+4$', '$f(x)=4x^2$'])
-# \centerline{\begin{tikzpicture}\begin{axis}[ctc,width=5cm,height=4.2cm,xmin=-3.5,xmax=4.5,ymin=-3,ymax=4,xtick={-2,2,4},ytick={-2,2}]\addplot[navy,thi
+# The graph shows $f$ from $-3$ to 4. For which $x$ is $f(x)<0$?\par\centerline{\begin{tikzpicture}\begin{axis}[ctc,width=5cm,height=4.2cm,xmin=-3.5,xma
 T('$0<x<2$',lambda A:(3-(0+3)==0 and -1+(2-1)==0),['$-1<x<0$', '$x<0$', '$-3<x<1$'])
 print('ok',N[0])

@@ -1,0 +1,168 @@
+T 6.3 Turning Words into Equations
+D Variable: A letter that stands for a number you do not know yet.
+D Expression: Numbers and letters with operations, and no equals sign: $3x+5$.
+D Equation: Two expressions with an equals sign between them: $3x+5=20$.
+D Consecutive integers: Integers in a row: 7, 8, 9. In letters: $n,\ n+1,\ n+2$.
+K (1) Say what $x$ stands for. (2) Write each phrase in symbols, in the order of the \emph{meaning}, not always of the words. (3) \emph{Is} becomes $=$. (4) Solve, then answer the question that was asked.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}ll@{\qquad\quad}ll@{}}\toprule\textbf{Words}&\textbf{Symbols}&\textbf{Words}&\textbf{Symbols}\\\midrule
+5 more than $x$&$x+5$&twice $x$&$2x$\\
+5 less than $x$&$x-5$ (turned around!)&half of $x$&$\frac{x}{2}$\\
+$x$ less than 5&$5-x$&30\% of $x$&$0.30x$\\
+twice the sum of $x$ and 3&$2(x+3)$&at most 9&$\leq 9$\\
+the square of $x$, minus 4&$x^2-4$&at least 9&$\geq 9$\\\bottomrule\end{tabular}\end{center}
+
+S Phrases
+@m Write in symbols: 7 less than three times a number is 20. Find the number.
+3x || "Three times a number"
+3x-7 || "7 less than" means take 7 away from it. The 7 comes second.
+3x-7=20 || "Is" becomes $=$.
+x=9 || Add 7, divide by 3.
+= 3*9-7==20
+
+@m Write in symbols: twice the sum of a number and 4 is 5 more than the number. Find the number.
+2(x+4) || "Twice the sum": the sum goes in parentheses.
+2(x+4)=x+5 || "5 more than the number" is $x+5$.
+2x+8=x+5 \;\longrightarrow\; x=-3 || Multiply, then collect.
+= 2*(-3+4)==-3+5
+
+@m The product of 6 and a number, minus 5, is 31.
+6x-5=31 \;\longrightarrow\; x=6 || 
+= 6*6-5==31
+
+S Fixed cost and cost for each
+K Total = (cost for each) $\times$ (how many) + (fixed cost).
+@m A plumber charges \$45 to come and \$30 for each hour. Write the cost $C$ for $h$ hours. How many hours cost \$165?
+C=30h+45 || The hour price goes with $h$. The \$45 is paid one time.
+30h+45=165 || Put 165 in place of $C$.
+h=4 || Subtract 45, divide by 30.
+= 30*4+45==165
+
+@m Gym A costs \$20 to join and \$15 a month. Gym B costs \$50 to join and \$10 a month. When is the cost the same?
+15m+20=10m+50 || Make the two costs equal.
+5m=30 \;\longrightarrow\; m=6 || After 6 months both cost \$110.
+= 15*6+20==10*6+50
+
+S Two amounts from one letter
+@m A rope of 50 feet is cut in two pieces. One is 8 feet longer than the other. How long is each?
+x+(x+8)=50 || Shorter piece $x$, longer piece $x+8$
+2x=42 \;\longrightarrow\; x=21 || 
+\text{21 ft and 29 ft} || Check: $21+29=50$
+= 21+29==50
+
+@m Three consecutive even integers have the sum 78. What is the greatest?
+n+(n+2)+(n+4)=78 || Even numbers go up by 2.
+3n=72 \;\longrightarrow\; n=24 || This is the least one.
+\text{greatest}=28 || The question asks for the greatest: $n+4$.
+= 24+26+28==78
+
+@m A jar has 40 coins, all nickels (5\textcent) and dimes (10\textcent). They are worth \$3.10. How many dimes are there?
+10d+5(40-d)=310 || If $d$ are dimes, the other $40-d$ are nickels. Work in cents.
+5d+200=310 \;\longrightarrow\; d=22 || 
+= 10*22+5*18==310
+
+@m Maya is 4 times as old as Leo. In 6 years she will be twice as old as he is. How old is Leo?
+4x+6=2(x+6) || Now: $x$ and $4x$. In 6 years add 6 to \emph{both}.
+4x+6=2x+12 \;\longrightarrow\; x=3 || 
+= 4*3+6==2*(3+6)
+
+S Written like the exam
+@m A phone plan costs \$25 a month and \$0.10 for each text after the first 200. Which expression gives the cost, in dollars, for $t$ texts, when $t>200$?\par A~~$25+0.10t$\quad B~~$25+0.10(t-200)$\quad C~~$25.10(t-200)$\quad D~~$25+200-0.10t$
+t-200 || The first 200 are free. Count only the rest.
+25+0.10(t-200) || Fixed cost plus cost for each. \textbf{B}
+\text{test: }t=210\text{ gives }\$26 || Test with a number you can do in your head: 10 extra texts cost \$1.
+= abs(25+.1*(210-200)-26)<1e-9
+
+\world{A taxi in New Delhi}{automobile}{A taxi costs 50 rupees to start and 14 rupees for each kilometer. A trip costs 302 rupees. How far was it?}{$50+14k=302$, so $14k=252$ and $k=18$. The trip was 18 km.}
+\storynote{About 820, al-Khwarizmi of Baghdad wrote his book on algebra with no symbols at all. He wrote every equation in words. Letters for unknown numbers became common only about 1600.}{Every price plan, game score and phone bill is a sentence that somebody turned into an equation.}
+P 2
+Q Write in symbols: 9 less than twice $x$. => $2x-9$
+Q Write in symbols: half the sum of $a$ and 7. => $\frac{a+7}{2}$
+Q Five more than twice a number is 33. Find the number. => 14
+= solve(2*x+5-33,x)[0]
+Q Three times a number is 12 more than the number. Find the number. => 6
+= solve(3*x-x-12,x)[0]
+Q The sum of two consecutive integers is 95. Find them. => 47 and 48
+= 47+48==95
+Q The sum of three consecutive odd integers is 57. Find the least. => 17
+= 17+19+21==57
+Q A cab costs \$4 plus \$2.50 a mile. A ride costs \$24. How many miles? => 8 miles
+= (24-4)/2.5
+Q A rectangle is 3 times as long as it is wide. Its perimeter is 64 cm. Find the width. => 8 cm
+= 64/8
+Q Two numbers add to 40. One is 4 more than twice the other. Find the smaller. => 12
+= solve(x+2*x+4-40,x)[0]
+Q A shop sells pens at \$2 and pads at \$5. It sells 30 items for \$96. How many pads? => 12
+= solve(5*x+2*(30-x)-96,x)[0]
+Q Sam is 24 and Eli is 6. In how many years will Sam be 3 times as old as Eli? => 3 years
+= solve(24+x-3*(6+x),x)[0]
+Q Write an inequality: a number $n$ is at least 12. => $n\geq12$
+?? Which equation says "6 less than 4 times a number is 3 more than the number"?
+*$4x-6=x+3$
+-$6-4x=x+3$
+-$4(x-6)=x+3$
+-$4x-6=3x$
+!Take 6 away from $4x$. Add 3 to $x$.
+?? A pool holds 900 gallons and loses 12 gallons a day. Which expression gives the gallons left after $d$ days?
+*$900-12d$
+-$12d-900$
+-$888d$
+-$900+12d$
+!Start with 900 and take away 12 for each day.
+?? A club has 5 more girls than boys. There are $g$ girls. Which expression gives the number of members?
+*$2g-5$
+-$2g+5$
+-$g-5$
+-$g+5$
+!Boys: $g-5$. Total: $g+(g-5)$.
+= (2*8-5)==8+3
+?? A ticket costs \$9 for adults and \$5 for children. A group of 14 pays \$98. How many adults are there?
+*7
+-6
+-8
+-9
+!$9a+5(14-a)=98$
+= solve(9*x+5*(14-x)-98,x)[0]
+?? Half of a number is 7 less than the number. What is the number?
+*14
+-7
+-3.5
+-21
+!$\frac x2=x-7$
+= solve(x/2-x+7,x)[0]
+?? A printer costs \$90. Each ink set costs \$22. You have \$200. What is the greatest number of ink sets you can buy with the printer?
+*5
+-4
+-6
+-9
+!$90+22n\leq200$, so $n\leq5$.
+= floor((200-90)/22)
+?? The average of $x$, $x+4$ and 20 is 14. What is $x$?
+*9
+-5
+-7
+-13
+!$2x+24=42$
+= solve((2*x+24)/3-14,x)[0]
+?? Plan A costs \$30 a month. Plan B costs \$12 a month and \$0.06 a minute. For how many minutes is the cost the same?
+*300
+-180
+-500
+-700
+!$12+0.06m=30$
+= (30-12)/.06
+?? The larger of two numbers is 3 times the smaller. Their difference is 18. What is the larger?
+*27
+-9
+-24
+-54
+!$3x-x=18$, $x=9$. The question asks for the larger.
+= 3*solve(3*x-x-18,x)[0]
+?? $n$ friends share a \$120 bill equally. If 2 more friends join, each pays \$3 less. Which equation is true?
+*$\frac{120}{n}-\frac{120}{n+2}=3$
+-$\frac{120}{n+2}-\frac{120}{n}=3$
+-$\frac{120}{n}-3=\frac{120}{n-2}$
+-$\frac{120}{n+2}=3$
+!The old share is the larger one. ($n=8$: \$15 and \$12.)
+= 120/8-120/10==3
+/P

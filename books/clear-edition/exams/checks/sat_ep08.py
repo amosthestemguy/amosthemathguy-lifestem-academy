@@ -1,0 +1,25 @@
+from _sat import *
+F=Rational
+KEY='20 questions in the style of the exam. Five of them have no choices: type your answer. Give yourself 32 minutes. You may use a graphing calculator. The answers are at the back.'
+t=tb([['','Tea','Coffee','Total'],['Morning','28','52','80'],['Evening','42','18','60'],['Total','70','70','140']],'Drinks sold in one day');br='\\par\\vspace{2pt}'
+M(r"What is the median of 12, 7, 15, 9, 20, 7?","10.5",["7","9","12"],F(9+12,2),'7, 7, 9, 12, 15, 20')
+M(r"The mean of 5 numbers is 18. What is their sum?","90",["23","3.6","18"],90,'$5\\cdot18$')
+M(t+br+r"One of the 140 drinks is chosen at random. What is the probability that it was tea sold in the morning?","$\\frac15$",["$\\frac25$","$\\frac{7}{20}$","$\\frac12$"],F(28,140),'$\\frac{28}{140}$')
+M(t+br+r"An evening drink is chosen. What is the probability that it was tea?","$\\frac{7}{10}$",["$\\frac35$","$\\frac{3}{10}$","$\\frac12$"],F(42,60),'the bottom is 60')
+TP('',r"In a random sample of 80 lamps, 6 did not work. About how many of 2,000 lamps do not work?","150",F(6*2000,80),'$\\frac{6}{80}=0.075$')
+M(r"A line of best fit for the height $h$, in cm, of plants after $d$ days is $h=1.8d+4$. What height does the line predict after 15 days?","31 cm",["27 cm","20.8 cm","87 cm"],F(18*15,10)+4==31,'$27+4$')
+M(r"Which change to 3, 5, 6, 8, 9 gives a larger range and the same median?","replace 9 with 14",["replace 6 with 7","add 2 to each number","replace 3 with 5"],True,'range 11, median 6')
+M(r"A random sample of a city's homes gives a mean of 2.6 people per home, with a margin of error of 0.3. Which is a reasonable conclusion?","The mean for all homes of the city is likely between 2.3 and 2.9.",["Every home has 2 or 3 people.","The mean for all homes of the city is exactly 2.6.","The mean for the country is likely between 2.3 and 2.9."],True,'an interval for the mean of this city')
+M(r"Set A: 2, 4, 6, 8. Set B: 1, 4, 6, 9. Which has the larger standard deviation?","Set B",["Set A","They are equal.","It cannot be told."],True,'same mean; the ends of B are farther out')
+TP('',r"Six numbers have a mean of 11. When one number is taken away, the mean of the other five is 9. What number was taken away?","21",66-45,'$66-45$')
+M(r"A line of best fit goes through $(2,14)$ and $(7,34)$. What does it predict for $x=10$?","46",["40","54","44"],14+4*8,'slope 4')
+M(r"A researcher gives a new food to 40 fish, chosen at random from 80 fish in a pond. The others get the old food. The fish with the new food grow more. What can be concluded?","The new food probably caused more growth in the fish of this pond.",["The new food makes all kinds of fish grow more.","Nothing, because some fish got the old food.","Fish that grow more like the new food."],True,'food was given at random')
+M(r"The number of eggs in 10 nests: 0 eggs, 1 nest; 1 egg, 2 nests; 2 eggs, 4 nests; 3 eggs, 3 nests. What is the mean?","1.9",["2","1.5","2.5"],F(0+2+8+9,10),'$19\\div10$')
+TP('',r"A bag has 8 red, 7 blue and some green tiles. The probability of green is $\frac25$. How many green tiles are there?","10",solve(5*x-2*(x+15),x)[0],'$5g=2(g+15)$')
+M(r"In a scatter plot the points fall from upper left to lower right and lie close to a line. Which could be the equation of the line of best fit?","$y=-2.1x+30$",["$y=2.1x+30$","$y=30$","$y=2.1x-30$"],True,'the slope is negative')
+M(r"The mean pay of 9 workers is \$500. A manager who earns \$1,500 joins them. What is the new mean?","\\$600",["\\$1,000","\\$500","\\$667"],F(4500+1500,10),'$\\frac{6{,}000}{10}$')
+M(r"The actual height of a plant is 23 cm. The line of best fit $h=2w+6$ is used, with $w=7$ weeks. How much more is the actual height than the predicted height?","3 cm",["20 cm","9 cm","2 cm"],23-20==3,'predicted: 20 cm')
+TP('',r"30\% of the birds on a lake are ducks, and 40\% of the ducks are brown. A bird on the lake is chosen at random. What is the probability that it is a brown duck? Give a decimal.","0.12",F(12,100),'$0.3\\cdot0.4$; .12 is also accepted')
+M(r"A list has the numbers 4, 9, 9, 13, $x$. The mean is equal to the median, and the median is 9. What is $x$?","10",["9","5","45"],45-35,'the sum must be 45')
+M(r"Two random samples from the same town ask the same question. The first has a margin of error of 6\% and the second of 2\%. What is the best reason?","The second sample was larger.",["The first sample was larger.","The second town has fewer people.","The first question was harder."],True,'larger sample, smaller margin')
+finish('exams/sat/08-99.tex',8991,key=KEY)
