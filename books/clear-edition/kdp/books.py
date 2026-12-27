@@ -45,6 +45,12 @@ B = {
    pts=['Precalculus and geometry together: functions, the unit circle, vectors, conic sections, proof, similarity, circles and solids','The first examples explain every step. The next ones show the same pattern again','More than {pr} practice problems with answers','Look Back sets and mixed reviews, so earlier lessons are not forgotten','Word problems in every chapter'],
    who='For high school students, homeschool families, teachers, and adults going back to college. Next: calculus.'),
 }
+WBBACK = 'Watching someone solve a problem feels like learning. Solving it yourself is learning. This workbook gives you two pages for every lesson in the textbook, with room to write every step.'
+WBPTS = ['{pr} new problems. None are copied from the textbook','A short reminder of the method at the top of every lesson','A half-finished example to complete before you start','Find the Mistake: learn to check work, including your own','Real problems from science, building, health, sport and trade','Look Back problems from earlier lessons, so you remember','All the answers at the back']
+_w = 'Use it beside the textbook \\emph{%s}. The lesson numbers match. For students, families and teachers.'
+WBWHO = {k: _w % v['title'] for k,v in B.items()}
+WBSTRIP = {'primary1-6':'108 lessons','primary1-jss3':'145 lessons','ss1-ss3':'90 lessons','ctc-volume-1':'145 lessons','vol2':'111 lessons','vol3':'125 lessons'}
+WBSTRIP = {k: v+r'\quad Room to write\quad Answers included' for k,v in WBSTRIP.items()}
 ORDER = ['primary1-6','primary1-jss3','ss1-ss3','ctc-volume-1','vol2','vol3']
 def problems(n):
     "practice problems and test questions that have an answer in the book, rounded down to a hundred"

@@ -108,12 +108,13 @@ def main():
     ed='us' if book=='ctc-volume-1' or src in('vol2','vol3') else 'ng'; b=B[book]
     pk={'foundations':'foundations/foundations','primary':'primary/primary','ss':'ss/ss','vol2':'foundations/foundations','vol3':'foundations/foundations'}[src]
     front='' if chs else r'\input{kdp/wb/front}'
-    tex=(r'\PassOptionsToPackage{gray}{xcolor}\documentclass[%s,twoside]{article}\newcommand{\edition}{%s}\newcommand{\wbbrand}{%s}\def\wbtitle{%s}\def\wbbig{%s}\def\wbtag{%s}\def\wbtotal{%s}\usepackage{%s}\usepackage{kdp/wb/wb}\begin{document}%s'%('12pt' if src=='primary' else '11pt',ed,b['brand'],b['title'],b['big'],b['tag'],f'{tot//100*100:,}',pk,front)
+    tex=(r'\PassOptionsToPackage{gray}{xcolor}\documentclass[%s,twoside]{article}\newcommand{\edition}{%s}\newcommand{\wbbrand}{%s}\def\wbtitle{%s}\def\wbbig{%s}\def\wbtag{%s}\def\wbnotice{%s}\usepackage{%s}\usepackage{kdp/wb/wb}\begin{document}%s'%('12pt' if src=='primary' else '11pt',ed,b['brand'],b['title'],b['big'],b['tag'],b.get('note',''),pk,front)
       +'\n'.join(body)+r'\clearpage\renewcommand{\chapname}{}\renewcommand{\topicname}{Answers}\phantomsection\addcontentsline{toc}{section}{Answers}{\sffamily\bfseries\LARGE Answers\par}\vspace{3pt}{\hrule height 1.4pt}\vspace{6pt}{\small\raggedright\begin{multicols}{2}'+'\n'.join(an)+r'\end{multicols}}'+('' if chs else r'\input{foundations/back/license}' if src in('primary','foundations','ss') else '')+r'\end{document}')
     n='kdp-wb-'+book if not chs else f'wb-{book}-'+'-'.join(chs); 
     if src=='primary' or ed=='ng': tex=spell(tex)
     open(f'out/{n}.tex','w').write(tex)
     for _ in range(1 if chs else 3): subprocess.run(['pdflatex','-interaction=nonstopmode','-file-line-error','-output-directory=out',f'out/{n}.tex'],stdout=open(f'out/{n}.txt','w'))
+    open(f'out/{n}.count','w').write(str(tot))
     log=open(f'out/{n}.txt',errors='replace').read(); p=0; pg=[]
     for k,q in re.findall(r'SHEET (\S+) (\d+)',log):
         q=int(q); 
