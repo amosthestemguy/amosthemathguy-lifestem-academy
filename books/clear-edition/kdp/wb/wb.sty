@@ -1,0 +1,29 @@
+% The workbook page: black ink, room to write, two pages a lesson.
+\ProvidesPackage{kdp/wb/wb}
+\geometry{letterpaper,inner=0.85in,outer=0.6in,top=0.8in,bottom=0.7in,headsep=12pt,footskip=22pt}
+\setlength{\headwidth}{\textwidth}
+\fancyhead[L]{\sffamily\scriptsize\textbf{\MakeUppercase{\wbbrand}\enspace WORKBOOK}}
+\hypersetup{bookmarks=false}
+\newcommand{\blk}{\ifmmode\mathord{\text{\wbblank}}\else\wbblank\fi}\newcommand{\wbblank}{\raisebox{-3pt}{\fboxsep0pt\fboxrule.6pt\fbox{\rule{0pt}{15pt}\rule{27pt}{0pt}}}}
+\newcommand{\blkl}{\underline{\hspace{1.3in}}}% a longer blank for words
+\newcounter{wq}
+\newcommand{\wbtopic}[3]{\clearpage\ifodd\value{page}\else\mbox{}\thispagestyle{empty}\clearpage\fi\setcounter{wq}{0}\renewcommand{\topicname}{#1\enspace #2}\phantomsection\addcontentsline{toc}{subsection}{#1\enspace #2}%
+  \begin{minipage}[b]{\dimexpr\linewidth-2.05in}\raggedright\sffamily\bfseries\LARGE #1\enspace #2\end{minipage}\hfill\begin{minipage}[b]{1.95in}\sffamily\small\raggedleft Name \rule{1.45in}{.5pt}\\[7pt]Date \rule{1.45in}{.5pt}\end{minipage}\par\vspace{3pt}{\hrule height 1.4pt}\vspace{7pt}}
+\newcommand{\wbchap}[2]{\clearpage\renewcommand{\chapname}{#1: #2}\phantomsection\addcontentsline{toc}{section}{#1\quad #2}}
+\newcommand{\wbhead}[1]{\par{\sffamily\bfseries\small\colorbox{black!75}{\color{white}\strut\,#1\,}}\par\vspace{4pt}}
+\newcommand{\wbremember}[1]{\begin{tcolorbox}[enhanced,colback=black!5,colframe=black!5,sharp corners,boxrule=0pt,borderline west={3pt}{0pt}{black!70},left=10pt,right=8pt,top=4pt,bottom=4pt,before skip=0pt,after skip=8pt]{\sffamily\bfseries\footnotesize REMEMBER}\enspace #1\end{tcolorbox}}
+\newcommand{\wbfinish}[2]{\wbhead{FINISH THE EXAMPLE}\noindent #1\par\vspace{3pt}{\renewcommand{\arraystretch}{1.65}\hspace*{1em}\begin{tabular}{@{}>{$\displaystyle}p{.52\linewidth}<{$}@{\hspace{10pt}}>{\leavevmode\small\raggedright\arraybackslash\ignorespaces}p{.4\linewidth}@{}}#2\end{tabular}}\par\vspace{8pt}}
+\newcommand{\wbq}[2]{\begin{minipage}[t]{#1\linewidth}\stepcounter{wq}\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{\sffamily\bfseries\small\thewq.}\raggedright #2\end{minipage}}
+\newcommand{\wbroom}{\par\vspace{0pt plus 1fill}}
+\newcommand{\wbrow}[1]{\noindent #1\wbroom}
+\newcommand{\wbscore}[2]{\par\vspace{2pt}{\hrule height .6pt}\vspace{5pt}\noindent{\sffamily\footnotesize\textbf{My score: \rule{.35in}{.5pt} out of #1.}\enspace #2}\par}
+\newcommand{\wbopts}[4]{\par\vspace{3pt}\mbox{\textsf{A}~~#1}\quad\mbox{\textsf{B}~~#2}\quad\mbox{\textsf{C}~~#3}\quad\mbox{\textsf{D}~~#4}}
+% ---- blank things to draw on: \grid{half width in units}  \grid[cm per unit]{5}     \numline{from}{to}{step}   \writelines{n} ----
+\newcommand{\grid}[2][.42]{\begin{tikzpicture}[x=#1cm,y=#1cm]\draw[black!30,thin] (-#2,-#2) grid (#2,#2);\draw[black,semithick,<->,>=Stealth] (-#2-.6,0)--(#2+.6,0) node[right]{\scriptsize$x$};\draw[black,semithick,<->,>=Stealth] (0,-#2-.6)--(0,#2+.6) node[above]{\scriptsize$y$};\foreach \i in {1,...,#2}{\ifodd\i\else\node[below,font=\tiny,inner sep=1.5pt] at (\i,0){\i};\node[left,font=\tiny,inner sep=1.5pt] at (0,\i){\i};\fi}\end{tikzpicture}}
+\newcommand{\gridone}[3][.5]{\begin{tikzpicture}[x=#1cm,y=#1cm]\draw[black!30,thin] (0,0) grid (#2,#3);\draw[black,semithick,->,>=Stealth] (0,0)--(#2+.6,0);\draw[black,semithick,->,>=Stealth] (0,0)--(0,#3+.6);\end{tikzpicture}}
+\newcommand{\numline}[4][.62]{\begin{tikzpicture}[font=\scriptsize]\pgfmathtruncatemacro{\n}{(#3-#2)/#4}\draw[semithick,<->,>=Stealth] (-.35,0)--({\n*#1+.35},0);\foreach \i in {0,...,\n}{\pgfmathtruncatemacro{\v}{#2+\i*#4}\draw[semithick] ({\i*#1},.1)--({\i*#1},-.1) node[below]{$\v$};}\end{tikzpicture}}
+\newcommand{\writelines}[1]{\par\foreach \i in {1,...,#1}{\vspace{15pt}\noindent\textcolor{black!50}{\rule{\linewidth}{.4pt}}\par}}
+% ---- answers ----
+\newcommand{\wa}[2]{\mbox{\sffamily\bfseries\scriptsize #1.}~#2\hspace{1em plus 1em}\allowbreak\ignorespaces}
+\newcommand{\watopic}[2]{\par\needspace{3\baselineskip}\vspace{5pt}{\sffamily\bfseries\small #1\enspace #2\par}}
+\newcommand{\wachap}[1]{\par\needspace{5\baselineskip}\vspace{9pt}{\sffamily\bfseries #1\par}}
