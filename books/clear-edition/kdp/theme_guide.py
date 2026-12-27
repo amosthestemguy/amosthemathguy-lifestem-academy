@@ -16,7 +16,7 @@ for k,t in G:
     m+=[f'**{t}**','','| Book | Lessons | Problems | Pages | Cost to print | Lowest price |','|---|---|---|---|---|---|']
     for s in T:
         if KIND[s]!=k: continue
-        n='theme-'+s;b=B[n];N=len(PdfReader(f'out/kdp-{n}.pdf').pages);c=1+.0402*N;v=c/.6 if c/.6>=9.99 else c/.5
+        n='theme-'+s;b=B[n];N=len(PdfReader(f'out/kdp-{n}.pdf').pages);c=1+.0402*N;v=c/.6 if c/.6>=9.99 else min(c/.5,9.99)
         l=open(f'out/{n}.stat').read().split()[1];m.append(f"| {T[s]['title']} | {l} | {b['problems']:,} | {N} | ${c:.2f} | ${math.ceil(v*100)/100:.2f} |")
         f=b['file'][6:]
         for a,z in ((f'out/{n}.pdf',f'{f}.pdf'),(f'out/kdp-{n}.pdf',f'{f}-KDP-Interior.pdf'),(f'out/kdp-cover-{n}.pdf',f'{f}-KDP-Cover.pdf')): shutil.copy(a,f'{O}/{z}')
