@@ -1,9 +1,11 @@
-"""python3 kdp/check.py NAME   every page of the interior against KDP's paperback rules (help pages read 27 Dec 2026)."""
+"""python3 kdp/check.py NAME [wb]   every page of the interior against KDP's paperback rules (help pages read 27 Dec 2026)."""
 import sys, subprocess, re, tempfile, glob, os, numpy as np
 from PIL import Image
 from pypdf import PdfReader
 sys.path.insert(0,'kdp'); from books import B
-n=sys.argv[1]; b=B[n]; f=f'out/kdp-{n}.pdf'; r=PdfReader(f); N=len(r.pages); bad=[]
+n=sys.argv[1]; b=dict(B[n]); WB='wb' in sys.argv
+if WB: b['bleed']=False   # the workbooks: black ink, no bleed
+f=f'out/kdp-{"wb-" if WB else ""}{n}.pdf'; r=PdfReader(f); N=len(r.pages); bad=[]
 want=(8.625,11.25) if b['bleed'] else (8.5,11.0)
 bad+=[f'size p{i+1}' for i,p in enumerate(r.pages) if any(abs(float(p.mediabox[2+k])/72-want[k])>.003 for k in (0,1))]
 if N%2 or not 72<=N<=590: bad.append(f'page count {N}')
@@ -16,6 +18,10 @@ if low: bad.append(f'{len(low)} pictures under 300 dpi, lowest {min(int(l[12]) f
 # printed page numbers: odd on the right-hand (odd) sheet
 off=[i+1 for i,l in enumerate(r.page_labels) if l.isdigit() and int(l)%2!=(i+1)%2]; bad+= [f'page number side {off[:5]}'] if off else []
 first=next(i+1 for i,l in enumerate(r.page_labels) if l=='1')
+if WB:
+    raw=b''.join(p.get_contents().get_data() for p in r.pages); col=re.findall(rb'(?<![\d.])([\d.]+) ([\d.]+) ([\d.]+) rg\b',raw)
+    col=[c for c in col if not c[0]==c[1]==c[2]]
+    if col: bad.append(f'{len(col)} colour fills in a black-ink book {set(col[:4])}')
 gut=.75 if N>500 else .625 if N>300 else .5; D=48; bl=.125 if b['bleed'] else 0; safe=.375 if b['bleed'] else .25
 blanks=0; openers=0; tight=9
 with tempfile.TemporaryDirectory() as t:

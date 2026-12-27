@@ -4,7 +4,7 @@ def aps(a,d,n): return sum(a+i*d for i in range(n))
 def gp(a,r,n): return a*Q(r)**(n-1)
 def gps(a,r,n): return sum(a*Q(r)**i for i in range(n))
 
-T('06-01',split=2)
+T('06-01',split=3)
 R(r'Write the formula with a constant $k$. Put in the known values to find $k$. Write the formula again, then use it. Partial variation has two parts, so find \textbf{two} constants: $y=a+bx$.')
 F(r'$z$ varies jointly as $x$ and $y$. $z=36$ when $x=3$ and $y=4$. Find $z$ when $x=5$ and $y=6$.', [
  (r'36=k\times 3\times\blk', r'Put the first set of values in $z=kxy$.'),
@@ -28,7 +28,7 @@ X(r'$z=kxy$, and $z=42$ when $x=2$ and $y=7$. Find $k$.', r'$k=3$', Q(42,14)==3)
 X(r'$y=\dfrac{5x}{z}$. Find $y$ when $x=12$ and $z=10$.', r'$y=6$', Q(5*12,10)==6)
 X(r'$y=a+bx$. $y=5$ when $x=1$; $y=9$ when $x=3$. Find $a$, $b$.', r'$a=3$, $b=2$', solve([a_+b_-5,a_+3*b_-9])=={a_:3,b_:2})
 
-T('06-02')
+T('06-02',split=3)
 R(r'First term $a$, common difference $d$. \; $T_n=a+(n-1)d$. \; $S_n=\dfrac{n}{2}\left[2a+(n-1)d\right]$ \; or \; $S_n=\dfrac{n}{2}(a+l)$, where $l$ is the last term.')
 F(r'Find the 12th term of $6, 11, 16, \ldots$', [
  (r'a=6,\quad d=\blk', r'Second term take away first term'),
@@ -52,7 +52,7 @@ X(r'Find the 8th term of the AP $5, 9, 13, \ldots$', r'33', ap(5,4,8)==33)
 X(r'Find the sum $1+2+3+\cdots+20$.', r'210', sum(range(21))==210)
 X(r'$6$, $x$, $20$ are consecutive terms of an AP. Find $x$.', r'13', Q(6+20,2)==13)
 
-T('06-03')
+T('06-03',split=3)
 R(r'First term $a$, common ratio $r$ (any term $\div$ the term before it). \; $T_n=ar^{n-1}$. \; For three consecutive terms $p$, $x$, $q$ of a GP: $x^2=pq$.')
 F(r'Find the 6th term of $6, 12, 24, \ldots$', [
  (r'r=\dfrac{12}{6}=\blk', r'Second term divided by first term'),
@@ -76,13 +76,13 @@ X(r'Find the 5th term of the GP $3, 12, 48, \ldots$', r'768', gp(3,4,5)==768)
 X(r'Find the common ratio of the GP $54, 18, 6, \ldots$', r'$\dfrac{1}{3}$', Q(18,54)==Q(6,18)==Q(1,3))
 X(r'$3$, $x$, $27$ are consecutive terms of a GP, $x>0$. Find $x$.', r'9', sqrt(81)==9 and 3*27==81)
 
-T('06-04')
+T('06-04',split=3)
 R(r'$r>1$: $S_n=\dfrac{a(r^n-1)}{r-1}$. \quad $r<1$: $S_n=\dfrac{a(1-r^n)}{1-r}$. \quad Without end, only when $-1<r<1$: $S_\infty=\dfrac{a}{1-r}$.')
 F(r'Find the sum of the first 5 terms of $3, 12, 48, \ldots$', [
  (r'a=3,\quad r=\blk', r'$12\div 3$'),
- (r'S_5=\dfrac{3(4^5-1)}{4-\blk}', r'$r$ is more than 1, so use the first formula.'),
- (r'=\dfrac{3\times\blk}{3}', r'$4^5=1{,}024$. Take away 1.'),
- (r'=\blk', r'')], ['4','1','1,023','1,023'])
+ (r'S_5=\dfrac{3(4^5-1)}{4-1}', r'$r$ is more than 1, so use the first formula.'),
+ (r'4^5=\blk', r'Do the power first.'),
+ (r'S_5=\dfrac{3\times 1{,}023}{3}=\blk', r'Take away 1. Then multiply and divide.')], ['4','1,024','1,023'])
 P(r'Find the sum of the first 6 terms of $1, 3, 9, \ldots$', r'364', gps(1,3,6)==364)
 P(r'Find the sum of the first 5 terms of $162, 54, 18, \ldots$', r'242', gps(162,Q(1,3),5)==242)
 P(r'Find the sum of the first 4 terms of $3, -6, 12, \ldots$', r'$-15$', gps(3,-2,4)==-15)

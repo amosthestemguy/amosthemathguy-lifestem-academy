@@ -62,3 +62,15 @@ For a person to review:
 - **SS papers judged by hand, not by code:** A10, B12, B39, theory B5 (c) and (d).
 - **Volume 3 stories used in SS** keep some American spelling.
 - **Mistakes found in the older books and not carried over:** Primary lesson 99 Extra 11 and lesson 98 Extra 14 describe shapes that cannot exist; Primary lesson 65 Problem 12, lesson 126 Practice 5 and lesson 128 Practice 5 point to the wrong problem; SS lesson 6 should say log 4 = 0.6021.
+
+## 27 December 2026: exam books, career book, KDP books and workbooks (draft)
+
+For a person to review:
+- **Every exam book:** the point lists for written answers are ours. Answers about ideas were checked by reading, not by code. No subject teacher has read them. Chapter shares and study plans are our estimates. The calculator key steps were not tried on a real calculator.
+- **SAT:** single best answers and difficulty in the second Reading and Writing module; commas in Chapters 13 and 14; the studies in the passages are invented and say so.
+- **ACT:** the optional essay is not covered. Read again: the style items in Chapter 3, the inference keys in Chapter 12, and the Katherine Johnson passage (a day and a half, or three days).
+- **ACCUPLACER:** chapter shares come from a 2017 specification. The starting-place table is our own advice. A few history facts were not searched: Stevin, Quintilian, Webster, Strunk, Poe, Hemingway.
+- **Career book:** the JAMB subject table comes from a 2026 press report, so check ibass.jamb.gov.ng. The vet degree length and the JSS and SSS merger are not settled. Sapara Williams and Ladi Kwali rest on Wikipedia only. Confirm the title, cover and copyright holder.
+- **Mathematics exam books:** three facts are unconfirmed: "convex" from a word for arched, polynomials in early calculators, and the CLEP Precalculus rule for radians and degrees.
+- **Workbooks:** history and science facts in Use It problems are mostly from memory. Prices are practice values. A teacher should read each one.
+- **References:** The Archimedes Standards are no longer named in the front pages. Definitions that quote them carry a small [1], and the References at the back name the source. Written permission from the National Association of Scholars is still needed before sale.

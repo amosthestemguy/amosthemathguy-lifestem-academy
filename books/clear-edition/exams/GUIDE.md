@@ -20,7 +20,7 @@ Read first: `../GUIDE.md`, `../ctc.sty`, `../foundations/foundations.sty`, `OUTL
 Plain words. Short sentences. Explain each technical word the first time. No idioms.
 
 ## Exam Practice, end of each chapter (`CC-99.tex`)
-20 multiple-choice questions (4 choices, like the 2027 exams) and 2 written questions in parts with a short scoring list in the answer.
+20 multiple-choice questions (4 choices for AP; 5 choices for the CLEP mathematics books and 4 or 5 for the others, as their FACTS files say) and 2 written questions in parts with a short scoring list in the answer.
 
 ## Practice tests (`tests.tex`)
 Same number of questions, sections, minutes, shares and calculator rules as the real exam. `\startexam{t1}`, `\q{topic number}{question \opts{}{}{}{}}{answer}`, `\showanswers{t1}`. Answers name the topic and give a short reason when it is not obvious. Written questions: a scoring list.

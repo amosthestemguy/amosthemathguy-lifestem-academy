@@ -23,7 +23,7 @@ def sv(k,eq,*r,v='x',pre='',post='',ans=None):
 def fm(k,eq,v,ans,note=''):
     g=sols(eq,v); k(f'Solve ${eq}$ for ${v}$.{note}',f'${v}={ans}$',len(g)==1 and simplify(g[0]-rd(ans))==0)
 
-T('01-001')
+T('01-001',split=3)
 R(r'Get the variable alone. Do the inverse to \textbf{both sides}. Then check the answer in the original equation.')
 F(r'Solve: \; $x+17=9$', [
  (r'x+17-\blk=9-\blk', r'Undo $+17$ on both sides.'),
@@ -46,7 +46,7 @@ sv(X,r'x-19=-6',13)
 sv(X,r'-8n=56',-7,v='n')
 sv(X,r'\dfrac{3}{4}x=-15',-20)
 
-T('01-002')
+T('01-002',split=3)
 R(r'To solve $ax+b=c$, use SADMEP. First undo the addition or subtraction. Then undo the multiplication or division.')
 F(r'Solve: \; $11-4x=35$', [
  (r'11-\blk-4x=35-\blk', r'Undo the 11 on both sides.'),
@@ -70,7 +70,7 @@ sv(X,r'7x+4=-24',-4)
 sv(X,r'10-3x=31',-7)
 sv(X,r'\dfrac{x+7}{2}=9',11)
 
-T('01-003')
+T('01-003',split=3)
 R(r'\textbf{1.} Distribute. \textbf{2.} Combine like terms on each side. \textbf{3.} Put the variables on one side and the constants on the other. \textbf{4.} Divide by the coefficient.')
 F(r'Solve: \; $4(x-3)=x+9$', [
  (r'4x-\blk=x+9', r'Distribute the 4 to both terms.'),
@@ -94,7 +94,7 @@ sv(X,r'8x-5=3x+20',5)
 sv(X,r'2(x+7)=5x-1',5)
 sv(X,r'6x-1=3(2x+4)')
 
-T('01-004')
+T('01-004',split=3)
 R(r'Multiply \textbf{every term} on both sides by the LCD. The fractions disappear. Then solve. Keep a top with two terms in parentheses.')
 F(r'Solve: \; $\dfrac{x+1}{2}-\dfrac{x-2}{5}=3$', [
  (r'\text{LCD}=\blk', r'Find the LCM of 2 and 5.'),
@@ -119,12 +119,12 @@ sv(X,r'\dfrac{x}{4}+\dfrac{x}{6}=5',12)
 sv(X,r'\dfrac{2}{5}x-1=3',10)
 sv(X,r'\dfrac{x+1}{4}=\dfrac{x-3}{2}',7)
 
-T('01-005')
+T('01-005',split=3)
 R(r'Solve for a letter with the same steps as with numbers. Treat every other letter as a number. Undo the operations in SADMEP order.')
 F(r'Solve $P=2a+b$ for $a$. \; Then find $a$ when $P=31$ and $b=9$.', [
  (r'P-\blk=2a', r'Subtract the term without $a$.'),
- (r'a=\dfrac{P-b}{\blk}', r'Divide the \textbf{whole} side.'),
- (r'a=\dfrac{31-\blk}{2}=\blk', r'Put in the numbers.')], ['$b$','2','9','11'])
+ (r'a=\dfrac{P-b}{\blk}\rule[-17pt]{0pt}{42pt}', r'Divide the \textbf{whole} side.'),
+ (r'a=\dfrac{31-\blk}{2}=\blk\rule[-17pt]{0pt}{42pt}', r'Put in the numbers.')], ['$b$','2','9','11'])
 fm(P,r'F=ma','a',r'\dfrac{F}{m}')
 fm(P,r'V=\pi r^2h','h',r'\dfrac{V}{\pi r^2}')
 fm(P,r'E=\dfrac{1}{4}cd','d',r'\dfrac{4E}{c}')
@@ -142,7 +142,7 @@ fm(X,r'W=Fd','d',r'\dfrac{W}{F}')
 fm(X,r'4x+5y=20','y',r'-\dfrac{4}{5}x+4')
 fm(X,r'A=\dfrac{1}{2}pn','p',r'\dfrac{2A}{n}')
 
-T('01-006')
+T('01-006',split=3)
 R(r'First get $|X|$ alone, so that $|X|=a$. If $a>0$, solve $X=a$ and $X=-a$. If $a=0$, solve $X=0$. If $a<0$, there is no solution.')
 F(r'Solve: \; $2|x-3|+1=9$', [
  (r'2|x-3|=\blk', r'Subtract 1 from both sides.'),
@@ -161,19 +161,19 @@ sv(P,r'|2x-1|=|x+7|',8,-2)
 sv(P,r'|x+2|=|x-8|',3)
 M(r'Ingrid solved $|x-5|=3$ like this: \; $x-5=3$, so $x=8$. What went wrong? Write the correct answer.', r'There are two numbers 3 units from 5. Ingrid left out $x-5=-3$. $x=8$ or $x=2$', sols('|x-5|=3')==[2,8])
 W(r'A bolt must be 12 mm wide. The limits are given by $|w-12|=0.04$. Find the smallest width and the largest width.', r'11.96 mm and 12.04 mm', sols('|w-12|=0.04','w')==[Q(1196,100),Q(1204,100)])
-W(r'A school has a goal of 400 cans for a food drive. A class guess was wrong by 35 cans. Write an absolute value equation for the guess $g$ if the count was exactly 400. Find both values of $g$.', r'$|g-400|=35$; $g=435$ or $g=365$', sols('|g-400|=35','g')==[365,435])
+W(r'A jar holds exactly 400 beans. A guess $g$ was wrong by 35 beans. Write an absolute value equation for $g$. Find both values of $g$.', r'$|g-400|=35$; $g=435$ or $g=365$', sols('|g-400|=35','g')==[365,435])
 sv(X,r'|x-4|=6',10,-2)
 sv(X,r'5|x|-3=17',4,-4)
 sv(X,r'|x+2|+8=5')
 
-T('01-007')
+T('01-007',split=3)
 R(r'Direct: $y=kx$, so $k=\frac{y}{x}$. \; Inverse: $y=\frac{k}{x}$, so $k=xy$. \; Find $k$ from the given pair, write the equation, then use it.')
 F(r'$y$ varies inversely with $x$. $y=14$ when $x=3$. Find $y$ when $x=7$.', [
  (r'k=xy=3(\blk)=\blk', r'Inverse: multiply the pair to find $k$.'),
- (r'y=\dfrac{\blk}{x}', r'Write the equation.'),
- (r'y=\dfrac{42}{\blk}=\blk', r'Put in $x=7$.')], ['14','42','42','7','6'])
+ (r'y=\dfrac{\blk}{x}\rule[-17pt]{0pt}{42pt}', r'Write the equation.'),
+ (r'y=\dfrac{42}{\blk}=\blk\rule[-17pt]{0pt}{42pt}', r'Put in $x=7$.')], ['14','42','42','7','6'])
 def dv(p,q,r,k=1): return Q(q)/Q(p)**k*Q(r)**k
-P(r'Direct or inverse variation? \par (a) $y=\dfrac{8}{x}$ \quad (b) $y=\dfrac{x}{6}$ \quad (c) $xy=45$', r'(a) inverse; (b) direct; (c) inverse', all(simplify(f)==g for f,g in((x*(8/x),8),((x/6)/x,Q(1,6)),(x*(45/x),45))))
+P(r'Direct or inverse variation?\\[2pt]\hspace*{1.9em}(a) $y=\dfrac{8}{x}$ \quad (b) $y=\dfrac{x}{6}$ \quad (c) $xy=45$', r'(a) inverse; (b) direct; (c) inverse', all(simplify(f)==g for f,g in((x*(8/x),8),((x/6)/x,Q(1,6)),(x*(45/x),45))))
 P(r'$y$ varies directly with $x$. $y=32$ when $x=4$. Find $k$.', r'$k=8$', Q(32,4)==8)
 P(r'$y$ varies directly with $x$. $y=24$ when $x=6$. Find $y$ when $x=11$.', r'$y=44$', dv(6,24,11)==44)
 P(r'$y$ varies directly with $x$. $y=12.5$ when $x=5$. Find $x$ when $y=20$.', r'$x=8$', 20/(12.5/5)==8)
@@ -190,7 +190,7 @@ X(r'$y$ varies directly with $x$. $y=21$ when $x=3$. Find $y$ when $x=8$.', r'$y
 X(r'$y$ varies inversely with $x$. $y=6$ when $x=9$. Find $y$ when $x=2$.', r'$y=27$', Q(54,2)==27)
 X(r'Direct or inverse variation: $xy=16$?', r'inverse', simplify(x*(16/x))==16)
 
-T('01-008')
+T('01-008',split=3)
 R(r'$d=rt \quad r=\frac{d}{t} \quad t=\frac{d}{r}$. \; The units must match. \; Opposite or toward each other: \textbf{add} the distances. \; Catching up: the distances are \textbf{equal}.')
 F(r'A truck leaves at 40 mph. One hour later a car leaves the same place at 50 mph on the same road. How long does the car take to catch the truck?', [
  (r'50t=40(t+\blk)', r'$t$ is the car\textquotesingle s time. The truck has 1 more hour.'),
