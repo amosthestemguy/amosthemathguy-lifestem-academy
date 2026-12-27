@@ -32,10 +32,10 @@ F(side(r'Name the pairs: $∠4$ and $∠5$, $∠4$ and $∠6$, $∠3$ and $∠7$
  (r'∠4,\ ∠5:\ \text{between, opposite sides}', r'alternate \blkl'),
  (r'∠4,\ ∠6:\ \text{between, same side}', r'\blkl\ interior'),
  (r'∠3,\ ∠7:\ \text{same position}', r'\blkl')], ['interior','consecutive','corresponding'])
-P(r'Name the pair: $∠2$ and $∠6$.'+pic(trans(118,h=1.05)), r'corresponding', pair(2,6)=='corresponding')
-P(r'Name the pair: $∠3$ and $∠6$.'+pic(trans(118,{3:'$3$',6:'$6$'},h=1.05)), r'alternate interior', pair(3,6)=='alternate interior')
-P(r'Name the pair: $∠1$ and $∠8$.'+pic(trans(75,{1:'$1$',8:'$8$'},h=1.05)), r'alternate exterior', pair(1,8)=='alternate exterior')
-P(r'Name the pair: $∠3$ and $∠5$.'+pic(trans(75,{3:'$3$',5:'$5$'},h=1.05)), r'consecutive interior', pair(3,5)=='consecutive interior')
+P(r'Which angle makes a corresponding pair with $∠6$?'+pic(trans(118,h=1.05)), r'$∠2$', [k for k in range(1,9) if k!=6 and pair(k,6)=='corresponding']==[2])
+P(r'Which angle makes an alternate interior pair with $∠5$?'+pic(trans(118,h=1.05)), r'$∠4$', [k for k in range(1,9) if k!=5 and pair(k,5)=='alternate interior']==[4])
+P(r'Which angle makes an alternate exterior pair with $∠7$?'+pic(trans(75,h=1.05)), r'$∠2$', [k for k in range(1,9) if k!=7 and pair(k,7)=='alternate exterior']==[2])
+P(r'Which angle makes a consecutive interior pair with $∠4$?'+pic(trans(75,h=1.05)), r'$∠6$', [k for k in range(1,9) if k!=4 and pair(k,4)=='consecutive interior']==[6])
 P(r'Write 1 to 8, as in the example. List both pairs of alternate exterior angles.'+pic(trans(100,{},h=1.05)), r'$∠1$ and $∠8$; $∠2$ and $∠7$', pair(1,8)==pair(2,7)=='alternate exterior')
 s='STUVWXYZ'
 P(r'Name all the edges parallel to $\seg{ST}$.'+pic(box(s)), r'$\seg{VU}$, $\seg{WX}$, $\seg{ZY}$', allrel(s,'ST','parallel')==S_('UV','WX','YZ'))

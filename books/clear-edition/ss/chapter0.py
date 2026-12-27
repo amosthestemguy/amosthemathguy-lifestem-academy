@@ -7,6 +7,7 @@ CH=['Counting and the First Operations','Whole Numbers','Integers','Expressions 
 SW=[('GCF','HCF'),('PEMDAS','BODMAS'),('greatest common factor','highest common factor'),('kilometers','kilometres'),('centimeters','centimetres'),('meters','metres'),('meter ','metre '),('liters','litres'),('liter','litre'),('Center','Centre'),('center','centre'),('trapezoid','trapezium'),('Trapezoid','Trapezium'),('color','colour'),('favorite','favourite'),('gas ','petrol '),('Factor $','Factorise $'),('Factor completely','Factorise completely'),('parentheses','brackets'),('Parentheses','Brackets'),('Factoring','Factorising'),('factoring','factorising'),('Factor by','Factorise by'),('meter','metre'),('Slope','Gradient'),('slope','gradient')]
 def ng(s):
     for a,b in SW:s=s.replace(a,b)
+    s=s.replace('hill gradients','hill slopes').replace('up the gradient. How much higher','up the slope. How much higher');s=re.sub(r'\b([Aa]) metre read',r'\1 meter read',s)
     s=re.sub('(erim|iam|aram|herm[o]m)etre',r'\1eter',s)
     return s.replace('\\colour','\\color').replace('{centre}','{center}').replace('\\centreing','\\centering')
 B2=re.compile(BAD.pattern.replace(r'\\\\|','').replace('|table','').replace('tabular|array|','tabular|array|begin|'),BAD.flags)

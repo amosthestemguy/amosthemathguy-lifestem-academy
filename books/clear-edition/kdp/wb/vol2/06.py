@@ -35,7 +35,7 @@ def _py(s):
         else: raise ValueError('cannot read '+s[i:])
     return ''.join(o)
 def _rt(u,n):
-    u=complex(u)
+    u=complex(u); u=complex(u.real,0.0) if u.imag==0 else u
     if abs(u.imag)<1e-12 and u.real<0 and n%2: return -(-u.real)**(1/n)
     return cmath.sqrt(u) if n==2 else u**(1/n)
 _pts=[dict(zip('abcdhkmnpqrtuvwxyzRL',[1.3+((7*k+3*j*j+j)%17)/6 for j in range(20)])) for k in range(1,6)]
@@ -89,10 +89,14 @@ def so(k,ins,q,sol,note='',var='x',real=False,sep=True,ans=None,pick=None):
 def roots(q,var='x'): l,r=q.split('='); return [complex(sp.N(g)) for g in sp.solve(SY(l)-SY(r),sp.Symbol(var))]
 def lcd(q,a): return sp.expand(sp.lcm([SY(d) for d in q])-SY(a))==0
 def pm(*s): return [g for t in s for g in (t,'-'+t)]
-# ---- layout: small fractions in the answer list, room around fractions in worked steps and in sentences ----
-def _fit(k,room=False): return lambda q,a,c: k(q+(r'\lineskiplimit3pt\lineskip5pt ' if room and 'frac' in q else ''),a.replace(r'\dfrac',r'\frac'),c)
+# ---- layout: room around fractions in the answer list, in worked steps and in sentences ----
+def _sp(a): return r'\lineskiplimit2pt\lineskip3pt '+a if r'\dfrac' in a else a
+def _cf(q): return q.replace(r'\;}{',r'\;\rule[-11pt]{0pt}{1pt}}{\rule{0pt}{19pt}')  # space around the large bar of a complex fraction
+def _fit(k,room=False): return lambda q,a,c: k(_cf(q)+(r'\lineskiplimit3pt\lineskip5pt ' if room and 'frac' in q else ''),_sp(a),c)
 P,M,W,X=_fit(P),_fit(M,True),_fit(W,True),_fit(X); _F=F
-def F(q,st,bl): _F(q,[(r'\rule[-16pt]{0pt}{39pt}'+a if r'\dfrac' in a else a,b) for a,b in st],[b.replace(r'\dfrac',r'\frac') for b in bl])
+def F(q,st,bl): _F(_cf(q),[(r'\rule[-16pt]{0pt}{39pt}'+a if r'\dfrac' in a else a,b) for a,b in st],[_sp(b) for b in bl])
+_R=R
+def R(s): _R((r'\lineskiplimit3pt\lineskip4pt ' if 'frac' in s else '')+s)
 
 T('06-045',split=3)
 R(r'Write the GCF in front. Divide each term by the GCF to get what goes inside the parentheses. If the first term is negative, factor out a negative GCF.')

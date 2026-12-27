@@ -20,7 +20,7 @@ def hist(labels,ymax,step,xl,bars=(),u=1.15,v=.4):
     for i,b in enumerate(bars): s+=r'\draw[black,semithick,fill=black!18](%d,0) rectangle (%d,%d);'%(i,i+1,b)
     s+=r'\draw[semithick](0,%s)--(0,0)--(%s,0);'%(ymax+.4,n+.1)
     for i,l in enumerate(labels): s+=r'\draw(%d,0)--(%d,-.15);\node[below] at (%s,0){%s};'%(i+1,i+1,i+.5,l)
-    return s+r'\node at (%s,%s){%s};\node[rotate=90] at (-.75,%s){Frequency};\end{tikzpicture}'%(n/2,-1.0/v,xl,ymax/2)
+    return s+r'\node at (%s,%s){%s};\node[rotate=90] at (-.75,%s){Frequency};\end{tikzpicture}'%(n/2,-.75/v,xl,ymax/2)
 def boxp(f,a,b,st,w=6,lab='',y=.35):
     X=lambda t: (t-a)*w/(b-a); g=lambda t:'%.3f'%X(t); mn,q1,q2,q3,mx=f
     s=r'\begin{tikzpicture}[font=\scriptsize]\draw[thin](%s,-.35)--(%s,-.35);'%(g(a),g(b))
@@ -55,7 +55,7 @@ F(r'The frequencies of A, B and C are 6, 9 and 15. Find the relative frequencies
  (r'\text{C: }15\div 30=\blk', r'Check: the three must add to 1.'),
  (r'6,\quad 6+9=\blk,\quad 15+15=\blk', r'Running total. The last one is the total.')], ['30','30','0.30','0.50','15','30'])
 L=[4,6,5,4,7,4,6,5,6,4]; K=Counter(L)
-P(r'Finish the frequency table: \newline $4, 6, 5, 4, 7, 4, 6, 5, 6, 4$'+FIG(tab([['Value','Tally','Frequency']]+[[v,r'\hspace{1.6cm}',''] for v in(4,5,6,7)],1.5)), '4: 4; \\; 5: 2; \\; 6: 3; \\; 7: 1', [K[v] for v in(4,5,6,7)]==[4,2,3,1])
+P(r'Finish the frequency table: \newline $4, 6, 5, 4, 7, 4, 6, 5, 6, 4$'+FIG(tab([['Value','Tally','Frequency']]+[[v,r'\rule{1.6cm}{0pt}',''] for v in(4,5,6,7)],1.5)), '4: 4; \\; 5: 2; \\; 6: 3; \\; 7: 1', [K[v] for v in(4,5,6,7)]==[4,2,3,1])
 P(r'Use your table from problem 1. What percent of the values are 6?', r'30\%', Q(L.count(6),len(L))==Q(30,100))
 P(r'12 of 48 trees are oak trees. Find the relative frequency as a percent.', r'25\%', Q(12,48)==Q(25,100))
 P(r'The frequencies are 8, 12, and 20. Find each relative frequency as a percent.', r'20\%, 30\%, 50\%', [Q(100*f,40) for f in(8,12,20)]==[20,30,50] and 8+12+20==40)
@@ -84,9 +84,9 @@ assert med(D)==32 and max(D)-min(D)==25 and len(D)==6
 P(r'List the values in $6\,|\,0\;3\;3\;9$.', '60, 63, 63, 69', [60+l for l in(0,3,3,9)]==[60,63,63,69])
 P(r'What value is $11\,|\,7$? Find the class width of the classes 0--7, 8--15, 16--23.', '117; 8', 11*10+7==117 and 8-0==16-8==8)
 L=[42,37,55,31,48,42,39]
-P(r'Finish the stem-and-leaf plot: \newline $42, 37, 55, 31, 48, 42, 39$'+FIG(stem([(3,()),(4,()),(5,())],r'\hspace{2.5cm}')), r'$3\,|\,1\;7\;9$; \; $4\,|\,2\;2\;8$; \; $5\,|\,5$', sorted(L)==[31,37,39,42,42,48,55])
+P(r'Finish the stem-and-leaf plot: \newline $42, 37, 55, 31, 48, 42, 39$'+FIG(stem([(3,()),(4,()),(5,())],r'\rule{2.5cm}{0pt}')), r'$3\,|\,1\;7\;9$; \; $4\,|\,2\;2\;8$; \; $5\,|\,5$', sorted(L)==[31,37,39,42,42,48,55])
 L=[20,26,41,45,29]
-P(r'Make a stem-and-leaf plot: \newline $20, 26, 41, 45, 29$'+FIG(stem([(r'\phantom{4}',())]*3,r'\hspace{2.5cm}')), r'$2\,|\,0\;6\;9$; \; $3\,|\,$ (no leaves); \; $4\,|\,1\;5$', sorted(L)==[20,26,29,41,45])
+P(r'Make a stem-and-leaf plot: \newline $20, 26, 41, 45, 29$'+FIG(stem([(r'\phantom{4}',())]*3,r'\rule{2.5cm}{0pt}')), r'$2\,|\,0\;6\;9$; \; $3\,|\,$ (no leaves); \; $4\,|\,1\;5$', sorted(L)==[20,26,29,41,45])
 L=[52,67,71,58,75,63,78,84,72,69,74,66]
 P(r'Draw a histogram: \; $52, 67, 71, 58, 75, 63, 78, 84, 72, 69, 74, 66$'+FIG(hist(['50--59','60--69','70--79','80--89'],6,1,'Score')), 'bar heights 2, 4, 5, 1', cls(L,(50,60,70,80),10)==[2,4,5,1])
 H=[5,9,12,4]
@@ -157,7 +157,7 @@ P(r'Use this plot. Find the median, the range, and the IQR.'+FIG(boxp(f,0,50,10)
 P(r'Use the plot in problem 9. About what percent of the data is greater than 35? Greater than 15?', r'25\%; 75\%', f[3]==35 and f[1]==15 and (25*1,25*3)==(25,75))
 M(r'For $3, 8, 1, 6, 9$, a student writes $Q_2=1$. What went wrong? Write the correct $Q_1$, $Q_2$ and $Q_3$.', r'The student did not put the data in order: $1, 3, 6, 8, 9$. $Q_1=2$, $Q_2=6$, $Q_3=8.5$', quart([3,8,1,6,9])==(2,6,8.5))
 f1,f2=(4,6,8,10,15),(3,7,8,13,20)
-W(r'The plots show how many minutes ambulances from Stations A and B take to arrive. Find the median and the IQR of each one. Which station is more regular?'+FIG(two(f1,f2,0,20,2)), 'A: median 8, IQR 4. B: median 8, IQR 6. Station A is more regular.', (f1[2],f1[3]-f1[1],f2[2],f2[3]-f2[1])==(8,4,8,6))
+W(r'The plots show how many minutes ambulances from Stations A and B take to arrive. Find the median and the IQR of each one. Which station is steadier?'+FIG(two(f1,f2,0,20,2)), 'A: median 8, IQR 4. B: median 8, IQR 6. Station A is steadier.', (f1[2],f1[3]-f1[1],f2[2],f2[3]-f2[1])==(8,4,8,6))
 X(r'$Q_1=18$ and $Q_3=31$. Find the IQR.', '13', 31-18==13)
 X(r'Find $Q_1$, $Q_2$ and $Q_3$: \; $1, 4, 7, 9, 12$', '2.5, 7, 10.5', quart([1,4,7,9,12])==(2.5,7,10.5))
 X(r'$Q_1=10$ and $Q_3=16$. Find the upper fence.', '25', fen(10,16)[1]==25)
@@ -171,7 +171,7 @@ F(r'Find the population variance and standard deviation: \; $2, 5, 8, 9$', [
  (r'\sigma^2=30\div\blk=\blk', r'Population: divide by $n$.'),
  (r'\sigma\approx\blk', r'Square root. Round to 2 decimals.')], ['6','3','9','4','7.5','2.74'])
 assert pvar([2,5,8,9])==7.5 and rd(sqrt(7.5),2.74,2)
-bt=lambda L: FIG(tab([['$x$',r'$x-\bar x$',r'$(x-\bar x)^2$']]+[[v,'',''] for v in L]+[['','Sum','']],1.3))
+bt=lambda L: FIG(tab([['$x$',r'$x-\bar x$',r'$(x-\bar x)^2$']]+[[v,r'\rule{1.1cm}{0pt}',''] for v in L]+[['','Sum','']],1.3))
 P(r'Find the population variance and $\sigma$: \newline $5, 7, 12$'+bt((5,7,12)), r'$\sigma^2=\frac{26}{3}\approx 8.67$, $\sigma\approx 2.94$', pvar([5,7,12])==Q(26,3) and rd(sqrt(26/3),2.94,2))
 P(r'Find the population variance and $\sigma$: \newline $1, 4, 6, 9$'+bt((1,4,6,9)), r'$\sigma^2=8.5$, $\sigma\approx 2.92$', pvar([1,4,6,9])==8.5 and rd(sqrt(8.5),2.92,2))
 P(r'Find the population variance and $\sigma$: \newline $6, 7, 10, 11, 16$', r'$\sigma^2=12.4$, $\sigma\approx 3.52$', pvar([6,7,10,11,16])==Q(124,10) and rd(sqrt(12.4),3.52,2))
@@ -230,7 +230,7 @@ P(r'Find $\dfrac{8!}{6!}$.', '56', factorial(8)//factorial(6)==56)
 P(r'Find ${}_7P_3$.', '210', math.perm(7,3)==210)
 P(r'11 people. Choose a leader and a driver. How many ways?', '110', math.perm(11,2)==110)
 P(r'10 swimmers. In how many orders can they finish first, second, and third?', '720', math.perm(10,3)==720)
-P(r'Find $\dbinom{6}{3}$.', '20', comb(6,3)==20)
+P(r'Find $\dbinom{11}{3}$.', '165', comb(11,3)==165)
 P(r'8 plants. Choose 4 for a test. How many ways?', '70', comb(8,4)==70)
 P(r'9 soccer teams. Each team plays every other team one time. How many games?', '36', comb(9,2)==36)
 P(r'How many arrangements of the letters in APPLE?', '60', len(set(permutations('APPLE')))==60)
@@ -259,7 +259,7 @@ P(r'A bag has 3 green, 8 white, and 4 black marbles. Find $P(\text{not white})$.
 P(r'$P(A)=0.45$, $P(B)=0.35$, $P(A\text{ and }B)=0.15$. Find $P(A\text{ or }B)$.', '0.65', near(.45+.35-.15,.65))
 spin=r'\begin{tikzpicture}[font=\small]\draw[semithick](0,0)circle(1.15);'+''.join(r'\draw(0,0)--(%s:1.15);\node at (%s:.82){%d};'%(90-45*i,67.5-45*(i-0),i+1) for i in range(8))+r'\draw[very thick,-Stealth](0,0)--(48:.6);\fill(0,0)circle(2pt);\end{tikzpicture}'
 P(r'Spin the spinner. Find $P(3\text{ or }6)$ and $P(\text{even or less than }4)$.'+FIG(spin), r'$\frac14$ and $\frac34$', pr(8,lambda k:k in(3,6))==Q(1,4) and pr(8,lambda k:k%2==0 or k<4)==Q(3,4))
-P(r'Two spinners each have equal parts 1, 2, 3, 4. Finish the table of sums.'+FIG(tab([['$+$',1,2,3,4]]+[[i]+[r'\hspace{.45cm}']*4 for i in range(1,5)],1.45)), 'row 1: 2, 3, 4, 5; row 2: 3, 4, 5, 6; row 3: 4, 5, 6, 7; row 4: 5, 6, 7, 8', [[i+j for j in range(1,5)] for i in range(1,5)]==[[2,3,4,5],[3,4,5,6],[4,5,6,7],[5,6,7,8]])
+P(r'Two spinners each have equal parts 1, 2, 3, 4. Finish the table of sums.'+FIG(tab([['$+$',1,2,3,4]]+[[i]+[r'\rule{.45cm}{0pt}']*4 for i in range(1,5)],1.45)), 'row 1: 2, 3, 4, 5; row 2: 3, 4, 5, 6; row 3: 4, 5, 6, 7; row 4: 5, 6, 7, 8', [[i+j for j in range(1,5)] for i in range(1,5)]==[[2,3,4,5],[3,4,5,6],[4,5,6,7],[5,6,7,8]])
 S2=[i+j for i in range(1,5) for j in range(1,5)]
 P(r'Use the table in problem 8. Find $P(\text{sum is }5)$.', r'$\frac14$', Q(S2.count(5),16)==Q(1,4))
 P(r'Use the table in problem 8. Find $P(\text{sum is at least }7)$ and $P(\text{sum is not }2)$.', r'$\frac{3}{16}$ and $\frac{15}{16}$', Q(sum(s>=7 for s in S2),16)==Q(3,16) and 1-Q(S2.count(2),16)==Q(15,16))

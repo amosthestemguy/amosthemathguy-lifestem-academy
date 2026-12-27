@@ -107,7 +107,7 @@ P(r'Draw a triangle. Find $\cos\left(\tan^{-1}\left(-\dfrac7{24}\right)\right)$.
 P(r'Write $\sin\left(\tan^{-1}x\right)$ without trigonometric functions. $x>0$', r'$\frac x{\sqrt{x^2+1}}$', same(sp.sin(sp.atan(x)),x/R2(x**2+1)))
 M(r'Bruno wrote: \; $\sin^{-1}\left(-\dfrac12\right)=\dfrac{7\pi}6$, because $\sin\dfrac{7\pi}6=-\dfrac12$. What went wrong? Write the correct answer.', r'$\frac{7\pi}6$ is not in $\left[-\frac\pi2,\frac\pi2\right]$. The answer is $-\frac\pi6$.', sp.asin(-Qx(1,2))==-sp.pi/6)
 W(r'A road goes up 3 m for every 40 m along the ground. Find the angle the road makes with the ground, to one decimal place.', r'$\tan^{-1}\frac3{40}\approx4.3\degree$', near(atan(3/40)*180/pi,4.3,.05))
-W(r'Rosa is 5.5 ft tall. Her shadow is 8 ft long. Find the angle of the sun above the ground, to one decimal place.', r'$\tan^{-1}\frac{5.5}8\approx34.5\degree$', near(atan(5.5/8)*180/pi,34.5,.05))
+W(r'Rosa is 5.5 ft tall. Rosa’s shadow is 8 ft long. Find the angle of the sun above the ground, to one decimal place.', r'$\tan^{-1}\frac{5.5}8\approx34.5\degree$', near(atan(5.5/8)*180/pi,34.5,.05))
 X(r'Find $\cos^{-1}\left(-\frac{\sqrt3}2\right)$.', r'$\frac{5\pi}6$', sp.acos(-R2(3)/2)==5*sp.pi/6)
 X(r'Find $\tan^{-1}0$.', r'0', sp.atan(0)==0)
 X(r'Find $\cos\left(\sin^{-1}\frac7{25}\right)$.', r'$\frac{24}{25}$', same(sp.cos(sp.asin(Qx(7,25))),Qx(24,25)))

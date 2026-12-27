@@ -19,17 +19,23 @@ def _place(A,D,r,t):   # the nearest spot inside the angle where the words t fit
                 break
     return best[1]
 def tp(b): return r'\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.north)]'+b+r'\end{tikzpicture}'
-def fig(poly,pts,w=4.4,h=2.3,lab={},vert='',right=(),ang={},seg=(),dash=(),mid={},tick={},par={},vd={},r=.45,extra=lambda P:''):
-    """poly: corners in order; pts: {name:(x,y)}; lab: side labels outside; mid: {'AB':(text,+1 left/-1 right,fraction)}; ang: {'BAC':text}"""
-    X0=min(p[0] for p in pts.values()); Y0=min(p[1] for p in pts.values()); dx=max(p[0] for p in pts.values())-X0; dy=max(p[1] for p in pts.values())-Y0
+def fig(poly,pts,w=4.4,h=2.3,lab={},vert='',right=(),ang={},seg=(),dash=(),mid={},tick={},par={},vd={},r=.45,extra=lambda P:'',circ=None,arc={},dots=''):
+    """poly: corners in order; pts: {name:(x,y)}; lab: side labels outside; mid: {'AB':(text,+1 left/-1 right,fraction)}; ang: {'BAC':text}
+    circ: (x,y,radius) of a circle; arc: {direction in degrees: text} outside it (inside if the text starts with -); dots: points to mark"""
+    E=list(pts.values())+([(circ[0]+i*circ[2],circ[1]+j*circ[2]) for i in(-1,1) for j in(-1,1)] if circ else [])
+    X0=min(p[0] for p in E); Y0=min(p[1] for p in E); dx=max(p[0] for p in E)-X0; dy=max(p[1] for p in E)-Y0
     s=min(w/dx,h/dy); Z={k:((p[0]-X0)*s,(p[1]-Y0)*s) for k,p in pts.items()}; g=lambda p:f'({p[0]:.3f},{p[1]:.3f})'; o=[]
+    if circ: cx,cy=(circ[0]-X0)*s,(circ[1]-Y0)*s; o.append(r'\draw[semithick] %s circle[radius=%.3f];'%(g((cx,cy)),circ[2]*s))
     if poly:
         o.append(r'\draw[semithick,fill=black!5] '+'--'.join(g(Z[c]) for c in poly)+'--cycle;'); cx=sum(Z[c][0] for c in poly)/len(poly); cy=sum(Z[c][1] for c in poly)/len(poly)
+    if circ and poly: cx,cy=(circ[0]-X0)*s,(circ[1]-Y0)*s
     for a in seg: o.append(r'\draw[semithick] '+g(Z[a[0]])+'--'+g(Z[a[1]])+';')
     for a in dash: o.append(r'\draw[dashed] '+g(Z[a[0]])+'--'+g(Z[a[1]])+';')
     def put(p,d,t): o.append(r'\node[inner sep=2.5pt,anchor=%.1f] at %s {%s};'%((math.degrees(d)+180)%360,g(p),t))
     def side(p,d,t):
         W,H=_size(t); c,e=math.cos(d),math.sin(d); L=W/2*abs(c)+H/2*abs(e)+.07; o.append(r'\node[inner sep=0pt] at %s {%s};'%(g((p[0]+L*c,p[1]+L*e)),t))
+    for t,w_ in arc.items(): side((cx+circ[2]*s*math.cos(rad(t)),cy+circ[2]*s*math.sin(rad(t))),rad(t)+(pi if w_[0]=='-' else 0),w_.lstrip('-'))
+    for c in dots: o.append(r'\fill %s circle[radius=1.4pt];'%g(Z[c]))
     for a in right:
         V=Z[a[1]]; u=_u(V,Z[a[0]]); v=_u(V,Z[a[2]]); q=.2
         o.append(r'\draw[thin] '+g((V[0]+q*u[0],V[1]+q*u[1]))+'--'+g((V[0]+q*(u[0]+v[0]),V[1]+q*(u[1]+v[1])))+'--'+g((V[0]+q*v[0],V[1]+q*v[1]))+';')
@@ -54,7 +60,7 @@ def fig(poly,pts,w=4.4,h=2.3,lab={},vert='',right=(),ang={},seg=(),dash=(),mid={
     for c in vert:
         put(Z[c],math.radians(vd[c]) if c in vd else math.atan2(Z[c][1]-cy,Z[c][0]-cx),f'${c}$')
     return tp(''.join(o)+extra(Z))
-def cgrid(x0,x1,y0,y1,u=.42,poly='',pts={},vd={},seg=(),dots=True,step=2):
+def cgrid(x0,x1,y0,y1,u=.42,poly='',pts={},vd={},seg=(),dots=True,step=2,poly2=(),extra=''):
     """a labeled grid, with a polygon on it if wanted"""
     o=[f'\\begin{{scope}}[x={u}cm,y={u}cm]\\draw[black!30,thin,step=1] ({x0},{y0}) grid ({x1},{y1});\\draw[semithick,->,>=Stealth] ({x0},0)--({x1}+.7,0) node[right,inner sep=1pt]{{\\scriptsize$x$}};\\draw[semithick,->,>=Stealth] (0,{y0})--(0,{y1}+.7) node[above,inner sep=1pt]{{\\scriptsize$y$}};']
     for i in range(x0,x1+1):
@@ -63,9 +69,12 @@ def cgrid(x0,x1,y0,y1,u=.42,poly='',pts={},vd={},seg=(),dots=True,step=2):
         if i and i%step==0: o.append(f'\\node[left,font=\\tiny,inner sep=1.5pt] at (0,{i}){{${i}$}};')
     if poly:
         cx=sum(pts[c][0] for c in poly)/len(poly); cy=sum(pts[c][1] for c in poly)/len(poly); o.append(r'\draw[thick,fill=black,fill opacity=.08] '+'--'.join(f'({pts[c][0]},{pts[c][1]})' for c in poly)+'--cycle;')
+    if poly2: o.append(r'\draw[thick,dashed] '+'--'.join(f'({pts[c][0]},{pts[c][1]})' for c in poly2)+'--cycle;')
+    o.append(extra)
     for a in seg: o.append(f'\\draw[semithick,dashed] ({pts[a[0]][0]},{pts[a[0]][1]})--({pts[a[1]][0]},{pts[a[1]][1]});')
     for c,p in pts.items():
         if dots: o.append(f'\\fill ({p[0]},{p[1]}) circle[radius=1.6pt];')
+        if poly2 and c in poly2: cx=sum(pts[k][0] for k in poly2)/len(poly2); cy=sum(pts[k][1] for k in poly2)/len(poly2)
         d=vd[c] if c in vd else (math.degrees(math.atan2(p[1]-cy,p[0]-cx)) if poly else 45); o.append(f'\\node[inner sep=3pt,font=\\footnotesize,anchor={(d+180)%360:.1f}] at ({p[0]},{p[1]}){{${c}$}};')
     return tp(''.join(o)+r'\end{scope}')
 def Fg(t,f): return t+r'\par\smallskip\hspace*{1.9em}'+f      # words, then the picture
@@ -137,7 +146,7 @@ F(Fr(r'The pieces of the hypotenuse are 3 and 9. Find the altitude $h$ and the l
  (r'h=3\sqrt3',r'$27=9\cdot3$'),
  (r'\text{whole}=3+9=\blk',r'Add the pieces.'),
  (r'x^2=3\cdot\blk=36,\quad x=\blk',r'Touching piece $\times$ whole hypotenuse.')],['9','27','12','12','6'])
-P(r'Find the geometric mean of 5 and 45.',r'15',5*45==15**2)
+P(r'Find the geometric mean of 7 and 63.',r'21',7*63==21**2)
 P(r'Find the geometric mean of 6 and 21.',r'$3\sqrt{14}$',ok2(3*sqrt(14),sqrt(6*21)))
 P(Fg(r'Find $h$.',al(4,25,{},{'AD':('$4$',-1,.5),'DB':('$25$',-1,.5),'CD':('$h$',1,.5)})),r'10',4*25==10**2)
 P(Fg(r'Find $x$.',al(3,12,{},{'AD':('$3$',-1,.5),'DB':('$x$',-1,.5),'CD':('$6$',1,.5)})),r'12',Q(6**2,3)==12)
@@ -194,8 +203,8 @@ P(r'The opposite leg is 15 and the adjacent leg is 8. Find the angle to the near
 P(r'A path rises 3 m over a run of 20 m. Find its angle to the nearest tenth.',r'$8.5^\circ$',rn(deg(atan(3/20)),'8.5'))
 P(r'From the top of a 60 m cliff, the angle of depression to a boat is $25^\circ$. How far is the boat from the bottom of the cliff, to the nearest tenth?',r'128.7 m',rn(60/dt(25),'128.7'))
 M(r'The angle is $50^\circ$ and the adjacent leg is 12. For the opposite leg $x$, Kwame writes: \; $x=\dfrac{12}{\tan50^\circ}\approx10.1$. \; What went wrong? Write the correct answer.',r'$\tan50^\circ=\frac{x}{12}$, so multiply by 12, not divide: $x=12\tan50^\circ\approx14.3$',rn(12*dt(50),'14.3') and rn(12/dt(50),'10.1'))
-W(r'Priya stands 40 m from a building. Her eyes are 1.6 m above the ground. The angle of elevation to the top is $48^\circ$. How tall is the building, to the nearest tenth?',r'46.0 m ($40\tan48^\circ+1.6$)',rn(40*dt(48)+1.6,'46.0'))
-W(r'Luis is 6 ft tall. His shadow is 10 ft long. Find the angle of elevation of the sun to the nearest tenth.',r'$31.0^\circ$',rn(deg(atan(6/10)),'31.0'))
+W(r'Priya stands 40 m from a building, with eyes 1.6 m above the ground. The angle of elevation to the top is $48^\circ$. How tall is the building, to the nearest tenth?',r'46.0 m ($40\tan48^\circ+1.6$)',rn(40*dt(48)+1.6,'46.0'))
+W(r'Luis is 6 ft tall. The shadow of Luis is 10 ft long. Find the angle of elevation of the sun to the nearest tenth.',r'$31.0^\circ$',rn(deg(atan(6/10)),'31.0'))
 X(r'Opposite leg 9, adjacent leg 15. Find $\tan\theta$.',r'$\frac35$',Q(9,15)==Q(3,5))
 X(r'The angle is $35^\circ$, the adjacent leg is 20. Find the opposite leg (nearest tenth).',r'14.0',rn(20*dt(35),'14.0'))
 X(r'Opposite leg 4, adjacent leg 7. Find the angle to the nearest tenth.',r'$29.7^\circ$',rn(deg(atan(4/7)),'29.7'))

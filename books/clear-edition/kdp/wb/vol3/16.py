@@ -19,17 +19,23 @@ def _place(A,D,r,t):   # the nearest spot inside the angle where the words t fit
                 break
     return best[1]
 def tp(b): return r'\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.north)]'+b+r'\end{tikzpicture}'
-def fig(poly,pts,w=4.4,h=2.3,lab={},vert='',right=(),ang={},seg=(),dash=(),mid={},tick={},par={},vd={},r=.45,extra=lambda P:''):
-    """poly: corners in order; pts: {name:(x,y)}; lab: side labels outside; mid: {'AB':(text,+1 left/-1 right,fraction)}; ang: {'BAC':text}"""
-    X0=min(p[0] for p in pts.values()); Y0=min(p[1] for p in pts.values()); dx=max(p[0] for p in pts.values())-X0; dy=max(p[1] for p in pts.values())-Y0
+def fig(poly,pts,w=4.4,h=2.3,lab={},vert='',right=(),ang={},seg=(),dash=(),mid={},tick={},par={},vd={},r=.45,extra=lambda P:'',circ=None,arc={},dots=''):
+    """poly: corners in order; pts: {name:(x,y)}; lab: side labels outside; mid: {'AB':(text,+1 left/-1 right,fraction)}; ang: {'BAC':text}
+    circ: (x,y,radius) of a circle; arc: {direction in degrees: text} outside it (inside if the text starts with -); dots: points to mark"""
+    E=list(pts.values())+([(circ[0]+i*circ[2],circ[1]+j*circ[2]) for i in(-1,1) for j in(-1,1)] if circ else [])
+    X0=min(p[0] for p in E); Y0=min(p[1] for p in E); dx=max(p[0] for p in E)-X0; dy=max(p[1] for p in E)-Y0
     s=min(w/dx,h/dy); Z={k:((p[0]-X0)*s,(p[1]-Y0)*s) for k,p in pts.items()}; g=lambda p:f'({p[0]:.3f},{p[1]:.3f})'; o=[]
+    if circ: cx,cy=(circ[0]-X0)*s,(circ[1]-Y0)*s; o.append(r'\draw[semithick] %s circle[radius=%.3f];'%(g((cx,cy)),circ[2]*s))
     if poly:
         o.append(r'\draw[semithick,fill=black!5] '+'--'.join(g(Z[c]) for c in poly)+'--cycle;'); cx=sum(Z[c][0] for c in poly)/len(poly); cy=sum(Z[c][1] for c in poly)/len(poly)
+    if circ and poly: cx,cy=(circ[0]-X0)*s,(circ[1]-Y0)*s
     for a in seg: o.append(r'\draw[semithick] '+g(Z[a[0]])+'--'+g(Z[a[1]])+';')
     for a in dash: o.append(r'\draw[dashed] '+g(Z[a[0]])+'--'+g(Z[a[1]])+';')
     def put(p,d,t): o.append(r'\node[inner sep=2.5pt,anchor=%.1f] at %s {%s};'%((math.degrees(d)+180)%360,g(p),t))
     def side(p,d,t):
         W,H=_size(t); c,e=math.cos(d),math.sin(d); L=W/2*abs(c)+H/2*abs(e)+.07; o.append(r'\node[inner sep=0pt] at %s {%s};'%(g((p[0]+L*c,p[1]+L*e)),t))
+    for t,w_ in arc.items(): side((cx+circ[2]*s*math.cos(rad(t)),cy+circ[2]*s*math.sin(rad(t))),rad(t)+(pi if w_[0]=='-' else 0),w_.lstrip('-'))
+    for c in dots: o.append(r'\fill %s circle[radius=1.4pt];'%g(Z[c]))
     for a in right:
         V=Z[a[1]]; u=_u(V,Z[a[0]]); v=_u(V,Z[a[2]]); q=.2
         o.append(r'\draw[thin] '+g((V[0]+q*u[0],V[1]+q*u[1]))+'--'+g((V[0]+q*(u[0]+v[0]),V[1]+q*(u[1]+v[1])))+'--'+g((V[0]+q*v[0],V[1]+q*v[1]))+';')
@@ -111,7 +117,7 @@ P(r'Find the vector from $P(1,3)$ to $Q(6,10)$.',r'$\langle 5,7\rangle$',(6-1,10
 P(r'Find the vector from $P(4,-1)$ to $Q(-3,-6)$.',r'$\langle -7,-5\rangle$',(-3-4,-6+1)==(-7,-5))
 P(r'A translation maps $(5,2)$ to $(1,8)$. Find the image of $(3,-3)$.',r'$(-1,3)$',tr((3,-3),(1-5,8-2))==(-1,3))
 P(r"A translation by $\langle 6,-3\rangle$ gives the image $A'(2,5)$. Find $A$.",r'$(-4,8)$',tr((-4,8),(6,-3))==(2,5))
-P(r'Find the magnitude of $\langle -9,12\rangle$.',r'15',9**2+12**2==15**2)
+P(r'Find the magnitude of $\langle -8,15\rangle$.',r'17',8**2+15**2==17**2)
 P(r'Translate by $\langle 3,-7\rangle$, then by $\langle 4,2\rangle$. Write the single translation.',r'$\langle 7,-5\rangle$',tr((3,-7),(4,2))==(7,-5))
 M(r'Translate $(6,-2)$ by $\langle -3,-5\rangle$. Mateo writes: \; $\bigl(6-(-3),\;-2-(-5)\bigr)=(9,3)$. \; What went wrong? Write the correct answer.',r'Add the vector; do not subtract it. $(6+(-3),\;-2+(-5))=(3,-7)$',tr((6,-2),(-3,-5))==(3,-7))
 W(r'A drone flies along the vector $\langle-20,21\rangle$, in meters. How far is it from its start?',r'29 m',20**2+21**2==29**2)
@@ -252,7 +258,7 @@ P(r'How many lines of symmetry does a rhombus have, if it is not a square? Name 
 P(Fr(r'Describe the symmetry of this isosceles triangle.',shp([(0,0),(2,0),(1,2.4)],2,1.9),.45),r'1 line (through the top corner); no rotational symmetry',sym([(0,0),(2,0),(1,2.4)])==(1,1))
 P(r'Which have line symmetry: \; {\large\textsf{\textbf{C, J, U, R}}}?',r'C and U','hand: letter shapes')
 P(r'Which have rotational symmetry: \; {\large\textsf{\textbf{N, V, O, K}}}?',r'N and O','hand: letter shapes')
-M(Fr(r'Tomas draws a diagonal of this parallelogram. He writes: ``The two triangles are congruent, so the diagonal is a line of symmetry.\textquotedblright{} \; What went wrong? Write the correct answer.',shp([(0,0),(4,0),(5.2,2),(1.2,2)],3.6,1.5,dash=['AC']),.58),r'The triangles are congruent, but folding on the diagonal does not match them. It has 0 lines of symmetry. It has order 2 ($180^\circ$).',sym([(0,0),(4,0),(5.2,2),(1.2,2)])==(0,2))
+M(Fr(r'Tomas draws a diagonal of this parallelogram. Tomas writes: ``The two triangles are congruent, so the diagonal is a line of symmetry.\textquotedblright{} \; What went wrong? Write the correct answer.',shp([(0,0),(4,0),(5.2,2),(1.2,2)],3.6,1.5,dash=['AC']),.58),r'The triangles are congruent, but folding on the diagonal does not match them. It has 0 lines of symmetry. It has order 2 ($180^\circ$).',sym([(0,0),(4,0),(5.2,2),(1.2,2)])==(0,2))
 W(r'A car wheel has 5 equal spokes. What is the smallest turn that makes it look the same? Does a turn of $144^\circ$ match?',r'$72^\circ$; yes, $144^\circ=2(72^\circ)$',360/5==72 and 144==2*72)
 W(r'A snowflake has the symmetry of a regular hexagon. How many lines of symmetry does it have? List every turn less than $360^\circ$ that matches.',r'6 lines; $60^\circ$, $120^\circ$, $180^\circ$, $240^\circ$, $300^\circ$',sym(list(reg(6).values()))==(6,6) and list(range(60,360,60))==[60,120,180,240,300])
 X(r'How many lines of symmetry does a regular polygon with 15 sides have?',r'15',360/15==24)

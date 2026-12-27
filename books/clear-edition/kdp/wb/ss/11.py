@@ -38,9 +38,9 @@ def table(xs,ys): return r'{\scriptsize\setlength{\tabcolsep}{0pt}\renewcommand{
 T('11-01',split=3)
 R(r'Exact values: $\sin 30^\circ=\cos 60^\circ=\frac12$, \; $\sin 60^\circ=\cos 30^\circ=\frac{\sqrt3}2$, \; $\sin 45^\circ=\cos 45^\circ=\frac1{\sqrt2}$, \; $\tan 30^\circ=\frac1{\sqrt3}$, \; $\tan 45^\circ=1$, \; $\tan 60^\circ=\sqrt3$. With two triangles, find the shared side first.')
 F(r'Without tables, find $\sin^2 45^\circ+\tan 60^\circ\cos 30^\circ$.', [
- (r'\sin^2 45^\circ=\left(\tfrac{1}{\sqrt2}\right)^2=\dfrac{1}{\blk}', r'Square the top and the bottom.'),
- (r'\tan 60^\circ\cos 30^\circ=\sqrt3\times\tfrac{\sqrt3}{2}=\dfrac{\blk}{2}', r'$\sqrt3\times\sqrt3=3$'),
- (r'\tfrac12+\tfrac32=\blk', r'Add.')], ['2','3','2'])
+ (r'\sin^2 45^\circ=\left(\tfrac{1}{\sqrt2}\right)^2=\blk', r'Square the top and the bottom.'),
+ (r'\tan 60^\circ\cos 30^\circ=\sqrt3\times\tfrac{\sqrt3}{2}=\blk', r'$\sqrt3\times\sqrt3=3$'),
+ (r'\tfrac12+\tfrac32=\blk', r'Add.')], [r'$\frac12$',r'$\frac32$','2'])
 P(r'Without tables, find $\sin 30^\circ+\tan 45^\circ$.', r'$\frac32$', Sn(30)+Tn(45)==Rational(3,2))
 P(r'Without tables, find $\sin^2 60^\circ-\cos^2 60^\circ$.', r'$\frac12$', Sn(60)**2-Cs(60)**2==Rational(1,2))
 P(r'(JAMB style) Simplify $\dfrac{\tan 60^\circ\cos 60^\circ}{\sin 60^\circ}$.\wbopts{$\frac12$}{$1$}{$\sqrt3$}{$2$}', r'B (1)', simplify(Tn(60)*Cs(60)/Sn(60))==1)

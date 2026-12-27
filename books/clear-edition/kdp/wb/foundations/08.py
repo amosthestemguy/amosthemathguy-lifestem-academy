@@ -69,9 +69,9 @@ R(r'Read the scale on both axes first. Go \textbf{up} from the number you know t
 F(r'A conversion graph is a line through $(0,0)$ and (10 gallons, 38 liters). Change 35 gallons to liters. Change 19 liters to gallons.', [
  (r'38\div 10=\blk', r'The liters in 1 gallon'),
  (r'35\times 3.8=\blk\text{ liters}', r'Gallons to liters: multiply.'),
- (r'19\div 3.8=\blk\text{ gallons}', r'Liters to gallons: divide.')], ['3.8','133','5'])
+ (r'19\div 3.8=\blk\text{ gallons}', r'From liters to gallons: divide.')], ['3.8','133','5'])
 tank=[60,50,20,20,10]
-P(r'How much water is in the tank at 1 hour? In which hour does the amount fall the most?'+pic(chart([(i,v/10) for i,v in enumerate(tank)],5,7,range(6),range(0,80,10),'Water in a tank (liters)','time (hours)',sx=1.1,sy=.5)), r'50 liters; from 1 to 2 hours', tank[1]==50 and max(range(4),key=lambda i:tank[i]-tank[i+1])==1)
+P(r'How much water is in the tank at 1 hour? In which hour does the amount fall the most?'+pic(chart([(i,v/10) for i,v in enumerate(tank)],5,7,range(6),range(0,80,10),'Tank: liters of water','time (hours)',sx=1.1,sy=.5)), r'50 liters; from 1 to 2 hours', tank[1]==50 and max(range(4),key=lambda i:tank[i]-tank[i+1])==1)
 P(r'Draw a line graph of the temperatures.\par\smallskip{\small\begin{tabular}{|c|c|c|c|c|}\hline 6 am&9 am&noon&3 pm&6 pm\\\hline 22&25&31&33&28\\\hline\end{tabular}}'+pic(chart([],5,8,['6 am','9 am','noon','3 pm','6 pm',''],range(20,38,2),r'Temperature (\degree C)','time',sx=1.1,sy=.45)), r'points (6 am, 22), (9 am, 25), (noon, 31), (3 pm, 33), (6 pm, 28), joined by straight lines', 'hand: drawing')
 P(r'Use the graph in Problem 1. When does the amount of water stay the same?', r'from 2 to 3 hours', [i for i in range(4) if tank[i]==tank[i+1]]==[2])
 P(r'Use the graph in Problem 2. Between which two times is the biggest rise? Estimate the temperature at 10:30 am.', r'from 9 am to noon; 28\degree C', max([25-22,31-25,33-31])==31-25 and Q(25+31,2)==28)

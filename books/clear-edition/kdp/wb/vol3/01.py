@@ -34,13 +34,13 @@ P(r'Write in $a+bi$ form: $\dfrac{2+i}{3-i}$', r'$\frac12+\frac12i$', same((2+I)
 P(r'Solve: $x^2+20=0$', r'$x=\pm2i\sqrt5$', zer(x**2+20)=={2*I*R2(5),-2*I*R2(5)})
 P(r'Solve: $x^2-8x+25=0$', r'$x=4\pm3i$', zer(x**2-8*x+25)=={4+3*I,4-3*I})
 M(r'Lucia multiplied like this: \; $(3+2i)(1+4i)=3+12i+2i+8i^2=11+14i$. What went wrong? Write the correct answer.', r'Lucia replaced $i^2$ with 1. $8i^2=-8$, so the answer is $-5+14i$.', same(expand((3+2*I)*(1+4*I)),-5+14*I) and 3+8==11)
-W(r'In 1545 Girolamo Cardano asked for two numbers with sum 10 and product 40. He found $5+\sqrt{-15}$ and $5-\sqrt{-15}$. Write them with $i$. Then add them and multiply them to check.', r'$5+i\sqrt{15}$ and $5-i\sqrt{15}$; sum 10; product $25+15=40$', same(expand((5+I*R2(15))*(5-I*R2(15))),40) and zer(x**2-10*x+40)=={5+I*R2(15),5-I*R2(15)})
+W(r'In 1545 Girolamo Cardano asked for two numbers with sum 10 and product 40. Cardano found $5+\sqrt{-15}$ and $5-\sqrt{-15}$. Write them with $i$. Then add them and multiply them to check.', r'$5+i\sqrt{15}$ and $5-i\sqrt{15}$; sum 10; product $25+15=40$', same(expand((5+I*R2(15))*(5-I*R2(15))),40) and zer(x**2-10*x+40)=={5+I*R2(15),5-I*R2(15)})
 W(r'In an alternating-current circuit, voltage = current $\times$ impedance. The current is $2+3i$ amperes. The impedance is $4-i$ ohms. Find the voltage.', r'$11+10i$ volts', same(expand((2+3*I)*(4-I)),11+10*I))
 X(r'Multiply: $(2-5i)(1+i)$', r'$7-3i$', same(expand((2-5*I)*(1+I)),7-3*I))
 X(r'Simplify $\sqrt{-50}$ with $i$.', r'$5i\sqrt2$', same(R2(-50),5*I*R2(2)))
 X(r'Solve with complex numbers: $x^2+2x+10=0$', r'$x=-1\pm3i$', zer(x**2+2*x+10)=={-1+3*I,-1-3*I})
 
-T('01-002')
+T('01-002',split=3)
 R(r'$f(x)=a(x-h)^2+k$ has vertex $(h,k)$ and axis $x=h$. For $f(x)=ax^2+bx+c$, the vertex is at $x=-\dfrac{b}{2a}$. If $a>0$ it opens up. If $a<0$ it opens down.')
 F(r'Write $f(x)=2x^2+20x+41$ in vertex form.', [
  (r'2(x^2+\blk x)+41', r'Factor 2 out of the $x$ terms only.'),
@@ -90,7 +90,7 @@ X(r'Find the degree and leading coefficient: $f(x)=(3x-1)^2(x+7)$', r'degree 3; 
 X(r'Describe the end behavior: $f(x)=-5x^3+x^2-8$', r'left up, right down', ends(-5*x**3+x**2-8)==('up','down'))
 X(r'$f(x)=kx^4$ passes through $(2,80)$. Find $k$.', r'$k=5$', 5*2**4==80)
 
-T('01-004')
+T('01-004',split=3)
 R(r'Zero $c$ $\longleftrightarrow$ factor $(x-c)$. \textbf{Odd} multiplicity: the graph \textbf{crosses} the $x$-axis. \textbf{Even} multiplicity: it \textbf{touches} and turns back.')
 F(r'A cubic has zeros 4 and $-1$ (multiplicity 2). Its graph passes through $(0,-12)$. Find $f(x)$.', [
  (r'f(x)=a(x-\blk)(x+1)^2', r'A zero $c$ gives the factor $x-c$. Square the second factor.'),
@@ -162,7 +162,7 @@ X(r'Find all zeros: $f(x)=x^3-x^2-10x-8$', r'$-1,\ -2,\ 4$', zer(x**3-x**2-10*x-
 X(r'Find all zeros: $f(x)=x^3-2x^2+9x-18$', r'$2,\ 3i,\ -3i$', zer(x**3-2*x**2+9*x-18)=={2,3*I,-3*I})
 X(r'Real coefficients; $4-7i$ is a zero. Name another zero.', r'$4+7i$', sp.conjugate(4-7*I)==4+7*I)
 
-T('01-007')
+T('01-007',split=3)
 R(r'Factor first. A factor that \textbf{cancels} gives a hole. A factor that \textbf{stays} on the bottom gives a vertical asymptote (VA). Compare the degrees for the horizontal asymptote (HA): top $<$ bottom, $y=0$; equal, leading coefficients; top 1 more, divide (slant).')
 F(r'Find the hole and the vertical asymptote of $f(x)=\dfrac{x^2+x-12}{x^2-3x}$.', [
  (r'\dfrac{(x-3)(x+\blk)}{x(x-\blk)}', r'Factor the top and the bottom.'),

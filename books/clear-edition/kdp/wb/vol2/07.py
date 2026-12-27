@@ -35,7 +35,7 @@ def _py(s):
         else: raise ValueError('cannot read '+s[i:])
     return ''.join(o)
 def _rt(u,n):
-    u=complex(u)
+    u=complex(u); u=complex(u.real,0.0) if u.imag==0 else u
     if abs(u.imag)<1e-12 and u.real<0 and n%2: return -(-u.real)**(1/n)
     return cmath.sqrt(u) if n==2 else u**(1/n)
 _pts=[dict(zip('abcdhkmnpqrtuvwxyzRL',[1.3+((7*k+3*j*j+j)%17)/6 for j in range(20)])) for k in range(1,6)]
@@ -91,9 +91,12 @@ def lcd(q,a): return sp.expand(sp.lcm([SY(d) for d in q])-SY(a))==0
 def pm(*s): return [g for t in s for g in (t,'-'+t)]
 # ---- layout: room around fractions in the answer list, in worked steps and in sentences ----
 def _sp(a): return r'\lineskiplimit2pt\lineskip3pt '+a if r'\dfrac' in a else a
-def _fit(k,room=False): return lambda q,a,c: k(q+(r'\lineskiplimit3pt\lineskip5pt ' if room and 'frac' in q else ''),_sp(a),c)
+def _cf(q): return q.replace(r'\;}{',r'\;\rule[-11pt]{0pt}{1pt}}{\rule{0pt}{19pt}')  # space around the large bar of a complex fraction
+def _fit(k,room=False): return lambda q,a,c: k(_cf(q)+(r'\lineskiplimit3pt\lineskip5pt ' if room and 'frac' in q else ''),_sp(a),c)
 P,M,W,X=_fit(P),_fit(M,True),_fit(W,True),_fit(X); _F=F
-def F(q,st,bl): _F(q,[(r'\rule[-16pt]{0pt}{39pt}'+a if r'\dfrac' in a else a,b) for a,b in st],[_sp(b) for b in bl])
+def F(q,st,bl): _F(_cf(q),[(r'\rule[-16pt]{0pt}{39pt}'+a if r'\dfrac' in a else a,b) for a,b in st],[_sp(b) for b in bl])
+_R=R
+def R(s): _R((r'\lineskiplimit3pt\lineskip4pt ' if 'frac' in s else '')+s)
 
 T('07-052',split=3)
 R(r'Factor the top and the bottom. Set the \textbf{original} denominator equal to 0 to find the excluded values. Cancel common \textbf{factors}, never terms.')
@@ -191,7 +194,7 @@ ex(X,'Add',r'\dfrac{1}{x}+\dfrac{4}{3x}',r'\dfrac{7}{3x}',['0'])
 ex(X,'Subtract',r'\dfrac{x}{x-6}-\dfrac{6}{x-6}',r'1',['6'])
 ex(X,'Add',r'\dfrac{1}{x}+\dfrac{1}{x+2}',r'\dfrac{2x+2}{x(x+2)}',['0','-2'])
 
-T('07-056',split=2)
+T('07-056',split=3)
 R(r'The large bar means divide. One fraction over one fraction: multiply by the reciprocal of the bottom. A sum or difference inside: multiply the top and the bottom by the LCD of all the small fractions.')
 F(r'Simplify $\dfrac{\;1+\dfrac{4}{x}\;}{1-\dfrac{16}{x^2}}$. State the excluded values.', [
  (r'\text{LCD}=\blk', r'Look at every small denominator.'),

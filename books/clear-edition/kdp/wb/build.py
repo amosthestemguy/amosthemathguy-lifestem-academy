@@ -108,8 +108,8 @@ def main():
     ed='us' if book=='ctc-volume-1' or src in('vol2','vol3') else 'ng'; b=B[book]
     pk={'foundations':'foundations/foundations','primary':'primary/primary','ss':'ss/ss','vol2':'foundations/foundations','vol3':'foundations/foundations'}[src]
     front='' if chs else r'\input{kdp/wb/front}'
-    tex=(r'\PassOptionsToPackage{gray}{xcolor}\documentclass[%s,twoside]{article}\newcommand{\edition}{%s}\newcommand{\wbbrand}{%s}\def\wbtitle{%s}\def\wbbig{%s}\def\wbtag{%s}\def\wbnotice{%s}\usepackage{%s}\usepackage{kdp/wb/wb}\begin{document}%s'%('12pt' if src=='primary' else '11pt',ed,b['brand'],b['title'],b['big'],b['tag'],b.get('note',''),pk,front)
-      +'\n'.join(body)+r'\clearpage\renewcommand{\chapname}{}\renewcommand{\topicname}{Answers}\phantomsection\addcontentsline{toc}{section}{Answers}{\sffamily\bfseries\LARGE Answers\par}\vspace{3pt}{\hrule height 1.4pt}\vspace{6pt}{\small\raggedright\begin{multicols}{2}'+'\n'.join(an)+r'\end{multicols}}'+('' if chs else r'\input{foundations/back/license}' if src in('primary','foundations','ss') else '')+r'\end{document}')
+    tex=(r'\PassOptionsToPackage{gray}{xcolor}\documentclass[%s,twoside]{article}\newcommand{\edition}{%s}\newcommand{\wbbrand}{%s}\def\wbtitle{%s}\def\wbbig{%s}\def\wbtag{%s}\def\wbnotice{%s}\usepackage{%s}\usepackage{kdp/wb/wb}%s\begin{document}%s'%('12pt' if src=='primary' else '11pt',ed,b['brand'],b['title'],b['big'],b['tag'],b.get('note',''),pk,'' if chs else r'\hypersetup{draft}',front)
+      +'\n'.join(body)+r'\clearpage\renewcommand{\chapname}{}\renewcommand{\topicname}{Answers}\phantomsection\addcontentsline{toc}{section}{Answers}{\sffamily\bfseries\LARGE Answers\par}\vspace{3pt}{\hrule height 1.4pt}\vspace{6pt}{\small\raggedright\begin{multicols}{2}'+'\n'.join(an)+r'\end{multicols}}'+('' if chs else r'\input{foundations/back/license}' if re.search(r'\\(icon|emo)\b','\n'.join(body)) else '')+('' if chs else r'\clearpage\ifodd\value{page}\else\thispagestyle{empty}\null\clearpage\fi')+r'\end{document}')
     n='kdp-wb-'+book if not chs else f'wb-{book}-'+'-'.join(chs); 
     if src=='primary' or ed=='ng': tex=spell(tex)
     open(f'out/{n}.tex','w').write(tex)
@@ -126,5 +126,9 @@ def main():
     for l in bad+pg+sorted(set(re.findall(r'^(?:[^ \n]+:\d+:.*|!.*)$',log,re.M)))[:15]+sorted(set(re.findall(r'Overfull .hbox \((?:[3-9]|\d{2,})[.\d]*pt.*',log)))[:15]: print('  FIX',l)
 def spell(s):
     for a,b in (('color of','colour of'),('favorite','favourite'),('centimeter','centimetre'),('kilometer','kilometre'),('millimeter','millimetre'),(' meter',' metre'),(' liter',' litre'),('neighbor','neighbour')): s=s.replace(a,b)
+    s=re.sub(r'\b([Mm]illi)liter',r'\1litre',s); s=re.sub(r'\b(Kilo|Centi|Milli)meter',r'\1metre',s); s=re.sub(r'\b(M)eters\b',r'\1etres',s); s=re.sub(r'\bL(iters?)\b',lambda m:'Litre'+('s' if m[1][-1]=='s' else ''),s)
+    s=re.sub(r'(?<![\\{=.])\b([Cc])enter(s?)\b(?!\})',r'\1entre\2',s)
+    s=re.sub(r'\b([Tt])ravel(er|ed|ing)',r'\1ravell\2',s); s=re.sub(r'\b([Cc])orn\b',lambda m:'maize' if m[1]=='c' else 'Maize',s)
+    s=re.sub(r'([Ee]lectric(?:ity)?|water|gas|parking|taxi|light|pressure) metre',r'\1 meter',s); s=re.sub(r'\b([Aa]) metre (read|show|count)',r'\1 meter \2',s)
     return s
 if __name__=='__main__': main()

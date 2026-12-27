@@ -138,7 +138,7 @@ P(r'Find the area of this house wall.'+pc(poly(H)+r'\draw[dashed,thick] (0,4)--(
 Tt=[(3,0),(5,0),(5,4),(8,4),(8,6),(0,6),(0,4),(3,4)]
 P(r'Draw a line to cut it into two rectangles. Find the area.'+pc(poly(Tt)+nd(4,6,'8 cm','above')+nd(8,5,'2 cm','right')+nd(4,0,'2 cm','below')+nd(5,2,'4 cm','right'),.33), r'24'+A2, area(Tt)==24)
 P(r'A square hole is cut out. Find the grey area.'+pc(poly([(0,0),(10,0),(10,6),(0,6)],18)+poly([(4,2),(6,2),(6,4),(4,4)],0)+nd(6,3,'2 cm','right')+nd(5,0,'10 cm','below')+nd(10,3,'6 cm','right'),.34), r'56'+A2, 10*6-2*2==56)
-P(r'A wall is 4 m by 3 m. The door is 1 m by 2 m. Find the area to paint.'+pc(poly([(0,0),(4,0),(4,3),(0,3)],18)+poly([(2.5,0),(3.5,0),(3.5,2),(2.5,2)],0)+nd(3,1,'door',r'font=\scriptsize')+nd(2,0,'4 m','below')+nd(4,1.5,'3 m','right'),.6), r'10'+M2, 4*3-1*2==10)
+P(r'A wall is 4 m by 3 m. The door is 1 m by 2 m. Find the area to paint.'+pc(poly([(0,0),(4,0),(4,3),(0,3)],18)+poly([(2.5,0),(3.5,0),(3.5,2),(2.5,2)],0)+nd(3,1,'door',r'font=\tiny')+nd(2,0,'4 m','below')+nd(4,1.5,'3 m','right'),.6), r'10'+M2, 4*3-1*2==10)
 P(r'A photo is 10 cm by 6 cm. A frame 1 cm wide goes all round. Find the area of the frame.'+pc(poly([(0,0),(12,0),(12,8),(0,8)],35)+poly([(1,1),(11,1),(11,7),(1,7)],0)+nd(6,4,'10 by 6'),.28), r'36'+A2, 12*8-10*6==36)
 P(r'A field is 20 m by 10 m. Two paths, each 1 m wide, cross in it. Find the area of the paths.'+pc(poly([(0,0),(20,0),(20,10),(0,10)],6)+r'\fill[black!45] (0,4.5) rectangle (20,5.5) (9.5,0) rectangle (10.5,10);\draw[thick] (0,0) rectangle (20,10);'+nd(10,0,'20 m','below')+nd(20,5,'10 m','right'),.19), r'29'+M2, 20*1+10*1-1==29)
 P(r'A square of side 4 cm is joined to a square of side 2 cm. Find the total area.', r'20'+A2, 4*4+2*2==20)

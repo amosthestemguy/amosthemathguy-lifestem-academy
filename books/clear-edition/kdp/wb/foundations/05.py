@@ -178,7 +178,7 @@ F(r'Estimate $\sqrt{30}$ to the nearest tenth.', [
  (r'5.45^2=29.7025<30', r'Try halfway. It is too small, so round up.'),
  (r'\sqrt{30}\approx\blk', r'$\approx$ means “is about.”')], ['5','6','29.16','30.25','5.5'])
 assert D('5.45')**2==D('29.7025') and D('5.4')**2==D('29.16') and rd(Q(str(sqrt(30))),1)==D('5.5')
-P(r'Find $\sqrt{169}$.', '13', 13**2==169)
+P(r"Find $\sqrt{324}$.", "18", 18**2==324)
 P(r'Find $-\sqrt{121}$.', '$-11$', 11**2==121)
 P(r'Find $\sqrt{-49}$.', 'not a real number', sp.sqrt(-49).is_real is False)
 P(r'Find $\sqrt{\dfrac{36}{49}}$.', r'$\dfrac{6}{7}$', Q(6,7)**2==Q(36,49))
@@ -191,7 +191,7 @@ P(r'Evaluate $3\sqrt{25}+4$.', '19', 3*sqrt(25)+4==19)
 M(r'\ifng{Bisi}{Beth} evaluated like this: \; $\sqrt{144+25}=12+5=17$. What went wrong? Write the correct answer.', r'Do not split a root at a $+$ sign. Add first. $\sqrt{169}=13$', sqrt(144+25)==13)
 W(r'A square school garden has an area of 289 m$^2$. How long is one side?', '17 m', 17**2==289)
 W(r'A stone falls from a bridge 45 m high. It hits the water after about $\sqrt{45\div 5}$ seconds. Work it out.', '3 seconds', sqrt(45/5)==3)
-X(r'Find $\sqrt{400}$.', '20', 20**2==400)
+X(r"Find $\sqrt{484}$.", "22", 22**2==484)
 X(r'Find $\sqrt{\dfrac{16}{81}}$.', r'$\dfrac{4}{9}$', Q(4,9)**2==Q(16,81))
 X(r'Between which two whole numbers is $\sqrt{110}$?', '10 and 11', 10<sqrt(110)<11)
 

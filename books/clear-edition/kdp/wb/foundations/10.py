@@ -77,7 +77,7 @@ P(r'Use a special product to work out $104\cdot 96$.', r'$100^2-4^2=9{,}984$', 1
 ex('(x-2)(x^2+3x-4)','x^3+x^2-10x+8',(x-2)*(x**2+3*x-4),x**3+x**2-10*x+8)
 P(r'Expand and simplify $(x+5)(x-1)-(x-3)^2$.', r'$10x-14$', same((x+5)*(x-1)-(x-3)**2,10*x-14))
 M(r'Femi wrote $(x+6)^2=x^2+36$. What went wrong? Write the correct answer. Test both with $x=1$.', r'Femi forgot the middle term. $(x+6)^2=x^2+12x+36$. When $x=1$ both are 49, but $1+36=37$.', same((x+6)**2,x**2+12*x+36) and (1+6)**2==1+12+36!=1+36)
-W(r'A soccer field is 100 m by 60 m. A running lane $x$ m wide goes all the way round it. Write the total area without parentheses. Find it when $x=2$.', r'$4x^2+320x+6{,}000$; 6,656 square meters', same((100+2*x)*(60+2*x),4*x**2+320*x+6000) and 104*64==6656)
+W(r'A \ifng{football}{soccer} field is 100 m by 60 m. A running lane $x$ m wide goes all the way round it. Write the total area without parentheses. Find it when $x=2$.', r'$4x^2+320x+6{,}000$; 6,656 square meters', same((100+2*x)*(60+2*x),4*x**2+320*x+6000) and 104*64==6656)
 W(r'A square metal plate has sides of $x$ cm. Heat makes each side 0.1 cm longer. Write the new area without parentheses. How much does the area grow when $x=20$?', r'$x^2+0.2x+0.01$; 4.01 square cm', same((x+Rational(1,10))**2,x**2+Rational(1,5)*x+Rational(1,100)) and (Q(201,10))**2-400==Q('4.01'))
 X(r'Expand $(x+3)(x-10)$.', r'$x^2-7x-30$', same((x+3)*(x-10),x**2-7*x-30))
 X(r'Expand $(x-9)^2$.', r'$x^2-18x+81$', same((x-9)**2,x**2-18*x+81))

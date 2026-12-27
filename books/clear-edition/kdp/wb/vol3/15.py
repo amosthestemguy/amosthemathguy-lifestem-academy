@@ -19,17 +19,23 @@ def _place(A,D,r,t):   # the nearest spot inside the angle where the words t fit
                 break
     return best[1]
 def tp(b): return r'\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.north)]'+b+r'\end{tikzpicture}'
-def fig(poly,pts,w=4.4,h=2.3,lab={},vert='',right=(),ang={},seg=(),dash=(),mid={},tick={},par={},vd={},r=.45,extra=lambda P:''):
-    """poly: corners in order; pts: {name:(x,y)}; lab: side labels outside; mid: {'AB':(text,+1 left/-1 right,fraction)}; ang: {'BAC':text}"""
-    X0=min(p[0] for p in pts.values()); Y0=min(p[1] for p in pts.values()); dx=max(p[0] for p in pts.values())-X0; dy=max(p[1] for p in pts.values())-Y0
+def fig(poly,pts,w=4.4,h=2.3,lab={},vert='',right=(),ang={},seg=(),dash=(),mid={},tick={},par={},vd={},r=.45,extra=lambda P:'',circ=None,arc={},dots=''):
+    """poly: corners in order; pts: {name:(x,y)}; lab: side labels outside; mid: {'AB':(text,+1 left/-1 right,fraction)}; ang: {'BAC':text}
+    circ: (x,y,radius) of a circle; arc: {direction in degrees: text} outside it (inside if the text starts with -); dots: points to mark"""
+    E=list(pts.values())+([(circ[0]+i*circ[2],circ[1]+j*circ[2]) for i in(-1,1) for j in(-1,1)] if circ else [])
+    X0=min(p[0] for p in E); Y0=min(p[1] for p in E); dx=max(p[0] for p in E)-X0; dy=max(p[1] for p in E)-Y0
     s=min(w/dx,h/dy); Z={k:((p[0]-X0)*s,(p[1]-Y0)*s) for k,p in pts.items()}; g=lambda p:f'({p[0]:.3f},{p[1]:.3f})'; o=[]
+    if circ: cx,cy=(circ[0]-X0)*s,(circ[1]-Y0)*s; o.append(r'\draw[semithick] %s circle[radius=%.3f];'%(g((cx,cy)),circ[2]*s))
     if poly:
         o.append(r'\draw[semithick,fill=black!5] '+'--'.join(g(Z[c]) for c in poly)+'--cycle;'); cx=sum(Z[c][0] for c in poly)/len(poly); cy=sum(Z[c][1] for c in poly)/len(poly)
+    if circ and poly: cx,cy=(circ[0]-X0)*s,(circ[1]-Y0)*s
     for a in seg: o.append(r'\draw[semithick] '+g(Z[a[0]])+'--'+g(Z[a[1]])+';')
     for a in dash: o.append(r'\draw[dashed] '+g(Z[a[0]])+'--'+g(Z[a[1]])+';')
     def put(p,d,t): o.append(r'\node[inner sep=2.5pt,anchor=%.1f] at %s {%s};'%((math.degrees(d)+180)%360,g(p),t))
     def side(p,d,t):
         W,H=_size(t); c,e=math.cos(d),math.sin(d); L=W/2*abs(c)+H/2*abs(e)+.07; o.append(r'\node[inner sep=0pt] at %s {%s};'%(g((p[0]+L*c,p[1]+L*e)),t))
+    for t,w_ in arc.items(): side((cx+circ[2]*s*math.cos(rad(t)),cy+circ[2]*s*math.sin(rad(t))),rad(t)+(pi if w_[0]=='-' else 0),w_.lstrip('-'))
+    for c in dots: o.append(r'\fill %s circle[radius=1.4pt];'%g(Z[c]))
     for a in right:
         V=Z[a[1]]; u=_u(V,Z[a[0]]); v=_u(V,Z[a[2]]); q=.2
         o.append(r'\draw[thin] '+g((V[0]+q*u[0],V[1]+q*u[1]))+'--'+g((V[0]+q*(u[0]+v[0]),V[1]+q*(u[1]+v[1])))+'--'+g((V[0]+q*v[0],V[1]+q*v[1]))+';')
@@ -189,7 +195,7 @@ P(r'A square has diagonal 16. Find its area and its side.',r'128 square units; $
 P(r'The diagonals of a square $ABCD$ meet at $E$. $AE=4x-3$ and $BE=2x+5$. Find $x$ and $AC$.',r'$x=4$; $AC=26$',solve(4*x-3-2*x-5,x)==[4] and 2*(4*4-3)==26)
 P(Fr(r'Draw $A(0,0)$, $B(4,1)$, $C(3,5)$, $D(-1,4)$. Name the figure. Use the sides and the diagonals.',cgrid(-2,6,0,6,.36),.4),r'square (sides $\sqrt{17}$; both diagonals $\sqrt{34}$)',nm((0,0),(4,1),(3,5),(-1,4))=='square' and 4**2+1==17 and 3**2+5**2==34==5**2+3**2)
 M(r'A rectangle is 10 by 4. Ivan writes: ``The diagonal cuts the right angle in half, so it makes a $45^\circ$ angle with the long side.\textquotedblright{} \; What went wrong? Write the correct angle to the nearest tenth.',r'Only a rhombus or a square has diagonals that cut the angles in half. $\tan^{-1}\!\left(\frac{4}{10}\right)\approx21.8^\circ$',rn(deg(atan(4/10)),'21.8'))
-W(r'Sara builds a picture frame, 24 in.\ by 32 in. She measures the two diagonals to check the corners. What should each diagonal be?',r'40 in.\ each',24**2+32**2==40**2)
+W(r'Sara builds a picture frame, 24 in.\ by 32 in. To check the corners, Sara measures the two diagonals. What should each diagonal be?',r'40 in.\ each',24**2+32**2==40**2)
 W(r'A yellow warning sign is a square with 30 in.\ sides. It stands on one corner. How tall is it, to the nearest tenth?',r'$30\sqrt2\approx42.4$ in.',rn(math.hypot(30,30),'42.4'))
 X(r'A rhombus has diagonals 14 and 48. Find its side.',r'25',7**2+24**2==25**2)
 X(r'In rectangle $ABCD$, $AC=3x+1$ and $BD=5x-9$. Find $x$.',r'$x=5$',solve(3*x+1-5*x+9,x)==[5])

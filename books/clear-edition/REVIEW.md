@@ -74,3 +74,10 @@ For a person to review:
 - **Mathematics exam books:** three facts are unconfirmed: "convex" from a word for arched, polynomials in early calculators, and the CLEP Precalculus rule for radians and degrees.
 - **Workbooks:** history and science facts in Use It problems are mostly from memory. Prices are practice values. A teacher should read each one.
 - **References:** The Archimedes Standards are no longer named in the front pages. Definitions that quote them carry a small [1], and the References at the back name the source. Written permission from the National Association of Scholars is still needed before sale.
+
+### Workbooks: what a person should look at (27 December 2026)
+- 9,023 different problems (Volume 1 and Primary 1 to JSS 3 share one set of 2,318). Code checks the answers except 251 marked "hand" (drawings, words, proofs). Every "Finish the Example" was read and worked through once.
+- History facts written from memory, to confirm: Goldbach 1742; Recorde 1557; Napier 1614; Briggs 1617; Kepler 1619; Bombelli 1572; Cardano 1545; Cramer 1750; Seki 1683; Yang Hui 1261; Fibonacci 1202; al-Khwarizmi about 820; Gauss 1799; Ptolemy's chord table; Eratosthenes' 5,000 stadia; Rhind Papyrus; Sunzi Suanjing; Nine Chapters; Dolbear 1897; the Egyptian frustum.
+- Prices, exchange rates and tax rates are made-up example values.
+- Lessons 11.8 and 11.9 (Volume 1) have lines to measure: check them on the printed proof.
+- Textbook slips fixed on the way: Primary 13.2 (squares cut in half: 4 whole, 6 square cm), "A meter read", "A hill slopes at".
