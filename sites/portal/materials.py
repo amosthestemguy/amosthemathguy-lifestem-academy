@@ -9,6 +9,7 @@ M={ # topic: [(kind, title, address)]. Kinds: video, short, tool, link
 '1.2':[('video','Adding and Subtracting Whole Numbers',YT+'pPCmvWcZQ0Y')],
 '1.3':[('video','Multiplying and Dividing Whole Numbers',YT+'lhDnzKRt2bw')],
 '1.4':[('video','Prime Factorization, GCF and LCM',YT+'OezZcCp47d0'),('tool','Prime Number Explorer','/files/prime-number-explorer.html')],
+'1.5':[('video','Order of Operations',YT+'FzOQsRk7k-s')],
 '1.6':[('video','Solving Equations by Addition and Subtraction',YT+'VjyKffNf4cE')],
 '10.4':[('video','Factoring Quadratics When a = 1',YT+'ENzTjP0bq3c')]}
 DECKS={'1.1':'003','1.2':'004','1.3':'005','1.4':'006','1.5':'007','1.6':'008','10.4':'001'} # topic: folder number in lessons/
