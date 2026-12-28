@@ -70,7 +70,8 @@ WK = r'\\\textcolor{gold}{Workbook}' if WB else ''
 if WB: b.update(sub='Two Pages of Practice for Every Lesson', strip=WBSTRIP[n], spine=b['spine']+' Workbook', head='You learn mathematics by doing it.', back=WBBACK, pts=WBPTS, who=WBWHO[n])
 top = b['brand'].upper()+(r'\quad '+b['tag'] if b['tag'] else ''); fs = 42 if L3 else 52
 a(rf'\node[anchor=north west,align=left,text width=7.3in,inner sep=0] at ({F+.7},{H-.8}) {{\raggedright{{\sffamily\bfseries\Large\color{{gold}}{top}\par}}\vspace{{14pt}}{{\sffamily\bfseries\fontsize{{{fs}}}{{{round(fs*1.13)}}}\selectfont\spaceskip=.3em\color{{white}}{b["big"]}{WK}\par}}\vspace{{14pt}}{{\sffamily\LARGE\color{{white}}{b["sub"]}\par}}}};')
-a(rf'\node[anchor=west,inner sep=0,white,font=\sffamily\bfseries\huge] at ({F+.7},1.02) {{Amos Tarfa}};\node[anchor=west,inner sep=0,soft,font=\sffamily\large] at ({F+.7},.56) {{{b["strip"]}}};')
+TEAM = r'\,\ {\LARGE\& the Counting to Calculus Team}' if n in ('primary1-6','primary1-jss3','ss1-ss3','ctc-volume-1','vol2','vol3') else ''
+a(rf'\node[anchor=west,inner sep=0,white,font=\sffamily\bfseries\huge] at ({F+.7},1.02) {{Amos Tarfa{TEAM}}};\node[anchor=west,inner sep=0,soft,font=\sffamily\large] at ({F+.7},.56) {{{b["strip"]}}};')
 # spine
 m = 8.625+S/2
 a(rf'\node[rotate=-90,anchor=west,inner sep=0,white,font=\sffamily\bfseries\Large] at ({m},{H-.6}) {{\textcolor{{gold}}{{{b["brand"]}}}\quad {b["spine"]}}};\node[rotate=-90,anchor=east,inner sep=0,white,font=\sffamily\bfseries\Large] at ({m},.4) {{Tarfa}};')

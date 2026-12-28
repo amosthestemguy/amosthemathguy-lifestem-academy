@@ -2,7 +2,7 @@
 \ProvidesPackage{kdp/kdp}\RequirePackage{environ}
 \ifdefined\kdpbleed % 0.125 in on the top, bottom and outside edge
   \geometry{paperwidth=8.625in,paperheight=11.25in,inner=0.9in,outer=0.775in,top=0.885in,bottom=0.785in,footskip=17pt}\fi
-\hypersetup{bookmarks=false,pdftitle={\kdptitle},pdfauthor={Amos Tarfa}}
+\providecommand{\kdpauthor}{Amos Tarfa}\hypersetup{bookmarks=false,pdftitle={\kdptitle},pdfauthor={\kdpauthor}}
 \let\oldpagenumbering\pagenumbering
 \renewcommand{\pagenumbering}[1]{\clearpage\def\kdpa{#1}\def\kdpb{arabic}%
   \ifx\kdpa\kdpb\ifodd\numexpr\ReadonlyShipoutCounter+1\relax\else\thispagestyle{empty}\mbox{}\clearpage\fi\oldpagenumbering{arabic}%
@@ -10,4 +10,4 @@
 \RenewEnviron{titlepage}{\kdptitlepage}
 \newcommand{\kdptitlepage}{\thispagestyle{empty}{\sffamily\color{navy}\raggedright\vspace*{1.5in}
 {\Large\bfseries\color{orange}\kdpbrand\par}\vspace{20pt}{\fontsize{36}{44}\selectfont\bfseries\kdpbig\par}\vspace{20pt}{\Large\kdpsub\par}\vspace{24pt}{\color{navy}\hrule height 1.4pt}
-\vfill{\LARGE\bfseries Amos Tarfa\par}\vspace{8pt}{\normalsize\color{side}Learning Institute for Excellence\par}\vspace{.3in}}\clearpage}
+\vfill{\LARGE\bfseries \kdpauthor\par}\vspace{8pt}{\normalsize\color{side}Learning Institute for Excellence\par}\vspace{.3in}}\clearpage}

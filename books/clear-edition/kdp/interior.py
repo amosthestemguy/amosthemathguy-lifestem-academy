@@ -6,6 +6,7 @@ sys.path.insert(0,'kdp'); from books import B, CTC
 n = sys.argv[1]; b = B[n]; t = open(f'out/{n}.tex').read()
 esc = lambda s: s
 d = (r'\def\kdptitle{%s}\def\kdpbrand{%s}\def\kdpbig{%s}\def\kdpsub{%s}' % (b['title'], b['brand'].upper()+(r'\quad '+b['tag'] if b['tag'] else ''), b['big'], b['sub']))
+if n in ('primary1-6','primary1-jss3','ss1-ss3','ctc-volume-1','vol2','vol3'): d += r'\def\kdpauthor{Amos Tarfa \& the Counting to Calculus Team}'
 if b['bleed']: d += r'\def\kdpbleed{1}'
 t = t.replace(r'\begin{document}', d+r'\usepackage{kdp/kdp}\begin{document}', 1)
 t = re.sub(r'\\hypersetup\{pdftitle=.*\n', '', t)
