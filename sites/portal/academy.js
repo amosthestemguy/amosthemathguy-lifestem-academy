@@ -1,6 +1,6 @@
 // The course map of LIFE Academy Online: every subject, and a 40-week plan for each course (5 terms of 8 weeks, 5 days a week).
 // To change a course, edit the text below. "# id|subject|line" starts a subject. "@ id|grades|title|line|ready portals|free links" starts a course.
-// Then come 5 lines, one for each term: "Term title: week 1; week 2; ... week 8". checks/academy.js makes sure every course has 5 terms of 8 weeks.
+// Then come 5 lines, one for each term: "Term title: week 1; week 2; ... week 8". A line that starts with "? " holds one big question for each term. checks/academy.js makes sure every course has 5 terms of 8 weeks.
 const ACADEMY=(()=>{const TEXT=String.raw`
 # science|Science|STEM Excellence. We study the world God made, by looking closely, measuring and testing.
 @ sci5|5|Living Things|Plants, animals, the human body and how living things depend on each other.|cbio|
@@ -51,105 +51,113 @@ The laws of the sky: Ptolemy; Copernicus; Tycho and Kepler; Galileo; Newton and 
 Light and telescopes: Light as a wave; Spectra; Doppler shift; Telescopes; Radio astronomy; Space telescopes; Reading an image; Build a simple telescope
 The solar system: The Sun; Rocky planets; Giant planets; Moons and rings; Comets and asteroids; Planets around other stars; Missions to Mars; Mission design
 Stars and galaxies: Brightness and distance; The H-R diagram; Lives of stars; Black holes; The Milky Way; Galaxies; Cosmology and creation; Year review and showcase
-# history|History|Four time periods, studied in grades 5 to 8 and again, more deeply, in grades 9 to 12.
-@ his5|5|Ancient History|2024 BC to AD 476. From Abraham's world to the fall of Rome in the west.||
+# history|History|Four time periods, studied in grades 5 to 8 and again, more deeply, in grades 9 to 12. Students read the great books of each period alongside it.
+@ his5|5|Ancient History|2024 BC to AD 476. From Abraham's world to the fall of Rome in the west.||https://www.gutenberg.org/ebooks/674 Plutarch's Lives
 First civilizations: How we know the past; Mesopotamia; Ur and the time of Abraham; Hammurabi's laws; Egypt and the Nile; Joseph and Moses; Nubia and Kush; The Indus Valley
 Kingdoms: Israel's judges and kings; David and Solomon; Phoenicians and the alphabet; Assyria; Babylon and the exile; The Shang and Zhou in China; The Nok people of West Africa; Persia and Cyrus
 Greece: Minoans and Mycenaeans; City-states; Athens and Sparta; The Persian Wars; Socrates, Plato and Aristotle; Euclid and Archimedes; Alexander the Great; Library of Alexandria project
 Rome: The founding of Rome; The Republic; Hannibal and Carthage; Julius Caesar; Augustus; Roman roads and engineering; Daily life in Rome; Build an arch
 The early church and the end of Rome: Jesus of Nazareth and his world; Paul and the first churches; Persecution; Han China and the Silk Road; Aksum becomes Christian; Constantine; Augustine of Africa; Rome falls, 476
-@ his6|6|The Middle Ages|476 to 1476. Kingdoms, faith, trade and learning on three continents.||
+@ his6|6|The Middle Ages|476 to 1476. Kingdoms, faith, trade and learning on three continents.||https://www.gutenberg.org/ebooks/10000 Magna Carta
 After Rome: Europe after 476; Justinian and Constantinople; Monks and monasteries; Patrick and Ireland; Muhammad and the rise of Islam; Baghdad's House of Wisdom; Al-Khwarizmi and algebra; Tang China
 Building kingdoms: Charlemagne; The Vikings; Alfred the Great; Ghana's gold trade; Song China's inventions; Castles and knights; Life on a manor; Build a castle model
 Faith and conflict: The great cathedrals; The First Crusade; Saladin and Richard; Lalibela's rock churches; Maimonides; Francis and Dominic; Magna Carta; The first universities
 A connected world: Genghis Khan; Marco Polo; Mali and Mansa Musa; Timbuktu; Great Zimbabwe; The Swahili coast; Ibn Battuta; Fibonacci and Arabic numerals
 Change: The Black Death; The Hundred Years' War; Joan of Arc; The Aztecs and the Incas; Zheng He's voyages; Fall of Constantinople; Gutenberg's press; Year review and fair
-@ his7|7|Early Modern History|1476 to 1776. Explorers, reformers, scientists and new nations.||
+@ his7|7|Early Modern History|1476 to 1776. Explorers, reformers, scientists and new nations.||https://www.gutenberg.org/ebooks/22400 Foxe's Book of Martyrs; https://www.gutenberg.org/ebooks/20203 Franklin's Autobiography
 New worlds: The Renaissance; Leonardo da Vinci; Da Gama and Columbus; Spain in the Americas; The Kingdom of Kongo; Benin and its bronzes; Songhai; Map-making project
 Reformation: Martin Luther; Calvin and Geneva; William Tyndale's Bible; Henry VIII and Elizabeth I; The Ottoman Empire; Mughal India; The Spanish Armada; Primary sources week
 The scientific revolution: Copernicus; Vesalius and Harvey; Galileo; Kepler; Francis Bacon and Descartes; Pascal and Boyle; Newton; Science fair
 Colonies and slavery: Jamestown; Plymouth; The Atlantic slave trade; Voices of the enslaved; Queen Nzinga; The English Civil War; Louis XIV; Tokugawa Japan
 Toward revolution: The Enlightenment; Euler and the academies; The Great Awakening; The Seven Years' War; The Asante and Oyo; The steam engine; Taxes and protests; July 1776
-@ his8|8|Modern History|1776 to 2026. Revolutions, industry, wars, freedom and the age of AI.||
+@ his8|8|Modern History|1776 to 2026. Revolutions, industry, wars, freedom and the age of AI.||https://www.gutenberg.org/ebooks/2376 Up from Slavery
 Revolutions: The American Revolution; The Constitution; The French Revolution; Haiti's revolution; Napoleon; Wilberforce and the slave trade; Latin American independence; Debate week
 Industry and expansion: Factories; Railways; Westward expansion; Frederick Douglass and Harriet Tubman; The Civil War; Lincoln and emancipation; Samuel Ajayi Crowther; Inventors project
 Empires and world war: The partition of Africa; Meiji Japan; Florence Nightingale and medicine; The First World War; The Russian Revolution; The Great Depression; The Second World War; The Holocaust
 Freedom: The United Nations; India's independence; Ghana and Nigeria become free; The Cold War; The Civil Rights Movement; The space race; The end of apartheid; Oral history project
 Our time: The Berlin Wall falls; The internet; The attacks of 11 September 2001; Smartphones; Global health; Africa's young nations today; The rise of AI; Your place in history
-@ his9|9|Ancient History in Depth|2024 BC to AD 476, with original sources and longer essays.||
+@ his9|9|Ancient History in Depth|2024 BC to AD 476, with original sources and longer essays.||https://www.gutenberg.org/ebooks/2707 Herodotus; https://www.gutenberg.org/ebooks/7142 Thucydides; https://www.gutenberg.org/ebooks/674 Plutarch's Lives; https://www.gutenberg.org/ebooks/2848 Josephus, Antiquities of the Jews; https://www.gutenberg.org/ebooks/45304 Augustine's City of God
 Reading the past: Archaeology and evidence; Chronology and dates; Mesopotamian law; Egypt's Middle and New Kingdoms; The Exodus and its world; Hittites and treaties; Bronze Age collapse; Source essay
 Israel and the empires: The united monarchy; Prophets and kings; Assyrian records; Nebuchadnezzar; Cyrus and the return; Kush rules Egypt; Zhou thought and Confucius; Research paper
 The Greek mind: Homer's world; Solon to Pericles; Herodotus and Thucydides; The Peloponnesian War; Philosophy and politics; Greek mathematics; The Hellenistic age; Seminar week
 The Roman achievement: The Roman constitution; The Punic Wars; The Gracchi; Cicero; From Republic to Empire; Roman law; Trade and provinces; Speech week
 Christianity and transformation: Second Temple Judaism; The Gospels as sources; The early church; Tertullian and Origen in Africa; Diocletian and Constantine; Nicaea; Augustine's City of God; Why did Rome fall
-@ his10|10|The Middle Ages in Depth|476 to 1476, with original sources and longer essays.||
+@ his10|10|The Middle Ages in Depth|476 to 1476, with original sources and longer essays.||https://www.gutenberg.org/ebooks/38326 Bede's History; https://www.gutenberg.org/ebooks/10000 Magna Carta; https://www.gutenberg.org/ebooks/17611 Aquinas's Summa Theologica, part 1
 Heirs of Rome: Boethius and Cassiodorus; Byzantium and Roman law; Benedict's Rule; The rise of Islam; The Umayyads and Abbasids; Translation in Baghdad; Bede; Source essay
 Power and order: Charlemagne's empire; Feudal ties; The Investiture dispute; Normans; Kingdoms of the Sahel; The Song economy; The Heian court; Map and trade project
 Reason and faith: Anselm; Abelard and the schools; Averroes and Maimonides; Aquinas; Oxford and Paris; Gothic engineering; The Crusades examined; Seminar week
 Laws and nations: Magna Carta; Parliament; The Mongol empire; Mali and its scholars; Ethiopia's Solomonic kings; Hanseatic trade; Banking and double entry; Research paper
 Crisis and renewal: Famine and plague; Peasants' revolts; Wycliffe and Hus; The Hundred Years' War; Constantinople 1453; Print; The early Renaissance; What did the Middle Ages build
-@ his11|11|Early Modern History in Depth|1476 to 1776, with original sources and longer essays.||
+@ his11|11|Early Modern History in Depth|1476 to 1776, with original sources and longer essays.||https://www.gutenberg.org/ebooks/274 Luther's Ninety-five Theses; https://www.gutenberg.org/ebooks/45001 Calvin's Institutes; https://www.gutenberg.org/ebooks/1232 Machiavelli's The Prince; https://www.gutenberg.org/ebooks/7370 Locke's Second Treatise
 Renaissance and encounter: Florence; Machiavelli and Erasmus; Portuguese West Africa; Conquest of Mexico and Peru; Las Casas; The Columbian exchange; Kongo's letters; Source essay
 Reform and conflict: Luther's writings; Calvin's Institutes; The Council of Trent; Wars of religion; The Dutch Republic; The Thirty Years' War; Westphalia; Seminar week
 The new science: Copernicus to Kepler; Galileo's trial; Bacon's method; Descartes and geometry; The Royal Society; Newton's Principia; Leibniz and calculus; Research paper
 The Atlantic world: Plantation economies; The Middle Passage; Olaudah Equiano; Resistance; Colonial America; Mercantilism; Asante, Dahomey and Oyo; Numbers and testimony
 The age of ideas: Hobbes and Locke; Montesquieu; Rousseau; Adam Smith; Edwards and Whitefield; The industrious revolution; The road to 1776; The Declaration examined
-@ his12|12|Modern History in Depth|1776 to 2026, with original sources and longer essays.||
+@ his12|12|Modern History in Depth|1776 to 2026, with original sources and longer essays.||https://www.gutenberg.org/ebooks/1404 The Federalist Papers; https://www.gutenberg.org/ebooks/15679 Burke on the French Revolution; https://www.gutenberg.org/ebooks/3300 Adam Smith's Wealth of Nations; https://www.gutenberg.org/ebooks/815 Tocqueville's Democracy in America
 Liberty and revolution: The Federalist Papers; The French Declaration of Rights; Burke and Paine; Toussaint Louverture; Abolition; Congress of Vienna; Nationalism; Source essay
 The industrial century: Capital and labor; Marx and his critics; The American Civil War; Reconstruction; Empire in Africa; Empire in Asia; Women and the vote; Seminar week
 The age of catastrophe: Causes of 1914; Versailles; Communism in power; Fascism; The Second World War; The Holocaust; Hiroshima; Research paper
 Freedom and rivalry: The Universal Declaration; Decolonization; Nkrumah, Azikiwe and Nyerere; Korea and Vietnam; Martin Luther King Jr.; Mandela; 1989; Oral history archive
 The digital age: Computing from Turing; Globalization; The internet; 2001 and after; Pandemics; China and India rising; Artificial intelligence; What should we build next
-# literature|Literature|Great books from the same time period as the history course, read slowly and discussed.
-@ lit5|5|Ancient Stories|Stories and poems from the ancient world.||https://www.gutenberg.org/ebooks/21 Aesop's Fables; https://www.gutenberg.org/ebooks/1727 The Odyssey
-Beginnings: Genesis: creation; Genesis: Noah and Babel; Genesis: Abraham; Joseph and his brothers; The Epic of Gilgamesh, retold; Egyptian tales; Exodus: Moses; Write a story of beginnings
-Heroes of Israel: Joshua; Gideon and Deborah; Ruth; Samuel; David and Goliath; Daniel; Esther; Hero essay
-Fables and myths: Aesop: animals; Aesop: wisdom; Perseus; Theseus; Heracles; Jason; Daedalus and Icarus; Write a fable
-The Odyssey, retold: Telemachus; The Cyclops; Circe; The Sirens; Scylla and Charybdis; Home to Ithaca; The bow; Dramatic reading
-Wisdom and good news: Psalms; Proverbs; Parables of Jesus; The Gospel of Luke; Acts; Roman stories: Cincinnatus; Roman stories: Horatius; Year review and recital
-@ lit6|6|Tales of the Middle Ages|Knights, saints, travelers and poets.||https://www.gutenberg.org/ebooks/16328 Beowulf
-Monsters and heroes: Beowulf: Grendel; Beowulf: Grendel's mother; Beowulf: the dragon; Patrick's Confession; Caedmon's hymn; Norse myths; Riddles; Write a riddle
-Arthur: The sword in the stone; Guinevere; Lancelot; The Round Table; The Grail; Gawain and the Green Knight; The death of Arthur; Honor essay
-Wider worlds: Tales from the Arabian Nights; Sundiata, lion king of Mali; Anansi stories; Li Bai and Du Fu; The Tale of the Bamboo Cutter; Ethiopian legends; Marco Polo; Tell a story aloud
-Pilgrims and poets: Robin Hood; The Canterbury pilgrims; The Nun's Priest's Tale; Francis's Canticle of the Sun; Dante for young readers: the journey; Dante: the mountain; Dante: the stars; Poem week
-Plays and ballads: What is drama; Everyman; Ballads; Sir Patrick Spens; Proverbs from many lands; Staging a scene; Performance; Year review and recital
-@ lit7|7|Voices of the Early Modern World|Shakespeare, pilgrims and adventurers.||https://www.gutenberg.org/ebooks/1514 A Midsummer Night's Dream; https://www.gutenberg.org/ebooks/131 The Pilgrim's Progress; https://www.gutenberg.org/ebooks/521 Robinson Crusoe
+# literature|Great Books and Literature|Eight years with the great books of Western civilization, from grade 5 to grade 12. Whole books, read slowly and discussed, starting with the Bible. The books come from the Harvard Classics and the kind of list Mortimer Adler made. They are in the public domain, so they are free to read.
+@ lit5|5|Ancient Stories|The Bible, Aesop, the Greek myths and the Odyssey, for first readers of great books.||https://www.gutenberg.org/ebooks/21 Aesop's Fables; https://www.gutenberg.org/ebooks/1727 The Odyssey; https://www.gutenberg.org/ebooks/976 Hawthorne's Tanglewood Tales
+Beginnings: Creation; Noah and Babel; Abraham; Joseph and his brothers; Moses and the Exodus; The Ten Commandments; Joshua; Write a story of beginnings
+Heroes of Israel: Gideon and Deborah; Ruth; Samuel; David and Goliath; Solomon asks for wisdom; Elijah; Daniel; Esther
+Fables and myths: Aesop: animals; Aesop: wisdom; Perseus; Theseus; Hercules; Jason; King Midas; Write a fable
+The Odyssey: Telemachus; The Cyclops; Circe; The Sirens; Scylla and Charybdis; Home to Ithaca; The bow; Dramatic reading
+Wisdom and good news: Psalms; Proverbs; Parables of Jesus; The Gospel of Luke; Acts; Livy: Cincinnatus; Livy: Horatius; Year review and recital
+? What does it mean that God made the world good? | What makes a hero: strength, or trust in God? | What does this story warn us about? | Why does Odysseus want to go home so much? | What is wisdom, and how do you get it?
+@ lit6|6|Tales of the Middle Ages|Beowulf, King Arthur, Roland, Robin Hood, and the pilgrims of Chaucer and Dante.||https://www.gutenberg.org/ebooks/16328 Beowulf; https://www.gutenberg.org/ebooks/1251 Malory's Le Morte d'Arthur; https://www.gutenberg.org/ebooks/391 The Song of Roland; https://www.gutenberg.org/ebooks/10148 Pyle's Robin Hood; https://www.gutenberg.org/ebooks/1653 The Imitation of Christ
+Monsters and heroes: Beowulf: Grendel; Beowulf: Grendel's mother; Beowulf: the dragon; Patrick's Confession; Caedmon's hymn; Bede: the sparrow in the hall; Old English riddles; Write a riddle
+King Arthur: The sword in the stone; Guinevere; Lancelot; The Round Table; The Grail; Gawain and the Green Knight; The death of Arthur; Honor essay
+Songs and legends: Roland: the king's war; Roland: the horn; Roland: the end; Robin Hood: the merry men; Robin Hood and Little John; Robin Hood and the king; Sir Patrick Spens; Tell a story aloud
+Pilgrims and poets: The Canterbury pilgrims; The Nun's Priest's Tale; Francis's Canticle of the Sun; The Little Flowers of Saint Francis; Dante for young readers: the journey; Dante: the mountain; Dante: the stars; Poem week
+Plays and prayers: What is drama; Everyman: the summons; Everyman: the reckoning; Thomas à Kempis: humility; Thomas à Kempis: the quiet heart; Staging a scene; Performance; Year review and recital
+? Is it brave to fight when you may lose? | What does a knight owe to his king, his friends and God? | When is it right to break a rule? | Why do people go on a pilgrimage? | What can you take with you when you die?
+@ lit7|7|Voices of the Early Modern World|The Pilgrim's Progress, Shakespeare, Robinson Crusoe and Don Quixote.||https://www.gutenberg.org/ebooks/131 The Pilgrim's Progress; https://www.gutenberg.org/ebooks/1514 A Midsummer Night's Dream; https://www.gutenberg.org/ebooks/521 Robinson Crusoe; https://www.gutenberg.org/ebooks/996 Don Quixote; https://www.gutenberg.org/ebooks/20203 Franklin's Autobiography
+The Pilgrim's Progress: Bunyan in prison; The Slough of Despond; The Interpreter's house and the Cross; Apollyon; Vanity Fair; Doubting Castle; The Celestial City; Allegory essay
 Shakespeare's comedy: Shakespeare's world; Dream: act 1; Dream: act 2; Dream: act 3; Dream: act 4; Dream: act 5; Learn a speech; Performance
-The Pilgrim's Progress: Bunyan in prison; The Slough of Despond; The Interpreter's house; Apollyon; Vanity Fair; Doubting Castle; The Celestial City; Allegory essay
 Poems: What a sonnet is; Shakespeare's sonnets; George Herbert; John Donne; John Milton; Anne Bradstreet; Isaac Watts; Write a sonnet
-Adventure: Defoe's life; Crusoe: shipwreck; Crusoe: building a life; Crusoe: faith; Crusoe: Friday, read with care; Crusoe: rescue; Gulliver in Lilliput; Survival project
-Truth and wit: Don Quixote: windmills; Don Quixote: Sancho; La Fontaine's fables; Molière; Phillis Wheatley; Olaudah Equiano; Franklin's Autobiography; Year review and recital
-@ lit8|8|Modern Voices|Stories and speeches from 1776 to today.||https://www.gutenberg.org/ebooks/46 A Christmas Carol; https://www.gutenberg.org/ebooks/23 Narrative of Frederick Douglass
-Freedom: The Declaration as writing; Frederick Douglass: childhood; Douglass: learning to read; Douglass: freedom; Sojourner Truth; Lincoln at Gettysburg; Spirituals; Write a speech
-Dickens and his age: Dickens's London; Carol: Marley; Carol: the past; Carol: the present; Carol: the future; Carol: a changed man; Hans Christian Andersen; Social problem essay
+Robinson Crusoe: Defoe's life; The shipwreck; Building a life; Reading the Bible alone; The footprint; Friday; Rescue; Survival project
+Truth and wit: Don Quixote: windmills; Don Quixote: Sancho; La Fontaine's fables; Gulliver in Lilliput; Phillis Wheatley; Olaudah Equiano; Franklin's Autobiography; Year review and recital
+? What burden does Christian carry, and how does he lose it? | Why do people fall in love so foolishly in this play? | Why say something in a poem instead of a plain sentence? | What does Crusoe learn when he is alone with God? | Is Don Quixote foolish, noble, or both?
+@ lit8|8|Modern Classics|Great stories, poems and speeches from 1776 to the early 1900s.||https://www.gutenberg.org/ebooks/23 Narrative of Frederick Douglass; https://www.gutenberg.org/ebooks/2376 Up from Slavery; https://www.gutenberg.org/ebooks/46 A Christmas Carol; https://www.gutenberg.org/ebooks/120 Treasure Island
+Freedom: The Declaration as writing; Washington's Farewell Address; Douglass: childhood; Douglass: learning to read; Douglass: freedom; Lincoln at Gettysburg; Booker T. Washington: Up from Slavery; Write a speech
+Dickens: Dickens's London; Carol: Marley; Carol: the past; Carol: the present; Carol: the future; Carol: a changed man; Hans Christian Andersen; Generosity essay
 Poets: Wordsworth; Tennyson; Longfellow; Emily Dickinson; Christina Rossetti; Paul Laurence Dunbar; Robert Frost; Poem anthology
-Short stories: Edgar Allan Poe; Mark Twain; Leo Tolstoy; O. Henry; Anton Chekhov; Jack London; Rudyard Kipling, read with care; Write a short story
-Our century: Langston Hughes; Letters from wartime; Martin Luther King Jr. as writer; Chinua Achebe; Wole Soyinka; C. S. Lewis; Stories about machines and AI; Year review and showcase
-@ lit9|9|Ancient Literature in Depth|Homer, Sophocles, Virgil and the Bible as literature.||https://www.gutenberg.org/ebooks/6130 The Iliad; https://www.gutenberg.org/ebooks/228 The Aeneid
+Short stories: Hawthorne: The Great Stone Face; Edgar Allan Poe; Mark Twain; Tolstoy: What Men Live By; O. Henry; Anton Chekhov; Jack London; Write a short story
+Adventure and wonder: Stevenson's life; Treasure Island: the map; Treasure Island: the sea; Treasure Island: the island; George MacDonald; Chesterton's Father Brown; My reading list for life; Year review and showcase
+? Why did learning to read change Frederick Douglass's life? | Can a selfish person really change? | What does this poem help you see? | What do people live by? | Is Long John Silver a good man or a bad one?
+@ lit9|9|Ancient Literature in Depth|The Bible, Homer, Sophocles, Plato, Virgil and Plutarch.||https://www.gutenberg.org/ebooks/6130 The Iliad; https://www.gutenberg.org/ebooks/31 Plays of Sophocles; https://www.gutenberg.org/ebooks/1656 Plato's Apology; https://www.gutenberg.org/ebooks/228 The Aeneid; https://www.gutenberg.org/ebooks/674 Plutarch's Lives; https://www.gutenberg.org/ebooks/2680 Marcus Aurelius's Meditations
 The Bible as literature: Hebrew poetry; Genesis as story; Exodus; Samuel and Kings; Job: the question; Job: the answer; Isaiah; Comparison essay
 The Iliad: The world of epic; Books 1 to 4; Books 5 to 8; Books 9 to 12; Books 13 to 16; Books 17 to 20; Books 21 to 24; Seminar
-Greek drama: The theater; Oedipus the King, part 1; Oedipus the King, part 2; Antigone, part 1; Antigone, part 2; Aristotle's Poetics; Aristophanes; Staged reading
-Greek and Roman prose: Herodotus; Thucydides' funeral oration; Plato's Apology; Plato's cave; Cicero; Livy; Marcus Aurelius; Essay
-Virgil and after: Aeneid 1 and 2; Aeneid 4; Aeneid 6; Aeneid 12; Ovid; The Gospel of John; Augustine's Confessions; Year review
-@ lit10|10|Medieval Literature in Depth|Augustine to Chaucer, with Dante at the center.||https://www.gutenberg.org/ebooks/1001 Dante's Inferno; https://www.gutenberg.org/ebooks/2383 The Canterbury Tales
-Early voices: Augustine's Confessions; Boethius; Beowulf, part 1; Beowulf, part 2; The Dream of the Rood; The Wanderer; Old English and our words; Essay
-Romance and song: The Song of Roland; Marie de France; Chrétien de Troyes; Gawain, part 1; Gawain, part 2; Troubadours; The Persian poet Rumi; Seminar
+Greek drama: The theater; Aeschylus; Oedipus the King, part 1; Oedipus the King, part 2; Antigone, part 1; Antigone, part 2; Aristotle's Poetics; Staged reading
+Greek and Roman prose: Herodotus; Thucydides: the funeral oration; Plato's Apology; Plato's Crito; Plato's cave; Cicero on friendship; Marcus Aurelius; Essay
+Virgil and after: Aeneid 1 and 2; Aeneid 4; Aeneid 6; Aeneid 12; Plutarch's Lives; Epictetus; The Gospel of John; Year review
+? How does Job speak to God when he suffers? | What does anger cost Achilles? | Must Antigone obey the king or a higher law? | Is it worse to suffer wrong or to do wrong? | What does Aeneas give up to do his duty?
+@ lit10|10|Medieval Literature in Depth|Augustine, Beowulf, Dante, Chaucer and Thomas à Kempis.||https://www.gutenberg.org/ebooks/3296 Augustine's Confessions; https://www.gutenberg.org/ebooks/16328 Beowulf; https://www.gutenberg.org/ebooks/1001 Dante's Hell; https://www.gutenberg.org/ebooks/1002 Dante's Purgatory; https://www.gutenberg.org/ebooks/1003 Dante's Paradise; https://www.gutenberg.org/ebooks/2383 The Canterbury Tales; https://www.gutenberg.org/ebooks/1653 The Imitation of Christ
+Early voices: Augustine's Confessions: the search; Augustine's Confessions: the garden; Boethius; Beowulf, part 1; Beowulf, part 2; The Dream of the Rood; Old English and our words; Essay
+Romance and song: The Song of Roland, part 1; The Song of Roland, part 2; The Cid; Chrétien de Troyes; Gawain, part 1; Gawain, part 2; Malory; Seminar
 Dante's Inferno: Dante's life; Cantos 1 to 5; Cantos 6 to 11; Cantos 12 to 17; Cantos 18 to 23; Cantos 24 to 29; Cantos 30 to 34; Justice essay
-Purgatory and Paradise: Purgatorio: the climb; Purgatorio: love; Purgatorio: Beatrice; Paradiso: light; Paradiso: the vision; Sundiata; The Kebra Nagast; Map of a journey
-Chaucer and the end of an age: Middle English aloud; The General Prologue; The Knight's Tale; The Pardoner's Tale; The Wife of Bath; Julian of Norwich; Malory; Year review
-@ lit11|11|Early Modern Literature in Depth|Shakespeare, Milton, Cervantes and the first novels.||https://www.gutenberg.org/ebooks/1533 Macbeth; https://www.gutenberg.org/ebooks/1524 Hamlet; https://www.gutenberg.org/ebooks/20 Paradise Lost
+Purgatory and Paradise: Purgatorio: the climb; Purgatorio: love; Purgatorio: Beatrice; Paradiso: the planets; Paradiso: Aquinas and Francis; Paradiso: light; Paradiso: the vision; Map of a journey
+Chaucer and the Christian life: Middle English aloud; The General Prologue; The Knight's Tale; The Pardoner's Tale; Julian of Norwich; The Imitation of Christ, part 1; The Imitation of Christ, part 2; Year review
+? Why is the heart restless until it rests in God? | Does courage need wisdom? | Does the punishment fit the sin in Dante's Hell? | How does love lead Dante upward? | What does the love of money do to the three men in the Pardoner's Tale?
+@ lit11|11|Early Modern Literature in Depth|Shakespeare, Milton, Cervantes, Pascal and Bunyan.||https://www.gutenberg.org/ebooks/1533 Macbeth; https://www.gutenberg.org/ebooks/1524 Hamlet; https://www.gutenberg.org/ebooks/20 Paradise Lost; https://www.gutenberg.org/ebooks/996 Don Quixote; https://www.gutenberg.org/ebooks/18269 Pascal's Pensées; https://www.gutenberg.org/ebooks/131 The Pilgrim's Progress; https://www.gutenberg.org/ebooks/654 Bunyan's Grace Abounding
 Macbeth: Tragedy; Act 1; Act 2; Act 3; Act 4; Act 5; Ambition; Performance and essay
-Hamlet: Revenge plays; Act 1; Act 2; Act 3; Act 4; Act 5; Interpretations; Critical essay
+Hamlet: Revenge plays; Act 1; Act 2; Act 3; Act 4; Act 5; Conscience; Critical essay
 Paradise Lost: Milton's life; Book 1; Book 2; Book 3; Book 4; Book 9; Books 10 and 12; Seminar
 Prose and argument: Montaigne; Bacon's essays; Don Quixote, part 1; Don Quixote, part 2; Pascal's Pensées; Areopagitica; Swift's A Modest Proposal; Write a satire
-Poets and witnesses: Donne; Herbert; Marvell; Pope; Phillis Wheatley; Equiano's Narrative; Jonathan Edwards; Year review
-@ lit12|12|Modern Literature in Depth|Novels, poems and essays from 1776 to today.||https://www.gutenberg.org/ebooks/1342 Pride and Prejudice; https://www.gutenberg.org/ebooks/84 Frankenstein; https://www.gutenberg.org/ebooks/28054 The Brothers Karamazov
+Pilgrims and preachers: Donne; Herbert; The Pilgrim's Progress in depth; The Pilgrim's Progress, part 2: Christiana; Grace Abounding; Jonathan Edwards; Samuel Johnson; Year review
+? How does one sin lead Macbeth to the next? | Why does Hamlet wait? | Why did Adam and Eve fall, and what hope are they given? | What can reason show us about God, and where does it stop? | How is the Christian life like a journey?
+@ lit12|12|Modern Literature in Depth|Austen, Shelley, Dostoevsky, Hawthorne, Melville and Chesterton.||https://www.gutenberg.org/ebooks/1342 Pride and Prejudice; https://www.gutenberg.org/ebooks/84 Frankenstein; https://www.gutenberg.org/ebooks/28054 The Brothers Karamazov; https://www.gutenberg.org/ebooks/25344 The Scarlet Letter; https://www.gutenberg.org/ebooks/2701 Moby-Dick; https://www.gutenberg.org/ebooks/130 Chesterton's Orthodoxy
 Austen and the novel: Austen's England; Pride and Prejudice, volume 1; Volume 2; Volume 3; Irony; Marriage and money; Character study; Essay
-Frankenstein and the machine: Mary Shelley; Volume 1; Volume 2; Volume 3; Who is responsible; Frankenstein and AI; Romantic poets; Debate
+Frankenstein and the machine: Mary Shelley; Volume 1; Volume 2; Volume 3; Who is responsible; Frankenstein and AI; Coleridge's Ancient Mariner; Debate
 Dostoevsky: Russia in 1880; Karamazov, part 1; Karamazov, part 2; The Grand Inquisitor; Karamazov, part 3; Karamazov, part 4; Faith and doubt; Seminar
-America and Africa: Douglass; Melville; Whitman and Dickinson; W. E. B. Du Bois; Harlem Renaissance; Achebe's Things Fall Apart; Soyinka; Comparison essay
-The twentieth century and now: T. S. Eliot; Orwell; Flannery O'Connor; Solzhenitsyn; C. S. Lewis's The Abolition of Man; Writing in the age of AI; Final project; Presentation
-# english|English|Grammar, vocabulary, writing and speaking, one step at a time.
+American voices: The Scarlet Letter, part 1; The Scarlet Letter, part 2; Moby-Dick, part 1; Moby-Dick, part 2; Moby-Dick, part 3; Emily Dickinson; Douglass and Booker T. Washington; Comparison essay
+Faith and the future: Tolstoy: The Death of Ivan Ilyich; Gerard Manley Hopkins; Chesterton's Orthodoxy, part 1; Chesterton's Orthodoxy, part 2; Writing in the age of AI; Reading for life; Final project; Presentation
+? How do pride and first impressions blind us? | What do we owe to the things we make? | How does Alyosha answer Ivan? | What does hidden sin do to a person? | What makes a life well lived?
+# english|English|Grammar, vocabulary, writing and speaking, one step at a time. The models are passages from the great books of the same year.
 @ eng5|5|Grammar and Writing 1|Parts of speech, clear sentences and good paragraphs.||
 The sentence: What a sentence is; Subjects and predicates; Four kinds of sentence; Nouns; Plural nouns; Possessive nouns; Capital letters; Write a description
 Words that do the work: Verbs; Helping verbs; Verb tenses; Irregular verbs; Subject and verb agreement; Pronouns; Pronoun agreement; Write a story
@@ -313,9 +321,10 @@ Models: Regression; Classification; Neural networks; Convolutions; Attention; Tr
 `;
 const S=[];let c;TEXT.trim().split('\n').forEach(l=>{if(l[0]==='#'){const[id,name,line]=l.slice(2).split('|');S.push({id,name,line,courses:[]})}
  else if(l[0]==='@'){const[id,grade,title,line,ready,free]=l.slice(2).split('|');c={id,grade,title,line,ready:ready?ready.split(' '):[],free:free?free.split('; ').map(x=>{const i=x.indexOf(' ');return[x.slice(0,i),x.slice(i+1)]}):[],terms:[]};S.at(-1).courses.push(c)}
+ else if(l[0]==='?')c.ask=l.slice(2).split(' | ');
  else{const i=l.indexOf(': ');c.terms.push({name:l.slice(0,i),weeks:l.slice(i+2).split('; ')})}});
 // What happens on each of the five days
-const DAYS={science:['Learn the idea','Work through examples','Do the experiment','Solve problems','Quiz and review'],history:['Read the lesson','Map and timeline','Read a source from the time','Discuss and write','Quiz and review'],literature:['Meet the author and the time','Read','Read and mark the text','Discuss','Write, then take the quiz'],english:['Learn the rule','Practice it','Find it in good writing','Write','Edit, then take the quiz'],languages:['New words','Grammar','Listen and speak','Read and write','Quiz and conversation'],philosophy:['Read','Define the terms','Discuss both sides','Write your argument','Quiz and review'],engineering:['Learn the idea','Work through examples','Build or simulate','Test and measure','Report and review'],college:['Learn the idea','Work through examples','Problem set 1','Problem set 2','Quiz and review']};
+const DAYS={science:['Learn the idea','Work through examples','Do the experiment','Solve problems','Quiz and review'],history:['Read the lesson','Map and timeline','Read from a great book or a source of the time','Discuss and write','Quiz and review'],literature:['Meet the author and the time','Read','Read and mark the text','Discuss the big question','Write, then take the quiz'],english:['Learn the rule','Practice it','Find it in a great book','Write','Edit, then take the quiz'],languages:['New words','Grammar','Listen and speak','Read and write','Quiz and conversation'],philosophy:['Read','Define the terms','Discuss both sides','Write your argument','Quiz and review'],engineering:['Learn the idea','Work through examples','Build or simulate','Test and measure','Report and review'],college:['Learn the idea','Work through examples','Problem set 1','Problem set 2','Quiz and review']};
 // Exams that get their own portal. An id at the end means it is open now.
 const EXAMS={AP:'Biology=bio;Calculus AB=ab;Calculus BC=bc;Chemistry=chem;Environmental Science=env;Physics 1=ph1;Physics 2=ph2;Physics C: Mechanics=pcm;Physics C: Electricity and Magnetism=pce;Precalculus=pc;Statistics=st;African American Studies;Computer Science A;Computer Science Principles;English Language and Composition;English Literature and Composition;European History;French Language and Culture;Human Geography;Macroeconomics;Microeconomics;Psychology;Spanish Language and Culture;United States Government and Politics;United States History;World History: Modern',
  CLEP:'Biology=cbio;Calculus=ccal;Chemistry=cche;College Algebra=calg;College Mathematics=cmat;Natural Sciences=cnat;Precalculus=cpre;American Government;American Literature;Analyzing and Interpreting Literature;College Composition;English Literature;French Language;History of the United States I;History of the United States II;Humanities;Introductory Psychology;Introductory Sociology;Principles of Macroeconomics;Principles of Microeconomics;Spanish Language;Western Civilization I;Western Civilization II',
