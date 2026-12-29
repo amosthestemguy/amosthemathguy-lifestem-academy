@@ -197,13 +197,13 @@ async function links(){const as=[...main.querySelectorAll('[data-f]')];as.forEac
  if(error){const f=$('#ferr');if(f&&as[0]?.isConnected)f.textContent='The files didn’t load. Check your internet and refresh the page.';return}
  as.forEach((a,i)=>{const u=data[i]?.signedUrl;if(!u)return;a.href=/\.pptx$/.test(a.dataset.f)?u+'&download=Lesson-'+a.dataset.f.split('/').pop():u;a.dataset.ready='1'});
  if(as[0]?.isConnected)$('#ferr').textContent=''}
-const PUB=/^#(grade|academy|s=)/;
+const PUB=/^#(grade|academy|dual|[sx]=)/;
 // The menu: what is shown depends on whether someone is logged in
 function menu(){nav.querySelectorAll('[data-in]').forEach(a=>a.hidden=(a.dataset.in==='1')!==!!user);
- const h=location.hash,k=kit(h.slice(3)),here=/^#grade/.test(h)?'grade':/^#(academy|[scd]=)/.test(h)||/^#[tp]=/.test(h)&&!isBook(k)&&k!=='e'?'academy':h==='#progress'?'progress':h==='#join'?'join':h==='#place'?'place':h==='#login'?'login':h?'':'home';
+ const h=location.hash,k=kit(h.slice(3)),here=/^#grade/.test(h)?'grade':/^#(academy|dual|[scdx]=)/.test(h)||/^#[tp]=/.test(h)&&!isBook(k)&&k!=='e'?'academy':h==='#progress'?'progress':h==='#join'?'join':h==='#place'?'place':h==='#login'?'login':h?'':'home';
  nav.querySelectorAll('a').forEach(a=>a.dataset.p===here?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('.brand').innerHTML=here==='academy'?'LIFE <i>Academy</i> Online':'Counting <i>to</i> Calculus'}
-function open_page(){const h=location.hash;if(/^#grade/.test(h))gradePage(h.slice(7));else if(h==='#academy')academyPage();else if(/^#s=/.test(h))planPage(h.slice(3));else return false;return true}
+function open_page(){const h=location.hash;if(/^#grade/.test(h))gradePage(h.slice(7));else if(h==='#academy')academyPage();else if(h==='#dual')dualPage();else if(/^#x=/.test(h))examPage(h.slice(3));else if(/^#s=/.test(h))planPage(h.slice(3));else return false;return true}
 function show(){if(resetting)return;const h=location.hash;
  if(PUB.test(h)&&!linkError){menu();open_page();scrollTo(0,0);return main.focus({preventScroll:true})}
  if(!user)return start();if(!T)return;menu();const dy=h.match(/^#d=([\w.-]+)$/)?.[1],m=h.match(/^#t=([\w.-]+)$/),w=h.match(/^#p=([\w.-]+)$/),c=h.match(/^#c=(\w+)$/)?.[1],g=(m||w)?.[1];

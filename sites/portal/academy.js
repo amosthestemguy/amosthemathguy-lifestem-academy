@@ -250,6 +250,61 @@ Data and fairness: Where data comes from; Consent; Privacy; Bias; Measuring fair
 Truth and trust: Mistakes and false answers; Explaining a decision; Deepfakes; News; Copyright; Cheating and learning; Trust; Case study
 Work and power: Jobs; Weapons; Surveillance; Law and regulation; Global access; AI in Africa; Companies and duty; Debate
 Building well: Safety; Testing; People in the loop; Design for the poor; Energy use; Writing a code of ethics; Community project; Presentation
+# business|Business and entrepreneurship|Find a real problem, serve people well, and keep honest books. Students learn to start a business, run it and manage money.
+@ mon5|5 to 6|Money, Work and Making|Earn, save, give and make your first product.||https://www.gutenberg.org/ebooks/43855 The Way to Wealth, by Benjamin Franklin
+Work and money: Why God gave us work; Needs and wants; What money is; Earning; Saving in a jar and a bank; Giving; Spending wisely; My money plan
+Making things: Look for a problem; Ask three people; Draw an idea; Make a model; Test it; Make it better; Name it; Show it
+Selling honestly: Who is my customer; Telling the truth; Setting a price; Cost and profit; Making a sign; Serving politely; A practice sale; Counting the money
+Keeping records: Money in and money out; A simple table; Receipts; Adding and checking; Percentages in shops; Reading a graph; A weekly report; Test
+My first market day: Choose a product; Plan the costs; Make it; Set the price; Invite people; Market day; Count and give; Thank people and review
+@ biz7|7 to 8|Start a Small Business|One small, real business in one year, with a parent or teacher beside you.||https://openstax.org/details/books/entrepreneurship OpenStax Entrepreneurship
+Find a problem worth solving: What entrepreneurs do; Stories of builders; Problems near me; Talking to people; Choosing one problem; Three possible solutions; The smallest test; What I learned
+Plan it: Who will buy; What makes it different; Costs to start; Costs for each item; Price; Break-even; One-page plan; Present the plan
+Make and sell: Make the first ten; Quality; A simple brand; Words that tell the truth; First customers; Listening to complaints; Making it better; Sales report
+Run it: Time and tasks; Keeping records; Stock; Profit and loss; Working with others; Keeping promises; Safety and rules; Midyear check
+Grow it: Using a spreadsheet; Using AI honestly; A website or flyer; Working with a shop; Saving to grow; Giving back; Final report; Showcase
+@ pfin|9 to 10|Personal Finance|Run your own money well before you run a company.||
+Earning and planning: Work and calling; Reading a pay slip; Taxes; Goals; A budget; Tracking spending; Giving; Test 1
+Banking and saving: Accounts; Simple interest; Compound interest; The rule of 72; Emergency fund; Fees; Online safety and scams; Test 2
+Borrowing: What credit is; Credit cards; Loan payments; Credit reports; Student loans; Getting out of debt; Co-signing; Test 3
+Protecting and investing: Insurance; Risk; Stocks; Bonds; Index funds; Retirement; Inflation; Test 4
+Big decisions: Paying for college; Dual credit, AP and CLEP savings; Buying a car; Renting; Buying a home; Money in marriage; A ten-year plan; Final project
+@ ent|9 to 12|Entrepreneurship|Build a company that solves a problem in your community.||https://openstax.org/details/books/entrepreneurship OpenStax Entrepreneurship; https://openstax.org/details/books/introduction-business-2e OpenStax Introduction to Business 2e
+Opportunity: The entrepreneur's mind; Problems and markets; Talking to customers; Patterns in what they say; Ideas; Choosing; The value you offer; Pitch 1
+Test: A simple prototype; A test with real people; Measuring; Change or keep going; Business model; Competition; Prices; Pitch 2
+Build: Kinds of ownership; Licenses and taxes; Contracts; A team; Suppliers; Operations; Quality; Midyear review
+Sell: Brand; Story; Website; Social media; Selling in person; Serving customers; Repeat customers; Sales review
+Last: Accounts; Cash flow; Raising money; Ethics and faith at work; Hiring; Growth; Failing and starting again; Final business and showcase
+@ acc|10 to 12|Accounting|The language of business, from the first entry to the full statements.||https://openstax.org/details/books/principles-financial-accounting OpenStax Principles of Financial Accounting
+The accounting cycle: What accounting is; The accounting equation; Debits and credits; Journal entries; The ledger; Trial balance; Practice set 1; Test 1
+Adjusting and closing: Accruals; Deferrals; Depreciation; Adjusting entries; Financial statements; Closing entries; Practice set 2; Test 2
+Assets: Cash and controls; Bank reconciliation; Receivables; Bad debts; Inventory methods; Property and equipment; Practice set 3; Test 3
+Debts and owners: Payables; Payroll; Notes and interest; Bonds; Stock; Dividends; Practice set 4; Test 4
+Reading a company: Cash flow statement; Operating section; Investing and financing; Ratios; Comparing two companies; Ethics and fraud; CLEP practice; Final exam
+@ mgt|10 to 12|Management|Plan, organize, lead and check, with people treated as people.||https://openstax.org/details/books/principles-management OpenStax Principles of Management
+Managers and history: What managers do; Servant leadership; Early management thinkers; Systems; Ethics; The world around a business; Decisions; Test 1
+Planning: Mission; Goals; Strategy; Forecasts; Budgets; Projects; Risk; Test 2
+Organizing: Structure; Authority; Hiring; Training; Pay; Job law; Culture; Test 3
+Leading: Leadership styles; Motivation; Communication; Teams; Conflict; Change; Coaching; Test 4
+Controlling and today: Quality; Schedules; Productivity; Information systems; Working across nations; AI at work; CLEP practice; Final exam
+@ mkt|10 to 12|Marketing|Know people, serve them and tell the truth about what you sell.||https://openstax.org/details/books/principles-marketing OpenStax Principles of Marketing
+Customers: What marketing is; Ethics; The environment; How people buy; How businesses buy; Research questions; Surveys; Test 1
+Strategy: Segments; Target; Position; Brand; Product life; New products; Services; Test 2
+Price and place: Cost and price; Value; Price changes; Channels; Shops; Shipping; Online stores; Test 3
+Promotion: Message; Advertising; Selling; Public relations; Social media; Email; A campaign; Test 4
+Do it: Data; Measuring results; A real client; Plan; Create; Launch; CLEP practice; Final exam
+@ blaw|11 to 12|Business Law and Ethics|What is legal, what is right, and how to keep your word.||https://openstax.org/details/books/business-law-i-essentials-2e OpenStax Business Law I Essentials; https://openstax.org/details/books/business-ethics OpenStax Business Ethics
+Law and courts: Where law comes from; Biblical and Roman roots; Common law; The Constitution and business; Courts; A lawsuit; Settling disputes; Test 1
+Contracts 1: Offer; Acceptance; Consideration; Who may agree; Legal purpose; Written contracts; Real consent; Test 2
+Contracts 2: Performance; Breach; Remedies; Third parties; Sales of goods; Warranties; Reading a real contract; Test 3
+Wrongs and duties: Intentional torts; Negligence; Product liability; Business crimes; Consumer law; Job law; Competition law; Test 4
+Owning and leading: Sole owner and partners; LLC and corporation; Agency; Patents, copyrights and trademarks; Privacy; Ethics cases; CLEP practice; Final exam
+@ eco|10 to 12|Economics|How people, markets and nations use what they have.||https://openstax.org/details/books/principles-economics-3e OpenStax Principles of Economics 3e; https://www.gutenberg.org/ebooks/3300 The Wealth of Nations, by Adam Smith
+Choices and markets: Scarcity; Trade; Demand; Supply; Balance; Elasticity; Price controls; Test 1
+Firms: Costs; Perfect competition; Monopoly; Monopolistic competition; Oligopoly; Labor; Capital; Test 2
+Government and the poor: Externalities; Public goods; Taxes; Poverty; Property and freedom; Adam Smith; Schools of thought; Test 3
+The whole economy: GDP; Unemployment; Inflation; Growth; Aggregate demand and supply; The business cycle; Fiscal policy; Test 4
+Money and nations: Money; Banks; Central banks; Trade; Exchange rates; Development in Africa; AP and CLEP practice; Final exam
 # engineering|Engineering and building|College-level engineering, and projects that solve real problems in your community.
 @ bld|5 to 8|Build and Solve|One community problem at a time, from idea to working model.||
 See the problem: Walk your community; Interview people; Choose one problem; Measure it; Sketch ideas; Pick one; Plan; Pitch
@@ -324,10 +379,10 @@ const S=[];let c;TEXT.trim().split('\n').forEach(l=>{if(l[0]==='#'){const[id,nam
  else if(l[0]==='?')c.ask=l.slice(2).split(' | ');
  else{const i=l.indexOf(': ');c.terms.push({name:l.slice(0,i),weeks:l.slice(i+2).split('; ')})}});
 // What happens on each of the five days
-const DAYS={science:['Learn the idea','Work through examples','Do the experiment','Solve problems','Quiz and review'],history:['Read the lesson','Map and timeline','Read from a great book or a source of the time','Discuss and write','Quiz and review'],literature:['Meet the author and the time','Read','Read and mark the text','Discuss the big question','Write, then take the quiz'],english:['Learn the rule','Practice it','Find it in a great book','Write','Edit, then take the quiz'],languages:['New words','Grammar','Listen and speak','Read and write','Quiz and conversation'],philosophy:['Read','Define the terms','Discuss both sides','Write your argument','Quiz and review'],engineering:['Learn the idea','Work through examples','Build or simulate','Test and measure','Report and review'],college:['Learn the idea','Work through examples','Problem set 1','Problem set 2','Quiz and review']};
-// Exams that get their own portal. An id at the end means it is open now.
-const EXAMS={AP:'Biology=bio;Calculus AB=ab;Calculus BC=bc;Chemistry=chem;Environmental Science=env;Physics 1=ph1;Physics 2=ph2;Physics C: Mechanics=pcm;Physics C: Electricity and Magnetism=pce;Precalculus=pc;Statistics=st;African American Studies;Computer Science A;Computer Science Principles;English Language and Composition;English Literature and Composition;European History;French Language and Culture;Human Geography;Macroeconomics;Microeconomics;Psychology;Spanish Language and Culture;United States Government and Politics;United States History;World History: Modern',
- CLEP:'Biology=cbio;Calculus=ccal;Chemistry=cche;College Algebra=calg;College Mathematics=cmat;Natural Sciences=cnat;Precalculus=cpre;American Government;American Literature;Analyzing and Interpreting Literature;College Composition;English Literature;French Language;History of the United States I;History of the United States II;Humanities;Introductory Psychology;Introductory Sociology;Principles of Macroeconomics;Principles of Microeconomics;Spanish Language;Western Civilization I;Western Civilization II',
+const DAYS={science:['Learn the idea','Work through examples','Do the experiment','Solve problems','Quiz and review'],history:['Read the lesson','Map and timeline','Read from a great book or a source of the time','Discuss and write','Quiz and review'],literature:['Meet the author and the time','Read','Read and mark the text','Discuss the big question','Write, then take the quiz'],english:['Learn the rule','Practice it','Find it in a great book','Write','Edit, then take the quiz'],languages:['New words','Grammar','Listen and speak','Read and write','Quiz and conversation'],philosophy:['Read','Define the terms','Discuss both sides','Write your argument','Quiz and review'],business:['Learn the idea','Study a real case','Solve problems','Do it: make, sell, measure or interview','Report, quiz and review'],engineering:['Learn the idea','Work through examples','Build or simulate','Test and measure','Report and review'],college:['Learn the idea','Work through examples','Problem set 1','Problem set 2','Quiz and review']};
+// Exams with full lessons open now: name=course id. The other AP and CLEP exams are in exams.js.
+const EXAMS={AP:'Biology=bio;Calculus AB=ab;Calculus BC=bc;Chemistry=chem;Environmental Science=env;Physics 1=ph1;Physics 2=ph2;Physics C: Mechanics=pcm;Physics C: Electricity and Magnetism=pce;Precalculus=pc;Statistics=st',
+ CLEP:'Biology=cbio;Calculus=ccal;Chemistry=cche;College Algebra=calg;College Mathematics=cmat;Natural Sciences=cnat;Precalculus=cpre',
  'SAT and ACT':'SAT=sat;ACT=act'};
 // Terms with daily lessons that are open: course, term and the file in days/
 const OPEN={'lit7-1':'days/lit7-1.js'};

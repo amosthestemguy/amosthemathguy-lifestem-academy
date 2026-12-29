@@ -41,3 +41,11 @@ Exam courses (`#c=bio`): 20 AP, CLEP, SAT and ACT courses. `courses.py` cuts the
 The site can be installed on a phone (`manifest.webmanifest` and the icons).
 
 Going online: the Vercel project `counting-to-calculus-portal` is public at https://counting-to-calculus-portal.vercel.app. Pushing does not update it, because the project isn't linked to GitHub. To update it, make a production deployment with two inline files, `sites/portal/vercel.json` (the headers here, plus `"installCommand":""`, `"buildCommand":"bash build.sh"`, `"outputDirectory":"site"`) and `sites/portal/build.sh`, which downloads the site's files from this repository at one commit and checks each file's SHA-1. This works only while the repository is public.
+
+## Daily lessons (`days/`)
+
+`days/lit7-1.txt` holds the 40 lessons of grade 7 Great Books, term 1 (The Pilgrim's Progress). Edit it, then run `cd days && python3 days.py`. The script stops you if a quotation is not in the book, an old word is not in that day's reading, or a section is missing. `days/pilgrim.py` makes the text of the book from Project Gutenberg 131. To open a new term, add its file to `OPEN` in `academy.js` and its book to `BOOKFILE` in `pages.js`. Pages: `#d=lit7-1.1` (week.day). Finished days and quiz scores are in the table `portal_days` (each student sees only their own rows).
+
+## Exams, business and dual credit (`exams.js`)
+
+`exams.js` holds a page for each AP and CLEP exam without full lessons (`#x=ap-biz`), and the LeTourneau University dual credit list (`#dual`). Check the exam pages each August and the LeTourneau list each term. `node checks/exams.js` checks the counts (42 AP, 34 CLEP) and the links. When an exam gets full lessons, delete it from `exams.js` and add it to `EXAMS` in `academy.js`.
