@@ -28,6 +28,15 @@ for l in open(K+'.txt',encoding='utf-8'):
     if c in'BDTN':d.setdefault(c,[]).append(x)
     elif c=='W':w=x.split(' = ',1);assert len(w)==2,l;d.setdefault(c,[]).append(w)
     elif c in'QLC':assert len(w)==2,l;d.setdefault(c,[]).append(w)
+    elif c=='G':
+        g=[y.split(' ; ') for y in w[1:]];assert len(g)>=2,l
+        if len({len(y) for y in g})!=1:err(k,'table rows are not the same length:',w[0])
+        cell=lambda t:num(t.replace('−','-')) if re.fullmatch(r'[−-]?[$₦£]?\d[\d,]*(\.\d+)?%?',t) else None
+        if g[-1][0].startswith('Total'):
+            for j in range(1,len(g[0])):
+                t=cell(g[-1][j]);v=[cell(y[j]) for y in g[1:-1]]
+                if t is not None and abs(sum(a or 0 for a in v)-t)>.0051:err(k,'table total:',w[0],g[0][j],'is',sum(a or 0 for a in v))
+        d.setdefault(c,[]).append([w[0],g])
     elif c=='X':assert len(w)>=3,l;d.setdefault(c,[]).append(w)
     elif c=='P':
         assert len(w)==4,l;v=eval(w[3]);P+=1
@@ -42,6 +51,10 @@ if list(D)!=[f'{w}.{n}' for w in range(8*M-7,8*M+1) for n in range(1,6)]:err('da
 for k,d in D.items():
     if k[-1]=='5' and len(d.get('Z',[]))!=10:err(k,'quiz',len(d.get('Z',[])))
     if k[-1]=='3' and len(d.get('P',[]))<8:err(k,'practice',len(d.get('P',[])))
+    if not d.get('B'):err(k,'no opening line B')
+    if k[-1]=='2' and not d.get('C') and not re.search(r'\b\d+:\d+',json.dumps(d)):err(k,'a story day needs a source line C or a Bible reference')
+    m=re.search(r'\b(dice|poker|casino|lottery|gambl\w*|betting|roulette|coin toss)\b',json.dumps(d),re.I)
+    if m:err(k,'do not use:',m[0])
 q=lambda o:html.escape(re.sub(r'"([^"]+)"',r'“\1”',o).replace("'",'’'),quote=False) if isinstance(o,str) else [q(x) for x in o] if isinstance(o,list) else o
 out={k:{f:([[q(a),b] for a,b in v] if f=='C' else q(v)) for f,v in d.items()} for k,d in D.items()}
 open(K+'.js','w',encoding='utf-8').write(f'// Made by days/lessons.py from {K}.txt\nDAYS["{K}"]={{days:'+json.dumps(out,ensure_ascii=False,separators=(',',':'))+'};\n')
