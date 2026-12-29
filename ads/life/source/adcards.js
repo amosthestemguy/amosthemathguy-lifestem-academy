@@ -1,0 +1,9 @@
+const {chromium}=require('playwright');const fs=require('fs');const b=f=>'data:image/png;base64,'+fs.readFileSync(f).toString('base64');const logo=b('logo.png'),dark=b('logo_dark.png');
+(async()=>{const br=await chromium.launch();for(const [f,H] of [['9x16',1920],['4x5',1350]]){const p=await br.newPage({viewport:{width:1080,height:H}});
+const S=(bg,fg,x)=>`<style>*{margin:0;box-sizing:border-box}body{width:1080px;height:${H}px;background:${bg};color:${fg};font-family:'Barlow Condensed';font-weight:800;overflow:hidden;position:relative}.c{height:${H}px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:60px;padding:0 70px ${f=='9x16'?120:0}px}b{font-weight:800;color:#FFD21F}</style>${x}`;
+const o={frame:S('#1F1F1F','#fff',f=='9x16'?`<img src="${logo}" style="position:absolute;left:64px;top:72px;width:200px"><div style="position:absolute;right:64px;top:114px;font:600 34px Barlow;color:#d9d9d9">Amos Tarfa</div>`:`<img src="${logo}" style="position:absolute;left:64px;top:1236px;width:130px"><div style="position:absolute;right:64px;top:1262px;font:600 32px Barlow;color:#d9d9d9">Amos Tarfa</div>`),
+bg_y:S('#FFD21F','#1F1F1F',''),bg_k:S('#1F1F1F','#fff',''),
+more:S('#1F1F1F','#fff',`<div class=c><div style="font-size:190px;line-height:.95">But you were made for <b>more.</b></div></div>`),
+exc:S('#1F1F1F','#fff',`<div class=c><div style="font-size:190px;line-height:.95">Live a life of <b>excellence.</b></div></div>`),
+logo:S('#FFD21F','#1F1F1F',`<div class=c><img src="${dark}" style="width:680px"><div style="font-size:98px;line-height:1.02;width:900px;text-wrap:balance">Preparing students for LIFE in the age of AI</div></div>`)};
+for(const k in o){await p.setContent(o[k]);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:`../cards/ad_${f}_${k}.png`});}}await br.close()})();
