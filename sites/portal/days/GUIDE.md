@@ -43,3 +43,20 @@ Write sums with the real signs × ÷ + − and spaces, as in `45 ÷ 1.80 = 25`. 
 
 ## Check it
 `python3 lessons.py <key> <folder of source books as .txt>` must end with "0 problems". Then read the whole file once more as a student would. Ask of every quiz question: is exactly one answer right?
+
+# Middle school (grades 5 to 8) and the other subjects
+
+Everything above still holds, with these changes. Grade 7 students are 12 or 13. Use shorter days (about 280 to 320 words of teaching, 10,500 to 12,500 words for a term, not counting passages) and explain every new idea with a thing they can see or touch. Speak to the student. When a grade 7 task uses heat, tools, chemicals, the internet, money or a trip, a parent or teacher is with the student, and the step says so.
+
+## More lines
+- `E title | paragraph | paragraph` is a passage from a real book, shown in a reading box. It must match the source book word for word; ` . . . ` marks a cut. 80 to 400 words. A day with E needs a line C with the link to the book. Put the hard words of the passage on W lines.
+- `F question | answer | why` is typed practice with words. Accept every fair answer: `who / whom he saw`. Capital letters, commas and full stops do not count when it is marked, so do not test them this way. The answer is 1 to 4 words, and the question must make it plain what to type. `why` ends with no full stop. Use F or P on one day, not both.
+- For a term that reads one book: the first lines are `# text: name | Title of the book` and `# part 1 Act 1, Scene 1: the duke` for each part. The text itself is `name.js`, made by a small script `name.py` from the Project Gutenberg file: `TEXTS.name={"1":[[0,"prose","Speaker"],[1,"verse line\nverse line","Speaker"]],"2":...};` (first number 1 for verse, 0 for prose; the speaker may be left out). Then `R 3-4` gives the parts to read that day, and `S 3` a shorter choice. About 600 to 2,200 words a day.
+
+## The week in each subject
+- **Science:** 1 learn the idea; 2 worked examples and the true story of who found it; 3 do the experiment (a clear list, safe, cheap, with what to write down and what result to expect); 4 solve problems (8 P or F, some with numbers); 5 report and quiz. We study the world God made by looking closely, measuring and testing. Give real evidence. For very old things say “ancient” and give no ages in millions of years. Never mix household cleaners. No open flame without an adult; prefer none.
+- **History:** 1 read the lesson; 2 map and timeline (a table G of dates, a sketch map to draw, places to find); 3 read a source of the time (E); 4 discuss and write (both sides, real people, 8 F on dates, people and words); 5 quiz and review. Tell the truth about good and evil in every nation, Christian ones included. Be fair to Catholics, Protestants, Muslims, Jews and every people. Put Africa inside the story, not beside it. Say what we know and how we know it. No lesson for today's party politics.
+- **Great Books:** 1 meet the author and the time; 2 read; 3 read and mark the text; 4 discuss the big question of the term (academy.js, the line that starts with ?); 5 write, then quiz. Let the student meet the book itself. Help with old words. Ask what is true, good and beautiful in it, and where the Bible agrees or answers. Never excuse sin to make a book look better, and never teach a modern theory in place of the book.
+- **English:** 1 learn the rule; 2 practice it (10 F, easy to hard); 3 find it in a great book (E, then Q); 4 write (T, with a checklist in D); 5 edit, then quiz. Take examples from the Bible, the great books, history and science. Teach the standard rule, and say plainly where good writers differ.
+
+The tenth quiz question still begins "Review:".
