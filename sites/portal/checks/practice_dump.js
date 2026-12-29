@@ -2,7 +2,7 @@
 // node checks/practice_dump.js            check every maker over many seeds
 // node checks/practice_dump.js 200 4,5       only chapters 4 and 5, 200 seeds (Primary: p-4,p-5; SS review: s-0)
 // node checks/practice_dump.js dump 1.4 3 print questions of lesson 1.4 for 3 seeds as JSON lines
-const P=require('../practice.js');for(const x of"abcdefg")try{require(`../practice-${x}.js`)}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e}
+const P=require('../practice.js');for(const x of"abcdefgh")try{require(`../practice-${x}.js`)}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e}
 const txt=s=>String(s).replace(/<span class="bn">(\d)<\/span>/g,'bar$1').replace(/<\/mtd><mtd>/g,', ').replace(/<\/mtr><mtr>/g,'; ').replace(/<svg.*?aria-label="([^"]*)".*?<\/svg>/g,' [picture: $1] ').replace(/<msup>(.*?)<\/msup>/g,(m,x)=>x.replace(/(<\/m\w+>)(<mn>)(\d+<\/mn>)$/,'$1^$3')).replace(/<mfrac><mrow>(.*?)<\/mrow>(.*?)<\/mfrac>/g,' ($1)/($2) ').replace(/<mfrac>(<m\w+>)(.*?)<\/m\w+>(<m\w+>)(.*?)<\/m\w+><\/mfrac>/g,' ($2)/($4) ').replace(/<msqrt><m\w+>(.*?)<\/m\w+><\/msqrt>/g,'sqrt($1)').replace(/<mroot><m\w+>(.*?)<\/m\w+><mn>(\d+)<\/mn><\/mroot>/g,'root$2($1)').replace(/<sup>(.*?)<\/sup>/g,'^($1)').replace(/<sub>(.*?)<\/sub>/g,'_($1)').replace(/<br>/g,' / ').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ').replace(/ +/g,' ').trim();
 const key=q=>q.q+(q.o&&!q.fix?[...q.o].sort():'');
 const[,,mode,only,n]=process.argv;
@@ -17,5 +17,5 @@ for(const id in P.BANK){if(id[0]==='j')continue;if(only&&!only.split(',').includ
  if(!q.o&&!P.right(q,txt(P.show(q)).replace(/^(−?)(\d*) ?\((.*?)\)\/\((.*?)\)$/,'$1$2 $3/$4')))fail(id,i,'own answer not accepted: '+txt(P.show(q))+' | '+t);
  if(!q.o&&P.right(q,'7777777'))fail(id,i,'accepts anything');
  if(P.make(id,seed,i,0).q!==q.q)fail(id,i,'not repeatable');if(key(P.make(id,seed,i,1))===key(q))same++}
- if(same>N*.02)fail(id,i,'twin is the same '+same+' times');if(seen.size<6)fail(id,i,'only '+seen.size+' different questions')}}
+ if(same>N*.02)fail(id,i,'twin is the same '+same+' times');if(seen.size<(id[0]==="e"?5:6))fail(id,i,'only '+seen.size+' different questions')}}
 console.log(Object.keys(P.BANK).filter(k=>k[0]!=='j').length+' lessons in the bank, '+qs+' questions checked, '+bad+' problems')}

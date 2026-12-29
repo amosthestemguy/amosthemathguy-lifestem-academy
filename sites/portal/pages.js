@@ -1,0 +1,51 @@
+// The pages anyone can open without an account: the front page, lessons by grade, LIFE Academy Online and the 40-week plans.
+// The lists come from grades.js and academy.js. The small helpers (main, esc, sp, state, ok, kit) are in portal.js.
+const FLAG={us:'<rect width="38" height="20" fill="#fff"/><path d="M0 .77h38M0 3.85h38M0 6.92h38M0 10h38M0 13.08h38M0 16.15h38M0 19.23h38" stroke="#B22234" stroke-width="1.54"/><rect width="15.2" height="10.8" fill="#3C3B6E"/><path d="M2 2h12M3 4.2h10M2 6.4h12M3 8.6h10" stroke="#fff" stroke-width="1.1" stroke-dasharray="1.1 1.3"/>',
+ ng:'<rect width="38" height="20" fill="#fff"/><path d="M0 0h12.67v20H0zM25.33 0H38v20H25.33z" fill="#008751"/>',
+ uk:'<rect width="38" height="20" fill="#012169"/><path d="M0 0l38 20M38 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0l38 20M38 0L0 20" stroke="#C8102E" stroke-width="1.6"/><path d="M19 0v20M0 10h38" stroke="#fff" stroke-width="6.6"/><path d="M19 0v20M0 10h38" stroke="#C8102E" stroke-width="4"/>'},
+ flag=c=>`<svg class="flag" viewBox="0 0 38 20" aria-hidden="true">${FLAG[c]}</svg>`;
+const country=id=>GRADES.countries.find(c=>c.id===id),lessonsOf=g=>[...new Set(g.strands.flatMap(s=>s[1].flatMap(t=>t[1])).filter(i=>i[0]!=='#'))];
+// The grade a learner is working in. While it is open, Previous and Next on a lesson follow that grade's order.
+const GRADE='ctc-grade';let GR=(()=>{try{return grade_(localStorage.getItem(GRADE))}catch{return null}})();
+function grade_(x){const[c,g]=(x||'').split(/-(.*)/),n=country(c),h=n?.grades.find(y=>y.id===g);return h?{key:x,c:n,g:h,ids:lessonsOf(h)}:null}
+function setGrade(x){GR=grade_(x);try{GR?localStorage.setItem(GRADE,x):localStorage.removeItem(GRADE)}catch{}}
+const inGrade=id=>!!GR&&GR.ids.includes(id);
+const bookOf=id=>/^v([23])-/.test(id)?'Volume '+id[1]:({v:'Volume 1',p:'Primary',j:'JSS',s:'SS',e:'Early Years'})[kit(id)],nameOf=(id,c)=>c==='us'?GRADES.titles[id]:sp(GRADES.titles[id],'p');
+const EXAMNAME=Object.fromEntries(ACADEMY.EXAMS.flatMap(([k,l])=>l.filter(x=>x[1]).map(([n,i])=>[i,(k==='AP'||k==='CLEP'?k+' ':'')+n]))),
+ MARKS='<p class="fine">AP, SAT and CLEP are trademarks of the College Board. ACT is a trademark of ACT, Inc. They are not connected with this site and do not endorse it. Every question here is our own.</p>';
+const countries=now=>`<div class="lands">${GRADES.countries.map(c=>`<a href="#grade=${c.id}"${c.id===now?' aria-current="true"':''}>${flag(c.id)}<span>${c.name}</span></a>`).join('')}</div>`;
+
+function gradePage(x){const[c,g]=x.split(/-(.*)/),n=country(c)||GRADES.countries[0],h=n.grades.find(y=>y.id===g);
+ if(!h){document.title=`Learn by grade level: ${n.name} · Counting to Calculus`;
+  main.innerHTML=`<h1>Learn by grade level</h1><p>Choose a country, then a grade. You’ll see the topics to learn, in order, with the lesson for each one.</p>${countries(n.id)}
+  <ul class="grades">${n.grades.map(y=>`<li><a href="#grade=${n.id}-${y.id}"><b>${esc(y.name)}</b><small>${esc(y.age)}</small></a></li>`).join('')}</ul><p class="fine">${esc(n.note)}</p>`;return}
+ setGrade(n.id+'-'+h.id);const i=n.grades.indexOf(h),ids=GR.ids,done=ids.filter(d=>ok({id:d})).length,next=ids.find(d=>!ok({id:d}))||ids[0];document.title=`${h.name}, ${n.name} · Counting to Calculus`;
+ const les=d=>d[0]==='#'?`<li><a href="#c=${d.slice(1)}"><span>${EXAMNAME[d.slice(1)]}</span><small>Full course</small></a></li>`:`<li><a href="#t=${d}"><span>${esc(nameOf(d,n.id))}</span>${user&&state({id:d})||`<small>${bookOf(d)}</small>`}</a></li>`;
+ main.innerHTML=`<a href="#grade=${n.id}">${n.name}: all grades</a><h1>${flag(n.id)} ${esc(h.name)}</h1><p>${esc(h.age)}. Work down the list. Each lesson has the textbook pages with examples, slides and practice. Videos are added as they are recorded.</p>
+ ${next?`<section class="next"><div><p>${done?`${done} of ${ids.length} lessons mastered. Continue with`:'Start here'}</p><h2>${esc(nameOf(next,n.id))}</h2></div><a class="btn" href="#t=${next}">Open lesson</a></section>`:''}
+ <div class="strands">${h.strands.map(([s,ts])=>`<section><h2>${esc(s)}</h2><ol>${ts.map(([t,l])=>`<li>${t?`<h3>${esc(t)}</h3>`:''}${l.length?`<ul class="les">${l.map(les).join('')}</ul>`:'<p class="later">Lesson coming</p>'}</li>`).join('')}</ol></section>`).join('')}</div>
+ <div class="turn">${i?`<a href="#grade=${n.id}-${n.grades[i-1].id}">Previous: ${esc(n.grades[i-1].name)}</a>`:'<span></span>'}${n.grades[i+1]?`<a class="btn" href="#grade=${n.id}-${n.grades[i+1].id}">Next: ${esc(n.grades[i+1].name)}</a>`:''}</div><p class="fine">${esc(n.note)}</p>`}
+
+const examList=()=>ACADEMY.EXAMS.map(([k,l])=>{const a=l.filter(x=>x[1]),b=l.filter(x=>!x[1]);return`<section><h3>${k}</h3><ul class="exams">${a.map(([n,i])=>`<li><a href="#c=${i}">${esc(n)}</a></li>`).join('')}</ul>${b.length?`<details><summary>${b.length} more to come</summary><p>${b.map(x=>esc(x[0])).join(', ')}.</p></details>`:''}</section>`}).join('');
+function academyPage(){document.title='All subjects · LIFE Academy Online';
+ main.innerHTML=`<h1>LIFE Academy Online</h1><p>An online academy for grades 5 to 12. Learn at your own pace, from grade 5 up to college-level courses. Then use what you know to build and to solve problems in your community.</p>
+ <p>We teach from a Christian view: God created the heavens and the earth, and people are made for a purpose.</p>
+ <section class="next"><div><p>STEM Excellence</p><h2>Mathematics: Counting to Calculus</h2><p>Volumes 1 to 3, the Primary, JSS and SS books, and AP and CLEP courses.</p></div><a class="btn" href="${user?'#':'#join-free'}">${user?'Open math lessons':'Create a free account'}</a></section>
+ <h2>Other subjects</h2><p>Each course has a 40-week plan: 5 terms of 8 weeks, with 5 days of work a week. Lessons are added week by week.</p>
+ <div class="subs">${ACADEMY.SUBJECTS.map(s=>`<details><summary><b>${esc(s.name)}</b><small>${s.courses.length} courses</small></summary><p>${esc(s.line)}</p><ul class="les">${s.courses.map(c=>`<li><a href="#s=${c.id}"><span>${esc(c.title)}</span><small>${/to/.test(c.grade)?'Grades':'Grade'} ${c.grade}${c.ready.length?', lessons open':''}</small></a></li>`).join('')}</ul></details>`).join('')}</div>
+ <h2>Exam courses</h2><p>Full courses with textbook sections, worked examples, practice tests and answers.</p><div class="three">${examList()}</div>${MARKS}`}
+function planPage(id){const f=ACADEMY.find(id);if(!f){location.hash='#academy';return}const[s,c]=f,D=ACADEMY.DAYS[s.id];document.title=`${c.title} · LIFE Academy Online`;
+ main.innerHTML=`<a href="#academy">All subjects</a><h1>${esc(c.title)}</h1><p>${esc(s.name)}, ${/to/.test(c.grade)?'grades':'grade'} ${c.grade}. ${esc(c.line)}</p>${id==='sci9'||id==='sci5'?`<p>We believe God created the heavens and the earth, and we study living things as his work.${id==='sci9'?' The AP and CLEP courses also teach what those exams ask about natural selection and evolution, so students are ready for them.':''}</p>`:''}
+ ${c.ready.length?`<h2>Lessons open now</h2><ul class="les">${c.ready.map(i=>`<li><a href="#c=${i}"><span>${esc(EXAMNAME[i])}</span><small>Full course</small></a></li>`).join('')}</ul>`:''}
+ ${c.free.length?`<h2>Free books to read</h2><ul class="files">${c.free.map(([u,n])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}<small>Open</small></a></li>`).join('')}</ul>`:''}
+ <h2>The 40-week plan</h2><p class="soon">This is the plan for the year. Lessons are added week by week.</p>
+ <div class="plan">${c.terms.map((t,i)=>`<details${i?'':' open'}><summary><b>Term ${i+1}: ${esc(t.name)}</b><small>Weeks ${i*8+1} to ${i*8+8}</small></summary>${t.weeks.map((w,j)=>`<details class="week"><summary><b>Week ${i*8+j+1}</b><span>${esc(w)}</span></summary><ol>${D.map((d,k)=>`<li><b>Day ${k+1}</b> ${esc(d)}</li>`).join('')}</ol></details>`).join('')}</details>`).join('')}</div>`}
+
+// What a visitor reads below the sign-up form
+const about=()=>`<section class="about"><h2>What Counting to Calculus is</h2><div class="hist"><div><p>Counting to Calculus teaches mathematics for mastery, one topic at a time. A student moves on when the topic is solid, not when the calendar says so. The path is one story, from counting to calculus.</p>
+ <p>Each lesson shows where the mathematics came from and where people use it today: in rockets, medicine, building and AI.</p></div>
+ <div><h3>In every lesson</h3><ul class="how-to"><li>Textbook pages with worked examples</li><li>Slides to study or teach from</li><li>Practice, with the answers and the working</li><li>The history and a real use</li></ul></div></div></section>
+ <section class="about"><h2>Who it is for</h2><div class="three"><div><h3>Families and homeschoolers</h3><p>Take the placement test to find the right starting lesson. Do one lesson at a time. Move on at 9 out of 10.</p></div><div><h3>Schools and teachers</h3><p>Teach from the slides, give the practice, and use the lessons to close gaps from earlier years.</p></div><div><h3>Students 13 and older</h3><p>Make your own account. Learn ahead, catch up, or prepare for AP, CLEP, SAT, ACT, WAEC, NECO and JAMB.</p></div></div></section>
+ <section class="about"><h2>Learn by grade level</h2><p>See what to learn in each grade, in order. Open the list for your country.</p>${countries()}</section>
+ <section class="about life"><img src="life-academy.jpg" width="800" height="999" loading="lazy" alt="LIFE Academy flyer. The Future of Education: an AI Native School for grades 5 to 12. AI-native education, global collaboration, and a partnership of parents, teachers and students."><div><h2>Part of LIFE Academy Online</h2><p>LIFE Academy Online is an academy for grades 5 to 12. Counting to Calculus is its mathematics program. Science, history, literature, English, languages, philosophy and engineering have their own courses.</p><p>The goal is young people who can build and solve problems in their own communities.</p><a class="btn" href="#academy">See all subjects</a></div></section>
+ <section class="about"><h2>What it costs</h2><p>Lessons and practice are free with an account. Live classes, tutoring and printed books are paid.</p><p>On a phone, open your browser menu and choose “Add to Home Screen” to use the portal like an app.</p></section>`;

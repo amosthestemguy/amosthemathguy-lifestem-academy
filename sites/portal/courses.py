@@ -16,8 +16,10 @@ def clean(x):
     for a,b in(('\\%','%'),('\\&','&'),("'",'’'),('\\times','×'),('\\textdegree','°'),('\\textit ',''),('\\emph ',''),('\\leq','≤'),('\\le','≤'),('\\ldots','…'),('\\pi','π'),('e^x','eˣ'),('\\ln','ln'),('\\~n','ñ'),('\\ ',' '),('\\hspace  {0pt}','')):x=x.replace(a,b)
     x=re.sub(r'[${}]','',x);return re.sub(r'\s+',' ',x).strip()
 norm=lambda s:re.sub(r'[^a-z0-9]','',s.lower())
-T=[];M={}
-for c,(n,name,area) in C.items():
+T=[];M={};CACHE=H/'exam-books.json'
+if len(sys.argv)<3 and CACHE.exists(): # only the stories and rows: use what the last full run found
+    T,M=json.loads(CACHE.read_text());M={c:{**m,'rev':{int(k):v for k,v in m['rev'].items()}} for c,m in M.items()}
+for c,(n,name,area) in () if M else C.items():
     L=[]
     for l in open(W/f'out/{n}.toc'):
         k=re.match(r'\\contentsline \{(section|subsection)\}\{(?:(.*?)\\hskip 1em\\relax )?(.*)\}\{(\d+)\}\{',l)
@@ -38,6 +40,7 @@ for c,(n,name,area) in C.items():
     tx=[norm(p.extract_text() or '') for p in rd.pages]
     sc={o:sum(norm(t['label'])+norm(t['title'])[:12] in tx[t['a']+o][:300] for t in ts) for o in range(16)};q['off']=max(sc,key=sc.get);print(c,len(ts),'topics; pages found',sc[q['off']],'offset',q['off'],q['tests'],q.get('form'),q.get('ans'));T+=ts
 bad=[t['title'] for t in T if '\\' in t['title']];assert not bad,bad
+CACHE.write_text(json.dumps([T,{c:{k:v for k,v in m.items() if k!='rd'} for c,m in M.items()}]))
 json.dump(T,open(H/'exam-topics.json','w'),ensure_ascii=False,indent=0)
 if '--topics' in sys.argv:sys.exit()
 def cut(c,a,b,out,title):
@@ -77,7 +80,7 @@ def ce(m): # chemical formulas to plain LaTeX
         if w.startswith('\\'):return w
         w=re.sub(r'\^\{?([\d]*[+-]|\d+)\}?',r'^{\1}',w);w=re.sub(r'(?<=[A-Za-z\)])(\d+)(?![+\d]*\})',r'_{\1}',w);w=re.sub(r'(?<=[A-Za-z\)\}])([+-])$',r'^{\1}',w);return re.sub(r'[A-Za-z]+',lambda k:r'\mathrm{'+k[0]+'}',w)
     return r'\ensuremath{'+' '.join(one(w) for w in x.split(' '))+'}'
-MAC=r'''\newcommand{\inb}[1]{_{\text{#1}}}\newcommand{\un}[1]{\ensuremath{\,\mathrm{#1}}}\newcommand{\ten}[1]{\ensuremath{\times10^{#1}}}\newcommand{\dd}{d}\newcommand{\V}[1]{\ensuremath{\vec{#1}}}\newcommand{\fr}[2]{\frac{#1}{#2}}\newcommand{\degc}{\ensuremath{^\circ\mathrm{C}}}\newcommand{\oh}{\ensuremath{\Omega}}
+MAC=r'''\newcommand{\inb}[1]{_{\text{#1}}}\newcommand{\un}[1]{\ensuremath{\,\mathrm{#1}}}\newcommand{\ten}[1]{\ensuremath{\times10^{#1}}}\newcommand{\dd}{d}\newcommand{\V}[1]{\ensuremath{\vec{#1}}}\newcommand{\fr}[2]{\frac{#1}{#2}}\newcommand{\degc}{\ensuremath{^\circ\mathrm{C}}}\newcommand{\oh}{\ensuremath{\Omega}}\newcommand{\lm}[2]{\lim_{#1\to #2}}\newcommand{\dint}{\int}\newcommand{\Bigv}{\Big|}\newcommand{\dydx}{\frac{dy}{dx}}\newcommand{\sm}[1][1]{\sum_{n=#1}^{\infty}}\newcommand{\ph}{\hat{p}}\newcommand{\xb}{\bar{x}}\newcommand{\cf}[2]{\frac{#1}{#2}}\newcommand{\cu}[1]{\,\mathrm{#1}}\newcommand{\std}{^{\circ}}\newcommand{\emf}{\mathcal{E}}\newcommand{\ez}{\varepsilon_0}\newcommand{\calc}{}
 '''
 src=MAC+'\n\n'.join(f'\\section{{Q{i}Q}}\n\n'+re.sub(r'\\ensuremath\{((?:[^{}]|\{[^{}]*\})*)\}',lambda k:k[0],re.sub(r'\\ce\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}',ce,p)) for i,p in enumerate(parts))
 for a,b in[(r'\\degree\b(\{\})?',r'^\\circ'),(r'\\naira\b(\{\})?\s*','₦'),(r'\\pounds\b(\{\})?\s*','£'),(r'\\leavevmode','')]:src=re.sub(a,b,src)
@@ -94,9 +97,19 @@ def noens(p): # \ensuremath: drop it inside maths, turn it into $...$ outside
         if p[i]=='$':m=not m
         o+=p[i];i+=1
     return o
-a,b=src[:len(MAC)],src[len(MAC):];src=a+noens(b).replace('$$','')
-o=subprocess.run(['pandoc','-f','latex','-t','html','--mathml','--wrap=none'],input=src,capture_output=True,text=True,check=True);print(o.stderr[:1500])
-bits=re.split(r'<h1[^>]*>Q\d+Q</h1>\s*',o.stdout)[1:];assert len(bits)==len(parts)
+a,b=src[:len(MAC)],src[len(MAC):];src=a+re.sub(r'(?<!\\)\$\$','',noens(b))
+# In groups; a group pandoc cannot read is split until the one bad piece is found and shown.
+body=re.split(r'\\section\{Q\d+Q\}\s*',src[len(MAC):])[1:];assert len(body)==len(parts)
+def conv(L):
+    if not L:return []
+    o=subprocess.run(['pandoc','-f','latex','-t','html','--mathml','--wrap=none'],input=MAC+'\n\n'.join(f'\\section{{Q{i}Q}}\n\n'+body[i] for i in L),capture_output=True,text=True)
+    b=re.split(r'<h1[^>]*>Q\d+Q</h1>\s*',o.stdout)[1:] if not o.returncode else []
+    if len(b)==len(L) and not o.stderr:return b
+    if len(L)==1:print('cannot read',put[L[0]],body[L[0]][:300],o.stderr[:200]);return b or ['']
+    return conv(L[:len(L)//2])+conv(L[len(L)//2:])
+from concurrent.futures import ThreadPoolExecutor
+n=len(parts)
+with ThreadPoolExecutor(4) as p:bits=sum(p.map(conv,[list(range(i,min(i+60,n))) for i in range(0,n,60)]),[])
 def tidy(b):
     b=re.sub(r'<annotation[^>]*>.*?</annotation>','',b.strip(),flags=re.S);b=re.sub(r'</?semantics>| xmlns="[^"]*"| display="inline"','',b)
     while (k:=re.sub(r'<mn>([\d,]+)</mn><mo>,</mo><mn>(\d{3})</mn>',r'<mn>\1,\2</mn>',b))!=b:b=k
