@@ -2,7 +2,7 @@
 const db=supabase.createClient('https://nwwaavrorxzeclqlelew.supabase.co','sb_publishable_eyVFRNk3exOPTyhDrM17yw_HvFB5MRq',{auth:{flowType:'implicit'}});
 const $=s=>document.querySelector(s),main=$('#main'),out=$('#out'),nav=$('#nav'),PASS=9;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let H={},user=null,A=null,AC=[],K='v',T=null,C=[],V=new Set(),P={},L=null,resetting=/type=recovery/.test(location.hash),linkError=/error_code=/.test(location.hash);
+let DONE={},H={},user=null,A=null,AC=[],K='v',T=null,C=[],V=new Set(),P={},L=null,resetting=/type=recovery/.test(location.hash),linkError=/error_code=/.test(location.hash);
 
 const words=e=>{const c=e?.code||'',m=e?.message||'';
  if(c==='invalid_credentials')return'That email and password don’t match. Check both, or reset your password.';
@@ -23,7 +23,7 @@ const FORMS={
  newpass:{h:'Choose a new password',b:'Save password',f:'p',l:[]}};
 const SEEN='ctc-seen',seen=()=>{try{return!!localStorage.getItem(SEEN)}catch{return false}};
 // The front page for visitors: what this is, the video, the form, and more below. Password pages show the form alone.
-function door(k,note){const F=FORMS[k],open=k==='login'||k==='join',lesson=/^#[tpc]=/.test(location.hash);menu();document.title=open?'Counting to Calculus: learn mathematics, one topic at a time':'Counting to Calculus Portal';
+function door(k,note){const F=FORMS[k],open=k==='login'||k==='join',lesson=/^#[tpcd]=/.test(location.hash);menu();document.title=open?'Counting to Calculus: learn mathematics, one topic at a time':'Counting to Calculus Portal';
  main.innerHTML=`<div class="door"><div>${open?`<h1>Learn mathematics from counting to calculus</h1><p>Free lessons with Amos Tarfa: textbook pages, slides and practice for each topic. Work through one topic at a time.</p><iframe class="film" src="${embed('https://youtu.be/wwh3uKvhkgg')}" title="What Counting to Calculus is about" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p><a href="#grade">Learn by grade level</a></p>`:'<h1>Counting to Calculus Portal</h1><p>We’ll get you back to your lessons.</p>'}</div>
  <form id="account" novalidate><h2>${F.h}</h2>${lesson&&open?'<small>You need a free account to open this lesson.</small>':''}${F.note?`<small>${F.note}</small>`:''}
  ${F.f.includes('e')?'<label>Email (your username)<input name="email" type="email" autocomplete="username" required></label>':''}
@@ -61,9 +61,9 @@ const SPELL=[[/\b(kilo|centi|milli)?(m|l)(e|i)ter(s?)\b/gi,'$1$2$3tre$4'],[/\b(c
  sp=(s,k=K)=>!'pjs'.includes(k)||!s||k===K&&GR?.c.id==='us'&&location.hash.length>3&&inGrade(location.hash.slice(3))?s:String(s).replace(/(^|>)[^<]+/g,x=>SPELL.reduce((y,[a,b])=>y.replace(a,b),x));
 const ok=t=>(P[t.id]?.score??-1)>=PASS;
 const embed=u=>{const m=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m&&`https://www.youtube-nocookie.com/embed/${m[1]}?rel=0`};
-async function load(){const r=await Promise.all([Promise.all([0,1,2].map(i=>db.from('portal_topics').select('*').order('pos').range(i*1000,i*1000+999))).then(x=>({data:x.flatMap(y=>y.data||[]),error:x.find(y=>y.error)?.error})),db.from('portal_materials').select('topic_id').eq('kind','video'),db.from('portal_progress').select('topic_id,watched,score,updated_at'),db.storage.from('portal').download('text/history.json'),db.from('portal_courses').select('*').order('pos'),db.from('portal_placement').select('*').order('taken_at',{ascending:false}).limit(1)]);
+async function load(){const r=await Promise.all([Promise.all([0,1,2].map(i=>db.from('portal_topics').select('*').order('pos').range(i*1000,i*1000+999))).then(x=>({data:x.flatMap(y=>y.data||[]),error:x.find(y=>y.error)?.error})),db.from('portal_materials').select('topic_id').eq('kind','video'),db.from('portal_progress').select('topic_id,watched,score,updated_at'),db.storage.from('portal').download('text/history.json'),db.from('portal_courses').select('*').order('pos'),db.from('portal_placement').select('*').order('taken_at',{ascending:false}).limit(1),db.from('portal_days').select('day,score')]);
  const bad=r.find(x=>x.error);if(bad)throw bad.error;
- A=T=r[0].data;V=new Set(r[1].data.map(m=>m.topic_id));P={};AC=r[4].data;r[2].data.forEach(p=>P[p.topic_id]=p);H=JSON.parse(await r[3].data.text());L=r[5].data[0]||null;
+ A=T=r[0].data;V=new Set(r[1].data.map(m=>m.topic_id));P={};AC=r[4].data;r[2].data.forEach(p=>P[p.topic_id]=p);H=JSON.parse(await r[3].data.text());L=r[5].data[0]||null;DONE=Object.fromEntries(r[6].data.map(x=>[x.day,x]));
  let k;try{k=localStorage.getItem(BOOK);localStorage.setItem(SEEN,1)}catch{}const l=Object.values(P).sort((a,b)=>b.updated_at.localeCompare(a.updated_at))[0];use(isBook(k)?k:l&&isBook(kit(l.topic_id))?kit(l.topic_id):'v');await keep()}
 // The placement test is written with Volume 1 lessons. place_ gives the same lesson in the books in use: JSS has the same numbers, SS has a review topic for each chapter, and PRI lists Primary's.
 const PRI=Object.fromEntries('0.1:1.1 0.5:3.2 0.2:1.3 0.7:5.1 1.1:1.4 1.3:3.4 1.5:3.9 1.6:10.5 2.1:11.1 2.3:11.2 2.5:11.3 2.4:11.3 3.1:10.2 3.2:10.4 3.5:10.6 3.4:10.2 4.1:5.4 4.4:5.5 4.3:5.8 4.8:10.7 5.1:6.1 5.3:6.3 5.4:6.4 5.8:14.9 6.1:8.1 6.2:8.3 6.6:8.2 6.8:8.6 7.1:7.1 7.2:7.2 7.4:7.3 7.7:7.4 8.1:14.10 9.1:4.7 10.1:10.3 11.1:14.5 11.4:14.7 11.6:14.8 12.1:12.1 12.5:13.3 12.10:13.8 12.6:13.6 14.1:15.1 14.3:15.5 14.6:15.7 14.7:15.8'.split(' ').map(x=>x.split(':'))),
@@ -200,20 +200,20 @@ async function links(){const as=[...main.querySelectorAll('[data-f]')];as.forEac
 const PUB=/^#(grade|academy|s=)/;
 // The menu: what is shown depends on whether someone is logged in
 function menu(){nav.querySelectorAll('[data-in]').forEach(a=>a.hidden=(a.dataset.in==='1')!==!!user);
- const h=location.hash,k=kit(h.slice(3)),here=/^#grade/.test(h)?'grade':/^#(academy|[sc]=)/.test(h)||/^#[tp]=/.test(h)&&!isBook(k)&&k!=='e'?'academy':h==='#progress'?'progress':h==='#join'?'join':h==='#place'?'place':h==='#login'?'login':h?'':'home';
+ const h=location.hash,k=kit(h.slice(3)),here=/^#grade/.test(h)?'grade':/^#(academy|[scd]=)/.test(h)||/^#[tp]=/.test(h)&&!isBook(k)&&k!=='e'?'academy':h==='#progress'?'progress':h==='#join'?'join':h==='#place'?'place':h==='#login'?'login':h?'':'home';
  nav.querySelectorAll('a').forEach(a=>a.dataset.p===here?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('.brand').innerHTML=here==='academy'?'LIFE <i>Academy</i> Online':'Counting <i>to</i> Calculus'}
 function open_page(){const h=location.hash;if(/^#grade/.test(h))gradePage(h.slice(7));else if(h==='#academy')academyPage();else if(/^#s=/.test(h))planPage(h.slice(3));else return false;return true}
 function show(){if(resetting)return;const h=location.hash;
  if(PUB.test(h)&&!linkError){menu();open_page();scrollTo(0,0);return main.focus({preventScroll:true})}
- if(!user)return start();if(!T)return;menu();const m=h.match(/^#t=([\w.-]+)$/),w=h.match(/^#p=([\w.-]+)$/),c=h.match(/^#c=(\w+)$/)?.[1],g=(m||w)?.[1];
+ if(!user)return start();if(!T)return;menu();const dy=h.match(/^#d=([\w.-]+)$/)?.[1],m=h.match(/^#t=([\w.-]+)$/),w=h.match(/^#p=([\w.-]+)$/),c=h.match(/^#c=(\w+)$/)?.[1],g=(m||w)?.[1];
  if(g&&kit(g)!==K&&A.some(t=>t.id===g))use(kit(g),1);if(!g){setGrade(null);const k=c&&A.some(t=>kit(t.id)===c)?c:isBook(K)?K:kept();if(k!==K)use(k)}
- m?topic(m[1]):w?practice(w[1]):h==='#progress'?progress():h==='#join'?join():h==='#place'?place():home();scrollTo(0,0);main.focus({preventScroll:true})}
+ dy?dayPage(dy):m?topic(m[1]):w?practice(w[1]):h==='#progress'?progress():h==='#join'?join():h==='#place'?place():home();scrollTo(0,0);main.focus({preventScroll:true})}
 async function start(){const{data:{session}}=await db.auth.getSession();
  if(resetting&&session)return door('newpass');
  if(!session){user=T=A=L=null;if(!linkError&&PUB.test(location.hash)){menu();open_page();return scrollTo(0,0)}if(location.hash==='#place'&&!linkError){menu();place();return scrollTo(0,0)}const n=linkError?['That link has expired. Log in, or ask for a new one.']:undefined;linkError=false;door(n||location.hash==='#login'||location.hash!=='#join-free'&&seen()?'login':'join',n);if(/^#(login|join-free)$/.test(location.hash))$('#account').scrollIntoView({block:'center'});else scrollTo(0,0);return}
  if(user?.id===session.user.id)return;user=session.user;T=null;menu();const pub=PUB.test(location.hash);if(pub)open_page();else main.innerHTML='<p class="wait">Opening your lessons…</p>';if(/^#(login|join-free)$/.test(location.hash))history.replaceState(null,'',location.pathname);
  try{await load();show()}catch(e){T=A=null;user=null;menu();if(PUB.test(location.hash))return;main.innerHTML='<h1>We can’t open your lessons</h1><p>Check your internet, then try again.</p><button class="btn" id="again">Try again</button>';$('#again').onclick=start}}
 db.auth.onAuthStateChange(e=>{if(e==='PASSWORD_RECOVERY')resetting=true;if(['SIGNED_IN','SIGNED_OUT','PASSWORD_RECOVERY'].includes(e))setTimeout(start)});
-out.onclick=async()=>{await db.auth.signOut({scope:'local'});T=A=user=L=null;P={};K='v';drop();history.replaceState(null,'',location.pathname);start()};
+out.onclick=async()=>{await db.auth.signOut({scope:'local'});T=A=user=L=null;P={};DONE={};K='v';drop();history.replaceState(null,'',location.pathname);start()};
 addEventListener('hashchange',show);start();

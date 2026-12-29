@@ -329,5 +329,7 @@ const DAYS={science:['Learn the idea','Work through examples','Do the experiment
 const EXAMS={AP:'Biology=bio;Calculus AB=ab;Calculus BC=bc;Chemistry=chem;Environmental Science=env;Physics 1=ph1;Physics 2=ph2;Physics C: Mechanics=pcm;Physics C: Electricity and Magnetism=pce;Precalculus=pc;Statistics=st;African American Studies;Computer Science A;Computer Science Principles;English Language and Composition;English Literature and Composition;European History;French Language and Culture;Human Geography;Macroeconomics;Microeconomics;Psychology;Spanish Language and Culture;United States Government and Politics;United States History;World History: Modern',
  CLEP:'Biology=cbio;Calculus=ccal;Chemistry=cche;College Algebra=calg;College Mathematics=cmat;Natural Sciences=cnat;Precalculus=cpre;American Government;American Literature;Analyzing and Interpreting Literature;College Composition;English Literature;French Language;History of the United States I;History of the United States II;Humanities;Introductory Psychology;Introductory Sociology;Principles of Macroeconomics;Principles of Microeconomics;Spanish Language;Western Civilization I;Western Civilization II',
  'SAT and ACT':'SAT=sat;ACT=act'};
-return{SUBJECTS:S,DAYS,EXAMS:Object.entries(EXAMS).map(([k,v])=>[k,v.split(';').map(x=>x.split('='))]),find:id=>{for(const s of S){const c=s.courses.find(c=>c.id===id);if(c)return[s,c]}}}})();
+// Terms with daily lessons that are open: course, term and the file in days/
+const OPEN={'lit7-1':'days/lit7-1.js'};
+return{OPEN,SUBJECTS:S,DAYS,EXAMS:Object.entries(EXAMS).map(([k,v])=>[k,v.split(';').map(x=>x.split('='))]),find:id=>{for(const s of S){const c=s.courses.find(c=>c.id===id);if(c)return[s,c]}}}})();
 if(typeof module!=='undefined')module.exports=ACADEMY;
