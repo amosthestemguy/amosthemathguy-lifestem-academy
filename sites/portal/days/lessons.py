@@ -1,7 +1,7 @@
 # python3 lessons.py pfin-1 [folder of source books] : checks pfin-1.txt and makes pfin-1.js, for courses that need no set book.
-# Every sum is worked out again. With a folder of .txt books, every quotation in straight double quotes is looked up in them.
+# The number after the dash is the term. Every sum is worked out again. With a folder of .txt books, every quotation in straight double quotes is looked up in them.
 import re,json,html,sys,glob,os
-K=sys.argv[1];bad=0;D={};d=None
+K=sys.argv[1];M=int(K.split('-')[1]);bad=0;D={};d=None
 norm=lambda x:re.sub(r'\s+',' ',re.sub(r'[^a-z ]','',re.sub(r'[\s—\-\n]+',' ',re.sub(r'\d+:\d+','',x.lower()))))
 SRC=' '.join(norm(open(f,encoding='utf-8').read()) for f in glob.glob(os.path.join(sys.argv[2],'*.txt'))) if len(sys.argv)>2 else ''
 def err(*a):
@@ -38,10 +38,10 @@ for l in open(K+'.txt',encoding='utf-8'):
         if len(set(w[1:5]))!=4:err(k,'choices repeat',w)
         d.setdefault(c,[]).append(w)
     else:raise SystemExit(l)
-if list(D)!=[f'{w}.{n}' for w in range(1,9) for n in range(1,6)]:err('days are missing or out of order')
+if list(D)!=[f'{w}.{n}' for w in range(8*M-7,8*M+1) for n in range(1,6)]:err('days are missing or out of order')
 for k,d in D.items():
-    if k[2]=='5' and len(d.get('Z',[]))!=10:err(k,'quiz',len(d.get('Z',[])))
-    if k[2]=='3' and len(d.get('P',[]))<8:err(k,'practice',len(d.get('P',[])))
+    if k[-1]=='5' and len(d.get('Z',[]))!=10:err(k,'quiz',len(d.get('Z',[])))
+    if k[-1]=='3' and len(d.get('P',[]))<8:err(k,'practice',len(d.get('P',[])))
 q=lambda o:html.escape(re.sub(r'"([^"]+)"',r'“\1”',o).replace("'",'’'),quote=False) if isinstance(o,str) else [q(x) for x in o] if isinstance(o,list) else o
 out={k:{f:([[q(a),b] for a,b in v] if f=='C' else q(v)) for f,v in d.items()} for k,d in D.items()}
 open(K+'.js','w',encoding='utf-8').write(f'// Made by days/lessons.py from {K}.txt\nDAYS["{K}"]={{days:'+json.dumps(out,ensure_ascii=False,separators=(',',':'))+'};\n')
