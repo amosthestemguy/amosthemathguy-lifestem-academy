@@ -2,16 +2,16 @@
 % Built by slides/build.py. White page, royal blue, gold and orange. One example per slide.
 \NeedsTeXFormat{LaTeX2e}\ProvidesPackage{slides}
 \RequirePackage{etoolbox,environ,varwidth}
-\providecommand{\keyw}{112,124,138,152}\providecommand{\exw}{118,128,140,152}\providecommand{\figw}{140,152}% build.py widens these for a topic with very wide lines
+\providecommand{\keywid}{112,124,138,152}\providecommand{\exwid}{118,128,140,152}\providecommand{\figwid}{140,152}% build.py widens these for a topic with very wide lines
 \geometry{papersize={170mm,95.6mm},left=9mm,right=9mm,top=18.5mm,bottom=10mm,headsep=0mm,headheight=0mm,footskip=0mm}
 \definecolor{royal}{HTML}{1B3A8A}\definecolor{gold}{HTML}{D4A017}\definecolor{orange}{HTML}{C95F12}
 \pagestyle{empty}\raggedbottom\setlength{\parskip}{5pt}\setlength{\topskip}{0pt}
-\newcommand{\stitle}{}\newcommand{\scorner}{}\newif\ifcover
+\newcommand{\deckbrand}{Counting to Calculus}\newcommand{\stitle}{}\newcommand{\scorner}{}\newif\ifcover
 \AddToHook{shipout/background}{\ifcover\put(0,-\paperheight){\color{royal}\rule{\paperwidth}{\paperheight}}\else
  \put(9mm,-11.2mm){\sffamily\bfseries\fontsize{15}{18}\selectfont\color{royal}\stitle}%
  \put(9mm,-11.2mm){\makebox[152mm][r]{\sffamily\small\color{orange}\scorner}}%
  \put(9mm,-14.2mm){\color{gold}\rule{152mm}{1.2pt}}%
- \put(9mm,-92mm){\makebox[152mm][l]{\sffamily\tiny\color{side}Counting to Calculus\hfill\footline}}\fi}
+ \put(9mm,-92mm){\makebox[152mm][l]{\sffamily\tiny\color{side}\deckbrand\hfill\footline}}\fi}
 \newcommand{\slide}[2]{\clearpage\protected@xdef\stitle{#1}\protected@xdef\scorner{#2}}
 \newcommand{\skillname}{}\newcommand{\skillor}[1]{\ifdefempty{\skillname}{#1}{\skillname}}
 \newsavebox{\fitb}\newlength{\avail}\newlength{\fitw}\newlength{\mw}\newif\ifdone
@@ -34,12 +34,12 @@
  \renewcommand{\arraystretch}{1.42}\begin{tabular}{@{}>{\raggedright\arraybackslash$\displaystyle}p{\mcol}<{$}@{\hspace{14pt}}>{\leavevmode\small\color{side}\raggedright\arraybackslash\ignorespaces}p{\ncol}@{}}#2\end{tabular}}
 \newlength{\mwk}
 \renewcommand{\exhead}[1]{\refstepcounter{ex}\slide{\skillor{Examples}}{Example \theex}\askbox{#1}}
-\renewcommand{\ex}[2]{\refstepcounter{ex}\slide{\skillor{Examples}}{Example \theex}\mathwidth{#2}\expandafter\fit\expandafter{\exw}{\askbox{#1}\hspace*{8pt}\steps{.62}{#2}}}
-\renewcommand{\exfig}[3]{\refstepcounter{ex}\slide{\skillor{Examples}}{Example \theex}\mathwidth{#2}\ifdim\mw>50mm\setlength{\mw}{170mm}\else\setlength{\mw}{0pt}\fi\expandafter\fit\expandafter{\figw}{\askbox{#1}\hspace*{8pt}\begin{minipage}[c]{.58\linewidth}\steps{.7}{#2}\end{minipage}\hfill\begin{minipage}[c]{.37\linewidth}\centering\narrow{#3}\end{minipage}}}
+\renewcommand{\ex}[2]{\refstepcounter{ex}\slide{\skillor{Examples}}{Example \theex}\mathwidth{#2}\expandafter\fit\expandafter{\exwid}{\askbox{#1}\hspace*{8pt}\steps{.62}{#2}}}
+\renewcommand{\exfig}[3]{\refstepcounter{ex}\slide{\skillor{Examples}}{Example \theex}\mathwidth{#2}\ifdim\mw>50mm\setlength{\mw}{170mm}\else\setlength{\mw}{0pt}\fi\expandafter\fit\expandafter{\figwid}{\askbox{#1}\hspace*{8pt}\begin{minipage}[c]{.58\linewidth}\steps{.7}{#2}\end{minipage}\hfill\begin{minipage}[c]{.37\linewidth}\centering\narrow{#3}\end{minipage}}}
 \providecommand{\exsteps}{}\renewcommand{\exsteps}[2]{\refstepcounter{ex}\slide{\skillor{Examples}}{Example \theex}\fit{152}{\askbox{#1}#2}}
 \renewcommand{\skill}[1]{\gdef\skillname{#1}\gdef\skillnew{1}}
 \newcommand{\skillnew}{0}
-\renewcommand{\key}[1]{\slide{\skillor{Key idea}}{\ifdefempty{\skillname}{}{Key idea}}\expandafter\fit\expandafter{\keyw}{\setlength{\parskip}{6pt}\begin{tcolorbox}[enhanced,colback=white,colframe=gold,sharp corners,boxrule=0pt,borderline west={3pt}{0pt}{gold},left=12pt,right=4pt,top=4pt,bottom=4pt,before skip=0pt,after skip=0pt]\raggedright #1\end{tcolorbox}}}
+\renewcommand{\key}[1]{\slide{\skillor{Key idea}}{\ifdefempty{\skillname}{}{Key idea}}\expandafter\fit\expandafter{\keywid}{\setlength{\parskip}{6pt}\begin{tcolorbox}[enhanced,colback=white,colframe=gold,sharp corners,boxrule=0pt,borderline west={3pt}{0pt}{gold},left=12pt,right=4pt,top=4pt,bottom=4pt,before skip=0pt,after skip=0pt]\raggedright #1\end{tcolorbox}}}
 \renewenvironment{definitions}{\slide{Words to know}{}\setlength{\parskip}{8pt}\large}{\par}
 \renewcommand{\defn}[3]{\par\noindent\begin{minipage}{\linewidth}\raggedright{\sffamily\bfseries\color{royal}#1}\par\vspace{1pt}#2\if\relax\detokenize{#3}\relax\else\enspace{\footnotesize\color{side}(#3)}\fi\end{minipage}\par}
 \renewcommand{\plain}[1]{\par\noindent\begin{minipage}{\linewidth}\raggedright{\color{side}\small In plain words: #1}\end{minipage}\par}

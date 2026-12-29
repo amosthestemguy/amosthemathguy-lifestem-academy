@@ -4,7 +4,7 @@
 import re,sys,subprocess,pathlib,json
 from concurrent.futures import ThreadPoolExecutor
 H,W,N=[pathlib.Path(a).resolve() for a in sys.argv[1:4]];OUT=H/'slides';OUT.mkdir(exist_ok=True,parents=True);T=json.load(open(H/'topics.json'));order=[t['id'] for t in T];by={t['id']:t for t in T}
-WIDE=['']+[r'\newcommand{\keyw}{%s}\newcommand{\exw}{%s}\newcommand{\figw}{%s}'%((x,)*3) for x in('165,175','185,205')]
+WIDE=['']+[r'\newcommand{\keywid}{%s}\newcommand{\exwid}{%s}\newcommand{\figwid}{%s}'%((x,)*3) for x in('165,175','185,205')]
 STY={'p':('primary/primary',W,'Primary 1 to 6'),'j':('foundations/foundations',W,'Primary 1 to JSS 3'),'s':('ss/ss',N,'SS 1 to SS 3')}
 EXTRA=r'''\makeatletter
 \providecommand{\cpahead}[2]{}\renewcommand{\cpahead}[2]{{\sffamily\bfseries\small\colorbox{#1}{\color{white}\strut\,#2\,}}\par\vspace{5pt}}

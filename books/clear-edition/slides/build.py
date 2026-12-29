@@ -4,7 +4,7 @@ import sys,re,subprocess,pathlib,shutil
 from concurrent.futures import ThreadPoolExecutor
 B=pathlib.Path(__file__).resolve().parents[1];sys.path.insert(0,str(B.parents[1]/'sites/portal'));import materials as bk
 OUT=pathlib.Path(sys.argv[1]).resolve();OUT.mkdir(parents=True,exist_ok=True)
-WIDE=[r'\newcommand{\keyw}{%s}\newcommand{\exw}{%s}\newcommand{\figw}{%s}'%((x,)*3) for x in('165,175','185,205')]
+WIDE=[r'\newcommand{\keywid}{%s}\newcommand{\exwid}{%s}\newcommand{\figwid}{%s}'%((x,)*3) for x in('165,175','185,205')]
 def best(k): # try again with wider lines when something runs off the slide, and keep the best result
     r=one(k)
     for w in WIDE:
