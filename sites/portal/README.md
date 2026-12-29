@@ -40,7 +40,7 @@ Exam courses (`#c=bio`): 20 AP, CLEP, SAT and ACT courses. `courses.py` cuts the
 
 The site can be installed on a phone (`manifest.webmanifest` and the icons).
 
-Going online: the Vercel project `counting-to-calculus-portal` is public at https://counting-to-calculus-portal.vercel.app. Pushing does not update it, because the project isn't linked to GitHub. To update it, make a production deployment with two inline files, `sites/portal/vercel.json` (the headers here, plus `"installCommand":""`, `"buildCommand":"bash build.sh"`, `"outputDirectory":"site"`) and `sites/portal/build.sh`, which downloads the site's files from this repository at one commit and checks each file's SHA-1. This works only while the repository is public.
+Going online: the Vercel project `counting-to-calculus-portal` is public at https://counting-to-calculus-portal.vercel.app. Pushing does not update it, because the project isn't linked to GitHub. To update it, make a production deployment with two inline files, `sites/portal/vercel.json` (the headers here, plus `"installCommand":""`, `"buildCommand":"bash build.sh"`, `"outputDirectory":"site"`) and `sites/portal/build.sh`, which downloads the site's files from this repository at one commit and checks each file's SHA-1. Run `bash sums.sh` first and commit `sums.txt`: `build.sh` downloads the files it names and checks them against it. This works only while the repository is public.
 
 ## Daily lessons (`days/`)
 
