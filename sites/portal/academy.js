@@ -385,6 +385,6 @@ const EXAMS={AP:'Biology=bio;Calculus AB=ab;Calculus BC=bc;Chemistry=chem;Enviro
  CLEP:'Biology=cbio;Calculus=ccal;Chemistry=cche;College Algebra=calg;College Mathematics=cmat;Natural Sciences=cnat;Precalculus=cpre',
  'SAT and ACT':'SAT=sat;ACT=act'};
 // Terms with daily lessons that are open: course, term and the file in days/
-const OPEN={'lit7-1':'days/lit7-1.js'};
+const OPEN={'lit7-1':'days/lit7-1.js','pfin-1':'days/pfin-1.js','ent-1':'days/ent-1.js'};
 return{OPEN,SUBJECTS:S,DAYS,EXAMS:Object.entries(EXAMS).map(([k,v])=>[k,v.split(';').map(x=>x.split('='))]),find:id=>{for(const s of S){const c=s.courses.find(c=>c.id===id);if(c)return[s,c]}}}})();
 if(typeof module!=='undefined')module.exports=ACADEMY;

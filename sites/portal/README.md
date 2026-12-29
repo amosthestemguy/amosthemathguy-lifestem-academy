@@ -46,6 +46,8 @@ Going online: the Vercel project `counting-to-calculus-portal` is public at http
 
 `days/lit7-1.txt` holds the 40 lessons of grade 7 Great Books, term 1 (The Pilgrim's Progress). Edit it, then run `cd days && python3 days.py`. The script stops you if a quotation is not in the book, an old word is not in that day's reading, or a section is missing. `days/pilgrim.py` makes the text of the book from Project Gutenberg 131. To open a new term, add its file to `OPEN` in `academy.js` and its book to `BOOKFILE` in `pages.js`. Pages: `#d=lit7-1.1` (week.day). Finished days and quiz scores are in the table `portal_days` (each student sees only their own rows).
 
+`days/pfin-1.txt` (Personal Finance) and `days/ent-1.txt` (Entrepreneurship) hold term 1 of the business courses. They have no set book. Edit one, then run `cd days && python3 lessons.py pfin-1`. Each line starts with a letter; line 2 of `pfin-1.txt` gives the meanings. The script works out every sum and practice answer again. Give it a folder with the source books as .txt (Project Gutenberg 10, 2376, 20203, 43855) and it also checks every exact quotation. The U.S. tax figures in weeks 2, 3 and 8 are for 2027: check them each November.
+
 ## Exams, business and dual credit (`exams.js`)
 
 `exams.js` holds a page for each AP and CLEP exam without full lessons (`#x=ap-biz`), and the LeTourneau University dual credit list (`#dual`). Check the exam pages each August and the LeTourneau list each term. `node checks/exams.js` checks the counts (42 AP, 34 CLEP) and the links. When an exam gets full lessons, delete it from `exams.js` and add it to `EXAMS` in `academy.js`.
