@@ -36,7 +36,7 @@ for l in open(K+'.txt',encoding='utf-8'):
     elif c=='E':
         assert len(w)>=2,l;d.setdefault(c,[]).append(w)
         for y in w[1:]:
-            for z in re.split(r' ?(?:\. \. \.|…) ?',y):
+            for z in re.split(r' ?(?:\. \. \.|…) ?',y.replace(' / ',' ')):
                 if SRC and norm(z).strip() not in SRC:err(k,'passage not found:',z[:80])
     elif c=='F':assert len(w)==3,l;d.setdefault(c,[]).append(w)
     elif c in'QLC':assert len(w)==2,l;d.setdefault(c,[]).append(w)
