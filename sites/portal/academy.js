@@ -386,6 +386,6 @@ const EXAMS={AP:'Biology=bio;Calculus AB=ab;Calculus BC=bc;Chemistry=chem;Enviro
  'SAT and ACT':'SAT=sat;ACT=act'};
 // Terms with daily lessons that are open: course, term and the file in days/
 // Terms with daily lessons: days/<key>.js
-const OPEN=Object.fromEntries('lit7-1 lit7-2 lit7-3 lit7-4 lit7-5 sci7-1 sci7-2 sci7-3 sci7-4 sci7-5 his7-1 his7-2 his7-3 eng7-1 eng7-2 eng7-3 eng7-4 eng7-5 ai7-1 ai7-2 ai7-3 biz7-1 biz7-2 biz7-3 biz7-4 pfin-1 pfin-2 pfin-3 pfin-4 pfin-5 ent-1 ent-2 ent-3 ent-4 ent-5 acc-1 eco-1'.split(' ').map(k=>[k,`days/${k}.js`]));
+const OPEN=Object.fromEntries('lit7-1 lit7-2 lit7-3 lit7-4 lit7-5 sci7-1 sci7-2 sci7-3 sci7-4 sci7-5 his7-1 his7-2 his7-3 his7-4 eng7-1 eng7-2 eng7-3 eng7-4 eng7-5 ai7-1 ai7-2 ai7-3 biz7-1 biz7-2 biz7-3 biz7-4 pfin-1 pfin-2 pfin-3 pfin-4 pfin-5 ent-1 ent-2 ent-3 ent-4 ent-5 acc-1 eco-1'.split(' ').map(k=>[k,`days/${k}.js`]));
 return{OPEN,SUBJECTS:S,DAYS,EXAMS:Object.entries(EXAMS).map(([k,v])=>[k,v.split(';').map(x=>x.split('='))]),find:id=>{for(const s of S){const c=s.courses.find(c=>c.id===id);if(c)return[s,c]}}}})();
 if(typeof module!=='undefined')module.exports=ACADEMY;
