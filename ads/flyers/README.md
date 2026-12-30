@@ -54,7 +54,7 @@ Preview: `january_preview.jpg`. Flyers 11–14 are held in reserve.
 | 26 | Area of a triangle | 35 |
 | 27 | Circumference | ≈ 31.4 m |
 | 28 | Simple interest | ₦10,000 |
-| 29 | Probability | 13/52 = 1/4 |
+| 29 | Probability | 12/30 = 2/5 = 40% |
 | 30 | Celsius to Fahrenheit (science) | 77 °F |
 | 31 | Work (science) | 60 J |
 | 32 | Wave equation (science) | 10 m/s |
