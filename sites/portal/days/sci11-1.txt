@@ -1,0 +1,458 @@
+# Grade 11 Physics, Term 1: Motion and forces. Edit this file, then run: python3 lessons.py sci11-1 [folder of source books]
+== 1.1 Units and vectors
+B God asked Job about the earth, "Who hath laid the measures thereof, if thou knowest?" (Job 38:5). In grade 8 you met motion and forces. Now you will add angles, graphs and proofs.
+L Base units | Length is in meters (m), mass in kilograms (kg), time in seconds (s). Other units are built from these. The newton is kg·m/s².
+L Units are a test | If the two sides of an equation have different units, it is wrong. To convert, multiply by fractions equal to 1: 72 km/h × 1,000 m/km ÷ 3,600 s/h is 20 m/s.
+L Digits | As in chemistry, give as many significant figures as your weakest measurement. “3SF” means three significant figures. Round once, at the end. Here g = 9.80 m/s².
+L Vectors | A scalar has only size: 5 kg, 20 s. A vector has size and direction: 20 N down. Draw it as an arrow of the right length.
+L Components | Any vector can be replaced by two arrows at right angles. Let A make angle θ with the x-axis. Then Aₓ = A cos θ and Aᵧ = A sin θ. (sin is opposite ÷ hypotenuse, cos is adjacent ÷ hypotenuse, tan is opposite ÷ adjacent.) Set your calculator to degrees.
+L Adding | Add the x parts, then the y parts. The sum R has size √(Rₓ² + Rᵧ²), and tan θ = Rᵧ ÷ Rₓ.
+X You walk 40.0 m at 30.0° north of east, then 25.0 m north. Where are you? | East: 40.0 m × cos 30.0° = 34.6 m | North: 40.0 m × sin 30.0° + 25.0 m = 45.0 m | √(34.6² + 45.0²) = 56.8, and tan θ = 45.0 ÷ 34.6 | 56.8 m at 52.4° north of east
+W component = the part of a vector that points along one axis
+W resultant = the sum of two or more vectors
+Q Two pushes of 3 N and 4 N act on a box. What are the largest and smallest totals? | 7 N, if they point the same way, and 1 N, if they are opposite.
+C PhET: vector addition | https://phet.colorado.edu/en/simulations/vector-addition
+== 1.2 A true story: the number he hid
+B In 1792 two French astronomers set out to give the world a new unit. The meter was to be one ten-millionth of the way from pole to equator.
+L The task | Jean-Baptiste Delambre would measure south from Dunkirk with a chain of triangles. Pierre Méchain would measure north from Barcelona.
+L Two answers | Méchain found the latitude of Barcelona from the stars, first at a castle and the next winter at his inn. The two results disagreed. War kept him from the castle, so he could not check. He told no one.
+L A heavy secret | For years he put off showing his notes. He changed some readings so that they seemed to agree better. In 1804, on a second trip to Spain, he died of a fever.
+L What Delambre found | Delambre opened the papers and saw what had been done. He printed the disagreement. Of the changed readings he said little, to guard his friend's name, but he kept the proof in the archive of the Paris Observatory.
+L The lesson | Repeating a reading makes chance errors cancel. It cannot cancel an error that pushes every reading the same way. An honest disagreement is no shame.
+W random error = chance differences that go both ways and shrink in an average
+W systematic error = an error that pushes every reading the same way
+Q A bathroom scale shows 2 kg with nothing on it. Will weighing yourself ten times help? | No. That is a systematic error. Set the scale to zero, or subtract 2 kg.
+C MacTutor, University of St Andrews: Pierre Méchain | https://mathshistory.st-andrews.ac.uk/Biographies/Mechain/
+C U.S. National Institute of Standards and Technology: the meter | https://www.nist.gov/si-redefinition/meter
+== 1.3 Do the experiment: add two vectors on the floor
+B Do components really work? You need a clear floor about 2 m by 2 m, a tape measure, string, tape, paper and a calculator.
+D Tape a straight string 1.5 m long on the floor. This is the x-axis, and its start is O. Use the corner of a sheet of paper for right angles.
+D Vector A is 1.00 m at 20.0°. To get the angle, go 1.00 m along the axis from O, then 0.364 m at a right angle, because tan 20.0° = 0.364. Put a dot there. Stretch a string from O to the dot, and mark 1.00 m along it.
+D Vector B is 0.75 m at 75.0°. At the tip of A lay a string parallel to the axis. Go 0.25 m along it, then 0.933 m at a right angle, and put a dot. Aim at that dot, and mark 0.75 m.
+D Measure R, from O to the last mark. Then calculate R from components.
+D Do it again with B first and A second.
+G What to expect | Quantity ; A ; B ; Sum | x (m) ; 0.940 ; 0.194 ; 1.134 | y (m) ; 0.342 ; 0.724 ; 1.066
+N Expect R = 1.56 m. Within 3 cm is good work. If there is no room, draw it on paper at 10 cm for 1 m. Not tried by hand.
+== 1.4 Solve problems: units and vectors
+B Write the unit on every line. The answer box takes the number only.
+P A bus goes 90.0 km/h. What is that in m/s? | 25.0 | 90.0 km/h ÷ 3.6 = 25.0 m/s | 90/3.6
+P A screen has an area of 95.0 cm². What is that in m²? Answer: ___ × 10⁻³ m². | 9.50 | 1 m² is 10,000 cm², and 95.0 ÷ 10,000 = 0.00950 | 95/10
+P A rope pulls with 50.0 N at 37.0° above the ground. What is the horizontal part, in N? (3SF) | 39.9 | 50.0 N × cos 37.0° is about 39.9 N | round(50*(1j**(37/90)).real,1)
+P What is the upward part of that pull, in N? (3SF) | 30.1 | 50.0 N × sin 37.0° is about 30.1 N | round(50*(1j**(37/90)).imag,1)
+P A bird flies 9.00 km east and then 4.00 km north. How far is it from the start, in km? (3SF) | 9.85 | √(81.0 + 16.0) km, or about 9.85 km | round(abs(9+4j),2)
+P At what angle north of east is it, in degrees? (3SF) | 24.0 | tan θ = 4.00 ÷ 9.00, and θ is about 24.0° | round(__import__('math').atan(4/9)*57.29578,1)
+P Two ropes pull a boat: 120 N east, and 80.0 N at 60.0° north of east. What is the size of the total, in N? (3SF) | 174 | East: 160 N. North: 69.3 N. √(160² + 69.3²) N is about 174 N | round(abs(120+80*1j**(60/90)))
+P Chidi delivers parcels. He rides 6.00 km east, 2.50 km north, and straight back. What does he earn at ₦200 per km? | ₦3,000 | Way back: √(36.0 + 6.25) km = 6.50 km. In all 15 km, and 15 × 200 = 3,000 | (8.5+abs(6+2.5j))*200
+Q Think for ten minutes: the time T of one swing of a pendulum might depend on its length L (m), its mass m (kg) and g (m/s²). Use only units to find the rule. What can units not tell you, and how could you find it? | T is in seconds. Nothing else can cancel kilograms, so m cannot be there. L ÷ g has the unit s². So T = C × √(L ÷ g). Units cannot give the number C. Measure it: a 1.00 m pendulum takes about 2.0 s, and √(1.00 ÷ 9.80) s = 0.319 s, so C is about 6.3, or 2π.
+== 1.5 Report and quiz: week 1
+B A number without a unit is only half a sentence.
+T Report on the floor vectors in 200 to 300 words: measured results, the calculation with units, and the difference in percent. Name one random and one systematic error.
+Z Which is a vector? | A force of 6 N down | A mass of 6 kg | A time of 6 s | A speed of 6 m/s | It has a direction.
+Z A vector of 10 N lies at 60° above the x-axis. What is its x part? | 5.0 N | 8.7 N | 10 N | 6.0 N | 10 N × cos 60°.
+Z Vectors of 5 m and 12 m are at right angles. How long is the sum? | 13 m | 17 m | 7 m | 60 m | √169 is 13.
+Z What unit does speed ÷ time have? | m/s² | None | s | m | m/s divided by s.
+Z How many cm² are in 1 m²? | 10,000 | 100 | 1,000 | 1,000,000 | 100 × 100 = 10,000.
+Z What does averaging many readings make smaller? | Random error | Systematic error | The true value | The unit | Chance errors go both ways.
+Z What did Méchain do when his latitudes disagreed? | He told no one | He told Delambre | He gave up astronomy | He returned to the castle | He carried the secret.
+Z When is A + B as long as the two lengths added? | They point the same way | They are at right angles | They are opposite | Always | Otherwise it is shorter.
+Z Which is written with three significant figures? | 0.0450 m | 0.045 m | 45 m | 4.500 m | Zeros in front do not count.
+Z Review: from chemistry, how many moles are in 9.01 g of water (18.02 g/mol)? | 0.500 | 2.00 | 162 | 9.01 | 9.01 ÷ 18.02 = 0.500.
+== 2.1 Motion in one dimension
+B Last week a place had two numbers. This week everything moves on one line, so a plus or minus sign is direction enough.
+L Signs | Choose a plus direction first and keep it. For a ball in the air with up as plus, a = −9.80 m/s² on the way up, at the top and on the way down.
+L Two graphs | On a position-time graph the slope is velocity. On a velocity-time graph the slope is acceleration, and the area under the line is displacement. Area below the axis counts as minus.
+L First rule | If a is constant (all three rules need this), a = (v − v₀) ÷ t, so v = v₀ + at.
+L Second rule | On a v-t graph this is a straight line. The area under it is a rectangle, v₀t, and a triangle, ½ × t × at. So x = v₀t + ½at².
+L Third rule | The average velocity is (v₀ + v) ÷ 2, and t = (v − v₀) ÷ a. Multiply them: x = (v² − v₀²) ÷ 2a. So v² = v₀² + 2ax. Use it when time is unknown.
+X A ball goes straight up at 14.7 m/s. When is it at the top, and how long is it in the air? | At the top v = 0: 0 = 14.7 m/s − 9.80 m/s² × t | t = 14.7 ÷ 9.80 s = 1.50 s | Coming down takes just as long | 1.50 s to the top, 3.00 s in all
+W free fall = motion with only gravity acting
+Q What are v and a at the top? | v is zero for an instant, and a is still −9.80 m/s². If a were zero too, the ball would stay there.
+D Draw the v-t graph of that ball: a straight line from +14.7 m/s at 0 s to −14.7 m/s at 3.00 s. The two triangles cancel, because the ball came back.
+C OpenStax: graphs of motion in one dimension | https://openstax.org/books/college-physics-2e/pages/2-8-graphical-analysis-of-one-dimensional-motion
+== 2.2 A true story: the priests on the tower
+B Galileo had said that in equal times a falling body covers distances like 1, 3, 5, 7. Giovanni Battista Riccioli, a Jesuit priest in Bologna, doubted him. So he tested it.
+L A clock first | In the 1640s there was no good stopwatch. Riccioli checked his pendulums against the turning of the stars. He chose a tiny one whose single stroke took one sixth of a second.
+L Counting out loud | He and his helpers learned to count aloud in quick, steady words, and to raise a finger for each ten.
+L The tower | Francesco Grimaldi and Giorgio Cassiani stood high on the Asinelli Tower, and Riccioli stood below. They let clay balls fall 280 Roman feet. Above and below, each wrote down his own count. The counts never differed by a whole stroke.
+G Some of his results | Strokes ; Time (s) ; Fall (Roman feet) | 6 ; 1 ; 15 | 12 ; 2 ; 60 | 18 ; 3 ; 135 | 24 ; 4 ; 240 | 26 ; 4⅓ ; 280
+L Convinced | In each second the ball fell 15, 45, 75 and 105 feet. That is 1, 3, 5, 7. In 1651 he printed the numbers that proved the other man right.
+L The lesson | Doubt is honest when it goes and measures, and then accepts the answer.
+Q Show that the falls fit x = ½at². | 60 ÷ 15 = 4, 135 ÷ 15 = 9 and 240 ÷ 15 = 16. The fall goes as t².
+C Physics Today: Riccioli and the story of g | https://physicstoday.aip.org/features/anatomy-of-a-fall-giovanni-battista-riccioli-and-the-story-of-g
+N Riccioli's report in English: https://arxiv.org/abs/1204.3267. Its translator thinks that some middle distances came from the rule and were then checked.
+== 2.3 Do the experiment: film a fall
+B You need a tennis ball or a tight roll of socks, a tape measure, a phone with slow-motion video, and a helper.
+B Safety: Stand on the floor, never on a chair. Drop, do not throw. Keep the phone and people well to the side.
+D Hang the tape measure on a wall. Set the phone about 2 m away, at half the height of the fall.
+D Write down the frame rate (often 120 or 240 frames per second). As a check, film a running stopwatch in the same picture, because some phones play the film slowed down.
+D Hold the bottom of the ball at 0.50 m, let go, and film. Do it three times. Repeat from 1.00 m and 1.50 m.
+D Count frames from the first movement to the first touch. Time = frames ÷ frame rate.
+D For each height find t² and 2d ÷ t². Then graph d (up) against t² (along). Draw the best straight line through zero.
+G Sample data | Fall d (m) ; Time t (s) ; t² (s²) ; 2d ÷ t² (m/s²) | 0.50 ; 0.32 ; 0.102 ; 9.8 | 1.00 ; 0.46 ; 0.212 ; 9.5 | 1.50 ; 0.56 ; 0.314 ; 9.6
+Q Why graph d against t², and not t? | d = ½gt², so against t² the graph is a straight line, and its slope is ½g.
+Q In the sample the line has a slope of about 4.8 m/s². What is g? | 2 × 4.8 m/s² = 9.6 m/s², about 2% below 9.80.
+N True times without air are 0.319 s, 0.452 s and 0.553 s. Expect 9 to 10 m/s². Not tried by hand.
+== 2.4 Solve problems: one line, constant acceleration
+B Choose the plus direction, list what you know, and pick the rule with only one unknown.
+X A cyclist at 9.00 m/s brakes and stops in 13.5 m. Find a. | v² = v₀² + 2ax | 0 = 81.0 + 27.0a | −3.00 m/s²
+P A car goes from 0 to 27.0 m/s in 9.00 s. What is its acceleration, in m/s²? | 3.00 | 27.0 m/s ÷ 9.00 s = 3.00 m/s² | 27/9
+P A car at 20.0 m/s brakes at 5.00 m/s². How far does it go before it stops, in m? | 40.0 | v² ÷ 2a = 400 ÷ 10.0 m | 400/10
+P A cup falls 1.20 m from a table. How long, in s? (3SF) | 0.495 | √(2.40 ÷ 9.80) s is about 0.495 s | round((2.4/9.8)**.5,3)
+P How fast is it going when it lands, in m/s? (3SF) | 4.85 | √(2 × 9.80 × 1.20) m/s is about 4.85 m/s | round((2.4*9.8)**.5,2)
+P A ball goes straight up at 14.7 m/s. How high does it rise, in m? (3SF) | 11.0 | v₀² ÷ 2g = 216.09 ÷ 19.6 m, about 11.0 m | round(14.7**2/19.6,1)
+P A v-t graph rises from 0 to 12.0 m/s in 4.00 s, stays flat for 6.00 s, and falls to 0 in 3.00 s. How far is that, in m? | 114 | Three areas: 24 + 72 + 18 = 114 | 24+72+18
+P Riccioli's ball fell 240 Roman feet in 4.00 s. Take one foot as 0.301 m. What g does that give, in m/s²? (3SF) | 9.03 | 240 feet are 72.24 m. 2 × 72.24 ÷ 16 = 9.03 | round(480*.301/16,2)
+P Bola's bus goes at 15.0 m/s. For one stop it brakes evenly for 10 s, waits 20 s, and speeds up evenly for 15 s. Compared with driving on, each lost second costs ₦4. What does the stop cost? | ₦130 | Its 187.5 m need 12.5 s at full speed. Lost: 45 s − 12.5 s = 32.5 s, and 32.5 × 4 = 130 | (45-187.5/15)*4
+Q Think for ten minutes: a bus starts from rest at 1.20 m/s². Sade is 14.0 m behind its door, running at a steady 6.00 m/s. When does she reach the door, and how fast is the bus then? From how far back could she just make it? | Level: 6.00t = 14.0 + 0.600t². The smaller root is t = (6.00 − √(36.0 − 33.6)) ÷ 1.20 = 3.71 s. The bus then does 4.45 m/s, slower than she is. At the limit the root is zero: 36.0 = 4 × 0.600 × d, so d = 15.0 m.
+== 2.5 Report and quiz: week 2
+B "Let us run with patience the race that is set before us" (Hebrews 12:1). Careful work has a steady pace.
+T Report on the fall in 200 to 300 words with your graph of d against t². Give g from the slope, the percent difference from 9.80 m/s², and the largest error. Is it random or systematic?
+Z What does the slope of a velocity-time graph give? | Acceleration | Displacement | Velocity | Time | Change in v ÷ change in t.
+Z What does the area under a velocity-time graph give? | Displacement | Acceleration | Average speed | Force | v × t.
+Z A stone is thrown up. What is its acceleration at the top? | 9.80 m/s² down | Zero | 9.80 m/s² up | It changes sign there | Gravity does not pause.
+Z A car stops from 10 m/s in d meters. How far from 20 m/s with the same brakes? | 4d | 2d | d | 8d | Distance goes as v².
+Z A ball falls 5 m in the first second. About how far in the next? | 15 m | 5 m | 10 m | 20 m | The pattern is 1, 3, 5.
+Z v goes evenly from +4 m/s to −4 m/s in 2 s. What is the displacement? | 0 m | 8 m | 4 m | −8 m | The two areas cancel.
+Z How did Riccioli set his pendulum clock? | By the turning stars | By a church bell | By his pulse | By Galileo's own clock | He calibrated it.
+Z Which rule has no time in it? | v² = v₀² + 2ax | v = v₀ + at | x = v₀t + ½at² | x = ½(v₀ + v)t | There is no t.
+Z You plot d against t² for a fall. What is the slope? | ½g | g | 2g | √g | d = ½g × t².
+Z Review: a force is 20 N at 30° above the ground. How large is its upward part? | 10 N | 17 N | 20 N | 30 N | 20 N × sin 30°.
+== 3.1 Projectiles
+B Last week things moved along one line. Now join two lines, and you can follow a jet of water through the air.
+L The key idea | A projectile flies with only gravity acting on it. Its sideways motion and its up-down motion do not disturb each other. They share only the time.
+G Two motions, one clock | Quantity ; Sideways (x) ; Up and down (y, up is plus) | Acceleration ; 0 ; −9.80 m/s² | Velocity ; v₀ cos θ, constant ; v₀ sin θ − gt | Position ; v₀ cos θ × t ; v₀ sin θ × t − ½gt²
+L The path | Sideways, equal times give equal steps. Up and down, the steps change like 1, 3, 5. Together they draw a parabola.
+L Level ground | Set y = 0: t = 2v₀ sin θ ÷ g. Put this into x: R = 2v₀² sin θ cos θ ÷ g. Since 2 sin θ cos θ = sin 2θ, R = v₀² sin 2θ ÷ g. That is largest at 2θ = 90°. So 45° goes farthest.
+L What we leave out | We ignore air. That is good for a marble, poor for a feather.
+X Water leaves a level pipe at 3.00 m/s, 1.80 m above the ground. Where does it land? | Down: 1.80 = ½ × 9.80 × t² | t = √(3.60 ÷ 9.80) s = 0.606 s | Sideways: 3.00 m/s × 0.606 s | 1.82 m from the pipe
+W range = the sideways distance a projectile covers
+D Draw the path of the water. Mark its place each 0.2 s: 0.60, 1.20 and 1.80 m out; 0.20, 0.78 and 1.76 m down.
+C PhET: projectile motion | https://phet.colorado.edu/en/simulations/projectile-motion
+== 3.2 A true story: right answer, wrong path
+B In about 1532 a gunner in Verona asked a poor mathematics teacher a question: how high must I tilt a cannon to shoot farthest?
+L The teacher | People called Niccolò of Brescia Tartaglia, the stammerer. As a boy he had been badly hurt when soldiers took his city.
+L The answer | He said 45 degrees. In 1537 he printed it in a book called The New Science.
+L The picture | How did he think a ball flies? First in a straight line, then along a piece of a circle, then straight down. The old teaching said that a forced motion and a natural fall could not go on together.
+L Better | In 1546 he wrote that no part of the path is perfectly straight. In 1638 Galileo showed that the two motions do go on together, and that the path without air is a parabola.
+L The lesson | His 45 degrees was right, though his argument was not. A right answer does not prove the reasoning, so show your work.
+Q What did Galileo allow that the old teaching did not? | Two motions at the same time, sideways and down, each by its own rule.
+C Max Planck Institute, open edition: Tartaglia's science of ballistics | https://edition-open-sources.org/sources/6/2/index.html
+== 3.3 Do the experiment: predict the landing
+B Can you say where a marble will land before it falls? You need a marble, a ruler with a groove, books, a table, a lower bench, foil, a towel, a tape measure and a string with a weight.
+B Safety: Pick up every marble at once: people slip on them, and small children can choke. Let no one stand where it lands.
+D Rest one end of the ruler on books and the other flat on the table, 10 cm from the edge, so that the marble rolls off level. Lay foil over a folded towel on the floor. The marble leaves a dent.
+D Measure the height H from the table top down to the foil. Hang the weighted string from the edge to find the point right below it.
+D Let the marble go from a mark 3 cm above the table. Measure the range R to the first dent, five times. Repeat from 6 cm and 9 cm.
+D Find the fall time from H. For each mark find the launch speed: v = R ÷ t.
+D Now predict. Move everything to the bench and measure its height above the foil. Use your v for the 6 cm mark to calculate the new range. Mark that spot on the foil. Then let go.
+G Sample data, table 0.75 m, fall time 0.391 s | Release height (cm) ; Range R (m) ; v (m/s) | 3 ; 0.23 ; 0.59 | 6 ; 0.33 ; 0.84 | 9 ; 0.40 ; 1.02
+Q In the sample the bench is 0.45 m high. Predict the range from the 6 cm mark. | t = √(0.90 m ÷ 9.80 m/s²) = 0.303 s, and 0.84 m/s × 0.303 s = 0.25 m.
+N Within 3 cm of the prediction is good. Not tried by hand.
+== 3.4 Solve problems: two motions, one clock
+B Split the velocity first. Find the time from the up-down motion.
+P A marble rolls off a table 0.800 m high. How long does it fall, in s? (3SF) | 0.404 | √(1.60 ÷ 9.80) s is about 0.404 s | round((1.6/9.8)**.5,3)
+P It left at 1.50 m/s. How far from the table does it land, in m? (3SF) | 0.606 | 1.50 m/s × 0.4041 s is about 0.606 m | round(1.5*(1.6/9.8)**.5,3)
+P Water leaves a hose on the ground at 12.0 m/s, at 35.0°. What is the upward part of its velocity, in m/s? (3SF) | 6.88 | 12.0 m/s × sin 35.0° is about 6.88 m/s | round(12*(1j**(35/90)).imag,2)
+P How high does it rise, in m? (3SF) | 2.42 | 6.883² ÷ 19.6 m is about 2.42 m | round((12*(1j**(35/90)).imag)**2/19.6,2)
+P How far from the hose does it land on level ground, in m? (3SF) | 13.8 | R = v₀² sin 2θ ÷ g: 144 × sin 70.0° ÷ 9.80 m is about 13.8 m | round(144*(1j**(70/90)).imag/9.8,1)
+P A delivery drone flies level at 20.0 m/s, 30.0 m up, and lets go of a parcel of seed. How far ahead does it land, in m? (3SF) | 49.5 | t = √(60.0 ÷ 9.80) s = 2.474 s, and 20.0 m/s × 2.474 s is about 49.5 m | round(20*(60/9.8)**.5,1)
+P A level jet of water leaves a pipe 1.20 m up and lands 3.50 m away. How fast did it leave, in m/s? (3SF) | 7.07 | t = 0.4949 s, and 3.50 m ÷ 0.4949 s is about 7.07 m/s | round(3.5/(2.4/9.8)**.5,2)
+P Emeka's sprinkler stands on the ground at one end of a bed 50 m long and throws water at 14.0 m/s and 45.0°. What does pipe for the dry part cost, at ₦650 per m? | ₦19,500 | Range: 196 ÷ 9.80 = 20. Pipe: 30 m, and 30 × 650 = 19,500 | (50-196/9.8)*650
+Q Think for ten minutes: a basketball leaves the hand at 52.0°. The ring is 4.20 m away and 0.950 m higher than the hand. Find the speed it needs. | From x: t = x ÷ (v cos θ). Put it into y: y = x tan θ − gx² ÷ (2v² cos² θ). So v² = gx² ÷ (2 cos² θ × (x tan θ − y)). Top: 9.80 × 17.64 = 172.9. Bottom: 2 × 0.3790 × (5.376 − 0.950) = 3.355. Then v² = 51.5 m²/s² and v = 7.18 m/s.
+== 3.5 Report and quiz: week 3
+B A prediction is made before the marble falls.
+T Report on the marble in 200 to 300 words: how you found v, your prediction with units, and where it really landed. Would a heavier marble change the result?
+Z What stays constant for a projectile without air? | Its sideways velocity | Its speed | Its height | Its upward velocity | Nothing pushes it sideways.
+Z One ball is dropped just as another rolls off the same table. Which lands first? | Neither | The dropped one | The rolled one | The heavier one | The falls are the same.
+Z Without air, which angle gives the longest range? | 45° | 30° | 60° | 90° | sin 2θ is largest there.
+Z Which other angle gives the same range as 25°? | 65° | 50° | 45° | 75° | The two angles add to 90°.
+Z You double the launch speed. What is the new range? | 4 times as long | 2 times as long | The same | 8 times as long | R goes as v².
+Z What was wrong in Tartaglia's first theory? | The shape of the path | The angle of 45° | The size of the cannon | The use of geometry | He used lines and a circle.
+Z Why must the ramp end flat on the table? | So the marble leaves level | So the marble stops | To make it spin less | To make it louder | Then its upward velocity is zero.
+Z A ball leaves at 10 m/s, 30° above level ground. How fast is it at the top? | 8.7 m/s | 0 m/s | 5.0 m/s | 10 m/s | 10 m/s × cos 30°.
+Z A faster launch from the same level table changes what? | The range | The fall time | The acceleration | The height | Time depends on height only.
+Z Review: a car stops from 30 m/s at 5 m/s². How far does it go? | 90 m | 6 m | 150 m | 180 m | 900 ÷ 10 = 90.
+== 4.1 Newton's laws
+B We asked how things move. Now we ask why.
+L First law | In Isaac Newton's words, "Every body perseveres in its state of rest, or of uniform motion in a right line, unless it is compelled to change that state by forces impressed thereon." (A right line is a straight line.)
+L Second law | The net force equals mass times acceleration: ΣF = ma. Σ means “the sum of”. It is a vector law, so use it once for x and once for y.
+L Third law | "To every action there is always opposed an equal reaction". If A pushes B, B pushes A just as hard the other way. The two forces act on different bodies, so they never cancel each other.
+L The free-body diagram | 1. Draw one body as a dot. 2. Draw an arrow for each force that acts on it: weight mg down; a normal force N out from each surface; tension T along each rope, always a pull; any push; friction along the surface. 3. Do not draw forces that it puts on others, and do not draw “ma”. 4. Choose axes and write ΣFₓ = maₓ and ΣFᵧ = maᵧ.
+X A 60.0 kg woman stands on a scale in an elevator that speeds up at 1.50 m/s² going up. What does the scale show? | Forces on her: N up, mg down | N − mg = ma, so N = m(g + a) | N = 60.0 kg × 11.3 m/s² | 678 N, though her weight is 588 N
+W normal force = the push of a surface, at a right angle to it
+W tension = the pull of a stretched rope
+Q Is N the third-law partner of her weight? | No. Both act on her. The partner of her weight is the pull of her body up on the earth. The partner of N is the push of her feet down on the scale.
+D Draw free-body diagrams for a lamp on a cord, a book pushed along a table, and a ball in the air. (Lamp: T up, mg down. Book: N up, mg down, push forward, friction back. Ball: only mg.)
+C OpenStax: normal force, tension and other forces | https://openstax.org/books/college-physics-2e/pages/4-5-normal-tension-and-other-examples-of-forces
+== 4.2 A true story: a push that stays
+B Let go of a stone, and it flies on. What keeps it going?
+L The old answer | Aristotle taught that a moving thing needs a mover touching it all the time. So the air must push the stone. In grade 8 you met John Philoponus, who said no: the hand gives the stone something of its own.
+L A doctor's thought | Ibn Sina (980 to 1037), whom Europe called Avicenna, was a Persian doctor and thinker. The push given to a stone, he said, would not die away by itself. Only resistance, such as air, wears it down. In empty space the stone would never stop. To him that seemed absurd, so he held that empty space cannot exist.
+L A teacher in Paris | In the 1300s John Buridan called the push impetus. A faster body with more matter has more of it, and it lasts until something acts against it. Historians still ask how much he had from Ibn Sina.
+L Newton's turn | After Galileo and Descartes, Newton made the new idea a law. Steady motion needs no cause. Only a change of motion does. Our spacecraft coast today through the empty space that Ibn Sina could not believe in.
+L The lesson | A careful thinker followed his reasoning to a strange place and turned back. Later others went on.
+Q How is impetus different from Newton's idea? | Impetus is something inside the stone that keeps it moving. For Newton nothing is needed to keep it moving. A force is needed only to change its velocity.
+C MacTutor, University of St Andrews: Ibn Sina | https://mathshistory.st-andrews.ac.uk/Biographies/Avicenna/
+C NASA Glenn: Newton's laws of motion | https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/
+N For adults: Aydın Sayılı, “Ibn Sina and Buridan on the Motion of the Projectile”, and https://plato.stanford.edu/entries/buridan/ (long, with an old scandal).
+== 4.3 Do the experiment: when two are weaker than one
+B "A threefold cord is not quickly broken" (Ecclesiastes 4:12). But does sharing a load always make it lighter? You need two equal long rubber bands, a paper clip, a small bottle with a loop of string, water, a kitchen scale, a ruler, paper, goggles and a helper.
+B Safety: Wear goggles, because a rubber band can snap. Never open the bands wider than 120°. Keep your feet clear of the bottle. Use no more than 300 g. If anyone is allergic to latex, use the sample data.
+D Calibrate. Put in water until bottle, string and clip together have a mass of 100 g. Hang them from one band and measure the length of the band. Repeat for 150, 200, 250 and 300 g. Check the second band. If they differ by more than 5 mm, try another pair.
+D Draw the calibration graph: force in newtons (mass in kg × 9.80 m/s²) against length.
+D On a large sheet on a wall draw three V shapes with 0°, 60° and 120° between the lines, each with the same slant left and right.
+D Hook both bands on the clip, with the 300 g bottle below. Hold the upper ends so that the bands lie over the lines. The helper measures each band. Read the tension from your graph.
+G Sample data for a load of 0.300 kg (2.94 N) | Angle between bands ; Length of each (cm) ; Tension read (N) ; Tension predicted (N) | 0° ; 10.6 ; 1.5 ; 1.47 | 60° ; 11.0 ; 1.7 ; 1.70 | 120° ; 13.9 ; 2.9 ; 2.94
+Q Draw the free-body diagram of the clip and derive the prediction. | Three forces: T up to the left, T up to the right, and the weight W down. Let φ be the angle of each band from the vertical. The sideways parts cancel. Upward: 2T cos φ = W, so T = W ÷ (2 cos φ). At 120° between the bands, φ = 60° and cos φ = ½, so T = W.
+Q Do not try this, only think: could you pull the bands into one straight level line? | No. Then cos φ = 0, and T would have to be endless. Every loaded cable sags.
+N The bands of the sample were, at 100, 150, 200, 250 and 300 g: 9.9, 10.6, 11.5, 12.6 and 14.0 cm. An error of 10% is fine. Not tried by hand.
+== 4.4 Solve problems: one body at a time
+B Draw the free-body diagram before you write a number.
+P What net force gives a 1,200 kg car an acceleration of 2.50 m/s², in N? | 3,000 | 1,200 × 2.50 = 3,000 | 1200*2.5
+P Two forces act on a 4.00 kg cart: 9.00 N east and 12.0 N north. What is the size of its acceleration, in m/s²? | 3.75 | Net force: 15.0 N. Then 15.0 ÷ 4.00 = 3.75 | 15/4
+P A 60.0 kg man rides an elevator that speeds up at 2.00 m/s² going down. What does the scale show, in N? | 468 | mg − N = ma, so N = 60.0 kg × 7.80 m/s² = 468 N | 60*7.8
+P A 5.00 kg sign hangs still from two ropes, each 30.0° above the horizontal. What is the tension in each, in N? | 49.0 | 2T sin 30.0° = 49.0 N, so T = 49.0 N | 5*9.8/2/.5
+P A 3.00 kg box is pulled by 20.0 N on smooth ice. A string behind it pulls a 2.00 kg box. What is the tension in the string, in N? | 8.00 | Both: 20.0 N ÷ 5.00 kg = 4.00 m/s². Second box: 2.00 kg × 4.00 m/s² = 8.00 N | 20/5*2
+P A 4.00 kg cart on a smooth table is tied by a string over a pulley to a hanging mass of 1.00 kg. What is the acceleration, in m/s²? | 1.96 | The hanging weight drives both: 9.80 N ÷ 5.00 kg = 1.96 m/s² | 9.8/5
+P What is the tension in that string, in N? | 7.84 | On the cart: 4.00 × 1.96 = 7.84 | 4*1.96
+P Sade must lift 240 kg of sand. Her rope is safe up to 600 N, and the winch starts each lift at 2.20 m/s². Each lift costs ₦350. What is the least cost? | ₦1,750 | At most 600 N ÷ 12.0 m/s² = 50.0 kg in a lift. That makes 5 lifts, and 5 × 350 = 1,750 | -(-240//50)*350
+Q Think for ten minutes: Newton wrote of a horse drawing a stone on a rope. The stone draws the horse back just as hard. How can they ever start? The horse is 500 kg and the stone 100 kg. The ground pushes the horse forward with 900 N, and friction holds the stone back with 300 N. Find a and T, and explain the puzzle. | The two pulls act on different bodies. Horse: 900 N − T = 500 kg × a. Stone: T − 300 N = 100 kg × a. Add: 600 N = 600 kg × a, so a = 1.00 m/s² and T = 400 N. The horse starts because it pushes the ground back and the ground pushes it forward.
+== 4.5 Report and quiz: week 4
+B One body, one diagram, one law.
+T Report on the two bands in 200 to 300 words: calibration graph, a described free-body diagram of the clip, and your tensions beside the predicted ones. Why should a clothesline not be pulled quite straight?
+Z A puck slides at steady velocity on perfect ice. What is the net force? | Zero | Forward | Equal to its weight | Backward | No acceleration, no net force.
+Z You push a wall with 80 N. How hard does it push you? | 80 N | 0 N | Less than 80 N | More than 80 N | Third law.
+Z Which force acts on a ball in flight, without air? | Its weight only | The hand's push | Weight and the hand's push | None at the top | The hand no longer touches it.
+Z An elevator slows down while going up. What does a scale show? | Less than your weight | More than your weight | Exactly your weight | Zero | The acceleration points down.
+Z Two ropes hold a lamp. They are moved farther apart. What does the tension do? | It grows | It shrinks | It stays | It vanishes | Only the upward parts hold the lamp.
+Z A 2 kg and a 3 kg block are pushed together by 10 N on ice. What is the acceleration? | 2 m/s² | 5 m/s² | 3.3 m/s² | 50 m/s² | 10 N ÷ 5 kg.
+Z What did Ibn Sina say wears down the push in a stone? | Resistance | Time alone | The hand | The sky | By itself it would last.
+Z Why do action and reaction not cancel? | They act on different bodies | One is always weaker | One comes later | They point the same way | Only forces on one body add.
+Z What is true of the normal force? | It is at a right angle to the surface | It always equals mg | It pulls along a rope | It needs motion | In an elevator it is not mg.
+Z Review: a stone falls from rest for 2.00 s. How far does it fall? | 19.6 m | 9.80 m | 39.2 m | 4.90 m | 4.90 × 4.00 = 19.6.
+== 5.1 Friction and slopes
+B "When I said, My foot slippeth; thy mercy, O LORD, held me up" (Psalm 94:18). What holds a foot on a hill?
+L Two kinds | Static friction acts when surfaces do not slide. It grows to match the push, up to a limit: fₛ ≤ μₛN. Kinetic friction acts when they slide: fₖ = μₖN. The number μ (mu) has no unit, and μₖ is usually smaller.
+L Not always mg | N is the push between the surfaces. It equals mg only on level ground with no other up or down force.
+L Turn the axes | On a slope, let x point down the slope and y out of it. The weight has two parts: mg sin θ down the slope and mg cos θ into the slope.
+G Free-body diagram of a box sliding down | Force ; Direction ; Size | Weight, part 1 ; down the slope ; mg sin θ | Weight, part 2 ; into the slope ; mg cos θ | Normal force ; out of the slope ; N = mg cos θ | Friction ; up the slope ; μₖN
+L Sliding | ma = mg sin θ − μₖmg cos θ. The mass cancels: a = g(sin θ − μₖ cos θ).
+L Just before sliding | Tilt slowly. At the angle where the box starts, mg sin θ = μₛmg cos θ. So μₛ = tan θ.
+X A crate slides down a 30.0° ramp with μₖ = 0.200. Find a. | sin 30.0° = 0.500 and cos 30.0° = 0.866 | a = 9.80 m/s² × (0.500 − 0.173) | 3.20 m/s² down the ramp
+W coefficient of friction = friction divided by the normal force
+Q A 10 kg box rests on a floor with μₛ = 0.50. You push it with 20 N, and it stays. How large is the friction? | 20 N, just enough to balance you. The 49 N from μₛN is only the limit.
+C OpenStax: friction | https://openstax.org/books/college-physics-2e/pages/5-1-friction
+== 5.2 A true story: the notes someone called irrelevant
+B A museum in London has a notebook that you could hide in your hand. It is only 92 mm by 63 mm.
+L A famous page | On one page Leonardo da Vinci drew an old woman, with a line about beauty that does not last. In the 1920s the museum's director called the marks below it “irrelevant notes and diagrams in red chalk”.
+L Another reader | In 2016 Ian Hutchings, a professor of engineering at Cambridge, printed his study of the marks. The little red figures show rows of blocks pulled by a weight that hangs over a pulley.
+L What they say | Beside them, in mirror writing, stands the law: double the weight, double the effort. The page is from about 1493. Leonardo also knew that the size of the touching face makes no difference.
+L Twenty years of use | Leonardo went on to use his rule for axles, screws and pulleys. He often took friction as one quarter of the weight.
+L Lost and found | He did not print it. Two hundred years later Guillaume Amontons in France found the same laws without knowing of him, and they carry Amontons's name.
+L The lesson | Before you call a thing irrelevant, ask someone who knows another subject.
+Q Why did Amontons get the credit? | He published. Leonardo's notes were private, and others could not build on them.
+C University of Cambridge: Leonardo and the laws of friction | https://www.cam.ac.uk/research/news/study-reveals-leonardo-da-vincis-irrelevant-scribbles-mark-the-spot-where-he-first-recorded-the-laws
+== 5.3 Do the experiment: the angle that lets go
+B Find both coefficients with a tilted board. You need a smooth board at least 1.2 m long, a small cardboard box, 500 g of rice in a bag, tape, a tape measure, a cushion, a firm chair, a phone and a helper.
+B Safety: Set the lower end of the board against a wall, so that it cannot slip, and put the cushion there. The helper holds the raised end the whole time. Keep fingers from under the board.
+D Mark the board 1.00 m from its lower end. The height h of that mark above the floor gives sin θ = h ÷ 1.00 m.
+D Part 1. Set the empty box on the board. Raise the board slowly until the box just starts. Hold it, and measure h. Do it five times. Then tape the rice inside the box and do it again.
+D Part 2. Prop the board firmly so that h = 0.60 m. Mark a start line and an end line 0.80 m apart. Film the box as it slides from rest between them, five times. Count frames to get t.
+D Find a = 2d ÷ t². Then use sin θ = 0.600 and cos θ = 0.800 to find μₖ.
+G Sample data, part 1 | Box ; h when it starts (m) ; θ ; μₛ | Empty ; 0.43 ; 25.5° ; 0.48 | With rice ; 0.43 ; 25.5° ; 0.48
+Q In the sample of part 2, t = 0.71 s. Find μₖ. | a = 1.60 m ÷ (0.71 s)² = 3.17 m/s². From a = g(sin θ − μₖ cos θ), sin θ − μₖ cos θ is 3.17 ÷ 9.80, about 0.324. So μₖ = 0.276 ÷ 0.800, about 0.35.
+N Expect μₛ from 0.3 to 0.6, and μₖ a little less. If the box does not slide at 0.60 m, put smoother card under it. Not tried by hand.
+== 5.4 Solve problems: rough and tilted
+B Find N first, every time.
+P A 25.0 kg crate stands on a level floor with μₛ = 0.450. What sideways push just starts it, in N? (3SF) | 110 | N = 245 N, and 0.450 × 245 N is about 110 N | round(.45*245)
+P Now it slides, still pushed with 110 N, and μₖ = 0.300. What is its acceleration, in m/s²? | 1.46 | Net force: 110 − 73.5 = 36.5, and 36.5 ÷ 25.0 = 1.46 | (110-.3*245)/25
+P A 10.0 kg box lies on a 20.0° slope. What part of its weight points down the slope, in N? (3SF) | 33.5 | 98.0 N × sin 20.0° is about 33.5 N | round(98*(1j**(20/90)).imag,1)
+P What is the normal force on that box, in N? (3SF) | 92.1 | 98.0 N × cos 20.0° is about 92.1 N | round(98*(1j**(20/90)).real,1)
+P A block on a board starts to slide at 24.0°. What is μₛ? (3SF) | 0.445 | tan 24.0° is about 0.445 | round(__import__('math').tan(24/57.29578),3)
+P A sled slides down a 12.0° hill with μₖ = 0.0800. What is its acceleration, in m/s²? (3SF) | 1.27 | 9.80 m/s² × (0.2079 − 0.0782) is about 1.27 m/s² | round(9.8*((1j**(12/90)).imag-.08*(1j**(12/90)).real),2)
+P A car at 25.0 m/s locks its wheels on a dry road with μₖ = 0.700. How far does it slide, in m? (3SF) | 45.6 | a = 0.700g = 6.86 m/s². Then 625 ÷ 13.72 m is about 45.6 m | round(625/13.72,1)
+P Uche needs a 60.0 kg load pushed up a 15.0° ramp at steady speed, with μₖ = 0.200. Each helper pushes with up to 150 N along the ramp for ₦1,500. What must Uche pay? | ₦3,000 | 588 N × (0.2588 + 0.1932) is about 266 N. That needs 2 helpers, and 2 × 1,500 = 3,000 | -(-588*((1j**(15/90)).imag+.2*(1j**(15/90)).real)//150)*1500
+Q Think for ten minutes: a box of weight 200 N slides on a floor with μₖ = 0.400. You want to keep it moving with the smallest force. Is it better to pull upward at an angle φ, to pull level, or to push downward at 20°? Derive the rule and compare 0°, 20° and 40°. | Pulling up at φ: N = W − F sin φ, and at steady speed F cos φ = μN. So F = μW ÷ (cos φ + μ sin φ). At 0°: 80.0 N. At 20°: 74.3 N. At 40°: 78.2 N. So a middle angle is best. (It is where tan φ = μ.) Pushing down at 20° changes the plus to a minus: 99.6 N. So pull a heavy box, do not push down on it.
+== 5.5 Report and quiz: week 5
+B Friction wears out our shoes, and without it we could not walk.
+T Report on the board in 200 to 300 words: your angles, both coefficients with one full calculation, and why the mass cancels.
+Z A book rests on a slope. Which way does friction act on it? | Up the slope | Down the slope | Straight up | Out of the slope | It stops the book from sliding.
+Z What is the part of the weight along a slope of angle θ? | mg sin θ | mg cos θ | mg tan θ | mg | On level ground it must be zero.
+Z You push a heavy box with 30 N, and it does not move. How large is the friction? | 30 N | μₛN | Zero | More than 30 N | Static friction matches the push.
+Z A box slides at steady speed down a board at 20°. What is μₖ? | tan 20° | sin 20° | cos 20° | 20 ÷ 90 | The two forces balance.
+Z You double the mass of a box that slides down a ramp. What about its acceleration? | It stays the same | It doubles | It halves | It is zero | The mass cancels.
+Z You pull a sled over level ice by a rope slanting upward. How large is N? | Less than mg | More than mg | Equal to mg | Always zero | Part of the pull lifts.
+Z What did the red notes of Leonardo show? | Friction grows with weight | Friction grows with area | Ice has no friction | Weight grows with speed | Double weight, double friction.
+Z Which is usually larger for two surfaces? | μₛ | μₖ | They are always equal | Neither has a value | Starting is harder than sliding.
+Z On a 30° slope without friction, what is the acceleration? | 4.90 m/s² | 9.80 m/s² | 8.49 m/s² | 3.27 m/s² | 9.80 × sin 30°.
+Z Review: a 50 kg girl rides an elevator up at a steady 2 m/s. What does a scale show? | 490 N | 590 N | 390 N | 100 N | No acceleration, so N = mg.
+== 6.1 Circular motion
+B When David faced Goliath, he "took thence a stone, and slang it" (1 Samuel 17:49). Let go, and the stone flies off along a straight line. While it circles, something must bend its path.
+L Steady speed, changing velocity | On a circle of radius r at steady speed v, the velocity turns. So there is an acceleration, though the speed stays the same.
+L How large? | In a short time t the body moves vt along the circle. The radius and the velocity arrow turn through the same small angle. The two thin triangles have the same shape: change in v ÷ v = vt ÷ r. So change in v ÷ t = v² ÷ r.
+L The result | a = v² ÷ r, and it points to the center. If one turn takes the period T, then v = 2πr ÷ T.
+L The net force | ΣF = mv² ÷ r, toward the center. This centripetal force is no new kind of force. It is a job that a real force does: tension for a stone on a string, friction for a car in a bend, gravity for the moon. Never draw it as an extra arrow.
+L Nothing pulls outward | In a turning car you feel thrown outward. In truth you go straight on, and the door comes to meet you.
+X A 1,000 kg car takes a level bend of radius 80.0 m at 20.0 m/s. What friction does it need? | a = v² ÷ r = 400 ÷ 80.0 = 5.00 | f = 1,000 kg × 5.00 m/s² | 5,000 N toward the center
+W centripetal = toward the center
+W period = the time for one full turn
+Q You swing past the lowest point of a swing. Is the push of the seat larger or smaller than your weight? | Larger. The net force must point up, to the center: N − mg = mv² ÷ r.
+C OpenStax: centripetal force | https://openstax.org/books/college-physics-2e/pages/6-3-centripetal-force
+== 6.2 A true story: a letter that asked the right question
+B In grade 7 you heard that Robert Hooke and Isaac Newton quarreled. Why?
+L The letter | Hooke ran the experiments of the Royal Society. In 1679 he wrote to Newton: think of a planet's path as a straight motion along the tangent and a pull toward the central body, put together.
+L Why it mattered | Many people then spoke of a push outward. Hooke saw it differently: the planet needs nothing to carry it forward. It only needs a pull inward that keeps bending its line.
+L A guess | He also supposed that the pull grows weaker with the square of the distance. But he could not prove what path would follow.
+L The proof | Newton could. A few years later he showed that the ellipses Kepler had found need just such a pull. When Hooke claimed a share, Newton removed his name from many places in the Principia.
+L The lesson | Hooke's question and Newton's proof both deserved thanks. "Render therefore to all their dues" (Romans 13:7).
+W tangent = a straight line that touches a curve at one point and goes the way the curve goes there
+Q The pull on a planet stops at once. What path does it take? | A straight line along the tangent, at the speed it had.
+C MacTutor, University of St Andrews: Robert Hooke | https://mathshistory.st-andrews.ac.uk/Biographies/Hooke/
+== 6.3 Do the experiment: a pendulum that draws circles
+B You need 2.5 m of strong thread, a small soft bag with about 50 g of rice, a firm hook at the top of a wide door frame, a large sheet of paper, a stopwatch and an adult.
+B Safety: An adult fixes the thread, and takes it down right after the lab, because hanging thread is a danger to small children. Let no one walk through the door. Keep the swing slow. Do not whirl anything by hand.
+D Hang the bag just above the paper on the floor. Measure L from the hook to the middle of the bag, about 1.90 m.
+D Mark the point right under the bag. Around it draw circles of radius 0.15 m, 0.20 m and 0.25 m.
+D Pull the bag out over the first circle and give it a gentle sideways push, so that it follows the line. Practice.
+D Time 10 turns. The circle shrinks slowly, so use the middle of the first and last radius. Do it three times for each circle.
+D For each find T, and then a = 4π²r ÷ T². (This is v² ÷ r with v = 2πr ÷ T.)
+G Sample data, L = 1.90 m | r (m) ; T (s) ; a from T (m/s²) ; a from forces (m/s²) | 0.15 ; 2.78 ; 0.77 ; 0.78 | 0.20 ; 2.74 ; 1.05 ; 1.04 | 0.25 ; 2.77 ; 1.29 ; 1.30
+Q The last column comes only from forces. Derive it. | The bag feels the tension S and its weight. Let θ be the angle of the thread from the vertical. Up: S cos θ = mg. Toward the center: S sin θ = ma. Divide: a = g tan θ. Here tan θ = r ÷ h, and h = √(L² − r²). For r = 0.25 m, h = 1.88 m and a = 1.30 m/s².
+N Expect the two columns to agree within 5% to 10%. If the path becomes a long oval, stop and begin again with a softer push. Not tried by hand.
+== 6.4 Solve problems: around the bend
+B Ask first: which real force points to the center? Round only at the end.
+P A child sits 2.50 m from the center of a merry-go-round that turns once in 5.00 s. How fast does the child move, in m/s? (3SF) | 3.14 | 2π × 2.50 m ÷ 5.00 s is about 3.14 m/s | round(3.14159,2)
+P What is the child's acceleration, in m/s²? (3SF) | 3.95 | 3.142² ÷ 2.50 is about 3.95 | round(3.14159**2/2.5,2)
+P An 1,100 kg car takes a bend of radius 50.0 m at 12.0 m/s. What friction force does it need, in N? (3SF) | 3,170 | mv² ÷ r: 1,100 × 144 ÷ 50 = 3,168, or about 3,170 N | round(1100*144/50,-1)
+P What is the smallest μₛ that will do? (3SF) | 0.294 | v² ÷ (rg): 144 ÷ 490 is about 0.294 | round(144/490,3)
+P In rain μₛ falls to 0.250. What is the greatest safe speed in that bend, in m/s? (3SF) | 11.1 | √(0.250 × 490) m/s is about 11.1 m/s | round((.25*490)**.5,1)
+P A bus goes over the round top of a hill of radius 40.0 m at 14.0 m/s. What is the push of the seat on a 50.0 kg passenger, in N? | 245 | mg − N = mv² ÷ r, so N = 490 N − 245 N = 245 N | 490-50*196/40
+P A toy car runs around the inside of an upright loop of radius 0.150 m. What is the least speed at the top that keeps it on the track, in m/s? (3SF) | 1.21 | Then weight alone does the job: mg = mv² ÷ r. √(9.80 × 0.150) m/s is about 1.21 m/s | round((9.8*.15)**.5,2)
+P Bisi's ride has a radius of 3.00 m and an acceleration of 1.50 m/s². One ride is 20 turns, and changing riders takes 60 s. How much do the full rides of one hour bring in, at ₦500 each? | ₦7,500 | v = 2.121 m/s, and T is about 8.886 s. Each ride takes about 238 s, so 15 fit, and 15 × 500 = 7,500 | 3600//(20*2*3.14159*2**.5+60)*500
+Q Think for ten minutes: engineers tilt a road in a bend, so that a car needs no friction at all. Find the rule for the angle. How steep must a bend of radius 120 m be for 25.0 m/s? What happens to a slower car? | Only N and mg act. N leans by θ from the vertical, toward the center. Up: N cos θ = mg. Toward the center: N sin θ = mv² ÷ r. Divide: tan θ = v² ÷ (rg) = 625 ÷ 1,176, and θ = 28.0°. The mass cancels. A slower car needs less inward force than the tilt gives, so it tends to slide down toward the inside. Friction up the slope must hold it.
+== 6.5 Report and quiz: week 6
+B The door did not hit you. You kept going straight, as the first law says.
+T Report on the circling pendulum in 200 to 300 words: your table, a in both ways, and the percent difference. Why is “centripetal force” not an arrow of its own?
+Z A stone circles at steady speed. Which way does its acceleration point? | To the center | Forward along the path | Away from the center | It has none | The velocity turns inward.
+Z You double the speed in a bend. How much friction do you need? | 4 times as much | 2 times as much | The same | Half as much | It goes as v².
+Z The string of a circling ball breaks. Which way does the ball go? | Straight along the tangent | Straight outward | A wider circle | A spiral | First law.
+Z What does the job of the centripetal force for a car in a level bend? | Friction | The engine's push | The normal force | Its weight | The road pushes the tires sideways.
+Z Why does the seat push less at a hilltop? | The net force points down | Gravity is weaker | Your mass is less | The bus slows down | The center is below you.
+Z What did Hooke ask Newton to combine? | A straight motion and an inward pull | An outward push and a spin | Two circles | Light and gravity | We still see orbits so.
+Z A wheel of radius 0.5 m turns twice in each second. How fast does its rim move? | 6.3 m/s | 3.1 m/s | 1.0 m/s | 12.6 m/s | 2π × 0.5 m ÷ 0.5 s.
+Z Two children ride a merry-go-round, at 1 m and at 2 m from the center. Whose acceleration is greater? | The one at 2 m | The one at 1 m | Neither | Both are zero | Same T, and a = 4π²r ÷ T².
+Z What is always true at steady speed on a circle? | The net force is not zero | The net force is zero | The velocity is constant | The force points outward | The path keeps bending.
+Z Review: a block just slides at 35°. What is μₛ? | 0.70 | 0.57 | 0.82 | 0.35 | tan 35° is about 0.70.
+== 7.1 Gravitation
+B "Thus saith the LORD, which giveth the sun for a light by day, and the ordinances of the moon and of the stars for a light by night" (Jeremiah 31:35). An ordinance is a fixed rule.
+L The law | Every two masses attract: F = GMm ÷ r², where r is measured from center to center. G = 6.674 × 10⁻¹¹ N·m²/kg². In grade 8 you met Henry Cavendish, whose lead balls give us G.
+L Where g comes from | A stone of mass m at the surface feels GMm ÷ r² = mg. So g = GM ÷ r². The stone's own mass cancels, and all stones fall alike.
+L Orbits | If gravity alone bends a path into a circle, GMm ÷ r² = mv² ÷ r. So v = √(GM ÷ r). Farther out means slower.
+L Kepler's rule | Put v = 2πr ÷ T into it: T² = 4π²r³ ÷ (GM). So r³ ÷ T² is the same for everything that circles one body. Kepler found this from tables. Newton explained it.
+X Test the law on the moon. It is 3.84 × 10⁸ m away, about 60 earth radii, and goes around in 27.3 days. | Prediction: 60² = 3,600 times weaker than at the ground. 9.80 m/s² ÷ 3,600 = 0.00272 m/s² | Measurement: T = 2.36 × 10⁶ s, and a = 4π²r ÷ T² = 0.00272 m/s² | They agree
+L Newton's view | He wrote at the end of the Principia, "This most beautiful system of the sun, planets, and comets, could only proceed from the counsel and dominion of an intelligent and powerful Being." Of the cause of gravity he said plainly, "I have not been able to discover the cause", and "I frame no hypotheses".
+Q Are astronauts in orbit weightless because gravity is gone? | No. At 400 km, g is still 8.69 m/s². They and their ship are falling together, so no floor pushes on them.
+C PhET: gravity and orbits | https://phet.colorado.edu/en/simulations/gravity-and-orbits
+== 7.2 A true story: the stars that would not slow down
+B Mercury races and Neptune crawls. Surely the stars at the edge of a galaxy crawl too?
+L The astronomer | Vera Rubin, a mother of four, took up a quiet question that few people studied: how do the outer stars of a galaxy move?
+L The instrument | In 1965 she joined a laboratory in Washington. Her colleague Kent Ford had built a device that caught faint light about ten times better than a plain photographic plate. Small shifts in the color of the light give the speed.
+L Ruined, and glad | In December 1967 they took their first picture of light from the Andromeda galaxy, in a freezing dome. A helpful guest washed the glass plate in hot water, and the picture slid off. Rubin was still overjoyed. The method worked.
+L The flat line | By 1970 they had speeds for 67 regions. The outer ones did not slow down. The line on the graph stayed almost flat. Later they found the same in many galaxies.
+L What does it mean? | If v = √(GM ÷ r) is right, there must be far more mass out there than we can see. We call it dark matter. No one yet knows what it is. A few scientists ask whether the law needs a change.
+L The lesson | She trusted the plates more than her expectation.
+Q Why should outer stars be slower, if most of the mass sits in the bright middle? | With M nearly the same and r larger, √(GM ÷ r) is smaller.
+C Rubin Observatory: who was Vera Rubin? | https://rubinobservatory.org/about/vera-rubin
+C Physics Today: Vera Rubin tells it herself | https://physicstoday.aip.org/opinion/seeing-dark-matter-in-the-andromeda-galaxy
+N These articles speak of millions of light years: a measure of distance.
+== 7.3 Study the data: weigh a planet with its moons
+B No lab at home can weigh Jupiter. Its four large moons can. These are NASA's figures.
+G The four large moons of Jupiter | Moon ; Orbit radius r (10⁸ m) ; Period (days) ; Period T (10⁵ s) | Io ; 4.218 ; 1.769 ; 1.529 | Europa ; 6.711 ; 3.551 ; 3.068 | Ganymede ; 10.704 ; 7.155 ; 6.182 | Callisto ; 18.827 ; 16.689 ; 14.419
+D For each moon work out T² and r³ to four figures.
+D Graph r³ (up) against T² (along). Draw the best straight line through zero. Find its slope.
+D Then use the slope: r³ ÷ T² = GM ÷ 4π², so M = 4π² × slope ÷ G.
+G Check your work | Moon ; T² (10¹⁰ s²) ; r³ (10²⁴ m³) ; r³ ÷ T² (10¹⁵ m³/s²) | Io ; 2.338 ; 75.04 ; 3.21 | Europa ; 9.413 ; 302.2 ; 3.21 | Ganymede ; 38.22 ; 1226 ; 3.21 | Callisto ; 207.9 ; 6673 ; 3.21
+Q What is the mass of Jupiter? | M = 39.48 × 3.21 × 10¹⁵ m³/s² ÷ 6.674 × 10⁻¹¹ N·m²/kg² = 1.90 × 10²⁷ kg. NASA gives 1.898 × 10²⁷ kg.
+Q A small inner moon, Amalthea, circles at 1.814 × 10⁸ m. Predict its period. | T² = r³ ÷ slope = 1.860 × 10⁹ s², so T = 4.31 × 10⁴ s, or 12.0 hours. NASA gives 11.96 hours.
+C NASA: fact sheet on the moons of Jupiter | https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html
+N On a clear night, binoculars held very still show up to four of these moons as dots beside Jupiter. Never point them at the sun.
+== 7.4 Solve problems: one law for apples and moons
+B Use G = 6.674 × 10⁻¹¹ N·m²/kg². For the earth GM = 3.986 × 10¹⁴ m³/s², and the radius is 6.371 × 10⁶ m.
+P Two students of 50.0 kg each have their centers 1.00 m apart. How hard do they attract each other? Answer: ___ × 10⁻⁷ N. (3SF) | 1.67 | 6.674 × 10⁻¹¹ × 2,500 is about 1.67 × 10⁻⁷ | round(6.674*.25,2)
+P The moon has a mass of 7.346 × 10²² kg and a radius of 1.737 × 10⁶ m. What is g there, in m/s²? (3SF) | 1.62 | GM ÷ r² = 4.903 × 10¹² ÷ 3.017 × 10¹², or about 1.62 | round(6.674*.7346/1.737**2,2)
+P A space station is 400 km above the ground. How far is it from the earth's center? Answer: ___ × 10⁶ m. | 6.771 | 6.371 + 0.400 = 6.771 | 6.371+.4
+P How fast must it go to stay in orbit, in km/s? (3SF) | 7.67 | √(GM ÷ r) is about 7,673 m/s | round((398.6/6.771)**.5,2)
+P How long does one orbit take, in minutes? (3SF) | 92.4 | 2πr ÷ v is about 5,545 s, or 92.4 min | round(2*3.14159*6771/(398.6/6.771)**.5/60,1)
+P A satellite that seems to stand still over the equator has T = 86,164 s. What is its orbit radius? Answer: ___ × 10⁷ m. (3SF) | 4.22 | r³ = GMT² ÷ 4π² = 7.496 × 10²² m³, and the cube root is about 4.22 × 10⁷ m | round((398600*86164**2/39.4784)**(1/3)/10000,2)
+P A planet has twice the mass and twice the radius of the earth. What is g there, in m/s²? | 4.90 | 2 ÷ 2² = 0.5, and 0.5 × 9.80 m/s² = 4.90 m/s² | 9.8*2/4
+P Ifeoma builds a model where 1 cm stands for 1,000 km. She bends wire into that orbit, r = 42.2 cm. Round its length to 0.01 m. What does it cost at ₦400 per m? | ₦1,060 | 2π × 42.2 cm is about 2.65 m, and 2.65 × 400 = 1,060 | round(2*3.14159*.422,2)*400
+Q Think for ten minutes: in a certain galaxy, stars at r = 3.0 × 10²⁰ m move at 225 km/s, and stars at 6.0 × 10²⁰ m also move at 225 km/s. Only the mass inside an orbit counts. Find that mass for each orbit. What speed would you expect at the second place, if no mass lay between? | M = v²r ÷ G. First: (2.25 × 10⁵)² × 3.0 × 10²⁰ ÷ 6.674 × 10⁻¹¹ kg, about 2.3 × 10⁴¹ kg. Second: twice as much, 4.6 × 10⁴¹ kg. With no mass between, v would go as 1 ÷ √r: 225 ÷ √2, about 159 km/s. So the dim region between the two orbits must hold as much mass as the whole inner part.
+== 7.5 Report and quiz: week 7
+B Small moons can tell the weight of a giant.
+T Report on Jupiter in 200 to 300 words: your table, graph, slope with units, and the mass. How would the same method give the mass of the sun?
+Z You go to 3 times the distance from the earth's center. How strong is its pull? | 1/9 as strong | 1/3 as strong | 1/6 as strong | It is zero | Divide by 3².
+Z The earth pulls you with 600 N. How hard do you pull the earth? | 600 N | 0 N | Far less than 600 N | Far more than 600 N | Third law.
+Z Why do all stones fall with the same g? | Their own mass cancels | They have equal weights | Air holds them alike | G changes with mass | mg = GMm ÷ r².
+Z Two satellites circle the earth. Which is faster? | The one closer in | The one farther out | The heavier one | They are equally fast | v = √(GM ÷ r).
+Z What must be the same for all moons of one planet? | r³ ÷ T² | r ÷ T | r² ÷ T³ | v | That is Kepler's rule.
+Z What surprised Vera Rubin about the outer stars? | They were as fast as inner ones | They stood still | They moved in straight lines | They were slower than expected | The graph stayed flat.
+Z What must we know of Callisto to find Jupiter's mass? | Orbit radius and period | Mass and period | Color and size | Mass and radius | The moon's mass cancels.
+Z What did Newton say about the cause of gravity? | He had not discovered it | It was magnetism | It was the air | He would keep it secret | He framed no hypotheses.
+Z Why do astronauts in orbit float? | They fall with their ship | There is no gravity | They have no mass | The air holds them | Nothing pushes up on them.
+Z Review: a car takes a bend of radius 40 m at 20 m/s. What is its acceleration? | 10 m/s² | 0.5 m/s² | 2 m/s² | 80 m/s² | 400 ÷ 40 = 10.
+== 8.1 Motion lab: plan it
+B Seven weeks, one lab. Now use graphs, forces and Newton's laws on something that our rules left out: the air.
+G The term on one page | Week ; The big idea ; A rule | 1 ; Split every vector ; Aₓ = A cos θ | 2 ; Slopes and areas ; x = v₀t + ½at² | 3 ; Two motions, one clock ; R = v₀² sin 2θ ÷ g | 4 ; One body, all its forces ; ΣF = ma | 5 ; Tilt the axes ; a = g(sin θ − μₖ cos θ) | 6 ; The net force points inward ; a = v² ÷ r | 7 ; One law for earth and sky ; F = GMm ÷ r²
+L Drag | Air pushes against a moving body. This drag grows with speed. A dropped paper cup speeds up until the drag equals the weight. Then the net force is zero, and the cup falls at a steady terminal speed.
+L The question | How does drag depend on speed? Model 1 says drag = kv. Model 2 says drag = kv².
+L A clever trick | Stack n equal coffee filters. The shape stays the same, but the weight is n times as large. At terminal speed drag = n × mg. So v for each n shows how drag depends on v.
+D Predict. One filter falls at 1 m/s. How fast do four fall? (Model 1: 4 m/s. Model 2: 2 m/s.)
+D Which graph is a straight line in each model? (Model 1: v against n. Model 2: v² against n.)
+W terminal speed = the steady speed of a falling body when drag equals its weight
+Q Draw the free-body diagram of a filter just after release, and at terminal speed. | Just after: mg down and almost no drag. At terminal speed: mg down and equal drag up, so a = 0.
+C OpenStax: drag forces | https://openstax.org/books/college-physics-2e/pages/5-2-drag-forces
+== 8.2 A true story: five seconds in a hole in Ohio
+B How do you study a flame without weight, and without leaving the earth? Let it fall.
+L The shaft | At NASA's Glenn Research Center in Cleveland, Ohio, a shaft goes 155 m into the ground. In it stands a steel tube 142 m tall. The Zero Gravity Research Facility has worked there since 1966.
+L Take away the air | Air would hold a falling capsule back. So pumps work for about an hour, until almost no air is left.
+L The drop | A special bolt breaks. The capsule, with a mass of up to 1,130 kg, falls freely for 132 m. Inside, everything falls together. For 5.18 s a flame has no up or down and can burn as a small round ball.
+L The stop | At the bottom it goes about 50.5 m/s. Tiny plastic beads stop it in about 4.6 m. At its hardest the stop reaches 65 times g.
+L The lesson | The best experiment often takes everything away except the question.
+X Check NASA's numbers with week 2. | Fall: ½gt² = ½ × 9.80 × 5.18² m, about 131 m | Speed: gt = 50.8 m/s | They fit NASA's 132 m and 50.5 m/s
+C NASA Glenn: Zero Gravity Research Facility | https://www.nasa.gov/centers-and-facilities/glenn/zero-gravity-research-facility/
+== 8.3 Motion lab: race the air
+B You need 6 basket-shaped paper coffee filters (or large paper cupcake cases) of one kind, a tape measure, tape, a phone with slow-motion video, and a helper. Shut the windows.
+B Safety: Stand on the floor and hold the filters as high as your arm reaches. Do not climb.
+D Mark the wall at 1.00 m above the floor, and at the release, about 2 m. The first meter lets the filters reach terminal speed. Time only the last 1.00 m.
+D Drop one filter, flat side down, about 30 cm from the wall. Film it from 2 m away. Count frames from the 1.00 m mark to the floor. Do it five times, and leave out a drop that tips over.
+D Repeat with stacks of 2, 3, 4 and 6, pushed close together.
+D For each n find v = 1.00 m ÷ t, and v². Draw two graphs: v against n, and v² against n.
+G Sample data | n ; Time for 1.00 m (s) ; v (m/s) ; v² (m²/s²) | 1 ; 1.04 ; 0.96 ; 0.92 | 2 ; 0.75 ; 1.33 ; 1.78 | 3 ; 0.60 ; 1.67 ; 2.78 | 4 ; 0.53 ; 1.89 ; 3.56 | 6 ; 0.44 ; 2.27 ; 5.17
+Q Which model fits the sample? | Model 2. v² ÷ n is 0.92, 0.89, 0.93, 0.89 and 0.86, almost constant. But v ÷ n falls from 0.96 to 0.38. So drag grows as v².
+N Speeds depend on the filter: 0.7 to 1.2 m/s for one is normal. With a stopwatch, time the whole fall and use only n = 1, 2 and 3. Not tried by hand.
+== 8.4 Solve problems: ten from the whole term
+B First name the week of each.
+P Two forces act on a kite: 6.00 N east and 2.50 N north. What is the size of the total, in N? | 6.50 | √(36.0 + 6.25) N = 6.50 N | abs(6+2.5j)
+P A stone falls into a well for 3.00 s before it reaches the water. How far down is the water, in m? | 44.1 | ½gt² = 4.90 × 9.00 m = 44.1 m | 4.9*9
+P A train at 30.0 m/s stops in 450 m. How large is its deceleration, in m/s²? | 1.00 | v² ÷ 2x: 900 ÷ 900 = 1 | 900/900
+P Water leaves a level pipe at 8.00 m/s, 19.6 m above a lake. How far out does it land, in m? | 16.0 | t = √(39.2 ÷ 9.80) s = 2.00 s, and 8.00 m/s × 2.00 s = 16.0 m | 8*(39.2/9.8)**.5
+P A 5.00 kg box is pulled level with 30.0 N against 12.0 N of friction. What is its acceleration, in m/s²? | 3.60 | 18.0 N ÷ 5.00 kg = 3.60 m/s² | (30-12)/5
+P A cart rolls freely down a smooth 25.0° slope. What is its acceleration, in m/s²? (3SF) | 4.14 | 9.80 m/s² × sin 25.0° is about 4.14 m/s² | round(9.8*(1j**(25/90)).imag,2)
+P A crate slides at steady speed down a ramp of 18.0°. What is μₖ? (3SF) | 0.325 | tan 18.0° is about 0.325 | round(__import__('math').tan(18/57.29578),3)
+P A 0.500 kg ball on a string circles on smooth ice at 2.00 m/s, with radius 0.800 m. What is the tension, in N? | 2.50 | mv² ÷ r = 2.00 ÷ 0.800 N = 2.50 N | 2/.8
+P At what distance from the earth's center is g equal to 2.45 m/s²? Answer: ___ × 10⁶ m, with the earth's radius 6.371 × 10⁶ m. (3SF) | 12.7 | 9.80 ÷ 2.45 = 4, so the distance is 2 radii | round(2*6.371,1)
+P Halima sews parachutes. A 20.0 kg box lands safely with 8.00 m² of cloth. Drag grows with the area. At ₦1,500 per m², what does cloth for a 45.0 kg box cost, for the same speed? | ₦27,000 | The weight is 2.25 times as large, so the area is 18 m², and 18 × 1,500 = 27,000 | 8*45/20*1500
+Q Think for ten minutes: does NASA's capsule really need the vacuum? For such a body in air, drag = ½CρAv². Take C = 0.80, air density ρ = 1.2 kg/m³, area A = 0.79 m² and mass 1,130 kg. Check the units. Find the drag at 50.8 m/s, compare it with the weight, and say what an experiment inside would feel. | Units: kg/m³ × m² × m²/s² = kg·m/s², a newton. Drag: ½ × 0.80 × 1.2 × 0.79 × 50.8² N, about 979 N. Weight: 11,074 N. Drag is about 9% of the weight. The capsule would fall with less than g, while the experiment inside wants to fall at g. So the floor would press on it with about 0.09 of its weight. NASA asks for less than 0.00001 of it.
+== 8.5 Report and term test
+B "Every man's work shall be made manifest" (1 Corinthians 3:13). Close your notes, and work honestly.
+T Write a full lab report of 350 to 500 words: question, both models with predictions, method, data, two graphs, conclusion and the largest error. Say so if you used the sample data.
+Z A 13 N force has an x part of 12 N. How large is its y part? | 5 N | 1 N | 25 N | 6 N | 169 − 144 = 25, and √25 = 5.
+Z v falls evenly from 6 m/s to 0 in 4 s. What is the displacement? | 12 m | 24 m | 1.5 m | 6 m | The area of a triangle.
+Z A ball rises at 60°. What is its acceleration, without air? | 9.80 m/s² down | 9.80 m/s² along its path | 4.90 m/s² down | Zero | Only gravity acts.
+Z A 10 kg bucket is lifted at 1.20 m/s². What is the tension in the rope? | 110 N | 98 N | 86 N | 12 N | 10 × (9.80 + 1.20) = 110.
+Z A box rests on a 25° slope. How large is the friction on it? | mg sin 25° | μₛmg cos 25° | mg cos 25° | Zero | It matches the pull down the slope.
+Z You take a bend at half the speed. How much friction? | 1/4 as much | 1/2 as much | The same | Twice as much | It goes as v².
+Z A moon has 4 times the orbit radius of another. How long is its period? | 8 times as long | 4 times as long | 16 times as long | 2 times as long | T² goes as r³, and √64 = 8.
+Z Drag goes as v². How fast do nine stacked filters fall, compared with one? | 3 times | 9 times | 81 times | The same | √9 = 3.
+Z In NASA's drop tube, why does the experiment float? | It and its capsule fall alike | Gravity cannot reach it | The vacuum lifts it | It is too light | Nothing presses on it.
+Z Review: in week 1, which error could Méchain not remove by repeating? | A systematic one | A random one | A rounding one | A spelling one | It pushes every reading the same way.
