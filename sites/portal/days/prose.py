@@ -3,7 +3,7 @@
 #   1656 Apology, 1657 Crito, 1497 Republic, 1672 Gorgias: Plato, translated by Benjamin Jowett
 #   2808 Cicero, On Friendship, translated by E. S. Shuckburgh | 15877 Thoughts of Marcus Aurelius, translated by George Long (1862)
 # python3 prose.py <folder with those .txt files>      This is a selection for readers of 14 and 15.
-# Every cut inside a paragraph is marked " . . . ". A line with only ". . ." means that whole paragraphs are left out there. No word is added or changed, except one printing slip in Marcus 11, 18 ("nattering", read "flattering").
+# Every cut inside a paragraph is marked " . . . ". A line with only ". . ." means that whole paragraphs are left out there. No word is added or changed, except one printing slip in Marcus 11, 18 ("nattering", read "flattering", as in the copy of the same translation at classics.mit.edu).
 # Taken out without a mark: footnotes and their numbers or letters, section numbers, and marks for doubtful text. Added: the names of the speakers where the book gives none, and the book and section of Marcus Aurelius.
 # Left out on purpose: sexual matters, torture, the worst of the plague, and lines that speak of death as better than life. The lessons say so.
 import re,json,sys,os
@@ -93,8 +93,7 @@ if __name__=='__main__':main()
 2456:753-758 || Afterwards from fear ~ by the Lacedemonians.
 2456:760-764 || This path of which we speak ~ narrowest part. || In this part of the mountain ~ their own offer. || by this time the Barbarians were close upon them. These, ~ in order for battle. || for an oracle had been given ~ it ran thus:
 2456:768-772 || Of these the Thebans ~ as hostages; but || The commander of these was ~ Diadromes. || for thus it had been enjoined ~ and the ascent. || Moreover of the Persians there fell ~ his only child. || now this hillock is ~ for Leonidas.
-2456:774
-2456:776-777
+2456:774-777
 2456:781 || , suffering extremely
 2456:783
 = The funeral speech, first half (Thucydides, Book 2)
@@ -117,14 +116,14 @@ if __name__=='__main__':main()
 = The gadfly (Plato, Apology)
 1656:91-98 || (or if not that ~ prosecuted at all) || There is Crito, who ~ forgotten—I will make way for him.
 = The verdict and the last words (Plato, Apology)
-1656:99-111 || and I think that such are ~ no better than women. || And I may say, I think, ~ thousand drachmae. || Reflecting that I was really ~ all his actions. || For I am in want, ~ in the Prytaneum is the just return. || And why should I live in prison ~ and cannot pay. || I suppose that these things ~ they are well. || You are my friends, and I should ~ happened to me. || Now if you suppose that there is no consciousness ~ only a single night. || Nay, if this be true, let me die again and again. || But I see clearly ~ gave no sign.
+1656:99-111 || and I think that such are ~ no better than women. || And I may say, I think, ~ thousand drachmae. || Reflecting that I was really ~ all his actions. || For I am in want, ~ in the Prytaneum is the just return. || And why should I live in prison ~ and cannot pay. || I suppose that these things ~ they are well. || You are my friends, and I should ~ happened to me. || Now if you suppose that there is no consciousness ~ only a single night. || Nay, if this be true, let me die again and again. || What do I take to be ~ to evil and not to good. || But I see clearly ~ gave no sign.
 = Before dawn in the prison (Plato, Crito)
 1657:20-52
 = Never do wrong in return (Plato, Crito)
 1657:53-70 || Shall I return to your old argument ~ allowed by me or disallowed.
 1657:75-106 || And will life be worth having, ~ depraved by injustice?
 = The Laws speak (Plato, Crito)
-1657:107-119 || Your father married your mother by our aid and begat you. || None, I should reply. ~ Right, I should reply. || and here in this city ~ of your satisfaction. || set off with ludicrous ~ manner is of runaways;
+1657:107-119 || Your father married your mother by our aid and begat you. || None, I should reply. ~ Right, I should reply. || and here in this city ~ of your satisfaction. || set off with ludicrous ~ manner is of runaways; || and is existence worth having on these terms?
 = The ring of Gyges (Plato, Republic, Book 2)
 1497:909-914 || he seduced the queen, and with her help || or go into houses and lie with any one at his pleasure,
 = The cave (Plato, Republic, Book 7)

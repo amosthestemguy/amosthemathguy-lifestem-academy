@@ -1,12 +1,12 @@
-# Makes tragedy.js, chosen parts of four Greek tragedies and of Aristotle's Poetics, for readers of 14 and 15. All the translations are in the public domain.
+# Makes tragedy.js, chosen parts of five Greek tragedies and of Aristotle's Poetics, for readers of 14 and 15. All the translations are in the public domain.
 # python3 tragedy.py 31.txt 8714.txt 8604.txt 1974.txt    (plain text files from Project Gutenberg)
 #   31 Oedipus the King and Antigone, by Sophocles, translated by F. Storr (1912)    8714 The Persians, by Aeschylus, translated by E. D. A. Morshead
 #   8604 The House of Atreus (Agamemnon and The Furies), by Aeschylus, translated by E. D. A. Morshead    1974 The Poetics, by Aristotle, translated by S. H. Butcher
 # Every cut inside a speech is marked " . . . ". A line with only ". . ." means that whole speeches are left out there. No word is added.
-# Left out on purpose: the way each suicide is done, the blinding, talk of the marriage of Oedipus beyond the plain fact, the worst battle wounds, and speeches that make death look sweet. The lessons say so.
-# Taken off: the labels (Str. 1), (Ant. 1), the two footnote numbers and the lines under single words. FIX mends slips of the Gutenberg typing of Storr; each was checked against the printed book (archive.org, sophoclesstor01sophuoft).
+# Left out on purpose: the way each suicide is done, the blinding, talk of the marriage of Oedipus beyond the plain fact, the worst battle wounds, and lines that wish for death. The lessons say so.
+# Taken off: the labels (Str. 1), (Ant. 1), the two footnote numbers and the lines under single words. FIX mends slips of the Gutenberg typing of Storr; each was checked against scans of the printed books at archive.org (sophoclesstor01sophuoft, sophocleswitheng01soph; houseofatreusbei00aesciala; suppliantmaidens00aesc; poeticsofaristo00aris).
 import re,json,sys
-FIX='''_Ye_are_bound_to_tell_=Ye are bound to tell|_The_King,_ye_cannot_hide_it;=The King, ye cannot hide it;|the due of Heaven\n=the due of Heaven.\n|the spear-point\n  well.=the spear-point well.|all wert\n  held!=all wert held!|Them will I chose=Them will I choose|found1=found|thine.2=thine.|If men to man and guards to guard them tail.=If men to man and guards to guard them fail.|But one escape, who=But one escaped, who|wind bird’s=wild bird’s|wouldst thou goad me on?=or wouldst thou goad me on?|unwitting in thy shame=unwitting of thy shame|striken=stricken|shall henceforward endless=shall see henceforward endless|I know not thou wouldst=I knew not thou wouldst|prolong the span of life=prolong my span of life|What’s mean’st=What mean’st|If so he thou knowest=He says so, thou knowest|unjust suspicious=unjust suspicions|were thou wast=ere thou wast|Mehtinks=Methinks|higher claim that thou=higher claim than thou|not true son=no true son|be not bade plain=be not made plain|Then let I no more=Then let it no more|death lights out darkness=death lights our darkness|I trove abroad=I throve abroad|Is the same of whom=Is he the same of whom|the herdsman who we=the herdsman whom we|thou mast then=thou must then|What didst thou give it then=Why didst thou give it then|incestuously, triply=incestuous, triply|he who must abhorred=he who most abhorred|I have bee proved=I have been proved|bold wooers who=bold wooer who|With the it rests=With thee it rests|I know ’twas so, and=I knew ’twas so, and|ever dawn upon=ever dawned upon|To earthy from=To earth from|great Area=great Ares|festal should=festal shout|righted one again=righted once again|flight thought=flight of thought|kept he fellow=kept his fellow|Does thou plead=Dost thou plead|Bring forth the older=Bring forth the other|Where they not gagged=Were they not gagged|terror, Manifold=terror. Manifold|good and evil fare alive=good and evil fare alike|the dead if thou must=the dead if love thou must|flits about never=flits about on never|Learning may fixed=Learning my fixed|loving goverance=loving governance|But small and great=Both small and great|yield to title=yield no tittle|have dulled wits=have dulled my wits|And deemed not=And deem not|father’s guild=father’s guilt|Religion has her chains=Religion has her claims|From with these=For with these|all more miserable=all most miserable|Why tidings=What tidings|if I promise gain=if it promise gain|Like anchors=Like archers|are leagues to=are leagued to|craven’s vaulted=cavern’s vaulted|His past endure=Ills past endure|turn I know now;=turn I know not;'''
+FIX='''_Ye_are_bound_to_tell_=Ye are bound to tell|_The_King,_ye_cannot_hide_it;=The King, ye cannot hide it;|the due of Heaven\n=the due of Heaven.\n|the spear-point\n  well.=the spear-point well.|all wert\n  held!=all wert held!|Them will I chose=Them will I choose|found1=found|thine.2=thine.|If men to man and guards to guard them tail.=If men to man and guards to guard them fail.|But one escape, who=But one escaped, who|wind bird’s=wild bird’s|wouldst thou goad me on?=or wouldst thou goad me on?|unwitting in thy shame=unwitting of thy shame|striken=stricken|shall henceforward endless=shall see henceforward endless|I know not thou wouldst=I knew not thou wouldst|prolong the span of life=prolong my span of life|What’s mean’st=What mean’st|If so he thou knowest=If so he says thou knowest|unjust suspicious=unjust suspicions|were thou wast=ere thou wast|Mehtinks=Methinks|higher claim that thou=higher claim than thou|not true son=no true son|be not bade plain=be not made plain|Then let I no more=Then let it no more|death lights out darkness=death lights our darkness|I trove abroad=I throve abroad|Is the same of whom=Is he the same of whom|the herdsman who we=the herdsman whom we|thou mast then=thou must then|What didst thou give it then=Why didst thou give it then|incestuously, triply=incestuous, triply|he who must abhorred=he who most abhorred|I have bee proved=I have been proved|bold wooers who=bold wooer who|With the it rests=With thee it rests|I know ’twas so, and=I knew ’twas so, and|ever dawn upon=ever dawned upon|To earthy from=To earth from|great Area=great Ares|festal should=festal shout|righted one again=righted once again|flight thought=flight of thought|kept he fellow=kept his fellow|Does thou plead=Dost thou plead|Bring forth the older=Bring forth the other|Where they not gagged=Were they not gagged|terror, Manifold=terror. Manifold|good and evil fare alive=good and evil fare alike|the dead if thou must=the dead if love thou must|flits about never=flits about on never|Learning may fixed=Learning my fixed|loving goverance=loving governance|But small and great=Both small and great|yield to title=yield no tittle|have dulled wits=have dulled my wits|And deemed not=And deem not|father’s guild=father’s guilt|Religion has her chains=Religion has her claims|From with these=For with these|all more miserable=all most miserable|Why tidings=What tidings|if I promise gain=if it promise gain|Like anchors=Like archers|are leagues to=are leagued to|craven’s vaulted=cavern’s vaulted|His past endure=Ills past endure|turn I know now;=turn I know not;|pray thee, but not stubborn=pray thee, be not stubborn|A home distant=A home far distant|And alien midst=An alien midst|Does claim me too=Dost claim me too|Yea, and it is that proves=Yea, this it is that proves|Apollo, friend, Apollo=Apollo, friends, Apollo|rise once more\n\nThe great=rise once more\nThe great'''
 FIX=[x.split('=') for x in FIX.split('|')]
 NAMES='OEDIPUS|PRIEST|CREON|CHORUS|TEIRESIAS|JOCASTA|MESSENGER|HERDSMAN|SECOND MESSENGER|ANTIGONE|ISMENE|GUARD|HAEMON|EURYDICE|ATOSSA|GHOST OF DARIUS|XERXES|ATHENA|ORESTES|OSESTES|APOLLO|CLYTEMNESTRA|_A Watchman_|A HERALD'
 def play(f,a,b,fix=()):
@@ -50,7 +50,7 @@ P:39-46 || And hacked and hewed ~ dying men, || No beach nor reef ~ corpses stre
 P:62-65
 P:67-77 || who didst couch with me of old
 P:93-104 || Over the folk a Mede ~ set for this. || So deep shall lie ~ Plataea’s field!
-P:109-112
+P:109-112 || Oh God! I would ~ Fate’s command!
 P:132-141
 P:148-151
 P:189
@@ -67,7 +67,7 @@ F:44-47
 F:51-56
 F:59-60
 F:67-72 || Where camped of old ~ even Ares’ Hill.
-F:84-91 || For me no mother ~ of her home; and
+F:84-91 || or strangling cords. || For me no mother ~ of her home; and
 F:92 || + O Pallas, light and safety ~ I wandered;
 F:93-94 || + Woe on you, younger gods! ~ heavily my wrath || + Venom of vengeance ~ As I have suffered;
 F:101-111
@@ -116,7 +116,7 @@ A:208-217 || and from the thigh ~ thigh bones bare. || Gorged with ~ human gore.
 A:218
 A:235-247
 = The end of the house of Creon (Antigone)
-A:249-262 || , gnawn and mauled, || I saw the maiden ~ halls of Death:
+A:249-262 || for a life ~ living death. || , gnawn and mauled, || I saw the maiden ~ halls of Death:
 A:263-271
 A:272-276
 A:278-279 || Beside the altar ~ but erst
@@ -148,7 +148,7 @@ def poetics(f):
     return out
 def load(a):
     o,p,f,b=a
-    return {'O':play(o,('Suppliants of all ages',1),'FOOTNOTES',FIX),'A':play(o,('\nANTIGONE\n\n',2),None,FIX),'P':play(p,('  Away unto the Grecian',1),'THE SEVEN AGAINST THEBES\n',FIX),'F':play(f,('The scene changes to Athens',1),None,FIX),'G':play(f,('_A Watchman_',1),'THE LIBATION-BEARERS'),'T':poetics(b)}
+    return {'O':play(o,('Suppliants of all ages',1),'FOOTNOTES',FIX),'A':play(o,('\nANTIGONE\n\n',2),None,FIX),'P':play(p,('  Away unto the Grecian',1),'THE SEVEN AGAINST THEBES\n',FIX),'F':play(f,('The scene changes to Athens',1),None,FIX),'G':play(f,('_A Watchman_',1),'THE LIBATION-BEARERS',FIX),'T':poetics(b)}
 def find(p,c):
     x,_,y=c.partition(' ~ ');g=lambda z:r'\s+'.join(map(re.escape,z.split()))
     m=re.search(g(x),p)
@@ -182,7 +182,7 @@ def main(P):
             for c in cuts:
                 m=find(p,c)
                 if m:used.add(c);p=dots(p[:m[0]],p[m[1]:])
-            p='\n'.join(re.sub(r' {2,}',' ',y).strip() for y in p.split('\n'));p=re.sub(r'(?:\. \. \.\s+){2,}','. . .\n',p);p=re.sub(r'\. \. \. ([,;:!?”’])',r'. . .\1',p)
+            p='\n'.join(re.sub(r' {2,}',' ',y).strip() for y in p.split('\n'));p=re.sub(r'(?<!\S)\. \. \.(?:\s+\. \. \.)+(?!\S)','. . .',p);p=re.sub(r'\. \. \. ([,;:!?”’])',r'. . .\1',p)
             q=p.split('\n\n')
             for j,y in enumerate(q):
                 v=0 if stage or k=='T' else 1
