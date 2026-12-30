@@ -1,17 +1,17 @@
-# Makes romance.js, chosen parts of five medieval romances and songs, from Project Gutenberg plain texts, all in the public domain in the United States:
+# Makes romance.js, chosen parts of five medieval romances and songs, all in the public domain in the United States. All but the Cid are Project Gutenberg plain texts:
 #   14019 The Song of Roland, translated by John O'Hagan (1880; this text is the Harvard Classics reprint of 1910)
-#   6088 The Lay of the Cid, translated by R. Selden Rose and Leonard Bacon (University of California Press, 1919)
+#   cu31924026395719 The Poem of the Cid, translated partly into verse and partly into prose by John Ormsby (1879), scanned text from archive.org/details/cu31924026395719. The poem is also called The Lay of the Cid.
 #   831 Yvain, from Four Arthurian Romances by Chretien de Troyes, translated by W. W. Comfort (1914)
 #   66084 Sir Gawain and the Green Knight, retold in modern prose by Jessie L. Weston (London: David Nutt, 1898)
 #   1251 and 1252 Le Morte d'Arthur, volumes 1 and 2, by Sir Thomas Malory (Caxton's text of 1485, spelling modernized)
 # python3 romance.py <folder with those .txt files>      This is a selection for readers of 15 and 16.
 # Every cut inside a paragraph is marked " . . . ". A line with only ". . ." means that lines or whole paragraphs are left out there. No word is added or changed, except the printing slips listed in SLIPS.
+# The scan of the Cid has many reading errors (sasking for asking). They are put right in CIDFIX, word by word; doubtful places were compared with a second scan. Lost accents are put back (Doña, Muñoz). Ormsby prints speech in single quotation marks, and so do we. NOTES lists his footnotes, which are taken out.
 # Taken out without a mark: footnotes and their numbers, verse numbers, stanza numbers and chapter headings. Very long paragraphs of Yvain and Malory are divided, so that they are easier to read on a screen.
 # Left out on purpose: the worst wounds, torture and executions; insults to Muslims and to Jews that are not needed for the story; the beating of the Cid's daughters; a sneer at preachers in Yvain; the bedroom scenes in Gawain, except words about honor and courtesy;
 # Lancelot's love affair with the queen; lines that make death look better than life. The lessons say so where it matters.
 import re,json,sys,os
-SLIPS={'14019':[("Chistians'","Christians'")],'6088':[('danghters','daughters'),('that he cloth for them','that he doth for them'),('that we re so','that were so'),('Aengalvon','Avengalvón'),('AIvar','Alvar'),('what e \'er','whate\'er'),('henchmen ~ What','henchmen? What'),
-  ('over thee Jalón','over the Jalón'),('heheld','beheld'),("righteous,''",'righteous,"'),("'Yea' or 'Nay'!',","'Yea' or 'Nay'!\""),('two court have','two courts have'),('"Thou wretch','Thou wretch'),('God, what a noble vassal, an he had a worthy lord.','God, what a noble vassal, an he had a worthy lord."')],
+SLIPS={'14019':[("Chistians'","Christians'")],
   '831':[('one of those." said my lord Gawain','one of those," said my lord Gawain'),('blows you have I struck','blows you have struck')],
   '66084':[('“Gramercy!” quote Gawain','“Gramercy!” quoth Gawain')],'1251':[('should fail you Sir, said','should fail you. Sir, said')],'1252':[]}
 def text(n):
@@ -24,7 +24,7 @@ def paras(n):
     t=RAW[n];t=t[t.index('*** START'):t.index('*** END')]
     return [re.sub(r'\s+',' ',x).strip() for x in re.split(r'\n\s*\n',t) if x.strip()]
 P={n:paras(n) for n in ('831','66084','1251','1252')}
-L={n:RAW[n].split('\n') for n in ('14019','6088')}
+L={n:RAW[n].split('\n') for n in ('14019',)}
 def quotes(p):      # straight quotation marks become curly ones, and -- becomes a dash
     p=p.replace('_','');p=re.sub(r' ?-- ?','—',p)
     p=re.sub(r'(^|[\s(—“‘])"(?=\S)',r'\1“',p);p=p.replace('"','”')
@@ -42,6 +42,194 @@ def pieces(p,big=170):      # divides a very long paragraph after a full stop wh
         else:cur=(cur+' '+s).strip()
         o+=s.count('“')-s.count('”')
     return out+[cur]
+# --- The Cid: from the scan to clean lines. In NOTES and in CIDFIX "/" is the end of a line.
+def cid():
+    T=[re.sub(r'\s+',' ',l).strip() for l in open(os.path.join(sys.argv[1],'cu31924026395719.txt'),encoding='utf-8')];T=[l for l in T if l]
+    T=T[next(i for i,l in enumerate(T) if l.startswith('With tearful eyes he turned')):]
+    T=[l for l in T if not re.fullmatch(HEADS,l)];t='\n'.join(T)
+    for x in NOTES.split('\n'):
+        a,b=x.split(' ~ ');i=t.index(a);j=t.index(b,i)+len(b);t=t[:i]+t[j:].lstrip('\n')
+    t=re.sub(r'\n +','\n',re.sub(' +',' ',re.sub(r'[\\/|^■•\[\]*]','',t)))
+    for x in CIDFIX.split('\n'):
+        a,b=x.replace('/','\n').split('=',1);assert a in t,('CIDFIX not used',a);t=t.replace(a,b)
+    return t
+HEADS=r"""[-\W\dIiosTAZt]{0,7}T?[AZH]?[AZi:HE]{0,3}:? ?(?:CID|OID)\W*[ .\-\dIiom/l&^¥t]{0,6}|[A-Z] ?\d?|\W+"""
+NOTES='''' Bivar, now a small hamlet ~ claimed by the bringer of
+news. Alvar Fanez (or Fernandez) ~ taking of Almeria.
+■■ The Cid's town house ~ modern
+' The Glera is ~ river flows.
+' The monastery of San Pedro ~ Cid and Ximena.
+' Spinar de Can — probably ~ Old from New Castile.
+'. The chief river of Valencia ~ he helped to raise.
+' For Count Garcia Ordonez ~ from the very com
+' Literally, ' the web of my heart ~ del corazon.'
+' 'UnMoro latinadc' ~ found there now.
+^ ' The good Emperor ' was ~ from the railway station.
+' ' Crespo de Granon.' ~ individual.
+« ' Dumb Peter,'—' Pero Mudo.' ~ Mudo.'
+^ ' Lengua sin manos ~ fablar? '
+' As has been already said, this is an error ~ names of the envoys.
+' In several instances the lines ~ original.'''
+CIDFIX='''Bivar ' the crow=Bivar the crow
+Ruy Diaz=Ruy Díaz
+RuyDiaz=Ruy Díaz
+Alvar/Fanez=Alvar/Fáñez
+dismounted/-/and=dismounted/and
+Alvar Fanez=Alvar Fáñez
+Dona =Doña 
+Doiia =Doña 
+Dpfia =Doña 
+Garcfa=García
+Garcia=García
+Muiioz=Muñoz
+Ordonez ' was=Ordoñez was
+Pena Cadiella=Peña Cadiella
+goods,, his=goods, his
+- ' A worthy=' A worthy
+forfli=forth
+spurred,/date./=spurred,/
+stroke,- '=stroke; '
+he who grt_oii_the- sword- in -a/good hour=he who girt on the sword in a/good hour
+around him, pft3iea"Tiis~teht/there=around him, pitched his tent/there
+of ityhe rode=of it, he rode
+lost, fro-morrow=lost. To-morrow
+cavaUers=cavaliers
+sasking=asking
+weiitto San=went to San
+Pfedro=Pedro
+church, J=church,
+torn away./Even=torn away,/Even
+favpur=favour
+good hour bom=good hour born
+they holdj=they hold,
+the.loyal=the loyal
+'and had made=and had made
+the/loors=the/Moors
+to brmg=to bring
+' Be/f silent=' Be/silent
+he/(gave=he/gave
+from/jthe=from/the
+they/shou ld=they/should
+Carrion/sS3 between=Carrion/said between
+importance. _ It=importance. It
+led forth'/Babieca=led forth/Babieca
+and' fondly=and fondly
+jnto=into
+thte=the
+neath 'the=neath the
+neyer=never
+and/me/Toui/in=and/in
+to/tEeTJalace=to/the palace
+but/55und=but/found
+''Ye give=' Ye give
+strong and—swifiaQdraiment=strong and swift, and raiment
+Golada and Tizoij=Colada and Tizon
+knightly fashion."=knightly fashion.
+andTn=and in
+my heart.' Let=my heart. Let
+Huerta. ,=Huerta.
+these/( marriages=these/marriages
+given/fco=given/to
+by/Jolina=by/Molina
+the Salon, fiut=the Salon. But
+ybenga tagn=Abengalvon
+was'very=was very
+favour. Ladies=favour, Ladies
+to the heart'=to the heart.'
+if the infantes=if the Infantes
+so/I doing=so/doing
+forth/mSHrSan=forth/from San
+the/"" Count=the/Count
+the/others, irose to tjjeir=the/others, rose to their
+Grafion ' would=Grañon would
+would not/_nse=would not/rise
+triie=true
+that/.was=that/was
+yur=your
+demanc,=demand,
+hesir=hear
+roseto=rose to
+king>that=king, that
+dis-/. honoured=dishonoured
+of rhine=of mine
+ye./King=ye,/King
+sWprds=swords
+pummels- and=pummels and
+swords,,=swords,
+glory.? Then=glory.' Then
+feet., '=feet. '
+gold and/no THE CID./silver=gold and/silver
+iiiy=my
+alL=all.
+judges, . '=judges, '
+wiU=will
+Whydid=Why did
+and/spurs./And=and/spurs,/And
+beard,, and=beard, and
+gro'th=growth
+my pride j=my pride ;
+fii:fd=find
+'"Cid, let=' Cid, let
+spumed=spurned
+haeaning=meaning
+! Cid, first=' Cid, first
+n Cortes ever=In Cortes ever
+gfnce=since
+hand? 9=hand ?
+Again,""Ferran(io=Again, Ferrando
+f My Cid=My Cid
+near ; ,=near ;
+the cage I he=the cage ! he
+Ajid=And
+cUngs=clings
+to fight./The=to fight,/The
+of Aragon.' They=of Aragon. They
+Carapeador=Campeador
+silent/aadave ear=silent/and gave ear
+' I' ratify=' I ratify
+the 'field=the field
+chain-/pions three. ./=champions three./
+-But=But
+journeyed oh./=journeyed on,/
+in th6=in the
+lords 6f=lords of
+heravy=heavy
+there be.-=there be.
+scorn. ' ' ,=scorn.
+to speak' of=to speak of
+champion? of=champions of
+beard :' Thanks=beard : ' Thanks
+said Tie=said he
+/Of part or=/' Of part or
+free ; _=free ;
+Navar re=Navarre
+Ara gon=Aragon
+bOrn=born
+hath/' sped=hath/sped
+twain ; '=twain ;
+mondrchs=monarchs
+of/Spain=of Spain
+Uponthe=Upon the
+Estban ' next=Estéban next
+'Ca.t=the
+strongly-/barred=strongly/barred
+tiine. Dumb Peter, speak=time. Dumb Peter, speak
+to-our trail=to our trail'''
+def cquotes(p):
+    p=re.sub(r"(^|[\s—“])' ?(?=[A-Z\"“])",r'\1‘',p,flags=re.M);p=re.sub(r"(?<=\S) '(?=\s|$)","'",p,flags=re.M)
+    p=re.sub('‘"','‘“',p);p=re.sub(r'(^|\s)" ?(?=[A-Z])',r'\1“',p);p=re.sub(' ?"','”',p).replace("'",'’')
+    p=re.sub(r"(?<=[,;]’ )’(?=[a-z])|(?<=[a-z],)’(?= (?:wife|in the waste|and it will|who heaven))|(?<=said he, )’|(?<=[a-z], )’(?=(?:and|in|who|wife|it|there|are|where)\b)|(?<=he cried, )’",'‘',p)
+    p=re.sub(r' (?=[;:!?,.])','',p);p=re.sub(r' ?— ?','—',p);p=re.sub(r'‘ ','‘',re.sub(r',(?=‘ )',', ',p));return re.sub(' +$','',re.sub(' +',' ',p),flags=re.M)
+CID=cid()
+def passage(l):      # "OV a ~ b" is verse and "OP a ~ b" is prose, from words a to words b; cuts as in the other books
+    v=l[1]=='V';r,*cuts=l[3:].split(' || ');x,_,y=r.partition(' ~ ');f=lambda w:re.escape(w).replace(r'\ ',r'[ \n]')
+    i=re.search(f(x),CID);assert i,('from',x);j=re.compile(f(y)).search(CID,i.start());assert j,('to',y);p=CID[i.start():j.end()]
+    p=cquotes(re.sub(r'\n(?=[a-z])',' ',re.sub(r'(im|Cham|chain)-\n',r'\1',p)) if v else re.sub(r'(\w)- ?\n',r'\1',p).replace('\n',' '))
+    for c in cuts:
+        x,_,y=c.partition(' ~ ');k=p.index(x);e=p.index(y,k)+len(y)
+        p=p[:k].rstrip()+('\n. . .\n' if v and p[k-1]=='\n' else ' . . .\n' if p[e:e+1]=='\n' else ' . . . ')+p[e:].lstrip()
+    if p[-1] not in '.!?’”':p+=' . . .'       # the sentence goes on in the book
+    return [int(v),p.split('\n') if v else p]
 HEAD=re.compile(r'^\s*(?:[IVXLC]+\.?|[A-Z][A-Z’\' ]+|[* ]+)\s*$')
 # "= title" starts a part. "V6088 a ~ b" takes the lines of a poem from the next line that has the words a to the next line that has the words b. "831:313" takes a paragraph of that book. After ||, "a ~ b" is a piece to cut out, from words a to words b, both cut. After ++, "a ~ b" is a piece to keep, and all the rest of that paragraph is cut.
 CUT=open(__file__,encoding='utf-8').read().split("\n'''CUTS\n")[1].split("\n'''")[0]
@@ -50,6 +238,8 @@ def main():
     for l in CUT.split('\n'):
         if not l.strip():continue
         if l[:2]=='= ':n+=1;S[n]=[];N.append(l[2:]);last=None;continue
+        if l=='...':S[n].append([0,'. . .']);continue
+        if l[0]=='O':S[n].append(passage(l));continue
         if l[0]=='V':
             b,r=l[1:].split(' ',1);T=L[b];x,_,y=r.partition(' ~ ');y=y or x
             a=next((k for k in range(last or 0,len(T)) if x in T[k]),None);assert a is not None,('LINE not found',x)
@@ -61,8 +251,7 @@ def main():
                 if not t or HEAD.match(T[k]):
                     if cur:S[n].append([1,cur]);cur=[]
                     continue
-                if cur and b=='6088' and t[0].islower() and len(t.split())<4:cur[-1]+=' '+t
-                else:cur.append(t)
+                cur.append(t)
             if cur:S[n].append([1,cur])
             last=z+1
             continue
@@ -89,12 +278,12 @@ def main():
         for x in v:
             if x[0]==1:x[1]=quotes('\n'.join(x[1]))
     W=lambda x:re.findall(r'[a-zà-ÿæœ]+',x.lower())
-    raw=' | '.join(' '.join(W(re.sub(r'\[\d+\]','',v).replace('_',''))) for v in RAW.values())      # check: every piece between two marks is in a book, word for word
+    raw=' | '.join(' '.join(W(re.sub(r'\[\d+\]','',v).replace('_',''))) for v in [*RAW.values(),re.sub(r'(\w)- ?\n',r'\1',CID),re.sub(r'\n',' ',CID)])      # check: every piece between two marks is in a book, word for word
     for k,v in S.items():
         for x in v:
             for y in x[1].split('. . .'):assert ' '.join(W(y)) in raw,(k,y[:90])
             m=re.search(r'\b(naked|entrails|brain\w*|bowels|guts|mistress|bed|womb|dogs?|devils?|black|lemans?|swoon\w*|Hebrews?|dice|betting|lottery)\b|[_+\[\]"]',x[1]);m and print('LOOK',k,m[0],'|',x[1][max(0,m.start()-60):m.end()+50].replace('\n',' / '))
-    open('romance.js','w',encoding='utf-8').write('// Chosen parts of the Song of Roland, the Lay of the Cid, Yvain, Sir Gawain and Malory in public domain translations. Made by days/romance.py\nTEXTS.romance='+json.dumps(S,ensure_ascii=False,separators=(',',':'))+';\n')
+    open('romance.js','w',encoding='utf-8').write('// Chosen parts of the Song of Roland, the Poem of the Cid, Yvain, Sir Gawain and Malory in public domain translations. Made by days/romance.py\nTEXTS.romance='+json.dumps(S,ensure_ascii=False,separators=(',',':'))+';\n')
     c={k:sum(len(x[1].split()) for x in v if x[1]!='. . .') for k,v in S.items()};print(len(S),'parts,',sum(c.values()),'words')
     for k in S:print('# part',k,N[k-1],'|',c[k])
 if __name__=='__main__':main()
@@ -144,37 +333,41 @@ V14019 Let kin of his but say I lie, ~ "Well spoken," cry the Franks amain.
 V14019 Sir Pinabel stood before Karl in place, ~ But the Emperor said, "In bail to me
 V14019 Shall thirty of his kinsmen be; ~ "O God," saith Karl, "Thy judgment show."
 V14019 When the Emperor's justice was satisfied, ~ So ends the lay Turoldus sung.
-= The closed doors of Burgos (The Lay of the Cid)
-V6088 He turned and looked upon them, ~ Provender for a single day they dared not to him sell.
-= The farewell (The Lay of the Cid)
-V6088 Martin went back to Burgos but my lord ~ To the Abbey not a groatsworth of damage will I do.
-V6088 I leave two daughters with you, but little girls they be. ~ more."
-V6088 And the bells are rung for matins ~ And Thou didst rescue Daniel
-V6088 And now the prayer is over ~ The God who gave us spirits shall give us aid also."
-= A faithful friend (The Lay of the Cid)
-V6088 When those tidings the Morisco Avengalvón had heard, ~ They asked for but an hundred; ten score had he forby.
-V6088 And when Avengalvón was come, ~ Double will I repay it ere the third morning fall."
-V6088 And loyally Avengalvón the Moor has served ~ In the city of Valencia the news thereof they bore.
-= The lion gets loose (The Lay of the Cid)
-V6088 The Cid lay in Valencia with all his men beside; ~ Sore grieved at what befell them were the Heirs of Carrión.
-= The plot against Avengalvón (The Lay of the Cid)
-V6088 And now the Heirs of Carrión have fettled them to fare. ~ He returned unto Molína like a man of prudent heart.
-= The court at Toledo (The Lay of the Cid)
-V6088 The King has ta'en my lord Cid's hand: ~ In this station will I tarry here with these men of mine."
-V6088 For shame the Heirs of Carrión his gaze they could not meet. ~ "All of the claim is righteous," so the judges gave accord.
-V6088 The swords them let us give him, for so the suit is done; ~ From us no further justice for the Cid Campeador."
-V6088 "Thy favor, King Alfonso, our overlord art thou. ~ And his heart laughed within him, he was filled with all delight.
-V6088 My lord the Cid the Campeador unto his feet rose he; ~ On others' goods they borrow, for their own will not suffice
-= The third claim, and the end (The Lay of the Cid)
-V6088 "In what thing I affronted you, ye Heirs of Carrión say, ~ I gave to you my daughters, and besides great wealth and gear.
-V6088 Why took ye from Valencia
-V6088 Alone in Corpes Forest ye cast ~ Let the Court judge;
-V6088 Of kings' and emperors' daughters are we fit to win the hands; ~ Not worse therefor but better,
-V6088 To Per Vermudóz Roy Diaz my lord the Cid looked now: ~ Tongue without hands, the manhood to speak where gottest thou?
-V6088 For a wicked man and traitor thy person I arraign. ~ Whatever I have uttered shall then be known for true."
-V6088 Soon as the suit was finished to the court two horsemen came, ~ I will grant the thing this day:
-V6088 On Carrión's Heirs of knavery the three have put the brand, ~ May such a thing befall him,
-V6088 His beard their lord Roy Diaz hard in his hand has ta'en: ~ Here takes the book an end.
+= The closed doors of Burgos (The Poem of the Cid)
+OV With tearful eyes ~ King Alfonso's grace.
+OP And turning away he spurred ~ his men were refreshed.
+= The farewell (The Poem of the Cid)
+OP When the good Campeador ~ Cid Campeador from evil.
+OV The prayer was said ~ waste or on the wold.'
+...
+OV And thus an exile ~ Duero passed.
+= A faithful friend (The Poem of the Cid)
+OP Now was the beard ~ land that we have won.'
+...
+OP Minaya departed for Castile ~ Counts of Carrion.'
+...
+OP And Minaya and the ladies departed ~ for a prize so fair.
+= The lion gets loose (The Poem of the Cid)
+OP My Cid was in Valencia, with ~ grievously insulted.
+= The plot against Abengalvon (The Poem of the Cid)
+OP With this design they returned ~ towards Molina
+= The court at Toledo (The Poem of the Cid)
+OP On the fifth day ~ pains me to the heart.'
+...
+OP When morning came he said ~ no fear.'
+...
+OP Long was the beard ~ another matter. || But the Crespo ~ party of the Infantes of Carrion.
+= The third claim, and the end (The Poem of the Cid)
+OV ' So please your Grace ~ sword shall verify.' || treacherous curs? ~ girths and spurs, || To take the daughters ~ casting them aside— || You lie, Ferrando; ~ not of your shame. || We gathered round ~ none could tell him where.
+...
+OV Diego rose, and spoke ~ maintaining this, to fight.'
+...
+OV Then spoke the king : 'Enough ~ right.'
+OP But lo ! two cavaliers ~ engaged by challenge in the court.'
+...
+OV And from the field in honour ~ gave the victory.
+...
+OV But in the lands ~ story of my Cid Campeador.
 = A year and a ring (Chrétien, Yvain)
 831:306 ++ "What? Will you be one of those," said my lord Gawain ~ and then degenerates! ++ Now ought your fame to be increased! ~ that you are jealous. ++ Have a care that our comradeship ~ you may count on me. ++ Pleasures grow sweeter through postponement; ~ enjoyed at once. ++ One may easily fall into habits ~ which he would not take himself
 831:307
