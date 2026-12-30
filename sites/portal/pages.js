@@ -10,7 +10,7 @@ const GRADE='ctc-grade';let GR=(()=>{try{return grade_(localStorage.getItem(GRAD
 function grade_(x){const[c,g]=(x||'').split(/-(.*)/),n=country(c),h=n?.grades.find(y=>y.id===g);return h?{key:x,c:n,g:h,ids:lessonsOf(h)}:null}
 function setGrade(x){GR=grade_(x);try{GR?localStorage.setItem(GRADE,x):localStorage.removeItem(GRADE)}catch{}}
 const inGrade=id=>!!GR&&GR.ids.includes(id);
-const bookOf=id=>/^v([23])-/.test(id)?'Volume '+id[1]:({v:'Volume 1',p:'Primary',j:'JSS',s:'SS',e:'Early Years'})[kit(id)],nameOf=(id,c)=>c==='us'?GRADES.titles[id]:sp(GRADES.titles[id],'p');
+const bookOf=id=>/^v([23])-/.test(id)?'Volume '+id[1]:({v:'Volume 1',p:'Primary',j:'JSS',s:'SS',e:'Early Years',n:'Nursery'})[kit(id)],nameOf=(id,c)=>c==='us'?GRADES.titles[id]:sp(GRADES.titles[id],'p');
 const EXAMNAME=Object.fromEntries(ACADEMY.EXAMS.flatMap(([k,l])=>l.filter(x=>x[1]).map(([n,i])=>[i,(k==='AP'||k==='CLEP'?k+' ':'')+n]))),
  MARKS='<p class="fine">AP, SAT and CLEP are trademarks of the College Board. ACT is a trademark of ACT, Inc. They are not connected with this site and do not endorse it. Every question here is our own.</p>';
 const countries=now=>`<div class="lands">${GRADES.countries.map(c=>`<a href="#grade=${c.id}"${c.id===now?' aria-current="true"':''}>${flag(c.id)}<span>${c.name}</span></a>`).join('')}</div>`;

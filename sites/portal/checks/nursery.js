@@ -1,0 +1,40 @@
+// Checks the Nursery practice (practice-i.js): every question is solved again from what the child reads and sees, without the maker's own numbers.
+// node checks/nursery.js        2,000 questions from each of the 70 makers     node checks/nursery.js 50   fewer
+const P=require('../practice.js');require('../practice-i.js');
+const N=+process.argv[2]||2000,W='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' '),O=['first','second','third','fourth','fifth'],HEX={'#d8352c':'Red','#2b7cd3':'Blue','#f8cb2e':'Yellow','#3a9e48':'Green'};
+const all=(s,re)=>[...s.matchAll(re)],strip=s=>s.replace(/<svg.*<\/svg>/g,'').replace(/<[^>]+>/g,''),nums=s=>(s.match(/\d+/g)||[]).map(Number),val=x=>W.indexOf(String(x).toLowerCase()),max=Math.max,min=Math.min,is=(x,y,m)=>{if(String(x)!==String(y))throw Error(m||`${x} is not ${y}`)};
+// things drawn, left to right: [shape, colour, x]
+const shapes=s=>all(s,/<(circle|rect|path)[^>]*?fill="(#[0-9a-f]{6})"/g).filter(m=>HEX[m[2]]).map(m=>[m[1]==='rect'?'square':m[1]==='path'?'triangle':'circle',HEX[m[2]],m[1]==='rect'?+/ x="([\d.]+)/.exec(m[0])[1]+15:m[1]==='path'?+/M([\d.]+)/.exec(m[0])[1]+17:+/cx="([\d.]+)/.exec(m[0])[1]]).sort((a,b)=>a[2]-b[2]);
+const dots=s=>shapes(s).filter(x=>x[0]==='circle').length,texts=s=>all(s,/<text[^>]*>([^<]*)<\/text>/g).map(m=>m[1]);
+const boxes=s=>texts(s).map(x=>x==='?'?null:+x),fill=B=>{const i=B.indexOf(null),k=B.map((v,j)=>[v,j]).filter(x=>x[0]!==null),d=(k[1][0]-k[0][0])/(k[1][1]-k[0][1]);k.forEach(([v,j])=>is(v,k[0][0]+d*(j-k[0][1])));return k[0][0]+d*(i-k[0][1])};
+// a numeral is known by its strokes: [how many strokes, how many curves, how many straight lines, closes on itself]
+const digit=d=>{const m=all(d,/M/g).length,c=all(d,/C/g).length,l=all(d,/L/g).length,p=nums2(d),near=Math.hypot(p[0]-p.at(-2),p[1]-p.at(-1))<2;if(m===2)return c?5:4;if(!c)return l===1?1:7;if(near)return p.length===26&&c===4?0:8;if(l===1)return 2;if(l===2)return 9;return p[0]-p.at(-2)>20?6:3},nums2=d=>(d.match(/[\d.]+/g)||[]).map(Number);
+const read=s=>+all(s,/<path d="([^"]+)" fill="none" stroke="#101f4d" stroke-width="[59]"/g).map(m=>digit(m[1])).join('');
+const level=s=>all(s,/(?:<path d="M([\d.]+) ([\d.]+)H([\d.]+)L[\d.]+ ([\d.]+)H[^"]*" fill="#8fc3e8"\/>)?<path d="M[\d.]+ ([\d.]+)L[\d.]+ ([\d.]+)H/g).map(m=>m[1]?(m[2]-m[4])/(m[6]-m[5]):0).map(f=>f>.9?'full':f>.45&&f<.55?'half full':f===0?'empty':'odd');
+// where a cut is, as a part of the whole
+const cuts=s=>all(s,/<(circle|rect)([^>]*) fill="none"[^>]*\/><path class="cut" d="M([\d.]+) ([\d.]+)([VH])/g).map(m=>{const g=k=>+(new RegExp(` ${k}="([\\d.]+)`).exec(m[2])||[])[1],v=m[5]==='V',at=+(v?m[3]:m[4]);return m[1]==='circle'?(at-g(v?'cx':'cy')+40)/80:(at-g(v?'x':'y'))/g(v?'width':'height')});
+const AB='ABC',group=(L,f)=>{const i=L.map(f).flatMap((x,j)=>x?[j]:[]);is(i.length,1,'not exactly one group fits');return AB[i[0]]},money=s=>all(s,/₦(\d+)/g).map(m=>+m[1]),sum=L=>L.reduce((a,b)=>a+b,0),sorted=L=>[...L].sort((a,b)=>a-b),cap=s=>s[0].toUpperCase()+s.slice(1);
+const WAY=[/all the way round/,/^Which.*\? Start at the top\. Go straight down/,/across the bottom/,/round again/,/down, then across/,/hat/,/Curve down/,/across the top/,/like an S/,/round at the top/,/make a zero/],TH={tomato:'Red',grass:'Green',banana:'Yellow',sky:'Blue',yolk:'Yellow',cucumber:'Green',okra:'Green',watermelon:'Red',sunflower:'Yellow',ugwu:'Green'};
+const next=(t)=>{const n=nums(t).at(-1);return/just after/.test(t)?n+1:/just before/.test(t)?n-1:NaN};
+const trace=[(q,t)=>read(q),(q,t)=>dots(q),(q,t)=>{const n=nums(t)[0],m=all(q,/<circle cx="([\d.]+)" cy="([\d.]+)" r="14"/g).map(x=>[+x[1],+x[2]]),l=texts(q),d=nums2(all(q,/<path d="([^"]+)"/g)[0][1]);is(read(q),n);return l[m.findIndex(([x,y])=>Math.hypot(x-d[0],y-d[1])<.2)]},(q,t)=>next(t),(q,t)=>{const h=WAY.flatMap((r,i)=>r.test(t)?[i]:[]);is(h.length,1);return h[0]}];
+const count=[(q,t)=>next(t),(q,t)=>next(t),q=>fill(boxes(q)),q=>fill(boxes(q)),(q,t)=>/<svg/.test(q)?dots(q):/10 more/.test(t)?nums(t)[1]+10:nums(t)[0]/10];
+const S={'n-1':[q=>shapes(q)[0][1],(q,t)=>shapes(q).filter(x=>x[1].toLowerCase()===/are (\w+)/.exec(t)[1]).length,(q,t)=>TH[Object.keys(TH).find(k=>t.includes(k))],q=>{const L=shapes(q).map(x=>x[1]);is(L.length,4);return L.find(c=>L.filter(x=>x===c).length===1)},q=>{const L=shapes(q).map(x=>x[1]);is(L[0]+L[1],L[2]+L[3]);return L[0]}],
+'n-2':trace,'n-3':trace,
+'n-4':[dots,(q,t)=>{const c=all(q,/<circle cx="([\d.]+)"[^>]*r="7.5"/g).map(m=>m[1]/100|0);return group([0,1,2].map(j=>c.filter(x=>x===j).length),x=>x===nums(t)[0])},(q,t)=>dots(q)===nums(t)[0]?'Yes':'No',dots,(q,t)=>nums(t)[0]-nums(t)[1]],
+'n-5':[dots,(q,t)=>next(t),(q,t)=>10+nums(t)[0],q=>fill(boxes(q)),(q,t)=>nums(t)[0]-10],
+'n-6':[q=>cap(level(q)[0]),(q,t)=>group(level(q),x=>x===/is (.*)\?/.exec(t)[1]),(q,t)=>{const m=all(t,/A (\w+) holds (\d+)/g),w=(/more\?/.test(t)?max:min)(...m.map(x=>+x[2]));return'The '+m.find(x=>+x[2]===w)[1]},q=>level(q).filter(x=>x==='full').length,(q,t)=>nums(t)[0]-nums(t)[1]],
+'n-7':count,'n-8':count,
+'n-9':[(q,t)=>next(t),(q,t)=>next(t),(q,t)=>{is(fill(boxes(q)),sum(nums(t))/2);return sum(nums(t))/2},(q,t)=>/ and \d+\.$/.test(t)?'Between':(x=>+x[1]<+x[2]?'Before':'After')(/Where is (\d+)\? It is just ___ (\d+)/.exec(t)),(q,t)=>sum(nums(t))/2],
+'n-10':[(q,t)=>shapes(q)[O.findIndex(o=>t.includes(o))][1],(q,t)=>/they are ([^.]*)\./.exec(t)[1].split(', ')[O.findIndex(o=>t.includes('is '+o))],(q,t)=>{const L=shapes(q).map(x=>x[0]),k=/is the (\w+) in/.exec(t)[1];is(L.filter(x=>x===k).length,1);return cap(O[L.indexOf(k)])},(q,t)=>{const m=/just (after|before) (\w+)/.exec(t);return cap(O[O.indexOf(m[2])+(m[1]==='after'?1:-1)])},(q,t)=>{const L=[/^(\w+) wins/.exec(t)[1]];for(const m of all(t,/(\w+) comes just after (\w+)/g)){is(m[2],L.at(-1));L.push(m[1])}return cap(O[L.indexOf(/is (\w+)\?/.exec(t)[1])])}],
+'n-11':[(q,t)=>sorted(nums(t)).join(', '),(q,t)=>sorted(nums(t)).reverse().join(', '),(q,t)=>(/biggest/.test(t)?max:min)(...nums(t)),q=>fill(boxes(q)),(q,t,o)=>{const[a,b]=nums(t),f=o.filter(x=>a<+x&&+x<b);is(f.length,1);return f[0]}],
+'n-12':[(q,t)=>cap(W[nums(t)[0]]),(q,t)=>val(/is (\w+)\?/.exec(t)[1]),q=>cap(W[dots(q)]),(q,t)=>cap(W[val(/after (\w+)/.exec(t)[1])+1]),(q,t)=>{const m=/, (\w+) or (\w+)/.exec(t);return cap(W[(/more/.test(t)?max:min)(val(m[1]),val(m[2]))])}],
+'n-13':[q=>Math.abs(cuts(q)[0]-.5)<.01?'Yes':'No',q=>{const L=cuts(q);is(L.length,3);return group(L,x=>Math.abs(x-.5)<.01)},(q,t)=>{is(dots(q),nums(t)[0]);return nums(t)[0]/2},()=>'One half',(q,t)=>/same size/.test(t)?'Yes':'No'],
+'n-14':[q=>cap(W[money(q)[0]]||'fifty')+' naira',(q,t)=>'₦'+(/more/.test(t)?max:min)(...money(t)),q=>'₦'+sum(money(q)),q=>'₦'+sum(money(q)),(q,t)=>{const[c,h]=money(t);return h>=c?'Yes':'No'}]};
+let bad=0,n=0;for(let l=1;l<=14;l++){const id='n-'+l;is(P.BANK[id]?.length,5,id+' needs 5 makers');for(let i=0;i<5;i++){let shown=0;const seen=new Set;for(let s=0;s<N;s++){const q=P.make(id,s*7717+13,i,s%2);n++;seen.add(q.q+[...q.o].sort());try{
+ const t=strip(q.q),every=[q.q,q.a,q.w,...q.o].join(' ');if(/undefined|NaN|null|Infinity|\[object|colou?rs?\b/.test(every.replace(/colour/g,'')))throw Error('broken text');
+ if(/\b(color|center|favorite|math)\b/i.test(every))throw Error('American spelling');
+ is(new Set(q.o).size,q.o.length,'same option twice');if(q.o.length<2||q.o.length>4)throw Error(q.o.length+' options');is(q.o.filter(x=>x===q.a).length,1,'answer not an option once');if(!P.right(q,q.a)||q.o.some(x=>x!==q.a&&P.right(q,x)))throw Error('marking');
+ const lab=/aria-label="([^"]*)"/.exec(q.q)?.[1];if(lab&&q.a.length>1&&lab.toLowerCase().includes(q.a.toLowerCase())||lab&&/\d/.test(lab))throw Error('label gives the answer: '+lab);
+ is(q.a,S[id][i](q.q,t,q.o))}catch(e){bad++;if(shown++<2)console.log(id,i+1,e.message,'|',strip(q.q),'| answer',q.a,'| options',q.o.join(' / '))}}
+ if(seen.size<6)console.log(id,i+1,'only',seen.size,'different questions',bad++)}}
+console.log(`${n} questions from 70 makers solved again, ${bad} problems`);process.exit(bad?1:0);
