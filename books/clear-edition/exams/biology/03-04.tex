@@ -1,0 +1,100 @@
+\input{exams/biology/bio}
+\topic{3.4}{Photosynthesis}
+
+\begin{definitions}
+\defn{Photosynthesis}{The making of sugar from carbon dioxide and water with the energy of light.}{}
+\defn{Chlorophyll}{The green pigment that absorbs light in a chloroplast.}{}
+\defn{Thylakoid}{A flat sac inside a chloroplast. Its membrane holds chlorophyll. A stack of thylakoids is a \emph{granum}.}{}
+\defn{Stroma}{The fluid of the chloroplast around the thylakoids.}{}
+\defn{NADPH}{A carrier that holds high-energy electrons for building sugar.}{}
+\end{definitions}
+
+\key{\ce{6CO2 + 6H2O ->[light] C6H12O6 + 6O2}. \ The light reactions make ATP and NADPH and split water. The Calvin cycle uses the ATP and NADPH to build sugar from \ce{CO2}.}
+
+\skill{The big picture}
+\bfig[.5]{Follow what goes in and what comes out of each half.}{
+Light reactions, in the thylakoids & In: light, water. Out: \ce{O2}, ATP, NADPH\\
+Calvin cycle, in the stroma & In: \ce{CO2}, ATP, NADPH. Out: sugar\\
+ADP and \ce{NADP+} go back. & The two halves need each other.}{\begin{tikzpicture}[scale=.86]
+\draw[line width=1.4pt,c6,fill=c6!8](2.7,0)ellipse(3 and 1.75);
+\foreach \y in {-.45,-.15,.15,.45}\draw[thick,c6,fill=c6!45,rounded corners=2.5pt](.55,\y-.12)rectangle(1.75,\y+.12);
+\node[lb] at (1.15,.88){thylakoids};\draw[thick,navy,-Stealth](4.75,0)arc(0:330:.6);\node[lb] at (4.15,0){Calvin\\cycle};
+\draw[ar](1.95,.4)--(3.4,.4);\draw[ar](3.4,-.4)--(1.95,-.4);\node[lb] at (2.68,.86){ATP\\NADPH};\node[lb] at (2.68,-.88){ADP\\\ce{NADP+}};
+\node[lb] at (.55,2.05){light, \ce{H2O}};\draw[ar](.6,1.85)--(.95,1.1);\draw[ar](1,-.65)--(.7,-1.8);\node[lb] at (.65,-2){\ce{O2}};\node[lb] at (4.7,2.05){\ce{CO2}};\draw[ar](4.65,1.87)--(4.3,.7);\draw[ar](4.3,-.7)--(4.65,-1.8);\node[lb] at (4.75,-2){sugar};\end{tikzpicture}}
+\bx{Does the oxygen gas come from \ce{CO2} or from water?}{
+From water & Scientists gave algae water with heavy oxygen atoms.\\
+The \ce{O2} gas was heavy. & With heavy oxygen in the \ce{CO2} only, the gas was not heavy.}
+
+\skill{Light and color}
+\bfig[.44]{This graph shows how much light chlorophyll $a$ and $b$ absorb. Which colors do they use? Why are leaves green?}{
+Tall in blue-violet (430--460 nm) and red (640--665 nm) & They absorb these well.\\
+Low in green (500--570 nm) & Green light is mostly reflected or passes through.\\
+Leaves look green. & We see the light that was not absorbed.}{\begin{tikzpicture}\begin{axis}[bio,width=6.7cm,height=4.7cm,xmin=390,xmax=710,ymin=0,ymax=112,xtick={400,500,600,700},ytick=\empty,xlabel={wavelength (nm)},ylabel={light absorbed}]\addplot[navy,domain=395:700,samples=120]{88*exp(-((x-430)^2)/420)+70*exp(-((x-662)^2)/180)+4+8*exp(-((x-610)^2)/500)};\addplot[c6,domain=395:700,samples=120]{100*exp(-((x-453)^2)/330)+36*exp(-((x-642)^2)/200)+3};\node[lb] at (axis cs:421,99){$a$};\node[lb] at (axis cs:464,106){$b$};\node[lb,text=c6] at (axis cs:540,20){green light};\end{axis}\end{tikzpicture}}
+\bx{A plant is grown under green light only. What happens to its growth?}{
+It grows slowly. & Chlorophyll absorbs little green light.\\
+Less light energy, less ATP and NADPH & So less sugar}
+
+\skill{The light reactions}
+\bx{Follow the electrons through the thylakoid membrane. \pic{\begin{tikzpicture}[xscale=1.5,yscale=.95]
+\fill[c6!25](0,-.35)rectangle(6,.35);\draw[thick,c6](0,.35)--(6,.35)(0,-.35)--(6,-.35);
+\foreach \x/\t in {.7/PS II,2/chain,3.4/PS I}\node[draw=navy,fill=white,thick,rounded corners=2pt,minimum height=.95cm,font=\scriptsize,inner sep=2.5pt] at (\x,0){\t};\node[draw=orange,fill=orange!25,thick,rounded corners=2pt,minimum height=1.1cm,font=\scriptsize,align=center,inner sep=2pt] at (5.2,0){ATP\\synthase};
+\draw[thick,c4,-Stealth](1.15,.15)--(1.6,.15);\draw[thick,c4,-Stealth](2.42,.15)--(2.95,.15);\draw[ar,c0](.15,1.5)--(.55,.62);\draw[ar,c0](2.9,1.5)--(3.25,.62);\node[lb] at (.1,1.68){light};\node[lb] at (2.8,1.68){light};
+\draw[ar,c4](3.6,.6)--(4,1.25);\node[lb] at (4.05,1.45){NADPH};\draw[ar](2,.62)--(2,-.95);\node[lb] at (2,-1.15){\ce{H+} in};\draw[ar](5.2,-1.1)--(5.2,1.15);\node[lb] at (5.35,1.35){ATP};\node[lb] at (5.2,-1.3){\ce{H+} out};\node[lb] at (.6,-1.05){\ce{H2O} is split: \ce{O2}};\draw[ar](.7,-.85)--(.7,-.55);\node[lb,text=side] at (3.5,-1.15){inside the sac};\node[lb,text=side] at (1.7,1.05){stroma};\end{tikzpicture}}}{
+1. Light excites electrons in photosystem II. & Water is split to replace them: \ce{O2} and \ce{H+}.\\
+2. Electrons move down a chain. & Their energy pumps \ce{H+} into the sac.\\
+3. Light excites them again in photosystem I. & Now they have high energy again.\\
+4. They join \ce{NADP+}. This makes NADPH. & It carries them to the Calvin cycle.\\
+5. \ce{H+} flows out through ATP synthase. & The flow turns the enzyme and makes ATP.}
+\bx{A chemical makes holes in the thylakoid membrane, so \ce{H+} leaks out. What stops?}{
+ATP making stops. & There is no \ce{H+} gradient to turn ATP synthase.\\
+Electrons can still flow, and \ce{O2} can still form. & Making ATP this way, from a gradient, is \emph{chemiosmosis}.}
+
+\skill{The Calvin cycle}
+\bx{Name the three stages.}{
+1. Fix: \ce{CO2} joins a 5-carbon molecule, RuBP. & The enzyme is \emph{rubisco}. Fix means turn a gas into part of a larger molecule.\\
+2. Reduce: ATP and NADPH make G3P. & G3P is a 3-carbon sugar.\\
+3. Rebuild RuBP with more ATP. & So the cycle can go on.}
+\bx{How many \ce{CO2} are needed to make one glucose?}{
+6 \ce{CO2} & Glucose has 6 carbons. Each turn fixes one.\\
+Cost: 18 ATP and 12 NADPH & The light reactions must supply them.}
+\bx{The light goes off, but \ce{CO2} is still there. Does the Calvin cycle go on?}{
+Only for a short time & It does not use light itself.\\
+ATP and NADPH run out. & They come from the light reactions.}
+
+\skill{What limits the rate}
+\bfig[.44]{Read the graph. What limits the rate at A? At B?}{
+A: light & More light gives a faster rate.\\
+B: something else, such as \ce{CO2} or temperature & More light does not help. The line is flat.\\
+With more \ce{CO2} the top is higher. & So at B the limit was \ce{CO2}.}{\begin{tikzpicture}\begin{axis}[bio,width=6.4cm,height=4.8cm,xmin=0,xmax=22,ymin=0,ymax=15,xtick=\empty,ytick=\empty,xlabel={light intensity},ylabel={rate of photosynthesis}]\addplot[navy,domain=0:20,samples=80]{8*(1-exp(-x/3))};\addplot[orange,domain=0:20,samples=80]{12.5*(1-exp(-x/4.4))};\node[lb] at (axis cs:2.6,3.2){A};\node[lb] at (axis cs:15,6.9){B};\node[lb] at (axis cs:15.5,13.2){high \ce{CO2}};\node[lb] at (axis cs:18,9.1){low \ce{CO2}};\end{axis}\end{tikzpicture}}
+\bx{(Exam style) On hot dry days a plant closes the pores in its leaves (stomata). Rubisco then joins \ce{O2} in place of \ce{CO2}. What is this called? How do corn and cactus avoid it?}{
+Photorespiration & It wastes energy and makes no sugar.\\
+Corn (C4): fixes \ce{CO2} first in outer cells, then packs it around rubisco & High \ce{CO2} keeps \ce{O2} out.\\
+Cactus (CAM): opens its pores at night and stores \ce{CO2} as acid & It saves water by day.}
+
+\world{Rotterdam, Netherlands}{house-with-garden}{A greenhouse adds \ce{CO2} to the air on sunny days. Tomatoes grow faster. On dark days the extra \ce{CO2} does little. Why?}{In bright light, \ce{CO2} is the limit, so more of it helps. On dark days light is the limit. More \ce{CO2} cannot help.}
+\storynote{In 1779 Jan Ingenhousz, a Dutch doctor working in England, put water plants in sunlight and saw bubbles of oxygen. In the dark they stopped. In the 1940s and 1950s Melvin Calvin and his team in California used radioactive carbon to follow \ce{CO2} into sugar.}{Farmers use lamps with much red and blue light to grow plants indoors.}
+
+\begin{practice}
+\pr{Which gas do plants take in for photosynthesis?}{\ce{CO2}}
+\pr{Which gas do plants give off in photosynthesis?}{\ce{O2}}
+\pr{Where do the light reactions take place?}{in the thylakoid membranes}
+\pr{Where does the Calvin cycle take place?}{in the stroma}
+\pr{What two carriers go from the light reactions to the Calvin cycle?}{ATP and NADPH}
+\pr{Which molecule is split to give \ce{O2}?}{water}
+\pr{Name the enzyme that joins \ce{CO2} to RuBP.}{rubisco}
+\pr{How many \ce{CO2} are needed to make two glucose molecules?}{12}
+\pr{Which two colors of light does chlorophyll absorb best?}{blue (violet) and red}
+\pr{Which ion flows through ATP synthase?}{\ce{H+}}
+\pr{How many ATP does the Calvin cycle use to make one glucose?}{18}
+\pr{When does a cactus open its stomata?}{at night}
+\pr{Leaves look green because chlorophyll \opts{absorbs little green light}{turns red light green}{gives off green light}{absorbs mostly green light}}{A}
+\pr{A plant is given water made with heavy oxygen atoms. The heavy atoms appear first in \opts{glucose}{\ce{CO2}}{\ce{O2} gas}{ATP}}{C}
+\pr{If the Calvin cycle stops, the light reactions soon slow because \opts{there is no more light}{ADP and \ce{NADP+} are not returned}{rubisco absorbs light}{water cannot be split without \ce{CO2} in the sac}}{B}
+\pr{ATP synthase in a chloroplast is turned by \opts{light hitting it}{\ce{CO2} binding to it}{electrons from sugar}{\ce{H+} moving down its gradient}}{D}
+\pr{At low light, doubling \ce{CO2} hardly changes the rate. The limiting factor is \opts{light}{water}{\ce{CO2}}{oxygen}}{A}
+\pr{Which is made in the Calvin cycle? \opts{\ce{O2}}{NADPH}{light}{G3P, a 3-carbon sugar}}{D}
+\pr{A drug blocks photosystem II. Which falls first? \opts{the number of chloroplasts}{the amount of cellulose}{the making of \ce{O2}}{the absorbing of \ce{CO2} at night}}{C}
+\pr{C4 plants do well in hot dry places because they \opts{do not need water}{keep \ce{CO2} high around rubisco}{have no stomata}{use green light}}{B}
+\pr{A leaf disc in water floats when gas collects inside it. Discs in the light float after 6 minutes. Discs in the dark stay down. The gas is \opts{water vapor}{carbon dioxide}{hydrogen}{oxygen}}{D}
+\pr{The energy stored in sugar came first from \opts{light}{soil}{rubisco}{\ce{CO2}}}{A}
+\end{practice}

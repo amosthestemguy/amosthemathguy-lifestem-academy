@@ -1,0 +1,85 @@
+\input{exams/statistics/stat}
+\topic{5.6}{Finding Values from Normal Areas}
+
+\begin{definitions}
+\defn{Percentile}{The value with a given percent of the distribution at or below it.}{}
+\defn{Critical value}{The $z$-score that marks a given area. It is used in confidence intervals and tests.}{}
+\defn{Inverse normal}{A calculator command that starts with the area to the left and gives the value.}{}
+\end{definitions}
+
+\key{To go from an area to a value: \textbf{1.}~Find the area to the \textbf{left}. \textbf{2.}~Find $z$ in the table. \textbf{3.}~Use $x=\mu+z\sigma$.}
+
+\skill{From an area to a z-score}
+\extfig{Find $z$ with area 0.90 to the left.}{
+Look for 0.9000 \textbf{inside} the table. & The areas are inside. The $z$-scores are on the edges.\\
+The closest is 0.8997. & Row 1.2, column .08\\
+$z\approx 1.28$ & }{{\footnotesize\begin{tabular}{|c|c|c|c|}\hline\rowcolor{tint}$z$&.07&.08&.09\\\hline 1.1&0.8790&0.8810&0.8830\\\hline 1.2&0.8980&\textbf{0.8997}&0.9015\\\hline 1.3&0.9147&0.9162&0.9177\\\hline\end{tabular}}}
+\ext{Find $z$ with area 0.04 to the \textbf{right}.}{
+Left area: $1-0.04=0.96$ & The table uses left areas.\\
+$z\approx 1.75$ & The closest area is 0.9599.}
+\extfig{The middle 80\% of a standard normal distribution is between $-z$ and $z$. Find $z$.}{
+Outside: 20\%, so 10\% on each side & \\
+Left area for $z$: $0.80+0.10=0.90$ & Middle plus the left tail\\
+$z\approx 1.28$ & }{\begin{tikzpicture}\fill[orange!45](1.558,0)--(1.558,0.704)--(1.636,0.802)--(1.715,0.905)--(1.793,1.008)--(1.872,1.111)--(1.950,1.210)--(2.029,1.303)--(2.107,1.387)--(2.186,1.460)--(2.264,1.520)--(2.343,1.564)--(2.421,1.591)--(2.500,1.600)--(2.579,1.591)--(2.657,1.564)--(2.736,1.520)--(2.814,1.460)--(2.893,1.387)--(2.971,1.303)--(3.050,1.210)--(3.128,1.111)--(3.207,1.008)--(3.285,0.905)--(3.364,0.802)--(3.442,0.704)--(3.442,0)--cycle;\draw[navy,thick] plot[smooth] coordinates{(0.000,0.005)(0.083,0.007)(0.167,0.010)(0.250,0.015)(0.333,0.021)(0.417,0.029)(0.500,0.040)(0.583,0.054)(0.667,0.071)(0.750,0.094)(0.833,0.123)(0.917,0.157)(1.000,0.200)(1.083,0.250)(1.167,0.309)(1.250,0.377)(1.333,0.454)(1.417,0.540)(1.500,0.635)(1.583,0.736)(1.667,0.842)(1.750,0.951)(1.833,1.061)(1.917,1.168)(2.000,1.270)(2.083,1.363)(2.167,1.444)(2.250,1.510)(2.333,1.559)(2.417,1.590)(2.500,1.600)(2.583,1.590)(2.667,1.559)(2.750,1.510)(2.833,1.444)(2.917,1.363)(3.000,1.270)(3.083,1.168)(3.167,1.061)(3.250,0.951)(3.333,0.842)(3.417,0.736)(3.500,0.635)(3.583,0.540)(3.667,0.454)(3.750,0.377)(3.833,0.309)(3.917,0.250)(4.000,0.200)(4.083,0.157)(4.167,0.123)(4.250,0.094)(4.333,0.071)(4.417,0.054)(4.500,0.040)(4.583,0.029)(4.667,0.021)(4.750,0.015)(4.833,0.010)(4.917,0.007)(5.000,0.005)};\draw[side](-.1,0)--(5.1,0);\draw[side](1.559,.05)--(1.559,-.05) node[below=1pt,font=\scriptsize,black]{$-1.28$};\draw[side](2.500,.05)--(2.500,-.05) node[below=1pt,font=\scriptsize,black]{$0$};\draw[side](3.441,.05)--(3.441,-.05) node[below=1pt,font=\scriptsize,black]{$1.28$};\node[font=\scriptsize,align=center] at (2.5,.6) {0.80};\node[font=\scriptsize] at (2.5,-.72) {$z$};\end{tikzpicture}}
+
+\skill{From an area to a value}
+\extfig{The time to finish a race is normal with mean 52 minutes and standard deviation 6 minutes. Find the 75th percentile.}{
+Left area: 0.75 & A percentile is a left area.\\
+$z\approx 0.67$ & From the table: 0.7486 is closest.\\
+$x=52+0.67(6)=56.0$ minutes & $x=\mu+z\sigma$}{\begin{tikzpicture}\fill[orange!45](0.000,0)--(0.000,0.005)--(0.125,0.009)--(0.250,0.015)--(0.375,0.025)--(0.499,0.039)--(0.624,0.062)--(0.749,0.094)--(0.874,0.139)--(0.999,0.199)--(1.124,0.277)--(1.248,0.376)--(1.373,0.495)--(1.498,0.632)--(1.623,0.786)--(1.748,0.948)--(1.873,1.112)--(1.998,1.267)--(2.122,1.402)--(2.247,1.508)--(2.372,1.576)--(2.497,1.600)--(2.622,1.578)--(2.747,1.512)--(2.871,1.408)--(2.996,1.274)--(2.996,0)--cycle;\draw[navy,thick] plot[smooth] coordinates{(0.000,0.005)(0.083,0.007)(0.167,0.010)(0.250,0.015)(0.333,0.021)(0.417,0.029)(0.500,0.040)(0.583,0.054)(0.667,0.071)(0.750,0.094)(0.833,0.123)(0.917,0.157)(1.000,0.200)(1.083,0.250)(1.167,0.309)(1.250,0.377)(1.333,0.454)(1.417,0.540)(1.500,0.635)(1.583,0.736)(1.667,0.842)(1.750,0.951)(1.833,1.061)(1.917,1.168)(2.000,1.270)(2.083,1.363)(2.167,1.444)(2.250,1.510)(2.333,1.559)(2.417,1.590)(2.500,1.600)(2.583,1.590)(2.667,1.559)(2.750,1.510)(2.833,1.444)(2.917,1.363)(3.000,1.270)(3.083,1.168)(3.167,1.061)(3.250,0.951)(3.333,0.842)(3.417,0.736)(3.500,0.635)(3.583,0.540)(3.667,0.454)(3.750,0.377)(3.833,0.309)(3.917,0.250)(4.000,0.200)(4.083,0.157)(4.167,0.123)(4.250,0.094)(4.333,0.071)(4.417,0.054)(4.500,0.040)(4.583,0.029)(4.667,0.021)(4.750,0.015)(4.833,0.010)(4.917,0.007)(5.000,0.005)};\draw[side](-.1,0)--(5.1,0);\draw[side](0.294,.05)--(0.294,-.05) node[below=1pt,font=\scriptsize,black]{$34$};\draw[side](1.029,.05)--(1.029,-.05) node[below=1pt,font=\scriptsize,black]{$40$};\draw[side](1.765,.05)--(1.765,-.05) node[below=1pt,font=\scriptsize,black]{$46$};\draw[side](2.500,.05)--(2.500,-.05) node[below=1pt,font=\scriptsize,black]{$52$};\draw[side](3.235,.05)--(3.235,-.05) node[below=1pt,font=\scriptsize,black]{$58$};\draw[side](3.971,.05)--(3.971,-.05) node[below=1pt,font=\scriptsize,black]{$64$};\draw[side](4.706,.05)--(4.706,-.05) node[below=1pt,font=\scriptsize,black]{$70$};\node[font=\scriptsize,align=center] at (2.4,.6) {0.75};\node[font=\scriptsize] at (2.5,-.72) {Minutes};\end{tikzpicture}}
+\ext{Interpret the answer to Example 4.}{
+About 75\% of the runners finish in 56 minutes or less. & Percent, at or below, context}
+\ext{Use Example 4. The fastest 10\% of the runners get a prize. What time wins a prize?}{
+Fastest means a short time: left area 0.10 & Think about the context. A fast time is small.\\
+$z\approx -1.28$ & The $z$-score is negative, because the time is below the mean.\\
+$x=52-1.28(6)\approx 44.3$ minutes or less & }
+\ext{Do Example 6 with a calculator.}{
+\ky{invNorm(0.10,52,6)} & \ky{invNorm(left area,}$\mu,\sigma$\ky{)}\\
+$\approx 44.3$ & }
+
+\skill{Find the mean or the standard deviation}
+\ext{A machine fills bags with a standard deviation of 4 g. Only 2\% of the bags should have less than 500 g. What mean should be set?}{
+$z\approx -2.05$ for left area 0.02 & \\
+$-2.05=\frac{500-\mu}{4}$ & Put in what you know.\\
+$\mu=500+2.05(4)=508.2$ g & Solve.}
+\ext{Lengths are normal with mean 30 cm. 5\% are longer than 33 cm. Find the standard deviation.}{
+Left area 0.95: \; $z\approx 1.645$ & \\
+$1.645=\frac{33-30}{\sigma}$ & \\
+$\sigma=\frac{3}{1.645}\approx 1.82$ cm & }
+
+\skill{Critical values}
+\ext{Find the critical value $z^*$ for the middle 95\%.}{
+2.5\% on each side, left area 0.975 & \\
+$z^*=1.96$ & The empirical rule uses about 2. The exact value is 1.96.}
+\ext{Fill in: the middle 90\%, 95\%, and 99\% have $z^*=$ \_\_, \_\_, \_\_.}{
+1.645, \; 1.960, \; 2.576 & You will use these in Chapters 6 and 7. A larger middle area needs a larger $z^*$.}
+
+\calc{\ky{2nd} \ky{VARS}, \ky{3:invNorm(}. Type the area, $\mu$, $\sigma$. Some calculators ask for the tail: LEFT, CENTER, or RIGHT. If yours does not, always type the area to the left.}
+\world{Shoe sizes, Portugal}{running-shoe}{Foot lengths of the men in a city are normal with mean 26.4 cm and standard deviation 1.3 cm. A shop wants to have shoes for the middle 90\% of the men. Which foot lengths must it serve?}{$z^*=1.645$. $26.4\pm 1.645(1.3)$ gives $26.4\pm 2.1$: from about 24.3 cm to 28.5 cm.}
+\storynote{In the 1800s, astronomers measured the place of a star many times and got slightly different numbers each time. Carl Friedrich Gauss used the normal curve in 1809 to describe such errors. The curve is still often called the Gaussian curve.}{Designers of cars and chairs use percentiles of body lengths so that a product fits most people.}
+
+\begin{practice}
+\pr{Find $z$ with area 0.80 to the left.}{0.84}
+\pr{Find $z$ with area 0.30 to the left.}{$-0.52$}
+\pr{Find $z$ with area 0.15 to the right.}{1.04}
+\pr{Find $z^*$ for the middle 98\%.}{2.33}
+\pr{\needstable{}For problems 5 to 8, $X$ is normal with $\mu=120$ and $\sigma=20$. Find the 90th percentile.}{$120+1.28(20)=145.6$}
+\pr{\needstable{}Find the 25th percentile.}{$120-0.67(20)=106.6$}
+\pr{Find the value with 5\% of the values above it.}{$120+1.645(20)=152.9$}
+\pr{\needstable{}Find the IQR.}{$Q_3-Q_1\approx 2(0.67)(20)=26.8$}
+\pr{$\sigma=5$, and 10\% of the values are above 60. Find $\mu$.}{$60-1.28(5)=53.6$}
+\pr{$\mu=40$, and 20\% of the values are below 34. Find $\sigma$.}{$\frac{6}{0.84}\approx 7.14$}
+\pr{What do you type for the 35th percentile if $\mu=8$ and $\sigma=1.5$?}{\ky{invNorm(0.35,8,1.5)}, which is 7.42}
+\pr{Which $z$-score has area 0.025 to its left? \opts{1.96}{$-1.96$}{$-1.645$}{$-0.49$}}{B. 2.5\% is in the left tail.}
+\pr{The weights of eggs are normal with mean 58 g and standard deviation 5 g. The heaviest 10\% are sold as ``extra large''. What is the smallest weight of an extra large egg? \opts{58.5 g}{51.6 g}{64.4 g}{66.2 g}}{C. Left area 0.90, $z\approx 1.28$}
+\pr{A student types \ky{invNorm(0.8,50,4)}. What does the answer mean? \optsl{80\% of the values are below it.}{The value has a $z$-score of 0.8.}{80\% of the values are above it.}{The value has probability 0.8.}}{A. The command uses the left area.}
+\pr{Scores are normal with mean 72. The 84th percentile is 81. What is the standard deviation, about? \opts{4.5}{18}{12}{9}}{D. The 84th percentile is about 1 standard deviation above the mean.}
+\pr{For a normal distribution, how far apart are the 5th and the 95th percentiles? \optsl{about 2 standard deviations}{about 3.92 standard deviations}{about 1.645 standard deviations}{about 3.29 standard deviations}}{D. $2(1.645)$}
+\pr{A hospital wants the waiting time to be more than 30 minutes for only 5\% of the patients. Times are normal with standard deviation 6 minutes. What mean time is needed? \optsl{about 20.1 minutes}{about 30 minutes}{about 39.9 minutes}{about 18.2 minutes}}{A. $1.645=\frac{30-\mu}{6}$}
+\pr{What is the 50th percentile of a normal distribution with mean 14 and standard deviation 3? \opts{17}{50}{14}{7}}{C. Half of the area is below the mean.}
+\pr{What is $z^*$ for the middle 92\%? \opts{1.41}{1.75}{0.92}{2.05}}{B. Left area: $0.92+0.04=0.96$}
+\pr{$X$ is normal with $\mu=100$ and $\sigma=15$. Find the 80th percentile.}{112.6}
+\pr{Find $z$ with area 0.95 to the left.}{1.645}
+\pr{$X$ is normal with $\mu=60$ and $\sigma=5$. Find $Q_1$.}{56.6}
+\pr{A college takes the top 15\% of the scores on a test. The scores are normal with mean 610 and standard deviation 80. (a) Find the lowest score that is taken. (b) A student has 700. Is this score taken? (c) Find the percentile of 700.}{(a) left area 0.85, $z\approx 1.04$; $610+1.04(80)\approx 693$. (b) Yes, 700 is greater than 693. (c) $z=\frac{90}{80}\approx 1.13$; area 0.8708, about the 87th percentile}
+\end{practice}

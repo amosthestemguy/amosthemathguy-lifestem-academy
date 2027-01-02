@@ -1,0 +1,93 @@
+\input{exams/physicsc/pc}
+\topic{8.5}{Fields of Charged Rods, Rings, and Disks}
+
+\begin{definitions}
+\defn{Continuous charge}{Charge that is spread over a line, a surface or a volume.}{}
+\defn{Symmetry}{When an object looks the same after a turn or a flip, some parts of the field must cancel.}{}
+\defn{Linear charge density}{$\lambda=\dfrac{dq}{dx}$, in C/m.}{}
+\end{definitions}
+
+\key{Four steps. Draw one small piece $dq$. Write $dE=\dfrac{k\,dq}{r^2}$ with its direction. Use symmetry to see which component is left, and multiply by its cosine. Integrate with $dq=\lambda\,dx$ (or $\lambda R\,d\theta$, or $\sigma\,dA$).}
+
+\skill{On the line of a rod}
+\fx{A rod of length $L$ has a uniform charge $Q$. Find the field at $P$, a distance $d$ from its end, on the line of the rod.}{
+dq=\lambda\,dx,\ \lambda=\frac QL & \dr Put $x=0$ at $P$. The rod goes from $d$ to $d+L$.\\
+dE=\frac{k\lambda\,dx}{x^2} & \lw All pieces push the same way, so just add.\\
+E=k\lambda\int_d^{d+L}\frac{dx}{x^2} & \sv\\
+=k\lambda\left(\frac1d-\frac{1}{d+L}\right)=\frac{kQ}{d(d+L)} & \\
+d\gg L:\ \frac{kQ}{d^2} & \ck From far away it is a point.}{\begin{tikzpicture}[scale=.85]\fill[navy](0,0)circle(2pt);\node[lb] at (0,.3){$P$};\draw[F](0,0)--(-.9,0)node[lb,above]{$dE$};\draw[bk,fill=c4!20](1.2,-.12)rectangle(3.8,.12);\fill[navy](2.4,-.12)rectangle(2.55,.12);\node[lb] at (2.5,.38){$dq$};\draw[dm](0,-.4)--(2.45,-.4);\node[lb] at (1.6,-.62){$x$};\draw[dm](0,-.95)--(1.2,-.95);\node[lb] at (.6,-1.17){$d$};\draw[dm](1.2,-.95)--(3.8,-.95);\node[lb] at (2.5,-1.17){$L$};\end{tikzpicture}}
+\ex{Put in numbers: $Q=8.0$~nC, $L=0.30$~m, $d=0.10$~m.}{
+E=\frac{(9.0\ten9)(8.0\ten{-9})}{0.10(0.40)} & \nm\\
+=1.8\ten3\un{N/C} & \\
+\frac{kQ}{(0.25)^2}=1.2\ten3\un{N/C} & \ck As a point at the rod's center we get less. The near end counts more.}
+%! 1.8e3 ~ 72/.04; 1.2e3 ~~ 72/.0625
+\ex{A rod from $x=a$ to $x=b$ has $\lambda=cx$. Find the field at the origin.}{
+dE=\frac{k(cx)\,dx}{x^2}=\frac{kc\,dx}{x} & The density changes, so keep it inside the integral.\\
+E=kc\ln\frac ba & Points in the $-x$ direction for $c>0$}
+
+\skill{Rings and arcs}
+\fx{A ring of radius $R$ has charge $Q$. Find the field on its axis at a distance $x$ from the center.}{
+r=\sqrt{x^2+R^2} & \dr Every piece is at the same distance.\\
+dE_x=\frac{k\,dq}{r^2}\cdot\frac xr & \lw Sideways parts cancel in pairs. Keep $\cos\theta=\frac xr$.\\
+E=\frac{kx}{r^3}\int dq & \sv $x$ and $r$ do not change around the ring.\\
+E=\frac{kQx}{(x^2+R^2)^{3/2}} & \\
+x=0:\ 0;\quad x\gg R:\ \frac{kQ}{x^2} & \ck At the center all pieces cancel.}{\begin{tikzpicture}[scale=.9]\draw[c4,line width=2pt](0,0)ellipse(.38 and 1.1);\draw[ld,-Stealth](-.6,0)--(3.6,0);\draw[ld,dashed](0,1.1)--(2.2,0)--(0,-1.1);\fill[navy](0,1.1)circle(2.2pt);\node[lb] at (.32,1.32){$dq$};\draw[ld](0,0)--(0,1.1);\node[lb] at (.13,.55){$R$};\node[lb] at (1.35,.68){$r$};\node[lb] at (1.1,-.18){$x$};\draw[F](2.2,0)--(3.1,-.45);\draw[F](2.2,0)--(3.1,.45);\draw[F](2.2,0)--(3.35,0)node[lb,below]{$\V E$};\node[lb] at (1.72,.12){$\theta$};\end{tikzpicture}}
+\fx{Where on the axis of the ring is the field greatest?}{
+\frac{dE}{dx}=0 & Greatest value: derivative 0\\
+(x^2+R^2)-3x^2=0 & After dividing by $kQ(x^2+R^2)^{-5/2}$\\
+x=\frac{R}{\sqrt2}=0.71R & Between the center (0) and far away (0)}{\gr[xmin=0,xmax=4.2,ymin=0,ymax=.45,xtick={.71,2,4},xticklabels={$0.71R$,$2R$,$4R$},ytick=\empty,height=3.7cm]{$x$}{$E$}{\addplot[navy,domain=0:4]{x/(x^2+1)^1.5};}}
+%! 0.71 ~ 1/sqrt(2)
+\fx{A half circle of radius $R$ has a uniform charge $Q$. Find the field at its center.}{
+dq=\lambda R\,d\theta,\ \lambda=\frac{Q}{\pi R} & \dr The $x$ parts cancel, left with right.\\
+dE_y=\frac{k\lambda R\,d\theta}{R^2}\sin\theta & The component away from the arc\\
+E=\frac{k\lambda}{R}\int_0^\pi\sin\theta\,d\theta=\frac{2k\lambda}{R} & \\
+=\frac{2kQ}{\pi R^2} & \ck Less than $\frac{kQ}{R^2}$, because parts cancel}{\begin{tikzpicture}[scale=.95]\draw[c4,line width=2.4pt](1.4,0)arc(0:180:1.4);\draw[ld](0,0)--(50:1.4);\node[lb] at (.35,.7){$R$};\draw[ld](.45,0)arc(0:50:.45);\node[lb] at (.65,.22){$\theta$};\draw[ld](0,0)--(1.4,0);\fill[navy](50:1.4)circle(2.4pt);\node[lb] at (1.2,1.25){$dq$};\draw[F](0,0)--(0,-1)node[lb,right]{$\V E$};\end{tikzpicture}}
+
+\skill{Beside a rod, above a disk}
+\fx{Find the field at a distance $y$ from the middle of a rod of length $L$ and uniform $\lambda$. Then let $L$ become very long.}{
+dE_y=\frac{k\lambda\,dx}{r^2}\cdot\frac yr & \dr The $x$ parts cancel.\\
+E=k\lambda y\int_{-L/2}^{L/2}\frac{dx}{(x^2+y^2)^{3/2}} & \\
+=\frac{k\lambda L}{y\sqrt{y^2+\left(\frac L2\right)^2}} & The integral is $\frac{x}{y^2\sqrt{x^2+y^2}}$.\\
+L\to\infty:\ E=\frac{2k\lambda}{y} & \ck A long wire. It falls as $\frac1y$, not $\frac{1}{y^2}$.}{\begin{tikzpicture}[scale=.85]\draw[bk,fill=c4!20](-1.8,-.1)rectangle(1.8,.1);\fill[navy](1.1,-.1)rectangle(1.25,.1);\draw[ld](0,.1)--(0,1.5);\draw[ld,dashed](1.17,.1)--(0,1.5);\node[lb] at (-.15,.75){$y$};\node[lb] at (.8,.9){$r$};\node[lb] at (.55,-.32){$x$};\draw[F](0,1.5)--(0,2.4)node[lb,right]{$\V E$};\end{tikzpicture}}
+\fx{A disk of radius $R$ has uniform $\sigma$. Find the field on its axis. Use the result for a ring.}{
+dq=\sigma\,2\pi r\,dr & \dr The disk is many rings of radius $r$.\\
+dE=\frac{kx\,dq}{(x^2+r^2)^{3/2}} & \lw The field of one ring\\
+E=\pi k\sigma x\int_0^R\frac{2r\,dr}{(x^2+r^2)^{3/2}} & \\
+=\frac{\sigma}{2\ez}\left(1-\frac{x}{\sqrt{x^2+R^2}}\right) & With $k=\frac{1}{4\pi\ez}$\\
+x\to0:\ E=\frac{\sigma}{2\ez} & \ck Very close, it is like an endless sheet.}{\begin{tikzpicture}[scale=.9]\draw[ln,fill=tint](0,0)ellipse(.45 and 1.3);\draw[c4,line width=2pt](0,0)ellipse(.27 and .8);\draw[ld,-Stealth](0,0)--(3,0);\draw[ld,dashed](0,.8)--(2.1,0);\draw[F](2.1,0)--(2.9,0)node[lb,above]{$dE$};\node[lb] at (.12,.42){$r$};\node[lb] at (1.1,-.2){$x$};\end{tikzpicture}}
+\ex{A disk with $R=0.20$~m has $\sigma=5.0$~nC/m\textsuperscript{2}. Find $E$ very close to its center, and at $x=0.20$~m on the axis.}{
+\frac{\sigma}{2\ez}=\frac{5.0\ten{-9}}{2(8.85\ten{-12})}=282\un{N/C} & \nm\\
+E=282\left(1-\frac{1}{\sqrt2}\right)=83\un{N/C} & With $x=R$}
+%! 282 ~ 5e-9/(2*e0); 83 ~ 5e-9/(2*e0)*(1-1/sqrt(2))
+\ex{(Exam style) An electron is let go on the axis of a ring ($+Q$, $R$) at a small $x\ll R$. Show that it is in SHM, and find $\omega$.}{
+F=-\frac{keQx}{(x^2+R^2)^{3/2}} & Toward the center\\
+\approx-\frac{keQ}{R^3}\,x & For $x\ll R$ leave out $x^2$.\\
+\omega=\sqrt{\frac{keQ}{mR^3}} & The form $F=-k'x$}
+
+\world{A charged ring in a paint sprayer}{paintbrush}{A ring of radius 5.0~cm has 20~nC. Find the field on its axis 5.0~cm from its center.}{$E=\frac{kQx}{(2x^2)^{3/2}}=\frac{180(0.050)}{(0.0050)^{3/2}}=2.5\ten4$ N/C.}
+%! 2.5e4 ~ 180*.05/.005**1.5
+\storynote{In the years after Coulomb's experiments, Sim\'eon Denis Poisson of France worked out the calculus for charge spread over surfaces.}{Engineers use the same sums to design touch screens and particle beams.}
+
+\begin{practice}
+\pr{A rod of 0.50~m has 10~nC. Find $E$ on its line, 0.50~m from its end.}{180~N/C}
+\pr{A ring with $Q=5.0$~nC and $R=3.0$~cm. Find $E$ on its axis at $x=4.0$~cm.}{$1.4\ten4$ N/C}
+\prx{Where on the axis is the field of that ring greatest?}{2.1~cm}
+\pr{A half circle of radius 0.10~m has 2.0~nC. Find $E$ at its center.}{$1.1\ten3$ N/C}
+\pr{A long wire has $\lambda=3.0$~nC/m. Find $E$ at 0.20~m.}{270~N/C}
+\pr{A very wide disk has $\sigma=2.0$~$\mu$C/m\textsuperscript{2}. Find $E$ close to its center.}{$1.1\ten5$ N/C}
+\pr{A quarter circle ($R$, uniform $\lambda$) goes from angle 0 to $\frac\pi2$. Find $E_x$ and $E_y$ at its center.}{both $-\frac{k\lambda}{R}$}
+\pr{A rod from $x=1.0$~m to $x=3.0$~m has $\lambda=4.0x$ (nC/m). Find the size of $E$ at the origin.}{40~N/C}
+\pr{A rod from $x=a$ to $x=\infty$ has uniform $\lambda$. Find $E$ at the origin.}{$\frac{k\lambda}{a}$}
+\pr{Find $E$ on the axis of a ring at $x=\sqrt3R$ in terms of $k$, $Q$ and $R$.}{$\frac{\sqrt3kQ}{8R^2}$}
+\pr{A ring has $+Q$ on its upper half and $-Q$ on its lower half. In which direction is $\V E$ at its center?}{down}
+%! 180 ~ 90/.5; 1.4e4 ~ 45*.04/.05**3; 2.1 ~ 3/sqrt(2); 1.1e3 ~ 36/(pi*.01); 270 ~ 54/.2; 1.1e5 ~ 2e-6/(2*e0); 40 ~~ 36*log(3)
+\pr{The field at the center of a ring with uniform charge is \opts{0}{$\frac{kQ}{R^2}$}{infinite}{$\frac{2kQ}{\pi R^2}$}}{A}
+\pr{Very far from a charged rod, its field falls as \opts{a constant}{$\frac{1}{r^2}$}{$\frac1r$}{$\frac{1}{r^3}$}}{B. It looks like a point.}
+\pr{The field near a very long wire falls as \opts{$\frac{1}{r^3}$}{$e^{-r}$}{$\frac{1}{r^2}$}{$\frac1r$}}{D}
+\pr{For the field on the axis of a ring, each $dE$ is multiplied by $\frac xr$ because \opts{the ring has the length $2\pi R$}{the charge is spread}{only the part along the axis is left}{$r$ changes around the ring}}{C}
+\pr{All charge of a ring is moved to one half of it. At a point on the axis, $E_x$ (along the axis) \opts{halves}{doubles}{becomes 0}{stays the same}}{D. Every piece is still at the same $r$.}
+\pr{A uniform rod lies from $x=0$ to $x=L$. For the field at $x=-d$, the integral is \opts{$\int_0^L\frac{k\lambda\,dx}{(x+d)^2}$}{$\int_0^L\frac{k\lambda\,dx}{x^2+d^2}$}{$\int_0^L\frac{k\lambda\,dx}{x^2}$}{$\int_{-d}^{L}\frac{k\lambda\,dx}{x^2}$}}{A}
+\pr{A half circle with $+Q$ gives $E_1$ at its center. The other half gets $+Q$ too. The field is now \opts{$\sqrt2E_1$}{0}{$E_1$}{$2E_1$}}{B}
+\pr{The unit of $\frac{\sigma}{\ez}$ is \opts{C/m\textsuperscript{2}}{V\,m}{N/C}{N\,m\textsuperscript{2}/C}}{C}
+\pr{For a disk, the element of charge is \opts{$dq=\lambda\,dr$}{$dq=\sigma\pi r^2$}{$dq=\sigma\,4\pi r^2dr$}{$dq=\sigma\,2\pi r\,dr$}}{D}
+\end{practice}

@@ -1,0 +1,94 @@
+\input{exams/physicsc/pc}
+\topic{11.5}{Real Batteries and Meters}
+
+\begin{definitions}
+\defn{Internal resistance}{$r$, the resistance inside a battery.}{}
+\defn{Terminal voltage}{The voltage between the two ends of a battery: $V=\emf-Ir$ when it gives current.}{}
+\defn{Ammeter}{Measures current; it stands \emph{in} the path and has a very small resistance.}{}
+\defn{Voltmeter}{Measures voltage; it stands \emph{beside} a part and has a very large resistance.}{}
+\end{definitions}
+
+\key{A real battery is an ideal $\emf$ in series with $r$, so $I=\dfrac{\emf}{R+r}$. The more current it gives, the lower its terminal voltage. An ideal ammeter acts as a wire; an ideal voltmeter acts as a gap.}
+
+\skill{Batteries}
+\fx{A battery has $\emf=12.0$~V and $r=0.50$~$\Omega$. It feeds a 5.5~$\Omega$ lamp. Find the current and the terminal voltage.}{
+\emf-Ir-IR=0 & \dr Put $r$ inside a box with $\emf$. \lw Go around.\\
+I=\frac{\emf}{R+r}=2.0\un{A} & \sv \nm\\
+V=\emf-Ir=11.0\un{V} & Between the ends\\
+V=IR=2.0(5.5)=11.0\un{V} & \ck The same\\
+I\to0:\ V\to\emf & \ck With no current you read $\emf$.}{\begin{circuitikz}[scale=.78,transform shape]\draw(0,0)to[battery1,invert,l=12.0 V](0,1.6)to[R,l=0.50 $\Omega$](0,3.2)to[short,i=$I$](2.8,3.2)to[lamp,l=5.5 $\Omega$](2.8,0)to[short](0,0);\draw[dashed,c4](-1.75,.2)rectangle(.5,3);\end{circuitikz}}
+%! 2.0 ~ 2; 11.0 ~ 11; 11.0 ~ 11
+\fx{The graph shows the terminal voltage of a battery for different currents. Find $\emf$ and $r$.}{
+V=\emf-r\,I & \dr \lw A straight line\\
+\emf=9.0\un{V} & The value at $I=0$\\
+-r=\frac{6.0-9.0}{2.0-0}=-1.5 & The slope\\
+r=1.5\un\oh & \\
+I\inb{max}=\frac{\emf}{r}=6.0\un{A} & \ck A wire from end to end: $V=0$. This is dangerous for a battery.}{\gr[xmin=0,xmax=3.4,ymin=0,ymax=11,xtick={1,2,3},ytick={3,6,9}]{$I$ (A)}{$V$ (V)}{\addplot[navy,domain=0:3.1]{9-1.5*x};\addplot[only marks,mark=*,mark size=1.4pt,navy]coordinates{(.5,8.25)(1,7.5)(1.5,6.75)(2,6)(2.5,5.25)};}}
+%! 1.5 ~ 1.5; 6.0 ~ 6
+\ex{A charger pushes 4.0~A \emph{into} a car battery with $\emf=12.0$~V and $r=0.050$~$\Omega$. Find the voltage at its ends.}{
+V=\emf+Ir=12.2\un{V} & The current goes the other way, so the sign changes.}
+%! 12.2 ~ 12.2
+\ex{Two equal batteries ($\emf$, $r$) feed a resistor $R$: (a) in series, (b) in parallel. Find the current.}{
+\text{(a) }I=\frac{2\emf}{R+2r} & Both voltages and both $r$ add.\\
+\text{(b) }I=\frac{\emf}{R+r/2} & One $\emf$; two $r$ in parallel\\
+R=r:\ \text{equal} & \ck Both give $\frac{2\emf}{3r}$.}
+
+\skill{Meters in circuits}
+\fx{Where do you put an ammeter $A$ and a voltmeter $V$ to find the resistance of a lamp?}{
+\text{$A$ in series} & \dr All charge of the lamp must go through $A$.\\
+\text{$V$ in parallel} & It compares both ends of the lamp.\\
+R=\frac{V}{I} & \lw\\
+\text{never $A$ in parallel} & It is almost a wire: the current would be huge.}{\begin{circuitikz}[scale=.78,transform shape]\draw(0,0)to[battery1,invert](0,2.4)to[rmeter,t=A](2.2,2.4)to[lamp](2.2,0)to[short](0,0);\draw(2.2,2.4)to[short](3.8,2.4)to[rmeter,t=V](3.8,0)to[short](2.2,0);\end{circuitikz}}
+\fx{Two 10~k$\Omega$ resistors are in series on 12~V. A voltmeter with 10~k$\Omega$ is put across one of them. What does it show?}{
+\text{without it: }6.0\un{V} & The true value\\
+10\parallel10=5.0\un{k\oh} & The meter is one more path.\\
+I=\frac{12}{15}=0.80\un{mA} & \\
+V=0.80(5.0)=4.0\un{V} & It shows this. The meter changed the circuit.\\
+R_V\to\infty:\ 6.0\un{V} & \ck A good voltmeter has 10~M$\Omega$.}{\begin{circuitikz}[scale=.78,transform shape]\draw(0,0)to[battery1,invert,l=12 V](0,3)to[short](1.6,3)to[R,l_=10 k$\Omega$](1.6,1.5)to[R,l_=10 k$\Omega$](1.6,0)to[short](0,0);\draw(1.6,1.5)to[short](3.1,1.5)to[rmeter,t=V](3.1,0)to[short](1.6,0);\end{circuitikz}}
+%! 6.0 ~ 6; 5.0 ~ 5; 0.80 ~ .8; 4.0 ~ 4
+\ex{An ammeter with 0.20~$\Omega$ is put into a circuit with 1.5~V and 2.8~$\Omega$. Compare the true current with the reading.}{
+\text{before: }\frac{1.5}{2.8}=0.54\un{A} & \\
+\text{reading: }\frac{1.5}{3.0}=0.50\un{A} & About 7\% too low}
+%! 0.54 ~ 1.5/2.8; 0.50 ~ .5; 7 ~~ 20/3
+
+\skill{Design and analyze}
+\wx{(Exam style) Design an experiment for $\emf$ and $r$ of a battery, with a variable resistor and two meters.}{
+Ammeter in series, voltmeter at the ends of the battery. & Draw the circuit with symbols.\\
+Set 6 values of $R$. Read $I$ and $V$. & Close the switch only for a short time.\\
+Plot $V$ against $I$. & Intercept $\emf$, slope $-r$\\
+Draw one best line. & Do not join the points.}
+\ex{Only an ammeter and known resistors $R$ are there. Straighten the graph.}{
+I=\frac{\emf}{R+r}\ \Rightarrow\ \frac1I=\frac{1}{\emf}R+\frac{r}{\emf} & Turn both sides over.\\
+\text{plot }\frac1I\text{ against }R & Slope $\frac1{\emf}$, intercept $\frac{r}{\emf}$}
+\ex{The slope is 0.125~V\textsuperscript{$-1$} and the intercept 0.0500~A\textsuperscript{$-1$}. Find $\emf$ and $r$.}{
+\emf=\frac{1}{0.125}=8.00\un{V} & \\
+r=0.0500(8.00)=0.400\un\oh & }
+%! 8.00 ~ 8; 0.400 ~ .4
+
+\world{A cold morning in Montreal}{automobile}{A car battery has 12.6~V and $r=0.020\ \Omega$. In the cold $r$ is 0.060~$\Omega$. The starter needs 100~A. Find the voltage that the starter gets in each case.}{Warm: $12.6-2.0=10.6$ V. Cold: $12.6-6.0=6.6$ V. The motor may not turn.}
+%! 10.6 ~ 10.6; 6.6 ~ 6.6
+\storynote{In 1843 Charles Wheatstone of England made known a circuit that compares resistors very exactly. Samuel Christie had described it ten years before. It is called the Wheatstone bridge.}{Small bridges like this are in electronic scales.}
+
+\begin{practice}
+\pr{A battery with $\emf=6.0$~V and $r=1.0\ \Omega$ feeds 11~$\Omega$. Find $I$.}{0.50~A}
+\prx{Find its terminal voltage.}{5.5~V}
+\pr{A battery shows 1.50~V with no current and 1.20~V at 0.60~A. Find $r$.}{0.50~$\Omega$}
+\pr{Find the greatest current of a battery with $\emf=1.5$~V and $r=0.30\ \Omega$.}{5.0~A}
+\pr{How much power is lost inside a battery with $r=0.20\ \Omega$ at 5.0~A?}{5.0~W}
+\pr{A battery ($\emf=9.0$~V, $r=2.0\ \Omega$) feeds two 8.0~$\Omega$ resistors in parallel. Find the total current.}{1.5~A}
+\pr{A battery with 12~V and $r=0.10\ \Omega$ is charged with 10~A. Find the voltage at its ends.}{13~V}
+\pr{A graph of $V$ against $I$ goes through $(1.0,\,5.6)$ and $(3.0,\,4.8)$ (A, V). Find $r$ and $\emf$.}{0.40~$\Omega$, 6.0~V}
+\pr{A graph of $\frac1I$ against $R$ has slope 0.20~V\textsuperscript{$-1$} and intercept 0.10~A\textsuperscript{$-1$}. Find $\emf$ and $r$.}{5.0~V, 0.50~$\Omega$}
+\pr{Two 1.0~M$\Omega$ resistors are in series on 9.0~V. A 1.0~M$\Omega$ voltmeter is put on one. What does it show?}{3.0~V}
+\pr{Four 1.5~V cells with $r=0.25\ \Omega$ each are in series with 5.0~$\Omega$. Find $I$.}{1.0~A}
+%! 0.50 ~ .5; 5.5 ~ 5.5; 0.50 ~ .5; 5.0 ~ 5; 5.0 ~ 5; 1.5 ~ 1.5; 13 ~ 13; 0.40 ~ .4; 6.0 ~ 6; 5.0 ~ 5; 0.50 ~ .5; 3.0 ~ 3; 1.0 ~ 1
+\pr{A battery gives more and more current. Its terminal voltage \opts{falls}{grows}{stays the same}{is always $\emf$}}{A}
+\pr{An ideal ammeter has a resistance of \opts{infinity}{1~$\Omega$}{0}{10~M$\Omega$}}{C}
+\pr{A voltmeter is put in series with a lamp by mistake. The lamp \opts{is brighter}{breaks at once}{works as before}{goes dark and the meter shows about $\emf$}}{D}
+\pr{The intercept on the $V$ axis of a graph of $V$ against $I$ for a battery is \opts{$-r$}{$\emf$}{$\frac{\emf}{r}$}{$r$}}{B}
+\pr{A battery is joined end to end with a thick wire. Its terminal voltage is about \opts{$\frac{\emf}{2}$}{$\emf$}{$\emf+Ir$}{0}}{D}
+\pr{The voltmeter on a battery shows 12.0~V with the switch open and 11.4~V closed. The difference is \opts{$Ir$}{a mistake of the meter}{$IR$}{the emf}}{A}
+\pr{A lamp is added in parallel to others on a real battery. The other lamps become \opts{exactly as bright}{brighter}{a little less bright}{dark}}{C. More current, lower terminal voltage.}
+\pr{When $R=r$, the terminal voltage is \opts{0}{$\frac{\emf}{2}$}{$\frac{\emf}{4}$}{$\emf$}}{B}
+\pr{A voltmeter with a small resistance shows \opts{less than the true voltage}{the true voltage}{the current}{more than the true voltage}}{A}
+\end{practice}

@@ -1,0 +1,26 @@
+% ACT book: passages, underlined parts, stacked choices. Load in the body with \input{exams/act/act.sty} (safe to load twice).
+\ifdefined\actloaded\else\def\actloaded{1}
+\newcounter{para}
+% \begin{passage}{Title}{note under the title}
+\newcommand{\prn}{\pr}% practice that needs a passage or figure: not reused in Look Back
+\newcommand{\proom}{\room{15\baselineskip}}
+\newtcolorbox{passage}[2]{enhanced,colback=white,colframe=navy!45,sharp corners,boxrule=.6pt,left=20pt,right=12pt,top=6pt,bottom=7pt,before skip=6pt,after skip=6pt,before upper={\setcounter{para}{0}\setlength{\parskip}{4pt}\raggedright{\sffamily\bfseries\color{navy}#1\par}\ifx\relax#2\relax\else{\footnotesize\color{side}#2\par}\fi}}
+% numbered paragraph of a passage
+\newcommand{\para}{\par\refstepcounter{para}\leavevmode\llap{\sffamily\bfseries\scriptsize\color{orange}\thepara\hspace{7pt}}\ignorespaces}
+% \un{3}{underlined words}: breaks between words
+\newcommand{\unmark}[1]{\nobreak\hspace{1pt}\raisebox{.55ex}{\sffamily\bfseries\scriptsize\color{orange}#1}}
+\newsavebox{\unb}\newcommand{\unline}[1]{\sbox{\unb}{#1}\leavevmode\rlap{\color{navy}\rule[-2.4pt]{\wd\unb}{.7pt}}\usebox{\unb}}
+\def\unwords#1 #2\unend{\ifx\unend#2\unend\unline{#1}\else\unline{#1\ }\allowbreak\unwords#2\unend\fi}
+\newcommand{\un}[2]{\unwords#2 \unend\unmark{#1}}
+\newcommand{\us}[1]{\unwords#1 \unend}
+\newcommand{\bx}[1]{{\setlength{\fboxsep}{1.5pt}\fbox{\sffamily\bfseries\scriptsize\color{orange}#1}}}
+% \exw{problem}{words & side note \\ ...}: like \ex, but the left column is text
+\newcommand{\exw}[2]{\par\vspace{\exgap}\noindent\begin{minipage}{\linewidth}\raggedright\exhead{#1}\vspace{1pt}%
+  \renewcommand{\arraystretch}{1.12}\hspace*{1.4em}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.55\linewidth}@{\hspace{10pt}}>{\leavevmode\small\color{side}\raggedright\arraybackslash\ignorespaces}p{.36\linewidth}@{}}#2\end{tabular}\end{minipage}\par}
+\newcommand{\optac}[2]{\par\noindent\hangindent=1.35em\hangafter=1\makebox[1.35em][l]{\textsf{#1}}\ignorespaces#2}
+\newcommand{\optst}[4]{\par\vspace{2pt}\hspace*{1.9em}\begin{minipage}{\dimexpr\linewidth-1.9em}\raggedright\setlength{\parskip}{1pt}\linespread{1.03}\selectfont\optac{A}{#1}\optac{B}{#2}\optac{C}{#3}\optac{D}{#4}\end{minipage}}
+\newcommand{\sout}[1]{\leavevmode\sbox{\unb}{\color{side}#1}\rlap{\color{c4}\rule[2.4pt]{\wd\unb}{.7pt}}\usebox{\unb}}
+\newcommand{\bad}[1]{\leavevmode{\color{c4}\textsf{\footnotesize Wrong:}}~#1}
+\newcommand{\good}[1]{\leavevmode{\color{c11}\textsf{\footnotesize Right:}}~#1}
+\pgfplotsset{sci/.style={width=7.4cm,height=5.2cm,grid=both,grid style={rulec},tick label style={font=\scriptsize},label style={font=\footnotesize},title style={font=\footnotesize\sffamily\bfseries},legend style={font=\scriptsize,draw=rulec,cells={anchor=west}},every axis plot/.append style={thick}}}
+\fi

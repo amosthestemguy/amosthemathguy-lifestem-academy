@@ -1,0 +1,5 @@
+# Answers of exams/precalculus/04-06.tex, computed from the problems. Idea answers (words, pictures, reading) were solved again by hand.
+from pc import *
+s=lambda d:math.sin(math.radians(d));co=lambda d:math.cos(math.radians(d));ta=lambda d:math.tan(math.radians(d))
+near(80*ta(35),56.0,.05);near(45/ta(28),84.6,.05);H=50*ta(30)/(1-ta(30));near(H,68.3,.05);near(H/(H+50),ta(30));near(200*s(65)/s(65),200);near(math.sqrt(120**2+90**2-2*120*90*co(120)),182.5,.05);near(.5*50*70*s(110),1644,.6);near(.35*4*math.pi,4.40,6e-3);near(27*math.pi,84.8,.05);near(25*ta(42)+1.6,24.1,.05)
+near(60*ta(22),24.2,.05);near(100*s(55),81.9,.05);near(30/ta(18),92.3,.05);near(math.degrees(math.asin(.12)),6.9,.05);near(64+121-2*8*11*co(60),97);near(math.degrees(math.acos((49+64-81)/112)),73.4,.05);near(10*s(75)/s(40),15.0,.05);near(.5*12*9*s(30),27);near(math.sqrt(1600+900-2*40*30*co(135)),64.8,.05);near(math.pi*225/8,88.4,.05);near(33*4*math.pi,414.7,.05);near(2*.3,.6);eq(R(36+36-100,72),R(-7,18));near(20*ta(50),23.8,.05);near(.5*60*s(150),15)

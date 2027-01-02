@@ -1,0 +1,98 @@
+\topic{1.3}{Approximation and Errors}
+
+\begin{definitions}
+\defn{Approximation}{A value that is close to the true value and easier to use.}{}
+\defn{Lower and upper bound}{The smallest and the largest value a rounded measurement could have been.}{}
+\defn{Absolute error}{The distance between the measured value and the true value. It is never negative.}{}
+\defn{Relative error}{The absolute error divided by the true value.}{}
+\defn{Percentage error}{The relative error written as a percentage.}{}
+\end{definitions}
+
+\key{$\text{Percentage error}=\dfrac{\text{absolute error}}{\text{true value}}\times 100\%$. \quad The bounds are \textbf{half a unit} below and above the rounded value.}
+
+\skill{Round and estimate}
+\ex{Round 47,862 to the nearest hundred.}{
+47{,}\underline{8}62 & The hundreds digit is 8. Look at the digit to its right: 6.\\
+47{,}900 & 6 is 5 or more, so 8 becomes 9. The digits after it become 0.}
+\ex{Write 0.040372 to 3 significant figures.}{
+0.0\underline{403}72 & Start counting at the first digit that is not 0. The 0 after the 4 counts.\\
+0.0404 & The next digit is 7, so the 3 becomes 4.}
+\ex{Estimate $398\times 21$.}{
+400\times 20=8{,}000 & Round each number to 1 significant figure.\\
+398\times 21=8{,}358 & The exact answer is close, so it is sensible.}
+
+\skill{Lower and upper bounds}
+\exfig{A pencil is 8.6 cm long, correct to 1 decimal place. Find the bounds.}{
+0.1\div 2=0.05 & Half a unit of the last place\\
+8.6-0.05=8.55 & Lower bound\\
+8.6+0.05=8.65 & Upper bound\\
+\text{8.55 cm to 8.65 cm} & }{\begin{tikzpicture}[font=\small,xscale=1.05]
+\draw[navy,thick] (-1.9,0)--(1.9,0);\draw[orange,line width=3pt] (-.75,0)--(.75,0);
+\foreach\x/\l in {-1.5/8.5,0/8.6,1.5/8.7}{\draw[navy,thick] (\x,-.12)--(\x,.12);\node[below] at (\x,-.14) {\l};}
+\foreach\x/\l in {-.75/8.55,.75/8.65}{\draw[orange,thick] (\x,-.18)--(\x,.18);\node[orange,above] at (\x,.18) {\l};}\end{tikzpicture}}
+\ex{A bag has a mass of 250 g, correct to the nearest 10 g. Find the bounds.}{
+10\div 2=5 & The unit is 10 g. Take half of it.\\
+250-5=245,\quad 250+5=255 & \\
+\text{245 g to 255 g} & }
+\ex{A road is 3.0 km long, correct to 2 significant figures. Find the bounds.}{
+0.1\div 2=0.05 & The last figure is in the tenths place.\\
+\text{2.95 km to 3.05 km} & }
+
+\skill{Absolute, relative and percentage error}
+\ex{A student measures a line as 52 cm. Its true length is 50 cm. Find the percentage error.}{
+52-50=2 & Absolute error: the distance between the two values\\
+\rule[-12pt]{0pt}{30pt}\dfrac{2}{50}=0.04 & Relative error: divide by the \textbf{true} value.\\
+0.04\times 100=4\% & Percentage error}
+\ex{A rod of true length 1.6 m is measured as 1.56 m. Find the relative error and the percentage error.}{
+1.6-1.56=0.04 & Absolute error. Take the smaller from the larger.\\
+\rule[-12pt]{0pt}{30pt}\dfrac{0.04}{1.6}=0.025 & Relative error. It has no unit.\\
+0.025\times 100=2.5\% & Percentage error}
+\ex{A length is 20 cm, correct to the nearest centimetre. Find the greatest possible percentage error.}{
+1\div 2=0.5 & The greatest absolute error is half a unit.\\
+\rule[-12pt]{0pt}{30pt}\dfrac{0.5}{20}\times 100=2.5\% & Divide by the stated value.}
+\ex{A mass of 80 kg is measured with an error of 3\%. Between which values is the reading?}{
+\rule[-12pt]{0pt}{30pt}\dfrac{3}{100}\times 80=2.4 & Work backwards: find the absolute error.\\
+80-2.4=77.6,\quad 80+2.4=82.4 & \\
+\text{77.6 kg to 82.4 kg} & }
+\ex{(WAEC style) A trader reads \naira 4,850 as \naira 4,580. Find the percentage error, correct to 1 decimal place.}{
+4{,}850-4{,}580=270 & Absolute error\\
+\rule[-12pt]{0pt}{30pt}\dfrac{270}{4{,}850}\times 100=5.567\ldots & Divide by the true amount.\\
+5.6\% & Round at the end only.}
+
+\skill{Bounds in a calculation}
+\exfig{A mat is 8 m by 5 m, each correct to the nearest metre. Find the least and greatest possible perimeter.}{
+\text{7.5 to 8.5},\;\;\text{4.5 to 5.5} & Bounds of each side\\
+2(7.5+4.5)=24 & Least: both lower bounds\\
+2(8.5+5.5)=28 & Greatest: both upper bounds\\
+\text{24 m to 28 m} & }{\begin{tikzpicture}[font=\small,scale=.42]
+\draw[orange,thick,dashed] (0,0) rectangle (8.5,5.5);\draw[navy,thick,fill=tint] (0,0) rectangle (7.5,4.5);\node[navy] at (3.75,2.25) {smallest};\node[orange,above] at (4.25,5.5) {largest};\node[below] at (3.75,0) {7.5 to 8.5};\node[left,rotate=90,anchor=south] at (0,2.4) {4.5 to 5.5};\end{tikzpicture}}
+\ex{Find the greatest possible area of the same mat.}{
+8.5\times 5.5=46.75\text{ m}^2 & Both upper bounds. The stated sides give only 40 m$^2$.}
+\ex{$x=6.4$ and $y=2.5$, each correct to 1 decimal place. Find the greatest value of $\dfrac{x}{y}$, to 2 decimal places.}{
+\rule[-12pt]{0pt}{30pt}\dfrac{6.45}{2.45}=2.63 & Largest top, \textbf{smallest} bottom}
+
+\world{Zurich, Switzerland}{watch}{A watch loses 3 seconds in one day. A day has $24\times 60\times 60=86{,}400$ seconds. What is the percentage error? How many minutes does it lose in 30 days?}{$\dfrac{3}{86{,}400}\times 100\approx 0.0035\%$. In 30 days it loses $30\times 3=90$ seconds, which is 1.5 minutes.}
+\storynote{In 1801 astronomers saw Ceres, a dwarf planet, for a few weeks and then lost it in the glare of the Sun. Carl Friedrich Gauss used the rough measurements to work out its path. Ceres was found again very close to the place he gave.}{Engineers write a size with its allowed error, such as 20 mm $\pm$ 0.1 mm, so that parts made in different factories fit together.}
+
+\begin{practice}
+\pr{Round 363,755 to the nearest hundred.}{363,800}
+\pr{Write 0.0052861 to 3 significant figures.}{0.00529}
+\pr{Estimate $612\times 48$ by rounding each number to 1 significant figure.}{30,000}
+\pr{A mass is 7.3 kg, correct to 1 decimal place. Find its bounds.}{7.25 kg and 7.35 kg}
+\pr{A crowd is 640 people, correct to the nearest 10. Find the lower and upper bounds.}{635 and 645}
+\pr{A field is 120 m long, correct to the nearest metre. Find its bounds.}{119.5 m and 120.5 m}
+\pr{Find the absolute error when 3.14 is used for 3.142.}{0.002}
+\pr{A length of 40 m is measured as 42 m. Find the percentage error.}{5\%}
+\pr{A bag of 25 kg is weighed as 24.5 kg. Find the relative error and the percentage error.}{0.02 and 2\%}
+\pr{A student writes 0.33 for $\frac13$. Find the percentage error.}{1\%}
+\pr{(WAEC style) A pole of height 7.5 m is measured as 7.2 m. Find the percentage error.}{4\%}
+\pr{A length is 50 cm, correct to the nearest centimetre. Find the greatest possible percentage error.}{1\%}
+\pr{(NECO style) A tank holds 160 litres. The gauge has an error of 2.5\%. Between which two values can it read?}{156 litres and 164 litres}
+\pr{A bill of \naira 6,400 is written as \naira 4,600. Find the percentage error, to 1 decimal place.}{28.1\%}
+\pr{A rectangle is 12 cm by 8 cm, each correct to the nearest centimetre. Find its greatest possible area.}{106.25 cm$^2$}
+\pr{Find the least possible area of the rectangle in Problem 15.}{86.25 cm$^2$}
+\pr{A square tile has side 30 cm, correct to the nearest centimetre. Find the least and greatest perimeter.}{118 cm and 122 cm}
+\pr{$a=9.2$ and $b=4.1$, each correct to 1 decimal place. Find the greatest value of $a-b$.}{5.2}
+\pr{(JAMB style) $p=8.4$ and $q=1.5$, each correct to 1 decimal place. Find the least value of $\dfrac{p}{q}$, to 2 decimal places.}{5.39}
+\pr{A reading is 63 and the percentage error is 5\%. The reading is too large. Find the true value.}{60}
+\end{practice}

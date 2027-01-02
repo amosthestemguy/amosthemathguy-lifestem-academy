@@ -1,0 +1,91 @@
+\topic{4.5}{The Quadratic Formula and the Discriminant}
+
+\begin{definitions}
+\defn{General form}{$ax^2+bx+c=0$, where $a\ne0$. Read $a$, $b$ and $c$ \textbf{with their signs}.}{}
+\defn{Quadratic formula}{The roots of $ax^2+bx+c=0$ are \rule[-16pt]{0pt}{38pt}$x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$.}{}
+\defn{Discriminant, $D$}{The part under the root: $D=b^2-4ac$.}{}
+\defn{Real roots}{Roots that are real numbers. A negative number has no real square root.}{}
+\end{definitions}
+
+\key{The formula solves \textbf{every} quadratic. It comes from completing the square on $ax^2+bx+c=0$. The whole of the top is divided by $2a$.}
+
+\skill{Use the formula}
+\ex{Solve $2x^2+5x-3=0$ with the formula.}{
+a=2,\quad b=5,\quad c=-3 & Read the three numbers with their signs.\\
+b^2-4ac=25+24=49 & $5^2-4(2)(-3)$. Minus times minus is plus.\\
+\rule[-12pt]{0pt}{30pt}x=\dfrac{-5\pm\sqrt{49}}{4}=\dfrac{-5\pm7}{4} & $2a=4$\\
+\rule[-12pt]{0pt}{30pt}x=\dfrac12\text{ or }x=-3 & $\frac24$ and $\frac{-12}{4}$}
+\ex{Solve $x^2-6x+4=0$. Leave surds in your answer.}{
+a=1,\quad b=-6,\quad c=4 & \\
+b^2-4ac=36-16=20 & $(-6)^2$ is $+36$.\\
+\rule[-12pt]{0pt}{30pt}x=\dfrac{6\pm\sqrt{20}}{2} & $-b=-(-6)=6$\\
+\rule[-12pt]{0pt}{30pt}x=\dfrac{6\pm2\sqrt5}{2}=3\pm\sqrt5 & Divide \textbf{both} terms by 2.}
+\ex{Solve $3x^2-4x-2=0$ to 2 decimal places.}{
+b^2-4ac=16+24=40 & $a=3$, $b=-4$, $c=-2$\\
+\rule[-12pt]{0pt}{30pt}x=\dfrac{4\pm6.325}{6} & $\sqrt{40}=6.325$\\
+x=1.72\text{ or }x=-0.39 & Round only at the end.}
+\ex{(WAEC style) Solve $x^2=5x-2$ to 2 decimal places.}{
+x^2-5x+2=0 & Make one side 0 before you read $a$, $b$ and $c$.\\
+b^2-4ac=25-8=17 & \\
+\rule[-12pt]{0pt}{30pt}x=\dfrac{5\pm4.123}{2} & $\sqrt{17}=4.123$\\
+x=4.56\text{ or }x=0.44 & }
+
+\skill{What kind of roots?}
+\key{$D>0$: two different real roots. \quad $D=0$: two equal roots. \quad $D<0$: no real roots.}
+{\centering\small\begin{tikzpicture}[scale=.8]\foreach\s/\k/\l in {0/-.8/{$D>0$: cuts twice},4.6/0/{$D=0$: touches once},9.2/.7/{$D<0$: never meets}}{\begin{scope}[xshift=\s cm]\draw[-Stealth] (-1.7,0)--(1.8,0) node[right] {$x$};\draw[navy,thick,domain=-1.35:1.35,samples=60] plot (\x,{\x*\x+\k});\node at (0,-1.25) {\l};\end{scope}}\fill[orange] (-.894,0) circle (2pt) (.894,0) circle (2pt) (4.6,0) circle (2pt);\end{tikzpicture}\par}
+\ex{Describe the roots of $2x^2-3x+4=0$.}{
+D=(-3)^2-4(2)(4) & Use $D=b^2-4ac$.\\
+=9-32=-23 & $D<0$, so there are no real roots.}
+\ex{Describe the roots of $9x^2-12x+4=0$ and find them.}{
+D=144-144=0 & $(-12)^2-4(9)(4)$. $D=0$, so the roots are equal.\\
+\rule[-12pt]{0pt}{30pt}x=\dfrac{12\pm0}{18}=\dfrac23 & Both roots are $\frac23$.}
+\ex{$x^2+kx+16=0$ has equal roots. Find $k$.}{
+k^2-64=0 & Put $D=0$: $k^2-4(1)(16)=0$\\
+k=8\text{ or }k=-8 & }
+\ex{(JAMB style) $kx^2-6x+3=0$ has equal roots. Find $k$.}{
+36-12k=0 & $(-6)^2-4(k)(3)=0$\\
+k=3 & }
+\ex{For what values of $k$ has $x^2-4x+k=0$ real roots?}{
+16-4k\ge 0 & Real roots: $D\ge 0$\\
+k\le 4 & }
+
+\skill{Word problems}
+\ex{A number plus its reciprocal is $\dfrac{13}{6}$. Find the number.}{
+\rule[-12pt]{0pt}{30pt}x+\dfrac1x=\dfrac{13}{6} & The reciprocal of $x$ is $\frac1x$.\\
+6x^2+6=13x & Multiply every term by $6x$.\\
+6x^2-13x+6=0 & \\
+\rule[-12pt]{0pt}{30pt}x=\dfrac{13\pm\sqrt{25}}{12} & $D=169-144=25$\\
+\rule[-12pt]{0pt}{30pt}x=\dfrac32\text{ or }x=\dfrac23 & Each is the reciprocal of the other.}
+\exfig{The length of a rectangle is 3 cm more than its width. The area is 20 cm$^2$. Find the sides to 2 decimal places.}{
+x^2+3x-20=0 & From $x(x+3)=20$\\
+\rule[-12pt]{0pt}{30pt}x=\dfrac{-3\pm\sqrt{89}}{2} & $D=9+80=89$\\
+x=3.22 & Reject the negative root.\\
+\text{3.22 cm and 6.22 cm} & Check: $3.22\times6.22\approx20.0$}{\begin{tikzpicture}[font=\small]\draw[navy,thick,fill=tint] (0,0) rectangle (3.49,1.81);\node at (1.75,.9) {20 cm$^2$};\node[below] at (1.75,0) {$(x+3)$ cm};\node[left] at (0,.9) {$x$ cm};\end{tikzpicture}}
+\ex{(NECO style) A bus travels 240 km. If it went 20 km/h faster, it would take 1 hour less. Find its speed.}{
+\rule[-12pt]{0pt}{30pt}\dfrac{240}{x}-\dfrac{240}{x+20}=1 & Time $=$ distance $\div$ speed. Let the speed be $x$ km/h.\\
+240(x+20)-240x=x(x+20) & Multiply by $x(x+20)$.\\
+x^2+20x-4{,}800=0 & \\
+(x-60)(x+80)=0 & \\
+x=60 & 60 km/h. Check: 4 hours and 3 hours}
+
+\world{Ljubljana, Slovenia}{basketball}{A player shoots a basketball. After $t$ seconds its height is $2+8t-5t^2$ metres. The ring is 3 m high. After how many seconds does the ball come down through the ring? Give 2 decimal places.}{$2+8t-5t^2=3$ gives $5t^2-8t+1=0$. $t=\dfrac{8\pm\sqrt{44}}{10}$, so $t=0.14$ or $1.46$. On the way down: 1.46 seconds.}
+\story{vol2/09-072}{Volume 2, entry 72}
+
+\begin{practice}
+\pr{Solve $3x^2+7x+2=0$ with the formula.}{$x=-\frac13$ or $-2$}
+\pr{Solve $4x^2-4x-15=0$ with the formula.}{$x=\frac52$ or $-\frac32$}
+\pr{Solve $x^2+4x+1=0$ (surd form).}{$x=-2\pm\sqrt3$}
+\pr{Solve $2x^2-6x+1=0$ (surd form).}{$x=\frac{3\pm\sqrt7}{2}$}
+\pr{Solve $x^2+3x-5=0$ to 2 decimal places.}{$x=1.19$ or $-4.19$}
+\pr{(WAEC style) Solve $5x^2=8x-2$ to 2 decimal places.}{$x=1.29$ or $0.31$}
+\pr{Find $D$ and describe the roots of $x^2-5x+7=0$.}{$D=-3$; no real roots}
+\pr{Find $D$ and describe the roots of $4x^2+20x+25=0$.}{$D=0$; equal roots}
+\pr{Find $D$ and describe the roots of $3x^2-x-1=0$.}{$D=13$; two different real roots}
+\pr{$x^2+kx+49=0$ has equal roots. Find $k$.}{$k=14$ or $-14$}
+\pr{(JAMB style) $2x^2-8x+k=0$ has equal roots. Find $k$.}{$k=8$}
+\pr{For what values of $k$ has $x^2+6x+k=0$ no real roots?}{$k>9$}
+\pr{A number plus its reciprocal is $\frac{10}{3}$. Find the number.}{$3$ or $\frac13$}
+\pr{A rectangle is 4 m longer than it is wide. Its area is 30 m$^2$. Find its width to 2 decimal places.}{3.83 m}
+\pr{Two positive numbers differ by 5. Their product is 104. Find them.}{8 and 13}
+\pr{(NECO style) A cyclist rides 60 km. If the cyclist went 5 km/h faster, the ride would take 1 hour less. Find the speed.}{15 km/h}
+\end{practice}

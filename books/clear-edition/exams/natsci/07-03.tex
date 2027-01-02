@@ -1,0 +1,90 @@
+\input{exams/natsci/ns}
+\topic{7.3}{The Nucleus and Particles}
+
+\begin{definitions}
+\defn{Radioactive}{Having an unstable nucleus that changes and gives off radiation.}{}
+\defn{Half-life}{The time in which half of the radioactive atoms change.}{}
+\defn{Fission}{The splitting of a heavy nucleus.}{}
+\defn{Fusion}{The joining of light nuclei into a heavier one.}{}
+\defn{Quark}{A tiny particle. Three quarks make a proton or a neutron.}{}
+\end{definitions}
+
+\key{In a nuclear change the top numbers balance and the bottom numbers balance. A little mass turns into much energy: $E=mc^2$.}
+
+\skill{Three kinds of radiation}
+\bfig[.42]{Compare alpha, beta and gamma.}{
+Alpha: 2 protons and 2 neutrons & Heavy, charge $+2$. Paper stops it.\\
+Beta: a fast electron from the nucleus & Charge $-1$. Thin metal stops it.\\
+Gamma: high-energy light & No charge, no mass. It needs thick lead or concrete.}{\begin{tikzpicture}[scale=.8]\draw[navy,fill=white](2,-.3)rectangle(2.1,2.9);\draw[navy,fill=side!30](3.3,-.3)rectangle(3.55,2.9);\draw[navy,fill=navy!50](4.8,-.3)rectangle(5.6,2.9);\draw[ar,hotr](0,2.4)--(1.95,2.4);\draw[ar,seab](0,1.3)--(3.25,1.3);\draw[ar,orange](0,.2)--(5.3,.2);\node[lb,above]at(.8,2.4){alpha};\node[lb,above]at(.8,1.3){beta};\node[lb,above]at(.8,.2){gamma};\node[lb]at(2.05,-.6){paper};\node[lb]at(3.42,-.6){metal};\node[lb]at(5.2,-.6){lead};\end{tikzpicture}}
+\bx{Uranium-238 gives off an alpha particle. Finish the equation: \ce{^{238}_{92}U -> ^4_2He +}\ ?}{
+Top: $238-4=234$ & Mass numbers balance.\\
+Bottom: $92-2=90$ & Charges balance. Element 90 is thorium.\\
+\ce{^{234}_{90}Th} & The element has changed.}
+\bx{Carbon-14 gives off a beta particle. What does it become? \ce{^{14}_6C -> ^0_{-1}e +}\ ?}{
+Top: $14-0=14$ & The mass number stays.\\
+Bottom: $6-(-1)=7$ & Element 7 is nitrogen.\\
+\ce{^{14}_7N} & A neutron turned into a proton and an electron.}
+\skill{Half-life}
+\bfig[.42]{A sample has 80 g of a radioactive element. Its half-life is 5 days. How much is left after 15 days?}{
+$15\div 5=3$ half-lives & Count the half-lives first.\\
+$80\to 40\to 20\to 10$ g & Cut in half three times.\\
+10 g & It never becomes zero at once.}{\begin{tikzpicture}\begin{axis}[ns,width=6.3cm,height=4.5cm,xmin=0,xmax=22,ymin=0,ymax=90,xlabel={Days},ylabel={Grams left},xtick={0,5,...,20},ytick={0,20,40,80},grid=both,grid style={rulec}]\addplot[navy,domain=0:21,samples=60]{80*0.5^(x/5)};\addplot[only marks,orange,mark=*,mark size=1.8pt]coordinates{(0,80)(5,40)(10,20)(15,10)(20,5)};\end{axis}\end{tikzpicture}}
+\bx{Only $\frac14$ of the carbon-14 is left in an old piece of wood. Carbon-14 has a half-life of about 5,700 years. How old is the wood by this method?}{
+$\frac14=\frac12\times\frac12$: 2 half-lives & Ask: how many times was it cut in half?\\
+$2\times 5700=11{,}400$ years & \emph{Radiocarbon dating}. It works only for things that were alive.}
+\bx{A count falls from 160 to 20 in 12 hours. Find the half-life.}{
+$160\to 80\to 40\to 20$: 3 half-lives & Count the steps.\\
+$12\div 3=4$ hours & Share the time among the steps.}
+\skill{Fission and fusion}
+\bx{What happens in a nuclear power station?}{
+A neutron hits uranium-235. It splits. & Fission\\
+Energy and 2 or 3 new neutrons come out. & They split more nuclei: a \emph{chain reaction}.\\
+\emph{Control rods} take in extra neutrons. & They keep the reaction steady.\\
+The heat makes steam, which turns a generator. & No \ce{CO2} in use, but radioactive waste}
+\bx{How does the Sun make energy?}{
+Hydrogen nuclei join into helium. & Fusion\\
+The helium weighs a little less than the hydrogen. & About 0.7\% less\\
+The missing mass became energy. & $E=mc^2$}
+\bx{Why is fusion so hard to do on Earth?}{
+Nuclei are positive and push each other away. & They must hit very hard.\\
+It takes many millions of degrees. & Magnets or lasers must hold the hot gas.\\
+Then the \emph{strong force} pulls them together. & It works only at a very short distance.}
+\skill{Smaller still}
+\bx{What are protons and neutrons made of?}{
+Proton: 2 up quarks and 1 down quark & $\frac23+\frac23-\frac13=+1$\\
+Neutron: 1 up and 2 down & $\frac23-\frac13-\frac13=0$\\
+The electron is not made of smaller parts, as far as we know. & It is a \emph{lepton}, like the \emph{neutrino}.}
+\bx{Name the four forces of nature, from strongest to weakest.}{
+Strong: holds the nucleus & Very short reach\\
+Electromagnetic: charges, light, chemistry & Long reach\\
+Weak: beta decay & Very short reach\\
+Gravity: holds planets and galaxies & Weakest, but it only pulls, and it reaches far.}
+\bx{(Exam style) An electron meets a \emph{positron}, a particle like it but with charge $+1$. Both vanish. What appears?}{
+Matter and \emph{antimatter} destroy each other. & The masses become energy.\\
+Two gamma photons & A PET scan in a hospital uses this.}
+
+\world{A hospital scan}{hospital}{A patient gets a tiny amount of technetium-99m, half-life 6 hours. What part of it is left after one day, and why is a short half-life useful?}{24 hours is 4 half-lives. $\frac12\times\frac12\times\frac12\times\frac12=\frac1{16}$. It lasts long enough for the pictures and is soon gone from the body.}
+\storynote{In 1896 Henri Becquerel of France found that uranium darkens a wrapped photographic plate. Marie and Pierre Curie then found polonium and radium. Marie Curie won Nobel Prizes in physics and in chemistry.}{Radiation now treats cancer and finds cracks in pipes.}
+
+\begin{practice}
+\pr{Which radiation is stopped by a sheet of paper?}{alpha}
+\pr{Which radiation is high-energy light?}{gamma}
+\pr{Which radiation is a fast electron?}{beta}
+\pr{A 48 g sample passes 2 half-lives. How much is left?}{12 g}
+\pr{The half-life is 3 days. What fraction is left after 9 days?}{$\frac18$}
+\pr{Which process powers the Sun?}{nuclear fusion}
+\pr{Which process is used in nuclear power stations today?}{nuclear fission}
+\pr{Radium-226 (88 protons) gives off an alpha particle. Give the new mass number and atomic number.}{222 and 86}
+\pr{How many quarks make a proton?}{3}
+\pr{Which force holds protons and neutrons together?}{the strong force}
+\pr{Which force is the weakest of the four?}{gravity}
+\pr{In beta decay a neutron changes into \opts{an alpha particle}{a gamma ray only}{two protons}{a proton and an electron}}{D}
+\pr{A sample falls from 200 to 25 counts in 30 minutes. The half-life is \opts{7.5 minutes}{10 minutes}{15 minutes}{30 minutes}}{B. $200\to 100\to 50\to 25$ is 3 half-lives.}
+\pr{In \ce{^{235}_{92}U + ^1_0n -> ^{141}_{56}Ba + ^{92}_{36}Kr}\ $+\ x$ neutrons, $x$ is \opts{1}{2}{3}{4}}{C. $236-141-92=3$}
+\pr{In nuclear fusion \opts{electrons change levels}{light nuclei join}{heavy nuclei split}{atoms share electrons}}{B}
+\pr{Heating a radioactive sample \opts{makes its half-life shorter}{makes its half-life longer}{does not change its half-life}{stops the decay}}{C}
+\pr{Which is \emph{not} made of quarks? \opts{an electron}{a neutron}{a proton}{an alpha particle}}{A}
+\pr{Radiocarbon dating would work for \opts{an iron meteorite}{a piece of granite}{a gold ring}{a wooden bowl from an old village}}{D. Only things that once lived took in carbon-14.}
+\pr{The mass of a helium nucleus is slightly less than the mass of its separate particles. The missing mass \opts{became electrons}{was released as energy}{was lost as neutrons}{never existed}}{B}
+\pr{Control rods in a reactor work by \opts{cooling the steam}{adding uranium}{taking in neutrons}{stopping gamma rays}}{C}
+\end{practice}

@@ -1,0 +1,99 @@
+T 6.3 | Rolling
+D Rolling without slipping | The point that touches the ground is at rest for a moment. Then $v_{\text{cm}}=R\omega$ and $a_{\text{cm}}=R\alpha$.
+D Slipping | The touching point slides over the ground. Then $v_{\text{cm}}\neq R\omega$.
+D Shape number ($\beta$) | The number in $I=\beta MR^2$: hoop 1, disk $\frac12$, solid ball $\frac25$.
+KEY For rolling without slipping, $\ v_{\text{cm}}=R\omega$. The friction is \emph{static}, so it does no work and no thermal energy is made. From rest at height $h$: $$Mgh=\tfrac12Mv^2+\tfrac12I\omega^2$$
+G
+S Speed and turning
+E A wheel of radius 0.30 [m] rolls at 6.0 [m/s] without slipping. Find $\omega$.
+ k R=0.30 [m],\ v_{\text{cm}}=6.0 [m/s] |
+ l v_{\text{cm}}=R\omega | In one turn the wheel moves ahead by its rim, $2\pi R$.
+ n \omega=\frac{6.0}{0.30}=20 [rad/s] |
+ c \frac{20}{2\pi}\times2\pi(0.30)=6.0 | Turns each second times the distance of one turn
+= 6/.3 = 20
+E How fast do the top, the center and the bottom of that wheel move over the ground?
+ t Bottom: 0. Center: 6.0 m/s. Top: 12 m/s | Add the speed of the center and the speed of turning, $R\omega=6.0$.
+ t At the bottom they cancel. | At the top they add.
+ P \begin{tikzpicture}[scale=.8]\grd{-1.5}{2.8}{-1}\draw[bk](0,0)circle(1);\fill(0,0)circle(1.4pt);\draw[var](0,0)--(1.1,0)node[right]{\scriptsize $v$};\draw[var](0,1)--(2.2,1)node[right]{\scriptsize $2v$};\fill[orange](0,-1)circle(.08);\node[font=\scriptsize]at(.35,-.72){0};\end{tikzpicture}
+= 2*6 = 12
+E A car wheel ($R=0.35$ [m]) turns at 40 [rad/s] on ice, but the car moves at 5.0 [m/s]. Is it slipping?
+ n R\omega=(0.35)(40)=14 [m/s] | It is not 5.0 m/s.
+ t Yes, it slips. | The rule $v=R\omega$ works only without slipping.
+= 14 = 14
+S Energy of rolling
+E A 2.0 [kg] solid ball ($I=\frac25MR^2$) rolls at 5.0 [m/s]. Find its total kinetic energy.
+ k M=2.0 [kg],\ v=5.0 [m/s],\ \beta=\tfrac25 | The radius is not needed.
+ l K=\tfrac12Mv^2+\tfrac12\left(\tfrac25MR^2\right)\left(\tfrac vR\right)^2 | Moving plus turning
+ s K=\tfrac12Mv^2\left(1+\tfrac25\right) | $R$ cancels.
+ n K=25(1.4)=35 [J] | 25 J of moving and 10 J of turning
+= 25*1.4 = 35 ; 25*.4 = 10
+E The ball starts from rest and rolls down a ramp 1.4 [m] high. Find its speed at the bottom.
+ k h=1.4 [m],\ v_0=0 | Static friction does no work, so energy is conserved.
+ l Mgh=\tfrac12Mv^2(1+\beta) |
+ s v=\sqrt{\frac{2gh}{1+\beta}} | $M$ and $R$ cancel.
+ n v=\sqrt{\frac{28}{1.4}}=4.5 [m/s] |
+ c "smooth slide: 5.3 m/s | Rolling is slower, because some energy goes into turning.
+ P \ebars{start}{K/0,U_g/4.9}{end}{K_{m}/3.5,K_{r}/1.4,U_g/0}
+= sqrt(20) = 4.5 ; sqrt(28) = 5.3
+E A solid ball, a disk, a hoop and a smooth sliding block start together from rest at the top of ramps with the same height and angle. In what order do they arrive?
+ t Block, ball, disk, hoop | The smaller $\beta$ is, the less energy goes into turning.
+ t Mass and radius do not matter. | They cancel. A small ball and a big ball tie.
+ P \begin{tikzpicture}[scale=.8]\draw[bk](0,0)--(3.6,0)--(0,1.8)--cycle;\begin{scope}[rotate around={-26.565:(0,1.8)}]\draw[bk](1.1,2.02)circle(.22);\fill[orange](1.1,2.02)circle(1.5pt);\draw[var](1.4,2.02)--(2.2,2.02);\end{scope}\draw[dm](-.25,0)--node[left]{\scriptsize $h$}(-.25,1.8);\end{tikzpicture}
+E What part of a rolling hoop's energy is energy of turning?
+ l \frac{K_{\text{rot}}}{K}=\frac{\beta}{1+\beta} |
+ n \frac{1}{1+1}=\frac12 | For a solid ball: $\frac{0.4}{1.4}=\frac27$
+= .4/1.4 = #0.285714
+S Forces on a rolling object
+E A solid ball rolls down a $30^\circ$ slope. Find its acceleration.
+ l Mg\sin\theta-F_f=Ma | Along the slope. Friction points up the slope.
+ l F_fR=\tfrac25MR^2\cdot\tfrac aR | Only friction has a torque about the center.
+ s a=\frac{g\sin\theta}{1+\frac25} | From $F_f=\frac25Ma$
+ n a=\frac{(10)(0.50)}{1.4}=3.6 [m/s^2] | A smooth block has 5.0 m/s$^2$.
+ P \begin{tikzpicture}[scale=.85]\draw[bk,fill=tint](0,0)--(3.4,0)--(3.4,1.963)--cycle;\draw[orange](.75,0)arc(0:30:.75);\node[font=\scriptsize]at(15:1.05){$30^\circ$};\begin{scope}[rotate=30]\draw[bk](2.1,.5)circle(.5);\fill(2.1,.5)circle(1.4pt);\draw[far](2.1,0)--(3.2,0)node[below right=-1pt]{\scriptsize $F_f$};\draw[far](2.1,0)--(2.1,1.35)node[left]{\scriptsize $F_N$};\draw[far](2.1,.5)--++(240:1.25)node[right]{\scriptsize $Mg$};\end{scope}\end{tikzpicture}
+= 5/1.4 = 3.6
+E How large must $\mu_s$ be so that this ball does not slip?
+ n F_f=\tfrac25Ma=0.40(3.57)M=1.43M |
+ l F_f\le\mu_sMg\cos\theta |
+ n \mu_s\ge\frac{1.43}{(10)(0.866)}=0.16 | On a steeper slope it needs more.
+= .4*5/1.4 = 1.43 ; .4*5/1.4/(10*cosd(30)) = 0.16
+E (Exam style) A ball rolls without slipping on a level floor at a steady speed. Is there friction? What happens on a rough ramp, if the ball rolls \emph{up}?
+ t On the level floor: no friction is needed. | $v$ and $\omega$ do not change.
+ t On the way up: friction points \emph{up} the slope. | $\omega$ must get smaller, and only friction has a torque.
+W A bicycle park in Barcelona | person-biking | A 60 kg rider on a small bicycle rolls down a ramp 2.0 m high. The wheels are light. A student says rolling makes the speed much less than $\sqrt{2gh}$. Is this right? | No. $\sqrt{2(10)(2.0)}=6.3$ m/s. The wheels have only a very small part of the mass, so the energy of turning is very small.
+= sqrt(40) = 6.3
+H Around 1600 Galileo let bronze balls roll down a wooden groove and measured the time with flowing water. The balls rolled, so they sped up less than sliding blocks would, but the distance still grew with the square of the time. | Bicycle makers use light rims, because rim mass must be both moved and turned.
+Q A wheel with $R=0.40$ m rolls at 8.0 m/s. Find $\omega$. | 20 rad/s
+= 8/.4 = 20
+Q A ball with $R=0.050$ m turns at 60 rad/s without slipping. Find $v$. | 3.0 m/s
+= 3 = 3.0
+Q How fast does the top of the ball in problem 2 move over the ground? | 6.0 m/s
+= 6 = 6.0
+Q A 3.0 kg disk ($\beta=\frac12$) rolls at 4.0 m/s. Find its total kinetic energy. | 36 J
+= 24*1.5 = 36
+Q A 1.0 kg hoop rolls at 2.0 m/s. Find its total kinetic energy. | 4.0 J
+= 2*2 = 4.0
+Q A disk rolls from rest down a ramp 0.60 m high. Find its speed. | 2.8 m/s
+= sqrt(12/1.5) = 2.8
+Q A hoop rolls from rest down a ramp 0.90 m high. Find its speed. | 3.0 m/s
+= sqrt(18/2) = 3.0
+Q A solid ball rolling at 7.0 m/s goes up a ramp without slipping. How high does it go? | 3.4 m
+= 49*1.4/20 = 3.4
+Q A disk rolls down a $30^\circ$ slope. Find its acceleration. | 3.3 m/s$^2$
+= 5/1.5 = 3.3
+Q What part of a rolling disk's energy is energy of turning? | $\frac13$
+= .5/1.5 = #0.33333333
+Q A wheel of a car turns at 30 rad/s, $R=0.30$ m, and the car moves at 12 m/s. Does the wheel slip? | Yes: $R\omega=9.0$ m/s, not 12 m/s. The wheel is sliding, as in hard braking.
+= 9 = 9.0
+Q A rolling object with $I=\beta MR^2$ starts from rest at $h=1.0$ m and reaches 4.0 m/s. Find $\beta$. | 0.25
+= 20/16-1 = 0.25
+Q A ball rolls down a rough ramp and an equal ball slides down an equal smooth ramp. Which has more total kinetic energy at the bottom? | Both have the same: $Mgh$.
+Q Which of the two balls in problem 13 moves faster at the bottom? | the sliding one: it does not turn
+M Two solid balls, 1 kg and 5 kg, roll from rest down the same ramp. At the bottom | they have the same speed | the 5 kg ball is faster | the 1 kg ball is faster | the one with the larger radius is faster |
+M A ball rolls without slipping. The point that touches the floor has a speed, over the floor, of | 0 | $v$ | $2v$ | $R\omega$ |
+M A disk and a hoop roll from rest down the same ramp. The disk arrives first because | less of its energy goes into turning | it has less mass | it has more friction | it has more potential energy |
+M When an object rolls without slipping down a rough ramp, the friction force | gives a torque but no thermal energy | is zero | is always $\mu_kF_N$ | turns all $U_g$ into thermal energy |
+M A ball rolls up a smooth, icy ramp from a rough floor. It keeps spinning all the way. It rises to a height | less than on a rough ramp | more than on a rough ramp | the same as on a rough ramp | of zero | On ice the energy of turning is not used to climb.
+M A hoop rolls at speed $v$. Its total kinetic energy is | $Mv^2$ | $\frac12Mv^2$ | $\frac34Mv^2$ | $2Mv^2$ |
+M A wheel rolls 12.6 m without slipping while it makes 4.0 turns. Its radius is | 0.50 m | 3.15 m | 1.0 m | 0.25 m | $12.6=4.0(2\pi R)$
+= 12.6/(8*pi) = 0.50
+M Students roll a ball from different heights $h$ and measure $v$ at the bottom. To find $\beta$ from a straight line they should plot | $v^2$ against $h$ | $v$ against $h$ | $v$ against $h^2$ | $\frac1v$ against $h$ | The slope is $\frac{2g}{1+\beta}$.

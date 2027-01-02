@@ -1,0 +1,69 @@
+\input{exams/calculus/tools}\topic{7.1}{Differential Equations: Writing and Checking}
+
+\begin{definitions}
+\defn{Differential equation}{An equation with an unknown function and its derivatives, such as $\Dydx=2y$.}{Differential Equation}
+\defn{Solution}{A function that makes the equation true for every $x$ in an interval.}{}
+\defn{General solution}{All solutions, with a constant $C$. A \textbf{particular solution} obeys one more condition, such as $y(0)=3$.}{}
+\end{definitions}
+
+\key{``The rate of change of $y$'' means $\Dydx$ or $\dfrac{dy}{dt}$. ``Is proportional to $A$'' means $=kA$. ``Inversely proportional to $A$'' means $=\dfrac kA$. To check a solution, find its derivative and put both in the equation.}
+
+\skill{Write the equation}
+\ex{The rate of change of the number $P$ of fish is proportional to $P$. Write an equation.}{
+\fr{dP}{dt}=kP & ``Rate of change'': $\frac{dP}{dt}$. ``Proportional to $P$'': $kP$. $k$ is a constant.}
+\ex{Tea cools at a rate proportional to the difference between its temperature $T$ and the room temperature 70$\,^\circ$F.}{
+\fr{dT}{dt}=k(T-70) & The difference is $T-70$. Cooling: $k<0$.}
+\ex{The speed of $y$ is inversely proportional to the square of $x$. The rate at which a rumor spreads is proportional to the product of the numbers $R$ who know it and $500-R$ who do not.}{
+\Dydx=\fr{k}{x^2} & Inversely: divide. \\
+\fr{dR}{dt}=kR(500-R) & Product: multiply.}
+
+\skill{Check a solution}
+\ex{Is $y=3e^{2x}$ a solution of $\Dydx=2y$?\tall}{
+\Dydx=6e^{2x} & Left side: differentiate $y$. \\
+2y=6e^{2x} & Right side: put $y$ in. \\
+\text{yes} & They are equal for all $x$.}
+\ex{Is $y=x^2+1$ a solution of $x\Dydx=2y$?\tall}{
+x\cdot2x=2x^2 & Left side \\
+2(x^2+1)=2x^2+2 & Right side \\
+\text{no} & They are not equal.}
+\ex{Show that $y=\sin2x$ is a solution of $y''+4y=0$.}{
+y'=2\cos2x,\ y''=-4\sin2x &  \\
+-4\sin2x+4\sin2x=0 & }
+
+\skill{Find a constant}
+\ex{For which $k$ is $y=e^{kx}$ a solution of $y''-5y'+6y=0$?}{
+(k^2-5k+6)e^{kx}=0 & $y'=ke^{kx}$, $y''=k^2e^{kx}$ \\
+k=2\text{ or }k=3 & $e^{kx}$ is never 0.}
+\exfig{$y=Ce^{-x}+x-1$ solves $\Dydx=x-y$. Find the solution with $y(0)=2$.\tall}{
+C-1=2,\ C=3 & Put $x=0$, $y=2$. \\
+y=3e^{-x}+x-1 & The thick curve. Each $C$ gives one curve.}{\gr{-1.4}{4.4}{-1.9}{4.9}{\addplot[side]{x-1};\addplot[side]{exp(-x)+x-1};\addplot[side]{5*exp(-x)+x-1};\addplot[side]{-exp(-x)+x-1};\addplot[orange,very thick]{3*exp(-x)+x-1};\dotc{(0,2)}}}
+\ex{(Exam style) A line $y=mx+b$ is a solution of $\Dydx=2x+y$. Find $m$ and $b$.\tall}{
+m=2x+mx+b & The derivative of $mx+b$ is $m$. \\
+2+m=0,\ m=-2 & There is no $x$ on the left. \\
+b=m=-2:\ y=-2x-2 & }
+\world{Water from a hole}{bucket}{Water flows out of a tank at a rate proportional to the square root of the depth $h$. Write an equation. When does it flow fastest?}{$\dfrac{dh}{dt}=-k\sqrt h$ with $k>0$. It flows fastest when the tank is full, because $\sqrt h$ is largest then.}
+\storynote{Newton wrote in the 1670s that it is useful to solve equations with rates of change. He even hid the sentence in a letter to Leibniz as a code of letters.}{Weather forecasts, bridges and medicine doses all come from differential equations.}
+
+\begin{practice}
+\pr{The rate of change of a mass $M$ is proportional to $M$. Write an equation.}{$\frac{dM}{dt}=kM$}
+\pr{The rate of change of $V$ is proportional to the cube root of $V$.}{$\frac{dV}{dt}=k\sqrt[3]V$}
+\pr{The rate of change of $T$ is proportional to the difference between 20 and $T$.}{$\frac{dT}{dt}=k(20-T)$}
+\pr{$y$ grows at a rate inversely proportional to $y$. Time is $t$.}{$\frac{dy}{dt}=\frac ky$}
+\pr{Is $y=5e^{-3x}$ a solution of $\Dydx=-3y$\tall{}?}{yes}
+\pr{Is $y=x^3$ a solution of $x\Dydx=3y$\tall{}?}{yes}
+\pr{Is $y=\ln x$ a solution of $x\Dydx=y$\tall{}?}{no; $x\cdot\frac1x=1$}
+\pr{Is $y=\cos3x$ a solution of $y''+9y=0$?}{yes}
+\pr{For which $k$ is $y=e^{kx}$ a solution of $y''=16y$?}{$-4$ or $4$}
+\pr{$y=x^2+C$ solves $\Dydx=2x$\tall{}. Find the solution through $(3,5)$.}{$y=x^2-4$}
+\pr{$y=Ce^{4x}$ solves $\Dydx=4y$\tall{}. Find the solution with $y(0)=7$.}{$y=7e^{4x}$}
+\pr{For which $n$ is $y=x^n$ a solution of $x\Dydx=5y$\tall{}?}{$5$}
+\pr{Find the constant solution of $\Dydx=6-2y$\tall{}.}{$y=3$}
+\pr{A puddle loses area $A$ at a rate proportional to the square of $A$. With $k>0$, \opts{$\dfrac{dA}{dt}=-\dfrac{k}{A^2}$}{$\dfrac{dA}{dt}=kA^2$}{$\dfrac{dA}{dt}=-2kA$}{$\dfrac{dA}{dt}=-kA^2$}}{D}
+\pr{Which is a solution of $\Dydx=y$\tall{}? \opts{$y=4e^x$}{$y=x^2$}{$y=e^{4x}$}{$y=e^x+4$}}{A}
+\pr{Which is a solution of $y''=-y$? \opts{$y=\sin3x$}{$y=3\sin x$}{$y=e^{x}$}{$y=e^{-x}$}}{B}
+\pr{$y=kx^2$ is a solution of $x\Dydx=y+3x^2$\tall{}. Then $k$ is \opts{$2$}{$1$}{$3$}{$-3$}}{C. $2kx^2=kx^2+3x^2$}
+\pr{The general solution of $\Dydx=\cos x$\tall{} is \opts{$y=\sin(x+C)$}{$y=\sin x+C$}{$y=C\sin x$}{$y=-\sin x+C$}}{B}
+\pr{$y=x+\dfrac Cx$\tall{} is the general solution of an equation. The solution through $(2,5)$ has $C$ equal to \opts{$2$}{$10$}{$3$}{$6$}}{D}
+\pr{$\dfrac{dT}{dt}=-0.1(T-22)$\tall{} and $T(0)=90$. As time passes, $T$ gets close to \opts{$0$}{$68$}{$22$}{$90$}}{C}
+\pr{$\Dydx=x-2y$\tall{} has the solution $y=ax+b$. Then $a$ and $b$ are \opts{$\dfrac12$ and $-\dfrac14$}{$\dfrac12$ and $\dfrac14$}{$-\dfrac12$ and $\dfrac14$}{1 and $-2$}}{A}
+\end{practice}

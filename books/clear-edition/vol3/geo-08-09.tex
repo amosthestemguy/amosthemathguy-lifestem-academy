@@ -1,0 +1,36 @@
+% Small picture tools for Geometry chapters 1 and 2 (files 08-*, 09-*). Safe to \input many times.
+\tikzset{gfig/.style={line width=.8pt,navy,>={Stealth[length=5pt]},font=\small},
+ gmark/.style={postaction={decorate,decoration={markings,mark=at position .5 with {\draw[line width=.8pt,navy] (0,-3pt)--(0,3pt);}}}},
+ gmarkk/.style={postaction={decorate,decoration={markings,mark=at position .5 with {\draw[line width=.8pt,navy] (-1.3pt,-3pt)--(-1.3pt,3pt) (1.3pt,-3pt)--(1.3pt,3pt);}}}},
+ garc/.style={draw=orange,line width=.8pt,angle radius=5mm},gsq/.style={draw=orange,line width=.8pt,angle radius=2.4mm}}
+% \say{words}: words in the left column of an example, with line breaks
+\providecommand{\say}[1]{\parbox[t]{\hsize}{\raggedright\strut #1\strut}}
+% \gdot{(place)}{side}{name}
+\providecommand{\gdot}[3]{\fill[navy] #1 circle(1.7pt) node[#2,black]{$#3$};}
+% \gnum[width]{from}{to}{place/name,...}: number line
+\providecommand{\gnum}{}
+\renewcommand{\gnum}[4][4.9]{\begin{tikzpicture}[gfig,x={#1cm/(#3-#2+1.2)}]\draw[<->](#2-.8,0)--(#3+.8,0);\foreach \i in {#2,...,#3}{\draw[line width=.5pt](\i,-.07)--(\i,.07);\node[below,font=\tiny,black] at (\i,-.05){$\i$};}\foreach \c/\n in {#4}{\gdot{(\c,0)}{above=1pt}{\n}}\end{tikzpicture}}
+% \gseg{place/name,...}{place/length,...}: points on a segment with lengths under it (places in cm)
+\providecommand{\gseg}[2]{\begin{tikzpicture}[gfig]\foreach \c/\n [remember=\c as \l (initially 0)] in {#1}{\draw(\l,0)--(\c,0);\gdot{(\c,0)}{above=1pt}{\n}}\foreach \c/\n in {#2}{\node[below=2pt,black] at (\c,0){$\n$};}\end{tikzpicture}}
+% \gcross{angle}{right}{top}{left}{bottom}: two lines crossing, the right angle region measures {angle}
+\providecommand{\gcross}[5]{\begin{tikzpicture}[gfig]\draw[<->](-#1/2:-1.75)--(-#1/2:1.75);\draw[<->](#1/2:-1.75)--(#1/2:1.75);\fill (0,0) circle(1.5pt);\node[black] at (0:{.35+.42/sin(max(#1/2,22))}){$#2$};\node[black] at (90:{.3+.32/sin(max(90-#1/2,22))}){$#3$};\node[black] at (180:{.35+.42/sin(max(#1/2,22))}){$#4$};\node[black] at (270:{.3+.32/sin(max(90-#1/2,22))}){$#5$};\end{tikzpicture}}
+% \glin{angle}{right label}{left label}: linear pair
+\providecommand{\glin}[3]{\begin{tikzpicture}[gfig]\draw[<->](-2.1,0)--(2.1,0);\draw[->](0,0)--(#1:1.7);\fill (0,0) circle(1.7pt);\node[black] at (#1/2:{1+.25*cos(#1/2)}){$#2$};\node[black] at (90+#1/2:{1+.25*sin(#1/2)}){$#3$};\end{tikzpicture}}
+% \gang{whole angle ABC}{angle DBC}{label of DBC}{label of ABD}: ray BD inside angle ABC
+\providecommand{\gang}[4]{\begin{tikzpicture}[gfig]\coordinate(B)at(0,0);\draw[->](B)--(0:2.6);\draw[->](B)--(#2:2.6);\draw[->](B)--(#1:2.4);\gdot{(0,0)}{below}{B}\gdot{(0:2.1)}{below}{C}\gdot{(#2:2.1)}{above left=-1pt}{D}\gdot{(#1:1.9)}{left}{A}\draw[orange](0:.45)arc(0:#2:.45);\draw[orange](#2:.55)arc(#2:#1:.55);\node[black] at (#2/2:1.35){$#3$};\node[black] at ({(#1+#2)/2}:1.35){$#4$};\end{tikzpicture}}
+% a picture inside a practice problem
+\providecommand{\prfig}[1]{\par\vspace{3pt}{\centering #1\par}}
+\providecommand{\ray}[1]{\overrightarrow{#1}}\providecommand{\lin}[1]{\overleftrightarrow{#1}}\providecommand{\seg}[1]{\overline{#1}}
+\providecommand{\ma}[1]{m\angle #1}
+% \up: room above and below a line with a tall fraction
+\providecommand{\up}{\rule[-2.5ex]{0pt}{6.7ex}}
+% \gplot{xmin}{xmax}{ymin}{ymax}{contents}: small coordinate plane, same scale on both axes
+\providecommand{\gplot}[5]{\begin{tikzpicture}[gfig]\begin{axis}[ctc,axis equal image,width=6.6cm,height=6.2cm,xmin=#1,xmax=#2,ymin=#3,ymax=#4,xtick distance=2,ytick distance=2,minor tick num=1,tick label style={font=\tiny},clip=false]#5\end{axis}\end{tikzpicture}}
+% \gpt{x}{y}{side}{name}: point on a \gplot
+\providecommand{\gpt}[4]{\fill[navy](axis cs:#1,#2) circle(1.7pt) node[#3,black,font=\footnotesize,fill=white,inner sep=1pt,outer sep=3pt]{$#4$};}
+\providecommand{\gsg}[2]{\draw[navy,thick](axis cs:#1)--(axis cs:#2);}
+% \gpoly{sides}{radius}{turn}: regular polygon
+\providecommand{\gpoly}[3]{\begin{tikzpicture}[gfig]\draw[fill=tint](#3:#2)\foreach \i in {2,...,#1}{--({#3+(\i-1)*360/#1}:#2)}--cycle;\end{tikzpicture}}
+% two-column proofs: \proofhead, then lines "\st{1} statement & reason \\"
+\providecommand{\proofhead}{\text{\sffamily\bfseries\scriptsize\color{navy}STATEMENT} & {\sffamily\bfseries\scriptsize\color{navy}REASON}\\}
+\providecommand{\st}[1]{\makebox[1.3em][l]{\normalfont#1.}}

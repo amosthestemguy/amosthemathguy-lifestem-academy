@@ -1,0 +1,95 @@
+\input{exams/physics/phys}
+\topic{1.4}{Free Fall}
+
+\begin{definitions}
+\defn{Free fall}{Motion in which gravity is the only force. Going up counts as free fall too.}{}
+\defn{$g$}{The size of the acceleration of free fall near the Earth, about 9.8 m/s$^2$. It points down.}{}
+\end{definitions}
+
+\key{Free fall is motion with constant acceleration. If up is positive, $a=-g$ all the way: going up, at the top, and coming down. The mass does not matter when air resistance is small.}
+\gten
+
+\skill{Dropped objects}
+\phf[.3]{A stone is dropped from a bridge and hits the water 3.0\ensuremath{\,\mathrm{s}} later. Find the height of the bridge.}{
+\leavevmode\phl{Known} & $\displaystyle v_0=0,\ t=3.0\ensuremath{\,\mathrm{s}},\ a=g=10\ensuremath{\,\mathrm{m/s^{2}}}$ & Let \emph{down} be positive here. Then all the numbers are positive. \\
+\leavevmode\phl{Law} & $\displaystyle \Delta y=v_0t+\tfrac12gt^2$ & $y$ is used for up and down. \\
+\leavevmode\phl{Numbers} & $\displaystyle \Delta y=0+\tfrac12(10)(3.0)^2=45\ensuremath{\,\mathrm{m}}$ & $3.0^2=9$, then $5\times 9$ \\
+\leavevmode\phl{Check} & speeds 0 to 30 m/s, mean 15 m/s & $15\times3.0=45$ m. It agrees.}{\begin{tikzpicture}[scale=.62]\foreach \y/\t/\v in {0/0/0,.25/1/10,1/2/20,2.25/3/30}{\fill[navy](0,-1.6*\y)circle(2.6pt);\node[left,font=\scriptsize]at(-.15,-1.6*\y){\t\ s};\node[right,font=\scriptsize]at(.5,-1.6*\y){\v\ m/s};\ifnum\v>0\draw[var](0,-1.6*\y)--(0,{-1.6*\y-.03*\v});\fi}\end{tikzpicture}}
+\phx{How fast is the stone moving when it hits the water?}{
+\leavevmode\phl{Known} & $\displaystyle v_0=0,\ t=3.0\ensuremath{\,\mathrm{s}},\ g=10\ensuremath{\,\mathrm{m/s^{2}}}$ & Down is still positive. \\
+\leavevmode\phl{Law} & $\displaystyle v=v_0+gt$ & It gains 10 m/s in each second. \\
+\leavevmode\phl{Numbers} & $\displaystyle v=0+(10)(3.0)=30\ensuremath{\,\mathrm{m/s}}$ & 30 m/s down \\
+\leavevmode\phl{Check} & $\displaystyle v^2=2g\Delta y=2(10)(45)=900$ & $\sqrt{900}=30$. Two laws give the same answer.}
+\bx{A bowling ball and a tennis ball are dropped together from 5.0\ensuremath{\,\mathrm{m}}. Which one lands first? (Air resistance is small.)}{
+They land together. & Both have $a=g$. The mass is not in the equation. \\
+\pfs$\displaystyle t=\sqrt{\frac{2\Delta y}{g}}=\sqrt{\frac{2(5.0)}{10}}=1.0\ensuremath{\,\mathrm{s}}$ & The same time for both}
+
+\skill{Objects thrown up}
+\phf[.3]{A ball is thrown up at 20\ensuremath{\,\mathrm{m/s}}. How long does it take to reach the top, and how high does it go?}{
+\leavevmode\phl{Known} & $\displaystyle v_0=+20\ensuremath{\,\mathrm{m/s}},\ v=0,\ a=-10\ensuremath{\,\mathrm{m/s^{2}}}$ & Up is positive now. At the top $v=0$. \\
+\leavevmode\phl{Law} & $\displaystyle v=v_0+at$ & Use this one for the time. \\
+\leavevmode\phl{Solve} & \pfs$\displaystyle t=\frac{v-v_0}{a}$ & Solve with letters. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle t=\frac{0-20}{-10}=2.0\ensuremath{\,\mathrm{s}}$ & It loses 10 m/s in each second. \\
+\leavevmode\phl{Law} & $\displaystyle v^2=v_0^2+2a\Delta y$ & Use this one for the height. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \Delta y=\frac{0-20^2}{2(-10)}=20\ensuremath{\,\mathrm{m}}$ &  \\
+\leavevmode\phl{Check} & mean speed 10 m/s for 2.0 s & $10\times2.0=20$ m. It agrees.}{\begin{tikzpicture}[scale=.75]\draw[side,dashed](0,0)--(0,3);\draw[side,dashed](.7,0)--(.7,3);\foreach \y/\l in {0/20,2.25/10}{\fill[navy](0,\y)circle(2.3pt);\draw[var](0,\y)--(0,{\y+.045*\l});\node[left,font=\scriptsize]at(-.05,\y+.2){$+\l$};\fill[navy](.7,\y)circle(2.3pt);\draw[var](.7,\y)--(.7,{\y-.045*\l});\node[right,font=\scriptsize]at(.8,\y-.2){$-\l$};}\fill[navy](.35,3)circle(2.3pt);\node[above,font=\scriptsize]at(.35,3.05){$v=0$};\draw[far](2.3,2.6)--(2.3,1.4)node[below]{\scriptsize $a=-10$};\end{tikzpicture}}
+\phx{When does the same ball come back to the hand, and how fast is it moving?}{
+\leavevmode\phl{Known} & $\displaystyle \Delta y=0,\ v_0=+20\ensuremath{\,\mathrm{m/s}},\ a=-10\ensuremath{\,\mathrm{m/s^{2}}}$ & It ends where it began. \\
+\leavevmode\phl{Law} & $\displaystyle 0=v_0t+\tfrac12at^2$ & Factor out $t$. \\
+\leavevmode\phl{Solve} & \pfs$\displaystyle t=-\frac{2v_0}{a}$ & Leave out $t=0$, the start. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle t=\frac{-2(20)}{-10}=4.0\ensuremath{\,\mathrm{s}}$ & Twice the time to the top \\
+\leavevmode\phl{Numbers} & $\displaystyle v=20+(-10)(4.0)=-20\ensuremath{\,\mathrm{m/s}}$ & The same speed as the start, but down \\
+\leavevmode\phl{Check} & 2.0 s up, 2.0 s down & Up and down match when the heights match.}
+\phx{A ball is thrown up at 15\ensuremath{\,\mathrm{m/s}} from a roof 20\ensuremath{\,\mathrm{m}} above the ground. When does it hit the ground?}{
+\leavevmode\phl{Known} & $\displaystyle \Delta y=-20\ensuremath{\,\mathrm{m}},\ v_0=+15\ensuremath{\,\mathrm{m/s}},\ a=-10\ensuremath{\,\mathrm{m/s^{2}}}$ & The ground is \emph{below} the start, so $\Delta y$ is negative. \\
+\leavevmode\phl{Law} & $\displaystyle \Delta y=v_0t+\tfrac12at^2$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle -20=15t-5t^2$ & Put everything on one side. \\
+\leavevmode\phl{Solve} & $\displaystyle t^2-3t-4=0$ & Divide by 5. \\
+\leavevmode\phl{Solve} & $\displaystyle (t-4)(t+1)=0$ & Factor. Time cannot be negative. \\
+\leavevmode\phl{Numbers} & $\displaystyle t=4\ensuremath{\,\mathrm{s}}$ &  \\
+\leavevmode\phl{Check} & $\displaystyle 15(4)-5(4)^2=-20$ & It works.}
+
+\skill{Think about the top, the mass and the graph}
+\bx{What are the velocity and the acceleration of a thrown ball at the very top?}{
+$v=0$ & The ball changes direction. \\
+$a=-10$ m/s$^2$ & Gravity does not turn off. If $a$ were 0, the ball would stay at the top.}
+\bfig[.36]{Describe the $v$-$t$ graph of a ball thrown up at 20\ensuremath{\,\mathrm{m/s}} and caught at the same height.}{
+A straight line that goes down & The slope is $-10$ m/s$^2$ all the time. \\
+It crosses the axis at 2 s. & That is the top. \\
+It ends at $-20$ m/s. & Areas above and below are equal, so $\Delta y=0$.}{\mg[phm,height=4cm,xmin=0,xmax=4.5,ymin=-24,ymax=24,xtick={1,2,3,4},ytick={-20,-10,0,10,20}]{$t$ (s)}{velocity (m/s)}{\pl{(0,20)(4,-20)}\dt{(2,0)}}}
+\phx{Two students want to measure $g$. They drop a ball from different heights $h$ and measure the time $t$. What should they plot?}{
+\leavevmode\phl{Law} & $\displaystyle h=\tfrac12g\,t^2$ & This has the shape $y=mx$. \\
+\leavevmode\phl{Solve} & $\displaystyle y=h,\quad x=t^2$ & A graph of $h$ against $t^2$ is straight. \\
+\leavevmode\phl{Solve} & $\displaystyle \text{slope}=\tfrac12g$ & So $g=2\times$ slope. \\
+\leavevmode\phl{Numbers} & $\displaystyle \text{slope }4.9\ \text{gives }g=9.8\ensuremath{\,\mathrm{m/s^{2}}}$ & A slope a little less than 4.9 would show air resistance.}
+\bx{(Exam style) Ball 1 is thrown up at speed $v$ from a cliff. Ball 2 is thrown down at the same speed $v$. Which one hits the ground faster?}{
+They hit at the same speed. & $v_f^2=v^2+2g h$ for both. Squaring removes the sign. \\
+Ball 1 takes longer. & It comes back past the cliff at speed $v$, moving down. Then it copies Ball 2.}
+
+\world{Taipei, Taiwan}{cityscape}{A worker's glove falls from rest and lands 6.0 s later, if air resistance is ignored. Use $g=9.8$ m/s$^2$. From what height did it fall?}{$\Delta y=\frac12(9.8)(6.0)^2=176$ m. In real air a glove falls more slowly, so the true height is less.}
+\storynote{In 1971 astronaut David Scott dropped a hammer and a feather on the Moon. With no air, they landed together, as Galileo had said they would.}{Drop towers let scientists study fire and liquids in free fall for a few seconds.}
+
+\begin{practice}
+\pr{A key falls from rest for 2.0 s. Find its speed.}{20 m/s}
+\pr{How far does the key fall in the 2.0 s?}{20 m}
+\pr{A ball is thrown up at 30 m/s. How long does it rise?}{3.0 s}
+\pr{How high does the ball in problem 3 go?}{45 m}
+\pr{A stone falls from rest and lands at 40 m/s. From what height did it fall?}{80 m}
+\pr{A coconut falls 7.2 m from rest. Find the time to 1 decimal place.}{1.2 s}
+\pr{A ball is thrown down at 5.0 m/s from a window. How fast is it moving after 1.5 s?}{20 m/s}
+\pr{How far does the ball in problem 7 fall in the 1.5 s?}{18.75 m}
+\pr{A ball is thrown up at 12 m/s. Find its velocity after 2.0 s.}{$-8$ m/s: it is coming down}
+\pr{Find the height of the ball in problem 9 after 2.0 s.}{4 m}
+\pr{With what speed must you throw a ball up so that it rises 5.0 m?}{10 m/s}
+\pr{A ball is in the air for 5.0 s and is caught at the height it was thrown from. Find its starting speed.}{25 m/s}
+\pr{On the Moon $g$ is about 1.6 m/s$^2$. How far does a hammer fall from rest in 1.5 s?}{1.8 m}
+\pr{Use $g=9.8$ m/s$^2$. A ball falls from rest for 1.0 s. How far does it fall?}{4.9 m}
+\pr{A ball is thrown straight up. At the top of its path \opts{$v=g$ and $a=0$}{$v>0$ and $a=g$, up}{$v=0$ and $a=g$, down}{$v=0$ and $a=0$}}{C}
+\pr{Object 1 has twice the mass of object 2. Both fall from rest from the same height with no air resistance. Object 1 lands \opts{in $\frac{1}{\sqrt2}$ of the time}{in half the time}{in twice the time}{at the same time as object 2}}{D}
+\pr{A stone falls from rest. In the first second it falls 5 m. In the \emph{second} second it falls \opts{5 m}{10 m}{15 m}{20 m}}{C. 20 m in 2 s, take away 5 m}
+\pr{A ball thrown up at speed $v$ rises to a height $h$. Thrown at $3v$, it rises to \opts{$\sqrt3\,h$}{$9h$}{$6h$}{$3h$}}{B. $h=\frac{v^2}{2g}$}
+\pr{Up is positive. Which describes the $v$-$t$ graph of a ball in free fall? \opts{a straight line with slope $-g$}{a curve that opens down}{a line that goes down and then up}{a flat line at $-g$}}{A}
+\pr{A ball is thrown up and caught at the same height after 6.0 s. The greatest height above the hand is \opts{30 m}{45 m}{90 m}{180 m}}{B. It falls for 3.0 s: $\frac12(10)(9)$.}
+\pr{A ball is dropped from rest at the same moment that another is thrown down at 6 m/s. After 2 s the thrown ball is ahead by \opts{6 m}{12 m}{20 m}{32 m}}{B. Gravity adds the same distance to both. The lead is $6\times2$.}
+\pr{A student drops a ball from several heights and plots $h$ against $t^2$. The slope is 4.7 m/s$^2$. The measured value of $g$ is \opts{2.4 m/s$^2$}{4.7 m/s$^2$}{9.4 m/s$^2$}{22 m/s$^2$}}{C. $g=2\times$ slope}
+\end{practice}

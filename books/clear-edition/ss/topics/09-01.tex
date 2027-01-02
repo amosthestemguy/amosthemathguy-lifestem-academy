@@ -1,0 +1,172 @@
+\chap{9}{Geometry}
+\topic{9.1}{Constructions: Quadrilaterals, Circles and Intersecting Loci}
+
+\begin{definitions}
+\defn{Construction}{``The drawing of a geometric figure using only two instruments, a compass and a straightedge.''}{Archimedes Standards}
+\defn{Perpendicular bisector}{The line that cuts a segment into two equal parts at $90^\circ$. Every point on it is the same distance from the two ends.}{}
+\defn{Circumscribed circle}{``A circle is said to be circumscribed about a figure when the circumference of the circle passes through each angle of the figure about which it is circumscribed.''}{Euclid, \emph{Elements}, Book IV, Def.~6}
+\plain{the circle through all the corners. Its centre is the \emph{circumcentre}.}
+\defn{Inscribed circle}{``A circle is said to be inscribed in a figure when the circumference of the circle touches each side of the figure in which it is inscribed.''}{Euclid, \emph{Elements}, Book IV, Def.~5}
+\plain{the circle inside that touches every side. Its centre is the \emph{incentre}.}
+\defn{Locus}{All the points that obey a rule. The plural is \emph{loci}.}{}
+\end{definitions}
+
+\key{Draw a rough sketch first. Then draw the longest side and build one side and one angle at a time. \textbf{Leave every arc on the page.} In the pictures the arcs are coloured.}
+
+\skill{The basic steps}
+\exfig{Construct the perpendicular bisector of $AB=6$ cm.}{
+\text{Centre }A,\text{ radius 4 cm} & Any radius more than half of $AB$ works. Draw arcs above and below.\\
+\text{Centre }B,\text{ radius 4 cm} & Keep the \textbf{same} radius. The arcs cross at $P$ and $Q$.\\
+\text{Draw }PQ. & $PQ$ cuts $AB$ at its midpoint $M$, at $90^\circ$.}{\begin{tikzpicture}[font=\small,scale=.72]
+\coordinate(A)at(0,0);\coordinate(B)at(6,0);\coordinate(P)at(3,2.646);\coordinate(Q)at(3,-2.646);\coordinate(M)at(3,0);
+\draw[orange,semithick] let \p1=($(P)-(A)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(A)+(\n1-14:\n2)$) arc[start angle=\n1-14,end angle=\n1+14,radius=\n2];\draw[orange,semithick] let \p1=($(P)-(B)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(B)+(\n1-14:\n2)$) arc[start angle=\n1-14,end angle=\n1+14,radius=\n2];\draw[orange,semithick] let \p1=($(Q)-(A)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(A)+(\n1-14:\n2)$) arc[start angle=\n1-14,end angle=\n1+14,radius=\n2];\draw[orange,semithick] let \p1=($(Q)-(B)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(B)+(\n1-14:\n2)$) arc[start angle=\n1-14,end angle=\n1+14,radius=\n2];
+\draw[navy,thick](A)--(B);\draw[navy,thick](3,3.4)--(3,-3.4);\draw pic[draw=navy,angle radius=6pt]{right angle=B--M--P};
+\fill[navy](A) circle[radius=1.4pt] node[left,inner sep=3.5pt]{$A$};\fill[navy](B) circle[radius=1.4pt] node[right,inner sep=3.5pt]{$B$};\fill[navy](M) circle[radius=1.4pt] node[below left]{$M$};\node[right] at (3.35,2.646){$P$};\node[right] at (3.35,-2.646){$Q$};\end{tikzpicture}}
+\exfig{Construct an angle of $60^\circ$ at $A$. Then construct $30^\circ$.}{
+\text{Centre }A,\text{ any radius} & Draw an arc. It cuts the line at $P$.\\
+\text{Centre }P,\text{ same radius} & It cuts the first arc at $Q$. $APQ$ is equilateral, so the angle is $60^\circ$.\\
+\text{Centres }P\text{ and }Q & Equal arcs that cross at $R$.\\
+\text{Draw }AR. & $AR$ bisects the $60^\circ$ angle: $30^\circ$.}{\begin{tikzpicture}[font=\small,scale=.85]
+\coordinate(A)at(0,0);\coordinate(P)at(3,0);\coordinate(Q)at(60:3);\coordinate(R)at(30:4.598);
+\draw[orange,semithick](-6:3) arc[start angle=-6,end angle=70,radius=3];\draw[orange,semithick] let \p1=($(Q)-(P)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(P)+(\n1-11:\n2)$) arc[start angle=\n1-11,end angle=\n1+11,radius=\n2];\draw[orange,semithick] let \p1=($(R)-(P)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(P)+(\n1-11:\n2)$) arc[start angle=\n1-11,end angle=\n1+11,radius=\n2];\draw[orange,semithick] let \p1=($(R)-(Q)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(Q)+(\n1-11:\n2)$) arc[start angle=\n1-11,end angle=\n1+11,radius=\n2];
+\draw[navy,thick](A)--(5,0);\draw[navy,thick](A)--(60:4.2);\draw[navy,thick](A)--(30:5.3);
+\fill[navy](A) circle[radius=1.4pt] node[left,inner sep=3.5pt]{$A$};\fill[navy](P)circle[radius=1.4pt];\node[below right=4pt and 3pt] at (P){$P$};\fill[navy](Q)circle[radius=1.4pt];\node[left=11pt] at (Q){$Q$};\node[above=9pt] at (R){$R$};\end{tikzpicture}}
+\exfig{Construct an angle of $90^\circ$ at $A$ on a line. Then construct $45^\circ$.}{
+\text{Centre }A,\text{ any radius} & Mark $P$ and $Q$ on the line, one on each side.\\
+\text{Centres }P\text{ and }Q & A larger radius. The arcs cross at $R$. $AR$ makes $90^\circ$.\\
+\text{Bisect angle }QAR. & This gives $45^\circ$.}{\begin{tikzpicture}[font=\small,scale=.85]
+\coordinate(A)at(0,0);\coordinate(P)at(-1.9,0);\coordinate(Q)at(1.9,0);\coordinate(R)at(0,2.575);\coordinate(S)at(0,1.9);\coordinate(T)at(45:3.4);
+\draw[orange,semithick](-7:1.9) arc[start angle=-7,end angle=97,radius=1.9];\draw[orange,semithick](173:1.9) arc[start angle=173,end angle=187,radius=1.9];
+\draw[orange,semithick] let \p1=($(R)-(P)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(P)+(\n1-10:\n2)$) arc[start angle=\n1-10,end angle=\n1+10,radius=\n2];\draw[orange,semithick] let \p1=($(R)-(Q)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(Q)+(\n1-10:\n2)$) arc[start angle=\n1-10,end angle=\n1+10,radius=\n2];\draw[orange,semithick] let \p1=($(T)-(Q)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(Q)+(\n1-10:\n2)$) arc[start angle=\n1-10,end angle=\n1+10,radius=\n2];\draw[orange,semithick] let \p1=($(T)-(S)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(S)+(\n1-10:\n2)$) arc[start angle=\n1-10,end angle=\n1+10,radius=\n2];
+\draw[navy,thick](-2.6,0)--(3.2,0);\draw[navy,thick](A)--(0,3.3);\draw[navy,thick](A)--(45:4);
+\fill[navy](A)circle[radius=1.4pt] node[below]{$A$};\node[below left] at (P){$P$};\node[below right] at (Q){$Q$};\node[left=11pt] at (0,2.7){$R$};\draw pic["",draw=orange,thick,angle radius=13pt,angle eccentricity=1,font=\small]{angle=Q--A--T};\end{tikzpicture}}
+
+\skill{Quadrilaterals}
+\exfig{Construct parallelogram $ABCD$ with $AB=7$ cm, $AD=5$ cm and $\angle DAB=60^\circ$. Measure $BD$.}{
+\text{Draw }AB=7\text{ cm.} & Start with the longest side.\\
+\text{Angle }60^\circ\text{ at }A & Mark $D$ on the arm, 5 cm from $A$.\\
+\text{Centre }D,\text{ radius 7 cm} & $DC$ is equal to $AB$.\\
+\text{Centre }B,\text{ radius 5 cm} & $BC$ is equal to $AD$. The arcs cross at $C$.\\
+BD\approx 6.2\text{ cm} & Check: $BD^2=7^2+5^2-2(7)(5)\cos 60^\circ=39$}{\begin{tikzpicture}[font=\small,scale=.56]
+\coordinate(A)at(0,0);\coordinate(B)at(7,0);\coordinate(D)at(60:5);\coordinate(C)at($(D)+(7,0)$);
+\draw[orange,semithick] let \p1=($(C)-(D)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(D)+(\n1-7:\n2)$) arc[start angle=\n1-7,end angle=\n1+7,radius=\n2];\draw[orange,semithick] let \p1=($(C)-(B)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(B)+(\n1-10:\n2)$) arc[start angle=\n1-10,end angle=\n1+10,radius=\n2];\draw[orange,semithick] let \p1=($(D)-(A)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(A)+(\n1-10:\n2)$) arc[start angle=\n1-10,end angle=\n1+10,radius=\n2];
+\draw[navy,thick](A)--(B)--(C)--(D)--cycle;\draw[navy,dashed](B)--(D);\draw pic["$60^\circ$",draw=orange,thick,angle radius=12pt,angle eccentricity=2,font=\small]{angle=B--A--D};
+\fill[navy](A) circle[radius=1.4pt] node[below,inner sep=3.5pt]{$A$};\fill[navy](B) circle[radius=1.4pt] node[below,inner sep=3.5pt]{$B$};\node[above right=4pt] at (C){$C$};\node[left=11pt] at (D){$D$};\node[below] at (3.5,0){7 cm};\node[above left] at (60:2.4){5 cm};\end{tikzpicture}}
+\exfig{Construct a rhombus with diagonals 8 cm and 6 cm. Measure its side.}{
+\text{Draw }AC=8\text{ cm.} & One diagonal\\
+\text{Bisect }AC\text{ at }O. & The diagonals of a rhombus bisect each other at $90^\circ$.\\
+OB=OD=3\text{ cm} & Half of 6 cm, on the bisector\\
+\text{Join }A,B,C,D. & \\
+\text{Side}=5\text{ cm} & Check: $\sqrt{4^2+3^2}=5$}{\begin{tikzpicture}[font=\small,scale=.62]
+\coordinate(A)at(0,0);\coordinate(C)at(8,0);\coordinate(O)at(4,0);\coordinate(D)at(4,3);\coordinate(B)at(4,-3);
+\draw[orange,semithick] let \p1=($(D)-(O)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(O)+(\n1-20:\n2)$) arc[start angle=\n1-20,end angle=\n1+20,radius=\n2];\draw[orange,semithick] let \p1=($(B)-(O)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(O)+(\n1-20:\n2)$) arc[start angle=\n1-20,end angle=\n1+20,radius=\n2];
+\draw[navy,dashed](A)--(C)(4,3.8)--(4,-3.8);\draw[navy,thick](A)--(B)--(C)--(D)--cycle;\draw pic[draw=navy,angle radius=6pt]{right angle=C--O--D};
+\fill[navy](A) circle[radius=1.4pt] node[left,inner sep=3.5pt]{$A$};\fill[navy](C) circle[radius=1.4pt] node[right,inner sep=3.5pt]{$C$};\node[above right=2pt] at (D){$D$};\node[below right=2pt] at (B){$B$};\node[below left] at (O){$O$};\end{tikzpicture}}
+\exfig{Construct trapezium $ABCD$ with $AB$ parallel to $DC$, $AB=9$ cm, $\angle DAB=60^\circ$, $AD=4$ cm and $DC=5$ cm. Measure $BC$.}{
+\text{Draw }AB=9\text{ cm.} & \\
+\text{Angle }60^\circ\text{ at }A,\ AD=4 & \\
+\text{Line through }D & Parallel to $AB$\\
+DC=5\text{ cm on that line} & \\
+BC=4\text{ cm} & Join $B$ to $C$ and measure.}{\begin{tikzpicture}[font=\small,scale=.58]
+\coordinate(A)at(0,0);\coordinate(B)at(9,0);\coordinate(D)at(60:4);\coordinate(C)at($(D)+(5,0)$);
+\draw[orange,semithick] let \p1=($(D)-(A)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(A)+(\n1-12:\n2)$) arc[start angle=\n1-12,end angle=\n1+12,radius=\n2];\draw[orange,semithick] let \p1=($(C)-(D)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(D)+(\n1-10:\n2)$) arc[start angle=\n1-10,end angle=\n1+10,radius=\n2];
+\draw[navy,dashed]($(D)+(-1,0)$)--($(C)+(1.4,0)$);\draw[navy,thick](A)--(B)--(C)--(D)--cycle;\draw pic["$60^\circ$",draw=orange,thick,angle radius=12pt,angle eccentricity=2,font=\small]{angle=B--A--D};
+\fill[navy](A) circle[radius=1.4pt] node[below,inner sep=3.5pt]{$A$};\fill[navy](B) circle[radius=1.4pt] node[below,inner sep=3.5pt]{$B$};\node[above=9pt] at (C){$C$};\node[above=9pt] at (D){$D$};\node[below] at (4.5,0){9 cm};\node[above] at (4.5,3.46){5 cm};\node[above left] at (60:1.9){4 cm};\end{tikzpicture}}
+\exfig{(WAEC style) Construct quadrilateral $ABCD$ with $AB=7$ cm, $\angle DAB=90^\circ$, $AD=4$ cm, $BC=5$ cm and $CD=6$ cm. Measure $AC$.}{
+\text{Draw }AB=7\text{ cm.} & \\
+90^\circ\text{ at }A,\ AD=4 & \\
+\text{Centre }B,\text{ radius 5 cm} & \\
+\text{Centre }D,\text{ radius 6 cm} & The arcs cross at $C$.\\
+AC\approx 7.7\text{ cm} & }{\begin{tikzpicture}[font=\small,scale=.6]
+\coordinate(A)at(0,0);\coordinate(B)at(7,0);\coordinate(D)at(0,4);\coordinate(C)at(5.934,4.885);
+\draw[orange,semithick] let \p1=($(C)-(B)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(B)+(\n1-11:\n2)$) arc[start angle=\n1-11,end angle=\n1+11,radius=\n2];\draw[orange,semithick] let \p1=($(C)-(D)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(D)+(\n1-11:\n2)$) arc[start angle=\n1-11,end angle=\n1+11,radius=\n2];
+\draw[navy,thick](A)--(B)--(C)--(D)--cycle;\draw[navy,dashed](A)--(C);\draw pic[draw=navy,angle radius=6pt]{right angle=B--A--D};
+\fill[navy](A) circle[radius=1.4pt] node[below,inner sep=3.5pt]{$A$};\fill[navy](B) circle[radius=1.4pt] node[below,inner sep=3.5pt]{$B$};\fill[navy](D) circle[radius=1.4pt] node[above,inner sep=3.5pt]{$D$};\node[above right=5pt] at (C){$C$};\node[below] at (3.5,0){7 cm};\node[left] at (0,2){4 cm};\node[right] at (6.55,2.5){5 cm};\node[above] at (2.9,4.5){6 cm};\end{tikzpicture}}
+
+\skill{Circles}
+\exfig{Construct a triangle with sides 6 cm, 8 cm and 10 cm. Construct its circumscribed circle and measure the radius.}{
+\text{Draw }AB=10\text{ cm.} & Arcs of 8 cm from $A$ and 6 cm from $B$ cross at $C$.\\
+\text{Bisect }AB\text{ and }BC. & Draw both perpendicular bisectors.\\
+\text{They meet at }O. & $O$ is the same distance from $A$, $B$ and $C$.\\
+\text{Centre }O,\text{ radius }OA & The circle passes through $A$, $B$ and $C$.\\
+\text{Radius}=5\text{ cm} & $6^2+8^2=10^2$, so $\angle C=90^\circ$ and $AB$ is a diameter.}{\begin{tikzpicture}[font=\small,scale=.5]
+\coordinate(A)at(0,0);\coordinate(B)at(10,0);\coordinate(C)at(6.4,4.8);\coordinate(O)at(5,0);\coordinate(N)at(8.2,2.4);
+\draw[orange,thick](O)circle[radius=5];\draw[navy,dashed](5,-4)--(5,4);\draw[navy,dashed]($(O)!-.25!(N)$)--($(O)!1.05!(N)$);
+\draw[navy,thick](A)--(B)--(C)--cycle;\draw pic[draw=navy,angle radius=6pt]{right angle=B--N--O};
+\fill[navy](A) circle[radius=1.4pt] node[left,inner sep=3.5pt]{$A$};\fill[navy](B) circle[radius=1.4pt] node[right,inner sep=3.5pt]{$B$};\fill[navy](C) circle[radius=1.4pt] node[above,inner sep=3.5pt]{$C$};\fill[navy](O)circle[radius=1.4pt];\node[below right] at (O){$O$};\end{tikzpicture}}
+\exfig{Construct the inscribed circle of the same triangle and measure its radius.}{
+\text{Bisect }\angle A\text{ and }\angle B. & The two bisectors meet at $I$.\\
+\text{From }I,\text{ draw }IT\perp AB. & $IT$ is the radius.\\
+\text{Centre }I,\text{ radius }IT & The circle touches all three sides.\\
+\text{Radius}=2\text{ cm} & Check: $r=\dfrac{\text{area}}{\text{half the perimeter}}=\dfrac{24}{12}$}{\begin{tikzpicture}[font=\small,scale=.58]
+\coordinate(A)at(0,0);\coordinate(B)at(10,0);\coordinate(C)at(6.4,4.8);\coordinate(I)at(6,2);\coordinate(T)at(6,0);
+\draw[orange,thick](I)circle[radius=2];\draw[navy,dashed](A)--(I)--(B);\draw[navy,thick](A)--(B)--(C)--cycle;\draw[navy](I)--(T);\draw pic[draw=navy,angle radius=6pt]{right angle=B--T--I};
+\fill[navy](A) circle[radius=1.4pt] node[below,inner sep=3.5pt]{$A$};\fill[navy](B) circle[radius=1.4pt] node[below,inner sep=3.5pt]{$B$};\fill[navy](C) circle[radius=1.4pt] node[above,inner sep=3.5pt]{$C$};\fill[navy](I)circle[radius=1.4pt];\node[above] at (I){$I$};\node[below] at (T){$T$};\end{tikzpicture}}
+\exfig{A circle has centre $O$ and radius 3 cm. $OP=5$ cm. Construct a tangent from $P$ and measure it.}{
+\text{Bisect }OP\text{ at }M. & \\
+\text{Centre }M,\text{ radius }MO & This circle cuts the first one at $T$.\\
+\text{Draw }PT. & $\angle OTP=90^\circ$: the angle in a semicircle. So $PT$ is a tangent.\\
+PT=4\text{ cm} & Check: $\sqrt{5^2-3^2}=4$}{\begin{tikzpicture}[font=\small,scale=.68]
+\coordinate(O)at(0,0);\coordinate(P)at(5,0);\coordinate(M)at(2.5,0);\coordinate(T)at(1.8,2.4);
+\draw[orange,semithick](M)circle[radius=2.5];\draw[navy,thick](O)circle[radius=3];\draw[navy](O)--(P)(O)--(T);\draw[navy,thick]($(P)!1.25!(T)$)--(P);\draw pic[draw=navy,angle radius=6pt]{right angle=O--T--P};
+\fill[navy](O) circle[radius=1.4pt] node[left,inner sep=3.5pt]{$O$};\fill[navy](P) circle[radius=1.4pt] node[right,inner sep=3.5pt]{$P$};\fill[navy](M) circle[radius=1.4pt] node[below,inner sep=3.5pt]{$M$};\node[above=6pt] at (T){$T$};\end{tikzpicture}}
+
+\skill{Two loci at once}
+\key{\textbf{Fixed distance from a point:} a circle. \textbf{Fixed distance from a line:} two parallel lines. \textbf{Same distance from two points:} the perpendicular bisector. \textbf{Same distance from two lines:} the angle bisector. A point with two rules is where the two loci cross.}
+\exfig{$PQRS$ is a rectangle with $PQ=8$ cm and $QR=6$ cm. Find the point $X$ inside it that is equidistant from $P$ and $Q$ and is 5 cm from $P$. How far is $X$ from $PQ$?}{
+\text{Bisect }PQ. & Locus 1: equidistant from $P$ and $Q$\\
+\text{Centre }P,\text{ radius 5 cm} & Locus 2: 5 cm from $P$\\
+\text{They cross at }X. & $X$ obeys both rules.\\
+\text{3 cm from }PQ & Check: $4^2+3^2=5^2$}{\begin{tikzpicture}[font=\small,scale=.64]
+\coordinate(P)at(0,0);\coordinate(Q)at(8,0);\coordinate(R)at(8,6);\coordinate(S)at(0,6);\coordinate(X)at(4,3);
+\draw[orange,semithick](5,0)arc[start angle=0,end angle=90,radius=5];\draw[orange,semithick](4,0)--(4,6);\draw[navy,thick](P)rectangle(R);\draw[navy,dashed](P)--(X);
+\fill[navy](P) circle[radius=1.4pt] node[below left,inner sep=3.5pt]{$P$};\fill[navy](Q) circle[radius=1.4pt] node[below right,inner sep=3.5pt]{$Q$};\fill[navy](R) circle[radius=1.4pt] node[above right,inner sep=3.5pt]{$R$};\fill[navy](S) circle[radius=1.4pt] node[above left,inner sep=3.5pt]{$S$};\fill[navy](X)circle[radius=2pt];\node[right=4pt] at (X){$X$};\node[above left=-2pt] at (2,1.5){5};\node[below] at (2,0){4};\end{tikzpicture}}
+\exfig{$AB$ is 8 cm long. Find all the points that are 3 cm from the line $AB$ and equidistant from $A$ and $B$. How far are they from $A$?}{
+\text{Two lines, 3 cm from }AB & Locus 1: one line on each side of $AB$\\
+\text{Bisect }AB. & Locus 2: equidistant from $A$ and $B$\\
+\text{They cross at }X\text{ and }Y. & Two points\\
+AX=AY=5\text{ cm} & $\sqrt{4^2+3^2}=5$}{\begin{tikzpicture}[font=\small,scale=.64]
+\coordinate(A)at(0,0);\coordinate(B)at(8,0);\coordinate(X)at(4,3);\coordinate(Y)at(4,-3);
+\draw[orange,semithick](-.5,3)--(8.5,3)(-.5,-3)--(8.5,-3)(4,-3.7)--(4,3.7);\draw[navy,thick](A)--(B);\draw[navy,dashed](A)--(X)(A)--(Y);
+\fill[navy](A) circle[radius=1.4pt] node[left,inner sep=3.5pt]{$A$};\fill[navy](B) circle[radius=1.4pt] node[right,inner sep=3.5pt]{$B$};\fill[navy](X)circle[radius=2pt](Y)circle[radius=2pt];\node[above right] at (X){$X$};\node[below right] at (Y){$Y$};\end{tikzpicture}}
+\exfig{$\angle BAC=60^\circ$. Find the point $X$ inside the angle that is equidistant from $AB$ and $AC$ and is 5 cm from $A$.}{
+\text{Bisect }\angle BAC. & Equidistant from the two lines\\
+\text{Centre }A,\text{ radius 5 cm} & 5 cm from $A$\\
+\text{They cross at }X. & \\
+\text{2.5 cm from }AB & Check: $5\sin 30^\circ=2.5$}{\begin{tikzpicture}[font=\small,scale=.75]
+\coordinate(A)at(0,0);\coordinate(B)at(6,0);\coordinate(C)at(60:6);\coordinate(X)at(30:5);
+\draw[orange,semithick](-4:5)arc[start angle=-4,end angle=64,radius=5];\draw[orange,semithick](A)--(30:6.2);\draw[navy,thick](A)--(B)(A)--(C);\draw[navy,dashed](X)--(4.33,0);
+\fill[navy](A) circle[radius=1.4pt] node[left,inner sep=3.5pt]{$A$};\node[right] at (B){$B$};\node[above] at (C){$C$};\fill[navy](X)circle[radius=2pt];\node[above=8pt] at (X){$X$};\node[left] at (4.33,1.2){2.5};\end{tikzpicture}}
+\exfig{(NECO style) $P$ and $Q$ are 10 cm apart. Construct the points that are 6 cm from $P$ and 8 cm from $Q$. Measure their distance from $PQ$.}{
+\text{Centre }P,\text{ radius 6 cm} & Locus 1\\
+\text{Centre }Q,\text{ radius 8 cm} & Locus 2\\
+\text{They cross at }X\text{ and }Y. & Two points\\
+\text{4.8 cm from }PQ & Check: $\frac12(6)(8)=\frac12(10)h$, so $h=4.8$}{\begin{tikzpicture}[font=\small,scale=.5]
+\coordinate(P)at(0,0);\coordinate(Q)at(10,0);\coordinate(X)at(3.6,4.8);\coordinate(Y)at(3.6,-4.8);
+\draw[orange,semithick] let \p1=($(X)-(P)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(P)+(\n1-16:\n2)$) arc[start angle=\n1-16,end angle=\n1+16,radius=\n2];\draw[orange,semithick] let \p1=($(X)-(Q)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(Q)+(\n1-12:\n2)$) arc[start angle=\n1-12,end angle=\n1+12,radius=\n2];\draw[orange,semithick] let \p1=($(Y)-(P)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(P)+(\n1-16:\n2)$) arc[start angle=\n1-16,end angle=\n1+16,radius=\n2];\draw[orange,semithick] let \p1=($(Y)-(Q)$), \n1={atan2(\y1,\x1)}, \n2={veclen(\x1,\y1)} in ($(Q)+(\n1-12:\n2)$) arc[start angle=\n1-12,end angle=\n1+12,radius=\n2];\draw[navy,thick](P)--(Q);\draw[navy,dashed](P)--(X)--(Q)--(Y)--(P);
+\fill[navy](P) circle[radius=1.4pt] node[left,inner sep=3.5pt]{$P$};\fill[navy](Q) circle[radius=1.4pt] node[right,inner sep=3.5pt]{$Q$};\fill[navy](X)circle[radius=2pt](Y)circle[radius=2pt];\node[above=7pt] at (X){$X$};\node[below=7pt] at (Y){$Y$};\end{tikzpicture}}
+
+\world{Kaduna, Nigeria}{satellite-antenna}{Two villages $P$ and $Q$ are 10 km apart on a straight road. A new phone mast must be the same distance from both villages and 13 km from $P$. How far is the mast from the road?}{The mast is on the perpendicular bisector of $PQ$, so it is above the point 5 km from $P$. Its distance from the road is $\sqrt{13^2-5^2}=12$ km. There is one such point on each side of the road.}
+\storynote{About 300 BC Euclid opened his \emph{Elements} with constructions. In Book IV he shows how to draw the circle inside a triangle and then the circle around it. He used only a straightedge and a pair of compasses.}{A phone finds its place with loci. Each satellite signal gives one distance, and the phone is where all the distances agree.}
+
+\begin{practice}
+\textbf{Construct each figure. Give lengths to 1 decimal place.}\par
+\pr{Triangle $ABC$ with $AB=8$ cm, $BC=6$ cm and $\angle ABC=90^\circ$. Measure $AC$.}{10 cm}
+\pr{A rectangle 7 cm by 4 cm. Measure its diagonal.}{8.1 cm}
+\pr{A rhombus with sides 5 cm and an angle of $60^\circ$. Measure its shorter diagonal.}{5 cm}
+\pr{Parallelogram $ABCD$ with $AB=8$ cm, $AD=5$ cm and $\angle DAB=60^\circ$. Measure $BD$.}{7 cm}
+\pr{A rhombus with diagonals 10 cm and 6 cm. Measure its side.}{5.8 cm}
+\pr{Trapezium $ABCD$ with $AB$ parallel to $DC$, $AB=10$ cm, $\angle DAB=60^\circ$, $AD=6$ cm and $DC=4$ cm. Measure $BC$.}{6 cm}
+\pr{Triangle $PQR$ with $PQ=7$ cm, $\angle QPR=45^\circ$ and $\angle PQR=60^\circ$. Measure $PR$.}{6.3 cm}
+\pr{Kite $ABCD$ with $BD=6$ cm, $AB=AD=5$ cm and $CB=CD=7$ cm. Measure $AC$.}{10.3 cm}
+\pr{A triangle with sides 5 cm, 12 cm and 13 cm, and its circumscribed circle. Measure the radius.}{6.5 cm}
+\pr{An equilateral triangle of side 6 cm and its inscribed circle. Measure the radius.}{1.7 cm}
+\pr{The circumscribed circle of the triangle in Problem 10. Measure the radius.}{3.5 cm}
+\pr{A circle of radius 2.5 cm with centre $O$, and a point $P$ with $OP=6.5$ cm. Construct a tangent from $P$. Measure it.}{6 cm}
+\pr{Describe the locus of points that are 3 cm from a point $O$.}{A circle with centre $O$ and radius 3 cm}
+\pr{$ABCD$ is a square of side 6 cm. Find the point inside it that is equidistant from $AB$ and $AD$ and 5 cm from $A$. How far is it from $AB$?}{3.5 cm}
+\pr{$AB$ is 10 cm long. How many points are 4 cm from the line $AB$ and equidistant from $A$ and $B$? How far are they from $A$?}{Two points; 6.4 cm}
+\pr{$P$ is on a line $l$. How many points are 2 cm from $l$ and 5 cm from $P$?}{4}
+\pr{(WAEC style) Construct triangle $ABC$ with $AB=9$ cm, $BC=7$ cm and $\angle ABC=60^\circ$. Measure $AC$. Construct the circle through $A$, $B$ and $C$ and measure its radius.}{$AC=8.2$ cm; radius 4.7 cm}
+\pr{(NECO style) $P$ and $Q$ are 7 cm apart. Construct the two points that are 5 cm from both $P$ and $Q$. How far apart are they?}{7.1 cm}
+\end{practice}

@@ -1,0 +1,165 @@
+T 9.1 Finding Angles in a Figure
+D Straight angle: An angle of $180^\circ$: a straight line.
+D Vertical angles: The two angles across from each other where two lines cross. They are equal.
+D Transversal: A line that crosses two other lines.
+D Isosceles triangle: A triangle with two equal sides. The angles across from those sides are equal.
+D Exterior angle: The angle outside a triangle when one side is made longer.
+K Write every angle you can find on the figure. One angle gives the next. Three facts do most of the work: a line is $180^\circ$, a triangle is $180^\circ$, and parallel lines copy angles.
+
+S Lines that cross
+@f Find $x$ and $y$.
+x+130=180 || The two angles make a straight line.
+x=50 || 
+y=130 || Vertical angles: across from each other
+FIG \begin{tikzpicture}[scale=.9,font=\small]\draw[navy,thick] (-1.8,0)--(1.8,0);\draw[navy,thick] (130:1.6)--(-50:1.6);\node at (65:.55){$130^\circ$};\node at (155:.7){$x^\circ$};\node at (245:.5){$y^\circ$};\end{tikzpicture}
+
+@f The lines $\ell$ and $m$ are parallel. Find $a$ and $b$.
+a=65 || Same place at each crossing: \emph{corresponding} angles are equal.
+b=180-65=115 || $a$ and $b$ make a straight line.
+\text{small}=65,\ \text{large}=115 || Every angle in this figure is one of these two.
+FIG \begin{tikzpicture}[scale=.9,font=\small]\draw[navy,thick] (-1.6,0)--(1.9,0) node[right]{$m$};\draw[navy,thick] (-1.6,1.4)--(1.9,1.4) node[right]{$\ell$};\draw[navy,thick] (65:-.8)--(65:2.5);\node at ($(65:1.545)+(32:.62)$){$65^\circ$};\node at (32:.55){$a^\circ$};\node at (122:.42){$b^\circ$};\end{tikzpicture}
+
+@m Two parallel lines are crossed by a line. Two angles on the same side, between the lines, are $(3x+10)^\circ$ and $(2x+20)^\circ$. Find $x$.
+(3x+10)+(2x+20)=180 || Same side, between the lines: one is small and one is large. They add to 180.
+5x=150 \;\longrightarrow\; x=30 || 
+= 3*30+10+2*30+20==180
+
+S Triangles
+@f Find $x$.
+40+75+x=180 || The three angles add to $180^\circ$.
+x=65 || 
+FIG \begin{tikzpicture}[scale=.8,font=\small]\coordinate(A)at(0,0);\coordinate(B)at(3.2,0);\coordinate(C)at(2.613,2.193);\draw[navy,thick,fill=tint](A)--(B)--(C)--cycle;\node at (.8,.28){$40^\circ$};\node at (2.75,.3){$75^\circ$};\node at (2.45,1.7){$x^\circ$};\end{tikzpicture}
+= 180-40-75==65
+
+@f $AB=AC$ and angle $A$ is $50^\circ$. Find angle $B$.
+B=C || Equal sides have equal angles across from them.
+50+2B=180 || 
+B=65^\circ || 
+FIG \begin{tikzpicture}[scale=.8,font=\small]\draw[navy,thick,fill=tint](0,0)--(2,0)--(1,2.145)--cycle;\draw[orange,thick](.4,1.13)--(.6,1.03);\draw[orange,thick](1.4,1.03)--(1.6,1.13);\node[above] at (1,2.145){$A$};\node[left] at (0,0){$B$};\node[right] at (2,0){$C$};\node at (1,1.55){\scriptsize$50^\circ$};\end{tikzpicture}
+
+@m Two angles of a triangle are $35^\circ$ and $60^\circ$. What is the exterior angle next to the third angle?
+180-35-60=85 || The third angle
+180-85=95^\circ || The exterior angle makes a line with it. Shortcut: $35+60=95$.
+= 35+60==95
+
+S Polygons and circles
+K The angles inside a polygon with $n$ sides add to $(n-2)\cdot180^\circ$.
+@m Find each angle of a regular hexagon.
+(6-2)\cdot 180=720^\circ || 6 sides: four triangles fit inside.
+\frac{720}{6}=120^\circ || \emph{Regular}: all 6 angles are equal.
+= 4*180/6==120
+
+@f $O$ is the center. The arc $AB$ is $80^\circ$. Find the angles at $O$ and at $C$.
+\text{at }O=80^\circ || An angle at the center equals its arc.
+\text{at }C=\frac{80}{2}=40^\circ || An angle on the circle is half of its arc.
+FIG \begin{tikzpicture}[scale=.95,font=\small]\draw[navy,thick](0,0)circle(1.3);\coordinate(A)at(230:1.3);\coordinate(B)at(310:1.3);\coordinate(C)at(80:1.3);\draw[orange,thick](A)--(0,0)--(B);\draw[navy](A)--(C)--(B);\node[left]at(A){$A$};\node[right]at(B){$B$};\node[above]at(C){$C$};\node[right]at(.02,.1){$O$};\end{tikzpicture}
+
+@m A side of a triangle is a diameter of a circle, and the third corner is on the circle. What is the angle there?
+\frac{180}{2}=90^\circ || Half a circle is an arc of $180^\circ$. So the angle is a right angle.
+
+S Written like the exam
+@f Lines $\ell$ and $m$ are parallel. What is $x$?\par A~~35\quad B~~55\quad C~~70\quad D~~110
+\text{bottom left}=55 || Parallel lines copy the $55^\circ$ angle: \emph{alternate} angles.
+55+70+x=180 || The triangle's three angles
+x=55 || \textbf{B}
+FIG \begin{tikzpicture}[scale=.85,font=\small]\draw[navy,thick](-.5,0)--(3.2,0)node[right]{$m$};\draw[navy,thick](-.5,2)--(3.2,2)node[right]{$\ell$};\draw[navy,thick](0,0)--(1.4,2)--(2.8,0);\node at (.72,1.72){$55^\circ$};\node at (1.4,1.4){$70^\circ$};\node at (2.3,.25){$x^\circ$};\end{tikzpicture}
+= 180-55-70==55
+
+\world{A ladder in Santiago, Chile}{ladder}{A ladder leans on a wall. It makes an angle of $75^\circ$ with the ground. What angle does it make with the wall?}{The wall and the ground meet at $90^\circ$. $180-90-75=15^\circ$.}
+\storynote{Euclid, about 300 BC, proved that the angles of a triangle add to two right angles. He drew one line parallel to a side and copied the angles.}{Builders check a corner with a triangle of string. Roof makers cut beams by these same angles.}
+P 2
+Q Two angles make a straight line. One is $47^\circ$. Find the other. => $133^\circ$
+= 180-47
+Q Two lines cross. One angle is $112^\circ$. Name the other three. => $68^\circ,\ 112^\circ,\ 68^\circ$
+= 180-112==68
+Q A triangle has angles $90^\circ$ and $28^\circ$. Find the third. => $62^\circ$
+= 90-28
+Q An isosceles triangle has two angles of $72^\circ$. Find the third. => $36^\circ$
+= 180-144
+Q An isosceles triangle has an angle of $100^\circ$. Find the other two. => $40^\circ$ and $40^\circ$
+= (180-100)/2==40
+Q Find the sum of the angles inside a polygon with 8 sides. => $1080^\circ$
+= 6*180
+Q Find each angle of a regular pentagon. => $108^\circ$
+= 3*180/5
+Q The angles of a triangle are $x^\circ$, $2x^\circ$ and $3x^\circ$. Find $x$. => 30
+= 180/6
+Q An angle on a circle stands on an arc of $130^\circ$. Find the angle. => $65^\circ$
+= 130/2
+Q Vertical angles are $(4x)^\circ$ and $(x+45)^\circ$. Find $x$. => 15
+= solve(4*x-x-45,x)[0]
+Q Three angles of a four-sided figure are $80^\circ$, $95^\circ$ and $110^\circ$. Find the fourth. => $75^\circ$
+= 360-80-95-110
+Q Each angle outside a regular polygon is $40^\circ$. How many sides does it have? => 9
+= 360/40
+?? The angles of a triangle have the ratio $2:3:4$. What is the largest angle?
+*$80^\circ$
+-$40^\circ$
+-$60^\circ$
+-$90^\circ$
+!$9x=180$, $x=20$, and $4x=80$
+= 4*180/9
+?? An exterior angle of a triangle is $118^\circ$. One of the far inside angles is $43^\circ$. What is the other?
+*$75^\circ$
+-$62^\circ$
+-$137^\circ$
+-$19^\circ$
+!Exterior = sum of the two far angles
+= 118-43
+?? Two parallel lines are crossed by a third line. One angle is $3$ times as large as the angle next to it. What is the small angle?
+*$45^\circ$
+-$30^\circ$
+-$60^\circ$
+-$135^\circ$
+!$x+3x=180$
+= 180/4
+?? Which set of angles can be the angles of a triangle?
+*$25^\circ,\ 65^\circ,\ 90^\circ$
+-$30^\circ,\ 60^\circ,\ 100^\circ$
+-$45^\circ,\ 45^\circ,\ 45^\circ$
+-$80^\circ,\ 80^\circ,\ 40^\circ$
+!The sum must be $180^\circ$.
+= 25+65+90==180 and 80+80+40!=180
+?? A regular polygon has angles of $144^\circ$. How many sides does it have?
+*10
+-8
+-9
+-12
+!Outside angle: $180-144=36$; $360\div36$
+= 360/36
+?? $AB$ is a diameter of a circle. $C$ is on the circle. Angle $A$ is $37^\circ$. What is angle $B$?
+*$53^\circ$
+-$37^\circ$
+-$74^\circ$
+-$143^\circ$
+!Angle $C$ is $90^\circ$.
+= 90-37
+?? In triangle $PQR$, $PQ=PR$ and angle $Q$ is $(2x)^\circ$. Angle $P$ is $(x+30)^\circ$. What is $x$?
+*30
+-50
+-36
+-75
+!$2x+2x+x+30=180$
+= solve(5*x+30-180,x)[0]
+?? In a four-sided figure with two pairs of parallel sides, one angle is $64^\circ$. What is the largest angle?
+*$116^\circ$
+-$64^\circ$
+-$126^\circ$
+-$296^\circ$
+!Neighbor angles add to $180^\circ$.
+= 180-64
+?? The hands of a clock show 4:00. What is the smaller angle between them?
+*$120^\circ$
+-$90^\circ$
+-$100^\circ$
+-$150^\circ$
+!Each hour is $360\div12=30^\circ$.
+= 4*30
+?? A triangle has angles $x^\circ$, $x^\circ$ and $(x+45)^\circ$. What kind of triangle is it?
+*Isosceles and right
+-Isosceles with an angle greater than $90^\circ$
+-All angles equal
+-Right, with no equal sides
+!$3x+45=180$, so 45, 45 and 90
+= solve(3*x+45-180,x)[0]==45
+/P

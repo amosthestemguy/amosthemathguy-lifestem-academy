@@ -1,0 +1,102 @@
+\input{exams/chemistry/macros}
+\topic{1.5}{Electron Configurations}
+
+\begin{definitions}
+\defn{Shell}{A group of electrons at about the same distance from the nucleus: 1, 2, 3, ...}{}
+\defn{Subshell}{A part of a shell: s, p, d or f.}{}
+\defn{Orbital}{A region that can hold up to 2 electrons.}{}
+\defn{Electron configuration}{A list of the subshells and the number of electrons in each. For oxygen: $1s^22s^22p^4$.}{}
+\defn{Valence electrons}{The electrons in the outer shell. They take part in reactions.}{}
+\defn{Core electrons}{All the inner electrons.}{}
+\end{definitions}
+
+\key{Fill the lowest energy first: $1s,\,2s,\,2p,\,3s,\,3p,\,4s,\,3d,\,4p,\,5s,\,4d,\,5p$.\\
+s holds 2, p holds 6, d holds 10, f holds 14. The periodic table shows this order.}
+
+\begin{center}\begin{tikzpicture}[font=\scriptsize\sffamily,x=.52cm,y=.44cm]
+\foreach \r in {1,...,6} {\fill[orange!25] (0,-\r) rectangle (2,-\r+1);\ifnum\r>1 \fill[navy!18] (12,-\r) rectangle (18,-\r+1);\fi\ifnum\r>3 \fill[orange!8] (2,-\r) rectangle (12,-\r+1);\fi}
+\fill[white] (1,-1) rectangle (2,0);\fill[orange!25] (17,-1) rectangle (18,0);
+\foreach \r in {1,...,6} \node[left] at (0,-\r+.5) {\r};
+\foreach \r/\s in {2/2s,3/3s,4/4s,5/5s,6/6s} \node at (1,-\r+.5) {\s};\node at (.5,-.5){1s};\node at (17.5,-.5){1s};
+\foreach \r/\s in {2/2p,3/3p,4/4p,5/5p,6/6p} \node at (15,-\r+.5) {\s};\foreach \r/\s in {4/3d,5/4d,6/5d} \node at (7,-\r+.5) {\s};
+\draw[navy] (0,0)--(1,0)--(1,-1)--(2,-1)--(2,-3)--(12,-3)--(12,-1)--(17,-1)--(17,0)--(18,0)--(18,-6)--(0,-6)--cycle;\draw[navy] (2,-3)--(2,-6) (12,-3)--(12,-6);
+\foreach \x/\t in {.5/1,1.5/2,12.5/13,13.5/14,14.5/15,15.5/16,16.5/17} \node[text=side] at (\x,{\x<1?.4:-.6}) {\t};\node[text=side] at (17.5,.4){18};
+\end{tikzpicture}\end{center}
+
+\skill{Write a configuration}
+\ex{Write the electron configuration of oxygen ($Z=8$).}{
+8\text{ electrons} & A neutral atom has as many electrons as protons.\\
+1s^2 & The first 2 fill 1s. Six are left.\\
+1s^22s^2 & The next 2 fill 2s. Four are left.\\
+1s^22s^22p^4 & The last 4 go into 2p. It has room for 6.\\
+2+2+4=8 & Check: the small upper numbers add up to $Z$.}
+\ex{Write the electron configuration of calcium ($Z=20$).}{
+1s^22s^22p^63s^23p^6 & The first 18 electrons fill the first three rows.\\
+1s^22s^22p^63s^23p^64s^2 & 4s fills before 3d. The last 2 go into 4s.\\
+2+2+6+2+6+2=20 & Check the total.}
+\ex{Write the configuration of iron ($Z=26$), in full and in short form.}{
+1s^22s^22p^63s^23p^64s^23d^6 & After 4s comes 3d. $26-20=6$ electrons go there.\\
+\text{[Ar]}\,4s^23d^6 & [Ar] stands for the first 18 electrons.}
+\ex{Which element has the configuration $[\text{Ne}]\,3s^23p^5$?}{
+10+2+5=17 & [Ne] stands for 10 electrons.\\
+\text{chlorine, }\ce{Cl} & $Z=17$. Row 3, fifth place in the p block.}
+
+\skill{Orbital diagrams}
+\exwfig{Draw the orbital diagram of nitrogen ($1s^22s^22p^3$). How many electrons are unpaired?}{
+Each box is one orbital. & 1s and 2s have 1 box. 2p has 3 boxes.\\
+Two electrons in one box point opposite ways. & Two electrons in one orbital must have opposite spins (Pauli exclusion principle).\\
+2p: one electron in each box first & Electrons in equal orbitals spread out before they pair (Hund's rule).\\
+3 unpaired electrons & Count the single arrows.}{\begin{tikzpicture}[font=\scriptsize,x=.55cm,y=.55cm]
+\foreach \x/\n in {0/1s,1.5/2s} {\draw[navy] (\x,0) rectangle +(1,1);\draw[-Stealth,orange,thick] (\x+.33,.15)--+(0,.7);\draw[-Stealth,orange,thick] (\x+.67,.85)--+(0,-.7);\node[below] at (\x+.5,0){\n};}
+\foreach \x in {3,4,5} {\draw[navy] (\x,0) rectangle +(1,1);\draw[-Stealth,orange,thick] (\x+.5,.15)--+(0,.7);}\node[below] at (4.5,0){2p};\end{tikzpicture}}
+\exw{How many unpaired electrons does oxygen ($1s^22s^22p^4$) have?}{
+2p: \;$\uparrow\downarrow$ \;\; $\uparrow$ \;\; $\uparrow$ & Four electrons in three boxes. The fourth must pair up.\\
+2 unpaired electrons & So oxygen atoms are attracted to a magnet (paramagnetic).}
+
+\skill{Valence electrons and ions}
+\exw{How many valence electrons does phosphorus, $1s^22s^22p^63s^23p^3$, have?}{
+The outer shell is shell 3. & Look for the largest shell number.\\
+$3s^23p^3$: $2+3=5$ & Count s and p in that shell. The other 10 are core electrons.}
+\ex{Write the configuration of \ce{Na+} ($Z=11$).}{
+\ce{Na}\text{: }1s^22s^22p^63s^1 & Start with the atom.\\
+\ce{Na+}\text{: }1s^22s^22p^6 & $1+$ means one electron lost, from the outer shell. This is the same as neon.}
+\ex{Write the configuration of \ce{Fe^2+}.}{
+\ce{Fe}\text{: }[\text{Ar}]\,4s^23d^6 & Start with the atom.\\
+\ce{Fe^2+}\text{: }[\text{Ar}]\,3d^6 & Take electrons from the outer shell first: 4s goes before 3d.}
+\exw{(Exam style) Which of these are isoelectronic (have the same number of electrons): \ce{O^2-}, \ce{F-}, \ce{Ne}, \ce{Na}, \ce{Mg^2+}?}{
+\ce{O^2-} 10, \ce{F-} 10, \ce{Ne} 10, \ce{Na} 11, \ce{Mg^2+} 10 & Count: $Z$ minus the charge.\\
+All except \ce{Na} & 10 electrons each, $1s^22s^22p^6$}
+
+\skill{Coulomb's law: why inner electrons are held tightly}
+\exw{The force between two charges is $F\propto\dfrac{q_1q_2}{r^2}$. Which electron in an atom is hardest to remove, 1s or 3s?}{
+Bigger charges: stronger pull & $q_1$ and $q_2$ are on top.\\
+Longer distance: weaker pull & $r^2$ is at the bottom.\\
+1s is hardest to remove. & It is closest to the nucleus, and no inner electrons shield it.}
+
+\world{A workshop in Japan}{magnet}{Strong magnets contain iron. How many unpaired electrons does an iron atom, $[\text{Ar}]\,4s^23d^6$, have?}{3d has 5 boxes. Six electrons: one box holds a pair, four boxes hold one each. So 4 electrons are unpaired. Unpaired electrons make iron magnetic.}
+\storynote{In 1925 Wolfgang Pauli stated the exclusion principle: no two electrons in an atom can be in the same state. Friedrich Hund gave his rule soon after.}{Chemists use configurations to predict charges, colors, magnetism and reactions.}
+
+\begin{practice}
+\pr{Write the full configuration of carbon.}{$1s^22s^22p^2$}
+\pr{Write the full configuration of magnesium.}{$1s^22s^22p^63s^2$}
+\pr{Write the full configuration of sulfur.}{$1s^22s^22p^63s^23p^4$}
+\pr{Write the short configuration of nickel ($Z=28$).}{$[\text{Ar}]\,4s^23d^8$}
+\pr{Write the short configuration of bromine ($Z=35$).}{$[\text{Ar}]\,4s^23d^{10}4p^5$}
+\pr{Name the element with configuration $1s^22s^22p^1$.}{boron}
+\pr{Name the element with configuration $[\text{Ar}]\,4s^23d^3$.}{vanadium}
+\pr{How many valence electrons does silicon have?}{4}
+\pr{How many unpaired electrons does a silicon atom have?}{2}
+\pr{Write the configuration of \ce{S^2-}.}{$1s^22s^22p^63s^23p^6$}
+\pr{Write the short configuration of \ce{Zn^2+}.}{$[\text{Ar}]\,3d^{10}$}
+\pr{How many core electrons does aluminum have?}{10}
+\pr{How many electrons can the third shell hold in all (3s, 3p, 3d)?}{18}
+\pr{Which configuration is an atom in its ground (lowest) state? \opts{$1s^12s^2$}{$1s^22s^22p^53s^2$}{$1s^22s^12p^6$}{$1s^22s^22p^63s^1$}}{D: each lower subshell is full before the next begins}
+\pr{Which atom has 3 unpaired electrons? \opts{\ce{B}}{\ce{O}}{\ce{N}}{\ce{Al}}}{C: $2p^3$}
+\pr{Which ion has the configuration of argon? \opts{\ce{Ca^2+}}{\ce{Br-}}{\ce{Al^3+}}{\ce{Na+}}}{A: $20-2=18$}
+\pr{An atom of which element has the configuration $[\text{Kr}]\,5s^2$? \opts{\ce{Ca}}{\ce{Sr}}{\ce{Rb}}{\ce{Ba}}}{B: 38 electrons}
+\pr{Elements in one column of the table react alike because they have the same number of \opts{neutrons}{valence electrons}{core electrons}{shells}}{B}
+\pr{Which electrons leave first when \ce{Co} becomes \ce{Co^2+}? \opts{3d}{1s}{4s}{3p}}{C: the outer shell}
+\pr{Which atom is paramagnetic (has unpaired electrons)? \opts{\ce{Ne}}{\ce{Zn}}{\ce{Mg}}{\ce{O}}}{D: two unpaired 2p electrons}
+\pr{Two electrons share one orbital. Their spins must be \opts{opposite}{both zero}{the same}{changing}}{A}
+\pr{The nucleus pulls a 2s electron less than a 1s electron. The best reason is that the 2s electron \optsl{is heavier}{is moving more slowly}{is farther away and is shielded}{has a smaller charge}}{C}
+\end{practice}

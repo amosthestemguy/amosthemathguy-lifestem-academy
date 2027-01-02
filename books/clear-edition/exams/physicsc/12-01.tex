@@ -1,0 +1,88 @@
+\input{exams/physicsc/pc}
+\topic{12.1}{Magnetic Fields}
+
+\begin{definitions}
+\defn{Magnetic field}{$\V B$, a vector that shows how strongly and in which direction a compass is turned. Its unit is the tesla, 1~T $=$ 1~N/(A\,m).}{}
+\defn{Pole}{An end of a magnet, north (N) or south (S). Poles always come in pairs.}{}
+\defn{Magnetic dipole}{A magnet or a small loop of current; both make the same kind of field.}{}
+\defn{Permeability}{$\mu_0=4\pi\ten{-7}$ T\,m/A, the constant for magnetic fields in empty space.}{}
+\end{definitions}
+
+\key{Magnetic field lines are closed loops: outside a magnet from N to S, inside from S to N. No single pole has been found, so the flux through any closed surface is 0: $\displaystyle\oint\V B\cdot d\V A=0$.}
+
+\skill{Field lines}
+\fx{Draw the field of a bar magnet. Compare the field at $P$ (near the N pole) and at $Q$ (beside the middle).}{
+\text{lines leave N, enter S} & \dr Outside the magnet\\
+\text{inside: from S to N} & Each line closes.\\
+\text{at }P:\ \text{to the right} & Away from N\\
+\text{at }Q:\ \text{to the left} & From N back to S\\
+B_P>B_Q & \ck The lines are closer together near the poles.}{\begin{tikzpicture}[scale=.8]\draw[bk,fill=c2!25](-1,-.3)rectangle(0,.3);\draw[bk,fill=c4!30](0,-.3)rectangle(1,.3);\node[lb] at (-.5,0){S};\node[lb] at (.5,0){N};\foreach\s in{1,-1}{\draw[vv](1,.1*\s)..controls(2,.4*\s)and(1.3,1*\s)..(0,1*\s)..controls(-1.3,1*\s)and(-2,.4*\s)..(-1.05,.1*\s);\draw[vv](1,.15*\s)..controls(2.9,1.1*\s)and(1.5,1.7*\s)..(0,1.7*\s)..controls(-1.5,1.7*\s)and(-2.9,1.1*\s)..(-1.05,.18*\s);}\draw[vv](1,0)--(2.5,0);\draw[vv](-2.5,0)--(-1.05,0);\fill[c4](1.75,0)circle(2pt)node[lb,below=2pt]{$P$};\fill[c4](0,1)circle(2pt)node[lb,above]{$Q$};\end{tikzpicture}}
+\ex{The magnet is cut in the middle. What do you get?}{
+\text{two smaller magnets} & Each has an N and an S pole.\\
+\text{never one pole alone} & The field comes from very small loops of current in the atoms.}
+\ex{A closed box holds the N pole of a long magnet. Find the magnetic flux through the box.}{
+\oint\V B\cdot d\V A=0 & \lw Gauss's law for magnetism\\
+ & The lines that leave at N come back \emph{inside} the magnet.}
+
+\skill{Dots and crosses}
+\wf{How do we draw a field that goes into the page or out of it?}{
+$\odot$ or a dot: out of the page, toward you & \dr Think of an arrow. You see its tip.\\
+$\otimes$ or $\times$: into the page, away from you & You see the feathers at its end.\\
+Equal distances: a uniform field & \ck Closer marks mean a stronger field.}{\begin{tikzpicture}[scale=.8]\foreach\x in{0,.5,1}\foreach\y in{0,.5,1}{\fill[navy](\x,\y)circle(1.6pt);\node[lb] at (\x+2.2,\y){$\times$};}\node[lb] at (.5,-.4){out};\node[lb] at (2.7,-.4){in};\end{tikzpicture}}
+\fx{A compass is near a long straight wire. The current comes out of the page. Which way does the field go around?}{
+\text{right thumb along }I & \dr Right-hand rule for a wire\\
+\text{fingers curl the way of }\V B & \\
+\text{counterclockwise} & For a current toward you\\
+\text{current into the page: clockwise} & \ck Turn your hand over.}{\begin{tikzpicture}[scale=.85]\draw[ln](0,0)circle(.16);\fill[navy](0,0)circle(1.6pt);\foreach\r in{.55,1.05}{\draw[c4,thick,-Stealth](0:\r)arc(0:175:\r);\draw[c4,thick,-Stealth](180:\r)arc(180:355:\r);}\node[lb] at (.32,.24){$I$};\node[lb] at (1.3,.4){$\V B$};\end{tikzpicture}}
+
+\skill{Add fields}
+\fx{The Earth's field at a place has a horizontal part of 20~$\mu$T to the north. A wire adds 15~$\mu$T to the east. Where does a compass point?}{
+B=\sqrt{20^2+15^2}=25\un{\mu T} & \dr Vectors at $90^\circ$. \lw\\
+\tan\theta=\frac{15}{20} & \\
+\theta=37^\circ\ \text{east of north} & \nm\\
+\text{no current: }\theta=0 & \ck}{\begin{tikzpicture}[scale=.85]\draw[F](0,0)--(0,2);\draw[F](0,0)--(1.5,0);\draw[vv](0,0)--(1.5,2);\draw[ld,dashed](0,2)--(1.5,2)--(1.5,0);\node[lb] at (-.35,1){20};\node[lb] at (.75,-.25){15};\node[lb] at (1.05,1.05){$\V B$};\node[lb] at (0,2.2){north};\node[lb] at (.2,.65){$\theta$};\end{tikzpicture}}
+%! 25 ~ 25; 37 ~~ 180/pi*atan(.75)
+\ex{In Lesson 5.2 you will find that the force on a moving charge is $qvB$. Show that 1~T $=$ 1~N/(A\,m).}{
+\frac{\mathrm N}{\mathrm{C\cdot m/s}}=\frac{\mathrm N}{\mathrm{(C/s)\,m}} & C/s is the ampere.}
+
+\skill{Magnetic materials}
+\wx{Why does a steel nail stick to a magnet, but a copper coin does not?}{
+Iron has small regions that are magnets. & They are called domains.\\
+In a field they turn the same way. & The nail becomes a magnet itself.\\
+Heat or a strong hit mixes them again. & The nail loses its magnetism.\\
+Copper has no such regions. & Its atoms do not work together.}
+\wx{Compare electric and magnetic field lines.}{
+Electric lines start at $+$ and end at $-$. & Single charges exist.\\
+Magnetic lines have no start and no end. & Single poles do not.\\
+$\V E$ pushes along the line. & $\V B$ pushes a charge at $90^\circ$ to the line, and only if it moves.}
+\wx{(Exam style) Design an experiment: how does the field of a small magnet fall with distance?}{
+Put a field sensor on the axis of the magnet. & Measure the Earth's field first and take it away.\\
+Read $B$ at 8 distances $x$. & Far from the magnet: $x$ much greater than its length.\\
+Test $B=ax^{-n}$: plot $\ln B$ against $\ln x$. & Slope $=-n$. For a dipole $n=3$.}
+
+\world{Birds on a long flight}{bird}{Near the equator the Earth's field is about 30~$\mu$T, near the poles about 60~$\mu$T. A bird flies from the equator to the north. How does the field change?}{It becomes about 2 times as strong, and it points more and more down. Some birds seem to use this to find the way.}
+\storynote{In China sailors used the compass to find the way at sea by about 1100. In 1600 William Gilbert of England wrote that the Earth itself is a large magnet.}{Phones have a very small sensor for the Earth's field, so a map can turn with you.}
+
+\begin{practice}
+\pr{Which way do field lines go outside a magnet?}{from N to S}
+\pr{Which way do they go inside a magnet?}{from S to N}
+\pr{The flux through five sides of a closed box is $+3.0\ten{-4}$ T\,m\textsuperscript{2}. Find the flux through the sixth side.}{$-3.0\ten{-4}$ T\,m\textsuperscript{2}}
+\pr{Two fields of 30~$\mu$T and 40~$\mu$T are at $90^\circ$. Find the total.}{50~$\mu$T}
+\pr{Two fields of 30~$\mu$T and 40~$\mu$T point in opposite directions. Find the total.}{10~$\mu$T}
+\pr{A current goes into the page. Which way does the field go around it?}{clockwise}
+\pr{A current goes to the right along the page. Is the field above the wire into the page or out of it?}{out of the page}
+\pr{A current goes up the page. Is the field to the right of the wire into the page or out of it?}{into the page}
+\pr{The field of a small magnet is 80~$\mu$T at 10~cm on its axis. Find it at 20~cm ($B\propto x^{-3}$).}{10~$\mu$T}
+\pr{A magnet's S pole is near a compass. Which end of the compass needle turns to it?}{the north end}
+\pr{Find $\mu_0$ with three digits.}{$1.26\ten{-6}$ T\,m/A}
+%! 50 ~ 50; 10 ~ 10; 10 ~ 10; 1.26e-6 ~ 4e-7*pi
+\pr{Two N poles are brought close. They \opts{push each other away}{pull each other}{turn into S poles}{do nothing}}{A}
+\pr{The magnetic flux through any closed surface is \opts{$\frac{q}{\ez}$}{different for each magnet}{$\mu_0I$}{0}}{D}
+\pr{The geographic North Pole of the Earth is near a magnetic \opts{neutral point}{north pole}{south pole}{pole without a sign}}{C. The N end of a compass is pulled there.}
+\pr{$\otimes$ means that the vector goes \opts{around the circle}{into the page}{out of the page}{to the right}}{B}
+\pr{A magnet is cut into 4 pieces. How many poles are there now? \opts{1}{2}{4}{8}}{D}
+\pr{Magnetic field lines never \opts{close}{cross}{leave a magnet}{go through a magnet}}{B}
+\pr{Which can make a magnetic field? \opts{a moving charge}{a charge at rest}{a neutral plastic ball at rest}{a charged ball at rest}}{A}
+\pr{A graph of $\ln B$ against $\ln x$ is straight with slope $-3$. So \opts{$B\propto-3x$}{$B\propto x^3$}{$B\propto\frac{1}{x^3}$}{$B\propto e^{-3x}$}}{C}
+\pr{The unit tesla equals \opts{N/C}{N\,m/A}{V/m}{N/(A\,m)}}{D}
+\end{practice}

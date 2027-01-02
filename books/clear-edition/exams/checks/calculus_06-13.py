@@ -1,0 +1,17 @@
+from _calc import *
+J=lambda f0,a_,b_:simplify(Int(f0,(x,a_,b_)).doit())
+E(J(1/x**2,1,oo)==1,J(x*exp(-x),0,oo)==1,J(1/(1+x**2),-oo,oo)==pi,J(1/sqrt(x),0,4)==4,near(9.8*6.4/10,6.3,1))
+def G_(s_,f0,a_,b_,A_,B_,ans=None):
+    v=J(f0,a_,b_);P(r'Find $\dint_{%s}^{%s}%s\,dx$, or show that it diverges.\tall'%(A_,B_,s_),ans or v,(True if v in(oo,-oo) else v) if ans else None)
+G_(r'\dfrac{1}{x^3}',x**-3,1,oo,1,r'\infty');G_(r'e^{-2x}',exp(-2*x),0,oo,0,r'\infty');G_(r'\dfrac{1}{\sqrt x}',1/sqrt(x),1,oo,1,r'\infty','diverges');G_(r'\dfrac{1}{x^2+4}',1/(x**2+4),0,oo,0,r'\infty');G_(r'\dfrac{x}{x^2+1}',x/(x**2+1),0,oo,0,r'\infty','diverges');G_(r'xe^{-x^2}',x*exp(-x**2),0,oo,0,r'\infty');G_(r'\dfrac{1}{x(\ln x)^2}',1/(x*log(x)**2),e,oo,'e',r'\infty',"1");G_(r'e^{x}',exp(x),-oo,1,r'-\infty',1)
+G_(r'\dfrac{1}{\sqrt[3]{x}}',x**-Q(1,3),0,8,0,8);G_(r'\dfrac1x',1/x,0,1,0,1,'diverges');G_(r'\dfrac{1}{\sqrt{9-x^2}}',1/sqrt(9-x**2),0,3,0,3);G_(r'\ln x',log(x),0,1,0,1)
+P(r'The region under $y=\dfrac1x$ for $x\ge1$ turns around the $x$-axis. Find the volume.\tall',pi,pi*J(1/x**2,1,oo))
+M(r'$\dint_2^\infty\dfrac{dx}{x^2}=$\tall',Q(1,2),['2','1','diverges'],J(1/x**2,2,oo))
+M(r'Which integral converges?',r'\dint_1^\infty x^{-1.1}\,dx',[r'\dint_1^\infty x^{-1}\,dx',r'\dint_1^\infty x^{-0.9}\,dx',r'\dint_1^\infty\sqrt x\,dx'],'hand')
+M(r'$\dint_0^\infty e^{-x/3}\,dx=$\tall',3,[r'\frac13','1','-3'],J(exp(-x/3),0,oo))
+M(r'Which integral is improper?',r'\dint_0^2\frac{dx}{x-1}',[r'\dint_2^3\frac{dx}{x-1}',r'\dint_0^2\frac{dx}{x+1}',r'\dint_0^2\frac{dx}{x^2+1}'],'hand')
+M(r'$\dint_0^1\dfrac{dx}{x^p}$ converges for\tall','p<1',['p>1','p=1','p=2'],'hand')
+M(r'The right first step for $\dint_3^\infty f(x)\,dx$ is\tall',r'\lm{b}{\infty}\dint_3^bf(x)\,dx',[r'F(\infty)-F(3)',r'\lm{b}{3}\dint_b^\infty f(x)\,dx',r'\lm{x}{\infty}f(x)'],'hand')
+M(r'$\dint_1^\infty\dfrac{k}{x^4}\,dx=1$. Then $k$ is\tall',3,['1','4',r'\frac13'],1/J(x**-4,1,oo))
+M(r'$\dint_0^3\dfrac{dx}{(x-3)^2}$\tall{} is','divergent',['$-\\frac13$','$\\frac13$','0'],J(1/(x-3)**2,0,3)==oo)
+finish('06-13')

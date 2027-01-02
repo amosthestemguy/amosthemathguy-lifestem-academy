@@ -1,0 +1,78 @@
+\input{exams/envsci/env}
+\topic{7.3}{Cleaning the Air}
+
+\begin{definitions}
+\defn{Catalytic converter}{A part of a car's exhaust. It turns CO, \ce{NO_x} and unburned fuel into less harmful gases.}{}
+\defn{Scrubber}{A tower that sprays liquid through smoke to remove gases, mostly \ce{SO2}, and some dust.}{}
+\defn{Electrostatic precipitator}{A device that gives dust an electric charge and catches it on plates.}{}
+\defn{Vapor recovery nozzle}{A fuel nozzle that draws gasoline vapor back into the tank.}{}
+\defn{Cap and trade}{A government sets a total limit (cap). Firms get permits and may sell those that they do not need.}{}
+\end{definitions}
+
+\key{There are three places to act: \textbf{before} burning (cleaner fuel, less use), \textbf{during} burning, and \textbf{after} (clean the smoke). Match the device to the pollutant.}
+
+\skill{Devices}
+\pic{\begin{tikzpicture}[scale=.9]\begin{scope}\draw[navy,thick,fill=c2!10](0,0)rectangle(2.4,3.2);\foreach \y in {2.6}{\foreach \x in {.5,1.2,1.9}{\foreach \d in {-.2,0,.2}\draw[c2,densely dotted,thick](\x,\y)--(\x+\d,\y-1);}}\draw[c2,line width=2pt](-.3,2.65)--(2.1,2.65);\draw[ar,line width=1.3pt](-1.1,.6)--(.2,.6);\draw[ar,side,line width=1.3pt](1.2,3.2)--(1.2,3.9);\fill[c14!50](.05,.05)rectangle(2.35,.35);\node[lb] at (-.75,.95){smoke};\node[lb,anchor=west] at (1.3,3.7){cleaner gas};\node[lb,anchor=east] at (-.35,2.65){water and\\crushed limestone};\node[lb] at (1.2,.2){wet gypsum};\node[lb] at (1.2,-.35){\textbf{Scrubber}: takes out \ce{SO2}};\end{scope}
+\begin{scope}[shift={(7.2,0)}]\draw[navy,thick,fill=c7!8](0,0)rectangle(5,3.2);\foreach \x in {.8,2,3.2,4.4}{\draw[navy,line width=2.4pt](\x,.7)--(\x,2.8);\node[font=\scriptsize\bfseries] at (\x,3){$+$};}\foreach \x in {1.4,2.6,3.8}{\draw[c4,thick](\x,.7)--(\x,2.8);\node[font=\scriptsize\bfseries,c4] at (\x,3){$-$};}\foreach \x/\y in {.9/1,.9/1.6,1.9/1.3,2.1/2.2,2.1/.9,3.1/1.8,3.3/1.1,1.9/2.5,.9/2.3,4.3/1.5}\fill[black!70](\x,\y)circle(.06);\foreach \x/\y in {.6/.25,1.2/.2,2.1/.3,2.8/.2,3.4/.3,4.2/.22}\fill[black!70](\x,\y)circle(.07);\draw[ar,line width=1.3pt](-1.1,1.7)--(.1,1.7);\draw[ar,side,line width=1.3pt](4.9,1.7)--(6,1.7);\node[lb] at (-.6,2.15){dusty\\smoke};\node[lb,anchor=west] at (5.1,2.05){cleaner gas};\node[lb] at (2.5,-.35){\textbf{Electrostatic precipitator}: takes out dust (PM)};\end{scope}\end{tikzpicture}}
+\bx{Match each pollutant with a device: \ce{SO2}, dust, \ce{NO_x} from cars, gasoline vapor.}{
+\ce{SO2}: scrubber & Limestone reacts with it and makes gypsum, which can be used in wallboard.\\
+Dust: precipitator, filter bags or cyclone & Dust gets a charge and sticks to plates. Bags work like a vacuum cleaner.\\
+\ce{NO_x} from cars: catalytic converter & It gives \ce{N2} and \ce{O2}.\\
+Gasoline vapor: recovery nozzle & }
+\bx{What goes into and out of a catalytic converter?}{
+In: CO, \ce{NO_x}, unburned fuel & \\ Out: \ce{CO2}, \ce{N2}, \ce{H2O} & Metals such as platinum speed up the reactions and are not used up.\\
+It does not lower \ce{CO2}. & For that, burn less fuel.}
+\ex{A precipitator catches 99\% of 5000 kg of ash a day. How much gets out? How much if it catches 99.8\%?}{
+5000\times0.01=50\un{kg} & 1\% gets out.\\
+5000\times0.002=10\un{kg} & A small rise in the percent cuts the release by 80\%.}
+\ex{Smoke with 800 kg of \ce{SO2} goes through two scrubbers in a row. Each takes out 90\% of what enters. How much gets out?}{
+800\times0.10=80\un{kg} & After the first\\ 80\times0.10=8\un{kg} & After the second. In all, 99\% is removed.}
+
+\skill{Laws and prices}
+\bfig[.42]{U.S. air pollution fell while the economy grew. Read the graph.}{
+Economy (solid): up to about 4 times & Scaled to 100 in 1970\\
+Six common pollutants (dashed): down to about 22 & A fall of about 78\%\\
+Clean air and growth can go together. & Cleaner devices, cleaner fuel, and factories that moved away all played a part.}{\begin{tikzpicture}\begin{axis}[es,width=6cm,height=4.4cm,/pgf/number format/1000 sep={},xlabel={year},ylabel={1970 = 100},xmin=1970,xmax=2024,ymax=460,xtick={1970,1990,2010}]\addplot[navy]coordinates{(1970,100)(1980,137)(1990,188)(2000,264)(2010,314)(2020,371)(2022,403)};\addplot[c4,dashed]coordinates{(1970,100)(1980,89)(1990,74)(2000,59)(2010,38)(2020,23)(2022,22)};\end{axis}\end{tikzpicture}}
+\ex{Two plants each give off 100 tons. The cap is 60 tons each. Plant A can cut for \$200 a ton, Plant B for \$700 a ton. Compare the total cost with no trade, and if A cuts 80 tons and sells the extra permits.}{
+40\times200+40\times700=\$36{,}000 & No trade: each cuts 40 tons.\\
+80\times200=\$16{,}000 & With trade: A cuts all 80. B pays A for 40 permits.\\
+36{,}000-16{,}000=\$20{,}000\text{ saved} & The air is as clean in total. But people near B still breathe its smoke.}
+\bx{Name three kinds of rule for clean air, with an example.}{
+Limits: no more than so much from a pipe & The Clean Air Act\\ Standards for machines: cars must have a converter & \\ Prices: a tax or permits & The firm chooses the cheapest way to cut.}
+\bx{(Exam style) A power plant burns coal with 2\% sulfur. Give one step before burning and one after, each with a drawback.}{
+Before: buy coal with less sulfur & It may cost more or have less energy per kg.\\
+After: add a scrubber & It uses water and power, and makes wet waste.}
+
+\fixes{Smoke leaves the pipe}{
+Put scrubbers and filters on plants. & They cost millions and use a few percent of the plant's power.\\
+Test cars each year. & Owners lose time and must pay for repair.\\
+Replace old trucks and buses first. & Small firms need loans.\\
+Use wind, sun and saving, so there is no smoke to clean. & Lines and storage are needed.}
+\world{London, England}{bus}{In 2019 London began to charge old, dirty cars and vans that drive in the center. Later the zone grew to cover the whole city. Roadside \ce{NO2} fell. Why do some people object?}{Drivers with old cars often earn little, and the charge is high for them. So the city paid part of the cost of a newer car for some. Money from the charge goes to buses and bikes. Each city must weigh health and cost.}
+\storynote{Frederick Cottrell, a chemist in California, made the electrostatic precipitator work around 1907. A powder plant and a smelter were spreading acid mist and dust over farms. He gave his patents to a new foundation, the Research Corporation, that paid for science.}{His device cleans the smoke of power and cement plants all over the world.}
+
+\begin{practice}
+\pr{Which device removes \ce{SO2} from smoke?}{a (wet) scrubber}
+\pr{Which device removes dust with an electric charge?}{an electrostatic precipitator}
+\pr{Which car part turns CO into \ce{CO2}?}{the catalytic converter}
+\pr{What harmless gas does \ce{NO_x} become in a converter?}{nitrogen, \ce{N2}}
+\pr{What solid waste comes from a limestone scrubber?}{gypsum}
+\pr{A filter catches 95\% of 2000 kg of ash. How much gets out?}{100 kg}
+\pr{A plant gives off 60 tons of \ce{SO2}. A scrubber takes out 85\%. How much is left?}{9 tons}
+\pr{Two filters in a row each catch 80\%. What percent of the dust gets through both?}{4\%}
+\pr{Pollution falls from 250 to 55 million tons. Find the percent decrease.}{78\%}
+\pr{What does a cap set in a cap-and-trade program?}{the total amount of pollution allowed}
+\pr{Name one way to cut pollution before fuel is burned.}{use low-sulfur fuel, or use less energy}
+\pr{Why does a converter not help the climate?}{It gives off \ce{CO2}; it does not remove it.}
+\pr{A cement plant sends out thick dust. The best device is \opts{a vapor nozzle}{an electrostatic precipitator}{a catalytic converter}{a radon fan}}{B}
+\pr{A scrubber sprays crushed limestone in water because limestone \opts{is a base that reacts with \ce{SO2}}{has a negative charge}{burns well}{is a metal catalyst}}{A}
+\pr{A vapor recovery nozzle lowers the release of \opts{\ce{SO2}}{lead}{ash}{VOCs}}{D}
+\pr{Which action stops pollution at the start and so needs no device? \opts{adding a second scrubber}{a taller chimney}{insulating homes to use less power}{larger filter bags}}{C}
+\pr{A taller chimney \opts{stops all acid rain}{removes \ce{SO2}}{turns ash into gas}{spreads the pollution to other places}}{D}
+\pset{3}{A plant tests three devices.\intab{lccc}{removes&dust&\ce{SO2}&\ce{NO_x}\\\midrule 1&99.5\%&0\%&0\%\\ 2&70\%&95\%&0\%\\ 3&0\%&0\%&85\%}}
+\pr{Device 2 is most likely a \opts{precipitator}{catalytic reactor}{scrubber}{taller chimney}}{C}
+\pr{Smoke has 4000 kg of dust. How much is left after device 1? \opts{5 kg}{20 kg}{200 kg}{3980 kg}}{B. $4000\times0.005$}
+\pr{Smoke has 1000 kg of dust and goes through device 1, then device 2. The dust left is \opts{1.5 kg}{3.5 kg}{5 kg}{300 kg}}{A. $1000\times0.005\times0.30$}
+\pr{Under a cap-and-trade plan, a firm that cuts more than it must can \opts{pollute without limit}{sell its extra permits}{leave the program with a fine}{raise the cap}}{B}
+\pr{A fair concern about trading permits is that \opts{some towns may keep dirty air near one plant}{the total always rises}{the cap has no number}{no firm can take part}}{A}
+\end{practice}

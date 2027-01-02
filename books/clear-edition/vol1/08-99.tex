@@ -1,0 +1,34 @@
+\pgfplotsset{firstquad/.style={ctc,width=5.9cm,height=5.4cm,xmin=0,ymin=0,axis lines=left,tick label style={font=\tiny},every axis plot/.append style={samples=2}}}
+\topic{}{Word Problems}
+
+\key{In $y=mx+b$: \; $b$ is the \textbf{starting amount}. \; $m$ is the \textbf{rate}: the change for each 1 unit of $x$.}
+
+\exfig{A plant is 4 cm tall. It grows 1.5 cm each week. Write an equation for its height $h$ after $w$ weeks. Find $h$ after 6 weeks.}{
+b=4 \qquad m=1.5 & Start: 4 cm. Rate: 1.5 cm per week.\\
+h=1.5w+4 & Write the equation.\\
+h=1.5(6)+4 & Put in $w=6$.\\
+h=13\text{ cm} & The point $(6,13)$ is on the line.}{%
+\begin{tikzpicture}\begin{axis}[firstquad,xmax=8.5,ymax=18,xtick={2,4,6,8},ytick={4,8,12,16},xlabel={$w$},ylabel={$h$}]\addplot[domain=0:8,-Stealth]{1.5*x+4};\addplot[only marks,mark=*,mark size=2pt,orange] coordinates{(0,4)(6,13)};\end{axis}\end{tikzpicture}}
+\ex{A phone plan costs \$20 plus \$0.10 per minute. Write an equation for the cost $y$ of $x$ minutes. Find the cost of 150 minutes.}{
+y=0.10x+20 & Start: \$20. Rate: \$0.10 per minute.\\
+y=0.10(150)+20=\$35 & Put in $x=150$.}
+\ex{A tool rental costs \$15 plus \$8 per hour. The total cost was \$71. How many hours was the rental?}{
+y=8x+15 & Start: \$15. Rate: \$8 per hour.\\
+71=8x+15 & The total $y$ is 71.\\
+56=8x & Subtract 15.\\
+x=7\text{ hours} & Divide by 8.}
+
+\begin{practice}
+\pr{Ada has \$50. She saves \$15 each week. Write an equation for her savings $y$ after $x$ weeks. When will she have \$200?}{$y=15x+50$; after 10 weeks}
+\pr{A taxi costs \$4 plus \$2.50 per mile. Write an equation for the cost $y$ of $x$ miles. Find the cost of 8 miles.}{$y=2.5x+4$; \$24}
+\pr{A gym costs \$30 to join plus \$20 per month. Write an equation for the total cost $y$ after $x$ months. Find the cost of 12 months.}{$y=20x+30$; \$270}
+\pr{A print shop charges \$5 plus \$0.25 per page. The total cost was \$17.50. How many pages were printed?}{50 pages}
+\pr{A candle is 20 cm tall. It burns 2 cm each hour. Write an equation for its height $h$ after $t$ hours. When is the height 0 cm?}{$h=-2t+20$; after 10 hours}
+\pr{A tank has 40 liters of water. After 5 minutes it has 25 liters. The water leaves at a constant rate. Find the slope. Write an equation for the liters $y$ after $x$ minutes.}{slope $-3$ (3 liters leave each minute); $y=-3x+40$}
+\pr{The graph shows the distance a person walks. What is the slope? What does it mean?
+
+\smallskip\centering\begin{tikzpicture}\begin{axis}[firstquad,xmax=4.5,ymax=14,xtick={1,2,3,4},ytick={3,6,9,12},xlabel={hours},ylabel={miles},x label style={at={(axis description cs:.5,-.1)},anchor=north,font=\scriptsize},y label style={at={(axis description cs:-.1,.5)},rotate=90,anchor=south,font=\scriptsize}]\addplot[domain=0:4.2,-Stealth]{3*x};\addplot[only marks,mark=*,mark size=2pt,orange] coordinates{(1,3)(2,6)(3,9)};\end{axis}\end{tikzpicture}}{3; the person walks 3 miles per hour}
+\pr{On a city map, 1 unit is 1 block. Home is at $(-3,2)$. School is at $(5,2)$. How many blocks apart are they?}{8 blocks}
+\pr{A garden has corners $(-4,-3)$, $(2,-3)$, $(2,1)$, $(-4,1)$. Each unit is 1 meter. Find the length of fence around the garden and the area of the garden.}{20 m; 24 square meters}
+\pr{A robot starts at $(0,0)$. It moves 5 units left, 3 units up, and 2 units down. Where is it? Which quadrant is it in?}{$(-5,1)$; Quadrant II}
+\end{practice}

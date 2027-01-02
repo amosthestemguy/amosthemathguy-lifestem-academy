@@ -1,0 +1,83 @@
+\input{exams/biology/bio}
+\topic{11.3}{Population Growth and Life History}
+
+\begin{definitions}
+\defn{Population}{All members of one species in one area. \emph{Density} is the number in a unit of area.}{}
+\defn{Exponential growth}{Growth that gets faster and faster, with no limit. The graph looks like a J.}{}
+\defn{Carrying capacity ($K$)}{The largest number that the area can support for a long time.}{}
+\defn{Logistic growth}{Growth that slows as the number nears $K$. The graph looks like an S.}{}
+\defn{Survivorship curve}{A graph of how many of a group are still alive at each age.}{}
+\end{definitions}
+
+\key{Change: $\dfrac{dN}{dt}=B-D$. \ No limit: $\dfrac{dN}{dt}=r_{\max}N$. \ With a limit: $\dfrac{dN}{dt}=r_{\max}N\left(\dfrac{K-N}{K}\right)$.}
+
+\skill{Counting and simple growth}
+\bx{A field of 40 hectares has 600 voles. In a month 90 are born and 30 die. Find the density, the change and the growth rate for each vole.}{
+Density: $600\div40=15$ per hectare & \\
+Change: $90-30=60$ per month & Births minus deaths\\
+Rate: $r=60\div600=0.1$ per month & Divide by the number of voles.}
+\bx{$r_{\max}=0.3$ per year and $N=200$. Find $dN/dt$ with no limit. Then for $N=2000$.}{
+$0.3\times200=60$ per year & Put the numbers in.\\
+$0.3\times2000=600$ per year & Ten times the animals, ten times the growth}
+\bx{To count fish, 80 are caught, marked and let go. Later 100 are caught, and 16 of them have marks. Estimate the total.}{
+$\dfrac{16}{100}=\dfrac{80}{N}$ & The share with marks should be the same in the lake.\\
+$N=\dfrac{80\times100}{16}=500$ & \emph{Mark and recapture}. It assumes that marked fish mix and do not die more.}
+
+\skill{Growth with a limit}
+\bfig[.48]{Compare the two curves. Where does the S curve grow fastest?}{
+J curve: no limit & Bacteria in fresh food, or a species in a new place\\
+S curve: levels off at $K=1000$ & Food, space or disease holds it.\\
+Fastest at $\frac K2=500$ & Many parents, and still room}{\begin{tikzpicture}\begin{axis}[bio,width=6.8cm,height=5cm,xmin=0,xmax=20,ymin=0,ymax=1350,xlabel={time},ylabel={number},xtick=\empty,ytick={0,500,1000},clip=true]\addplot[very thick,c4,domain=0:8.4,samples=60]{20*exp(.5*x)};\addplot[very thick,orange,domain=0:20,samples=80]{1000/(1+49*exp(-.5*x))};\addplot[dashed,navy,domain=0:20]{1000};\node[lb,anchor=west] at (axis cs:.5,1080){$K$};\node[lb,anchor=east,text=c4] at (axis cs:7.7,1200){J};\node[lb,anchor=west] at (axis cs:13,820){S};\end{axis}\end{tikzpicture}}
+\bx{$r_{\max}=0.5$ per year and $K=1000$. Find $dN/dt$ for $N=100$, 500, 900 and 1000.}{
+$N=100$: $0.5(100)\left(\frac{900}{1000}\right)=45$ & \\
+$N=500$: $0.5(500)\left(\frac{500}{1000}\right)=125$ & The largest\\
+$N=900$: $0.5(900)\left(\frac{100}{1000}\right)=45$ & \\
+$N=1000$: 0 & At $K$ births equal deaths.}
+\bx{$N$ is 1200 and $K$ is 1000, with $r_{\max}=0.5$. What happens?}{
+$0.5(1200)\left(\frac{-200}{1000}\right)=-120$ per year & The bracket is negative.\\
+The number falls toward $K$. & There is not enough for all.}
+\bx{Sort these limits by whether they depend on density: disease, frost, food, flood, nesting places, fire.}{
+Density-dependent: disease, food, nesting places & They hit harder when there is a crowd.\\
+Density-independent: frost, flood, fire & They kill about the same share at any density.}
+
+\skill{Ways to live a life}
+\bfig[.46]{Match each curve with an animal: human, songbird, oyster.}{
+Type I: human & Most live to old age. Few young, much care\\
+Type II: songbird & The same risk at every age\\
+Type III: oyster & Most die young. Millions of eggs, no care\\
+& The up scale is logarithmic: each step is 10 times.}{\begin{tikzpicture}\begin{axis}[bio,ymode=log,width=6.8cm,height=5cm,xmin=0,xmax=100,ymin=1,ymax=1600,xlabel={percent of the longest life},ylabel={still alive},xtick={0,50,100},ytick={1,10,100,1000},yticklabels={1,10,100,1000},clip=false]\addplot[very thick,orange,smooth]coordinates{(0,1000)(30,960)(55,880)(75,600)(88,150)(96,15)(100,1)};\addplot[very thick,c2]coordinates{(0,1000)(100,1)};\addplot[very thick,c4,smooth]coordinates{(0,1000)(6,60)(14,14)(30,5.5)(60,2.4)(100,1)};\node[lb] at (axis cs:80,900){I};\node[lb] at (axis cs:55,45){II};\node[lb] at (axis cs:22,3.6){III};\end{axis}\end{tikzpicture}}
+\bx{Compare species that live by many young ($r$-selected) and by few ($K$-selected).}{
+\begin{tabular}{@{}lll@{}}&\textbf{$r$}&\textbf{$K$}\\young&many, small&few, large\\care&little&much\\life&short&long\\example&dandelion, fly&elephant, oak\end{tabular} & $r$: good in new or changing places. $K$: good near carrying capacity. Many species lie between.}
+\bx{A country has a wide base of young people in its age graph. Another has as many old as young. Predict their growth.}{
+Wide base: fast growth to come & Many will soon be parents.\\
+Even shape: little growth, or none & }
+\bx{(Exam style) Bacteria double every 20 minutes. There are 500 at the start. How many are there after 3 hours? Why does this not last?}{
+$180\div20=9$ doublings & \\
+$500\times2^9=256{,}000$ & \\
+Food runs out and waste builds up. & So growth slows: the S curve.}
+
+\world{Etosha, Namibia}{elephant}{Suppose that in a park $r_{\max}=0.06$ per year for elephants, $K=2500$, and there are now 1000. How many are added in the next year, by the logistic model?}{$0.06\times1000\times\frac{1500}{2500}=36$ elephants.}
+\storynote{In 1838 Pierre Fran\c{c}ois Verhulst of Belgium wrote the logistic equation to describe the growth of a country. In the 1930s the Russian biologist Georgy Gause grew \emph{Paramecium} in tubes and saw the S curve.}{Fishing boats leave about half of $K$ in the sea, where growth is fastest.}
+
+\begin{practice}
+\pr{There are 240 deer on 60 square km. Find the density.}{4 per square km}
+\pr{In a herd of 500, 80 are born and 55 die. Find the change.}{$+25$}
+\pr{In a herd of 500, the change is $+25$ a year. Find $r$.}{0.05 per year}
+\pr{$r_{\max}=0.2$ and $N=300$. Find $dN/dt$ with no limit.}{60}
+\pr{$r_{\max}=0.4$, $K=500$, $N=100$. Find the logistic $dN/dt$.}{32}
+\pr{$r_{\max}=0.4$, $K=500$, $N=400$. Find the logistic $dN/dt$.}{32}
+\pr{$K=800$. At what $N$ is logistic growth fastest?}{400}
+\pr{$N$ is equal to $K$. What is $dN/dt$?}{0}
+\pr{50 frogs are marked. Later 60 are caught and 12 have marks. Estimate the total.}{250}
+\pr{Bacteria double every 30 minutes. One cell becomes how many in 4 hours?}{256}
+\pr{Which type of survivorship curve do humans have?}{type I}
+\pr{Is a hard frost density-dependent or density-independent?}{density-independent}
+\pr{A population is above its carrying capacity. You expect \opts{no deaths}{more deaths than births}{more births than deaths}{a higher $K$}}{B}
+\pr{Which is density-dependent? \opts{a volcano}{a cold winter}{the spread of a disease}{a flood}}{C}
+\pr{A sea turtle lays hundreds of eggs, and most young die. Its curve is type \opts{III}{II}{none of these}{I}}{A}
+\pr{$N=50$, $K=1000$. The factor $\frac{K-N}{K}$ is \opts{0.05}{0.50}{0.95}{20}}{C}
+\pr{A few rabbits reach an island with much grass. At first growth is \opts{negative}{zero}{at $K$}{nearly exponential}}{D}
+\pr{Which best describes a $K$-selected species? \opts{quick growth in new places}{many tiny seeds}{a very short life}{few young with much care}}{D}
+\pr{Marks fall off some fish before the second catch. The estimate of the total will be \opts{too high}{zero}{exact}{too low}}{A. Fewer marks are found, so $N$ seems larger.}
+\pr{A graph of population is a flat line with small waves. It is most likely \opts{dying out}{near its carrying capacity}{newly arrived}{in exponential growth}}{B}
+\end{practice}

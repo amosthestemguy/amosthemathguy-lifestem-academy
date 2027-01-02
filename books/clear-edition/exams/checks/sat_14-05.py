@@ -1,0 +1,15 @@
+from _sat import *
+g='g'
+for s,a in [("Running fast, the bus was missed.",'error: the bus was not running fast'),("Running fast, he caught the bus.",'correct'),("Painted red, we saw the barn.",'error: \\emph{we} were not painted red'),("Painted red, the barn was easy to see.",'correct'),("Tired, my eyes closed.",'error: the person was tired, not the eyes'),("While reading, the phone rang.",'error: the phone was not reading'),("As a child, she lived in Peru.",'correct'),("Cold and wet, the dog came in.",'correct')]:
+    G(f"Correct, or an error? ``{s}''",a)
+R(r"Smaller than a grain of sand, \bl",g,'the seed can be carried for miles by the wind.',['the wind can carry the seed for miles.','it is the wind that carries the seed for miles.','miles of travel are possible for the seed.'],'what is small? the seed')
+R(r"Blind from the age of five, \bl",g,'Louis Braille learned to read with his fingers.',["Louis Braille's fingers learned to read.",'reading was done by Louis Braille with his fingers.','a new way of reading was needed by Louis Braille.'],'who was blind? Braille')
+R(r"Looking for food at night, \bl",g,'the leopard moves without a sound.',["the leopard's steps make no sound.",'no sound is made by the leopard.','there is no sound from the leopard.'],'who is looking? the leopard')
+R(r"Written in Arabic and kept in family homes, \bl",g,'the manuscripts of Timbuktu were passed from parent to child.',['parents passed the manuscripts of Timbuktu to their children.','families in Timbuktu guarded the manuscripts.','it was parents who passed on the manuscripts of Timbuktu.'],'what was written? the manuscripts')
+R(r"To keep the soup warm, \bl",g,'the cook set a lid on the pot.',['a lid was set on the pot.','the pot was covered.','there was a lid on the pot.'],'who wanted to keep it warm? the cook')
+R(r"Unlike most birds, \bl",g,'hummingbirds can fly backward.',["the wings of hummingbirds let them fly backward.",'flying backward is possible for hummingbirds.',"hummingbirds' flight can be backward."],'birds must be compared with birds')
+R(r"Known as the King of Ragtime, \bl",g,'Scott Joplin also wrote an opera.',["Scott Joplin's work also included an opera.",'an opera was also written by Scott Joplin.','one of the works of Scott Joplin is an opera.'],'who was the King? Joplin')
+R(r"After crossing the whole desert, \bl",g,'the travelers were glad to see a tree.',['a tree was a welcome sight.','it was good to see a tree.',"the travelers' joy at seeing a tree was great."],'who crossed? the travelers')
+R(r"Made without mortar, \bl",g,'the walls of Great Zimbabwe are held up by the weight of their stones.',['builders cut the stones of Great Zimbabwe to fit.','the weight of the stones holds up the walls of Great Zimbabwe.','visitors to Great Zimbabwe admire the walls.'],'what was made without mortar? the walls')
+R(r"At the age of eighteen, \bl",g,'Katherine Johnson finished college.',["Katherine Johnson's college years ended.",'college was finished by Katherine Johnson.','the college gave Katherine Johnson a degree.'],'who was eighteen? Johnson')
+finish('exams/sat/14-05.tex',145)

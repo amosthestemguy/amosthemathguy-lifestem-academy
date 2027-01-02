@@ -1,0 +1,96 @@
+\topic{5.7}{Gradient of a Curve by Drawing a Tangent (Add-On)}
+
+\begin{definitions}
+\defn{Tangent to a curve}{The straight line that touches the curve at a point and has the same direction as the curve there.}{}
+\defn{Gradient of a curve at a point}{The gradient of the tangent at that point. On a curve it changes from point to point.}{}
+\defn{Rate of change}{How fast one quantity changes compared with another: the gradient, with units.}{}
+\end{definitions}
+\words{gradient = slope}
+
+\key{\textbf{1.}~Draw the curve carefully. \textbf{2.}~Lay a ruler so that it touches the curve at the point, and draw the tangent. \textbf{3.}~Pick two points \emph{far apart on the tangent}. Gradient $=\dfrac{y_2-y_1}{x_2-x_1}$.}
+
+\skill{The tangent is drawn: read two points}
+\exfig{The tangent to $y=x^2$ at $x=2$ is drawn. It passes through $(1,0)$ and $(3,8)$. Find the gradient of the curve at $x=2$.}{
+\text{rise}=8-0=8 & Use points on the \emph{line}.\\
+\text{run}=3-1=2 & Same order as the rise\\
+\rule[-12pt]{0pt}{31pt}m=\dfrac{8}{2}=4 & Rise over run\\
+\text{gradient of curve }=4 & It is the gradient of the tangent.}{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6.6cm,xmin=-1.4,xmax=3.9,ymin=-1.6,ymax=9.6,xtick={-1,...,3},ytick={2,4,6,8},minor y tick num=1]
+\addplot[domain=-1.2:3.05]{x^2};\addplot[orange,domain=.7:3.3]{4*x-4};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(1,0)(3,8)};\addplot[only marks,mark=*,mark size=1.8pt,navy] coordinates{(2,4)};\node[font=\scriptsize,left] at (axis cs:1.95,4.3){$(2,4)$};\end{axis}\end{tikzpicture}}
+\exfig{The tangent to $y=x^2-4x+3$ at $x=3$ passes through $(2,-2)$ and $(4,2)$. Find the gradient at $x=3$.}{
+\text{rise}=2-(-2)=4 & Taking away $-2$ adds 2.\\
+\text{run}=4-2=2 & \\
+\rule[-12pt]{0pt}{31pt}m=\dfrac{4}{2}=2 & The curve is going up at $x=3$.}{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.4cm,xmin=-.8,xmax=5.4,ymin=-3.4,ymax=4.4,xtick={1,...,5},ytick={-2,2,4},minor y tick num=1]
+\addplot[domain=-.2:4.2]{x^2-4*x+3};\addplot[orange,domain=1.6:4.8]{2*x-6};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(2,-2)(4,2)};\addplot[only marks,mark=*,mark size=1.8pt,navy] coordinates{(3,0)};\end{axis}\end{tikzpicture}}
+\ex{The tangent to $y=x^2$ at $x=-1$ passes through $(-2,3)$ and $(0,-1)$. Find the gradient there.}{
+\rule[-12pt]{0pt}{31pt}m=\dfrac{-1-3}{0-(-2)}=\dfrac{-4}{2} & Rise is $-4$: the line falls.\\
+=-2 & Negative: the curve is going down.}
+\ex{The lowest point of $y=x^2-4x+3$ is $(2,-1)$. What is the gradient there?}{
+\text{the tangent is horizontal} & At a turning point the curve is level.\\
+\text{gradient}=0 & No rise}
+
+\skill{Draw the tangent yourself}
+Answers read from a drawing are close, not exact. A small difference from the book is fine.
+\exfig{Draw $y=6x-x^2$ for $x$ from 0 to 6. Find its gradient at $x=2$.}{
+0,5,8,9,8,5,0 & The $y$-values in the table\\
+(2,8) & The point on the curve\\
+\text{draw the tangent} & Ruler touches at $(2,8)$ only.\\
+(0,4)\text{ and }(4,12) & Two points far apart on it\\
+\rule[-12pt]{0pt}{31pt}m=\dfrac{12-4}{4-0}=2 & }{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6.6cm,xmin=-.8,xmax=6.9,ymin=-1.2,ymax=14,xtick={1,...,6},ytick={4,8,12},minor y tick num=1]
+\addplot[domain=0:6]{6*x-x^2};\addplot[orange,domain=-.4:4.7]{2*x+4};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(0,4)(4,12)};\addplot[only marks,mark=*,mark size=1.8pt,navy] coordinates{(2,8)};\node[font=\scriptsize,below right] at (axis cs:2,8){$(2,8)$};\end{axis}\end{tikzpicture}}
+\exfig{Draw $y=\dfrac{12}{x}$ for $x$ from 1 to 6. Find its gradient at $x=2$.}{
+12,6,4,3,2.4,2 & The $y$-values in the table\\
+(2,6) & The point on the curve\\
+(0,12)\text{ and }(4,0) & Two points on the tangent\\
+\rule[-12pt]{0pt}{31pt}m=\dfrac{0-12}{4-0}=-3 & The curve is falling.}{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6.6cm,xmin=-.8,xmax=6.9,ymin=-1.2,ymax=14,xtick={1,...,6},ytick={4,8,12},minor y tick num=1]
+\addplot[domain=.92:6.4]{12/x};\addplot[orange,domain=-.3:4.25]{12-3*x};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(0,12)(4,0)};\addplot[only marks,mark=*,mark size=1.8pt,navy] coordinates{(2,6)};\node[font=\scriptsize,above right] at (axis cs:2,6){$(2,6)$};\end{axis}\end{tikzpicture}}
+\ex{The tangent to $y=x^2$ at $x=3$ passes through $(2,3)$ and $(4,15)$. Find its gradient and its equation.}{
+\rule[-12pt]{0pt}{31pt}m=\dfrac{15-3}{4-2}=\dfrac{12}{2}=6 & Gradient first\\
+y-3=6(x-2) & Use $(2,3)$ on the line.\\
+y=6x-9 & Check: $x=3$ gives 9, on the curve.}
+
+\skill{What the gradient means}
+\key{On a graph of distance against time, the gradient of the tangent is the \textbf{speed at that moment}. The gradient of a line joining two points of the curve is the \textbf{average speed} between them.}
+\exfig{The graph shows $d=t^2$: a bicycle has gone $d$ metres after $t$ seconds. The tangent at $t=3$ passes through $(2,3)$ and $(5,21)$. Find the speed at 3 seconds.}{
+\text{rise}=21-3=18\text{ m} & Metres go up the side.\\
+\text{run}=5-2=3\text{ s} & Seconds go along.\\
+\rule[-12pt]{0pt}{31pt}m=\dfrac{18}{3}=6 & \\
+\text{speed}=6\text{ m/s} & Metres per second}{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6.2cm,xlabel={$t$},ylabel={$d$},xmin=-.6,xmax=5.9,ymin=-2.5,ymax=25,xtick={1,...,5},ytick={5,10,15,20}]
+\addplot[domain=0:4.8]{x^2};\addplot[orange,domain=1.4:5.4]{6*x-9};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(2,3)(5,21)};\addplot[only marks,mark=*,mark size=1.8pt,navy] coordinates{(3,9)};\end{axis}\end{tikzpicture}}
+\ex{For the same bicycle, $d=t^2$, find the \emph{average} speed from $t=1$ to $t=3$.}{
+d=1^2=1\text{ and }d=3^2=9 & Two points on the curve itself\\
+\rule[-12pt]{0pt}{31pt}\dfrac{9-1}{3-1}=\dfrac{8}{2}=4\text{ m/s} & Distance gone, divided by time}
+\ex{A cup of tea cools. The tangent to its temperature graph at 5 minutes passes through $(0,90)$ and $(10,50)$. How fast is it cooling at 5 minutes?}{
+\rule[-12pt]{0pt}{31pt}m=\dfrac{50-90}{10-0}=\dfrac{-40}{10}=-4 & Degrees over minutes\\
+\text{cooling at 4 degrees Celsius a minute} & The minus sign means ``falling''.}
+\ex{The gradient of a curve is positive for $x<3$, 0 at $x=3$ and negative for $x>3$. What happens at $x=3$?}{
+\text{up, level, then down} & Read the signs from left to right.\\
+\text{a maximum} & The curve stops going up and turns down.}
+\exfig{(WAEC style) Draw $y=2+3x-x^2$ for $x$ from $-1$ to 4. By drawing a tangent, find the gradient at $x=1$.}{
+-2,2,4,4,2,-2 & The table, $x=-1$ to 4\\
+(1,4) & Touch the curve here.\\
+(-1,2)\text{ and }(3,6) & Points on the tangent\\
+\rule[-12pt]{0pt}{31pt}m=\dfrac{6-2}{3-(-1)}=\dfrac{4}{4}=1 & }{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6.2cm,xmin=-2.1,xmax=4.7,ymin=-3,ymax=7.4,xtick={-2,...,4},ytick={-2,2,4,6},minor y tick num=1]
+\addplot[domain=-1.1:4.1]{2+3*x-x^2};\addplot[orange,domain=-1.8:4]{x+3};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(-1,2)(3,6)};\addplot[only marks,mark=*,mark size=1.8pt,navy] coordinates{(1,4)};\end{axis}\end{tikzpicture}}
+
+\world{Berlin, Germany}{person-running}{On a sprinter's graph of distance (metres) against time (seconds), the tangent at 6 seconds passes through $(4,26)$ and $(8,74)$. What is the sprinter's speed at 6 seconds? Is that faster than a car at 40 km/h?}{Speed $=\frac{74-26}{8-4}=\frac{48}{4}=12$ m/s. In an hour that is $12\times 3{,}600=43{,}200$ m, or 43.2 km/h. Yes, faster.}
+\storynote{In the 1630s Pierre de Fermat, a French lawyer, found a way to work out the tangent to a curve by algebra, with no drawing. Isaac Newton and Gottfried Leibniz built on work like his when they made calculus later in the same century.}{A car's speedometer shows the gradient of its distance--time graph at each moment.}
+
+\begin{practice}
+\pr{The tangent to $y=x^2$ at $x=1$ passes through $(0,-1)$ and $(3,5)$. Find the gradient at $x=1$.}{2}
+\pr{The tangent to a curve passes through $(0,1)$ and $(4,9)$. Find its gradient.}{2}
+\pr{The tangent to a curve passes through $(1,5)$ and $(3,-1)$. Find its gradient.}{$-3$}
+\pr{The tangent to $y=2x^2$ at $x=1$ passes through $(0,-2)$ and $(2,6)$. Find the gradient there.}{4}
+\pr{The tangent to $y=x^2$ at $x=-2$ passes through $(-3,8)$ and $(0,-4)$. Find the gradient there.}{$-4$}
+\pr{The tangent to a curve passes through $(-2,3)$ and $(6,7)$. Find its gradient.}{$\frac{1}{2}$}
+\pr{What is the gradient of a curve at its maximum point?}{0}
+\pr{Find the gradient of $y=x^2-6x+5$ at its lowest point $(3,-4)$.}{0}
+\pr{Why should the two points on the tangent be far apart?}{A small reading error then changes the gradient very little.}
+\pr{Draw $y=x^2-2x$ for $x$ from $-1$ to 4. Find the gradient at $x=2$ by drawing a tangent.}{2}
+\pr{Draw $y=8x-x^2$ for $x$ from 0 to 8. Find the gradient at $x=3$ by drawing a tangent.}{2}
+\pr{Draw $y=\dfrac{8}{x}$ for $x$ from 1 to 8. Find the gradient at $x=2$ by drawing a tangent.}{$-2$}
+\pr{The tangent to $y=x^2$ at $x=4$ passes through $(3,8)$ and $(5,24)$. Find its gradient and its equation.}{8; $y=8x-16$}
+\pr{On a distance--time graph, a tangent passes through (2 s, 10 m) and (6 s, 30 m). Find the speed.}{5 m/s}
+\pr{A lorry goes $d=2t^2$ metres in $t$ seconds. Find its average speed from $t=1$ to $t=4$.}{10 m/s}
+\pr{(NECO style) Water drains from a tank. The tangent to the volume graph at 8 minutes passes through $(4,600)$ and $(14,100)$, in minutes and litres. How fast is the water draining at 8 minutes?}{50 litres a minute}
+\pr{(WAEC style) Draw $y=x^2-x-6$ for $x$ from $-3$ to 4. Write down the roots. By drawing a tangent, find the gradient at $x=2$.}{roots $-2$ and 3; gradient 3}
+\end{practice}

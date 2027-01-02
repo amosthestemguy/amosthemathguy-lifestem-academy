@@ -1,0 +1,97 @@
+\input{ss/figs-11-13.tex}\topic{11.5}{The Sine and Cosine Rules}
+
+\begin{definitions}
+\defn{Naming a triangle}{Side $a$ is opposite angle $A$, side $b$ is opposite angle $B$ and side $c$ is opposite angle $C$.}{}
+\defn{Included angle}{The angle between two given sides.}{}
+\defn{Obtuse angle}{``An obtuse angle is an angle greater than a right angle.''}{Euclid, \emph{Elements}, Book I, Def.~11}
+\plain{between $90^\circ$ and $180^\circ$. Its cosine is negative.}
+\end{definitions}
+
+\key{\textbf{Sine rule:} $\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}$. Use it when you know a side and its opposite angle.\\[4pt]
+\textbf{Cosine rule:} $a^2=b^2+c^2-2bc\cos A$ \; or \; $\cos A=\dfrac{b^2+c^2-a^2}{2bc}$. Use it for two sides and the included angle, or three sides.}
+\words{sine rule = Law of Sines; cosine rule = Law of Cosines (America).}
+
+\skill{The sine rule}
+\exfig{In triangle $ABC$, $A=40^\circ$, $B=65^\circ$ and $a=8$ cm. Find $b$.}{
+\fr{b}{\sin 65^\circ}=\fr{8}{\sin 40^\circ} & The full pair is $a$ and $A$. Each side sits over the sine of its opposite angle.\\
+b=\fr{8\sin 65^\circ}{\sin 40^\circ} & Multiply both sides by $\sin 65^\circ$.\\
+b=\fr{8\times 0.9063}{0.6428} & Sines from tables or a calculator\\
+b\approx 11.28\text{ cm} & }{\zctri[.33]{(12.022,0)}{(40:11.28)}{$c$}{8}{$b$}{{$A$}{$B$}{$C$}}{\zca[1.6]{B--A--C}{40^\circ}{6mm}\zca[1.6]{C--B--A}{65^\circ}{5mm}}}
+\exfig{In triangle $ABC$, $A=50^\circ$, $B=70^\circ$ and $c=12$ cm. Find $a$.}{
+C=180^\circ-50^\circ-70^\circ=60^\circ & We need the angle opposite $c$.\\
+\fr{a}{\sin 50^\circ}=\fr{12}{\sin 60^\circ} & Now $c$ and $C$ are a full pair.\\
+a=\fr{12\sin 50^\circ}{\sin 60^\circ} & Multiply both sides by $\sin 50^\circ$.\\
+a\approx 10.61\text{ cm} & }{\zctri[.27]{(12,0)}{(50:13.02)}{12}{$a$}{$b$}{{$A$}{$B$}{$C$}}{\zca[1.6]{B--A--C}{50^\circ}{5mm}\zca[1.6]{C--B--A}{70^\circ}{5mm}}}
+\exfig{In triangle $ABC$, $a=9$ cm, $b=7$ cm and $A=65^\circ$. Find $B$.}{
+\fr{\sin B}{7}=\fr{\sin 65^\circ}{9} & For an angle, put the sines on top.\\
+\sin B=\fr{7\sin 65^\circ}{9}\approx 0.7049 & Multiply by 7.\\
+B\approx 44.8^\circ & $b$ is less than $a$, so $B$ is less than $A$. It must be acute.}{\zctri[.38]{(9.343,0)}{(65:7)}{$c$}{9}{7}{{$A$}{$B$}{$C$}}{\zca[1.65]{B--A--C}{65^\circ}{5mm}\zca[1.4]{C--B--A}{B}{6mm}}}
+\ex{In triangle $ABC$, $B=110^\circ$, $C=30^\circ$ and $b=18$ cm. Find $c$.}{
+c=\fr{18\sin 30^\circ}{\sin 110^\circ}\approx 9.58\text{ cm} & An obtuse angle works the same way: $\sin 110^\circ=\sin 70^\circ$.}
+
+\skill{The cosine rule: finding a side}
+\exfig{In triangle $ABC$, $b=7$ cm, $c=15$ cm and $A=60^\circ$. Find $a$.}{
+a^2=b^2+c^2-2bc\cos A & $A$ is between $b$ and $c$.\\
+a^2=7^2+15^2-2(7)(15)\cos 60^\circ & Substitute.\\
+a^2=49+225-105=169 & $210\times 0.5=105$\\
+a=13\text{ cm} & Take the square root.}{\zctri[.27]{(15,0)}{(60:7)}{15}{$a$}{7}{{$A$}{$B$}{$C$}}{\zca[1.65]{B--A--C}{60^\circ}{5mm}}}
+\exfig{In triangle $ABC$, $b=3$ cm, $c=5$ cm and $A=120^\circ$. Find $a$.}{
+a^2=3^2+5^2-2(3)(5)\cos 120^\circ & Two sides and the included angle\\
+\cos 120^\circ=-0.5 & Negative, because $A$ is obtuse.\\
+a^2=9+25+15=49 & Minus times minus: \textbf{add} 15.\\
+a=7\text{ cm} & The longest side is opposite the obtuse angle.}{\zctri[.55]{(5,0)}{(120:3)}{5}{$a$}{3}{{$A$}{$B$}{$C$}}{\zca[1.75]{B--A--C}{120^\circ}{4mm}}}
+\ex{In triangle $ABC$, $b=6$ cm, $c=9$ cm and $A=50^\circ$. Find $a$.}{
+a^2=36+81-108\cos 50^\circ\approx 47.58 & $2\times 6\times 9=108$. Work out $108\cos 50^\circ$ first, then subtract.\\
+a\approx 6.90\text{ cm} & }
+
+\skill{The cosine rule: finding an angle}
+\exfig{A triangle has sides 7 cm, 8 cm and 13 cm. Find its largest angle.}{
+\cos A=\fr{7^2+8^2-13^2}{2(7)(8)} & The largest angle is opposite the longest side, 13.\\
+\cos A=\fr{113-169}{112}=-\fr{1}{2} & Work out top and bottom.\\
+A=120^\circ & Negative cosine: obtuse}{\zctri[.38]{(8,0)}{(120:7)}{8}{13}{7}{{$A$}{$B$}{$C$}}{\zca[1.5]{B--A--C}{A}{4mm}}}
+\ex{A triangle has sides 5 cm, 6 cm and 7 cm. Find its smallest angle.}{
+\cos\theta=\fr{6^2+7^2-5^2}{2(6)(7)}=\fr{60}{84}\approx 0.7143 & The smallest angle is opposite the shortest side, 5.\\
+\theta\approx 44.4^\circ & Positive cosine: acute}
+
+\skill{Area of a triangle}
+\key{Area $=\dfrac12\,ab\sin C$: half the product of two sides, times the sine of the angle between them.}
+\exfig{Two sides of a triangle are 10 cm and 7 cm. The angle between them is $30^\circ$. Find the area.}{
+\text{Area}=\fr{1}{2}\times 10\times 7\times\sin 30^\circ & The angle is between the two sides.\\
+=35\times 0.5 & $\sin 30^\circ=0.5$\\
+=17.5\text{ cm}^2 & }{\zctri[.38]{(10,0)}{(30:7)}{10}{}{7}{{}{}{}}{\zca[1.5]{B--A--C}{30^\circ}{8mm}\draw[side,dashed](C)--($(A)!(C)!(B)$);}}
+\ex{Two sides of a triangle are 12 cm and 9 cm. The angle between them is $150^\circ$. Find the area.}{
+\fr{1}{2}\times 12\times 9\times\sin 150^\circ=54\times 0.5 & $\sin 150^\circ=\sin 30^\circ=0.5$\\
+=27\text{ cm}^2 & }
+\ex{Two sides of a triangle are 8 cm and 10 cm. Its area is 20 cm$^2$. Find the acute angle between them.}{
+\fr{1}{2}\times 8\times 10\times\sin C=20 & Put in what you know.\\
+\sin C=\fr{20}{40}=0.5,\quad C=30^\circ & }
+\exfig{(WAEC style) In triangle $PQR$, $PQ=9$ cm, $PR=7$ cm and $\angle QPR=48^\circ$. Find $QR$ and $\angle PQR$.}{
+QR^2=81+49-126\cos 48^\circ & Cosine rule first\\
+QR^2\approx 45.69,\ QR\approx 6.76\text{ cm} & \\
+\sin Q=\fr{7\sin 48^\circ}{6.76}\approx 0.7695 & Now the sine rule\\
+\angle PQR\approx 50.3^\circ & }{\zctri[.38]{(9,0)}{(48:7)}{9}{}{7}{{$P$}{$Q$}{$R$}}{\zca[1.65]{B--A--C}{48^\circ}{6mm}}}
+
+\world{Lokoja, Nigeria}{straight-ruler}{A surveyor marks points $A$ and $B$, 100 m apart, on one bank of a river. A tree $T$ stands on the other bank. $\angle TAB=62^\circ$ and $\angle TBA=71^\circ$. How wide is the river?}{$\angle ATB=180^\circ-62^\circ-71^\circ=47^\circ$. $AT=\frac{100\sin 71^\circ}{\sin 47^\circ}\approx 129.3$ m. The width is $AT\sin 62^\circ\approx 114$ m. Nobody had to cross the water.}
+\story{vol3/06-031}{Volume 3, entry 31}
+
+\begin{practice}
+\textbf{In Problems 1 to 9 the sides are in cm.}\par
+\pr{$A=45^\circ$, $B=30^\circ$, $a=10$. Find $b$.}{7.07 cm}
+\pr{$A=30^\circ$, $B=90^\circ$, $a=12$. Find $b$.}{24 cm}
+\pr{$B=60^\circ$, $C=75^\circ$, $a=10$. Find $b$.}{12.2 cm}
+\pr{$a=11$, $b=8$, $A=72^\circ$. Find $B$.}{$43.8^\circ$}
+\pr{$b=5$, $c=5$, $A=60^\circ$. Find $a$.}{5 cm}
+\pr{$b=5$, $c=8$, $A=60^\circ$. Find $a$.}{7 cm}
+\pr{$b=7$, $c=8$, $A=120^\circ$. Find $a$.}{13 cm}
+\pr{$b=10$, $c=6$, $A=120^\circ$. Find $a$.}{14 cm}
+\pr{$b=4$, $c=7$, $A=35^\circ$. Find $a$.}{4.37 cm}
+\pr{The sides of a triangle are 5 cm, 6 cm and 7 cm. Find the cosine of the largest angle.}{$\frac{1}{5}$}
+\pr{The sides of a triangle are 3 cm, 5 cm and 7 cm. Find its largest angle.}{$120^\circ$}
+\pr{The sides of a triangle are 6 cm, 9 cm and 12 cm. Find its smallest angle.}{$29.0^\circ$}
+\pr{Two sides are 6 cm and 10 cm, with an included angle of $30^\circ$. Find the area.}{15 cm$^2$}
+\pr{Two sides are 4 cm and 9 cm, with an included angle of $90^\circ$. Find the area.}{18 cm$^2$}
+\pr{A triangle has area 30 cm$^2$. Two of its sides are 12 cm and 10 cm. Find the acute angle between them.}{$30^\circ$}
+\pr{A parallelogram has sides 8 cm and 5 cm and one angle of $60^\circ$. Find the length of its shorter diagonal.}{7 cm}
+\pr{(WAEC style) In triangle $XYZ$, $XY=8$ cm, $XZ=6$ cm and $\angle YXZ=70^\circ$. Find $YZ$ and $\angle XYZ$.}{8.20 cm; $43.5^\circ$}
+\pr{(JAMB style) In triangle $PQR$, $p=6$, $P=30^\circ$ and $Q=45^\circ$. Find $q$ in surd form.}{$6\sqrt2$}
+\end{practice}

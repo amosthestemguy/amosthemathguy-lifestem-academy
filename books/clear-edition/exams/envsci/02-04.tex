@@ -1,0 +1,91 @@
+\input{exams/envsci/env}
+\topic{2.4}{Tolerance, Change and Succession}
+
+\begin{definitions}
+\defn{Range of tolerance}{The conditions, such as temperature or salt, in which a species can live.}{}
+\defn{Adaptation}{A trait that helps a living thing survive and have young in its environment.}{}
+\defn{Succession}{The change in the kinds of living things in a place over time.}{}
+\defn{Pioneer species}{The first species to settle bare land, such as lichens and mosses.}{}
+\defn{Keystone species}{A species with a much larger effect on its ecosystem than its number suggests.}{}
+\defn{Indicator species}{A species that shows, by its presence or absence, how healthy a place is.}{}
+\end{definitions}
+
+\key{Every species has limits. When conditions change, a population must \textbf{tolerate it, move, adapt over generations, or die out}. After a disturbance, life returns in a steady order.}
+
+\skill{Ecological tolerance}
+\bfig[.42]{The curve shows how many fish of one species live at each temperature. Where do they live best? Where can none live?}{
+Best: near 20$^\circ$C & This is the top of the curve, the \emph{optimum range}.\\
+Few: 10--14$^\circ$C and 26--30$^\circ$C & These are zones of stress. The fish live, but grow slowly.\\
+None: below 10$^\circ$C or above 30$^\circ$C & These are outside the limits of tolerance.}{\begin{tikzpicture}\begin{axis}[es,width=6cm,height=4.4cm,xlabel={water temperature ($^\circ$C)},ylabel={number of fish},xmin=5,xmax=35,ymax=120,xtick={5,10,...,35}]\addplot[c2,domain=10:30,samples=80,fill=c2!15]{100*(1-((x-20)/10)^2)^1.6}\closedcycle;\node[font=\tiny] at (axis cs:20,45){optimum};\node[font=\tiny,align=center] at (axis cs:11.4,45){stress};\node[font=\tiny,align=center] at (axis cs:28.6,45){stress};\end{axis}\end{tikzpicture}}
+\bx{A power plant warms a river from 20$^\circ$C to 28$^\circ$C. Use the curve. What happens to the fish?}{
+28$^\circ$C is in the zone of stress. & Find 28 on the bottom axis.\\
+Some die, some swim away, some live but breed less. & All are weaker. Tolerance also differs a little among the fish, because their genes differ.}
+\bx{Which is safer in a changing climate, a species with a wide range or a narrow range of tolerance?}{
+Wide & More conditions still suit it. Corals and some frogs have a narrow range.}
+
+\skill{Natural disruptions and adaptation}
+\bx{Sort by time: \ (1)~seasons \ (2)~El Ni\~no every 2 to 7 years \ (3)~a volcano that erupts with no pattern}{
+(1) Periodic & It comes at regular times.\\
+(2) Episodic & It comes now and then, not at exact times.\\
+(3) Random & It has no regular pattern.}
+\bx{Sea level has been higher and lower many times. Why does this change where animals live?}{
+Ice on land melts: the sea rises. & Low coasts go under water. Coast life moves inland.\\
+Ice on land grows: the sea falls. & Land bridges can open, and animals walk across. Such changes can take thousands of years.}
+\bx{Monarch butterflies fly to Mexico each fall. Is this a short-term or a long-term response?}{
+Migration: short-term, with the seasons & Each animal moves.\\
+Adaptation: long-term, over generations & A population changes as better-suited members have more young.}
+\bx{A lizard population meets hotter summers. How could it adapt over many generations?}{
+Some lizards already stand heat better. & Genetic variety must be there first.\\
+They live and have more young. & Their genes pass on.\\
+Later, more lizards stand heat. & The population changes. One lizard does not change its genes.}
+
+\skill{Succession}
+\pic{\begin{tikzpicture}[scale=.98]\fill[c14!35](0,-.35)rectangle(12,0);\fill[c14!70!black!60](0,-.12)--(12,-.12)--(12,.12)..controls(6,.05)..(2.2,0)--(0,-.12);\foreach \x in {.3,.8,1.3}\fill[c12!50](\x,0)ellipse(.2 and .07);\foreach \x in {2.4,2.7,...,4.2}\draw[c6,thick](\x,.02)--(\x-.06,.38)(\x,.02)--(\x+.07,.34);\foreach \x in {5,5.6,6.2}\fill[c6!70](\x,.35)circle(.27);\foreach \x in {7.4,8.1,8.8}{\fill[c6!80!black](\x-.27,.35)--(\x+.27,.35)--(\x,1.45)--cycle;\draw[c14,very thick](\x,.05)--(\x,.35);}\foreach \x in {10,10.8,11.5}{\draw[c14,line width=2.5pt](\x,.1)--(\x,.8);\fill[c6](\x,1.35)circle(.5);}
+\foreach \x/\t in {.8/{bare rock:\\lichens, moss},3.3/{grasses,\\small plants},5.6/shrubs,8.1/{fast-growing trees\\(sun)},10.8/{slow-growing trees\\(shade)}}\node[lb] at (\x,-.75){\t};\draw[ar](.2,-1.25)--(11.8,-1.25) node[midway,below,font=\scriptsize]{time (tens to hundreds of years)};\end{tikzpicture}}
+\bx{Lava covers an island and cools to bare rock. Name the kind of succession and the first steps.}{
+Primary succession & There is no soil at the start.\\
+Lichens and mosses come first. & They are pioneer species. Their acids break rock.\\
+They die and make thin soil. & Now grass can root. Each stage prepares the next.}
+\bx{A fire burns a forest, but the soil stays. How is this different?}{
+Secondary succession & Soil, seeds and roots are still there.\\
+It is much faster. & Grass can grow in weeks. Shrubs come in a few years.}
+\bx{Name the special role. \ (1)~Beavers build dams that make ponds for many species. \ (2)~Mayfly young live only in clean streams.}{
+(1) Keystone species & Take the beaver away and the ponds and their life go too.\\
+(2) Indicator species & Many mayflies mean clean water. None may mean pollution.}
+\bx{(Exam style) A farm field is left alone for 60 years. How do biomass and species richness change?}{
+Both rise. & Biomass is the mass of living matter.\\
+Grass, then shrubs, then trees & This is secondary succession, because the soil is there.\\
+Later the rise slows. & The forest nears a steady state.}
+
+\fixes{Land is left bare by mining or fire}{
+Spread soil and seeds of native plants. & Soil must be moved by truck. Weeds must be pulled for years.\\
+Use small, planned fires so that fuel does not pile up. & There is smoke for a few days, and a small risk of escape.\\
+Let the land recover alone. & It is free, but slow. Rain may wash the soil away first.}
+\world{Mount St.\ Helens, United States}{mountain}{In 1980 the volcano erupted and buried forests in ash. Within a few years, purple lupine flowers grew on the bare ground. Lupine has nitrogen-fixing bacteria on its roots. Why did other plants soon follow?}{The lupine added nitrogen and plant matter to the poor ground. It held blowing seeds and water. It prepared the way for the next plants.}
+\storynote{In the 1960s Robert Paine of the United States removed one kind of sea star from a rocky shore, again and again. Mussels then covered the rocks and crowded out most other species. He named the sea star a \emph{keystone species}.}{Stream teams count mayflies, stoneflies and worms to grade the health of a stream at low cost.}
+
+\begin{practice}
+\pr{What do we call the best conditions for a species, where most of them live?}{the optimum range}
+\pr{What are the first species on bare rock called?}{pioneer species}
+\pr{Which kind of succession begins with no soil?}{primary succession}
+\pr{Which kind of succession follows a forest fire?}{secondary succession}
+\pr{Name one pioneer species.}{lichen (or moss)}
+\pr{Beavers change a whole valley. What kind of species are they?}{keystone species}
+\pr{Trout are found only in clean, cold water. What kind of species are they?}{indicator species}
+\pr{Is a yearly dry season periodic, episodic or random?}{periodic}
+\pr{Does one animal adapt by changing its genes? Explain in one sentence.}{No. A population changes over generations, as members with helpful traits have more young.}
+\pr{A crab can live in water with 10 to 30 g/kg of salt. Can it live in seawater with 35 g/kg?}{No, 35 is above its limit of tolerance.}
+\pr{Why is secondary succession faster than primary succession?}{Soil, seeds and roots are already there.}
+\pr{How do lichens help to make soil?}{Their acids break rock, and their dead bodies add organic matter.}
+\pr{A fish species lives between 8$^\circ$C and 24$^\circ$C, and is most common at 16$^\circ$C. A lake warms to 23$^\circ$C. The fish will most likely \opts{all die at once}{change into a warm-water species in a year}{live, but be fewer and weaker}{grow faster than ever}}{C. 23$^\circ$C is in the zone of stress.}
+\pr{Which order fits primary succession? \opts{grasses, lichens, trees, shrubs}{lichens, grasses, shrubs, trees}{trees, shrubs, grasses, lichens}{shrubs, trees, lichens, grasses}}{B}
+\pr{Which event would be followed by primary succession? \opts{a flood covers a farm}{a storm knocks down trees}{a field is no longer plowed}{a glacier melts back and leaves bare rock}}{D}
+\pr{The number of mayflies in a stream falls to zero. Scientists should first check for \opts{polluted or low-oxygen water}{too much shade on the hills}{more lichens on rocks}{too many trout eggs}}{A}
+\pr{Otters eat urchins, and urchins eat kelp. The otter is a keystone species because without it \opts{otters become more common}{urchins die out}{the sea gets saltier}{the kelp forest and its many species are lost}}{D}
+\pr{Trees of late succession do well under older trees because their young \opts{grow without water}{need full sun}{can grow in shade}{need bare rock}}{C}
+\pr{Which is a short-term response to a dry season? \opts{a species splits into two}{zebras walk to a river region}{lava forms new land}{a thicker skin evolves over many generations}}{B}
+\pr{A climate warms slowly. The population most likely to adapt has \opts{many members with varied genes}{no young}{few members with the same genes}{a narrow range of tolerance}}{A}
+\pset{2}{Plant species were counted in a field after farming stopped.\intab{lccccc}{years&1&5&15&40&80\\\midrule species&12&26&38&47&49}}
+\pr{Between which years did the number rise fastest per year? \opts{1 and 5}{5 and 15}{15 and 40}{40 and 80}}{A. $14\div4=3.5$ species a year}
+\pr{The data suggest that after 80 years the number of species will \opts{rise faster each year}{fall to 12}{double again soon}{change slowly}}{D}
+\end{practice}

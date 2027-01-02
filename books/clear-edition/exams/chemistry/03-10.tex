@@ -1,0 +1,78 @@
+\input{exams/chemistry/macros}
+\topic{3.10}{Spectroscopy and the Beer-Lambert Law}
+
+\begin{definitions}
+\defn{Absorbance ($A$)}{A number that tells how much light a sample takes in. It has no unit.}{}
+\defn{Molar absorptivity ($\varepsilon$)}{How strongly a substance absorbs at one wavelength. The unit is \text{L/(mol}$\cdot$\text{cm)}.}{}
+\defn{Path length ($b$)}{The distance that light travels through the sample, usually 1.00 cm.}{}
+\defn{Spectrophotometer}{A machine that sends light of one wavelength through a sample and measures the absorbance.}{}
+\defn{Calibration curve}{A straight-line graph of absorbance against concentration, made with solutions of known concentration.}{}
+\end{definitions}
+
+\key{$A=\varepsilon bc$. \quad With the same substance, wavelength and cell, absorbance is proportional to concentration.}
+
+\skill{Use the equation}
+\ex{A dye has $\varepsilon=2.50\ten{4}$ L/(mol$\cdot$cm). The cell is 1.00 cm and $A=0.500$. Find the concentration.}{
+c=\cf{A}{\varepsilon b} & Divide $A=\varepsilon bc$ by $\varepsilon b$.\\
+c=\cf{0.500}{\left(2.50\ten{4}\,\frac{\text{L}}{\text{mol}\cdot\cancel{\text{cm}}}\right)(1.00\cu{cm})} & Centimeters cancel. $\frac{1}{\text{L/mol}}$ is mol/L.\\
+c=2.00\ten{-5}\,M & }
+\ex{A $1.50\ten{-3}\,M$ solution has $A=0.360$ in a 1.00 cm cell. Find $\varepsilon$.}{
+\varepsilon=\cf{A}{bc}=\cf{0.360}{(1.00\un{cm})(1.50\ten{-3}\un{mol/L})} & Divide by $bc$.\\
+=240.\un{L/(mol}\cdot\text{cm)} & }
+\ex{A 0.0200 $M$ solution has $A=0.300$. In the same cell, an unknown of the same substance has $A=0.450$. Find its concentration.}{
+\cf{A_1}{c_1}=\cf{A_2}{c_2} & $\varepsilon b$ is the same for both.\\
+c_2=0.0200\,M\times\cf{0.450}{0.300}=0.0300\,M & 1.5 times the absorbance, 1.5 times the concentration}
+
+\skill{Use a calibration curve}
+\exwfig{The graph was made with known solutions of \ce{CuSO4}. An unknown has $A=0.36$. Find its concentration.}{
+Slope $=\dfrac{0.60}{0.050}=12$ & Rise over run of the line. In this cell, $\varepsilon b=12\un{M}^{-1}$.\\
+$c=\dfrac{0.36}{12}=0.030\,M$ & Or go across from 0.36 to the line, then down.}{\begin{tikzpicture}\begin{axis}[width=6.1cm,height=5.2cm,axis lines=left,xmin=0,xmax=.057,ymin=0,ymax=.68,xtick={0,.01,.02,.03,.04,.05},xticklabels={0,.01,.02,.03,.04,.05},scaled x ticks=false,ytick={0,.12,.24,.36,.48,.60},grid=both,grid style={rulec},xlabel={concentration ($M$)},ylabel={absorbance},label style={font=\scriptsize},tick label style={font=\tiny}]\addplot[navy,thick,domain=0:.054]{12*x};\addplot[only marks,mark=*,mark size=1.6pt,orange] coordinates{(.01,.12)(.02,.24)(.04,.48)(.05,.6)};\addplot[orange,dashed,thick] coordinates{(0,.36)(.03,.36)(.03,0)};\end{axis}\end{tikzpicture}}
+\exw{The unknown in the last example was first diluted from 10.0 mL to 50.0 mL. Find the concentration of the original.}{
+$50.0\div10.0=5.00$ times weaker & The machine measured the diluted sample.\\
+$0.030\times5.00=0.15\,M$ & Multiply back.}
+
+\skill{Choose the wavelength}
+\exwfig{This is the absorption spectrum of a blue solution. Which wavelength is best for the experiment?}{
+Best: about 640 nm & Use the peak. Small changes in concentration then make the largest changes in absorbance.\\
+The solution looks blue. & It takes in orange-red light. The blue light passes through to your eye.}{\begin{tikzpicture}\begin{axis}[width=6.1cm,height=4.7cm,axis lines=left,xmin=400,xmax=750,ymin=0,ymax=1.1,xtick={400,500,600,700},ytick=\empty,xlabel={wavelength (nm)},ylabel={absorbance},label style={font=\scriptsize},tick label style={font=\scriptsize}]\addplot[navy,thick,domain=400:750,samples=80]{.05+.92*exp(-((x-640)/60)^2)};\end{axis}\end{tikzpicture}}
+\exw{Why does the student first put a cell with pure water in the machine (a \emph{blank})?}{
+The cell and the water absorb a little light too. & The blank sets the machine to zero, so only the solute counts.}
+
+\skill{Errors}
+\exw{(Exam style) A student leaves fingerprints on the cell. How does this change the absorbance and the calculated concentration?}{
+Absorbance: too high & Fingerprints block some light. The machine cannot tell the reason.\\
+Concentration: too high & $c$ goes with $A$.}
+\exw{(Exam style) A cell still has drops of water in it when the sample is added. What happens to the calculated concentration?}{
+Too low & The water dilutes the sample. Rinse the cell with the sample first.}
+\exw{Which kind of light tells about each part of a molecule?}{
+Ultraviolet and visible: electrons & Energy levels, color, concentration\\
+Infrared: bonds that vibrate & Which groups are present, such as O--H or C=O\\
+Microwave: rotation & }
+
+\world{Safe drinking water in Bangladesh}{water-wave}{A test makes a color with iron in well water. With this test, a 0.20 mg/L standard has $A=0.080$. A well gives $A=0.36$. Find the iron in mg/L.}{$0.20\times\cf{0.36}{0.080}=0.90$ mg/L. The same kind of test finds other metals in wells.}
+\storynote{Pierre Bouguer studied how light fades in glass and air in 1729, and Johann Lambert wrote the law in 1760. In 1852 August Beer extended it to the concentration of solutions.}{A finger clip in a hospital uses red and infrared light to measure the oxygen in blood.}
+
+\begin{practice}
+\pr{Find $A$ if $\varepsilon=100.$ L/(mol$\cdot$cm), $b=1.00$ cm and $c=0.00400\,M$.}{0.400}
+\pr{Find $c$ if $A=0.720$, $\varepsilon=1.20\ten{3}$ L/(mol$\cdot$cm) and $b=1.00$ cm.}{$6.00\ten{-4}\,M$}
+\pr{Find $\varepsilon$ if $A=0.500$, $b=2.00$ cm and $c=0.0100\,M$.}{25.0 L/(mol$\cdot$cm)}
+\pr{A 0.10 $M$ solution has $A=0.25$. Find $A$ for 0.30 $M$ in the same cell.}{0.75}
+\pr{A solution has $A=0.80$. It is diluted to twice its volume. Find the new $A$.}{0.40}
+\pr{A 0.050 $M$ standard has $A=0.40$. An unknown has $A=0.28$. Find its concentration.}{0.035 $M$}
+\pr{A calibration line has slope 25 $M^{-1}$ and passes through 0. Find $c$ for $A=0.55$.}{0.022 $M$}
+\pr{A sample is diluted from 5.00 mL to 100. mL. The diluted sample is 0.0040 $M$. Find the original concentration.}{0.080 $M$}
+\pr{Path length changes from 1.00 cm to 2.00 cm. What happens to $A$?}{It doubles.}
+\pr{A solution looks red. Does it absorb red light strongly?}{No. Red light passes through.}
+\pr{What must be the same when you compare an unknown with a calibration curve?}{the substance, the wavelength and the path length}
+\pr{\ce{KMnO4} is 0.0158 g (158.04 g/mol) in 1.00 L. With $\varepsilon=2.40\ten{3}$ and $b=1.00$ cm, find $A$.}{0.240}
+\pr{A graph of $A$ against $c$ is \optsl{a horizontal line}{a straight line through the origin}{a curve that rises faster and faster}{a curve that falls}}{B}
+\pr{In $A=\varepsilon bc$, which symbol depends on the substance and the wavelength? \opts{$b$}{$c$}{$A$ only}{$\varepsilon$}}{D}
+\pr{The best wavelength for the experiment is the one with \opts{the color of the solution}{the least absorbance}{the greatest absorbance}{the longest wave}}{C}
+\pr{A cell is not dry inside but has drops of water. The measured concentration is \opts{too low}{negative}{too high}{correct}}{A}
+\pr{A clean blank reads 0.05 because the student forgot to set zero. All concentrations will be \opts{too low}{zero}{correct}{too high}}{D}
+\pr{Which method shows that a molecule has an O--H group? \opts{infrared spectroscopy}{photoelectron spectroscopy}{mass of the sample}{filtration}}{A}
+\pr{Solution P has twice the concentration of Q, but Q is in a cell twice as wide. Their absorbances are \opts{P 4 times Q}{P twice Q}{equal}{Q twice P}}{C}
+\pr{Colorless \ce{NaCl} solution cannot be measured with visible light because it \optsl{is not soluble}{does not absorb visible light}{absorbs all light}{has no ions}}{B}
+\pr{A plot of $A$ against $c$ bends down at high concentration. The safest thing to do is \optsl{remove the blank}{dilute the sample and measure again}{use the line anyway}{double the path length}}{B: the law holds best for dilute solutions}
+\pr{A yellow dye absorbs most at 430 nm. Light of 430 nm is \opts{violet-blue}{yellow}{green}{red}}{A: the eye sees the light that is left}
+\end{practice}

@@ -1,0 +1,80 @@
+\topic{7.3}{Percent Increase and Decrease}
+% picture helpers for this part of the book
+\providecommand{\fl}{\lineskiplimit=2pt\lineskip=4pt\relax}
+
+\cpa{Lay 10 bottle tops in a row. Add 20\% more. 20\% of 10 is 2 tops. How many are in the row now?}{\begin{tikzpicture}[x=.4cm]\foreach \i in {0,...,9}\fill[sky,draw=navy,thin] (\i,0) circle (.17cm);\foreach \i in {10,11}\fill[leaf,draw=navy,thin] (\i,0) circle (.17cm);\end{tikzpicture}\par\vspace{6pt}10 and 2 more}{20\% of 10 is 2.\par\vspace{7pt}{\large$10+2=12$}}
+
+\begin{definitions}
+\defn{Increase}{To make bigger. Find the percent and add it.}{}
+\defn{Decrease}{To make smaller. Find the percent and take it away.}{}
+\defn{Original amount}{The amount you start with. It is always 100\%.}{}
+\end{definitions}
+
+\key{$\text{percent change}=\dfrac{\text{change}}{\text{original}}\times 100$. Always divide by the amount you started with.}
+
+\skill{Increase}
+\exfig{Increase 400 by 15\%.}{
+400\div 100=4 & 1\% of 400\\
+15\times 4=60 & 15\% of 400\\
+400+60=460 & Increase: add it on.}{\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,fill=sky!60] (0,0) rectangle (4.4,.6) node[midway]{400};\draw[navy,thick,fill=leaf!70] (4.4,0) rectangle (5.06,.6) node[midway]{60};\node[below] at (0,0) {0\%};\node[below] at (4.05,0) {100\%};\node[below] at (5.1,0) {115\%};\end{tikzpicture}}
+\exfig{A salary of {\naira}60,000 goes up by 5\%. Find the new salary.}{
+60{,}000\div 100=600 & 1\% is {\naira}600.\\
+5\times 600=3{,}000 & 5\% is {\naira}3,000.\\
+60{,}000+3{,}000=63{,}000 & The new salary is {\naira}63,000.}{\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,fill=sky!60] (0,0) rectangle (5,.6) node[midway]{{\naira}60,000};\draw[navy,thick,fill=leaf!70] (5,0) rectangle (5.25,.6);\node[above] at (4.8,.6) {{\naira}3,000 more};\end{tikzpicture}}
+
+\skill{Decrease}
+\exfig{Decrease {\naira}2,500 by 20\%.}{
+20\%=\frac{1}{5} & 5 parts of 20\% make 100\%.\\[6pt]
+2{,}500\div 5=500 & 20\% is {\naira}500.\\
+2{,}500-500=2{,}000 & Decrease: take it away. {\naira}2,000}{\begin{tikzpicture}[font=\footnotesize]\foreach \i in {0,...,3}\draw[navy,thick,fill=sky!60] (\i,0) rectangle ++(1,.6) node[midway]{500};\draw[navy,thick,fill=rose!40] (4,0) rectangle ++(1,.6);\draw[rose!70!black,very thick] (4.15,.1)--(4.85,.5);\foreach \i/\t in {0/0,4/80,5/100}\node[below] at (\i,0) {\t\%};\end{tikzpicture}}
+\ex{Decrease 1,500 by 12\%.}{
+12\times 15=180 & 1\% of 1,500 is 15.\\
+1{,}500-180=1{,}320 & Take it away.}
+\ex{A \$40 bag is 25\% off. What is the sale price?}{
+40\div 4=10 & 25\% is a quarter.\\
+40-10=30 & The sale price is \$30.}
+
+\skill{Find the percent change}
+\exfig{The price of garri goes from {\naira}2,500 to {\naira}3,000. Find the percent increase.}{
+3{,}000-2{,}500=500 & Find the change.\\[6pt]
+\frac{500}{2{,}500}=\frac{1}{5} & Put it over the original amount.\\[10pt]
+\frac{1}{5}\times 100=20 & 20\% increase}{\barcompare{old}{3.75}{{\naira}2,500}{new}{4.5}{{\naira}3,000}}
+\exfig{A school had 800 pupils. Now it has 680. Find the percent decrease.}{
+800-680=120 & Find the change.\\[6pt]
+\frac{120}{800}\times 100 & Put it over the original amount.\\[10pt]
+=\frac{120}{8}=15 & 15\% decrease}{\barcompare{old}{4.8}{800}{new}{4.08}{680}}
+\ex{A number goes from 50 to 60. Find the percent increase.}{
+\frac{60-50}{50}=\frac{10}{50} & Change over original. Not over 60.\\[10pt]
+\frac{10}{50}\times 100=20 & 20\% increase}
+
+\skill{Find the original}
+\exfig{After a price cut of 20\%, a radio costs {\naira}9,600. What was the price before?}{
+100\%-20\%=80\% & {\naira}9,600 is 80\% of the old price.\\
+9{,}600\div 4=2{,}400 & 80\% is 4 parts of 20\%.\\
+5\times 2{,}400=12{,}000 & 5 parts make 100\%: {\naira}12,000}{\begin{tikzpicture}[font=\footnotesize]\foreach \i in {0,...,3}\draw[navy,thick,fill=sky!60] (\i,0) rectangle ++(1,.6) node[midway]{2,400};\draw[navy,thick,fill=rose!40] (4,0) rectangle ++(1,.6);\draw[navy,decorate,decoration={brace,amplitude=5pt}] (0,.7)--(4,.7) node[midway,above=5pt]{{\naira}9,600};\foreach \i/\t in {0/0,4/80,5/100}\node[below] at (\i,0) {\t\%};\end{tikzpicture}}
+\ex{A town grows by 10\%. Now it has 5,500 people. How many people were there before?}{
+110\%=5{,}500 & $100\%+10\%=110\%$\\
+10\%=5{,}500\div 11=500 & 110\% is 11 parts of 10\%.\\
+100\%=10\times 500=5{,}000 & 5,000 people}
+
+\sayit{The amount I start with is one hundred percent.}
+\words{20\% off = 20\% discount.}
+\world{Nakuru, Kenya}{lion}{A park had 40 lions. Rangers took good care of them. Now there are 46 lions. What is the percent increase?}{\fl The change is $46-40=6$. $\dfrac{6}{40}\times 100=15$. The increase is 15\%.}
+\helper{The usual mistake is to divide by the new amount. Ask, ``What did we start with?'' and write 100\% next to that number.}
+
+\begin{practice}
+\pr{\fl Decrease 200 by 25\%. The bar helps.\par\vspace{6pt}\barwhole{1.2/50/sky!60,1.2/50/sky!60,1.2/50/sky!60,1.2/50/rose!40}{200}}{150}
+\pr{\fl Find the percent increase.\par\vspace{6pt}\barcompare{old}{2.4}{80}{new}{3}{100}}{25\%}
+\pr{Increase 200 by 10\%.}{220}
+\pr{Increase {\naira}5,000 by 4\%.}{{\naira}5,200}
+\pr{Decrease 80 by 25\%.}{60}
+\pr{Decrease 600 kg by 15\%.}{510 kg}
+\pr{A \pounds 30 shirt is 10\% off. What is the sale price?}{\pounds 27}
+\pr{A number goes from 25 to 30. Find the percent increase.}{20\%}
+\pr{A number goes from 400 to 340. Find the percent decrease.}{15\%}
+\pr{A bag of rice goes from {\naira}32,000 to {\naira}40,000. Find the percent increase.}{25\%}
+\pr{A village had 1,250 people. Now it has 1,100. Find the percent decrease.}{12\%}
+\pr{A dog had a mass of 20 kg. Its mass went up by 5\%. What is its mass now?}{21 kg}
+\pr{In a sale, all prices are cut by 25\%. A pair of shoes costs {\naira}9,000 in the sale. What was the old price?}{{\naira}12,000}
+\pr{A farmer picked 480 mangoes last year. This year she picks 25\% more. How many mangoes does she pick in the two years together?}{1,080 mangoes}
+\end{practice}

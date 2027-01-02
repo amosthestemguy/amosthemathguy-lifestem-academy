@@ -1,0 +1,83 @@
+\input{exams/physics/phys}
+\topic{9.4}{The First Law of Thermodynamics}
+
+\begin{definitions}
+\defn{Internal energy ($U$)}{The total energy of the molecules inside a system. For an ideal gas it depends only on the temperature.}{}
+\defn{Work done on a gas ($W$)}{Energy that enters the gas when something squeezes it.}{}
+\defn{First law of thermodynamics}{Conservation of energy for heat and work: $\Delta U=Q+W$.}{}
+\end{definitions}
+
+\key{$$\Delta U=Q+W\qquad W=-P\,\Delta V\qquad U=\tfrac32nRT\text{ (single atoms)}$$ $Q$ is positive when heat \emph{enters} the gas. $W$ is positive when the gas is \emph{squeezed}. When a gas expands, it does work on the outside, and $W$ is negative.}
+
+\skill{Signs}
+\phf[.34]{A gas takes in 500\ensuremath{\,\mathrm{J}} of heat and does 200\ensuremath{\,\mathrm{J}} of work on a piston. Find $\Delta U$.}{
+\leavevmode\phl{Known} & $\displaystyle Q=+500\ensuremath{\,\mathrm{J}}$ & Heat enters: plus. \\
+\leavevmode\phl{Known} & $\displaystyle W=-200\ensuremath{\,\mathrm{J}}$ & The gas does the work, so energy leaves: minus. \\
+\leavevmode\phl{Law} & $\displaystyle \Delta U=Q+W$ & Two ways for energy to cross the edge of the system \\
+\leavevmode\phl{Numbers} & $\displaystyle \Delta U=500-200=+300\ensuremath{\,\mathrm{J}}$ &  \\
+\leavevmode\phl{Check} & $\displaystyle \Delta U>0$ & So the gas gets warmer.}{\begin{tikzpicture}[scale=.8]\draw[thick,navy](0,2.6)--(0,0)--(1.8,0)--(1.8,2.6);\fill[navy!10](0,0)rectangle(1.8,1.4);\draw[bk](0,1.4)rectangle(1.8,1.6);\draw[far](-1.1,.6)--(-.1,.6);\node[above,font=\scriptsize]at(-.7,.6){500 J};\draw[var](.9,1.6)--(.9,2.7);\node[right,font=\scriptsize]at(.9,2.3){200 J};\node[font=\scriptsize]at(.9,.7){gas};\end{tikzpicture}}
+\phx{A gas is squeezed with 400\ensuremath{\,\mathrm{J}} of work. During this, 150\ensuremath{\,\mathrm{J}} of heat leaves. Find $\Delta U$.}{
+\leavevmode\phl{Known} & $\displaystyle W=+400\ensuremath{\,\mathrm{J}},\ Q=-150\ensuremath{\,\mathrm{J}}$ & Squeezed: plus. Heat leaves: minus. \\
+\leavevmode\phl{Numbers} & $\displaystyle \Delta U=-150+400=+250\ensuremath{\,\mathrm{J}}$ & It gets warmer, like the air in a bicycle pump.}
+\phx{The internal energy of a gas falls by 100\ensuremath{\,\mathrm{J}} while it does 350\ensuremath{\,\mathrm{J}} of work. Find $Q$.}{
+\leavevmode\phl{Solve} & $\displaystyle Q=\Delta U-W$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle Q=-100-(-350)=+250\ensuremath{\,\mathrm{J}}$ & Heat entered.}
+
+\skill{Work at constant pressure}
+\phx{A gas at $2.0\times10^5$\ensuremath{\,\mathrm{Pa}} expands from 0.010\ensuremath{\,\mathrm{m^{3}}} to 0.025\ensuremath{\,\mathrm{m^{3}}}. Find the work done on the gas.}{
+\leavevmode\phl{Known} & $\displaystyle P=2.0\times10^5\ensuremath{\,\mathrm{Pa}},\ \Delta V=+0.015\ensuremath{\,\mathrm{m^{3}}}$ & End minus beginning \\
+\leavevmode\phl{Law} & $\displaystyle W=-P\,\Delta V$ & From force times distance: $F=PA$ and $A\,d=\Delta V$ \\
+\leavevmode\phl{Numbers} & $\displaystyle W=-(2.0\times10^5)(0.015)=-3000\ensuremath{\,\mathrm{J}}$ &  \\
+\leavevmode\phl{Check} & The gas did $+3000$ J of work. & It pushed the piston out.}
+\phx{During this expansion 7500\ensuremath{\,\mathrm{J}} of heat entered. Find $\Delta U$. Did the gas get warmer?}{
+\leavevmode\phl{Numbers} & $\displaystyle \Delta U=7500-3000=+4500\ensuremath{\,\mathrm{J}}$ & Yes. $U$ rose, so $T$ rose.}
+
+\skill{Internal energy of an ideal gas}
+\phx{Find $\Delta U$ when 2.0\ensuremath{\,\mathrm{mol}} of helium is heated from 300\ensuremath{\,\mathrm{K}} to 400\ensuremath{\,\mathrm{K}}.}{
+\leavevmode\phl{Law} & $\displaystyle \Delta U=\tfrac32nR\,\Delta T$ & Only the temperature matters, not how it was heated. \\
+\leavevmode\phl{Numbers} & $\displaystyle \Delta U=\tfrac32(2.0)(8.31)(100)=2.5\times10^3\ensuremath{\,\mathrm{J}}$ & }
+\phx{How much heat is needed for this at constant volume? And at constant pressure?}{
+\leavevmode\phl{Numbers} & $\displaystyle V\text{ constant: }W=0,\ Q=\Delta U=2.5\times10^3\ensuremath{\,\mathrm{J}}$ & The piston does not move. \\
+\leavevmode\phl{Law} & $\displaystyle P\text{ constant: }Q=\Delta U+P\,\Delta V$ & The gas also does work. \\
+\leavevmode\phl{Numbers} & $\displaystyle Q=\tfrac32nR\,\Delta T+nR\,\Delta T=4.2\times10^3\ensuremath{\,\mathrm{J}}$ & $P\Delta V=nR\Delta T$. More heat for the same $\Delta T$}
+
+\skill{Four special processes}
+\bx{Fill in the first law for each process: isothermal ($T$ constant), adiabatic ($Q=0$), isovolumetric ($V$ constant), isobaric ($P$ constant).}{
+Isothermal: $\Delta U=0$, so $Q=-W$ & All heat that enters leaves as work. \\
+Adiabatic: $Q=0$, so $\Delta U=W$ & Insulated, or very fast \\
+Isovolumetric: $W=0$, so $\Delta U=Q$ & The volume does not change. \\
+Isobaric: $W=-P\,\Delta V$ & All three terms can be different from 0.}
+\bx{Air rushes out of a tire and feels cold. Explain with the first law.}{
+It is fast, so $Q\approx0$. & No time for heat to enter \\
+The gas pushes the outside air away: $W<0$. & So $\Delta U<0$, and $T$ falls.}
+\bx{(Exam style) A gas expands and its temperature stays the same. A student says, ``No heat entered, because the temperature did not change.'' Correct the student.}{
+Heat did enter. & $\Delta U=0$, but $W<0$, so $Q=-W>0$. \\
+The heat replaced the energy that left as work. & Heat and temperature are different things.}
+
+\world{Cornwall, United Kingdom}{factory}{In the cylinder of a steam engine the steam pushes with $6.0\times10^5$ Pa on a piston of area 0.20 m$^2$ that moves 1.5 m. How much work does the steam do in one push?}{$W=P\,\Delta V=(6.0\times10^5)(0.20\times1.5)=1.8\times10^5$ J.}
+\storynote{Julius Mayer, a ship's doctor from Germany, wrote in 1842 that heat and work are two forms of one thing. James Joule measured how much work gives how much heat.}{A refrigerator does work on a gas to move heat from a cold place to a warm one.}
+
+\begin{practice}
+\pr{$Q=+80$ J, $W=+20$ J. Find $\Delta U$.}{$+100$ J}
+\pr{A gas gives off 60 J of heat and does 40 J of work. Find $\Delta U$.}{$-100$ J}
+\pr{$\Delta U=+50$ J and $Q=+120$ J. Find $W$. Did the gas expand?}{$-70$ J; yes}
+\pr{A gas at $1.0\times10^5$ Pa expands by 0.0040 m$^3$. Find the work done on it.}{$-400$ J}
+\pr{A gas is squeezed from 0.030 to 0.010 m$^3$ at $1.5\times10^5$ Pa. Find $W$.}{$+3000$ J}
+\pr{In problem 5 the gas gives off 7500 J of heat. Find $\Delta U$.}{$-4500$ J}
+\pr{Find the internal energy of 1.0 mol of helium at 300 K.}{$3.7\times10^3$ J}
+\pr{0.50 mol of helium is cooled by 80 K. Find $\Delta U$.}{$-500$ J}
+\pr{A gas expands at a constant temperature and does 600 J of work. Find $Q$.}{$+600$ J}
+\pr{An insulated gas is squeezed with 250 J of work. Find $\Delta U$.}{$+250$ J}
+\pr{A gas in a rigid can takes in 90 J of heat. Find $W$ and $\Delta U$.}{0 and $+90$ J}
+\pr{1.0 mol of helium is heated by 100 K at constant pressure. Find the work done on the gas.}{$-831$ J}
+\pr{Can heat enter a gas while its temperature falls? Explain.}{Yes, if the gas does more work than the heat that enters.}
+\pr{Why does a bicycle pump get warm?}{You do work on the air quickly. Little heat can leave, so its internal energy rises.}
+\pr{A gas expands quickly in an insulated cylinder. Its temperature \opts{rises}{falls and then rises}{stays the same}{falls}}{D}
+\pr{In which process is the work zero? \opts{constant temperature}{insulated}{constant volume}{constant pressure}}{C}
+\pr{A gas takes in 300 J of heat and its internal energy rises by 100 J. The gas \opts{did 200 J of work}{did no work}{had 200 J of work done on it}{did 400 J of work}}{A}
+\pr{The internal energy of an ideal gas doubles when \opts{the Celsius temperature doubles}{the kelvin temperature doubles}{the pressure doubles at constant $T$}{the volume doubles at constant $T$}}{B}
+\pr{Gas 1 is heated by 50 K at constant volume, and an equal gas 2 by 50 K at constant pressure. Gas 2 needs \opts{the same heat}{more heat}{no heat}{less heat}}{B}
+\pr{For an isothermal process of an ideal gas, \opts{$\Delta U=Q$}{$W=0$}{$Q=0$}{$Q=-W$}}{D}
+\pr{A gas goes from state 1 to state 2 along two paths. Which must be the same for both? \opts{$\Delta U$}{$Q-W$}{$W$}{$Q$}}{A}
+\pr{A gas at $3.0\times10^5$ Pa does 1200 J of work at constant pressure. Its volume changes by \opts{0.00040 m$^3$}{0.0040 m$^3$}{0.036 m$^3$}{250 m$^3$}}{B}
+\end{practice}

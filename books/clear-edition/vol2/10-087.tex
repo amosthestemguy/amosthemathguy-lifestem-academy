@@ -1,0 +1,93 @@
+\topic{87}{Solving Logarithmic Equations}
+
+\begin{definitions}
+\defn{Logarithmic equation}{``An equation with a variable in the argument of a logarithm.''}{Archimedes Standards}
+\defn{Extraneous solution}{An answer that the algebra gives but that does not work in the original equation.}{}
+\end{definitions}
+
+\key{(1) Write one logarithm. \; (2) Change to exponential form: $\log_b u=c$ becomes $u=b^c$. \; (3) Check: every argument must be positive in the original equation.}
+
+\skill{One logarithm}
+\ex{Solve $\log_2(x-5)=3$.}{
+x-5=2^3 & Write in exponential form.\\
+x-5=8 & $2^3=8$\\
+x=13 & Add 5.\\
+13-5=8>0 & Check: the argument is positive.}
+\ex{Solve $\log_3(x-1)=2$.}{
+x-1=3^2=9,\quad x=10 & Check: $10-1=9>0$}
+\ex{Solve $\log(3x+1)=2$.}{
+3x+1=10^2=100 & $\log$ means base 10.\\
+3x=99,\quad x=33 & Check: $3(33)+1=100>0$}
+\ex{Solve $\ln x=4$. Round to 3 decimals.}{
+x=e^4\approx 54.598 & $\ln$ means base $e$.}
+\ex{Solve $40+12\ln(t+1)=70$. Round to 2 decimals.}{
+12\ln(t+1)=30 & Subtract 40.\\
+\ln(t+1)=2.5 & Divide by 12.\\
+t+1=e^{2.5}\approx 12.18 & Write in exponential form.\\
+t\approx 11.18 & Subtract 1.}
+\ex{Solve $2\log_3 x=4$.}{
+\log_3 x=2 & Divide by 2.\\
+x=3^2=9 & Exponential form. Check: $9>0$}
+
+\skill{A logarithm on each side}
+\key{If $\log_b u=\log_b v$, then $u=v$. Check the arguments.}
+\ex{Solve $\log_5(2x)=\log_5(x+7)$.}{
+2x=x+7 & Same base, so the arguments are equal.\\
+x=7 & Check: $14>0$ and $14>0$}
+\ex{Solve $\ln(3x-4)=\ln(x+10)$.}{
+3x-4=x+10,\quad x=7 & Check: $17>0$ and $17>0$}
+\ex{Solve $\log(x-2)=\log(3x-4)$.}{
+x-2=3x-4,\quad x=1 & Check: $1-2=-1$. Not positive.\\
+\text{no solution} & $x=1$ is extraneous.}
+\ex{Solve $\log_2 x^2=\log_2(3x+10)$.}{
+x^2=3x+10 & Same base, so the arguments are equal.\\
+x^2-3x-10=(x-5)(x+2)=0 & Get 0 on one side. Factor.\\
+x=5\;\text{ or }\;x=-2 & Check: $25>0$ and $4>0$. Keep both.}
+
+\skill{More than one logarithm}
+\ex{Solve $\log_2 x+\log_2(x-2)=3$.}{
+\log_2\big(x(x-2)\big)=3 & Product rule: one logarithm.\\
+x(x-2)=2^3 & Write in exponential form.\\
+x^2-2x-8=0 & Get 0 on one side.\\
+(x-4)(x+2)=0 & Factor.\\
+x=4\;\text{ or }\;x=-2 & Check both.\\
+x=4 & $\log_2(-2)$ is undefined. Drop $-2$.}
+\ex{Solve $\log(x-1)+\log(x-4)=1$.}{
+(x-1)(x-4)=10^1 & Product rule, then exponential form.\\
+x^2-5x-6=0 & Multiply. Subtract 10.\\
+(x-6)(x+1)=0 & $x=6$ or $x=-1$\\
+x=6 & $x=-1$ gives $\log(-2)$. Drop it.}
+\ex{Solve $\log_3(x+6)-\log_3 x=2$.}{
+\log_3\frac{x+6}{x}=2 & Quotient rule.\\[8pt]
+\frac{x+6}{x}=9 & $3^2=9$\\[8pt]
+x+6=9x,\quad x=\frac34 & Check: $\frac34+6>0$ and $\frac34>0$}
+\ex{Solve $\log_2(x+5)+\log_2(x+2)=2$.}{
+(x+5)(x+2)=4 & Product rule, then $2^2=4$.\\
+x^2+7x+6=0 & Multiply. Subtract 4.\\
+(x+1)(x+6)=0 & $x=-1$ or $x=-6$\\
+x=-1 & $-1$: arguments 4 and 1, both positive. Keep it.\newline $-6$: arguments $-1$ and $-4$. Drop it.}
+\ex{Solve $\log(x+9)-\log x=1$.}{
+\frac{x+9}{x}=10 & Quotient rule, then $10^1=10$.\\[8pt]
+x+9=10x,\quad x=1 & Check: $10>0$ and $1>0$}
+\ex{A student changes $\log_2 x+\log_2(x+2)=3$ to $x+(x+2)=2^3$. What is wrong?}{
+x(x+2)=2^3 & Adding logarithms \emph{multiplies} the arguments.\\
+x^2+2x-8=(x+4)(x-2)=0 & Get 0 on one side. Factor.\\
+x=2 & $\log_2(-4)$ is undefined. Drop $-4$.}
+
+\story{vol2/10-087}{Volume 2, entry 87}
+\begin{practice}
+\pr{Solve $\log_2 x=6$.}{$x=64$}
+\pr{Solve $\log_5 x=-1$.}{$x=\frac15$}
+\pr{Solve $\log_4 x=\dfrac12$.}{$x=2$}
+\pr{Solve $\log_3(x+1)=4$.}{$x=80$}
+\pr{Solve $\log(2x)=3$.}{$x=500$}
+\pr{Solve $\ln(x-3)=0$.}{$x=4$}
+\pr{Solve $3+\ln x=5$. Round to 3 decimals.}{$x\approx7.389$}
+\pr{Solve $\log_7(4x)=\log_7(x+9)$.}{$x=3$}
+\pr{Solve $\log(x-5)=\log(2x-7)$.}{no solution}
+\pr{Solve $\log x+\log(x-3)=1$.}{$x=5$}
+\pr{Solve $\log_6 x+\log_6(x+5)=2$.}{$x=4$}
+\pr{Solve $\log_2(x+3)-\log_2 x=2$.}{$x=1$}
+\pr{Solve $\log_3(x+4)+\log_3(x+6)=1$.}{$x=-3$}
+\pr{Solve $3+0.2t=\ln 1{,}000$ for $t$. Round to 2 decimals.}{$t\approx19.54$}
+\end{practice}

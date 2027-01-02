@@ -1,0 +1,151 @@
+\topic{115}{Circumference and Arc Length}
+
+\begin{definitions}
+\defn{Circle}{``A 2-dimensional shape that is perfectly round made up of the set of all points equidistant from a fixed point called the center.''}{Archimedes Standards}
+\defn{Diameter}{``A diameter of the circle is any straight line drawn through the center and terminated in both directions by the circumference of the circle, and such a straight line also bisects the circle.''}{Euclid, \emph{Elements}, Book I, Def.~17}
+\plain{the distance across, through the center. The radius is half of it: $d=2r$.}
+\defn{Pi ($\pi$)}{``The constant ratio of a circle's circumference to its diameter.''}{Archimedes Standards}
+\plain{$\pi=C\div d\approx3.14$. The \textbf{circumference} $C$ is the distance around the circle.}
+\defn{Arc}{A part of a circle between two points. Its measure in degrees is its central angle, $n^\circ$.}{}
+\end{definitions}
+
+\key{Circumference: $C=2\pi r=\pi d$. \quad Arc length: $L=\dfrac{n}{360}\cdot2\pi r$.
+The arc is a fraction of the whole circle. The fraction is $\frac{n}{360}$.}
+
+\skill{Circumference}
+\exfig{Find the circumference. Give the exact answer, then round to two decimal places.}{
+C=2\pi r & Write the formula.\\
+C=2\pi(9) & Radius 9.\\
+C=18\pi\text{ cm} & Exact answer.\\
+C\approx56.55\text{ cm} & $18\times3.14159\ldots$}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[fill=tint] (0,0) circle(1.25);
+\fill (0,0) circle(1.4pt);
+\draw[orange] (0,0)--(1.25,0);
+\node[above,inner sep=2.5pt,orange] at (0.625,0) {9 cm};
+\end{tikzpicture}}
+\exfig{Find the exact circumference.}{
+C=\pi d & The diameter is given.\\
+C=10\pi\text{ ft} & Diameter 10.}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[fill=tint] (0,0) circle(1.25);
+\fill (0,0) circle(1.4pt);
+\draw[orange] (-1.25,0)--(1.25,0);
+\node[above,inner sep=2.5pt,orange] at (0,0) {10 ft};
+\end{tikzpicture}}
+\ex{A circle has diameter 16 m. A student writes $C=2\pi(16)=32\pi$. What is wrong?}{
+C=\pi d=16\pi\text{ m} & 16 is the diameter. $2\pi r$ needs the radius, 8.}
+\ex{A bicycle wheel is 70 cm across. How far does it roll in 10 turns, to the nearest cm?}{
+C=70\pi & One turn is one circumference.\\
+10(70\pi)=700\pi\approx2{,}199\text{ cm} & About 22 m.}
+\ex{A circle has circumference $20\pi$ in. Find the radius.}{
+20\pi=2\pi r & $C=2\pi r$\\
+r=10\text{ in} & Divide by $2\pi$.}
+
+\skill{Arc length}
+\exfig{Find the exact length of the arc.}{
+\rule[-11pt]{0pt}{28pt}L=\dfrac{n}{360}\cdot2\pi r & Write the formula.\\
+\rule[-11pt]{0pt}{28pt}L=\dfrac{60}{360}\cdot2\pi(12) & Angle $60^\circ$. Radius 12.\\
+\rule[-11pt]{0pt}{28pt}L=\dfrac16\cdot24\pi & Simplify the fraction.\\
+L=4\pi\text{ cm} & $24\div6=4$}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[rulec] (0,0) circle(1.25);
+\fill[tint!50!rulec] (0,0)--(1.25,0) arc(0:60:1.25)--cycle;
+\draw[] (1.25,0)--(0,0)--(0.625,1.083);
+\draw[orange,line width=1.4pt] (1.25,0) arc(0:60:1.25);
+\fill (0,0) circle(1.4pt);
+\draw[thin] (0.3,0) arc(0:60:0.3);
+\node[inner sep=0pt,font=\footnotesize] at (0.494,0.285) {$60^\circ$};
+\node[below,inner sep=2.5pt] at (0.625,0) {12 cm};
+\node[anchor=210,inner sep=2.5pt,orange] at (1.083,0.625) {$L$};
+\end{tikzpicture}}
+\exfig{Find the exact length of the arc.}{
+\rule[-11pt]{0pt}{28pt}L=\dfrac{90}{360}\cdot2\pi(8) & Angle $90^\circ$. Radius 8.\\
+\rule[-11pt]{0pt}{28pt}L=\dfrac14\cdot16\pi=4\pi\text{ m} & A quarter of the circle.}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[rulec] (0,0) circle(1.25);
+\fill[tint!50!rulec] (0,0)--(1.25,0) arc(0:90:1.25)--cycle;
+\draw[] (1.25,0)--(0,0)--(0,1.25);
+\draw[orange,line width=1.4pt] (1.25,0) arc(0:90:1.25);
+\fill (0,0) circle(1.4pt);
+\draw[thin] (0.2,0)--(0.2,0.2)--(0,0.2);
+
+\node[below,inner sep=2.5pt] at (0.625,0) {8 m};
+\node[anchor=225,inner sep=2.5pt,orange] at (0.884,0.884) {$L$};
+\end{tikzpicture}}
+\exfig{Find the exact length of the arc.}{
+\rule[-11pt]{0pt}{28pt}L=\dfrac{120}{360}\cdot2\pi(10) & Angle $120^\circ$. Radius 10.\\
+\rule[-11pt]{0pt}{28pt}L=\dfrac13\cdot20\pi=\dfrac{20\pi}{3}\text{ ft} & Leave the fraction. It is exact.}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[rulec] (0,0) circle(1.25);
+\fill[tint!50!rulec] (0,0)--(1.25,0) arc(0:120:1.25)--cycle;
+\draw[] (1.25,0)--(0,0)--(-0.625,1.083);
+\draw[orange,line width=1.4pt] (1.25,0) arc(0:120:1.25);
+\fill (0,0) circle(1.4pt);
+\draw[thin] (0.3,0) arc(0:120:0.3);
+\node[inner sep=0pt,font=\footnotesize] at (0.285,0.494) {$120^\circ$};
+\node[below,inner sep=2.5pt] at (0.625,0) {10 ft};
+\node[anchor=240,inner sep=2.5pt,orange] at (0.625,1.083) {$L$};
+\end{tikzpicture}}
+\exfig{Find the exact length of the arc.}{
+\rule[-11pt]{0pt}{28pt}L=\dfrac{240}{360}\cdot2\pi(9) & Angle $240^\circ$. Radius 9.\\
+\rule[-11pt]{0pt}{28pt}L=\dfrac23\cdot18\pi=12\pi\text{ in} & Two thirds of the circle.}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[rulec] (0,0) circle(1.25);
+\fill[tint!50!rulec] (0,0)--(1.25,0) arc(0:240:1.25)--cycle;
+\draw[] (1.25,0)--(0,0)--(-0.625,-1.083);
+\draw[orange,line width=1.4pt] (1.25,0) arc(0:240:1.25);
+\fill (0,0) circle(1.4pt);
+\draw[thin] (0.25,0) arc(0:240:0.25);
+\node[inner sep=0pt,font=\footnotesize] at (-0.26,0.45) {$240^\circ$};
+\node[below,inner sep=2.5pt] at (0.625,0) {9 in};
+\node[anchor=300,inner sep=2.5pt,orange] at (-0.625,1.083) {$L$};
+\end{tikzpicture}}
+\ex{The minute hand of a clock is 15 cm long. How far does its tip move in 20 minutes?}{
+\tfrac{20}{60}\cdot360^\circ=120^\circ & 20 of the 60 minutes in a full turn.\\
+L=\tfrac{120}{360}\cdot2\pi(15)=10\pi\text{ cm} & $30\pi\div3=10\pi$}
+
+\skill{Finding the radius or the angle}
+\ex{A $150^\circ$ arc has length $10\pi$ m. Find the radius.}{
+\rule[-11pt]{0pt}{28pt}10\pi=\dfrac{150}{360}\cdot2\pi r & Put in the numbers you know.\\
+\rule[-11pt]{0pt}{28pt}10\pi=\dfrac{5\pi}{6}r & $\tfrac{150}{360}=\tfrac{5}{12}$ and $\tfrac{5}{12}\cdot2=\tfrac56$\\
+\rule[-11pt]{0pt}{28pt}r=10\left(\dfrac65\right)=12\text{ m} & Multiply by $\tfrac{6}{5\pi}$.}
+\ex{A $72^\circ$ arc has length $8\pi$ cm. Find the radius.}{
+\rule[-11pt]{0pt}{28pt}8\pi=\dfrac{72}{360}\cdot2\pi r & $\tfrac{72}{360}=\tfrac15$\\
+40\pi=2\pi r \quad\Rightarrow\quad r=20\text{ cm} & Multiply by 5. Divide by $2\pi$.}
+\ex{An arc has length $6\pi$ ft in a circle of radius 9 ft. Find the angle.}{
+\rule[-11pt]{0pt}{28pt}6\pi=\dfrac{n}{360}\cdot18\pi & $2\pi(9)=18\pi$\\
+\rule[-11pt]{0pt}{28pt}\dfrac{n}{360}=\dfrac13 & Divide by $18\pi$.\\
+n=120^\circ & Multiply by 360.}
+
+\story{vol3/18-115}{Volume 3, entry 115}
+\begin{practice}
+\pr{Radius 4 cm. Find $C$.}{$8\pi\text{ cm}$}
+\pr{Diameter 7 in. Find $C$.}{$7\pi\text{ in}$}
+\pr{Radius 7 m. Find $C$, exact and to two decimal places.}{$14\pi\text{ m}\approx43.98\text{ m}$}
+\pr{$C=30\pi$ ft. Find the radius.}{$15\text{ ft}$}
+\pr{Radius 6 in, $60^\circ$ arc. Find $L$.}{$2\pi\text{ in}$}
+\pr{Radius 9 cm, $180^\circ$ arc. Find $L$.}{$9\pi\text{ cm}$}
+\pr{Radius 12 ft, $90^\circ$ arc. Find $L$.}{$6\pi\text{ ft}$}
+\pr{Find the exact arc length $L$.\par\smallskip\centering \begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[rulec] (0,0) circle(1.1);
+\fill[tint!50!rulec] (0,0)--(1.1,0) arc(0:45:1.1)--cycle;
+\draw[] (1.1,0)--(0,0)--(0.778,0.778);
+\draw[orange,line width=1.4pt] (1.1,0) arc(0:45:1.1);
+\fill (0,0) circle(1.4pt);
+\draw[thin] (0.42,0) arc(0:45:0.42);
+\node[inner sep=0pt,font=\footnotesize] at (0.665,0.276) {$45^\circ$};
+\node[below,inner sep=2.5pt] at (0.55,0) {16 m};
+\node[anchor=202.5,inner sep=2.5pt,orange] at (1.016,0.421) {$L$};
+\end{tikzpicture}}{$4\pi\text{ m}$}
+\pr{Find the exact arc length $L$.\par\smallskip\centering \begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\draw[rulec] (0,0) circle(1.1);
+\fill[tint!50!rulec] (0,0)--(1.1,0) arc(0:150:1.1)--cycle;
+\draw[] (1.1,0)--(0,0)--(-0.953,0.55);
+\draw[orange,line width=1.4pt] (1.1,0) arc(0:150:1.1);
+\fill (0,0) circle(1.4pt);
+\draw[thin] (0.3,0) arc(0:150:0.3);
+\node[inner sep=0pt,font=\footnotesize] at (0.148,0.551) {$150^\circ$};
+\node[below,inner sep=2.5pt] at (0.55,0) {8 in};
+\node[anchor=255,inner sep=2.5pt,orange] at (0.285,1.063) {$L$};
+\end{tikzpicture}}{$\dfrac{20\pi}{3}\text{ in}$}
+\pr{Radius 5 m, $300^\circ$ arc. Find $L$.}{$\dfrac{25\pi}{3}\text{ m}$}
+\pr{A $135^\circ$ arc has length $15\pi$ cm. Find the radius.}{$20\text{ cm}$}
+\pr{A $40^\circ$ arc has length $4\pi$ in. Find the radius.}{$18\text{ in}$}
+\pr{An arc has length $5\pi$ ft in a circle of radius 10 ft. Find the angle.}{$90^\circ$}
+\pr{An arc has length $14\pi$ m in a circle of radius 12 m. Find the angle.}{$210^\circ$}
+\end{practice}

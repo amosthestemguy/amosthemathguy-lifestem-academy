@@ -1,0 +1,93 @@
+\input{exams/physicsc/pc}
+\topic{8.1}{Calculus for Electricity and Magnetism}
+
+\begin{definitions}
+\defn{Charge density}{Charge for each meter ($\lambda$), for each square meter ($\sigma$), or for each cubic meter ($\rho$).}{}
+\defn{Element}{A very small piece $dq$, $dL$, $dA$ or $dV$ that an integral adds up.}{}
+\defn{Line integral}{A sum of $\V F\cdot d\V\ell$ along a path.}{}
+\defn{Surface integral}{A sum of $\V F\cdot d\V A$ over a surface; $d\V A$ points at a right angle to the surface.}{}
+\end{definitions}
+
+\key{Cut the object into pieces that are easy: $dq=\lambda\,dx$, $dA=2\pi r\,dr$ for a ring, $dV=4\pi r^2dr$ for a thin shell, $dV=2\pi rL\,dr$ for a thin tube. Write the effect of one piece. Then integrate.}
+
+\skill{Add up charge}
+\fx{A rod from $x=0$ to $x=L$ has $\lambda=\lambda_0\frac xL$. Find its total charge.}{
+dq=\lambda\,dx & \dr Cut a piece of length $dx$ at $x$. \kn $\lambda$ grows from 0 to $\lambda_0$.\\
+Q=\int_0^L\lambda_0\frac xL\,dx & \lw Total charge is the sum of the pieces.\\
+Q=\frac{\lambda_0}{L}\cdot\frac{L^2}{2}=\frac12\lambda_0L & \sv\\
+L=2.0,\ \lambda_0=6.0\un{\mu C/m}:\ 6.0\un{\mu C} & \nm\\
+\lambda=\lambda_0\ \text{everywhere}:\ Q=\lambda_0L & \ck Our rod has less. That is right.}{\begin{tikzpicture}[scale=.85]\shade[left color=white,right color=c4!70,draw=navy,thick](0,0)rectangle(4,.3);\fill[navy](2.3,0)rectangle(2.45,.3);\node[lb] at (2.4,.6){$dq=\lambda\,dx$};\draw[dm](0,-.3)--(2.3,-.3);\node[lb] at (1.15,-.55){$x$};\node[lb] at (4,-.3){$L$};\end{tikzpicture}}
+%! 6.0 ~ 6
+\fx{A disk of radius $R$ has $\sigma=\sigma_0\frac rR$. Find its total charge.}{
+dA=2\pi r\,dr & \dr Cut thin rings. A ring opened out is a strip: length $2\pi r$, width $dr$.\\
+dq=\sigma\,dA=\sigma_0\frac rR\,2\pi r\,dr & \lw One ring\\
+Q=\frac{2\pi\sigma_0}{R}\int_0^Rr^2dr=\frac23\pi\sigma_0R^2 & \sv\\
+\frac23\pi R^2\sigma_0<\pi R^2\sigma_0 & \ck Less than a disk with $\sigma_0$ everywhere}{\begin{tikzpicture}[scale=1]\draw[ln,fill=tint](0,0)circle(1.3);\draw[c4,line width=4pt,opacity=.6](0,0)circle(.8);\draw[ld,-Stealth](0,0)--(30:.8);\node[lb] at (55:.45){$r$};\node[lb] at (1.05,-.2){$dr$};\end{tikzpicture}}
+\ex{A ball of radius $R$ has $\rho=\rho_0\left(1-\frac rR\right)$. Find its total charge.}{
+dV=4\pi r^2dr & A thin shell: area times thickness\\
+Q=4\pi\rho_0\int_0^R\left(r^2-\frac{r^3}{R}\right)dr & \\
+=4\pi\rho_0\left(\frac{R^3}{3}-\frac{R^3}{4}\right)=\frac13\pi\rho_0R^3 & One fourth of a ball with $\rho_0$ everywhere}
+\ex{Inside a long cylinder, $\rho=br$. Find the charge in a length $L$ out to radius $R$.}{
+dV=2\pi rL\,dr & A thin tube\\
+Q=2\pi bL\int_0^Rr^2dr=\frac23\pi bLR^3 & }
+
+\skill{Three integrals you will meet again}
+\ex{Find $\displaystyle\int_a^b\frac{dx}{x}$ and $\displaystyle\int_a^\infty\frac{dx}{x^2}$.}{
+\ln b-\ln a=\ln\frac ba & \emph{Known.} This one comes from long wires and cylinders.\\
+\left[-\frac1x\right]_a^\infty=\frac1a & This one comes from points and spheres.\\
+b=a:\ \ln1=0 & \ck No distance, no sum}
+\ex{Find $\displaystyle\int_0^R\frac{x\,dx}{(x^2+a^2)^{3/2}}$.}{
+u=x^2+a^2,\ du=2x\,dx & Substitute. The top is half of $du$.\\
+\frac12\int u^{-3/2}du=-u^{-1/2} & \\
+=\frac1a-\frac{1}{\sqrt{R^2+a^2}} & Put in the limits.\\
+R\to\infty:\ \frac1a & \ck}
+
+\skill{Line and surface integrals}
+\fx{A field $\V E=4.0\,\ih$ (N/C) is uniform. Find $\int\V E\cdot d\V\ell$ from the origin to $(3,2)$ m, and through a flat area of 0.50~m\textsuperscript{2} whose normal makes $60^\circ$ with $\V E$.}{
+\V E\cdot d\V\ell=4.0\,dx & \lw Only the part along the field counts.\\
+4.0(3)=12\un{N\,m/C} & \nm The path does not matter here.\\
+\V E\cdot\V A=EA\cos60^\circ & The angle is between $\V E$ and the \emph{normal}.\\
+=4.0(0.50)(0.50)=1.0\un{N\,m^2/C} & \\
+90^\circ:\ 0 & \ck The field slides along the surface.}{\begin{tikzpicture}[scale=.8]\foreach\y in{0,.5,1,1.5,2}\draw[vv](0,\y)--(3.4,\y);\begin{scope}[shift={(1.8,1)},rotate=60]\draw[ln,fill=tint,fill opacity=.8](-.1,-1)rectangle(.1,1);\draw[F](0,0)--(1.3,0)node[lb,above]{normal};\end{scope}\node[lb] at (3.7,1){$\V E$};\end{tikzpicture}}
+%! 12 ~ 12; 1.0 ~ 4*.5*cos(pi/3)
+\ex{A field points straight out from a center, $E=\frac Cr$. Find $\int\V E\cdot d\V r$ from $a$ to $b$, and $\oint\V E\cdot d\V A$ over the side of a cylinder of radius $r$ and length $L$.}{
+\int_a^b\frac Cr\,dr=C\ln\frac ba & Along the field\\
+E\cdot2\pi rL=2\pi CL & $E$ is the same all over the side, so it comes out of the integral.}
+
+\skill{Derivatives and rates}
+\ex{A potential is $V=3x^2y$ (volts, meters). Find $-\frac{\partial V}{\partial x}$ at $(1,2)$.}{
+-\frac{\partial V}{\partial x}=-6xy & Hold $y$ still.\\
+=-12\un{V/m} & This will be $E_x$.}
+\ex{(Exam style) Solve $\emf-R\frac{dq}{dt}-\frac qC=0$ with $q=0$ at $t=0$.}{
+\frac{dq}{C\emf-q}=\frac{dt}{RC} & Separate, as for a falling object with drag.\\
+-\ln\frac{C\emf-q}{C\emf}=\frac{t}{RC} & Integrate from 0.\\
+q=C\emf\left(1-e^{-t/RC}\right) & \\
+t\to\infty:\ q=C\emf & \ck Then $\frac{dq}{dt}=0$. It agrees with the equation.}
+
+\world{A lightning rod in Lagos}{cloud-with-rain}{The current in a flash falls as $I=I_0e^{-t/\tau}$ with $I_0=30$~kA and $\tau=50$ microseconds. Find the charge that flows.}{$q=\int_0^\infty I\,dt=I_0\tau=(3.0\ten4)(5.0\ten{-5})=1.5$ C.}
+%! 1.5 ~ 3e4*5e-5
+\storynote{Michael Faraday of England drew fields as lines in space and used almost no equations. In the 1860s James Clerk Maxwell of Scotland turned these pictures into calculus.}{Phone and radio engineers let computers add up millions of small pieces, in the same way.}
+
+\begin{practice}
+\pr{A 3.0~m rod has a uniform $\lambda=2.0$ $\mu$C/m. Find its charge.}{6.0 $\mu$C}
+\pr{A rod from $x=0$ to 2~m has $\lambda=3x^2$ ($\mu$C/m). Find its charge.}{8.0 $\mu$C}
+\pr{A disk of radius 0.10~m has a uniform $\sigma=5.0$ $\mu$C/m\textsuperscript{2}. Find its charge.}{0.16 $\mu$C}
+\pr{A ball of radius $R$ has $\rho=br$. Find its total charge.}{$\pi bR^4$}
+\pr{Find $\displaystyle\int_1^4\frac{dx}{x}$.}{1.39}
+\pr{Find $\displaystyle\int_2^\infty\frac{8}{x^2}dx$.}{4}
+\pr{Find $\displaystyle\int_0^3\frac{x\,dx}{(x^2+16)^{3/2}}$.}{0.050}
+\pr{$V=5x-2x^2$ (V, m). Find $-\frac{dV}{dx}$ at $x=2$ m.}{3~V/m}
+\pr{A current is $I=6t$ (A). Find the charge that flows from 0 to 2.0~s.}{12~C}
+\pr{A charge is $q=4e^{-2t}$ (C). Find $\frac{dq}{dt}$ at $t=0$.}{$-8$ A}
+\pr{$\V E=5\,\kh$ (N/C) goes through a flat area of 2.0~m\textsuperscript{2} in the $xy$ plane. Find $\int\V E\cdot d\V A$.}{10~N\,m\textsuperscript{2}/C}
+%! 6.0 ~ 6; 8.0 ~ 8; 0.16 ~ 5*pi*.01; 1.39 ~ log(4); 4 ~ 4; 0.050 ~ .25-.2; 3 ~ 3; 12 ~ 12; -8 ~ -8; 10 ~ 10
+\pr{For a sphere, the best element $dV$ is \opts{$4\pi r^2dr$}{$\frac43\pi r^3dr$}{$2\pi r\,dr$}{$\pi r^2dr$}}{A. Area of a shell times its thickness.}
+\pr{The unit of $\int\lambda\,dx$ is \opts{N/C}{C/m\textsuperscript{2}}{C}{C/m}}{C}
+\pr{$\int\V E\cdot d\V\ell$ is zero along a path that is \opts{straight}{at a right angle to $\V E$ everywhere}{very long}{parallel to $\V E$}}{B}
+\pr{$\int_a^{2a}\frac{dr}{r}$ equals \opts{$\ln a$}{$2a$}{$\frac{1}{2a}$}{$\ln2$}}{D}
+\pr{A disk has $\sigma=\sigma_0\frac{r^2}{R^2}$. Its charge is \opts{$\frac12\pi\sigma_0R^2$}{$\pi\sigma_0R^2$}{$\frac13\pi\sigma_0R^2$}{$\frac23\pi\sigma_0R^2$}}{A. $\frac{2\pi\sigma_0}{R^2}\cdot\frac{R^4}{4}$.}
+\pr{$q=Q(1-e^{-t/\tau})$. The rate $\frac{dq}{dt}$ at $t=0$ is \opts{$Q$}{$\frac Q\tau$}{$Q\tau$}{0}}{B}
+\pr{In $\oint\V B\cdot d\V\ell$ the circle on the integral sign means \opts{the path is a circle}{the answer is 0}{the path is closed}{$\V B$ is constant}}{C. It may have any shape.}
+\pr{A uniform rod has charge $Q$ and length $L$. The charge of a piece $dx$ is \opts{$Q\,dx$}{$QL\,dx$}{$\frac{Q}{dx}$}{$\frac QL\,dx$}}{D}
+\pr{Far away, $\frac{1}{\sqrt{x^2+R^2}}$ (with $x\gg R$) is close to \opts{$\frac1x$}{$\frac{1}{x^2}$}{0 for every $x$}{$\frac1R$}}{A}
+\end{practice}

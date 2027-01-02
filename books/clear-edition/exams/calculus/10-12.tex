@@ -1,0 +1,67 @@
+\input{exams/calculus/tools}\topic{10.12}{New Series from Known Series}
+
+\begin{definitions}
+\defn{Put something in place of $x$}{If $f(x)=\sm[0]c_nx^n$, then $f(kx^m)=\sm[0]c_n(kx^m)^n$, where the new input is in the old interval.\Tall}{}
+\defn{Differentiate and integrate}{Inside the radius you may differentiate and integrate a power series \textbf{term by term}. $R$ stays the same. The end points can change.}{}
+\end{definitions}
+
+\key{Do not take many derivatives. Start from $e^x$, $\sin x$, $\cos x$ or $\dfrac1{1-x}$ and substitute, multiply, differentiate or integrate.}
+
+\skill{Substitute and multiply}
+\ex{Find the Maclaurin series of $e^{-x^2}$.}{
+e^u=1+u+\fr{u^2}{2!}+\cdots & The known series \\
+u=-x^2:\ 1-x^2+\fr{x^4}{2!}-\fr{x^6}{3!}+\cdots & Put $-x^2$ in place of $u$. \\
+\sm[0]\fr{(-1)^nx^{2n}}{n!} & }
+\ex{Find the series and the interval of $\dfrac1{1+4x}$.\tall}{
+\fr1{1-(-4x)}=\sm[0](-4x)^n & $u=-4x$ in $\frac1{1-u}$ \\
+|4x|<1:\ -\fr14<x<\fr14 & }
+\ex{Find the first three nonzero terms of $x^2\sin x$.}{
+x^2\left(x-\fr{x^3}{3!}+\fr{x^5}{5!}\right)=x^3-\fr{x^5}6+\fr{x^7}{120} & Multiply each term.}
+
+\skill{Differentiate and integrate}
+\ex{Find a series for $\ln(1+x)$.}{
+\fr1{1+x}=1-x+x^2-\cdots & For $|x|<1$ \\
+\ln(1+x)=C+x-\fr{x^2}2+\fr{x^3}3-\cdots & Integrate each term. $\ln1=0$, so $C=0$. \\
+\sm\fr{(-1)^{n+1}x^n}n & At $x=1$ it converges too: $\ln2=1-\frac12+\frac13-\cdots$}
+\ex{Find a series for $\dfrac1{(1-x)^2}$.\tall}{
+\Ddx\left(\fr1{1-x}\right)=\Ddx(1+x+x^2+x^3+\cdots) &  \\
+=1+2x+3x^2+\cdots=\sm nx^{n-1} & }
+
+\skill{Use the series}
+\exfig{Estimate $\dint_0^1e^{-x^2}\,dx$ with four terms. Give an error bound.\tall}{
+x-\fr{x^3}3+\fr{x^5}{10}-\fr{x^7}{42}\Bigv _0^1 & Integrate Example 1. \\
+=1-\fr13+\fr1{10}-\fr1{42}\approx0.743 &  \\
+\text{error}\le\fr1{9\cdot4!}=\fr1{216} & The first term left out of an alternating series}{\gr[xtick={-1,1},ytick={1}]{-2.2}{2.3}{-.25}{1.35}{\under{0:1}{exp(-x^2)}\addplot{exp(-x^2)};}}
+\ex{Find $\lm x0\dfrac{1-\cos x}{x^2}$ with a series.\tall}{
+\fr{1-\left(1-\frac{x^2}2+\frac{x^4}{24}-\cdots\right)}{x^2}=\fr12-\fr{x^2}{24}+\cdots &  \\
+\to\fr12 & }
+\ex{(Exam style) $f(x)=\sm[0]\dfrac{(-1)^nx^{2n+1}}{2n+1}$. Write $f'(x)$ as a rational function. Which function is $f$?\tall}{
+f'(x)=\sm[0](-1)^nx^{2n}=\fr1{1+x^2} & Geometric with $r=-x^2$ \\
+f(0)=0:\ f(x)=\arctan x & }
+\say{Start with the known series: ``$e^u=\sum\frac{u^n}{n!}$ with $u=-x^2$''. Do not forget $C$ when you integrate: put $x=0$.}
+\world{The length of a pendulum swing}{stopwatch}{For small angles $\sin x\approx x-\frac{x^3}6$. How wrong is $\sin x\approx x$ at $x=0.2$?}{About $\dfrac{0.2^3}6\approx0.0013$, less than 1\% of 0.2.}
+\storynote{In the 1660s Isaac Newton found series for many functions by such steps. He used the series for $\ln(1+x)$ to compute logarithms to more than 50 decimal places by hand.}{The area under $e^{-x^2}$, used all over statistics, is computed from a series.}
+
+\begin{practice}
+\pr{Find the first three nonzero terms: $\cos2x$}{$1-2x^2+\frac23x^4$}
+\pr{Find the first three nonzero terms: $e^{3x}$}{$1+3x+\frac92x^2$}
+\pr{Find the first three nonzero terms: $x\,e^{x}$}{$x+x^2+\frac{x^3}{2}$}
+\pr{Find the first three nonzero terms: $\sin(x^2)$}{$x^2-\frac{x^6}{6}+\frac{x^{10}}{120}$}
+\pr{Find the first three nonzero terms: $\ln(1-x)$}{$-x-\frac{x^2}{2}-\frac{x^3}{3}$}
+\pr{Find the first three nonzero terms: $\frac{x}{1+x^2}$}{$x-x^3+x^5$}
+\pr{Write $\dfrac{1}{1-x^3}$\tall{} as a power series.}{$\sm[0]x^{3n}$}
+\pr{Write $\dfrac{2}{1-5x}$\tall{} as a power series. Give the radius.}{$\sm[0]2\cdot5^nx^n$, $R=\frac15$}
+\pr{Use a series: $\lm{x}{0}\dfrac{\sin x-x}{x^3}$\tall{}.}{$- \frac{1}{6}$}
+\pr{Use a series: $\lm{x}{0}\dfrac{e^x-1-x}{x^2}$\tall{}.}{$\frac{1}{2}$}
+\pr{Estimate $\dint_0^1\sin(x^2)\,dx$\tall{} with two terms.}{$\frac{13}{42}$}
+\pr{$f(x)=\sm[0]\dfrac{x^{n+1}}{n+1}$\tall{}. Write $f'(x)$ as a rational function.}{$\frac{1}{1-x}$}
+\pr{Differentiate the series of $\sin x$ term by term. Which function do you get?}{$\cos x$}
+\pr{The Maclaurin series of $e^{x^3}$ is \opts{$\sm[0]\dfrac{x^{n+3}}{n!}$}{$\sm[0]\dfrac{x^{3n}}{n!}$}{$\sm[0]\dfrac{3x^n}{n!}$}{$\sm[0]\dfrac{x^{3n}}{(3n)!}$}}{B}
+\pr{The coefficient of $x^4$ in the series of $x\sin x$ is \opts{$\dfrac{1}{24}$}{$-\dfrac{1}{24}$}{$\dfrac16$}{$-\dfrac16$}}{D}
+\pr{$\dint_0^x\dfrac{dt}{1+t^3}$\tall{} has the series \opts{$x-\dfrac{x^4}{4}+\dfrac{x^7}{7}-\cdots$}{$1-x^3+x^6-\cdots$}{$x+\dfrac{x^4}{4}+\dfrac{x^7}{7}+\cdots$}{$x-\dfrac{x^3}{3}+\dfrac{x^5}{5}-\cdots$}}{A}
+\pr{$\sm nx^{n-1}$ for $|x|<1$ is\tall \opts{$\dfrac{x}{(1-x)^2}$}{$\dfrac{1}{1-x}$}{$\dfrac{1}{(1-x)^2}$}{$-\ln(1-x)$}}{C}
+\pr{A power series has $R=6$. The series of its derivative has\tall \opts{$R=5$}{$R=6$}{$R=\infty$}{$R=7$}}{B}
+\pr{The interval of the series of $\dfrac{1}{1+9x^2}$\tall{} at 0 is \opts{$-1<x<1$}{$-\dfrac19<x<\dfrac19$}{$-\dfrac13<x<\dfrac13$}{$-3<x<3$}}{C}
+\pr{$f(x)=\cos(x^2)$. Then $f^{(4)}(0)$ is \opts{$-12$}{$-24$}{$1$}{$-\dfrac12$}}{A}
+\pr{$\lm{x}{0}\dfrac{1-\cos(x^2)}{x^4}=$\tall{} \opts{$\dfrac{1}{24}$}{$0$}{$1$}{$\dfrac{1}{2}$}}{D}
+\end{practice}

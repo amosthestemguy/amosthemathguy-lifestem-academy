@@ -1,0 +1,15 @@
+from _c567 import *
+def ln(m,p): return line(m,p[1]-m*p[0])      # y=mx+c through p
+def two(p,q): return ln(lin(p,q),p)
+Y=lambda e:expand(solve(e,y)[0]); G=lambda e:diff(Y(e),x)
+E(1,2,-4,(solve(2*x-4)[0],0));e=2*x+3*y-12;E(2,G(e),Y(e).subs(x,0),(solve(e.subs(y,0))[0],0));E(3,G(5*x-2*y-8))
+E(4,ln(3,(1,4)));E(5,r'y=\frac{1}{2}x+3','x-2y+6=0');assert Y(x-2*y+6)==expand(Rational(1,2)*(x+4)+1);E(6,two((2,1),(4,7)));E(7,two((-2,7),(2,-1)));E(8,'x=3','y=5')
+E(9,ln(2,(0,-3)));assert Y(x+2*y-5)==expand(-Rational(1,2)*(x-1)+2);E(10,'x+2y=5');assert G(3*x+4*y-8)*G(4*x-3*y-6)==-1;E(11,'perpendicular')
+def pb(p,q): return expand(-1/lin(p,q)*(x-mid(p,q)[0])+mid(p,q)[1])
+assert pb((2,1),(6,5))==7-x;E(12,mid((2,1),(6,5)),'x+y=7')
+m=lin((4,1900),(10,3700));W(m,1900-4*m,ln(m,(4,1900)))
+P(1,5,-2);P(2,ln(-1,(0,4)));P(3,G(3*x-y-7));P(4,G(4*x+5*y-20),Y(4*x+5*y-20).subs(x,0));P(5,(solve(2*x-8)[0],0));P(6,ln(4,(2,3)));P(7,ln(-2,(2,-2)))
+assert expand(Rational(1,3)*(x-6)+1)==x/3-1;P(8,r'\frac{1}{3}x-1');P(9,two((0,2),(3,8)));P(10,two((4,1),(1,4)));P(11,'x=-3');P(12,ln(3,(1,5)));assert expand(Rational(1,2)*(x-4)+1)==x/2-1;P(13,r'\frac{1}{2}x-1')
+assert G(6*x-2*y-5)==3;P(14,'parallel');P(15,-1/G(x-4*y-9));P(16,(0,expand(2*(x+1)-5).subs(x,0)));assert pb((1,2),(5,10))==Y(x+2*y-15);P(17,'x+2y=15')
+K=solve(6+3*k-12)[0];P(18,f'k={K}',G(3*x+K*y-12),solve(3*x-12)[0])
+done()

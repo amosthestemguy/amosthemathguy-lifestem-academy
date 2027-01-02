@@ -1,0 +1,65 @@
+\input{exams/calculus/tools}\topic{6.5}{The Fundamental Theorem: Derivative of an Integral}
+
+\begin{definitions}
+\defn{Fundamental Theorem of Calculus (derivative form)}{If $f$ is continuous, then $\Ddx\dint_a^xf(t)\,dt=f(x)$.}{}
+\defn{Dummy variable}{The letter $t$ inside the integral. It disappears. The answer depends on $x$.}{}
+\end{definitions}
+
+\key{The rate at which the area grows is the height at the edge. If the upper limit is a function $u(x)$, use the Chain Rule: $\Ddx\dint_a^{u(x)}f(t)\,dt=f\big(u(x)\big)\cdot u'(x)$.}
+
+\skill{The upper limit is $x$}
+\exfig{Find $\Ddx\dint_1^x\sqrt{1+t^3}\,dt$.\tall}{
+\sqrt{1+x^3} & Put $x$ in the place of $t$. The number 1 at the bottom does not matter. \\
+\text{why?} & If the edge moves right by a tiny $dx$, the new strip has height $f(x)$ and width $dx$. So the area grows by $f(x)\,dx$.}{\gr[xtick={1,2.4},xticklabels={1,$x$},ytick=\empty]{-.4}{3.4}{-.9}{5.6}{\under{1:2.4}{sqrt(1+x^3)}\under[orange]{2.4:2.6}{sqrt(1+x^3)}\addplot[domain=-.4:3.4]{sqrt(1+x^3)};\lab[orange,anchor=west]{2.62,1}{$f(x)\,dx$}}}
+\ex{$F(x)=\dint_0^x\dfrac{t}{t^2+1}\,dt$. Find $F'(2)$ and $F(0)$.\tall}{
+F'(x)=\fr{x}{x^2+1},\quad F'(2)=\fr25 &  \\
+F(0)=\dint_0^0\fr{t}{t^2+1}\,dt=0 & No width}
+\ex{Find $\Ddx\dint_x^5\cos(t^2)\,dt$.\tall}{
+-\dint_5^x\cos(t^2)\,dt & Bring $x$ to the top: the sign changes. \\
+-\cos(x^2) & }
+
+\skill{The upper limit is a function}
+\ex{Find $\Ddx\dint_0^{x^2}\sin t\,dt$.\tall}{
+\sin(x^2)\cdot2x & $u=x^2$. Put $u$ in for $t$, then multiply by $u'=2x$.}
+\ex{Find $\Ddx\dint_2^{3x}e^{t^2}\,dt$.\tall}{
+e^{9x^2}\cdot3 & $(3x)^2=9x^2$ and $(3x)'=3$}
+\ex{Find $\Ddx\dint_{\sin x}^{4}\sqrt t\,dt$ for $0<x<\pi$.\tall}{
+-\sqrt{\sin x}\cdot\cos x & Reverse, then Chain Rule}
+\ex{Find $\Ddx\dint_{x}^{x^2}\dfrac1{1+t^4}\,dt$.\tall}{
+\dint_0^{x^2}\fr{1}{1+t^4}\,dt-\dint_0^x\fr1{1+t^4}\,dt & Split at 0. \\
+\fr{2x}{1+x^8}-\fr{1}{1+x^4} & }
+
+\skill{Second derivatives and tangent lines}
+\ex{$g(x)=\dint_0^x\ln(t^2+4)\,dt$. Find $g''(1)$.\tall}{
+g'(x)=\ln(x^2+4) &  \\
+g''(x)=\fr{2x}{x^2+4},\ g''(1)=\fr25 & }
+\ex{(Exam style) $h(x)=3+\dint_1^xf(t)\,dt$\tall{} and $f(1)=-2$. Find the tangent line to $h$ at $x=1$.}{
+h(1)=3+0=3 & Point \\
+h'(1)=f(1)=-2 & Slope \\
+y=3-2(x-1) & }
+\world{A bathtub}{bucket}{Water flows in at $r(t)=6-0.5t$ gallons per minute. $V(x)=\dint_0^xr(t)\,dt$. How fast is $V$ growing at $x=4$?}{$V'(4)=r(4)=6-2=4$ gallons per minute. No integral has to be computed.}
+\storynote{Isaac Barrow, Newton's teacher in Cambridge, showed by geometry in 1670 that tangents and areas are opposite problems. Newton and Leibniz made this the center of calculus.}{A car's odometer is the integral of its speedometer. The speedometer is the derivative of its odometer.}
+
+\begin{practice}
+\pr{Find $\Ddx\dint_0^x(t^2+1)^5\,dt$\tall{}.}{$(x^2+1)^5$}
+\pr{Find $\Ddx\dint_{-3}^x\sin(t^3)\,dt$\tall{}.}{$\sin(x^3)$}
+\pr{Find $\Ddx\dint_x^2\sqrt{t^4+1}\,dt$\tall{}.}{$-\sqrt{x^4+1}$}
+\pr{Find $\Ddx\dint_1^{x^3}\ln t\,dt$\tall{} for $x>0$.}{$9x^2\ln x$}
+\pr{Find $\Ddx\dint_0^{5x}\cos(t^2)\,dt$\tall{}.}{$5\cos(25x^2)$}
+\pr{Find $\Ddx\dint_0^{e^x}\dfrac{1}{1+t^3}\,dt$\tall{}.}{$\frac{e^x}{1+e^{3x}}$}
+\pr{Find $\Ddx\dint_{x^2}^{1}e^{-t}\,dt$\tall{}.}{$-2xe^{-x^2}$}
+\pr{Find $\Ddx\dint_{x}^{2x}\sin(t^2)\,dt$\tall{}.}{$2\sin(4x^2)-\sin(x^2)$}
+\pr{$F(x)=\dint_2^x\sqrt{t^2+5}\,dt$\tall{}. Find $F(2)$, $F'(2)$ and $F''(2)$.}{0, 3 and $\frac23$}
+\pr{$G(x)=\dint_0^{x^2}f(t)\,dt$\tall{} and $f(9)=5$. Find $G'(3)$.}{$30$}
+\pr{Find the tangent line to $h(x)=4+\dint_0^xe^{t^2}\,dt$\tall{} at $x=0$.}{$y=4+x$}
+\pr{$\dint_0^xf(t)\,dt=x^3+2x$\tall{}. Find $f(2)$.}{$14$}
+\pr{$F(x)=\dint_0^x(t^2-4t)\,dt$\tall{}. Where is $F$ decreasing?}{$0<x<4$}
+\pr{$\Ddx\dint_3^x\dfrac{1}{1+t^5}\,dt$\tall{} is \opts{$\dfrac{1}{1+x^5}$}{$\dfrac{-5x^4}{(1+x^5)^2}$}{$\dfrac{1}{1+x^5}-\dfrac{1}{244}$}{$\ln(1+x^5)$}}{A}
+\pr{$F(x)=\dint_0^{2x}\sqrt{1+t^2}\,dt$\tall{}. Then $F'(x)$ is \opts{$\sqrt{1+4x^2}$}{$2\sqrt{1+x^2}$}{$\sqrt{1+x^2}$}{$2\sqrt{1+4x^2}$}}{D}
+\pr{$\Ddx\dint_x^0\sec^2t\,dt$\tall{} is \opts{$\tan x$}{$-\tan x$}{$-\sec^2x$}{$\sec^2x$}}{C}
+\pr{$g(x)=\dint_1^xf(t)\,dt$\tall{}. Then $g''(x)$ is \opts{$f'(x)-f'(1)$}{$f'(x)$}{$f(x)$}{$f''(x)$}}{B}
+\pr{$F(x)=\dint_0^x\cos(\pi t)\,dt$\tall{}. Then $F'(1)$ is \opts{$-\pi$}{$1$}{$0$}{$-1$}}{D}
+\pr{$h(x)=\dint_0^{x^2}f(t)\,dt$\tall{}. Which is true? \opts{$h'(2)=2f(4)$}{$h'(2)=4f(4)$}{$h'(2)=f(4)$}{$h'(2)=4f(2)$}}{B}
+\pr{$\lm x0\dfrac1x\dint_0^x\sqrt{4+t}\,dt$\Tall{} is \opts{$2$}{$0$}{$\dfrac14$}{$4$}}{A. L'Hospital: $\frac{\sqrt{4+x}}{1}$}
+\pr{\nofigure $F(x)=\dint_a^xf(t)\,dt$\tall{}, with $f$ positive and decreasing. Then $F$ is \optl{increasing and concave up}{decreasing and concave up}{increasing and concave down}{decreasing and concave down}}{C}
+\end{practice}

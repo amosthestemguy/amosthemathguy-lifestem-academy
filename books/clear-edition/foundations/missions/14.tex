@@ -1,0 +1,29 @@
+\providecommand{\tal}[2]{\begin{tikzpicture}[baseline=1pt,line width=.8pt,line cap=round,navy]\ifnum#1>0 \foreach \b in{1,...,#1}{\foreach \i in{1,...,4}\draw(\b*.62+\i*.1,0)--+(0,.3);\draw(\b*.62+.02,.03)--+(.46,.24);}\fi\ifnum#2>0 \foreach \i in{1,...,#2}\draw(#1*.62+.62+\i*.1,0)--+(0,.3);\fi\end{tikzpicture}}
+\mission{The Great Wildlife Count}{lion}{You are a ranger for a day. At sunrise your team sits quietly near the water and tallies every animal that comes to drink. Then the numbers tell you their story.}
+
+\begin{facts}
+\begin{minipage}[c]{.47\linewidth}\raggedright Yankari Game Reserve is in Bauchi State, Nigeria. Elephants, baboons, waterbuck, warthogs, buffalo and lions live there.\\[4pt]Scientists count wild animals to learn if a herd is growing or needs help.\\[4pt]{\small\color{side}The counts on this page are invented for the mission.}\end{minipage}\hfill
+\begin{minipage}[c]{.5\linewidth}\centering\renewcommand{\arraystretch}{1.25}\begin{tabular}{|l|l|c|}\hline\textbf{Animal}&\textbf{Tally}&\textbf{Frequency}\\\hline
+Elephant&\tal{3}{0}&15\\\hline Baboon&\tal{4}{4}&24\\\hline Waterbuck&\tal{2}{2}&12\\\hline Warthog&\tal{1}{4}&9\\\hline\textbf{Total}&&\textbf{60}\\\hline\end{tabular}\end{minipage}
+\end{facts}
+
+\begin{center}\begin{tikzpicture}[x=1cm,y=.11cm,font=\scriptsize]\foreach \y in{0,5,...,25}{\draw[rulec](0,\y)--(8.4,\y);\node[left]at(0,\y){\y};}
+\foreach \x/\h/\l in{.6/15/Elephant,2.6/24/Baboon,4.6/12/Waterbuck,6.6/9/Warthog}{\draw[fill=side,draw=navy](\x,0)rectangle+(1.2,\h);\node[below]at(\x+.6,0){\l};}
+\draw[navy](0,27)--(0,0)--(8.4,0);\node[rotate=90]at(-.85,12.5){Number seen};\end{tikzpicture}\end{center}
+
+\ex{What percent of the animals were baboons?}{
+\rule{0pt}{20pt}\frac{24}{60}=\frac{40}{100}=40\% & Baboons over the total}
+\ex{In a pictogram, one picture stands for 6 animals. How many pictures show the elephants?}{
+15\div 6=2\tfrac12\text{ pictures} & Divide by the key.}
+
+\begin{practice}[1]
+\pr{How many more baboons than warthogs came to drink?}{15}
+\pr{One animal in the table is picked at random. Find the probability that it is an elephant. Find the probability that it is not a waterbuck.}{$\frac14$; $\frac45$}
+\pr{You draw a pie chart of the count. What angle do the warthogs get?}{$54\degree$}
+\pr{The elephants came in 5 groups. There was 1 group of 2, there were 3 groups of 3, and there was 1 group of 4. Find the mode and the mean size of a group.}{Mode 3; mean 3 elephants}
+\pr{The team counts on five mornings: 60, 58, 63, 8 and 61 animals. One morning was foggy. Which count is the outlier? Find the mean and the median of all five. Which one describes a usual morning better?}{8; mean 50; median 60; the median}
+\pr{The park has 30 rangers. 18 can drive the truck, 16 can give first aid, and 6 are new and can do neither yet. How many can do both?}{10}
+\pr{Elephants came to the water on 40 of the last 50 mornings. Estimate the probability that they come tomorrow. On about how many of the next 30 mornings will they come?}{0.8; 24 mornings}
+\pr{On any morning, the probability of seeing elephants is 0.8 and the probability of seeing a lion is 0.1. The two are independent. Find the probability of seeing both on one morning.}{0.08}
+\pr{In a fair sample of 40 baboons, 14 are young. The whole park has about 800 baboons. Estimate how many are young.}{About 280}
+\end{practice}

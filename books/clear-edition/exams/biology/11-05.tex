@@ -1,0 +1,81 @@
+\input{exams/biology/bio}
+\topic{11.5}{Biomes and Islands}
+
+\begin{definitions}
+\defn{Biome}{A large region with a certain climate and certain plants.}{}
+\defn{Climate}{The usual weather over many years, mostly heat and rain.}{}
+\defn{Abiotic factor}{A nonliving part of a place, such as light, water or salt. A \emph{biotic} factor is living.}{}
+\defn{Island biogeography}{The study of how many species an island holds. An ``island'' can be any patch, such as a park among farms.}{}
+\end{definitions}
+
+\key{Heat and rain decide the biome. Large islands near land have the most species. Small islands far away have the fewest.}
+
+\skill{Land biomes}
+\bfig[.5]{Use the graph. Which biome has 25\,\textdegree C and 300 cm of rain? And $-5$\,\textdegree C and 20 cm?}{
+Tropical rain forest & Go to 25 across and 300 up.\\
+Tundra & Cold and dry\\
+Little rain gives desert or grassland at any heat. & Desert means dry, not hot.}{\begin{tikzpicture}[scale=.88]
+\draw[thick,navy,->](0,0)--(5.4,0);\draw[thick,navy,->](0,0)--(0,4.4);\foreach \x/\t in {0/-10,1.25/0,2.5/10,3.75/20,5/30}\node[lb] at (\x,-.22){$\t$};\foreach \y/\t in {1/100,2/200,3/300,4/400}\node[lb,left] at (-.03,\y){\t};\node[lb] at (2.6,-.62){mean heat (\textdegree C)};\node[lb,rotate=90] at (-.95,2){rain (cm a year)};
+\draw[thick,navy,fill=c2!18](0,0)--(1.1,0)--(1.1,.6)--(0,.25)--cycle;\draw[thick,navy,fill=c6!25](1.1,.25)--(2.05,.35)--(2.05,1.3)--(1.1,.6)--cycle;\draw[thick,navy,fill=c6!40](2.05,.75)--(3.55,1.05)--(3.55,2.7)--(2.05,1.3)--cycle;\draw[thick,navy,fill=c7!30](2.05,.35)--(3.55,.5)--(3.55,1.05)--(2.05,.75)--cycle;\draw[thick,navy,fill=c0!35](1.1,0)--(5,0)--(5,.4)--(3.55,.5)--(1.1,.25)--cycle;\draw[thick,navy,fill=c7!55](3.55,.5)--(5,.4)--(5,1.6)--(3.55,1.35)--cycle;\draw[thick,navy,fill=c6!65](3.55,1.35)--(5,1.6)--(5,4.2)--(3.55,2.7)--cycle;
+\node[font=\tiny] at (.55,.17){tundra};\node[font=\tiny] at (1.57,.6){taiga};\node[font=\tiny,align=center] at (2.9,1.45){temperate\\forest};\node[font=\tiny] at (2.8,.65){grassland};\node[font=\tiny] at (3.3,.22){desert};\node[font=\tiny] at (4.3,.95){savanna};\node[font=\tiny,align=center] at (4.35,2.35){tropical\\forest};\end{tikzpicture}}
+\bx{Match: tundra, taiga, savanna, desert, temperate forest, tropical rain forest. Clues: (a)~frozen soil, no trees, (b)~conifers, long winter, (c)~grass, few trees, wet and dry seasons, (d)~leaves fall in autumn, (e)~most species, poor soil, (f)~under 25 cm of rain.}{
+(a) Tundra. (b) Taiga. (c) Savanna. & The frozen soil is \emph{permafrost}.\\
+(d) Temperate forest. (e) Tropical rain forest. (f) Desert. & In the rain forest the nutrients are in the living things, not in the soil.}
+\bx{Give one adaptation for each: a cactus, a spruce, an arctic fox.}{
+Cactus: spines for leaves, thick stem, opens stomata at night & It saves water.\\
+Spruce: needles with wax, cone shape & Snow slides off.\\
+Arctic fox: small ears, thick fur & Little heat is lost.}
+\bx{Why does it rain on one side of a mountain chain and not on the other?}{
+Wet air rises, cools and drops its rain. & Cool air holds less water.\\
+On the far side dry air sinks and warms. & A \emph{rain shadow}, often a desert}
+
+\skill{Water biomes}
+\bx{Name the place: (a)~fresh and salt water mix at a river mouth, (b)~between high and low tide, (c)~clear, warm, shallow sea with tiny animals that hold algae, (d)~the dark deep sea.}{
+(a) Estuary & Very productive. Many young fish grow here.\\
+(b) Intertidal zone & Waves, sun and salt\\
+(c) Coral reef & When the water gets too warm, corals lose their algae (\emph{bleaching}).\\
+(d) Deep (aphotic) zone & Food falls from above, or comes from vents.}
+
+\skill{Islands}
+\bfig[.48]{The curves show new species arriving and species dying out. Where is the balance?}{
+More species there: fewer new kinds arrive & \\
+More species there: more die out & \\
+Where the lines cross: the number stays & Species still come and go. Only the number is steady.\\
+Near land: more arrive. Large: fewer die out & Both move the balance to the right.}{\begin{tikzpicture}\begin{axis}[bio,width=6.8cm,height=4.8cm,xmin=0,xmax=100,ymin=0,ymax=105,xlabel={species on the island},ylabel={rate},xtick={0,25,50,75,100},ytick=\empty,clip=false]\addplot[very thick,orange,domain=0:100,samples=60]{100*exp(-.022*x)-10};\addplot[very thick,c4,domain=0:100,samples=60]{8*exp(.024*x)-7};\addplot[dashed,navy]coordinates{(50.4,0)(50.4,22)};\addplot[only marks,mark=*,mark size=1.8pt,navy]coordinates{(50.4,22.4)};\node[lb,anchor=west] at (axis cs:12,78){arriving};\node[lb,anchor=east,text=c4] at (axis cs:90,72){dying out};\end{axis}\end{tikzpicture}}
+\bx{Four islands: P large and near, Q small and near, R large and far, S small and far. Which has the most species, and which the fewest?}{
+Most: P. Fewest: S & Large: more food and kinds of places. Near: more arrivals}
+\bx{A road cuts a forest park into two halves. What does this do to its species?}{
+Two small ``islands'' hold fewer species than one large one. & Fragmentation\\
+A bridge of trees over the road helps. & A \emph{corridor} brings back movement and gene flow.}
+\bx{A rule for birds in one island group says that 10 times the area gives 2 times the species. An island of 10 km$^2$ has 20 species. Estimate for 1000 km$^2$.}{
+$10\to100\to1000$: two steps of 10 times & \\
+$20\times2\times2=80$ species & }
+\bx{(Exam style) Scientists removed all insects from tiny mangrove islands near Florida. Within a year the number of species was back near the old value, but many of the species were new. What does this support?}{
+The balance of arriving and dying out & The number returned: it is set by size and distance.\\
+Different species, same number & So chance decides \emph{which} species come.}
+
+\world{Krakatau, Indonesia}{palm-tree}{In 1883 a volcano wiped out all life on this island. It lies about 40 km from Java. By 1921 there were 28 kinds of land birds, and by 1934 there were 29. What do these numbers suggest?}{The number rose quickly and then stayed almost the same: arrivals and losses were in balance.}
+\storynote{In 1967 Robert MacArthur and Edward O.\ Wilson published \emph{The Theory of Island Biogeography}. Wilson and Daniel Simberloff then tested it on the mangrove islands.}{Park planners use the theory to choose the size of a reserve and to link reserves.}
+
+\begin{practice}
+\pr{Which biome has permafrost?}{tundra}
+\pr{Which land biome has the most species?}{tropical rain forest}
+\pr{Which biome has cone-bearing trees and long winters?}{taiga}
+\pr{Which biome gets less than about 25 cm of rain a year?}{desert}
+\pr{Where do fresh water and salt water mix?}{in an estuary}
+\pr{Name the two main factors that decide a land biome.}{heat (temperature) and rain}
+\pr{Is soil salt a biotic or an abiotic factor?}{abiotic}
+\pr{Which island has more species: a large or a small one at the same distance?}{the large one}
+\pr{Which island has more species: a near or a far one of the same size?}{the near one}
+\pr{What do we call the dry land behind a mountain chain?}{a rain shadow}
+\pr{Ten times the area gives twice the species. An area of 1 has 6. Estimate for 100.}{24}
+\pr{What strip of land joins two reserves so that animals can move?}{a corridor}
+\pr{A place has 5 cm of rain and a mean of 28\,\textdegree C. It is a \opts{savanna}{taiga}{tundra}{desert}}{D}
+\pr{Rain forest soil is poor because \opts{it is frozen}{there are no decomposers}{nutrients are quickly taken in by living things}{it never rains}}{C}
+\pr{Grassland often stays grassland and does not become forest because of \opts{too much rain}{little rain, fire and grazing}{no sunlight}{frozen soil all year}}{B}
+\pr{A biologist wants to save the most bird species. The best plan is \opts{one large forest near other forests}{a forest cut by roads}{one small forest far away}{ten tiny forests far apart}}{A}
+\pr{At the balance point on an island \opts{arrivals equal losses}{no species arrive}{no species die out}{all species live for ever}}{A}
+\pr{Desert animals are often active at night because then it is \opts{free of all predators}{lighter}{cooler, so they lose less water}{wetter from rain}}{C}
+\pr{Which part of the sea has the most photosynthesis per square meter? \opts{sea under thick ice}{the open sea}{the deep sea floor}{coral reefs and estuaries}}{D}
+\pr{Going up a high mountain is like going \opts{to a rain forest}{toward the poles}{toward the equator}{into the sea}}{B. It gets colder.}
+\end{practice}

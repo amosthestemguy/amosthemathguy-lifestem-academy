@@ -1,0 +1,95 @@
+\input{ss/figs-11-13.tex}\topic{13.9}{Further Calculus (JAMB): Chain, Product and Quotient Rules; Sine and Cosine (Add-On)}
+
+\begin{definitions}
+\defn{Composite function}{A function inside another function, such as $(3x+1)^5$: the inside is $3x+1$, the outside is the fifth power.}{}
+\defn{Radian}{The angle at the centre of a circle when the arc is as long as the radius. $\pi$ radians $=180^\circ$. In calculus, angles are always in radians.}{}
+\end{definitions}
+
+\key{\textbf{Chain:} $\dfrac{dy}{dx}=\dfrac{dy}{du}\times\dfrac{du}{dx}$ \qquad \textbf{Product:} $\dfrac{d}{dx}(uv)=u\dfrac{dv}{dx}+v\dfrac{du}{dx}$\\[5pt]\textbf{Quotient:} $\dfrac{d}{dx}\left(\dfrac uv\right)=\dfrac{v\frac{du}{dx}-u\frac{dv}{dx}}{v^2}$}
+
+\skill{The chain rule}
+\ex{Differentiate $y=(3x+1)^5$.}{
+u=3x+1,\quad y=u^5 & Give the inside a name.\\
+\fr{du}{dx}=3,\quad\fr{dy}{du}=5u^4 & Differentiate each part.\\
+\dydx=5u^4\times 3=15(3x+1)^4 & Multiply. Put $3x+1$ back for $u$.}
+\ex{Differentiate $y=(x^2-4)^3$.}{
+3(x^2-4)^2\times 2x & Outside first, then \textbf{times the derivative of the inside}.\\
+\dydx=6x(x^2-4)^2 & }
+\ex{Differentiate $y=\sqrt{4x+9}$ and find its value at $x=4$.}{
+y=(4x+9)^{\frac12} & \\
+\dydx=\tfrac12(4x+9)^{-\frac12}\times 4=\fr{2}{\sqrt{4x+9}} & \\
+\fr{2}{\sqrt{25}}=\fr25 & $x=4$}
+
+\skill{The product rule}
+\ex{Differentiate $y=x^2(x+5)^3$.}{
+u=x^2,\quad v=(x+5)^3 & Two parts multiplied\\
+\fr{du}{dx}=2x,\quad\fr{dv}{dx}=3(x+5)^2 & \\
+\dydx=3x^2(x+5)^2+2x(x+5)^3 & $u\frac{dv}{dx}+v\frac{du}{dx}$\\
+=x(x+5)^2(3x+2x+10) & Take out the common factor.\\
+=5x(x+5)^2(x+2) & }
+\ex{Differentiate $y=(2x-1)(x^2+3)$.}{
+(2x-1)(2x)+(x^2+3)(2) & $u=2x-1$, $v=x^2+3$\\
+\dydx=6x^2-2x+6 & Expanding the brackets first gives the same answer.}
+
+\skill{The quotient rule}
+\ex{Differentiate $y=\dfrac{x}{x+2}$.\rule[-9pt]{0pt}{24pt}}{
+u=x,\quad v=x+2 & Top is $u$. Bottom is $v$.\\
+\dydx=\fr{(x+2)(1)-x(1)}{(x+2)^2} & $v\frac{du}{dx}$ comes \textbf{first}, then subtract.\\
+=\fr{2}{(x+2)^2} & }
+\ex{Differentiate $y=\dfrac{x^2+1}{2x-3}$.\rule[-9pt]{0pt}{24pt}}{
+\dydx=\fr{(2x-3)(2x)-(x^2+1)(2)}{(2x-3)^2} & \\
+=\fr{2x^2-6x-2}{(2x-3)^2} & }
+
+\skill{Sine and cosine}
+\key{$\dfrac{d}{dx}\sin x=\cos x$ \qquad $\dfrac{d}{dx}\cos x=-\sin x$ \qquad $\dfrac{d}{dx}\sin kx=k\cos kx$ \qquad $\dfrac{d}{dx}\cos kx=-k\sin kx$}
+\exfig{Look at the graph of $y=\sin x$. Why is its gradient $\cos x$?}{
+x=0:\ \text{gradient }1 & and $\cos 0=1$.\\
+x=\tfrac{\pi}{2}:\ \text{gradient }0 & The top is flat, and $\cos\frac{\pi}{2}=0$.\\
+x=\pi:\ \text{gradient }-1 & Going down, and $\cos\pi=-1$. The dashed curve is $\cos x$.}{\begin{tikzpicture}\begin{axis}[ctc,width=5.8cm,axis equal image,axis lines=middle,xmin=-.8,xmax=7,ymin=-1.5,ymax=1.7,xtick={1.5708,3.1416,6.2832},xticklabels={$\frac{\pi}{2}$,$\pi$,$2\pi$},ytick={-1,1},tick label style={font=\tiny},grid=none,samples=81,clip=false]\addplot[navy,thick,domain=0:6.2832]{sin(deg(x))};\addplot[side,thick,dashed,domain=0:6.2832]{cos(deg(x))};\draw[zca,very thick](axis cs:-.6,-.6)--(axis cs:.7,.7)(axis cs:.9,1)--(axis cs:2.25,1)(axis cs:2.5,.6416)--(axis cs:3.8,-.6584);\end{axis}\end{tikzpicture}}
+\ex{Differentiate $y=\sin 3x+4\cos x$.}{
+\sin 3x\to 3\cos 3x & Times the derivative of $3x$\\
+4\cos x\to -4\sin x & Cosine brings a minus sign.\\
+\dydx=3\cos 3x-4\sin x & }
+\ex{Differentiate $y=x\cos x$.}{
+u=x,\quad v=\cos x & Product rule\\
+\dydx=x(-\sin x)+\cos x(1) & \\
+=\cos x-x\sin x & }
+\key{$\displaystyle\int\cos kx\,dx=\frac{\sin kx}{k}+c$ \qquad $\displaystyle\int\sin kx\,dx=-\frac{\cos kx}{k}+c$}
+\ex{Find $\displaystyle\int(6\cos 2x-\sin x)\,dx$.\rule[-9pt]{0pt}{24pt}}{
+\fr{6\sin 2x}{2}-(-\cos x)+c & Divide by the 2.\\
+=3\sin 2x+\cos x+c & Check: the derivative is $6\cos 2x-\sin x$.}
+\exfig{Find the area under $y=\sin x$ from $x=0$ to $x=\pi$.}{
+\int_0^{\pi}\sin x\,dx=\Big[-\cos x\Big]_0^{\pi} & \\
+=-\cos\pi+\cos 0 & Two minus signs make a plus.\\
+=1+1=2 & \\
+2\text{ square units} & Exactly 2}{\begin{tikzpicture}\begin{axis}[ctc,width=5.4cm,axis equal image,axis lines=middle,xmin=-.5,xmax=4,ymin=-.5,ymax=1.6,xtick={1.5708,3.1416},xticklabels={$\frac{\pi}{2}$,$\pi$},ytick={1},tick label style={font=\tiny},grid=none,samples=61]\addplot[draw=none,fill=zca!22,domain=0:3.1416]{sin(deg(x))}\closedcycle;\addplot[navy,thick,domain=-.4:3.5]{sin(deg(x))};\end{axis}\end{tikzpicture}}
+\ex{(JAMB style) If $y=(2x+1)\sin x$, find $\dfrac{dy}{dx}$ at $x=0$.\rule[-9pt]{0pt}{24pt}}{
+\dydx=(2x+1)\cos x+2\sin x & Product rule\\
+(1)(1)+2(0)=1 & $\cos 0=1$, $\sin 0=0$}
+
+\world{Halifax, Canada}{sailboat}{The water in a harbour is $h=3+2\sin\frac{\pi t}{6}$ metres deep, $t$ hours after midnight. How fast is it rising at midnight?}{$\frac{dh}{dt}=2\times\frac{\pi}{6}\cos\frac{\pi t}{6}$. At $t=0$ this is $\frac{\pi}{3}$, about 1.05 metres per hour.}
+\storynote{In 1748 Maria Gaetana Agnesi of Milan published a large textbook in clear Italian. It took the reader from algebra to calculus, with the rules in good order. It was praised in Paris and translated into French and English.}{The chain rule trains the computer programs that recognise speech and pictures. They use it millions of times.}
+
+\begin{practice}
+\zch{\textbf{Differentiate.}}
+\pr{$y=(x+4)^6$}{$6(x+4)^5$}
+\pr{$y=(5x-2)^3$}{$15(5x-2)^2$}
+\pr{$y=(x^2+1)^4$}{$8x(x^2+1)^3$}
+\pr{$y=\sqrt{2x+1}$}{$\frac{1}{\sqrt{2x+1}}$}
+\pr{$y=\dfrac{1}{3x+2}$}{$-\frac{3}{(3x+2)^2}$}
+\pr{$y=x(x+1)^4$}{$(x+1)^3(5x+1)$}
+\pr{$y=(x^2+2)(3x-1)$}{$9x^2-2x+6$}
+\pr{$y=\dfrac{x+1}{x-1}$}{$-\frac{2}{(x-1)^2}$}
+\pr{$y=\dfrac{x^2}{x+3}$}{$\frac{x^2+6x}{(x+3)^2}$}
+\pr{$y=5\sin x-2\cos x$}{$5\cos x+2\sin x$}
+\pr{$y=\cos 4x$}{$-4\sin 4x$}
+\pr{$y=x^2\sin x$}{$x^2\cos x+2x\sin x$}
+\zch{\textbf{Integrate.}}
+\pr{$\displaystyle\int 4\cos x\,dx$}{$4\sin x+c$}
+\pr{$\displaystyle\int\sin 5x\,dx$}{$-\frac{\cos 5x}{5}+c$}
+\pr{$\displaystyle\int_0^{\frac{\pi}{2}}\cos x\,dx$}{1}
+\zch{\textbf{Answer these.}}
+\pr{Find the gradient of $y=(2x-3)^4$ at $x=2$.}{8}
+\pr{(JAMB style) If $y=\sin^2x$, then $\frac{dy}{dx}$ is \opts{$2\sin x$}{$\cos^2x$}{$2\cos x$}{$2\sin x\cos x$}}{D}
+\pr{(JAMB style) The derivative of $\dfrac{\sin x}{x}$ is \opts{$\cos x$}{$\frac{x\cos x-\sin x}{x^2}$}{$\frac{\sin x-x\cos x}{x^2}$}{$\frac{x\cos x+\sin x}{x^2}$}}{B}
+\end{practice}

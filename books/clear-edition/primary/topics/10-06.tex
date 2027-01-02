@@ -1,0 +1,89 @@
+\providecommand{\mqbal}[5][x]{\begin{tikzpicture}[font=\small\itshape]\draw[navy,line width=2pt] (-2.1,0)--(2.1,0);\draw[navy,fill=orange!35] (0,0)--(-.32,-.75)--(.32,-.75)--cycle;\fill[navy] (0,0) circle (.07);\foreach \s/\b/\o in {-1/#2/#3,1/#4/#5}{\pgfmathtruncatemacro{\q}{\o==0?0:(\o-1)/4+1}\pgfmathsetmacro{\w}{\b*.52+(\b*\o>0?.12:0)+\q*.25}\begin{scope}[shift={({\s*1.55-\w/2},.12)}]\draw[navy,thick] ({\w/2-1.3},0)--({\w/2+1.3},0);\draw[navy,thick] ({\w/2},0)--({\w/2},-.12);\ifnum\b>0\foreach \i in {1,...,\b}{\draw[navy,fill=sun!80,rounded corners=2.5pt] ({(\i-1)*.52+.02},.02) rectangle ++(.47,.6);\node at ({(\i-1)*.52+.255},.31) {$#1$};}\fi\ifnum\o>0\foreach \i in {1,...,\o}{\pgfmathtruncatemacro{\c}{(\i-1)/4}\pgfmathtruncatemacro{\r}{mod(\i-1,4)}\draw[navy,thin,fill=sky] ({\w-\q*.25+\c*.25},{\r*.25+.02}) rectangle ++(.22,.22);}\fi\end{scope}}\end{tikzpicture}}
+\providecommand{\mqmach}[4]{\begin{tikzpicture}[font=\small,>=Stealth]\node[draw=navy,circle,fill=sky!60,inner sep=2pt,minimum size=.62cm] (a) at (0,0) {#1};\node[draw=navy,thick,fill=orange!18,rounded corners=2pt,minimum height=.75cm,minimum width=.95cm] (b) at (1.35,0) {#2};\node[draw=navy,thick,fill=orange!18,rounded corners=2pt,minimum height=.75cm,minimum width=.95cm] (c) at (2.8,0) {#3};\node[draw=navy,circle,fill=sun!70,inner sep=2pt,minimum size=.62cm] (d) at (4.15,0) {#4};\draw[navy,thick,->] (a)--(b);\draw[navy,thick,->] (b)--(c);\draw[navy,thick,->] (c)--(d);\end{tikzpicture}}
+\providecommand{\mqrect}[5]{\begin{tikzpicture}[font=\small]\draw[navy,thick,fill=sun!70] (0,0) rectangle (2,1.15) node[midway] {#4};\draw[navy,thick,fill=sky!60] (2,0) rectangle (3.6,1.15) node[midway] {#5};\node[above] at (1,1.15) {#1};\node[above] at (2.8,1.15) {#2};\node[left] at (0,.58) {#3};\end{tikzpicture}}
+\topic{10.6}{Two-Step Equations and Brackets}
+
+\cpa{Hide 4 beans in each of 2 bags. Put both bags and 3 beans on the left. Put 11 beans on the right. Take 3 from each side. Then share.}{\mqbal{2}{3}{0}{11}\par\vspace{3pt}take 3 from both sides\par\vspace{3pt}\mqbal{2}{0}{0}{8}}{$2x+3=11$\par\vspace{8pt}$2x=11-3=8$\par\vspace{8pt}{\large$x=8\div 2=4$}}
+
+\begin{definitions}
+\defn{Two-step equation}{Two things were done to the unknown. In $2x+3$, $x$ was multiplied by 2, and then 3 was added.}{}
+\defn{Expand}{To take away a bracket: $3(x+2)=3x+6$.}{}
+\end{definitions}
+
+\key{Undo in the opposite order. First undo $+$ or $-$. Then undo $\times$ or $\div$. If there is a bracket, expand it first.}
+
+\skill{Two steps}
+\exfig{Solve $2x+5=17$.}{
+2x=17-5 & Take 5 from both sides.\\
+2x=12 & 2 bags hold 12.\\
+x=12\div 2=6 & Divide both sides by 2.\\
+2\times 6+5=17 & Check.}{\mqbal{2}{5}{0}{17}}
+\exfig{Solve $3n+4=16$.}{
+3n=16-4=12 & Take 4 from both sides.\\
+n=12\div 3=4 & Divide both sides by 3.\\
+3\times 4+4=16 & Check.}{\mqbal[n]{3}{4}{0}{16}}
+\ex{Solve $4p-3=21$.}{
+4p=21+3=24 & Undo $-3$: add 3 to both sides.\\
+p=24\div 4=6 & Divide both sides by 4.\\
+4\times 6-3=21 & Check.}
+\exfig{Solve $\dfrac{x}{2}+3=8$.}{
+\rule[-15pt]{0pt}{36pt}\dfrac{x}{2}=8-3=5 & Take 3 from both sides.\\
+x=5\times 2=10 & Multiply both sides by 2.\\
+10\div 2+3=8 & Check.}{\mqmach{$x$}{$\div 2$}{$+3$}{8}\par\vspace{5pt}\mqmach{10}{$\times 2$}{$-3$}{8}\par\vspace{2pt}\small read this row from right to left}
+
+\skill{Brackets}
+\exfig{Solve $3(x+2)=21$.}{
+3x+6=21 & Expand: $3\times x$ and $3\times 2$.\\
+3x=21-6=15 & Take 6 from both sides.\\
+x=15\div 3=5 & Divide both sides by 3.\\
+3\times(5+2)=21 & Check.}{\mqrect{$x$}{2}{3}{$3x$}{6}\par\vspace{2pt}all of it is 21}
+\ex{Solve $4(y-1)=20$.}{
+4y-4=20 & Expand the bracket.\\
+4y=24 & Add 4 to both sides.\\
+y=6 & Check: $4\times(6-1)=20$.}
+\ex{Solve $3(n+1)+2n=23$.}{
+3n+3+2n=23 & Expand.\\
+5n+3=23 & Add the like terms: $3n+2n$.\\
+5n=20 & Take 3 from both sides.\\
+n=4 & Check: $3\times 5+8=23$.}
+
+\skill{Bags on both sides}
+\exfig{Solve $4x=2x+8$.}{
+4x-2x=8 & Take 2 bags from both sides.\\
+2x=8 & 2 bags are left.\\
+x=4 & Divide by 2.\\
+16=8+8 & Check both sides.}{\mqbal{4}{0}{2}{8}}
+\exfig{Solve $3x+2=x+10$.}{
+2x+2=10 & Take 1 bag from both sides.\\
+2x=8 & Take 2 from both sides.\\
+x=4 & Divide by 2.\\
+14=14 & Check: $12+2$ and $4+10$.}{\mqbal{3}{2}{1}{10}\par\vspace{5pt}\mqbal{2}{2}{0}{10}}
+\ex{Solve $4x-3=2x+9$.}{
+2x-3=9 & Take $2x$ from both sides.\\
+2x=12 & Add 3 to both sides.\\
+x=6 & Check: $24-3=21$ and $12+9=21$.}
+\ex{Solve $2(x+5)=3(x-1)$.}{
+2x+10=3x-3 & Expand both brackets.\\
+10=x-3 & Take $2x$ from both sides.\\
+x=13 & Add 3. Check: $2\times 18=36=3\times 12$.}
+
+\sayit{The last thing done is the first thing undone. Shoes come off before socks.}
+\world{Oslo, Norway}{hiking-boot}{Three hikers carry equal bags. Together with a 6 kg tent the load is 27 kg. How heavy is one bag?}{$3b+6=27$, so $3b=21$ and $b=7$. One bag is 7 kg.}
+\helper{Ask, ``What was done to $x$ first? What was done last?'' Undo the last thing first. Usual mistake: in $3(x+2)$, multiplying only the $x$ and writing $3x+2$.}
+
+\begin{practice}
+\pr{Write the equation. Solve it.\par\vspace{3pt}\mqbal{2}{4}{0}{14}}{$2x+4=14$, $x=5$}
+\pr{Write the equation. Solve it.\par\vspace{3pt}\mqbal{3}{0}{1}{12}}{$3x=x+12$, $x=6$}
+\pr{$2x+1=11$}{$x=5$}
+\pr{$5a+3=38$}{$a=7$}
+\pr{$3n-4=14$}{$n=6$}
+\pr{{\large$\frac{x}{5}-2=4$}}{$x=30$}
+\pr{$2(x+3)=14$}{$x=4$}
+\pr{$5(y-2)=30$}{$y=8$}
+\pr{$6x=4x+10$}{$x=5$}
+\pr{$7a=3a+24$}{$a=6$}
+\pr{$5m-4=2m+11$}{$m=5$}
+\pr{$2(3x-1)=4(x+2)$}{$x=5$}
+\pr{$2.5x+1.5=9$}{$x=3$}
+\pr{I think of a number. I add 4, then multiply by 5. I get 45. What is my number?}{5}
+\end{practice}

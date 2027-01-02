@@ -1,0 +1,101 @@
+\topic{4.3}{Quadratic Equations by Factorisation}
+
+\begin{definitions}
+\defn{Quadratic equation}{``An equation where the highest exponent of the variable is 2.'' The general form is $ax^2+bx+c=0$, where $a\ne 0$.}{Archimedes Standards}
+\defn{Root (solution)}{A value of $x$ that makes the equation true. A quadratic has at most two.}{}
+\defn{Zero product rule}{If $A\times B=0$, then $A=0$ or $B=0$.}{}
+\end{definitions}
+
+\key{Make one side 0. Factorise. Put each bracket equal to 0. Then solve each small equation.}
+
+\skill{Solve $x^2+bx+c=0$}
+\ex{Solve $x^2+7x+12=0$.}{
+(x+3)(x+4)=0 & Find two numbers with product 12 and sum 7: 3 and 4.\\
+x+3=0\text{ or }x+4=0 & A product is 0 only if one of its factors is 0.\\
+x=-3\text{ or }x=-4 & Check: $9-21+12=0$ and $16-28+12=0$}
+\exfig{Solve $x^2-2x-3=0$.}{
+(x-3)(x+1)=0 & Product $-3$, sum $-2$: the numbers are $-3$ and 1.\\
+x=3\text{ or }x=-1 & Each root has the opposite sign to its bracket.\\
+& The graph of $y=x^2-2x-3$ crosses the $x$-axis at the roots.}{\begin{tikzpicture}\begin{axis}[ctc,width=5.4cm,height=5cm,xmin=-2.6,xmax=4.6,ymin=-5,ymax=6,xtick={-2,...,4},ytick={-4,-2,2,4}]
+\addplot[domain=-2:4]{x^2-2*x-3};\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates{(-1,0)(3,0)};\end{axis}\end{tikzpicture}}
+\ex{Solve $x^2=9x-20$.}{
+x^2-9x+20=0 & Move every term to one side first.\\
+(x-4)(x-5)=0 & \\
+x=4\text{ or }x=5 & }
+\ex{Solve $x^2-10x+25=0$.}{
+(x-5)^2=0 & Both brackets are the same.\\
+x=5\text{ (twice)} & These are called equal roots.}
+
+\skill{A term is missing}
+\ex{Solve $x^2=6x$.}{
+x^2-6x=0 & Do \textbf{not} divide by $x$. You would lose the root 0.\\
+x(x-6)=0 & Take out the common factor $x$.\\
+x=0\text{ or }x=6 & }
+\ex{Solve $4x^2-25=0$.}{
+(2x-5)(2x+5)=0 & Difference of two squares: $(2x)^2-5^2$\\
+\rule[-12pt]{0pt}{30pt}x=\dfrac52\text{ or }x=-\dfrac52 & }
+
+\skill{Solve $ax^2+bx+c=0$}
+\key{Find two numbers with product $a\times c$ and sum $b$. Use them to split the middle term. Then factorise in pairs.}
+\ex{Solve $2x^2+9x+4=0$.}{
+2\times 4=8 & Find product 8 and sum 9: the numbers are 8 and 1.\\
+2x^2+8x+x+4=0 & Split $9x$ into $8x+x$.\\
+2x(x+4)+1(x+4)=0 & Factorise in pairs. The brackets must match.\\
+(x+4)(2x+1)=0 & \\
+x=-4\text{ or }x=-\tfrac12 & }
+\ex{Solve $3x^2-5x-2=0$.}{
+3\times -2=-6 & Product $-6$, sum $-5$: the numbers are $-6$ and 1.\\
+3x^2-6x+x-2=0 & \\
+3x(x-2)+1(x-2)=0 & \\
+(x-2)(3x+1)=0 & \\
+x=2\text{ or }x=-\tfrac13 & }
+\ex{(WAEC style) Solve $x(x-3)=28$.}{
+x^2-3x-28=0 & Expand and make one side 0. Never put $x=28$.\\
+(x-7)(x+4)=0 & \\
+x=7\text{ or }x=-4 & }
+
+\skill{Make an equation from its roots}
+\ex{Write the quadratic equation with roots 3 and $-5$.}{
+(x-3)(x+5)=0 & Work backwards: root 3 gives the factor $x-3$.\\
+x^2+2x-15=0 & Expand.}
+\ex{(JAMB style) Write the equation with roots $\frac12$ and $-3$. Use whole numbers.}{
+(2x-1)(x+3)=0 & $x=\frac12$ means $2x=1$, so the factor is $2x-1$.\\
+2x^2+5x-3=0 & }
+
+\skill{Word problems}
+\exfig{A rectangle is 5 cm longer than it is wide. Its area is 84 cm$^2$. Find its sides.}{
+x(x+5)=84 & Let the width be $x$ cm.\\
+x^2+5x-84=0 & \\
+(x-7)(x+12)=0 & Product $-84$, sum 5\\
+x=7 & A length cannot be negative. Reject $-12$.\\
+\text{7 cm and 12 cm} & }{\begin{tikzpicture}[font=\small]\draw[navy,thick,fill=tint] (0,0) rectangle (3.6,2.1);\node at (1.8,1.05) {84 cm$^2$};\node[below] at (1.8,0) {$(x+5)$ cm};\node[left] at (0,1.05) {$x$ cm};\end{tikzpicture}}
+\ex{(NECO style) The product of two consecutive positive even numbers is 168. Find them.}{
+x(x+2)=168 & Consecutive even numbers differ by 2.\\
+x^2+2x-168=0 & \\
+(x-12)(x+14)=0 & \\
+x=12 & The number is positive. Reject $-14$.\\
+\text{12 and 14} & }
+
+\world{Johannesburg, South Africa}{soccer-ball}{A ball is kicked straight up at 20 m/s. After $t$ seconds its height is about $20t-5t^2$ metres. When is it 15 m high? When does it land?}{$20t-5t^2=15$ gives $t^2-4t+3=0$, so $(t-1)(t-3)=0$. It is 15 m high at 1 s (going up) and at 3 s (coming down). It lands when $5t(4-t)=0$, so at 4 s.}
+\story{vol2/09-074}{Volume 2, entry 74}
+
+\begin{practice}
+\pr{Solve $x^2+8x+15=0$.}{$x=-3$ or $-5$}
+\pr{Solve $x^2-11x+24=0$.}{$x=3$ or $8$}
+\pr{Solve $x^2+x-20=0$.}{$x=4$ or $-5$}
+\pr{Solve $x^2-4x=21$.}{$x=7$ or $-3$}
+\pr{Solve $x^2+12x+36=0$.}{$x=-6$ (twice)}
+\pr{Solve $x^2+9x=0$.}{$x=0$ or $-9$}
+\pr{Solve $3x^2=12x$.}{$x=0$ or $4$}
+\pr{Solve $9x^2-16=0$.}{$x=\frac43$ or $-\frac43$}
+\pr{Solve $2x^2+11x+5=0$.}{$x=-5$ or $-\frac12$}
+\pr{Solve $5x^2-13x-6=0$.}{$x=3$ or $-\frac25$}
+\pr{Solve $6x^2-7x+2=0$.}{$x=\frac12$ or $\frac23$}
+\pr{(WAEC style) Solve $(x+1)(x-2)=10$.}{$x=4$ or $-3$}
+\pr{Write the quadratic equation with roots $-2$ and 7.}{$x^2-5x-14=0$}
+\pr{(JAMB style) Write the equation with roots $\frac23$ and 1. Use whole numbers.}{$3x^2-5x+2=0$}
+\pr{A rectangle is 3 m longer than it is wide. Its area is 70 m$^2$. Find its sides.}{7 m and 10 m}
+\pr{(NECO style) The product of two consecutive positive odd numbers is 143. Find them.}{11 and 13}
+\pr{A number added to its square makes 56. Find the two possible numbers.}{7 or $-8$}
+\pr{One root of $x^2-kx+18=0$ is 3. Find $k$ and the other root.}{$k=9$; other root 6}
+\end{practice}

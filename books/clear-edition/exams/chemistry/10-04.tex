@@ -1,0 +1,74 @@
+\input{exams/chemistry/macros}
+\topic{10.4}{Hydrocarbons and Isomers}
+
+\begin{definitions}
+\defn{Hydrocarbon}{A compound of only C and H.}{}
+\defn{Alkane}{All single bonds, \ce{C_{$n$}H_{$2n+2$}}. Also called saturated.}{}
+\defn{Alkene, alkyne}{An alkene has a \ce{C=C} bond, \ce{C_{$n$}H_{$2n$}}. An alkyne has a \ce{C#C} bond, \ce{C_{$n$}H_{$2n-2$}}.}{}
+\defn{Aromatic}{With a ring like benzene, \ce{C6H6}.}{}
+\defn{Isomers}{Compounds with the same formula but a different arrangement of atoms.}{}
+\end{definitions}
+
+\key{Carbon always makes \textbf{4 bonds}. \; Name $=$ count of C atoms $+$ ending: \emph{-ane}, \emph{-ene}, \emph{-yne}.\\
+1 meth, 2 eth, 3 prop, 4 but, 5 pent, 6 hex, 7 hept, 8 oct, 9 non, 10 dec.}
+
+\skill{Formulas and names}
+\exw{Name \ce{C3H8}, \ce{C2H4} and \ce{C5H8}.}{
+Propane & $2(3)+2=8$: an alkane with 3 C\\
+Ethene (old name ethylene) & $2(2)=4$: an alkene with 2 C\\
+Pentyne & $2(5)-2=8$: an alkyne with 5 C}
+\exwfig{Read the line drawing. Each corner and each end is a C atom.}{
+5 C atoms, one double bond & Count ends and corners. H atoms on C are not drawn.\\
+2-pentene, \ce{C5H10} & Number from the end nearer to the double bond. It starts at carbon 2.}{\begin{tikzpicture}\draw[very thick,navy] (0,0)--(.7,.4)--(1.4,0)--(2.1,.4)--(2.8,0);\draw[very thick,navy] (.75,.25)--(1.33,-.09);\foreach \x/\y/\n in {-.12/-.22/1,.7/.65/2,1.4/-.28/3,2.1/.65/4,2.92/-.22/5} \node[font=\scriptsize,orange] at (\x,\y){\n};\end{tikzpicture}}
+\exwfig{Name this alkane.}{
+Longest chain: 4 C, butane & Look for the longest chain. It may bend.\\
+A \ce{CH3} group (methyl) on carbon 2 & Number from the end nearer to the branch.\\
+2-methylbutane & }{\begin{tikzpicture}\At{a}{0,0}{CH3}\At{b}{1.15,0}{CH}\At{c}{2.3,0}{CH2}\At{d}{3.45,0}{CH3}\At{e}{1.15,.9}{CH3}\Bo{a}{b}\Bo{b}{c}\Bo{c}{d}\Bo{b}{e}\end{tikzpicture}}
+
+\skill{Isomers}
+\exwfig{\textbf{Structural isomers.} Draw the isomers of \ce{C4H10}.}{
+Butane: a straight chain & The atoms are joined in a different order.\\
+2-methylpropane: a branch & It boils lower ($-12$ against $-1$ degrees Celsius). A round molecule touches its neighbors less.}{\begin{tikzpicture}\draw[very thick,navy] (0,0)--(.6,.35)--(1.2,0)--(1.8,.35);\draw[very thick,navy] (2.6,0)--(3.2,.35)--(3.8,0) (3.2,.35)--(3.2,.95);\end{tikzpicture}}
+\exwfig{\textbf{Geometric isomers.} Show the two forms of 2-butene.}{
+\emph{cis}: both \ce{CH3} on the same side & A double bond cannot turn.\\
+\emph{trans}: on opposite sides & Each C of the double bond must have two different groups.}{\begin{tikzpicture}\draw[very thick,navy] (0,.45)--(.45,0)--(1.05,0)--(1.5,.45) (.45,.11)--(1.05,.11);\draw[very thick,navy] (2.2,.45)--(2.65,0)--(3.25,0)--(3.7,-.45) (2.65,.11)--(3.25,.11);\node[font=\scriptsize\itshape] at (.75,-.7){cis};\node[font=\scriptsize\itshape] at (2.95,-.7){trans};\end{tikzpicture}}
+\exwfig{\textbf{Optical isomers.} Why does \ce{CHFClBr} have two forms?}{
+One C has 4 \textbf{different} groups. & It is a \emph{chiral} center.\\
+The two forms are mirror images. & Like a left and a right hand, they do not fit on each other. They turn polarized light in opposite directions.}{\begin{tikzpicture}[font=\scriptsize]\foreach \x/\s in {0/1,2.4/-1} {\begin{scope}[shift={(\x,0)},xscale=\s]\draw[thick,navy] (0,0)--(0,.65) (0,0)--(-.6,-.25);\fill[navy] (0,0)--(.42,-.55)--(.57,-.42)--cycle;\draw[navy,densely dotted,line width=2pt] (0,0)--(.65,-.02);\node at (0,.82){H};\node at (-.78,-.3){F};\node at (.62,-.65){Br};\node at (.85,0){Cl};\end{scope}}\draw[dashed,orange] (1.2,-.8)--(1.2,.9);\node[orange] at (1.2,1.05){mirror};\end{tikzpicture}}
+
+\skill{Reactions}
+\exw{\ce{Br2} water is orange. It loses its color with hexene but not (in the dark) with hexane. Why?}{
+\ce{C6H12 + Br2 -> C6H12Br2} & \textbf{Addition}: the double bond opens, and one Br goes on each C.\\
+Hexane has no double bond. & This is a test for \ce{C=C}.}
+\exw{(Exam style) Compare: ethene with \ce{H2}, methane with \ce{Cl2} in light, many ethenes together.}{
+\ce{C2H4 + H2 -> C2H6} & Addition, with a Ni or Pt catalyst\\
+\ce{CH4 + Cl2 -> CH3Cl + HCl} & \textbf{Substitution}: Cl takes the place of an H.\\
+\ce{$n$C2H4 -> (C2H4)_{$n$}} & \textbf{Polymerization}: a long chain, polyethylene, for bags and bottles}
+
+\world{Ripe bananas in Ecuador}{pineapple}{Ripe fruit gives off ethene gas. A ripe banana in a closed bag makes other fruit ripen faster. Draw ethene. How many bonds has each C?}{\ce{CH2=CH2}. Each C has a double bond and two single bonds: 4 in all. Traders use a little ethene to ripen fruit when it reaches the market.}
+\storynote{August Kekul\'e told that he dreamed of a snake that held its own tail, and this gave him the ring of benzene. Kathleen Lonsdale proved with X-rays in 1929 that such rings are flat, with equal bonds.}{Fuels, wax, plastic and candles are mostly hydrocarbons.}
+
+\begin{practice}
+\pr{Write the formula of the alkane with 7 C atoms.}{\ce{C7H16}}
+\pr{Write the formula of an alkene with 4 C atoms.}{\ce{C4H8}}
+\pr{Name \ce{C2H2}.}{ethyne (acetylene)}
+\pr{Name \ce{CH3CH2CH2CH2CH3}.}{pentane}
+\pr{Name \ce{CH3CH=CHCH3}.}{2-butene}
+\pr{Name \ce{CH3CH(CH3)CH3}.}{2-methylpropane}
+\pr{How many structural isomers has \ce{C5H12}?}{3}
+\pr{Is \ce{C8H18} saturated?}{yes}
+\pr{Does \ce{CH2=CHCH3} have \emph{cis} and \emph{trans} forms?}{No. One C of the double bond has two H.}
+\pr{Write the product of propene with \ce{H2}.}{\ce{C3H8}, propane}
+\pr{Write the product of ethene with \ce{Br2}.}{\ce{C2H4Br2}, 1,2-dibromoethane}
+\pr{Which carbon in \ce{CH3CHBrCH2CH3} is chiral?}{carbon 2, the one with Br}
+\pr{How many bonds does each C atom make in stable organic compounds? \opts{6}{4}{3}{2}}{B}
+\pr{Which formula is an alkane? \opts{\ce{C6H10}}{\ce{C6H12}}{\ce{C6H14}}{\ce{C6H6}}}{C}
+\pr{Which decolorizes \ce{Br2} water quickly? \opts{1-pentene}{2-methylbutane}{methane}{pentane}}{A}
+\pr{Butane and 2-methylpropane are \opts{optical isomers}{geometric isomers}{allotropes}{structural isomers}}{D}
+\pr{Which has the highest boiling point? \opts{butane}{propane}{methane}{octane}}{D: the largest molecule has the strongest dispersion forces}
+\pr{Which molecule is chiral? \opts{\ce{CH2Cl2}}{\ce{CHFClBr}}{\ce{CHCl3}}{\ce{CCl4}}}{B}
+\pr{In benzene all C--C bonds are \optsl{equal, between single and double}{single}{double}{of two different lengths}}{A}
+\pr{Which pair is \emph{cis} and \emph{trans}? They have \optsl{different masses}{a different order of atoms}{the same bonds and different places in space}{different formulas}}{C}
+\pr{\ce{CH4 + Cl2 -> CH3Cl + HCl} is \opts{substitution}{neutralization}{addition}{polymerization}}{A}
+\pr{A polymer is made by joining \opts{ions in a crystal}{many small molecules}{two atoms}{metal atoms}}{B}
+\end{practice}

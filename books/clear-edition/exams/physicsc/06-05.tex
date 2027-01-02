@@ -1,0 +1,92 @@
+\input{exams/physicsc/pc}
+\topic{6.5}{Orbiting Satellites}
+
+\begin{definitions}
+\defn{Satellite}{An object that moves around a larger one, such as a moon or a space station.}{}
+\defn{Period}{$T$, the time for one trip around.}{}
+\defn{Ellipse}{A closed, stretched circle. A planet moves on one, with the Sun at a focus.}{}
+\defn{Total energy of an orbit}{$E=K+U$. It is negative for a satellite that cannot leave.}{}
+\end{definitions}
+
+\key{In a circular orbit gravity gives the center force: $\dfrac{GMm}{r^2}=\dfrac{mv^2}{r}$. So $v=\sqrt{\dfrac{GM}{r}}$, $\ T^2=\dfrac{4\pi^2}{GM}r^3$ and $E=-\dfrac{GMm}{2r}$. In \emph{every} orbit, $E$ and $L$ are constant.}
+
+\skill{Circular orbits}
+\fx{A satellite circles 400~km above the Earth. Find its speed and period.}{
+r=R_E+h=6.77\ten6\un{m} & \dr Measure $r$ from the \emph{center} of the Earth.\\
+\frac{GMm}{r^2}=\frac{mv^2}{r} & \lw\\
+v=\sqrt{\frac{GM}{r}} & \sv The mass of the satellite cancels.\\
+=7.67\ten3\un{m/s} & \nm $M=5.97\ten{24}$ kg\\
+T=\frac{2\pi r}{v}=5550\un{s} & About 92 minutes\\
+r\to\infty:\ v\to0 & \ck Far satellites are slow.}{\begin{tikzpicture}[scale=.9]\draw[bk](0,0)circle(.9);\fill[navy](0,0)circle(.05);\draw[ld,dashed](0,0)circle(1.5);\draw[bk](1.5,0)circle(.09);\draw[vv](1.5,.1)--(1.5,1)node[lb,right]{$v$};\draw[F](1.4,0)--(.75,0);\node[lb] at (1.15,-.24){$F$};\draw[ld](0,0)--(-1.06,1.06);\node[lb] at (-.32,.6){$r$};\draw[ld](0,0)--(-.4,-.8);\node[lb] at (.05,-.5){$R_E$};\end{tikzpicture}}
+%! 6.77e6 ~ RE+4e5; 7.67e3 ~ sqrt(G*ME/6.77e6); 5550 ~ 2*pi*6.77e6/sqrt(G*ME/6.77e6); 92 ~~ 2*pi*6.77e6/sqrt(G*ME/6.77e6)/60
+\ex{Derive Kepler's third law for a circle, $T^2=\dfrac{4\pi^2}{GM}r^3$.}{
+v=\frac{2\pi r}{T}=\sqrt{\frac{GM}{r}} & Two ways to write $v$\\
+\frac{4\pi^2r^2}{T^2}=\frac{GM}{r} & Square.\\
+T^2=\frac{4\pi^2}{GM}r^3 & For all satellites of the same $M$}
+\ex{A satellite must stay above one point of the equator. Find the radius of its orbit.}{
+T=24\un{h}=86\,400\un{s} & The same period as the Earth's turning\\
+r=\left(\frac{GMT^2}{4\pi^2}\right)^{1/3}=4.2\ten7\un{m} & About 6.6 Earth radii}
+%! 4.2e7 ~ (G*ME*86400**2/(4*pi**2))**(1/3); 6.6 ~ (G*ME*86400**2/(4*pi**2))**(1/3)/RE
+\ex{Moon $A$ is 4 times as far from its planet as moon $B$. Compare their periods and speeds.}{
+\frac{T_A}{T_B}=4^{3/2}=8 & $T\propto r^{3/2}$\\
+\frac{v_A}{v_B}=\frac{1}{\sqrt4}=\frac12 & \ck Distance 4 times, speed $\frac12$: time 8 times}
+
+\skill{Energy of an orbit}
+\ex{Show that $E=-\dfrac{GMm}{2r}$ for a circular orbit.}{
+K=\tfrac12mv^2=\frac{GMm}{2r} & From $v^2=\frac{GM}{r}$\\
+U=-\frac{GMm}{r} & $U=-2K$\\
+E=K+U=-\frac{GMm}{2r} & Negative: the satellite cannot leave.}
+\ex{How much energy moves a 1000~kg satellite from a circular orbit at $r=7.0\ten6$ m to one at $1.4\ten7$ m?}{
+\Delta E=-\frac{GMm}{2}\left(\frac1{r_2}-\frac1{r_1}\right) & Change of total energy\\
+=1.4\ten{10}\un{J} & Positive: engines must add energy.\\
+K\text{ falls, }U\text{ rises more} & It ends slower than it began.}
+%! 1.4e10 ~ G*ME*1000/2*(1/7e6-1/1.4e7)
+\ex{Air slowly takes energy from a low satellite. What happens to its speed?}{
+E=-\frac{GMm}{2r}\text{ falls} & More negative, so $r$ gets smaller.\\
+K=\frac{GMm}{2r}\text{ grows} & It speeds up! $U$ falls twice as much as $K$ grows.}
+
+\skill{Elliptical orbits}
+\fx{A satellite moves on an ellipse. At its closest point $r_1=8.0\ten6$ m and $v_1=8.4\ten3$ m/s. Find $r_2$, its farthest distance.}{
+v_1r_1=v_2r_2 & $L$ is constant: gravity points at the center.\\
+\tfrac12v_1^2-\frac{GM}{r_1}=\tfrac12v_2^2-\frac{GM}{r_2} & $E$ is constant.\\
+r_1+r_2=-\frac{GM}{E/m} & Solve both. $r_1+r_2$ is the length of the ellipse.\\
+\frac Em=-1.45\ten7\un{J/kg} & \\
+r_2=1.95\ten7\un{m} & \ck $v_2=3.4\ten3$ m/s: slower when far}{\begin{tikzpicture}[scale=.8]\draw[ld,dashed](0,0)ellipse(2 and 1.55);\draw[bk](-1.25,0)circle(.35);\draw[bk](-2,0)circle(.08);\draw[bk](2,0)circle(.08);\draw[vv](-2,-.1)--(-2,-1.4)node[lb,left]{$v_1$};\draw[vv](2,.1)--(2,.65)node[lb,right]{$v_2$};\draw[dm](-1.25,-.6)--(2,-.6);\node[lb] at (.4,-.85){$r_2$};\node[lb] at (-1.65,.42){$r_1$};\end{tikzpicture}}
+%! -1.45e7 ~ .5*8400**2-G*ME/8e6; 1.95e7 ~ G*ME/(G*ME/8e6-.5*8400**2)-8e6; 3.4e3 ~ 8400*8e6/1.95e7
+\ex{Show that a planet sweeps out equal areas in equal times.}{
+dA=\tfrac12r(v_\perp dt) & A thin triangle\\
+\frac{dA}{dt}=\tfrac12rv_\perp=\frac{L}{2m} & $L=mrv_\perp$ is constant, so the rate is constant.}
+\fx{(Exam style) The graph shows $T^2$ against $r^3$ for the moons of a planet. Its slope is $3.1\ten{-16}$ s\textsuperscript{2}/m\textsuperscript{3}. Find the mass of the planet.}{
+T^2=\frac{4\pi^2}{GM}\,r^3 & A straight line through the origin\\
+\text{slope}=\frac{4\pi^2}{GM} & \\
+M=\frac{4\pi^2}{G(\text{slope})} & \\
+=1.9\ten{27}\un{kg} & About the mass of Jupiter. $T$ against $r$ would be a curve.}{\gr[xmin=0,xmax=7.5,ymin=0,ymax=2.5,xtick={2,4,6},ytick={1,2}]{$r^3$ ($10^{27}$ m\textsuperscript{3})}{$T^2$ ($10^{12}$ s\textsuperscript{2})}{\addplot[navy,domain=0:7]{.31*x};\addplot[only marks,mark=*,mark size=1.4pt,orange]coordinates{(1,.31)(2.6,.81)(4.2,1.3)(5.8,1.8)};}}
+%! 1.9e27 ~ 4*pi**2/(G*3.1e-16)
+
+\world{Space station}{satellite}{People float in a space station 400~km up. Find $g$ there. Is it zero?}{$g=\frac{GM}{r^2}=8.7$ m/s\textsuperscript{2}, 89\% of the value on the ground. They float because they and the station fall around the Earth together.}
+%! 8.7 ~ G*ME/6.77e6**2; 89 ~~ 100*(RE/6.77e6)**2
+\storynote{Kepler published his third law in 1619. Newton showed in 1687 that it follows from a force that falls as $\frac{1}{r^2}$.}{Navigation satellites circle the Earth about twice a day, at about 20\,000~km above the ground.}
+
+\begin{practice}
+\pr{Find the speed of a satellite at $r=1.0\ten7$ m from the Earth's center.}{$6.3\ten3$ m/s}
+\prx{Find its period.}{$1.0\ten4$ s}
+\pr{A satellite at $r$ has speed $v$. Find the speed at $9r$.}{$\frac v3$}
+\pr{A satellite at $r$ has period $T$. Find the period at $9r$.}{$27T$}
+\pr{Find $E$ of a 500~kg satellite at $r=8.0\ten6$ m.}{$-1.2\ten{10}$ J}
+\prx{How much energy must it get to leave the Earth forever?}{$1.2\ten{10}$ J}
+\pr{A satellite has $K=6.0\ten9$ J in a circular orbit. Find $U$ and $E$.}{$-1.2\ten{10}$ J and $-6.0\ten9$ J}
+\pr{A comet moves at 40~km/s at $1.5\ten{11}$ m, its closest. Its farthest is $6.0\ten{12}$ m. Find its speed there.}{1.0~km/s}
+\pr{A planet's moon has $r=3.0\ten8$ m and $T=5.0\ten5$ s. Find the mass of the planet.}{$6.4\ten{25}$ kg}
+\pr{Find the speed of a satellite that skims a smooth planet with radius $5.0\ten6$ m and surface field 8.0~m/s\textsuperscript{2}.}{$6.3\ten3$ m/s}
+\pr{By what factor must the speed in a circular orbit grow to escape?}{$\sqrt2$}
+%! 6.3e3 ~ sqrt(G*ME/1e7); 1.0e4 ~ 2*pi*1e7/sqrt(G*ME/1e7); -1.2e10 ~ -G*ME*500/1.6e7; 1.2e10 ~ G*ME*500/1.6e7; -1.2e10 ~ -1.2e10; 1.0 ~ 1; 6.4e25 ~ 4*pi**2*2.7e25/G/2.5e11; 6.3e3 ~ sqrt(8*5e6)
+\pr{Two satellites, $m$ and $3m$, are in the same circular orbit. They have the same \opts{kinetic energy}{total energy}{angular momentum}{speed}}{D}
+\pr{For a satellite in a circular orbit \opts{$U=-K$}{$U=-2K$}{$U=-\frac K2$}{$U=2K$}}{B}
+\pr{A satellite moves to a higher circular orbit. Its \opts{$K$ grows and $E$ falls}{$K$ grows and $E$ grows}{$K$ falls and $E$ grows}{$K$ falls and $E$ falls}}{C}
+\pr{A satellite on an ellipse is fastest \opts{at the closest point}{nowhere: its speed is constant}{at the ends of the short axis}{at the farthest point}}{A}
+\pr{On an ellipse, which is constant? \opts{$E$ and $L$}{$K$ and $L$}{$K$ and $U$}{only $E$}}{A}
+\pr{A satellite's motor pushes it forward for a moment. Its circular orbit becomes \opts{a larger circle}{an ellipse that goes farther out}{an ellipse that comes closer in}{a smaller circle}}{B}
+\pr{A planet has twice the mass of the Earth. At the same $r$, the period of a satellite is \opts{$2T$}{$\sqrt2T$}{$\frac{T}{\sqrt2}$}{$\frac T2$}}{C}
+\pr{A straight line with slope $GM$ is a graph of \opts{$v$ against $r$}{$v$ against $\frac1r$}{$v^2$ against $r$}{$v^2$ against $\frac1r$}}{D}
+\pr{An object with total energy $E=0$ far from any engine \opts{moves in a circle}{moves on an ellipse}{must be at rest}{just escapes and slows toward speed 0}}{D}
+\end{practice}

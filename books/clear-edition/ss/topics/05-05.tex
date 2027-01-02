@@ -1,0 +1,110 @@
+\topic{5.5}{Graphs of Quadratic Functions}
+
+\begin{definitions}
+\defn{Quadratic function}{``a polynomial function in which the highest power of the independent variable is 2 and whose graph is called a parabola.''}{Archimedes Standards}
+\plain{$y=ax^2+bx+c$, where $a$ is not 0. Its graph is a smooth curve, the parabola.}
+\defn{Turning point (vertex)}{``The highest or lowest point on a curve.''}{Archimedes Standards}
+\defn{Axis of symmetry}{The vertical line through the turning point. The two halves of the curve are mirror images in it.}{}
+\defn{Roots}{The values of $x$ where the curve meets the $x$-axis. There, $y=0$.}{}
+\end{definitions}
+
+\key{If $a$ is positive the curve is a $\cup$ and has a \textbf{minimum}. If $a$ is negative it is a $\cap$ and has a \textbf{maximum}. The axis of symmetry is $x=-\dfrac{b}{2a}$.}
+
+\skill{Make a table, plot the points, draw a smooth curve}
+\ex{Make a table of values for $y=x^2-2x-3$, for $x$ from $-2$ to 4.}{
+x=-2\text{: }(-2)^2-2(-2)-3 & Put $-2$ in place of every $x$.\\
+\phantom{x=-2\text{: }}=4+4-3=5 & The first point is $(-2,5)$.\\
+x=-1\text{: }1+2-3=0 & The next point is $(-1,0)$.\\
+x=0\text{: }0-0-3=-3 & Do the same for 1, 2, 3 and 4.\\
+\begin{array}{|c|c|c|c|c|c|c|c|}\hline x&-2&-1&0&1&2&3&4\\\hline y&5&0&-3&-4&-3&0&5\\\hline\end{array} & The $y$-values go down, then come back up in the same steps.}
+\exfig{Draw the graph of $y=x^2-2x-3$.}{
+(-2,5),\ (-1,0),\ (0,-3) & Plot each pair.\\
+(1,-4),\ (2,-3) & \\
+(3,0),\ (4,5) & \\
+\text{join the points} & One smooth curve. Never use a ruler.\\
+\cup\text{ shape} & $a=1$, positive}{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6.6cm,xmin=-2.7,xmax=4.7,ymin=-5,ymax=6.2,xtick={-2,...,4},ytick={-4,-2,2,4,6},minor y tick num=1]
+\addplot[domain=-2.1:4.1]{x^2-2*x-3};\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates{(-2,5)(-1,0)(0,-3)(1,-4)(2,-3)(3,0)(4,5)};\end{axis}\end{tikzpicture}}
+\exfig{Make a table for $y=3+2x-x^2$, for $x$ from $-2$ to 4. Draw the graph.}{
+x=-2\text{: }3-4-4=-5 & $(-2)^2=4$, and it is taken away.\\
+x=-1\text{: }3-2-1=0 & \\
+x=0\text{: }3 & \\
+x=1\text{: }3+2-1=4 & The top\\
+x=2\text{: }3,\ \ x=3\text{: }0 & \\
+x=4\text{: }3+8-16=-5 & \\
+\cap\text{ shape} & $a=-1$, negative}{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6.6cm,xmin=-2.7,xmax=4.7,ymin=-6.2,ymax=5.4,xtick={-2,...,4},ytick={-6,-4,-2,2,4},minor y tick num=1]
+\addplot[domain=-2.1:4.1]{3+2*x-x^2};\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates{(-2,-5)(-1,0)(0,3)(1,4)(2,3)(3,0)(4,-5)};\end{axis}\end{tikzpicture}}
+
+\skill{Read the graph}
+These four examples use the graph of $y=x^2-2x-3$.
+\exfig{Find the roots of $x^2-2x-3=0$, the axis of symmetry and the minimum value of $y$.}{
+x=-1\text{ and }x=3 & Roots: the curve cuts the $x$-axis here.\\
+\rule[-12pt]{0pt}{31pt}x=\dfrac{-1+3}{2}=1 & The axis is halfway between the roots.\\
+\text{lowest point }(1,-4) & Read the turning point.\\
+\text{minimum }y=-4 & It happens at $x=1$.}{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6.6cm,xmin=-2.7,xmax=4.7,ymin=-5.4,ymax=6.2,xtick={-2,2,4},ytick={-4,-2,2,4,6},minor tick num=1]
+\addplot[domain=-2.1:4.1]{x^2-2*x-3};\draw[orange,dashed,thick] (axis cs:1,-5.2)--(axis cs:1,5.8);\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(-1,0)(3,0)(1,-4)};
+\node[font=\scriptsize,right] at (axis cs:1.05,5.2){$x=1$};\node[font=\scriptsize,above right] at (axis cs:-1.1,.05){$-1$};\node[font=\scriptsize,above left] at (axis cs:3.05,.05){3};\node[font=\scriptsize,below right] at (axis cs:1,-4){$(1,-4)$};\end{axis}\end{tikzpicture}}
+\exfig{Use the graph to solve $x^2-2x-3=2$, to 1 decimal place.}{
+y=2 & The left side is $y$. So draw the line $y=2$.\\
+\text{read down to the }x\text{-axis} & From each crossing point\\
+x\approx -1.4\text{ or }x\approx 3.4 & Read $x$, not $y$.}{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6.2cm,xmin=-2.7,xmax=4.7,ymin=-5,ymax=6.2,xtick={-2,...,4},ytick={-4,-2,2,4,6},minor tick num=1]
+\addplot[domain=-2.1:4.1]{x^2-2*x-3};\addplot[orange,domain=-2.5:4.5]{2};\addplot[navy,dashed,thin] coordinates{(-1.449,2)(-1.449,0)};\addplot[navy,dashed,thin] coordinates{(3.449,2)(3.449,0)};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(-1.449,2)(3.449,2)};\node[font=\scriptsize,above] at (axis cs:1.6,2){$y=2$};\end{axis}\end{tikzpicture}}
+\ex{For which values of $x$ is $x^2-2x-3$ less than 0?}{
+\text{the curve is below the }x\text{-axis} & ``Less than 0'' means $y$ is negative.\\
+-1<x<3 & Between the roots}
+\ex{For which values of $x$ does $y$ increase as $x$ increases?}{
+\text{the curve goes up to the right} & Move along the curve from left to right.\\
+x>1 & After the lowest point, at $x=1$}
+
+\skill{Find the turning point without drawing}
+\ex{Find the turning point of $y=x^2-6x+5$. Is it a maximum or a minimum?}{
+a=1,\quad b=-6 & Read $a$ and $b$.\\
+\rule[-12pt]{0pt}{31pt}x=-\dfrac{b}{2a}=-\dfrac{-6}{2(1)}=3 & The axis of symmetry\\
+y=3^2-6(3)+5=-4 & Put $x=3$ into the function.\\
+\text{turning point }(3,-4) & \\
+\text{minimum} & $a$ is positive: a $\cup$ shape.}
+\ex{Find the maximum value of $y=6+x-x^2$.}{
+a=-1,\quad b=1 & $a$ is with $x^2$. It is negative: a $\cap$.\\
+\rule[-12pt]{0pt}{31pt}x=-\dfrac{1}{2(-1)}=\dfrac{1}{2} & \\
+\rule[-12pt]{0pt}{31pt}y=6+\dfrac{1}{2}-\dfrac{1}{4}=\dfrac{25}{4} & Put $x=\frac{1}{2}$ in.\\
+\text{maximum }6.25 & It happens at $x=\frac{1}{2}$.}
+\ex{Where does $y=x^2+2x-8$ cross each axis?}{
+x=0\text{: }y=-8\text{, so }(0,-8) & On the $y$-axis, $x=0$.\\
+(x+4)(x-2)=0 & On the $x$-axis, $y=0$. Factorise.\\
+(-4,0)\text{ and }(2,0) & }
+
+\skill{Find the equation of a curve}
+\ex{A curve $y=ax^2+bx+c$ has roots $-2$ and 3 and passes through $(0,-12)$. Find its equation.}{
+y=a(x+2)(x-3) & A root of $-2$ gives the factor $x+2$.\\
+-12=a(2)(-3)=-6a & Put in $x=0$, $y=-12$.\\
+a=2 & \\
+y=2(x^2-x-6) & \\
+y=2x^2-2x-12 & Expand.}
+\ex{(WAEC style) A stone is thrown up. After $t$ seconds its height is $h=30t-5t^2$ metres. Find (a)~its greatest height, (b)~the time when it returns to the ground.}{
+\rule[-12pt]{0pt}{31pt}\text{(a) }t=-\dfrac{30}{2(-5)}=3 & $a=-5$, $b=30$\\
+h=30(3)-5(9)=45\text{ m} & Greatest height, after 3 seconds\\
+\text{(b) }5t(6-t)=0 & On the ground, $h=0$.\\
+t=6\text{ seconds} & $t=0$ is the start.}
+
+\world{Dubai, United Arab Emirates}{water-wave}{Water leaves a small fountain at the point 0 and follows the curve $y=4x-x^2$, where $x$ and $y$ are in metres. How high does the water rise? How far from the start does it land?}{Axis: $x=-\frac{4}{2(-1)}=2$. Height: $4(2)-2^2=4$ m. It lands where $x(4-x)=0$, so $x=4$. It lands 4 m away.}
+\story{vol2/09-078}{Volume 2, entry 78}
+
+\begin{practice}
+\pr{Find $y$ when $x=-3$ for the curve $y=x^2-4$.}{5}
+\pr{Copy and complete for $y=x^2-4x+1$: \ $x=0,1,2,3,4$.}{$y=1,-2,-3,-2,1$}
+\pr{Is the graph of $y=5-3x^2$ a $\cup$ or a $\cap$?}{$\cap$, because $a=-3$ is negative}
+\pr{Where does $y=x^2+3x-10$ cross the $y$-axis?}{$(0,-10)$}
+\pr{Where does $y=x^2-x-6$ cross the $x$-axis?}{$(-2,0)$ and $(3,0)$}
+\pr{Find the axis of symmetry of $y=x^2-8x+3$.}{$x=4$}
+\pr{Find the minimum value of $y=x^2-6x+2$.}{$-7$}
+\pr{Find the maximum value of $y=4-x^2$.}{4}
+\pr{Find the turning point of $y=2x^2-8x+5$.}{$(2,-3)$}
+\pr{Find the turning point of $y=-x^2+4x+5$. Is it a maximum or a minimum?}{$(2,9)$, maximum}
+\pr{A curve has roots $-5$ and 1. Find its axis of symmetry.}{$x=-2$}
+\pr{Draw $y=x^2-2x-8$ for $x$ from $-3$ to 5. For which values of $x$ is $y$ less than 0?}{$-2<x<4$}
+\pr{Draw $y=x^2-4x+3$ for $x$ from $-1$ to 5. Use the line $y=2$ to solve $x^2-4x+3=2$, to 1 decimal place.}{$x\approx 0.3$ or $x\approx 3.7$}
+\pr{A curve has roots 1 and 4 and passes through $(0,8)$. Find its equation.}{$y=2x^2-10x+8$}
+\pr{Draw $y=2+x-x^2$ for $x$ from $-2$ to 3. Write down the roots and the greatest value of $y$.}{roots $-1$ and 2, greatest value $\frac{9}{4}$}
+\pr{(JAMB style) Find the minimum value of $3x^2-12x+7$.}{$-5$}
+\pr{(WAEC style) A ball's height after $t$ seconds is $h=40t-5t^2$ metres. Find its greatest height and when it returns to the ground.}{80 m; 8 seconds}
+\pr{(NECO style) The curve $y=x^2+bx+c$ has its turning point at $(3,-1)$. Find $b$ and $c$.}{$b=-6$, $c=8$}
+\end{practice}

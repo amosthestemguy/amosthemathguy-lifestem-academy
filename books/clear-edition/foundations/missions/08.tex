@@ -1,0 +1,29 @@
+\mission{Rescue at Sea}{helicopter}{A sailor is hurt on a ship near Cape Town, South Africa. At noon the ship turns toward land and a helicopter leaves its base. Track them both on the graph.}
+
+\begin{facts}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=0pt]
+\item At sea and in the air, distance is measured in nautical miles. 1 nautical mile is 1.852~km.
+\item On a travel graph, a steeper line is a faster speed. A flat line means stopped.
+\item The ship stops while the helicopter hovers above it and lifts the sailor.
+\end{itemize}\end{facts}
+
+\begin{center}\begin{tikzpicture}\begin{axis}[width=12.6cm,height=7cm,xmin=0,xmax=62,ymin=0,ymax=79,axis lines=left,axis line style={-},xtick={0,5,...,60},ytick={0,10,...,70},grid=major,grid style={rulec},tick style={navy},tick label style={font=\footnotesize},title={Distance from the base (km)},title style={font=\small,yshift=-3pt},xlabel={minutes after noon},every axis x label/.style={at={(axis description cs:.5,-.12)},anchor=north,font=\small},clip=false]
+\addplot[orange,very thick] coordinates{(0,70)(20,60)(35,60)(60,47.5)};
+\addplot[navy,very thick] coordinates{(0,0)(20,60)};
+\addplot[navy,very thick] coordinates{(35,60)(60,0)};
+\addplot[navy,very thick,dash pattern=on 5pt off 5pt] coordinates{(20,60)(35,60)};
+\node[orange,font=\small,anchor=south west] at (axis cs:4,69){ship};
+\node[navy,font=\small,anchor=west] at (axis cs:12.5,30){helicopter};
+\end{axis}\end{tikzpicture}\end{center}
+
+\begin{practice}[1]
+\pr{How far from the base is the ship at noon? At what time does the helicopter reach it? How far from the base are they then?}{70 km; 12:20 pm; 60 km}
+\pr{How many minutes does the helicopter hover? At what time is it back at the base?}{15 minutes; 1:00 pm}
+\pr{Find the helicopter's speed on the way out, in km per minute and in km per hour.}{3 km per minute; 180 km/h}
+\pr{Find its speed on the way back, in km per hour.}{144 km/h}
+\pr{Find the slope of the ship's line in the first 20 minutes. What does the minus sign mean? Find the ship's speed in km per hour.}{$-\frac{1}{2}$; the ship is coming closer to the base; 30 km/h}
+\pr{Write an equation for the ship's distance $y$ after $x$ minutes, for the first 20 minutes. If the ship never stopped, at what time would it reach the base?}{$y=70-\frac{1}{2}x$; 2:20 pm}
+\pr{The pilot reads a distance of 25 nautical miles. Change it to kilometers.}{46.3 km}
+\pr{On the pilot's map the base is $(0,0)$ and a lighthouse is $(4,2)$. A helicopter flies in a straight line from the base over the lighthouse. Find the slope and the equation of the line. Does it pass over the island at $(10,5)$?}{$\frac{1}{2}$; $y=\frac{1}{2}x$; yes}
+\pr{A storm covers the region $y>x+2$ on the same map. Is the lighthouse in the storm? Is a fishing boat at $(1,4)$ in the storm?}{the lighthouse is not; the boat is}
+\end{practice}

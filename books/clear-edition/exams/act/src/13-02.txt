@@ -1,0 +1,116 @@
+T 13.2 Read a Graph
+D Horizontal axis: The line at the bottom. It usually shows what the scientist changed.
+D Vertical axis: The line at the side. It usually shows what was measured.
+D Scale: What one step on an axis is worth.
+D Legend (key): The small box that tells which line or bar is which.
+K Four looks before any question: What is on the bottom axis? What is on the side axis, and in what unit? What is one step worth? What does each line stand for?
+
+S One line, one bar
+\begin{center}\begin{tikzpicture}\begin{axis}[sci,width=10cm,height=5.4cm,title={Figure 1: Cooling of tea in three cups (invented data)},xlabel={time (minutes)},ylabel={temperature ($^\circ$C)},xmin=0,xmax=30,ymin=20,ymax=90,xtick={0,5,...,30},ytick={20,30,...,90},legend pos=outer north east]\addplot[navy,mark=*] coordinates{(0,80)(5,70)(10,62)(15,56)(20,51)(25,47)(30,44)};\addplot[orange,mark=square*,dashed] coordinates{(0,80)(5,60)(10,47)(15,38)(20,32)(25,28)(30,26)};\addplot[c4,mark=triangle*,dotted] coordinates{(0,80)(5,77)(10,74)(15,71)(20,69)(25,67)(30,65)};\legend{clay,metal,foam}\end{axis}\end{tikzpicture}\end{center}
+@w What does one step on each axis stand for?
+Bottom: 0, 5, 10, \dots || 5 minutes
+Side: 20, 30, 40, \dots || $10^\circ$C. The axis begins at 20, not at 0. Look for this.
+
+@w What was the temperature in the metal cup after 10 minutes?
+Legend: metal is the dashed line with squares. || First choose the line.
+Go up from 10, then across: a little below 50 || \textbf{About $47^\circ$C}
+
+@w When did the tea in the clay cup reach $56^\circ$C?
+Go across from 56 to the clay line, then down. || Now the side value is known.
+\textbf{After 15 minutes} || 
+
+@w Which cup kept the tea warmest?
+At every time after 0, foam is highest. || Compare the lines at one time.
+\textbf{Foam} || 
+
+@w During which 5 minutes did the metal cup lose the most heat?
+80 to 60 in the first step: 20 degrees || Look for the steepest part.
+\textbf{0 to 5 minutes} || Then the line becomes flatter: cooling is slower.
+= max(80-60,60-47,47-38,38-32)==20
+
+@w After 20 minutes, how much warmer was the tea in foam than in clay?
+$69-51$ || Read both lines at 20.
+\textbf{$18^\circ$C} || 
+= 69-51==18
+
+S Shapes that say something
+@f What does each shape mean?
+\text{1: straight, up} || Steady increase
+\text{2: up, then flat} || Growth that reaches a limit
+\text{3: down, more slowly} || Fast change first, then slow
+\text{4: up, then down} || There is a best value in the middle.
+FIG \begin{tikzpicture}[scale=.62,font=\scriptsize]\foreach\i/\X/\Y in {1/0/2.6,2/3/2.6,3/0/0,4/3/0}{\begin{scope}[shift={(\X,\Y)}]\draw[side,->](0,0)--(2.3,0);\draw[side,->](0,0)--(0,1.9);\node at (1.9,1.75){\i};\end{scope}}\draw[navy,thick](0,2.6)--(1.8,4.2);\draw[navy,thick](3,2.6)..controls(3.6,4.1)..(5.1,4.15);\draw[navy,thick](0,1.7)..controls(.4,.4)..(2.1,.25);\draw[navy,thick](3,.1)..controls(3.8,2.2)and(4.3,2.2)..(5.1,.1);\end{tikzpicture}
+
+S Written like the exam
+@w According to Figure 1, at which time was the temperature in the metal cup closest to $30^\circ$C?\par A~~5 minutes\quad B~~10 minutes\quad C~~15 minutes\quad D~~25 minutes
+Metal: 60, 47, 38, 28 || Read each choice on the right line.
+Distance from 30: 30, 17, 8, 2 || 
+\textbf{D} || 
+= min([(abs(v-30),u) for u,v in [(5,60),(10,47),(15,38),(25,28)]])[1]==25
+
+\world{A hospital in Quito}{stethoscope}{A graph shows a patient's temperature: $37^\circ$C, $38^\circ$C, $39^\circ$C, $38^\circ$C. The axis begins at $36^\circ$C and the line looks very steep. Is the change really large?}{It is $2^\circ$C, which matters for a body. But the steep look comes from the scale. Always read the numbers, not only the picture.}
+\storynote{In 1854 the doctor John Snow drew a map of London with a mark for each death from cholera. The marks stood close around one water pump. A picture showed what a list had hidden.}{Doctors, farmers and bankers read a graph before they act.}
+\begin{center}\begin{tikzpicture}\begin{axis}[sci,ybar,width=11cm,height=5.2cm,title={Figure 2: Insects caught in one night (invented data)},ylabel={number of insects},symbolic x coords={field,garden,forest,lake},xtick=data,ymin=0,ymax=100,ytick={0,20,...,100},bar width=13pt,enlarge x limits=.18,xmajorgrids=false,legend pos=north west]\addplot[draw=navy,fill=navy!35] coordinates{(field,30)(garden,20)(forest,50)(lake,80)};\addplot[draw=orange,fill=orange!60] coordinates{(field,60)(garden,30)(forest,60)(lake,40)};\legend{flies,moths}\end{axis}\end{tikzpicture}\end{center}
+P 2
+Q Figure 2: how many moths were caught in the field? => 60
+Q Figure 2: where were the most flies caught? => At the lake
+Q Figure 2: at which places were more moths than flies caught? => Field, garden and forest
+= [q for q,(u,v) in dict(field=(30,60),garden=(20,30),forest=(50,60),lake=(80,40)).items() if v>u]==['field','garden','forest']
+Q Figure 2: how many insects were caught in the forest in all? => 110
+= 50+60
+Q Figure 1: what was the temperature in the foam cup after 15 minutes? => About $71^\circ$C
+Q Figure 1: how many degrees did the clay cup lose in the first 10 minutes? => 18 degrees
+= 80-62==18
+?? Figure 2: the number of flies at the lake is how many times the number of moths there?
+*2
+-4
+-40
+-0.5
+!$80\div40$
+= 80/40
+?? Figure 2: at which place was the total number of insects smallest?
+*Garden
+-Field
+-Forest
+-Lake
+!$20+30=50$
+= min(dict(field=90,garden=50,forest=110,lake=120).items(),key=lambda q:q[1])[0]=='garden'
+?? Figure 1: which list gives the cups from fastest cooling to slowest?
+*Metal, clay, foam
+-Foam, clay, metal
+-Clay, metal, foam
+-Metal, foam, clay
+!After 30 minutes: 26, 44, 65
+?? Figure 1: about how long did the metal cup take to cool to $47^\circ$C, and how long did the clay cup take?
+*10 minutes and 25 minutes
+-25 minutes and 10 minutes
+-10 minutes and 15 minutes
+-5 minutes and 25 minutes
+!Go across at 47 to each line.
+?? Figure 1: the difference between the foam cup and the metal cup from 5 to 25 minutes
+*increases.
+-decreases.
+-stays the same.
+-increases and then becomes zero.
+!17, 27, 33, 37, 39
+= [77-60,74-47,71-38,69-32,67-28]==[17,27,33,37,39]
+?? Figure 2: moths were what fraction of all insects caught in the field?
+*$\frac23$
+-$\frac12$
+-$\frac13$
+-$\frac34$
+!$\frac{60}{90}$
+= Rational(60,90)
+?? A graph goes up quickly and then becomes flat. Which event does it best show?
+*A sponge takes in water until it is full.
+-A car moves at a steady speed.
+-A candle burns down at a steady rate.
+-A ball is thrown up and falls.
+!Fast at first, then a limit
+?? Figure 1: which statement is supported?
+*All three cups began at the same temperature.
+-The foam cup did not lose heat.
+-The clay cup was cooler than the metal cup.
+-The metal cup reached $20^\circ$C.
+!All lines begin at $80^\circ$C.
+/P

@@ -1,0 +1,84 @@
+\input{exams/envsci/env}
+\topic{7.2}{Inversions and Indoor Air}
+
+\begin{definitions}
+\defn{Thermal inversion}{A layer of warm air lies over cooler air near the ground. It holds pollution down.}{}
+\defn{Radon}{A radioactive gas from uranium in rock. It has no color and no smell.}{}
+\defn{Asbestos}{A mineral made of thin fibers. It was used in old buildings.}{}
+\defn{Asphyxiant}{A gas that stops the body from getting oxygen, such as CO.}{}
+\defn{Sick building}{A building whose air makes people ill, often because it is closed tight.}{}
+\end{definitions}
+
+\key{Warm air rises. On most days it takes pollution up and away. In an \textbf{inversion} a warm lid stops this. A closed house can also hold pollution in. The first answer indoors is \textbf{fresh air}.}
+
+\skill{Thermal inversions}
+\pic{\begin{tikzpicture}[scale=.92]\foreach \X/\n in {0/{Normal day},7.6/{Inversion}}{\begin{scope}[shift={(\X,0)}]\ifdim\X pt=0pt \fill[c4!28](0,0)rectangle(6.4,1);\fill[c7!18](0,1)rectangle(6.4,2);\fill[c2!28](0,2)rectangle(6.4,3);\node[lb,anchor=west] at (.1,.5){warm};\node[lb,anchor=west] at (.1,1.5){cool};\node[lb,anchor=west] at (.1,2.5){cooler};\draw[ar,side,line width=1.4pt](3.3,.8)..controls(3.6,1.6)..(4.4,2.8);\node[lb] at (5.35,1.6){smoke goes up\\and away};\else\fill[c2!28](0,0)rectangle(6.4,1);\fill[c4!28](0,1)rectangle(6.4,2);\fill[c7!18](0,2)rectangle(6.4,3);\node[lb,anchor=west] at (1.25,.22){cool};\node[lb,anchor=west] at (.1,1.5){WARM LID};\node[lb,anchor=west] at (.1,2.5){cool};\fill[black!35,opacity=.6](1.2,.45)rectangle(5.4,.98);\node[lb] at (4.4,1.5){smoke stays below};\fi\fill[navy!70](2.4,0)rectangle(2.8,.6)(2.9,0)rectangle(3.4,.8)(3.5,0)rectangle(3.9,.5);\ifdim\X pt=0pt\else\fill[c6!60](0,0)--(.9,0)--(0,1.3)--cycle;\fill[c6!60](6.4,0)--(5.5,0)--(6.4,1.3)--cycle;\fi\node[font=\sffamily\bfseries\scriptsize,navy] at (3.2,3.25){\n};\end{scope}}\end{tikzpicture}}
+\bx{How does an inversion form on a clear winter night in a valley?}{
+The ground loses heat fast under a clear sky. & No clouds hold the heat.\\
+Air near the ground gets cold. & Cold, heavy air also slides down into the valley.\\
+Warmer air lies above. & The cold air cannot rise. Smoke stays until sun or wind breaks the lid.}
+\bfig[.4]{Which line shows an inversion?}{
+Solid line: air gets colder with height & This is normal.\\
+Dashed line: warmer up to 300 m, then colder & The rising part is the inversion.\\
+Pollution collects below 300 m. & }{\begin{tikzpicture}\begin{axis}[es,width=5.6cm,height=4.6cm,xlabel={temperature ($^\circ$C)},ylabel={height (m)},xmin=0,xmax=16,ymax=1100,ytick={0,300,600,900},/pgf/number format/1000 sep={}]\addplot[c6]coordinates{(13,0)(10,500)(7,1000)};\addplot[c4,dashed]coordinates{(3,0)(10,300)(6,1000)};\end{axis}\end{tikzpicture}}
+\bx{Name three places or times with a high risk of inversions.}{
+Valleys and cities ringed by mountains & Salt Lake City, Mexico City, Kathmandu\\ Clear, calm nights & \\ Coasts with cold water & Cool sea air slides under warm air, as in Los Angeles.}
+
+\skill{Indoor air}
+\bx{Give the source of each: CO, radon, asbestos, formaldehyde, lead dust, mold.}{
+CO: heaters, stoves and car engines & Use an alarm, and check the heater each year.\\
+Radon: rock and soil under the house & It comes in through cracks in the floor.\\
+Asbestos: old pipe covers, tiles, roofs & It is harmful when fibers get into the air.\\
+Formaldehyde (a VOC): new boards, carpets, glue & Open the windows after new work.\\
+Lead dust: old paint & Do not dry-sand it.\\
+Mold: damp walls & Fix the leak first.}
+\bfig[.4]{How does radon get into a house and out of it?}{
+Uranium in rock decays to radon gas. & The gas moves up through the soil.\\
+It enters by cracks and drains. & It collects in the lowest rooms.\\
+After smoking, it is the second leading cause of lung cancer in the United States. & A fan and a pipe under the floor carry it to the roof. A test kit costs little.}{\begin{tikzpicture}[scale=.85]\fill[c14!38](0,-1.5)rectangle(5,.5);\fill[white](1,-.8)rectangle(4,.5);\draw[navy,thick](1,-.8)rectangle(4,1.8);\draw[navy,thick](.8,1.8)--(2.5,2.9)--(4.2,1.8)--cycle;\draw[navy](1,.5)--(4,.5);\foreach \x in {1.5,2.2}\draw[ar,c4](\x,-1.4)--(\x,-.35);\node[lb] at (1.95,0){radon};\draw[c2,line width=2.4pt,-Stealth](3.6,-1.1)--(3.6,3.1);\node[lb,anchor=west] at (3.75,3){pipe and fan};\node[lb] at (2.3,1.15){living room};\end{tikzpicture}}
+\ex{A radon test gives 9.2 pCi/L. The EPA says to act at 4 pCi/L. After a fan is put in, the level is 1.4. Find the percent decrease.}{
+\fs\dfrac{9.2-1.4}{9.2}\times100\approx85\% & Now it is below 4. (pCi/L is a unit for how radioactive air is.)}
+\ex{Radon has a half-life of 3.8 days. Closed air has 80 units. How much is left after 11.4 days?}{
+11.4\div3.8=3 & Half-lives\\ 80\to40\to20\to10\un{units} & New radon can still come in from the soil.}
+\bx{A family in a cold country seals its house to save heat. What new risk appears, and what is a good answer?}{
+CO, radon and VOCs cannot get out. & Less fresh air comes in.\\
+Use a fan that trades heat. & Fresh air comes in and is warmed by the air going out. It costs money and some power.}
+\ex{A stove gives 200 micrograms of smoke per m$^3$ in a kitchen. With a chimney the level is 45. How many times lower is it?}{
+200\div45\approx4.4 & A chimney costs far less than a new stove.}
+\bx{(Exam style) A school finds that students have headaches in winter but not in summer. Give one likely cause, one test and one repair.}{
+Cause: CO from a bad heater, or stale air & Heaters run and windows are shut in winter.\\
+Test: put CO alarms and \ce{CO2} meters in rooms & Compare rooms and seasons.\\
+Repair: fix the heater and bring in fresh air & It costs money and some heat is lost.}
+
+\fixes{Pollution is held close to people}{
+Warn people when an inversion comes; burn no wood on those days. & Families that heat with wood need another source.\\
+Test homes for radon and CO. & A radon fan can cost \$1000 or more.\\
+Leave good asbestos alone; let trained teams remove broken asbestos. & Safe removal is slow and costly.}
+\world{Donora, Pennsylvania}{factory}{In October 1948 an inversion held the smoke of a zinc plant and steel works over the town for five days. Twenty people died and thousands fell ill. Why did the smoke not blow away?}{The town lies in a deep river valley. Cold air sat under a warm lid with no wind. Rain at last cleaned the air. The disaster led to the first U.S. clean air laws. Today a town museum teaches about it.}
+\storynote{In 1984 Stanley Watras, an engineer at a new nuclear plant in Pennsylvania, set off the radiation alarm each day as he came \emph{to} work. The plant had no fuel yet. The radon was in his home, at a level hundreds of times too high.}{Because of him, many homes are now tested when they are sold. Many new homes have a pipe for radon.}
+
+\begin{practice}
+\pr{In an inversion, is the warm air above or below the cool air?}{above}
+\pr{Name the radioactive gas that enters homes from the ground.}{radon}
+\pr{Which mineral with thin fibers was used in old buildings?}{asbestos}
+\pr{Which gas from bad heaters has no smell and can kill?}{carbon monoxide}
+\pr{On a normal day, does air get warmer or colder with height?}{colder}
+\pr{Radon falls from 8 to 2 pCi/L. Find the percent decrease.}{75\%}
+\pr{Radon's half-life is 3.8 days. What fraction is left after 7.6 days?}{1/4}
+\pr{Smoke in a kitchen falls from 300 to 90 units. Find the percent decrease.}{70\%}
+\pr{Name one source of formaldehyde in a home.}{new boards, carpets or glue}
+\pr{Name one disease linked with radon.}{lung cancer}
+\pr{Why are valleys at risk of inversions?}{Cold air sinks into them, and hills block the wind.}
+\pr{Why can a tightly sealed house have bad air?}{Pollutants cannot leave, and little fresh air comes in.}
+\pr{During an inversion, pollution near the ground rises in amount because \opts{the wind is stronger}{cars give off more smoke in cold air}{warm air above stops the lower air from rising}{rain brings it down}}{C}
+\pr{Which weather ends an inversion? \opts{a clear, calm night}{strong wind}{cold air from the hills}{more smoke}}{B}
+\pr{Which is a natural indoor pollutant? \opts{asbestos tiles}{formaldehyde from glue}{lead paint}{radon}}{D}
+\pr{The best place for a radon test is \opts{the lowest room in use}{the top floor}{the garden}{the roof}}{A}
+\pr{Asbestos is most dangerous when it \opts{is painted over and whole}{gets wet}{is broken and fibers float in the air}{is sealed inside a wall}}{C}
+\pset{3}{Air temperature over a city at 6 a.m.:\intab{lccccc}{height (m)&0&200&400&600&800\\\midrule $^\circ$C&2&5&8&7&5}}
+\pr{The inversion reaches up to about \opts{200 m}{400 m}{600 m}{800 m}}{B}
+\pr{Smoke from cars will most likely collect \opts{evenly at all heights}{only at 600 m}{above 800 m}{below 400 m}}{D}
+\pr{By noon the ground is 14$^\circ$C. The smoke will now \opts{stay under the lid}{rise and spread}{turn into radon}{sink into the soil}}{B}
+\pr{Which is the largest cause of illness from indoor air in poor rural homes? \opts{smoke from cooking fires}{printers}{new carpets}{radon fans}}{A}
+\pr{A CO alarm sounds. The first thing to do is to \opts{go outside}{open the fridge}{take a nap}{close the windows}}{A}
+\end{practice}

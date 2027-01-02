@@ -1,0 +1,88 @@
+\input{exams/chemistry/macros}
+\topic{2.3}{Lewis Structures, Resonance and Formal Charge}
+
+\begin{definitions}
+\defn{Lewis structure}{A drawing of a molecule. A line is a shared pair of electrons. Two dots are a lone pair.}{}
+\defn{Lone pair}{Two valence electrons that belong to one atom and are not shared.}{}
+\defn{Octet rule}{Most atoms bond until they have 8 valence electrons around them. Hydrogen needs 2.}{}
+\defn{Resonance}{Two or more correct Lewis structures for one molecule. The real molecule is a blend of them.}{}
+\defn{Formal charge}{The charge an atom would have if every bond were shared equally.}{}
+\end{definitions}
+
+\key{1.~Count all valence electrons. \;2.~Join the atoms with single bonds. \;3.~Give the outer atoms octets. \;4.~Put what is left on the center. \;5.~If the center has fewer than 8, move lone pairs in to make double or triple bonds.}
+
+\skill{Draw a Lewis structure}
+\exwfig{Draw the Lewis structure of water, \ce{H2O}.}{
+$2(1)+6=8$ electrons & Each H brings 1. O brings 6.\\
+H--O--H uses 4 & O is the center. H never is, because it makes only one bond.\\
+4 left: 2 lone pairs on O & H already has 2 electrons. So the rest go on O.\\
+O has 8. Each H has 2. & Check: 2 bonds and 2 lone pairs around O.}{\begin{tikzpicture}\At{O}{0,0}{O}\At{a}{-.85,-.55}{H}\At{b}{.85,-.55}{H}\Bo{O}{a}\Bo{O}{b}\Lp{O}{60}\Lp{O}{120}\end{tikzpicture}}
+\exwfig{Draw the Lewis structure of carbon dioxide, \ce{CO2}.}{
+$4+2(6)=16$ electrons & C brings 4. Each O brings 6.\\
+O--C--O, then octets on O & 2 bonds use 4. Three lone pairs on each O use 12.\\
+All 16 are used. C has only 4. & The center needs 8.\\
+Move one pair in from each O. & Each side becomes a double bond.}{\begin{tikzpicture}\At{C}{0,0}{C}\At{a}{-1.1,0}{O}\At{b}{1.1,0}{O}\Bd{C}{a}\Bd{C}{b}\Lp{a}{120}\Lp{a}{240}\Lp{b}{60}\Lp{b}{300}\end{tikzpicture}}
+\exwfig{Draw \ce{NH3}, \ce{N2} and \ce{HCN}.}{
+\ce{NH3}: $5+3=8$ & 3 bonds and 1 lone pair on N\\
+\ce{N2}: $5+5=10$ & Only a triple bond gives both atoms 8.\\
+\ce{HCN}: $1+4+5=10$ & C is the center. It has 4 bonds.}{\begin{tikzpicture}\At{N}{0,0}{N}\At{a}{-.85,-.35}{H}\At{b}{0,-.9}{H}\At{c}{.85,-.35}{H}\Bo{N}{a}\Bo{N}{b}\Bo{N}{c}\Lp{N}{90}\At{p}{2,.1}{N}\At{q}{3,.1}{N}\Bt{p}{q}\Lp{p}{180}\Lp{q}{0}\At{h}{.2,-1.8}{H}\At{k}{1.1,-1.8}{C}\At{n}{2.1,-1.8}{N}\Bo{h}{k}\Bt{k}{n}\Lp{n}{0}\end{tikzpicture}}
+\exwfig{Draw the hydroxide ion, \ce{OH-}, and the ammonium ion, \ce{NH4+}.}{
+\ce{OH-}: $6+1+1=8$ & For a negative charge, add electrons.\\
+\ce{NH4+}: $5+4-1=8$ & For a positive charge, take electrons away.}{\begin{tikzpicture}\La{-.55}{0}\At{O}{0,0}{O}\At{a}{.85,0}{H}\Bo{O}{a}\Lp{O}{90}\Lp{O}{180}\Lp{O}{270}\Lb{1.25}{.05}{-}\begin{scope}[shift={(2.9,0)}]\At{N}{0,0}{N}\At{p}{-.8,0}{H}\At{q}{.8,0}{H}\At{r}{0,.8}{H}\At{s}{0,-.8}{H}\Bo{N}{p}\Bo{N}{q}\Bo{N}{r}\Bo{N}{s}\La{-1.1}{0}\Lb{1.2}{.05}{+}\end{scope}\end{tikzpicture}}
+
+\skill{Atoms that break the octet rule}
+\exwfig{Draw \ce{BF3} and \ce{SF6}.}{
+\ce{BF3}: B has only 6 & Boron and beryllium are stable with fewer than 8.\\
+\ce{SF6}: S has 12 & Atoms in row 3 and below can hold more than 8. Atoms in row 2 never can.}{\begin{tikzpicture}\At{B}{0,0}{B}\foreach \n/\a in {a/90,b/210,c/330} {\At{\n}{\a:.9}{F}}\Bo{B}{a}\Bo{B}{b}\Bo{B}{c}\Lp{a}{0}\Lp{a}{90}\Lp{a}{180}\Lp{b}{120}\Lp{b}{210}\Lp{b}{300}\Lp{c}{60}\Lp{c}{330}\Lp{c}{240}
+\begin{scope}[shift={(2.7,.1)}]\At{S}{0,0}{S}\foreach \n/\a in {d/30,e/90,f/150,g/210,h/270,i/330} {\At{\n}{\a:.9}{F}}\Bo{S}{d}\Bo{S}{e}\Bo{S}{f}\Bo{S}{g}\Bo{S}{h}\Bo{S}{i}\node[font=\scriptsize] at (0,-1.5){lone pairs on F not shown};\end{scope}\end{tikzpicture}}
+\exw{\ce{NO} has $5+6=11$ valence electrons. Can every atom have an octet?}{
+No & The number is odd, so one electron has no partner. \ce{NO} is a \emph{free radical}. N has 7.}
+
+\skill{Resonance}
+\exwfig{Draw the resonance structures of the nitrate ion, \ce{NO3-}. How long are its bonds?}{
+$5+3(6)+1=24$ electrons & N is the center.\\
+One double bond, two single bonds & The double bond can be to any of the three O atoms: 3 structures.\\
+All three real bonds are equal. & The ion does not jump between drawings. It is one blend.\\
+Bond order $=\dfrac{4}{3}$ & 4 shared pairs over 3 places. Longer than a double bond, shorter than a single bond.}{\begin{tikzpicture}[scale=.9]\foreach \k/\s in {0/0,1/3.2} {\begin{scope}[shift={(\s,0)}]\At{N}{0,0}{N}\At{a}{0,.95}{O}\At{b}{-.85,-.5}{O}\At{c}{.85,-.5}{O}
+\ifnum\k=0 \Bd{N}{a}\Bo{N}{b}\Bo{N}{c}\Lp{a}{30}\Lp{a}{150}\Lp{b}{120}\Lp{b}{210}\Lp{b}{300}\Lp{c}{60}\Lp{c}{330}\Lp{c}{240}\else \Bo{N}{a}\Bd{N}{b}\Bo{N}{c}\Lp{a}{0}\Lp{a}{90}\Lp{a}{180}\Lp{b}{150}\Lp{b}{270}\Lp{c}{60}\Lp{c}{330}\Lp{c}{240}\fi\end{scope}}\draw[<->,orange,thick] (1.25,.5)--(1.95,.5);\node[font=\scriptsize] at (1.6,-1.3){and a third one; charge $1-$};\end{tikzpicture}}
+
+\skill{Formal charge}
+\key{Formal charge $=$ valence electrons $-$ electrons in lone pairs $-$ number of bonds.\\
+The best structure has formal charges closest to zero. Any negative charge should be on the more electronegative atom.}
+\exwfig{Find the formal charges in this structure of ozone, \ce{O3}.}{
+Left O: $6-4-2=0$ & 4 dots, 2 bonds\\
+Middle O: $6-2-3=+1$ & 2 dots, 3 bonds\\
+Right O: $6-6-1=-1$ & 6 dots, 1 bond\\
+$0+1-1=0$ & The sum is the charge of the molecule.}{\begin{tikzpicture}\At{O}{0,0}{O}\At{a}{-.95,-.5}{O}\At{b}{.95,-.5}{O}\Bd{O}{a}\Bo{O}{b}\Lp{O}{90}\Lp{a}{90}\Lp{a}{210}\Lp{b}{60}\Lp{b}{330}\Lp{b}{240}\end{tikzpicture}}
+\exwfig{(Exam style) Two structures of \ce{CO2} have octets. Which is better?}{
+P: O $6-4-2=0$, \newline C $4-0-4=0$ & All zero\\
+Q: O $6-6-1=-1$, \newline C 0, O $6-2-3=+1$ & A positive charge on oxygen is not likely.\\
+P is better. & Formal charges closest to zero}{\begin{tikzpicture}\At{C}{0,0}{C}\At{a}{-1.1,0}{O}\At{b}{1.1,0}{O}\Bd{C}{a}\Bd{C}{b}\Lp{a}{120}\Lp{a}{240}\Lp{b}{60}\Lp{b}{300}\node at (-1.9,0){P};\begin{scope}[shift={(0,-1.2)}]\At{C}{0,0}{C}\At{a}{-1.1,0}{O}\At{b}{1.1,0}{O}\Bo{C}{a}\Bt{C}{b}\Lp{a}{90}\Lp{a}{180}\Lp{a}{270}\Lp{b}{0}\node at (-1.9,0){Q};\end{scope}\end{tikzpicture}}
+
+\world{The sky above Antarctica}{globe-showing-americas}{Ozone, \ce{O3}, high in the air stops much ultraviolet light. The bond in \ce{O2} is 121 pm and a single \ce{O-O} bond is 148 pm. Both bonds in ozone are 128 pm. How does resonance explain this?}{Ozone has two resonance structures. Each bond is a blend of a single and a double bond, with bond order 1.5. So both bonds have the same length, between 121 and 148 pm.}
+\storynote{Gilbert N. Lewis drew electrons as dots in his notes from 1902. Linus Pauling worked out the idea of resonance about 1930.}{Drug designers draw Lewis structures every day to see where a molecule will react.}
+
+\begin{practice}
+\pr{How many valence electrons are in \ce{CH4}?}{8}
+\pr{How many valence electrons are in \ce{SO4^2-}?}{32}
+\pr{How many lone pairs are on the oxygen in \ce{H2O}?}{2}
+\pr{How many lone pairs are in all of \ce{CCl4}?}{12}
+\pr{Draw \ce{H2CO}. What kind of bond joins C and O?}{a double bond (C has two \ce{C-H} bonds and \ce{C=O})}
+\pr{Draw \ce{O2}. How many shared pairs does it have?}{2}
+\pr{Draw \ce{CN-}. How many shared pairs does it have?}{3}
+\pr{How many electrons surround P in \ce{PCl5}?}{10}
+\pr{How many electrons surround Xe in \ce{XeF4}?}{12}
+\pr{How many resonance structures does \ce{CO3^2-} have?}{3}
+\pr{How many resonance structures does \ce{SO2} have, with octets on all atoms?}{2}
+\pr{Find the bond order of \ce{C-O} in \ce{CO3^2-}.}{$\frac43$, about 1.33}
+\pr{Find the formal charge of N in \ce{NH4+}.}{$+1$}
+\pr{Find the formal charges of C and O in \ce{CO}, with a triple bond.}{C $-1$, O $+1$}
+\pr{Which molecule has a triple bond? \opts{\ce{C2H6}}{\ce{C2H2}}{\ce{O2}}{\ce{C2H4}}}{B}
+\pr{Which molecule breaks the octet rule? \opts{\ce{NF3}}{\ce{OF2}}{\ce{CF4}}{\ce{SF4}}}{D: S has 10 electrons}
+\pr{Which species has resonance? \opts{\ce{NO2-}}{\ce{HCN}}{\ce{CH4}}{\ce{NH3}}}{A: the double bond can be on either side}
+\pr{Put the C to O bonds in order from shortest to longest. \opts{\ce{CO2}, \ce{CO}, \ce{CO3^2-}, \ce{CH3OH}}{\ce{CH3OH}, \ce{CO3^2-}, \ce{CO2}, \ce{CO}}{\ce{CO}, \ce{CO2}, \ce{CO3^2-}, \ce{CH3OH}}{\ce{CO}, \ce{CO3^2-}, \ce{CO2}, \ce{CH3OH}}}{C: bond orders 3, 2, 1.33, 1}
+\pr{For \ce{NCO-} the best structure puts the negative formal charge on \opts{O}{N}{C}{no atom}}{A: the most electronegative atom}
+\pr{Which atom can have more than 8 electrons around it? \opts{\ce{O}}{\ce{F}}{\ce{P}}{\ce{N}}}{C: row 3}
+\pr{A Lewis structure of \ce{H2O2} shows \opts{no lone pairs}{an \ce{H-H} bond}{an \ce{O=O} double bond}{an \ce{O-O} single bond}}{D: 14 electrons: 3 bonds and 4 lone pairs}
+\pr{Benzene, \ce{C6H6}, has six C to C bonds of equal length because of \opts{lone pairs on C}{resonance}{ionic bonds}{hydrogen bonds}}{B}
+\end{practice}

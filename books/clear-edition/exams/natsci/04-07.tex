@@ -1,0 +1,85 @@
+\input{exams/natsci/ns}
+\topic{4.7}{Germs and Defense}
+
+\begin{definitions}
+\defn{Pathogen}{A germ that causes disease, such as some bacteria and viruses.}{}
+\defn{Antigen}{A marker on the outside of a germ that the body can recognize.}{}
+\defn{Antibody}{A protein that fits one antigen and sticks to it.}{}
+\defn{Immunity}{Protection from a disease.}{}
+\defn{Vaccine}{A weak, dead or partial germ, or its instructions, that trains the body without causing the disease.}{}
+\end{definitions}
+
+\key{First the body blocks and eats all germs. Then it learns one germ and remembers it. A vaccine uses this memory.}
+
+\skill{Germs}
+\bx{Compare bacteria and viruses.}{
+Bacteria: living cells & They grow on their own. Strep throat, tuberculosis\\
+Viruses: genes in a protein coat & They must enter a cell to make copies. Flu, measles, the common cold\\
+\emph{Antibiotics} kill bacteria only. & They do nothing to a cold.}
+\bx{How do germs travel?}{
+Air: flu, measles & Coughs and sneezes\\
+Water: cholera & Clean water stops it.\\
+Insects: malaria & A mosquito carries a tiny \emph{protist}.\\
+Body fluids: HIV & It attacks the white cells that lead the defense.}
+\skill{Lines of defense}
+\bx{Name the first two lines of defense.}{
+First: skin, mucus, tears, stomach acid & They keep all germs out.\\
+Second: white cells eat germs & \emph{Phagocytes}. Also swelling and fever\\
+They work against any germ. & \emph{Nonspecific}, or innate, defense}
+\bx{You cut your finger. It becomes red, warm and swollen. Is this bad?}{
+Vessels widen. More blood comes. & Red and warm\\
+White cells leave the vessels to eat germs. & This is \emph{inflammation}.\\
+It is part of healing. & Pus is mostly dead white cells.}
+\bfig[.4]{How do antibodies know a germ?}{
+Each antibody has a special shape. & It fits one antigen like a key.\\
+It sticks to the germ. & Germs clump. White cells eat them.\\
+\emph{B cells} make antibodies. & \emph{T cells} kill infected cells or give orders.}{\begin{tikzpicture}[scale=.8]\draw[navy,thick,fill=c4!15](0,0)circle(.8);\node[lb]at(0,0){germ};\foreach\a in{30,150,270}{\fill[c4]($(\a:.8)+(\a+90:.14)$)--($(\a:.8)+(\a-90:.14)$)--(\a:1.1)--cycle;\begin{scope}[shift={(\a:1.12)},rotate=\a-90]\draw[seab,line width=2pt](-.28,-.02)--(0,.3)--(.28,-.02)(0,.3)--(0,.8);\end{scope}}\node[lb]at(2.5,1.5){antibody};\node[lb]at(2.0,-.6){antigen};\draw[ld](1.65,-.45)--(.95,.38);\end{tikzpicture}}
+\skill{Memory and vaccines}
+\bfig[.42]{The graph shows antibodies after a first and a second meeting with a germ. What is different?}{
+First time: slow and small & It takes about two weeks. You may be sick.\\
+Second time: fast and large & \emph{Memory cells} are waiting.\\
+You may not feel sick at all. & You are immune.}{\begin{tikzpicture}\begin{axis}[ns,width=6.4cm,height=4.4cm,xmin=0,xmax=62,ymin=0,ymax=110,xlabel={Days},ylabel={Antibodies},ytick=\empty,xtick={0,10,...,60}]\addplot[navy,smooth]coordinates{(0,0)(6,2)(10,12)(14,20)(20,13)(28,6)(30,5)(33,30)(37,92)(42,100)(50,84)(60,70)};\draw[orange,dashed](axis cs:30,0)--(axis cs:30,100);\node[lb]at(axis cs:14,32){first};\node[lb]at(axis cs:22,90){second};\end{axis}\end{tikzpicture}}
+\bx{Sort: (1) getting well from measles, (2) a vaccine, (3) antibodies from mother's milk, (4) a shot of antibodies after a snake bite.}{
+(1) and (2): \emph{active} immunity & Your own body makes the antibodies. It lasts long.\\
+(3) and (4): \emph{passive} immunity & You get ready-made antibodies. It fades in weeks or months.}
+\bx{Why do you need a new flu shot each year?}{
+The flu virus changes its outer markers. & It mutates often.\\
+Old antibodies do not fit well. & The key no longer fits the lock.}
+\bx{Why does it help a baby when the people around it are vaccinated?}{
+The germ finds few people to live in. & It cannot reach the baby easily.\\
+This is \emph{herd immunity}. & It protects those who are too young or too ill for a vaccine.}
+\skill{When defense goes wrong}
+\bx{Name three problems of the immune system.}{
+Allergy: it fights harmless things & Pollen, peanuts\\
+Autoimmune disease: it attacks the body & Type 1 diabetes\\
+AIDS: HIV destroys helper T cells & Other germs then win.}
+\bx{(Exam style) Many patients stop their antibiotics after two days. Months later the drug no longer works. Why?}{
+The weak bacteria died first. The toughest lived. & They were already a little different.\\
+The tough ones multiplied. & This is natural selection.\\
+Take antibiotics as the doctor orders, and never for colds. & Fewer resistant germs}
+
+\world{The end of smallpox}{syringe}{Smallpox killed many millions of people. The virus lived only in humans, and a good vaccine existed. Why could the world wipe it out by 1980, while flu goes on?}{When enough people were protected, the smallpox virus had nowhere to live. It did not change quickly. Flu changes quickly and also lives in birds and pigs.}
+\storynote{In 1796 Edward Jenner of England put matter from a cowpox sore into a boy's arm. Later the boy did not get smallpox. The word \emph{vaccine} comes from \emph{vacca}, Latin for cow.}{Vaccines now protect against many diseases.}
+
+\begin{practice}
+\pr{What is a germ that causes disease called?}{a pathogen}
+\pr{Which drugs kill bacteria but not viruses?}{antibiotics}
+\pr{Which protein sticks to one antigen?}{an antibody}
+\pr{Which cells make antibodies?}{B cells}
+\pr{What is the outermost barrier of the body against germs?}{the skin}
+\pr{Is immunity from a vaccine active or passive?}{active}
+\pr{Is immunity from a mother's milk active or passive?}{passive}
+\pr{Which virus causes AIDS?}{HIV}
+\pr{Which insect carries malaria?}{the mosquito}
+\pr{What are the red, warm signs around a cut called?}{inflammation}
+\pr{Which cells remember a germ for years?}{memory cells}
+\pr{A doctor does not give an antibiotic for a common cold because colds are caused by \opts{viruses}{allergies}{bacteria}{fungi}}{A}
+\pr{A vaccine works because it \opts{gives ready-made antibodies}{raises the body temperature}{kills bacteria in the blood}{makes the body form memory cells}}{D}
+\pr{An antibody against measles does not work against mumps because \opts{mumps is a bacterium}{mumps has no antigens}{its shape does not fit the mumps antigen}{it is used up}}{C}
+\pr{White blood cells that eat germs are called \opts{red cells}{phagocytes}{neurons}{platelets}}{B}
+\pr{In a town, 95\% are vaccinated against measles. A child who cannot have the vaccine is \opts{immune for life}{in more danger than before}{sure to catch measles}{partly protected, because the virus spreads poorly}}{D}
+\pr{A bee sting makes one person very sick and hardly harms another. The first person has \opts{passive immunity}{an allergy}{a virus}{AIDS}}{B}
+\pr{Which is a \emph{nonspecific} defense? \opts{a vaccine}{a memory cell}{stomach acid}{an antibody}}{C}
+\pr{Bacteria become resistant to an antibiotic when \opts{a few resistant cells survive and multiply}{patients make too many antibodies}{the drug turns into food}{each cell learns to avoid the drug}}{A}
+\pr{A traveler gets a shot of antibodies the day before a trip. The protection is \opts{quick but short}{quick and lifelong}{useless}{slow but long}}{A}
+\end{practice}

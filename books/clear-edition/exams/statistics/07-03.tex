@@ -1,0 +1,77 @@
+\input{exams/statistics/stat}
+\topic{7.3}{Test for a Difference of Proportions}
+
+\begin{definitions}
+\defn{Null hypothesis}{$H_0\colon p_1=p_2$, which is the same as $p_1-p_2=0$.}{}
+\defn{Combined proportion $\ph_c$}{All the successes divided by all the units: $\ph_c=\dfrac{x_1+x_2}{n_1+n_2}$. If $H_0$ is true, both groups have one proportion, and this is its best estimate.}{}
+\defn{Test statistic}{$z=\dfrac{(\ph_1-\ph_2)-0}{\sqrt{\ph_c(1-\ph_c)\left(\frac{1}{n_1}+\frac{1}{n_2}\right)}}$}{}
+\end{definitions}
+
+\key{A \textbf{test} uses the combined proportion $\ph_c$. An \textbf{interval} does not. For the normal condition of the test, check that $n_1\ph_c$, $n_1(1-\ph_c)$, $n_2\ph_c$, and $n_2(1-\ph_c)$ are all at least 10.}
+
+\plan{two-sample $z$-test for a difference between population proportions; define $p_1$ and $p_2$; write $H_0$ and $H_a$}{\textbf{Random}: independent random samples or random assignment. \textbf{10\%}: each sample (not for an experiment). \textbf{Normal}: four counts with $\ph_c$}{$\ph_c$, $z$, and the $p$-value}{Compare with $\alpha$, decide, and write about $H_a$ in context.}
+
+\skill{Each step alone}
+\ext{A teacher thinks that students who get a text message are \emph{more} likely to bring a book than those who do not. Write the hypotheses.}{
+$H_0\colon p_1=p_2$, \; $H_a\colon p_1>p_2$ & No difference; more likely\\
+$p_1$, $p_2=$ the proportions who bring a book with a message and without one, for students like these & Group 1 gets the message.}
+\ext{The teacher assigns 160 students at random. With a message, 60 of 80 bring a book. Without one, 48 of 80 do. Find the combined proportion.}{
+$\ph_c=\frac{60+48}{80+80}=\frac{108}{160}=0.675$ & All successes divided by all students}
+\ext{Check the conditions.}{
+Random: random assignment to the two groups & The 10\% condition is not needed.\\
+Normal: $80(0.675)=54$ and $80(0.325)=26$ in each group; all are at least 10. & Use $\ph_c$.}
+\extfig{Calculate the test statistic and the $p$-value.}{
+$\ph_1-\ph_2=0.75-0.60=0.15$ & \\
+$z=\frac{0.15}{\sqrt{0.675(0.325)\left(\frac1{80}+\frac1{80}\right)}}\approx 2.03$ & \\
+$p$-value: $P(Z\ge 2.03)\approx 0.0212$ & $H_a$ has $>$: right area}{\begin{tikzpicture}\fill[orange!45](3.989,0)--(3.989,0.206)--(4.031,0.183)--(4.074,0.162)--(4.116,0.143)--(4.158,0.126)--(4.200,0.111)--(4.242,0.097)--(4.284,0.084)--(4.326,0.073)--(4.368,0.063)--(4.410,0.055)--(4.453,0.047)--(4.495,0.040)--(4.537,0.035)--(4.579,0.029)--(4.621,0.025)--(4.663,0.021)--(4.705,0.018)--(4.747,0.015)--(4.789,0.013)--(4.832,0.010)--(4.874,0.009)--(4.916,0.007)--(4.958,0.006)--(5.000,0.005)--(5.000,0)--cycle;\draw[navy,thick] plot[smooth] coordinates{(0.000,0.005)(0.083,0.007)(0.167,0.010)(0.250,0.015)(0.333,0.021)(0.417,0.029)(0.500,0.040)(0.583,0.054)(0.667,0.071)(0.750,0.094)(0.833,0.123)(0.917,0.157)(1.000,0.200)(1.083,0.250)(1.167,0.309)(1.250,0.377)(1.333,0.454)(1.417,0.540)(1.500,0.635)(1.583,0.736)(1.667,0.842)(1.750,0.951)(1.833,1.061)(1.917,1.168)(2.000,1.270)(2.083,1.363)(2.167,1.444)(2.250,1.510)(2.333,1.559)(2.417,1.590)(2.500,1.600)(2.583,1.590)(2.667,1.559)(2.750,1.510)(2.833,1.444)(2.917,1.363)(3.000,1.270)(3.083,1.168)(3.167,1.061)(3.250,0.951)(3.333,0.842)(3.417,0.736)(3.500,0.635)(3.583,0.540)(3.667,0.454)(3.750,0.377)(3.833,0.309)(3.917,0.250)(4.000,0.200)(4.083,0.157)(4.167,0.123)(4.250,0.094)(4.333,0.071)(4.417,0.054)(4.500,0.040)(4.583,0.029)(4.667,0.021)(4.750,0.015)(4.833,0.010)(4.917,0.007)(5.000,0.005)};\draw[side](-.1,0)--(5.1,0);\draw[side](1.029,.05)--(1.029,-.05) node[below=1pt,font=\scriptsize,black]{$-2$};\draw[side](2.500,.05)--(2.500,-.05) node[below=1pt,font=\scriptsize,black]{$0$};\draw[side](3.993,.05)--(3.993,-.05) node[below=1pt,font=\scriptsize,black]{$2.03$};\node[font=\scriptsize] at (2.5,-.72) {$z$};\end{tikzpicture}}
+\ext{Conclude at $\alpha=0.05$.}{
+$0.0212\le 0.05$, so reject $H_0$. & Compare and decide.\\
+There is convincing statistical evidence that, for students like these, the proportion who bring a book is higher with a text message. & Write about $H_a$, in context.}
+\ext{Can the teacher say that the message \emph{causes} more students to bring a book?}{
+Yes, for students like these. & The groups were made by random assignment.}
+
+\skill{A full answer}
+\ext{In random samples, 57 of 150 workers in the day shift and 80 of 170 in the night shift of a very large company drink more than two cups of coffee a day. Is there convincing evidence at $\alpha=0.05$ that the proportions differ?}{
+Write the four steps. & ``Differ'' is two-sided.}
+\four{Two-sample $z$-test for $p_1-p_2$, where $p_1$ and $p_2$ are the proportions of all day workers and of all night workers who drink more than two cups. $H_0\colon p_1=p_2$; $H_a\colon p_1\ne p_2$.}{Random: independent random samples. 10\%: 150 and 170 are less than 10\% of all workers in each shift of this very large company. Normal: $\ph_c=\frac{137}{320}\approx 0.428$; the counts 64.2, 85.8, 72.8, and 97.2 are all at least 10.}{$\ph_1=0.380$, $\ph_2\approx 0.471$. \; $z=\dfrac{0.380-0.471}{\sqrt{0.428(0.572)\left(\frac{1}{150}+\frac{1}{170}\right)}}\approx -1.63$. \; $p$-value $=2P(Z\le -1.63)\approx 0.102$.}{Because $0.102>0.05$, we fail to reject $H_0$. There is not convincing statistical evidence that the proportions of all day workers and all night workers at this company who drink more than two cups of coffee differ.}
+\scoring{6}{\pt{1}{names the test}\pt{1}{correct hypotheses with $p_1$ and $p_2$ defined}\pt{1}{checks the conditions, with the four counts}\pt{1}{correct $z$ and $p$-value}\pt{1}{compares with $\alpha$ and decides}\pt{1}{concludes about $H_a$ in context, and does not say that the proportions are equal}}
+
+\skill{Read the result}
+\ext{Interpret the $p$-value in Example 7.}{
+If the two proportions are equal, the probability of a difference in the sample proportions at least as large as 0.091, in either direction, is about 0.102. & Start with ``if $H_0$ is true''. Two-sided: ``in either direction''}
+\ext{Which error could have been made in Example 7? Describe it.}{
+A Type II error, because $H_0$ was not rejected. & \\
+The proportions in the two shifts differ, but the test did not find convincing evidence. & }
+\ext{Why does the test use $\ph_c$, but the interval uses $\ph_1$ and $\ph_2$?}{
+The test starts with $H_0$ as true: one proportion for both groups. & So we put the groups together.\\
+The interval does not say that the proportions are equal. & So we keep them apart.}
+
+\calc{\ky{STAT}, \ky{TESTS}, \ky{6:2-PropZTest}. Type $x_1=60$, $n_1=80$, $x_2=48$, $n_2=80$, choose \ky{>}$p_2$, \ky{Calculate}. The screen shows $z$, $p$ (the $p$-value), and $\ph$ (the combined proportion).}
+\world{Bed nets, Tanzania}{health-worker}{An experiment assigns 400 volunteer families at random: 200 get nets with a new treatment and 200 get usual nets. In a year, 18 and 36 families have a case of malaria. Test at $\alpha=0.01$ whether the new nets lower the proportion.}{Two-sample $z$-test, $H_0\colon p_1=p_2$, $H_a\colon p_1<p_2$. Random assignment; $\ph_c=0.135$, and the counts 27 and 173 are at least 10. $z\approx -2.63$, $p$-value $\approx 0.0042$. Reject $H_0$: there is convincing statistical evidence that the new nets lower the proportion for families like these.}
+\storynote{In the 1840s Ignaz Semmelweis, a doctor in Vienna, compared the proportions of mothers who died in two hospital wards. When the doctors in one ward began to wash their hands with a chlorine mix, the proportion there fell sharply.}{Hospitals compare proportions of infections before and after a new rule for washing hands.}
+
+\begin{practice}
+\pr{30 of 100 and 50 of 100 are successes. Find $\ph_c$.}{0.40}
+\pr{24 of 60 and 36 of 140 are successes. Find $\ph_c$.}{0.30}
+\pr{In problem 1, find $z$.}{$-2.89$}
+\pr{In problem 2, find $z$.}{2.02}
+\pr{In problem 2, find the $p$-value for $H_a\colon p_1>p_2$.}{0.022}
+\pr{In problem 2, which four counts check the normal condition?}{$60(0.3)=18$, $42$, $140(0.3)=42$, $98$}
+\pr{$z=-1.7$ and $H_a\colon p_1\ne p_2$. Find the $p$-value.}{0.0891}
+\pr{The $p$-value is 0.004 and $\alpha=0.01$. Give the decision.}{Reject $H_0$.}
+\pr{Write the hypotheses: ``Is the proportion of late buses lower in summer than in winter?''}{$H_0\colon p_S=p_W$, $H_a\colon p_S<p_W$, where $p_S$ and $p_W$ are the proportions of all buses that are late in summer and in winter}
+\pr{$\ph_1=0.5$ and $\ph_2=0.3$. Is $\ph_c$ always 0.4?}{No. It is closer to the proportion of the larger group.}
+\pr{A 95\% interval for $p_1-p_2$ is $(0.02,\ 0.14)$. What is the likely decision of a two-sided test at $\alpha=0.05$?}{Reject $H_0$, because 0 is not in the interval.}
+\pr{40 of 80 new batteries and 45 of 120 old batteries last 10 hours. What is the combined proportion? \opts{0.425}{0.4375}{0.708}{0.125}}{A. $\frac{40+45}{80+120}$}
+\pr{What is the standard error for the test in question 12? \optsl{$\sqrt{\frac{0.425(0.575)}{200}}$}{$\sqrt{0.425(0.575)\left(\frac{1}{80}+\frac{1}{120}\right)}$}{$\sqrt{\frac{0.5(0.5)}{80}+\frac{0.375(0.625)}{120}}$}{$\sqrt{0.425(0.575)\left(\frac{1}{80}-\frac{1}{120}\right)}$}}{B. The test uses $\ph_c$.}
+\pr{A study tests whether a new sign \emph{changes} the proportion of drivers who stop. Which hypotheses are right? \optsl{$H_0\colon p_1=p_2$; $H_a\colon p_1>p_2$}{$H_0\colon p_1\ne p_2$; $H_a\colon p_1=p_2$}{$H_0\colon \ph_1=\ph_2$; $H_a\colon \ph_1\ne\ph_2$}{$H_0\colon p_1=p_2$; $H_a\colon p_1\ne p_2$}}{D. ``Changes'' gives no direction.}
+\pr{A test of $H_0\colon p_1=p_2$ gives a $p$-value of 0.27. Which conclusion is right at $\alpha=0.05$? \optsl{The probability that the proportions are equal is 0.27.}{There is convincing statistical evidence of a difference in the proportions.}{There is not convincing statistical evidence of a difference in the proportions.}{There is convincing statistical evidence that the proportions are equal.}}{C. $0.27>0.05$}
+\pr{70 of 200 people with ad A and 50 of 200 people with ad B buy a product. What is the $p$-value for $H_a\colon p_A>p_B$? \opts{0.100}{0.985}{0.015}{0.029}}{C. $\ph_c=0.30$, $z\approx 2.18$}
+\pr{In an experiment, volunteers were assigned at random to two treatments, and $H_0\colon p_1=p_2$ was rejected in favor of $p_1>p_2$. Which statement is right? \optsl{Treatment 1 is associated with successes, but cause cannot be shown.}{Treatment 1 causes a higher proportion of successes for people like the volunteers.}{Treatment 1 works for each volunteer.}{Treatment 1 causes a higher proportion of successes for all people.}}{B. Random assignment, but no random selection}
+\pr{Which is \emph{not} a condition of the two-sample $z$-test for independent random samples? \optsl{The two samples are independent.}{Each sample is at most 10\% of its population.}{All four counts found with $\ph_c$ are at least 10.}{The two samples have the same size.}}{D. The sizes may be different.}
+\pr{A two-sided test gives $z=2.10$. What would the $p$-value be for $H_a\colon p_1>p_2$? \opts{0.0179}{0.0357}{0.9821}{0.0715}}{A. One tail: half of the two-sided $p$-value}
+\pr{55 of 100 and 65 of 100 are successes. Find $\ph_c$.}{0.60}
+\pr{$z=2.4$ and $H_a\colon p_1>p_2$. Find the $p$-value.}{0.0082}
+\pr{The $p$-value is 0.09 and $\alpha=0.05$ in a test of $H_0\colon p_1=p_2$. Give the decision.}{Fail to reject $H_0$.}
+\pr{A garden center wants to know if a larger proportion of seeds grow with a new soil. It assigns 420 seeds at random: 99 of 220 grow in the new soil and 72 of 200 grow in the old soil. Is there convincing statistical evidence at $\alpha=0.05$? Show the four steps.}{\textbf{1.}~Two-sample $z$-test; $p_1$, $p_2=$ the proportions of seeds like these that grow in the new soil and in the old soil; $H_0\colon p_1=p_2$, $H_a\colon p_1>p_2$. \textbf{2.}~Random assignment; $\ph_c=\frac{171}{420}\approx 0.407$; the counts 89.6, 130.4, 81.4, 118.6 are at least 10. \textbf{3.}~$z\approx 1.87$, $p$-value $\approx 0.030$. \textbf{4.}~$0.030\le 0.05$, so reject $H_0$. There is convincing statistical evidence that a larger proportion of seeds like these grow in the new soil than in the old soil.}
+\end{practice}

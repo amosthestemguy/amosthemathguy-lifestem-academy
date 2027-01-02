@@ -1,0 +1,93 @@
+\input{exams/physics/phys}
+\topic{4.1}{Momentum and Impulse}
+
+\begin{definitions}
+\defn{Momentum ($p$)}{Mass times velocity. It is a vector and points the same way as the velocity.}{}
+\defn{Impulse ($J$)}{Force times the time it acts. It is a vector and equals the change in momentum.}{}
+\defn{Mean force}{The steady force that would give the same impulse in the same time.}{}
+\end{definitions}
+
+\key{$$\vec p=m\vec v\qquad\qquad \vec J=\vec F_{\text{avg}}\,\Delta t=\Delta\vec p=m\vec v-m\vec v_0$$ The area under a force-time graph is the impulse. The slope of a momentum-time graph is the net force.}
+
+\skill{Momentum}
+\phx{A 0.50\ensuremath{\,\mathrm{kg}} ball moves east at 12\ensuremath{\,\mathrm{m/s}}. Find its momentum.}{
+\leavevmode\phl{Known} & $\displaystyle m=0.50\ensuremath{\,\mathrm{kg}},\ v=+12\ensuremath{\,\mathrm{m/s}}$ & East is positive. \\
+\leavevmode\phl{Law} & $\displaystyle p=mv$ & Mass times velocity \\
+\leavevmode\phl{Numbers} & $\displaystyle p=(0.50)(12)=+6.0\ensuremath{\,\mathrm{kg{\cdot}m/s}}$ & East. Momentum has no special unit name. \\
+\leavevmode\phl{Check} & $\displaystyle \ensuremath{\,\mathrm{kg{\cdot}m/s}}=\ensuremath{\,\mathrm{N{\cdot}s}}$ & The two units are the same.}
+\phx{Which has more momentum: a 2000\ensuremath{\,\mathrm{kg}} truck at 3.0\ensuremath{\,\mathrm{m/s}}, or a 60\ensuremath{\,\mathrm{kg}} runner at 8.0\ensuremath{\,\mathrm{m/s}}?}{
+\leavevmode\phl{Numbers} & $\displaystyle p_{\text{truck}}=(2000)(3.0)=6000\ensuremath{\,\mathrm{kg{\cdot}m/s}}$ & Large mass, low speed \\
+\leavevmode\phl{Numbers} & $\displaystyle p_{\text{runner}}=(60)(8.0)=480\ensuremath{\,\mathrm{kg{\cdot}m/s}}$ & The truck has much more.}
+\phf[.34]{A 0.20\ensuremath{\,\mathrm{kg}} ball hits a wall at $+10$\ensuremath{\,\mathrm{m/s}} and comes back at $-8.0$\ensuremath{\,\mathrm{m/s}}. Find $\Delta p$.}{
+\leavevmode\phl{Known} & $\displaystyle v_0=+10\ensuremath{\,\mathrm{m/s}},\ v=-8.0\ensuremath{\,\mathrm{m/s}}$ & The signs show the directions. \\
+\leavevmode\phl{Law} & $\displaystyle \Delta p=m(v-v_0)$ & End minus beginning \\
+\leavevmode\phl{Numbers} & $\displaystyle \Delta p=(0.20)(-8.0-10)=-3.6\ensuremath{\,\mathrm{kg{\cdot}m/s}}$ & Do not write $10-8.0$. The ball turned around, so the change is large. \\
+\leavevmode\phl{Check} & stop: $-2.0$, then go back: $-1.6$ & $-2.0-1.6=-3.6$. It agrees.}{\begin{tikzpicture}[scale=.85]\fill[pattern=north east lines,pattern color=side](2.4,-.8)rectangle(2.6,1.1);\draw[thick,navy](2.4,-.8)--(2.4,1.1);\fill[navy](.9,.7)circle(.12)(1.4,-.3)circle(.12);\draw[var](.9,.7)--(2.1,.7)node[above left]{\scriptsize $+10$};\draw[var](1.4,-.3)--(.45,-.3)node[below]{\scriptsize $-8.0$};\end{tikzpicture}}
+
+\skill{Impulse and force}
+\phx{The wall in the last example touches the ball for 0.020\ensuremath{\,\mathrm{s}}. Find the mean force on the ball.}{
+\leavevmode\phl{Known} & $\displaystyle \Delta p=-3.6\ensuremath{\,\mathrm{kg{\cdot}m/s}},\ \Delta t=0.020\ensuremath{\,\mathrm{s}}$ & The change in momentum is known. \\
+\leavevmode\phl{Law} & $\displaystyle F\,\Delta t=\Delta p$ & Impulse equals change in momentum. \\
+\leavevmode\phl{Solve} & \pfs$\displaystyle F=\frac{\Delta p}{\Delta t}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle F=\frac{-3.6}{0.020}=-180\ensuremath{\,\mathrm{N}}$ & Away from the wall \\
+\leavevmode\phl{Check} & The ball pushes the wall with $+180$ N. & Third law}
+\phx{A 1200\ensuremath{\,\mathrm{kg}} car at 15\ensuremath{\,\mathrm{m/s}} stops. Compare the mean force when it stops in 0.10\ensuremath{\,\mathrm{s}} (a wall) and in 3.0\ensuremath{\,\mathrm{s}} (the brakes).}{
+\leavevmode\phl{Known} & $\displaystyle \Delta p=-18\,000\ensuremath{\,\mathrm{kg{\cdot}m/s}}$ & The same change both times \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle F_1=\frac{-18\,000}{0.10}=-180\,000\ensuremath{\,\mathrm{N}}$ & Short time, large force \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle F_2=\frac{-18\,000}{3.0}=-6000\ensuremath{\,\mathrm{N}}$ & Long time, small force \\
+\leavevmode\phl{Check} & \pfs$\displaystyle \frac{3.0}{0.10}=30$ & 30 times the time, $\frac1{30}$ of the force}
+\bx{Why do cars have air bags?}{
+The change in momentum is fixed. & The person must stop in any case. \\
+The bag makes $\Delta t$ longer. & $F=\frac{\Delta p}{\Delta t}$, so the force is smaller.}
+
+\skill{Graphs}
+\phf[.34]{The graph shows the force on a 0.40\ensuremath{\,\mathrm{kg}} ball, at rest, as it is kicked. Find the ball's speed.}{
+\leavevmode\phl{Law} & $\displaystyle J=\text{area under the }F\text{-}t\text{ graph}$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle J=\tfrac12(0.010)(1200)=6.0\ensuremath{\,\mathrm{N{\cdot}s}}$ & A triangle. 10 ms is 0.010 s. \\
+\leavevmode\phl{Law} & $\displaystyle J=mv-0$ & It starts from rest. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle v=\frac{6.0}{0.40}=15\ensuremath{\,\mathrm{m/s}}$ &  \\
+\leavevmode\phl{Check} & mean force 600 N & Half of the greatest force, as for any triangle}{\begin{tikzpicture}\begin{axis}[phy,xmin=0,xmax=12,ymin=0,ymax=1350,xtick={0,2,...,12},ytick={0,400,800,1200},xlabel={time (ms)},ylabel={force (N)}]\addplot[draw=none,fill=navy!14]coordinates{(0,0)(5,1200)(10,0)}\closedcycle;\pl{(0,0)(5,1200)(10,0)}\end{axis}\end{tikzpicture}}
+\phf[.34]{The momentum of a cart changes as shown. Find the net force in each part.}{
+\leavevmode\phl{Law} & $\displaystyle F=\text{slope of the }p\text{-}t\text{ graph}$ & $F=\frac{\Delta p}{\Delta t}$ \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle F=\frac{12-0}{3-0}=4.0\ensuremath{\,\mathrm{N}}$ & 0 to 3 s \\
+\leavevmode\phl{Numbers} & $\displaystyle F=0$ & 3 to 5 s: the momentum stays the same. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle F=\frac{0-12}{6-5}=-12\ensuremath{\,\mathrm{N}}$ & 5 to 6 s: a large force against the motion}{\mg[xmin=0,xmax=6,ymin=0,ymax=14,xtick={0,...,6},ytick={0,4,8,12}]{time (s)}{momentum (kg$\cdot$m/s)}{\pl{(0,0)(3,12)(5,12)(6,0)}}}
+\phx{Water from a hose hits a wall and stops. Each second 5.0\ensuremath{\,\mathrm{kg}} arrives at 20\ensuremath{\,\mathrm{m/s}}. Find the force on the wall.}{
+\leavevmode\phl{Law} & \pfs$\displaystyle F=\frac{\Delta p}{\Delta t}$ & Think of 1 second of water. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle F=\frac{(5.0)(20)}{1.0}=100\ensuremath{\,\mathrm{N}}$ & If the water bounced back, the force would be larger.}
+
+\skill{Compare}
+\phx{Two carts have the same momentum. Cart 1 has mass $m$ and cart 2 has mass $4m$. Compare their kinetic energies.}{
+\leavevmode\phl{Law} & \pfs$\displaystyle K=\frac{p^2}{2m}$ & Put $v=\frac pm$ into $\frac12mv^2$. \\
+ & Cart 1 has 4 times the kinetic energy. & The same $p$ with a smaller $m$ gives a larger $K$.}
+\bx{(Exam style) The same net force acts on two carts, $m$ and $4m$, from rest for the same \emph{time}. Compare $p$ and $K$. What changes if it acts for the same \emph{distance}?}{
+Same time: $p$ is equal. & $\Delta p=F\Delta t$. Then the light cart has more $K$. \\
+Same distance: $K$ is equal. & $\Delta K=Fd$. Then the heavy cart has more $p$.}
+
+\world{Melbourne, Australia}{cricket-game}{A fielder catches a 0.16 kg ball that moves at 30 m/s. Find the mean force if the hands stay still (0.010 s) and if they move back with the ball (0.12 s).}{$\Delta p=4.8$ kg$\cdot$m/s. Still: $\frac{4.8}{0.010}=480$ N. Moving back: $\frac{4.8}{0.12}=40$ N. So players pull their hands back.}
+\storynote{Newton did not write $F=ma$ in his \emph{Principia}. He wrote that a force changes the ``quantity of motion,'' which is what we call momentum.}{Helmets and packing foam are made to be crushed slowly, so that the force stays small.}
+
+\begin{practice}
+\pr{Find the momentum of a 70 kg skater at 6.0 m/s.}{420 kg$\cdot$m/s}
+\pr{A ball with $p=1.8$ kg$\cdot$m/s has mass 0.15 kg. Find its speed.}{12 m/s}
+\pr{A 25 N force acts for 0.40 s. Find the impulse.}{10 N$\cdot$s}
+\pr{A 2.0 kg cart at 3.0 m/s gets an impulse of $+8.0$ N$\cdot$s. Find its new velocity.}{7.0 m/s}
+\pr{A 0.060 kg tennis ball goes from $-20$ m/s to $+30$ m/s. Find $\Delta p$.}{$+3.0$ kg$\cdot$m/s}
+\pr{The racket in problem 5 touches the ball for 0.0050 s. Find the mean force.}{600 N}
+\pr{A 50 kg person lands at 6.0 m/s and stops in 0.15 s. Find the mean net force.}{2000 N}
+\pr{A 900 kg car goes from 10 m/s to 20 m/s in 6.0 s. Find the net force.}{1500 N}
+\pr{A steady 40 N force stops a 5.0 kg cart that moves at 8.0 m/s. How long does it take?}{1.0 s}
+\pr{A force rises evenly from 0 to 60 N in 0.20 s, then falls evenly to 0 in 0.20 s. Find the impulse.}{12 N$\cdot$s}
+\pr{The force in problem 10 acts on a 3.0 kg block at rest. Find its final speed.}{4.0 m/s}
+\pr{An object has $p=10$ kg$\cdot$m/s and $m=2.0$ kg. Find its kinetic energy.}{25 J}
+\pr{A rocket engine throws out 50 kg of gas each second at 2000 m/s. Find the push on the rocket.}{$1.0\times10^5$ N}
+\pr{Why does bending the knees help when you land from a jump?}{It makes the stopping time longer, so the force is smaller for the same change in momentum.}
+\pr{A ball of mass $m$ hits a wall at speed $v$ and comes straight back at speed $v$. The size of $\Delta p$ is \opts{$2mv$}{$0$}{$\frac12mv$}{$mv$}}{A}
+\pr{The area under a force-time graph is \opts{the work}{the power}{the change in momentum}{the acceleration}}{C}
+\pr{Two eggs fall from the same height. One lands on a pillow and does not break. For that egg, compared with the other, \opts{the impulse is zero}{the change in momentum is smaller}{the stopping time is shorter}{the force is smaller}}{D}
+\pr{A steady force acts on a cart. Its momentum-time graph is \opts{a curve that gets steeper}{a straight line with a slope}{a flat line}{a curve that gets flatter}}{B}
+\pr{A rubber ball and a clay ball have the same mass and hit a door at the same speed. The rubber ball bounces back and the clay ball sticks. The larger impulse on the door comes from \opts{the clay ball}{both equally}{neither one}{the rubber ball}}{D}
+\pr{The momentum of an object is doubled. Its kinetic energy is \opts{4 times as large}{the same}{8 times as large}{2 times as large}}{A. $K=\frac{p^2}{2m}$}
+\pr{A 3 kg cart moves at $+4$ m/s. A force of $-6$ N acts on it for 3 s. Its final velocity is \opts{$+10$ m/s}{$+2$ m/s}{$-2$ m/s}{$-6$ m/s}}{C. $\Delta v=\frac{-18}{3}$}
+\pr{To find the mean force on a ball during a kick, a student needs the ball's mass, its final speed and \opts{the color of the ball}{the time of contact}{the mass of the shoe}{the distance the ball flies}}{B}
+\end{practice}

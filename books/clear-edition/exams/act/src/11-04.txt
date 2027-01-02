@@ -1,0 +1,161 @@
+T 11.4 Probability from a Two-Way Table
+D Two-way table: A table that sorts each person or thing in two ways at once.
+D Probability: The number of ways that fit, divided by the number of all possible ways.
+D Conditional probability: A probability inside one group only. The words \emph{given that}, \emph{of the} or \emph{if} name the group.
+D Independent: Two events are independent when one does not change the chance of the other.
+K Ask first: \emph{out of whom?} The group you choose from is the bottom number. "Given that" makes the group smaller.
+
+\begin{center}\renewcommand{\arraystretch}{1.2}\begin{tabular}{r|cc|c}\multicolumn{4}{c}{\sffamily\footnotesize\color{side}200 students, one answer each (invented data)}\\[2pt]&\textbf{Bus}&\textbf{Walk}&\textbf{Total}\\\hline\textbf{Grade 9}&48&32&80\\\textbf{Grade 10}&78&42&120\\\hline\textbf{Total}&126&74&200\end{tabular}\end{center}
+
+S Out of whom?
+Examples 1 to 6 use the table above. One student is chosen at random.
+@m Find the probability that the student walks.
+\text{group: all }200 || Out of whom? Nothing is given, so out of everybody.
+\frac{74}{200}=\frac{37}{100} || 74 of the 200 walk. Read the total.
+= Rational(74,200)==Rational(37,100)
+
+@m Find the probability that the student is in grade 9 \emph{and} walks.
+\frac{32}{200}=\frac{4}{25} || One box: where grade 9 meets walk. Still out of all 200.
+= Rational(32,200)==Rational(4,25)
+
+@m \emph{Given that} the student is in grade 9, find the probability that the student walks.
+\text{group: the }80\text{ in grade 9} || "Given that" names the group. Cover the other row.
+\frac{32}{80}=\frac25 || 32 of these 80 walk.
+= Rational(32,80)==Rational(2,5)
+
+@m \emph{Of the} students who walk, what fraction are in grade 9?
+\frac{32}{74}=\frac{16}{37} || Now the group is the 74 who walk. Same box, new group.
+= Rational(32,74)==Rational(16,37)
+
+@m Find the probability that the student is in grade 9 \emph{or} walks.
+\frac{80+74-32}{200}=\frac{122}{200}=\frac{61}{100} || The 32 were counted twice, once in the row and once in the column. Take them away one time.
+= 48+32+42==122 and Rational(122,200)==Rational(61,100)
+
+@m Is walking independent of grade in this table?
+\frac{32}{80}=0.40,\quad \frac{42}{120}=0.35 || Compare the chance in the two grades.
+\text{not the same: not independent} || Grade changes the chance.
+
+S Fill in a table
+@m Of 90 people, 50 own a cat, 36 own a dog, and 14 own both. How many own neither?
+50+36-14=72 || Own at least one: take the both-group away once.
+90-72=18 || The rest own neither.
+= 90-(50+36-14)==18
+
+S Two events
+@m A bag has 5 red and 3 blue tiles. Two are taken, one after the other, and not put back. Find the probability that both are red.
+\frac58\cdot\frac47=\frac{20}{56}=\frac{5}{14} || After one red is gone, 4 red are left of 7.
+= Rational(5,8)*Rational(4,7)==Rational(5,14)
+
+@m The same bag, but the first tile is put back. Find the probability of two reds.
+\frac58\cdot\frac58=\frac{25}{64} || Now the second draw is independent of the first.
+= Rational(5,8)**2==Rational(25,64)
+
+@m The chance of rain is 0.3 each day, and the days are independent. Find the chance of rain on at least one of two days.
+0.7\times 0.7=0.49 || "At least one" is the opposite of "none." Find none first.
+1-0.49=0.51 || 
+= abs(1-.49-.51)<1e-9
+
+S Written like the exam
+@m In a clinic, 60 people had a test. 24 were ill. The test was positive for 21 of the ill and for 4 of the others. Given a positive test, what is the probability that the person is ill?\par A~~$\frac{21}{60}$\quad B~~$\frac{21}{25}$\quad C~~$\frac{21}{24}$\quad D~~$\frac{25}{60}$
+21+4=25\text{ positive tests} || "Given a positive test": the group is the 25.
+\frac{21}{25} || \textbf{B}. Choice C is out of the ill people, a different question.
+= 21+4==25
+
+\world{A bird count in Colombia}{bird}{A helper lists 40 birds: 25 in trees (15 green), 15 on the ground (3 green). A bird is green. What is the chance that it was in a tree?}{There are $15+3=18$ green birds, and 15 of them were in trees: $\frac{15}{18}=\frac56$.}
+\storynote{The study of chance grew from letters between two French thinkers, Blaise Pascal and Pierre de Fermat, in 1654.}{Doctors use "given that" to read a test. Phones use it to guess your next word.}
+P 2
+{\small Use this table for problems 1 to 8 (invented data).\par\centerline{\begin{tabular}{r|cc|c}&Tea&Coffee&Total\\\hline Adults&30&50&80\\Teens&25&15&40\\\hline Total&55&65&120\end{tabular}}}
+Q P(tea) => $\frac{11}{24}$
+= Rational(55,120)
+Q P(teen) => $\frac13$
+= Rational(40,120)
+Q P(teen and coffee) => $\frac18$
+= Rational(15,120)
+Q P(coffee, given adult) => $\frac58$
+= Rational(50,80)
+Q P(adult, given coffee) => $\frac{10}{13}$
+= Rational(50,65)
+Q P(teen or tea) => $\frac{7}{12}$
+= Rational(40+55-25,120)
+Q P(tea, given teen) => $\frac58$
+= Rational(25,40)
+Q Are \emph{teen} and \emph{tea} independent? => No: $\frac{25}{40}$ is not $\frac{55}{120}$
+Q Of 50 students, 30 play football, 20 play chess and 8 play both. How many play neither? => 8
+= 50-(30+20-8)
+Q A bag has 4 red and 6 green tiles. Two are taken and not put back. Find P(both green). => $\frac13$
+= Rational(6,10)*Rational(5,9)
+Q A fair coin is tossed 3 times. Find P(at least one head). => $\frac78$
+= 1-Rational(1,8)
+Q P(late) is 0.08. Find P(not late). => 0.92
+= 1-.08
+?? In a school, 45 of the 150 girls and 30 of the 120 boys play an instrument. Given that a student plays, what is the probability that the student is a girl?
+*$\frac35$
+-$\frac{3}{10}$
+-$\frac16$
+-$\frac59$
+!$\frac{45}{75}$
+= Rational(45,75)
+?? Of 80 phones, 20 have a cracked screen, 12 have a weak battery, and 5 have both. How many have at least one problem?
+*27
+-32
+-37
+-53
+!$20+12-5$
+= 27
+?? A number cube with faces 1 to 6 is rolled twice. What is the probability that both rolls are greater than 4?
+*$\frac19$
+-$\frac13$
+-$\frac14$
+-$\frac{1}{36}$
+!$\frac26\cdot\frac26$
+= Rational(1,3)**2
+?? Events $A$ and $B$ are independent. $P(A)=0.4$ and $P(B)=0.5$. What is $P(A\text{ or }B)$?
+*0.7
+-0.9
+-0.2
+-0.1
+!$0.4+0.5-0.2$
+= .4+.5-.2
+?? A box has 3 good and 2 bad bulbs. You take two at random without putting back. What is the probability that both are good?
+*$\frac{3}{10}$
+-$\frac{9}{25}$
+-$\frac35$
+-$\frac12$
+!$\frac35\cdot\frac24$
+= Rational(3,5)*Rational(2,4)
+?? Of 200 seeds, 120 had light and 80 did not. 90 of the first group and 20 of the second grew. What is the probability that a seed grew, given that it had light?
+*$\frac34$
+-$\frac{9}{20}$
+-$\frac{9}{11}$
+-$\frac{11}{20}$
+!$\frac{90}{120}$
+= Rational(90,120)
+?? The probability that a bus is late is $\frac15$ each day, independently. What is the probability that it is on time on both of two days?
+*$\frac{16}{25}$
+-$\frac{1}{25}$
+-$\frac{8}{5}$
+-$\frac{24}{25}$
+!$\frac45\cdot\frac45$
+= Rational(4,5)**2
+?? In a group, 60\% own a bike. Of those, 30\% also own skates. What percent own both?
+*18\%
+-90\%
+-30\%
+-50\%
+!$0.6\times0.3$
+= .6*.3*100
+?? A bag has only red, white and black tiles. $P(\text{red})=\frac14$ and $P(\text{white})=\frac13$. There are 24 tiles. How many are black?
+*10
+-14
+-5
+-12
+!$6+8=14$ are not black.
+= 24-6-8
+?? $P(A)=0.5$, $P(B)=0.4$ and $P(A\text{ and }B)=0.1$. What is $P(B\text{, given }A)$?
+*0.2
+-0.25
+-0.4
+-0.8
+!$\frac{0.1}{0.5}$
+= .1/.5
+/P

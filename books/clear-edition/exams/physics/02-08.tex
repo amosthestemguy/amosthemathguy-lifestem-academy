@@ -1,0 +1,87 @@
+\input{exams/physics/phys}
+\topic{2.8}{Springs and Straight-Line Graphs}
+
+\begin{definitions}
+\defn{Spring force}{The pull or push of a stretched or squeezed spring. It always points back to the relaxed position.}{}
+\defn{Relaxed length}{The length of a spring when nothing pulls or pushes on it.}{}
+\defn{Spring constant ($k$)}{The force needed for each meter of stretch, in N/m. A stiff spring has a large $k$.}{}
+\end{definitions}
+
+\key{\textbf{Hooke's law:} $F_s=-k\,\Delta x$. The size is $k$ times the stretch, not $k$ times the length. The minus sign says that the force points back.}
+\gten
+
+\skill{Use Hooke's law}
+\phf[.34]{A spring with $k=200$\ensuremath{\,\mathrm{N/m}} is stretched 0.15\ensuremath{\,\mathrm{m}}. Find the size of its force.}{
+\leavevmode\phl{Known} & $\displaystyle k=200\ensuremath{\,\mathrm{N/m}},\ \Delta x=0.15\ensuremath{\,\mathrm{m}}$ & Change centimeters to meters first. \\
+\leavevmode\phl{Law} & $\displaystyle F_s=k\lvert\Delta x\rvert$ & Force grows in step with the stretch. \\
+\leavevmode\phl{Numbers} & $\displaystyle F_s=(200)(0.15)=30\ensuremath{\,\mathrm{N}}$ & Toward the relaxed position \\
+\leavevmode\phl{Check} & $\displaystyle 200\div 30\approx 7$ & 0.15 m is about $\frac17$ of a meter, so the force is about $\frac17$ of 200 N.}{\begin{tikzpicture}[scale=.85]\grd{0}{4.2}{1}\draw[thick,navy](0,1)--(0,3);\spr{0}{1.6}{2.5}\blk{1.9}{2.25}{.6}{.5}{}\spr{0}{2.8}{1.25}\blk{3.1}{1}{.6}{.5}{}\draw[far](2.8,1.7)--(2,1.7)node[left]{\scriptsize $F_s$};\draw[dsh](1.6,2.2)--(1.6,.7)(2.8,.95)--(2.8,.7);\draw[dm](1.6,.65)--node[below]{\scriptsize $\Delta x$}(2.8,.65);\end{tikzpicture}}
+\phf[.3]{A 0.50\ensuremath{\,\mathrm{kg}} mass hangs at rest from a spring and stretches it 0.040\ensuremath{\,\mathrm{m}}. Find $k$.}{
+\leavevmode\phl{Known} & $\displaystyle m=0.50\ensuremath{\,\mathrm{kg}},\ \Delta x=0.040\ensuremath{\,\mathrm{m}}$ & At rest, so the forces balance. \\
+\leavevmode\phl{Law} & $\displaystyle k\,\Delta x=mg$ & Spring up, weight down \\
+\leavevmode\phl{Solve} & \pfs$\displaystyle k=\frac{mg}{\Delta x}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle k=\frac{(0.50)(10)}{0.040}=125\ensuremath{\,\mathrm{N/m}}$ &  \\
+\leavevmode\phl{Check} & $\displaystyle 125\times0.040=5.0$ & It gives back the weight, 5.0 N.}{\begin{tikzpicture}[scale=.8]\fill[pattern=north east lines,pattern color=side](-.6,3)rectangle(1.7,3.16);\draw[thick,navy](-.6,3)--(1.7,3);\sprv{3}{1.7}{0}\sprv{3}{1.1}{1.2}\blk{1.2}{.6}{.6}{.5}{}\draw[dsh](0,1.7)--(2,1.7)(1.2,1.1)--(2,1.1);\draw[dm](1.9,1.1)--node[right]{\scriptsize $\Delta x$}(1.9,1.7);\end{tikzpicture}}
+\phx{How far does the same spring stretch with 0.80\ensuremath{\,\mathrm{kg}}?}{
+\leavevmode\phl{Law} & \pfs$\displaystyle \Delta x=\frac{mg}{k}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \Delta x=\frac{8.0}{125}=0.064\ensuremath{\,\mathrm{m}}$ & 6.4 cm}
+\phx{A spring is 12\ensuremath{\,\mathrm{cm}} long when relaxed. It is 17\ensuremath{\,\mathrm{cm}} long under a 10\ensuremath{\,\mathrm{N}} pull. How long is it under a 16\ensuremath{\,\mathrm{N}} pull?}{
+\leavevmode\phl{Numbers} & \pfs$\displaystyle k=\frac{10}{0.050}=200\ensuremath{\,\mathrm{N/m}}$ & The stretch is $17-12=5.0$ cm. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \Delta x=\frac{16}{200}=0.080\ensuremath{\,\mathrm{m}}$ & 8.0 cm \\
+\leavevmode\phl{Numbers} & $\displaystyle L=12+8.0=20\ensuremath{\,\mathrm{cm}}$ & Add the relaxed length back.}
+\bx{Two equal springs, $k=100$\ensuremath{\,\mathrm{N/m}} each, hold a 40\ensuremath{\,\mathrm{N}} load. Find the stretch if they hang side by side.}{
+Each spring holds 20 N. & They share the load. \\
+\pfs$\displaystyle \Delta x=\frac{20}{100}=0.20\ensuremath{\,\mathrm{m}}$ & One spring alone would stretch 0.40 m. Side by side is stiffer.}
+
+\skill{Springs and acceleration}
+\phx{A 2.0\ensuremath{\,\mathrm{kg}} cart on a smooth floor is held against a spring ($k=80$\ensuremath{\,\mathrm{N/m}}) that is squeezed 0.10\ensuremath{\,\mathrm{m}}. It is let go. Find its first acceleration.}{
+\leavevmode\phl{Law} & \pfs$\displaystyle a=\frac{k\,\Delta x}{m}$ & The spring force is the net force. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle a=\frac{(80)(0.10)}{2.0}=4.0\ensuremath{\,\mathrm{m/s^{2}}}$ & Only at the first moment. As the spring relaxes, $a$ falls to 0.}
+
+\skill{Straighten a graph in 4 steps}
+\bx{\textbf{The method.} A law joins the two things you measure. How do you turn it into a straight line?}{
+1. Write the law. Mark what you change and what you measure. & Everything else is a constant. \\
+2. Make it look like $y=mx+b$. & $y$ holds what you measure. $x$ holds what you change. \\
+3. Plot $y$ against $x$. Draw one best straight line. & About as many points above the line as below. Do not join dot to dot. \\
+4. Find the slope from two far points \emph{on the line}. Say what it means. & The slope is the group of constants in front of $x$.}
+\phf[.34]{Students hang masses $m$ on a spring and measure the stretch. Find $k$ from the graph.}{
+\leavevmode\phl{Law} & $\displaystyle mg=k\,\Delta x$ & The law \\
+\leavevmode\phl{Solve} & $\displaystyle y=F=mg,\quad x=\Delta x$ & Then the slope is $k$. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle k=\frac{6.0-0}{0.12-0}=50\ensuremath{\,\mathrm{N/m}}$ & Two far points on the line \\
+\leavevmode\phl{Check} & $\displaystyle \ensuremath{\,\mathrm{N}}/\ensuremath{\,\mathrm{m}}$ & The unit of the slope is the unit of $k$.}{\mg[xmin=0,xmax=.14,ymin=0,ymax=7,xtick={0,.04,.08,.12},xticklabels={0,0.04,0.08,0.12},ytick={0,2,4,6},scaled x ticks=false]{stretch (m)}{force (N)}{\fn{0:.13}{50*x}\dt{(.021,1)(.039,2)(.061,3)(.08,4)(.099,5)(.121,6)}}}
+\bx{What should you plot to get a straight line in each case? The first letter is what you measure.}{
+$v$ and $\Delta x$: $v^2=2a\,\Delta x$ & Plot $v^2$ against $\Delta x$. The slope is $2a$. \\
+$\Delta y$ and $t$: $\Delta y=\frac12gt^2$ & Plot $\Delta y$ against $t^2$. The slope is $\frac12g$. \\
+$a$ and $m$: $a=\frac Fm$ & Plot $a$ against $\frac1m$. The slope is $F$.}
+\phx{(Exam style) A graph of spring force against \emph{length} is a straight line that meets the length axis at 0.10\ensuremath{\,\mathrm{m}}. The slope is 40\ensuremath{\,\mathrm{N/m}}. What do the two numbers mean?}{
+\leavevmode\phl{Law} & $\displaystyle F=k(L-L_0)=kL-kL_0$ & The stretch is the length less the relaxed length. \\
+ & Slope: $k=40$ N/m & The number in front of $L$ \\
+ & Crossing point: $L_0=0.10$ m & Force is 0 when the length is the relaxed length.}
+
+\world{A kitchen in Mumbai, India}{balance-scale}{A kitchen scale has a spring with $k=2000$ N/m. A cook puts 1.2 kg of rice on it. How far does the pan move down?}{$\Delta x=\frac{mg}{k}=\frac{12}{2000}=0.0060$ m, or 6.0 mm. The dial turns this small motion into a number.}
+\storynote{Robert Hooke of England published his law of springs in the 1670s. First he printed it as a puzzle of mixed-up letters, so that no one could claim it before he was ready.}{Springs hold up cars, close doors and weigh food. Engineers test each one by its force-stretch graph.}
+
+\begin{practice}
+\pr{$k=300$ N/m and the stretch is 0.20 m. Find the force.}{60 N}
+\pr{A 15 N pull stretches a spring 0.030 m. Find $k$.}{500 N/m}
+\pr{A spring with $k=250$ N/m pushes with 20 N. How far is it squeezed?}{0.080 m}
+\pr{A 2.0 kg mass hangs from a spring with $k=400$ N/m. Find the stretch.}{0.050 m}
+\pr{A spring is 0.25 m long when relaxed and 0.31 m long under 18 N. Find $k$.}{300 N/m}
+\pr{How long is the spring in problem 5 under 30 N?}{0.35 m}
+\pr{A 0.30 kg cart is pushed by a spring ($k=60$ N/m) squeezed 0.050 m on a smooth track. Find its first acceleration.}{10 m/s$^2$}
+\pr{Two springs side by side, $k=150$ N/m each, hold 60 N. Find the stretch.}{0.20 m}
+\pr{A 1.0 kg block rests on a rough floor ($\mu_s=0.60$). A spring ($k=30$ N/m) pulls it. How far can the spring stretch before the block slides?}{0.20 m}
+\pr{A 1.5 kg mass hangs from a spring in an elevator that speeds up upward at 2.0 m/s$^2$. $k=360$ N/m. Find the stretch.}{0.050 m}
+\pr{A graph of stretch (up axis) against force has slope 0.0040 m/N. Find $k$.}{250 N/m}
+\pr{In $F_g=\frac{GMm}{r^2}$ you change $r$ and measure $F_g$. What do you plot, and what is the slope?}{$F_g$ against $\frac1{r^2}$; the slope is $GMm$}
+\pr{In $a=\frac Fm$ with a fixed $F$, a graph of $a$ against $\frac1m$ has slope 6.0. What is $F$?}{6.0 N}
+\pr{Why do we draw one best line and not join the points?}{Each point has a small error. The best line uses all the points together.}
+\pr{A spring is stretched 2 cm by 5 N. A 15 N force stretches it \opts{3 cm}{5 cm}{6 cm}{12 cm}}{C}
+\pr{On a graph of force against stretch, spring 1 has a steeper line than spring 2. Spring 1 is \opts{heavier}{softer}{stiffer}{longer}}{C}
+\pr{A mass stretches a spring by $d$. The mass and spring are taken to the Moon, where $g$ is $\frac16$ as large. The stretch is \opts{$d$}{$\frac d6$}{0}{$6d$}}{B}
+\pr{A block hangs from a spring at rest. You pull it a little lower and let go. At that moment its acceleration is \opts{up}{down}{equal to $g$, down}{zero}}{A. The spring now pulls harder than the weight.}
+\pr{A student plots $v^2$ against $\Delta x$ for a cart that starts from rest with a steady acceleration. The slope is 3.0 m/s$^2$. The acceleration is \opts{1.5 m/s$^2$}{3.0 m/s$^2$}{6.0 m/s$^2$}{9.0 m/s$^2$}}{A. The slope is $2a$.}
+\pr{To find the slope of a best line, use \opts{the mean of all the data points}{the highest data point only}{the first two data points}{two far points on the line}}{D}
+\pr{A spring is cut into two equal halves. Each half, under the same force, stretches \opts{twice as far as the whole spring did}{not at all}{as far as the whole spring did}{half as far as the whole spring did}}{D. So each half has twice the $k$.}
+\pr{A force-length graph for a spring crosses the length axis at 8 cm. At a length of 8 cm the spring \opts{pulls with its greatest force}{is squeezed}{is relaxed}{is broken}}{C}
+\end{practice}

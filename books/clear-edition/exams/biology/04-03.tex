@@ -1,0 +1,98 @@
+\input{exams/biology/bio}
+\topic{4.3}{Chromosomes and Mitosis}
+
+\begin{definitions}
+\defn{Chromosome}{One long DNA molecule wound around proteins called histones.}{}
+\defn{Sister chromatids}{Two identical copies of one chromosome, joined at the \emph{centromere}.}{}
+\defn{Diploid ($2n$)}{Having two sets of chromosomes, one from each parent. \emph{Haploid} ($n$) means one set.}{}
+\defn{Mitosis}{The division of the nucleus that gives two nuclei with the same chromosomes.}{}
+\defn{Cytokinesis}{The division of the rest of the cell.}{}
+\end{definitions}
+
+\key{Copy the DNA once, divide once. The two new cells have the same chromosomes as the first cell. Count chromosomes by counting centromeres.}
+
+\skill{The cell cycle}
+\bfig[.42]{What happens in each part of the cycle?}{
+$\text{G}_1$: the cell grows. & G stands for gap.\\
+S: DNA is copied. & S stands for synthesis, which means making.\\
+$\text{G}_2$: the cell gets ready. & It makes the parts it needs to divide.\\
+M: mitosis, then cytokinesis & The shortest part\\
+$\text{G}_1$ + S + $\text{G}_2$ = interphase & Most of the cell's life}{\begin{tikzpicture}[scale=.95]
+\foreach \a/\b/\c/\t in {90/-60/orange!25/{$\text{G}_1$},-60/-190/c2!25/S,-190/-255/c6!25/{$\text{G}_2$},-255/-270/c4!45/M}{\draw[thick,navy,fill=\c](0,0)--(\a:1.65)arc(\a:\b:1.65)--cycle;\pgfmathsetmacro\m{(\a+\b)/2}\ifdim\m pt<-240pt\node[lb](mm) at (\m:2.1){\t};\else\node[lb] at (\m:1.05){\t};\fi}
+\draw[ar](60:1.95)arc(60:10:1.95);\end{tikzpicture}}
+\bfig[.38]{One chromosome is copied. How many chromosomes and how many chromatids are there now?}{
+1 chromosome & There is still one centromere.\\
+2 sister chromatids & Two copies, joined\\
+2 DNA molecules & When they separate, each is called a chromosome.}{\begin{tikzpicture}[scale=.9]
+\draw[line width=5pt,c2,line cap=round](0,-.9)--(0,.9);\fill[navy](0,0)circle(.13);\draw[ar](.55,0)--(1.35,0);\node[lb] at (.95,.25){copy};\draw[line width=5pt,c2,line cap=round](1.85,.9)..controls(2.05,.2)and(2.05,-.2)..(1.85,-.9)(2.45,.9)..controls(2.25,.2)and(2.25,-.2)..(2.45,-.9);\fill[navy](2.15,0)ellipse(.2 and .13);\node[lb](c) at (3.3,.35){centromere};\draw[ld](c)--(2.32,.05);\end{tikzpicture}}
+
+\skill{The stages of mitosis}
+\bx{This cell has 4 chromosomes. Name what happens in each stage.
+\pic{\begin{tikzpicture}[scale=.98]
+\def\X#1#2#3#4{\begin{scope}[shift={(#1,#2)},rotate=#4]\draw[line width=2pt,#3,line cap=round](-.1,.27)..controls(-.02,.05)and(-.02,-.05)..(-.1,-.27)(.1,.27)..controls(.02,.05)and(.02,-.05)..(.1,-.27);\end{scope}}
+\foreach \x/\t in {0/prophase,3/metaphase,6/anaphase,9/telophase}\node[lb] at (\x,-1.55){\textbf{\t}};
+\draw[thick,navy](0,0)circle(1.15);\draw[navy,dashed](0,0)circle(.75);\X{-.35}{.2}{c2}{20}\X{.3}{.3}{c4}{-30}\X{-.2}{-.35}{c4}{70}\X{.35}{-.25}{c2}{100}
+\draw[thick,navy](3,0)circle(1.15);\foreach \y in {-.72,-.24,.24,.72}{\draw[side,thin](1.95,0)--(3,\y)--(4.05,0);}\X{3}{.72}{c2}{0}\X{3}{.24}{c4}{0}\X{3}{-.24}{c4}{0}\X{3}{-.72}{c2}{0}
+\draw[thick,navy](6,0)ellipse(1.35 and 1.1);\foreach \y/\c in {.6/c2,.2/c4,-.2/c4,-.6/c2}{\draw[side,thin](4.8,0)--(5.45,\y)(7.2,0)--(6.55,\y);\draw[line width=2pt,\c,line cap=round](5.62,\y+.12)--(5.45,\y)--(5.62,\y-.12)(6.38,\y+.12)--(6.55,\y)--(6.38,\y-.12);}
+\draw[thick,navy](9,.55)..controls(9.3,1.1)and(10.5,1.2)..(10.5,0)..controls(10.5,-1.2)and(9.3,-1.1)..(9,-.55)..controls(8.7,-1.1)and(7.5,-1.2)..(7.5,0)..controls(7.5,1.2)and(8.7,1.1)..cycle;\foreach \x in {8.2,9.8}{\draw[navy,dashed](\x,0)circle(.52);\foreach \a/\c in {40/c2,130/c4,220/c4,310/c2}\draw[line width=1.6pt,\c,line cap=round]($(\x,0)+(\a:.15)$)--($(\x,0)+(\a:.38)$);}
+\end{tikzpicture}}}{
+Prophase: chromosomes coil up. The nucleus membrane breaks down. & The spindle, made of microtubules, begins to form.\\
+Metaphase: they line up in the \emph{middle}. & M for middle. Spindle fibers hold each one from both sides.\\
+Anaphase: sister chromatids pull \emph{apart}. & A for apart. For a moment there are 8 chromosomes.\\
+Telophase: \emph{two} nuclei form. & T for two. Each has 4 chromosomes.}
+\bx{How does cytokinesis differ in animal and plant cells?}{
+Animal: a ring of actin pinches the cell in two. & The pinch is called a cleavage furrow.\\
+Plant: a new wall grows in the middle. & Vesicles from the Golgi make a \emph{cell plate}. A stiff wall cannot pinch.}
+\bx{What is mitosis used for?}{
+Growth; repair; replacing worn cells & Skin and the lining of the gut divide often.\\
+Asexual reproduction & A strawberry runner makes a new plant with the same genes.}
+
+\skill{Count the chromosomes and the DNA}
+\bx{A fruit fly body cell has $2n=8$. How many chromosomes and chromatids are there in (a)~$\text{G}_1$, (b)~metaphase, (c)~each new cell?}{
+(a) 8 chromosomes, 8 single DNA molecules & Not copied yet\\
+(b) 8 chromosomes, 16 chromatids & Copied in S. Still 8 centromeres\\
+(c) 8 chromosomes, 8 DNA molecules & Same as the start}
+\bfig[.46]{The graph shows the amount of DNA in one cell. Name the parts A, B, C and D.}{
+A: $\text{G}_1$, amount 2 & Flat and low\\
+B: S, from 2 to 4 & DNA is being copied.\\
+C: $\text{G}_2$ and most of M, amount 4 & Copied but not yet divided\\
+D: after cytokinesis, amount 2 & Each new cell has half.}{\begin{tikzpicture}\begin{axis}[bio,width=6.7cm,height=4.5cm,xmin=0,xmax=26,ymin=0,ymax=5.2,xtick={0,5,...,25},ytick={0,2,4},xlabel={time (h)},ylabel={DNA (picograms)}]\addplot[navy] coordinates{(0,2)(9,2)(17,4)(22,4)(22,2)(26,2)};\node[lb] at (axis cs:4.5,2.5){A};\node[lb] at (axis cs:12.3,3.5){B};\node[lb] at (axis cs:19.5,4.5){C};\node[lb] at (axis cs:24,2.5){D};\end{axis}\end{tikzpicture}}
+
+\skill{Read a slide}
+\bx{A student counts 200 cells in an onion root tip: 176 in interphase, 14 in prophase, 4 in metaphase, 2 in anaphase, 4 in telophase. The cycle takes 24 hours. How long does metaphase last?}{
+$\dfrac{4}{200}=0.02$ & Share of the cells in metaphase\\
+$0.02\times24=0.48$ h & Share of the cells equals share of the time.\\
+$0.48\times60\approx29$ min & Change hours to minutes.}
+\bx{In the same slide, find the mitotic index: the percent of cells in mitosis.}{
+$14+4+2+4=24$ & Add the four stages.\\
+$\dfrac{24}{200}=12\%$ & A high index means fast growth.}
+\bx{(Exam style) A drug stops microtubules from forming. In which stage will the cells collect?}{
+Before anaphase, in a stage like metaphase & There are no fibers to line up or pull the chromosomes.\\
+DNA copying was not harmed. & It happened earlier, in S.}
+
+\world{Madagascar}{potted-plant}{The Madagascar periwinkle makes vinblastine, a chemical that blocks microtubules. Doctors use it against some cancers. Why does it hurt cancer cells more than most body cells?}{Cancer cells divide often. With no spindle they cannot finish mitosis. Cells that rarely divide are hurt less.}
+\storynote{In the 1870s and 1880s Walther Flemming of Germany stained cells of salamanders and saw threads split lengthwise. He called the process \emph{mitosis}, from the Greek word for thread.}{Doctors look at a person's chromosomes under a microscope to find some conditions before or after birth.}
+
+\begin{practice}
+\pr{In which phase is DNA copied?}{S phase}
+\pr{In which stage do chromosomes line up in the middle?}{metaphase}
+\pr{In which stage do sister chromatids separate?}{anaphase}
+\pr{A cell with 12 chromosomes divides by mitosis. How many does each new cell have?}{12}
+\pr{Human body cells have 46 chromosomes. How many chromatids are there in metaphase?}{92}
+\pr{What forms in the middle of a dividing plant cell?}{a cell plate}
+\pr{What proteins does DNA wind around?}{histones}
+\pr{What do $\text{G}_1$, S and $\text{G}_2$ make up together?}{interphase}
+\pr{A cell in $\text{G}_1$ has 6 pg of DNA. How much does it have in $\text{G}_2$?}{12 pg}
+\pr{Of 500 cells, 45 are in mitosis. Find the mitotic index.}{9\%}
+\pr{Of 400 cells, 10 are in anaphase. The cycle lasts 20 hours. How long does anaphase last in minutes?}{30 minutes}
+\pr{Corn has $2n=20$. How many chromosomes does a root cell have after mitosis?}{20}
+\pr{Which joins two sister chromatids? \opts{the centromere}{the nucleus}{the spindle}{the cell plate}}{A}
+\pr{Mitosis gives cells that are \opts{all different}{without DNA}{the same in genes as the first cell}{half as many in chromosomes}}{C}
+\pr{A cell has $2n=10$. How many chromosomes does it have for a moment in anaphase, before it splits? \opts{5}{10}{20}{40}}{C}
+\pr{Actin stops working in an animal cell. The cell will \opts{not line up its chromosomes}{lose its nucleus}{not copy its DNA}{have two nuclei but not split}}{D. Actin makes the ring that pinches the cell.}
+\pr{Most cells on a slide of growing tissue are in interphase because interphase \opts{happens only in plants}{takes the most time}{is the last stage}{has the most chromosomes}}{B}
+\pr{In which part of the cycle does a cell have twice its $\text{G}_1$ amount of DNA? \opts{late $\text{G}_1$}{after cytokinesis}{$\text{G}_2$}{early $\text{G}_1$}}{C}
+\pr{A picture shows a cell with a line of vesicles across the middle and two nuclei. It is \opts{an animal cell in prophase}{a plant cell in S phase}{a bacterium}{a plant cell in cytokinesis}}{D}
+\pr{Spindle fibers are made of \opts{microtubules}{actin}{cellulose}{DNA}}{A}
+\pr{DNA coils up tightly before it is moved because \opts{genes must all be turned on}{long threads would tangle and break}{histones leave the DNA}{coiled DNA can be copied}}{B}
+\end{practice}

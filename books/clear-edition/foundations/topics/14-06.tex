@@ -1,0 +1,84 @@
+\topic{14.6}{Probability}
+
+\begin{definitions}
+\defn{Probability}{``The likelihood or chance of an event occurring.'' It is a number from 0 to 1.}{Archimedes Standards}
+\defn{Outcome}{One possible result.}{}
+\defn{Event}{The outcome or outcomes we are looking for.}{}
+\defn{Fair, at random}{Every outcome has the same chance.}{}
+\end{definitions}
+
+\key{$P(\text{event})=\dfrac{\text{number of ways the event can happen}}{\text{total number of outcomes}}$}
+
+\begin{center}\begin{tikzpicture}[x=11cm,font=\small]\draw[navy,line width=2pt](0,0)--(1,0);\foreach \x/\l/\w in{0/0/impossible,.5/\frac12/even chance,1/1/certain}{\draw[navy,thick](\x,.14)--(\x,-.14)node[below]{$\l$};\node[above=6pt,text height=1.6ex,text depth=.4ex,navy]at(\x,0){\w};}
+\node[above=6pt,text height=1.6ex,text depth=.4ex,side]at(.25,0){unlikely};\node[above=6pt,text height=1.6ex,text depth=.4ex,side]at(.75,0){likely};\end{tikzpicture}\end{center}
+
+\skill{Finding a probability}
+\ex{A fair die is rolled. Find the probability of a 4.}{
+1,2,3,4,5,6 & 6 possible outcomes\\[2pt]
+P(4)=\frac16 & Only 1 of them is a 4.}
+\ex{A fair die is rolled. Find the probability of an even number.}{
+2,4,6 & 3 ways\\[2pt]
+P(\text{even})=\frac36=\frac12 & 3 out of 6. Simplify.}
+\exfig{One marble is picked without looking. Find the probability that it is red.}{
+3+5=8 & Total number of marbles\\[2pt]
+P(\text{red})=\frac38 & 3 red marbles out of 8}{
+\begin{tikzpicture}[x=.62cm,y=.62cm]\foreach \x/\y in{0/0,1/1,3/0}\shade[ball color=c4](\x,\y)circle(.24cm);\foreach \x/\y in{1/0,2/0,0/1,2/1,3/1}\shade[ball color=c2](\x,\y)circle(.24cm);\draw[navy,thick,rounded corners=5pt](-.6,-.6)rectangle(3.6,1.6);\end{tikzpicture}}
+\ex{A letter is picked at random from the word NIGERIA. Find the probability that it is I.}{
+\text{N, I, G, E, R, I, A} & Count every letter, repeats too: 7 letters.\\[2pt]
+P(\text{I})=\frac27 & I appears twice.}
+\ex{A card is picked at random from cards numbered 1 to 20. Find the probability of a multiple of 4.}{
+4,8,12,16,20 & 5 ways\\[2pt]
+\frac{5}{20}=\frac14 & 5 out of 20. Simplify.}
+\ex{A fair die is rolled. Find the probability of a 7. Find the probability of a number less than 7.}{
+\rule{0pt}{20pt}P(7)=\frac06=0 & Impossible: no face shows 7.\\[6pt]
+P(\text{less than }7)=\frac66=1 & Certain: every face is less than 7.}
+
+\skill{The probability that it does not happen}
+\key{$P(\text{not }A)=1-P(A)$}
+\ex{A bag has 5 red, 4 blue and 3 green marbles. One is picked at random. Find the probability that it is not blue.}{
+\rule{0pt}{20pt}P(\text{blue})=\frac{4}{12}=\frac13 & 4 blue out of 12\\[8pt]
+P(\text{not blue})=1-\frac13=\frac23 & Subtract from 1.}
+\ex{The probability of rain today is 0.3. Find the probability of no rain.}{
+1-0.3=0.7 & All chances add to 1.}
+
+\skill{How many times do we expect it?}
+\key{Expected number $=$ probability $\times$ number of tries. \; It is what happens \textbf{about}, not exactly.}
+\ex{A fair die is rolled 600 times. About how many fours do we expect?}{
+\rule{0pt}{20pt}\frac16\times 600=100 & About 100 fours}
+\ex{The probability that a seed grows is $\frac34$. A farmer plants 600 seeds. How many are expected to grow? How many are not?}{
+\rule{0pt}{20pt}\frac34\times 600=450 & About 450 grow.\\[6pt]
+600-450=150 & About 150 do not.}
+
+\skill{Working backward}
+\ex{A bag has 6 red marbles and some blue ones. The probability of red is $\frac14$. How many are blue?}{
+\rule{0pt}{20pt}\frac{6}{\text{total}}=\frac14 & Write the probability.\\[8pt]
+\text{total}=6\times 4=24 & Cross multiply.\\
+24-6=18\text{ blue} & Subtract the red ones.}
+\ex{A box has only red and blue pens. $P(\text{red})=\frac37$. There are 12 more blue pens than red pens. How many pens are there?}{
+\rule{0pt}{20pt}P(\text{blue})=1-\frac37=\frac47 & The chances add to 1.\\[8pt]
+\frac47-\frac37=\frac17 & The difference is $\frac17$ of the pens.\\[8pt]
+\frac17\text{ is }12\text{ pens} & There are 12 more blue pens.\\[4pt]
+12\times 7=84\text{ pens} & 7 sevenths make the whole.}
+
+\words{die = dice (one cube with 6 faces); at random = without looking.}
+
+\world{Poltava, Ukraine}{sunflower}{A farmer tests a new kind of sunflower seed. The probability that a seed grows is $\frac{9}{10}$. Find the probability that a seed does not grow. If the farmer plants 4,000 seeds, about how many plants will there be?}{$1-\frac{9}{10}=\frac{1}{10}$ do not grow. $\frac{9}{10}\times 4{,}000=3{,}600$ plants.}
+\storynote{In 1654 two French mathematicians, Blaise Pascal and Pierre de Fermat, wrote letters to each other. Their question: two friends stop a game before it ends. How should they share the prize fairly? Their answer began the mathematics of probability.}{Weather forecasts, testing new medicines, and planning how many spare parts a rocket needs.}
+
+\begin{practice}
+\pr{A fair coin is tossed. Find the probability of heads.}{$\frac12$}
+\pr{A fair die is rolled. Find the probability of a number greater than 4.}{$\frac13$}
+\pr{A bag has 2 red and 8 blue marbles. One is picked without looking. Find $P(\text{red})$.}{$\frac15$}
+\pr{A letter is picked at random from LAGOS. Find the probability that it is a vowel.}{$\frac25$}
+\pr{Ten cards are numbered 1 to 10. One is picked at random. Find the probability of a multiple of 3.}{$\frac{3}{10}$}
+\pr{A fair die is rolled. Find the probability of a prime number.}{$\frac12$}
+\pr{A letter is picked at random from MATHEMATICS. Find $P(\text{M})$ and $P(\text{vowel})$.}{$\frac{2}{11}$; $\frac{4}{11}$}
+\pr{A spinner has 8 equal parts: 3 green, 4 yellow, 1 red. Find the probability of yellow. Find the probability of blue.}{$\frac12$; 0}
+\pr{A bag has 4 red, 6 blue and 10 green marbles. Find $P(\text{not green})$.}{$\frac12$}
+\pr{The probability that a bus is late is 0.15. Find the probability that it is not late.}{0.85}
+\pr{A class has 40 students, and 25 are girls. One student is chosen at random. Find the probability that it is a boy.}{$\frac38$}
+\pr{A crate of 24 eggs has 3 cracked eggs. One egg is picked at random. Find the probability that it is not cracked.}{$\frac78$}
+\pr{A fair coin is tossed 500 times. About how many heads do we expect?}{250}
+\pr{A bag has 8 white beads and some black ones. $P(\text{white})=\frac25$. How many beads are black?}{12}
+\pr{Cards are numbered 1 to 30. One is picked at random. Find the probability of a multiple of 3 or of 5.}{$\frac{7}{15}$}
+\end{practice}

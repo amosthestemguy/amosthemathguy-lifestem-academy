@@ -1,0 +1,95 @@
+\providecommand{\fr}[2]{\vcenter{\vskip2pt\hbox{$\dfrac{#1}{#2}$}\vskip2pt}}% fraction with space above and below
+\topic{108}{The Counting Principle, Permutations, and Combinations}
+
+\begin{definitions}
+\defn{Counting principle}{If one choice has $m$ ways and the next has $n$ ways, together they have $m\times n$ ways.}{}
+\defn{Factorial}{``The product of an integer and all the positive integers below it.''}{Archimedes Standards}
+\plain{$4!=4\times 3\times 2\times 1=24$. Also, $0!=1$.}
+\defn{Permutation}{``An arrangement of a group of objects in a particular order.''}{Archimedes Standards}
+\defn{Combination}{``The selection of a group of objects from a larger group without regard to order.''}{Archimedes Standards}
+\end{definitions}
+
+\key{Choose $r$ objects from $n$ objects.\\[3pt]
+Order matters: \; ${}_nP_r=\dfrac{n!}{(n-r)!}$ \qquad Order does not matter: \; ${}_nC_r=\dbinom{n}{r}=\dfrac{n!}{r!\,(n-r)!}$}
+
+\skill{Counting principle}
+\exfig{There are 3 shirts and 2 hats. How many outfits?}{
+3\times 2 & 3 ways, then 2 ways.\\
+6 & Count the ends of the tree.}{\begin{tikzpicture}[font=\scriptsize,x=1.5cm,y=.36cm]\foreach \s/\y in {1/0,2/-2.4,3/-4.8}{\draw[navy](0,-2.4)--(1,\y);\draw[navy](1.62,\y)--(2.3,\y+.55);\draw[navy](1.62,\y)--(2.3,\y-.55);\node[right] at (.95,\y){shirt \s};\node[right] at (2.25,\y+.6){hat 1};\node[right] at (2.25,\y-.6){hat 2};}\end{tikzpicture}}
+\ex{A password is 2 letters, then 3 digits. Repeats are allowed. How many passwords?}{
+26\times 26\times 10\times 10\times 10 & 26 letters, 10 digits.\\
+676{,}000 & $26^2\times 10^3$}
+\ex{A code is 3 digits. No digit repeats. How many codes?}{
+10\times 9\times 8=720 & One less choice each time.}
+\ex{A menu has 4 soups, 5 main dishes, and 3 desserts. How many meals with one of each?}{
+4\times 5\times 3=60 & Multiply the number of choices.}
+
+\skill{Factorials}
+\ex{Find $5!$.}{
+5!=5\times 4\times 3\times 2\times 1=120 & Multiply down to 1.}
+\ex{Find $\dfrac{7!}{5!}$.}{
+\fr{7\times 6\times 5!}{5!}=7\times 6=42 & Cancel $5!$.}
+\ex{Find $\dfrac{4!}{0!}$.}{
+\fr{24}{1}=24 & $0!=1$}
+
+\skill{Permutations: order matters}
+\ex{Find ${}_5P_2$.}{
+{}_5P_2=\fr{5!}{(5-2)!}=\fr{5!}{3!} & $n=5$, $r=2$.\\
+\fr{5\times 4\times 3!}{3!}=5\times 4=20 & Cancel $3!$. Two factors are left.}
+\ex{In how many orders can 8 runners finish first, second, and third?}{
+{}_8P_3=\fr{8!}{5!}=8\times 7\times 6=336 & Order matters. Three factors, starting at 8.}
+\ex{In how many orders can 6 books stand on a shelf?}{
+{}_6P_6=\fr{6!}{0!}=6!=720 & All 6 are used.}
+
+\skill{Combinations: order does not matter}
+\ex{Find $\dbinom{6}{2}$.}{
+\dbinom{6}{2}=\fr{6!}{2!\,(6-2)!}=\fr{6!}{2!\,4!} & $n=6$, $r=2$.\\
+\fr{6\times 5}{2\times 1}=\fr{30}{2}=15 & Cancel $4!$. Two factors on top, $2!$ below.}
+\ex{Find $\dbinom{8}{3}$.}{
+\fr{8\times 7\times 6}{3\times 2\times 1}=\fr{336}{6}=56 & Three factors on top, $3!$ below.}
+\ex{How many committees of 4 can be chosen from 10 people?}{
+\dbinom{10}{4}=\fr{10\times 9\times 8\times 7}{4\times 3\times 2\times 1}=\fr{5{,}040}{24}=210 & A committee has no order.}
+\ex{Find $\dbinom{9}{0}$ and $\dbinom{9}{9}$.}{
+\dbinom{9}{0}=\fr{9!}{0!\,9!}=1 & $0!=1$. One way to choose nothing.\\
+\dbinom{9}{9}=\fr{9!}{9!\,0!}=1 & One way to choose all 9.}
+
+\skill{Permutation or combination?}
+\ex{9 students. Choose a president and a vice president. How many ways?}{
+{}_9P_2=9\times 8=72 & Different jobs: order matters.}
+\ex{9 students. Choose 2 helpers. How many ways?}{
+\dbinom{9}{2}=\fr{9\times 8}{2\times 1}=36 & Same job: order does not matter.}
+\ex{7 toppings. Choose 3 for a pizza. How many ways?}{
+\dbinom{7}{3}=\fr{7\times 6\times 5}{3\times 2\times 1}=35 & Order does not matter.}
+\ex{5 friends all shake hands with each other once. A student writes ${}_5P_2=20$ handshakes. What is wrong?}{
+\text{A with B}=\text{B with A} & Order does not matter. Each one was counted twice.\\
+\dbinom{5}{2}=\fr{5\times 4}{2\times 1}=10 & Use a combination: 10 handshakes.}
+
+\skill{Arrangements with repeated letters}
+\key{Divide by the factorial of the number of times each letter repeats.}
+\ex{How many arrangements of the letters in BOOK?}{
+\fr{4!}{2!}=\fr{24}{2}=12 & 4 letters. O occurs 2 times.}
+\ex{How many arrangements of the letters in LEVEL?}{
+\fr{5!}{2!\,2!}=\fr{120}{4}=30 & L two times, E two times.}
+\ex{How many arrangements of the letters in MISSISSIPPI?}{
+\fr{11!}{4!\,4!\,2!}=\fr{39{,}916{,}800}{1{,}152}=34{,}650 & I 4 times, S 4 times, P 2 times.}
+\ex{How many arrangements of the letters in SUCCESS?}{
+\fr{7!}{3!\,2!}=\fr{5{,}040}{12}=420 & S 3 times, C 2 times.}
+
+\story{vol2/13-108}{Volume 2, entry 108}
+\begin{practice}
+\pr{5 pants and 6 shirts. How many outfits?}{30}
+\pr{A code is 1 letter, then 2 digits. Repeats are allowed. How many codes?}{2,600}
+\pr{A code is 4 digits. No digit repeats. How many codes?}{5,040}
+\pr{Find $6!$.}{720}
+\pr{Find $\dfrac{9!}{7!}$.}{72}
+\pr{Find ${}_6P_3$.}{120}
+\pr{Find ${}_{10}P_2$.}{90}
+\pr{Find $\dbinom{5}{2}$.}{10}
+\pr{Find $\dbinom{9}{4}$.}{126}
+\pr{Find $\dbinom{7}{0}$.}{1}
+\pr{In how many orders can 5 people stand in a line?}{120}
+\pr{12 players. Choose a captain and a co-captain. How many ways?}{132}
+\pr{12 players. Choose 2 to carry the bags. How many ways?}{66}
+\pr{How many teams of 5 can be chosen from 8 people?}{56}
+\pr{How many arrangements of the letters in \mbox{BANANA}?}{60}
+\end{practice}

@@ -1,0 +1,83 @@
+\input{exams/calculus/tools}\topic{5.5}{Concavity, Inflection and the Second Derivative Test}
+
+\begin{definitions}
+\defn{Concave up}{The slopes are increasing. The graph bends upward, like a bowl. $f''>0$.}{}
+\defn{Concave down}{The slopes are decreasing. The graph bends downward, like a hill. $f''<0$.}{}
+\defn{Point of inflection}{A point on the graph where the concavity changes.}{}
+\end{definitions}
+
+\key{$f''>0$: concave up. $f''<0$: concave down. \textbf{Second Derivative Test:} if $f'(c)=0$ and $f''(c)>0$, $f(c)$ is a relative minimum. If $f'(c)=0$ and $f''(c)<0$, it is a relative maximum. If $f''(c)=0$, the test tells nothing.}
+
+\skill{Concavity and points of inflection}
+\exfig{Find the concavity and the point of inflection of $f(x)=x^3-6x^2+9x+1$.}{
+f'(x)=3x^2-12x+9 &  \\
+f''(x)=6x-12=0,\ x=2 & Find where $f''$ is 0. \\
+x<2:\ f''<0 & Test $x=0$: $-12$. Concave down. \\
+x>2:\ f''>0 & Test $x=3$: 6. Concave up. \\
+(2,3) & $f''$ changes sign at 2, and $f(2)=3$: a point of inflection.}{\gr{-.9}{4.6}{-1.9}{6.4}{\addplot[orange,domain=-.9:2]{x^3-6*x^2+9*x+1};\addplot[domain=2:4.6]{x^3-6*x^2+9*x+1};\dotc{(2,3)}\lab[anchor=south west]{2.05,3}{inflection}}}
+\ex{Does $f(x)=x^4$ have a point of inflection at $x=0$?}{
+f''(x)=12x^2,\ f''(0)=0 & 0 is only a candidate. \\
+f''>0\text{ on both sides} & No change of sign \\
+\text{no} & $f''=0$ alone is not enough.}
+\ex{Where is $f(x)=xe^{-x}$ concave up?}{
+f'(x)=e^{-x}(1-x) &  \\
+f''(x)=e^{-x}(x-2) & $-e^{-x}(1-x)-e^{-x}$ \\
+x>2 & $e^{-x}$ is always positive.}
+\ex{Find the points of inflection of $f(x)=\ln(x^2+1)$.}{
+f''(x)=\fr{2-2x^2}{(x^2+1)^2} & From Topic 3.7 \\
+x=\pm1 & The sign of $f''$ changes at both. \\
+(-1,\ln2),\ (1,\ln2) & }
+
+\skill{The Second Derivative Test}
+\ex{Use the test to find the relative extrema of $f(x)=x^3-6x^2+9x+1$.}{
+f'(x)=3(x-1)(x-3)=0 & $x=1$ and $x=3$ \\
+f''(1)=-6<0 & Concave down, like a hill: relative maximum $f(1)=5$ \\
+f''(3)=6>0 & Concave up, like a bowl: relative minimum $f(3)=1$}
+\ex{Use the test for $f(x)=x+2\cos x$ on $(0,\pi)$.}{
+1-2\sin x=0,\ x=\fr\pi6,\ \fr{5\pi}6 &  \\
+f''(x)=-2\cos x &  \\
+f''\left(\fr\pi6\right)=-\sqrt3 & Relative maximum \\
+f''\left(\fr{5\pi}{6}\right)=\sqrt3 & Relative minimum}
+\ex{What does the test say about $f(x)=x^4$ at $x=0$?}{
+f'(0)=0,\ f''(0)=0 & Nothing. The test fails. \\
+f'<0,\text{ then }f'>0 & Use the First Derivative Test: relative minimum.}
+
+\skill{From information}
+\ex{$f'(2)=0$ and $f''(2)=-3$. $f$ has only one critical point, and it is continuous for all $x$. What is $f(2)$?}{
+\text{relative maximum} & $f'(2)=0$ and $f''(2)<0$ \\
+\text{absolute maximum} & It is the only critical point, so the graph never turns back up.}
+\exfig{The graph shows $f'$. Where is $f$ concave up? Where are the points of inflection of $f$?}{
+0<x<2 & $f'$ is increasing, so $f''>0$. \\
+2<x<5 & $f'$ is decreasing, so $f$ is concave down. \\
+x=2 & $f'$ changes from increasing to decreasing.}{\gr[ylabel={$f'$},xtick={2,5},ytick=\empty]{-.6}{5.6}{-2.6}{2.9}{\addplot[domain=0:5]{2-(x-2)^2/2+((x-2)^2)*0};\dotc{(2,2)}}}
+\ex{(Exam style) $\Dydx=2x-y$\tall{}. What does the Second Derivative Test say about a solution at the point $(1,2)$?}{
+\Dydx=2-2=0 & $(1,2)$ is a critical point. \\
+\fr{d^2y}{dx^2}=2-\Dydx=2>0 & Differentiate again. Put in $\frac{dy}{dx}=0$. \\
+\text{relative minimum} & }
+\say{``The graph of $f$ has a point of inflection at $x=2$ because $f''$ changes from positive to negative there.'' If you have a graph of $f'$, write: ``because $f'$ changes from increasing to decreasing at $x=2$.''}
+\world{News spreads}{mobile-phone}{The number of people who know a piece of news is concave up at first and concave down later. What happens at the point of inflection?}{The rate of spread is greatest there. Before it, the news spreads faster each hour. After it, more slowly, because fewer people are left to tell.}
+\storynote{Newton wrote about points where a curve changes its bend, in work of 1671 that was printed in 1736, after his death.}{Doctors who follow an epidemic look for the point of inflection: the day when new cases stop growing.}
+
+\begin{practice}
+\pr{Where is $f(x)=x^3-9x^2+4$ concave up?}{$x>3$}
+\pr{Where is $f(x)=x^4-6x^2$ concave up?}{$x<-1$ and $x>1$}
+\pr{Where is $f(x)=xe^x$ concave up?}{$x>-2$}
+\pr{Where is $f(x)=\dfrac{1}{x}$ concave up?}{$x>0$}
+\pr{Where is $f(x)=e^{-x^2}$ concave up?}{$x<-\frac{1}{\sqrt2}$ and $x>\frac{1}{\sqrt2}$}
+\pr{Find the point of inflection of $f(x)=2x^3-12x^2+5x$.}{$(2,\ -22)$}
+\pr{Find the points of inflection of $f(x)=x^4-4x^3$.}{$(0,0)$ and $(2,-16)$}
+\pr{Find the $x$ of the points of inflection of $f(x)=\sin x$ on $(0,3\pi)$.}{$\pi$ and $2\pi$}
+\pr{$f(x)=x^3-12x$. Use the Second Derivative Test at $x=2$.}{$f''(2)=12>0$: relative minimum}
+\pr{$f'(5)=0$ and $f''(5)=4$. What is $f(5)$?}{a relative minimum}
+\pr{$f''(x)=x^2(x-3)$. At which $x$ does $f$ have a point of inflection? Why?}{$x=3$ only; $f''$ changes sign there but not at 0}
+\pr{$f(x)=x^3+ax^2$ has a point of inflection at $x=2$. Find $a$.}{$-6$}
+\pr{\calc $f''(x)=\cos x-0.4x$ for $0<x<3$. Find the $x$ of the point of inflection to three decimal places.}{$1.111$}
+\pr{$f''(x)=(x-1)(x-4)$. $f$ is concave down on \opts{$(1,4)$}{$(-\infty,1)$}{$\left(-\infty,\dfrac52\right)$}{$(4,\infty)$}}{A}
+\pr{The number of points of inflection of $f(x)=x^5-10x^4$ is \opts{$3$}{$2$}{$1$}{$0$}}{C. $f''=20x^2(x-6)$ changes sign only at 6.}
+\pr{\nofigure $f'(3)=0$ and $f''(3)=0$. At $x=3$ \optl{$f$ has a relative maximum}{$f$ has a relative minimum}{$f$ has a point of inflection}{more information is needed}}{D}
+\pr{\nofigure $f'(x)>0$ and $f''(x)<0$. As $x$ grows, $f$ \optl{falls more and more slowly}{rises more and more slowly}{rises faster and faster}{falls faster and faster}}{B}
+\pr{\nofigure \tb{4}{x&1&2&3&4\\\hline f'(x)&5&3&2&1.5}\\ $f'$ is decreasing on $[1,4]$. The graph of $f$ is \optl{rising and concave down}{falling and concave down}{rising and concave up}{falling and concave up}}{A}
+\pr{$f$ is twice differentiable and concave up, $f(1)=2$, $f(2)=5$. Then $f(3)$ can be \opts{$8$}{$7$}{$5$}{$9$}}{D. The next rise must be more than 3.}
+\pr{$f(x)=e^x-x$. At its critical point, $f''$ is \opts{$-1$}{$1$}{$e$}{$0$}}{B}
+\pr{\nofigure $\Dydx=x+y$ at $(2,-2)$. A solution through this point has there \optl{a vertical tangent}{a point of inflection}{a relative minimum}{a relative maximum}}{C. $\frac{d^2y}{dx^2}=1+\frac{dy}{dx}=1>0$}
+\end{practice}

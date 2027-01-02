@@ -1,0 +1,86 @@
+T 11.5 | Real Batteries and Meters
+D Emf ($\mathcal E$) | The energy a battery gives to each coulomb, in volts.
+D Internal resistance ($r$) | The resistance inside a real battery.
+D Terminal voltage | The voltage between the two ends of the battery: $\Delta V=\mathcal E-Ir$.
+D Ammeter | Measures current. It is put \emph{in series} and has a very small resistance.
+D Voltmeter | Measures voltage. It is put \emph{in parallel} and has a very large resistance.
+KEY $$\Delta V=\mathcal E-Ir\qquad\qquad I=\dfrac{\mathcal E}{R+r}$$ When a battery gives current, its terminal voltage falls below $\mathcal E$. With no current, the two are equal.
+S A real battery
+E A battery with $\mathcal E=9.0$ [V] and $r=1.0$ [Ω] is joined to an 8.0 [Ω] resistor. Find the current and the terminal voltage.
+ k \mathcal E=9.0 [V],\ r=1.0 [Ω],\ R=8.0 [Ω] | Draw $r$ as a small resistor in series with the battery.
+ l I=\frac{\mathcal E}{R+r} | The same current goes through both.
+ n I=\frac{9.0}{9.0}=1.0 [A] |
+ n \Delta V=9.0-(1.0)(1.0)=8.0 [V] | 1.0 V is lost inside the battery.
+ c IR=(1.0)(8.0)=8.0 [V] | The voltage of the resistor is the terminal voltage.
+ P \begin{circuitikz}[scale=.8]\draw(0,0)to[battery1,invert,l=9.0 V](0,1.5)to[R,l=$1.0\,\Omega$](0,3)--(2.8,3)to[R,l=$8.0\,\Omega$](2.8,0)--(0,0);\draw[dsh](-1.7,-.1)rectangle(.45,3.1);\end{circuitikz}
+= 9/9 = 1.0 ; 9-1 = 8.0
+E The same battery is joined to a 2.0 [Ω] resistor. Find the terminal voltage.
+ n I=\frac{9.0}{3.0}=3.0 [A] | A smaller $R$ takes more current.
+ n \Delta V=9.0-3.0=6.0 [V] | The more current, the lower the terminal voltage.
+= 9/3 = 3.0 ; 9-3 = 6.0
+E Why must you never join the two ends of a battery with a wire?
+ n I=\frac{9.0}{1.0}=9.0 [A] | Only $r$ is left.
+ t All the energy becomes heat inside the battery. | It can burn.
+= 9/1 = 9.0
+S Find $r$ by experiment
+E Students change the outside resistor and measure $I$ and the terminal voltage. The graph shows their line. Find $\mathcal E$ and $r$.
+ l \Delta V=-r\,I+\mathcal E | It has the form $y=mx+b$.
+ n \mathcal E=6.0 [V] | Where the line meets the voltage axis ($I=0$)
+ n \text{slope}=\frac{4.5-6.0}{3.0-0}=-0.50 [Ω] | Slope $=-r$
+ n r=0.50 [Ω] |
+ P \mg[height=4cm,xmin=0,xmax=3.6,ymin=0,ymax=7,xtick={0,1,2,3},ytick={0,1,...,6}]{current (A)}{terminal voltage (V)}{\pl{(0,6)(3.3,4.35)}\dt{(1,5.5)(1.5,5.25)(2,5)(3,4.5)}}
+= -1.5/3 = -0.50
+E Draw the circuit for this experiment. Where do the two meters go?
+ t Ammeter: in series | All the current must pass through it.
+ t Voltmeter: across the battery | One end on each side
+ P \begin{circuitikz}[scale=.8]\draw(0,0)to[battery1,invert](0,2.2)to[ammeter](2.6,2.2)to[vR](2.6,0)--(0,0);\draw(0,2.2)--(-1.4,2.2)to[voltmeter](-1.4,0)--(0,0);\end{circuitikz}
+S What meters do
+E A student puts an ammeter in parallel with a lamp. What goes wrong?
+ t The ammeter has almost no resistance. | It is a short circuit. A large current can break the meter, and the lamp goes out.
+E A voltmeter is put in series with a lamp. What happens?
+ t Almost no current flows. | Its resistance is very large. The lamp stays dark, and the meter shows nearly the full emf.
+E A voltmeter of 10 [kΩ] is put across a 10 [kΩ] resistor. By how much does it change the resistance of that part?
+ n R=\frac{10}{2}=5.0 [kΩ] | Half. A good voltmeter has a much larger resistance than the part it measures.
+= 10/2 = 5.0
+E A battery has $\mathcal E=12$ [V] and $r=0.50$ [Ω]. It is being \emph{charged} with 4.0 [A]. Find its terminal voltage.
+ n \Delta V=12+(4.0)(0.50)=14 [V] | The current goes the other way, so $Ir$ is added.
+= 12+2 = 14
+E (Exam style) A lamp is joined to a real battery. A second, equal lamp is added in parallel. Does the first lamp change?
+ t Yes, it gets a little dimmer. | More current flows, so more voltage is lost in $r$.
+ t With an ideal battery ($r=0$) nothing would change. | The terminal voltage would stay equal to $\mathcal E$.
+W Winnipeg, Canada | automobile | On a cold morning a car battery has $\mathcal E=12.6$ V and $r=0.020$ $\Omega$. The starting motor takes 150 A. Find the terminal voltage. Why do the lights get dim? | $\Delta V=12.6-(150)(0.020)=9.6$ V. The lights get 9.6 V and not 12.6 V.
+= 12.6-3 = 9.6
+H In 1843 the English scientist Charles Wheatstone published a way to compare resistances with a circuit of four resistors. Samuel Christie had thought of it in 1833. It is now called the Wheatstone bridge. | A phone shows the state of its battery from the terminal voltage and the current.
+Q $\mathcal E=6.0$ V, $r=0.50$ $\Omega$, $I=2.0$ A. Find the terminal voltage. | 5.0 V
+= 6-1 = 5.0
+Q $\mathcal E=1.5$ V, $r=0.20$ $\Omega$, $R=2.8$ $\Omega$. Find $I$. | 0.50 A
+= 1.5/3 = 0.50
+Q Find the terminal voltage in problem 2. | 1.4 V
+= 1.5-.1 = 1.4
+Q A battery shows 9.0 V with no current and 8.4 V with 1.5 A. Find $r$. | 0.40 $\Omega$
+= .6/1.5 = 0.40
+Q A 12 V battery sends 60 A through a wire that joins its two ends. Find $r$. | 0.20 $\Omega$
+= 12/60 = 0.20
+Q How much power is lost inside a battery with $r=0.30$ $\Omega$ at 2.0 A? | 1.2 W
+= 4*.3 = 1.2
+Q A graph of terminal voltage against current starts at 4.5 V and falls to 3.9 V at 2.0 A. Find $\mathcal E$ and $r$. | 4.5 V and 0.30 $\Omega$
+= .6/2 = 0.30 ; 4.5 = 4.5
+Q Two cells, each $\mathcal E=1.5$ V and $r=0.10$ $\Omega$, are in series with 2.8 $\Omega$. Find $I$. | 1.0 A
+= 3/3 = 1.0
+Q A battery with $\mathcal E=10$ V gives 2.0 A to a 4.5 $\Omega$ resistor. Find $r$. | 0.50 $\Omega$
+= 10/2-4.5 = 0.50
+Q A 3.8 V battery with $r=0.10$ $\Omega$ is charged with 2.0 A. Find its terminal voltage. | 4.0 V
+= 3.8+.2 = 4.0
+Q When is the terminal voltage equal to the emf? | When no current flows (or when $r=0$).
+Q Why does an ammeter need a small resistance? | So that it does not change the current it measures.
+Q Why does a voltmeter need a large resistance? | So that almost no current goes through it.
+Q An old battery has the same emf as a new one, but a larger $r$. How can you see this? | Its terminal voltage falls more when it gives current.
+M A battery gives more and more current. Its terminal voltage | falls | rises | stays the same | becomes equal to the emf |
+M On a graph of terminal voltage against current, the slope is | $-r$ | $\mathcal E$ | $R$ | $-\mathcal E$ |
+M To measure the current in a lamp, put | an ammeter in series | an ammeter in parallel | a voltmeter in series | a voltmeter in parallel |
+M A battery with $\mathcal E=12$ V and $r=1.0$ $\Omega$ is joined to 5.0 $\Omega$. The voltage across the 5.0 $\Omega$ is | 10 V | 12 V | 2.0 V | 6.0 V |
+= 12*5/6 = 10
+M A voltmeter joined to a battery alone shows almost exactly | the emf | zero | $Ir$ | half of the emf |
+M A second resistor is added in parallel to a real battery. The terminal voltage | falls | rises | stays the same | becomes zero |
+M An ideal voltmeter is put in series in a loop with a battery and a lamp. The lamp | is dark | is brighter | has the same brightness | breaks |
+M Two batteries have equal emf. Battery X has the smaller $r$. With the same small resistor, X gives | more current and has a higher terminal voltage | less current and has a higher terminal voltage | more current and has a lower terminal voltage | the same current |

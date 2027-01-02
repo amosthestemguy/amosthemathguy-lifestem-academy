@@ -1,0 +1,92 @@
+\input{exams/physicsc/pc}
+\topic{9.2}{Electric Potential}
+
+\begin{definitions}
+\defn{Electric potential}{$V=\dfrac{U}{q}$: the potential energy for each coulomb at a point. Its unit is the volt, 1~V $=$ 1~J/C.}{}
+\defn{Potential difference}{$\Delta V=V_B-V_A$, often called the voltage.}{}
+\defn{Equipotential}{A line or surface on which $V$ is the same everywhere.}{}
+\end{definitions}
+
+\key{A point charge makes $V=\dfrac{kq}{r}$, with the sign of $q$. Potential is a number, not a vector: with many charges just add. For spread charge, $V=\displaystyle\int\frac{k\,dq}{r}$.}
+
+\skill{Point charges}
+\fx{Charges of $+6.0$~nC and $-2.0$~nC are 0.40~m apart. Find $V$ at the point $P$ halfway. Then find $U$ of a charge of $+5.0$~nC placed there.}{
+V=\frac{kq_1}{r_1}+\frac{kq_2}{r_2} & \dr Mark both distances: 0.20~m. \lw Add numbers.\\
+=\frac{9.0\ten9}{0.20}\left(6.0-2.0\right)\ten{-9} & \nm Keep the signs.\\
+=180\un{V} & \\
+U=qV=9.0\ten{-7}\un{J} & \\
+r\to\infty:\ V=0 & \ck The zero is far away.}{\begin{tikzpicture}[scale=.85]\node[pls] at (0,0){$+$};\node[mns] at (3.4,0){$-$};\fill[navy](1.7,0)circle(2pt);\node[lb] at (1.7,.3){$P$};\draw[dm](0,-.5)--(1.7,-.5);\draw[dm](1.7,-.5)--(3.4,-.5);\node[lb] at (.85,-.75){0.20 m};\node[lb] at (2.55,-.75){0.20 m};\end{tikzpicture}}
+%! 180 ~ 180; 9.0e-7 ~ 180*5e-9
+\ex{On the line between those two charges, where is $V=0$?}{
+\frac{6.0}{x}=\frac{2.0}{0.40-x} & $x$ from the larger charge. The sizes must be equal.\\
+x=0.30\un{m} & $\V E$ is \emph{not} zero there. Both fields point to the right.}
+%! 0.30 ~ .3
+\ex{Four charges $+q$ are at the corners of a square with side $s$. Find $V$ and $E$ at the center.}{
+r=\frac{s}{\sqrt2} & Half of a diagonal\\
+V=4\cdot\frac{kq}{r}=\frac{4\sqrt2kq}{s} & Numbers add.\\
+E=0 & Vectors cancel. $V$ and $E$ tell different things.}
+
+\skill{Spread charge}
+\fx{A ring of radius $R$ has charge $Q$. Find $V$ on its axis at $x$.}{
+V=\int\frac{k\,dq}{r} & \dr Each piece has the same $r$. \lw\\
+r=\sqrt{x^2+R^2} & It comes out of the integral.\\
+V=\frac{kQ}{\sqrt{x^2+R^2}} & \sv No cosine: $V$ has no direction.\\
+x=0:\ \frac{kQ}{R} & At the center $V$ is greatest, but $E=0$.\\
+x\gg R:\ \frac{kQ}{x} & \ck}{\begin{tikzpicture}[scale=.9]\draw[c4,line width=2pt](0,0)ellipse(.38 and 1.1);\draw[ld,-Stealth](-.6,0)--(3.1,0);\draw[ld,dashed](0,1.1)--(2.2,0);\fill[navy](0,1.1)circle(2.2pt);\node[lb] at (.32,1.32){$dq$};\draw[ld](0,0)--(0,1.1);\node[lb] at (-.15,.55){$R$};\node[lb] at (1.35,.7){$r$};\node[lb] at (1.1,-.2){$x$};\fill[navy](2.2,0)circle(2pt);\end{tikzpicture}}
+\ex{A rod of length $L$ has a uniform charge $Q$. Find $V$ on its line, a distance $d$ from its end.}{
+V=\int_d^{d+L}\frac{k\lambda\,dx}{x} & Put $x=0$ at the point.\\
+=\frac{kQ}{L}\ln\frac{d+L}{d} & \\
+L\ll d:\ \ln\left(1+\frac Ld\right)\approx\frac Ld & \ck Then $V=\frac{kQ}{d}$.}
+\ex{A disk of radius $R$ has uniform $\sigma$. Find $V$ on its axis. Use rings.}{
+dV=\frac{k\sigma2\pi r\,dr}{\sqrt{x^2+r^2}} & One ring\\
+V=2\pi k\sigma\left(\sqrt{x^2+R^2}-x\right) & $\int\frac{r\,dr}{\sqrt{x^2+r^2}}=\sqrt{x^2+r^2}$}
+
+\skill{Shells and balls}
+\fx{A shell of radius $R$ has charge $Q$. Find $V$ outside and inside.}{
+r>R:\ V=\frac{kQ}{r} & \dr Outside the field is that of a point.\\
+r<R:\ E=0 & No force, so no work to move inside\\
+V=\frac{kQ}{R},\ \text{constant} & $V$ stays at the value of the surface.\\
+\text{not }0 & \ck $E=0$ does not mean $V=0$.}{\gr[xmin=0,xmax=3.4,ymin=0,ymax=1.3,xtick={1,2,3},xticklabels={$R$,$2R$,$3R$},ytick={1},yticklabels={$\frac{kQ}{R}$}]{$r$}{$V$}{\addplot[navy,domain=0:1]{0*x+1};\addplot[navy,domain=1:3.2]{1/x};}}
+\ex{A shell of radius 0.10~m has $V=900$~V at its surface. Find $Q$. Then find $V$ at 0.30~m.}{
+Q=\frac{VR}{k}=1.0\ten{-8}\un{C} & \nm\\
+V=900\cdot\frac{0.10}{0.30}=300\un{V} & $V\propto\frac1r$ outside}
+%! 1.0e-8 ~ 90/k; 300 ~ 300
+
+\skill{Potential difference}
+\ex{Point $A$ is at 120~V and $B$ at 30~V. Find the work of the field when $+2.0$~$\mu$C goes from $A$ to $B$, and when an electron does.}{
+W=-q\Delta V=q(V_A-V_B) & \lw\\
+=(2.0\ten{-6})(90)=1.8\ten{-4}\un{J} & A positive charge is pushed to lower $V$.\\
+W=-90\un{eV} & An electron must be pushed there.}
+%! 1.8e-4 ~ 1.8e-4; -90 ~ -90
+\wx{(Exam style) True or false: ``Where $V$ is high, a charge has much energy.''}{
+False for a negative charge. & $U=qV$ is then very negative.\\
+False with no charge. & $V$ belongs to the point. $U$ needs a charge.\\
+Only differences of $V$ can be measured. & You may choose where $V=0$.}
+
+\world{A 12~V car battery in Nairobi}{battery}{To start a car the battery moves 300~C through the motor. How much energy does it give?}{$E=q\Delta V=300(12)=3600$ J.}
+%! 3600 ~ 3600
+\storynote{The volt is named after Alessandro Volta of Italy. In 1800 he described the first battery: a pile of zinc and silver or copper disks with wet cloth between them.}{Doctors read small voltages on the skin to follow the beat of the heart.}
+
+\begin{practice}
+\pr{Find $V$ at 0.50~m from a charge of $+10$~nC.}{180~V}
+\pr{Find $V$ halfway between $+4.0$~nC and $+4.0$~nC that are 0.20~m apart.}{720~V}
+\pr{At 0.30~m from a point charge $V=-600$~V. Find the charge.}{$-20$ nC}
+\pr{Charges $+3q$ and $-q$ are a distance $d$ apart. Where between them is $V=0$?}{$\frac34d$ from $+3q$}
+\pr{Find $V$ at the center of a half circle with charge $Q$ and radius $R$.}{$\frac{kQ}{R}$}
+\pr{A ring with $R=3.0$~cm has 5.0~nC. Find $V$ on the axis at 4.0~cm.}{900~V}
+\pr{A ball with $R=0.20$~m has a shell of charge and $V=450$~V inside. Find $V$ at $r=0.60$~m.}{150~V}
+\pr{How much work moves $+3.0$~$\mu$C slowly from 10~V to 60~V?}{$1.5\ten{-4}$ J}
+\pr{A charge of $-2.0$~nC is at a point where $V=+500$~V. Find $U$.}{$-1.0\ten{-6}$ J}
+\pr{At a distance $r$ from a point charge, $V=200$~V and $E=400$~V/m. Find $r$.}{0.50~m}
+\prx{Find that charge.}{11~nC}
+%! 180 ~ 180; 720 ~ 720; -20 ~ -20; 900 ~ 45/.05; 150 ~ 150; 1.5e-4 ~ 1.5e-4; -1.0e-6 ~ -1e-6; 0.50 ~ .5; 11 ~~ 100/9
+\pr{Which is a vector? \opts{charge}{potential}{electric field}{potential energy}}{C}
+\pr{At the middle between $+q$ and $-q$ \opts{neither is 0}{$V=0$ and $E\ne0$}{both are 0}{$V\ne0$ and $E=0$}}{B}
+\pr{Eight charges $+q$ are on a circle of radius $R$. $V$ at its center is \opts{$\frac{8kq}{R}$}{$\frac{kq}{8R}$}{$\frac{8kq}{R^2}$}{0}}{A}
+\pr{A charge that starts from rest moves to lower potential. It is \opts{negative}{either positive or negative}{neutral}{positive}}{D}
+\pr{Moving a charge along an equipotential takes \opts{work that depends on the speed}{no work}{positive work}{negative work}}{B}
+\pr{The distance from a point charge is tripled. $V$ becomes \opts{$\frac13V$}{$\frac19V$}{$3V$}{$9V$}}{A}
+\pr{Inside a charged shell $V$ is \opts{greatest at the center}{$\frac{kQ}{r}$}{0}{the same as at the surface}}{D}
+\pr{All the charge of a ring is moved to one side of the ring. $V$ on the axis \opts{becomes 0}{doubles}{stays the same}{falls by half}}{C. $r$ is the same for all of it.}
+\pr{Two balls have charges $Q$ and $2Q$ and radii $R$ and $2R$. Their surface potentials are in the ratio \opts{$1:1$}{$2:1$}{$1:4$}{$1:2$}}{A}
+\end{practice}

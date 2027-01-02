@@ -1,0 +1,114 @@
+T 2.6 | Friction
+D Friction | A force between two surfaces that touch. It acts along the surface, against sliding.
+D Kinetic friction | Friction on an object that is sliding.
+D Static friction | Friction that keeps an object from starting to slide. It is only as large as needed, up to a greatest value.
+D Coefficient of friction ($\mu$) | A number with no unit that tells how strongly two surfaces grip.
+KEY $$F_{f,k}=\mu_kF_N\qquad\qquad F_{f,s}\le\mu_sF_N$$ Find the normal force first. Then decide: is the object sliding or not? For the same surfaces $\mu_s$ is larger than $\mu_k$ in most cases.
+G
+S Sliding: kinetic friction
+E A 10 [kg] crate is pushed with 60 [N] across a floor with $\mu_k=0.40$. Find its acceleration.
+ k m=10 [kg],\ F=60 [N],\ \mu_k=0.40 | It is sliding, so use $\mu_k$.
+ l F_N=mg | Up and down balance on a level floor.
+ n F_N=(10)(10)=100 [N] |
+ l F_f=\mu_kF_N | Friction points against the sliding.
+ n F_f=(0.40)(100)=40 [N] |
+ l a=\frac{F-F_f}{m} | The second law along the floor
+ n a=\frac{60-40}{10}=2.0 [m/s^2] |
+ c "40 N is less than 60 N | So the crate speeds up. Good.
+ P \fbd{90/1.3/F_N,270/1.3/F_g,0/1.2/F,180/.8/F_f}
+= .4*100 = 40 ; 20/10 = 2.0
+E A puck slides at 8.0 [m/s] on a floor with $\mu_k=0.20$. How far does it go before it stops?
+ k v_0=8.0 [m/s],\ v=0,\ \mu_k=0.20 | No one pushes it now. Friction is the only level force.
+ l -\mu_kmg=ma | Friction is against the motion, so it is negative.
+ s a=-\mu_kg | The mass cancels.
+ n a=-(0.20)(10)=-2.0 [m/s^2] |
+ l \Delta x=\frac{v^2-v_0^2}{2a} | From $v^2=v_0^2+2a\Delta x$
+ n \Delta x=\frac{-64}{-4.0}=16 [m] |
+ c "stops in 4.0 s, mean speed 4.0 m/s | $4.0\times4.0=16$ m. It agrees.
+= 64/4 = 16 ; -.2*10 = -2.0
+E Two boxes with the same $\mu_k$ slide with the same starting speed. One has twice the mass. Which stops first?
+ t They stop in the same distance. | $a=\mu_kg$ has no $m$ in it.
+S Not sliding: static friction
+E A 20 [kg] box is at rest. $\mu_s=0.50$ and $\mu_k=0.30$. You push with 70 [N]. Does it move? Find the friction.
+ k F_N=200 [N] | $(20)(10)$
+ l F_{f,\text{max}}=\mu_sF_N | The most that static friction can give
+ n F_{f,\text{max}}=(0.50)(200)=100 [N] |
+ c 70<100 | The box does not move.
+ n F_f=70 [N] | Static friction is only as large as the push. It is not 100 N.
+ P \fbd{90/1.3/F_N,270/1.3/F_g,0/1/F,180/1/F_f}
+= .5*200 = 100
+E Now you push the same box with 120 [N]. Find its acceleration.
+ c 120>100 | It breaks free. Now use $\mu_k$.
+ n F_f=(0.30)(200)=60 [N] | Friction drops when sliding begins.
+ n a=\frac{120-60}{20}=3.0 [m/s^2] |
+= .3*200 = 60 ; 60/20 = 3.0
+E The graph shows friction as the push on a box slowly grows. The normal force is 50 [N]. Find $\mu_s$ and $\mu_k$.
+ t Rising part: at rest | Static friction matches the push.
+ m \mu_s=\frac{30}{50}=0.60 | The top of the graph is the greatest static friction.
+ m \mu_k=\frac{20}{50}=0.40 | The flat part is kinetic friction.
+ P \mg[xmin=0,xmax=60,ymin=0,ymax=36,xtick={0,20,40,60},ytick={0,10,20,30}]{push (N)}{friction (N)}{\pl{(0,0)(30,30)(32,20)(60,20)}}
+= 30/50 = 0.60 ; 20/50 = 0.40
+S When the normal force is not $mg$
+E A 10 [kg] sled is pulled at a steady speed by a rope at $37^\circ$ above the snow. The tension is 25 [N]. Find $\mu_k$. ($\cos37^\circ=0.80$, $\sin37^\circ=0.60$)
+ k F_x=20 [N],\ F_y=15 [N] | $25(0.80)$ and $25(0.60)$
+ l F_f=F_x | Steady speed: level forces balance.
+ l F_N=mg-F_y | The rope lifts a little.
+ n F_N=100-15=85 [N] |
+ n \mu_k=\frac{F_f}{F_N}=\frac{20}{85}=0.24 | No unit
+ P \fbd{90/1.05/F_N,270/1.4/F_g,37/1.2/F_T,180/.95/F_f}
+= 25*.8 = 20 ; 25*.6 = 15 ; 20/85 = 0.24
+E A 2.0 [kg] book is pressed against a wall with a level push. $\mu_s=0.40$. Find the smallest push that holds it.
+ l F_N=F | The wall pushes back on the push.
+ l \mu_sF=mg | Friction acts \emph{up} the wall and holds the weight.
+ n F=\frac{20}{0.40}=50 [N] |
+ P \fbd{90/1.2/F_f,270/1.2/F_g,0/1/F,180/1/F_N}
+= 20/.4 = 50
+S Think and measure
+E Design an experiment to find $\mu_k$ between a wooden block and a table. You have a spring scale and some 0.5 [kg] masses.
+ t Pull the block at a steady speed. Read the scale. | At a steady speed, the pull equals friction.
+ t Add masses, one at a time, and repeat. | This changes the normal force.
+ t Plot $F_f$ against $F_N$. | $F_f=\mu_kF_N$ is a straight line through 0.
+ t The slope is $\mu_k$. | Use the best line, not one single point.
+E (Exam style) A box rides on the flat back of a truck that speeds up. The box does not slide. Which force speeds up the box, and which way does it point?
+ t Static friction from the truck, forward | It is the only level force on the box.
+ m a_{\text{max}}=\mu_sg | If the truck speeds up more than this, the box slides back.
+W Quebec, Canada | automobile | A car goes 20 m/s. The road is dry ($\mu_s=0.80$), then icy ($\mu_s=0.10$). The wheels do not slide. Compare the shortest stopping distances. | $\Delta x=\frac{v^2}{2\mu g}$. Dry: $\frac{400}{16}=25$ m. Icy: $\frac{400}{2.0}=200$ m, 8 times as far. This is why drivers slow down on ice.
+= 400/16 = 25 ; 400/2 = 200
+H Leonardo da Vinci of Italy studied friction with blocks and weights about 1500. In 1699 Guillaume Amontons of France published the same rule: friction grows with the load, not with the size of the surface. | Tires, brake pads and climbing shoes are built to have a high coefficient. Oil in an engine keeps it low.
+Q $F_N=80$ N and $\mu_k=0.25$. Find the kinetic friction. | 20 N
+= 80*.25 = 20
+Q A 5.0 kg block slides with friction 15 N on a level floor. Find $\mu_k$. | 0.30
+= 15/50 = 0.30
+Q A 40 kg crate is at rest, $\mu_s=0.60$. What push makes it begin to slide? | 240 N
+= .6*400 = 240
+Q You push the crate in problem 3 with 150 N. How large is the friction? | 150 N
+= 150 = 150
+Q A 4.0 kg box is pulled with 28 N, $\mu_k=0.50$. Find $a$. | 2.0 m/s$^2$
+= (28-20)/4 = 2.0
+Q What push keeps the box in problem 5 at a steady speed? | 20 N
+= 20 = 20
+Q A sled slides at 6.0 m/s onto grass with $\mu_k=0.30$. How far does it go? | 6.0 m
+= 36/6 = 6.0
+Q How long does the sled in problem 7 take to stop? | 2.0 s
+= 6/3 = 2.0
+Q A 3.0 kg block is pushed down with 20 N as it slides, $\mu_k=0.20$. Find the friction. | 10 N
+= .2*50 = 10
+Q A 1200 kg car brakes with $\mu=0.70$. Find the braking force. | 8400 N
+= .7*12000 = 8400
+Q A box sits on a truck, $\mu_s=0.35$. What is the greatest acceleration at which it does not slide? | 3.5 m/s$^2$
+= .35*10 = 3.5
+Q A hockey puck slows from 10 m/s to 8.0 m/s in 36 m. Find $\mu_k$. | 0.05
+= 36/72/10 = 0.05
+Q In an experiment, a graph of $F_f$ against $F_N$ goes through $(10,\,3.5)$ and $(30,\,10.5)$, in newtons. Find $\mu_k$. | 0.35
+= 7/20 = 0.35
+Q A 2.0 kg block is tied over a light pulley to a hanging 1.0 kg block. The table has $\mu_k=0.20$. Find $a$. | 2.0 m/s$^2$
+= (10-4)/3 = 2.0
+M A 10 kg box at rest has $\mu_s=0.50$. You push it with 30 N. The friction is | 30 N | 50 N | 20 N | 0 N | Static friction matches the push.
+M A box slides to the right and slows down. Friction on the box points | left | right | up | down |
+M Two blocks have the same mass and material. One lies on its large face, the other on its small face. The friction while sliding is | the same for both | larger on the large face | larger on the small face | zero on the small face | $F_f$ depends on $\mu_k$ and $F_N$ only.
+M A person walks forward without slipping. The friction on the shoe is | static, pointing forward | static, pointing backward | kinetic, pointing forward | kinetic, pointing backward |
+M A sled is pulled by a rope above the horizontal. The rope angle is made larger, with the same tension. The normal force | gets smaller | gets larger | stays the same | becomes $mg$ |
+M A car stops in distance $d$ from speed $v$. On a road with half the coefficient, from the same speed, it stops in | $2d$ | $\frac d2$ | $4d$ | $\sqrt2\,d$ | $\Delta x=\frac{v^2}{2\mu g}$
+M A crate begins to move when the push reaches 90 N. With the same push it then speeds up because | $\mu_k$ is less than $\mu_s$ | $\mu_k$ is greater than $\mu_s$ | its mass becomes less | the normal force becomes less |
+M A 5.0 kg block is pushed at a steady speed with 20 N. The push is raised to 30 N. The acceleration is | 2 m/s$^2$ | 6 m/s$^2$ | 4 m/s$^2$ | 0 m/s$^2$ | The friction stays 20 N.
+= 10/5 = 2

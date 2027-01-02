@@ -1,0 +1,62 @@
+\input{exams/calculus/tools}\topic{10.11}{Taylor and Maclaurin Series}
+
+\begin{definitions}
+\defn{Taylor series of $f$ at $a$}{$\sm[0]\dfrac{f^{(n)}(a)}{n!}(x-a)^n$. For $a=0$ it is the \textbf{Maclaurin series}.\Tall}{}
+\end{definitions}
+
+\key{Know these four by heart.\par\smallskip{\centering\renewcommand{\arraystretch}{2.1}$\begin{array}{@{}l@{\quad}l@{}}e^x=1+x+\dfrac{x^2}{2!}+\cdots=\displaystyle\sum\dfrac{x^n}{n!}&\text{all }x\\ \sin x=x-\dfrac{x^3}{3!}+\dfrac{x^5}{5!}-\cdots=\displaystyle\sum\dfrac{(-1)^nx^{2n+1}}{(2n+1)!}&\text{all }x\\ \cos x=1-\dfrac{x^2}{2!}+\dfrac{x^4}{4!}-\cdots=\displaystyle\sum\dfrac{(-1)^nx^{2n}}{(2n)!}&\text{all }x\\ \dfrac1{1-x}=1+x+x^2+\cdots=\displaystyle\sum x^n&|x|<1\end{array}$\par}}
+
+\skill{From the derivatives}
+\ex{Find the Maclaurin series of $e^x$.}{
+f^{(n)}(0)=e^0=1 & Every derivative is $e^x$. \\
+\sm[0]\fr{x^n}{n!} & Coefficient $\frac{f^{(n)}(0)}{n!}=\frac1{n!}$}
+\ex{Find the Taylor series of $e^x$ at $a=2$.}{
+f^{(n)}(2)=e^2 &  \\
+\sm[0]\fr{e^2(x-2)^n}{n!} & }
+\ex{$f^{(n)}(0)=(-1)^n\,(n+1)!$ for all $n$. Find the Maclaurin series and its radius.}{
+\sm[0]\fr{(-1)^n(n+1)!}{n!}x^n=\sm[0](-1)^n(n+1)x^n &  \\
+\fr{n+2}{n+1}|x|\to|x|<1 & $R=1$}
+
+\skill{See a known series}
+\exfig{Graph $P_1$, $P_3$, $P_5$ for $\sin x$. What happens as $n$ grows?}{
+P_1=x &  \\
+P_3=x-\fr{x^3}{3!} &  \\
+P_5=x-\fr{x^3}{3!}+\fr{x^5}{5!} & Each one follows the sine a longer way.}{\gr[xtick={-3,3},ytick={-1,1}]{-5.4}{5.5}{-2.3}{2.3}{\addplot[samples=120]{sin(x)};\addplot[side,dashed]{x};\addplot[orange,samples=90]{x-x^3/6};\addplot[orange,densely dotted,samples=90]{x-x^3/6+x^5/120};\lab[side]{1.35,2}{$P_1$}\lab[orange]{3.75,-1.7}{$P_3$}\lab[orange]{4.55,1.7}{$P_5$}}}
+\ex{Find the sum: $1-\dfrac{\pi^2}{2!}+\dfrac{\pi^4}{4!}-\cdots$\tall}{
+\cos x\text{ with }x=\pi & Compare with the four series. \\
+=\cos\pi=-1 & }
+\ex{Find the sum: $\sm[0]\dfrac{(\ln3)^n}{n!}$.\tall}{
+e^{\ln3}=3 & }
+
+\skill{Read a coefficient}
+\ex{(Exam style) The Maclaurin series of $f$ is $\sm[0]\dfrac{(-1)^nx^{2n}}{n+1}$. Find $f^{(6)}(0)$. Has $f$ a relative maximum at 0?\tall}{
+\text{term with }x^6:\ n=3,\ -\fr14 &  \\
+f^{(6)}(0)=6!\cdot\left(-\fr14\right)=-180 & Coefficient times $6!$ \\
+1-\fr{x^2}2+\cdots:\ f'(0)=0,\ f''(0)=-1<0 & Yes, a relative maximum}
+\say{Give the first three nonzero terms \textbf{and} the general term. The general term needs the right sign and the right power.}
+\world{Interest at every moment}{bank}{1 dollar grows at 100\% per year, with interest added at every moment. After one year it is $e$ dollars. Find $e$ from the series up to $\frac1{5!}$.}{$1+1+\frac12+\frac16+\frac1{24}+\frac1{120}\approx2.717$. The exact value is $2.71828\ldots$}
+\storynote{Euler printed the series of $e^x$, $\sin x$ and $\cos x$ in 1748 in his \emph{Introduction to the Analysis of the Infinite}. He used them with great skill.}{The values of $\sin$ and $\cos$ on early calculators came from polynomials of this kind.}
+
+\begin{practice}
+\pr{Write the first four nonzero terms of $\sin x$ at 0.}{$x-\frac{x^3}{6}+\frac{x^5}{120}-\frac{x^7}{5040}$}
+\pr{Write the general term of the Maclaurin series of $\cos x$.}{$\frac{(-1)^nx^{2n}}{(2n)!}$}
+\pr{Find the Taylor series of $e^x$ at $a=1$.}{$\sm[0]\frac{e(x-1)^n}{n!}$}
+\pr{$f^{(n)}(0)=n!$ for all $n$. Find the Maclaurin series.}{$\sm[0]x^n$}
+\pr{$f^{(n)}(3)=\dfrac{n!}{2^n}$\tall{}. Find the Taylor series at 3.}{$\sm[0]\frac{(x-3)^n}{2^n}$}
+\pr{Find the first three nonzero terms of $\ln(1+x)$ at 0.}{$x-\frac{x^2}{2}+\frac{x^3}{3}$}
+\pr{Find the first three nonzero terms of $\sqrt{1+x}$ at 0.}{$1+\frac x2-\frac{x^2}{8}$}
+\pr{Find the sum: $1+2+\dfrac{2^2}{2!}+\dfrac{2^3}{3!}+\cdots$\tall{}}{$e^2$}
+\pr{Find the sum: $\dfrac\pi6-\dfrac{(\pi/6)^3}{3!}+\dfrac{(\pi/6)^5}{5!}-\cdots$\tall{}}{$\frac{1}{2}$}
+\pr{Find the sum: $\sm[0]\dfrac{(-1)^n}{n!}$\tall{}.}{$\frac1e$}
+\pr{Find the sum: $1-\dfrac12+\dfrac14-\dfrac18+\cdots$\tall{}}{$\frac{2}{3}$}
+\pr{$f(x)=\sm[0]\dfrac{x^n}{(n+1)^2}$\tall{}. Find $f\,'''(0)$.}{$\frac{3}{8}$}
+\pr{$f(x)=2+5x^2-x^3+\cdots$ at 0. Has $f$ a relative extremum at 0?}{yes, a relative minimum}
+\pr{The Maclaurin series $x-\dfrac{x^3}{3!}+\dfrac{x^5}{5!}-\cdots$\tall{} belongs to \opts{$\cos x$}{$e^x$}{$\ln(1+x)$}{$\sin x$}}{D}
+\pr{$\sm[0]\dfrac{(-1)^n\pi^{2n+1}}{(2n+1)!}=$\tall{} \opts{$0$}{$1$}{$\pi$}{$-1$}}{A}
+\pr{The coefficient of $(x-2)^3$ in the Taylor series of $\dfrac1x$\tall{} at 2 is \opts{$\dfrac{1}{16}$}{$-\dfrac{1}{16}$}{$-\dfrac18$}{$-\dfrac38$}}{B}
+\pr{The Maclaurin series of $f$ is $\sm\dfrac{x^n}{n\,2^n}$\tall{}. Then $f\,''(0)$ is \opts{$\dfrac18$}{$\dfrac12$}{$\dfrac{1}{4}$}{$2$}}{C}
+\pr{The series of $\cos x$ has only even powers because $\cos x$ is \opts{an even function}{differentiable}{positive near 0}{periodic}}{A}
+\pr{$\dfrac{1}{1-x}=\sm[0]x^n$\tall{} is true for \opts{$|x|\le1$}{$|x|<1$}{all $x$}{$x\ne1$}}{B}
+\pr{$\sm[0]\dfrac{(-\ln2)^n}{n!}=$\tall{} \opts{$-\ln2$}{$-2$}{$\dfrac{1}{2}$}{$2$}}{C}
+\pr{$f(0)=1$ and $f'(x)=2f(x)$. The Maclaurin series of $f$ is \opts{$\sm[0]2^nx^n$}{$\sm[0]\dfrac{x^n}{n!}$}{$\sm[0]\dfrac{2x^n}{n!}$}{$\sm[0]\dfrac{2^nx^n}{n!}$}}{D}
+\end{practice}

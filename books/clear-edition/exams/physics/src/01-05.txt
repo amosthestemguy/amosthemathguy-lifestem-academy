@@ -1,0 +1,100 @@
+T 1.5 | Relative Motion
+D Reference frame | The place and the axes from which someone measures motion, such as the ground or a moving train.
+D Observer | The person who measures.
+D Relative velocity | The velocity of one object as measured by an observer who may be moving.
+KEY Different observers can measure different velocities. Add the velocities along the chain: $$v_{\text{person, ground}}=v_{\text{person, train}}+v_{\text{train, ground}}$$ Observers who move at steady velocities all measure the same acceleration.
+S Add velocities along a line
+E A train moves east at 20 [m/s]. A passenger walks east inside it at 2 [m/s]. How fast does a person on the ground see the passenger move?
+ k v_{PT}=+2 [m/s],\ v_{TG}=+20 [m/s] | P is the passenger, T the train, G the ground. East is positive.
+ l v_{PG}=v_{PT}+v_{TG} | The inside letters match (T and T) and drop out.
+ n v_{PG}=2+20=+22 [m/s] | 22 m/s east
+ c 22>20 | Walking forward makes the passenger faster than the train.
+ P \begin{tikzpicture}[scale=.85]\grd{-.3}{4.3}{0}\draw[bk,fill=tint](0,.15)rectangle(3.3,1.4);\fill[navy](.5,.15)circle(2pt)(2.8,.15)circle(2pt);\fill[orange](1.1,.8)circle(3pt);\draw[far](1.1,.8)--(1.7,.8)node[right]{\scriptsize 2 m/s};\draw[var](3.3,1.7)--(1.3,1.7);\draw[tint,line width=2pt](3.3,1.7)--(1.2,1.7);\draw[var](.8,1.7)--(2.8,1.7)node[above left]{\scriptsize train 20 m/s};\end{tikzpicture}
+= 2+20 = 22
+E The passenger turns and walks west at 2 [m/s] inside the same train. What does the person on the ground see?
+ k v_{PT}=-2 [m/s],\ v_{TG}=+20 [m/s] | West is negative.
+ l v_{PG}=v_{PT}+v_{TG} | The same law. The sign does the work.
+ n v_{PG}=-2+20=+18 [m/s] | The passenger still moves east, but at 18 m/s.
+ c 18<20 | Walking back makes the passenger slower than the train.
+= -2+20 = 18
+E Car A moves east at 25 [m/s]. Car B moves east at 30 [m/s]. What is the velocity of B as measured from A?
+ l v_{BA}=v_{BG}-v_{AG} | Take away the velocity of the observer.
+ n v_{BA}=30-25=+5 [m/s] | From A, car B pulls ahead at 5 m/s.
+= 30-25 = 5
+E Car A moves east at 25 [m/s]. Car C moves west at 30 [m/s]. What is the velocity of C as measured from A?
+ n v_{CA}=-30-25=-55 [m/s] | Now $v_{CG}=-30$ m/s.
+ c "55 m/s toward A | Cars that move toward each other close the gap fast.
+= -30-25 = -55
+E Two trains on side-by-side tracks move toward each other at 15 [m/s] and 25 [m/s]. They are 200 [m] apart. When do they meet?
+ l t=\frac{\Delta x}{v_{\text{rel}}} | Sit in one train. The other comes at the relative velocity.
+ n t=\frac{200}{15+25}=5.0 [s] |
+ c 15(5.0)+25(5.0)=200 | Together they cover the whole gap.
+= 200/40 = 5.0
+S Two directions at right angles
+E A boat points straight across a river at 4.0 [m/s]. The river flows east at 3.0 [m/s]. Find the boat's speed as seen from the bank.
+ k v_{BW}=4.0 [m/s]\text{ north},\ v_{WG}=3.0 [m/s]\text{ east} | B is the boat, W the water, G the ground.
+ l v_{BG}=\sqrt{v_{BW}^2+v_{WG}^2} | The two arrows make a right angle. Use the Pythagorean theorem.
+ n v_{BG}=\sqrt{4.0^2+3.0^2}=5.0 [m/s] | $\sqrt{16+9}=\sqrt{25}$
+ n \theta=\tan^{-1}\frac{3.0}{4.0}=37^\circ | East of north: the boat drifts downstream.
+ c 4.0<5.0<7.0 | The long side is more than each arrow, but less than their sum.
+ P \begin{tikzpicture}[scale=.62]\fill[c2!12](-.8,0)rectangle(4.4,4);\draw[navy,thick](-.8,0)--(4.4,0)(-.8,4)--(4.4,4);\draw[var](0,0)--node[left]{\scriptsize 4.0}(0,4);\draw[var](0,4)--node[above]{\scriptsize 3.0}(3,4);\draw[far](0,0)--node[below right]{\scriptsize 5.0 m/s}(3,4);\end{tikzpicture}
+= hypot(4,3) = 5.0 ; atand(3/4) = 37
+E The river is 80 [m] wide. How long does the crossing take, and how far downstream does the boat land?
+ l t=\frac{\text{width}}{v_{BW}} | Only the velocity \emph{across} the river carries the boat across.
+ n t=\frac{80}{4.0}=20 [s] | The current does not change this time.
+ n \Delta x=(3.0)(20)=60 [m] | Only the current carries it downstream.
+ c "path $=5.0\times20=100$ m | $\sqrt{80^2+60^2}=100$. It agrees.
+= 80/4 = 20 ; 3*20 = 60 ; hypot(80,60) = 100
+S Observers and acceleration
+E A ball is dropped inside a train that moves at a steady 30 [m/s]. Describe its path for a passenger and for a person on the ground.
+ t Passenger: straight down | The ball and the passenger share the forward velocity.
+ t Ground: a curve forward and down | The ball keeps moving forward at 30 m/s as it falls.
+ t Both measure $a=g$, down. | A steady velocity does not change the acceleration.
+E A ball is thrown up at 5 [m/s] in an elevator that rises at a steady 3 [m/s]. What is its first velocity for a person on the ground? What acceleration do both people measure?
+ m v=5+3=8 [m/s]\text{ up} | Add the two velocities.
+ t Both measure $g$, down. | The elevator does not speed up, so it does not change $a$.
+= 5+3 = 8
+E (Exam style) A cart moves at a steady velocity. It shoots a ball straight up (as seen from the cart). Air resistance is small. Where does the ball land?
+ t Back in the cart | The ball and the cart have the same horizontal velocity.
+ t The ball stays above the cart the whole time. | Nothing pushes the ball forward or back.
+ t If the cart speeds up, the ball lands behind it. | Then the cart gains velocity but the ball does not.
+W The North Atlantic | airplane | A plane flies at 250 m/s through the air. A jet stream blows east at 50 m/s. How long does a 5400 km trip take going east, and going west? | East: $250+50=300$ m/s, so $5\,400\,000\div300=18\,000$ s $=5.0$ h. West: $250-50=200$ m/s, so $27\,000$ s $=7.5$ h.
+= 5.4e6/300/3600 = 5.0 ; 5.4e6/200/3600 = 7.5
+H In 1632 Galileo wrote about a cabin below the deck of a smooth ship. Inside, he said, falling drops and flying insects behave the same whether the ship is at rest or moves steadily. | Pilots add the wind to the speed through the air to find the speed over the ground.
+Q You walk at 1.5 m/s along a moving walkway that goes at 0.8 m/s the same way. Find your velocity relative to the ground. | 2.3 m/s
+= 1.5+.8 = 2.3
+Q You walk at 1.5 m/s against the walkway of problem 1. Find your velocity relative to the ground. | 0.7 m/s in your direction
+= 1.5-.8 = 0.7
+Q Car P goes north at 22 m/s. Car Q goes north at 18 m/s. Find the velocity of P relative to Q. | 4 m/s north
+= 22-18 = 4
+Q Find the velocity of Q relative to P in problem 3. | 4 m/s south
+= 22-18 = 4
+Q Two runners go toward each other at 4 m/s and 6 m/s. They are 150 m apart. When do they meet? | 15 s
+= 150/10 = 15
+Q A police car at 40 m/s chases a car at 32 m/s. The gap is 120 m. How long does it take to catch it? | 15 s
+= 120/8 = 15
+Q A swimmer points straight across a stream at 1.2 m/s. The stream flows at 0.50 m/s. Find the speed seen from the bank. | 1.3 m/s
+= hypot(1.2,.5) = 1.3
+Q The stream in problem 7 is 24 m wide. How long does the crossing take? | 20 s
+= 24/1.2 = 20
+Q How far downstream does the swimmer in problem 7 land? | 10 m
+= 20*.5 = 10
+Q A plane points north at 120 m/s. The wind blows east at 50 m/s. Find its ground speed. | 130 m/s
+= hypot(120,50) = 130
+Q A boat goes 6 m/s in still water. The river flows at 2 m/s. How long does it take to go 240 m upstream and 240 m back? | 90 s
+= 240/4+240/8 = 90
+Q A passenger drops a phone in a train that moves at a steady velocity. Does it land behind, below or in front of the hand? | below the hand
+Q An observer in a steady car measures a bird's acceleration as 2 m/s$^2$ east. What does a person on the ground measure? | 2 m/s$^2$ east
+Q Rain falls straight down at 8 m/s. A car drives at 6 m/s. How fast do the drops move relative to the car? | 10 m/s
+= hypot(8,6) = 10
+M Car A goes east at 20 m/s and car B goes west at 15 m/s. The velocity of B relative to A is | 35 m/s west | 5 m/s west | 5 m/s east | 35 m/s east |
+= 20+15 = 35
+M A boat points straight across a river. The current becomes faster. The time to cross | stays the same | becomes longer | becomes shorter | depends on the mass of the boat | The current is at a right angle to the crossing.
+M Two observers move at different steady velocities. For the same ball they must agree on its | acceleration | velocity | displacement | speed |
+M You sit in a bus at 12 m/s east. A bicycle outside seems to move west at 7 m/s. Its velocity relative to the ground is | 5 m/s east | 19 m/s east | 5 m/s west | 19 m/s west | $-7+12=+5$
+= -7+12 = 5
+M A ball is dropped from the mast of a ship that moves at a steady velocity. Air resistance is small. The ball lands | at the foot of the mast | behind the mast | in front of the mast | in the water beside the ship | It shares the ship's velocity.
+M A plane flies at 200 m/s in the air. The wind can blow at 50 m/s in any direction. Which ground speed is \emph{not} possible? | 270 m/s | 250 m/s | 206 m/s | 150 m/s | It must be from 150 to 250 m/s.
+= 200+50 = #250 ; hypot(200,50) = 206
+M A trolley speeds up to the east. A passenger drops a ball. Relative to the trolley, the ball | moves to the west as it falls | falls straight down | moves to the east as it falls | does not fall | The trolley gains velocity and the ball does not.
+M Boat 1 goes 5 m/s and boat 2 goes 7 m/s, both straight across the same river. Compared with boat 1, boat 2 lands | less far downstream | farther downstream | at the same place | upstream | It is in the current for less time.

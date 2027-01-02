@@ -1,0 +1,85 @@
+\input{exams/chemistry/macros}
+\topic{3.6}{Concentration of Solutions}
+
+\begin{definitions}
+\defn{Solution}{A mixture that is the same all through. Its particles are too small to see or to settle.}{}
+\defn{Solute}{The substance that is dissolved.}{}
+\defn{Solvent}{The substance that does the dissolving, usually the larger amount.}{}
+\defn{Molarity ($M$)}{Moles of solute in one liter of \textbf{solution}.}{}
+\defn{Dilution}{Adding solvent. The moles of solute do not change.}{}
+\end{definitions}
+
+\key{$M=\dfrac{\text{moles of solute}}{\text{liters of solution}}$ \qquad Dilution: $M_1V_1=M_2V_2$.}
+
+\skill{Molarity}
+\ex{0.500 mol of \ce{NaCl} is dissolved to make 2.00 L of solution. Find the molarity.}{
+M=\cf{0.500\un{mol}}{2.00\un{L}} & Moles over liters\\
+=0.250\un{mol/L}=0.250\,M & The unit mol/L is written $M$ and read ``molar''.}
+\ex{11.7 g of \ce{NaCl} (58.44 g/mol) is dissolved to make 250. mL of solution. Find the molarity.}{
+11.7\cu{g}\times\cf{1\un{mol}}{58.44\cu{g}}=0.200\un{mol} & Change grams to moles.\\
+250.\cu{mL}\times\cf{1\un{L}}{1000\cu{mL}}=0.250\un{L} & Change milliliters to liters.\\
+M=\cf{0.200\un{mol}}{0.250\un{L}}=0.801\,M & Divide. With no rounding on the way the answer is 0.801.}
+\ex{How many moles of \ce{HCl} are in 50.0 mL of 0.100 $M$ solution?}{
+0.0500\cu{L}\times\cf{0.100\un{mol}}{1\cu{L}}=0.00500\un{mol} & Moles $=M\times V$, with $V$ in liters.}
+\ex{What mass of \ce{KNO3} (101.11 g/mol) makes 500. mL of 0.200 $M$ solution?}{
+0.500\cu{L}\times\cf{0.200\un{mol}}{1\cu{L}}=0.100\un{mol} & First the moles\\
+0.100\cu{mol}\times\cf{101.11\un{g}}{1\cu{mol}}=10.1\un{g} & Then the grams}
+
+\skill{Ions in solution}
+\ex{Find the concentration of each ion in 0.10 $M$ \ce{CaCl2}.}{
+\ce{CaCl2 -> Ca^2+ + 2Cl-} & A soluble ionic compound separates into ions.\\
+{}[\ce{Ca^2+}]=0.10\,M & One \ce{Ca^2+} from each unit. Brackets mean ``concentration of''.\\
+{}[\ce{Cl-}]=2(0.10)=0.20\,M & Two \ce{Cl-} from each unit}
+\ex{100. mL of 0.30 $M$ \ce{NaCl} is mixed with 200. mL of 0.15 $M$ \ce{MgCl2}. Find $[\ce{Cl-}]$.}{
+0.100(0.30)+2(0.200)(0.15) & Moles of \ce{Cl-} from each solution\\
+=0.030+0.060=0.090\un{mol} & \\
+{}[\ce{Cl-}]=\cf{0.090\un{mol}}{0.300\un{L}}=0.30\,M & Divide by the total volume.}
+
+\skill{Dilution}
+\ex{What volume of 12.0 $M$ \ce{HCl} is needed to make 500. mL of 0.600 $M$ \ce{HCl}?}{
+M_1V_1=M_2V_2 & The moles of solute are the same before and after.\\
+(12.0)V_1=(0.600)(500.\un{mL}) & Both volumes must have the same unit.\\
+V_1=25.0\un{mL} & Divide by 12.0.}
+\exwfig{How do you prepare this solution in the laboratory?}{
+1. Put on goggles and gloves. & Strong acid burns skin and eyes.\\
+2. Put about 300 mL of water in a 500 mL volumetric flask. & Water goes first. \textbf{Always add acid to water}, never water to acid. The mixing gives off much heat.\\
+3. Measure 25.0 mL of acid with a pipet. Add it slowly. Swirl. & A pipet is precise.\\
+4. Add water to the mark. Close and mix. & The bottom of the curved surface must touch the line.}{\begin{tikzpicture}[font=\scriptsize]\fill[navy!15] (-.95,.35) .. controls (-.95,-.15) and (.95,-.15) .. (.95,.35) .. controls (.95,.9) and (.2,1.15) .. (.17,1.6)--(.17,2.25)--(-.17,2.25)--(-.17,1.6) .. controls (-.2,1.15) and (-.95,.9) .. (-.95,.35);\draw[navy,thick] (-.17,3)--(-.17,1.6) .. controls (-.2,1.15) and (-.95,.9) .. (-.95,.35) .. controls (-.95,-.05) and (.95,-.05) .. (.95,.35) .. controls (.95,.9) and (.2,1.15) .. (.17,1.6)--(.17,3);\draw[orange,thick] (-.25,2.25)--(.25,2.25) node[right]{mark};\node at (0,.45){500 mL};\end{tikzpicture}}
+
+\skill{Pictures of solutions}
+\exwfig{The box shows a solution of \ce{MgCl2} (water not shown). What is wrong with it?}{
+Dark: \ce{Mg^2+}. Light: \ce{Cl-} & Count: 3 dark and 3 light\\
+There should be 6 \ce{Cl-}. & $1:2$. The charges must add up to zero.\\
+Add 3 light circles. & The ions are apart and spread evenly. That part is right.}{\begin{tikzpicture}\draw[navy,thick,fill=tint] (0,0) rectangle (3,2);\ball{navy}{.14}{(.5,.5),(1.7,1.5),(2.5,.6)}\ball{orange!40}{.2}{(1.1,1.1),(.45,1.6),(2.4,1.4)}\end{tikzpicture}}
+\exwfig{(Exam style) Beaker P is diluted to twice its volume. Which box, Q or R, shows the same volume of the new solution?}{
+P has 6 particles. & Twice the volume, half the concentration\\
+The same volume now has 3. & \\
+R & Q has 6, so nothing was diluted.}{\begin{tikzpicture}[font=\scriptsize]\foreach \x/\n in {0/P,1.25/Q,2.5/R} {\draw[navy,thick,fill=tint] (\x,0) rectangle +(1.05,1.3);\node at (\x+.52,-.25){\n};}\ball{orange}{.09}{(.2,.3),(.5,.9),(.8,.4),(.3,1.1),(.8,1),(.5,.5)}\ball{orange}{.09}{(1.5,.2),(1.5,.7),(2,.4),(1.6,1.1),(2,1.1),(1.8,.75)}\ball{orange}{.09}{(2.75,.4),(3.3,.8),(2.9,1.1)}\end{tikzpicture}}
+
+\world{A hospital ward in India}{syringe}{A bag of saline is 0.154 $M$ \ce{NaCl}, close to the salt level of blood. What mass of \ce{NaCl} is in a 1.00 L bag?}{$1.00\cu{L}\times\cf{0.154\cu{mol}}{1\cu{L}}\times\cf{58.44\un{g}}{1\cu{mol}}=9.00$ g. This is why the bag says 0.9\%.}
+\storynote{In the 1880s Svante Arrhenius of Sweden proposed that salts split into charged ions in water, even with no electric current. His teachers doubted it. He won the Nobel Prize in Chemistry in 1903.}{Nurses, farmers and pool owners mix solutions. A dilution mistake can harm people, so they check the sum twice.}
+
+\begin{practice}
+\pr{1.50 mol of sugar is in 3.00 L of solution. Find the molarity.}{0.500 $M$}
+\pr{4.00 g of \ce{NaOH} (40.00 g/mol) makes 200. mL of solution. Find the molarity.}{0.500 $M$}
+\pr{How many moles are in 25.0 mL of 0.400 $M$ \ce{H2SO4}?}{0.0100 mol}
+\pr{What mass of glucose (180.16 g/mol) is in 100. mL of 0.300 $M$ solution?}{5.40 g}
+\pr{What volume of 2.00 $M$ \ce{KCl} holds 0.500 mol?}{0.250 L}
+\pr{Find $[\ce{Na+}]$ in 0.20 $M$ \ce{Na3PO4}.}{0.60 $M$}
+\pr{Find the total concentration of ions in 0.10 $M$ \ce{Al(NO3)3}.}{0.40 $M$}
+\pr{50.0 mL of 6.00 $M$ acid is diluted to 300. mL. Find the new molarity.}{1.00 $M$}
+\pr{What volume of 18.0 $M$ \ce{H2SO4} makes 1.00 L of 0.450 $M$?}{25.0 mL}
+\pr{How much water is added to 100. mL of 3.00 $M$ solution to make it 1.00 $M$? (Volumes add.)}{200. mL}
+\pr{75.0 mL of 0.200 $M$ \ce{KBr} is mixed with 25.0 mL of 0.400 $M$ \ce{KBr}. Find the molarity.}{0.250 $M$}
+\pr{Water evaporates from 500. mL of 0.10 $M$ salt until 200. mL is left. Find the new molarity.}{0.25 $M$}
+\pr{Which solution has the most moles of solute? \opts{0.50 L of 0.80 $M$}{0.25 L of 1.0 $M$}{2.0 L of 0.20 $M$}{1.0 L of 0.50 $M$}}{D: 0.50, 0.40, 0.40 and 0.25 mol}
+\pr{Which 0.10 $M$ solution has the highest concentration of ions? \opts{\ce{CaCl2}}{\ce{Al2(SO4)3}}{\ce{NaCl}}{\ce{Na3PO4}}}{B: 5 ions from each unit}
+\pr{To make exactly 1.00 L of 1.00 $M$ \ce{NaCl}, put 58.44 g of \ce{NaCl} in \optsl{a 1 L volumetric flask, dissolve it, then add water to the mark}{1.00 kg of water}{1.00 L of water}{a beaker and add 941.56 mL of water}}{A: the liter is of solution, not of water}
+\pr{When a solution is diluted, what stays the same? \opts{the density}{the molarity}{the moles of solute}{the volume}}{C}
+\pr{Which is safe when you dilute strong acid? \optsl{Add the water quickly to the acid.}{Add the water slowly to the acid.}{Mix without goggles in a closed bottle.}{Add the acid slowly to water.}}{D}
+\pr{A picture of \ce{K2SO4} solution should show \optsl{joined \ce{K2SO4} units}{\ce{K}, \ce{S} and \ce{O} atoms apart}{two \ce{K+} apart from each \ce{SO4^2-}}{one \ce{K+} for each \ce{SO4^2-}}}{C}
+\pr{Equal volumes of 0.20 $M$ \ce{NaCl} and 0.20 $M$ \ce{Na2SO4} are mixed. Find $[\ce{Na+}]$. \opts{0.20 $M$}{0.30 $M$}{0.40 $M$}{0.60 $M$}}{B: $(0.20+0.40)\div2$}
+\pr{0.10 $M$ sugar and 0.10 $M$ \ce{NaCl} are tested with a light bulb. The bulb lights \opts{only with \ce{NaCl}}{only with sugar}{with both}{with neither}}{A: sugar makes no ions}
+\pr{A student fills a volumetric flask above the mark. The concentration is \opts{too low}{too high}{correct}{zero}}{A}
+\pr{What volume of 0.500 $M$ \ce{MgCl2} holds 0.100 mol of \ce{Cl-}? \opts{400. mL}{200. mL}{100. mL}{50.0 mL}}{C: 0.0500 mol of \ce{MgCl2}}
+\end{practice}

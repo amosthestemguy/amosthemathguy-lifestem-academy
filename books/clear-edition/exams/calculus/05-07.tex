@@ -1,0 +1,78 @@
+\input{exams/calculus/tools}\topic{5.7}{Curve Sketching}
+
+\begin{definitions}
+\defn{Curve sketching}{Drawing a graph by hand from its key facts: domain, zeros, asymptotes, critical points, concavity.}{}
+\end{definitions}
+
+\key{Work in this order: \textbf{1.}~domain and asymptotes, \textbf{2.}~zeros and $f(0)$, \textbf{3.}~$f'$: rising, falling, extrema, \textbf{4.}~$f''$: concavity, points of inflection, \textbf{5.}~a few points, then the curve.}
+
+\skill{Polynomials}
+\exfig{Sketch $f(x)=x^3-3x^2+4$.}{
+f(0)=4,\ f(-1)=0,\ f(2)=0 & $f(x)=(x+1)(x-2)^2$ \\
+f'(x)=3x(x-2) & Rises, falls on $(0,2)$, rises \\
+\text{max }(0,4),\ \text{min }(2,0) & From the signs of $f'$ \\
+f''(x)=6x-6 & Concave down before 1, concave up after 1 \\
+\text{inflection }(1,2) & Plot the four points. Then draw.}{\gr{-1.6}{3.4}{-2.4}{6}{\addplot{x^3-3*x^2+4};\dotc{(-1,0)(0,4)(1,2)(2,0)}}}
+\exfig{Sketch $f(x)=x^4-4x^3$.}{
+x^3(x-4)=0:\ x=0,4 & Zeros \\
+f'(x)=4x^2(x-3) & Falls until 3, then rises. Horizontal tangent at 0. \\
+\text{min }(3,-27) &  \\
+f''(x)=12x(x-2) & Changes sign at 0 and 2 \\
+(0,0),\ (2,-16) & Points of inflection}{\gr[ytick={-27,-16}]{-1.4}{4.7}{-32}{14}{\addplot{x^4-4*x^3};\dotc{(0,0)(2,-16)(3,-27)(4,0)}}}
+
+\skill{Curves with asymptotes}
+\exfig{Sketch $f(x)=\dfrac{x^2}{x^2-4}$.\tall}{
+x=\pm2,\ y=1 & Vertical and horizontal asymptotes \\
+f'(x)=\fr{-8x}{(x^2-4)^2} & Rises for $x<0$, falls for $x>0$ \\
+\text{max }(0,0) &  \\
+f''(x)=\fr{8(3x^2+4)}{(x^2-4)^3} & The sign is the sign of $x^2-4$. \\
+|x|<2:\ \text{concave down} & Concave up outside. No points of inflection.}{\gr{-5.4}{5.4}{-4.4}{5.4}{\addplot[domain=-5.4:-2.2]{x^2/(x^2-4)};\addplot[domain=-1.82:1.82]{x^2/(x^2-4)};\addplot[domain=2.2:5.4]{x^2/(x^2-4)};\addplot[dashed,orange]{1};\addplot[dashed,orange]coordinates{(2,-4.4)(2,5.4)};\addplot[dashed,orange]coordinates{(-2,-4.4)(-2,5.4)};}}
+\exfig{Sketch $f(x)=xe^{-x}$.}{
+f(0)=0 & The only zero \\
+\lm x\infty xe^{-x}=0 & Asymptote $y=0$ on the right \\
+f'(x)=e^{-x}(1-x) & Maximum $\left(1,\frac1e\right)$ \\
+f''(x)=e^{-x}(x-2) & Inflection $\left(2,\frac2{e^2}\right)$}{\gr[ytick={.368},yticklabels={$\frac1e$}]{-.6}{5.4}{-.9}{.6}{\addplot[domain=-.45:5.4]{x*exp(-x)};\dotc{(1,.368)(2,.271)}}}
+
+\skill{Sketch from facts}
+\exfig{Sketch a continuous $f$ with: $f(0)=1$, $f(2)=4$, $f'>0$ on $(0,2)$, $f'<0$ on $(2,5)$, $f''<0$ on $(0,3)$, $f''>0$ on $(3,5)$, $f'(2)=0$.}{
+(0,2):\ \text{rises, bends down} &  \\
+x=2:\ \text{smooth maximum }4 & $f'(2)=0$ \\
+(2,3):\ \text{falls, bends down} &  \\
+(3,5):\ \text{falls, bends up} & Inflection at 3}{\gr{-.6}{5.5}{-.6}{5}{\addplot[domain=0:2]{4-.75*(x-2)^2};\addplot[domain=2:3]{4-.75*(x-2)^2};\addplot[domain=3:5]{3.25-1.5*(x-3)+.3*(x-3)^2};\dotc{(0,1)(2,4)(3,3.25)}}}
+\ex{What does the graph look like where $f$ is continuous, $f'(1)$ does not exist, $f'<0$ before 1 and $f'>0$ after 1?}{
+\text{a corner or a cusp} & It is a relative minimum with a sharp point.}
+
+\skill{With a calculator}
+\ex{\calc Give the key facts of $f(x)=x^2-3\sin x$ on $[-1,3]$ from its graph.}{
+\text{zeros: }0\text{ and }1.722 & Use the zero command. \\
+\text{min }(0.915,-1.540) & Use the minimum command, or solve $2x-3\cos x=0$. \\
+f''(x)=2+3\sin x=0 & At $x\approx-0.730$: the only inflection in the interval}
+\ex{(Exam style) A twice differentiable $f$ has $f(1)=3$ as its only relative maximum, $\lm x\infty f(x)=0$, and $f(x)>0$ for $x>1$. Must $f$ have a point of inflection with $x>1$?}{
+f''(1)\le0 & Near a maximum the graph bends down. \\
+\text{yes} & If $f$ kept bending down as it falls, it would cross the $x$-axis. It must bend up to get close to 0.}
+\world{A roller coaster}{ferris-wheel}{A designer wants a hill from height 20 m down to height 0, level at both ends, 10 m across: $h(x)=0.04x^3-0.6x^2+20$. Check the ends, and find the steepest place.}{$h'(x)=0.12x^2-1.2x$ is 0 at $x=0$ and $x=10$. $h(10)=40-60+20=0$. $h''(x)=0.24x-1.2=0$ at $x=5$. There the slope is $-3$: the steepest place.}
+\storynote{Maria Gaetana Agnesi of Italy wrote a famous calculus textbook in 1748. It teaches many curves step by step.}{Computers draw graphs with points. The derivative tells you what a small screen can hide.}
+
+\begin{practice}
+\pr{Give the relative extrema and points of inflection of $f(x)=x^3-3x$.}{max $(-1,2)$, min $(1,-2)$, inflection $(0,0)$}
+\pr{Give the relative extrema and points of inflection of $f(x)=x^4-2x^2$.}{max $(0,0)$, min $(\pm1,-1)$, inflection $\left(\pm\frac1{\sqrt3},-\frac59\right)$}
+\pr{Give the relative extrema and points of inflection of $f(x)=6x^2-x^3$.}{min $(0,0)$, max $(4,32)$, inflection $(2,16)$}
+\pr{Give the relative extrema and points of inflection of $f(x)=x^2e^{-x}$.}{min $(0,0)$, max $\left(2,\frac4{e^2}\right)$; inflection at $x=2\pm\sqrt2$}
+\pr{Give the relative extrema and points of inflection of $f(x)=\dfrac{1}{x^2+3}$.}{max $\left(0,\frac13\right)$, inflection $\left(\pm1,\frac14\right)$}
+\pr{Give the asymptotes of $f(x)=\dfrac{2x}{x-3}$.}{$x=3$, $y=2$}
+\pr{Give the asymptotes of $f(x)=\dfrac{x+1}{x^2-9}$.}{$x=3$, $x=-3$, $y=0$}
+\pr{Give the asymptotes of $f(x)=3+e^{-x}$.}{$y=3$}
+\pr{$f(x)=x+\dfrac4x$. Give the vertical asymptote and the relative extrema.}{$x=0$; max $(-2,-4)$, min $(2,4)$}
+\pr{$f(x)=(x-1)^3+2$. Has it an extremum? A point of inflection?}{no extremum; inflection $(1,2)$}
+\pr{Sketch a continuous $f$ with $f(1)=0$, $f'<0$ and $f''>0$ on $(0,1)$, $f'>0$ and $f''<0$ on $(1,3)$. What happens at $x=1$?}{a relative minimum with a sharp point (corner or cusp); the concavity changes there}
+\pr{$f(x)=x^{1/3}$. Describe the graph at $x=0$.}{vertical tangent and point of inflection at $(0,0)$}
+\pr{\calc $f(x)=x^3-4x+\cos x$. Find the relative minimum value to three decimal places.}{$-2.736$}
+\pr{Which function has a relative maximum at $x=0$ and the asymptote $y=0$? \opts{$1-x^2$}{$\dfrac{1}{x^2+1}$}{$\dfrac{1}{x}$}{$e^{-x}$}}{B}
+\pr{\nofigure $f(0)=2$, $f'<0$ and $f''>0$ for all $x>0$. The graph for $x>0$ \optl{falls and gets less steep}{rises and gets less steep}{falls and gets steeper}{rises and gets steeper}}{A}
+\pr{The graph of $f(x)=\dfrac{x^2-1}{x^2+1}$ has a horizontal asymptote at \opts{no $y$}{$y=-1$}{$y=1$}{$y=0$}}{C}
+\pr{\nofigure $f(x)=x^3+3x^2+3x$. The graph has \optl{no points of inflection}{one minimum only}{one maximum and one minimum}{one point of inflection and no extrema}}{D}
+\pr{A polynomial of degree 4 can have at most how many points of inflection? \opts{$3$}{$2$}{$4$}{$1$}}{B}
+\pr{Which graph is concave up for all $x$? \opts{$y=e^{x}+x^2$}{$y=\sin x$}{$y=\sqrt[3]x$}{$y=x^3$}}{A}
+\pr{$f(x)=\dfrac{x}{x^2-1}$. Its vertical asymptotes are \opts{$x=1$ only}{$x=0$}{$x=1\text{ and }x=-1$}{there are none}}{C}
+\pr{\nofigure $f$ is continuous, $f(0)=5$, $f(4)=5$, $f'(2)=0$ is the only critical point, and $f(2)=1$. Then $f$ \optl{rises, then falls}{falls on all of $(0,4)$}{is constant}{falls, then rises}}{D}
+\end{practice}

@@ -1,0 +1,98 @@
+\input{primary/geo}
+\topic{14.2}{Solid Shapes and Nets}
+
+\providecommand{\prism}[1][.8]{\begin{pic}[scale=#1]\draw[fill=leaf!35] (0,0)--(1.5,0)--(.75,1.3)--cycle;\draw[fill=leaf!65] (1.5,0)--(2.7,.8)--(1.95,2.1)--(.75,1.3)--cycle;\draw[hid] (0,0)--(1.2,.8)--(2.7,.8) (1.2,.8)--(1.95,2.1);\end{pic}}
+\providecommand{\pyr}[1][.8]{\begin{pic}[scale=#1]\draw[fill=sun!40] (0,0)--(1.7,0)--(1.27,2)--cycle;\draw[fill=sun!75] (1.7,0)--(2.54,.6)--(1.27,2)--cycle;\draw[hid] (0,0)--(.84,.6)--(2.54,.6) (.84,.6)--(1.27,2);\end{pic}}
+\providecommand{\cone}[1][.8]{\begin{pic}[scale=#1]\fill[rose!45] (0,1.8)--(-.85,0) arc[start angle=180,end angle=360,x radius=.85,y radius=.24]--cycle;\draw (0,1.8)--(-.85,0) arc[start angle=180,end angle=360,x radius=.85,y radius=.24]--cycle;\draw[hid] (.85,0) arc[start angle=0,end angle=180,x radius=.85,y radius=.24];\end{pic}}
+\providecommand{\ball}[1][.8]{\begin{pic}[scale=#1]\draw[fill=sky!45] (0,0) circle (.9);\draw[hid] (.9,0) arc[start angle=0,end angle=180,x radius=.9,y radius=.24];\draw[thin] (-.9,0) arc[start angle=180,end angle=360,x radius=.9,y radius=.24];\end{pic}}
+\newcommand{\solidbox}[4]{\begin{minipage}[b]{.245\linewidth}\centering #1\\[2pt]\textbf{#2}\\#3\\#4\end{minipage}}
+
+\cpa{Get a small box. Touch each flat side and count. Run a finger along each edge. Touch each corner.}{\cuboid[.62]{4}{2.6}{2.4}{}{}{}}{6 faces\par\vspace{2pt}12 edges\par\vspace{2pt}8 corners\par\vspace{6pt}{\large$6+8-12=2$}}
+
+\begin{definitions}
+\defn{Face}{One surface of a solid. A flat face slides. A curved face rolls.}{}
+\defn{Edge}{The line where two faces meet.}{}
+\defn{Vertex}{A corner. Two or more are called \textbf{vertices}.}{}
+\defn{Net}{``A two-dimensional pattern that can be folded to form a three-dimensional shape.''}{Archimedes Standards}
+\end{definitions}
+
+\key{Count faces, vertices and edges in order: top, bottom, then the sides. For a solid with flat faces, $\text{faces}+\text{vertices}-\text{edges}=2$.}
+
+\begin{center}\small
+\solidbox{\cuboid[.5]{2}{2}{2}{}{}{}}{cube}{6 square faces}{12 edges, 8 vertices}%
+\solidbox{\cuboid[.5]{3}{2}{1.6}{}{}{}}{box (cuboid)}{6 rectangle faces}{12 edges, 8 vertices}%
+\solidbox{\prism}{triangular prism}{5 faces}{9 edges, 6 vertices}%
+\solidbox{\pyr}{square pyramid}{5 faces}{8 edges, 5 vertices}\\[8pt]
+\solidbox{\cyl[.8]{.8}{1.5}{}{}}{cylinder}{2 flat faces}{1 curved face}%
+\solidbox{\cone}{cone}{1 flat face}{1 curved face}%
+\solidbox{\ball}{sphere (ball)}{no flat face}{1 curved face}%
+\end{center}
+
+\skill{Name solids around you}
+\ex{Name the solid: a tin of milk, a soccer ball, a toy block with 6 equal squares, a brick.}{
+\text{tin: cylinder} & Two flat round ends\\
+\text{ball: sphere} & Round all over\\
+\text{block: cube} & 6 equal squares\\
+\text{brick: box (cuboid)} & 6 rectangles}
+\exfig{This tin lies on its side. Is it still a cylinder? Will it roll?}{
+\text{still a cylinder} & Turning does not change it.\\
+\text{yes, it rolls} & It rests on its curved face.}{\begin{pic}\begin{scope}[rotate=90]\fill[sky!35] (-.6,1.9)--(-.6,0) arc[start angle=180,end angle=360,x radius=.6,y radius=.18]--(.6,1.9)--cycle;\draw (-.6,1.9)--(-.6,0) arc[start angle=180,end angle=360,x radius=.6,y radius=.18]--(.6,1.9);\draw[fill=sky!12] (0,1.9) ellipse[x radius=.6,y radius=.18];\end{scope}\draw (-2.4,-.61)--(.6,-.61);\end{pic}}
+
+\skill{Count faces, vertices and edges}
+\exfig{Count for a triangular prism (a tent).}{
+F=2+3=5 & 2 triangles, 3 rectangles\\
+V=3+3=6 & 3 corners at each end\\
+E=3+3+3=9 & Front, back, and long edges\\
+5+6-9=2 & The rule works.}{\prism[1.1]}
+\exfig{Count for a square pyramid.}{
+F=1+4=5 & 1 square, 4 triangles\\
+V=4+1=5 & 4 below, 1 at the top\\
+E=4+4=8 & 4 below, 4 going up\\
+5+5-8=2 & The rule works.}{\pyr[1.1]}
+\ex{A solid with flat faces has 7 faces and 10 vertices. How many edges?}{
+7+10=17 & Faces and vertices\\
+17-2=15\text{ edges} & Take away 2.}
+
+\skill{Nets}
+\exfig{What solid does this net make?}{
+\text{1 square, 4 triangles} & The square is the bottom.\\
+\text{square pyramid} & The triangles meet at the top.}{\begin{pic}[scale=.85]\draw[fill=sun!50] (0,0) rectangle (1.2,1.2);\draw[fill=sky!45] (0,0)--(1.2,0)--(.6,-1.2)--cycle (0,1.2)--(1.2,1.2)--(.6,2.4)--cycle (0,0)--(0,1.2)--(-1.2,.6)--cycle (1.2,0)--(1.2,1.2)--(2.4,.6)--cycle;\end{pic}}
+\exfig{What solid does this net make?}{
+\text{2 circles, 1 rectangle} & \\
+\text{cylinder} & The rectangle wraps round.}{\begin{pic}[scale=.8]\draw[fill=leaf!45] (0,0) rectangle (3.77,1.3);\draw[fill=rose!45] (1.885,1.9) circle (.6) (1.885,-.6) circle (.6);\end{pic}}
+\exfig{Will this net fold into a cube?}{
+\text{a ring of 4 squares} & They go round the sides.\\
+\text{1 above, 1 below} & They close the top and bottom.\\
+\text{yes} & All 6 faces are covered.}{\begin{pic}[x=.7cm,y=.7cm]\foreach \x/\y/\k in {0/1/sky,1/1/sky,2/1/sky,3/1/sky,1/0/sun,2/2/sun}\draw[fill=\k!50] (\x,\y) rectangle +(1,1);\end{pic}}
+\exfig{Will 6 squares in one straight row fold into a cube?}{
+\text{squares 1 to 4} & They go round the sides.\\
+\text{squares 5 and 6} & They land on 1 and 2.\\
+\text{no} & The top and bottom stay open.}{\begin{pic}[x=.8cm,y=.8cm]\foreach \x in {1,...,6}{\draw[fill=\ifnum\x>4 rose!60\else sky!45\fi] (\x,0) rectangle +(1,1);\node at (\x+.5,.5) {\x};}\end{pic}}
+
+\skill{Special solids}
+\ex{Is every cube a box (cuboid)? Is every box a cube?}{
+\text{every cube is a box: yes} & It has 6 rectangle faces.\\
+\text{every box is a cube: no} & A shoe box has long edges.}
+
+\sayit{Faces plus vertices, minus edges, makes two.}
+\words{box = cuboid = rectangular prism; sphere = ball; vertex = corner.}
+\world{Giza, Egypt}{desert}{The Great Pyramid has a square base. How many faces has it, with the base? How many edges?}{1 square and 4 triangles make 5 faces. 4 edges below and 4 going up make 8 edges.}
+\storynote{Leonhard Euler was born in Basel, Switzerland. In 1750 he wrote to a friend about the rule: faces plus vertices, minus edges, makes 2. He was surprised that nobody had seen it before.}{Computer games build people, cars and houses from flat faces, edges and vertices.}
+\helper{Let the child open a food carton along the edges. That is a net. Then fold it back and tape it. Ask which two faces are opposite.}
+
+\begin{practice}
+\pr{Name each solid.\pp{\cone[.62]\quad\pyr[.6]\quad\ball[.7]\quad\cyl[.7]{.7}{1.2}{}{}}}{cone, square pyramid, sphere, cylinder}
+\pr{How many faces has a cube?}{6}
+\pr{How many vertices has a box (cuboid)?}{8}
+\pr{Which solids can roll: cube, sphere, cylinder, cuboid?}{sphere and cylinder}
+\pr{How many flat faces has a cone?}{1}
+\pr{Will this net fold into a cube?\pp{\begin{pic}[x=.6cm,y=.6cm]\foreach \x/\y in {0/0,1/0,2/0,3/0,1/1,1/-1}\draw[fill=sun!50] (\x,\y) rectangle +(1,1);\end{pic}}}{Yes}
+\pr{Will this net fold into a cube?\pp{\begin{pic}[x=.6cm,y=.6cm]\foreach \x/\y in {0/0,1/0,2/0,0/1,1/1,2/1}\draw[fill=rose!50] (\x,\y) rectangle +(1,1);\end{pic}}}{No}
+\pr{What shapes make the net of a triangular prism?}{2 triangles and 3 rectangles}
+\pr{A solid has 5 faces and 6 vertices. How many edges?}{9}
+\pr{A solid has 8 faces and 12 vertices. How many edges?}{18}
+\pr{A solid has 12 edges and 8 vertices. How many faces?}{6}
+\pr{A hexagonal prism has two hexagon ends joined by rectangles. Find its faces, vertices and edges.}{8 faces, 12 vertices, 18 edges}
+\pr{A pyramid has a pentagon for its base. Find its faces, vertices and edges.}{6 faces, 6 vertices, 10 edges}
+\pr{One corner of a cube is cut off with a straight cut. How many faces has the new solid?}{7}
+\end{practice}

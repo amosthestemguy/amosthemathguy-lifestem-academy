@@ -1,0 +1,112 @@
+\topic{2.3}{Logarithms in Calculations}
+
+\begin{definitions}
+\defn{Characteristic}{``The integral part of a logarithm.'' It is the power of 10 when the number is in standard form.}{Euler, \emph{Elements of Algebra}, Part I, Art.~248}
+\defn{Mantissa}{The decimal part of a logarithm. It is read from tables and is never negative.}{}
+\defn{Antilogarithm}{The number that has a given logarithm. The antilog of 2 is $10^2=100$.}{}
+\defn{Bar number}{$\bar{2}.6294$ (``bar 2 point 6294'') means $-2+0.6294$. Only the 2 is negative.}{}
+\end{definitions}
+
+\key{To \textbf{multiply} numbers, add their logs. To \textbf{divide}, subtract. For a \textbf{power}, multiply the log by the index. For a \textbf{root}, divide the log. Then find the antilog.}
+
+{\sffamily\bfseries\small\color{navy}Table values used in this lesson}\par\vspace{3pt}
+{\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}l*{12}{c}@{}}\toprule
+$x$&1.62&2.31&2.93&3.07&3.45&4.26&4.70&5.74&7.13&8.30&8.37&9.12\\
+$\log x$&.2095&.3636&.4669&.4871&.5378&.6294&.6721&.7589&.8531&.9191&.9227&.9600\\\bottomrule\end{tabular}}\par
+
+\skill{Write the logarithm of any number}
+\ex{Given $\log 4.26=0.6294$, write down $\log 4{,}260$.}{
+4{,}260=4.26\times 10^3 & Write the number in standard form.\\
+\log 4{,}260=3+0.6294 & The power of 10 is the characteristic: 3.\\
+=3.6294 & The mantissa 0.6294 stays the same.}
+\ex{Write down $\log 0.0426$.}{
+0.0426=4.26\times 10^{-2} & Standard form: the power is $-2$.\\
+\log 0.0426=-2+0.6294 & \\
+=\bar{2}.6294 & Write the $-2$ as ``bar 2''.}
+\ex{Write down $\log 426$ and $\log 0.426$.}{
+\log 426=2.6294 & $426=4.26\times10^2$\\
+\log 0.426=\bar{1}.6294 & $0.426=4.26\times10^{-1}$}
+
+\skill{Find a new logarithm from known ones}
+\ex{Given $\log 2=0.3010$ and $\log 3=0.4771$, find $\log 12$.}{
+12=2\times 2\times 3 & Make 12 from 2's and 3's.\\
+\log 12=\log 2+\log 2+\log 3 & A product gives a sum.\\
+=0.3010+0.3010+0.4771 & Put in the values.\\
+=1.0791 & Sensible: 12 is a little more than 10.}
+\ex{Use the same values to find $\log 1.5$.}{
+\rule[-12pt]{0pt}{30pt}1.5=\dfrac{3}{2} & Make 1.5 from 3 and 2.\\
+\log 1.5=\log 3-\log 2 & A quotient gives a difference.\\
+=0.4771-0.3010=0.1761 & }
+\ex{(WAEC style) Use $\log 2=0.3010$ to find $\log 5$.}{
+\rule[-12pt]{0pt}{30pt}5=\dfrac{10}{2} & You always know $\log 10=1$.\\
+\log 5=1-0.3010=0.6990 & }
+
+\skill{Multiply, divide, powers and roots}
+\exfig{Use logarithms to work out $42.6\times 7.13$.}{
+1.6294+0.8531 & Multiply: add the logs.\\
+=2.4825 & \\
+\text{antilog }0.4825=3.037 & Look up the mantissa only.\\
+3.037\times 10^2 & Characteristic 2: times $10^2$\\
+=303.7 & Check: $40\times 7=280$}{\renewcommand{\arraystretch}{1.25}\begin{tabular}{r|l}Number&Log\\\hline 42.6&1.6294\\7.13&0.8531\;$+$\\\hline 303.7&2.4825\end{tabular}}
+\exfig{Use logarithms to work out $837\div 30.7$.}{
+2.9227-1.4871 & Divide: subtract the logs.\\
+=1.4356 & \\
+\text{antilog }0.4356=2.726 & Mantissa only\\
+2.726\times 10=27.26 & Characteristic 1: times 10}{\renewcommand{\arraystretch}{1.25}\begin{tabular}{r|l}Number&Log\\\hline 837&2.9227\\30.7&1.4871\;$-$\\\hline 27.26&1.4356\end{tabular}}
+\ex{Use logarithms to find $\sqrt{42.6}$.}{
+1.6294\div 2=0.8147 & Square root: divide the log by 2.\\
+\text{antilog }0.8147=6.527 & Characteristic 0: the answer is 6.527.\\
+\sqrt{42.6}=6.527 & Check: $6.5^2=42.25$}
+\ex{Use logarithms to find $4.7^3$.}{
+0.6721\times 3=2.0163 & Cube: multiply the log by 3.\\
+1.038\times 10^2=103.8 & antilog $0.0163=1.038$}
+\exfig{(WAEC style) Use logarithms to work out $\dfrac{34.5\times 8.3}{16.2}$.}{
+1.5378+0.9191=2.4569 & Top: add.\\
+2.4569-1.2095=1.2474 & Then divide: subtract.\\
+\text{antilog }0.2474=1.768 & \\
+1.768\times 10=17.68 & }{\renewcommand{\arraystretch}{1.25}\begin{tabular}{r|l}Number&Log\\\hline 34.5&1.5378\\8.3&0.9191\;$+$\\\hline &2.4569\\16.2&1.2095\;$-$\\\hline 17.68&1.2474\end{tabular}}
+
+\skill{Bar numbers}
+\ex{Use logarithms to work out $0.0426\times 71.3$.}{
+\bar{2}.6294+1.8531 & Add the decimal parts: $0.6294+0.8531=1.4825$\\
+-2+1+1.4825=0.4825 & Then add the whole parts.\\
+\text{antilog }0.4825=3.037 & }
+\ex{Use logarithms to work out $0.0426\div 83.7$.}{
+\bar{2}.6294-1.9227 & $0.6294$ is too small to take away $0.9227$.\\
+(-3+1.6294)-1.9227 & Borrow 1: $-2=-3+1$\\
+=\bar{4}.7067 & $1.6294-0.9227=0.7067$ and $-3-1=-4$\\
+5.090\times 10^{-4}=0.000509 & antilog $0.7067=5.090$}
+\ex{(NECO style) Use logarithms to find $\sqrt[3]{0.0837}$.}{
+\bar{2}.9227\div 3 & 2 does not divide by 3.\\
+(-3+1.9227)\div 3 & Make the negative part $-3$. Add 1 to the rest.\\
+=-1+0.6409=\bar{1}.6409 & Divide each part by 3.\\
+4.374\times 10^{-1}=0.4374 & antilog $0.6409=4.374$}
+\ex{(JAMB style) How many digits has $2^{100}$? ($\log 2=0.3010$)}{
+100\times 0.3010=30.10 & This is $\log 2^{100}$.\\
+2^{100}\approx 1.26\times 10^{30} & The characteristic is 30.\\
+\text{31 digits} & $10^{30}$ is a 1 with 30 zeros: 31 digits.}
+
+\world{California, USA}{laptop}{In October 2024 a worldwide computer search announced the largest prime number known at that time: $2^{136{,}279{,}841}-1$. Use $\log 2=0.30103$ to find about how many digits it has.}{$136{,}279{,}841\times 0.30103\approx 41{,}024{,}000$. So it has about 41 million digits.}
+\story{vol2/10-084}{Volume 2, entry 84}
+
+\begin{practice}
+\textbf{Use the table values in this lesson. Give 4 significant figures.}\par
+\pr{What is the characteristic of $\log 57{,}400$?}{4}
+\pr{Write down $\log 57.4$.}{1.7589}
+\pr{Write down $\log 0.00574$.}{$\bar{3}.7589$}
+\pr{Given $\log 2=0.3010$ and $\log 3=0.4771$, find $\log 18$.}{1.2552}
+\pr{Use the values in Problem 4 to find $\log 600$.}{2.7781}
+\pr{Use the values in Problem 4 to find $\log 4.5$.}{0.6532}
+\pr{Find the value of $10^{2.3010}$.}{200}
+\pr{Work out $29.3\times 3.45$.}{101.1}
+\pr{Work out $16.2\times 9.12$.}{147.7}
+\pr{Work out $574\div 23.1$.}{24.85}
+\pr{Work out $\sqrt{9.12}$.}{3.020}
+\pr{Work out $9.12^3$.}{758.6}
+\pr{Work out $\sqrt[3]{293}$.}{6.642}
+\pr{(WAEC style) Work out $\dfrac{42.6\times 83}{57.4}$.}{61.60}
+\pr{Work out $0.0574\times 71.3$.}{4.093}
+\pr{Work out $0.0231\div 57.4$.}{0.0004024}
+\pr{(NECO style) Work out $\sqrt[3]{0.0307}$.}{0.3131}
+\pr{(JAMB style) How many digits has $3^{50}$?}{24}
+\end{practice}

@@ -1,0 +1,86 @@
+\input{exams/biology/bio}
+\topic{10.5}{Classification and Family Trees}
+
+\begin{definitions}
+\defn{Taxonomy}{The naming and grouping of living things.}{}
+\defn{Phylogenetic tree (cladogram)}{A drawing that shows which groups share common ancestors. A phylogenetic tree may also show time or amount of change.}{}
+\defn{Clade}{A common ancestor and \emph{all} the groups that come from it.}{}
+\defn{Shared derived trait}{A newer trait found in a clade and not in older groups.}{}
+\defn{Outgroup}{A group just outside the ones you study. You compare with it.}{}
+\end{definitions}
+
+\key{Read a tree by its branch points (\emph{nodes}), not by which names stand side by side. The more recent the shared node, the closer the relatives.}
+
+\skill{Names and groups}
+\bx{Put these in order, largest first: species, order, domain, class, genus, kingdom, family, phylum.}{
+Domain, kingdom, phylum, class, order, family, genus, species & Each step is a smaller group with more in common.\\
+Lion: \emph{Panthera leo} & Genus first with a capital, then species. Both are slanted.}
+\bx{Two species are in the same order. In which larger groups are they together for certain?}{
+Class, phylum, kingdom, domain & All groups above order. They may or may not share a family.}
+\bx{Use the table of the three domains. A cell has no nucleus, and its wall has no peptidoglycan. Which domain is it in?
+\dt{\begin{tabular}{@{}llll@{}}\toprule&\textbf{Bacteria}&\textbf{Archaea}&\textbf{Eukarya}\\\midrule nucleus&no&no&yes\\cell wall&peptidoglycan&other kinds&none, or other kinds\\histones on DNA&no&some&yes\\\bottomrule\end{tabular}}}{
+Archaea & They look like bacteria, but in their genes they are closer to us. Many live in hot or salty places.}
+\bx{Name the four kingdoms often used inside Eukarya.}{
+Animals: many cells, eat food & \\
+Plants: many cells, make food, cellulose walls & \\
+Fungi: digest food outside the body and absorb it & Walls of chitin\\
+Protists: mostly one cell & A mixed group, not a true clade}
+
+\skill{Read a tree}
+\pic{\begin{tikzpicture}[scale=.95]
+\draw[very thick,navy](0,0)--(9,3.6);\foreach \x/\t in {1.5/lamprey,3/tuna,4.5/frog,6/lizard,7.5/mouse}{\draw[very thick,navy](\x,.4*\x)--({\x-(3.6-.4*\x)*.75},3.6);\node[lb] at ({\x-(3.6-.4*\x)*.75},3.85){\t};}\node[lb] at (9,3.85){dog};
+\foreach \x/\t in {2.2/jaws,3.7/four limbs,5.2/amnion,6.7/hair,8.2/sharp meat-cutting teeth}{\draw[line width=2.4pt,orange](\x-.08,.4*\x+.13)--(\x+.08,.4*\x-.13);\node[lb,anchor=north west] at (\x+.03,.4*\x-.1){\t};}\end{tikzpicture}}
+\bx{Which animals on this tree have an amnion? Which has jaws but not four limbs?}{
+Lizard, mouse, dog & All branches after the mark\\
+Tuna & After ``jaws'' and before ``four limbs''}
+\bx{Is the frog closer to the tuna or to the dog?}{
+Dog & Frog and dog share a later node (four limbs).\\
+The frog and tuna stand side by side, but that means nothing. & You can turn any branch around its node.}
+\bx{Name the outgroup. Is ``tuna, frog, lizard'' a clade?}{
+Outgroup: lamprey & It has none of the marked traits.\\
+No & Their common ancestor also led to the mouse and dog. A clade must take all.}
+
+\skill{Build a tree}
+\bx{Build a tree from this table (1 means the trait is present).
+\dt{\begin{tabular}{@{}lcccc@{}}\toprule&seeds&flowers&xylem&cell wall\\\midrule moss&0&0&0&1\\fern&0&0&1&1\\pine&1&0&1&1\\rose&1&1&1&1\\\bottomrule\end{tabular}}}{
+Cell wall: all have it & It tells nothing here.\\
+Xylem: fern, pine, rose & Moss branches first.\\
+Seeds: pine, rose & Then the fern.\\
+Flowers: rose & Pine and rose are closest.}
+\bfig[.4]{DNA differences: A--B 4, A--C 12, B--C 12, and D differs from all by 20. Build the tree.}{
+A and B: the fewest differences & They share the latest node.\\
+C joins next. & 12 from both\\
+D is the outgroup. & 20 from all}{\begin{tikzpicture}[scale=.85]
+\draw[very thick,navy](0,2.5)--(0,1.9)--(1,1.9)--(1,2.5)(.5,1.9)--(.5,1.1)--(2.3,1.1)--(2.3,2.5)(1.4,1.1)--(1.4,0)--(4,0)--(4,2.5)(2.7,0)--(2.7,-.4);\foreach \x/\t in {0/A,1/B,2.3/C,4/D}\node[font=\small] at (\x,2.75){\t};\foreach \x/\y/\t in {.5/1.9/4,1.4/1.1/12,2.7/0/20}{\fill[orange](\x,\y)circle(.08);\node[lb,below right] at (\x,\y){\t};}\end{tikzpicture}}
+\bx{Two trees fit the same data. Tree 1 needs 6 changes and tree 2 needs 9. Which is chosen first?}{
+Tree 1 & \emph{Parsimony}: prefer the one with fewer changes.\\
+A tree is a hypothesis. & New data can change it.}
+\bx{(Exam style) Birds are warm-blooded, and so are mammals. On most trees birds sit inside the reptiles, next to crocodiles. How can both facts be true?}{
+Warm blood arose twice. & It is a convergent trait, like wings.\\
+DNA, skull, nest building and a four-room heart tie birds to crocodiles. & More traits agree on this tree, so it is the simplest.}
+
+\world{Kew, England}{potted-plant}{People often confuse plants with the same common name. ``Bluebell'' means different flowers in England, Scotland and Texas. How do scientists avoid this?}{Each species has one two-part name used in all countries, such as \emph{Hyacinthoides non-scripta} for the English bluebell.}
+\storynote{In 1753 Carl Linnaeus of Sweden published his names for about 6000 plants and made the two-part name common. In 1977 Carl Woese, in the United States, compared RNA from ribosomes and found the third great group of life, the archaea.}{Food inspectors read a short piece of DNA, a ``barcode'', to see which fish is in a package.}
+
+\begin{practice}
+\pr{Which is larger: a family or an order?}{an order}
+\pr{Name the genus of \emph{Homo sapiens}.}{\emph{Homo}}
+\pr{Name the three domains.}{Bacteria, Archaea, Eukarya}
+\pr{In which domain are fungi?}{Eukarya}
+\pr{Which kingdom has cell walls of chitin?}{Fungi}
+\pr{What do we call an ancestor and all of its descendants?}{a clade}
+\pr{What do we call the comparison group just outside a tree's main group?}{the outgroup}
+\pr{DNA differences: X--Y 3, X--Z 15, Y--Z 15. Which two are closest?}{X and Y}
+\pr{What rule prefers the tree with the fewest changes?}{parsimony}
+\pr{Two species share a genus. Do they share a class?}{yes}
+\pr{Which domain has cell walls with peptidoglycan?}{Bacteria}
+\pr{What does a node (branch point) on a tree stand for?}{a common ancestor}
+\pr{Which two are most closely related? \opts{\emph{Canis lupus} and \emph{Canis latrans}}{\emph{Pinus nigra} and \emph{Morus nigra}}{\emph{Canis lupus} and \emph{Felis catus}}{\emph{Felis catus} and \emph{Morus nigra}}}{A. Same genus}
+\pr{A one-celled living thing has no nucleus and no peptidoglycan and lives in a hot spring. It is most likely \opts{a fungus}{a bacterium}{an archaean}{a protist}}{C}
+\pr{On a tree, taxa 1 and 2 share a node that is more recent than the node they share with taxon 3. So \opts{3 is simpler than 1}{1 came from 2}{3 is older than 1}{1 and 2 are the closest pair}}{D}
+\pr{Hair helps to define mammals because it is \opts{a trait of all animals}{a shared derived trait}{a trait of the outgroup}{an analogous trait}}{B}
+\pr{Which group is \emph{not} a clade? \opts{mammals}{reptiles without birds}{birds}{flowering plants}}{B. It leaves out some descendants.}
+\pr{A mushroom is not a plant because it \opts{can move}{has no cells}{absorbs food and has chitin walls}{has no DNA}}{C}
+\pr{New DNA data disagree with an old tree. Scientists should \opts{test the tree again with all the data}{throw away the DNA}{never change the tree}{choose the tree with more changes}}{A}
+\pr{The full name of the dog's species is written \opts{Canis Lupus}{\emph{Lupus canis}}{\emph{canis Lupus}}{\emph{Canis lupus}}}{D}
+\end{practice}

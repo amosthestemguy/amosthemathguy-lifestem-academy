@@ -1,0 +1,18 @@
+from _calc import *
+J=lambda f0,a_,b_,v=x:simplify(Int(f0,(v,a_,b_)).doit())
+h_=x**3-3*x-cos(x);r=[rt(h_,z) for z in(-1.5,-.4,1.8)]
+E(J(y+2-y**2,-1,2,y)==Q(9,2),J(4-y**2,-2,2,y)==Q(32,3),J(x**3-x,-1,0)==Q(1,4),J(cos(x)-sin(x),0,pi/4).equals(sqrt(2)-1),J(sin(x)-cos(x),pi/4,pi).equals(1+sqrt(2)),near(r[0],-1.763),near(r[1],-.327),near(r[2],1.709),near(NI(h_,r[0],r[1])-NI(h_,r[1],r[2]),4.832),J(sqrt(x)-x**2,0,1)==Q(1,3))
+def G_(s_,f0,a_,b_,v=y):P('Find the area enclosed by %s.'%s_,J(f0,a_,b_,v))
+G_('$x=y^2$ and $x=4$',4-y**2,-2,2);G_('$x=y^2$ and $x=2y$',2*y-y**2,0,2);G_('$x=y^2-1$ and $x=3$',4-y**2,-2,2);G_('$x=6y-y^2$ and the $y$-axis',6*y-y**2,0,6);G_('$x=y^2$ and $x=2-y^2$',2-2*y**2,-1,1);G_('$x=y^2-4$ and $x=3y$',3*y-y**2+4,-1,4)
+P(r'Find the area between $y=\sqrt x$, the $y$-axis and $y=3$.',9);P(r'Find the area between $x=e^y$ and $x=y$ from $y=0$ to $y=1$.','e-\\frac32',J(exp(y)-y,0,1,y))
+P(r'Find the total area between $y=x^3$ and $y=4x$.',8,2*J(4*x-x**3,0,2));P(r'Find the total area between $y=x^3-x$ and the $x$-axis.',Q(1,2));P(r'Find the total area between $y=\cos x$ and the $x$-axis from 0 to $\pi$.',2);P(r'Find the total area between $y=x$ and $y=1$ from $x=0$ to $x=3$.',Q(5,2),J(1-x,0,1)+J(x-1,1,3))
+P(r'\calc Find the area between $x=\cos y$ and $x=y^2$ to three decimal places.',F(NI(cos(x)-x**2,-rt(cos(x)-x**2,.8),rt(cos(x)-x**2,.8)),'',3))
+M(r'The area enclosed by $x=y^2$ and $x=9$ is',36,['18','27','9'],J(9-y**2,-3,3,y))
+M(r'$f$ and $g$ cross at $c$, with $f>g$ on $(a,c)$ and $g>f$ on $(c,b)$. The total area is',r'\dint_a^c(f-g)\,dx+\dint_c^b(g-f)\,dx',[r'\dint_a^b(f-g)\,dx',r'\dint_a^c(g-f)\,dx+\dint_c^b(f-g)\,dx',r'\left|\dint_a^b(f-g)\,dx\right|'],'hand')
+M(r'The area between $x=y$ and $x=0$ from $y=0$ to $y=6$ is',18,['36','6','9'],18)
+M(r'The area bounded by $y=\ln x$, $x=0$, $y=0$ and $y=1$ is','e-1',['1','e',r'\ln1'],J(exp(y),0,1,y))
+M(r'$\dint_0^2|x-1|\,dx$ is\tall',1,['0','2','\\frac12'],1)
+M(r'To find the area between $x=y^2$ and $x=y+6$ with one integral, the limits are','$y=-2$ and $y=3$',['$x=4$ and $x=9$','$x=0$ and $x=9$','$y=0$ and $y=3$'],set(solve(y**2-y-6))=={-2,3})
+M(r'The total area between $y=\sin x$ and the $x$-axis from 0 to $2\pi$ is',4,['0','2',r'2\pi'],4)
+M(r'The area between $x=2y$ and $x=y^2-3$ is',Q(32,3),['9','\\frac{16}{3}','32'],J(2*y-y**2+3,-1,3,y))
+finish('08-05')

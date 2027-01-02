@@ -1,0 +1,91 @@
+\input{exams/envsci/env}
+\topic{6.3}{Nuclear Power and Half-Life}
+
+\begin{definitions}
+\defn{Fission}{A large nucleus splits into smaller ones and gives off energy and neutrons.}{}
+\defn{Fuel rod}{A long tube filled with small pieces of uranium fuel.}{}
+\defn{Control rod}{A rod that absorbs neutrons to slow or stop the reaction.}{}
+\defn{Half-life}{The time in which half of a radioactive sample changes into something else.}{}
+\defn{Radioactive waste}{Used fuel and other matter that still gives off harmful radiation.}{}
+\end{definitions}
+
+\key{Nuclear plants make little \ce{CO2}, but their waste stays dangerous for a very long time. To follow it, \textbf{halve the amount for each half-life}.}
+
+\skill{How a nuclear plant works}
+\bfig[.52]{Name each part and its work.}{
+Uranium-235 splits when a neutron hits it. & Each split sends out two or three more neutrons, which split more nuclei: a chain reaction.\\
+Control rods absorb neutrons. & Push them in to slow the reaction.\\
+Water carries the heat to a second loop. & The second loop makes steam and is not radioactive.\\
+Steam turns the turbine. & From here on it is like a coal plant.\\
+Thick walls hold the radiation. & Steel and concrete}{\begin{tikzpicture}[scale=.8,every node/.style={font=\tiny}]\draw[navy,line width=2.4pt](0,0)--(0,3)arc(180:0:1.9 and 1)--(3.8,0)--cycle;\draw[thick,fill=c2!35](.35,.35)rectangle(1.75,2.2);\foreach \x in {.6,.9,1.2,1.5}\fill[c4](\x-.05,.5)rectangle(\x+.05,1.6);\foreach \x in {.75,1.35}\fill[navy](\x-.05,1.05)rectangle(\x+.05,3);\node at (1.05,3.2){control rods};\draw[thick,fill=c2!20](2.5,.4)rectangle(3.4,2.4);\draw[c4,very thick](1.75,1.9)--(2.7,1.9)--(3.1,1.6)--(2.7,1.3)--(3.1,1)--(2.7,.7)--(1.75,.7);\draw[c4,very thick,-Stealth](3,2.4)--(3,2.75)--(4.9,2.75)--(4.9,2.3);\node at (4.4,2.95){steam};\draw[navy,thick,fill=c7!35](4.5,1.7)--(5.6,1.4)--(5.6,2.6)--(4.5,2.3)--cycle;\node at (5.05,2){turbine};\draw[navy,thick,fill=c6!30](5.9,1.65)rectangle(7,2.35);\node at (6.45,2){generator};\draw[navy,very thick](5.6,2)--(5.9,2);\draw[c2,very thick,-Stealth](5.05,1.5)--(5.05,.6)--(3.4,.6);\draw[thick,fill=c2!25](4.4,.35)rectangle(5.8,.95);\node at (5.1,.65){condenser};\node at (1.05,.18){fuel rods};\node at (1.9,-.25){thick concrete shell};\end{tikzpicture}}
+\bx{Compare nuclear power with coal. Give two gains and two problems.}{
+Gains: no \ce{CO2} while running; no smoke & A little fuel gives very much energy.\\
+Problems: waste that must be kept safe; high building cost & New plants often take ten years or more.\\
+Warm water goes to rivers. & This is thermal pollution. Coal plants cause it too.}
+\bx{What happened at Three Mile Island, Chernobyl and Fukushima?}{
+Three Mile Island, USA, 1979 & Part of the fuel melted. Very little radiation left the shell.\\
+Chernobyl, Ukraine, 1986 & A test went wrong. The reactor had no strong shell, and a large area had to be left.\\
+Fukushima, Japan, 2011 & A tsunami stopped the cooling pumps. Three cores melted.}
+
+\skill{Half-life}
+\bfig[.42]{A sample of 80 g has a half-life of 6 years. How much is left after 18 years? Read the graph and check.}{
+$18\div6=3$ half-lives & Time over half-life\\
+$80\to40\to20\to10$ & Halve three times.\\
+10 g & The graph gives 10 at year 18.\\
+It never drops by the same number of grams. & It drops by the same \emph{fraction}.}{\begin{tikzpicture}\begin{axis}[es,width=5.9cm,height=4.4cm,xlabel={years},ylabel={mass (g)},xmin=0,xmax=25,ymax=90,xtick={0,6,12,18,24},ytick={0,10,20,40,80}]\addplot[c13,domain=0:25,samples=50]{80*0.5^(x/6)};\addplot[only marks,mark=*,mark size=1.5pt,c13]coordinates{(0,80)(6,40)(12,20)(18,10)(24,5)};\end{axis}\end{tikzpicture}}
+\ex{Iodine-131 has a half-life of 8 days. A 64 mg sample is left for 40 days. How much is left?}{
+40\div8=5 & Number of half-lives\\
+\fs64\times\left(\dfrac12\right)^5=\dfrac{64}{32}=2\un{mg} & $2^5=32$}
+\ex{Cesium-137 has a half-life of 30 years. How long until only 1/16 is left?}{
+\fs\dfrac1{16}=\left(\dfrac12\right)^4 & $2\times2\times2\times2=16$, so 4 half-lives\\
+4\times30=120\un{years} & }
+\ex{A sample falls from 200 units to 25 units in 36 hours. Find the half-life.}{
+200\to100\to50\to25 & Three halvings\\
+36\div3=12\un{hours} & Time over number of half-lives}
+\ex{As a rule, waste is safe after 10 half-lives. What percent is left? How long is this for strontium-90 (29 years)?}{
+\fs\left(\dfrac12\right)^{10}=\dfrac1{1024}\approx0.1\% & \\ 10\times29=290\un{years} & Plutonium-239, with 24{,}000 years, needs 240{,}000 years.}
+
+\skill{Fuel and waste}
+\ex{1 kg of reactor fuel gives about 3{,}900{,}000 MJ of heat. 1 kg of coal gives 27 MJ. How many kg of coal equal 1 kg of fuel?}{
+3{,}900{,}000\div27\approx144{,}000\un{kg} & More than one long train car}
+\bx{Where does used fuel go?}{
+First: deep pools of water for some years & Water cools it and stops radiation.\\
+Then: thick steel and concrete casks & They stand at the plant.\\
+Last: deep rock & Finland has built such a place. Most countries have not yet chosen one.}
+\bx{(Exam style) A state must replace a coal plant. Give one reason for and one against nuclear power, and one step that lowers the risk.}{
+For: steady power day and night with no \ce{CO2} while running & Name how it differs from wind and sun.\\
+Against: waste stays harmful for many thousands of years & Or the high cost\\
+Lower the risk: cooling that works without pumps & New designs use gravity to bring in water.}
+
+\fixes{Nuclear waste and accidents}{
+Store used fuel deep in stable rock. & It costs billions, and a town must agree to have it.\\
+Use walls, spare power and drills at each plant. & More safety makes building slower and dearer.\\
+Keep old plants running safely, with checks. & Old parts must be replaced.}
+\world{France}{light-bulb}{After oil prices jumped in 1973, France built more than 50 nuclear reactors in about 15 years. Now about two thirds of its electricity is nuclear, and its power gives little \ce{CO2}. What must it still solve?}{Waste is made into glass and stored, and a deep site is planned. Many reactors are old and need repair at the same time. In hot summers some must run lower, so that rivers do not get too warm.}
+\storynote{In 1938 Otto Hahn and Fritz Strassmann in Germany found barium after they had hit uranium with neutrons. Lise Meitner had been forced to flee. In Sweden she and her nephew Otto Frisch explained it: the nucleus had split. Hahn alone got the Nobel Prize. Element 109 is named meitnerium for her.}{Nuclear science also helps hospitals find and treat cancer, and helps date old wood and bones.}
+
+\begin{practice}
+\pr{What do we call the splitting of a nucleus?}{fission}
+\pr{Which rods slow the reaction?}{control rods}
+\pr{Which isotope is the usual reactor fuel?}{uranium-235}
+\pr{Is uranium renewable?}{no}
+\pr{A half-life is 5 years. How many half-lives pass in 30 years?}{6}
+\pr{A 96 g sample has a half-life of 10 days. How much is left after 40 days?}{6 g}
+\pr{What fraction of a sample is left after 3 half-lives?}{1/8}
+\pr{A sample falls from 160 g to 20 g in 12 years. Find the half-life.}{4 years}
+\pr{A half-life is 30 years. How long until 1/32 is left?}{150 years}
+\pr{How does a nuclear plant differ from a coal plant?}{Fission, not burning, makes the heat.}
+\pr{Name the pollution caused when a power plant sends warm water to a river.}{thermal pollution}
+\pr{Where is used fuel kept for its first years?}{in deep pools of water}
+\pr{The main climate benefit of a running nuclear plant is that it \opts{needs no fuel}{makes no waste}{uses no water}{gives off almost no \ce{CO2}}}{D}
+\pr{A sample has 12.5\% left. How many half-lives have passed? \opts{2}{3}{4}{8}}{B}
+\pr{Operators push the control rods fully in. The reaction \opts{speeds up}{turns into burning}{slows or stops}{makes more neutrons}}{C}
+\pr{Which step is the same in coal and nuclear plants? \opts{smoke is cleaned}{steam turns a turbine}{nuclei split}{fuel joins with oxygen}}{B}
+\pset{3}{A graph of a radioactive waste shows 400 units at year 0, 200 at year 14, 100 at year 28 and 50 at year 42.}
+\pr{Its half-life is \opts{7 years}{14 years}{28 years}{42 years}}{B}
+\pr{How many units are left at year 70? \opts{0}{6.25}{12.5}{25}}{C. Five half-lives: $400\div32$}
+\pr{It is safe below 4 units. The first multiple of 14 years at which it is safe is \opts{56 years}{70 years}{84 years}{98 years}}{D. $400\div2^7\approx3.1$}
+\pr{Which accident began when a tsunami cut the power to cooling pumps? \opts{Fukushima}{none of them}{Three Mile Island}{Chernobyl}}{A}
+\pr{What is the hardest problem for nuclear waste? \opts{its bad smell}{keeping it safe for thousands of years}{its large \ce{CO2} output}{its use as fertilizer}}{B}
+\pr{A trace of 80 mg of iodine-131 (half-life 8 days) falls into a field. After 24 days there are \opts{10 mg}{20 mg}{26.7 mg}{40 mg}}{A}
+\end{practice}

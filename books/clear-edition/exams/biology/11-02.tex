@@ -1,0 +1,85 @@
+\input{exams/biology/bio}
+\topic{11.2}{Nutrient Cycles}
+
+\begin{definitions}
+\defn{Biogeochemical cycle}{The path of an element through living things, air, water and rock.}{}
+\defn{Nitrogen fixation}{Turning \ce{N2} gas into ammonia, a form that living things can use.}{}
+\defn{Nitrification}{Bacteria turn ammonium into nitrite and then nitrate.}{}
+\defn{Denitrification}{Bacteria turn nitrate back into \ce{N2}.}{}
+\defn{Eutrophication}{Too many nutrients in water make algae grow, and in the end the water loses its oxygen.}{}
+\end{definitions}
+
+\key{Energy flows, but matter cycles. Carbon moves by photosynthesis, respiration and burning. Nitrogen moves mostly by bacteria. Phosphorus has no gas form.}
+
+\skill{Carbon}
+\pic{\begin{tikzpicture}[scale=.98]
+\node[bx,fill=c2!15,minimum width=6cm](a) at (4,2.6){\ce{CO2} in the air};\node[bx,fill=c6!25](p) at (.6,.6){plants, algae};\node[bx](n) at (4.2,.6){animals};\node[bx,fill=c7!30](d) at (4.2,-1){dead matter,\\decomposers};\node[bx,fill=side!35](f) at (8.4,-1){coal, oil, gas};
+\draw[ar](.9,2.3)--node[lb,left]{photosynthesis}(.6,.95);\draw[ar](1.8,.9)--node[lb,right,pos=.35]{respiration}(2.3,2.3);\draw[ar](4.2,.95)--node[lb,right]{respiration}(4.2,2.3);\draw[ar](p)--node[lb,above]{eating}(n);\draw[ar](n)--(d);\draw[ar](p)--(d);\draw[ar](d.west)..controls(-3,-.8)and(-3,2.2)..node[lb,left]{decay}(1,2.6);\draw[ar](d)--node[lb,below]{very slowly}(f);\draw[ar](f)--node[lb,right]{burning}(6.6,2.3);\end{tikzpicture}}
+\bx{Name the only arrow in the chart that takes \ce{CO2} \emph{out} of the air. Name three that put it in.}{
+Out: photosynthesis & The sea also takes in \ce{CO2}.\\
+In: respiration, decay, burning & }
+\bx{Air had about 280 parts of \ce{CO2} per million before factories and about 425 now. Find the percent rise. What is the main cause?}{
+$\dfrac{425-280}{280}\approx52\%$ & \\
+Burning coal, oil and gas, and clearing forests & Burning returns in years what took a very long time to store.}
+
+\skill{Nitrogen}
+\pic{\begin{tikzpicture}[scale=.98]
+\node[bx,fill=c2!15](n) at (4,2.7){\ce{N2} gas (78\% of air)};\node[bx](a) at (.6,.4){ammonium \ce{NH4+}};\node[bx](i) at (4.6,-.6){nitrite \ce{NO2-}};\node[bx](o) at (8.6,.4){nitrate \ce{NO3-}};\node[bx,fill=c6!25](p) at (4.6,1.05){plants, then animals};
+\draw[ar](n)--node[lb,left]{\textbf{fixation}\ \ }(a);\draw[ar](a)--node[lb,below left,pos=.75]{\textbf{nitrification}}(i);\draw[ar](i)--node[lb,below right]{\textbf{nitrification}}(o);\draw[ar](o)--node[lb,right]{\ \ \textbf{denitrification}}(n);\draw[ar](o)--node[lb,above]{taken in}(p);\draw[ar]([yshift=2pt]a.east)--(p.west);\draw[ar,dashed](p)to[bend left=22]node[lb,below,pos=.3]{decay}(a);\end{tikzpicture}}
+\bx{Air is 78\% nitrogen. Why can plants still lack nitrogen?}{
+\ce{N2} has a triple bond. & Plants cannot break it.\\
+They need ammonium or nitrate from the soil. & Bacteria, lightning and factories fix nitrogen.}
+\bx{Farmers grow beans one year and corn the next. Why?}{
+Beans (legumes) have lumps on their roots with nitrogen-fixing bacteria. & Mutualism: the plant gives sugar and gets nitrogen.\\
+Nitrogen left in the soil feeds the corn. & Crop rotation}
+\bx{What do living things need nitrogen and phosphorus for?}{
+Nitrogen: amino acids, nucleic acids & \\
+Phosphorus: nucleic acids, ATP, phospholipids & }
+
+\skill{Phosphorus and water}
+\bx{How does phosphorus move? How is it different?}{
+Rock $\to$ soil $\to$ plants $\to$ animals $\to$ soil or sea floor & Rain wears it out of rock.\\
+No gas form & So it stays local and is slow. It is often the limiting nutrient in lakes.}
+\bx{Give the steps of the water cycle.}{
+Evaporation and transpiration $\to$ clouds (condensation) $\to$ rain or snow $\to$ rivers and ground water $\to$ sea & The sun gives the energy.\\
+Forest cut down: less transpiration & Then less rain falls downwind, and more soil washes away.}
+
+\bx{A pine forest was cut in one valley and left alone in the next. Nitrate in the stream rose from 2 to 60 mg/L in the cut valley and stayed at 2 in the other. Explain.}{
+No trees to take in nitrate & Bacteria kept making it from dead leaves.\\
+Rain washed it out. & Trees hold nutrients in the system. The uncut valley is the control.}
+
+\skill{When people change a cycle}
+\bfig[.46]{Fertilizer washes into a lake. Follow what happens.}{
+1. Algae grow thickly. & They had lacked N or P.\\
+2. Algae die. Bacteria break them down. & \\
+3. Bacteria use up the oxygen. & Aerobic respiration\\
+4. Fish die. & Not from the fertilizer, but from lack of oxygen}{\begin{tikzpicture}\begin{axis}[bio,width=6.6cm,height=4.6cm,xmin=0,xmax=30,ymin=0,ymax=110,xlabel={days},ylabel={level},xtick={0,10,20,30},ytick=\empty,clip=false]\addplot[very thick,c6,smooth]coordinates{(0,10)(5,22)(10,80)(13,95)(18,45)(24,18)(30,12)};\addplot[very thick,c2,smooth]coordinates{(0,80)(5,82)(10,88)(14,75)(18,38)(23,14)(30,18)};\node[lb,anchor=west,text=c6!70!black] at (axis cs:14,100){algae};\node[lb,anchor=west,text=c2!80!black] at (axis cs:23,30){oxygen};\end{axis}\end{tikzpicture}}
+\bx{(Exam style) Four tanks of lake water get: nothing, N, P, or N and P. Algae after 10 days: 5, 6, 21, 24 units. Which nutrient was limiting?}{
+Phosphorus & Adding P raised algae from 5 to 21. N alone did almost nothing.\\
+Control: the tank with nothing added & }
+
+\world{Gulf Coast of Louisiana, USA}{water-wave}{Each summer a large part of the Gulf near the mouth of the Mississippi River loses its oxygen. In one year the area was 22{,}700 square km. The goal is 5000. By what percent must it fall?}{$\dfrac{22{,}700-5000}{22{,}700}\approx78\%$. Farms far up the river can help by using less fertilizer and by leaving plants along streams.}
+\storynote{In 1909 Fritz Haber of Germany made ammonia from nitrogen and hydrogen in a lab, and Carl Bosch built the factories. Today this process feeds a large share of the world's people. In 1958 Charles David Keeling began to measure \ce{CO2} on Mauna Loa in Hawaii, and the work still goes on.}{Farmers test their soil so that they buy only the fertilizer they need.}
+
+\begin{practice}
+\pr{Which process takes \ce{CO2} out of the air?}{photosynthesis}
+\pr{Name two processes that put \ce{CO2} into the air.}{respiration and burning (or decay)}
+\pr{What percent of the air is nitrogen gas?}{78\%}
+\pr{What do we call turning \ce{N2} into ammonia?}{nitrogen fixation}
+\pr{What do we call turning ammonium into nitrate?}{nitrification}
+\pr{What do we call turning nitrate into \ce{N2}?}{denitrification}
+\pr{Which element's cycle has no gas form?}{phosphorus}
+\pr{On the roots of which plants do nitrogen-fixing bacteria live?}{legumes, such as beans}
+\pr{\ce{CO2} goes from 320 to 400 parts per million. Find the percent rise.}{25\%}
+\pr{Which gas do fish lack when many dead algae decay?}{oxygen}
+\pr{What supplies the energy of the water cycle?}{the sun}
+\pr{Name two kinds of molecules in cells that hold nitrogen.}{proteins and nucleic acids}
+\pr{All nitrifying bacteria in a soil die. Which will become scarce first? \opts{nitrate}{carbon dioxide}{nitrogen gas}{ammonium}}{A}
+\pr{Clearing and burning a forest raises \ce{CO2} because \opts{trees make \ce{CO2} only}{soil stops breathing}{rain takes it out}{burning adds it and fewer trees take it in}}{D}
+\pr{Denitrifying bacteria work best in \opts{dry sand}{boiling water}{wet soil with little oxygen}{clean air}}{C}
+\pr{Matter differs from energy in an ecosystem because matter \opts{comes from the sun each day}{is used again}{flows only one way}{is lost as heat}}{B}
+\pr{A lake gets waste water rich in phosphate. After some weeks you expect \opts{more trout}{less oxygen near the bottom}{colder water}{fewer algae at once}}{B}
+\pr{Carbon can stay longest in \opts{the air}{a leaf}{a rabbit}{rock and coal}}{D}
+\pr{Which are \emph{not} able to fix nitrogen? \opts{lightning}{bacteria in bean roots}{corn roots}{some cyanobacteria}}{C}
+\pr{Decomposers are important for plants because they \opts{give back minerals to the soil}{fix \ce{CO2}}{make glucose for them}{shade the soil}}{A}
+\end{practice}

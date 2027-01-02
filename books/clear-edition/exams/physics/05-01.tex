@@ -1,0 +1,92 @@
+\input{exams/physics/phys}
+\topic{5.1}{Rotational Motion}
+
+\begin{definitions}
+\defn{Angular displacement ($\Delta\theta$)}{The angle an object turns through, in radians. One full turn is $2\pi$ rad.}{}
+\defn{Radian}{The angle for which the arc is as long as the radius. It has no real unit: 1 rad is about $57^\circ$.}{}
+\defn{Angular velocity ($\omega$)}{The angle turned in each second, in rad/s.}{}
+\defn{Angular acceleration ($\alpha$)}{How much the angular velocity changes each second, in rad/s$^2$.}{}
+\end{definitions}
+
+\key{Turning has the same three equations as moving along a line, with $\theta$, $\omega$, $\alpha$ for $x$, $v$, $a$. $$\omega=\omega_0+\alpha t\qquad\Delta\theta=\omega_0t+\tfrac12\alpha t^2\qquad\omega^2=\omega_0^2+2\alpha\,\Delta\theta$$ For a point at distance $r$ from the axis: $\ \Delta s=r\,\Delta\theta,\quad v=r\omega,\quad a_t=r\alpha$ (radians only).}
+
+\skill{Angles and angular velocity}
+\phf[.34]{A wheel turns 3.0 times in 2.0\ensuremath{\,\mathrm{s}} at a steady rate. Find its angular velocity.}{
+\leavevmode\phl{Known} & $\displaystyle 3.0\text{ turns},\ \Delta t=2.0\ensuremath{\,\mathrm{s}}$ & Change turns to radians first. \\
+\leavevmode\phl{Numbers} & $\displaystyle \Delta\theta=3.0\times2\pi=18.8\ensuremath{\,\mathrm{rad}}$ & One turn is $2\pi$ rad. \\
+\leavevmode\phl{Law} & \pfs$\displaystyle \omega=\frac{\Delta\theta}{\Delta t}$ & Angle over time, just as $v$ is distance over time \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \omega=\frac{18.8}{2.0}=9.4\ensuremath{\,\mathrm{rad/s}}$ &  \\
+\leavevmode\phl{Check} & $\displaystyle 1.5\text{ turns each second}\times6.28=9.4$ & It agrees.}{\begin{tikzpicture}[scale=.8]\draw[thick,navy](0,0)circle(1.3);\fill(0,0)circle(1.4pt);\draw[navy](0,0)--(1.3,0);\draw[navy](0,0)--(57.3:1.3);\draw[far](1.3,0)arc(0:57.3:1.3);\node[font=\scriptsize]at(28:1.6){$\Delta s$};\node[font=\scriptsize]at(28:.65){$\Delta\theta$};\node[below,font=\scriptsize]at(.65,0){$r$};\end{tikzpicture}}
+\bx{Change $90^\circ$ to radians, and 3.0\ensuremath{\,\mathrm{rad}} to degrees.}{
+\pfs$\displaystyle 90^\circ\times\frac{\pi}{180^\circ}=\frac\pi2=1.57\ensuremath{\,\mathrm{rad}}$ & $180^\circ$ is $\pi$ radians. \\
+\pfs$\displaystyle 3.0\times\frac{180^\circ}{\pi}=172^\circ$ & Almost half a turn}
+
+\skill{Constant angular acceleration}
+\phx{A fan starts from rest and speeds up at 4.0\ensuremath{\,\mathrm{rad/s^{2}}} for 5.0\ensuremath{\,\mathrm{s}}. Find its final angular velocity and the angle it turns.}{
+\leavevmode\phl{Known} & $\displaystyle \omega_0=0,\ \alpha=4.0\ensuremath{\,\mathrm{rad/s^{2}}},\ t=5.0\ensuremath{\,\mathrm{s}}$ & The same list as in kinematics \\
+\leavevmode\phl{Law} & $\displaystyle \omega=\omega_0+\alpha t$ & Like $v=v_0+at$ \\
+\leavevmode\phl{Numbers} & $\displaystyle \omega=0+(4.0)(5.0)=20\ensuremath{\,\mathrm{rad/s}}$ &  \\
+\leavevmode\phl{Law} & $\displaystyle \Delta\theta=\omega_0t+\tfrac12\alpha t^2$ & Like $\Delta x=v_0t+\frac12at^2$ \\
+\leavevmode\phl{Numbers} & $\displaystyle \Delta\theta=\tfrac12(4.0)(25)=50\ensuremath{\,\mathrm{rad}}$ & About 8 turns \\
+\leavevmode\phl{Check} & mean 10 rad/s for 5.0 s & $10\times5.0=50$ rad. It agrees.}
+\phx{A disk turning at 30\ensuremath{\,\mathrm{rad/s}} slows to rest in 90\ensuremath{\,\mathrm{rad}}. Find its angular acceleration.}{
+\leavevmode\phl{Known} & $\displaystyle \omega_0=30\ensuremath{\,\mathrm{rad/s}},\ \omega=0,\ \Delta\theta=90\ensuremath{\,\mathrm{rad}}$ & No time is given. \\
+\leavevmode\phl{Law} & $\displaystyle \omega^2=\omega_0^2+2\alpha\,\Delta\theta$ & The equation without $t$ \\
+\leavevmode\phl{Solve} & \pfs$\displaystyle \alpha=\frac{\omega^2-\omega_0^2}{2\,\Delta\theta}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \alpha=\frac{0-900}{180}=-5.0\ensuremath{\,\mathrm{rad/s^{2}}}$ & Negative: it slows down. \\
+\leavevmode\phl{Check} & \pfs$\displaystyle \frac{30}{5.0}=6.0\ensuremath{\,\mathrm{s}}$ & Mean 15 rad/s for 6.0 s gives 90 rad.}
+\phf[.34]{The graph shows the angular velocity of a wheel. Find $\alpha$ from 0 to 4\ensuremath{\,\mathrm{s}} and the angle turned in 8\ensuremath{\,\mathrm{s}}.}{
+\leavevmode\phl{Law} & $\displaystyle \alpha=\text{slope},\quad\Delta\theta=\text{area}$ & The same rules as for a $v$-$t$ graph \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \alpha=\frac{12-0}{4}=3.0\ensuremath{\,\mathrm{rad/s^{2}}}$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle \Delta\theta=\tfrac12(4)(12)+(4)(12)=72\ensuremath{\,\mathrm{rad}}$ & Triangle and rectangle}{\mg[xmin=0,xmax=8,ymin=0,ymax=14,xtick={0,2,...,8},ytick={0,4,8,12}]{time (s)}{$\omega$ (rad/s)}{\pl{(0,0)(4,12)(8,12)}}}
+
+\skill{Link turning and moving}
+\phx{A bicycle wheel of radius 0.35\ensuremath{\,\mathrm{m}} turns at 20\ensuremath{\,\mathrm{rad/s}}. Find the speed of a point on the rim.}{
+\leavevmode\phl{Known} & $\displaystyle r=0.35\ensuremath{\,\mathrm{m}},\ \omega=20\ensuremath{\,\mathrm{rad/s}}$ &  \\
+\leavevmode\phl{Law} & $\displaystyle v=r\omega$ & Farther from the axis means faster. \\
+\leavevmode\phl{Numbers} & $\displaystyle v=(0.35)(20)=7.0\ensuremath{\,\mathrm{m/s}}$ & Radians drop out of the units. \\
+\leavevmode\phl{Check} & circle 2.2 m, 3.2 turns each second & $2.2\times3.2=7.0$ m/s}
+\bx{Two children ride on a turning platform, one at 1.0\ensuremath{\,\mathrm{m}} and one at 3.0\ensuremath{\,\mathrm{m}} from the center. Compare $\omega$ and $v$.}{
+$\omega$ is the same for both. & Both make a full turn in the same time. \\
+The outer child's $v$ is 3 times as large. & $v=r\omega$: a bigger circle in the same time}
+\phx{A string pulls the rim of a wheel ($r=0.20$\ensuremath{\,\mathrm{m}}) from rest with $\alpha=5.0$\ensuremath{\,\mathrm{rad/s^{2}}} for 2.0\ensuremath{\,\mathrm{s}}. How much string comes off?}{
+\leavevmode\phl{Numbers} & $\displaystyle \Delta\theta=\tfrac12(5.0)(4.0)=10\ensuremath{\,\mathrm{rad}}$ &  \\
+\leavevmode\phl{Law} & $\displaystyle \Delta s=r\,\Delta\theta$ & The string leaves as an arc of the rim. \\
+\leavevmode\phl{Numbers} & $\displaystyle \Delta s=(0.20)(10)=2.0\ensuremath{\,\mathrm{m}}$ & }
+\phf[.34]{A point is 0.50\ensuremath{\,\mathrm{m}} from the axis. At one moment $\omega=2.0$\ensuremath{\,\mathrm{rad/s}} and $\alpha=3.0$\ensuremath{\,\mathrm{rad/s^{2}}}. Find both parts of its acceleration.}{
+\leavevmode\phl{Law} & $\displaystyle a_t=r\alpha$ & Along the circle: changes the speed \\
+\leavevmode\phl{Numbers} & $\displaystyle a_t=(0.50)(3.0)=1.5\ensuremath{\,\mathrm{m/s^{2}}}$ &  \\
+\leavevmode\phl{Law} & $\displaystyle a_c=r\omega^2$ & Toward the center: changes the direction. It is $\frac{v^2}{r}$. \\
+\leavevmode\phl{Numbers} & $\displaystyle a_c=(0.50)(4.0)=2.0\ensuremath{\,\mathrm{m/s^{2}}}$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle a=\sqrt{1.5^2+2.0^2}=2.5\ensuremath{\,\mathrm{m/s^{2}}}$ & The two parts are at a right angle.}{\begin{tikzpicture}[scale=.85]\draw[thick,navy](0,0)circle(1.3);\fill(0,0)circle(1.4pt);\fill[navy](40:1.3)circle(.08);\draw[far](40:1.3)--++(130:1)node[above]{\scriptsize $a_t$};\draw[far](40:1.3)--(40:.3)node[below right]{\scriptsize $a_c$};\end{tikzpicture}}
+\bx{(Exam style) A disk turns with a constant $\alpha$ from rest. A student says that the acceleration of a point on the rim has a constant size. Is this right?}{
+No. & $a_t=r\alpha$ stays the same. \\
+$a_c=r\omega^2$ grows with time. & So the total acceleration grows and turns more toward the center.}
+
+\world{Texas, USA}{leaf-fluttering-in-wind}{A wind machine has blades 60 m long that turn 12 times each minute. How fast do the tips move?}{$\omega=\frac{12\times2\pi}{60}=1.26$ rad/s. $v=r\omega=60\times1.26=75$ m/s, about 270 km/h, although the turning looks slow.}
+\storynote{Ancient Babylonian astronomers split the circle into 360 parts. The radian came much later. The word was in print by the 1870s, used by James Thomson, a brother of Lord Kelvin.}{Computer hard disks spin at a steady $\omega$ of about 750 rad/s.}
+
+\begin{practice}
+\pr{Change 5.0 turns to radians.}{31 rad}
+\pr{Change $30^\circ$ to radians, to 2 decimal places.}{0.52 rad}
+\pr{A wheel turns 40 rad in 8.0 s. Find its mean angular velocity.}{5.0 rad/s}
+\pr{A drill goes from rest to 200 rad/s in 0.50 s. Find $\alpha$.}{400 rad/s$^2$}
+\pr{Through what angle does the drill in problem 4 turn in the 0.50 s?}{50 rad}
+\pr{$\omega_0=6.0$ rad/s, $\alpha=2.0$ rad/s$^2$, $t=3.0$ s. Find $\Delta\theta$.}{27 rad}
+\pr{A top slows from 50 rad/s to 30 rad/s in 80 rad. Find $\alpha$.}{$-10$ rad/s$^2$}
+\pr{A tire of radius 0.30 m turns at 60 rad/s. Find the rim speed.}{18 m/s}
+\pr{A 0.25 m wheel has a rim speed of 5.0 m/s. Find $\omega$.}{20 rad/s}
+\pr{A clock's second hand is 0.10 m long. Find its angular velocity, to 2 figures.}{0.10 rad/s}
+\pr{Find the speed of the tip of the hand in problem 10.}{0.010 m/s}
+\pr{A reel of radius 0.050 m winds in 3.0 m of line. Find the angle it turns.}{60 rad}
+\pr{A point 0.40 m from the axis of a wheel has $\alpha=5.0$ rad/s$^2$. Find $a_t$.}{2.0 m/s$^2$}
+\pr{The wheel in problem 13 now has $\omega=3.0$ rad/s. Find $a_c$ for that point.}{3.6 m/s$^2$}
+\pr{A disk turns at a steady rate. Compared with a point at $\frac r2$, a point on the rim has \opts{the same $\omega$ and the same $v$}{twice the $\omega$ and twice the $v$}{half the $\omega$ and the same $v$}{the same $\omega$ and twice the $v$}}{D}
+\pr{The area under an $\omega$-$t$ graph is \opts{the speed of the rim}{the angle turned}{the angular acceleration}{the torque}}{B}
+\pr{A wheel starts from rest with a constant $\alpha$. In time $t$ it turns 2 times. In time $2t$ it turns, from the start, \opts{4 times}{6 times}{8 times}{16 times}}{C. $\Delta\theta$ depends on $t^2$.}
+\pr{A wheel has $\omega>0$ and $\alpha<0$. It \opts{slows down}{is at rest}{speeds up}{turns at a steady rate}}{A}
+\pr{Two wheels are joined by a belt that does not slip. The big one has twice the radius of the small one. The small wheel's $\omega$ is \opts{half as large}{the same}{2 times as large}{4 times as large}}{C. The rim speeds are equal: $r\omega$.}
+\pr{A rider moves from the edge of a turning platform to half the radius. $\omega$ stays the same. The rider's $a_c$ becomes \opts{half as large}{2 times as large}{one fourth as large}{the same}}{A. $a_c=r\omega^2$}
+\pr{A disk speeds up from 10 rad/s to 20 rad/s in 4.0 s. It turns through \opts{30 rad}{40 rad}{60 rad}{80 rad}}{C. $15\times4.0$}
+\pr{In $v=r\omega$ the angular velocity must be in \opts{degrees per second}{turns per second}{radians per second}{turns per minute}}{C}
+\end{practice}

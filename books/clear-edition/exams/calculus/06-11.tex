@@ -1,0 +1,70 @@
+\input{exams/calculus/tools}\topic{6.11}{Integration by Parts}
+
+\begin{definitions}
+\defn{Integration by parts}{$\dint u\,dv=uv-\dint v\,du$}{From the Product Rule: $(uv)'=u\,v'+v\,u'$}
+\end{definitions}
+
+\key{Choose $u$ so that $du$ is simpler. Choose $dv$ so that you can integrate it. A good order for $u$: \textbf{logarithm, inverse trig, power of $x$, trig or exponential.}}
+
+\skill{One time}
+\ex{Find $\dint x\,e^x\,dx$.\tall}{
+u=x,\quad dv=e^x\,dx & $x$ gets simpler when you differentiate it. \\
+du=dx,\quad v=e^x & Differentiate $u$. Integrate $dv$. \\
+xe^x-\dint e^x\,dx & $uv-\int v\,du$ \\
+=xe^x-e^x+C & Check: $e^x+xe^x-e^x=xe^x$.}
+\ex{Find $\dint x\cos3x\,dx$.\tall}{
+u=x,\quad dv=\cos3x\,dx &  \\
+du=dx,\quad v=\fr13\sin3x & Do not forget $\frac13$. \\
+\fr x3\sin3x-\dint\fr13\sin3x\,dx &  \\
+=\fr x3\sin3x+\fr19\cos3x+C & }
+\ex{Find $\dint\ln x\,dx$.\tall}{
+u=\ln x,\quad dv=dx & A logarithm is always $u$. \\
+du=\fr{dx}x,\quad v=x &  \\
+x\ln x-\dint x\cdot\fr1x\,dx=x\ln x-x+C & }
+
+\skill{With limits}
+\exfig{Find $\dint_0^1xe^{-x}\,dx$.\tall}{
+u=x,\ dv=e^{-x}dx & $v=-e^{-x}$ \\
+-xe^{-x}\Bigv _0^1+\dint_0^1e^{-x}\,dx & Put the limits in $uv$ too. \\
+=-\fr1e+\left(1-\fr1e\right) &  \\
+=1-\fr2e & }{\gr[ytick={.3}]{-.4}{2.6}{-.12}{.5}{\under{0:1}{x*exp(-x)}\addplot[domain=-.09:2.6]{x*exp(-x)};}}
+\ex{$f(0)=2$, $f(3)=5$ and $\dint_0^3f(x)\,dx=10$. Find $\dint_0^3x\,f'(x)\,dx$.\tall}{
+u=x,\quad dv=f'(x)\,dx & $v=f(x)$ \\
+xf(x)\Bigv _0^3-\dint_0^3f(x)\,dx=15-10=5 & A common question with a table}
+
+\skill{Two times}
+\ex{Find $\dint x^2e^x\,dx$.\tall}{
+x^2e^x-\dint2xe^x\,dx & $u=x^2$, $dv=e^x\,dx$ \\
+x^2e^x-2\big(xe^x-e^x\big)+C & Use Example 1. \\
+=e^x(x^2-2x+2)+C & }
+\ex{(Exam style) Find $\dint e^x\cos x\,dx$.\tall}{
+I=e^x\cos x+\dint e^x\sin x\,dx & $u=\cos x$, $dv=e^x\,dx$ \\
+I=e^x\cos x+e^x\sin x-I & Again with $u=\sin x$. The first integral comes back. \\
+I=\fr{e^x(\sin x+\cos x)}2+C & Solve for $I$.}
+\say{Write the four parts $u$, $du$, $v$, $dv$ on the paper before you use the formula. The grader can then follow each step.}
+\world{Medicine in the blood}{syringe}{Medicine leaves the body at $5te^{-t}$ mg per hour. How much leaves in the first 2 hours?}{$5\big(-te^{-t}-e^{-t}\big)\Big|_0^2=5(1-3e^{-2})\approx2.97$ mg.}
+\storynote{Brook Taylor of England printed integration by parts in 1715, in the same book as his famous series.}{The rule is behind computer programs that find how heat, air and steel move.}
+
+\begin{practice}
+\pr{Find $\dint x\sin x\,dx$\tall{}.}{$-x\cos x+\sin x+C$}
+\pr{Find $\dint x\,e^{2x}\,dx$\tall{}.}{$\frac{x}{2}e^{2x}-\frac14e^{2x}+C$}
+\pr{Find $\dint x\ln x\,dx$\tall{}.}{$\frac{x^2}{2}\ln x-\frac{x^2}{4}+C$}
+\pr{Find $\dint x^3\ln x\,dx$\tall{}.}{$\frac{x^4}{4}\ln x-\frac{x^4}{16}+C$}
+\pr{Find $\dint \arctan x\,dx$\tall{}.}{$x\arctan x-\frac12\ln(1+x^2)+C$}
+\pr{Find $\dint x^2\sin x\,dx$\tall{}.}{$-x^2\cos x+2x\sin x+2\cos x+C$}
+\pr{Find $\dint x\sec^2x\,dx$\tall{}.}{$x\tan x+\ln(\cos x)+C$}
+\pr{Find $\dint_{0}^{\pi/2}x\cos x\,dx$\tall{}.}{$-1 + \frac{\pi}{2}$}
+\pr{Find $\dint_{1}^{e}\ln x\,dx$\tall{}.}{$1$}
+\pr{Find $\dint_{0}^{1}x\,e^{3x}\,dx$\tall{}.}{$\frac{1}{9} + \frac{2 e^{3}}{9}$}
+\pr{$f(1)=4$, $f(2)=7$, $\dint_1^2f(x)\,dx=5$\tall{}. Find $\dint_1^2xf'(x)\,dx$.}{$5$}
+\pr{$\dint xg'(x)\,dx=xg(x)-F(x)+C$\tall{}. What is $F'(x)$?}{$g(x)$}
+\pr{$y'=x\cos x$ and $y(0)=3$. Find $y$.}{$x\sin x+\cos x+2$}
+\pr{For $\dint x^2\ln x\,dx$\tall{}, the best choice of $u$ is \opts{$x^2$}{$\ln x$}{$x$}{$x^2\ln x$}}{B}
+\pr{$\dint xe^{-x}\,dx=$\tall{} \opts{$-xe^{-x}-e^{-x}+C$}{$xe^{-x}-e^{-x}+C$}{$\dfrac{x^2}{2}e^{-x}+C$}{$-xe^{-x}+e^{-x}+C$}}{A}
+\pr{$\dint_1^e x\ln x\,dx=$\tall{} \opts{$\dfrac{e^2}{2}$}{$\dfrac{e^2-1}{4}$}{$\dfrac{e^2}{4}$}{$\dfrac{e^2+1}{4}$}}{D}
+\pr{Which integral needs parts, not substitution? \opts{$\dint\dfrac{\ln x}{x}\,dx$}{$\dint xe^{x^2}\,dx$}{$\dint x\cos x\,dx$}{$\dint x\cos(x^2)\,dx$}}{C}
+\pr{$f(0)=0$, $f(1)=3$, $\dint_0^1f(x)\,dx=2$\tall{}. Then $\dint_0^1xf'(x)\,dx=$ \opts{$5$}{$1$}{$-1$}{$3$}}{B}
+\pr{With $u=x$ and $dv=\sin2x\,dx$, $v$ is \opts{$-\dfrac12\cos2x$}{$2\cos2x$}{$\dfrac12\cos2x$}{$-\cos2x$}}{A}
+\pr{$\dint x\,e^{x/2}\,dx=$\tall{} \opts{$\dfrac12xe^{x/2}-\dfrac14e^{x/2}+C$}{$2xe^{x/2}-2e^{x/2}+C$}{$x^2e^{x/2}+C$}{$2xe^{x/2}-4e^{x/2}+C$}}{D}
+\pr{$\dint f(x)g'(x)\,dx=f(x)g(x)-\dint2xg(x)\,dx$\tall{}. Then $f(x)$ can be \opts{$x$}{$2$}{$x^2$}{$2x$}}{C}
+\end{practice}

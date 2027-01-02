@@ -1,0 +1,100 @@
+\input{exams/biology/bio}
+\topic{1.3}{Proteins and Nucleic Acids}
+
+\begin{definitions}
+\defn{Amino acid}{The monomer of a protein. It has a central carbon, an amino group (\ce{NH2}), an acid group (\ce{COOH}), a hydrogen and a side chain called R.}{}
+\defn{Peptide bond}{The covalent bond that joins two amino acids.}{}
+\defn{Polypeptide}{A chain of amino acids. A protein is one or more polypeptides folded into a working shape.}{}
+\defn{Denature}{To lose the folded shape. A denatured protein stops working.}{}
+\defn{Nucleotide}{The monomer of a nucleic acid. It has a sugar, a phosphate and a base.}{}
+\end{definitions}
+
+\key{The order of the amino acids decides how a protein folds. The folded shape decides what it does.}
+
+\skill{Amino acids}
+\bfig[.4]{Name the parts of this amino acid. Which part makes one amino acid different from another?}{
+Left: amino group & It contains nitrogen.\\
+Right: acid (carboxyl) group & It can give away \ce{H+}.\\
+Center: carbon with an H & The same in all amino acids\\
+R: side chain & Only R changes. There are 20 common kinds.}{\begin{tikzpicture}[scale=.95]
+\node[font=\small](c) at (0,0){C};\node[font=\small](n) at (-1.1,0){\ce{H2N}};\node[font=\small](o) at (1.25,0){\ce{COOH}};\node[font=\small](h) at (0,.8){H};\node[font=\small,circle,draw=orange,fill=orange!20,inner sep=2pt](r) at (0,-.95){R};
+\draw[thick](c)--(n)(c)--(o)(c)--(h)(c)--(r);\node[lb,text=side] at (-1.1,-.58){amino\\group};\node[lb,text=side] at (1.25,-.58){acid\\group};\node[lb,text=side] at (0,-1.45){side chain};\end{tikzpicture}}
+\bx{A chain is built from 6 amino acids. How many peptide bonds does it have? How many waters leave?}{
+$6-1=5$ peptide bonds & One bond between each pair of neighbors\\
+5 water molecules & Dehydration synthesis: one water for each bond}
+\bx{A protein sits in water inside a cell. Where will its nonpolar R groups be?}{
+Tucked inside, away from the water & Nonpolar groups avoid water.\\
+Polar and charged R groups face out. & They are drawn to water.}
+
+\skill{Four levels of shape}
+\bfig[.44]{Read the four levels from the picture.}{
+Primary: the order of amino acids & Held by peptide bonds\\
+Secondary: coils and folded sheets & Held by hydrogen bonds along the backbone\\
+Tertiary: the whole chain folded in space & Held by forces between R groups\\
+Quaternary: two or more chains together & Only some proteins have this level.}{\begin{tikzpicture}[scale=.72]
+\foreach \i/\c in {0/orange!50,1/tint,2/c4!30,3/orange!50,4/c2!30,5/tint}\draw[fill=\c,draw=navy](\i*.45,0)circle(.21);\node[lb,right] at (2.7,0){1. primary};
+\draw[very thick,orange] plot[domain=0:4,samples=90,smooth]({.1+.3*\x+.25*sin(360*\x)},{-1.15+.28*cos(360*\x)});\draw[very thick,c2] (1.55,-1.4)--(1.75,-.9)--(1.95,-1.4)--(2.15,-.9)--(2.35,-1.4);\node[lb,right] at (2.7,-1.15){2. secondary};
+\draw[line width=2pt,orange] plot[smooth cycle,tension=.9] coordinates{(.6,-2.4)(1.5,-2.2)(1.9,-2.8)(1.1,-2.75)(1.4,-3.3)(.7,-3.2)};\node[lb,right] at (2.7,-2.8){3. tertiary};
+\foreach \x/\y/\c in {.8/-4.2/orange,1.6/-4.2/c2,.8/-4.95/c2,1.6/-4.95/orange}\draw[fill=\c!45,draw=\c](\x,\y)circle(.42);\node[lb,right] at (2.7,-4.55){4. quaternary};\end{tikzpicture}}
+\bx{Hemoglobin has four chains. In sickle cell disease, one amino acid in one kind of chain is changed. Why does one change matter so much?}{
+The primary structure changes. & A charged amino acid is replaced by a nonpolar one.\\
+Hemoglobin molecules stick together. & The new nonpolar spot avoids water.\\
+Red blood cells bend into a sickle shape. & They can block small blood vessels.}
+\bx{A cook boils an egg. The clear part turns white and firm. What happened to its proteins?}{
+Heat broke the weak bonds. & Hydrogen bonds and other forces between R groups\\
+The proteins unfolded: they denatured. & Then they tangled together.\\
+The primary structure is still there. & Heat did not break the peptide bonds.}
+\bx{Besides heat, what can denature a protein?}{
+A big change in pH & It changes the charges on R groups.\\
+Too much salt & Ions get in the way of the weak bonds.}
+\bx{Match each protein with its job: collagen, hemoglobin, amylase, insulin, antibody.}{
+Collagen: support & In skin, bone and tendon\\
+Hemoglobin: carries oxygen & In red blood cells\\
+Amylase: an enzyme & It breaks down starch.\\
+Insulin: a hormone & It carries a message about blood sugar.\\
+Antibody: defense & It sticks to germs.}
+
+\skill{Nucleic acids}
+\bfig[.36]{Name the three parts of a nucleotide. What carries the message?}{
+Phosphate and sugar & They make the backbone. It is the same all along.\\
+Base & A, T, C or G in DNA\\
+The order of the bases is the message. & As the order of letters makes a word}{\begin{tikzpicture}[scale=.9]
+\draw[fill=c4!30,draw=c4](0,1)circle(.33);\node[font=\small] at (0,1){P};\draw[thick](.25,.78)--(.62,.42);
+\node[draw=navy,fill=tint,regular polygon,regular polygon sides=5,minimum size=1.05cm](s) at (.9,.05){};\node[lb] at (.9,.02){sugar};\draw[thick](1.36,.15)--(1.85,.15);\node[draw=orange,fill=orange!25,minimum width=.95cm,minimum height=.6cm,font=\small] at (2.35,.15){base};\node[lb,text=side] at (0,1.52){phosphate};\end{tikzpicture}}
+\bx{How are DNA and RNA different?}{
+\begin{tabular}{@{}lll@{}}&\textbf{DNA}&\textbf{RNA}\\sugar&deoxyribose&ribose\\bases&A, T, C, G&A, U, C, G\\strands&two&usually one\end{tabular} & RNA uses uracil (U) where DNA uses thymine (T). Deoxyribose has one oxygen less than ribose.}
+\bx{A strand of nucleic acid has a \ensuremath{5'} end and a \ensuremath{3'} end. What do these names mean?}{
+$5'$ end: a phosphate is free & The numbers count the carbons of the sugar.\\
+$3'$ end: an OH is free & New nucleotides join only here.\\
+A chain grows from $5'$ to $3'$. & Remember this for DNA copying.}
+\bx{(Exam style) A lab breaks down four pure molecules. Which class is each? \ (1)~amino acids \ (2)~glucose only \ (3)~a sugar, a phosphate and bases \ (4)~glycerol and fatty acids}{
+(1) protein, (2) carbohydrate & Name the class from its monomer.\\
+(3) nucleic acid, (4) lipid & Only (3) must have phosphorus. Proteins also have nitrogen, and some have sulfur.}
+
+\world{Boston, USA}{hospital}{Insulin has two chains, one of 21 amino acids and one of 30. How many peptide bonds join the amino acids in the two chains?}{First chain: $21-1=20$. Second chain: $30-1=29$. Together: $20+29=49$ peptide bonds.}
+\storynote{In the early 1950s Frederick Sanger of England found the exact order of amino acids in insulin. It was the first protein to be read this way. He won the Nobel Prize in 1958.}{Computers now predict how a protein folds from the order of its amino acids. This helps people design medicines.}
+
+\begin{practice}
+\pr{What is the monomer of a protein?}{amino acid}
+\pr{What is the monomer of a nucleic acid?}{nucleotide}
+\pr{Name the bond that joins two amino acids.}{peptide bond}
+\pr{A polypeptide has 120 amino acids. How many peptide bonds does it have?}{119}
+\pr{Name the part of an amino acid that differs from one kind to another.}{the R group (side chain)}
+\pr{Which base is in RNA but not in DNA?}{uracil (U)}
+\pr{Which sugar is in DNA?}{deoxyribose}
+\pr{What do we call the order of amino acids in a protein?}{primary structure}
+\pr{Name the three parts of a nucleotide.}{sugar, phosphate, base}
+\pr{Which bonds hold the coils and sheets of secondary structure?}{hydrogen bonds}
+\pr{A protein has two folded chains. What is its highest level of structure?}{quaternary}
+\pr{Does heat that denatures a protein usually break its peptide bonds?}{no}
+\pr{Which element is in all proteins but not in glucose? \opts{hydrogen}{nitrogen}{oxygen}{carbon}}{B}
+\pr{A chain of 5 amino acids is fully broken down by hydrolysis. How many water molecules are used? \opts{4}{5}{6}{10}}{A}
+\pr{An enzyme stops working at pH 2 but works at pH 7. The likely reason is that at pH 2 \opts{its peptide bonds have all broken}{it has more amino acids}{it has become DNA}{its shape has changed}}{D}
+\pr{Nonpolar R groups in a protein in water are usually found \opts{in the peptide bonds}{on the outer surface}{inside the folded protein}{at the $5'$ end}}{C}
+\pr{Which level of structure is set directly by a gene? \opts{primary}{secondary}{tertiary}{quaternary}}{A. A gene gives the order of amino acids. The other levels follow.}
+\pr{A sample contains ribose. It could come from \opts{a protein}{a fat}{DNA}{RNA}}{D}
+\pr{Which molecule carries oxygen in blood? \opts{insulin}{amylase}{hemoglobin}{collagen}}{C}
+\pr{A new nucleotide is added to a growing strand at \opts{either end}{the $3'$ end}{the middle}{the $5'$ end}}{B}
+\pr{Tertiary structure comes mainly from \opts{forces between R groups}{the number of phosphates}{bonds between nucleotides}{ionic bonds in water}}{A}
+\pr{A test shows C, H, O, N and P in a large molecule, but no S. It is most likely \opts{a fat}{cellulose}{a nucleic acid}{a starch}}{C}
+\end{practice}

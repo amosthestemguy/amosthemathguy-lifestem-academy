@@ -1,0 +1,94 @@
+\input{vol3/geotools}
+\topic{66}{Prove Triangles Congruent by SSS}
+
+\begin{definitions}
+\defn{SSS (Side-Side-Side)}{If three sides of one triangle are congruent to three sides of another triangle, then the triangles are congruent.}{Euclid, \emph{Elements}, Book I, Prop.~8}
+\defn{Reflexive property}{A segment is congruent to itself: $\qs{BD}\cong\qs{BD}$. Use it when two triangles share a side.}{}
+\end{definitions}
+
+\key{Find three pairs of congruent sides. Then write the triangles with the matching letters in the same order.}
+
+\skill{Can you use SSS?}
+\exfig{Are the triangles congruent?}{
+AB=DE=5 & Match the sides one pair at a time.\\
+BC=EF=4 & The second pair\\
+AC=DF=3 & Three pairs match.\\
+\qt{ABC}\cong\qt{DEF} & SSS}{\begin{tikzpicture}[qpic]\qtris{5}{3}{4}{.44}{A}{B}{C}\path(A)--(B)node[midway,below]{5};\path(B)--(C)node[midway,above right,inner sep=1pt]{4};\path(A)--(C)node[midway,above left,inner sep=1pt]{3};
+\begin{scope}[shift={(3.2,0)}]\qtris{5}{3}{4}{.44}{D}{E}{F}\path(D)--(E)node[midway,below]{5};\path(E)--(F)node[midway,above right,inner sep=1pt]{4};\path(D)--(F)node[midway,above left,inner sep=1pt]{3};\end{scope}\end{tikzpicture}}
+\ex{One triangle has sides 5, 7, 9. Another has sides 5, 7, 10. Are they congruent?}{
+5=5,\quad 7=7,\quad 9\neq10 & All three pairs must match.\\
+\text{No} & Only two pairs match.}
+\ex{One triangle has sides $3x-2$, $10$ and $12$. Another has sides $13$, $10$ and $2x+2$. Find $x$ so that they are congruent by SSS.}{
+3x-2=13,\quad x=5 & The 10s match. Match $3x-2$ with 13.\\
+2x+2=2(5)+2=12 & Check the last pair: $12=12$.\\
+x=5 & Both triangles have sides 10, 12, 13.}
+\ex{One triangle has sides 6, 8, 13. Another has sides 13, 6, 8. A student writes ``No, because $6\neq13$.'' What is wrong?}{
+6,\ 8,\ 13\quad\text{and}\quad6,\ 8,\ 13 & Put both lists in order first.\\
+\text{congruent} & All three pairs match: SSS.}
+
+\skill{Use coordinates}
+\exfig{$A(0,0)$, $B(4,0)$, $C(0,3)$ and $D(-5,1)$, $E(-1,1)$, $F(-5,4)$. Are the triangles congruent?}{
+AB=4-0=4 & Horizontal: subtract the $x$'s.\\
+DE=-1-(-5)=4 & The matching side is equal.\\
+AC=3,\quad DF=4-1=3 & Vertical: subtract the $y$'s.\\
+BC=\sqrt{4^2+3^2}=5 & Distance formula\\
+EF=\sqrt{4^2+3^2}=5 & The matching side is equal.\\
+\qt{ABC}\cong\qt{DEF} & SSS}{\begin{tikzpicture}\begin{axis}[qax,xmin=-6,xmax=5,ymin=-2,ymax=6]
+\addplot[sharp plot]coordinates{(0,0)(4,0)(0,3)(0,0)};\addplot[sharp plot,orange]coordinates{(-5,1)(-1,1)(-5,4)(-5,1)};\qpt{0}{0}{below right}{$A$}\qpt{4}{0}{above right}{$B$}\qpt{0}{3}{above right}{$C$}\qpt{-5}{1}{below}{$D$}\qpt{-1}{1}{below}{$E$}\qpt{-5}{4}{above}{$F$}\end{axis}\end{tikzpicture}}
+\ex{$A(0,0)$, $B(6,0)$, $C(0,8)$ and $D(1,1)$, $E(7,1)$, $F(1,9)$. Are the triangles congruent?}{
+AB=6,\quad DE=7-1=6 & First pair.\\
+AC=8,\quad DF=9-1=8 & Second pair.\\
+BC=\sqrt{6^2+8^2}=10,\quad EF=\sqrt{6^2+8^2}=10 & Third pair.\\
+\qt{ABC}\cong\qt{DEF} & SSS}
+\ex{$A(0,0)$, $B(4,0)$, $C(1,3)$ and $D(-5,0)$, $E(-1,0)$, $F(-3,3)$. Are the triangles congruent?}{
+AB=4,\quad DE=4 & First pair matches.\\
+AC=\sqrt{1^2+3^2}=\sqrt{10},\quad BC=\sqrt{3^2+3^2}=\sqrt{18} & The other two sides of $\qt{ABC}$.\\
+DF=\sqrt{2^2+3^2}=\sqrt{13},\quad EF=\sqrt{2^2+3^2}=\sqrt{13} & The other two sides of $\qt{DEF}$.\\
+\text{No} & The sides do not match.}
+\ex{$A(1,1)$, $B(3,1)$, $C(1,4)$ and $D(-1,1)$, $E(-3,1)$, $F(-1,4)$. Are the triangles congruent?}{
+AB=3-1=2,\quad DE=-1-(-3)=2 & First pair.\\
+AC=4-1=3,\quad DF=4-1=3 & Second pair.\\
+BC=\sqrt{2^2+3^2}=\sqrt{13},\quad EF=\sqrt{2^2+3^2}=\sqrt{13} & Third pair.\\
+\qt{ABC}\cong\qt{DEF} & SSS}
+
+\skill{Prove it}
+\exfig{Given: $\qs{AB}\cong\qs{CB}$, $\qs{AD}\cong\qs{CD}$. Prove: $\qt{ABD}\cong\qt{CBD}$.}{\qhead
+1.\ \qs{AB}\cong\qs{CB} & Given (S)\\
+2.\ \qs{AD}\cong\qs{CD} & Given (S)\\
+3.\ \qs{BD}\cong\qs{BD} & Reflexive property (S)\\
+4.\ \qt{ABD}\cong\qt{CBD} & SSS}{\qkite{\path[qt1](A)--(B);\path[qt1](B)--(C);\path[qt2](A)--(D);\path[qt2](C)--(D);}}
+\exfig{Given: $\qs{AB}\cong\qs{CD}$, $\qs{BC}\cong\qs{DA}$. Prove: $\qt{ABC}\cong\qt{CDA}$.}{\qhead
+1.\ \qs{AB}\cong\qs{CD} & Given (S)\\
+2.\ \qs{BC}\cong\qs{DA} & Given (S)\\
+3.\ \qs{AC}\cong\qs{CA} & Reflexive property (S)\\
+4.\ \qt{ABC}\cong\qt{CDA} & SSS}{\begin{tikzpicture}[qpic]\coordinate(A)at(0,0);\coordinate(B)at(3,0);\coordinate(C)at(3.8,1.6);\coordinate(D)at(.8,1.6);\draw[navy](A)--(B)--(C)--(D)--cycle(A)--(C);\path[qt1](A)--(B);\path[qt1](C)--(D);\path[qt2](B)--(C);\path[qt2](D)--(A);
+\node[below]at(A){$A$};\node[below]at(B){$B$};\node[above]at(C){$C$};\node[above]at(D){$D$};\end{tikzpicture}}
+\exfig{Given: $\qs{AB}\cong\qs{AC}$, $D$ is the midpoint of $\qs{BC}$. Prove: $\qt{ABD}\cong\qt{ACD}$.}{\qhead
+1.\ \qs{AB}\cong\qs{AC} & Given (S)\\
+2.\ D\text{ is the midpoint of }\qs{BC} & Given\\
+3.\ \qs{BD}\cong\qs{CD} & Definition of midpoint (S)\\
+4.\ \qs{AD}\cong\qs{AD} & Reflexive property (S)\\
+5.\ \qt{ABD}\cong\qt{ACD} & SSS}{\qiso{\path[qt1](A)--(B);\path[qt1](A)--(C);\path[qt2](B)--(D);\path[qt2](D)--(C);}}
+\exfig{Given: $E$ is the midpoint of $\qs{AD}$ and of $\qs{BC}$, $\qs{AB}\cong\qs{DC}$. Prove: $\qt{AEB}\cong\qt{DEC}$.}{\qhead
+1.\ \qs{AB}\cong\qs{DC} & Given (S)\\
+2.\ E\text{ is the midpoint} & Given\\
+3.\ \qs{AE}\cong\qs{DE} & Definition of midpoint (S)\\
+4.\ \qs{BE}\cong\qs{CE} & Definition of midpoint (S)\\
+5.\ \qt{AEB}\cong\qt{DEC} & SSS}{\qcross{\path[qt1](A)--(E);\path[qt1](E)--(D);\path[qt2](B)--(E);\path[qt2](E)--(C);\path[qt3](A)--(B);\path[qt3](D)--(C);}}
+
+\story{vol3/11-066}{Volume 3, entry 66}
+\begin{practice}
+\pr{Sides 6, 8, 11 and sides 11, 6, 8. Are the triangles congruent?}{Yes, by SSS.}
+\pr{Sides 4, 9, 10 and sides 4, 9, 11. Are the triangles congruent?}{No; $10\neq11$.}
+\pr{Two pairs of sides are congruent. Is this enough for SSS?}{No; SSS needs three pairs.}
+\pr{Sides $2x$, 10, 14 and sides 12, 10, 14. Find $x$ so that the triangles are congruent.}{$x=6$}
+\pr{Sides $4x-1$, 9, 16 and sides 15, 9, $3x+4$. Find $x$ so that the triangles are congruent.}{$x=4$}
+\pr{Sides 7, 8, $5x-3$ and sides 7, 8, $2x+6$. Find $x$ and the third side so that the triangles are congruent.}{$x=3$; 12}
+\pr{$A(0,0)$, $B(5,0)$, $C(0,12)$ and $D(2,1)$, $E(7,1)$, $F(2,13)$. Are the triangles congruent?}{Yes, by SSS; sides 5, 12, 13.}
+\pr{$A(0,0)$, $B(3,0)$, $C(3,4)$ and $D(-1,0)$, $E(-4,0)$, $F(-4,5)$. Are the triangles congruent?}{No; $BC=4$ and $EF=5$.}
+\pr{$A(1,1)$, $B(4,2)$, $C(2,5)$ and $D(-1,1)$, $E(-4,2)$, $F(-2,5)$. Are the triangles congruent?}{Yes, by SSS; sides $\sqrt{10}$, $\sqrt{13}$, $\sqrt{17}$.}
+\pr{Two triangles share side $\qs{PQ}$. What is the reason for $\qs{PQ}\cong\qs{PQ}$?}{Reflexive property}
+\pr{Given: $\qs{JK}\cong\qs{ML}$, $\qs{JL}\cong\qs{MK}$. Prove: $\qt{JKL}\cong\qt{MLK}$.}{(1)~$\qs{JK}\cong\qs{ML}$ (Given) (2)~$\qs{JL}\cong\qs{MK}$ (Given) (3)~$\qs{KL}\cong\qs{LK}$ (Reflexive) (4)~$\qt{JKL}\cong\qt{MLK}$ (SSS)}
+\pr{Given: $W$ is the midpoint of $\qs{XZ}$, $\qs{YX}\cong\qs{YZ}$. Prove: $\qt{XYW}\cong\qt{ZYW}$.}{(1)~$W$ is the midpoint of $\qs{XZ}$ (Given) (2)~$\qs{XW}\cong\qs{ZW}$ (Definition of midpoint) (3)~$\qs{YX}\cong\qs{YZ}$ (Given) (4)~$\qs{YW}\cong\qs{YW}$ (Reflexive) (5)~$\qt{XYW}\cong\qt{ZYW}$ (SSS)}
+\end{practice}
+\qend

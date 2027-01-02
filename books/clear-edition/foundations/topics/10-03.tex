@@ -1,0 +1,99 @@
+\topic{10.3}{Expanding Two Brackets}
+
+\begin{definitions}
+\defn{Polynomial}{``A sum of algebraic terms having variables, coefficients, exponents, and/or constants.'' Poly means many.}{Archimedes Standards}
+\defn{Monomial, binomial, trinomial}{A polynomial with one term, such as $2x$; two terms, such as $x+5$; three terms, such as $4x^2+3x+5$.}{}
+\end{definitions}
+
+\key{Multiply \textbf{every} term in the first parentheses by \textbf{every} term in the second. Then combine like terms. For two binomials the four products are \textbf{FOIL}: First, Outer, Inner, Last.}
+
+\skill{First, Outer, Inner, Last}
+\exfig{Expand $(x+3)(x+5)$.}{
+\text{F: }x\cdot x=x^2 & First terms\\
+\text{O: }x\cdot 5=5x & Outer terms\\
+\text{I: }3\cdot x=3x & Inner terms\\
+\text{L: }3\cdot 5=15 & Last terms\\
+=x^2+5x+3x+15 & Add the four products.\\
+=x^2+8x+15 & Combine like terms.}{\begin{tikzpicture}[font=\small,scale=.42]
+\draw[navy,thick,fill=tint] (0,3) rectangle (4,7);\draw[navy,thick,fill=orange!18] (4,3) rectangle (9,7);
+\draw[navy,thick,fill=orange!18] (0,0) rectangle (4,3);\draw[navy,thick,fill=tint] (4,0) rectangle (9,3);
+\node at (2,5) {$x^2$};\node at (6.5,5) {$5x$};\node at (2,1.5) {$3x$};\node at (6.5,1.5) {$15$};
+\node[left] at (0,5) {$x$};\node[left] at (0,1.5) {$3$};\node[above] at (2,7) {$x$};\node[above] at (6.5,7) {$5$};
+\end{tikzpicture}\\{\small\color{side}Four products, four parts.}}
+\ex{Expand $(x-3)(x+8)$.}{
+=x^2+8x-3x-24 & Keep the minus with the 3.\\
+=x^2+5x-24 & $8x-3x=5x$}
+\ex{Expand $(x-4)(x-5)$.}{
+=x^2-5x-4x+20 & $-4\cdot(-5)=+20$\\
+=x^2-9x+20 & }
+\ex{Expand $(2x-1)(x+4)$.}{
+=2x^2+8x-x-4 & $2x\cdot x=2x^2$\\
+=2x^2+7x-4 & }
+\ex{Expand $(2x+3)(3x-5)$.}{
+=6x^2-10x+9x-15 & \\
+=6x^2-x-15 & }
+
+\skill{In rows, like long multiplication}
+\ex{Expand $(x+3)(x+5)$ in rows.}{
+\begin{array}[t]{@{}r@{\;}r@{\;}r@{}}&x&+3\\\times&x&+5\\\hline&5x&+15\\x^2&+3x&\\\hline x^2&+8x&+15\end{array} & Line up like terms.\newline\newline Row 1: multiply by 5.\newline Row 2: multiply by $x$.\newline Add the columns.}
+\ex{Expand $(r-7)(6r^2-r+5)$.}{
+=6r^3-r^2+5r-42r^2+7r-35 & Multiply by $r$. Then multiply by $-7$.\\
+=6r^3-43r^2+12r-35 & Combine like terms.}
+
+\skill{Special products}
+\begin{center}\renewcommand{\arraystretch}{1.3}\begin{tabular}{|l|l|}\hline
+\rowcolor{tint}\textbf{Name}&\textbf{Pattern}\\\hline
+Perfect square, sum&$(a+b)^2=a^2+2ab+b^2$\\\hline
+Perfect square, difference&$(a-b)^2=a^2-2ab+b^2$\\\hline
+Difference of two squares&$(a+b)(a-b)=a^2-b^2$\\\hline
+\end{tabular}\end{center}
+\ex{Expand $(x+5)^2$.}{
+=(x+5)(x+5) & Square means times itself.\\
+=x^2+5x+5x+25 & $5x+5x=10x$. Add the like terms.\\
+=x^2+10x+25 & It is not $x^2+25$. The middle term is $10x$.}
+\ex{Expand $(3x-2)^2$.}{
+=9x^2-6x-6x+4 & $(3x-2)(3x-2)$\\
+=9x^2-12x+4 & $-6x-6x=-12x$}
+\ex{Expand $(x+6)(x-6)$.}{
+=x^2-6x+6x-36 & The middle terms cancel.\\
+=x^2-36 & }
+\ex{Work out $103\cdot 97$.}{
+=(100+3)(100-3) & Sum times difference\\
+=100^2-3^2 & \\
+=10{,}000-9=9{,}991 & }
+\ex{Work out $105^2$.}{
+=(100+5)^2 & \\
+=100^2+2\cdot 100\cdot 5+5^2 & Do not forget $2ab$.\\
+=10{,}000+1{,}000+25=11{,}025 & }
+
+\skill{More than one step}
+\ex{Expand and simplify $(x+1)(x+2)-(x-1)(x-2)$.}{
+=(x^2+3x+2)-(x^2-3x+2) & Expand each pair. Keep the parentheses.\\
+=x^2+3x+2-x^2+3x-2 & The minus changes every sign.\\
+=6x & $3x+3x=6x$. The rest is 0.}
+\ex{Expand $(x+2)^3$.}{
+=(x^2+4x+4)(x+2) & Expand $(x+2)^2$ first.\\
+=x^3+2x^2+4x^2+8x+4x+8 & Multiply each term by $x$ and by 2.\\
+=x^3+6x^2+12x+8 & Combine like terms.}
+
+\world{Recife, Brazil}{person-swimming}{An Olympic pool is 50 m by 25 m. A deck $x$ m wide goes all the way round it. Write the total area of pool and deck. Find it when $x=3$.}{Each side grows by $2x$. The area is $(50+2x)(25+2x)=4x^2+150x+1{,}250$. When $x=3$ it is $36+450+1{,}250=1{,}736$ square meters.}
+\story{vol2/05-042}{Volume 2, entry 42}
+
+\begin{practice}
+\pr{Expand $(x+2)(x+7)$.}{$x^2+9x+14$}
+\pr{Expand $(x-6)(x+4)$.}{$x^2-2x-24$}
+\pr{Expand $(x-3)(x-8)$.}{$x^2-11x+24$}
+\pr{Expand $(3x+2)(x+1)$.}{$3x^2+5x+2$}
+\pr{Expand $(2x+5)(4x-3)$.}{$8x^2+14x-15$}
+\pr{Expand $(x+4)^2$.}{$x^2+8x+16$}
+\pr{Expand $(x-7)^2$.}{$x^2-14x+49$}
+\pr{Expand $(5m-8)^2$.}{$25m^2-80m+64$}
+\pr{Expand $(x+9)(x-9)$.}{$x^2-81$}
+\pr{Expand $(3x-7y)^2$.}{$9x^2-42xy+49y^2$}
+\pr{Expand $(x+3)(x^2+2x-1)$.}{$x^3+5x^2+5x-3$}
+\pr{Expand and simplify $(x+4)(x+1)-(x+2)(x-2)$.}{$5x+8$}
+\pr{Expand $(x+1)^3$.}{$x^3+3x^2+3x+1$}
+\pr{Use a special product to work out $99^2$.}{$9{,}801$}
+\pr{Use a special product to work out $52\cdot 48$.}{$2{,}496$}
+\pr{A photo is 10 cm by 8 cm. A frame $x$ cm wide goes all round it. Write the total area without parentheses.}{$4x^2+36x+80$ square cm}
+\end{practice}

@@ -1,0 +1,61 @@
+\input{exams/calculus/tools}\topic{10.5}{Alternating Series and the Error Bound}
+
+\begin{definitions}
+\defn{Alternating series}{The signs change each time: $\sm(-1)^{n+1}a_n=a_1-a_2+a_3-\cdots$ with $a_n>0$.\Tall}{}
+\defn{Alternating Series Test}{If the $a_n$ decrease and $\lm n\infty a_n=0$, the series converges.}{Leibniz wrote this test in a letter of 1714}
+\defn{Alternating Series Error Bound}{Then $|S-S_n|\le a_{n+1}$: the error is at most the \textbf{first term you leave out}.}{}
+\end{definitions}
+
+\key{Check two things: the terms get \textbf{smaller} and go to \textbf{0}. The sum always lies between two partial sums that follow each other.}
+
+\skill{The test}
+\ex{Does $1-\dfrac12+\dfrac13-\dfrac14+\cdots$ converge?\tall}{
+a_n=\fr1n\text{ decreases} & Each term is smaller than the one before. \\
+\lm n\infty\fr1n=0 & Both conditions hold. \\
+\text{converges} & By the Alternating Series Test. The harmonic series itself diverges!}
+\ex{Does $\sm(-1)^n\dfrac{n}{2n+1}$ converge?\tall}{
+\lm n\infty\fr n{2n+1}=\fr12\ne0 & The second condition fails. \\
+\text{diverges} & By the $n$th Term Test. The Alternating Series Test never proves that a series diverges.}
+\ex{Does $\sm(-1)^n\dfrac n{n^2+1}$ converge?\tall}{
+f'(x)=\fr{1-x^2}{(x^2+1)^2}\le0 & For $x\ge1$: the terms decrease. \\
+\lm n\infty\fr n{n^2+1}=0:\ \text{converges} & By the Alternating Series Test}
+
+\skill{The error}
+\exfig{$S=1-\dfrac14+\dfrac19-\dfrac1{16}+\cdots$ Use $S_4$. How large can the error be?\tall}{
+S_4=\fr{115}{144}\approx0.799 &  \\
+|S-S_4|\le a_5=\fr1{25} & The first term that is left out \\
+0.799\le S\le0.839 & $a_5$ has the sign $+$, so $S>S_4$. (The true sum is about 0.822.)}{\gr[xlabel={$n$},ylabel={$S_n$},xtick={1,2,3,4,5,6},ytick={.75,1}]{-.5}{7}{.66}{1.08}{\addplot[side,dashed,domain=0:6.8]{.82247};\addplot[orange,thin,sharp plot]coordinates{(1,1)(2,.75)(3,.8611)(4,.7986)(5,.8386)(6,.8108)};\dotc{(1,1)(2,.75)(3,.8611)(4,.7986)(5,.8386)(6,.8108)}}}
+\ex{How many terms of $\sm\dfrac{(-1)^{n+1}}{n^2}$ give the sum with an error less than 0.001?\tall}{
+a_{n+1}=\fr1{(n+1)^2}<\fr1{1000} &  \\
+(n+1)^2>1000:\ n+1\ge32 & $31^2=961$, $32^2=1024$ \\
+n=31 & }
+\ex{(Exam style) $S=\sm[0]\dfrac{(-1)^n}{n!}$. Show that $\left|S-\dfrac38\right|<\dfrac1{100}$.\tall}{
+S_4=1-1+\fr12-\fr16+\fr1{24}=\fr38 & The sum up to $n=4$ \\
+|S-S_4|\le\fr1{5!}=\fr1{120}<\fr1{100} & Terms decrease and go to 0.}
+\say{``The terms alternate, decrease and go to 0. So the error is at most the first omitted term, $\frac1{120}$.'' The conditions earn a point.}
+\world{A pendulum}{hourglass-done}{A swing goes 1 m right, then 0.9 m left, then 0.81 m right, and so on. How far from the start does it stop?}{$1-0.9+0.81-\cdots=\dfrac1{1+0.9}\approx0.526$ m to the right.}
+\storynote{About 1400 Madhava of Sangamagrama in Kerala, India, knew the series $\frac\pi4=1-\frac13+\frac15-\cdots$. Leibniz found it again in Europe in the 1670s.}{The error bound tells a calculator when it can stop adding.}
+
+\begin{practice}
+\pr{Converge or diverge? $\sm(-1)^n\,\dfrac{1}{\sqrt n}$\tall{}}{converges}
+\pr{Converge or diverge? $\sm(-1)^n\,\dfrac{n+1}{n}$\tall{}}{diverges, the terms do not go to 0}
+\pr{Converge or diverge? $\sm(-1)^n\,\dfrac{\ln n}{n}$\tall{}}{converges}
+\pr{Converge or diverge? $\sm(-1)^n\,\dfrac{1}{n^3}$\tall{}}{converges}
+\pr{Converge or diverge? $\sm(-1)^n\,\cos\dfrac1n$\tall{}}{diverges, the terms do not go to 0}
+\pr{Converge or diverge? $\sm(-1)^n\,\dfrac{n^2}{n^3+4}$\tall{}}{converges}
+\pr{$S=\sm\dfrac{(-1)^{n+1}}{n^3}$\tall{}. Give a bound for the error of $S_4$.}{$\frac{1}{125}$}
+\pr{$S=\sm\dfrac{(-1)^{n+1}}{n}$\tall{}. Give a bound for the error of $S_9$.}{$\frac{1}{10}$}
+\pr{How many terms of $\sm\dfrac{(-1)^{n+1}}{n}$\tall{} make the error at most 0.01 by the error bound?}{$99$}
+\pr{How many terms of $\sm\dfrac{(-1)^{n+1}}{n^4}$\tall{} make the error less than 0.001?}{$5$}
+\pr{$S=1-\dfrac{1}{2!}+\dfrac{1}{4!}-\dfrac{1}{6!}+\cdots$\tall{} Use three terms. Find the estimate and an error bound.}{$\frac{13}{24}$, error at most $\frac{1}{720}$}
+\pr{$S=\sm\dfrac{(-1)^{n+1}}{n^2}$\tall{}. Is $S_7$ greater or less than $S$?}{greater}
+\pr{For which $p$ does $\sm\dfrac{(-1)^n}{n^p}$\tall{} converge?}{$p>0$}
+\pr{$\sm(-1)^{n+1}\dfrac{1}{2n}$\tall{}. The error of $S_{10}$ is at most \opts{$\dfrac{1}{22}$}{$\dfrac{1}{11}$}{$\dfrac{1}{20}$}{$\dfrac{1}{10}$}}{A}
+\pr{Which series does \emph{not} converge? \opts{$\sm\dfrac{(-1)^n}{5^n}$}{$\sm\dfrac{(-1)^n}{\ln(n+5)}$}{$\sm\dfrac{(-1)^nn}{n+5}$}{$\sm\dfrac{(-1)^n}{n+5}$}}{C}
+\pr{$S=a_1-a_2+a_3-\cdots$, the $a_n>0$ decrease to 0. Then \opts{$S=S_1$}{$S_2<S<S_1$}{$S_1<S<S_2$}{$S<S_2$}}{B}
+\pr{$S=\sm\dfrac{(-1)^{n+1}}{n!}$\tall{}. The least $n$ with error bound less than 0.01 is \opts{$3$}{$10$}{$5$}{$4$}}{D}
+\pr{\nofigure The conditions of the Alternating Series Test are \optl{the ratio is less than 1}{$\sm a_n$ converges}{the $a_n>0$ decrease and go to 0}{the $a_n$ go to 0 only}}{C}
+\pr{\nofigure $\sm[2]\dfrac{(-1)^n}{\ln n}$\tall{} \optl{diverges by comparison}{converges}{is geometric}{diverges by the $n$th Term Test}}{B}
+\pr{\nofigure $\cos(\pi n)$ is the same as \opts{$(-1)^n$}{$0$}{$1$}{$(-1)^{n+1}$}}{A}
+\pr{$S_5=0.72$ and $a_6=0.03$ for an alternating series $a_1-a_2+\cdots$ with decreasing terms that go to 0. Then $S$ is in \opts{$[0.03,\ 0.72]$}{$[0.72,\ 0.75]$}{$[0.70,\ 0.74]$}{$[0.69,\ 0.72]$}}{D}
+\end{practice}

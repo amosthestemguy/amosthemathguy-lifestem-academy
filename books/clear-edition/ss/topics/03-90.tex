@@ -1,0 +1,39 @@
+\topic{}{Going Further: Further Mathematics}
+{\color{side}These ideas are for students who take Further Mathematics.}\par
+
+\skill{Laws of sets}
+\key{\textbf{De Morgan:} $(A\cup B)'=A'\cap B'$ and $(A\cap B)'=A'\cup B'$. \textbf{Distributive:} $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$. \textbf{Difference:} $A-B=A\cap B'$, the members of $A$ that are not in $B$.}
+\exfig{$U=\{1,\ldots,8\}$, $A=\{1,2,3,4\}$, $B=\{2,4,6\}$. Show that $(A\cap B)'=A'\cup B'$.}{
+A\cap B=\{2,4\} & \\
+(A\cap B)'=\{1,3,5,6,7,8\} & Left side\\
+A'=\{5,6,7,8\} & \\
+B'=\{1,3,5,7,8\} & \\
+A'\cup B'=\{1,3,5,6,7,8\} & Right side: the same}{\begin{tikzpicture}[font=\small]\draw[side] (-2.3,-1.6) rectangle (2.3,1.75);\fill[tint] (-.62,0) circle (1.1);\fill[tint] (.62,0) circle (1.1);\draw[navy,thick] (-.62,0) circle (1.1) (.62,0) circle (1.1);\node[navy] at (-1.35,1.3) {$A$};\node[navy] at (1.35,1.3) {$B$};\node at (-0.95,0) {1\;\;3};\node at (0.0,0) {2\;4};\node at (0.95,0) {6};\end{tikzpicture}\par\vspace{2pt}{\small Outside both: 5, 7, 8}}
+\ex{Simplify $(A\cap B)\cup(A\cap B')$.}{
+=A\cap(B\cup B') & Distributive law, backwards\\
+=A\cap U & Everything is in $B$ or not in $B$.\\
+=A & }
+\ex{Simplify $(A-B)'$.}{
+(A\cap B')'=A'\cup(B')' & De Morgan: change $\cap$ to $\cup$ and take each complement.\\
+=A'\cup B & The complement of a complement is the set itself.}
+
+\skill{Identity, inverse and tables}
+\ex{On the real numbers, $a\ast b=a+b+3ab$. Find the identity, the inverse of $a$, and the number with no inverse.}{
+e(1+3a)=0,\quad e=0 & From $a+e+3ae=a$, for every $a$\\
+a+x+3ax=0 & Write $a\ast x=0$.\\
+\rule[-12pt]{0pt}{30pt}x=\dfrac{-a}{1+3a} & \\
+\rule[-12pt]{0pt}{30pt}a=-\dfrac13 & Here the bottom is 0, so there is no inverse.}
+\exfig{The table shows $\ast$ on $\{p,q,r,s\}$. Find the identity, the inverse of $q$, and $(q\ast r)\ast s$.}{
+e=p & Row $p$ and column $p$ repeat the headings.\\
+q\ast s=p & Look for $p$ in row $q$. The inverse of $q$ is $s$.\\
+q\ast r=s & Row $q$, column $r$\\
+s\ast s=r & So $(q\ast r)\ast s=r$.}{\renewcommand{\arraystretch}{1.25}\begin{tabular}{c|cccc}$\ast$&$p$&$q$&$r$&$s$\\\hline $p$&$p$&$q$&$r$&$s$\\$q$&$q$&$r$&$s$&$p$\\$r$&$r$&$s$&$p$&$q$\\$s$&$s$&$p$&$q$&$r$\end{tabular}}
+
+\begin{practice}
+\pr{Simplify $(A\cup B)\cap(A\cup B')$.}{$A$}
+\pr{Write $A-B$ using only intersection and complement.}{$A\cap B'$}
+\pr{$U=\{1,\ldots,9\}$, $A=\{1,4,9\}$, $B=\{3,6,9\}$. Find $A'\cap B'$.}{$\{2,5,7,8\}$}
+\pr{$a\ast b=a+b-7$ on the real numbers. Find the identity and the inverse of 10.}{$e=7$; inverse $4$}
+\pr{$a\ast b=a+b-ab$ on the real numbers. Find the inverse of 3, and the number with no inverse.}{Inverse $\frac32$; the number $1$ has no inverse}
+\pr{Use the table in the last example. Is $\ast$ commutative? Find $r\ast r$.}{Yes; $r\ast r=p$}
+\end{practice}

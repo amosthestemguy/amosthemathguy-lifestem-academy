@@ -1,0 +1,96 @@
+\input{exams/physicsc/pc}
+\topic{5.3}{Rotational Inertia}
+
+\begin{definitions}
+\defn{Rotational inertia}{$I$: how hard it is to change the rotation of an object, in kg\,m\textsuperscript{2}. It depends on the axis.}{}
+\defn{Parallel axis theorem}{$I=I\inb{cm}+Md^2$ for an axis at distance $d$ from a parallel axis through the center of mass.}{}
+\defn{Element}{A small piece $dm$ of an object, all at one distance $r$ from the axis.}{}
+\end{definitions}
+
+\key{For small masses, $I=\sum m_ir_i^2$. For a solid object, $\displaystyle I=\int r^2\,dm$, with $r$ measured from the \emph{axis}. Mass far from the axis counts most. $I$ is least about an axis through the center of mass.}
+
+\skill{Point masses}
+\fx{Masses of 2.0~kg and 3.0~kg are at the ends of a light rod 1.0~m long. Find $I$ about the center of the rod, and about the 3.0~kg mass.}{
+I=\sum mr^2 & \lw \dr Measure each $r$ from the axis.\\
+I_A=2.0(0.50)^2+3.0(0.50)^2 & \nm Axis at the center\\
+=1.25\un{kg\,m^2} & \\
+I_B=2.0(1.0)^2+3.0(0)^2 & Axis at the 3.0~kg mass\\
+=2.0\un{kg\,m^2} & \ck Same object, other axis, other $I$.}{\begin{tikzpicture}[scale=.95]\draw[ln](0,0)--(3,0);\draw[bk](0,0)circle(.2)node[lb,above=5pt]{2.0};\draw[bk](3,0)circle(.25)node[lb,above=6pt]{3.0};\draw[ld,dashed](1.5,-.9)--(1.5,.9)node[lb,above]{$A$};\draw[ld,dashed](3,-.9)--(3,-.27);\node[lb] at (3,-1.05){$B$};\end{tikzpicture}}
+%! 1.25 ~ 1.25; 2.0 ~ 2
+
+\ex{Masses of 1.0~kg are at $(3,0)$ and $(0,4)$ (m). Find $I$ about the $x$ axis and about the $z$ axis (out of the page).}{
+I_x=1.0(0)^2+1.0(4)^2=16\un{kg\,m^2} & From the $x$ axis the distance is $|y|$.\\
+I_z=1.0(3)^2+1.0(4)^2=25\un{kg\,m^2} & From the $z$ axis it is $\sqrt{x^2+y^2}$.}
+%! 16 ~ 16; 25 ~ 25
+
+\skill{Integrate}
+\fx{Derive $I$ of a uniform rod (mass $M$, length $L$) about its center and about one end.}{
+dm=\frac ML\,dx & \dr Cut thin pieces, each at distance $x$ from the axis.\\
+I\inb{cm}=\int_{-L/2}^{L/2}x^2\frac ML\,dx & \lw The axis is at $x=0$.\\
+=\tfrac1{12}ML^2 & \sv\\
+I\inb{end}=\int_0^Lx^2\frac ML\,dx=\tfrac13ML^2 & Only the limits change.\\
+\tfrac1{12}ML^2+M\left(\tfrac L2\right)^2=\tfrac13ML^2 & \ck Parallel axis theorem}{\begin{tikzpicture}[scale=.95]\draw[bk](0,0)rectangle(3.4,.25);\draw[fill=orange!60,draw=orange](2.5,0)rectangle(2.68,.25);\draw[ld,dashed](1.7,-.55)--(1.7,.85)node[lb,above]{axis};\draw[dm](1.7,-.3)--(2.58,-.3);\node[lb] at (2.15,-.52){$x$};\node[lb] at (2.59,.48){$dx$};\end{tikzpicture}}
+%! x,L=symbols('x L',positive=True); assert integrate(x**2/L,(x,-L/2,L/2))==L**2/12 and integrate(x**2/L,(x,0,L))==L**2/3
+\fx{Derive $I$ of a uniform solid disk about its axis.}{
+dm=\frac{M}{\pi R^2}(2\pi r\,dr) & Thin rings: every part of a ring is at the same $r$.\\
+I=\int_0^Rr^2\,\frac{2M}{R^2}r\,dr & \\
+=\frac{2M}{R^2}\cdot\frac{R^4}{4} & \\
+=\tfrac12MR^2 & \ck Less than a hoop, $MR^2$, which has all its mass at the edge}{\begin{tikzpicture}[scale=.95]\draw[bk](0,0)circle(1.3);\draw[draw=orange,line width=3pt,opacity=.6](0,0)circle(.85);\fill[navy](0,0)circle(.05);\draw[dm](0,0)--(35:.82);\node[lb] at (55:.45){$r$};\node[lb] at (1.75,-.6){$dr$};\draw[ld](1.55,-.55)--(.75,-.42);\end{tikzpicture}}
+%! r,R=symbols('r R',positive=True); assert integrate(2*r**3/R**2,(r,0,R))==R**2/2
+\ex{A rod of length $L$ has $\lambda=bx$, with $x$ from its left end. Find $M$, and $I$ about the left end in terms of $M$ and $L$.}{
+M=\int_0^Lbx\,dx=\frac{bL^2}{2} & \\
+I=\int_0^Lx^2(bx)\,dx=\frac{bL^4}{4} & \\
+I=\tfrac12ML^2 & \ck More than $\frac13ML^2$: the mass is mostly at the far end.}
+%! b,x,L=symbols('b x L',positive=True); assert simplify(integrate(b*x**3,(x,0,L))-integrate(b*x,(x,0,L))*L**2/2)==0
+
+\skill{Shift the axis and add parts}
+\ex{Find $I$ of a uniform disk about an axis through its edge, parallel to its own axis.}{
+I=I\inb{cm}+Md^2 & Here $d=R$.\\
+=\tfrac12MR^2+MR^2=\tfrac32MR^2 & }
+\fx{A 3.0~kg rod, 1.2~m long, has a 2.0~kg disk of radius 0.20~m at its end, center on the end. Find $I$ about the other end of the rod.}{
+I\inb{rod}=\tfrac13(3.0)(1.2)^2=1.44 & \\
+I\inb{disk}=\tfrac12(2.0)(0.20)^2+2.0(1.2)^2 & Parallel axis: $d=1.2$ m\\
+=0.04+2.88=2.92 & \\
+I=4.36\un{kg\,m^2} & Rotational inertias about the \emph{same} axis add.}{\begin{tikzpicture}[scale=.95]\draw[bk](0,-.08)rectangle(2.9,.08);\draw[bk](2.9,0)circle(.45);\draw[bk,fill=white](0,0)circle(.14);\fill[navy](0,0)circle(.04)(2.9,0)circle(.04);\draw[dm](0,-.65)--(2.9,-.65);\node[lb] at (1.45,-.88){1.2 m};\end{tikzpicture}}
+%! 1.44 ~ 1.44; 2.92 ~ .04+2.88; 4.36 ~ 1.44+.04+2.88
+\ex{A hole of radius $\frac R2$ is cut from the center of a disk (first mass $M$, radius $R$). Find $I$ of what is left.}{
+m=\frac M4 & The hole has $\frac14$ of the area.\\
+I=\tfrac12MR^2-\tfrac12\left(\frac M4\right)\left(\frac R2\right)^2 & Take away the missing part.\\
+=\tfrac{15}{32}MR^2 & }
+%! assert Rational(1,2)-Rational(1,32)==Rational(15,32)
+
+\skill{Compare shapes}
+\exwide{Put in order by $I$, for equal $M$ and $R$, axis through the center: hoop, solid sphere, disk, hollow sphere.}{\centering\small\begin{tabular}{lcccc}\toprule shape & solid sphere & disk or solid cylinder & hollow sphere & hoop\\\midrule $I$ & $\frac25MR^2$ & $\frac12MR^2$ & $\frac23MR^2$ & $MR^2$\\\bottomrule\end{tabular}\par\smallskip\raggedright The closer the mass is to the axis, the smaller the fraction. The number in front is never more than 1 for an axis through the center.}
+\wx{(Exam style) A rod is heavier at one end. Would you rather swing it from the heavy end or from the light end? Which is easier to start?}{
+Hold it at the heavy end. & Then most of the mass is near the axis.\\
+$I$ is smaller. & $r$ is squared, so distance matters more than mass.\\
+It is easier to start and to stop. & That is why a bat is easier to swing if you hold it higher.}
+
+\world{Figure skating, Canada}{sports-medal}{A model of a skater is a 50~kg cylinder of radius 0.15~m with two 4.0~kg arms. Each arm acts as a point mass at 0.60~m (arms out) or 0.15~m (arms in). Find $I$ for both.}{Out: $\frac12(50)(0.15)^2+2(4.0)(0.36)=3.44$ kg\,m\textsuperscript{2}. In: $0.56+0.18=0.74$ kg\,m\textsuperscript{2}.}
+%! 3.44 ~ .5625+2.88; 0.74 ~ .5625+.18
+\storynote{Leonhard Euler introduced the \emph{moment of inertia} in his book on rigid bodies in 1765. The parallel axis theorem is often named after Jakob Steiner of Switzerland.}{Flywheels store energy in heavy rims, with the mass as far out as possible.}
+
+\begin{practice}
+\pr{A 0.50~kg ball moves in a circle of radius 2.0~m. Find $I$.}{2.0~kg\,m\textsuperscript{2}}
+\pr{Four 1.0~kg masses are at the corners of a square with side 2.0~m. Find $I$ about the center (axis out of the page).}{8.0~kg\,m\textsuperscript{2}}
+\prx{Find $I$ of those masses about one side of the square.}{8.0~kg\,m\textsuperscript{2}}
+\pr{Find $I$ of a 6.0~kg rod, 2.0~m long, about its center.}{2.0~kg\,m\textsuperscript{2}}
+\prx{Find it about one end.}{8.0~kg\,m\textsuperscript{2}}
+\pr{Find $I$ of an 8.0~kg disk of radius 0.50~m about its axis.}{1.0~kg\,m\textsuperscript{2}}
+\pr{Find $I$ of a 5.0~kg solid sphere of radius 0.10~m.}{0.020~kg\,m\textsuperscript{2}}
+\pr{$I\inb{cm}=3.0$ kg\,m\textsuperscript{2} and $M=2.0$ kg. Find $I$ about a parallel axis 1.5~m away.}{7.5~kg\,m\textsuperscript{2}}
+\pr{Find $I$ of a uniform rod about a point $\frac L4$ from one end.}{$\frac{7}{48}ML^2$}
+\pr{A rod has $\lambda=cx^2$ from $x=0$ to $L$. Find $I$ about $x=0$ in terms of $M$ and $L$.}{$\frac35ML^2$}
+\pr{Find $I$ of a hoop about a point on its edge (axis parallel to its own axis).}{$2MR^2$}
+%! 2.0 ~ 2; 8.0 ~ 4*2; 8.0 ~ 2*4; 2.0 ~ 6*4/12; 8.0 ~ 6*4/3; 1.0 ~ .5*8*.25; 0.020 ~ .4*5*.01; 7.5 ~ 3+4.5; assert Rational(1,12)+Rational(1,16)==Rational(7,48); x=symbols('x'); assert integrate(x**4,(x,0,1))/integrate(x**2,(x,0,1))==Rational(3,5)
+\pr{The rotational inertia of an object depends on \opts{the torque on it}{its mass, its shape and the axis}{only its mass}{its angular velocity}}{B}
+\pr{A rod turns about its end, not about its center. $I$ is \opts{3 times as great}{2 times as great}{the same}{4 times as great}}{D. $\frac13$ against $\frac1{12}$.}
+\pr{A disk's radius doubles with the same mass. $I$ becomes \opts{4 times as great}{2 times as great}{16 times as great}{8 times as great}}{A}
+\pr{A disk's radius doubles with the same thickness and material. $I$ becomes \opts{8 times as great}{2 times as great}{16 times as great}{4 times as great}}{C. $M$ is 4 times as great too.}
+\pr{Among parallel axes, $I$ is least for the axis through \opts{any point}{the edge}{the end}{the center of mass}}{D}
+\pr{For thin rings in a disk, $dm$ is \opts{$\frac{M}{\pi R^2}\,dr$}{$\frac{2M}{R}r^2\,dr$}{$\frac{2M}{R^2}r\,dr$}{$\frac{M}{R}\,dr$}}{C}
+\pr{A hoop and a disk have the same $M$ and $R$. The same torque acts on both. The hoop gets \opts{half the angular acceleration}{one fourth of the angular acceleration}{twice the angular acceleration}{the same angular acceleration}}{A}
+\pr{You know $I$ about the end of a uniform rod: $I_e$. About a point a distance $L$ past the end it is \opts{$2I_e$}{$7I_e$}{$I_e+ML^2$}{$4I_e$}}{B. $\frac1{12}+\frac94=\frac73$. Use $I\inb{cm}$, not $I_e$, in the theorem.}
+%! assert Rational(1,12)+Rational(9,4)==Rational(7,3)
+\pr{The kind of quantity $I$ is: \opts{a scalar that is never negative}{a vector along the axis}{a scalar that may be negative}{a vector toward the center}}{A}
+\end{practice}

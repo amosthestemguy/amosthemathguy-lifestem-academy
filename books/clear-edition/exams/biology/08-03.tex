@@ -1,0 +1,90 @@
+\input{exams/biology/bio}
+\topic{8.3}{The Nervous System}
+
+\begin{definitions}
+\defn{Neuron}{A nerve cell. It carries signals.}{}
+\defn{Resting potential}{The voltage across the membrane of a neuron at rest, about $-70$ mV inside.}{}
+\defn{Action potential}{A quick change of voltage that runs along the axon.}{}
+\defn{Synapse}{The place where one neuron meets the next cell.}{}
+\defn{Neurotransmitter}{A chemical that crosses the synapse.}{}
+\end{definitions}
+
+\key{At rest: \ce{Na+} high outside, \ce{K+} high inside. Signal: \ce{Na+} rushes in, and the voltage rises. Then \ce{K+} goes out, and it falls. The pump puts the ions back.}
+
+\skill{The neuron}
+\pic{\begin{tikzpicture}[scale=.92]
+\foreach \a/\r in {100/1.15,135/1.3,170/1.2,205/1.3,245/1.15}{\draw[line width=2.4pt,orange!75](0,0)--(\a:\r);\draw[line width=1.4pt,orange!75](\a:\r*.75)--(\a+22:\r*1.12)(\a:\r*.75)--(\a-20:\r*1.12);}
+\draw[thick,navy,fill=orange!30](0,0)circle(.6);\draw[thick,navy,fill=c3!45](0,0)circle(.2);\draw[line width=3pt,orange!75](.58,0)--(7,0);\foreach \x in {1.2,2.55,3.9,5.25}\draw[thick,navy,fill=c7!40,rounded corners=4pt](\x,-.24)rectangle(\x+1.1,.24);\foreach \y in {-.7,-.25,.25,.7}{\draw[line width=1.6pt,orange!75](7,0)--(7.8,\y);\fill[orange](7.85,\y)circle(.1);}
+\draw[ar](2.7,1.05)--node[above,lb]{the signal goes this way}(5.4,1.05);\node[lb](a) at (-2.6,.9){dendrites:\\take signals in};\draw[ld](a)--(-1.1,.5);\node[lb](b) at (-.2,-1.65){cell body};\draw[ld](b)--(-.05,-.62);\node[lb](c) at (2.4,-.95){myelin sheath};\draw[ld](c)--(3,-.26);\node[lb](d) at (4.9,-.95){gap (node)};\draw[ld](d)--(5.1,-.05);\node[lb](e) at (6.6,-1){axon};\draw[ld](e)--(6.65,-.06);\node[lb](f) at (8.5,-1.1){axon ends};\draw[ld](f)--(7.95,-.72);\end{tikzpicture}}
+\bx{Follow a signal through this neuron.}{
+Dendrites $\to$ cell body $\to$ axon $\to$ axon ends & Always this way\\
+Myelin wraps the axon. & It is like the cover on a wire.\\
+The signal jumps from gap to gap. & So it is much faster: up to about 100 meters a second.}
+\bx{In multiple sclerosis the body's own defense harms myelin. What happens to the signals?}{
+They go slower or get lost. & Muscles become weak, and sight or feeling can change.}
+
+\skill{The action potential}
+\bfig[.48]{Explain the graph.}{
+Rest: $-70$ mV & The \ce{Na+}/\ce{K+} pump: 3 \ce{Na+} out, 2 \ce{K+} in\\
+Threshold: about $-55$ mV & Below this nothing happens.\\
+Rise: \ce{Na+} channels open. & \ce{Na+} rushes in, down its gradient.\\
+Fall: \ce{K+} channels open. & \ce{K+} rushes out.\\
+A dip, then rest again & It cannot fire again for a moment. So the signal goes one way.}{\begin{tikzpicture}\begin{axis}[bio,width=6.8cm,height=5.2cm,xmin=0,xmax=5,ymin=-95,ymax=50,xlabel={time (ms)},ylabel={mV},xtick={0,1,2,3,4,5},ytick={-70,-55,0,40},clip=false]\addplot[very thick,orange,smooth,tension=.45]coordinates{(0,-70)(.7,-70)(1,-55)(1.25,0)(1.5,38)(1.8,5)(2.1,-50)(2.5,-82)(3.1,-76)(3.8,-70)(5,-70)};\addplot[dashed,navy]coordinates{(0,-55)(5,-55)};\node[lb,anchor=west] at (axis cs:3.1,-47){threshold};\node[lb,anchor=east] at (axis cs:1.15,10){\ce{Na+} in};\node[lb,anchor=west] at (axis cs:1.85,10){\ce{K+} out};\end{axis}\end{tikzpicture}}
+\bx{A loud sound and a soft sound: are the action potentials of the ear's nerve different in size?}{
+No. An action potential is all or none. & It is the same size each time.\\
+A strong signal gives \emph{more} of them each second. & More neurons also join in.}
+
+\skill{The synapse}
+\bfig[.44]{How does the signal cross?}{
+1. The signal reaches the axon end. & \ce{Ca^2+} channels open.\\
+2. Vesicles join the membrane. & Exocytosis lets the chemical out.\\
+3. It crosses the gap and fits receptors. & Ion channels open in the next cell.\\
+4. It is broken down or taken back. & So the signal stops.}{\begin{tikzpicture}[scale=.85]
+\draw[thick,navy,fill=orange!22](1.3,3.3)--(1.3,2.7)..controls(.2,2.6)and(0,1.6)..(.3,1.3)--(3.3,1.3)..controls(3.6,1.6)and(3.4,2.6)..(2.3,2.7)--(2.3,3.3);\foreach \x/\y in {1/2.1,1.8/2.3,2.6/2.05}{\draw[thick,c4,fill=white](\x,\y)circle(.24);\foreach \a in {0,120,240}\fill[c4](\x,\y)+(\a:.1)circle(.045);}
+\draw[thick,c4](1.45,1.3)arc(200:-20:.24);\foreach \x/\y in {1.5/1.1,1.75/.95,1.95/1.12,1.2/.88,2.4/.9}\fill[c4](\x,\y)circle(.05);\draw[thick,navy,fill=c2!15](0,.5)--(3.6,.5)--(3.6,-.3)--(0,-.3)--cycle;\foreach \x in {.8,1.7,2.6}\draw[thick,navy,fill=c3!50](\x-.15,.35)--(\x-.15,.68)--(\x-.05,.55)--(\x+.05,.55)--(\x+.15,.68)--(\x+.15,.35)--cycle;
+\node[lb,right](a) at (3.8,2.3){vesicle};\draw[ld](a)--(2.85,2.1);\node[lb,right](b) at (3.8,.95){gap};\draw[ld](b)--(2.5,.95);\node[lb,right](c) at (3.8,.45){receptor};\draw[ld](c)--(2.76,.52);\node[lb] at (1.8,.02){next cell};\end{tikzpicture}}
+\bx{Some insect poisons block the enzyme that breaks down acetylcholine. What happens to the muscles?}{
+Acetylcholine stays in the synapse. & The receptors keep working.\\
+The muscles stay contracted. & The insect cannot breathe.}
+
+\skill{The whole system}
+\bx{Name the part: (a)~thinking, (b)~balance, (c)~breathing and heartbeat, (d)~hunger, heat and hormones.}{
+(a) Cerebrum & The large, folded part\\
+(b) Cerebellum & At the lower back\\
+(c) Medulla & In the brain stem\\
+(d) Hypothalamus & It also controls the pituitary gland.}
+\bx{You touch a hot pot and pull back before you feel pain. Trace the reflex.}{
+Skin $\to$ sensory neuron $\to$ spinal cord & \\
+Interneuron $\to$ motor neuron $\to$ muscle & The brain is told after. A reflex takes a short path, so it is fast.}
+\bx{A dog chases you. Which nerves act? And after you are safe?}{
+Sympathetic: heart faster, pupils wider, digestion slower & ``Fight or flight''\\
+Parasympathetic: heart slower, digestion faster & ``Rest and digest''. Both work without your thinking.}
+\bx{(Exam style) A signal goes from the toe to the spinal cord, 1.2 m, at 60 m/s. How long does it take? In a nerve without myelin it goes 2 m/s. How long then?}{
+$1.2\div60=0.02$ s & Time is distance divided by speed.\\
+$1.2\div2=0.6$ s & 30 times longer}
+
+\world{Montreal, Canada}{brain}{A driver sees a ball on the road. The time from eye to foot is 0.75 second. The car moves 14 meters a second. How far does it go before the brake is touched?}{$14\times0.75=10.5$ meters.}
+\storynote{In 1921 Otto Loewi, in Austria, slowed one frog heart by its nerve. He put the fluid from around it on a second heart. That heart slowed too. So nerves use chemicals.}{Doctors use drugs that act at synapses to treat pain and low mood.}
+
+\begin{practice}
+\pr{Which part of a neuron takes signals in?}{the dendrites}
+\pr{Which part carries the signal away from the cell body?}{the axon}
+\pr{Which ion rushes in when an action potential begins?}{\ce{Na+}}
+\pr{Which ion goes out as the voltage falls?}{\ce{K+}}
+\pr{What is the usual resting potential of a neuron?}{about $-70$ mV}
+\pr{What fatty cover makes signals faster?}{myelin}
+\pr{What do we call the gap where two neurons meet?}{a synapse}
+\pr{Which part of the brain controls balance?}{the cerebellum}
+\pr{Which part of the brain controls breathing?}{the medulla}
+\pr{A signal goes 0.9 m in 0.01 s. Find its speed.}{90 m/s}
+\pr{Name the two parts of the central nervous system.}{the brain and spinal cord}
+\pr{Does the sympathetic system speed up or slow the heart?}{speed up}
+\pr{A poison blocks \ce{Na+} channels. The neuron will \opts{fire without stopping}{not fire}{fire backward}{make more myelin}}{B}
+\pr{A stimulus raises a neuron from $-70$ to $-60$ mV. The threshold is $-55$. The neuron \opts{does not fire}{fires a half-size signal}{fires fully}{fires twice}}{A}
+\pr{Neurotransmitters leave the axon end by \opts{mitosis}{osmosis}{endocytosis}{exocytosis}}{D}
+\pr{Without ATP, a neuron would in time lose \opts{its DNA}{its dendrites}{its \ce{Na+} and \ce{K+} gradients}{its myelin at once}}{C. The pump needs ATP.}
+\pr{In a knee-jerk reflex the signal does not wait for the \opts{sensory neuron}{spinal cord}{motor neuron}{brain}}{D}
+\pr{Which happens during ``rest and digest''? \opts{The pupils widen.}{Epinephrine rises.}{The heart slows.}{Digestion stops.}}{C}
+\pr{A stronger touch is told to the brain by \opts{faster ions}{more action potentials each second}{a longer axon}{larger action potentials}}{B}
+\pr{A signal crosses a synapse in only one direction because \opts{vesicles are on one side and receptors on the other}{the gap is filled with myelin}{axons have no membrane}{ions are positive}}{A}
+\end{practice}

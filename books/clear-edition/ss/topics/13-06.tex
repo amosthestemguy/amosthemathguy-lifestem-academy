@@ -1,0 +1,113 @@
+\input{ss/figs-11-13.tex}\topic{13.6}{Maximum and Minimum Problems}
+
+\begin{definitions}
+\defn{Function}{``An equation, rule, or law that assigns to each input (independent value) exactly one output (dependent value).''}{Archimedes Standards}
+\defn{Constraint}{A fact that ties the variables together, such as ``80 m of fence''.}{}
+\end{definitions}
+
+\key{1. Name the unknown $x$. Write the quantity you want as a formula in $x$ \textbf{only}.\\
+2. Differentiate and solve $=0$. \quad 3. Check: maximum or minimum? \quad 4. Answer the question that was asked.}
+
+\skill{Numbers}
+\ex{Two numbers add up to 20. Find the greatest product they can have.}{
+\text{Numbers }x\text{ and }20-x & The constraint removes the second unknown.\\
+P=x(20-x)=20x-x^2 & The quantity we want, in $x$ only\\
+\fr{dP}{dx}=20-2x=0,\quad x=10 & Stationary point\\
+\fr{d^2P}{dx^2}=-2 & Negative: maximum\\
+P=10\times 10=100 & The question asks for the product.}
+\ex{Two positive numbers have product 36. Find the least sum they can have.}{
+S=x+\fr{36}{x} & Numbers $x$ and $\frac{36}{x}$\\
+\fr{dS}{dx}=1-\fr{36}{x^2}=0 & $36x^{-1}$ gives $-36x^{-2}$.\\
+x^2=36,\quad x=6 & The number is positive.\\
+\fr{d^2S}{dx^2}=\fr{72}{x^3} & Positive at $x=6$: minimum\\
+S=6+6=12 & }
+
+\ex{Two positive numbers have the sum 12. Find them if the first times the square of the second is as large as possible.}{
+P=(12-x)x^2=12x^2-x^3 & Let the second number be $x$.\\
+24x-3x^2=3x(8-x)=0 & $x=0$ or $x=8$\\
+\fr{d^2P}{dx^2}=24-6x & $24$ at $x=0$ and $-24$ at $x=8$: maximum at 8\\
+\text{The numbers are 4 and 8} & }
+
+\skill{Fences and rectangles}
+\exfig{A farmer has 80 m of fence for a rectangular pen. One side is a wall and needs no fence. Find the greatest area.}{
+80-2x & Side along the wall\\
+A=x(80-2x) & \\
+A=80x-2x^2 & \\
+\fr{dA}{dx}=80-4x=0 & \\
+x=20 & $\frac{d^2A}{dx^2}=-4$: maximum\\
+20\times 40=800\text{ m}^2 & The other side is $80-40=40$ m.}{\begin{tikzpicture}[scale=.05,font=\scriptsize]\fill[side!40](-6,20)rectangle(46,23);\filldraw[fill=tint,draw=zca,very thick](0,20)--(0,0)--(40,0)--(40,20);\draw[navy](0,20)--(40,20);\node at(20,26.5){wall};\node[left]at(0,10){$x$};\node[right]at(40,10){$x$};\node[below]at(20,0){$80-2x$};\end{tikzpicture}}
+\ex{A rectangle has perimeter 48 cm. Find the sides that give the greatest area.}{
+2x+2y=48,\quad y=24-x & Constraint\\
+A=24x-x^2 & \\
+24-2x=0,\quad x=12,\ y=12 & $\frac{d^2A}{dx^2}=-2$: maximum\\
+\text{A square of side 12 cm} & }
+\ex{A rectangular garden must have area 200 m$^2$. One side is a wall. Find the least length of fence.}{
+xy=200,\quad y=\fr{200}{x} & $y$ is along the wall.\\
+L=2x+\fr{200}{x} & Two sides $x$ and one side $y$\\
+2-\fr{200}{x^2}=0,\quad x=10 & $x^2=100$\\
+\fr{d^2L}{dx^2}=\fr{400}{x^3} & Positive: minimum\\
+L=20+20=40\text{ m} & }
+
+\skill{Boxes and tins}
+\exfig{Equal squares of side $x$ cm are cut from the corners of a 12 cm by 12 cm card. The sides are folded up to make an open box. Find the greatest volume.}{
+V=x(12-2x)^2 & Height $x$, base side $12-2x$\\
+=144x-48x^2+4x^3 & Expand.\\
+144-96x+12x^2=0 & $\frac{dV}{dx}=0$\\
+(x-2)(x-6)=0 & Divide by 12.\\
+x=2 & $x=6$ leaves no base.\\
+\fr{d^2V}{dx^2}=24x-96 & $-48$ at $x=2$: maximum\\
+V=2\times 8^2=128\text{ cm}^3 & }{\begin{tikzpicture}[scale=.21,font=\scriptsize]\filldraw[fill=tint,draw=navy,thick](0,0)rectangle(12,12);\foreach\x/\y in{0/0,10/0,0/10,10/10}\filldraw[fill=zca!30,draw=zca](\x,\y)rectangle++(2,2);\draw[dashed,navy](2,2)rectangle(10,10);\node[below]at(1,0){$x$};\node[below]at(6,0){$12-2x$};\node[below]at(11,0){$x$};\end{tikzpicture}}
+\ex{An open box has a square base of side $x$ cm and volume 32 cm$^3$. Find the least area of card needed.}{
+x^2h=32,\quad h=\fr{32}{x^2} & Constraint\\
+S=x^2+4xh=x^2+\fr{128}{x} & One base and four sides\\
+2x-\fr{128}{x^2}=0,\quad x^3=64,\ x=4 & \\
+\fr{d^2S}{dx^2}=2+\fr{256}{x^3} & Positive: minimum\\
+S=16+32=48\text{ cm}^2 & }
+\exfig{A closed cylinder must hold $54\pi$ cm$^3$. Find the radius and height that use the least metal.}{
+\pi r^2h=54\pi & Constraint\\
+h=\fr{54}{r^2} & \\
+S=2\pi r^2+2\pi rh & Two ends and the side\\
+=2\pi r^2+\fr{108\pi}{r} & \\
+4\pi r-\fr{108\pi}{r^2}=0 & $\frac{dS}{dr}=0$\\
+r^3=27,\ r=3 & \\
+h=\fr{54}{9}=6 & The best tin is as tall as it is wide.\\
+r=3\text{ cm},\ h=6\text{ cm} & $\frac{d^2S}{dr^2}=4\pi+\frac{216\pi}{r^3}$: minimum}{\begin{tikzpicture}[scale=.33,font=\scriptsize]\draw[navy,thick,fill=tint](-3,0)--(-3,6)arc(180:0:3 and .8)--(3,0)arc(0:-180:3 and .8);\draw[navy,thick](0,6)ellipse(3 and .8);\draw[navy,dashed](3,0)arc(0:180:3 and .8);\draw[zca,thick](0,6)--node[above,inner sep=1pt]{$r$}(3,6);\draw[Stealth-Stealth,side](3.7,0)--node[right]{$h$}(3.7,6);\end{tikzpicture}}
+
+\skill{Money}
+\ex{A baker sells $x$ cakes a day. The profit is $P=600x-10x^2-5000$ naira. How many cakes give the greatest profit, and what is it?}{
+600-20x=0,\quad x=30 & $\frac{d^2P}{dx^2}=-20$: maximum\\
+P=18{,}000-9{,}000-5{,}000=\text{\naira}4{,}000 & Put $x=30$.}
+\ex{At \naira500 a shop sells 100 pens a week. Each \naira10 off the price sells 5 more pens. What price brings in the most money?}{
+\text{Price }500-10x,\quad\text{sales }100+5x & $x$ is the number of \naira10 cuts.\\
+R=(500-10x)(100+5x) & Money $=$ price $\times$ number sold\\
+R=50{,}000+1{,}500x-50x^2 & Expand.\\
+1{,}500-100x=0,\quad x=15 & $\frac{d^2R}{dx^2}=-100$: maximum\\
+500-150=\text{\naira}350 & The question asks for the price.}
+\ex{(WAEC style) A wire 40 cm long is bent to form a rectangle of width $x$ cm. (a) Show that the area is $A=20x-x^2$. (b) Find the greatest area.}{
+\text{Length}=\fr{40-2x}{2}=20-x & Half of what is left\\
+A=x(20-x)=20x-x^2 & (a)\\
+20-2x=0,\quad x=10 & $\frac{d^2A}{dx^2}=-2$: maximum\\
+A=200-100=100\text{ cm}^2 & (b)}
+
+\world{Queensland, Australia}{sheaf-of-rice}{A grower gets 60 kg of mangoes from each tree when there are 20 trees in a plot. Each extra tree lowers the yield of every tree by 2 kg. How many trees give the most mangoes?}{With $x$ extra trees: $M=(20+x)(60-2x)=1200+20x-2x^2$. $\frac{dM}{dx}=20-4x=0$ gives $x=5$. Plant 25 trees: $25\times 50=1250$ kg.}
+\storynote{An old legend tells of Queen Dido, who came to the coast of North Africa. She could have as much land as an ox hide would enclose. She cut the hide into a long thin strip and used the shore as one side. Her best shape is a half circle.}{Drink companies choose the shape of a can, and delivery firms choose routes, to use the least metal, fuel and time.}
+
+\begin{practice}
+\pr{Two numbers add up to 14. Find their greatest product.}{49}
+\pr{Two positive numbers have product 25. Find their least sum.}{10}
+\pr{Two numbers add up to 12. Find the least value of the sum of their squares.}{72}
+\pr{A rectangle has perimeter 36 cm. Find its greatest area.}{81 cm$^2$}
+\pr{A pen has a wall on one side and 60 m of fence for the other three. Find its greatest area.}{450 m$^2$}
+\pr{A garden has a wall on one side and area 98 m$^2$. Find the least length of fence for the other three sides.}{28 m}
+\pr{A rectangle has area 64 cm$^2$. Find its least perimeter.}{32 cm}
+\pr{Squares of side $x$ cm are cut from the corners of an 18 cm by 18 cm card to make an open box. Find $x$ for the greatest volume, and that volume.}{3 cm; 432 cm$^3$}
+\pr{An open box has a square base and volume 108 cm$^3$. Find the least area of card needed.}{108 cm$^2$}
+\pr{A closed box has a square base and volume 125 cm$^3$. Find its least surface area.}{150 cm$^2$}
+\pr{A closed cylinder holds $16\pi$ cm$^3$. Find the radius and height that use the least metal.}{$r=2$ cm, $h=4$ cm}
+\pr{The profit from $x$ chairs is $P=900x-15x^2$ naira. Find the greatest profit.}{\naira13,500}
+\pr{The cost of a trip at $v$ km/h is $C=2v+\dfrac{7200}{v}$ naira per km. Find the speed that costs the least.}{60 km/h}
+\pr{A ball's height is $h=2+12t-3t^2$ metres. Find its greatest height.}{14 m}
+\pr{At \naira200 a stall sells 40 pies a day. Each \naira10 off the price sells 4 more. What price brings in the most money?}{\naira150}
+\pr{(WAEC style) The sides of a rectangle are $x$ cm and $(30-2x)$ cm. Find (a) the value of $x$ that makes the area greatest, (b) the greatest area.}{(a) 7.5 (b) 112.5 cm$^2$}
+\pr{(JAMB style) The sum of two numbers is 10. The greatest value of their product is \opts{10}{20}{25}{100}}{C, 25}
+\end{practice}

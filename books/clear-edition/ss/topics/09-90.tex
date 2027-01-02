@@ -1,0 +1,69 @@
+\topic{}{Going Further: Further Mathematics}
+
+\begin{definitions}
+\defn{Unit vectors $\mathbf{i},\mathbf{j},\mathbf{k}$}{Vectors of length 1 along the $x$-, $y$- and $z$-directions. $3\mathbf{i}+4\mathbf{j}$ is the same as $\begin{pmatrix}3\\4\end{pmatrix}$.}{}
+\defn{Scalar product}{$\mathbf{a}\cdot\mathbf{b}=x_1x_2+y_1y_2=|\mathbf{a}||\mathbf{b}|\cos\theta$, where $\theta$ is the angle between the vectors. The answer is a number. It is also called the dot product.}{}
+\defn{Vector product}{$\mathbf{a}\times\mathbf{b}$ is a vector perpendicular to both $\mathbf{a}$ and $\mathbf{b}$. Its length is $|\mathbf{a}||\mathbf{b}|\sin\theta$. It is also called the cross product.}{}
+\defn{Equilibrium}{A body is in equilibrium when the forces on it add up to zero, so it stays at rest.}{}
+\end{definitions}
+
+\skill{The scalar product}
+\key{Two vectors are perpendicular when $\mathbf{a}\cdot\mathbf{b}=0$. The point that divides $AB$ in the ratio $m:n$ has position vector $\dfrac{n\mathbf{a}+m\mathbf{b}}{m+n}$.}
+\exfig{Find the angle between $\mathbf{a}=2\mathbf{i}+\mathbf{j}$ and $\mathbf{b}=\mathbf{i}+3\mathbf{j}$.}{
+\mathbf{a}\cdot\mathbf{b}=2(1)+1(3)=5 & Multiply matching components. Add.\\
+|\mathbf{a}|=\sqrt5,\ |\mathbf{b}|=\sqrt{10} & Find both lengths.\\
+\rule[-12pt]{0pt}{30pt}\cos\theta=\dfrac{5}{\sqrt5\sqrt{10}}=\dfrac1{\sqrt2} & $\sqrt5\sqrt{10}=\sqrt{50}=5\sqrt2$\\
+\theta=45^\circ & Inverse cosine}{\begin{tikzpicture}[font=\small,scale=.95]
+\coordinate(O)at(0,0);\coordinate(A)at(2,1);\coordinate(B)at(1,3);\draw[navy,thick,-Stealth](O)--(A)node[right]{$\mathbf{a}$};\draw[navy,thick,-Stealth](O)--(B)node[above]{$\mathbf{b}$};\draw pic["$\theta$",draw=orange,thick,angle radius=15pt,angle eccentricity=1.5,font=\small]{angle=A--O--B};\end{tikzpicture}}
+\ex{Find $k$ if $4\mathbf{i}+k\mathbf{j}$ is perpendicular to $3\mathbf{i}-6\mathbf{j}$.}{
+4(3)+k(-6)=0 & Perpendicular: the scalar product is 0.\\
+12-6k=0,\quad k=2 & Solve.}
+\ex{$A$ is $(1,2)$ and $B$ is $(6,12)$. Find the point $P$ that divides $AB$ in the ratio $2:3$.}{
+\rule[-12pt]{0pt}{30pt}\dfrac{3\mathbf{a}+2\mathbf{b}}{5} & $m=2$ goes with $\mathbf{b}$ and $n=3$ goes with $\mathbf{a}$.\\
+\rule[-17pt]{0pt}{41pt}=\frac15\begin{pmatrix}3+12\\6+24\end{pmatrix}=\begin{pmatrix}3\\6\end{pmatrix} & $P$ is $(3,6)$, nearer to $A$.}
+
+\skill{The vector product}
+\key{$\mathbf{a}\times\mathbf{b}=(a_2b_3-a_3b_2)\mathbf{i}-(a_1b_3-a_3b_1)\mathbf{j}+(a_1b_2-a_2b_1)\mathbf{k}$. Area of the parallelogram on $\mathbf{a}$ and $\mathbf{b}$ $=|\mathbf{a}\times\mathbf{b}|$. The triangle has half of that area.}
+\ex{Find $\mathbf{a}\times\mathbf{b}$ if $\mathbf{a}=2\mathbf{i}+\mathbf{j}+3\mathbf{k}$ and $\mathbf{b}=\mathbf{i}+4\mathbf{j}+2\mathbf{k}$.}{
+\mathbf{i}:\ 1(2)-3(4)=-10 & Cover the first components.\\
+\mathbf{j}:\ -[2(2)-3(1)]=-1 & Cover the second ones. This term has a minus sign in front.\\
+\mathbf{k}:\ 2(4)-1(1)=7 & Cover the third ones.\\
+-10\mathbf{i}-\mathbf{j}+7\mathbf{k} & Check: $\mathbf{a}\cdot(\mathbf{a}\times\mathbf{b})=-20-1+21=0$}
+\exfig{Find the area of the parallelogram on $\mathbf{a}=3\mathbf{i}+\mathbf{j}$ and $\mathbf{b}=\mathbf{i}+2\mathbf{j}$.}{
+\mathbf{a}\times\mathbf{b}=(3\times 2-1\times 1)\mathbf{k} & Both third components are 0. Only $\mathbf{k}$ is left.\\
+=5\mathbf{k} & \\
+\text{5 square units} & The length of $5\mathbf{k}$ is 5.}{\begin{tikzpicture}[font=\small,scale=.85]
+\fill[navy,fill opacity=.1](0,0)--(3,1)--(4,3)--(1,2)--cycle;\draw[navy,dashed](3,1)--(4,3)--(1,2);\draw[navy,thick,-Stealth](0,0)--(3,1);\draw[navy,thick,-Stealth](0,0)--(1,2);\node[below] at (1.6,.4){$\mathbf{a}$};\node[left] at (.45,1.1){$\mathbf{b}$};\end{tikzpicture}}
+\ex{Find the area of the triangle with corners $P(1,0,0)$, $Q(0,2,0)$ and $R(0,0,2)$.}{
+\overrightarrow{PQ}=-\mathbf{i}+2\mathbf{j},\ \overrightarrow{PR}=-\mathbf{i}+2\mathbf{k} & End minus start\\
+\overrightarrow{PQ}\times\overrightarrow{PR}=4\mathbf{i}+2\mathbf{j}+2\mathbf{k} & Use the formula.\\
+\rule[-12pt]{0pt}{30pt}\frac12\sqrt{16+4+4}=\frac12\sqrt{24}=\sqrt6 & Half of the length\\
+\approx 2.45\text{ square units} & }
+
+\skill{Statics: forces in equilibrium}
+\key{In equilibrium the horizontal forces balance and the vertical forces balance. Lami's theorem, for three forces: $\dfrac{P}{\sin\alpha}=\dfrac{Q}{\sin\beta}=\dfrac{R}{\sin\gamma}$. Each angle is the one between the \emph{other two} forces.}
+\exfig{A 4 kg mass hangs from two strings that make $30^\circ$ and $60^\circ$ with the horizontal. Take $g=10$ m/s$^2$. Find the tensions.}{
+W=4\times 10=40\text{ N} & Weight = mass $\times g$\\
+\rule[-12pt]{0pt}{30pt}\dfrac{T_1}{\sin 150^\circ}=\dfrac{40}{\sin 90^\circ} & $T_2$ and $W$ make $90^\circ+60^\circ$. $T_1$ and $T_2$ make $90^\circ$.\\
+T_1=40\times 0.5=20\text{ N} & $\sin 150^\circ=0.5$\\
+T_2=40\sin 120^\circ\approx 34.6\text{ N} & $T_1$ and $W$ make $90^\circ+30^\circ$.}{\begin{tikzpicture}[font=\small,scale=1]
+\coordinate(O)at(0,0);\coordinate(A)at(-2.6,1.5);\coordinate(B)at(.866,1.5);\coordinate(W)at(0,-1.4);\draw[thick](-3.1,1.5)--(1.4,1.5);\draw[navy,thick](O)--(A)(O)--(B);\draw[orange,thick,-Stealth](O)--(W)node[right]{40 N};\draw pic["$30^\circ$",draw=orange,thick,angle radius=20pt,angle eccentricity=1.85,font=\small]{angle=O--A--B};\draw pic["$60^\circ$",draw=orange,thick,angle radius=11pt,angle eccentricity=2.2,font=\small]{angle=A--B--O};\fill(O)circle[radius=2pt];\node[below] at (-1.4,.65){$T_1$};\node[right] at (.5,.7){$T_2$};\end{tikzpicture}}
+\exfig{A box of weight 50 N rests on a smooth slope of $30^\circ$. A force $P$ up the slope holds it. Find $P$ and the reaction $R$.}{
+P=50\sin 30^\circ & Balance the forces along the slope.\\
+=25\text{ N} & \\
+R=50\cos 30^\circ & Balance the forces at right angles to the slope.\\
+\approx 43.3\text{ N} & }{\begin{tikzpicture}[font=\small,scale=1]
+\coordinate(A)at(0,0);\coordinate(B)at(4.33,0);\coordinate(C)at(4.33,2.5);\draw[thick](B)--(A)--(C)--cycle;\draw pic["$30^\circ$",draw=orange,thick,angle radius=20pt,angle eccentricity=1.9,font=\small]{angle=B--A--C};
+\begin{scope}[shift={(2.6,1.5)},rotate=30]\draw[navy,thick,fill=navy!10](-.35,0)rectangle(.35,.5);\draw[orange,thick,-Stealth](.35,.25)--(1.35,.25)node[above=2pt,text=black]{$P$};\draw[orange,thick,-Stealth](0,.5)--(0,1.4)node[left=1pt,text=black]{$R$};\coordinate(G)at(0,.25);\end{scope}
+\draw[orange,thick,-Stealth](G)--($(G)+(0,-1.45)$);\node[right] at (2.5,.55){50 N};\end{tikzpicture}}
+
+\begin{practice}
+\pr{Find the angle between $5\mathbf{i}+12\mathbf{j}$ and $4\mathbf{i}-3\mathbf{j}$, to 1 decimal place.}{$104.3^\circ$}
+\pr{Find $k$ if $6\mathbf{i}-2\mathbf{j}$ is perpendicular to $k\mathbf{i}+9\mathbf{j}$.}{$k=3$}
+\pr{Find the point that divides $A(-1,4)$, $B(9,-1)$ in the ratio $3:2$.}{$(5,1)$}
+\pr{Find $(\mathbf{i}+2\mathbf{j}-\mathbf{k})\times(3\mathbf{i}+2\mathbf{k})$.}{$4\mathbf{i}-5\mathbf{j}-6\mathbf{k}$}
+\pr{Find the area of the triangle with sides $4\mathbf{i}+\mathbf{j}$ and $2\mathbf{i}+5\mathbf{j}$ from one corner.}{9 square units}
+\pr{Forces of 7 N west and 24 N south act at a point. Find the size of the resultant.}{25 N}
+\pr{A box of weight 80 N rests on a smooth slope of $30^\circ$, held by a force $P$ up the slope. Find $P$ and the reaction, to 1 decimal place.}{$P=40$ N, reaction 69.3 N}
+\pr{A lamp of weight 50 N hangs from two wires. Each wire makes $45^\circ$ with the horizontal. Find the tension, to 1 decimal place.}{35.4 N}
+\end{practice}

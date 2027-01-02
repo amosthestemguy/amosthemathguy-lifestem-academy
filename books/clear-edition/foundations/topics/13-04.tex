@@ -1,0 +1,97 @@
+\topic{13.4}{Angles of Elevation and Depression}
+
+\begin{definitions}
+\defn{Horizontal}{Flat and level, like still water.}{}
+\defn{Angle of elevation}{The angle from the horizontal \textbf{up} to what you see.}{}
+\defn{Angle of depression}{The angle from the horizontal \textbf{down} to what you see.}{}
+\end{definitions}
+
+\begin{center}\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[side,dashed] (0,0)--(4.2,0) node[midway,below]{horizontal};\draw[navy,very thick] (4.2,0)--(4.2,2.624);\draw[orange,thick,-Stealth] (0,0)--(4.2,2.624) node[midway,sloped,above,font=\footnotesize]{line of sight};\draw[orange,thick](0:.8) arc[start angle=0,end angle=32,radius=.8];\node[anchor=west,font=\footnotesize,inner sep=0] at (16:.95){angle of elevation};\fill[navy] (0,0) circle(1.6pt);\end{tikzpicture}\qquad \begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[side,dashed] (0,2.5)--(4.4,2.5) node[midway,above]{horizontal};\draw[navy,very thick] (0,0)--(0,2.5);\draw[navy] (0,0)--(4.4,0);\draw[orange,thick,-Stealth] (0,2.5)--(4.001,0) node[pos=.6,sloped,below,font=\footnotesize]{line of sight};\begin{scope}[shift={(0,2.5)}]\draw[orange,thick](0:.8) arc[start angle=0,end angle=-32,radius=.8];\node[anchor=west,font=\footnotesize,inner sep=0] at (-15:.95){angle of depression};\fill[navy] (0,0) circle(1.6pt);\end{scope}\end{tikzpicture}\end{center}
+
+\key{Both angles are measured from the \textbf{horizontal}. Draw the right triangle, mark the angle and label what you know.\par
+\textbf{height} $=$ distance $\cdot\tan(\text{angle})$\qquad \textbf{distance} $=$ height $\div\tan(\text{angle})$\par
+The angle of depression from the top equals the angle of elevation from the bottom. They are alternate angles.}
+
+\skill{Find a height}
+\exfig{From a point 50 m from the foot of a tower, the angle of elevation of the top is $30^\circ$. How high is the tower?}{
+\rule[-12pt]{0pt}{30pt}\tan 30^\circ=\dfrac{h}{50} & Know A, want O: tangent.\\
+h=50\cdot 0.5774 & Use the table in 13.2.\\
+h=28.87 & 28.87 m}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(4.3,0)--(4.3,2.483)--cycle;\draw[navy,thin] (4.1,0)|-(4.3,0.2);
+\draw[orange,thick] (0:0.62) arc[start angle=0,end angle=30,radius=0.62];\node[font=\footnotesize,inner sep=0pt,orange] at (15:1.08) {$30^\circ$};
+\node[below,inner sep=4pt] at (2.15,0) {50 m};\node[right,inner sep=4pt] at (4.3,1.241) {$h$};\end{tikzpicture}}
+\exfig{A kite string is 60 m long and straight. It makes $50^\circ$ with the ground. How high is the kite?}{
+\rule[-12pt]{0pt}{30pt}\sin 50^\circ=\dfrac{h}{60} & The string is the hypotenuse.\\
+h=60\cdot 0.7660 & Multiply by 60.\\
+h=45.96 & 45.96 m}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(2.349,0)--(2.349,2.8)--cycle;\draw[navy,thin] (2.149,0)|-(2.349,0.2);
+\draw[orange,thick] (0:0.5) arc[start angle=0,end angle=50,radius=0.5];\node[font=\footnotesize,inner sep=0pt,orange] at (25:0.86) {$50^\circ$};
+\node[right,inner sep=4pt] at (2.349,1.4) {$h$};\node[inner sep=4pt,anchor=south east] at (1.175,1.4) {60 m};\end{tikzpicture}}
+
+\skill{Find a distance}
+\exfig{From the top of a cliff 80 m high, the angle of depression of a boat is $40^\circ$. How far is the boat from the foot of the cliff?}{
+\text{angle at the boat}=40^\circ & Alternate angles\\
+\rule[-12pt]{0pt}{30pt}\tan 40^\circ=\dfrac{80}{d} & Height over distance\\
+\rule[-12pt]{0pt}{30pt}d=\dfrac{80}{0.8391}\approx 95.34 & 95.34 m}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,very thick] (0,0)--(0,2.2) node[midway,left]{80 m};\draw[navy] (0,0)--(2.972,0);\draw[side,dashed] (0,2.2)--(2.972,2.2);
+\draw[orange,thick] (0,2.2)--(2.622,0);\fill[navy] (2.622,0) circle(1.8pt);\draw[orange,thick] (2.022,0) arc[start angle=180,end angle=140,radius=0.6];\node[orange,font=\footnotesize,inner sep=0] at (1.729,0.325) {$40^\circ$};\node[below] at (1.311,0){$d$};
+\draw[orange,thick] (0.62,2.2) arc[start angle=0,end angle=-40,radius=0.62];\node[orange,font=\footnotesize,inner sep=0] at (0.958,1.851) {$40^\circ$};\end{tikzpicture}}
+
+\skill{Find the angle}
+\exfig{A pole 10 m high has a shadow 10 m long. Find the angle of elevation of the Sun.}{
+\rule[-12pt]{0pt}{30pt}\tan\theta=\dfrac{10}{10}=1 & Pole opposite, shadow adjacent\\
+\theta=45^\circ & $\tan 45\degree=1$}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(2.8,0)--(2.8,2.8)--cycle;\draw[navy,thin] (2.6,0)|-(2.8,0.2);
+\draw[orange,thick] (0:0.62) arc[start angle=0,end angle=45,radius=0.62];\node[font=\footnotesize,inner sep=0pt,orange] at (22.5:0.98) {$\theta$};
+\node[below,inner sep=4pt] at (1.4,0) {10 m};\node[right,inner sep=4pt] at (2.8,1.4) {10 m};\end{tikzpicture}}
+
+\skill{Measure it yourself}
+A \textbf{clinometer} measures angles of elevation. It is a protractor with a small weight on a string. Look at the top of a tree along the straight edge and read the angle. Then add the height of your eyes.
+\exfig{Your eyes are 1.5 m above the ground. You stand 30 m from a tree. The angle of elevation of its top is $45^\circ$. How high is the tree?}{
+h=30\cdot\tan 45^\circ=30 & Height above your eyes\\
+30+1.5=31.5 & Add your eye height.\\
+\text{31.5 m} & The height of the tree}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy] (0,0)--(3.04,0);\draw[navy,very thick] (2.64,0)--(2.64,2.772);\draw[navy,thick] (0,0)--(0,0.132);\draw[side,dashed] (0,0.132)--(2.64,0.132);\draw[orange,thick] (0,0.132)--(2.64,2.772);\begin{scope}[shift={(0,0.132)}]\draw[orange,thick](0:.5) arc[start angle=0,end angle=45,radius=.5];\node[orange,font=\footnotesize,inner sep=0] at (22.5:.88){$45^\circ$};\end{scope}\node[below] at (1.32,0){30 m};\node[left,font=\footnotesize] at (0,0.066){1.5 m};\node[right] at (2.64,1.452){$h$};\end{tikzpicture}}
+\exfig{Find a height with no trigonometry. You stand 50 m from a tower and the angle of elevation is $30^\circ$. Use a scale of 1 cm for 10 m.}{
+50\div 10=5\text{ cm} & Draw the base 5 cm long.\\
+\text{Draw }30^\circ\text{ and }90^\circ. & Use a protractor.\\
+\text{height}\approx 2.9\text{ cm} & Measure with a ruler.\\
+2.9\cdot 10=29 & About 29 m}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(5,0)--(5,2.887)--cycle;\draw[navy,thin](4.8,0)|-(5,.2);\draw[orange,thick](0:.62) arc[start angle=0,end angle=30,radius=.62];\node[orange,font=\footnotesize,inner sep=0] at (15:1.05){$30^\circ$};\node[below] at (2.5,0){5 cm};\draw[side,<->] (5.25,0)--(5.25,2.887) node[midway,fill=white,inner sep=1.5pt]{?};\end{tikzpicture}}
+
+\skill{Two angles}
+\exfig{From a cliff 60 m high, boats $P$ and $Q$ lie in line. Their angles of depression are $45^\circ$ and $30^\circ$. How far apart are they?}{
+\rule[-12pt]{0pt}{30pt}\dfrac{60}{\tan 45^\circ}=60 & Foot of the cliff to $P$\\
+\rule[-12pt]{0pt}{30pt}\dfrac{60}{\tan 30^\circ}=\dfrac{60}{0.5774}\approx 103.92 & Foot of the cliff to $Q$\\
+103.92-60=43.92 & 43.92 m apart}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,very thick] (0,0)--(0,2.2) node[midway,left]{60 m};\draw[navy] (0,0)--(4.161,0);\draw[side,dashed] (0,2.2)--(4.161,2.2);
+\draw[orange,thick] (0,2.2)--(2.2,0);\fill[navy] (2.2,0) circle(1.8pt);\draw[orange,thick] (1.6,0) arc[start angle=180,end angle=135,radius=0.6];\node[orange,font=\footnotesize,inner sep=0] at (1.322,0.364) {$45^\circ$};\node[below,font=\footnotesize] at (2.2,0){$P$};
+\draw[orange,thick] (0,2.2)--(3.811,0);\fill[navy] (3.811,0) circle(1.8pt);\draw[orange,thick] (3.211,0) arc[start angle=180,end angle=150,radius=0.6];\node[orange,font=\footnotesize,inner sep=0] at (2.748,0.285) {$30^\circ$};\node[below,font=\footnotesize] at (3.811,0){$Q$};
+\end{tikzpicture}}
+\ex{The angle of elevation of a tower is $45^\circ$. From 20 m nearer it is $60^\circ$. How high is the tower?}{
+h=x\cdot\tan 60^\circ=1.7321x & $x$ is the nearer distance.\\
+h=(x+20)\cdot\tan 45^\circ=x+20 & The farther distance\\
+1.7321x=x+20 & Both equal $h$.\\
+0.7321x=20 & Subtract $x$.\\
+x\approx 27.32 & Divide.\\
+h=27.32+20=47.32 & 47.32 m}
+
+\world{Dubai, United Arab Emirates}{cityscape}{The Burj Khalifa is 828 m high. A photographer looks up at its top at $60^\circ$. About how far from the foot of the building is the photographer? Use $\tan 60^\circ=1.7321$.}{$\tan 60^\circ=\frac{828}{d}$, so $d=828\div 1.7321\approx 478$ m.}
+\story{vol3/14-091}{Volume 3, entry 91}
+
+\begin{practice}
+\pr{From 35 m away, the angle of elevation of the top of a tree is $45^\circ$. How high is the tree?}{35 m}
+\pr{From 100 m away, the angle of elevation of the top of a building is $35^\circ$. How high is it?}{70.02 m}
+\pr{From a tower 50 m high, the angle of depression of a car is $30^\circ$. How far is the car from the foot of the tower?}{86.60 m}
+\pr{A ladder 8 m long makes $60^\circ$ with the ground. How high up the wall does it reach?}{6.93 m}
+\pr{A tree 17.321 m high has a shadow 10 m long. Find the angle of elevation of the Sun.}{$60^\circ$}
+\pr{A plane flies 2,000 m high. Its angle of elevation is $30^\circ$. How far away is it along the ground, to the nearest meter?}{$3{,}464$ m}
+\pr{A hill slopes at $20^\circ$. You walk 200 m straight up the slope. How much higher are you?}{68.4 m}
+\pr{A lighthouse is 40 m high. From a boat the angle of elevation of its top is $20^\circ$. How far is the boat from its foot, to the nearest meter?}{110 m}
+\pr{Ben's eyes are 1.6 m above the ground. From 20 m away he looks up at $40^\circ$ to the top of a flagpole. How high is the pole?}{18.38 m}
+\pr{On a scale drawing, 1 cm stands for 20 m. A tower is 3.5 cm high on the drawing. How high is the real tower?}{70 m}
+\pr{From a cliff 100 m high, two boats lie in line. Their angles of depression are $45^\circ$ and $35^\circ$. How far apart are they, to the nearest meter?}{43 m}
+\pr{The angle of elevation of a tower is $30^\circ$. From 40 m nearer it is $60^\circ$. How high is the tower, to 1 decimal place?}{34.6 m}
+\end{practice}

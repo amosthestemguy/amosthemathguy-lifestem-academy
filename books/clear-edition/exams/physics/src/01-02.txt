@@ -1,0 +1,117 @@
+T 1.2 | Motion Graphs
+D Slope | How steep a line is: the rise divided by the run.
+D Area under a graph | The space between the line and the time axis. Area below the axis counts as negative.
+D Uniform motion | Motion with a velocity that does not change.
+D Tangent line | A straight line that touches a curve at one point and has the same steepness there.
+KEY Slope of a position graph is velocity. Slope of a velocity graph is acceleration. Area under a velocity graph is displacement, and area under an acceleration graph is the change in velocity.
+S Position-time graphs: find the slope
+E The graph shows the position of a walker. Find the velocity from 0 to 4 [s].
+ k (0,2)\text{ and }(4,10) | Read two points on the straight part. Time is first, position is second.
+ l v=\text{slope}=\frac{x_2-x_1}{t_2-t_1} | Rise over run
+ n v=\frac{10-2}{4-0}=2.0 [m/s] | The rise is in meters. The run is in seconds.
+ c "The line goes up. | So the velocity is positive.
+ P \mg[xmin=0,xmax=8,ymin=0,ymax=12,xtick={0,2,...,8},ytick={0,2,...,12}]{time (s)}{position (m)}{\pl{(0,2)(4,10)(6,10)(8,4)}\dt{(0,2)(4,10)}}
+= (10-2)/4 = 2.0
+E Use the same graph. Find the velocity from 4 to 6 [s] and from 6 to 8 [s].
+ k (4,10),\ (6,10),\ (8,4) | The line changes direction at each corner.
+ n v=\frac{10-10}{6-4}=0 | A flat line means the walker is at rest.
+ n v=\frac{4-10}{8-6}=-3.0 [m/s] | The line goes down, so the walker moves back.
+ c "steeper line, greater speed | $3.0>2.0$, and the last part is the steepest.
+= (4-10)/2 = -3.0
+E Use the same graph. Find the average velocity for all 8 [s].
+ m \frac{x_{\text{end}}-x_{\text{start}}}{8}=\frac{4-2}{8}=0.25 [m/s] | Only the first and last points matter.
+= (4-2)/8 = 0.25
+E This position graph is a curve. Is the cart speeding up or slowing down? Find its velocity at 2 [s].
+ t The curve gets steeper. | A steeper slope means a greater speed.
+ t The cart is speeding up. | A curve on an $x$-$t$ graph means acceleration.
+ t Tangent line at 2 s: through $(1,0)$ and $(3,8)$ | The tangent gives the slope at one moment.
+ m v=\frac{8-0}{3-1}=4 [m/s] |
+ P \mg[xmin=0,xmax=4,ymin=0,ymax=10,xtick={0,...,4},ytick={0,2,...,10}]{time (s)}{position (m)}{\fn{0:3.16}{x^2}\fn[orange,thick]{1:3.4}{4*x-4}\dt{(2,4)}}
+= 8/2 = 4
+S Velocity-time graphs: slope and area
+E The graph shows the velocity of a bus. Find its acceleration from 0 to 4 [s].
+ k (0,0)\text{ and }(4,12) | Now the up axis is velocity.
+ l a=\text{slope}=\frac{v_2-v_1}{t_2-t_1} | The slope of a $v$-$t$ graph is acceleration.
+ n a=\frac{12-0}{4-0}=3.0 [m/s^2] | m/s divided by s gives m/s$^2$.
+ c "The line goes up from 0. | The bus moves forward and speeds up.
+ P \begin{tikzpicture}\begin{axis}[phy,xmin=0,xmax=10,ymin=0,ymax=14,xtick={0,2,...,10},ytick={0,4,8,12},xlabel={time (s)},ylabel={velocity (m/s)}]\addplot[draw=none,fill=navy!14] coordinates{(0,0)(4,12)(8,12)(10,0)}\closedcycle;\pl{(0,0)(4,12)(8,12)(10,0)}\node[font=\footnotesize]at(axis cs:2.9,3){24};\node[font=\footnotesize]at(axis cs:6,6){48};\node[font=\footnotesize]at(axis cs:8.6,3){12};\end{axis}\end{tikzpicture}
+= 12/4 = 3.0
+E Use the same graph. Find the displacement of the bus in the 10 [s].
+ l \Delta x=\text{area under the }v\text{-}t\text{ graph} | Cut the area into shapes you know.
+ n \text{triangle}=\tfrac12(4)(12)=24 [m] | 0 to 4 s: half of base times height
+ n \text{rectangle}=(4)(12)=48 [m] | 4 to 8 s: base times height
+ n \text{triangle}=\tfrac12(2)(12)=12 [m] | 8 to 10 s
+ n \Delta x=24+48+12=84 [m] | Add the parts.
+ c 10\times 12=120 | The bus was not always at 12 m/s, so 84 m is less than 120 m. Good.
+= 24+48+12 = 84 ; .5*4*12 = 24 ; .5*2*12 = 12
+E A ball's velocity is shown. When does the ball turn around? Find its displacement from 0 to 6 [s].
+ t It turns at $t=2$ s. | The velocity changes sign there.
+ m \tfrac12(2)(8)=+8 [m] | Above the axis: it moves forward.
+ m \tfrac12(4)(-16)=-32 [m] | Below the axis: it moves back.
+ m \Delta x=8-32=-24 [m] | The distance is $8+32=40$ m.
+ P \mg[phm,xmin=0,xmax=6.6,ymin=-18,ymax=10,xtick={2,4,6},ytick={-16,-8,0,8}]{$t$ (s)}{velocity (m/s)}{\pl{(0,8)(6,-16)}\dt{(2,0)}}
+= .5*2*8 = 8 ; .5*4*-16 = -32 ; 8-32 = -24 ; 8+32 = 40 ; 8-4*6 = -16
+E Read the last graph again. What is the acceleration at $t=2$ [s], when the ball is at rest?
+ m a=\frac{-16-8}{6-0}=-4 [m/s^2] | The line is straight, so the slope is the same everywhere.
+ t It is not zero. | At rest for a moment does not mean no acceleration.
+= (-16-8)/6 = -4
+S Change one graph into another
+E A cart's acceleration is $+2$ [m/s^2] for 3 [s], then 0 for 3 [s]. It starts from rest. Describe the $v$-$t$ graph and find the final velocity.
+ k v_0=0 | The cart begins at rest, so the line begins at $(0,0)$.
+ l \Delta v=\text{area under the }a\text{-}t\text{ graph} | Base times height
+ n \Delta v=(3)(2)=6 [m/s] | From 0 to 3 s, $v$ climbs in a straight line from 0 to 6 m/s.
+ n \Delta v=(3)(0)=0 | From 3 to 6 s, $v$ stays at 6 m/s: a flat line.
+ c \text{slope}=\frac{6}{3}=2 [m/s^2] | The slope of the $v$-$t$ graph gives back the acceleration.
+ P \mg[xmin=0,xmax=6,ymin=0,ymax=8,xtick={0,...,6},ytick={0,2,...,8}]{time (s)}{velocity (m/s)}{\pl{(0,0)(3,6)(6,6)}}
+= 3*2 = 6
+E Describe the $x$-$t$ graph of the same cart.
+ t 0 to 3 s: a curve that bends up | The velocity grows, so the slope grows.
+ m \Delta x=\tfrac12(3)(6)=9 [m] | Area of the triangle
+ t 3 to 6 s: a straight line going up | The velocity is steady, so the slope is steady.
+ m \Delta x=(3)(6)=18 [m] | It ends at $9+18=27$ m.
+= .5*3*6 = 9 ; 3*6 = 18 ; 9+18 = 27
+E (Exam style) Cars 1 and 2 start side by side. Car 1 has a steady velocity. Car 2 starts from rest. The graphs of $v$ cross at 5 [s]. A student says, ``Car 2 passes Car 1 at 5 s.'' Correct the student.
+ t At 5 s the velocities are equal. | The height of a $v$-$t$ graph is velocity, not position.
+ t Area for Car 1 is twice the area for Car 2. | A rectangle and a triangle with the same base and height
+ t Car 2 is still behind. It passes later. | It catches up when the areas are equal, at 10 s.
+ P \mg[xmin=0,xmax=10,ymin=0,ymax=22,xtick={0,5,10},ytick={0,10,20}]{time (s)}{velocity (m/s)}{\pl{(0,10)(10,10)}\pl[orange]{(0,0)(10,20)}\node[font=\scriptsize]at(axis cs:1.5,12){Car 1};\node[font=\scriptsize]at(axis cs:7.7,18.4){Car 2};}
+= 2*10/2 = 10
+W Tokyo, Japan | bullet-train | A train leaves a station. Its velocity rises evenly from 0 to 80 m/s in 100 s, then stays at 80 m/s for 200 s. How far has it gone? | Triangle: $\frac12(100)(80)=4000$ m. Rectangle: $(200)(80)=16\,000$ m. Total: $20\,000$ m, which is 20 km.
+= .5*100*80+200*80 = #20000
+H In the 1300s Nicole Oresme of France drew speed as height above a line of time. He showed that the area is the distance. That was about 300 years before graphs with axes were common. | Sports watches draw your speed against time. The area under that graph is your distance.
+Q What does the slope of a velocity-time graph give? | acceleration
+Q What does the area under an acceleration-time graph give? | the change in velocity
+Q A position graph is a straight line through $(0,3)$ and $(5,18)$, in seconds and meters. Find the velocity. | 3 m/s
+= (18-3)/5 = 3
+Q A position graph is a flat line at 6 m. What is the velocity? | 0
+Q A velocity graph is a flat line at 6 m/s. How far does the object go in 7 s? | 42 m
+= 6*7 = 42
+Q A velocity graph is a straight line from $(0,20)$ to $(8,0)$. Find the acceleration and the displacement. | $-2.5$ m/s$^2$; 80 m
+= -20/8 = -2.5 ; .5*8*20 = 80
+Q A velocity graph is a straight line from $(0,4)$ to $(6,16)$. Find the displacement. | 60 m
+= (4+16)/2*6 = 60
+Q An acceleration graph is a flat line at $-3$ m/s$^2$ for 4 s. The object starts at 20 m/s. Find its final velocity. | 8 m/s
+= 20-12 = 8
+Q Find the velocity at 1 s and at 5 s. | 5 m/s; $-2.5$ m/s
+P \mg[width=5.4cm,height=3.9cm,xmin=0,xmax=6,ymin=0,ymax=12,xtick={0,...,6},ytick={0,5,10}]{time (s)}{position (m)}{\pl{(0,0)(2,10)(4,10)(6,5)}}
+= 10/2 = 5 ; (5-10)/2 = -2.5
+Q Use the graph in problem 9. Find the average velocity from 0 to 6 s, to 2 decimal places. | 0.83 m/s
+= 5/6 = 0.83
+Q Find the displacement from 0 to 5 s. | 10.5 m
+P \mg[phm,width=5.4cm,height=4cm,xmin=0,xmax=5.5,ymin=-4,ymax=7,xtick={1,...,5},ytick={-3,0,3,6}]{$t$ (s)}{velocity (m/s)}{\pl{(0,6)(2,6)(3,0)(4,-3)(5,-3)}}
+= 12+3-1.5-3 = 10.5
+Q Use the graph in problem 11. At what time does the object turn around? | 3 s
+Q Sketch the $v$-$t$ graph of a car that starts at 10 m/s, slows evenly to rest in 5 s and stays at rest. How far does it go? | a straight line from $(0,10)$ to $(5,0)$, then a flat line on the axis; 25 m
+= .5*5*10 = 25
+Q A position graph curves and gets less steep as time passes. Is the object speeding up or slowing down? | slowing down
+M The slope of a position-time graph at one moment is the | velocity | acceleration | displacement | distance traveled |
+M A velocity-time graph is a straight line that crosses the time axis. At the crossing point the object | changes direction | returns to its starting point | has zero acceleration | has its greatest speed | The velocity changes sign.
+M A velocity graph goes in a straight line from 0 to 12 m/s in 3 s. The displacement is | 18 m | 36 m | 4 m | 24 m | half of base times height
+= .5*3*12 = 18
+M Two position graphs are straight lines. Line 1 is steeper than line 2. Object 1 has a greater | velocity | acceleration | starting position | time of travel | Straight lines: neither one accelerates.
+M A $v$-$t$ graph lies below the time axis and rises toward it. The object | moves in the negative direction and slows down | moves in the negative direction and speeds up | moves in the positive direction and slows down | moves in the positive direction and speeds up | $v<0$ and $a>0$
+M An acceleration graph is a flat line at 4 m/s$^2$ from 0 to 5 s. The area under it tells you that | the velocity rises by 20 m/s | the object travels 20 m | the final velocity is 20 m/s, whatever the start | the acceleration rises by 20 m/s$^2$ | The area is a \emph{change} in velocity.
+= 4*5 = 20
+M Which pair of graphs shows the same motion? | $x$-$t$: straight line up; $v$-$t$: flat line above the axis | $x$-$t$: flat line; $v$-$t$: flat line above the axis | $x$-$t$: straight line up; $v$-$t$: straight line up from 0 | $x$-$t$: curve that bends up; $v$-$t$: flat line on the axis | A steady slope means a steady velocity.
+M Car A moves at a steady 15 m/s. Car B starts from rest beside it with $a=3$ m/s$^2$. When do they meet again? | 10 s | 5 s | 7.5 s | 15 s | The areas are equal: $15t=\frac12(3)t^2$. At 5 s only the speeds are equal.
+= 2*15/3 = 10

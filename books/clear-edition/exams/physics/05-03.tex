@@ -1,0 +1,90 @@
+\input{exams/physics/phys}
+\topic{5.3}{Rotational Inertia}
+
+\begin{definitions}
+\defn{Rotational inertia ($I$)}{How hard it is to change the turning of an object, in kg$\cdot$m$^2$. It depends on the mass and on how far the mass is from the axis.}{}
+\defn{Point mass}{An object so small that all its mass is at one distance from the axis.}{}
+\defn{Parallel axis theorem}{A rule for $I$ about an axis that does not pass through the center of mass: $I'=I_{\text{cm}}+Md^2$.}{}
+\end{definitions}
+
+\key{For small masses, $I=\sum mr^2$. The distance is squared, so mass far from the axis counts most. The same object has a different $I$ for a different axis. For solid shapes the exam gives the formula.}
+
+\skill{Add up point masses}
+\phf[.34]{Two 2.0\ensuremath{\,\mathrm{kg}} balls are on the ends of a very light rod 1.0\ensuremath{\,\mathrm{m}} long. Find $I$ about the middle.}{
+\leavevmode\phl{Known} & $\displaystyle m=2.0\ensuremath{\,\mathrm{kg}},\ r=0.50\ensuremath{\,\mathrm{m}}\text{ for each}$ & Measure $r$ from the axis, not from ball to ball. \\
+\leavevmode\phl{Law} & $\displaystyle I=\sum mr^2$ & Square each distance, multiply by the mass, add. \\
+\leavevmode\phl{Numbers} & $\displaystyle I=(2.0)(0.50)^2+(2.0)(0.50)^2$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle I=1.0\ensuremath{\,\mathrm{kg{\cdot}m^{2}}}$ & $0.50+0.50$ \\
+\leavevmode\phl{Check} & All the mass is at 0.50 m & So $I=(4.0)(0.50)^2=1.0$. It agrees.}{\begin{tikzpicture}[scale=.9]\draw[thick,navy](-1.5,0)--(1.5,0);\fill[navy](-1.5,0)circle(.2)(1.5,0)circle(.2);\draw[orange,thick,dashed](0,-.7)--(0,.7)node[above]{\scriptsize axis};\draw[dm](0,-.45)--node[below]{\scriptsize 0.50 m}(1.5,-.45);\end{tikzpicture}}
+\phx{Find $I$ of the same rod and balls about an axis through one ball.}{
+\leavevmode\phl{Known} & $\displaystyle r_1=0,\ r_2=1.0\ensuremath{\,\mathrm{m}}$ & One ball is on the axis. \\
+\leavevmode\phl{Law} & $\displaystyle I=\sum mr^2$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle I=(2.0)(0)^2+(2.0)(1.0)^2=2.0\ensuremath{\,\mathrm{kg{\cdot}m^{2}}}$ & Twice as large as about the middle \\
+\leavevmode\phl{Check} & New axis, new $I$ & Always say which axis you use.}
+\phx{Masses of 1.0, 2.0 and 3.0\ensuremath{\,\mathrm{kg}} sit on a light rod at 0.10, 0.20 and 0.30\ensuremath{\,\mathrm{m}} from the axis. Find $I$.}{
+\leavevmode\phl{Numbers} & $\displaystyle I=1.0(0.010)+2.0(0.040)+3.0(0.090)$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle I=0.010+0.080+0.27=0.36\ensuremath{\,\mathrm{kg{\cdot}m^{2}}}$ & The outer mass gives most of it.}
+\bx{A mass on a light rod is moved from $r$ to $2r$. What happens to $I$?}{
+It becomes 4 times as large. & $(2r)^2=4r^2$}
+
+\skill{Solid shapes}
+\pic{\begin{tikzpicture}[scale=.8]\foreach \x/\f/\n in {0/{$MR^2$}/hoop,3/{$\frac12MR^2$}/disk,6/{$\frac25MR^2$}/solid ball}{\node[font=\scriptsize]at(\x,-1.25){\n};\node[font=\small]at(\x,-1.85){\f};}
+\draw[navy,line width=2.4pt](0,0)circle(.8);\draw[bk](3,0)circle(.8);\shade[ball color=navy!45](6,0)circle(.8);\foreach \x in {0,3,6}\fill[orange](\x,0)circle(2pt);
+\draw[bk](8.2,-.09)rectangle(10.2,.09);\fill[orange](9.2,0)circle(2.5pt);\node[font=\scriptsize]at(9.2,-1.25){rod, middle};\node[font=\small]at(9.2,-1.85){$\frac1{12}ML^2$};
+\draw[bk](11.4,-.09)rectangle(13.4,.09);\fill[orange](11.4,0)circle(2.5pt);\node[font=\scriptsize]at(12.4,-1.25){rod, end};\node[font=\small]at(12.4,-1.85){$\frac13ML^2$};\end{tikzpicture}}
+\phx{Find $I$ of a 4.0\ensuremath{\,\mathrm{kg}} disk of radius 0.30\ensuremath{\,\mathrm{m}} about its center.}{
+\leavevmode\phl{Known} & $\displaystyle M=4.0\ensuremath{\,\mathrm{kg}},\ R=0.30\ensuremath{\,\mathrm{m}}$ & Use the formula that the question gives. \\
+\leavevmode\phl{Law} & $\displaystyle I=\tfrac12MR^2$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle I=\tfrac12(4.0)(0.090)=0.18\ensuremath{\,\mathrm{kg{\cdot}m^{2}}}$ &  \\
+\leavevmode\phl{Check} & hoop: 0.36 & A disk has mass close to the axis, so its $I$ is less than a hoop's.}
+\bx{A hoop, a disk and a solid ball have the same $M$ and $R$. Put them in order of $I$.}{
+Hoop, disk, solid ball: largest to smallest & $1>\frac12>\frac25$ \\
+The hoop has all its mass at the rim. & The ball has most of its mass near the axis.}
+\phx{A 0.50\ensuremath{\,\mathrm{kg}} piece of clay sticks to the rim of the 4.0\ensuremath{\,\mathrm{kg}} disk. Find the new $I$.}{
+\leavevmode\phl{Numbers} & $\displaystyle I=0.18+(0.50)(0.30)^2=0.225\ensuremath{\,\mathrm{kg{\cdot}m^{2}}}$ & Add the parts. The clay is a point mass at $r=R$.}
+
+\skill{The parallel axis theorem}
+\phx{Use the theorem to find $I$ of a rod about its end from $I_{\text{cm}}=\frac1{12}ML^2$.}{
+\leavevmode\phl{Known} & \pfs$\displaystyle d=\frac L2$ & $d$ is the distance from the center of mass to the new axis. \\
+\leavevmode\phl{Law} & $\displaystyle I'=I_{\text{cm}}+Md^2$ & The two axes must be parallel. \\
+\leavevmode\phl{Numbers} & $\displaystyle I'=\tfrac1{12}ML^2+M\left(\tfrac L2\right)^2$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle I'=\left(\tfrac1{12}+\tfrac3{12}\right)ML^2=\tfrac13ML^2$ & It matches the picture above.}
+\phx{A 2.0\ensuremath{\,\mathrm{kg}} disk of radius 0.20\ensuremath{\,\mathrm{m}} turns about a pin at its rim. Find $I$.}{
+\leavevmode\phl{Numbers} & $\displaystyle I_{\text{cm}}=\tfrac12(2.0)(0.040)=0.040\ensuremath{\,\mathrm{kg{\cdot}m^{2}}}$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle Md^2=(2.0)(0.20)^2=0.080\ensuremath{\,\mathrm{kg{\cdot}m^{2}}}$ & $d=R$ here \\
+\leavevmode\phl{Numbers} & $\displaystyle I'=0.12\ensuremath{\,\mathrm{kg{\cdot}m^{2}}}$ & 3 times as hard to turn as about its center}
+
+\skill{Ideas}
+\bx{(Exam style) A skater spins and pulls in both arms. What happens to the skater's rotational inertia? The mass does not change.}{
+It gets smaller. & The mass of the arms moves closer to the axis. \\
+$I$ depends on where the mass is, not only on how much. & }
+\bx{Two pencils are alike, but one has clay at its ends and the other has the same clay at its middle. Which is easier to twist back and forth about the middle?}{
+The one with clay at the middle & Its clay has $r\approx0$, so it adds almost nothing to $I$.}
+
+\world{Paris, France}{bicycle}{A racing wheel has a 0.80 kg rim at 0.31 m and light spokes. A mechanic removes 0.10 kg from the rim. How much does $I$ change?}{Before: $0.80(0.31)^2=0.0769$ kg$\cdot$m$^2$. After: $0.70(0.31)^2=0.0673$. It falls by 0.0096 kg$\cdot$m$^2$, about 13\%. Mass removed at the rim helps most when a rider speeds up.}
+\storynote{Leonhard Euler of Switzerland worked out how solid bodies turn in the 1700s and gave rotational inertia its place in the laws of motion.}{Heavy wheels with most of their mass at the rim keep engines turning smoothly.}
+
+\begin{practice}
+\pr{A 3.0 kg ball is 0.40 m from the axis. Find $I$.}{0.48 kg$\cdot$m$^2$}
+\pr{Two 1.5 kg balls are each 0.20 m from the axis. Find $I$.}{0.12 kg$\cdot$m$^2$}
+\pr{Four 0.50 kg balls sit at the corners of a light square with sides of 2.0 m. The axis goes straight through the center. Find $I$.}{4.0 kg$\cdot$m$^2$}
+\pr{Find $I$ of a 1.2 kg hoop of radius 0.50 m.}{0.30 kg$\cdot$m$^2$}
+\pr{Find $I$ of a 10 kg disk of radius 0.20 m.}{0.20 kg$\cdot$m$^2$}
+\pr{Find $I$ of a 5.0 kg solid ball of radius 0.10 m.}{0.020 kg$\cdot$m$^2$}
+\pr{Find $I$ of a 0.60 kg rod, 1.0 m long, about its middle.}{0.050 kg$\cdot$m$^2$}
+\pr{Find $I$ of the rod in problem 7 about its end.}{0.20 kg$\cdot$m$^2$}
+\pr{A 1.0 kg ball is put on the end of the rod in problem 8. Find the new $I$ about the other end.}{1.2 kg$\cdot$m$^2$}
+\pr{A disk has $I_{\text{cm}}=0.50$ kg$\cdot$m$^2$ and $M=4.0$ kg. Find $I$ about a parallel axis 0.30 m from the center.}{0.86 kg$\cdot$m$^2$}
+\pr{A wheel has $I=0.80$ kg$\cdot$m$^2$ and all its mass, 5.0 kg, at the rim. Find its radius.}{0.40 m}
+\pr{About which axis does a rod have the smallest $I$: through its middle, its end, or $\frac14$ of the way along?}{through its middle, the center of mass}
+\pr{Two disks have the same mass. One has twice the radius. Compare $I$.}{The larger one has 4 times as much.}
+\pr{Why is it easier to swing a hammer when you hold it near its head?}{The mass of the head is then close to the axis, so $I$ is small.}
+\pr{A solid disk and a hoop have equal mass and radius. The hoop has the larger $I$ because \opts{it has more mass}{its mass is farther from the axis}{it has a larger radius}{it is lighter}}{B}
+\pr{A light rod carries equal balls at $r$ and $2r$ from the axis. The outer ball gives what part of $I$? \opts{$\frac23$}{$\frac34$}{$\frac45$}{$\frac12$}}{C. $\frac{4}{1+4}$}
+\pr{The radius of a solid ball and its mass are both doubled. Its $I$ becomes \opts{2 times as large}{4 times as large}{8 times as large}{16 times as large}}{C. $2\times2^2$}
+\pr{In $I'=I_{\text{cm}}+Md^2$, $d$ is the distance between \opts{the axis and the center of mass}{the two ends of the object}{the axis and the edge}{the center of mass and the edge}}{A}
+\pr{A child walks from the edge of a turning platform to its center. The rotational inertia of child and platform \opts{rises}{falls to zero}{stays the same}{falls}}{D}
+\pr{Which change makes a wheel hardest to speed up? \opts{adding 1 kg at the rim}{adding 1 kg halfway to the rim}{adding 1 kg at the center}{taking 1 kg from the rim}}{A}
+\pr{A rod has $I=\frac13ML^2$ about its end. It is cut in half. One half, about its end, has \opts{$\frac14$ of the first $I$}{$\frac1{16}$ of the first $I$}{$\frac18$ of the first $I$}{$\frac12$ of the first $I$}}{C. Half the mass and half the length: $\frac12\times\frac14$}
+\pr{A student wants to test $I=mr^2$ for a small mass on a light turning rod. The student should change \opts{the color of the mass}{nothing}{$r$ and $m$ together}{$r$ and keep $m$ the same}}{D}
+\end{practice}

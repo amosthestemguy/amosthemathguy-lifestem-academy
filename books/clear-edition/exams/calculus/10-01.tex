@@ -1,0 +1,66 @@
+\input{exams/calculus/tools}\topic{10.1}{Series, Partial Sums and the $n$th Term Test}
+
+\begin{definitions}
+\defn{Sequence}{A list of numbers $a_1,a_2,a_3,\dots$ It converges if $\lm n\infty a_n$ is a number.}{}
+\defn{Series}{The sum $\sm a_n=a_1+a_2+a_3+\cdots$ of infinitely many terms\Tall}{}
+\defn{Partial sum $S_n$}{The sum of the first $n$ terms: $S_n=a_1+a_2+\cdots+a_n$}{}
+\defn{Sum of a series}{$S=\lm n\infty S_n$. If this limit is a number, the series \textbf{converges}. If not, it \textbf{diverges}.}{}
+\end{definitions}
+
+\key{\textbf{$n$th Term Test:} if $\lm n\infty a_n\ne0$, the series diverges. If the limit \textbf{is} 0, the test says nothing.}
+
+\skill{Partial sums}
+\exfig{Find $S_1$, $S_2$, $S_3$ and $S_n$ for $\dfrac12+\dfrac14+\dfrac18+\cdots$ Then find the sum.\tall}{
+S_1=\fr12,\ S_2=\fr34,\ S_3=\fr78 & Add one term each time. \\
+S_n=1-\fr1{2^n} & What is missing to 1 halves each time. \\
+S=\lm n\infty S_n=1 & The series converges.}{\gr[xlabel={$n$},ylabel={$S_n$},xtick={1,2,3,4,5},ytick={.5,1}]{-.4}{6}{-.12}{1.25}{\addplot[side,dashed,domain=0:5.8]{1};\dotc{(1,.5)(2,.75)(3,.875)(4,.9375)(5,.96875)}}}
+\ex{The partial sums of a series are $S_n=\dfrac{3n}{n+2}$. Find the sum of the series and $a_4$.\tall}{
+S=\lm n\infty\fr{3n}{n+2}=3 & The sum is the limit of $S_n$. \\
+a_4=S_4-S_3=2-\fr95=\fr15 & One more term: subtract two partial sums.}
+
+\skill{A telescoping sum}
+\ex{Find $\sm\dfrac1{n(n+1)}$.\tall}{
+\fr1{n(n+1)}=\fr1n-\fr1{n+1} & Partial fractions \\
+S_n=\left(1-\fr12\right)+\left(\fr12-\fr13\right)+\cdots & The middle terms cancel. \\
+S_n=1-\fr1{n+1}\to1 & The sum is 1.}
+
+\skill{The $n$th Term Test}
+\ex{Does $\sm\dfrac{2n}{5n+1}$ converge?\tall}{
+\lm n\infty\fr{2n}{5n+1}=\fr25\ne0 & The terms do not go to 0. \\
+\text{diverges} & By the $n$th Term Test}
+\ex{Does $\sm(-1)^n$ converge?\tall}{
+S_n=-1,0,-1,0,\dots & $S_n$ has no limit. \\
+\text{diverges} & Also: the terms do not go to 0.}
+\ex{What does the test say about $\sm\dfrac1n$?\tall}{
+\lm n\infty\fr1n=0 &  \\
+\text{nothing} & Another test is needed. This series diverges (Topic 10.3).}
+\ex{(Exam style) $\sm a_n=7$. Find $\lm n\infty a_n$ and $\lm n\infty S_n$.\tall}{
+\lm n\infty a_n=0 & The series converges, so its terms go to 0. \\
+\lm n\infty S_n=7 & Two different limits: do not mix them.}
+\say{``$\lm n\infty\frac{2n}{5n+1}=\frac25\ne0$, so the series diverges by the $n$th Term Test.'' Never write ``converges by the $n$th Term Test''.}
+\world{A daily tablet}{syringe}{Each day 40\% of a medicine stays from the day before, and 10 mg is added. How much is there after many days?}{$10+4+1.6+\cdots$. If $S$ is the sum, $S=10+0.4S$, so $S=\dfrac{10}{0.6}\approx16.7$ mg.}
+\storynote{Zeno of Elea, in the 400s BC, asked how a runner can finish: first half the way, then half of the rest, and so on without end. The partial sums give an answer.}{Computers find sines and logarithms by adding terms until the partial sum is exact enough.}
+
+\begin{practice}
+\pr{Does $\sm \dfrac{n^2}{3n^2+1}$\tall{} diverge by the $n$th Term Test?}{yes, the limit is $\frac13$}
+\pr{Does $\sm \dfrac{1}{n^2}$\tall{} diverge by the $n$th Term Test?}{no, the limit is 0}
+\pr{Does $\sm \cos\dfrac1n$\tall{} diverge by the $n$th Term Test?}{yes, the limit is 1}
+\pr{Does $\sm \dfrac{e^n}{n^2}$\tall{} diverge by the $n$th Term Test?}{yes, the terms go to $\infty$}
+\pr{Does $\sm \dfrac{n}{e^n}$\tall{} diverge by the $n$th Term Test?}{no, the limit is 0}
+\pr{Find $S_3$ for $\sm\dfrac1{n^2}$\tall{}.}{$\frac{49}{36}$}
+\pr{$S_n=\dfrac{4n-1}{2n+3}$\tall{}. Find the sum of the series.}{$2$}
+\pr{$S_n=\dfrac{n}{n+1}$\tall{}. Find $a_5$.}{$\frac{1}{30}$}
+\pr{$S_n=5-\dfrac{2}{n}$\tall{}. Find $a_1$ and the sum.}{$a_1=3$, sum 5}
+\pr{Find $\sm\dfrac{1}{(n+1)(n+2)}$\tall{}.}{$\frac{1}{2}$}
+\pr{Find $\sm\left(\dfrac{1}{n}-\dfrac{1}{n+2}\right)$\tall{}.}{$\frac{3}{2}$}
+\pr{$S_n=\sqrt n$. Does the series converge?}{no, $S_n\to\infty$}
+\pr{$\sm a_n=4$ and $a_1=3$. Find $\sm[2]a_n$.\tall}{$1$}
+\pr{$\sm a_n$ converges. Which must be true?\tall \opts{$\lm{n}{\infty}S_n=0$}{$\lm{n}{\infty}a_n=0$}{$a_n>0$}{$\lm{n}{\infty}a_n=1$}}{B}
+\pr{\nofigure $\lm{n}{\infty}a_n=0$\tall{}. Then $\sm a_n$ \optl{converges}{diverges}{can converge or diverge}{has the sum 0}}{C}
+\pr{$S_n=\dfrac{6n^2}{2n^2+n}$\tall{}. The sum of the series is \opts{$0$}{$6$}{$\infty$}{$3$}}{D}
+\pr{Which series diverges by the $n$th Term Test? \opts{$\sm\dfrac{n}{n+4}$}{$\sm\dfrac{4}{n^2}$}{$\sm\dfrac{1}{n+4}$}{$\sm\dfrac{1}{\sqrt n}$}}{A}
+\pr{$\sm[2]\left(\dfrac{1}{n-1}-\dfrac1n\right)=$\tall{} \opts{$\infty$}{$\dfrac12$}{$1$}{$0$}}{C}
+\pr{$S_n=n^2$. Then $a_6$ is \opts{$25$}{$11$}{$36$}{$12$}}{B}
+\pr{The first four partial sums of $1-1+1-1+\cdots$ are \opts{$1, 0, 1, 0$}{$1, 2, 3, 4$}{1, $-1$, 1, $-1$}{$0, 0, 0, 0$}}{A}
+\pr{$\sm\left(1+\dfrac1n\right)^n$\tall{} diverges because its terms go to \opts{$\infty$}{$0$}{$1$}{$e$}}{D}
+\end{practice}

@@ -1,0 +1,84 @@
+\input{exams/statistics/stat}
+\topic{4.1}{Two-Way Tables and Graphs}
+
+\begin{definitions}
+\defn{Two-way table}{A table of counts for two categorical variables.}{}
+\defn{Joint relative frequency}{One inside cell divided by the \textbf{table total}.}{}
+\defn{Marginal relative frequency}{A row total or a column total divided by the \textbf{table total}.}{}
+\defn{Conditional relative frequency}{A cell divided by its own \textbf{row total} or \textbf{column total}.}{}
+\defn{Association}{Two variables are associated if knowing one of them changes the proportions of the other.}{}
+\end{definitions}
+
+\key{The question tells you what to divide by. ``Of \emph{all} people'' means the table total. ``Of the \emph{adults}'' means the total for adults only.}
+
+\skill{Read the table}
+\extfig{The table shows how 300 visitors came to a museum. What proportion of all visitors are adults who came by bike?}{
+Adults and bike: 70 & Find the row and the column.\\
+All visitors: 300 & ``Of all visitors''\\
+$\frac{70}{300}\approx 0.233$ & A joint relative frequency}{{\small\renewcommand{\arraystretch}{1.12}\begin{tabular}{|l|c|c|c|c|}\hline\rowcolor{tint}&Bus&Bike&Car&Total\\\hline Child&60&30&10&100\\\hline Adult&40&70&90&200\\\hline Total&100&100&100&300\\\hline\end{tabular}}}
+\ext{What proportion of all visitors came by bus?}{
+Bus total: $60+40=100$ & Look at the bottom margin.\\
+$\frac{100}{300}\approx 0.333$ & A marginal relative frequency}
+\ext{Of the children, what proportion came by bus?}{
+Total children: 100 & ``Of the children'' means divide by the row total.\\
+$\frac{60}{100}=0.60$ & A conditional relative frequency}
+\ext{Of the visitors who came by bus, what proportion are children?}{
+$\frac{60}{100}=0.60$ & Divide by the bus total, which is also 100 here.\\
+Of the visitors who came by car: $\frac{10}{100}=0.10$ are children. & In most tables, the two directions give different answers.}
+
+\skill{Compare the groups}
+\ext{Make a table of conditional relative frequencies by age group.}{
+Child: 0.60, 0.30, 0.10 & Divide the row by 100.\\
+Adult: 0.20, 0.35, 0.45 & Divide the row by 200. Each row adds to 1.}
+\ext{Are age group and way of travel associated? Explain.}{
+Yes. The proportion who came by bus is 0.60 for children but only 0.20 for adults. & Compare \textbf{conditional} proportions, and give the numbers.}
+\ext{There are more adults on bikes (70) than children on bikes (30). A student says, ``Adults are much more likely to bike.'' Is this right?}{
+Not much more likely: 0.35 of adults and 0.30 of children. & The counts mislead, because there are twice as many adults.}
+\ext{What would the table look like with no association?}{
+Children and adults would have the same proportions for bus, bike, and car. & Then knowing the age group tells nothing about the way of travel.}
+
+\skill{Three graphs}
+\extfig{Make a side-by-side bar chart of the relative frequencies.}{
+One pair of bars for each way of travel & One bar for each age group\\
+The bus bars differ the most. & A large difference in height shows an association.}{\begin{tikzpicture}\draw[side](0,0)--(0,2.40);\node[left=1pt,font=\scriptsize] at (0,0.000) {0};\draw[rulec](0,0.657)--(4.2,0.657);\node[left=1pt,font=\scriptsize] at (0,0.657) {0.2};\draw[rulec](0,1.314)--(4.2,1.314);\node[left=1pt,font=\scriptsize] at (0,1.314) {0.4};\draw[rulec](0,1.971)--(4.2,1.971);\node[left=1pt,font=\scriptsize] at (0,1.971) {0.6};\node[font=\scriptsize,rotate=90] at (-0.85,1.15) {Proportion};\filldraw[fill=navy!55,draw=navy](0.196,0) rectangle (0.700,1.971);\filldraw[fill=orange!45,draw=orange](0.700,0) rectangle (1.204,0.657);\node[font=\scriptsize,anchor=north] at (0.700,-.04) {\strut Bus};\filldraw[fill=navy!55,draw=navy](1.596,0) rectangle (2.100,0.986);\filldraw[fill=orange!45,draw=orange](2.100,0) rectangle (2.604,1.150);\node[font=\scriptsize,anchor=north] at (2.100,-.04) {\strut Bike};\filldraw[fill=navy!55,draw=navy](2.996,0) rectangle (3.500,0.329);\filldraw[fill=orange!45,draw=orange](3.500,0) rectangle (4.004,1.479);\node[font=\scriptsize,anchor=north] at (3.500,-.04) {\strut Car};\filldraw[fill=navy!60,draw=navy](0.00,2.58) rectangle +(.22,.18);\node[font=\scriptsize,anchor=west] at (0.22,2.67) {Child};\filldraw[fill=orange!50,draw=navy](1.40,2.58) rectangle +(.22,.18);\node[font=\scriptsize,anchor=west] at (1.61,2.67) {Adult};\draw[side](0,0)--(4.2,0);\end{tikzpicture}}
+\extfig{Make a segmented bar chart.}{
+Each bar has height 1. & One bar for each age group\\
+Each bar is cut into the conditional proportions. & If the cuts are at different heights, there is an association.}{\begin{tikzpicture}\draw[side](0,0)--(0,2.70);\node[left=1pt,font=\scriptsize] at (0,0.000) {0};\draw[rulec](0,0.650)--(0,0.650);\node[left=1pt,font=\scriptsize] at (0,0.650) {0.25};\draw[rulec](0,1.300)--(0,1.300);\node[left=1pt,font=\scriptsize] at (0,1.300) {0.5};\draw[rulec](0,1.950)--(0,1.950);\node[left=1pt,font=\scriptsize] at (0,1.950) {0.75};\draw[rulec](0,2.600)--(0,2.600);\node[left=1pt,font=\scriptsize] at (0,2.600) {1};\node[font=\scriptsize,rotate=90] at (-1.00,1.3) {Relative frequency};\filldraw[fill=navy!60,draw=navy](0.280,0.000) rectangle (1.120,1.560);\filldraw[fill=orange!50,draw=navy](0.280,1.560) rectangle (1.120,2.340);\filldraw[fill=navy!18,draw=navy](0.280,2.340) rectangle (1.120,2.600);\node[font=\scriptsize,anchor=north] at (0.700,-.04) {\strut Child};\filldraw[fill=navy!60,draw=navy](1.680,0.000) rectangle (2.520,0.520);\filldraw[fill=orange!50,draw=navy](1.680,0.520) rectangle (2.520,1.430);\filldraw[fill=navy!18,draw=navy](1.680,1.430) rectangle (2.520,2.600);\node[font=\scriptsize,anchor=north] at (2.100,-.04) {\strut Adult};\draw[side](0,0)--(2.8,0);\filldraw[fill=navy!60,draw=navy](0.00,2.88) rectangle +(.22,.18);\node[font=\scriptsize,anchor=west] at (0.22,2.97) {Bus};\filldraw[fill=orange!50,draw=navy](1.08,2.88) rectangle +(.22,.18);\node[font=\scriptsize,anchor=west] at (1.30,2.97) {Bike};\filldraw[fill=navy!18,draw=navy](2.33,2.88) rectangle +(.22,.18);\node[font=\scriptsize,anchor=west] at (2.55,2.97) {Car};\end{tikzpicture}}
+\extfig{Make a mosaic plot.}{
+It is like a segmented bar chart, but the \textbf{width} of each bar shows the size of the group. & 200 adults, 100 children: the adult bar is twice as wide.\\
+The area of each piece shows the joint relative frequency. & }{\begin{tikzpicture}\draw[side](0,0)--(0,2.70);\node[left=1pt,font=\scriptsize] at (0,0.000) {0};\draw[rulec](0,0.650)--(0,0.650);\node[left=1pt,font=\scriptsize] at (0,0.650) {0.25};\draw[rulec](0,1.300)--(0,1.300);\node[left=1pt,font=\scriptsize] at (0,1.300) {0.5};\draw[rulec](0,1.950)--(0,1.950);\node[left=1pt,font=\scriptsize] at (0,1.950) {0.75};\draw[rulec](0,2.600)--(0,2.600);\node[left=1pt,font=\scriptsize] at (0,2.600) {1};\node[font=\scriptsize,rotate=90] at (-1.00,1.3) {Relative frequency};\filldraw[fill=navy!60,draw=navy](0.000,0.000) rectangle (0.933,1.560);\filldraw[fill=orange!50,draw=navy](0.000,1.560) rectangle (0.933,2.340);\filldraw[fill=navy!18,draw=navy](0.000,2.340) rectangle (0.933,2.600);\node[font=\scriptsize,anchor=north] at (0.467,-.04) {\strut Child};\filldraw[fill=navy!60,draw=navy](0.933,0.000) rectangle (2.800,0.520);\filldraw[fill=orange!50,draw=navy](0.933,0.520) rectangle (2.800,1.430);\filldraw[fill=navy!18,draw=navy](0.933,1.430) rectangle (2.800,2.600);\node[font=\scriptsize,anchor=north] at (1.867,-.04) {\strut Adult};\draw[side](0,0)--(2.8,0);\filldraw[fill=navy!60,draw=navy](0.00,2.88) rectangle +(.22,.18);\node[font=\scriptsize,anchor=west] at (0.22,2.97) {Bus};\filldraw[fill=orange!50,draw=navy](1.08,2.88) rectangle +(.22,.18);\node[font=\scriptsize,anchor=west] at (1.30,2.97) {Bike};\filldraw[fill=navy!18,draw=navy](2.33,2.88) rectangle +(.22,.18);\node[font=\scriptsize,anchor=west] at (2.55,2.97) {Car};\end{tikzpicture}}
+
+\skill{Fill in a table}
+\ext{Of 250 workers, 100 work at night. Of the night workers, 35\% have children at home. Of the day workers, 48\% do. How many workers have children at home?}{
+Night: $0.35(100)=35$ & Use the row total for each group.\\
+Day: $0.48(150)=72$ & $250-100=150$ day workers\\
+Total: $35+72=107$ & }
+
+\world{Mosquito nets, Ghana}{house}{In 240 homes, a nurse records whether the family uses nets and whether anyone had malaria this year. With nets: 36 of 120 homes had malaria. Without nets: 72 of 120. Compare. Is there an association?}{With nets, $\frac{36}{120}=0.30$ had malaria. Without nets, $\frac{72}{120}=0.60$. The proportions differ, so there is an association in these homes. The nurse did not assign the nets, so this does not prove cause.}
+\storynote{In 1900 Karl Pearson published a way to test tables of counts. In the same years, the British statistician Udny Yule also studied how to measure association in two-way tables.}{Doctors read two-way tables to compare how often a treatment works in different groups of patients.}
+
+\begin{practice}
+\pr{In a table of 400 people, 88 are teachers who drive. Find the joint relative frequency.}{0.22}
+\pr{In the same table, 160 people are teachers. Of the teachers, what proportion drive?}{$\frac{88}{160}=0.55$}
+\pr{Which total do you use for ``of the people who drive, what proportion are teachers''?}{the total number of people who drive}
+\pr{The rows of a table are towns A and B. In A, 30 of 50 people like tea. In B, 60 of 100 do. Is there an association between town and liking tea?}{No. Both proportions are 0.60.}
+\pr{In a segmented bar chart, how tall is each bar?}{1 (or 100\%)}
+\pr{What does the width of a bar show in a mosaic plot?}{the size of the group compared with the total}
+\pr{Use this table for problems 7 to 11. It shows where 280 dogs are walked. What proportion of all the dogs are large dogs walked in a yard? \par\smallskip{\centering{\small\renewcommand{\arraystretch}{1.12}\begin{tabular}{|l|c|c|c|c|}\hline\rowcolor{tint}&Park&Yard&Street&Total\\\hline Small dog&45&30&25&100\\\hline Large dog&27&63&90&180\\\hline Total&72&93&115&280\\\hline\end{tabular}}\par}}{$\frac{63}{280}=0.225$}
+\pr{\needstable{}What proportion of all the dogs are walked in a park?}{$\frac{72}{280}\approx 0.257$}
+\pr{\needstable{}Of the small dogs, what proportion are walked in a park?}{$\frac{45}{100}=0.45$}
+\pr{\needstable{}Of the large dogs, what proportion are walked in a park?}{$\frac{27}{180}=0.15$}
+\pr{Is there an association between size and place? Give numbers.}{Yes. 0.45 of small dogs and 0.15 of large dogs are walked in a park.}
+\pr{In a class of 30, 12 students play a sport. Of these 12, 9 walk to school. Of the other 18, 9 walk. What proportion of those who walk play a sport? \opts{0.50}{0.30}{0.75}{0.60}}{A. 18 students walk, and 9 of them play a sport.}
+\pr{Which numbers must you compare to see if hair color and eye color are associated? \optsl{the marginal relative frequencies of eye color and hair color}{the conditional relative frequencies of eye color for each hair color}{the counts of people in each cell}{the joint relative frequencies of the largest cells}}{B. Compare the proportions inside each group.}
+\pr{In a segmented bar chart, the bars for three cities have cuts at the same heights. What does this show? \optsl{The three cities have the same number of people.}{City and the other variable have a strong association.}{The three cities each have three categories.}{City and the other variable are not associated in these data.}}{D. The conditional proportions are the same.}
+\pr{In a survey of 500 adults, the joint relative frequency of ``has a garden and owns a dog'' is 0.18. How many adults is this? \opts{18}{180}{90}{410}}{C. $0.18\times 500$}
+\pr{In a mosaic plot, the bar for ``rural'' is one third as wide as the bar for ``city''. There are 480 people in all and only these two groups. How many are rural? \opts{320}{360}{120}{160}}{C. The parts are 1 and 3, so rural is $\frac14$ of 480.}
+\pr{A drug helped 40 of 50 mild cases and 15 of 50 severe cases. Which statement is correct? \optsl{Of all the people, 80\% were helped.}{Of the mild cases, 80\% were helped.}{Of all the people, 80\% were mild cases that were helped.}{Of the people who were helped, 80\% were mild cases.}}{B. $\frac{40}{50}=0.80$. Of the 55 people who were helped, about 73\% were mild.}
+\pr{Of 200 workers, 120 are in sales, and 30\% of the sales workers travel. Of the others, 10\% travel. How many workers travel? \opts{36}{40}{80}{44}}{D. $0.30(120)+0.10(80)=36+8$}
+\pr{Which graph shows both the group sizes and the conditional relative frequencies? \opts{mosaic plot}{segmented bar chart}{histogram}{side-by-side boxplots}}{A. The widths show the sizes.}
+\pr{Of 80 adults, 32 swim. Of 50 teens, 25 swim. Which group has the larger proportion of swimmers?}{teens: $0.50>0.40$}
+\pr{In a table of 200 people, 46 are nurses who drive. What proportion of all the people is this?}{0.23}
+\pr{60 people ski, and 24 of them are over 40. Of the people who ski, what proportion are over 40?}{0.40}
+\pr{A school asks 300 students if they have a job and if they feel tired. \par\smallskip{\centering{\small\renewcommand{\arraystretch}{1.12}\begin{tabular}{|l|c|c|c|}\hline\rowcolor{tint}&Tired&Not tired&Total\\\hline Job&72&48&120\\\hline No job&45&135&180\\\hline Total&117&183&300\\\hline\end{tabular}}\par}\smallskip (a) Find the proportion of students with a job who are tired, and the proportion of students without a job who are tired. (b) Is there an association? (c) Can the school say that jobs make students tired?}{(a) $\frac{72}{120}=0.60$; $\frac{45}{180}=0.25$. (b) Yes, because the proportions differ. (c) No. No treatment was assigned, so a confounding variable is possible.}
+\end{practice}

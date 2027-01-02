@@ -1,0 +1,251 @@
+\topic{74}{Use Angle Bisectors of Triangles}
+
+\begin{definitions}
+\defn{Angle bisector}{A ray that divides an angle into two equal angles.}{}
+\defn{Distance from a point to a line}{The length of the \emph{perpendicular} segment from the point to the line.}{}
+\defn{Inscribed circle}{``\ldots a circle is said to be inscribed in a figure when the circumference of the circle touches each side of the figure in which it is inscribed.''}{Euclid, \emph{Elements}, Book IV, Def.~5}
+\defn{Incenter}{The point where the three angle bisectors of a triangle meet. It is the center of the inscribed circle, and it is always inside the triangle.}{}
+\end{definitions}
+
+\key{\textbf{Angle Bisector Theorem.} If $P$ is on the bisector of an angle, then $P$ is the same distance from both sides.\\
+\textbf{Converse.} If $P$ is inside an angle and the same distance from both sides, then $P$ is on the bisector.}
+
+\skill{Using the theorem}
+\exfig{$P$ is on the bisector of $\angle ABC$. $PX=5x$ and $PY=20$. Find $x$.}{
+PX=PY & $P$ is on the bisector.\\
+5x=20 & Substitute.\\
+x=4 & Divide by 5.}{
+\begin{tikzpicture}
+\draw[thick,navy] (2.02,3)--(0,0)--(3.62,0);
+\draw[thick,orange,-Stealth] (0,0)--(3.35,1.78);
+\draw[thick,navy] (2.68,1.43)--(1.5,2.22);
+\draw[thick,navy] (2.68,1.43)--(2.68,0);
+\draw[side] (1.66,2.11)--(1.55,1.94)--(1.39,2.06);
+\draw[side] (2.68,0.2)--(2.48,0.2)--(2.48,0);
+\draw[orange] (0,0)++(0:0.42) arc(0:28:0.42);
+\draw[orange] (0,0)++(28:0.42) arc(28:56:0.42);
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (2.09,1.82) {$5x$};
+\node[font=\footnotesize,anchor=west,inner sep=2.5pt] at (2.68,0.71) {$20$};
+\fill[navy] (2.68,1.43) circle(1.5pt);
+\node[font=\footnotesize,anchor=20,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=270,inner sep=2.5pt] at (2.02,3) {$A$};
+\node[font=\footnotesize,anchor=180,inner sep=2.5pt] at (3.62,0) {$C$};
+\node[font=\footnotesize,anchor=255,inner sep=2.5pt] at (2.68,1.43) {$P$};
+\node[font=\footnotesize,anchor=315,inner sep=2.5pt] at (1.5,2.22) {$X$};
+\node[font=\footnotesize,anchor=90,inner sep=2.5pt] at (2.68,0) {$Y$};
+\end{tikzpicture}}
+\exfig{$P$ is on the bisector of $\angle ABC$. $PX=3x+2$ and $PY=5x-8$. Find the distance from $P$ to each side.}{
+3x+2=5x-8 & $PX=PY$\\
+10=2x & Subtract $3x$. Add 8.\\
+x=5 & Divide by 2.\\
+PX=3(5)+2=17 & Check: $5(5)-8=17$}{
+\begin{tikzpicture}
+\draw[thick,navy] (1.73,3)--(0,0)--(3.46,0);
+\draw[thick,orange,-Stealth] (0,0)--(3.21,1.85);
+\draw[thick,navy] (2.57,1.48)--(1.28,2.22);
+\draw[thick,navy] (2.57,1.48)--(2.57,0);
+\draw[side] (1.46,2.12)--(1.36,1.95)--(1.18,2.05);
+\draw[side] (2.57,0.2)--(2.37,0.2)--(2.37,0);
+\draw[orange] (0,0)++(0:0.42) arc(0:30:0.42);
+\draw[orange] (0,0)++(30:0.42) arc(30:60:0.42);
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (1.92,1.85) {$3x+2$};
+\node[font=\footnotesize,anchor=west,inner sep=2.5pt] at (2.57,0.74) {$5x-8$};
+\fill[navy] (2.57,1.48) circle(1.5pt);
+\node[font=\footnotesize,anchor=20,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=270,inner sep=2.5pt] at (1.73,3) {$A$};
+\node[font=\footnotesize,anchor=180,inner sep=2.5pt] at (3.46,0) {$C$};
+\node[font=\footnotesize,anchor=255,inner sep=2.5pt] at (2.57,1.48) {$P$};
+\node[font=\footnotesize,anchor=315,inner sep=2.5pt] at (1.28,2.22) {$X$};
+\node[font=\footnotesize,anchor=90,inner sep=2.5pt] at (2.57,0) {$Y$};
+\end{tikzpicture}}
+\ex{$P$ is on the bisector of an angle. Its distances to the sides are $2x+3$ and $4x-9$. Find the distance.}{
+2x+3=4x-9,\quad x=6 & $12=2x$\\
+2(6)+3=15 & Check: $4(6)-9=15$}
+\exfig{Ray $AD$ bisects $\angle BAC$. Find $m\angle BAC$.}{
+3x+8=5x-12 & The two halves are equal.\\
+x=10 & $20=2x$\\
+3(10)+8=38^\circ & One half\\
+m\angle BAC=2(38^\circ)=76^\circ & Whole angle}{
+\begin{tikzpicture}
+\draw[thick,navy] (0.92,3.7)--(0,0)--(3.81,0);
+\draw[thick,orange,-Stealth] (0,0)--(3,2.35);
+\draw[orange] (0,0)++(0:0.7) arc(0:38:0.7);
+\node[font=\scriptsize,anchor=199,inner sep=1.5pt] at (0,0) [shift={(19:1.15)}] {$(5x-12)^\circ$};
+\draw[orange] (0,0)++(38:0.8) arc(38:76:0.8);
+\node[font=\scriptsize,anchor=237,inner sep=1.5pt] at (0,0) [shift={(57:1.75)}] {$(3x+8)^\circ$};
+\node[font=\footnotesize,anchor=20,inner sep=2.5pt] at (0,0) {$A$};
+\node[font=\footnotesize,anchor=270,inner sep=2.5pt] at (0.92,3.7) {$B$};
+\node[font=\footnotesize,anchor=180,inner sep=2.5pt] at (3.81,0) {$C$};
+\node[font=\footnotesize,anchor=200,inner sep=2.5pt] at (3,2.35) {$D$};
+\end{tikzpicture}}
+\exfig{\textbf{Prove} the theorem. \textbf{Given:} ray $BP$ bisects $\angle ABC$, $\ensuremath{\overline{PX}}\perp \ensuremath{\overline{AB}}$, $\ensuremath{\overline{PY}}\perp \ensuremath{\overline{BC}}$. \textbf{Prove:} $PX=PY$.}{
+\textbf{Statement} & \textbf{Reason}\\
+1.\ \angle XBP\cong\angle YBP & Ray $BP$ bisects $\angle ABC$.\\
+2.\ \angle BXP\cong\angle BYP & Both are right angles.\\
+3.\ \ensuremath{\overline{BP}}\cong \ensuremath{\overline{BP}} & Shared side\\
+4.\ \triangle BXP\cong\triangle BYP & AAS\\
+5.\ PX=PY & Matching parts of congruent triangles}{
+\begin{tikzpicture}
+\draw[thick,navy] (2.02,3)--(0,0)--(3.62,0);
+\draw[thick,orange,-Stealth] (0,0)--(3.35,1.78);
+\draw[thick,navy] (2.68,1.43)--(1.5,2.22);
+\draw[thick,navy] (2.68,1.43)--(2.68,0);
+\draw[side] (1.66,2.11)--(1.55,1.94)--(1.39,2.06);
+\draw[side] (2.68,0.2)--(2.48,0.2)--(2.48,0);
+\draw[orange] (0,0)++(0:0.42) arc(0:28:0.42);
+\draw[orange] (0,0)++(28:0.42) arc(28:56:0.42);
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (2.09,1.82) {$$};
+\node[font=\footnotesize,anchor=west,inner sep=2.5pt] at (2.68,0.71) {$$};
+\fill[navy] (2.68,1.43) circle(1.5pt);
+\node[font=\footnotesize,anchor=20,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=270,inner sep=2.5pt] at (2.02,3) {$A$};
+\node[font=\footnotesize,anchor=180,inner sep=2.5pt] at (3.62,0) {$C$};
+\node[font=\footnotesize,anchor=255,inner sep=2.5pt] at (2.68,1.43) {$P$};
+\node[font=\footnotesize,anchor=315,inner sep=2.5pt] at (1.5,2.22) {$X$};
+\node[font=\footnotesize,anchor=90,inner sep=2.5pt] at (2.68,0) {$Y$};
+\end{tikzpicture}}
+
+\skill{The incenter}
+\key{The incenter is the same distance $r$ from all three \emph{sides}. That distance is the radius of the inscribed circle.}
+\exfig{$I$ is the incenter of $\triangle ABC$ and $IX=8$. Find $IY$ and $IZ$.}{
+IX=IY=IZ & $I$ is the same distance from every side.\\
+IY=8,\quad IZ=8 & All three are 8.}{
+\begin{tikzpicture}
+\draw[thick,navy] (1.1,2.63)--(0,0)--(4.6,0)--cycle;
+\draw[thick,navy] (1.53,1.02)--(0.59,1.42);
+\draw[thick,navy] (1.53,1.02)--(1.53,0);
+\draw[thick,navy] (1.53,1.02)--(2.15,1.84);
+\draw[orange,thick] (1.53,1.02) circle(1.02);
+\draw[side] (0.77,1.34)--(0.85,1.52)--(0.67,1.6);
+\draw[side] (1.53,0.2)--(1.73,0.2)--(1.73,0);
+\draw[side] (2.03,1.68)--(2.19,1.56)--(2.31,1.72);
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (1.06,1.22) {$8$};
+\fill[navy] (1.53,1.02) circle(1.5pt);
+\node[font=\footnotesize,anchor=294.62,inner sep=2.5pt] at (1.1,2.63) {$A$};
+\node[font=\footnotesize,anchor=24.78,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=162.03,inner sep=2.5pt] at (4.6,0) {$C$};
+\node[font=\footnotesize,anchor=135,inner sep=2.5pt] at (1.53,1.02) {$I$};
+\node[font=\footnotesize,anchor=330,inner sep=2.5pt] at (0.59,1.42) {$X$};
+\node[font=\footnotesize,anchor=90,inner sep=2.5pt] at (1.53,0) {$Y$};
+\node[font=\footnotesize,anchor=225,inner sep=2.5pt] at (2.15,1.84) {$Z$};
+\end{tikzpicture}}
+\exfig{$I$ is the incenter. $IX=6$ and $IA=10$. Find $AX$.}{
+\angle IXA=90^\circ & \ensuremath{\overline{IX}} is perpendicular to \ensuremath{\overline{AB}}.\\
+AX^2+6^2=10^2 & Pythagorean Theorem\\
+AX^2=64 & $100-36$\\
+AX=8 & The square root of 64}{
+\begin{tikzpicture}
+\draw[thick,navy] (1.1,2.63)--(0,0)--(4.6,0)--cycle;
+\draw[thick,navy] (1.53,1.02)--(0.59,1.42);
+\draw[thick,orange] (1.53,1.02)--(1.1,2.63);
+\draw[orange,thick] (1.53,1.02) circle(1.02);
+\draw[side] (0.77,1.34)--(0.7,1.15)--(0.51,1.23);
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (1.06,1.22) {$6$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (1.22,2.18) {$10$};
+\fill[navy] (1.53,1.02) circle(1.5pt);
+\node[font=\footnotesize,anchor=294.62,inner sep=2.5pt] at (1.1,2.63) {$A$};
+\node[font=\footnotesize,anchor=24.78,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=162.03,inner sep=2.5pt] at (4.6,0) {$C$};
+\node[font=\footnotesize,anchor=150,inner sep=2.5pt] at (1.53,1.02) {$I$};
+\node[font=\footnotesize,anchor=330,inner sep=2.5pt] at (0.59,1.42) {$X$};
+\end{tikzpicture}}
+\ex{$I$ is the incenter of $\triangle ABC$. $IX=2x+1$ and $IY=3x-4$. Find $IX$.}{
+2x+1=3x-4,\quad x=5 & $IX=IY$\\
+IX=2(5)+1=11 & Check: $3(5)-4=11$}
+\exfig{$I$ is the incenter. $IX=8$ and $AX=15$. Find $IA$.}{
+\angle IXA=90^\circ & \ensuremath{\overline{IX}} is perpendicular to \ensuremath{\overline{AB}}.\\
+IA^2=15^2+8^2 & $IA$ is the hypotenuse.\\
+IA=\sqrt{289}=17 & $225+64=289$}{
+\begin{tikzpicture}
+\draw[thick,navy] (0,0)--(3.2,0) (0,0)--(56.14:2.5);
+\draw[thick,orange] (0,0)--(2.4,1.28)--(2.4,0);
+\draw[side] (2.22,0)--(2.22,0.18)--(2.4,0.18);
+\fill[navy] (2.4,1.28) circle(1.5pt);
+\node[font=\footnotesize,anchor=east,inner sep=2.5pt] at (0,0) {$A$};
+\node[font=\footnotesize,anchor=west,inner sep=2.5pt] at (3.2,0) {$B$};
+\node[font=\footnotesize,anchor=south west,inner sep=2.5pt] at (56.14:2.5) {$C$};
+\node[font=\footnotesize,anchor=south west,inner sep=2.5pt] at (2.4,1.28) {$I$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (2.4,0) {$X$};
+\node[font=\footnotesize,anchor=west,inner sep=2.5pt] at (2.4,0.64) {$8$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (1.2,0) {$15$};
+\end{tikzpicture}}
+
+\skill{Radius of the inscribed circle}
+\key{Every triangle has the area formula. A right triangle (legs $a$, $b$, hypotenuse $c$) also has a shorter one.\[\text{every triangle: } r=\frac{2\cdot\text{area}}{\text{perimeter}}\qquad\qquad\text{right triangle: } r=\frac{a+b-c}{2}\]}
+\exfig{A right triangle has legs 6 and 8. Find the radius of the inscribed circle.}{
+c=\sqrt{6^2+8^2}=10 & Hypotenuse first\\
+r=\tfrac{6+8-10}{2} & $r=\frac{a+b-c}{2}$\\
+r=\tfrac42=2 & $6+8-10=4$}{
+\begin{tikzpicture}
+\draw[thick,navy] (0,3)--(0,0)--(4,0)--cycle;
+\draw[thick,navy] (1,1)--(1,0);
+\draw[orange,thick] (1,1) circle(1);
+\draw[side] (0,0.2)--(0.2,0.2)--(0.2,0);
+\draw[side] (1,0.2)--(1.2,0.2)--(1.2,0);
+\node[font=\footnotesize,anchor=east,inner sep=2.5pt] at (0,1.5) {$6$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (2,0) {$8$};
+\node[font=\footnotesize,anchor=east,inner sep=2.5pt] at (1,0.5) {$r$};
+\fill[navy] (1,1) circle(1.5pt);
+\node[font=\footnotesize,anchor=240,inner sep=2.5pt] at (1,1) {$I$};
+\end{tikzpicture}}
+\ex{A right triangle has legs 9 and 12. Find the radius of the inscribed circle.}{
+c=\sqrt{81+144}=15 & Find the hypotenuse first.\\
+r=\tfrac{9+12-15}{2}=\tfrac62=3 & $r=\frac{a+b-c}{2}$}
+\ex{A right triangle has sides 3, 4, 5. Find the radius of the inscribed circle both ways.}{
+r=\tfrac{3+4-5}{2}=1 & Right triangle formula\\
+\text{area}=\tfrac12(3)(4)=6,\quad r=\tfrac{2(6)}{3+4+5}=\tfrac{12}{12}=1 & Area formula: same answer}
+\ex{A right triangle has sides 7, 24, 25. A student writes $r=\frac{7+24}{2}$. What is wrong?}{
+\text{The student did not subtract }25. & The formula is $r=\frac{a+b-c}{2}$.\\
+r=\tfrac{7+24-25}{2}=\tfrac62=3 & The circle must fit inside.}
+\exfig{A triangle has sides 13, 14, 15. The height to the side of 14 is 12. Find the radius of the inscribed circle.}{
+\text{area}=\tfrac12(14)(12)=84 & \\
+\text{perimeter}=42 & $13+14+15$\\
+r=\tfrac{2(84)}{42}=\tfrac{168}{42}=4 & }{
+\begin{tikzpicture}
+\draw[thick,navy] (1.33,3.2)--(0,0)--(3.73,0)--cycle;
+\draw[dashed,side] (1.33,3.2)--(1.33,0);
+\draw[orange,thick] (1.6,1.07) circle(1.07);
+\draw[side] (1.33,0.2)--(1.53,0.2)--(1.53,0);
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (0.67,1.6) {$13$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (1.87,0) {$14$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (2.53,1.6) {$15$};
+\fill[navy] (1.6,1.07) circle(1.5pt);
+\node[font=\footnotesize,anchor=200,inner sep=2.5pt] at (1.6,1.07) {$I$};
+\end{tikzpicture}}
+
+\story{vol3/12-074}{Volume 3, entry 74}
+\begin{practice}
+\pr{$P$ is on the bisector of $\angle ABC$. Its distance to one side is 9. Find its distance to the other side.}{9}
+\pr{$P$ is on the bisector of $\angle ABC$. Find $x$.\par\smallskip{\centering
+\begin{tikzpicture}
+\draw[thick,navy] (1.39,2.4)--(0,0)--(2.77,0);
+\draw[thick,orange,-Stealth] (0,0)--(2.57,1.48);
+\draw[thick,navy] (2.05,1.19)--(1.03,1.78);
+\draw[thick,navy] (2.05,1.19)--(2.05,0);
+\draw[side] (1.2,1.68)--(1.1,1.5)--(0.93,1.6);
+\draw[side] (2.05,0.2)--(1.85,0.2)--(1.85,0);
+\draw[orange] (0,0)++(0:0.42) arc(0:30:0.42);
+\draw[orange] (0,0)++(30:0.42) arc(30:60:0.42);
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (1.54,1.48) {$4x$};
+\node[font=\footnotesize,anchor=west,inner sep=2.5pt] at (2.05,0.59) {$28$};
+\fill[navy] (2.05,1.19) circle(1.5pt);
+\node[font=\footnotesize,anchor=20,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=270,inner sep=2.5pt] at (1.39,2.4) {$A$};
+\node[font=\footnotesize,anchor=180,inner sep=2.5pt] at (2.77,0) {$C$};
+\node[font=\footnotesize,anchor=255,inner sep=2.5pt] at (2.05,1.19) {$P$};
+\node[font=\footnotesize,anchor=315,inner sep=2.5pt] at (1.03,1.78) {$X$};
+\node[font=\footnotesize,anchor=90,inner sep=2.5pt] at (2.05,0) {$Y$};
+\end{tikzpicture}\par}}{$x=7$}
+\pr{$P$ is on the bisector of an angle. Its distances to the sides are $4x-5$ and $2x+9$. Find $x$ and the distance.}{$x=7$; 23}
+\pr{$P$ is on the bisector of an angle. Its distances to the sides are $7x-6$ and $4x+9$. Find $x$ and the distance.}{$x=5$; 29}
+\pr{Ray $AD$ bisects $\angle BAC$. $m\angle BAD=(4x+1)^\circ$ and $m\angle DAC=(6x-15)^\circ$. Find $m\angle BAC$.}{$66^\circ$}
+\pr{$P$ is inside $\angle ABC$, 7 cm from ray $BA$ and 7 cm from ray $BC$. Is $P$ on the bisector?}{yes, by the converse}
+\pr{Where do the three angle bisectors of a triangle meet?}{at the incenter}
+\pr{The incenter is 7 mm from one side of a triangle. How far is it from the other two sides?}{7 mm from each}
+\pr{$I$ is the incenter of $\triangle ABC$. The distance from $I$ to \ensuremath{\overline{AB}} is 5, and $IA=13$. The inscribed circle touches \ensuremath{\overline{AB}} at $X$. Find $AX$.}{12}
+\pr{Right triangle, legs 5 and 12. Find the radius of the inscribed circle.}{2}
+\pr{Right triangle, legs 8 and 15. Find the radius of the inscribed circle.}{3}
+\pr{Right triangle, legs 20 and 21. Find the radius of the inscribed circle.}{6}
+\pr{A triangle has sides 10, 10, 12 and area 48. Find the radius of the inscribed circle.}{3}
+\pr{Is the incenter always inside the triangle? Is the circumcenter?}{incenter: yes, always; circumcenter: no}
+\end{practice}

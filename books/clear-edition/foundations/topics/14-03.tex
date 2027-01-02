@@ -1,0 +1,95 @@
+\topic{14.3}{Averages from Tables, Range and Outliers}
+\providecommand{\ftab}[4]{\par\smallskip{\centering\renewcommand{\arraystretch}{1.2}\begin{tabular}{|l|*{#1}{c|}}\hline #2\\\hline #3\\\hline\end{tabular}#4\par}}
+
+\begin{definitions}
+\defn{Mean}{``The sum of a set of numbers divided by the count of numbers.''}{Archimedes Standards}
+\defn{Median}{``The middle value in a set of numbers ordered from least to greatest.'' For an even number of values, take the mean of the two in the middle.}{Archimedes Standards}
+\defn{Mode}{``The value or values that occur most often in a list (or set) of data.''}{Archimedes Standards}
+\defn{Outlier}{``A value that is far from most of the others in a data set.''}{Archimedes Standards}
+\end{definitions}
+
+\key{In a frequency table, the value $x$ occurs $f$ times. \quad $\text{Mean}=\dfrac{\text{sum of all the }f\times x}{\text{sum of all the }f}$}
+
+\skill{Mean from a frequency table}
+\ex{The table shows the marks of 20 students in a quiz. Find the mean mark.\ftab{5}{Mark $x$&1&2&3&4&5}{Frequency $f$&2&3&5&6&4}{}}{
+2\times 1+3\times 2+5\times 3+6\times 4+4\times 5 & Multiply each mark by its frequency.\\
+=2+6+15+24+20=67 & Add. This is the sum of all the marks.\\
+2+3+5+6+4=20 & Add the frequencies: 20 students.\\
+67\div 20=3.35 & Divide.}
+\ex{Find the mean number of children in a family.\ftab{5}{Children $x$&2&3&4&5&6}{Families $f$&3&5&8&3&1}{}}{
+6+15+32+15+6=74 & Sum of the $f\times x$\\
+3+5+8+3+1=20 & Sum of the $f$\\
+74\div 20=3.7\text{ children} & Total children divided by families}
+\ex{Find the mean number of goals in a game.\ftab{4}{Goals $x$&0&1&2&3}{Games $f$&4&6&7&3}{}}{
+0+6+14+9=29 & $4\times 0=0$, but the 4 games still count.\\
+4+6+7+3=20 & \\
+29\div 20=1.45\text{ goals} & }
+
+\skill{Mode and median from a table}
+\key{\textbf{Mode:} find the highest frequency. \textbf{Median:} find the place of the middle value. Then add the frequencies one at a time until you reach that place.}
+\ex{Find the mode and the median of the table in Example 2.}{
+\text{Mode}=4 & 8 is the highest frequency.\\
+\text{20 values: the 10th and 11th} & Two values are in the middle.\\
+3,\quad 3+5=8,\quad 8+8=16 & The 9th to the 16th values are all 4.\\
+\text{Median}=4 & The 10th and 11th values are both 4.}
+\ex{Find the mode and the median.\ftab{4}{Books $x$&1&2&3&4}{Children $f$&5&3&2&1}{}}{
+\text{Mode}=1 & 5 is the highest frequency.\\
+5+3+2+1=11 & The middle of 11 values is the 6th.\\
+5,\quad 5+3=8 & The 6th value is a 2.\\
+\text{Median}=2 & Values 6, 7 and 8 are all 2.}
+
+\skill{Using the total}
+\key{$\text{Total}=\text{mean}\times\text{how many}$. \; Find totals first. Never average two means of different-sized groups.}
+\ex{The mean mass of 20 boys is 50 kg. The mean mass of 30 girls is 45 kg. Find the mean mass of all 50 students.}{
+20\times 50=1{,}000 & Total for the boys\\
+30\times 45=1{,}350 & Total for the girls\\
+2{,}350\div 50=47\text{ kg} & Total divided by 50 students}
+\ex{The mean age of 9 players is 15 years. With the coach, the mean age is 17 years. How old is the coach?}{
+9\times 15=135 & Total age of the players\\
+10\times 17=170 & Total age with the coach\\
+170-135=35\text{ years} & Subtract.}
+\ex{The mean of this table is 1.8. Find $k$.\ftab{3}{$x$&1&2&3}{$f$&4&$k$&2}{}}{
+4+2k+6=10+2k & Sum of the $f\times x$\\
+4+k+2=6+k & Sum of the $f$\\
+10+2k=1.8(6+k) & Sum = mean $\times$ how many\\
+10+2k=10.8+1.8k & Distribute.\\
+0.2k=0.8,\quad k=4 & Solve.}
+
+\skill{Range and outliers}
+\key{$\text{Range}=\text{largest}-\text{smallest}$. \; An outlier pulls the mean and stretches the range. It hardly moves the median. Check first: is the outlier a mistake?}
+\exfig{The marks are 14, 15, 13, 16, 2. Which mark is the outlier? Find the mean, the median and the range with it and without it.}{
+\text{Outlier: }2 & Far from the others\\
+\text{With it: }60\div 5=12 & Mean\\
+2,13,\mathbf{14},15,16 & Median 14\\
+16-2=14 & Range\\
+\text{Without: }58\div 4=14.5 & Mean\\
+13,\mathbf{14},\mathbf{15},16 & Median 14.5\\
+16-13=3 & Range}{
+\begin{tikzpicture}[x=.29cm,y=1cm,font=\scriptsize]\draw[navy,-Stealth](0,0)--(19,0);\foreach \x in{0,2,...,18}\draw[navy](\x,.07)--(\x,-.07)node[below]{\x};
+\foreach \x in{13,14,15,16}\fill[navy](\x,.25)circle(2.4pt);\fill[c4](2,.25)circle(2.4pt)node[above=3pt,c4]{outlier};
+\draw[Stealth-,side](12,-.45)--(12,-.95)node[below]{mean 12};\draw[Stealth-,side](14,.42)--(14,.95)node[above]{median 14};\end{tikzpicture}}
+\ex{Which average best describes 7, 8, 6, 30, 7: the mean or the median?}{
+58\div 5=11.6 & Mean. Four of the five values are below 9.\\
+6,7,\mathbf{7},8,30 & The median is 7.\\
+\text{The median} & The outlier 30 pulls the mean up.}
+
+\world{Bengaluru, India}{robot}{A robot measures the distance to a wall seven times: 50, 51, 49, 50, 5, 52 and 51 cm. One reading is a mistake. Which one? Find the mean without it.}{5 is the outlier. $50+51+49+50+52+51=303$ and $303\div 6=50.5$ cm.}
+\story{vol2/13-104}{Volume 2, entry 104}
+
+\begin{practice}
+\pr{Find the mean.\ftab{3}{$x$&1&2&3}{$f$&2&5&3}{}}{2.1}
+\pr{Find the mode and the median of the table in Problem 1.}{Mode 2; median 2}
+\pr{Find the mean.\ftab{4}{$x$&10&20&30&40}{$f$&1&4&3&2}{}}{26}
+\pr{A team played 10 games. Find the mean number of goals.\ftab{4}{Goals&0&1&2&3}{Games&2&4&3&1}{}}{1.3 goals}
+\pr{Find the median of the goals in Problem 4.}{1}
+\pr{Find the range of 15, 8, 22 and 11.}{14}
+\pr{Which value is the outlier: 51, 49, 50, 5, 52?}{5}
+\pr{Find the range of 3, 4, 5, 40. Then find it without the outlier.}{37; 2}
+\pr{Find the mean and the median of 21, 24, 22, 23, 80.}{Mean 34; median 23}
+\pr{Which average in Problem 9 describes the data better? Why?}{The median. The outlier 80 pulls the mean up.}
+\pr{The mean of 4 numbers is 9. The mean of 6 other numbers is 14. Find the mean of all 10 numbers.}{12}
+\pr{The mean of 8 numbers is 15. One number is removed, and the mean of the other 7 is 14. Find the number.}{22}
+\pr{The mean of this table is 2.5. Find $p$.\ftab{4}{$x$&1&2&3&4}{$f$&3&$p$&5&2}{}}{2}
+\pr{Five ages are written as 11, 12, 11, 12 and 112. The last should be 12. Find the correct mean.}{11.6}
+\pr{Four wrestlers have a mean mass of 40 kg. A fifth joins, and the mean becomes 41 kg. Find the mass of the fifth wrestler.}{45 kg}
+\end{practice}

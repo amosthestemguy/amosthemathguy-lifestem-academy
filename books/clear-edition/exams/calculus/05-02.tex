@@ -1,0 +1,77 @@
+\input{exams/calculus/tools}\topic{5.2}{Critical Points and the Extreme Value Theorem}
+
+\begin{definitions}
+\defn{Absolute maximum}{The greatest value of $f$ on the whole interval. The absolute minimum is the least value.}{}
+\defn{Relative maximum}{A value $f(c)$ that is at least as large as all values close to it. A relative minimum is at least as small. ``Local'' means the same.}{}
+\defn{Critical point}{A number $c$ in the domain of $f$ where $f'(c)=0$ or $f'(c)$ does not exist.}{}
+\defn{Extreme Value Theorem (EVT)}{A function that is continuous on a closed interval $[a,b]$ has an absolute maximum and an absolute minimum there.}{}
+\end{definitions}
+
+\key{A relative maximum or minimum inside an interval can happen \textbf{only} at a critical point. But a critical point does not have to be a maximum or a minimum.}
+
+\skill{Read extrema from a graph}
+\exfig{Name the extrema of $f$ on $[0,6]$.}{
+x=1:\ \text{relative max, }3 & Higher than the points close to it \\
+x=3:\ \text{relative min, }1 & Lower than the points close to it \\
+x=6:\ \text{absolute max, }5 & The highest point of all. It is an end point. \\
+x=0:\ \text{absolute min, }0 & The lowest point of all}{\gr[xtick={1,3,6},ytick={1,3,5}]{-.6}{6.9}{-.6}{5.9}{\addplot[domain=0:1]{3-3*(x-1)^2};\addplot[domain=1:3]{2+cos((x-1)*1.5708)};\addplot[domain=3:6]{1+4*(x-3)^2/9};\dotc{(0,0)(1,3)(3,1)(6,5)}}}
+
+\skill{Find critical points}
+\ex{Find the critical points of $f(x)=x^3-12x+1$.}{
+f'(x)=3x^2-12 & $f'$ exists everywhere. So only $f'=0$ matters. \\
+3(x-2)(x+2)=0 &  \\
+x=2,\ x=-2 & }
+\ex{Find the critical points of $f(x)=x^{2/3}(x-5)$.}{
+f(x)=x^{5/3}-5x^{2/3} & Expand first. \\
+f'(x)=\fr53x^{2/3}-\fr{10}{3}x^{-1/3}=\fr{5(x-2)}{3\sqrt[3]x} & One fraction shows both kinds. \\
+x=2:\ f'=0 & The top is 0. \\
+x=0:\ f'\text{ does not exist} & The bottom is 0, and $f(0)=0$ is defined.}
+\ex{Find the critical points of $f(x)=\dfrac{x^2}{x-1}$.\tall}{
+f'(x)=\fr{2x(x-1)-x^2}{(x-1)^2}=\fr{x(x-2)}{(x-1)^2} &  \\
+x=0,\ x=2 & $x=1$ is not critical: it is not in the domain.}
+\ex{Find the critical points of $f(x)=xe^{-x}$.}{
+f'(x)=e^{-x}(1-x) & $e^{-x}$ is never 0. \\
+x=1 & }
+\ex{Find the critical points of $f(x)=x-2\sin x$ on $(0,2\pi)$.}{
+1-2\cos x=0,\ \cos x=\fr12 &  \\
+x=\fr\pi3,\ x=\fr{5\pi}{3} & }
+
+\skill{Critical does not mean extreme}
+\exfig{Is $x=0$ an extremum of $f(x)=x^3$?}{
+f'(x)=3x^2,\ f'(0)=0 & 0 is a critical point. \\
+f(x)<0<f(-x)\text{ for }x<0 & Lower on the left, higher on the right \\
+\text{no} & The graph only pauses there.}{\gr{-1.9}{1.9}{-4.4}{4.4}{\addplot{x^3};\addplot[orange,domain=-1:1]{0};\dotc{(0,0)}}}
+
+\skill{The Extreme Value Theorem}
+\ex{Does the EVT promise a maximum? (a) $f(x)=x^2$ on $(0,2)$ \ (b) $f(x)=\frac1x$ on $[-1,1]$ \ (c) $f(x)=\frac1x$ on $[1,3]$}{
+\text{(a) no} & The interval is open. The value 4 is never reached. \\
+\text{(b) no} & Not continuous at 0 \\
+\text{(c) yes} & Continuous on a closed interval: maximum 1, minimum $\frac13$}
+\ex{(Exam style) $f$ is differentiable, $f'(3)=0$. Which must be true? I.~$x=3$ is a critical point. \ II.~$f(3)$ is a relative extremum. \ III.~The tangent line at $x=3$ is horizontal.}{
+\text{I and III} & II can be false, as for $x^3$ at 0.}
+\world{A delivery drone}{package}{A drone's battery use per mile at speed $v$ miles per hour is $B(v)=\dfrac{v}{10}+\dfrac{90}{v}$. Find the critical point for $v>0$.}{$B'(v)=\dfrac1{10}-\dfrac{90}{v^2}=0$ gives $v^2=900$, so $v=30$ miles per hour.}
+\storynote{Fermat found in the 1630s that at a maximum or a minimum the rate of change is 0. Critical points at which $f'$ is 0 are the subject of a theorem that has his name.}{Companies look for the lowest cost, nature for the lowest energy. Both searches start with critical points.}
+
+\begin{practice}
+\pr{Find the critical points of $f(x)=x^2-8x$.}{$4$}
+\pr{Find the critical points of $f(x)=2x^3-9x^2+12x$.}{$1$ or $2$}
+\pr{Find the critical points of $f(x)=x^4-2x^2$.}{$-1$, 0 and 1}
+\pr{Find the critical points of $f(x)=x+\dfrac9x$.}{$-3$ or $3$}
+\pr{Find the critical points of $f(x)=x^2e^x$.}{$-2$ or $0$}
+\pr{Find the critical points of $f(x)=x\ln x$.}{$e^{-1}$}
+\pr{Find the critical points of $f(x)=\dfrac{x}{x^2+1}$.}{$-1$ or $1$}
+\pr{Find the critical points of $f(x)=\sqrt[3]{x}$.}{0; the derivative does not exist there}
+\pr{Find the critical points of $f(x)=|x-4|$.}{4; the derivative does not exist there}
+\pr{Find the critical points of $f(x)=x^{4/3}-4x^{1/3}$.}{$0$ and 1}
+\pr{Find the critical points of $f(x)=\sin x+\cos x$ on $(0,2\pi)$.}{$\frac\pi4$ and $\frac{5\pi}4$}
+\pr{Does the EVT apply to $f(x)=\tan x$ on $[0,\pi]$? Give the reason.}{no; not continuous at $\frac\pi2$}
+\pr{Give the absolute maximum and minimum of $f(x)=5-2x$ on $[1,4]$.}{3 and $-3$}
+\pr{$f'(x)=(x-1)(x+3)^2$. The critical points are \opts{$-1$ and 3}{$-3$ only}{$1$ only}{1 and $-3$}}{D}
+\pr{Which interval and function satisfy the EVT? \opts{$\dfrac{1}{x-2}$ on $[0,5]$}{$\ln x$ on $[1,5]$}{$x^2$ on $(0,5)$}{$\ln x$ on $[0,5]$}}{B}
+\pr{$f$ has a relative minimum at $x=2$ and $f'(2)$ exists. Then $f'(2)$ is \opts{$0$}{$2$}{positive}{negative}}{A}
+\pr{The number of critical points of $f(x)=x^5-5x$ is \opts{$3$}{$1$}{$2$}{$4$}}{C}
+\pr{$f(x)=x^3+kx$ has a critical point at $x=2$. Then $k$ is \opts{$-4$}{$-12$}{$12$}{$-8$}}{B}
+\pr{\nofigure For $f(x)=(x-3)^{2/3}$, at $x=3$ \optl{$f$ has a critical point because the derivative does not exist}{the derivative is 0}{$f$ has no critical point}{$f$ is not continuous}}{A}
+\pr{\nofigure $f$ is continuous on $[0,4]$. Its absolute maximum \optl{is always at an end point}{is always at a critical point}{is at a critical point or at an end point}{may not exist}}{C}
+\pr{For which $f'$ does $f$ have no critical points? \opts{$\cos x$}{$\ln x$}{$x^2-1$}{$e^x+1$}}{D}
+\end{practice}

@@ -1,0 +1,73 @@
+\topic{6.4}{Dividing Decimals}
+% picture helpers for this part of the book
+\providecommand{\fl}{\lineskiplimit=2pt\lineskip=4pt\relax}
+\providecommand{\ffpv}[4][1.42]{\begin{tikzpicture}\foreach \h [count=\i from 0] in {#2}{\draw[navy,fill=orange!15] ({\i*#1},0) rectangle ++(#1,.5) node[midway,font=\sffamily\tiny\bfseries]{\h};}\foreach \d [count=\i from 0] in {#3}{\draw[navy] ({\i*#1},-.75) rectangle ++(#1,.75) node[midway,font=\large]{\d};}\fill[c4] ({#4*#1},-.55) circle (.09);\end{tikzpicture}}
+
+\cpa{Cut a strip of paper 7.2 cm long. Fold it into 3 equal parts. Open it. Measure one part.}{\begin{tikzpicture}[x=.7cm,y=.7cm,font=\small]\foreach \i/\k in {0/sun!70,1/sky!60,2/leaf!70}\draw[navy,thick,fill=\k] (2.4*\i,0) rectangle ++(2.4,.9) node[midway]{2.4};\draw[navy,decorate,decoration={brace,amplitude=5pt}] (0,1.05)--(7.2,1.05) node[midway,above=5pt]{7.2 cm};\end{tikzpicture}}{\vspace{8pt}{\large$7.2\div 3=2.4$}}
+
+\begin{definitions}
+\defn{Divide}{To share into equal parts, or to ask how many fit. ``An arithmetical operation that breaks a whole into equal parts or groups.''}{Archimedes Standards}
+\defn{Divisor}{The number you divide by. In $7.2\div 3$ the divisor is 3.}{}
+\end{definitions}
+
+\key{To divide by a whole number, divide as usual and keep the point in line. To divide by a decimal, first multiply both numbers by 10 or 100 to make the divisor whole.}
+
+\skill{Divide by a whole number}
+\exfig{$0.8\div 4$}{
+8\div 4=2 & 8 tenths shared by 4\\
+0.8\div 4=0.2 & Each part is 2 tenths.}{\begin{tikzpicture}\foreach \g/\k in {0/sun,1/sky,2/sun,3/sky}\fill[\k] (1.04*\g,0) rectangle ++(1.04,.5);\draw[navy,thick] (0,0) rectangle (5.2,.5);\foreach \i in {1,...,9}\draw[navy] (.52*\i,0)--(.52*\i,.5);\end{tikzpicture}}
+\exfig{$9.6\div 4$}{
+9\div 4=2\text{ r }1 & Write 2 above the 9.\\
+\text{Put the point} & Straight above the point in 9.6\\
+16\div 4=4 & 1 one and 6 tenths make 16 tenths.\\
+2.4 & Check: $2.4\times 4=9.6$}{{\large$\begin{array}{r@{\;}|@{\;}l}\multicolumn{1}{r@{\;}}{}&2.4\\\cline{2-2}4&9.6\\&8\\\cline{2-2}&1\phantom{.}6\\&1\phantom{.}6\\\cline{2-2}&\phantom{1.}0\end{array}$}}
+\exfig{$7\div 4$}{
+7=7.00 & Write zeros after the point.\\
+7\div 4=1\text{ r }3 & Write 1 and the point.\\
+30\div 4=7\text{ r }2 & 30 tenths\\
+20\div 4=5 & 20 hundredths: 1.75}{{\large$\begin{array}{r@{\;}|@{\;}l}\multicolumn{1}{r@{\;}}{}&1.75\\\cline{2-2}4&7.00\\&4\\\cline{2-2}&3\phantom{.}0\\&2\phantom{.}8\\\cline{2-2}&\phantom{3.}20\\&\phantom{3.}20\\\cline{2-2}&\phantom{3.2}0\end{array}$}}
+\ex{4 friends share a taxi. The fare is \$14.60. How much does each one pay?}{
+14.60\div 4=3.65 & Share equally: divide by 4.\\
+\text{\$}3.65 & Check: $3.65\times 4=14.60$}
+
+\skill{Divide by 10 and by 100}
+\exfig{$32.5\div 10$}{
+32.5\div 10=3.25 & Every digit moves 1 place to the right.\\
+\text{3 tens}\to\text{3 ones} & Each digit is worth 10 times less.}{\ffpv{Tens,Ones,Tenths,Hundredths}{3,2,5,}{2}\par\vspace{2pt}{\small$\div 10$}\par\vspace{2pt}\ffpv{Tens,Ones,Tenths,Hundredths}{,3,2,5}{2}}
+\ex{$46\div 100$}{
+46\div 100=0.46 & Every digit moves 2 places to the right.}
+
+\skill{Divide by a decimal}
+\exfig{$1.2\div 0.3$}{
+1.2\times 10=12,\ 0.3\times 10=3 & Multiply both by 10.\\
+12\div 3=4 & 0.3 fits in 1.2 four times.}{\begin{tikzpicture}[font=\footnotesize]\foreach \i/\k in {0/sun!70,1/sky!60,2/sun!70,3/sky!60}\draw[navy,thick,fill=\k] (1.29*\i,.2) rectangle ++(1.29,.5) node[midway]{0.3};\draw[navy,thick] (0,0)--(5.16,0);\foreach \i in {0,...,12}\draw[navy] (.43*\i,.08)--(.43*\i,-.08);\node[below] at (0,-.08) {0};\node[below] at (4.3,-.08) {1};\node[below] at (5.16,-.08) {1.2};\end{tikzpicture}}
+\ex{$6.3\div 0.9$}{
+63\div 9=7 & Multiply both numbers by 10.}
+\ex{$4.5\div 0.15$}{
+0.15\times 100=15 & Make the divisor whole.\\
+4.5\times 100=450 & Do the same to the other number.\\
+450\div 15=30 & Now divide.}
+\exfig{A ribbon is 7.5 m long. It is cut into pieces of 0.25 m. How many pieces?}{
+750\div 25=30 & Multiply both numbers by 100. 30 pieces}{\begin{tikzpicture}[font=\footnotesize]\foreach \i in {0,...,29}{\pgfmathtruncatemacro{\q}{mod(\i,2)}\ifnum\q=0\def\k{sun!70}\else\def\k{sky!60}\fi\fill[\k] (.18*\i,0) rectangle ++(.18,.5);\draw[navy,very thin] (.18*\i,0)--(.18*\i,.5);}\draw[navy,thick] (0,0) rectangle (5.4,.5);\foreach \m in {0,...,7}\draw[navy] (.72*\m,-.08)--(.72*\m,-.2) node[below]{\m};\node at (2.7,-.85) {meters};\end{tikzpicture}}
+
+\sayit{Make the divisor a whole number first. Do the same to both numbers.}
+\world{Adelaide, Australia}{watch}{A cyclist rides 4 laps of a track in 62.8 seconds. All the laps take the same time. How long is one lap?}{$62.8\div 4=15.7$ seconds}
+\helper{Check every division by multiplying back. In $6.3\div 0.9$, children often write 0.7. Ask, ``How many 0.9s make 6.3?''}
+
+\begin{practice}
+\pr{\fl Share 0.9 into 3 equal parts. How much is one part?\par\vspace{6pt}\fbar[5]{9}{10}}{0.3}
+\pr{\fl How many 0.4s fit in 1.6? Write the division.\par\vspace{6pt}\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick] (0,0)--(5.12,0);\foreach \i in {0,...,16}\draw[navy] (.32*\i,.08)--(.32*\i,-.08);\draw[navy,fill=sun!70] (0,.2) rectangle (1.28,.65) node[midway]{0.4};\node[below] at (0,-.08) {0};\node[below] at (3.2,-.08) {1};\node[below] at (5.12,-.08) {1.6};\end{tikzpicture}}{$1.6\div 0.4=4$}
+\pr{$8.4\div 7$}{1.2}
+\pr{$6.5\div 5$}{1.3}
+\pr{$9.12\div 3$}{3.04}
+\pr{$5\div 4$}{1.25}
+\pr{$47.2\div 10$}{4.72}
+\pr{$8.5\div 100$}{0.085}
+\pr{$3.6\div 0.6$}{6}
+\pr{$7.56\div 0.6$}{12.6}
+\pr{$2.4\div 0.08$}{30}
+\pr{6 pens cost \texteuro 8.10. How much does one pen cost?}{\texteuro 1.35}
+\pr{A jug holds 3 liters. A cup holds 0.25 liter. How many cups does the jug fill?}{12 cups}
+\pr{A rope 9.6 m long is cut into 8 equal pieces. How long are 3 of the pieces together?}{3.6 m}
+\pr{$1{,}058\div 23=46$. Use this to write the answer to $10.58\div 2.3$.}{4.6}
+\end{practice}

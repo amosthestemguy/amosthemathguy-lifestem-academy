@@ -1,0 +1,79 @@
+\topic{2.5}{Linear Functions in Words, Tables and Graphs}
+
+\begin{definitions}
+\defn{Linear function}{A function whose graph is a line: $f(x)=mx+b$.}{}
+\defn{Rate of change}{How much $y$ changes when $x$ goes up by 1. It is the slope $m$.}{}
+\defn{Initial value}{The value when $x=0$. It is $b$, the $y$-intercept.}{}
+\defn{$x$-intercept}{The value of $x$ where $y=0$. In a story it often means \emph{empty}, \emph{finished} or \emph{sold out}.}{}
+\end{definitions}
+
+\key{Two numbers are enough: where it starts ($b$) and how fast it changes ($m$). In words, $m$ comes with \emph{per} or \emph{each}. In a table, $m=\dfrac{\text{change in }y}{\text{change in }x}$. On a graph, $m$ is up over right.}
+
+\skill{From words}
+\ex{A plant is 6 cm tall and grows 1.5 cm each week. Write its height $h$ after $w$ weeks. When is it 21 cm tall?}{
+h=1.5w+6 & Rate: 1.5 cm per week. Start: 6 cm.\\
+21=1.5w+6 & Put 21 in place of $h$.\\
+w=10\text{ weeks} & $15\div1.5$}
+\ex{In year 0 a school had 520 students. In year 8 it had 440. The change is steady. Write a function.}{
+\fs m=\frac{440-520}{8-0}=-10 & It loses 10 students each year.\\
+f(t)=520-10t & It starts at 520.}
+
+\skill{From a table}
+\ex{Find the linear function: $f(2)=11,\ f(5)=20,\ f(9)=32$.}{
+\fs m=\frac{20-11}{5-2}=3 & Change in $y$ over change in $x$\\
+11=3(2)+b,\quad b=5 & Use one point to find $b$.\\
+f(x)=3x+5 & Check with the third point: $27+5=32$.}
+\ex{Is the table linear? $x$: 1, 3, 4, 8. \; $y$: 10, 16, 19, 31.}{
+\fs \frac{6}{2}=3,\quad\frac{3}{1}=3,\quad\frac{12}{4}=3 & The steps in $x$ are not equal, so divide each time.\\
+\text{linear},\ m=3 & The rate is the same everywhere.}
+
+\skill{From a graph}
+\exfig{The graph shows the water in a tank. Find the start, the rate and the time when the tank is empty.}{
+b=60 & At $t=0$ there are 60 L.\\
+\fs m=\frac{0-60}{12-0}=-5 & The line falls: 5 L leave each minute.\\
+t=12\text{ min} & The line meets the $t$-axis: empty.\\
+V=60-5t & }{
+\begin{tikzpicture}\begin{axis}[width=5cm,height=4.2cm,xmin=0,xmax=14,ymin=0,ymax=70,xtick={0,4,8,12},ytick={20,40,60},xlabel={minutes $t$},ylabel={liters $V$},label style={font=\scriptsize},tick label style={font=\scriptsize},axis lines=left,grid=major,grid style={rulec}]\addplot[navy,very thick,domain=0:12]{60-5*x};\end{axis}\end{tikzpicture}}
+
+\skill{Function notation}
+\ex{$g(x)=-2x+9$. Find $g(4)$, and find $x$ when $g(x)=-5$.}{
+g(4)=-8+9=1 & 4 goes in. 1 comes out.\\
+-2x+9=-5 & Now the \emph{output} is given.\\
+x=7 & $-14\div-2$}
+\ex{$P(n)=12n-300$ is the profit in dollars from $n$ tickets. What does $P(40)=180$ mean?}{
+n=40\text{ tickets}\to\$180 & With 40 tickets sold, the profit is \$180.}
+
+\skill{Written like the exam}
+\ex{(Exam style) $f$ is linear, $f(3)=7$ and $f(7)=1$. What is $f(0)$?}{
+\fs m=\frac{1-7}{7-3}=-\frac32 & Slope from the two points\\
+f(0)=7-3\left(-\tfrac32\right) & Go back 3 steps from $x=3$.\\
+f(0)=\tfrac{23}{2} & $7+4.5=11.5$}
+\ex{(Exam style) $C=0.18k+42$ is the cost in dollars to rent a truck and drive it $k$ kilometers. By how much does the cost rise when $k$ rises by 50?}{
+0.18\times50=9 & Only the rate matters. The 42 does not change.\\
+\$9 & }
+
+\world{A candle}{light-bulb}{After 2 hours a candle is 17 cm long. After 5 hours it is 12.5 cm long. How long was it when it was new?}{$m=\frac{12.5-17}{5-2}=-1.5$ cm per hour. Two hours before, it was $17+2(1.5)=20$ cm.}
+\storynote{In England in the 1300s, scholars at Merton College in Oxford wrote about things that change at a steady rate. Around 1350, Nicole Oresme in France drew such changes as straight lines.}{Pay by the hour, water from a tap and distance at a steady speed are linear.}
+
+\begin{practice}
+\pr{A tank has 30 L and gains 4 L each minute. Write $V$ after $t$ minutes.}{$V=4t+30$}
+\pr{$f(x)=5x-8$. Find $f(3)$.}{7}
+\pr{$f(x)=5x-8$. Find $x$ when $f(x)=22$.}{6}
+\pr{$f$ is linear, $f(0)=4$ and $f(6)=22$. Find the slope.}{3}
+\pr{A line passes through $(2,9)$ and $(6,1)$. Write $y$ in terms of $x$.}{$y=-2x+13$}
+\pr{$y=-4x+48$. Find the $x$-intercept.}{12}
+\pr{$f$ is linear, $f(1)=6$ and $f(4)=15$. Find $f(10)$.}{33}
+\pr{The pay for $h$ hours is $P=16h+25$ dollars. What does 16 mean?\rule[-5pt]{0pt}{0pt} \opts{the work takes 16 hours}{the pay rises \$16 for each hour}{the pay for 0 hours is \$16}{the pay is \$16 for 25 hours}}{B: 16 multiplies $h$}
+\pr{A linear function has $f(2)=10$ and $f(5)=4$. Which is $f(x)$?\rule[-5pt]{0pt}{0pt} \opts{$2x+6$}{$-2x+10$}{$-2x+14$}{$-\frac12x+11$}}{C: $m=-2$; $10=-4+b$}
+\pr{$x$: 0, 3, 6, 9. $y$: 50, 44, 38, 32. Which equation fits?\rule[-5pt]{0pt}{0pt} \opts{$y=50-2x$}{$y=50-3x$}{$y=44-2x$}{$y=50-6x$}}{A: down 6 for each 3 in $x$}
+\pr{In 2010 a town had 8,200 people. In 2020 it had 9,700. The growth is steady. How many people will it have in 2026?\rule[-5pt]{0pt}{0pt} \opts{11,200}{9,850}{10,300}{10,600}}{D: 150 people a year}
+\pr{A battery has $100-8h$ percent of its power after $h$ hours. After how many hours is it empty?\rule[-5pt]{0pt}{0pt} \opts{12.5}{92}{8}{100}}{A: $100-8h=0$}
+\pr{The line in the $xy$-plane has slope $\frac34$ and passes through $(0,-2)$. Which point is on it?\rule[-5pt]{0pt}{0pt} \opts{$(3,2)$}{$(8,4)$}{$(4,3)$}{$(-2,0)$}}{B: $\frac34\cdot8-2=4$}
+\pr{$C(n)=3.5n+200$ is the cost in dollars to make $n$ cups. What does $C(100)=550$ mean?\rule[-5pt]{0pt}{0pt} \opts{550 cups cost \$100 to make}{each cup costs \$5.50}{100 cups are sold for \$550}{100 cups cost \$550 to make}}{D: the input is cups; the output is dollars}
+\pr{When $x$ goes up by 4, a linear $y$ goes down by 10. What is the slope?\rule[-5pt]{0pt}{0pt} \opts{$-\frac25$}{$-10$}{$-\frac52$}{$\frac52$}}{C: change in $y$ over change in $x$}
+\pr{Which table is linear?\rule[-5pt]{0pt}{0pt} \opts{$x$: 1, 2, 5; $y$: 4, 7, 16}{$x$: 1, 2, 5; $y$: 4, 7, 10}{$x$: 0, 1, 2; $y$: 0, 1, 4}{$x$: 1, 2, 3; $y$: 2, 4, 8}}{A: $\frac31=\frac93$}
+\pr{$f$ is linear. $f(4)-f(1)=12$. What is $f(9)-f(2)$?\rule[-5pt]{0pt}{0pt} \opts{19}{28}{24}{36}}{B: the slope is 4; $x$ moves 7}
+\pr{The graph of $y=mx+6$ passes through $(3,0)$. What is $m$?\rule[-5pt]{0pt}{0pt} \opts{$-3$}{$\frac12$}{2}{$-2$}}{D: $0=3m+6$}
+\pr{A taxi costs \$3 to start and \$1.80 for each km. Which expression is the \emph{mean} cost for each km of a ride of $k$ km?\rule[-5pt]{0pt}{0pt} \opts{$3+\frac{1.8}{k}$}{$4.8$}{$1.8+\frac3k$}{$1.8k+3$}}{C: divide $1.8k+3$ by $k$}
+\pr{$g(x)=f(x)+5$ and $f(x)=2x-1$. What is $g(3)$?\rule[-5pt]{0pt}{0pt} \opts{15}{10}{5}{9}}{B: $f(3)=5$, then add 5}
+\end{practice}

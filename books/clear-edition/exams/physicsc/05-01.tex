@@ -1,0 +1,102 @@
+\input{exams/physicsc/pc}
+\topic{5.1}{Rotational Motion and Its Link to Linear Motion}
+
+\begin{definitions}
+\defn{Radian}{An angle whose arc is as long as the radius. One full turn is $2\pi$ rad.}{}
+\defn{Angular position}{$\theta$, the angle of a line on the object, in radians.}{}
+\defn{Angular velocity}{$\omega=\dfrac{d\theta}{dt}$, in rad/s. Counterclockwise is usually positive.}{}
+\defn{Angular acceleration}{$\alpha=\dfrac{d\omega}{dt}$, in rad/s\textsuperscript{2}.}{}
+\defn{Rigid body}{An object whose parts do not move relative to each other.}{}
+\end{definitions}
+
+\key{Rotation follows the same rules as motion on a line: trade $x,v,a$ for $\theta,\omega,\alpha$. For constant $\alpha$: $\omega=\omega_0+\alpha t$, $\ \theta=\theta_0+\omega_0t+\frac12\alpha t^2$, $\ \omega^2=\omega_0^2+2\alpha\Delta\theta$. A point at distance $r$ from the axis has $s=r\theta$, $v=r\omega$, $a_t=r\alpha$ and $a_c=r\omega^2$. Use radians.}
+
+\skill{Constant angular acceleration}
+\ex{A fan at rest reaches 30~rad/s in 6.0~s with constant $\alpha$. Find $\alpha$ and the number of turns.}{
+\omega_0=0,\ \omega=30\un{rad/s},\ t=6.0\un{s} & \kn The same method as in Lesson 1.4\\
+\alpha=\frac{\omega-\omega_0}{t}=5.0\un{rad/s^2} & \lw $\omega=\omega_0+\alpha t$\\
+\Delta\theta=\tfrac12\alpha t^2=\tfrac12(5.0)(36)=90\un{rad} & \nm\\
+\frac{90}{2\pi}=14\text{ turns} & One turn is $2\pi$ rad.\\
+\tfrac12(0+30)(6.0)=90 & \ck Average angular velocity times time}
+%! 5.0 ~ 5; 90 ~ 90; 14 ~~ 90/(2*pi)
+\ex{A wheel slows from 600 rpm to rest in 20 turns. Find $\alpha$.}{
+\omega_0=600\left(\frac{2\pi}{60}\right)=62.8\un{rad/s} & rpm means turns each minute.\\
+\Delta\theta=20(2\pi)=125.7\un{rad} & \\
+\alpha=\frac{0-\omega_0^2}{2\Delta\theta} & No time is given: use $\omega^2=\omega_0^2+2\alpha\Delta\theta$.\\
+=-15.7\un{rad/s^2} & Negative: it slows down.}
+%! 62.8 ~ 20*pi; 125.7 ~ 40*pi; -15.7 ~ -(20*pi)**2/(80*pi)
+
+\skill{Use calculus}
+\ex{$\theta=2t^3-6t^2$ (rad). Find $\omega$ and $\alpha$ at $t=3.0$ s, and the time when the wheel turns back.}{
+\omega=\frac{d\theta}{dt}=6t^2-12t & \lw\\
+\omega(3)=54-36=18\un{rad/s} & \nm\\
+\alpha=\frac{d\omega}{dt}=12t-12=24\un{rad/s^2} & At $t=3.0$ s\\
+\omega=0\text{ at }t=2.0\un{s} & It turns back when $\omega$ changes sign.}
+%! 18 ~ 54-36; 24 ~ 24; assert 6*4-24==0
+\ex{A disk has $\alpha=4t$ (rad/s\textsuperscript{2}) and $\omega_0=3.0$ rad/s. Find $\omega$ and the angle turned after 3.0~s.}{
+\omega=3.0+\int_0^t4t'\,dt'=3.0+2t^2 & $\alpha$ is not constant: integrate.\\
+\omega(3.0)=21\un{rad/s} & \\
+\Delta\theta=\int_0^3(3.0+2t^2)\,dt=9.0+18=27\un{rad} & }
+%! 21 ~ 21; 27 ~ quad(lambda t:3+2*t*t,[0,3])
+\fx{The graph shows $\omega$ of a motor. Find $\alpha$ at $t=1$ s and the total angle.}{
+\alpha=\text{slope}=\tfrac{12}{3}=4.0\un{rad/s^2} & \\
+\Delta\theta=\text{area} & \\
+=\tfrac12(3)(12)+5(12) & Triangle and rectangle\\
+=78\un{rad} & }{\gr[xmin=0,xmax=9.2,ymin=0,ymax=15.5,xtick={3,8},ytick={6,12}]{$t$ (s)}{$\omega$ (rad/s)}{\addplot[draw=none,fill=orange!25]coordinates{(0,0)(3,12)(8,12)(8,0)}\closedcycle;\addplot[navy]coordinates{(0,0)(3,12)(8,12)};}}
+%! 4.0 ~ 4; 78 ~ 18+60
+
+\skill{From angles to distances}
+\fx{A disk of radius 0.40~m spins at 5.0~rad/s, and $\alpha=20$ rad/s\textsuperscript{2}. Find $v$, $a_t$, $a_c$ and the total acceleration of a point on the edge.}{
+v=r\omega=2.0\un{m/s} & \dr $v$ is along the edge.\\
+a_t=r\alpha=8.0\un{m/s^2} & Along the edge: changes the speed\\
+a_c=r\omega^2=10\un{m/s^2} & To the center: changes the direction\\
+a=\sqrt{8.0^2+10^2} & They make $90^\circ$.\\
+=13\un{m/s^2} & \ck At the center $r=0$, so all are 0.}{\begin{tikzpicture}[scale=.95]\draw[bk](0,0)circle(1.3);\fill[navy](0,0)circle(.05);\coordinate(p) at (30:1.3);\draw[ld](0,0)--(p);\node[lb] at (50:.6){$r$};\draw[F](p)--++(120:.9)node[lb,above]{$a_t$};\draw[F](p)--++(210:.85)node[lb,below]{$a_c$};\fill[orange](p)circle(.06);\draw[vv](-.45,-.55)arc(230:310:.7)node[lb,right]{$\omega$};\end{tikzpicture}}
+%! 2.0 ~ .4*5; 8.0 ~ 8; 10 ~ .4*25; 13 ~~ hypot(8,10)
+\ex{Point $P$ is at the edge of a disk and $Q$ is halfway to the center. Compare $\omega$, $v$ and $a_c$.}{
+\omega_P=\omega_Q & Every point of a rigid body turns through the same angle.\\
+v_P=2v_Q & $v=r\omega$\\
+a_P=2a_Q & $a_c=r\omega^2$. Do not use $\frac{v^2}{r}$ with the same $v$.}
+\fx{A belt joins a wheel of radius 0.10~m at 30~rad/s to a wheel of radius 0.25~m. Find $\omega$ of the large wheel.}{
+r_1\omega_1=r_2\omega_2 & The belt has one speed.\\
+\omega_2=\frac{0.10(30)}{0.25} & \\
+=12\un{rad/s} & \ck The larger wheel turns more slowly.}{\begin{tikzpicture}[scale=.8]\draw[bk](0,0)circle(.45);\draw[bk](2.6,0)circle(1);\draw[ln]($(0,0)+(102:.45)$)--($(2.6,0)+(102:1)$)($(0,0)+(-102:.45)$)--($(2.6,0)+(-102:1)$);\fill[navy](0,0)circle(.05)(2.6,0)circle(.05);\node[lb] at (0,-.75){$r_1$};\node[lb] at (2.6,.3){$r_2$};\end{tikzpicture}}
+%! 12 ~ 3/.25
+\ex{A string is wound on a drum of radius 0.050~m. A block on the string falls with $a=2.0$ m/s\textsuperscript{2}. Find $\alpha$ of the drum, and $\omega$ after the block has fallen 1.0~m from rest.}{
+\alpha=\frac ar=40\un{rad/s^2} & The string does not slip: $a=r\alpha$.\\
+\Delta\theta=\frac{1.0}{0.050}=20\un{rad} & $s=r\theta$\\
+\omega=\sqrt{2\alpha\Delta\theta}=40\un{rad/s} & \ck $v=r\omega=2.0$ m/s and $v^2=2as=4.0$}
+%! 40 ~ 40; 20 ~ 20; 40 ~ sqrt(1600)
+\wx{(Exam style) A student films a spinning wheel with a mark on it. How can the film give $\alpha$?}{
+Read $\theta$ of the mark in each frame. & Count full turns: add $2\pi$ for each.\\
+The wheel starts from rest, so $\theta=\frac12\alpha t^2$. & Not a straight line\\
+Plot $\theta$ against $t^2$. & The slope is $\frac\alpha2$.\\
+Then $\alpha=2(\text{slope})$. & }
+
+\world{Wind turbine, Kenya}{leaf-fluttering-in-wind}{A turbine blade is 26~m long and turns 25 times each minute. How fast does the tip move?}{$\omega=25\left(\frac{2\pi}{60}\right)=2.6$ rad/s. $v=26(2.618)=68$ m/s, about 245~km/h.}
+%! 2.6 ~ 25*2*pi/60; 68 ~~ 26*25*2*pi/60; 245 ~ 3.6*26*25*2*pi/60
+\storynote{Leonhard Euler worked out the rules for the rotation of rigid bodies in the 1750s and 1760s. He gave us much of the language we use here.}{Phones and drones have small sensors, called gyroscopes, that measure $\omega$ many times each second.}
+
+\begin{practice}
+\pr{Change 3 turns to radians.}{$6\pi=18.8$ rad}
+\pr{A wheel turns at 4.0~rad/s. What angle does it turn in 2.5~s?}{10~rad}
+\pr{Change 45 rpm to rad/s.}{4.7~rad/s}
+\pr{A disk goes from 10 to 40~rad/s in 5.0~s. Find $\alpha$.}{6.0~rad/s\textsuperscript{2}}
+\prx{What angle does that disk turn in the 5.0~s?}{125~rad}
+\pr{A wheel at 20~rad/s stops in 50~rad. Find $\alpha$.}{$-4.0$ rad/s\textsuperscript{2}}
+\pr{$\theta=4t^2-t$. Find $\omega$ at $t=2.0$ s.}{15~rad/s}
+\pr{$\omega=6t^2$. Find the angle turned from 0 to 2.0~s.}{16~rad}
+\pr{A tire of radius 0.30~m has $\omega=50$ rad/s. Find the speed of a point on the edge.}{15~m/s}
+\prx{Find $a_c$ of that point.}{750~m/s\textsuperscript{2}}
+\pr{$\alpha=-k\omega$ and $\omega(0)=\omega_0$. Find $\omega(t)$.}{$\omega_0e^{-kt}$}
+%! 18.8 ~ 6*pi; 10 ~ 10; 4.7 ~ 1.5*pi; 6.0 ~ 6; 125 ~ 125; -4.0 ~ -400/100; 15 ~ 15; 16 ~ 16; 15 ~ 15; 750 ~ .3*2500
+\pr{Two children ride on a turning platform, one at the edge and one halfway in. They have the same \opts{acceleration}{distance traveled each second}{speed}{angular velocity}}{D}
+\pr{The area under a graph of $\alpha$ against $t$ is the change in \opts{$\omega$}{$\theta$}{$\alpha$}{$v$}}{A}
+\pr{A disk at rest has constant $\alpha$. In the first second it turns 3~rad. In the second second it turns \opts{12~rad}{9~rad}{6~rad}{3~rad}}{B. $\theta\propto t^2$: 3, then $12-3$.}
+\pr{A gear with 20 teeth turns a gear with 60 teeth. If the small one has $\omega=9$ rad/s, the large one has \opts{27~rad/s}{6~rad/s}{3~rad/s}{9~rad/s}}{C}
+\pr{A disk turns with constant $\omega$. A point on the edge has \opts{$a_t\ne0$ and $a_c=0$}{$a_t=0$ and $a_c\ne0$}{$a_t=0$ and $a_c=0$}{$a_t\ne0$ and $a_c\ne0$}}{B}
+\pr{At $t=0$ a wheel has $\omega=-6$ rad/s and $\alpha=+2$ rad/s\textsuperscript{2}. At first the wheel \opts{is at rest}{keeps constant speed}{speeds up}{slows down}}{D. Opposite signs.}
+\pr{That wheel is back at its first angle at \opts{$t=6$ s}{$t=12$ s}{$t=3$ s}{never}}{A. $-6t+t^2=0$.}
+\pr{The direction of the vector $\V\omega$ of a wheel is \opts{away from the center}{toward the center}{along the axis}{along the velocity of the edge}}{C. Right-hand rule.}
+\pr{A point on the edge starts from rest with constant $\alpha$. When $a_c=a_t$, the angle turned is \opts{$\frac12$ rad}{1~rad}{$\frac\pi2$ rad}{2~rad}}{A. $r\omega^2=r\alpha$ and $\omega^2=2\alpha\theta$.}
+\end{practice}

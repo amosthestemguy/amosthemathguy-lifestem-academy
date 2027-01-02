@@ -1,0 +1,111 @@
+\topic{10.3}{Solids: Recasting, Water Levels, Hemispheres and Missing Dimensions}
+
+\begin{definitions}
+\defn{Volume}{``The space inside a three-dimensional object.''}{Archimedes Standards}
+\defn{Capacity}{How much a container can hold. $1$ litre $=1{,}000$ cm$^3$ and $1$ m$^3=1{,}000$ litres.}{}
+\defn{Sphere}{``A perfectly round solid shape with no corners or sides.''}{Archimedes Standards}
+\plain{a ball. Every point of its surface is the same distance from the centre.}
+\defn{Hemisphere}{Half of a sphere.}{}
+\defn{Recast}{To melt a solid and make it into a new shape. The volume does not change.}{}
+\end{definitions}
+
+\key{\begin{tabular}[t]{@{}lll@{}}
+Cylinder & $V=\pi r^2h$ & curved surface $2\pi rh$\\[2pt]
+Cone & $V=\frac13\pi r^2h$ & curved surface $\pi rl$\\[2pt]
+Sphere & $V=\frac43\pi r^3$ & surface $4\pi r^2$\\[2pt]
+Hemisphere & $V=\frac23\pi r^3$ & curved surface $2\pi r^2$, total surface $3\pi r^2$
+\end{tabular}}
+\textbf{Take $\pi=\frac{22}{7}$ unless the question says something else.}
+
+\skill{Volumes and hemispheres}
+\exfig{Find the volume of a cylinder of radius 7 cm and height 10 cm.}{
+V=\pi r^2h & Area of the base times the height\\
+\rule[-12pt]{0pt}{30pt}=\dfrac{22}7\times 7\times 7\times 10 & Put in the numbers.\\
+=1{,}540\text{ cm}^3 & $22\times 7\times 10$}{\begin{tikzpicture}[font=\small,scale=.17]
+\draw[navy,thick](-7.000,0.000)--(-7.000,10.000)(7.000,0.000)--(7.000,10.000);\draw[navy,thick](-7.000,0.000)arc[start angle=180,end angle=360,x radius=7.000,y radius=1.680];\draw[navy,densely dashed,thin](7.000,0.000)arc[start angle=0,end angle=180,x radius=7.000,y radius=1.680];\draw[navy,thick](0.000,10.000)ellipse[x radius=7.000,y radius=1.680];\draw[orange,dashed](0,10)--(7,10);\node[above] at (3.5,11.4){7};\node[right] at (7,5){10};\end{tikzpicture}}
+\exfig{Find the volume of a cone of radius 6 cm and height 7 cm.}{
+\rule[-12pt]{0pt}{30pt}V=\dfrac13\pi r^2h & One third of the cylinder around it\\
+\rule[-12pt]{0pt}{30pt}=\dfrac13\times\dfrac{22}7\times 36\times 7 & Put in the numbers.\\
+=264\text{ cm}^3 & $\frac13\times 22\times 36$}{\begin{tikzpicture}[font=\small,scale=.24]
+\draw[navy,thick](-5.872,0.296)--(0.000,7.000)(5.872,0.296)--(0.000,7.000);\draw[navy,thick](-6.000,0.000)arc[start angle=180,end angle=360,x radius=6.000,y radius=1.440];\draw[navy,densely dashed,thin](6.000,0.000)arc[start angle=0,end angle=180,x radius=6.000,y radius=1.440];\draw[orange,dashed](0,7)--(0,0)--(6,0);\node[left] at (0,3){7};\draw[|-|,thin](0,-2.2)--(6.000,-2.2);\node[below] at (3.000,-2.2){6};\end{tikzpicture}}
+\ex{Find the volume of a sphere of radius 21 cm.}{
+\rule[-12pt]{0pt}{30pt}\frac43\times\frac{22}7\times 21\times 21\times 21=38{,}808\text{ cm}^3 & $V=\frac43\pi r^3$. Divide by 7 and by 3 first.}
+\exfig{A solid hemisphere has radius 3 cm. Find its volume and its total surface area in terms of $\pi$.}{
+\rule[-12pt]{0pt}{30pt}\dfrac23\pi\times 27=18\pi\text{ cm}^3 & Half of $\frac43\pi r^3$\\
+2\pi\times 9=18\pi & Curved surface: half of $4\pi r^2$\\
+\pi\times 9=9\pi & The flat circle\\
+18\pi+9\pi=27\pi\text{ cm}^2 & Total surface: $3\pi r^2$}{\begin{tikzpicture}[font=\small,scale=.55]
+\draw[navy,thick](3.000,0.000)arc[start angle=0,end angle=180,radius=3.000];\draw[navy,thick](-3.000,0.000)arc[start angle=180,end angle=360,x radius=3.000,y radius=0.720];\draw[navy,densely dashed,thin](3.000,0.000)arc[start angle=0,end angle=180,x radius=3.000,y radius=0.720];\draw[orange,dashed](0,0)--(3,0);\draw[|-|,thin](0,-1.1)--(3.000,-1.1);\node[below] at (1.500,-1.1){3};\end{tikzpicture}}
+
+\skill{Missing dimensions}
+\key{Put what you know into the formula. Then solve the equation.}
+\ex{A cylinder has volume 2,310 cm$^3$ and radius 7 cm. Find its height.}{
+\rule[-12pt]{0pt}{30pt}\frac{22}7\times 49\times h=2{,}310 & Put the numbers into $V=\pi r^2h$.\\
+154h=2{,}310 & The base has area 154 square cm.\\
+h=15\text{ cm} & Divide by 154.}
+\ex{A cone has volume 616 cm$^3$ and height 12 cm. Find its radius.}{
+\rule[-12pt]{0pt}{30pt}\frac13\times\frac{22}7\times r^2\times 12=616 & Put the numbers into $V=\frac13\pi r^2h$.\\
+\rule[-12pt]{0pt}{30pt}\frac{88}7\,r^2=616 & Simplify the left side.\\
+\rule[-12pt]{0pt}{30pt}r^2=616\times\frac7{88}=49 & \\
+r=7\text{ cm} & Take the square root.}
+\ex{The surface area of a sphere is 616 square cm. Find its radius.}{
+\rule[-12pt]{0pt}{30pt}4\times\frac{22}7\times r^2=616 & \\
+r^2=49,\quad r=7\text{ cm} & $616\times\frac7{88}=49$}
+\ex{The volume of a sphere is $36\pi$ cm$^3$. Find its radius.}{
+\rule[-12pt]{0pt}{30pt}\frac43r^3=36 & Divide both sides by $\pi$.\\
+r^3=27,\quad r=3\text{ cm} & Take the \textbf{cube} root.}
+
+\skill{Recasting}
+\key{Number of new solids $=\dfrac{\text{volume of the old solid}}{\text{volume of one new solid}}$. Keep $\pi$ as a letter. It often cancels.}
+\ex{A metal cylinder of radius 6 cm and height 16 cm is melted and recast into spheres of radius 2 cm. How many spheres are made?}{
+\pi\times 36\times 16=576\pi & Volume of the cylinder\\
+\rule[-12pt]{0pt}{30pt}\frac43\pi\times 8=\frac{32}3\pi & Volume of one sphere\\
+\rule[-12pt]{0pt}{30pt}576\pi\div\frac{32}3\pi=576\times\frac3{32} & Divide. The $\pi$ cancels.\\
+=54\text{ spheres} & }
+\ex{A metal sphere of radius 6 cm is recast into a cylinder of radius 4 cm. Find the height of the cylinder.}{
+\rule[-12pt]{0pt}{30pt}\frac43\pi\times 216=288\pi & Volume of the sphere\\
+\pi\times 16\times h=288\pi & The cylinder has the same volume.\\
+h=18\text{ cm} & Divide by $16\pi$.}
+\ex{(WAEC style) A metal block 11 cm by 7 cm by 6 cm is recast into a cylinder of radius 3.5 cm. Find the height of the cylinder.}{
+11\times 7\times 6=462\text{ cm}^3 & Volume of the block\\
+\rule[-12pt]{0pt}{30pt}\frac{22}7\times 3.5\times 3.5\times h=38.5h & Volume of the cylinder\\
+h=462\div 38.5=12\text{ cm} & The volumes are equal.}
+
+\skill{Water levels}
+\key{A solid under water pushes up its own volume of water. Rise $=\dfrac{\text{volume of the solid}}{\text{area of the water surface}}$.}
+\exfig{A cylinder of radius 6 cm holds water. A metal ball of radius 3 cm is lowered in until the water covers it. How far does the water rise?}{
+\rule[-12pt]{0pt}{30pt}\dfrac43\pi\times 27=36\pi & Volume of the ball\\
+\pi\times 36=36\pi & Area of the water surface\\
+36\pi\div 36\pi=1\text{ cm} & Volume divided by area}{\begin{tikzpicture}[font=\small,scale=.23]
+\fill[orange,fill opacity=.15](-6,0)arc[start angle=180,end angle=360,x radius=6,y radius=1.44]--(6,8)arc[start angle=0,end angle=180,x radius=6,y radius=1.44]--cycle;\draw[navy,thick](-6.000,0.000)--(-6.000,11.000)(6.000,0.000)--(6.000,11.000);\draw[navy,thick](-6.000,0.000)arc[start angle=180,end angle=360,x radius=6.000,y radius=1.440];\draw[navy,densely dashed,thin](6.000,0.000)arc[start angle=0,end angle=180,x radius=6.000,y radius=1.440];\draw[navy,thick](0.000,11.000)ellipse[x radius=6.000,y radius=1.440];\draw[navy,thick](0.000,8.000)ellipse[x radius=6.000,y radius=1.440];\draw[navy,densely dashed](-6,7)arc[start angle=180,end angle=360,x radius=6,y radius=1.44];\fill[navy!35](0,2.2)circle[radius=3];\draw[navy](0,2.2)circle[radius=3];\draw[-Stealth,thick](7.2,6.1)--(7.2,7);\draw[-Stealth,thick](7.2,8.9)--(7.2,8);\node[right] at (7.4,7.5){rise};\end{tikzpicture}}
+\ex{A tank has a rectangular base 40 cm by 25 cm. A stone is put in and the water covers it. The water rises by 3 cm. Find the volume of the stone.}{
+40\times 25\times 3=3{,}000\text{ cm}^3 & The water that moved up is a cuboid 3 cm high.}
+\ex{(NECO style) A cylindrical tank has radius 70 cm and height 1 m. Water enters at 20 litres a minute. How long does it take to fill the empty tank?}{
+\rule[-12pt]{0pt}{30pt}\frac{22}7\times 70\times 70\times 100=1{,}540{,}000\text{ cm}^3 & Use cm for every length: 1 m $=$ 100 cm.\\
+=1{,}540\text{ litres} & Divide by 1,000.\\
+1{,}540\div 20=77\text{ minutes} & }
+
+\world{Bamako, Mali}{hut}{A round grain store has radius 1.4 m and is filled with millet to a height of 2.5 m. One bag holds 0.11 m$^3$. How many bags of millet are in the store?}{Volume: $\frac{22}7\times 1.4^2\times 2.5=15.4$ m$^3$. Bags: $15.4\div 0.11=140$.}
+\story{vol3/19-124}{Volume 3, entry 124}
+
+\begin{practice}
+\textbf{Take $\pi=\frac{22}7$ unless the question says something else.}\par
+\pr{Find the volume of a cylinder of radius 3.5 cm and height 12 cm.}{462 cm$^3$}
+\pr{Find the volume of a cone of radius 7 cm and height 9 cm.}{462 cm$^3$}
+\pr{Find the volume of a sphere of radius 6 cm in terms of $\pi$.}{$288\pi$ cm$^3$}
+\pr{Find the volume of a hemisphere of radius 3.5 cm to 1 decimal place.}{89.8 cm$^3$}
+\pr{Find the total surface area of a solid hemisphere of radius 7 cm.}{462 square cm}
+\pr{A cylinder has volume 924 cm$^3$ and radius 7 cm. Find its height.}{6 cm}
+\pr{A cone has volume 1,848 cm$^3$ and height 9 cm. Find its radius.}{14 cm}
+\pr{The volume of a sphere is $972\pi$ cm$^3$. Find its radius.}{9 cm}
+\pr{The surface area of a sphere is 1,386 square cm. Find its radius.}{10.5 cm}
+\pr{A metal sphere of radius 8 cm is recast into spheres of radius 2 cm. How many are made?}{64}
+\pr{A cylinder of radius 6 cm and height 10 cm is recast into cones of radius 3 cm and height 5 cm. How many are made?}{24}
+\pr{A metal cube of side 12 cm is recast into blocks 4 cm by 3 cm by 2 cm. How many are made?}{72}
+\pr{A cylinder of radius 14 cm holds water. A stone is put in and the water rises by 3 cm. Find the volume of the stone.}{1,848 cm$^3$}
+\pr{A tank has a base 50 cm by 40 cm. A solid cube of side 10 cm is lowered in and covered. How far does the water rise?}{0.5 cm}
+\pr{A ball of radius 6 cm is lowered into a cylinder of water of radius 12 cm and covered. How far does the water rise?}{2 cm}
+\pr{(WAEC style) A tank is 2 m long, 1.5 m wide and 1 m high. Water enters at 25 litres a minute. How long does it take to fill the empty tank?}{120 minutes (2 hours)}
+\pr{(NECO style) A solid cone of radius 6 cm and height 24 cm is recast into a sphere. Find the radius of the sphere.}{6 cm}
+\pr{(JAMB style) A cone and a cylinder have the same radius and the same height. The volume of the cone is 40 cm$^3$. Find the volume of the cylinder.}{120 cm$^3$}
+\end{practice}

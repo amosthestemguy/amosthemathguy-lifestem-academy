@@ -1,0 +1,73 @@
+\topic{8.4}{Two-Way Tables and Probability}
+
+\begin{definitions}
+\defn{Probability}{How likely something is: a number from 0 to 1. \fs$\dfrac{\text{results that we want}}{\text{all possible results}}$}{}
+\defn{Two-way table}{A table that sorts the same people or things in two ways at once.}{}
+\defn{Conditional probability}{A probability inside one group only: ``\emph{given that} the student is a girl.''}{}
+\end{definitions}
+
+\key{First find the bottom of the fraction. \emph{Of all people} $\to$ the grand total. \emph{Of the girls, given that, if a girl is chosen} $\to$ the total of that row or column only.}
+
+\begin{center}\small\sffamily\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}lcccc@{}}\multicolumn{5}{@{}l}{\textbf{How 200 students come to school}}\\\toprule
+&\textbf{Bus}&\textbf{Walk}&\textbf{Bicycle}&\textbf{Total}\\\midrule
+\textbf{Grade 9}&48&40&12&100\\\textbf{Grade 10}&42&20&38&100\\\midrule\textbf{Total}&90&60&50&200\\\bottomrule\end{tabular}\end{center}
+\skill{Read the table}
+\ex{How many Grade 9 students walk? How many students walk in all?}{
+40 & Row Grade 9, column Walk\\
+60 & The total of the column}
+\ex{One of the 200 students is chosen at random. What is the probability that the student comes by bicycle?}{
+\fs \frac{50}{200}=\frac14 & \emph{Of all students}: bottom 200}
+\ex{What is the probability that a student chosen from all 200 is in Grade 10 \emph{and} walks?}{
+\fs \frac{20}{200}=\frac1{10} & \emph{And}: one cell of the table. The bottom is still 200.}
+
+\skill{Given that}
+\ex{A Grade 10 student is chosen. What is the probability that the student comes by bicycle?}{
+\text{bottom}=100 & Only Grade 10 counts now.\\
+\fs \frac{38}{100}=0.38 & }
+\ex{A student who comes by bicycle is chosen. What is the probability that the student is in Grade 10?}{
+\text{bottom}=50 & Only those who come by bicycle\\
+\fs \frac{38}{50}=0.76 & The same 38, another bottom, another answer.}
+
+\skill{Not, or}
+\ex{What is the probability that a student does \emph{not} walk?}{
+\fs 1-\frac{60}{200}=\frac{7}{10} & All minus those who walk: 140 of 200}
+\ex{What is the probability that a student is in Grade 9 \emph{or} comes by bus?}{
+100+42=142 & All of Grade 9, and the bus students who are not yet counted\\
+\fs \frac{142}{200}=0.71 & Do not count the 48 twice.}
+
+\skill{Fill in a table}
+\ex{Of 80 plants, 50 got sun and 30 got shade. 44 had flowers, and 38 of these got sun. How many got shade and had no flowers?}{
+44-38=6 & Shade with flowers\\
+30-6=24 & Shade without flowers}
+
+\skill{Written like the exam}
+\ex{(Exam style) A bag has red, blue and green tiles. The probability of red is 0.35, and the probability of blue is 0.4. There are 60 tiles. How many are green?}{
+1-0.35-0.4=0.25 & The probabilities add up to 1.\\
+0.25\times60=15 & }
+\ex{(Exam style) In a town 40\% of the homes have a garden, and $\frac38$ of the homes with a garden have a fruit tree. What percent of all homes have a garden with a fruit tree?}{
+\fs 0.4\times\frac38=0.15 & A part of a part: multiply.\\
+15\% & }
+
+\world{A test for an illness}{test-tube}{Of 1,000 people, 20 have an illness. The test finds 18 of them. It is also positive, by mistake, for 49 healthy people. A person's test is positive. How likely is the illness?}{Positive tests: $18+49=67$. So $\frac{18}{67}\approx0.27$. Most people with a positive test are healthy. That is why doctors test again.}
+\storynote{In 1662 John Graunt, a London shopkeeper, sorted the records of deaths in his city by cause and by year. He compared how often each cause came.}{Insurance, medicine and weather reports use tables of this kind.}
+
+\begin{practice}
+\pr{A box has 4 red and 6 blue pens. One is taken at random. Find the probability of red.}{$\frac25$}
+\pr{The probability of rain is 0.35. Find the probability of no rain.}{0.65}
+\pr{In a class, 12 of 30 students sing, and 5 of those 12 dance. One of the singers is chosen. Find the probability that this student dances.}{$\frac{5}{12}$}
+\pr{A number from 1 to 20 is chosen at random. Find the probability that it is a multiple of 6.}{$\frac{3}{20}$}
+\pr{The probability of green is 0.3. There are 150 tiles. How many are green?}{45}
+\pr{{\footnotesize\sffamily\textbf{Can you swim?}\par}{\footnotesize\sffamily\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}lccc@{}}\toprule \textbf{} & \textbf{Yes} & \textbf{No} & \textbf{Total}\\\midrule Adults & 30 & 50 & 80\\ Children & 45 & 75 & 120\\ Total & 75 & 125 & 200\\\bottomrule\end{tabular}\par}\par\vspace{2pt}One of the 200 people is chosen. What is the probability that the person can swim?\rule[-5pt]{0pt}{0pt} \opts{$\frac35$}{$\frac58$}{$\frac{3}{20}$}{$\frac38$}}{D: $\frac{75}{200}$}
+\pr{{\footnotesize\sffamily\textbf{Can you swim?}\par}{\footnotesize\sffamily\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}lccc@{}}\toprule \textbf{} & \textbf{Yes} & \textbf{No} & \textbf{Total}\\\midrule Adults & 30 & 50 & 80\\ Children & 45 & 75 & 120\\ Total & 75 & 125 & 200\\\bottomrule\end{tabular}\par}\par\vspace{2pt}A child is chosen. What is the probability that the child can swim?\rule[-5pt]{0pt}{0pt} \opts{$\frac{9}{40}$}{$\frac38$}{$\frac35$}{$\frac58$}}{B: the bottom is 120}
+\pr{{\footnotesize\sffamily\textbf{Can you swim?}\par}{\footnotesize\sffamily\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}lccc@{}}\toprule \textbf{} & \textbf{Yes} & \textbf{No} & \textbf{Total}\\\midrule Adults & 30 & 50 & 80\\ Children & 45 & 75 & 120\\ Total & 75 & 125 & 200\\\bottomrule\end{tabular}\par}\par\vspace{2pt}One person who can swim is chosen. What is the probability that the person is an adult?\rule[-5pt]{0pt}{0pt} \opts{$\frac25$}{$\frac35$}{$\frac{3}{20}$}{$\frac38$}}{A: the bottom is 75}
+\pr{{\footnotesize\sffamily\textbf{One pet for each family}\par}{\footnotesize\sffamily\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}lccc@{}}\toprule \textbf{} & \textbf{Cat} & \textbf{Dog} & \textbf{Total}\\\midrule City & 36 & 24 & 60\\ Village & 14 & 66 & 80\\ Total & 50 & 90 & 140\\\bottomrule\end{tabular}\par}\par\vspace{2pt}One family is chosen from all 140. What is the probability that it lives in the city and has a dog?\rule[-5pt]{0pt}{0pt} \opts{$\frac{4}{15}$}{$\frac{9}{14}$}{$\frac{6}{35}$}{$\frac25$}}{C: one cell over the grand total}
+\pr{{\footnotesize\sffamily\textbf{One pet for each family}\par}{\footnotesize\sffamily\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}lccc@{}}\toprule \textbf{} & \textbf{Cat} & \textbf{Dog} & \textbf{Total}\\\midrule City & 36 & 24 & 60\\ Village & 14 & 66 & 80\\ Total & 50 & 90 & 140\\\bottomrule\end{tabular}\par}\par\vspace{2pt}What fraction of the village families have a cat?\rule[-5pt]{0pt}{0pt} \opts{$\frac{1}{10}$}{$\frac{7}{33}$}{$\frac{7}{25}$}{$\frac{7}{40}$}}{D: the bottom is 80}
+\pr{{\footnotesize\sffamily\textbf{One pet for each family}\par}{\footnotesize\sffamily\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}lccc@{}}\toprule \textbf{} & \textbf{Cat} & \textbf{Dog} & \textbf{Total}\\\midrule City & 36 & 24 & 60\\ Village & 14 & 66 & 80\\ Total & 50 & 90 & 140\\\bottomrule\end{tabular}\par}\par\vspace{2pt}One family is chosen from all 140. What is the probability that it lives in the village or has a cat?\rule[-5pt]{0pt}{0pt} \opts{$\frac{13}{14}$}{$\frac{29}{35}$}{$\frac47$}{$\frac{1}{10}$}}{B: $80+36$; do not count 14 twice}
+\pr{{\footnotesize\sffamily\textbf{One pet for each family}\par}{\footnotesize\sffamily\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}lccc@{}}\toprule \textbf{} & \textbf{Cat} & \textbf{Dog} & \textbf{Total}\\\midrule City & 36 & 24 & 60\\ Village & 14 & 66 & 80\\ Total & 50 & 90 & 140\\\bottomrule\end{tabular}\par}\par\vspace{2pt}Given that a family has a dog, what is the probability that it lives in the city?\rule[-5pt]{0pt}{0pt} \opts{$\frac{6}{35}$}{$\frac25$}{$\frac{4}{15}$}{$\frac{11}{15}$}}{C: the bottom is 90}
+\pr{Of 90 students, 50 study French, 30 study Spanish and 18 study both. How many study neither?\rule[-5pt]{0pt}{0pt} \opts{28}{8}{72}{10}}{A: $50+30-18=62$}
+\pr{A bag has 5 red tiles and some blue ones. The probability of red is $\frac14$. How many blue tiles are there?\rule[-5pt]{0pt}{0pt} \opts{10}{15}{5}{20}}{B: 20 tiles in all}
+\pr{70\% of the boats in a harbor are white. 20\% of the white boats have two masts. What is the probability that a boat is white with two masts?\rule[-5pt]{0pt}{0pt} \opts{0.14}{0.5}{0.2}{0.9}}{A: $0.7\cdot0.2$}
+\pr{Of 60 machines, 25 are old. 9 machines are broken, and 7 of these are old. A machine that is \emph{not} old is chosen. What is the probability that it is broken?\rule[-5pt]{0pt}{0pt} \opts{$\frac{1}{30}$}{$\frac{2}{9}$}{$\frac{7}{25}$}{$\frac{2}{35}$}}{D: 2 of 35}
+\pr{There are $w$ white and 12 black stones. The probability of white is $\frac25$. What is $w$?\rule[-5pt]{0pt}{0pt} \opts{18}{5}{8}{30}}{C: $\frac{w}{w+12}=\frac25$}
+\pr{A test finds 45 of 50 bad parts, and calls 30 of 950 good parts bad. A part is called bad. What is the probability that it really is bad?\rule[-5pt]{0pt}{0pt} \opts{0.6}{0.045}{0.9}{0.4}}{A: $\frac{45}{45+30}$}
+\end{practice}

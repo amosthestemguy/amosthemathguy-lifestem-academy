@@ -1,0 +1,108 @@
+\input{exams/biology/bio}
+\topic{2.4}{Membranes and Transport}
+
+\begin{definitions}
+\defn{Selectively permeable}{Lets some things through and stops others.}{}
+\defn{Diffusion}{The movement of particles from where they are crowded to where they are less crowded.}{}
+\defn{Concentration gradient}{A difference in concentration between two places.}{}
+\defn{Osmosis}{The diffusion of water through a selectively permeable membrane.}{}
+\defn{Passive transport}{Movement down the gradient, from high to low. It uses no ATP.}{}
+\defn{Active transport}{Movement up the gradient, from low to high. It uses energy.}{}
+\end{definitions}
+
+\key{Ask two questions. Can it slip between the lipids? Is it going from high to low? High to low is free. Low to high costs energy.}
+
+\skill{What the membrane is made of}
+\bfig[.46]{Read this picture of a membrane.}{
+Two layers of phospholipids & Heads face water. Tails hide inside.\\
+A: channel protein & A tunnel for one kind of ion or for water\\
+B: carrier protein & It changes shape and moves its cargo across.\\
+C: sugar chain & A name tag. Other cells read it.\\
+Everything drifts sideways. & This is the \emph{fluid mosaic model}.}{\begin{tikzpicture}[scale=.82]
+\foreach \x in {0,.3,...,5.1}{\pgfmathparse{(\x>1.1&&\x<1.8)||(\x>2.9&&\x<3.7)}\ifnum\pgfmathresult=0\draw[side](\x-.05,.45)--(\x-.05,.05)(\x+.05,.45)--(\x+.05,.05)(\x-.05,-.05)--(\x-.05,-.45)(\x+.05,-.05)--(\x+.05,-.45);\draw[fill=orange!45,draw=orange](\x,.57)circle(.12)(\x,-.57)circle(.12);\fi}
+\draw[thick,c2,fill=c2!30](1.12,-.78)rectangle(1.32,.78)(1.6,-.78)rectangle(1.8,.78);\draw[thick,c3,fill=c3!30](2.95,.78)--(3.65,.78)--(3.4,0)--(3.65,-.78)--(2.95,-.78)--(3.2,0)--cycle;
+\foreach \i in {0,1,2}\draw[thick,c6,fill=c6!40](4.5+.12*\i,.85+.25*\i)circle(.1);
+\node[lb] at (1.46,1.05){A};\node[lb] at (3.3,1.05){B};\node[lb] at (5.05,1.3){C};\node[lb] at (0,1.2){outside};\node[lb] at (0,-1.1){inside};\end{tikzpicture}}
+\bx{Which of these pass straight between the lipids: \ce{O2}, \ce{CO2}, \ce{Na+}, glucose?}{
+\ce{O2} and \ce{CO2} pass. & They are small and nonpolar.\\
+\ce{Na+} cannot. & It is charged. The nonpolar middle keeps it out.\\
+Glucose cannot, or hardly at all. & It is large and polar. It needs a carrier protein.}
+
+\skill{Passive transport}
+\bfig[.38]{Which way does each particle move?}{
+From left to right, high to low & There are 9 on the left and 3 on the right.\\
+In the end, 6 on each side & Particles still cross, but equally both ways. This is \emph{equilibrium}.\\
+No ATP is used. & The gradient itself is stored energy.}{\begin{tikzpicture}[scale=.8]
+\draw[thick,navy](0,0)rectangle(4,2);\draw[thick,navy,dashed](2,0)--(2,2);\foreach \x/\y in {.3/.4,.8/1.2,1.5/.3,.5/1.7,1.2/.8,1.7/1.5,.3/1,1/1.6,1.1/.3,2.5/1.5,3.2/.6,3.6/1.6}\fill[orange](\x,\y)circle(.09);\draw[ar](1.5,2.35)--(2.6,2.35);\end{tikzpicture}}
+\bx{Glucose is high in the blood and low in a muscle cell. It enters through a carrier protein. What kind of transport is this?}{
+High to low: passive & No ATP is needed.\\
+It uses a protein. & So it is \emph{facilitated diffusion}. Facilitate means help.\\
+It can fill up. & When every carrier is busy, more glucose does not make it faster.}
+\bx{Water crosses membranes quickly in the kidney. What protein lets it through?}{
+Aquaporin & A channel for water only\\
+Passive & Water still goes down its own gradient.}
+
+\skill{Tonicity}
+\bfig[.48]{A red blood cell is put into three solutions. What happens?}{
+Hypotonic: less solute outside & Water goes in. The cell may burst.\\
+Isotonic: equal solute & Water goes in and out equally.\\
+Hypertonic: more solute outside & Water goes out. The cell shrinks.}{\begin{tikzpicture}[scale=.72]
+\foreach \x/\r/\t/\a in {0/1/hypotonic/i,2.5/.75/isotonic/b,5/.5/hypertonic/o}{\draw[thick,navy,fill=c2!8](\x-1.12,-1.2)rectangle(\x+1.12,1.3);\draw[thick,c4,fill=c4!25](\x,0)circle(\r*.8);\node[lb] at (\x,-1.5){\t};}
+\draw[ar](-1,.9)--(-.45,.4);\draw[ar](1,.9)--(.45,.4);\draw[ar](1.55,.85)--(2.2,.25);\draw[ar](2.8,.25)--(3.45,.85);\draw[ar](4.85,.2)--(4.2,.9);\draw[ar](5.15,.2)--(5.8,.9);\end{tikzpicture}}
+\bx{A plant cell sits in pure water. Why does it not burst?}{
+Water goes in by osmosis. & Less solute outside: hypotonic\\
+The cell pushes on its wall, and the wall pushes back. & This push is \emph{turgor pressure}.\\
+The cell is firm. & Plants without water lose turgor and droop.}
+\bx{A bag that lets only water through holds 5\% sugar. It is put in 10\% sugar. Does its mass rise or fall?}{
+Outside has more sugar: hypertonic & Compare the solutes first.\\
+Water leaves the bag. & Water goes toward the higher solute.\\
+Its mass falls. & }
+
+\skill{Active transport and vesicles}
+\bfig[.46]{Follow one turn of the sodium--potassium pump.}{
+3 \ce{Na+} go out. & Sodium is already high outside.\\
+2 \ce{K+} come in. & Potassium is already high inside.\\
+1 ATP is used. & Both move up their gradients.\\
+The inside becomes more negative. & 3 positive charges leave, only 2 enter. Nerves use this.}{\begin{tikzpicture}[scale=.85]
+\fill[orange!18](0,-.4)rectangle(4.6,.4);\draw[thick,orange](0,.4)--(4.6,.4)(0,-.4)--(4.6,-.4);\draw[thick,c3,fill=c3!30,rounded corners=4pt](1.5,-.65)rectangle(3.1,.65);\node[lb] at (2.3,0){pump};
+\draw[ar,c4](1.85,-1.05)--(1.85,1.15);\draw[ar,c2](2.75,1.05)--(2.75,-1.15);\node[lb,text=c4] at (1.55,1.45){3 \ce{Na+} out};\node[lb,text=c2] at (3.25,-1.42){2 \ce{K+} in};\node[bx](q) at (.55,-1.1){ATP};\draw[ar](q)--(1.45,-.55);\node[lb] at (.4,.75){outside};\node[lb] at (4.2,-.75){inside};\end{tikzpicture}}
+\bx{Plant cells pump \ce{H+} out. Then \ce{H+} flows back in through a protein that also brings in sugar. Is this passive or active for the sugar?}{
+Sugar goes from low to high. & So it needs energy.\\
+The energy comes from the \ce{H+} gradient. & ATP made that gradient first.\\
+Cotransport (secondary active transport) & One goes down, and it carries the other up.}
+\bx{How do very large things cross?}{
+Endocytosis: the membrane folds in and pinches off a vesicle. & Into the cell. A white blood cell eats a bacterium this way.\\
+Exocytosis: a vesicle joins the membrane and opens. & Out of the cell. Insulin leaves this way.\\
+Both use energy. & }
+\bfig[.42]{(Exam style) The graph shows how fast two substances enter a cell. Which one uses a carrier protein?}{
+A keeps rising in a straight line. & Simple diffusion: more particles, more crossings\\
+B levels off. & All its carriers are busy.\\
+B uses a carrier. & A limited number of proteins gives a top speed.}{\begin{tikzpicture}\begin{axis}[bio,width=6cm,height=4.6cm,xmin=0,xmax=10.5,ymin=0,ymax=10.5,xtick=\empty,ytick=\empty,xlabel={concentration outside},ylabel={rate of entry}]\addplot[navy,domain=0:10]{.95*x};\addplot[orange,domain=0:10,samples=60]{7*x/(1+x)};\node[lb] at (axis cs:7.6,8.6){A};\node[lb] at (axis cs:9.5,7.1){B};\end{axis}\end{tikzpicture}}
+
+\world{The Dead Sea, Jordan}{sailboat}{Dead Sea water is about 34\% salt. Red blood cells are isotonic with 0.9\% salt. Why should a swimmer never drink this water?}{The water is hypertonic to the body's cells. Water would leave the cells by osmosis. The body would lose water, not gain it.}
+\storynote{In 1972 S. J. Singer and Garth Nicolson of the United States published the fluid mosaic model. It pictures proteins floating in a moving sea of lipids.}{Kidney machines clean blood by diffusion through a thin sheet.}
+
+\begin{practice}
+\pr{Does diffusion need ATP?}{no}
+\pr{What do we call the diffusion of water through a membrane?}{osmosis}
+\pr{A cell shrinks in a salt solution. Is the solution hypotonic or hypertonic?}{hypertonic}
+\pr{Which way does water move: toward more solute or toward less solute?}{toward more solute}
+\pr{How many \ce{Na+} and \ce{K+} does the sodium--potassium pump move for one ATP?}{3 \ce{Na+} out, 2 \ce{K+} in}
+\pr{Name the channel protein for water.}{aquaporin}
+\pr{What do we call the push of a plant cell on its wall?}{turgor pressure}
+\pr{Name the process by which a cell takes in a large particle in a vesicle.}{endocytosis}
+\pr{Name the process by which a vesicle empties outside the cell.}{exocytosis}
+\pr{Does \ce{CO2} need a protein to cross a membrane?}{no}
+\pr{What do the sugar chains on a membrane do?}{They let other cells recognize the cell.}
+\pr{A bag of 2\% salt is put in 2\% salt. Does its mass change?}{no, it is isotonic}
+\pr{Which enters a cell most easily without a protein? \opts{\ce{K+}}{glucose}{\ce{O2}}{a protein}}{C}
+\pr{A substance moves from low to high concentration. The cell must use \opts{simple diffusion}{an aquaporin}{osmosis}{energy}}{D}
+\pr{A freshwater one-celled creature lives in a pond. Water always \opts{turns to ice in it}{enters it}{leaves it}{stays still}}{B. The pond is hypotonic to the cell.}
+\pr{Lettuce in salty water becomes soft because \opts{water leaves its cells}{salt fills its walls}{its cells burst}{its cells make more ATP}}{A}
+\pr{Facilitated diffusion differs from simple diffusion because it \opts{uses ATP}{works only for gases}{uses a protein}{goes from low to high}}{C}
+\pr{A poison stops a cell from making ATP. Which stops first? \opts{diffusion of \ce{CO2}}{the sodium--potassium pump}{diffusion of \ce{O2}}{osmosis}}{B}
+\pr{A bag with 8\% sugar goes into 3\% sugar. Only water can cross. The bag \opts{gains mass}{loses sugar}{keeps the same mass}{loses mass}}{A}
+\pr{Cholesterol in an animal membrane \opts{stores genes}{pumps ions}{carries glucose}{keeps it from getting too stiff or too loose}}{D}
+\pr{A gland cell releases a hormone made of protein. The hormone leaves by \opts{osmosis}{simple diffusion}{an ion channel}{exocytosis}}{D}
+\pr{A gradient of \ce{H+} brings sugar into a plant cell. If the \ce{H+} pump is blocked, sugar uptake \opts{changes to osmosis}{slows}{stays the same}{speeds up}}{B. The gradient runs down.}
+\end{practice}

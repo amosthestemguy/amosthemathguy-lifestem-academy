@@ -1,0 +1,93 @@
+\input{ss/figs-11-13.tex}\topic{12.5}{Probability: Laws and Combined Events}
+
+\begin{definitions}
+\defn{Probability}{``The likelihood or chance of an event occurring.''}{Archimedes Standards}
+\plain{the number of ways the event can happen, divided by the number of equally likely outcomes. It is from 0 to 1.}
+\defn{Sample space}{``The set of all possible outcomes for a situation or experiment.''}{Archimedes Standards}
+\defn{Mutually exclusive events}{Events that cannot happen together.}{}
+\defn{Independent events}{Events that do not affect each other's chances.}{}
+\end{definitions}
+
+\key{$P(\text{not }A)=1-P(A)$ \qquad $P(A\text{ or }B)=P(A)+P(B)-P(A\text{ and }B)$\\[3pt]
+Independent events: $P(A\text{ and }B)=P(A)\times P(B)$ \qquad $P(\text{at least one})=1-P(\text{none})$}
+
+\skill{One event}
+\ex{A bag holds 4 red, 5 blue and 3 green balls. One ball is taken out at random. Find the probability that it is (a) red, (b) not red.}{
+4+5+3=12 & All the outcomes\\
+\text{(a) }P(\text{red})=\fr{4}{12}=\fr{1}{3} & 4 ways out of 12\\
+\text{(b) }P(\text{not red})=1-\fr{1}{3}=\fr{2}{3} & The two probabilities add up to 1.}
+\exfig{Two fair dice are thrown. Find the probability that the total is 8.}{
+6\times 6=36 & All the outcomes: each dot is one.\\
+(2,6),(3,5),(4,4) & Totals of 8 are on one diagonal.\\
+(5,3),(6,2) & 5 ways\\
+P(8)=\fr{5}{36} & }{\begin{tikzpicture}[scale=.44,font=\scriptsize]\foreach\x in{1,...,6}{\node at(\x,.25){\x};\node at(.25,\x){\x};\foreach\y in{1,...,6}\fill[side!60](\x,\y)circle(3pt);}\foreach\x/\y in{2/6,3/5,4/4,5/3,6/2}\fill[orange](\x,\y)circle(5pt);\draw[side](.6,.6)rectangle(6.4,6.4);\node at(3.5,-.4){first die};\node[rotate=90]at(-.5,3.5){second die};\end{tikzpicture}}
+
+\skill{``Or'': the addition law}
+\ex{A fair die is thrown. Find the probability of a 1 or a number greater than 4.}{
+P(1)=\fr{1}{6},\quad P(5\text{ or }6)=\fr{2}{6} & They cannot both happen: mutually exclusive.\\
+\fr{1}{6}+\fr{2}{6}=\fr{3}{6}=\fr{1}{2} & Add.}
+\exfig{A card is picked from cards numbered 1 to 20. Find the probability that the number is even or a multiple of 5.}{
+P(\text{even})=\fr{10}{20} & 2, 4, 6, \ldots, 20\\
+P(\text{multiple of 5})=\fr{4}{20} & 5, 10, 15, 20\\
+P(\text{both})=\fr{2}{20} & 10 and 20 are in both lists.\\
+\fr{10}{20}+\fr{4}{20}-\fr{2}{20}=\fr{12}{20}=\fr{3}{5} & Subtract the overlap: it was counted twice.}{\begin{tikzpicture}[font=\scriptsize]\draw[navy,thick](0,0)circle(1.05);\draw[orange,thick](1.45,0)circle(.85);\node at(-.35,1.25){even};\node at(1.75,1.05){multiple of 5};\node at(-.35,.35){2, 4, 6};\node at(-.35,0){8, 12, 14};\node at(-.35,-.35){16, 18};\node at(.83,.17){10};\node at(.83,-.17){20};\node at(1.65,.17){5};\node at(1.65,-.17){15};\end{tikzpicture}}
+\ex{$P(A)=0.6$, $P(B)=0.5$ and $P(A\text{ or }B)=0.8$. Find $P(A\text{ and }B)$.}{
+0.8=0.6+0.5-P(A\text{ and }B) & Put the numbers in the addition law.\\
+P(A\text{ and }B)=1.1-0.8=0.3 & }
+
+\skill{``And'': independent events}
+\ex{A coin is tossed and a die is thrown. Find the probability of a head and a number less than 3.}{
+P(\text{head})=\fr{1}{2},\quad P(1\text{ or }2)=\fr{2}{6}=\fr{1}{3} & The coin does not affect the die: independent.\\
+\fr{1}{2}\times\fr{1}{3}=\fr{1}{6} & Multiply.}
+\ex{A bag holds 4 red and 6 blue balls. A ball is taken, put back, and another is taken. Find the probability that both are blue.}{
+\fr{6}{10}\times\fr{6}{10}=\fr{9}{25} & The first ball is put back, so the bag is the same both times.}
+\ex{The probability that Bola passes a test is $\dfrac{3}{5}$. The probability that Chidi passes is $\dfrac{2}{3}$. The results are independent. Find the probability that (a) both pass, (b) only one passes, (c) at least one passes.\rule[-9pt]{0pt}{22pt}}{
+\text{(a) }\fr{3}{5}\times\fr{2}{3}=\fr{2}{5} & Bola \textbf{and} Chidi\\
+\text{(b) }\fr{3}{5}\times\fr{1}{3}+\fr{2}{5}\times\fr{2}{3}=\fr{3+4}{15}=\fr{7}{15} & (Bola passes, Chidi fails) \textbf{or} (Bola fails, Chidi passes)\\
+\text{(c) }1-\fr{2}{5}\times\fr{1}{3}=\fr{13}{15} & $1-P(\text{both fail})$}
+\ex{A fair coin is tossed 3 times. Find the probability of at least one head.}{
+P(\text{no head})=\left(\fr{1}{2}\right)^3=\fr{1}{8} & Tail, tail, tail\\
+1-\fr{1}{8}=\fr{7}{8} & At least one $=1-$ none}
+
+\skill{Without replacement: the second probability changes}
+\exfig{A bag holds 5 red and 3 blue balls. Two are taken, one after the other, without replacement. Find the probability that both are red.}{
+P(\text{1st red})=\fr{5}{8} & 5 red among 8\\
+P(\text{2nd red})=\fr{4}{7} & One red is gone: 4 red among 7 left.\\
+\fr{5}{8}\times\fr{4}{7}=\fr{20}{56}=\fr{5}{14} & Multiply along the top branches of the tree.}{\begin{tikzpicture}[font=\scriptsize,x=1.55cm,y=.9cm]\coordinate(O)at(0,0);\foreach\n/\y/\c in{R/1/orange,B/-1/navy}{\node[text=\c](\n)at(1,\y){\n};}
+\draw(O)--node[above left,inner sep=1pt]{$\frac58$}(R);\draw(O)--node[below left,inner sep=1pt]{$\frac38$}(B);
+\node[text=orange](a)at(2.1,1.5){R};\node[text=navy](b)at(2.1,.5){B};\node[text=orange](c)at(2.1,-.5){R};\node[text=navy](d)at(2.1,-1.5){B};
+\draw(R)--node[above,inner sep=2pt]{$\frac47$}(a);\draw(R)--node[below,inner sep=2pt]{$\frac37$}(b);\draw(B)--node[above,inner sep=2pt]{$\frac57$}(c);\draw(B)--node[below,inner sep=2pt]{$\frac27$}(d);\end{tikzpicture}}
+\ex{For the same bag, find the probability of one ball of each colour.}{
+\fr{5}{8}\times\fr{3}{7}+\fr{3}{8}\times\fr{5}{7} & Red then blue, \textbf{or} blue then red\\
+=\fr{15}{56}+\fr{15}{56}=\fr{30}{56}=\fr{15}{28} & Two paths through the tree: add.}
+\ex{A box holds 10 bulbs, 3 of them faulty. Two are taken without replacement. Find the probability that at least one is faulty.}{
+P(\text{none faulty})=\fr{7}{10}\times\fr{6}{9}=\fr{7}{15} & 7 good bulbs, then 6 good among 9\\
+1-\fr{7}{15}=\fr{8}{15} & }
+\ex{(WAEC style) A bag holds 4 red, 3 green and 2 blue balls. Two are taken without replacement. Find the probability that they are (a) the same colour, (b) different colours.}{
+\fr{4}{9}\cdot\fr{3}{8}+\fr{3}{9}\cdot\fr{2}{8}+\fr{2}{9}\cdot\fr{1}{8} & Both red, \textbf{or} both green, \textbf{or} both blue\\
+=\fr{12+6+2}{72}=\fr{20}{72}=\fr{5}{18} & (a)\\
+1-\fr{5}{18}=\fr{13}{18} & (b) Not the same colour}
+
+\world{Florida, USA}{rocket}{A spacecraft carries two radios that work independently. Each one fails on 5\% of missions. Find the probability that at least one radio works.}{Both fail with probability $0.05\times 0.05=0.0025$. So at least one works with probability $1-0.0025=0.9975$. One spare turns 95\% into 99.75\%.}
+\story{vol2/13-109}{Volume 2, entry 109}
+
+\begin{practice}
+\pr{A fair die is thrown. Find the probability of a 1 or a 6.}{$\frac13$}
+\pr{A letter is chosen at random from the word ABEOKUTA. Find the probability that it is A.}{$\frac14$}
+\pr{The probability that it rains today is 0.35. Find the probability that it does not rain.}{0.65}
+\pr{Two dice are thrown. Find the probability that the total is 9.}{$\frac19$}
+\pr{$A$ and $B$ are mutually exclusive, $P(A)=0.3$ and $P(B)=0.5$. Find $P(A\text{ or }B)$.}{0.8}
+\pr{$A$ and $B$ are independent, $P(A)=0.3$ and $P(B)=0.5$. Find $P(A\text{ and }B)$ and $P(A\text{ or }B)$.}{0.15 and 0.65}
+\pr{A card is picked from cards numbered 1 to 30. Find the probability that it is a multiple of 3 or of 5.}{$\frac{7}{15}$}
+\pr{Two coins are tossed. Find the probability of two heads.}{$\frac14$}
+\pr{A coin is tossed and a die is thrown. Find the probability of a tail and a number greater than 4.}{$\frac16$}
+\pr{A bag holds 4 red and 6 blue balls. A ball is taken, replaced, and another is taken. Find the probability that both are red.}{$\frac{4}{25}$}
+\pr{Repeat the last problem when the first ball is not replaced.}{$\frac{2}{15}$}
+\pr{The probability that Ada passes Mathematics is 0.8. The probability that she passes English is 0.7. The results are independent. Find the probability that she passes exactly one.}{0.38}
+\pr{The probabilities that two archers hit a target are $\frac23$ and $\frac34$. Each shoots once. Find the probability that the target is hit.}{$\frac{11}{12}$}
+\pr{Four fair coins are tossed. Find the probability of at least one tail.}{$\frac{15}{16}$}
+\pr{A bag holds 3 red, 2 green and 5 blue balls. Two are taken without replacement. Find the probability that they are the same colour.}{$\frac{14}{45}$}
+\pr{There are 6 boys and 4 girls in a club. Two are chosen at random. Find the probability that one is a boy and one is a girl.}{$\frac{8}{15}$}
+\pr{(WAEC style) The probabilities that three students $X$, $Y$ and $Z$ solve a problem are $\frac12$, $\frac23$ and $\frac14$. They work independently. Find the probability that (a) all three solve it, (b) none solves it, (c) only $X$ solves it.}{(a) $\frac{1}{12}$ (b) $\frac18$ (c) $\frac18$}
+\pr{(JAMB style) $P(A)=\frac12$, $P(B)=\frac13$ and $P(A\text{ and }B)=\frac14$. Then $P(A\text{ or }B)$ is \opts{$\frac{7}{12}$}{$\frac{5}{6}$}{$\frac{2}{3}$}{$\frac{1}{6}$}}{A, $\frac{7}{12}$}
+\end{practice}

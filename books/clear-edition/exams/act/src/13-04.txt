@@ -1,0 +1,110 @@
+T 13.4 Join Two Tables or Graphs
+D Figure: On the exam, each table, graph or drawing has a name: \emph{Table 1, Figure 2}.
+D Shared variable: The quantity that stands in both figures. It is the bridge.
+D Indirect relationship: A changes B, and B changes C. So A and C are connected through B.
+K Find the bridge. Use figure 1 to go from what you know to the shared variable. Then use figure 2 to go from the shared variable to the answer.
+
+S Cross the bridge
+\begin{center}\small\begin{tabular}[t]{cc}\multicolumn{2}{c}{\sffamily\footnotesize Table 1 (invented data)}\\\toprule Height on mountain (m)&Temperature ($^\circ$C)\\\midrule0&24\\500&21\\1,000&18\\1,500&15\\2,000&12\\\bottomrule\end{tabular}\qquad\begin{tabular}[t]{cc}\multicolumn{2}{c}{\sffamily\footnotesize Table 2 (invented data)}\\\toprule Temperature ($^\circ$C)&Cricket calls per minute\\\midrule12&50\\15&75\\18&100\\21&125\\24&150\\\bottomrule\end{tabular}\end{center}
+@w How many calls per minute would you expect at a height of 1,000 m?
+Bridge: temperature || It stands in both tables.
+Table 1: 1,000 m $\to18^\circ$C || Step 1
+Table 2: $18^\circ$C $\to$ \textbf{100 calls per minute} || Step 2
+
+@w You count 75 calls per minute. About how high are you?
+Table 2: 75 calls $\to15^\circ$C || Now go the other way.
+Table 1: $15^\circ$C $\to$ \textbf{1,500 m} || 
+
+@w As height increases, what happens to the number of calls?
+Height up $\to$ temperature down || Table 1
+Temperature down $\to$ calls down || Table 2
+\textbf{Calls decrease.} || Height and calls: an inverse relationship
+
+@w Estimate the calls at 750 m.
+Between 500 m and 1,000 m: $19.5^\circ$C || Interpolate in Table 1.
+Between 18 and 21: 112 or 113 calls || Interpolate in Table 2.
+\textbf{About 113 calls per minute} || 
+= (100+125)/2==112.5
+
+S Two figures, one object
+@w Figure A gives the density of five metals. Figure B gives their price per kg. You need the metal that is light \emph{and} costs less than \$5. What do you do?
+Make a list from Figure A of the light metals. || First condition
+Cross out those that cost \$5 or more in Figure B. || Second condition
+
+@w Table 1 says that lamp K gives 800 units of light. Table 2 says that lamp K uses 10 W. How much light does it give for each watt?
+$\frac{800}{10}=80$ || Bridge: the name of the lamp
+\textbf{80 units per watt} || 
+= 800/10==80
+
+@w Text and table: the text says, \emph{"Each value is the mean of 4 tests."} The table gives 12.5 g. What was the total mass in the four tests?
+$4\times12.5=50$ || The words above a table belong to the data.
+\textbf{50 g} || 
+= 4*12.5==50
+
+S Written like the exam
+@w A cricket calls 125 times per minute. According to Tables 1 and 2, the height is closest to\par A~~0 m.\quad B~~500 m.\quad C~~1,500 m.\quad D~~2,000 m.
+125 calls $\to21^\circ$C $\to$ 500 m || Table 2 first, then Table 1
+\textbf{B} || 
+
+\world{A pharmacy in Nairobi}{syringe}{Table 1 gives the dose by body mass. Table 2 gives the number of tablets by dose. A patient has a mass of 60 kg. Which quantity is the bridge?}{The dose. Mass $\to$ dose (Table 1), then dose $\to$ tablets (Table 2).}
+\storynote{In the 1920s astronomers joined two lists. One held the distances of galaxies, the other their speeds. In 1929 Edwin Hubble showed that the farther a galaxy is, the faster it moves away.}{Maps on phones join two tables many times each second: where you are, and how fast each road is.}
+\begin{center}\begin{tikzpicture}\begin{axis}[sci,width=6.7cm,height=4.8cm,title={Figure 1 (invented data)},xlabel={fertilizer (g)},ylabel={leaf area (cm$^2$)},xmin=0,xmax=40,ymin=0,ymax=100,xtick={0,10,...,40},ytick={0,20,...,100}]\addplot[navy,mark=*] coordinates{(0,20)(10,40)(20,60)(30,80)(40,60)};\end{axis}\end{tikzpicture}\quad\begin{tikzpicture}\begin{axis}[sci,width=6.7cm,height=4.8cm,title={Figure 2 (invented data)},xlabel={leaf area (cm$^2$)},ylabel={sugar per day (mg)},xmin=0,xmax=100,ymin=0,ymax=50,xtick={0,20,...,100},ytick={0,10,...,50}]\addplot[orange,mark=square*] coordinates{(20,10)(40,20)(60,30)(80,40)};\end{axis}\end{tikzpicture}\end{center}
+P 2
+Q Figures 1 and 2: what is the shared variable? => Leaf area
+Q Figure 1: what is the leaf area with 20 g? => 60 cm$^2$
+Q How much sugar per day would a plant with 10 g of fertilizer make? => 20 mg
+Q Tables 1 and 2: how many calls would you expect at 2,000 m? => 50 per minute
+Q Tables 1 and 2: at which height are there 100 calls? => 1{,}000 m
+Q $A$ increases when $B$ increases. $B$ decreases when $C$ increases. What happens to $A$ when $C$ increases? => It decreases.
+?? Which amount of fertilizer gives the most sugar per day?
+*30 g
+-10 g
+-20 g
+-40 g
+!Largest leaf area, 80, gives 40 mg.
+?? Two different amounts of fertilizer give 30 mg of sugar per day. Which are they?
+*20 g and 40 g
+-10 g and 30 g
+-0 g and 20 g
+-30 g and 40 g
+!30 mg $\to$ 60 cm$^2$ $\to$ 20 g or 40 g
+?? A plant makes 25 mg of sugar per day and got less than 30 g of fertilizer. About how much did it get?
+*15 g
+-5 g
+-10 g
+-25 g
+!25 mg $\to$ 50 cm$^2$ $\to$ 15 g
+= 10+10*(50-40)/20
+?? As fertilizer increases from 0 g to 30 g, sugar per day
+*increases.
+-decreases.
+-stays the same.
+-increases and then decreases.
+!Both graphs rise in this part.
+?? Which mass of sugar does a plant with 30 g of fertilizer make in 7 days?
+*280 mg
+-40 mg
+-210 mg
+-560 mg
+!$7\times40$
+= 7*40
+?? According to Figure 2, how much sugar does each cm$^2$ of leaf make per day?
+*0.5 mg
+-2 mg
+-10 mg
+-20 mg
+!$\frac{10}{20}=\frac{40}{80}$
+= 10/20
+?? A cricket is carried from 500 m up to 1{,}500 m. Its calls most likely change from
+*125 to 75 per minute.
+-75 to 125 per minute.
+-150 to 100 per minute.
+-125 to 100 per minute.
+!$21^\circ$C and $15^\circ$C
+?? A student says, "Fertilizer always helps sugar." Which data show that this is false?
+*Figure 1 from 30 g to 40 g
+-Figure 1 from 0 g to 10 g
+-Figure 2 from 20 to 40 cm$^2$
+-Figure 2 from 60 to 80 cm$^2$
+!There the leaf area falls, so sugar falls too.
+/P

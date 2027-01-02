@@ -1,0 +1,91 @@
+\input{exams/chemistry/macros}
+\topic{1.8}{Periodic Trends}
+
+\begin{definitions}
+\defn{Period}{A row of the periodic table.}{}
+\defn{Group}{A column. Its elements have the same number of valence electrons.}{}
+\defn{Effective nuclear charge ($Z_{\text{eff}}$)}{The pull that a valence electron really feels: about $Z$ minus the core electrons, because the core shields it.}{}
+\defn{Ionization energy}{The energy needed to remove one electron from an atom in the gas state.}{}
+\defn{Electronegativity}{How strongly an atom pulls the shared electrons in a bond.}{}
+\defn{Electron affinity}{The energy change when an atom in the gas state gains one electron.}{}
+\end{definitions}
+
+\key{\textbf{Across a row:} the same shell, more protons, a stronger pull. Atoms get smaller. Ionization energy and electronegativity rise.\\
+\textbf{Down a group:} more shells, a longer distance, a weaker pull. Atoms get larger. Both energies fall.}
+
+\begin{center}\begin{tikzpicture}[font=\small\sffamily]\draw[navy,fill=tint] (0,0) rectangle (6,2);\draw[-Stealth,very thick,orange] (.3,2.25)--(5.7,2.25) node[midway,above]{ionization energy, electronegativity increase};\draw[-Stealth,very thick,orange] (6.3,.2)--(6.3,1.85);\node[right,align=left] at (6.4,1){both increase\\going up};
+\draw[-Stealth,very thick,navy] (5.7,-.25)--(.3,-.25) node[midway,below]{atomic radius increases};\draw[-Stealth,very thick,navy] (-.3,1.8)--(-.3,.15);\node[left,align=right] at (-.4,1){radius increases\\going down};\node[text=side] at (3,1){periodic table};\end{tikzpicture}\end{center}
+
+\skill{Atomic radius}
+\exw{Which atom is larger, \ce{Na} or \ce{Cl}? Explain.}{
+Both have valence electrons in shell 3. & They are in the same row.\\
+\ce{Na} has 11 protons. \ce{Cl} has 17. & Both have 10 core electrons.\\
+$Z_{\text{eff}}$: about 1 for \ce{Na}, about 7 for \ce{Cl} & $11-10=1$ and $17-10=7$\\
+\ce{Na} is larger. & A weaker pull lets the electrons stay farther out.}
+\exw{Which atom is larger, \ce{Li} or \ce{K}? Explain.}{
+\ce{Li}: shell 2. \ce{K}: shell 4. & They are in the same group. Compare the shells.\\
+\ce{K} is larger. & Its valence electron is in a shell farther out, and more core electrons shield it.}
+\exw{Put in order of increasing radius: \ce{Mg}, \ce{Ca}, \ce{S}.}{
+\ce{S} $<$ \ce{Mg} $<$ \ce{Ca} & \ce{S} is right of \ce{Mg} in row 3. \ce{Ca} is below \ce{Mg}.}
+
+\skill{Sizes of ions}
+\exw{Compare \ce{Na+} with \ce{Na}, and \ce{Cl-} with \ce{Cl}.}{
+\ce{Na+} is smaller than \ce{Na}. & It lost its only electron in shell 3.\\
+\ce{Cl-} is larger than \ce{Cl}. & One more electron with the same 17 protons. The electrons push each other apart.}
+\exw{Put these in order of increasing radius: \ce{O^2-}, \ce{F-}, \ce{Na+}, \ce{Mg^2+}.}{
+All have 10 electrons. & They are isoelectronic. Only the protons differ.\\
+Protons: 8, 9, 11, 12 & More protons pull the same electrons closer.\\
+\ce{Mg^2+} $<$ \ce{Na+} $<$ \ce{F-} $<$ \ce{O^2-} & }
+
+\skill{Ionization energy}
+\exwfig{Read the graph of first ionization energies. Why is sodium so low after neon?}{
+\ce{Ne}: 2081 kJ/mol & A full shell 2, held by 10 protons\\
+\ce{Na}: 496 kJ/mol & Its last electron starts shell 3.\\
+The new electron is farther away and is shielded. & So it is easy to remove.}{\begin{tikzpicture}\begin{axis}[width=6.2cm,height=5cm,xlabel={atomic number},ylabel={kJ/mol},label style={font=\scriptsize},tick label style={font=\scriptsize},xmin=2,xmax=19,ymin=0,ymax=2400,axis lines=left,ytick={500,1000,1500,2000}]
+\addplot[navy,thick,mark=*,mark size=1.2pt] coordinates{(3,520)(4,900)(5,801)(6,1086)(7,1402)(8,1314)(9,1681)(10,2081)(11,496)(12,738)(13,578)(14,786)(15,1012)(16,1000)(17,1251)(18,1521)};
+\node[above,font=\scriptsize] at (axis cs:3.2,520){Li};\node[above,font=\scriptsize] at (axis cs:10,2081){Ne};\node[below,font=\scriptsize] at (axis cs:11,496){Na};\node[above,font=\scriptsize] at (axis cs:17.7,1521){Ar};\end{axis}\end{tikzpicture}}
+\exw{The graph drops a little from \ce{N} (1402) to \ce{O} (1314). Why?}{
+\ce{N}: $2p^3$, one electron in each orbital & \\
+\ce{O}: $2p^4$, one orbital holds a pair & Two electrons in one orbital push each other. So one of them leaves more easily.}
+\exw{The drop from \ce{Be} (900) to \ce{B} (801) has another reason. What is it?}{
+\ce{Be} loses a 2s electron. \ce{B} loses a 2p electron. & 2p has a higher energy than 2s and is better shielded.}
+\exw{(Exam style) An element has ionization energies 578, 1817, 2745 and 11\,577 kJ/mol. In which group is it?}{
+The big jump is after the third. & The fourth electron is a core electron, in an inner shell.\\
+3 valence electrons & The first three are easy to remove.\\
+Group 13 & This is aluminum. It forms \ce{Al^3+}.}
+
+\skill{Electronegativity and reactivity}
+\exw{Which atom is most electronegative: \ce{P}, \ce{O}, \ce{F} or \ce{Cs}?}{
+\ce{F} & Upper right corner (leaving out the noble gases). It is small, with a high $Z_{\text{eff}}$.}
+\exw{(Exam style) Potassium reacts faster with water than sodium does. Explain with atomic structure.}{
+Each loses one valence electron. & Group 1 metals react by losing it.\\
+Potassium's is in shell 4, farther out and more shielded. & Coulomb's law: a longer distance, a weaker pull\\
+It is lost more easily. & Ionization energy: \ce{K} 419, \ce{Na} 496 kJ/mol}
+
+\world{Battery factories in South Korea}{battery}{Lithium batteries store much energy for their mass. Lithium's ionization energy is 520 kJ/mol and its molar mass is 6.94 g/mol. How many moles of \ce{Li+} can 1.00 kg of lithium give?}{$1000\cu{g}\times\cf{1\un{mol}}{6.94\cu{g}}=144$ mol of \ce{Li+}. No other metal gives so many ions for its mass.}
+\storynote{In 1869 Dmitri Mendeleev of Russia put the known elements in a table by mass and by behavior. He left gaps and predicted new elements. Gallium was found in 1875, and it matched his prediction. In 1913 Henry Moseley showed that the right order is by atomic number.}{Engineers use the table to choose replacement metals for batteries, magnets and chips.}
+
+\begin{practice}
+\pr{Which is larger, \ce{C} or \ce{F}?}{\ce{C}}
+\pr{Which is larger, \ce{Br} or \ce{Cl}?}{\ce{Br}}
+\pr{Which has the higher first ionization energy, \ce{Mg} or \ce{Ba}?}{\ce{Mg}}
+\pr{Which has the higher first ionization energy, \ce{Si} or \ce{Cl}?}{\ce{Cl}}
+\pr{Which is larger, \ce{Ca} or \ce{Ca^2+}?}{\ce{Ca}}
+\pr{Which is larger, \ce{S} or \ce{S^2-}?}{\ce{S^2-}}
+\pr{Put in order of increasing radius: \ce{K+}, \ce{Cl-}, \ce{S^2-}, \ce{Ca^2+}.}{\ce{Ca^2+}, \ce{K+}, \ce{Cl-}, \ce{S^2-}}
+\pr{Put in order of increasing electronegativity: \ce{O}, \ce{Al}, \ce{K}, \ce{S}.}{\ce{K}, \ce{Al}, \ce{S}, \ce{O}}
+\pr{Estimate $Z_{\text{eff}}$ for a valence electron of magnesium.}{about $12-10=2$}
+\pr{Ionization energies are 738, 1451 and 7733 kJ/mol. How many valence electrons does the atom have?}{2}
+\pr{An element has a large jump between its first and second ionization energies. What charge does its ion have?}{$1+$}
+\pr{Why does the second ionization energy of any atom exceed the first?}{The electron leaves a positive ion, which holds it more strongly.}
+\pr{Which atom has the largest radius? \opts{\ce{Rb}}{\ce{I}}{\ce{F}}{\ce{Li}}}{A: low in the table and far left}
+\pr{Atoms get smaller from left to right in a row because \optsl{electrons are lost}{more shells are added}{neutrons pull harder}{more protons pull the same shell}}{D}
+\pr{Which has the smallest radius? \opts{\ce{Na+}}{\ce{Al^3+}}{\ce{Mg^2+}}{\ce{F-}}}{B: 10 electrons each, and 13 protons is the most}
+\pr{Which element has the highest first ionization energy? \opts{\ce{Li}}{\ce{Ne}}{\ce{He}}{\ce{H}}}{C: shell 1, with 2 protons}
+\pr{Which element most likely has ionization energies 496, 4562 and 6910 kJ/mol? \opts{\ce{Mg}}{\ce{Ne}}{\ce{Na}}{\ce{Al}}}{C: one valence electron}
+\pr{Which pair has the most similar chemistry? \opts{\ce{S} and \ce{Cl}}{\ce{Cl} and \ce{Ar}}{\ce{Na} and \ce{Mg}}{\ce{Cl} and \ce{Br}}}{D: the same group}
+\pr{Oxygen's first ionization energy is lower than nitrogen's because oxygen \optsl{has an extra shell}{has a pair of electrons in one 2p orbital}{is a larger atom}{has fewer protons}}{B}
+\pr{Down group 17, from \ce{F} to \ce{I}, electronegativity \opts{decreases}{stays the same}{rises, then falls}{increases}}{A}
+\pr{Which atom gains an electron with the greatest release of energy? \opts{\ce{Mg}}{\ce{Cl}}{\ce{Na}}{\ce{Ar}}}{B: one electron fills its shell}
+\pr{Which statement explains why \ce{Cs} is the most reactive of \ce{Li}, \ce{Na}, \ce{K} and \ce{Cs}? \optsl{Its valence electron is farthest from the nucleus.}{It has the most valence electrons.}{It has the highest ionization energy.}{It is the smallest atom.}}{A}
+\end{practice}

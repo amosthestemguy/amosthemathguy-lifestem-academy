@@ -1,0 +1,15 @@
+from _calc import *
+y3=3*exp(-x)+x-1
+E(same(D(3*exp(2*x),x),6*exp(2*x)),same(D(sin(2*x),x,2)+4*sin(2*x),0),set(solve(k**2-5*k+6,k))=={2,3},same(D(y3,x),x-y3),y3.subs(x,0)==2,same(D(-2*x-2,x),2*x+(-2*x-2)))
+P(r'The rate of change of a mass $M$ is proportional to $M$. Write an equation.',r'\frac{dM}{dt}=kM','hand');P(r'The rate of change of $V$ is proportional to the cube root of $V$.',r'\frac{dV}{dt}=k\sqrt[3]V','hand');P(r'The rate of change of $T$ is proportional to the difference between 20 and $T$.',r'\frac{dT}{dt}=k(20-T)','hand');P(r'$y$ grows at a rate inversely proportional to $y$. Time is $t$.',r'\frac{dy}{dt}=\frac ky','hand')
+P(r'Is $y=5e^{-3x}$ a solution of $\Dydx=-3y$?\tall','yes',same(D(5*exp(-3*x),x),-15*exp(-3*x)));P(r'Is $y=x^3$ a solution of $x\Dydx=3y$?\tall','yes',True);P(r'Is $y=\ln x$ a solution of $x\Dydx=y$?\tall','no; $x\\cdot\\frac1x=1$',True);P(r"Is $y=\cos3x$ a solution of $y''+9y=0$?",'yes',same(D(cos(3*x),x,2)+9*cos(3*x),0))
+P(r"For which $k$ is $y=e^{kx}$ a solution of $y''=16y$?",{4,-4});P(r'$y=x^2+C$ solves $\Dydx=2x$. Find the solution through $(3,5)$.\tall','y=x^2-4',x**2-4);P(r'$y=Ce^{4x}$ solves $\Dydx=4y$. Find the solution with $y(0)=7$.\tall','y=7e^{4x}',7*exp(4*x));P(r'For which $n$ is $y=x^n$ a solution of $x\Dydx=5y$?\tall',5);P(r'Find the constant solution of $\Dydx=6-2y$.\tall','y=3',3)
+M(r'A puddle loses area $A$ at a rate proportional to the square of $A$. With $k>0$,',r'\frac{dA}{dt}=-kA^2',[r'\frac{dA}{dt}=kA^2',r'\frac{dA}{dt}=-\frac{k}{A^2}',r'\frac{dA}{dt}=-2kA'],'hand')
+M(r'Which is a solution of $\Dydx=y$?\tall','y=4e^x',['y=e^{4x}','y=e^x+4','y=x^2'],same(D(4*exp(x),x),4*exp(x)))
+M(r"Which is a solution of $y''=-y$?",r'y=3\sin x',['y=e^{x}','y=e^{-x}',r'y=\sin3x'],same(D(3*sin(x),x,2),-3*sin(x)))
+M(r'$y=kx^2$ is a solution of $x\Dydx=y+3x^2$. Then $k$ is\tall',3,['1','2','-3'],3,'$2kx^2=kx^2+3x^2$')
+M(r'The general solution of $\Dydx=\cos x$ is\tall',r'y=\sin x+C',[r'y=-\sin x+C',r'y=C\sin x',r'y=\sin(x+C)'],'hand')
+M(r'$y=x+\dfrac Cx$ is the general solution of an equation. The solution through $(2,5)$ has $C$ equal to\tall',6,['3','10','2'],solve(2+c/2-5)[0])
+M(r'$\dfrac{dT}{dt}=-0.1(T-22)$ and $T(0)=90$. As time passes, $T$ gets close to\tall',22,['0','90','68'],22)
+M(r'$\Dydx=x-2y$ has the solution $y=ax+b$. Then $a$ and $b$ are\tall',r'$\frac12$ and $-\frac14$',[r'$\frac12$ and $\frac14$','1 and $-2$',r'$-\frac12$ and $\frac14$'],same(Q(1,2),x-2*(x/2-Q(1,4))))
+finish('07-01')

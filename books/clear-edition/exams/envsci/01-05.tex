@@ -1,0 +1,94 @@
+\input{exams/envsci/env}
+\topic{1.5}{The Phosphorus and Water Cycles}
+
+\begin{definitions}
+\defn{Weathering}{The slow breaking of rock by water, air, ice and living things.}{}
+\defn{Limiting nutrient}{The nutrient in shortest supply. It decides how much can grow.}{}
+\defn{Transpiration}{Water vapor leaves the leaves of plants.}{}
+\defn{Infiltration}{Water soaks into the ground.}{}
+\defn{Aquifer}{A layer of rock or sand that holds water underground.}{}
+\end{definitions}
+
+\key{Phosphorus has \textbf{no gas step}. It moves slowly, from rock to soil to living things to the sea bottom. Water moves by the Sun's energy, which lifts it, and by gravity, which brings it down.}
+
+\skill{The phosphorus cycle}
+\pic{\begin{tikzpicture}[scale=.95]
+\node[bx](r) at (0,0){phosphate\\in \textbf{rock}};\node[bx](s) at (4,0){phosphate in\\\textbf{soil} and water};\node[bx,fill=c6!15](p) at (7.4,0){\textbf{plants}};\node[bx,fill=c6!15](a) at (10.2,0){\textbf{animals}};\node[bx,fill=c2!15](o) at (4,-1.9){\textbf{sea bottom}};
+\draw[ar](r)--(s) node[midway,above,font=\scriptsize]{weathering};\draw[ar](s)--(p) node[midway,above,font=\scriptsize]{roots};\draw[ar](p)--(a) node[midway,above,font=\scriptsize]{eaten};\draw[ar](a.south) to[out=-150,in=-25] node[midway,below,font=\scriptsize]{dead matter and waste, broken down by decomposers} (s.south east);\draw[ar](s)--(o) node[midway,left,font=\scriptsize]{washed away};\draw[ar,dashed](o)-|(r) node[pos=.25,above,font=\scriptsize]{pressed to rock,} node[pos=.25,below,font=\scriptsize]{lifted up (very slow)};
+\end{tikzpicture}}
+\bx{How is the phosphorus cycle different from the carbon and nitrogen cycles?}{
+Carbon and nitrogen have a gas in the air. & \ce{CO2} and \ce{N2}\\
+Phosphorus does not. & The air is not a store of phosphorus.\\
+Its main store is rock. & So it moves very slowly.}
+\bx{A lake has plenty of nitrogen, carbon and light, but little phosphorus. A little phosphate washes in. What happens?}{
+Phosphorus was the limiting nutrient. & It was in shortest supply, so it held growth back.\\
+Now algae grow fast. & More of the limiting nutrient means more growth.\\
+Adding more nitrogen would do little. & There was already plenty.}
+\bx{Why do living things need phosphorus?}{
+It is part of DNA and ATP. & ATP carries energy in cells.\\ It is in bones and teeth. & So bone meal is a fertilizer.}
+\bx{An experiment adds nutrients to four tanks of lake water. After ten days the algae are measured.\intab{lcccc}{added&nothing&nitrogen&phosphorus&both\\\midrule algae (mg/L)&5&6&28&30}Which nutrient is limiting?}{
+Control: 5 mg/L & Compare every tank with the tank that got nothing.\\
+Nitrogen alone: 6, almost no change & So nitrogen was not in short supply.\\
+Phosphorus alone: 28, a large rise & Phosphorus is the limiting nutrient.}
+
+\skill{The water cycle}
+\pic{\begin{tikzpicture}[scale=.95]
+\fill[c14!25](-5.6,-2)--(-5.6,1.1)--(-4.3,1.7)--(-2.8,.6)--(0,.15)--(1.6,-.25)--(2.6,-2)--cycle;\fill[c2!30](1.5,-.25)--(7,-.25)--(7,-2)--(2.6,-2)..controls(2,-1.2)..(1.5,-.25);
+\fill[c2!25](-5.6,-2)--(-5.6,-1.3)--(2.1,-1.3)--(2.6,-2)--cycle;\node[lb] at (-2.4,-1.65){groundwater in an aquifer};\node[lb] at (4.6,-1.1){ocean (about 97\% of water)};
+\node[draw=side,fill=white,rounded corners=7pt,font=\scriptsize,minimum width=2.4cm](c) at (-3.6,3.1){clouds};\node[draw=side,fill=white,rounded corners=7pt,font=\scriptsize,minimum width=2.4cm](d) at (3.9,3.1){water vapor};\draw[ar](d)--(c) node[midway,above,font=\scriptsize]{condensation (cooling)};
+\draw[ar](4.2,-.15)--(4.2,2.8) node[midway,right,font=\scriptsize]{evaporation};\draw[ar,c6](-.6,.45)--(2.7,2.8) node[pos=.35,right,font=\scriptsize]{\ transpiration};\fill[c6](-.75,.25)--(-.45,.25)--(-.6,.75)--cycle;\fill[c6](-1.05,.3)--(-.75,.3)--(-.9,.8)--cycle;
+\draw[ar](-3.9,2.8)--(-3.9,1.55);\node[lb] at (-2.85,2.2){precipitation};\draw[ar,c2](-2.5,.75)--(-1.2,.45);\node[lb] at (-1.55,1.05){runoff};\draw[ar,c2](-3.4,.7)--(-3.4,-1.2) node[midway,left,font=\scriptsize]{infiltration};\draw[ar,c2](.2,-1.5)--(2.6,-1.5);
+\end{tikzpicture}}
+\bx{Follow a drop of water from the sea to a mountain and back.}{
+Evaporation lifts it. & The Sun's heat turns liquid into vapor. The salt stays behind.\\
+Condensation makes a cloud. & High air is cold, so the vapor turns to small drops.\\
+Precipitation drops it on the mountain. & Rain or snow falls by gravity.\\
+Runoff or groundwater takes it back. & It flows over the ground, or soaks in and moves slowly.}
+\bx{Why can so little of Earth's water be used for drinking?}{
+About 97\% is salty. & It is in the ocean.\\
+About 3\% is fresh. & Most of this is frozen in ice, or deep in the ground.\\
+Less than 1\% is fresh and within reach. & Rivers, lakes and shallow groundwater}
+\bx{A forest is cut and the ground is paved. How does the path of rain change?}{
+Less transpiration & There are fewer leaves.\\ Less infiltration & Water cannot soak through pavement.\\ More runoff, and faster floods & The water has to go somewhere.}
+\ex{A storm drops 40 mm of rain on a roof of 150 m$^2$. How many liters of water can be caught?}{
+40\un{mm}=0.040\un{m} & There are 1000 mm in 1 m. Use one unit of length.\\
+150\un{m}^2\times0.040\un{m}=6.0\un{m}^3 & Volume is area times depth.\\
+6.0\cu{m$^3$}\times\dfrac{1000\un{L}}{1\cu{m$^3$}}=6000\un{L} & 1 cubic meter holds 1000 liters.}
+\ex{An aquifer gains 2.0 million m$^3$ of water a year. A city pumps out 3.5 million m$^3$ a year. The aquifer holds 60 million m$^3$. How long will it last?}{
+3.5-2.0=1.5\text{ million m}^3 & The loss each year is what goes out minus what comes in.\\
+\fs\dfrac{60}{1.5}=40\un{years} & Divide the store by the yearly loss.}
+\bx{(Exam style) Name one way people change the phosphorus cycle and one harm it causes.}{
+Way: mining phosphate rock for fertilizer & It moves phosphorus from rock to soil very fast.\\
+Harm: rain washes it into lakes and algae grow & Say how the harm follows from the action.}
+
+\fixes{Groundwater is used faster than it returns}{
+Use drip pipes that water only the roots. & The pipes cost more than open ditches.\\
+Let rain soak in through ponds and rain gardens. & It uses land and needs care.\\
+Charge more for very high water use. & Families with low incomes need a low price for basic use.}
+\world{Fog nets, Atacama Desert, Chile}{water-wave}{Almost no rain falls in some villages near the coast, but fog comes from the sea. People hang large nets on the hills. What happens on the nets?}{Tiny drops in the fog join on the threads and run down to a pipe. Suppose a net of 40 m$^2$ gives 4 L a day for each square meter. That is $40\times4=160$ L a day.}
+\storynote{In 1674 Pierre Perrault of France measured the rain that fell on the upper Seine and the water that the river carried. The rain was about six times as much. He showed that rain is enough to feed rivers.}{Water managers still add up what comes in and what goes out. They call it a water budget.}
+
+\begin{practice}
+\pr{What is the main store of phosphorus?}{rock}
+\pr{Which cycle has no gas step: carbon, nitrogen or phosphorus?}{phosphorus}
+\pr{What supplies the energy that lifts water into the air?}{the Sun}
+\pr{What do we call water vapor leaving a plant's leaves?}{transpiration}
+\pr{What do we call water soaking into the ground?}{infiltration}
+\pr{About what percent of Earth's water is in the ocean?}{about 97\%}
+\pr{What is a layer of rock that holds water underground?}{an aquifer}
+\pr{Name two parts of the body that need phosphorus.}{bones and DNA (or teeth, ATP)}
+\pr{Rain of 25 mm falls on a 200 m$^2$ roof. How many liters fall on it?}{5000 L}
+\pr{An aquifer holds 90 million m$^3$. It loses 3 million m$^3$ more than it gains each year. How long will it last?}{30 years}
+\pr{A park gets 80 cm of rain. Of this, 44 cm goes back to the air. What percent is that?}{55\%}
+\pr{Why does it take so long for phosphorus on the sea bottom to reach land plants again?}{It must turn to rock, be lifted up and then be weathered.}
+\pr{Which process moves phosphorus from rock into soil? \opts{respiration}{evaporation}{nitrogen fixation}{weathering}}{D}
+\pr{A lake grows no more algae when nitrate is added. It grows much more when phosphate is added. The limiting nutrient is \opts{carbon}{oxygen}{phosphorus}{nitrogen}}{C}
+\pr{Most fresh water on Earth is \opts{in rivers}{frozen in ice}{in clouds}{in lakes}}{B}
+\pr{A street is paved. Which part of the water cycle increases there? \opts{runoff}{infiltration}{groundwater recharge}{transpiration}}{A}
+\pr{Water vapor turns to liquid drops when air \opts{sinks}{loses all its dust}{warms}{cools}}{D}
+\pr{Which action would raise the water level in an aquifer? \opts{pumping more water}{draining a wetland}{building ponds where rain can soak in}{paving a field}}{C}
+\pr{Which human action adds the most phosphorus to lakes? \opts{spreading fertilizer and manure}{drilling for steam}{flying airplanes}{burning natural gas}}{A}
+\pr{Sea salt stays in the sea when water evaporates. So rain is \opts{always acid enough to harm fish}{fresh}{saltier than the sea}{full of phosphate}}{B}
+\pr{A town pumps 5.0 million m$^3$ a year. The aquifer gains 3.8 million m$^3$ a year and holds 48 million m$^3$. How long will it last? \opts{9.6 years}{12.6 years}{40 years}{60 years}}{C. $48\div(5.0-3.8)=40$}
+\pr{Which change would most lower transpiration in a region? \opts{adding a lake}{a warmer summer with more rain}{clearing a forest}{planting trees}}{C}
+\end{practice}

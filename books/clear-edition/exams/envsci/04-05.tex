@@ -1,0 +1,89 @@
+\input{exams/envsci/env}
+\topic{4.5}{Winds, Mountains and El Ni\~no}
+
+\begin{definitions}
+\defn{Convection}{Warm, light fluid rises and cool, heavy fluid sinks, so the fluid turns over.}{}
+\defn{Hadley cell}{A large loop of air. It rises near the equator and sinks near 30$^\circ$ north and south.}{}
+\defn{Coriolis effect}{Moving air bends because Earth turns: to the right in the north, to the left in the south.}{}
+\defn{Rain shadow}{A dry area on the side of a mountain away from the wind.}{}
+\defn{El Ni\~no}{A change of some months, every 2 to 7 years, when warm water spreads east across the tropical Pacific.}{}
+\end{definitions}
+
+\key{Rising air cools, and its water falls as rain. Sinking air warms and dries. So \textbf{rising air means wet} and \textbf{sinking air means dry}.}
+
+\skill{The great wind belts}
+\bfig[.48]{Follow the air from the equator. Why are rainforests at 0$^\circ$ and many deserts near 30$^\circ$?}{
+At 0$^\circ$ hot, wet air rises. & It cools. Rain falls, so there are rainforests.\\
+High up, the dry air moves toward the poles. & It has lost its water.\\
+Near 30$^\circ$ it sinks and warms. & Warm, dry air takes up water. Deserts such as the Sahara form.\\
+At 60$^\circ$ air rises again. & It is wetter there. At the poles air sinks, so they are dry.}{\begin{tikzpicture}[scale=1.02]\draw[navy,thick,fill=c2!12](0,0)circle(1.75);\foreach \a/\t in {0/{0$^\circ$ rising, wet},30/{30$^\circ$ sinking, dry},60/{60$^\circ$ rising},-30/{30$^\circ$ sinking, dry}}{\draw[side,dashed]({-1.75*cos(\a)},{1.75*sin(\a)})--({1.75*cos(\a)},{1.75*sin(\a)});\node[lb,anchor=west] at ({2.3*cos(\a)},{2.3*sin(\a)}){\t};}
+\foreach \a/\b/\c in {3/27/c4,33/57/c6,63/87/c2,-27/-3/c4}\draw[\c,thick,rounded corners=2pt](\a:1.8)--(\b:1.8)--(\b:2.15)--(\a:2.15)--cycle;
+\draw[c4,-Stealth,thick](3:1.8)--(3:2.17);\draw[c4,-Stealth,thick](27:2.15)--(27:1.8);\draw[c4,-Stealth,thick](-3:1.8)--(-3:2.17);\draw[c4,-Stealth,thick](-27:2.15)--(-27:1.8);\draw[c6,-Stealth,thick](57:1.8)--(57:2.17);\draw[c6,-Stealth,thick](33:2.15)--(33:1.8);
+\foreach \x in {-1.05,1.05}{\draw[ar](\x+.25,.72)--(\x-.25,.2);\draw[ar](\x+.25,-.72)--(\x-.25,-.2);}\foreach \x in {-.75,.15}{\draw[ar](\x-.1,1)--(\x+.45,1.4);\draw[ar](\x-.1,-1)--(\x+.45,-1.4);}\node[lb,fill=c2!12] at (0,0){trade winds};\end{tikzpicture}}
+\bx{Trade winds blow from the northeast in the north. Why not straight south?}{
+Air flows back to the equator near the ground. & It fills the space left by rising air.\\
+The Coriolis effect bends it to the right. & A wind going south bends toward the west. We name winds by where they come from.}
+\bx{Between 30$^\circ$ and 60$^\circ$ most winds come from the west. How does this help a pilot?}{
+A plane from New York to London has the wind behind it. & It is faster and uses less fuel. The trip back is longer.}
+
+\skill{Mountains and oceans change climate}
+\bfig[.48]{Wind blows from the sea over a mountain. Which side is dry?}{
+Side facing the wind: air rises, cools and rains & This is the \emph{windward} side. It is green.\\
+Far side: air sinks, warms and dries & This is the \emph{leeward} side, the rain shadow.\\
+The far side is dry. & Example: Death Valley lies behind the Sierra Nevada in California.}{\begin{tikzpicture}[scale=.95]\fill[c2!35](0,-.35)rectangle(1.3,0);\fill[c6!50](1.1,-.35)--(1.3,0)--(3.2,2)--(3.2,-.35)--cycle;\fill[c14!35](3.2,-.35)--(3.2,2)--(5,.1)--(6.4,0)--(6.4,-.35)--cycle;\fill[white](2.92,1.7)--(3.2,2)--(3.48,1.7)--(3.2,1.78)--cycle;\draw[ar](.2,.35)..controls(1.5,.5)and(2,1.8)..(3.1,2.35);\draw[ar,c4](3.3,2.35)..controls(4.3,1.9)and(4.6,.6)..(6.2,.4);\node[draw=side,fill=white,rounded corners=6pt,minimum width=1.2cm,minimum height=.35cm] at (2,2.3){};\foreach \x in {1.65,1.9,2.15}\draw[c2,thick](\x,2.05)--(\x-.1,1.75);\node[lb] at (.62,.14){moist wind};\node[lb] at (5.4,1.35){warm, dry air};\node[lb] at (2,-.6){windward: wet};\node[lb] at (5,-.6){leeward: rain shadow};\end{tikzpicture}}
+\bx{Two cities lie at 40$^\circ$ north. One is by the sea and one is far inland. Compare their seasons.}{
+By the sea: mild winter and cool summer & Water warms and cools slowly.\\ Inland: cold winter and hot summer & Land warms and cools fast.}
+\ex{Warm, wet air rises over a mountain. Its rain is 180 cm a year on the west side and 27 cm on the east. What percent less falls on the east?}{
+\fs\dfrac{180-27}{180}\times100 & Change over the windward value\\ =85\%\text{ less} & }
+
+\skill{El Ni\~no and La Ni\~na}
+\pic{\begin{tikzpicture}[scale=.93]\foreach \X/\n/\a in {0/{Normal year}/0,8.1/{El Ni\~no year}/1}{\begin{scope}[shift={(\X,0)}]\fill[c2!45](0,-1.7)rectangle(7,0);\ifnum\a=0 \fill[c4!35](0,0)--(0,-1.3)..controls(3,-1)..(6.7,-.05)--(7,0)--cycle;\draw[ar,very thick](5.8,.35)--(2.2,.35);\node[lb] at (4,.62){strong trade winds};\draw[ar,c2!60!black](6.6,-1.6)--(6.6,-.2);\node[lb] at (5.4,-1.25){cold water rises\\(upwelling): fish};\node[draw=side,fill=white,rounded corners=6pt,font=\tiny] at (.8,1.2){rain};\else\fill[c4!35](0,0)--(0,-.65)--(7,-.75)--(7,0)--cycle;\draw[ar](4.6,.35)--(3.2,.35);\node[lb] at (3.7,.62){weak trade winds};\node[lb] at (5,-1.2){warm water covers the coast:\\little upwelling, few fish};\node[draw=side,fill=white,rounded corners=6pt,font=\tiny] at (5.9,1.2){rain};\fi\node[lb] at (1.4,-.35){warm water};\fill[c6!50](-.35,-1.7)rectangle(0,.12);\fill[c14!55](7,-1.7)rectangle(7.35,.3);\node[lb,anchor=west] at (-.35,-1.95){Asia, Australia};\node[lb,anchor=east] at (7.35,-1.95){South America};\node[font=\sffamily\bfseries\scriptsize,navy] at (3.5,1.55){\n};\end{scope}}\end{tikzpicture}}
+\bx{In a normal year, why are there so many fish near Peru?}{
+Trade winds push warm surface water west. & Cold water rises to take its place. This is \emph{upwelling}.\\
+Cold deep water brings nutrients. & Algae grow, and fish eat them.}
+\bx{In an El Ni\~no year, what changes for Peru and for Australia?}{
+Trade winds get weak. Warm water moves east. & Upwelling stops, so the catch in Peru falls.\\
+Peru: heavy rain and floods & Warm water puts more vapor in the air.\\
+Australia and Indonesia: drought and fires & The rain has moved away.}
+\bx{La Ni\~na is the opposite. Predict trade winds, water near Peru and rain in Australia.}{
+Stronger winds; colder water near Peru; more rain in Australia & It is like a normal year, but more so.}
+\bfig[.42]{The graph shows how far the sea temperature was from its average. Which years were El Ni\~no years?}{
+Above $+0.5^\circ$C: El Ni\~no & Years 3 and 8\\
+Below $-0.5^\circ$C: La Ni\~na & Years 4 and 9\\
+It comes every 2 to 7 years. & Here the two are 5 years apart.}{\begin{tikzpicture}\begin{axis}[es,ybar,width=5.9cm,height=4.2cm,ymin=-2.4,ymax=2.8,xmin=.2,xmax=10.8,xtick={1,...,10},xlabel={year},ylabel={difference ($^\circ$C)},bar width=7pt,extra y ticks={.5,-.5},extra y tick labels={,},extra y tick style={grid style={c4,dashed}}]\addplot[fill=c0!55,draw=c0]coordinates{(1,.2)(2,-.3)(3,2.1)(4,-1.4)(5,-.3)(6,.3)(7,.1)(8,1.6)(9,-1.1)(10,-.2)};\draw[navy](axis cs:.2,0)--(axis cs:10.8,0);\end{axis}\end{tikzpicture}}
+\bx{(Exam style) Scientists forecast a strong El Ni\~no. Give one step for fishers in Peru and one for farmers in Australia.}{
+Fishers: catch less before and during it & The fish that are left can breed. Income is lower that year, so savings or help are needed.\\
+Farmers: plant crops that need little water & These may sell for less than the usual crop.}
+
+\fixes{El Ni\~no brings floods to some places and drought to others}{
+Forecast it months ahead with ocean buoys and satellites. & The network costs money, and the forecast can be wrong.\\
+Clean drains and store food before the rains. & Work and money are spent even if the storm does not come.\\
+Buy crop insurance. & Farmers pay each year, also in good years.}
+\world{Leh, India}{snow-capped-mountain}{Leh lies behind the Himalayas and gets about 10 cm of rain a year. In winter, people freeze stream water into tall ice cones. The cones melt slowly in spring and water the fields. Why is Leh so dry?}{It is in a rain shadow. Wet wind from the south drops its rain on the other side of the mountains. The ice cones store winter water for planting time. They need cold nights, pipes and careful work.}
+\storynote{Fishers in Peru noticed long ago that warm water sometimes came near Christmas and the fish left. They named it El Ni\~no, Spanish for the Christ Child. In the 1920s Gilbert Walker, a British scientist in India, found the link between air pressure on the two sides of the ocean.}{Today a line of buoys across the Pacific sends data all day. Countries use them to plan food and water.}
+
+\begin{practice}
+\pr{Is rising air linked with wet or dry weather?}{wet}
+\pr{At about which latitude are many of the world's deserts?}{30$^\circ$ north and south}
+\pr{What do we call the bending of winds because Earth turns?}{the Coriolis effect}
+\pr{Which side of a mountain is in the rain shadow: windward or leeward?}{leeward}
+\pr{What do we call cold, nutrient-rich water that rises to the surface?}{upwelling}
+\pr{In an El Ni\~no year, are the trade winds stronger or weaker than normal?}{weaker}
+\pr{In a La Ni\~na year, is the water near Peru warmer or colder than normal?}{colder}
+\pr{A windward slope gets 150 cm of rain and the leeward side gets 60 cm. What percent less is this?}{60\% less}
+\pr{Which has milder winters: a coast city or an inland city at the same latitude?}{the coast city}
+\pr{What supplies the energy that drives the winds?}{the Sun (unequal heating)}
+\pr{Why does air lose its water when it rises over a mountain?}{It cools, so the vapor condenses and falls as rain or snow.}
+\pr{Why do fish catches fall in Peru in an El Ni\~no year?}{Upwelling is weak, so few nutrients reach the algae that feed the fish.}
+\pr{In the Hadley cell, air sinks near \opts{0$^\circ$}{30$^\circ$}{60$^\circ$}{90$^\circ$}}{B}
+\pr{In the Northern Hemisphere, a wind that starts south toward the equator bends toward the \opts{west}{east}{sky}{north}}{A. It bends to its right.}
+\pr{A desert lies east of a high range. The wind comes from the west. The desert is there because \opts{the east side gets no sunlight}{mountains absorb all rain}{rising air dries the east side}{the air lost its water on the west side}}{D}
+\pr{The first change that begins an El Ni\~no is \opts{stronger upwelling near Peru}{an earthquake under the sea}{weaker trade winds}{colder water near Peru}}{C}
+\pr{Which is most likely in eastern Australia during El Ni\~no? \opts{more floods}{drought}{more snow}{no change}}{B}
+\pr{Northern Europe is mild for its latitude mostly because of \opts{the ozone layer}{a warm ocean current}{a rain shadow}{sinking air at 60$^\circ$}}{B}
+\pset{2}{Catch of small fish off one coast, in millions of tons:\intab{lccccc}{year&1&2&3&4&5\\\midrule catch&8.0&8.4&2.1&6.0&8.1}}
+\pr{Which year was most likely an El Ni\~no year? \opts{1}{2}{3}{5}}{C}
+\pr{The percent decrease from year 2 to year 3 was \opts{25\%}{63\%}{75\%}{300\%}}{C. $6.3\div8.4$}
+\pr{Why is the tropical rain belt near the equator? \opts{Mountains surround the equator.}{The Coriolis effect is strongest there.}{Cold air sinks there.}{Direct sunlight heats the air, so it rises, cools and rains.}}{D}
+\pr{Which statement is true of both El Ni\~no and La Ni\~na? \opts{They are natural and change weather in many countries.}{They change only the weather in Peru.}{They are caused by plate movement.}{They happen every year at the same time.}}{A}
+\end{practice}

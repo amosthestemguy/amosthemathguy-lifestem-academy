@@ -1,0 +1,16 @@
+from _calc import *
+n=symbols('n')
+E(con(1/(n**2+1)),Int(1/(x**2+1),(x,1,oo)).doit()==pi/4,not con(1/(n*log(n)),2),con(n**-3),not con(1/sqrt(n)),con(n**-Q(6,5)),Q(1,2)*(1+Q(1,2)+Q(1,3)+Q(1,4))==Q(25,24),su(1/n**2)==pi**2/6)
+def G_(s_,f0,a_=1,w=''):
+    c_=con(f0,a_);P(r'Converge or diverge? $\sm%s{}%s$\tall'%('' if a_==1 else '[%d]'%a_,s_),('converges' if c_ else 'diverges')+w,True)
+G_(r'\dfrac{1}{n^4}',n**-4,1,', $p=4$');G_(r'\dfrac{1}{\sqrt[3]{n}}',n**-Q(1,3),1,', $p=\\frac13$');G_(r'\dfrac{3}{n}',3/n,1,', harmonic');G_(r'\dfrac{1}{n\sqrt n}',n**-Q(3,2),1,', $p=\\frac32$');G_(r'\dfrac{n^2}{n^5}',n**-3,1,', $p=3$');G_(r'\dfrac{1}{n(\ln n)^2}',1/(n*log(n)**2),2,', Integral Test');G_(r'\dfrac{n}{n^2+1}',n/(n**2+1),1,', Integral Test');G_(r'ne^{-n^2}',n*exp(-n**2),1,', Integral Test')
+P(r'For which $p$ does $\sm\dfrac{1}{n^{3p}}$ converge?\tall',r'p>\frac13','hand');P(r'For which $p$ does $\sm\dfrac{\sqrt n}{n^{p}}$ converge?\tall',r'p>\frac32','hand');P(r'$f$ is continuous, positive, decreasing and $\dint_1^\infty f(x)\,dx=3$. Does $\sm f(n)$ converge?\tall','yes, but the sum need not be 3','hand');P(r'Why can you not use the Integral Test for $\sm\dfrac{\cos n}{n^2}$?\tall','the terms are not all positive','hand');P(r'Find $\dint_1^\infty\dfrac{dx}{(2x+1)^2}$. Does $\sm\dfrac{1}{(2n+1)^2}$ converge?\tall',r'$\frac16$, yes',Int(1/(2*x+1)**2,(x,1,oo)).doit()==Q(1,6))
+M(r'Which series converges?',r'\sm n^{-3/2}',[r'\sm n^{-1}',r'\sm n^{-1/2}',r'\sm n^{0}'],con(n**-Q(3,2)))
+M(r'The harmonic series diverges although','its terms go to 0',['its terms go to 1','its terms are negative','it is geometric'],'hand')
+M(r'$\sm\dfrac{1}{n^{k-2}}$ converges for\tall','k>3',['k>2','k>1',r'k\ge3'],'hand')
+M(r'Which condition is \emph{not} needed for the Integral Test with $f$ on $[1,\infty)$?','$f$ is differentiable with $f(1)=1$',['$f$ is continuous','$f$ is positive','$f$ is decreasing'],'hand')
+M(r'$\sm\dfrac{1}{n^p}$ and $\sm\left(\dfrac{p}{3}\right)^n$ both converge for\tall','1<p<3',['p>1','0<p<3','p>3'],'hand')
+M(r'$\dint_1^\infty f(x)\,dx$ diverges, $f$ is continuous, positive and decreasing. Then $\sm f(n)$\tall','diverges',['converges','converges to 0','can converge or diverge'],'hand')
+M(r'$\sm\left(\dfrac{1}{n^2}+\dfrac1n\right)$\tall','diverges, because one part converges and one diverges',['converges, because one part converges','converges to 0','diverges by the $n$th Term Test'],not con(1/n**2+1/n))
+M(r'Which series is a $p$-series?',r'\sm\frac{1}{n^{0.7}}',[r'\sm0.7^n',r'\sm\frac{1}{0.7^n}',r'\sm\frac{n}{0.7}'],'hand')
+finish('10-03')

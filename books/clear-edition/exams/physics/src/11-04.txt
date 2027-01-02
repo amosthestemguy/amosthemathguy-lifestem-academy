@@ -1,0 +1,104 @@
+T 11.4 | Kirchhoff's Rules
+D Junction | A point where three or more wires meet.
+D Loop | Any closed path in a circuit.
+D Junction rule | The current into a junction equals the current out. (Charge is conserved.)
+D Loop rule | Around any loop the changes in potential add to 0. (Energy is conserved.)
+KEY $$\sum I_{\text{in}}=\sum I_{\text{out}}\qquad\qquad\sum\Delta V=0\text{ (loop)}$$ Through a resistor along the current: $-IR$. Against the current: $+IR$. Through a battery from $-$ to $+$: $+\mathcal E$. From $+$ to $-$: $-\mathcal E$.
+S Junctions
+E A current of 5.0 [A] comes to a junction. Two wires leave. One has 2.0 [A]. Find the other.
+ l I_{\text{in}}=I_{\text{out}} | No charge can stay at the junction.
+ n 5.0=2.0+I,\quad I=3.0 [A] |
+ c 2.0+3.0=5.0 |
+ P \begin{tikzpicture}[scale=.8]\fill[navy](0,0)circle(.08);\draw[far](-1.6,0)--(-.1,0);\node[above,font=\scriptsize]at(-.9,0){5.0 A};\draw[far](.05,.05)--(1.2,.9);\node[above,font=\scriptsize]at(.4,.6){2.0 A};\draw[far](.05,-.05)--(1.2,-.9);\node[below,font=\scriptsize]at(.4,-.6){$I$};\end{tikzpicture}
+= 5-2 = 3.0
+S One loop
+E Two batteries face each other in one loop: 12 [V] and 3.0 [V], with 5.0 [Ω] and 4.0 [Ω]. Find the current.
+ k "Choose a direction: clockwise. | The 12 V battery is stronger. It wins.
+ l +12-5.0I-3.0-4.0I=0 | Go once around. Through the 3.0 V battery we go from $+$ to $-$.
+ s 9.0=9.0I |
+ n I=1.0 [A] | Positive: our direction was right.
+ c 12-5-3-4=0 | The changes add to 0.
+ P \begin{circuitikz}[scale=.8]\draw(0,0)to[battery1,invert,l=12 V](0,2.2)to[R,l=$5.0\,\Omega$](3,2.2)to[battery1,l=3.0 V](3,0)to[R,l=$4.0\,\Omega$](0,0);\draw[far](1.1,1.2)arc(140:-10:.4)node[left,font=\scriptsize]{$I$};\end{circuitikz}
+= 9/9 = 1.0
+E In this circuit the lower left corner is at 0 [V]. Find the potential after each part, going clockwise.
+ n 0+12=12 [V] | After the 12 V battery
+ n 12-5.0=7.0 [V] | After the 5.0 $\Omega$ resistor
+ n 7.0-3.0=4.0 [V] | After the 3.0 V battery
+ n 4.0-4.0=0 [V] | Back at the start
+ P \mg[height=4cm,xmin=0,xmax=8,ymin=0,ymax=14,xtick={1,3,5,7},xticklabels={12 V,5 $\Omega$,3 V,4 $\Omega$},ytick={0,4,7,12}]{part of the loop}{potential (V)}{\pl{(0,0)(1,0)(1,12)(2,12)(4,7)(5,7)(5,4)(6,4)(8,0)}}
+= 12-5 = 7.0 ; 7-3 = 4.0
+S Two loops
+E Write the equations for the circuit. Then find the three currents.
+ l I_1=I_2+I_3 | Junction at the top of the middle wire
+ l 20-2.0I_1-4.0I_2=0 | Left loop
+ l 4.0I_2-12I_3=0 | Right loop: up through the 4.0 $\Omega$ ($+$), down through the 12 $\Omega$ ($-$)
+ s I_2=3.0I_3,\quad I_1=4.0I_3 | Put these into the left loop.
+ n 20-8.0I_3-12I_3=0,\quad I_3=1.0 [A] |
+ n I_2=3.0 [A],\ I_1=4.0 [A] |
+ c "$R_{\text{eq}}=2.0+3.0=5.0$ $\Omega$ | $\frac{20}{5.0}=4.0$ A. The two methods agree.
+ P \begin{circuitikz}[scale=.8]\draw(0,0)to[battery1,invert,l=20 V](0,2.4)to[R,l=$2.0\,\Omega$](2.3,2.4)--(4.2,2.4)to[R,l=$12\,\Omega$](4.2,0)--(0,0);\draw(2.3,2.4)to[R,l_=$4.0\,\Omega$](2.3,0);\end{circuitikz}
+= 20/20 = 1.0 ; 1/(1/4+1/12) = 3.0 ; 20/5 = 4.0
+E Find the current through the middle resistor, where two batteries work together.
+ l \text{left loop: }10-2.0I_1-4.0I_3=0 |
+ l \text{right loop: }10-2.0I_2-4.0I_3=0 | Going counterclockwise
+ l I_3=I_1+I_2 | Both batteries send current down the middle.
+ s I_1=I_2=\frac{I_3}{2} | The two sides are equal.
+ n 10-1.0I_3-4.0I_3=0,\quad I_3=2.0 [A] |
+ P \begin{circuitikz}[scale=.74]\draw(0,0)to[battery1,invert,l=10 V](0,2.4)to[R,l=$2.0\,\Omega$](2.3,2.4)to[R,l=$2.0\,\Omega$](4.6,2.4);\draw(4.6,0)to[battery1,invert,l_=10 V](4.6,2.4);\draw(0,0)--(4.6,0);\draw(2.3,2.4)to[R,l=$4.0\,\Omega$](2.3,0);\end{circuitikz}
+= 10/5 = 2.0
+E A current in your answer comes out as $-0.40$ [A]. Is this a mistake?
+ t No. | The size is 0.40 A. The real direction is opposite to the one you chose.
+S Potential difference between two points
+E Point B is after a 6.0 [Ω] resistor and a 9.0 [V] battery (from $+$ to $-$). A current of 0.50 [A] flows from A to B. Find $V_B-V_A$.
+ n V_B-V_A=-(0.50)(6.0)-9.0 | Walk from A to B and add each change.
+ n V_B-V_A=-12 [V] | B is 12 V lower than A.
+= -3-9 = -12
+E Why does the loop rule work?
+ t Potential belongs to a place. | When you come back to the same place, the total change is 0.
+E (Exam style) Which rule comes from which conservation law?
+ t Junction rule: conservation of charge | Charge in $=$ charge out each second
+ t Loop rule: conservation of energy | Each coulomb gives away as much energy as it gets.
+E A battery of 6.0 [V] charges a 3.7 [V] phone battery through 2.0 [Ω]. Find the current.
+ n 6.0-2.0I-3.7=0 | The current enters the phone battery at $+$.
+ n I=\frac{2.3}{2.0}=1.2 [A] | (1.15 A)
+= 2.3/2 = 1.15
+W Oslo, Norway | battery | A 14.0 V charger is joined to a car battery of 12.2 V, $+$ to $+$. The total resistance is 0.060 $\Omega$. Find the charging current. | $14.0-12.2=0.060\,I$, so $I=\frac{1.8}{0.060}=30$ A.
+= 1.8/.06 = 30
+H Gustav Kirchhoff found these rules in 1845, when he was still a student in Germany. | Computer programs that test phone circuits write and solve thousands of such equations at once.
+Q Currents of 1.2 A and 0.80 A enter a junction and one wire leaves. Find its current. | 2.0 A
+= 2 = 2.0
+Q 6.0 A enters. Wires with 1.0 A, 2.5 A and $I$ leave. Find $I$. | 2.5 A
+= 6-3.5 = 2.5
+Q A loop has a 9.0 V battery and three resistors. Two have 2.0 V and 4.0 V. Find the third voltage. | 3.0 V
+= 9-6 = 3.0
+Q 24 V and 6.0 V batteries face each other in a loop with 9.0 $\Omega$. Find $I$. | 2.0 A
+= 18/9 = 2.0
+Q The batteries in problem 4 are turned to help each other. Find $I$. | 3.3 A
+= 30/9 = 3.3
+Q A 2.0 A current flows through 3.0 $\Omega$ from A to B. Find $V_B-V_A$. | $-6.0$ V
+= -6 = -6.0
+Q You walk through a resistor \emph{against} the current of 0.50 A, 8.0 $\Omega$. Find the change in potential. | $+4.0$ V
+= 4 = 4.0
+Q A 12 V battery is in series with 1.0 $\Omega$ and with 6.0 $\Omega$ and 3.0 $\Omega$ in parallel. Find the battery current. | 4.0 A
+= 12/3 = 4.0
+Q Find the current in the 6.0 $\Omega$ resistor of problem 8. | 1.3 A
+= 8/6 = 1.3
+Q In the last loop of a circuit you get $18-3I_1-6I_2=0$ with $I_1=2.0$ A. Find $I_2$. | 2.0 A
+= 12/6 = 2.0
+Q Solve $I_1=I_2+I_3$, $12-2I_1-4I_2=0$ and $I_2=I_3$. | $I_1=3.0$ A, $I_2=I_3=1.5$ A
+= 12/4 = 3.0 ; 1.5 = 1.5
+Q A charger of 5.0 V sends 0.80 A into a 3.8 V battery. Find the resistance of the loop. | 1.5 $\Omega$
+= 1.2/.8 = 1.5
+Q What does a negative current in your answer mean? | The real current flows opposite to the direction you chose.
+Q Which law of nature is behind the junction rule? | conservation of charge
+M The loop rule is a form of the conservation of | energy | charge | momentum | mass |
+M Going through a resistor in the direction of the current, the potential | falls by $IR$ | rises by $IR$ | stays the same | falls by $\frac IR$ |
+M Three wires meet. 3 A flows in on the first and 5 A flows out on the second. On the third there is | 2 A in | 2 A out | 8 A in | 8 A out |
+= 5-3 = 2
+M A loop has batteries of 9 V and 6 V that face each other, and 5 $\Omega$. The current is | 0.6 A | 3 A | 1.8 A | 1.2 A |
+= 3/5 = 0.6
+M A loop with a battery $\mathcal E$, a resistor $R_1$ and a resistor $R_2$ with a current $I$ gives | $\mathcal E-IR_1-IR_2=0$ | $\mathcal E+IR_1+IR_2=0$ | $\mathcal E-IR_1+IR_2=0$ | $I=\mathcal E(R_1+R_2)$ |
+M A student moves through a battery from $+$ to $-$. The change in potential is | $-\mathcal E$ | $+\mathcal E$ | 0 | $-IR$ |
+M A circuit has 2 junctions and 3 branches. How many different currents can it have? | 3 | 2 | 1 | 6 |
+M From A to B there is a 10 V battery ($-$ side at A) and a 4.0 $\Omega$ resistor with 1.0 A from A to B. $V_B-V_A$ is | $+6.0$ V | $+14$ V | $-6.0$ V | $-14$ V |
+= 10-4 = 6.0

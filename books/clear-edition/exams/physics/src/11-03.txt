@@ -1,0 +1,103 @@
+T 11.3 | Series and Parallel Circuits
+D Series | One path: the same current passes through each part.
+D Parallel | More than one path between the same two points: each path has the same voltage.
+D Equivalent resistance ($R_{\text{eq}}$) | One resistor that could take the place of a group.
+KEY $$\text{series: }R_{\text{eq}}=R_1+R_2+\dots\qquad\text{parallel: }\dfrac1{R_{\text{eq}}}=\dfrac1{R_1}+\dfrac1{R_2}+\dots$$ In series the current is the same and the voltages add. In parallel the voltage is the same and the currents add.
+S Series
+E Resistors of 4.0 [Ω] and 8.0 [Ω] are in series with a 6.0 [V] battery. Find the current and the voltage of each resistor.
+ l R_{\text{eq}}=R_1+R_2 | One path: the charge must pass both.
+ n R_{\text{eq}}=4.0+8.0=12 [Ω] |
+ n I=\frac{6.0}{12}=0.50 [A] | The same everywhere
+ n \Delta V_1=(0.50)(4.0)=2.0 [V] |
+ n \Delta V_2=(0.50)(8.0)=4.0 [V] | The larger $R$ takes more voltage.
+ c 2.0+4.0=6.0 | The voltages add to the battery's.
+ P \begin{circuitikz}[scale=.8]\draw(0,0)to[battery1,invert,l=6.0 V](0,2.2)to[R,l=$4.0\,\Omega$](3,2.2)to[R,l=$8.0\,\Omega$](3,0)--(0,0);\end{circuitikz}
+= 4+8 = 12 ; 6/12 = 0.50 ; .5*4 = 2.0 ; .5*8 = 4.0
+S Parallel
+E Resistors of 6.0 [Ω] and 12 [Ω] are in parallel with a 12 [V] battery. Find each current, the total current and $R_{\text{eq}}$.
+ k \Delta V=12 [V]\text{ on each} | Both ends of each resistor touch the battery's wires.
+ n I_1=\frac{12}{6.0}=2.0 [A] | The smaller $R$ takes more current.
+ n I_2=\frac{12}{12}=1.0 [A] |
+ n I=2.0+1.0=3.0 [A] | The currents add.
+ n R_{\text{eq}}=\frac{12}{3.0}=4.0 [Ω] |
+ c \frac1{6.0}+\frac1{12}=\frac1{4.0} | $R_{\text{eq}}$ is smaller than the smallest one.
+ P \begin{circuitikz}[scale=.8]\draw(0,0)to[battery1,invert,l=12 V](0,2.2)--(3.6,2.2)to[R,l=$12\,\Omega$](3.6,0)--(0,0);\draw(1.8,2.2)to[R,l_=$6.0\,\Omega$](1.8,0);\end{circuitikz}
+= 12/6 = 2.0 ; 12/12 = 1.0 ; 12/3 = 4.0 ; 1/(1/6+1/12) = 4.0
+E Three equal 30 [Ω] resistors are in parallel. Find $R_{\text{eq}}$. Then find it for series.
+ n \text{parallel: }\frac{30}3=10 [Ω] | $n$ equal ones: divide by $n$.
+ n \text{series: }3(30)=90 [Ω] |
+= 30/3 = 10 ; 3*30 = 90
+S Mixed circuits
+E Find the total resistance and the battery current.
+ l \text{parallel part first} | Work from the inside to the outside.
+ n \frac1{R_p}=\frac1{20}+\frac1{20},\quad R_p=10 [Ω] | Two equal ones: half
+ n R_{\text{eq}}=5.0+10=15 [Ω] | In series with the 5.0 $\Omega$
+ n I=\frac{30}{15}=2.0 [A] | This current passes the 5.0 $\Omega$ resistor.
+ P \begin{circuitikz}[scale=.8]\draw(0,0)to[battery1,invert,l=30 V](0,2.2)to[R,l=$5.0\,\Omega$](2.4,2.2)--(4.2,2.2)to[R,l=$20\,\Omega$](4.2,0)--(0,0);\draw(2.4,2.2)to[R,l_=$20\,\Omega$](2.4,0);\end{circuitikz}
+= 1/(1/20+1/20) = 10 ; 5+10 = 15 ; 30/15 = 2.0
+E In this circuit, find the voltage and the current of each 20 [Ω] resistor.
+ n \Delta V_5=(2.0)(5.0)=10 [V] | Subtract the voltage of the series part.
+ n \Delta V_{20}=30-10=20 [V] |
+ n I_{20}=\frac{20}{20}=1.0 [A] | The 2.0 A splits in half.
+= 30-10 = 20 ; 20/20 = 1.0
+E Find the power of each resistor and of the battery in this circuit.
+ n P_5=(2.0)^2(5.0)=20 [W] |
+ n P_{20}=(1.0)^2(20)=20 [W]\text{ each} |
+ n P_{\text{battery}}=(2.0)(30)=60 [W] | $20+20+20=60$. Energy is conserved.
+= 4*5 = 20 ; 60 = 60
+S What if?
+E Three equal lamps: A is in series with B and C, which are in parallel. Compare the brightness. Then B is taken out. What happens to A and C?
+ t First: A is brightest. B and C are equal. | A has the full current. B and C have half each.
+ t After: A gets dimmer. | $R_{\text{eq}}$ rises from $1.5R$ to $2R$, so the current falls.
+ t C gets brighter. | Its current rises from $\frac13$ to $\frac12$ of $\frac{\Delta V}R$.
+ P \begin{circuitikz}[scale=.8]\draw(0,0)to[battery1,invert](0,2.2)to[lamp,l=A](2.4,2.2)--(4,2.2)to[lamp,l=C](4,0)--(0,0);\draw(2.4,2.2)to[lamp,l_=B](2.4,0);\end{circuitikz}
+= 1/3 = #0.33333333 ; 1/1.5/2 = #0.33333333
+E More lamps are added in parallel to an ideal battery. What happens to the first lamp and to the battery current?
+ t The first lamp does not change. | It still has the full voltage.
+ t The battery current rises. | More paths, smaller $R_{\text{eq}}$
+E A 10 [Ω] resistor is in parallel with a wire of zero resistance. What happens?
+ t All current takes the wire. | The voltage across both is 0. This is a \emph{short circuit}, and the resistor does nothing.
+E (Exam style) You have three 6.0 [Ω] resistors. How do you join them to get 9.0 [Ω]? And 4.0 [Ω]?
+ n 6.0+\frac{6.0}{2}=9.0 [Ω] | One in series with two in parallel
+ n \frac{(12)(6.0)}{12+6.0}=4.0 [Ω] | Two in series, and that pair in parallel with the third
+= 6+3 = 9.0 ; 72/18 = 4.0
+W Seville, Spain | house | In a kitchen a 2300 W oven and a 1150 W toaster are in parallel at 230 V. The fuse opens at 16 A. Is this safe? Can you add another 1150 W kettle? | $10+5.0=15$ A: safe. With the kettle the current is 20 A, and the fuse opens.
+= 2300/230 = 10 ; 1150/230 = 5.0
+H Early electric street lamps of the arc type were often joined in series. From 1882 Thomas Edison's company in New York joined home lamps in parallel, so one lamp could be off while the others stayed on. | All the outlets in a home are in parallel.
+Q Find $R_{\text{eq}}$ of 10, 20 and 30 $\Omega$ in series. | 60 $\Omega$
+= 60 = 60
+Q Find $R_{\text{eq}}$ of 20 $\Omega$ and 30 $\Omega$ in parallel. | 12 $\Omega$
+= 600/50 = 12
+Q Find $R_{\text{eq}}$ of four 40 $\Omega$ resistors in parallel. | 10 $\Omega$
+= 40/4 = 10
+Q 15 $\Omega$ and 25 $\Omega$ are in series with 20 V. Find $I$. | 0.50 A
+= 20/40 = 0.50
+Q Find the voltage across the 25 $\Omega$ resistor in problem 4. | 12.5 V
+= 12.5 = 12.5
+Q 8.0 $\Omega$ and 24 $\Omega$ are in parallel with 24 V. Find the total current. | 4.0 A
+= 3+1 = 4.0
+Q A 4.0 $\Omega$ resistor is in series with two parallel 12 $\Omega$ resistors. Find $R_{\text{eq}}$. | 10 $\Omega$
+= 4+6 = 10
+Q The circuit in problem 7 is joined to 20 V. Find the current in each 12 $\Omega$ resistor. | 1.0 A
+= 20/10/2 = 1.0
+Q Find the power of the 4.0 $\Omega$ resistor in problem 8. | 16 W
+= 4*4 = 16
+Q Two resistors in parallel have $R_{\text{eq}}=6.0$ $\Omega$. One is 10 $\Omega$. Find the other. | 15 $\Omega$
+= 1/(1/6-1/10) = 15
+Q Resistors of $R$ and $3R$ are in series with 12 V. Find the voltage of each. | 3.0 V and 9.0 V
+= 12/4 = 3.0 ; 9 = 9.0
+Q Resistors of $R$ and $3R$ are in parallel. The total current is 8.0 A. Find each current. | 6.0 A and 2.0 A
+= 8*3/4 = 6.0 ; 8/4 = 2.0
+Q One lamp in a series circuit breaks. What happens to the others? | They go out, because the only path is open.
+Q Why is $R_{\text{eq}}$ of a parallel group smaller than each resistor? | Each new path lets more current flow at the same voltage.
+M A resistor is added in series to a circuit with an ideal battery. The battery current | falls | rises | stays the same | becomes zero |
+M Two resistors, $2R$ and $R$, are in parallel. The current in $2R$ is | half of that in $R$ | twice that in $R$ | equal to that in $R$ | one fourth of that in $R$ |
+M Three equal resistors in parallel have $R_{\text{eq}}=5.0$ $\Omega$. In series they have | 45 $\Omega$ | 15 $\Omega$ | 5.0 $\Omega$ | 1.7 $\Omega$ |
+= 45 = 45
+M Two equal lamps in series are joined to a battery. Then the same lamps are joined in parallel to it. In parallel each lamp has | 4 times the power | 2 times the power | half the power | the same power |
+M A switch in one branch of a parallel circuit is opened. The current in the other branch (ideal battery) | stays the same | rises | falls | becomes zero |
+M In a series circuit of 5 $\Omega$ and 10 $\Omega$ with 30 V, the 10 $\Omega$ resistor has | 20 V | 10 V | 15 V | 30 V |
+= 30*10/15 = 20
+M What is the smallest $R_{\text{eq}}$ of three 6.0 $\Omega$ resistors? | 2.0 $\Omega$ | 3.0 $\Omega$ | 6.0 $\Omega$ | 18 $\Omega$ |
+= 6/3 = 2.0
+M Lamp A is in series with a parallel pair B and C. All are equal. The power of A is | 4 times that of B | 2 times that of B | equal to that of B | half that of B |

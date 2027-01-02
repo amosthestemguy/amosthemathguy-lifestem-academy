@@ -1,0 +1,102 @@
+\input{vol3/geo-08-09}%
+\topic{56}{Prove Statements about Segments and Angles}
+
+\begin{definitions}
+\defn{Proof}{``A logical argument that uses established facts (axioms, definitions, previously proven theorems) to demonstrate the truth of a theorem.''}{Archimedes Standards}
+\defn{Two-column proof}{A proof with statements on the left and a reason for each statement on the right.}{}
+\end{definitions}
+\key{Start with the \textbf{given}. Write one step on each line, with its reason. End with what you want to \textbf{prove}.}
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|l|}\hline
+\rowcolor{tint}\textbf{Reason}&\textbf{What it gives you}\\\hline
+Definition of congruent segments&$\seg{AB}\cong\seg{CD}$ and $AB=CD$ say the same thing.\\
+Definition of congruent angles&$\angle 1\cong\angle 2$ and $\ma 1=\ma 2$ say the same thing.\\
+Definition of midpoint&If $M$ is the midpoint of $\seg{AB}$, then $AM=MB$.\\
+Definition of angle bisector&If $\ray{BD}$ bisects $\angle ABC$, then $\ma{ABD}=\ma{DBC}$.\\
+Segment Addition Postulate&If $B$ is between $A$ and $C$, then $AB+BC=AC$.\\
+Angle Addition Postulate&If $D$ is inside $\angle ABC$, then $\ma{ABD}+\ma{DBC}=\ma{ABC}$.\\\hline
+\end{tabular}\end{center}
+
+\skill{Properties of congruence}
+\key{Reflexive, Symmetric, and Transitive also work with $\cong$.}
+\ex{$\seg{BD}\cong\seg{BD}$}{
+\text{Reflexive Property} & A segment is congruent to itself.}
+\ex{If $\angle P\cong\angle Q$, then $\angle Q\cong\angle P$.}{
+\text{Symmetric Property} & The sides switched.}
+\ex{If $\seg{AB}\cong\seg{CD}$ and $\seg{CD}\cong\seg{EF}$, then $\seg{AB}\cong\seg{EF}$.}{
+\text{Transitive Property} & Both are congruent to $\seg{CD}$.}
+\ex{If $\seg{RS}\cong\seg{TU}$, then $\seg{TU}\cong\seg{RS}$. A student writes ``Transitive.'' What is wrong?}{
+\text{Symmetric Property} & Only the sides switched. Transitive needs three segments.}
+
+\skill{Segment proofs}
+\exfig{Given: $AB=CD$. \; Prove: $AC=BD$.}{\proofhead
+\st1 AB=CD & Given\\
+\st2 AB+BC=CD+BC & Addition Property (add $BC$)\\
+\st3 AC=AB+BC & Segment Addition Postulate\\
+\st4 BD=BC+CD & Segment Addition Postulate\\
+\st5 AC=BD & Substitution}{\begin{tikzpicture}[gfig]\draw(0,0)--(4.8,0);\draw[gmark](0,0)--(1.4,0);\draw[gmark](3.4,0)--(4.8,0);\gdot{(0,0)}{above}{A}\gdot{(1.4,0)}{above}{B}\gdot{(3.4,0)}{above}{C}\gdot{(4.8,0)}{above}{D}\end{tikzpicture}}
+\exfig{Given: $AC=BD$. \; Prove: $AB=CD$.}{\proofhead
+\st1 AC=BD & Given\\
+\st2 AC=AB+BC & Segment Addition Postulate\\
+\st3 BD=BC+CD & Segment Addition Postulate\\
+\st4 AB+BC=BC+CD & Substitution\\
+\st5 AB=CD & Subtraction Property (subtract $BC$)}{\begin{tikzpicture}[gfig]\draw(0,0)--(4.8,0);\gdot{(0,0)}{above}{A}\gdot{(1.4,0)}{above}{B}\gdot{(3.4,0)}{above}{C}\gdot{(4.8,0)}{above}{D}\end{tikzpicture}}
+\exfig{Given: $M$ is the midpoint of $\seg{AB}$. \; Prove: $AM=\frac12 AB$.}{\proofhead
+\st1 AM=MB & Definition of midpoint\\
+\st2 AM+MB=AB & Segment Addition Postulate\\
+\st3 AM+AM=AB & Substitution\\
+\st4 2\,AM=AB & Combine like terms.\\
+\st5\up AM=\dfrac12 AB & Division Property}{\begin{tikzpicture}[gfig]\draw[gmark](0,0)--(2.3,0);\draw[gmark](2.3,0)--(4.6,0);\gdot{(0,0)}{above}{A}\gdot{(2.3,0)}{above}{M}\gdot{(4.6,0)}{above}{B}\end{tikzpicture}}
+\exfig{$M$ is the midpoint of $\seg{AB}$. $AM=2x+3$ and $MB=5x-9$. Find $AB$. Give reasons.}{
+AM=MB & Definition of midpoint\\
+2x+3=5x-9 & Substitution\\
+12=3x & Add 9. Subtract $2x$.\\
+x=4 & Division Property\\
+AM=11,\;MB=11 & Substitution\\
+AB=22 & Segment Addition Postulate}{\begin{tikzpicture}[gfig]\draw[gmark](0,0)--(2.3,0);\draw[gmark](2.3,0)--(4.6,0);\gdot{(0,0)}{above}{A}\gdot{(2.3,0)}{above}{M}\gdot{(4.6,0)}{above}{B}\node[black,below=3pt]at(1.15,0){$2x+3$};\node[black,below=3pt]at(3.45,0){$5x-9$};\end{tikzpicture}}
+\ex{Given: $B$ is between $A$ and $C$, $AB=6$, and $BC=AB$. \; Prove: $AC=12$.}{\proofhead
+\st1 AB=6,\;BC=AB & Given\\
+\st2 BC=6 & Substitution\\
+\st3 AB+BC=AC & Segment Addition Postulate\\
+\st4 AC=6+6=12 & Substitution}
+
+\skill{Angle proofs}
+\exfig{Given: $\angle 1\cong\angle 2$ and $\angle 2\cong\angle 3$. \; Prove: $\angle 1\cong\angle 3$.}{\proofhead
+\st1 \angle 1\cong\angle 2 & Given\\
+\st2 \angle 2\cong\angle 3 & Given\\
+\st3 \ma 1=\ma 2 & Definition of congruent angles\\
+\st4 \ma 2=\ma 3 & Definition of congruent angles\\
+\st5 \ma 1=\ma 3 & Transitive Property\\
+\st6 \angle 1\cong\angle 3 & Definition of congruent angles}{\begin{tikzpicture}[gfig]\foreach \n/\s/\t in {1/0/0,2/1.7/18,3/3.4/-12}{\begin{scope}[xshift=\s cm,rotate=\t]\draw[<->](1.2,0)--(0,0)--(40:1.2);\draw[orange](.4,0)arc(0:40:.4);\node[black]at(20:.75){\n};\end{scope}}\end{tikzpicture}}
+\exfig{Given: $\ma 1=\ma 3$. \; Prove: $\ma{AOC}=\ma{BOD}$.}{\proofhead
+\st1 \ma 1=\ma 3 & Given\\
+\st2 \ma 1+\ma 2=\ma 3+\ma 2 & Addition Property\\
+\st3 \ma{AOC}=\ma 1+\ma 2 & Angle Addition Postulate\\
+\st4 \ma{BOD}=\ma 2+\ma 3 & Angle Addition Postulate\\
+\st5 \ma{AOC}=\ma{BOD} & Substitution}{\begin{tikzpicture}[gfig]\foreach \a/\n/\p in {0/A/below,35/B/above left,80/C/left,115/D/left}{\draw[->](0,0)--(\a:2.2);\gdot{(\a:1.8)}{\p}{\n}}\gdot{(0,0)}{below}{O}\node[black]at(17:1.15){1};\node[black]at(57:1){2};\node[black]at(97:1.15){3};\end{tikzpicture}}
+\exfig{Given: $\ray{BD}$ bisects $\angle ABC$ and $\ma{ABC}=72\degree$. \; Prove: $\ma{ABD}=36\degree$.}{\proofhead
+\st1 \ma{ABD}=\ma{DBC} & Definition of angle bisector\\
+\st2\parbox[t]{.8\hsize}{\raggedright\strut$\ma{ABD}+\ma{DBC}$\\\hspace*{1em}$=\ma{ABC}$\strut} & Angle Addition Postulate\\
+\st3 2\,\ma{ABD}=72\degree & Substitution (72\degree{} is given)\\
+\st4 \ma{ABD}=36\degree & Division Property}{\gang{72}{36}{}{}}
+\ex{$\ray{BD}$ bisects $\angle ABC$. $\ma{ABD}=(3x+5)\degree$ and $\ma{DBC}=(5x-15)\degree$. Find $\ma{ABC}$. Give reasons.}{
+3x+5=5x-15 & Definition of angle bisector\\
+20=2x,\quad x=10 & Add 15. Subtract $3x$. Divide by 2.\\
+\ma{ABD}=\ma{DBC}=35\degree & Substitution\\
+\ma{ABC}=70\degree & Angle Addition Postulate}
+
+\story{vol3/09-056}{Volume 3, entry 56}
+\begin{practice}
+\pr{Name the property: $\angle A\cong\angle A$}{Reflexive}
+\pr{Name the property: If $\seg{JK}\cong\seg{LM}$, then $\seg{LM}\cong\seg{JK}$.}{Symmetric}
+\pr{Name the reason: $M$ is the midpoint of $\seg{AB}$, so $AM=MB$.}{Definition of midpoint}
+\pr{Name the reason: $\ma{ABD}+\ma{DBC}=\ma{ABC}$}{Angle Addition Postulate}
+\pr{Name the reason: $AB=CD$, so $\seg{AB}\cong\seg{CD}$.}{Definition of congruent segments}
+\pr{$Q$ is between $P$ and $R$. $PQ=8$ and $PR=21$. Prove $QR=13$.}{(1)~$PQ+QR=PR$ (Segment Addition Postulate). (2)~$8+QR=21$ (Substitution). (3)~$QR=13$ (Subtraction Property).}
+\pr{$M$ is the midpoint of $\seg{AB}$. $AM=5x-3$ and $MB=2x+9$. Find $AB$. What is the reason for the first step?}{$x=4$; $AB=34$. Definition of midpoint}
+\pr{Given: $\seg{AB}\cong\seg{CD}$ and $\seg{CD}\cong\seg{EF}$. Prove: $AB=EF$.}{(1)~$\seg{AB}\cong\seg{CD}$, $\seg{CD}\cong\seg{EF}$ (Given). (2)~$AB=CD$, $CD=EF$ (Definition of congruent segments). (3)~$AB=EF$ (Transitive Property).}
+\pr{Given: $B$ is the midpoint of $\seg{AC}$, and $C$ is the midpoint of $\seg{BD}$. Prove: $AB=CD$.\prfig{\gseg{0/A,1.5/B,3/C,4.5/D}{}}}{(1)~$AB=BC$ (Definition of midpoint). (2)~$BC=CD$ (Definition of midpoint). (3)~$AB=CD$ (Transitive Property).}
+\pr{Given: $AB=DE$ and $BC=EF$. Prove: $AC=DF$.\prfig{\begin{tikzpicture}[gfig]\draw[gmark](0,0)--(1.3,0);\draw[gmarkk](1.3,0)--(3.5,0);\gdot{(0,0)}{above}{A}\gdot{(1.3,0)}{above}{B}\gdot{(3.5,0)}{above}{C}\begin{scope}[yshift=-.9cm]\draw[gmark](0,0)--(1.3,0);\draw[gmarkk](1.3,0)--(3.5,0);\gdot{(0,0)}{above}{D}\gdot{(1.3,0)}{above}{E}\gdot{(3.5,0)}{above}{F}\end{scope}\end{tikzpicture}}}{(1)~$AB=DE$, $BC=EF$ (Given). (2)~$AB+BC=DE+EF$ (Addition Property). (3)~$AC=AB+BC$, $DF=DE+EF$ (Segment Addition Postulate). (4)~$AC=DF$ (Substitution).}
+\pr{Given: $\ma{AOC}=\ma{BOD}$. Prove: $\ma 1=\ma 3$.\prfig{\begin{tikzpicture}[gfig]\foreach \a/\n/\p in {0/A/below,30/B/above left,85/C/left,115/D/left}{\draw[->](0,0)--(\a:2);\gdot{(\a:1.6)}{\p}{\n}}\gdot{(0,0)}{below}{O}\node[black]at(15:1.1){1};\node[black]at(57:.95){2};\node[black]at(100:1.1){3};\end{tikzpicture}}}{(1)~$\ma{AOC}=\ma{BOD}$ (Given). (2)~$\ma{AOC}=\ma 1+\ma 2$, $\ma{BOD}=\ma 2+\ma 3$ (Angle Addition Postulate). (3)~$\ma 1+\ma 2=\ma 2+\ma 3$ (Substitution). (4)~$\ma 1=\ma 3$ (Subtraction Property).}
+\pr{Given: $\angle 1$ and $\angle 2$ are supplementary, and $\ma 1=\ma 2$. Prove: $\angle 1$ is a right angle.}{(1)~$\ma 1+\ma 2=180\degree$ (Definition of supplementary). (2)~$\ma 1=\ma 2$ (Given). (3)~$2\,\ma 1=180\degree$ (Substitution). (4)~$\ma 1=90\degree$ (Division Property). (5)~$\angle 1$ is a right angle (Definition of right angle).}
+\end{practice}

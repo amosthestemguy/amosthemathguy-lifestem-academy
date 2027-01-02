@@ -1,0 +1,85 @@
+\input{exams/physicsc/pc}
+\topic{6.2}{Angular Momentum and Angular Impulse}
+
+\begin{definitions}
+\defn{Angular momentum}{$\V L=\V r\times\V p$ for a particle, and $L=I\omega$ for a rigid body about a fixed axis, in kg\,m\textsuperscript{2}/s.}{}
+\defn{Angular impulse}{$\displaystyle\int\tau\,dt$: the turning push added up over time.}{}
+\end{definitions}
+
+\key{Torque is the rate of change of angular momentum: $\displaystyle\sum\V\tau=\frac{d\V L}{dt}$. Integrate it: $\displaystyle\int\tau\,dt=\Delta L$. Even a particle on a straight line has angular momentum about a point: $L=mvr_\perp$, where $r_\perp$ is the shortest distance from the point to its path.}
+
+\skill{Angular momentum of a particle}
+\fx{A 2.0~kg ball moves at 5.0~m/s along a straight line that passes 3.0~m from point $O$. Find $L$ about $O$ when the ball is close, and when it is far away.}{
+L=mvr\sin\theta & \lw \dr $r\sin\theta=r_\perp$ is the same at every point of the line.\\
+=mvr_\perp & \sv\\
+=2.0(5.0)(3.0) & \nm\\
+=30\un{kg\,m^2/s} & The same near and far\\
+r_\perp=0:\ L=0 & \ck A ball that moves toward $O$ has no $L$ about $O$.}{\begin{tikzpicture}[scale=.9]\fill[navy](0,0)circle(.07)node[lb,below]{$O$};\draw[ld,dashed](-1.4,1.5)--(2.6,1.5);\draw[dm](0,.08)--(0,1.5);\node[lb,left] at (-.03,.75){$r_\perp$};\draw[ln](0,0)--(1.6,1.5);\node[lb] at (1,.6){$r$};\draw[bk](1.6,1.5)circle(.13);\draw[vv](1.75,1.5)--(2.6,1.5)node[lb,above]{$v$};\draw[ld](1.1,1.5)arc(180:223:.5);\end{tikzpicture}}
+%! 30 ~ 30
+\ex{A 3.0~kg particle is at $\V r=2\ih+\jh$ (m) with $\V v=4\ih+5\jh$ (m/s). Find $\V L$ about the origin.}{
+\V L=m(xv_y-yv_x)\,\kh & Cross product in the plane\\
+=3.0(10-4)\,\kh=18\,\kh\un{kg\,m^2/s} & Positive: counterclockwise}
+%! 18 ~ 18
+
+\skill{Angular momentum of a rigid body}
+\ex{A 4.0~kg disk of radius 0.30~m turns at 20~rad/s. Find $L$.}{
+I=\tfrac12(4.0)(0.090)=0.18\un{kg\,m^2} & \\
+L=I\omega=3.6\un{kg\,m^2/s} & Along the axis, by the right-hand rule}
+%! 0.18 ~ .18; 3.6 ~ 3.6
+\ex{Show that $K=\dfrac{L^2}{2I}$. Two wheels have the same $L$. Which has more kinetic energy?}{
+K=\tfrac12I\omega^2=\frac{(I\omega)^2}{2I}=\frac{L^2}{2I} & Like $K=\frac{p^2}{2m}$\\
+\text{the one with less }I & It turns faster.}
+
+\skill{Torque changes $L$}
+\ex{$L=4t^2+3t$ (kg\,m\textsuperscript{2}/s) for a wheel. Find the net torque at $t=2.0$ s.}{
+\tau=\frac{dL}{dt}=8t+3=19\un{N\,m} & Slope of a graph of $L$ against $t$}
+%! 19 ~ 19
+\fx{The graph shows the net torque on a wheel with $I=2.0$ kg\,m\textsuperscript{2}. It turns at 4.0~rad/s at $t=0$. Find $\omega$ at $t=5$ s.}{
+\int\tau\,dt=\tfrac12(2)(6)+3(6) & Area under the graph\\
+=24\un{N\,m\,s} & Angular impulse\\
+I\omega=I\omega_0+24 & \\
+\omega=4.0+\frac{24}{2.0}=16\un{rad/s} & }{\gr[xmin=0,xmax=6,ymin=0,ymax=7.8,xtick={2,5},ytick={3,6}]{$t$ (s)}{$\tau$ (N\,m)}{\addplot[draw=none,fill=orange!25]coordinates{(0,0)(2,6)(5,6)(5,0)}\closedcycle;\addplot[navy]coordinates{(0,0)(2,6)(5,6)};}}
+%! 24 ~ 24; 16 ~ 16
+\ex{A ball of mass $m$ is dropped from rest at a horizontal distance $b$ from point $O$. Show that $\tau=\frac{dL}{dt}$ about $O$.}{
+\tau=mgb & The lever arm of the weight is always $b$.\\
+L=mvb=m(gt)b & $r_\perp=b$\\
+\frac{dL}{dt}=mgb & \ck The same}
+\ex{A bat hits a resting rod at its end with a force $F(t)=F_0\left(1-\frac{t}{T}\right)$ from 0 to $T$. The rod (length $\ell$, mass $M$) is hinged at the other end. Find $\omega$ after.}{
+\int_0^TF\ell\,dt=\tfrac12F_0T\ell & Angular impulse about the hinge\\
+\tfrac13M\ell^2\omega=\tfrac12F_0T\ell & \\
+\omega=\frac{3F_0T}{2M\ell} & \ck A heavier or longer rod turns more slowly.}
+\ex{Why do we use angular momentum about the hinge there, and not linear momentum?}{
+\text{the hinge also pushes the rod} & We do not know this force.\\
+\text{its torque about the hinge is 0} & So it does not enter the equation for $L$.}
+\wx{(Exam style) A ball swings on a string in a level circle at constant speed. Which are constant: $\V p$, $\V L$ about the center, $K$?}{
+$\V p$ changes. & Its direction changes: there is a force to the center.\\
+$\V L$ is constant. & The force points through the center, so its torque is 0.\\
+$K$ is constant. & The force does no work.}
+
+\world{Merry-go-round in a park}{ferris-wheel}{A child pushes the edge (radius 1.5~m) with 60~N for 5.0~s. The platform has $I=150$ kg\,m\textsuperscript{2} and starts from rest. Find $\omega$.}{Angular impulse: $60(1.5)(5.0)=450$ N\,m\,s. $\omega=\frac{450}{150}=3.0$ rad/s, about one turn every 2~s.}
+%! 450 ~ 450; 3.0 ~ 3
+\storynote{Johannes Kepler found in 1609 that the line from the Sun to a planet sweeps equal areas in equal times. That law is the conservation of angular momentum.}{Hard disks, tops and wheels all resist a change of axis because of their angular momentum.}
+
+\begin{practice}
+\pr{A 0.50~kg ball moves at 8.0~m/s in a circle of radius 1.5~m. Find $L$.}{6.0~kg\,m\textsuperscript{2}/s}
+\pr{$I=0.40$ kg\,m\textsuperscript{2} and $\omega=30$ rad/s. Find $L$.}{12~kg\,m\textsuperscript{2}/s}
+\pr{A 1200~kg car at 20~m/s passes 5.0~m from a tree. Find $L$ about the tree.}{$1.2\ten5$ kg\,m\textsuperscript{2}/s}
+\pr{$\V r=3\jh$ m and $\V p=4\ih$ kg\,m/s. Find $\V L$.}{$-12\kh$ kg\,m\textsuperscript{2}/s}
+\pr{A torque of 5.0~N\,m acts for 4.0~s on a wheel at rest. Find $L$.}{20~kg\,m\textsuperscript{2}/s}
+\pr{$L=6t^3$. Find $\tau$ at $t=1.0$ s.}{18~N\,m}
+\pr{$\tau=4t$ (N\,m) from 0 to 3.0~s. Find $\Delta L$.}{18~kg\,m\textsuperscript{2}/s}
+\pr{A wheel ($I=2.0$ kg\,m\textsuperscript{2}) changes from $+10$ to $-5$ rad/s in 3.0~s. Find the average torque.}{$-10$ N\,m}
+\pr{$L=8.0$ kg\,m\textsuperscript{2}/s and $I=4.0$ kg\,m\textsuperscript{2}. Find $K$.}{8.0~J}
+\pr{A 6.0~kg rod, 2.0~m long, turns about its center at 3.0~rad/s. Find $L$.}{6.0~kg\,m\textsuperscript{2}/s}
+\pr{A particle of mass $m$ is thrown sideways at $v_0$ from height $h$. Find the size of $L$ about the point on the ground straight below the start, at time $t$.}{$mv_0\left(h+\frac12gt^2\right)$}
+%! 6.0 ~ 6; 12 ~ 12; 1.2e5 ~ 1.2e5; -12 ~ -12; 20 ~ 20; 18 ~ 18; 18 ~ 18; -10 ~ -30/3; 8.0 ~ 8; 6.0 ~ 2*3; t,h,v,q=symbols('t h v q'); assert simplify(v*t*(-q*t)-(h-q*t**2/2)*v+v*(h+q*t**2/2))==0
+\pr{The slope of a graph of $L$ against $t$ is \opts{rotational inertia}{angular acceleration}{net torque}{net force}}{C}
+\pr{A particle moves on a straight line at constant velocity. Its $L$ about a point not on the line is \opts{growing}{0}{falling}{constant and not 0}}{D}
+\pr{The unit kg\,m\textsuperscript{2}/s is the same as \opts{N\,s}{N\,m\,s}{J/s}{N\,m}}{B}
+\pr{A disk and a hoop ($M$, $R$, $\omega$ the same). The ratio of $L$, disk to hoop, is \opts{$1:2$}{$2:1$}{$1:4$}{$1:1$}}{A}
+\pr{The same torque acts for the same time on two wheels at rest. They get the same \opts{angular momentum}{kinetic energy}{angular velocity}{angle turned}}{A}
+\pr{Those two wheels: the one with the smaller $I$ gets \opts{the same kinetic energy}{less kinetic energy}{no kinetic energy}{more kinetic energy}}{D. $K=\frac{L^2}{2I}$.}
+\pr{Earth moves around the Sun. The torque of the Sun's gravity on the Earth, about the Sun, is \opts{different in summer and winter}{$\frac{GMm}{r}$}{0}{$\frac{GMm}{r^2}$}}{C}
+\pr{Two particles, each with $m$ and $v$, move in opposite directions on parallel lines a distance $d$ apart. The total $L$ is \opts{0 about any point}{$mvd$ about any point}{different for each point}{$2mvd$ about any point}}{B. The total $\V p$ is 0, so $L$ does not depend on the point.}
+\pr{The direction of $\V L$ of a wheel seen turning clockwise is \opts{up}{clockwise}{toward the viewer}{away from the viewer}}{D}
+\end{practice}

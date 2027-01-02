@@ -1,0 +1,94 @@
+\input{exams/physics/phys}
+\topic{1.6}{Vector Components}
+
+\begin{definitions}
+\defn{Component}{The part of a vector along one axis. Every vector in a plane has an $x$-component and a $y$-component.}{}
+\defn{Magnitude}{The size of a vector. It is never negative.}{}
+\defn{Resultant}{The one vector that has the same effect as two or more vectors together.}{}
+\end{definitions}
+
+\key{A vector at angle $\theta$ to the $x$-axis has $$A_x=A\cos\theta\qquad A_y=A\sin\theta\qquad A=\sqrt{A_x^2+A_y^2}\qquad\theta=\tan^{-1}\frac{A_y}{A_x}$$ To add vectors, add the $x$ parts, then add the $y$ parts.}
+
+\skill{Break a vector into components}
+\phf[.34]{A ball leaves a foot at 20\ensuremath{\,\mathrm{m/s}}, at $30^\circ$ above the ground. Find the components of its velocity.}{
+\leavevmode\phl{Known} & $\displaystyle v=20\ensuremath{\,\mathrm{m/s}},\ \theta=30^\circ$ & The angle is measured from the horizontal. \\
+\leavevmode\phl{Law} & $\displaystyle v_x=v\cos\theta,\quad v_y=v\sin\theta$ & Cosine goes with the side that touches the angle. \\
+\leavevmode\phl{Numbers} & $\displaystyle v_x=20\cos30^\circ=17\ensuremath{\,\mathrm{m/s}}$ & $20\times0.866=17.3$ \\
+\leavevmode\phl{Numbers} & $\displaystyle v_y=20\sin30^\circ=10\ensuremath{\,\mathrm{m/s}}$ & $20\times0.500$ \\
+\leavevmode\phl{Check} & $\displaystyle \sqrt{17.3^2+10^2}=20$ & The parts give back the whole.}{\begin{tikzpicture}[scale=.16]\draw[side,-Stealth](-2,0)--(22,0);\draw[side,-Stealth](0,-2)--(0,13);\draw[far](0,0)--node[above left]{\scriptsize 20 m/s}(17.32,10);\draw[var](0,0)--node[below]{\scriptsize $v_x$}(17.32,0);\draw[var](17.32,0)--node[right]{\scriptsize $v_y$}(17.32,10);\draw(4.5,0)arc(0:30:4.5);\node[font=\scriptsize]at(15:7){$30^\circ$};\end{tikzpicture}}
+\phx{A rope pulls a sled with 50\ensuremath{\,\mathrm{N}} at $37^\circ$ above the ground. Find the components of the pull. Use $\cos37^\circ=0.80$ and $\sin37^\circ=0.60$.}{
+\leavevmode\phl{Known} & $\displaystyle F=50\ensuremath{\,\mathrm{N}},\ \theta=37^\circ$ & Forces are vectors too. \\
+\leavevmode\phl{Law} & $\displaystyle F_x=F\cos\theta,\quad F_y=F\sin\theta$ & The same two laws for every vector \\
+\leavevmode\phl{Numbers} & $\displaystyle F_x=50(0.80)=40\ensuremath{\,\mathrm{N}}$ & This part pulls the sled forward. \\
+\leavevmode\phl{Numbers} & $\displaystyle F_y=50(0.60)=30\ensuremath{\,\mathrm{N}}$ & This part lifts. \\
+\leavevmode\phl{Check} & 30, 40, 50 & A 3-4-5 triangle, times 10}
+\phx{A plane flies at 100\ensuremath{\,\mathrm{m/s}} at $120^\circ$ from the $+x$ axis. Find $v_x$.}{
+\leavevmode\phl{Numbers} & $\displaystyle v_x=100\cos120^\circ=-50\ensuremath{\,\mathrm{m/s}}$ & The calculator gives the sign. Negative means left.}
+\bx{A force of 80\ensuremath{\,\mathrm{N}} makes an angle of $25^\circ$ with the \emph{vertical}. Which component is $80\cos25^\circ$?}{
+The vertical one & Cosine goes with the side that touches the angle. \\
+$\displaystyle F_y=80\cos25^\circ=72.5\ensuremath{\,\mathrm{N}}$ &  \\
+$\displaystyle F_x=80\sin25^\circ=33.8\ensuremath{\,\mathrm{N}}$ & The side across from the angle uses sine.}
+
+\skill{Build a vector from its components}
+\phf[.34]{A drone moves at 6.0\ensuremath{\,\mathrm{m/s}} east and 8.0\ensuremath{\,\mathrm{m/s}} north. Find its speed and direction.}{
+\leavevmode\phl{Known} & $\displaystyle v_x=6.0\ensuremath{\,\mathrm{m/s}},\ v_y=8.0\ensuremath{\,\mathrm{m/s}}$ & The parts are at right angles. \\
+\leavevmode\phl{Law} & $\displaystyle v=\sqrt{v_x^2+v_y^2}$ & The Pythagorean theorem gives the size. \\
+\leavevmode\phl{Numbers} & $\displaystyle v=\sqrt{36+64}=10\ensuremath{\,\mathrm{m/s}}$ & Do not add 6 and 8. \\
+\leavevmode\phl{Law} & \pfs$\displaystyle \theta=\tan^{-1}\frac{v_y}{v_x}$ & Tangent: opposite over adjacent \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \theta=\tan^{-1}\frac{8.0}{6.0}=53^\circ$ & $53^\circ$ north of east \\
+\leavevmode\phl{Check} & $\displaystyle 53^\circ>45^\circ$ & The north part is larger, so it leans north.}{\begin{tikzpicture}[scale=.32]\draw[side,-Stealth](-1,0)--(8.5,0)node[below]{\scriptsize E};\draw[side,-Stealth](0,-1)--(0,9.3)node[left]{\scriptsize N};\draw[var](0,0)--node[below]{\scriptsize 6.0}(6,0);\draw[var](6,0)--node[right]{\scriptsize 8.0}(6,8);\draw[far](0,0)--node[above left]{\scriptsize 10}(6,8);\draw(1.7,0)arc(0:53:1.7);\node[font=\scriptsize]at(26:2.8){$53^\circ$};\end{tikzpicture}}
+\phx{A vector has $A_x=-5.0$ and $A_y=12$. Find its magnitude and its angle from the $+x$ axis.}{
+\leavevmode\phl{Known} & $\displaystyle A_x<0,\ A_y>0$ & The arrow points left and up. \\
+\leavevmode\phl{Numbers} & $\displaystyle A=\sqrt{25+144}=13$ & Squares are never negative. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \tan^{-1}\frac{12}{5.0}=67^\circ$ & This is the angle above the $-x$ axis. \\
+\leavevmode\phl{Numbers} & $\displaystyle \theta=180^\circ-67^\circ=113^\circ$ & Turn it into the angle from $+x$. A picture shows why.}
+
+\skill{Add vectors}
+\phf[.34]{Walk 30\ensuremath{\,\mathrm{m}} east, then 40\ensuremath{\,\mathrm{m}} at $60^\circ$ north of east. Find the resultant displacement.}{
+\leavevmode\phl{Known} & $\displaystyle \vec A=(30,0)\ensuremath{\,\mathrm{m}}$ & East only \\
+\leavevmode\phl{Known} & $\displaystyle \vec B=(40\cos60^\circ,40\sin60^\circ)$ & $=(20,\ 34.6)$ m \\
+\leavevmode\phl{Law} & $\displaystyle R_x=A_x+B_x,\quad R_y=A_y+B_y$ & Add $x$ parts. Add $y$ parts. \\
+\leavevmode\phl{Numbers} & $\displaystyle R_x=50\ensuremath{\,\mathrm{m}},\ R_y=34.6\ensuremath{\,\mathrm{m}}$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle R=\sqrt{50^2+34.6^2}=61\ensuremath{\,\mathrm{m}}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \theta=\tan^{-1}\frac{34.6}{50}=35^\circ$ & North of east \\
+\leavevmode\phl{Check} & $\displaystyle 61<30+40$ & The path turns, so $R$ is less than 70 m.}{\begin{tikzpicture}[scale=.066]\draw[var](0,0)--node[below]{\scriptsize 30 m}(30,0);\draw[var](30,0)--node[right]{\scriptsize 40 m}(50,34.64);\draw[far](0,0)--node[above left]{\scriptsize $R$}(50,34.64);\draw[side,dashed](30,0)--(48,0);\draw(38,0)arc(0:60:8);\node[font=\scriptsize]at(43,5.5){$60^\circ$};\end{tikzpicture}}
+\phx{Forces of 7\ensuremath{\,\mathrm{N}} east and 7\ensuremath{\,\mathrm{N}} north act on a puck. Find the resultant.}{
+\leavevmode\phl{Numbers} & $\displaystyle R=7\sqrt2=9.9\ensuremath{\,\mathrm{N}}$ & Equal parts give $45^\circ$. \\
+\leavevmode\phl{Numbers} & $\displaystyle \theta=45^\circ$ & Northeast}
+\phf[.34]{A car's velocity changes from 10\ensuremath{\,\mathrm{m/s}} east to 10\ensuremath{\,\mathrm{m/s}} north in 5.0\ensuremath{\,\mathrm{s}}. Find its average acceleration.}{
+\leavevmode\phl{Law} & $\displaystyle \Delta\vec v=\vec v-\vec v_0$ & To take away a vector, turn it around and add. \\
+\leavevmode\phl{Numbers} & $\displaystyle \Delta\vec v=(0-10,\ 10-0)=(-10,\ 10)$ & West and north \\
+\leavevmode\phl{Numbers} & $\displaystyle \lvert\Delta\vec v\rvert=14.1\ensuremath{\,\mathrm{m/s}}$ & $10\sqrt2$ \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle a=\frac{14.1}{5.0}=2.8\ensuremath{\,\mathrm{m/s^{2}}}$ & Northwest. The speed did not change, but the velocity did.}{\begin{tikzpicture}[scale=.17]\draw[var](0,0)--node[below]{\scriptsize $\vec v_0$}(10,0);\draw[var](0,0)--node[left]{\scriptsize $\vec v$}(0,10);\draw[far](10,0)--node[above right]{\scriptsize $\Delta\vec v$}(0,10);\end{tikzpicture}}
+\bx{(Exam style) Vectors of size 5 and 8 are added. Which sizes can the resultant have?}{
+Greatest: $8+5=13$ & Both point the same way. \\
+Least: $8-5=3$ & They point in opposite ways. \\
+Any size from 3 to 13 & The angle between them decides.}
+
+\world{Near Mount Fuji, Japan}{mount-fuji}{A cable car moves at 5.0 m/s along a cable that slopes up at $20^\circ$. How fast does it gain height? How much higher is it after 60 s?}{$v_y=5.0\sin20^\circ=1.71$ m/s. In 60 s it rises $1.71\times60=103$ m.}
+\storynote{In 1586 Simon Stevin of Flanders showed how forces that point in different directions combine, using a chain of balls hung over a slope.}{Game engines store every speed and push as components, and add them many times a second.}
+
+\begin{practice}
+\pr{A velocity is 40 m/s at $60^\circ$ above the horizontal. Find $v_x$.}{20 m/s}
+\pr{Find $v_y$ in problem 1.}{35 m/s}
+\pr{A force is 10 N at $53^\circ$ above the horizontal. Find $F_x$ and $F_y$, to the nearest newton.}{6 N; 8 N}
+\pr{$A_x=9$, $A_y=12$. Find the magnitude.}{15}
+\pr{$A_x=4.0$, $A_y=4.0$. Find the angle.}{$45^\circ$}
+\pr{A plane has $v_x=200$ m/s and $v_y=-50$ m/s. Is it going up or down? At what angle from the horizontal?}{down, at $14^\circ$}
+\pr{Add $(3,\,5)$ and $(-1,\,2)$.}{$(2,\,7)$}
+\pr{Find the magnitude of the answer to problem 7, to 1 decimal place.}{7.3}
+\pr{Walk 60 m north, then 80 m west. Find the size of the displacement.}{100 m}
+\pr{A vector is 12 m long and points straight down. Find its $x$-component.}{0}
+\pr{A vector points at $210^\circ$ from the $+x$ axis. What are the signs of its components?}{both negative}
+\pr{A push of 30 N makes an angle of $20^\circ$ with the vertical. Find its horizontal component.}{10.3 N}
+\pr{Three forces act: 10 N east, 4 N west and 8 N north. Find the size of the resultant.}{10 N}
+\pr{Take away: $(7,\,1)-(2,\,4)$.}{$(5,\,-3)$}
+\pr{A 50 N force makes a $30^\circ$ angle with the vertical. Its vertical component is \opts{$50\tan30^\circ$}{$\frac{50}{\cos30^\circ}$}{$50\sin30^\circ$}{$50\cos30^\circ$}}{D. Cosine goes with the side that touches the angle.}
+\pr{A vector has components $-6$ and $-8$. Its magnitude is \opts{$-14$}{$-10$}{10}{14}}{C. A magnitude is never negative.}
+\pr{Vectors of size 6 and 9 are added. Which size is \emph{not} possible for the sum? \opts{2}{3}{11}{15}}{A. The least is $9-6=3$.}
+\pr{At which angle from the horizontal are the two components equal? \opts{$30^\circ$}{$45^\circ$}{$60^\circ$}{$90^\circ$}}{B}
+\pr{The angle of a push above the ground grows from $20^\circ$ to $50^\circ$. The size of the push stays the same. Its horizontal component \opts{becomes zero}{gets smaller}{stays the same}{gets larger}}{B. Cosine falls as the angle grows.}
+\pr{A hiker goes 3 km east, 4 km north, then 3 km west. The displacement is \opts{4 km north}{5 km northeast}{7 km north}{10 km north}}{A}
+\pr{A ball hits a wall at 5 m/s to the right and leaves at 5 m/s to the left. The size of $\Delta\vec v$ is \opts{0 m/s}{5 m/s}{7 m/s}{10 m/s}}{D. $-5-5=-10$}
+\pr{A vector has $A_x=10$ and an angle of $60^\circ$ from the $x$-axis. Its magnitude is \opts{5}{8.7}{17}{20}}{D. $\frac{10}{\cos60^\circ}$}
+\end{practice}

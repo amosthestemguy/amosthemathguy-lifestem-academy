@@ -1,0 +1,90 @@
+\providecommand{\venn}[2]{\begin{tikzpicture}[font=\footnotesize,scale=.82]#1\draw[navy](-2.2,-1.35)rectangle(2.2,1.45);\draw[navy,thick](-.6,0)circle(1)(.6,0)circle(1);\node at(-1.45,1.05){$A$};\node at(1.45,1.05){$B$};#2\end{tikzpicture}}
+\topic{7.2}{Union, Intersection and Complement}
+
+\begin{definitions}
+\defn{Universal set $U$}{The set of everything we are talking about.}{}
+\defn{Intersection $A\cap B$}{The elements that are in $A$ \textbf{and} in $B$.}{}
+\defn{Union $A\cup B$}{The elements that are in $A$ \textbf{or} in $B$, or in both.}{}
+\defn{Complement $A'$}{The elements of $U$ that are \textbf{not} in $A$.}{}
+\end{definitions}
+
+\key{$\cap$ is \emph{and}. \; $\cup$ is \emph{or}. \; $'$ is \emph{not}. \; Work inside the parentheses first.\\
+De Morgan's laws: \; $(A\cup B)'=A'\cap B'$ \; and \; $(A\cap B)'=A'\cup B'$.}
+
+\begin{center}\venn{\fill[orange!45](-.6,0)circle(1)(.6,0)circle(1);}{\node at(0,-1.65){$A\cup B$};}\quad
+\venn{\begin{scope}\clip(-.6,0)circle(1);\fill[orange!45](.6,0)circle(1);\end{scope}}{\node at(0,-1.65){$A\cap B$};}\quad
+\venn{\fill[orange!45](-2.2,-1.35)rectangle(2.2,1.45);\fill[white](-.6,0)circle(1);}{\node at(0,-1.65){$A'$};}\quad
+\venn{\begin{scope}\clip(-.6,0)circle(1);\fill[orange!45](-2,-2)rectangle(2,2);\fill[white](.6,0)circle(1);\end{scope}}{\node at(0,-1.65){$A\cap B'$};}\end{center}
+
+\skill{One operation}
+In Examples 1 to 7, $U=\{1,2,3,\ldots,10\}$, $A=\{2,4,6,8,10\}$ and $B=\{1,2,3,4,5\}$.
+\ex{Find $A\cap B$.}{
+A=\{\mathbf{2},\mathbf{4},6,8,10\} & Go through $A$. Ask of each one: is it in $B$ too?\\
+A\cap B=\{2,4\} & Only 2 and 4 are in both sets.}
+\ex{Find $A\cup B$.}{
+\{2,4,6,8,10\}\text{, then }1,3,5 & Write all of $A$. Then add what is new from $B$.\\
+A\cup B=\{1,2,3,4,5,6,8,10\} & Write 2 and 4 once, not twice.}
+\ex{Find $A'$ and $B'$.}{
+A'=\{1,3,5,7,9\} & In $U$ but not in $A$\\
+B'=\{6,7,8,9,10\} & In $U$ but not in $B$}
+
+\skill{Two or more operations}
+\ex{Find $A\cap B'$.}{
+B'=\{6,7,8,9,10\} & Do the complement first.\\
+A\cap B'=\{6,8,10\} & Then keep what is also in $A$. This is $A$ without $B$.}
+\ex{Find $(A\cup B)'$.}{
+A\cup B=\{1,2,3,4,5,6,8,10\} & Inside the parentheses first.\\
+(A\cup B)'=\{7,9\} & Then take what is left in $U$.}
+\ex{Find $A'\cap B'$. Compare it with Example 5.}{
+\{1,3,5,7,9\}\cap\{6,7,8,9,10\} & \\
+=\{7,9\} & The same set. ``Not ($A$ or $B$)'' means ``not $A$ and not $B$.''}
+\ex{Find $(A\cap B)'$ and $A'\cup B'$.}{
+(A\cap B)'=\{1,3,5,6,7,8,9,10\} & Everything except 2 and 4\\
+A'\cup B'=\{1,3,5,6,7,8,9,10\} & The same set: the second De Morgan law}
+\ex{$A=\{1,2\}$, $B=\{2,3\}$, $C=\{3,4\}$. Find $A\cup(B\cap C)$.}{
+B\cap C=\{3\} & Inside first.\\
+A\cup\{3\}=\{1,2,3\} & }
+
+\skill{Read a Venn diagram}
+\exfig{Name the shaded region.}{
+\text{in }B,\text{ not in }A & Only the right part is shaded.\\
+A'\cap B & ``Not $A$'' and ``$B$''}{
+\venn{\begin{scope}\clip(.6,0)circle(1);\fill[orange!45](-2,-2)rectangle(2,2);\fill[white](-.6,0)circle(1);\end{scope}}{}}
+\exfig{Name the shaded region.}{
+\text{outside both circles} & Not in $A$ and not in $B$\\
+(A\cup B)' & The same as $A'\cap B'$}{
+\venn{\fill[orange!45](-2.2,-1.35)rectangle(2.2,1.45);\fill[white](-.6,0)circle(1)(.6,0)circle(1);}{}}
+\ex{(Exam style) $A\cap B=A$. What does this say about $A$ and $B$?}{
+A\subseteq B & Every element of $A$ is in $B$ too.}
+\ex{(Exam style) Which set must be empty: $A\cup A'$, \ $A\cap A'$ or $A\cup\varnothing$?}{
+A\cap A'=\varnothing & Nothing is both in $A$ and not in $A$. $A\cup A'=U$ and $A\cup\varnothing=A$.}
+
+\world{Choosing a library book}{open-book}{A library search has 3 lists. $S$: science books. $N$: new books. $L$: books that are on loan. Write the set of science books that are new and not on loan.}{In $S$ and in $N$ and not in $L$: $S\cap N\cap L'$.}
+\storynote{Augustus De Morgan taught mathematics in London in the 1800s. The two laws for ``not'' carry his name. John Venn wrote about his circle diagrams in 1880.}{Every search box that lets you use \emph{and}, \emph{or} and \emph{not} works with these three operations.}
+
+\begin{practice}
+\pr{$\{1,2,3,4\}\cap\{3,4,5\}=$ ?}{$\{3,4\}$}
+\pr{$\{1,2,3,4\}\cup\{3,4,5\}=$ ?}{$\{1,2,3,4,5\}$}
+\pr{$U=\{1,2,\ldots,8\}$, $A=\{1,4,8\}$. Find $A'$.}{$\{2,3,5,6,7\}$}
+\pr{$P=\{a,b,c\}$, $Q=\{d,e\}$. Find $P\cap Q$.}{$\varnothing$}
+\end{practice}
+For problems 5 to 12, $U=\{1,2,\ldots,12\}$, $A=\{3,6,9,12\}$, $B=\{1,2,3,4,6,12\}$ and $C=\{10,11,12\}$.
+\begin{multicols}{2}\raggedcolumns
+\pr{Find $A\cap B$.\vspace{0pt}}{$\{3,6,12\}$}
+\pr{Find $A\cup C$.\vspace{0pt}}{$\{3,6,9,10,11,12\}$}
+\pr{Find $B'$.\vspace{0pt}}{$\{5,7,8,9,10,11\}$}
+\pr{Find $A\cap B'$.\vspace{0pt}}{$\{9\}$}
+\pr{Find $(A\cup B)'$.\vspace{0pt}}{$\{5,7,8,10,11\}$}
+\pr{Find $A\cap B\cap C$.\vspace{0pt}}{$\{12\}$}
+\pr{Find $(A\cap C)\cup B$.\vspace{0pt}}{$\{1,2,3,4,6,12\}$}
+\pr{Find $n(A'\cup B')$.\vspace{0pt}}{9}
+\pr{$(A\cap B)'$ always equals \opts{$A'\cap B'$}{$A'\cup B'$}{$A\cup B$}{$(A\cup B)'$}}{B}
+\pr{``In $A$ but not in $B$'' is \opts{$A\cap B'$}{$A'\cap B$}{$A\cup B'$}{$(A\cap B)'$}}{A}
+\pr{$A\cup B=B$. Then \opts{$B\subseteq A$}{$A=\varnothing$}{$A\subseteq B$}{$A\cap B=\varnothing$}}{C}
+\pr{$A$ and $B$ are disjoint. Then $A\cap B$ is \opts{$U$}{$\varnothing$}{$A$}{$B$}}{B}
+\pr{$(A')'$ equals \opts{$A'$}{$U$}{$A$}{$\varnothing$}}{C}
+\pr{$M$: multiples of 4. $N$: multiples of 6. The smallest positive number in $M\cap N$ is \opts{24}{2}{4}{12}}{D}
+\pr{$T$: people who like tea. $J$: people who like juice. People who like neither are in \opts{$T'\cup J'$}{$T'\cap J'$}{$(T\cap J)'$}{$T\cap J'$}}{B}
+\pr{$A\cup U$ equals \opts{$A$}{$\varnothing$}{$A'$}{$U$}}{D}
+\pr{$x\notin A\cup B$ means that $x$ is \opts{in neither set}{in one set only}{not in both sets at once}{in $A$, not in $B$}}{A}
+\end{multicols}

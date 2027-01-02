@@ -1,0 +1,121 @@
+from api import *
+def amt(P,r,n): return sum(P*(1+Q(r))**i for i in range(n))
+def pv(P,r,n): return sum(P/(1+Q(r))**i for i in range(1,n+1))
+def tax(t): return Q(5,100)*min(t,400000)+Q(10,100)*max(0,min(t,1000000)-400000)+Q(15,100)*max(0,t-1000000)
+V=Q(1075,1000)
+
+T('07-01',split=3)
+R(r'HP price = deposit + all the instalments. \; Extra cost = HP price $-$ cash price. \; Each instalment = (balance + interest) $\div$ number of instalments. Interest is on the \textbf{balance}.')
+F(r'A washing machine costs \naira 300,000 cash. The deposit is 20\%. Interest at 10\% a year is charged on the balance for 1 year. Find each of the 12 monthly instalments.', [
+ (r'20\%\text{ of }300{,}000=\blkl', r'The deposit'),
+ (r'300{,}000-60{,}000=\blkl', r'The balance'),
+ (r'10\%\text{ of }240{,}000=\blkl', r'Interest on the balance'),
+ (r'264{,}000\div 12=\blkl', r'Balance and interest, shared by 12')], [r'\naira 60,000',r'\naira 240,000',r'\naira 24,000',r'\naira 22,000'])
+P(r'A blender has a cash price of \naira 60,000. On HP the deposit is \naira 15,000, with 6 instalments of \naira 8,500. Find the HP price and the extra cost.', r'\naira 66,000; \naira 6,000', 15000+6*8500==66000)
+P(r'A mattress costs \naira 80,000 cash. The HP price is \naira 90,400. Write the extra cost as a percentage of the cash price.', r'13\%', Q(90400-80000,80000)*100==13)
+P(r'A cupboard costs \naira 240,000 cash. On HP the deposit is 25\%, with 10 instalments of \naira 20,500. Find the HP price.', r'\naira 265,000', 240000/4+10*20500==265000)
+P(r'A tablet costs \naira 180,000. The deposit is 20\%. Interest at 15\% a year is charged on the balance for 1 year. Find each of the 12 monthly instalments.', r'\naira 13,800', 180000*Q(8,10)*Q(115,100)/12==13800)
+P(r'A balance of \naira 450,000 is charged simple interest at 12\% a year for 2 years. Find each of the 24 monthly instalments.', r'\naira 23,250', 450000*Q(124,100)/24==23250)
+P(r'An HP price of \naira 414,000 is 15\% more than the cash price. Find the cash price.', r'\naira 360,000', 360000*Q(115,100)==414000)
+P(r'The HP price of a pump is \naira 275,000. The deposit is \naira 65,000 and each instalment is \naira 17,500. How many instalments are there?', r'12', Q(275000-65000,17500)==12)
+P(r'(JAMB style) A deposit of \naira 63,000 is 35\% of the cash price. Find the cash price.\wbopts{\naira 85,050}{\naira 96,923}{\naira 180,000}{\naira 220,500}', r'C (\naira 180,000)', 63000/Q(35,100)==180000)
+P(r'A balance of \naira 320,000 is paid back in 1 year with 12 instalments of \naira 31,200. Find the rate of simple interest a year.', r'17\%', Q(12*31200-320000,320000)*100==17)
+P(r'(WAEC style) A minibus costs \naira 8,000,000 cash. On HP the deposit is 30\%. Simple interest at 15\% a year is charged on the balance for 2 years. It is paid in 24 equal monthly instalments. Find (a)~each instalment, (b)~the HP price.', r'(a) \naira 303,333.33; (b) \naira 9,680,000', near(round(5600000*1.3/24,2),303333.33) and 2400000+5600000*Q(13,10)==9680000)
+M(r'A chair set costs \naira 100,000. The deposit is \naira 40,000. Interest is 10\% for 1 year. Sade wrote: interest = 10\% of \naira 100,000 = \naira 10,000. What went wrong? Find the correct interest.', r'Interest is on the balance, not on the full price. 10\% of \naira 60,000 is \naira 6,000.', Q(1,10)*(100000-40000)==6000)
+W(r'A clinic needs a fridge for vaccines. A shop asks \naira 400,000 cash, or \naira 100,000 deposit and 12 instalments of \naira 29,500. A bank lends \naira 400,000 for 1 year at 12\% simple interest. Which costs less, HP or the loan? By how much?', r'The bank loan, by \naira 6,000 (\naira 448,000 and \naira 454,000)', 100000+12*29500-400000*Q(112,100)==6000)
+X(r'Find the HP price: deposit \naira 20,000 and 8 instalments of \naira 6,000.', r'\naira 68,000', 20000+8*6000==68000)
+X(r'Cash price \naira 90,000; deposit 30\%. Find the balance.', r'\naira 63,000', 90000*Q(7,10)==63000)
+X(r'Cash price \naira 50,000; HP price \naira 58,000. Find the extra cost in \%.', r'16\%', Q(8000,50000)*100==16)
+
+T('07-02',split=3)
+R(r'Payment $P$ at the end of each year, rate $r$ as a decimal, $n$ years. \\[3pt] Amount $A=\dfrac{P\left[(1+r)^n-1\right]}{r}$ \qquad Present value $V=\dfrac{P\left[1-(1+r)^{-n}\right]}{r}$')
+F(r'\naira 30,000 is saved at the end of each year for 3 years at 10\% a year. Find the amount.', [
+ (r'A=\dfrac{30{,}000\left[1.1^3-1\right]}{0.1}', r'$P=30{,}000$, $r=0.1$, $n=3$'),
+ (r'1.1^3=\blkl', r'Do not round.'),
+ (r'A=\dfrac{30{,}000\times 0.331}{0.1}=\blkl', r'Take away 1. Then multiply and divide.')], ['1.331',r'\naira 99,300'])
+P(r'Find the amount of \naira 70,000 a year for 2 years at 10\% a year.', r'\naira 147,000', amt(70000,Q(1,10),2)==147000)
+P(r'Find the amount of \naira 80,000 a year for 3 years at 5\% a year.', r'\naira 252,200', amt(80000,Q(1,20),3)==252200)
+P(r'Find the amount of \naira 25,000 a year for 4 years at 20\% a year. How much of it is interest?', r'\naira 134,200; interest \naira 34,200', amt(25000,Q(1,5),4)==134200 and 134200-4*25000==34200)
+P(r'Find the present value of \naira 60,500 a year for 2 years at 10\% a year.', r'\naira 105,000', pv(60500,Q(1,10),2)==105000)
+P(r'Find the present value of \naira 40,000 a year for 5 years at 8\% a year, to the nearest kobo.', r'\naira 159,708.40', near(round(float(pv(40000,Q(8,100),5)),2),159708.40))
+P(r'Find the present value of one payment of \naira 172,800 made 3 years from now, at 20\% a year.', r'\naira 100,000', 172800/Q(6,5)**3==100000)
+P(r'What equal sum, saved at the end of each year for 3 years at 10\% a year, amounts to \naira 1,324,000?', r'\naira 400,000', amt(400000,Q(1,10),3)==1324000)
+P(r'A loan of \naira 210,000 is paid back in 2 equal yearly payments at 10\% a year. Find each payment.', r'\naira 121,000', pv(121000,Q(1,10),2)==210000)
+P(r'(JAMB style) A tailor saves \naira 50,000 at the end of each year for 2 years at 12\% a year. Find the total with interest.\wbopts{\naira 100,000}{\naira 106,000}{\naira 112,000}{\naira 118,720}', r'B (\naira 106,000)', amt(50000,Q(12,100),2)==106000)
+P(r'(WAEC style) A trader saves \naira 120,000 at the end of each year for 6 years at 7\% a year compound interest. Find, to the nearest naira, (a)~the amount after 6 years, (b)~the interest.', r'(a) \naira 858,395; (b) \naira 138,395', round(amt(120000,Q(7,100),6))==858395 and 858395-720000==138395)
+M(r'\naira 40,000 is saved at the end of each year for 2 years at 10\% a year. Femi wrote: amount $=40{,}000\times 1.1^2=48{,}400$. What went wrong? Write the correct amount.', r'Femi used only one payment. There are two: $40{,}000\times 1.1+40{,}000=84{,}000$, so \naira 84,000.', amt(40000,Q(1,10),2)==84000)
+W(r'A village needs \naira 1,820,000 in 3 years to replace its water pump. It saves an equal sum at the end of each year at 20\% a year. Find the sum.', r'\naira 500,000', amt(500000,Q(1,5),3)==1820000)
+W(r'A prize is \naira 500,000 now, or \naira 200,000 at the end of each year for 3 years. Money earns 10\% a year. Which is worth more now, and by how much?', r'\naira 500,000 now, by \naira 2,629.60', near(round(500000-float(pv(200000,Q(1,10),3)),2),2629.60))
+X(r'\naira 10,000 a year is saved for 3 years at 10\%. Find the amount.', r'\naira 33,100', amt(10000,Q(1,10),3)==33100)
+X(r'Find the present value of \naira 24,200 paid in 2 years, at 10\% a year.', r'\naira 20,000', 24200/Q(11,10)**2==20000)
+X(r'\naira 20,000 a year is saved for 2 years at 5\%. Find the interest.', r'\naira 1,000', amt(20000,Q(1,20),2)-40000==1000)
+
+T('07-03',split=3)
+R(r'Taxable income = gross income $-$ allowances. Tax each band at its own rate, then add. Price with VAT = price $\times\,(1+\text{rate})$. \textbf{In this lesson}, VAT is 7.5\% and \textbf{the bands} are 5\% on the first \naira 400,000 of taxable income, 10\% on the next \naira 600,000 and 15\% on the rest.')
+F(r'Use the bands. Find the tax on a taxable income of \naira 1,200,000.', [
+ (r'5\%\text{ of }400{,}000=\blkl', r'The first band'),
+ (r'10\%\text{ of }600{,}000=\blkl', r'The second band'),
+ (r'15\%\text{ of }200{,}000=\blkl', r'What is left after \naira 1,000,000'),
+ (r'\text{Tax}=\blkl', r'Add the three taxes.')], [r'\naira 20,000',r'\naira 60,000',r'\naira 30,000',r'\naira 110,000'])
+P(r'A cook earns \naira 1,400,000 a year. The allowance is \naira 600,000. Tax is 9\% of the taxable income. Find the tax and the net income.', r'\naira 72,000; \naira 1,328,000', (1400000-600000)*Q(9,100)==72000 and 1400000-72000==1328000)
+P(r'A guard earns \naira 120,000 a month. The allowances are 20\% of the gross income and \naira 200,000 a year. Find the taxable income for the year.', r'\naira 952,000', 120000*12*Q(8,10)-200000==952000)
+P(r'Use the bands. Find the tax on a taxable income of \naira 650,000.', r'\naira 45,000', tax(650000)==45000)
+P(r'Use the bands. Find the tax on a taxable income of \naira 2,000,000.', r'\naira 230,000', tax(2000000)==230000)
+P(r'Use the bands. A worker pays \naira 140,000 in tax. Find the taxable income.', r'\naira 1,400,000', tax(1400000)==140000)
+P(r'A kettle costs \naira 28,000 before VAT. Find the VAT and the price with VAT.', r'\naira 2,100; \naira 30,100', 28000*Q(75,1000)==2100 and 28000*V==30100)
+P(r'(JAMB style) A lamp costs \naira 12,900 with VAT. Find the price before VAT.\wbopts{\naira 11,932.50}{\naira 12,000}{\naira 12,822.50}{\naira 13,867.50}', r'B (\naira 12,000)', 12000*V==12900)
+P(r'The VAT on a cooker is \naira 9,750. Find the price before VAT.', r'\naira 130,000', 130000*Q(75,1000)==9750)
+P(r'A desk is priced at \naira 60,000. A shop takes off 20\%, then adds VAT. Find the price to pay.', r'\naira 51,600', 60000*Q(8,10)*V==51600)
+P(r'(WAEC style) Mr Okon earns \naira 3,200,000 a year. His allowances are \naira 900,000. Use the bands. Find (a)~his tax, (b)~his net income for the year, (c)~his tax as a percentage of his gross income, to 1 decimal place.', r'(a) \naira 275,000; (b) \naira 2,925,000; (c) 8.6\%', tax(2300000)==275000 and 3200000-275000==2925000 and round(275/32,1)==8.6)
+M(r'Use the bands. Taxable income is \naira 500,000. Ife wrote: tax = 10\% of \naira 500,000 = \naira 50,000. What went wrong? Find the correct tax.', r'The 10\% rate is only for the part above \naira 400,000. Tax $=20{,}000+10{,}000$, so \naira 30,000.', tax(500000)==30000)
+W(r'A clinic buys 5 thermometers at \naira 4,800 each and 2 blood pressure monitors at \naira 38,000 each. Find the total bill with VAT.', r'\naira 107,500', (5*4800+2*38000)*V==107500)
+W(r'A shop sells goods for \naira 2,365,000 in a week, with VAT in the price. How much of this money is VAT?', r'\naira 165,000', 2365000-2365000/V==165000)
+X(r'Income \naira 900,000; allowance \naira 300,000; tax rate 8\%. Find the tax.', r'\naira 48,000', 600000*Q(8,100)==48000)
+X(r'Add VAT of 7.5\% to \naira 40,000. Find the new price.', r'\naira 43,000', 40000*V==43000)
+X(r'A price with 7.5\% VAT is \naira 21,500. Find the price before VAT.', r'\naira 20,000', 20000*V==21500)
+
+T('07-04',split=3)
+R(r'WHT makes a payment smaller: received = invoice $\times\,(1-\text{rate})$. Duty makes goods cost more: cost = value $\times\,(1+\text{rate})$. VAT is worked out on \textbf{value + duty}. In this lesson VAT is 7.5\%.')
+F(r'Goods are worth \naira 500,000. The duty is 20\%. VAT is 7.5\% of value and duty together. Find the total cost.', [
+ (r'20\%\text{ of }500{,}000=\blkl', r'Duty'),
+ (r'500{,}000+100{,}000=\blkl', r'Value and duty'),
+ (r'7.5\%\text{ of }600{,}000=\blkl', r'VAT'),
+ (r'600{,}000+45{,}000=\blkl', r'Total cost')], [r'\naira 100,000',r'\naira 600,000',r'\naira 45,000',r'\naira 645,000'])
+P(r'An invoice is \naira 440,000 and WHT is 5\%. Find the tax and the amount received.', r'\naira 22,000; \naira 418,000', 440000*Q(5,100)==22000 and 440000-22000==418000)
+P(r'An invoice is \naira 1,700,000 and WHT is 10\%. Find the amount received.', r'\naira 1,530,000', 1700000*Q(9,10)==1530000)
+P(r'After WHT of 5\%, a plumber receives \naira 247,000. Find the invoice.', r'\naira 260,000', 260000*Q(95,100)==247000)
+P(r'WHT of \naira 32,500 is taken from an invoice of \naira 650,000. Find the rate.', r'5\%', Q(32500,650000)*100==5)
+P(r'A hotel pays \naira 1,600,000 in rent (WHT 10\%) and \naira 700,000 for repairs (WHT 5\%). Find the total WHT.', r'\naira 195,000', 160000+700000*Q(5,100)==195000)
+P(r'Cloth is worth \naira 850,000 and the duty is 20\%. Find the duty and the total cost.', r'\naira 170,000; \naira 1,020,000', 850000*Q(1,5)==170000 and 850000+170000==1020000)
+P(r'(JAMB style) A lathe costs \naira 920,000 with 15\% duty in the price. Find the value before duty.\wbopts{\naira 782,000}{\naira 800,000}{\naira 905,000}{\naira 1,058,000}', r'B (\naira 800,000)', 800000*Q(115,100)==920000)
+P(r'A motor is worth 2,400 dollars. The exchange rate is \naira 1,500 to a dollar and the duty is 10\%. Find the total cost in naira.', r'\naira 3,960,000', 2400*1500*Q(11,10)==3960000)
+P(r'Goods are worth \naira 800,000. The duty is 25\%. Add VAT on value and duty together. Find the total cost.', r'\naira 1,075,000', 800000*Q(5,4)*V==1075000)
+P(r'(WAEC style) A trader imports 40 radios worth \naira 25,000 each. The duty is 20\%. Add VAT on value and duty together. Find (a)~the total cost, (b)~the cost of each radio, (c)~the selling price of each radio for a profit of 20\%.', r'(a) \naira 1,290,000; (b) \naira 32,250; (c) \naira 38,700', 40*25000*Q(12,10)*V==1290000 and Q(1290000,40)==32250 and 32250*Q(12,10)==38700)
+M(r'After WHT of 10\%, a singer receives \naira 180,000. Uche wrote: invoice = \naira 180,000 + 10\% of \naira 180,000 = \naira 198,000. What went wrong? Find the correct invoice.', r'WHT is 10\% of the invoice, not of the money received. $180{,}000\div 0.9=200{,}000$, so \naira 200,000.', 200000*Q(9,10)==180000)
+W(r'A hospital imports an X-ray machine worth 30,000 dollars. The exchange rate is \naira 1,500 to a dollar and the duty is 5\%. Find the duty and the total cost in naira.', r'\naira 2,250,000; \naira 47,250,000', 30000*1500*Q(5,100)==2250000 and 45000000+2250000==47250000)
+W(r'An engineer owes \naira 340,000 in income tax for the year. WHT of 5\% was already taken from invoices of \naira 5,200,000. How much tax is left to pay?', r'\naira 80,000', 340000-5200000*Q(5,100)==80000)
+X(r'An invoice is \naira 600,000. WHT is 5\%. Find the amount received.', r'\naira 570,000', 600000*Q(95,100)==570000)
+X(r'After WHT of 10\%, a worker receives \naira 270,000. Find the invoice.', r'\naira 300,000', 300000*Q(9,10)==270000)
+X(r'Goods are worth \naira 90,000. The duty is 30\%. Find the total cost.', r'\naira 117,000', 90000*Q(13,10)==117000)
+
+T('07-05',split=3)
+R(r'Cost = number of shares $\times$ \textbf{market price}. \; Dividend = rate $\times$ \textbf{nominal value} $\times$ number of shares. \; Yield $=\dfrac{\text{dividend}}{\text{cost}}\times 100\%$. \; 100 kobo = \naira 1.')
+F(r'Shares of nominal value 50 kobo pay a dividend of 40\%. The market price is \naira 4. Find the yield.', [
+ (r'40\%\text{ of }0.50=\blkl', r'Dividend on one share, in naira'),
+ (r'\dfrac{0.20}{4}\times 100\%=\blkl', r'Dividend over the price paid')], ['0.20',r'5\%'])
+P(r'Find the cost of 3,500 shares at \naira 18 each.', r'\naira 63,000', 3500*18==63000)
+P(r'How many shares at \naira 7.50 each can be bought with \naira 90,000?', r'12,000', 90000/Q(75,10)==12000)
+P(r'A buyer takes 6,000 shares at \naira 15 each and pays a fee of 1.5\% of the cost. Find the total paid.', r'\naira 91,350', 6000*15*Q(1015,1000)==91350)
+P(r'A dividend is 65 kobo a share. Find the dividend on 8,000 shares.', r'\naira 5,200', 8000*Q(65,100)==5200)
+P(r'A teacher has 14,000 shares of nominal value 50 kobo. The dividend is 16\%. How much does the teacher receive?', r'\naira 1,120', 14000*Q(1,2)*Q(16,100)==1120)
+P(r'A share costs \naira 45 and pays a dividend of \naira 3.60 a year. Find the yield.', r'8\%', Q(36,10)/45*100==8)
+P(r'Share A costs \naira 30 and pays \naira 1.80. Share B costs \naira 48 and pays \naira 2.40. Which has the higher yield?', r'A (6\%; B gives 5\%)', Q(18,10)/30==Q(6,100) and Q(24,10)/48==Q(5,100))
+P(r'(JAMB style) A share is bought at \naira 25 and sold at \naira 29. Find the percentage profit.\wbopts{4\%}{13.8\%}{16\%}{86.2\%}', r'C (16\%)', Q(4,25)*100==16)
+P(r'A share gives a dividend of \naira 2.10, which is a yield of 7\%. Find its price.', r'\naira 30', Q(21,10)/Q(7,100)==30)
+P(r'(WAEC style) Mrs Danjuma invests \naira 360,000 in shares of nominal value \naira 1 at a market price of \naira 4. The dividend is 28\%. Find (a)~the number of shares, (b)~the dividend, (c)~the yield.', r'(a) 90,000; (b) \naira 25,200; (c) 7\%', Q(360000,4)==90000 and 90000*Q(28,100)==25200 and Q(25200,360000)*100==7)
+M(r'A man has 5,000 shares of nominal value \naira 1. The market price is \naira 8 and the dividend is 10\%. Tunde wrote: dividend = 10\% of $5{,}000\times 8$ = \naira 4,000. What went wrong? Write the correct dividend.', r'The dividend is a percentage of the nominal value, not of the market price. 10\% of \naira 5,000 is \naira 500.', 5000*1*Q(1,10)==500)
+W(r'A cement company makes a profit of \naira 150,000,000. It pays 30\% of it as dividends on 50,000,000 shares. Find the dividend on each share.', r'90 kobo (\naira 0.90)', 150000000*Q(3,10)/50000000==Q(9,10))
+W(r'Aisha buys 2,500 shares at \naira 20, gets a dividend of \naira 1.50 a share, and sells at \naira 19. Has Aisha gained or lost, and how much?', r'Gained \naira 1,250', 2500*(19-20)+2500*Q(3,2)==1250)
+X(r'Find the cost of 400 shares at \naira 22.50 each.', r'\naira 9,000', 400*Q(45,2)==9000)
+X(r'A share costs \naira 80 and pays \naira 4 a year. Find the yield.', r'5\%', Q(4,80)*100==5)
+X(r'Dividend rate 12\%, nominal value \naira 1. Find the dividend on 7,000 shares.', r'\naira 840', 7000*Q(12,100)==840)

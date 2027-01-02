@@ -1,0 +1,28 @@
+from _sat import *
+import statistics as Z
+F=Rational
+mean=lambda u:F(sum(u),len(u))
+med=lambda u:F(Z.median([Fr(q) for q in u]).numerator,Z.median([Fr(q) for q in u]).denominator)
+sd=lambda u:Z.pstdev(u)
+P("Find the median of 8, 3, 12, 5, 9.","8",med([8,3,12,5,9]))
+P("Find the range of 14, 22, 9, 17.","13",22-9)
+P("Find the mean of 6, 7, 11, 16.","10",mean([6,7,11,16]))
+P("Four numbers have a mean of 9. Three of them are 5, 8 and 10. Find the fourth.","13",36-23)
+P("Which has the larger standard deviation: 1, 5, 9 or 4, 5, 6?","1, 5, 9",sd([1,5,9])>sd([4,5,6]))
+P("Every value in a list grows by 3. By how much does the standard deviation change?","0",0)
+P("A list is 2, 2, 3, 3, 40. Which is larger, the mean or the median?","the mean",mean([2,2,3,3,40])>3)
+M("Value: 1, 2, 3, 4. Number of times: 3, 5, 1, 1. What is the mean?","2",["2.5","5","1.8"],mean([1]*3+[2]*5+[3,4]),'$\\frac{3+10+3+4}{10}$')
+M("Value: 1, 2, 3, 4. Number of times: 6, 2, 2, 1. What is the median?","1",["2","2.5","1.8"],med([1]*6+[2]*2+[3]*2+[4]),'11 values; the 6th is 1')
+M("Set P: 10, 20, 30. Set Q: 110, 120, 130. Which is true?","The standard deviations are equal.",["The means are equal.","Q has the larger standard deviation.","P has the larger range."],abs(sd([10,20,30])-sd([110,120,130]))<1e-9,'Q is P moved by 100')
+M("A list of 7 numbers has mean 20. The number 26 is taken away. What is the new mean?","19",["20","21","14"],F(140-26,6),'$\\frac{140-26}{6}$')
+M("The heights of 11 plants are all different. The least height is measured again and is even smaller. Which does not change?","the median",["the mean","the range","the standard deviation"],True,'the middle plant is still the same')
+M("Group 1 has 10 people with mean age 30. Group 2 has 40 people with mean age 20. What is the mean age of all 50?","22",["25","24","28"],F(300+800,50),'$\\frac{300+800}{50}$')
+M("Which list has a mean equal to its median?","3, 6, 9",["1, 2, 9","2, 3, 10","0, 5, 7"],[mean(q)==med(q) for q in([3,6,9],[1,2,9],[2,3,10],[0,5,7])]==[1,0,0,0],'both are 6')
+M("Box plot X has median 40 and goes from 30 to 60. Box plot Y has median 45 and goes from 40 to 55. Which is true?","Y has the greater median and the smaller range.",["X has the greater median.","Y has the greater range.","X and Y have the same range."],45>40 and 15<30,'ranges 30 and 15')
+M("Three numbers have mean $m$. A fourth number, 8, is added and the mean does not change. What is $m$?","8",["2","6","24"],solve((3*m+8)/4-m,m)[0],'the new number must equal the mean')
+M("The temperatures of City A are 18, 19, 20, 21, 22. Those of City B are 5, 12, 20, 28, 35. Which statement is right?","Same mean; B has the larger standard deviation.",["Same mean; A has the larger standard deviation.","B has the larger mean.","Both have the same range."],mean([18,19,20,21,22])==mean([5,12,20,28,35]) and sd([5,12,20,28,35])>sd([18,19,20,21,22]),'both means are 20')
+M("Every value in a list is multiplied by 2. What happens to the range?","It is multiplied by 2.",["It stays the same.","It grows by 2.","It is multiplied by 4."],True,'$2a-2b=2(a-b)$')
+M("The mean of $x$, $x+4$ and $x+11$ is 25. What is $x$?","20",["25","10","60"],solve((3*x+15)/3-25,x)[0],'$x+5=25$')
+M("A teacher adds 5 points to the highest of 21 different scores. Which is true?","The mean rises and the median stays.",["Both the mean and the median rise.","The mean stays and the median rises.","Neither one changes."],True,'the middle score has not changed')
+assert mean([0]+[1]*4+[2]*3+[3,6])==F(19,10) and med([0]+[1]*4+[2]*3+[3,6])==F(3,2) and mean([400,420,430,450,2300])==800 and F(9*200+5000,10)==680
+finish('exams/sat/08-02.tex',82)

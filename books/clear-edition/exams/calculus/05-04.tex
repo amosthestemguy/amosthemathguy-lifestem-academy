@@ -1,0 +1,83 @@
+\input{exams/calculus/tools}\topic{5.4}{Absolute Maximum and Minimum on a Closed Interval}
+
+\begin{definitions}
+\defn{Candidates Test}{To find the absolute maximum and minimum of a continuous function on $[a,b]$: compare the values of $f$ at all critical points in $(a,b)$ and at both end points.}{}
+\defn{Candidate}{A place where the absolute maximum or minimum could be.}{}
+\end{definitions}
+
+\key{\textbf{1.}~Find $f'$ and the critical points inside the interval. \textbf{2.}~Make a table of $f$ at these points \emph{and} at $a$ and $b$. \textbf{3.}~The largest value is the absolute maximum. The smallest is the absolute minimum.}
+
+\skill{The Candidates Test}
+\exfig{Find the absolute maximum and minimum of $f(x)=x^3-3x+2$ on $[0,3]$.}{
+f'(x)=3x^2-3=0,\ x=\pm1 & $f$ is continuous on a closed interval, so both exist. \\
+x=1 & $-1$ is not in $[0,3]$. Leave it out. \\
+f(0)=2 & End point \\
+f(1)=0 & Critical point \\
+f(3)=20 & End point \\
+\text{max }20,\ \text{min }0 & Compare the values of $f$, not of $f'$.}{\gr[ytick={2,20},xtick={1,3}]{-.6}{3.6}{-3}{24}{\addplot[domain=0:3]{x^3-3*x+2};\dotc{(0,2)(1,0)(3,20)}}}
+\ex{Find the absolute extrema of $f(x)=x^4-8x^2+3$ on $[-1,3]$.}{
+4x(x-2)(x+2)=0:\ x=0,\ 2 & $-2$ is outside the interval. \\
+f(-1)=-4,\ f(0)=3 & End point, then critical point \\
+f(2)=-13,\ f(3)=12 & Critical point, then end point \\
+\text{max }12\text{ at }3,\ \text{min }-13\text{ at }2 & }
+\ex{Find the absolute extrema of $f(x)=x-2\sin x$ on $[0,\pi]$.}{
+1-2\cos x=0,\ x=\fr\pi3 &  \\
+f(0)=0,\ f\left(\fr\pi3\right)=\fr\pi3-\sqrt3\approx-0.685 &  \\
+f(\pi)=\pi &  \\
+\text{max }\pi,\ \text{min }\fr\pi3-\sqrt3 & }
+\ex{Find the absolute extrema of $f(x)=x^{2/3}$ on $[-1,8]$.}{
+f'(x)=\fr{2}{3\sqrt[3]x} & Never 0. It does not exist at $x=0$: a critical point. \\
+f(-1)=1,\ f(0)=0,\ f(8)=4 &  \\
+\text{max }4,\ \text{min }0 & }
+
+\skill{Only one critical point}
+\ex{Find the absolute minimum of $f(x)=x\ln x$ for $x>0$.}{
+\ln x+1=0,\ x=\fr1e & The interval has no end points, so a table does not work. \\
+f'<0\text{ before},\ f'>0\text{ after} & $f$ falls all the way to $\frac1e$, then rises all the way. \\
+f\left(\fr1e\right)=-\fr1e & So the only relative minimum is the absolute minimum.}
+\ex{Does $f(x)=\dfrac{1}{x^2+1}$ have an absolute maximum and minimum on all real numbers?\tall}{
+f(0)=1:\ \text{absolute maximum} & $f'>0$ for $x<0$ and $f'<0$ for $x>0$ \\
+\text{no minimum} & $f\to0$, but it never reaches 0.}
+
+\skill{From a table or a graph of $f'$}
+\exfig{$f(0)=3$. The graph shows $f'$ on $[0,6]$. Where is the absolute maximum of $f$?}{
+0\le x\le4:\ f'\ge0 & $f$ rises until $x=4$. \\
+4<x<6:\ f'<0 & Then it falls. \\
+x=4 & The absolute maximum is at $x=4$, although $f'$ is largest at $x=2$.}{\gr[ylabel={$f'$},xtick={2,4,6},ytick={-2,2}]{-.6}{6.9}{-3.4}{3.4}{\addplot coordinates{(0,1)(2,2)(4,0)(6,-2)};\dotc{(0,1)(2,2)(4,0)(6,-2)}}}
+\ex{\calc Find the absolute maximum of $f(x)=\sqrt x\cos x+x$ on $[0,3]$ to three decimal places.}{
+f'(x)=0\text{ at }x\approx1.316,\ 2.682 & Zeros of $f'$ in the interval \\
+f(0)=0,\ f(1.316)\approx1.605 &  \\
+f(2.682)\approx1.214,\ f(3)\approx1.285 & Do not forget the end points. \\
+\text{about }1.605 & }
+\ex{(Exam style) The water in a tank is $W(t)=t^3-9t^2+24t+10$ gallons for $0\le t\le5$. When is there the least water, and when the most?}{
+3(t-2)(t-4)=0,\ t=2,4 &  \\
+W(0)=10,\ W(2)=30,\ W(4)=26,\ W(5)=30 &  \\
+\text{least }10\text{ at }t=0 &  \\
+\text{most }30\text{ at }t=2\text{ and }t=5 & A maximum value can happen twice.}
+\say{Show the table of all candidates with their values. Then write: ``The absolute maximum is 20, at $x=3$, because it is the largest of the values at the critical points and end points.''}
+\world{Tides at a harbor}{sailboat}{The depth of water is $D(t)=8+3\cos\dfrac{\pi t}{6}$ feet, $0\le t\le9$ hours after high tide. Find the least and the greatest depth.}{$D'(t)=-\frac\pi2\sin\frac{\pi t}6=0$ at $t=0$ and $t=6$. $D(0)=11$, $D(6)=5$, $D(9)=8$. Greatest 11 feet, least 5 feet.}
+\storynote{Karl Weierstrass proved in his lectures in Berlin in the 1860s that a continuous function on a closed interval always reaches a greatest and a least value.}{A company compares its best price inside a range with the prices at both ends of the range.}
+
+\begin{practice}
+\pr{Find the absolute maximum and minimum of $f(x)=x^2-4x+1$ on $[0,5]$.}{max $6$, min $-3$}
+\pr{Find the absolute maximum and minimum of $f(x)=x^3-12x$ on $[-3,3]$.}{max $16$, min $-16$}
+\pr{Find the absolute maximum and minimum of $f(x)=2x^3-3x^2$ on $[-1,2]$.}{max $4$, min $-5$}
+\pr{Find the absolute maximum and minimum of $f(x)=x^4-2x^2$ on $[0,2]$.}{max $8$, min $-1$}
+\pr{Find the absolute maximum and minimum of $f(x)=x+\dfrac{9}{x}$ on $[1,4]$.}{max $10$, min $6$}
+\pr{Find the absolute maximum and minimum of $f(x)=xe^{-x}$ on $[0,2]$.}{max $e^{-1}$, min $0$}
+\pr{Find the absolute maximum and minimum of $f(x)=\sin x+\cos x$ on $[0,\pi]$.}{max $\sqrt{2}$, min $-1$}
+\pr{Find the absolute maximum and minimum of $f(x)=\dfrac{x}{x^2+4}$ on $[0,4]$.}{max $\frac{1}{4}$, min $0$}
+\pr{Find the absolute maximum and minimum of $f(x)=6-2x$ on $[-1,5]$.}{max $8$, min $-4$}
+\pr{Find the absolute maximum and minimum of $f(x)=|x-2|$ on $[0,5]$.}{max 3, min 0}
+\pr{Find the absolute minimum of $f(x)=x^2+\dfrac{16}{x}$ for $x>0$.}{$12$}
+\pr{\calc Find the absolute maximum of $f(x)=x^2\cos x$ on $[0,1.5]$ to three decimal places.}{$0.550$}
+\pr{$f'(x)>0$ on $(0,2)$, $f'(x)<0$ on $(2,7)$, $f$ is continuous on $[0,7]$. Where is the absolute maximum?}{at $x=2$}
+\pr{The absolute maximum of $f(x)=x^3-6x^2+5$ on $[-1,5]$ is \opts{$5$}{$-2$}{$-27$}{$0$}}{A}
+\pr{The absolute minimum of $f(x)=x^2-2\ln x$ for $x>0$ is \opts{$0$}{$1$}{$2$}{$1-2\ln2$}}{B}
+\pr{On $[0,2\pi]$ the absolute minimum of $f(x)=x+\cos x$ is \opts{$0$}{$\dfrac\pi2$}{$1$}{$-1$}}{C}
+\pr{\nofigure To find the absolute maximum of a continuous $f$ on $[a,b]$, compare \optl{the values of $f''$ at end points}{the values of $f$ at critical points only}{the values of $f'$ at critical points}{the values of $f$ at critical points and end points}}{D}
+\pr{$f$ is continuous on $[1,6]$ and decreasing on $(1,6)$. Its absolute maximum is \opts{$f(3.5)$}{$f(1)$}{$f(6)$}{not possible to find}}{B}
+\pr{A particle has $v(t)=t^2-6t+10$ on $[0,4]$. Its greatest velocity is \opts{$5$}{$2$}{$10$}{$1$}}{C}
+\pr{The absolute minimum of $f(x)=\sqrt[3]{x^2}$ on $[-8,1]$ is at \opts{no $x$}{$x=-8$}{$x=1$}{$x=0$}}{D}
+\pr{$f(0)=5$, and $f'$ is negative on $(0,3)$ and positive on $(3,4)$, with $f(4)=2$. The absolute maximum of $f$ on $[0,4]$ is \opts{$5$}{$3$}{$4$}{$2$}}{A}
+\end{practice}

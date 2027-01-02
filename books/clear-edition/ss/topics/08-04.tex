@@ -1,0 +1,103 @@
+\topic{8.4}{Solving Simultaneous Equations with Matrices}
+
+\begin{definitions}
+\defn{Simultaneous equations}{``A set of two or more equations to be solved together containing the same variables.''}{Archimedes Standards, \emph{system of equations}}
+\defn{Coefficient}{``A number that is multiplied by a variable.''}{Archimedes Standards}
+\defn{Matrix equation}{The two equations written as one: $AX=B$. $A$ holds the coefficients, $X$ holds the unknowns, $B$ holds the numbers on the right.}{}
+\end{definitions}
+
+\key{\textbf{1.}~Write $AX=B$. \textbf{2.}~Find $A^{-1}$. \textbf{3.}~$X=A^{-1}B$. The inverse goes on the \textbf{left} of $B$. If $|A|=0$ there is no single solution.}
+\words{America says \emph{system of equations}.}
+
+\skill{Write the matrix equation}
+\ex{Write $3x+2y=12$ and $x-y=-1$ as a matrix equation.}{
+\rule[-17pt]{0pt}{41pt}A=\begin{pmatrix}3&2\\1&-1\end{pmatrix} & Row 1 holds the coefficients of equation 1. Row 2 holds those of equation 2.\\
+\rule[-17pt]{0pt}{41pt}X=\begin{pmatrix}x\\y\end{pmatrix},\quad B=\begin{pmatrix}12\\-1\end{pmatrix} & The unknowns, and the numbers on the right\\
+\rule[-17pt]{0pt}{41pt}\begin{pmatrix}3&2\\1&-1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}12\\-1\end{pmatrix} & Check: row 1 gives $3x+2y=12$.}
+\ex{Write $4x=9+y$ and $2y+x=5$ as a matrix equation.}{
+4x-y=9 & Put $x$ first, then $y$, then the number.\\
+x+2y=5 & Do the same with equation 2.\\
+\rule[-17pt]{0pt}{41pt}\begin{pmatrix}4&-1\\1&2\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}9\\5\end{pmatrix} & Read off the coefficients.}
+
+\skill{Solve with the inverse}
+\ex{Solve $2x+3y=8$ and $x+2y=5$.}{
+\rule[-17pt]{0pt}{41pt}\begin{pmatrix}2&3\\1&2\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}8\\5\end{pmatrix} & Write $AX=B$.\\
+|A|=2\times 2-3\times 1=1 & Determinant\\
+\rule[-17pt]{0pt}{41pt}A^{-1}=\begin{pmatrix}2&-3\\-1&2\end{pmatrix} & Swap, change signs, divide by 1.\\
+\rule[-17pt]{0pt}{41pt}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}2&-3\\-1&2\end{pmatrix}\begin{pmatrix}8\\5\end{pmatrix} & $X=A^{-1}B$\\
+\rule[-17pt]{0pt}{41pt}=\begin{pmatrix}16-15\\-8+10\end{pmatrix}=\begin{pmatrix}1\\2\end{pmatrix} & Row by column\\
+x=1,\ y=2 & Check: $2(1)+3(2)=8$ and $1+2(2)=5$.}
+\ex{Solve $3x+y=9$ and $2x+4y=16$.}{
+\rule[-17pt]{0pt}{41pt}\begin{pmatrix}3&1\\2&4\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}9\\16\end{pmatrix} & Write $AX=B$.\\
+|A|=12-2=10 & Determinant\\
+\rule[-17pt]{0pt}{41pt}A^{-1}=\dfrac1{10}\begin{pmatrix}4&-1\\-2&3\end{pmatrix} & Swap, change signs, divide by 10.\\
+\rule[-17pt]{0pt}{41pt}\begin{pmatrix}x\\y\end{pmatrix}=\dfrac1{10}\begin{pmatrix}4&-1\\-2&3\end{pmatrix}\begin{pmatrix}9\\16\end{pmatrix} & $X=A^{-1}B$. Keep $\frac1{10}$ outside.\\
+\rule[-17pt]{0pt}{41pt}=\dfrac1{10}\begin{pmatrix}36-16\\-18+48\end{pmatrix}=\dfrac1{10}\begin{pmatrix}20\\30\end{pmatrix} & Row by column\\
+x=2,\ y=3 & Divide by 10 last. Check: $3(2)+3=9$.}
+\ex{Solve $5x+2y=1$ and $3x+y=0$.}{
+|A|=5\times 1-2\times 3=-1 & \\
+\rule[-17pt]{0pt}{41pt}A^{-1}=-1\begin{pmatrix}1&-2\\-3&5\end{pmatrix}=\begin{pmatrix}-1&2\\3&-5\end{pmatrix} & Dividing by $-1$ changes every sign.\\
+\rule[-17pt]{0pt}{41pt}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}-1&2\\3&-5\end{pmatrix}\begin{pmatrix}1\\0\end{pmatrix}=\begin{pmatrix}-1\\3\end{pmatrix} & \\
+x=-1,\ y=3 & Check: $5(-1)+2(3)=1$.}
+\ex{Solve $2x-y=4$ and $3x+2y=13$.}{
+|A|=2\times 2-(-1)\times 3=7 & \\
+\rule[-17pt]{0pt}{41pt}\begin{pmatrix}x\\y\end{pmatrix}=\dfrac17\begin{pmatrix}2&1\\-3&2\end{pmatrix}\begin{pmatrix}4\\13\end{pmatrix} & \\
+\rule[-17pt]{0pt}{41pt}=\dfrac17\begin{pmatrix}8+13\\-12+26\end{pmatrix}=\dfrac17\begin{pmatrix}21\\14\end{pmatrix} & \\
+x=3,\ y=2 & }
+\ex{Solve $3x=2y+1$ and $4x+5y=32$.}{
+3x-2y=1 & Put equation 1 in order first.\\
+|A|=15-(-8)=23 & \\
+\rule[-17pt]{0pt}{41pt}\begin{pmatrix}x\\y\end{pmatrix}=\dfrac1{23}\begin{pmatrix}5&2\\-4&3\end{pmatrix}\begin{pmatrix}1\\32\end{pmatrix} & \\
+\rule[-17pt]{0pt}{41pt}=\dfrac1{23}\begin{pmatrix}69\\92\end{pmatrix} & $5+64=69$ and $-4+96=92$\\
+x=3,\ y=4 & }
+
+\skill{No single solution}
+\ex{Try to solve $2x+4y=6$ and $x+2y=3$.}{
+|A|=2\times 2-4\times 1=0 & $A$ is singular. It has no inverse.\\
+\text{No single solution} & Equation 1 is twice equation 2. It is the same line.}
+\ex{Try to solve $x+3y=4$ and $2x+6y=5$.}{
+|A|=1\times 6-3\times 2=0 & No inverse\\
+\text{No solution} & Twice equation 1 is $2x+6y=8$, not 5. The lines are parallel.}
+
+\skill{Word problems}
+\ex{(WAEC style) 2 pens and 3 books cost \naira 2,100. 4 pens and 1 book cost \naira 1,700. Use matrices to find the cost of each.}{
+2p+3b=2{,}100,\quad 4p+b=1{,}700 & A pen costs $\naira p$ and a book $\naira b$.\\
+|A|=2\times 1-3\times 4=-10 & Determinant\\
+\rule[-17pt]{0pt}{41pt}\begin{pmatrix}p\\b\end{pmatrix}=\dfrac{1}{-10}\begin{pmatrix}1&-3\\-4&2\end{pmatrix}\begin{pmatrix}2{,}100\\1{,}700\end{pmatrix} & $X=A^{-1}B$\\
+\rule[-17pt]{0pt}{41pt}=\dfrac{1}{-10}\begin{pmatrix}-3{,}000\\-5{,}000\end{pmatrix}=\begin{pmatrix}300\\500\end{pmatrix} & $2{,}100-5{,}100$ and $-8{,}400+3{,}400$\\
+\text{Pen \naira 300, book \naira 500} & Check: $4(300)+500=1{,}700$}
+\ex{The sum of two numbers is 27. Their difference is 5. Use matrices to find them.}{
+x+y=27,\quad x-y=5 & Write two equations.\\
+|A|=1\times(-1)-1\times 1=-2 & Determinant\\
+\rule[-17pt]{0pt}{41pt}\begin{pmatrix}x\\y\end{pmatrix}=\dfrac{1}{-2}\begin{pmatrix}-1&-1\\-1&1\end{pmatrix}\begin{pmatrix}27\\5\end{pmatrix} & $X=A^{-1}B$\\
+\rule[-17pt]{0pt}{41pt}=\dfrac{1}{-2}\begin{pmatrix}-32\\-22\end{pmatrix}=\begin{pmatrix}16\\11\end{pmatrix} & The numbers are 16 and 11.}
+\ex{(NECO style) A farmer pays 3 workers and 2 helpers \naira 19,000 for a day. For 5 workers and 3 helpers the farmer pays \naira 30,500. Find the daily pay of each.}{
+3w+2h=19{,}000,\quad 5w+3h=30{,}500 & \\
+|A|=9-10=-1 & \\
+\rule[-17pt]{0pt}{41pt}\begin{pmatrix}w\\h\end{pmatrix}=\begin{pmatrix}-3&2\\5&-3\end{pmatrix}\begin{pmatrix}19{,}000\\30{,}500\end{pmatrix} & Every sign changes.\\
+=\begin{pmatrix}4{,}000\\3{,}500\end{pmatrix} & \\
+\text{Worker \naira 4,000, helper \naira 3,500} & Check: $12{,}000+7{,}000=19{,}000$}
+
+\world{Lagos, Nigeria}{bus}{A bus company uses small buses and big buses. 4 small and 3 big buses carry 204 people. 2 small and 5 big buses carry 256 people. Every seat is full. How many people does each kind of bus carry?}{$4s+3b=204$ and $2s+5b=256$. $|A|=20-6=14$. $\begin{pmatrix}s\\b\end{pmatrix}=\frac1{14}\begin{pmatrix}5&-3\\-2&4\end{pmatrix}\begin{pmatrix}204\\256\end{pmatrix}=\frac1{14}\begin{pmatrix}252\\616\end{pmatrix}=\begin{pmatrix}18\\44\end{pmatrix}$. A small bus carries 18 people and a big bus carries 44.}
+\story{vol2/11-094}{Volume 2, entry 94}
+
+\begin{practice}
+\textbf{Use matrices for every problem.}\par
+\pr{Write $x+4y=9$ and $2x-y=0$ as a matrix equation.}{$\begin{pmatrix}1&4\\2&-1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}9\\0\end{pmatrix}$}
+\pr{Write $5x=2y+3$ and $y=7-x$ as a matrix equation.}{$\begin{pmatrix}5&-2\\1&1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}3\\7\end{pmatrix}$}
+\pr{Solve $3x+y=7$ and $5x+2y=12$.}{$x=2$, $y=1$}
+\pr{Solve $x+y=5$ and $x-y=1$.}{$x=3$, $y=2$}
+\pr{Solve $4x+3y=10$ and $x+y=3$.}{$x=1$, $y=2$}
+\pr{Solve $5x+3y=1$ and $2x+y=0$.}{$x=-1$, $y=2$}
+\pr{Solve $3x+2y=16$ and $x+4y=12$.}{$x=4$, $y=2$}
+\pr{Solve $2x-3y=1$ and $4x+y=9$.}{$x=2$, $y=1$}
+\pr{Solve $6x+y=8$ and $2x-3y=16$.}{$x=2$, $y=-4$}
+\pr{Solve $2x=7-3y$ and $5x-2y=8$.}{$x=2$, $y=1$}
+\pr{Solve $x+2y=4$ and $3x-2y=0$.}{$x=1$, $y=\frac32$}
+\pr{Show that $3x+6y=9$ and $x+2y=5$ have no solution.}{$|A|=6-6=0$, and 3 times equation 2 is $3x+6y=15$, not 9.}
+\pr{The sum of two numbers is 41 and their difference is 13. Find them.}{27 and 14}
+\pr{(WAEC style) 3 oranges and 2 mangoes cost \naira 1,300. 1 orange and 4 mangoes cost \naira 1,600. Find the cost of each.}{Orange \naira 200, mango \naira 350}
+\pr{(NECO style) 2 adult tickets and 5 child tickets cost \naira 11,500. 3 adult tickets and 2 child tickets cost \naira 9,000. Find the cost of each ticket.}{Adult \naira 2,000, child \naira 1,500}
+\pr{(JAMB style) If $\begin{pmatrix}2&1\\1&-1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}7\\-1\end{pmatrix}$, find $x+y$.}{$x=2$, $y=3$, so $x+y=5$}
+\pr{The line $y=mx+c$ passes through $(2,7)$ and $(5,16)$. Use a matrix equation to find $m$ and $c$.}{$2m+c=7$, $5m+c=16$: $m=3$, $c=1$}
+\end{practice}

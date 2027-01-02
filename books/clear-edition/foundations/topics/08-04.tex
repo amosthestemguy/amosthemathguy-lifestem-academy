@@ -1,0 +1,73 @@
+\providecommand{\fs}{\rule[-10pt]{0pt}{27pt}}
+\pgfplotsset{real/.style={ctc,axis lines=left,width=6.1cm,height=4.7cm,xlabel={},ylabel={},xlabel style={font=\scriptsize},tick label style={font=\tiny},title style={font=\scriptsize,yshift=-4pt},every axis plot/.append style={samples=2},axis line style={-},clip=false,every axis x label/.style={at={(axis description cs:.5,-.14)},anchor=north,font=\scriptsize}}}
+\topic{8.4}{Travel Graphs}
+
+\begin{definitions}
+\defn{Travel graph}{A graph of a journey. Time goes across. Distance from the start goes up.}{}
+\defn{Average speed}{Total distance divided by total time, with the rests counted in.}{}
+\end{definitions}
+
+\key{Line going \textbf{up}: moving away. \quad \textbf{Flat} line: stopped. \quad Line going \textbf{down}: coming back.\\[2pt]
+For each straight part, $\text{speed}=\dfrac{\text{distance}}{\text{time}}$. A steeper line is a faster speed.}
+
+\words{Travel graph $=$ distance--time graph.}
+
+\skill{Reading a travel graph}
+\exfig{The graph shows a car trip from Abuja and back. How far did the car go? How long did it rest?}{
+120\text{ km} & The highest point\\
+3-2=1\text{ hour} & The flat part\\
+4.5\text{ hours} & Whole trip: the line is back at 0.}{%
+\begin{tikzpicture}\begin{axis}[real,title={Distance from Abuja (km)},xlabel={time (hours)},xmin=0,xmax=5.2,ymin=0,ymax=140,xtick={0,...,5},ytick={0,20,...,140}]\addplot[navy] coordinates{(0,0)(2,120)(3,120)(4.5,0)};\addplot[only marks,mark=*,mark size=1.6pt,orange] coordinates{(0,0)(2,120)(3,120)(4.5,0)};\end{axis}\end{tikzpicture}}
+\ex{Find the speed on the way out and on the way back.}{
+\fs \text{Out: }\frac{120}{2}=60\text{ km/h} & 120 km in 2 hours\\
+\fs \text{Back: }\frac{120}{1.5}=80\text{ km/h} & From 3 h to 4.5 h is 1.5 hours. Steeper, so faster}
+\ex{Find the average speed for the whole trip.}{
+120+120=240\text{ km} & Total distance, there and back\\
+\fs \frac{240}{4.5}\approx 53.3\text{ km/h} & Total time, with the rest}
+
+\skill{Drawing a travel graph}
+\exfig{A cyclist rides 30 km in 2 hours. She rests for half an hour. Then she rides 20 km more in 1 hour. Draw the graph.}{
+(0,0) & Start\\
+(2,30) & 30 km after 2 h\\
+(2.5,30) & Rest: time grows, distance stays.\\
+(3.5,50) & $30+20=50$ km}{%
+\begin{tikzpicture}\begin{axis}[real,title={Distance (km)},xlabel={time (hours)},xmin=0,xmax=4.2,ymin=0,ymax=60,xtick={0,...,4},minor xtick={.5,1.5,2.5,3.5},ytick={0,10,...,60}]\addplot[navy] coordinates{(0,0)(2,30)(2.5,30)(3.5,50)};\addplot[only marks,mark=*,mark size=1.6pt,orange] coordinates{(0,0)(2,30)(2.5,30)(3.5,50)};\end{axis}\end{tikzpicture}}
+\ex{Find the cyclist's speed in each part and her average speed.}{
+\fs \frac{30}{2}=15\text{ km/h}\qquad \frac{20}{1}=20\text{ km/h} & First part, last part\\
+\fs \frac{50}{3.5}\approx 14.3\text{ km/h} & Total distance $\div$ total time}
+\ex{A drone flies 300 m away in 20 seconds. It hovers for 15 seconds. It flies back in 25 seconds. Give the corner points.}{
+(0,0)\;\;(20,300) & Out\\
+(35,300) & Hover: $20+15=35$\\
+(60,0) & Back at the start: $35+25=60$}
+
+\skill{Two travelers on one graph}
+\exfig{Musa leaves Abuja for Keffi, 60 km away, at 40 km/h. Ada leaves Keffi for Abuja at the same time at 20 km/h. When and where do they meet?}{
+\text{Musa: }(0,0),\ (1,40) & 40 km from Abuja after 1 h\\
+\text{Ada: }(0,60),\ (1,40) & $60-20=40$ km from Abuja after 1 h\\
+\text{They meet at }(1,40). & After 1 hour, 40 km from Abuja}{%
+\begin{tikzpicture}\begin{axis}[real,title={Distance from Abuja (km)},xlabel={time (hours)},xmin=0,xmax=3.3,ymin=0,ymax=70,xtick={0,1,2,3},ytick={0,10,...,70}]\addplot[navy] coordinates{(0,0)(1.5,60)} node[pos=.96,right=3pt,font=\scriptsize]{Musa};\addplot[orange] coordinates{(0,60)(3,0)} node[pos=.65,above right=3pt,font=\scriptsize,inner sep=0pt]{Ada};\addplot[only marks,mark=*,mark size=1.8pt] coordinates{(1,40)};\end{axis}\end{tikzpicture}}
+\exfig{A truck leaves camp at 40 km/h. A car leaves 1 hour later at 60 km/h on the same road. When does the car catch the truck?}{
+\text{Truck: } 40,\ 80,\ 120 & After 1, 2 and 3 hours\\
+\text{Car: } 0,\ 60,\ 120 & It starts at 1 hour.\\
+\text{3 hours after the truck left} & The lines cross at $(3,120)$: 120 km from camp.}{%
+\begin{tikzpicture}\begin{axis}[real,title={Distance from camp (km)},xlabel={time (hours)},xmin=0,xmax=4.2,ymin=0,ymax=170,xtick={0,...,4},ytick={0,20,...,160}]\addplot[navy] coordinates{(0,0)(4,160)} node[pos=.42,above left=3pt,font=\scriptsize,inner sep=0pt]{truck};\addplot[orange] coordinates{(1,0)(3.7,162)} node[pos=.4,below right=3pt,font=\scriptsize,inner sep=0pt]{car};\addplot[only marks,mark=*,mark size=1.8pt] coordinates{(3,120)};\end{axis}\end{tikzpicture}}
+
+\world{Accra, Ghana}{motor-boat}{A fishing boat sails 24 km out to sea in 2 hours. The crew fishes for 3 hours in one place. Then the boat comes home in 1.5 hours. Find its speed out, its speed home and the time of the whole trip.}{Out: $24\div 2=12$ km/h. Home: $24\div 1.5=16$ km/h. Time: $2+3+1.5=6.5$ hours. On the graph the 3 hours of fishing are a flat line.}
+\storynote{In the 1800s French railways put all the trains of one day on a single graph. Every train was a sloping line. Steep lines were fast trains. Flat parts were stops at a station.}{Railways still draw graphs like this. If two lines cross where there is only one track, the plan must change.}
+
+\begin{practice}
+\pr{What does a flat line on a travel graph mean?}{The traveler is stopped.}
+\pr{A bus goes 150 km in 3 hours at a steady speed. Find its speed.}{50 km/h}
+\pr{Line A goes through $(0,0)$ and (2 h, 90 km). Line B goes through $(0,0)$ and (2 h, 70 km). Which is faster? By how much?}{A; by 10 km/h}
+\pr{A trip has corner points $(0,0)$, $(1,40)$, $(2,40)$ and $(4,0)$ in hours and kilometers. How long is the rest?}{1 hour}
+\pr{Use Problem 4. Find the speed on the way back.}{20 km/h}
+\pr{Use Problem 4. Find the average speed for the whole trip.}{20 km/h}
+\pr{A hiker walks 6 km in 2 hours, rests 1 hour, then walks 6 km more in 1.5 hours. Give the corner points.}{$(0,0),\ (2,6),\ (3,6),\ (4.5,12)$}
+\pr{Use Problem 7. Find the speed after the rest.}{4 km/h}
+\pr{Use the graph. Find the speed out, the length of the rest and the speed back.
+
+\smallskip\centering\begin{tikzpicture}\begin{axis}[real,height=4.6cm,title={Distance from the harbor (km)},xlabel={time (hours)},xmin=0,xmax=6.2,ymin=0,ymax=50,xtick={0,...,6},ytick={0,10,...,50}]\addplot[navy] coordinates{(0,0)(2,40)(5,40)(6,0)};\addplot[only marks,mark=*,mark size=1.6pt,orange] coordinates{(0,0)(2,40)(5,40)(6,0)};\end{axis}\end{tikzpicture}}{20 km/h; 3 hours; 40 km/h}
+\pr{Two camps are 30 km apart. Ken walks from camp A at 4 km/h. At the same time Ravi rides from camp B toward him at 11 km/h. When do they meet? How far from camp A?}{after 2 hours; 8 km}
+\pr{Car A leaves at noon at 50 km/h. Car B leaves the same place at 1 pm at 75 km/h on the same road. When does B catch A? How far from the start?}{3 pm; 150 km}
+\pr{A runner covers 400 m in 80 seconds, rests 40 seconds, then runs 400 m in 80 seconds. Find the average speed with the rest.}{4 m/s}
+\end{practice}

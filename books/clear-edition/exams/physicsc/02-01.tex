@@ -1,0 +1,102 @@
+\input{exams/physicsc/pc}
+\topic{2.1}{Systems and Center of Mass}
+
+\begin{definitions}
+\defn{System}{The object or group of objects that you choose to study. Everything else is the \emph{environment}.}{}
+\defn{Center of mass}{The average position of the mass of a system. A heavy part counts more than a light part.}{}
+\defn{Linear density}{Mass for each meter of length, $\lambda=\dfrac{dm}{dx}$.}{}
+\defn{Uniform}{The same everywhere.}{}
+\end{definitions}
+
+\key{$x\inb{cm}=\dfrac{m_1x_1+m_2x_2+\cdots}{m_1+m_2+\cdots}$ for separate objects, and $x\inb{cm}=\dfrac{\int x\,dm}{\int dm}$ for one long object. A system moves as if all of its mass were at its center of mass.}
+
+\skill{Separate objects}
+\fx{A 2.0~kg block is at $x=0$ and a 6.0~kg block is at $x=4.0$ m. Find the center of mass.}{
+m_1=2.0,\ x_1=0 & \dr and \kn Mark each mass and its position.\\
+m_2=6.0,\ x_2=4.0 & \\
+x\inb{cm}=\frac{m_1x_1+m_2x_2}{m_1+m_2} & \lw Mass times position, added, over total mass\\
+=\frac{2.0(0)+6.0(4.0)}{8.0}=3.0\un{m} & \nm\\
+\text{equal masses: }x\inb{cm}=2.0 & \ck Here it is closer to the heavy block. That is right.}{\begin{tikzpicture}[scale=.95]\draw[ld,-Stealth](-.4,0)--(4.4,0)node[lb,below]{$x$};\draw[bk](-.22,.05)rectangle(.22,.45);\draw[bk](2.65,.05)rectangle(3.35,.75);\node[lb] at (0,.7){2.0 kg};\node[lb] at (3,1){6.0 kg};\fill[orange](2.25,0)circle(2.4pt);\node[lb,below] at (2.25,-.08){cm};\node[lb,below] at (0,-.08){0};\node[lb,below] at (3,-.08){4.0};\end{tikzpicture}}
+%! 3.0 ~ 24/8
+\fx{Three small masses sit at the corners of a right triangle: 1.0~kg at $(0,0)$, 2.0~kg at $(3,0)$ and 3.0~kg at $(0,4)$, in meters. Find the center of mass.}{
+x\inb{cm}=\frac{1(0)+2(3)+3(0)}{6}=1.0\un{m} & Do $x$ alone.\\
+y\inb{cm}=\frac{1(0)+2(0)+3(4)}{6}=2.0\un{m} & Then $y$ alone.\\
+(1.0,\ 2.0) & \ck No mass is there. A center of mass can be in empty space.}{\begin{tikzpicture}[scale=.62]\draw[ld,-Stealth](-.3,0)--(4,0)node[lb,below]{$x$};\draw[ld,-Stealth](0,-.3)--(0,4.7)node[lb,left]{$y$};\draw[ln,dashed](0,0)--(3,0)--(0,4)--cycle;\fill[navy](0,0)circle(3pt)(3,0)circle(4pt)(0,4)circle(5pt);\fill[orange](1,2)circle(4pt);\node[lb,below left] at (0,0){1.0};\node[lb,above right] at (3,0){2.0};\node[lb,right=3pt] at (0,4){3.0 kg};\node[lb,right=2pt] at (1.05,2){cm};\end{tikzpicture}}
+%! 1.0 ~ 1; 2.0 ~ 12/6
+\ex{A 60~kg person stands at the left end of a uniform 20~kg board, 3.0~m long. Find the center of mass of the system.}{
+\text{board: }20\un{kg}\text{ at }x=1.5\un{m} & A uniform object acts as if its mass is at its middle.\\
+x\inb{cm}=\frac{60(0)+20(1.5)}{80} & \\
+=0.375\un{m} & Close to the person}
+%! 0.375 ~ 30/80
+\ex{A uniform square plate, 2.0~m on each side, has its center at $(1,1)$. The top right quarter is cut away. Find the center of mass of the rest.}{
+\text{three small squares, each mass }m & Think of the pieces that are left.\\
+(0.5,0.5),\ (1.5,0.5),\ (0.5,1.5) & Center of each small square\\
+x\inb{cm}=\frac{0.5+1.5+0.5}{3}=0.83\un{m} & The masses are equal and cancel.\\
+y\inb{cm}=0.83\un{m} & By symmetry it is the same.}
+%! 0.83 ~ 2.5/3
+
+\skill{A long object: use an integral}
+\fx{A uniform rod has mass $M$ and length $L$. Use an integral to find its center of mass, measured from its left end.}{
+dm=\lambda\,dx,\quad\lambda=\frac ML & \dr Cut out a small piece at $x$, of length $dx$.\\
+x\inb{cm}=\frac{1}{M}\int_0^Lx\,dm & \lw\\
+=\frac{\lambda}{M}\int_0^Lx\,dx=\frac{\lambda}{M}\cdot\frac{L^2}{2} & \sv $\lambda$ is constant, so it comes out.\\
+=\frac L2 & Put in $\lambda=\frac ML$.\\
+& \ck The middle, as we expect}{\begin{tikzpicture}[scale=.95]\draw[bk](0,0)rectangle(3.6,.3);\fill[orange](1.9,0)rectangle(2.1,.3);\draw[dm](0,-.3)--(1.9,-.3);\node[lb] at (.95,-.52){$x$};\node[lb] at (2.05,.55){$dm=\lambda\,dx$};\draw[dm](0,.95)--(3.6,.95);\node[lb,fill=white] at (1.8,.95){$L$};\end{tikzpicture}}
+\fx{A rod of length $L$ has $\lambda=Cx$, so it gets heavier to the right. Find its mass and its center of mass.}{
+M=\int_0^LCx\,dx=\frac{CL^2}{2} & First find the mass. $\lambda$ stays inside the integral.\\
+\int x\,dm=\int_0^LCx^2\,dx=\frac{CL^3}{3} & Then the top part\\
+x\inb{cm}=\frac{CL^3/3}{CL^2/2}=\frac23L & $C$ cancels.\\
+\tfrac23L>\tfrac12L & \ck It moves toward the heavy end.}{\gr[xmin=0,xmax=1.15,ymin=0,ymax=1.2,xtick={.667,1},xticklabels={$\frac23L$,$L$},ytick=\empty,height=3.9cm]{$x$}{$\lambda$}{\addplot[draw=none,fill=orange!25]coordinates{(0,0)(1,1)(1,0)}\closedcycle;\addplot[navy]coordinates{(0,0)(1,1)};\addplot[orange,dashed]coordinates{(.667,0)(.667,.667)};}}
+\ex{A rod 2.0~m long has $\lambda=3+2x$ (kg/m). Find its mass and its center of mass.}{
+M=\int_0^2(3+2x)\,dx=\left[3x+x^2\right]_0^2=10\un{kg} & \\
+\int_0^2x(3+2x)\,dx=\left[\tfrac32x^2+\tfrac23x^3\right]_0^2=11.33 & Multiply by $x$ first, then integrate.\\
+x\inb{cm}=\frac{11.33}{10}=1.13\un{m} & \ck A little past the middle, at 1.0~m}
+%! 10 ~ quad(lambda x:3+2*x,[0,2]); 11.33 ~ quad(lambda x:x*(3+2*x),[0,2]); 1.13 ~ 1.1333
+
+\skill{How a system moves}
+\ex{Show that the center of mass moves with $\V v\inb{cm}=\dfrac{\sum m_i\V v_i}{M}$.}{
+\V r\inb{cm}=\frac{\sum m_i\V r_i}{M} & Start with the definition.\\
+\frac{d\V r\inb{cm}}{dt}=\frac{\sum m_i\V v_i}{M} & Take the derivative. The masses are constant.\\
+\frac{d^2\V r\inb{cm}}{dt^2}=\frac{\sum m_i\V a_i}{M} & Once more, for acceleration}
+\wx{Two skaters push each other apart on ice with no friction. What does the center of mass of the two do?}{
+System: both skaters & Choose the system first.\\
+The pushes are \emph{internal} forces. & They are inside the system.\\
+Internal forces cannot move the center of mass. & Only forces from outside can.\\
+It stays at rest. & The lighter skater moves faster the other way.}
+\ex{(Exam style) A 50~kg child walks from one end to the other of a 100~kg raft, 6.0~m long, on still water with no friction. How far does the raft move?}{
+x\inb{cm}\text{ does not move} & No outside horizontal force, and it starts at rest.\\
+50\,\Delta x_C+100\,\Delta x_R=0 & $\sum m_i\Delta x_i=0$\\
+\Delta x_C=\Delta x_R+6.0 & The child moves 6.0~m relative to the raft.\\
+50(\Delta x_R+6.0)+100\Delta x_R=0 & \\
+\Delta x_R=-2.0\un{m} & The raft moves 2.0~m backward. The child moves 4.0~m.}
+%! 2.0 ~ 300/150
+
+\world{Loading a cargo ship, Rotterdam}{ship}{A crane puts 40 tons at 10~m left of the middle of a ship and 25 tons at 12~m right of the middle. Where must 20 more tons go to keep the center of the load in the middle?}{$-40(10)+25(12)+20x=0$. $x=5$ m right of the middle.}
+%! 5 ~ (400-300)/20
+\storynote{Archimedes of Syracuse studied the balance point of flat shapes about 250 BC. He found it for triangles and for parts of a parabola.}{Engineers find the center of mass of each rocket and airplane before it may fly.}
+
+\begin{practice}
+\pr{3.0~kg is at $x=1.0$ m and 1.0~kg is at $x=5.0$ m. Find $x\inb{cm}$.}{2.0~m}
+\pr{Masses of 2, 3 and 5~kg are at $x=0$, 2 and 4~m. Find $x\inb{cm}$.}{2.6~m}
+\pr{A 4.0~kg mass is at $(0,0)$ and a 4.0~kg mass is at $(6,8)$. Find the center of mass.}{$(3,4)$}
+\pr{Where is the center of mass of a uniform ring?}{at its center, in empty space}
+\pr{A uniform rod is 1.8~m long. How far from an end is its center of mass?}{0.90~m}
+\pr{Two objects, 1.0~kg and 4.0~kg, are 2.0~m apart. How far is the center of mass from the 4.0~kg object?}{0.40~m}
+\pr{A rod from $x=0$ to $x=1$ m has $\lambda=6x$ (kg/m). Find its mass.}{3.0~kg}
+\prx{Find the center of mass of that rod.}{0.67~m}
+\pr{A rod from $x=0$ to $x=2$ m has $\lambda=3x^2$ (kg/m). Find its center of mass.}{1.5~m}
+\pr{A 2.0~kg cart moves at $+5$ m/s and a 3.0~kg cart at $-2$ m/s. Find $v\inb{cm}$.}{0.80~m/s}
+\pr{A 70~kg man walks 3.0~m relative to the ground on a 140~kg raft at rest, with no friction. How far does the raft move?}{1.5~m the other way}
+%! 2.0 ~ 8/4; 2.6 ~ 26/10; 0.40 ~ 2/5; 3.0 ~ 3; 0.67 ~ 2/3; 1.5 ~ 12/8; 0.80 ~ (10-6)/5; 1.5 ~ 70*3/140
+\pr{The center of mass of two unequal objects is \opts{closer to the lighter one}{exactly between them}{always inside one of them}{closer to the heavier one}}{D}
+\pr{A rod has $\lambda=\lambda_0\left(1+\frac xL\right)$ from $x=0$ to $L$. Its mass is \opts{$\frac32\lambda_0L$}{$\lambda_0L$}{$\frac12\lambda_0L$}{$2\lambda_0L$}}{A. $\int_0^L\lambda\,dx=\lambda_0\left(L+\frac L2\right)$.}
+\pr{The center of mass of the rod in the last question is at \opts{$\frac49L$}{$\frac23L$}{$\frac59L$}{$\frac12L$}}{C. $\frac{\lambda_0L^2(\frac12+\frac13)}{\frac32\lambda_0L}$.}
+%! assert Rational(5,6)/Rational(3,2)==Rational(5,9)
+\pr{A firework shell explodes in the air. Without air resistance its center of mass \opts{stops}{keeps following the same parabola}{moves up}{falls straight down}}{B. The explosion is an internal force.}
+\pr{Two carts at rest are joined by a compressed spring. The spring is released. The velocity of the center of mass is then \opts{0}{toward the lighter cart}{the average of the two speeds}{toward the heavier cart}}{A}
+\pr{To find $\int x\,dm$ for a rod, first write $dm$ as \opts{$\lambda\,x$}{$\lambda\,dx$}{$M\,dx$}{$\frac{dx}{\lambda}$}}{B}
+\pr{Two 1~kg blocks are at $x=0$ and $x=2$ m. A third 1~kg block is added at $x=7$ m. The center of mass moves \opts{7~m to the right}{1~m to the right}{2~m to the right}{3~m to the right}}{C. From 1~m to 3~m.}
+\pr{A 1000~kg car moves at 20~m/s behind a 3000~kg truck at 12~m/s. The velocity of the center of mass is \opts{16~m/s}{18~m/s}{32~m/s}{14~m/s}}{D. $\frac{20\,000+36\,000}{4000}$.}
+%! 14 ~ 56/4
+\pr{A person walks forward on a boat at rest. The boat moves back because \opts{no outside horizontal force acts, so the center of mass stays in place}{the person becomes lighter}{the person pushes the water}{gravity pulls the boat}}{A}
+\end{practice}

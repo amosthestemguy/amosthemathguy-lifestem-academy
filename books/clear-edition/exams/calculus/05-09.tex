@@ -1,0 +1,71 @@
+\input{exams/calculus/tools}\topic{5.9}{Curves Given by an Equation in $x$ and $y$}
+
+\begin{definitions}
+\defn{Implicit curve}{All points $(x,y)$ that make an equation in $x$ and $y$ true. It may not be the graph of a function.}{}
+\defn{Horizontal tangent}{The top of $\dydx$ is 0 and the bottom is not 0.}{}
+\defn{Vertical tangent}{The bottom of $\dydx$ is 0 and the top is not 0.}{}
+\end{definitions}
+
+\key{\textbf{1.}~Find $\dydx$ by implicit differentiation. \textbf{2.}~Set the top or the bottom to 0. \textbf{3.}~Put the result into the \textbf{equation of the curve} to find the points. A point must be on the curve.}
+
+\skill{Horizontal and vertical tangents}
+\exfig{Find all points of $x^2+xy+y^2=12$ with a horizontal tangent.}{
+2x+y+x\dydx+2y\dydx=0 & Differentiate. Use the Product Rule on $xy$. \\
+\dydx=-\fr{2x+y}{x+2y} & Solve for $\dydx$. \\
+2x+y=0:\ y=-2x & The top is 0. \\
+x^2-2x^2+4x^2=12 & Put $y=-2x$ into the curve. \\
+x=\pm2 & Points $(2,-4)$ and $(-2,4)$}{\begin{tikzpicture}[scale=.42,font=\scriptsize]\draw[-Stealth](-4.8,0)--(5,0)node[right]{$x$};\draw[-Stealth](0,-4.8)--(0,5)node[right]{$y$};\draw[navy,thick]plot[domain=0:360,samples=90]({2*cos(\x)+3.4641*sin(\x)},{2*cos(\x)-3.4641*sin(\x)});\draw[orange,thick](.2,-4)--(3.8,-4)(-3.8,4)--(-.2,4);\draw[side,thick](4,-.2)--(4,-3.8)(-4,.2)--(-4,3.8);\foreach\p in{(2,-4),(-2,4)}\fill[orange]\p circle(4pt);\foreach\p in{(4,-2),(-4,2)}\fill[side]\p circle(4pt);\end{tikzpicture}}
+\ex{Find all points of the same curve with a vertical tangent.}{
+x+2y=0:\ x=-2y & The bottom is 0. \\
+4y^2-2y^2+y^2=12:\ y=\pm2 & Put $x=-2y$ into the curve. \\
+(-4,2),\ (4,-2) & At these points the top is not 0.}
+\ex{Does $y^2=x^3-3x+3$ have a horizontal tangent at $x=1$?\tall}{
+2y\dydx=3x^2-3,\quad\dydx=\fr{3x^2-3}{2y} & The top is 0 at $x=\pm1$. \\
+y^2=1:\ y=\pm1 & The bottom $2y$ is not 0. \\
+\text{yes, at }(1,1)\text{ and }(1,-1) & }
+
+\skill{Maximum or minimum}
+\ex{For the curve in Example 1, is $(-2,4)$ a relative maximum or minimum of $y$? Use $\Ddx$ of $(x+2y)\dydx=-(2x+y)$.\tall}{
+\Big(1+2\dydx\Big)\dydx+(x+2y)\fr{d^2y}{dx^2}=-2-\dydx & Differentiate both sides. \\
+6\,\fr{d^2y}{dx^2}=-2 & At $(-2,4)$: $\dydx=0$ and $x+2y=6$. \\
+\fr{d^2y}{dx^2}=-\fr13<0 & Relative maximum: $\dydx=0$ and concave down}
+\ex{$\dydx=\dfrac xy$ on the curve $y^2-x^2=4$. Is $(0,2)$ a relative maximum or minimum of $y$?\tall}{
+\dydx=\fr02=0 & Horizontal tangent \\
+\fr{d^2y}{dx^2}=\fr{y-x\dydx}{y^2}=\fr24=\fr12>0 & Quotient Rule, then put in the point \\
+\text{relative minimum} & }
+
+\skill{Tangent lines, and a curve that has no such point}
+\ex{Show that $x^3+y^3=8$, $y\ne0$, has only one point with a horizontal tangent.}{
+\dydx=-\fr{x^2}{y^2} & Zero only for $x=0$ \\
+y^3=8,\ y=2 & Only $(0,2)$}
+\ex{(Exam style) $y^2+2y=x^2-4x+8$ and $\dydx=\dfrac{x-2}{y+1}$. Show that there is no vertical tangent.\tall}{
+y+1=0:\ y=-1 & The bottom is 0. \\
+-1=x^2-4x+8 & Put $y=-1$ into the curve. \\
+x^2-4x+9=0 & $16-36<0$: no solution, so no such point}
+\say{The graders look for two things: ``$2x+y=0$ and $x+2y\ne0$'', and the points checked in the equation of the curve.}
+\world{A satellite path}{satellite}{A path on a map is $x^2+4y^2=16$. Where does it move straight east or west?}{$\dydx=-\dfrac{x}{4y}=0$ at $x=0$: $4y^2=16$, so at $(0,2)$ and $(0,-2)$.}
+\storynote{Ren\'e Descartes of France wrote in 1638 to Marin Mersenne about the curve $x^3+y^3=3axy$, now called the folium, a word for a leaf. He used it to test Pierre de Fermat's way to find tangents.}{Curves given by equations are used in computer security: many websites use curves of the kind $y^2=x^3+ax+b$.}
+
+\begin{practice}
+\pr{Find all points of $x^2+y^2=25$ with a horizontal tangent.}{$(0,5)$ and $(0,-5)$}
+\pr{Find all points of $x^2+y^2=25$ with a vertical tangent.}{$(5,0)$ and $(-5,0)$}
+\pr{Find all points of $x^2+y^2-6x+4y=12$ with a horizontal tangent.}{$(3,3)$ and $(3,-7)$}
+\pr{Find all points of $x^2-xy+y^2=3$ with a horizontal tangent.}{$(1,2)$ and $(-1,-2)$}
+\pr{Find all points of $x^2-xy+y^2=3$ with a vertical tangent.}{$(2,1)$ and $(-2,-1)$}
+\pr{Find all points of $y^2-4y=x$ with a vertical tangent.}{$(-4,2)$}
+\pr{Find all points of $9x^2+y^2=36$ with a vertical tangent.}{$(2,0)$ and $(-2,0)$}
+\pr{Find $\dydx$ for $x^2+xy=5$ and show that no point has a horizontal tangent.}{$-\frac{2x+y}{x}$; $y=-2x$ gives $-x^2=5$, no solution}
+\pr{For $x^2+y^2=25$, find $\dfrac{d^2y}{dx^2}$\tall{} at $(0,5)$.}{$-\frac15$}
+\pr{Is $(0,5)$ on $x^2+y^2=25$ a relative maximum or minimum of $y$?}{relative maximum: slope 0 and concave down}
+\pr{Find the tangent line to $x^2-xy+y^2=3$ at $(1,-1)$.}{$y=x-2$}
+\pr{$\dydx=\dfrac{x-3}{y}$\tall{} and the curve goes through $(3,-2)$. Is that point a relative maximum or minimum of $y$?}{maximum: $\frac{d^2y}{dx^2}=\frac1y=-\frac12$}
+\pr{Find $k$ so that $x^2+ky^2=12$ has a slope of $-1$ at $(3,1)$.}{$3$}
+\pr{\nofigure $\dydx=\dfrac{3x^2-y}{x-2y}$\tall{}. Vertical tangents need \optl{$3x^2=y$ and $x\ne2y$}{$x=2y$ and $3x^2\ne y$}{$x=2y$ only, on or off the curve}{$x=0$}}{B}
+\pr{Which point of $x^2+4y^2=8$ has a vertical tangent? \opts{$\left(0,\sqrt2\right)$}{$(8,0)$}{$\left(2\sqrt2,0\right)$}{$(2,1)$}}{C}
+\pr{\nofigure At a point $\dydx=0$\tall{} and $\dfrac{d^2y}{dx^2}=4$. The curve has there \optl{a relative minimum}{a vertical tangent}{a point of inflection}{a relative maximum}}{A}
+\pr{For $y^2=x$, the slope at $(4,-2)$ is \opts{$-\dfrac12$}{$-4$}{$\dfrac14$}{$-\dfrac14$}}{D}
+\pr{$xy=4$. Its horizontal tangents are at \opts{$(2,2)$}{$(4,1)$}{no point}{$(0,4)$}}{C}
+\pr{$\dydx=-\dfrac{x}{y}$\tall{}. Then $\dfrac{d^2y}{dx^2}$ is \opts{$-\dfrac1y$}{$\dfrac{x^2-y^2}{y^3}$}{$-\dfrac{x^2+y^2}{y^2}$}{$-\dfrac{x^2+y^2}{y^3}$}}{D}
+\pr{The curve $x^2+y^2=2x$ has horizontal tangents at \opts{$(1,1)$ and $(1,-1)$}{$(0,1)$ and $(0,-1)$}{$(1,0)$ only}{$(0,0)$ and $(2,0)$}}{A}
+\pr{\nofigure To find the points where $\dydx=0$, you must \optl{use the bottom of $\dydx$}{use the top of $\dydx$ and the equation of the curve}{put $y=0$ in the curve}{use only the top of $\dydx$}}{B}
+\end{practice}

@@ -1,0 +1,89 @@
+\input{exams/envsci/env}
+\topic{4.4}{The Atmosphere, Sunlight and Seasons}
+
+\begin{definitions}
+\defn{Atmosphere}{The layer of gases around Earth.}{}
+\defn{Troposphere}{The lowest layer. It holds the air we breathe and nearly all weather.}{}
+\defn{Stratosphere}{The second layer. It holds most of the ozone, which absorbs ultraviolet light from the Sun.}{}
+\defn{Insolation}{The solar energy that reaches an area. The word comes from \emph{in}coming \emph{sol}ar radi\emph{ation}.}{}
+\defn{Albedo}{The part of sunlight that a surface reflects.}{}
+\end{definitions}
+
+\key{Sunlight that comes straight down heats most. Sunlight at a low angle spreads over more ground and heats less. The \textbf{tilt} of Earth's axis, 23.5$^\circ$, makes the seasons. Distance from the Sun does not.}
+
+\skill{Gases and layers}
+\bfig[.3]{What is dry air made of?}{
+Nitrogen, about 78\% & It fills most of the air. Few living things can use it directly.\\
+Oxygen, about 21\% & Animals and plants use it in respiration.\\
+Argon, about 0.9\% & It does not react.\\
+Carbon dioxide, a little over 0.04\% & A small part, but it holds heat. Air also has water vapor, 0 to 4\%.}{\begin{tikzpicture}[scale=.95]\fill[c2!40](0,0)--(0:1.3)arc(0:280.8:1.3)--cycle;\fill[c6!55](0,0)--(280.8:1.3)arc(280.8:356.4:1.3)--cycle;\fill[c4!70](0,0)--(356.4:1.3)arc(356.4:360:1.3)--cycle;\node[lb] at (-.35,.35){nitrogen\\78\%};\node[lb] at (.75,-.72){oxygen\\21\%};\node[lb,anchor=west] at (1.35,-.05){other 1\%};\end{tikzpicture}}
+\bfig[.45]{Go up through the layers. How does the temperature change? Why?}{
+Troposphere (0 to about 12 km): colder & The ground heats the air from below.\\
+Stratosphere (to about 50 km): warmer & Ozone absorbs ultraviolet light and warms the air.\\
+Mesosphere (to about 85 km): colder & There is little to absorb light. Most meteors burn here.\\
+Thermosphere: very hot & Thin gas absorbs strong rays. The northern lights shine here.}{\begin{tikzpicture}\begin{axis}[bio,width=6.9cm,height=6.7cm,xmin=-110,xmax=70,ymin=0,ymax=120,xlabel={temperature ($^\circ$C)},ylabel={height (km)},ytick={0,12,50,85},xtick={-100,-50,0,50},clip=false]
+\fill[c2!20](axis cs:-110,0)rectangle(axis cs:70,12);\fill[c3!15](axis cs:-110,12)rectangle(axis cs:70,50);\fill[c13!12](axis cs:-110,50)rectangle(axis cs:70,85);\fill[c0!14](axis cs:-110,85)rectangle(axis cs:70,120);
+\fill[c3!45](axis cs:-110,17)rectangle(axis cs:-88,33);\node[font=\tiny,rotate=90] at (axis cs:-99,25){ozone};
+\addplot[c4,very thick]coordinates{(15,0)(-56,12)(-56,20)(-44,32)(-3,48)(-3,51)(-86,85)(-86,90)(-50,103)(60,118)};
+\node[font=\scriptsize\bfseries] at (axis cs:30,6){troposphere};\node[font=\scriptsize\bfseries] at (axis cs:30,31){stratosphere};\node[font=\scriptsize\bfseries] at (axis cs:30,68){mesosphere};\node[font=\scriptsize\bfseries] at (axis cs:-62,112){thermosphere};\end{axis}\end{tikzpicture}}
+\bx{A jet flies at 11 km. A weather balloon bursts at 32 km. In which layer is each?}{
+Jet: upper troposphere & 11 is less than 12.\\ Balloon: stratosphere & 32 lies between 12 and 50.}
+\ex{Air cools about 6.5$^\circ$C for each km up in the troposphere. The coast is at 24$^\circ$C. Find the temperature on a mountain 4 km high.}{
+6.5\times4=26^\circ\text{C} & Drop for 4 km\\ 24-26=-2^\circ\text{C} & So a warm country can have snow on its peaks.}
+
+\skill{Sunlight and latitude}
+\bfig[.42]{Two equal beams of sunlight hit Earth. Which place gets more heat for each square meter?}{
+At the equator the beam is straight. & It falls on a small area.\\
+Near the pole the beam comes at a low angle. & The same energy spreads over a larger area. It also passes through more air.\\
+The equator gets more. & This unequal heating drives wind and currents.}{\begin{tikzpicture}[scale=.92]\draw[thick,navy,fill=c2!15](0,0)circle(1.5);\draw[dashed](-1.5,0)--(1.5,0);\node[lb] at (.55,.16){equator};\begin{scope}\clip(-3.6,-2)rectangle(3.6,2);\fill[c7!50](-3.4,-.22)rectangle(-1.48,.22);\fill[c7!50](-3.4,1.03)--(-1.09,1.03)--(-.35,1.47)--(-3.4,1.47)--cycle;\end{scope}\draw[c4,line width=2.2pt](171.6:1.5)arc(171.6:188.4:1.5);\draw[c4,line width=2.2pt](136.5:1.5)arc(136.5:101.5:1.5);\node[lb] at (-2.7,1.75){sunlight};\node[lb,c4,anchor=west] at (-.2,1.75){large area};\node[lb,c4] at (-2.4,-.5){small area};\end{tikzpicture}}
+\bfig[.5]{Why is it summer in the north in June and winter in the south?}{
+The axis always leans the same way. & It points toward the North Star all year.\\
+June: the north leans toward the Sun. & Its light is more direct and its days are longer.\\
+December: the north leans away. & Now the south has summer.\\
+March and September: neither leans. & Day and night are about 12 hours everywhere: an \emph{equinox}.}{\begin{tikzpicture}[scale=.9]\draw[side,thin](0,0)ellipse(2.9 and 1.25);\fill[c7!80](0,0)circle(.42);\node[font=\tiny] at (0,0){Sun};\foreach \x/\y/\t/\p in {-2.9/0/June/below,2.9/0/December/below,0/1.25/March/above,0/-1.25/September/below}{\fill[c2!50](\x,\y)circle(.33);\draw[navy,thick](\x,\y)--++(66.5:.55)(\x,\y)--++(246.5:.55);\draw[c4](\x,\y)++(-23.5:.33)--++(156.5:.66);}\node[lb] at (-2.9,-.85){June};\node[lb] at (2.9,-.85){December};\node[lb] at (.95,1.55){March};\node[lb] at (1.1,-1.6){September};\node[lb] at (0,-2.2){red line: equator \ blue line: axis};\end{tikzpicture}}
+\bx{Earth is nearest to the Sun in early January. What does this prove about the seasons?}{
+January is winter in the north. & So distance cannot be the cause.\\ The tilt is the cause. & The two halves have opposite seasons at the same time.}
+
+\skill{Albedo}
+\bx{Order by albedo, high to low: dark ocean, fresh snow, grass.}{
+Fresh snow: about 80--90\% & It looks white because it reflects light.\\ Grass: about 25\% & \\ Dark ocean: about 6\% & It absorbs most light and warms.}
+\ex{1000 W of sunlight falls on each square meter. Ice has an albedo of 0.60 and open sea 0.06. How much is absorbed by each?}{
+1000\times(1-0.60)=400\un{W} & Absorbed part = 1 minus albedo\\
+1000\times(1-0.06)=940\un{W} & When sea ice melts, the sea absorbs over twice as much heat.}
+\bx{(Exam style) A city paints its black roofs white. Explain the effect on heat and energy use. Give one drawback.}{
+White has a higher albedo. & More light is reflected, so less heat is absorbed.\\
+Rooms stay cooler. & People use less power for cooling in summer.\\
+Drawback: a little more heating in winter & And the paint must be kept clean.}
+
+\fixes{Cities get much hotter than the land around them}{
+Plant street trees. & They need water, care and years to grow.\\
+Use light-colored roofs and streets. & Repainting costs money. Light streets can cause glare.\\
+Open cool rooms and libraries on hot days. & Staff and power must be paid for.}
+\world{Ahmedabad, India}{thermometer}{After a deadly heat wave in 2010, the city made a plan: early warnings, cool rooms, water points and white paint on roofs of poor homes. A roof reflects 20\% of 900 W/m$^2$ before paint and 70\% after. How much less heat is absorbed?}{Before: $900\times0.80=720$ W/m$^2$. After: $900\times0.30=270$ W/m$^2$. The roof absorbs 450 W/m$^2$ less. Other cities in India now have such plans.}
+\storynote{In 1902 L\'eon Teisserenc de Bort of France told scientists that the air stops getting colder at about 11 km. He had sent up more than 200 balloons to be sure. He had found the stratosphere.}{Weather services still send up balloons, from hundreds of places, twice each day.}
+
+\begin{practice}
+\pr{Which gas makes up about 78\% of dry air?}{nitrogen}
+\pr{In which layer does weather happen?}{troposphere}
+\pr{Which layer has most of the ozone?}{stratosphere}
+\pr{Does temperature rise or fall as you go up in the stratosphere?}{rise}
+\pr{What causes the seasons?}{the tilt of Earth's axis}
+\pr{In which month does the Southern Hemisphere have its longest day: June or December?}{December}
+\pr{What is the word for the part of light that a surface reflects?}{albedo}
+\pr{A field has an albedo of 0.25. It gets 800 W/m$^2$. How much does it absorb?}{600 W/m$^2$}
+\pr{Air cools 6.5$^\circ$C per km. The valley is at 20$^\circ$C. Find the temperature 2 km higher.}{7$^\circ$C}
+\pr{A meteor burns up at 70 km. In which layer is this?}{mesosphere}
+\pr{Why do the poles get less heat per square meter than the equator?}{Sunlight comes at a low angle and spreads over more area.}
+\pr{Which warms faster in the Sun: a black road or a white wall? Why?}{The black road. It has a lower albedo and absorbs more light.}
+\pr{The stratosphere is warmer at the top because \opts{it has more \ce{CO2} than the ground}{ozone absorbs ultraviolet light}{it is closer to the ground}{clouds trap heat there}}{B}
+\pr{On about June 21 the North Pole has \opts{no light}{its coldest day}{24 hours of light}{12 hours of light}}{C}
+\pr{At an equinox, every place on Earth has about \opts{24 hours of day}{the same temperature}{the same amount of rain}{12 hours of day}}{D}
+\pr{If Earth's axis had no tilt, there would be \opts{no seasons}{no wind}{hotter summers}{no day and night}}{A}
+\pset{3}{\intab{lcccc}{surface&snow&sand&forest&water\\\midrule albedo&0.85&0.40&0.15&0.06}}
+\pr{Which surface absorbs the most light? \opts{sand}{snow}{water}{forest}}{C}
+\pr{With 1000 W/m$^2$ of sunlight, sand absorbs \opts{40 W/m$^2$}{400 W/m$^2$}{600 W/m$^2$}{960 W/m$^2$}}{C}
+\pr{Snow on a plain melts and shows dark soil. The air near the ground then \opts{cools}{warms}{loses its oxygen}{does not change}}{B}
+\pr{Ultraviolet light harms skin. Most of it is stopped by \opts{nitrogen in the troposphere}{argon}{clouds in the mesosphere}{ozone in the stratosphere}}{D}
+\pr{Two towns are at the same latitude. One is at 2500 m, one at sea level. The high town is colder mostly because \opts{air gets colder as you go up in the troposphere}{its axis has more tilt}{it gets no sunlight}{it is closer to space, which pulls heat away}}{A}
+\pr{Countries near the equator have small changes in temperature over a year because \opts{they have no nights}{their angle of sunlight changes little}{the ozone layer is thicker there}{they are nearest the Sun}}{B}
+\end{practice}

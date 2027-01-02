@@ -1,0 +1,251 @@
+\topic{81}{Prove Triangles Similar by AA}
+
+\begin{definitions}
+\defn{Similar}{``Figures that have the same shape but not necessarily the same size; their corresponding angles are equal, and their corresponding sides are in proportion.''}{Archimedes Standards}
+\defn{Similarity statement}{A statement such as $\triangle ABC\sim\triangle DEF$. Equal angles go in the same position: $\angle A=\angle D$, $\angle B=\angle E$, $\angle C=\angle F$.}{}
+\end{definitions}
+
+\key{\textbf{AA Similarity.} If two angles of one triangle equal two angles of another triangle, the triangles are similar. {\footnotesize\color{side}(Euclid, Book VI, Prop.~4)}\\
+Look for: parallel lines, vertical angles, right angles, and an angle that both triangles share.}
+
+\skill{Are the triangles similar?}
+\exfig{$m\angle A=40^\circ$, $m\angle B=65^\circ$, $m\angle D=40^\circ$, $m\angle F=75^\circ$. Are the triangles similar?}{
+m\angle C=180^\circ-40^\circ-65^\circ & Third angle\\
+m\angle C=75^\circ & Subtract.\\
+\angle A=\angle D,\quad \angle C=\angle F & Two equal pairs\\
+\text{yes, by AA} & Two equal angles are enough.\\
+\triangle ABC\sim\triangle DEF & $A$ with $D$, $C$ with $F$, $B$ with $E$}{
+\begin{tikzpicture}
+\draw[thick,navy] (1.04,2.23)--(0,0)--(1.64,0)--cycle;
+\draw[thick,navy] (4.19,3.01)--(2.79,0)--(5,0)--cycle;
+\draw[orange] (1.04,2.23)++(-75:0.35) arc(-75:-115:0.35);
+\node[font=\scriptsize,anchor=85,inner sep=1.5pt] at (1.04,2.23) [shift={(-95:0.62)}] {$40^\circ$};
+\draw[orange] (0,0)++(65:0.3) arc(65:0:0.3);
+\node[font=\scriptsize,anchor=212.5,inner sep=1.5pt] at (0,0) [shift={(32.5:0.3)}] {$65^\circ$};
+\draw[orange] (4.19,3.01)++(-115:0.35) arc(-115:-75:0.35);
+\node[font=\scriptsize,anchor=85,inner sep=1.5pt] at (4.19,3.01) [shift={(-95:0.62)}] {$40^\circ$};
+\draw[orange] (5,0)++(180:0.3) arc(180:105:0.3);
+\node[font=\scriptsize,anchor=322.5,inner sep=1.5pt] at (5,0) [shift={(142.5:0.3)}] {$75^\circ$};
+\node[font=\footnotesize,anchor=264.34,inner sep=2.5pt] at (1.04,2.23) {$A$};
+\node[font=\footnotesize,anchor=70,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=110,inner sep=2.5pt] at (1.64,0) {$C$};
+\node[font=\footnotesize,anchor=264.34,inner sep=2.5pt] at (4.19,3.01) {$D$};
+\node[font=\footnotesize,anchor=70,inner sep=2.5pt] at (2.79,0) {$E$};
+\node[font=\footnotesize,anchor=110,inner sep=2.5pt] at (5,0) {$F$};
+\end{tikzpicture}}
+\ex{$\triangle ABC$ has angles $A=50^\circ$, $B=60^\circ$. $\triangle DEF$ has angles $D=50^\circ$, $E=70^\circ$. Are they similar?}{
+m\angle C=70^\circ,\quad m\angle F=60^\circ & Third angles: $180^\circ$ minus the other two\\
+50^\circ,60^\circ,70^\circ\text{ in both}\;\longrightarrow\;\text{yes, by AA} & Two equal angles are enough.\\
+\triangle ABC\sim\triangle DFE & Match by size: $60^\circ$ is $B$ and $F$.}
+\ex{$\triangle ABC$ has angles $A=35^\circ$, $B=85^\circ$. $\triangle DEF$ has angles $D=85^\circ$, $E=70^\circ$. Are they similar?}{
+m\angle C=60^\circ,\quad m\angle F=25^\circ & \\
+35^\circ,85^\circ,60^\circ\text{ and }85^\circ,70^\circ,25^\circ\;\longrightarrow\;\text{no} & Only one angle matches.}
+\ex{Two isosceles triangles each have a $40^\circ$ vertex angle. Are they similar?}{
+(180^\circ-40^\circ)\div2=70^\circ & Base angles of both triangles\\
+40^\circ,70^\circ,70^\circ\text{ in both}\;\longrightarrow\;\text{yes, by AA} & All the angles match.}
+\ex{Two right triangles each have a $35^\circ$ angle. Are they similar?}{
+90^\circ=90^\circ,\quad 35^\circ=35^\circ\;\longrightarrow\;\text{yes, by AA} & The right angles are one pair.}
+
+\skill{Finding lengths}
+\exfig{$\ensuremath{\overline{DE}}\parallel \ensuremath{\overline{BC}}$, $AD=6$, $DB=4$, $DE=9$. Find $BC$.}{
+\triangle ADE\sim\triangle ABC & AA: shared $\angle A$, and $\angle ADE=\angle ABC$\\
+AB=6+4=10 & Whole side\\
+\rule[-10pt]{0pt}{27pt}\frac{AD}{AB}=\frac{DE}{BC} & Matching sides\\
+\rule[-10pt]{0pt}{27pt}\frac{6}{10}=\frac{9}{BC} & $AB=10$ is the whole side.\\
+6\cdot BC=90 & Cross multiply.\\
+BC=15 & Divide by 6.}{
+\begin{tikzpicture}
+\draw[thick,navy] (1.85,2.45)--(0,0)--(4.6,0)--cycle;
+\draw[thick,orange] (0.74,0.98)--(3.5,0.98);
+\draw[orange,thick,-{Stealth[length=5pt]}] (2.76,0.98)--(2.91,0.98);
+\draw[orange,thick,-{Stealth[length=5pt]}] (3.4,0)--(3.55,0);
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (1.3,1.71) {$6$};
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (0.37,0.49) {$4$};
+\node[font=\footnotesize,anchor=south,inner sep=2.5pt] at (2.12,0.98) {$9$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (2.3,0) {$?$};
+\node[font=\footnotesize,anchor=280.42,inner sep=2.5pt] at (1.85,2.45) {$A$};
+\node[font=\footnotesize,anchor=20.76,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=161.6,inner sep=2.5pt] at (4.6,0) {$C$};
+\node[font=\footnotesize,anchor=0,inner sep=2.5pt] at (0.74,0.98) {$D$};
+\node[font=\footnotesize,anchor=180,inner sep=2.5pt] at (3.5,0.98) {$E$};
+\end{tikzpicture}}
+\exfig{$\ensuremath{\overline{DE}}\parallel \ensuremath{\overline{BC}}$, $AD=4$, $DB=6$, $DE=8$. Find $BC$.}{
+\rule[-10pt]{0pt}{27pt}\frac{4}{4+6}=\frac{8}{BC} & $\dfrac{AD}{AB}=\dfrac{DE}{BC}$\\
+4\cdot BC=80 & Cross multiply.\\
+BC=20 & Divide by 4.}{
+\begin{tikzpicture}
+\draw[thick,navy] (1.21,1.95)--(0,0)--(4.6,0)--cycle;
+\draw[thick,orange] (0.73,1.17)--(2.57,1.17);
+\draw[orange,thick,-{Stealth[length=5pt]}] (2.06,1.17)--(2.21,1.17);
+\draw[orange,thick,-{Stealth[length=5pt]}] (3.4,0)--(3.55,0);
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (0.97,1.56) {$4$};
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (0.36,0.59) {$6$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (1.65,1.17) {$8$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (2.3,0) {$?$};
+\node[font=\footnotesize,anchor=299.08,inner sep=2.5pt] at (1.21,1.95) {$A$};
+\node[font=\footnotesize,anchor=18.58,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=166.25,inner sep=2.5pt] at (4.6,0) {$C$};
+\node[font=\footnotesize,anchor=0,inner sep=2.5pt] at (0.73,1.17) {$D$};
+\node[font=\footnotesize,anchor=180,inner sep=2.5pt] at (2.57,1.17) {$E$};
+\end{tikzpicture}}
+\exfig{$\ensuremath{\overline{DE}}\parallel \ensuremath{\overline{BC}}$, $AD=4$, $DB=8$, $DE=5$. A student writes $\frac48=\frac5{BC}$. What is wrong?}{
+\text{8 is only a part.} & \ensuremath{\overline{BC}} matches the whole side \ensuremath{\overline{AB}}.\\
+\rule[-10pt]{0pt}{27pt}\frac{4}{4+8}=\frac{5}{BC} & $\dfrac{AD}{AB}=\dfrac{DE}{BC}$\\
+4\cdot BC=60,\quad BC=15 & Cross multiply. Divide by 4.}{
+\begin{tikzpicture}
+\draw[thick,navy] (1.3,2.4)--(0,0)--(3,0)--cycle;
+\draw[thick,orange] (0.87,1.6)--(1.87,1.6);
+\node[font=\footnotesize,anchor=south,inner sep=2.5pt] at (1.3,2.4) {$A$};
+\node[font=\footnotesize,anchor=north east,inner sep=1.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=north west,inner sep=1.5pt] at (3,0) {$C$};
+\node[font=\footnotesize,anchor=north east,inner sep=1.5pt] at (0.84,1.62) {$D$};
+\node[font=\footnotesize,anchor=west,inner sep=2.5pt] at (1.87,1.6) {$E$};
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (1.07,2) {$4$};
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (0.42,0.78) {$8$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (1.37,1.6) {$5$};
+\end{tikzpicture}}
+\exfig{$\ensuremath{\overline{AC}}\parallel \ensuremath{\overline{BD}}$, $AE=6$, $EB=9$, $EC=8$. Find $ED$.}{
+\angle AEC=\angle BED & Vertical angles\\
+\angle A=\angle B & Alternate interior angles\\
+\triangle AEC\sim\triangle BED & AA\\
+\rule[-10pt]{0pt}{27pt}\frac{6}{9}=\frac{8}{ED} & $\dfrac{AE}{BE}=\dfrac{EC}{ED}$\\
+6\cdot ED=72,\quad ED=12 & }{
+\begin{tikzpicture}
+\draw[thick,navy] (1.92,3.8)--(2.48,2.28)--(4.13,3.67)--cycle;
+\draw[thick,navy] (3.31,0)--(2.48,2.28)--(0,0.2)--cycle;
+\draw[orange,thick,-{Stealth[length=5pt]}] (3.24,3.72)--(3.39,3.71);
+\draw[orange,thick,-{Stealth[length=5pt]}] (2,0.08)--(2.15,0.07);
+\node[font=\footnotesize,anchor=north east,inner sep=1.5pt] at (2.2,3.04) {$6$};
+\node[font=\footnotesize,anchor=north west,inner sep=1.5pt] at (3.3,2.97) {$8$};
+\node[font=\footnotesize,anchor=north east,inner sep=1.5pt] at (2.89,1.14) {$9$};
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (1.24,1.24) {$?$};
+\node[font=\footnotesize,anchor=290,inner sep=2.5pt] at (1.92,3.8) {$A$};
+\node[font=\footnotesize,anchor=225,inner sep=2.5pt] at (4.13,3.67) {$C$};
+\node[font=\footnotesize,anchor=165,inner sep=2.5pt] at (2.48,2.28) {$E$};
+\node[font=\footnotesize,anchor=110,inner sep=2.5pt] at (3.31,0) {$B$};
+\node[font=\footnotesize,anchor=45,inner sep=2.5pt] at (0,0.2) {$D$};
+\end{tikzpicture}}
+\exfig{A 6 ft person casts a 4 ft shadow. At the same time a tree casts a 30 ft shadow. How tall is the tree?}{
+\text{right angle, same sun angle} & AA\\
+\rule[-10pt]{0pt}{27pt}\frac{6}{4}=\frac{h}{30} & $\dfrac{\text{height}}{\text{shadow}}=\dfrac{\text{height}}{\text{shadow}}$\\
+4h=180 & Cross multiply.\\
+h=45\text{ ft} & }{
+\begin{tikzpicture}
+\draw[thick,navy] (0,0)--(2.47,0)--(0,3.7)--cycle;
+\draw[thick,navy] (3.54,0)--(3.86,0)--(3.54,0.49)--cycle;
+\draw[side] (0.2,0)--(0.2,0.2)--(0,0.2);
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (1.23,0) {$30\text{ ft}$};
+\node[font=\footnotesize,anchor=east,inner sep=2.5pt] at (0,1.85) {$h$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (3.7,0) {$4\text{ ft}$};
+\node[font=\footnotesize,anchor=east,inner sep=2.5pt] at (3.54,0.25) {$6\text{ ft}$};
+\end{tikzpicture}}
+\exfig{You see the top of a wall in a mirror on the ground. Your eyes are 5 ft high. The mirror is 4 ft from you and 12 ft from the wall. How tall is the wall?}{
+\text{two equal angles: AA} & Right angles, and equal angles at the mirror\\
+\rule[-10pt]{0pt}{27pt}\frac54=\frac{h}{12} & $\dfrac{\text{height}}{\text{distance}}=\dfrac{\text{height}}{\text{distance}}$\\
+4h=60,\quad h=15\text{ ft} & Cross multiply. Divide by 4.}{
+\begin{tikzpicture}
+\draw[thick,navy] (-0.68,0.85)--(-0.68,0)--(2.04,0)--(2.04,2.55);
+\draw[thick,orange] (-0.68,0.85)--(0,0)--(2.04,2.55);
+\fill[navy] (0,0) circle(1.6pt);
+\node[font=\footnotesize,anchor=east,inner sep=2.5pt] at (-0.68,0.43) {$5$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (-0.34,0) {$4$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (1.02,0) {$12$};
+\node[font=\footnotesize,anchor=west,inner sep=2.5pt] at (2.04,1.28) {$h$};
+\end{tikzpicture}}
+
+\skill{Proofs}
+\exfig{\textbf{Given:} $\ensuremath{\overline{DE}}\parallel \ensuremath{\overline{BC}}$. \textbf{Prove:} $\triangle ADE\sim\triangle ABC$.}{
+\textbf{Statement} & \textbf{Reason}\\
+1.\ \ensuremath{\overline{DE}}\parallel \ensuremath{\overline{BC}} & Given\\
+2.\ \angle ADE\cong\angle ABC & Corresponding angles\\
+3.\ \angle A\cong\angle A & Shared angle\\
+4.\ \triangle ADE\sim\triangle ABC & AA}{
+\begin{tikzpicture}
+\draw[thick,navy] (1.85,2.45)--(0,0)--(4.6,0)--cycle;
+\draw[thick,orange] (0.93,1.22)--(3.23,1.22);
+\draw[orange] (0,0)++(0:0.42) arc(0:52.89:0.42);
+\draw[orange] (0.93,1.22)++(0:0.42) arc(0:52.89:0.42);
+\draw[orange,thick,-{Stealth[length=5pt]}] (2.6,1.22)--(2.75,1.22);
+\draw[orange,thick,-{Stealth[length=5pt]}] (3.4,0)--(3.55,0);
+\node[font=\footnotesize,anchor=280.42,inner sep=2.5pt] at (1.85,2.45) {$A$};
+\node[font=\footnotesize,anchor=20.76,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=161.6,inner sep=2.5pt] at (4.6,0) {$C$};
+\node[font=\footnotesize,anchor=0,inner sep=2.5pt] at (0.93,1.22) {$D$};
+\node[font=\footnotesize,anchor=180,inner sep=2.5pt] at (3.23,1.22) {$E$};
+\end{tikzpicture}}
+\exfig{\textbf{Given:} $\angle ABD\cong\angle ACB$. \textbf{Prove:} $\triangle ABD\sim\triangle ACB$.}{
+\textbf{Statement} & \textbf{Reason}\\
+1.\ \angle ABD\cong\angle ACB & Given\\
+2.\ \angle A\cong\angle A & Shared angle\\
+3.\ \triangle ABD\sim\triangle ACB & AA}{
+\begin{tikzpicture}
+\draw[thick,navy] (0,0)--(1.97,2.35)--(4.6,0)--cycle;
+\draw[thick,orange] (1.97,2.35)--(2.04,0);
+\draw[orange] (1.97,2.35)++(-130:0.42) arc(-130:-88.21:0.42);
+\draw[orange] (4.6,0)++(138.21:0.42) arc(138.21:180:0.42);
+\node[font=\footnotesize,anchor=19.67,inner sep=2.5pt] at (0,0) {$A$};
+\node[font=\footnotesize,anchor=162,inner sep=2.5pt] at (4.6,0) {$C$};
+\node[font=\footnotesize,anchor=277.97,inner sep=2.5pt] at (1.97,2.35) {$B$};
+\node[font=\footnotesize,anchor=90,inner sep=2.5pt] at (2.04,0) {$D$};
+\end{tikzpicture}}
+\exfig{\textbf{Given:} $\angle C$ is a right angle and $\ensuremath{\overline{CD}}\perp \ensuremath{\overline{AB}}$. \textbf{Prove:} $\triangle ACD\sim\triangle ABC$.}{
+\textbf{Statement} & \textbf{Reason}\\
+1.\ \angle ACB=90^\circ & Given\\
+2.\ \angle ADC=90^\circ & $\ensuremath{\overline{CD}}\perp \ensuremath{\overline{AB}}$\\
+3.\ \angle ADC\cong\angle ACB & Both are right angles.\\
+4.\ \angle A\cong\angle A & Shared angle\\
+5.\ \triangle ACD\sim\triangle ABC & AA}{
+\begin{tikzpicture}
+\draw[thick,navy] (0,0)--(4.6,0)--(1.42,2.12)--cycle;
+\draw[thick,orange] (1.42,2.12)--(1.42,0);
+\draw[side] (1.3,1.96)--(1.47,1.85)--(1.58,2.01);
+\draw[side] (1.62,0)--(1.62,0.2)--(1.42,0.2);
+\node[font=\footnotesize,anchor=19.44,inner sep=2.5pt] at (0,0) {$A$};
+\node[font=\footnotesize,anchor=164.74,inner sep=2.5pt] at (4.6,0) {$B$};
+\node[font=\footnotesize,anchor=90,inner sep=2.5pt] at (1.42,0) {$D$};
+\node[font=\footnotesize,anchor=292.62,inner sep=2.5pt] at (1.42,2.12) {$C$};
+\end{tikzpicture}}
+
+\story{vol3/13-081}{Volume 3, entry 81}
+\begin{practice}
+\pr{$\triangle ABC$: $A=52^\circ$, $B=61^\circ$. $\triangle DEF$: $D=52^\circ$, $E=67^\circ$. Are they similar? Write the statement.}{yes, AA; $\triangle ABC\sim\triangle DFE$}
+\pr{$\triangle ABC$: $A=40^\circ$, $B=80^\circ$. $\triangle DEF$: $D=80^\circ$, $E=60^\circ$. Are they similar? Write the statement.}{yes, AA; $\triangle ABC\sim\triangle FDE$}
+\pr{$\triangle ABC$: $A=30^\circ$, $B=100^\circ$. $\triangle DEF$: $D=30^\circ$, $E=60^\circ$. Are they similar?}{no}
+\pr{$\triangle ABC\sim\triangle DEF$. Complete: \rule[-10pt]{0pt}{25pt}$\dfrac{AB}{DE}=\dfrac{?}{EF}$}{$BC$}
+\pr{$\ensuremath{\overline{DE}}\parallel \ensuremath{\overline{BC}}$. Find $BC$.\par\smallskip{\centering
+\begin{tikzpicture}
+\draw[thick,navy] (1.47,1.44)--(0,0)--(3.6,0)--cycle;
+\draw[thick,orange] (0.98,0.96)--(2.18,0.96);
+\draw[orange,thick,-{Stealth[length=5pt]}] (1.83,0.96)--(1.98,0.96);
+\draw[orange,thick,-{Stealth[length=5pt]}] (2.65,0)--(2.8,0);
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (1.22,1.2) {$4$};
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (0.49,0.48) {$8$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (1.58,0.96) {$7$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (1.8,0) {$?$};
+\node[font=\footnotesize,anchor=282.93,inner sep=2.5pt] at (1.47,1.44) {$A$};
+\node[font=\footnotesize,anchor=15.85,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=165.9,inner sep=2.5pt] at (3.6,0) {$C$};
+\node[font=\footnotesize,anchor=0,inner sep=2.5pt] at (0.98,0.96) {$D$};
+\node[font=\footnotesize,anchor=180,inner sep=2.5pt] at (2.18,0.96) {$E$};
+\end{tikzpicture}\par}}{21}
+\pr{$\ensuremath{\overline{DE}}\parallel \ensuremath{\overline{BC}}$, $AD=4$, $AB=10$, $AE=6$. $D$ is on \ensuremath{\overline{AB}} and $E$ is on \ensuremath{\overline{AC}}. Find $AC$.}{15}
+\pr{Find $ED$. $\ensuremath{\overline{AC}}\parallel \ensuremath{\overline{BD}}$.\par\smallskip{\centering
+\begin{tikzpicture}
+\draw[thick,navy] (2.02,3.15)--(2.4,2.1)--(3.6,3.11)--cycle;
+\draw[thick,navy] (3.17,0)--(2.4,2.1)--(0,0.09)--cycle;
+\node[font=\footnotesize,anchor=north east,inner sep=1.5pt] at (2.21,2.63) {$5$};
+\node[font=\footnotesize,anchor=north west,inner sep=1.5pt] at (3,2.61) {$7$};
+\node[font=\footnotesize,anchor=north east,inner sep=1.5pt] at (2.78,1.05) {$10$};
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (1.2,1.1) {$?$};
+\node[font=\footnotesize,anchor=290,inner sep=2.5pt] at (2.02,3.15) {$A$};
+\node[font=\footnotesize,anchor=225,inner sep=2.5pt] at (3.6,3.11) {$C$};
+\node[font=\footnotesize,anchor=165,inner sep=2.5pt] at (2.4,2.1) {$E$};
+\node[font=\footnotesize,anchor=110,inner sep=2.5pt] at (3.17,0) {$B$};
+\node[font=\footnotesize,anchor=45,inner sep=2.5pt] at (0,0.09) {$D$};
+\end{tikzpicture}\par}}{14}
+\pr{A person 1.6 m tall casts a 2 m shadow. A building casts a 30 m shadow. How tall is the building?}{24 m}
+\pr{A 4 ft stake casts a 3 ft shadow. A pole casts a 27 ft shadow. How tall is the pole?}{36 ft}
+\pr{$\angle C$ is a right angle, $\ensuremath{\overline{CD}}\perp \ensuremath{\overline{AB}}$, $AD=4$ and $DB=9$. Find $CD$.}{6}
+\pr{One right triangle has a $25^\circ$ angle. Another right triangle has a $65^\circ$ angle. Are they similar?}{yes; both have angles $25^\circ$, $65^\circ$, $90^\circ$}
+\pr{\textbf{Given:} \ensuremath{\overline{AB}} and \ensuremath{\overline{CD}} cross at $E$, and $\ensuremath{\overline{AC}}\parallel \ensuremath{\overline{BD}}$. \textbf{Prove:} $\triangle AEC\sim\triangle BED$.}{1.~$\ensuremath{\overline{AC}}\parallel \ensuremath{\overline{BD}}$ (given). 2.~$\angle A\cong\angle B$ (alternate interior). 3.~$\angle AEC\cong\angle BED$ (vertical). 4.~$\triangle AEC\sim\triangle BED$ (AA).}
+\end{practice}

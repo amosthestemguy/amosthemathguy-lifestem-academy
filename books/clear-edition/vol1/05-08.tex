@@ -1,0 +1,94 @@
+\topic{5.8}{The Pythagorean Theorem}
+
+\begin{definitions}
+\defn{Right triangle}{``\ldots a right-angled triangle is that which has a right angle.''}{Euclid, \emph{Elements}, Book I, Def.~21}
+\defn{Hypotenuse}{The side opposite the right angle. It is the longest side. We call it $c$.}{}
+\defn{Legs}{The two sides that make the right angle. We call them $a$ and $b$.}{}
+\defn{Pythagorean Theorem}{``In a right-angled triangle, the square of the length of the hypotenuse (the side opposite the right angle) is equal to the sum of the squares of the lengths of the other two sides\ldots''}{Archimedes Standards}
+\end{definitions}
+
+\begin{center}\begin{minipage}{.32\linewidth}\centering\begin{tikzpicture}[thick,navy,font=\small]\draw (0,0)--(2.700,0)--(0,2.025)--cycle;\draw[thin] (.22,0)--(.22,.22)--(0,.22);\node[below] at (1.350,0) {leg $b$};\node[left] at (0,1.013) {leg $a$};\node[above right,inner sep=2pt] at (1.350,1.013) {hypotenuse $c$};\end{tikzpicture}\end{minipage}%
+\begin{minipage}{.62\linewidth}\key{$a^2+b^2=c^2$\newline Find the right angle first. The side across from it is $c$.}\end{minipage}\end{center}
+
+\skill{Finding the hypotenuse}
+\exfig{The legs are 3 and 4. Find the hypotenuse.}{
+a^2+b^2=c^2 & Write the formula.\\
+3^2+4^2=c^2 & Legs: $a=3$, $b=4$.\\
+9+16=c^2 & Square.\\
+25=c^2 & Add.\\
+c=\sqrt{25}=5 & Square root. A length is positive.}{\begin{tikzpicture}[thick,navy,font=\small]\draw (0,0)--(2.700,0)--(0,2.025)--cycle;\draw[thin] (.22,0)--(.22,.22)--(0,.22);\node[below] at (1.350,0) {4};\node[left] at (0,1.013) {3};\node[above right,inner sep=2pt] at (1.350,1.013) {$c$};\end{tikzpicture}}
+\exfig{The legs are 5 and 12. Find the hypotenuse.}{
+5^2+12^2=c^2 & $a=5$, $b=12$\\
+25+144=169=c^2 & Square. Add.\\
+c=\sqrt{169}=13 & Square root.}{\begin{tikzpicture}[thick,navy,font=\small]\draw (0,0)--(2.700,0)--(0,1.125)--cycle;\draw[thin] (.22,0)--(.22,.22)--(0,.22);\node[below] at (1.350,0) {12};\node[left] at (0,0.562) {5};\node[above right,inner sep=2pt] at (1.350,0.562) {$c$};\end{tikzpicture}}
+\ex{The legs are 9 cm and 12 cm. Find the hypotenuse.}{
+c^2=9^2+12^2=81+144=225 & Square. Add.\\
+c=\sqrt{225}=15 \text{ cm} & Square root.}
+\ex{The legs are 1 and 2. Find the hypotenuse to the nearest tenth.}{
+c^2=1^2+2^2=1+4=5 & Square. Add.\\
+c=\sqrt{5}\approx 2.2 & 5 is not a perfect square. $2.2^2=4.84$}
+
+\skill{Finding a leg}
+\key{You know $c$ and one leg. Subtract the squares: \; $a^2=c^2-b^2$.}
+\exfig{The hypotenuse is 13. One leg is 5. Find the other leg.}{
+a^2+b^2=c^2 & Write the formula.\\
+5^2+b^2=13^2 & $c=13$ goes alone.\\
+25+b^2=169 & Square.\\
+b^2=144 & Subtract 25.\\
+b=\sqrt{144}=12 & Square root.}{\begin{tikzpicture}[thick,navy,font=\small]\draw (0,0)--(2.700,0)--(0,1.125)--cycle;\draw[thin] (.22,0)--(.22,.22)--(0,.22);\node[below] at (1.350,0) {$b$};\node[left] at (0,0.562) {5};\node[above right,inner sep=2pt] at (1.350,0.562) {13};\end{tikzpicture}}
+\exfig{The hypotenuse is 10. One leg is 6. Find the other leg.}{
+6^2+b^2=10^2 & $c=10$\\
+b^2=100-36=64 & Subtract 36.\\
+b=\sqrt{64}=8 & Square root.}{\begin{tikzpicture}[thick,navy,font=\small]\draw (0,0)--(2.700,0)--(0,2.025)--cycle;\draw[thin] (.22,0)--(.22,.22)--(0,.22);\node[below] at (1.350,0) {$b$};\node[left] at (0,1.013) {6};\node[above right,inner sep=2pt] at (1.350,1.013) {10};\end{tikzpicture}}
+\ex{The hypotenuse is 17 in. One leg is 15 in. Find the other leg.}{
+b^2=17^2-15^2=289-225=64 & Subtract the squares.\\
+b=\sqrt{64}=8 \text{ in} & Square root.}
+\ex{The hypotenuse is 25 m. One leg is 7 m. Find the other leg.}{
+b^2=25^2-7^2=625-49=576 & Subtract the squares.\\
+b=\sqrt{576}=24 \text{ m} & $24\times 24=576$}
+
+\skill{Is it a right triangle?}
+\key{Square all three sides. If the two smaller squares add up to the largest square, it is a right triangle. If not, it is not.}
+\ex{Do the sides 7, 24, 25 form a right triangle?}{
+7^2+24^2=49+576=625 & Add the squares of the two shorter sides.\\
+25^2=625 & Square the longest side.\\
+625=625 \quad\Rightarrow\quad \text{Yes} & They are equal.}
+\ex{Do the sides 5, 6, 8 form a right triangle?}{
+25+36=61, \qquad 8^2=64 & Add the two small squares. Square the longest side.\\
+61\neq 64 \quad\Rightarrow\quad \text{No} & They are not equal.}
+\ex{Do the sides 9, 40, 41 form a right triangle?}{
+81+1{,}600=1{,}681, \qquad 41^2=1{,}681 & \\
+\text{Yes} & They are equal.}
+
+\skill{Using the theorem}
+\exfig{Find the diagonal of a square with side 5 cm, to the nearest tenth.}{
+c^2=5^2+5^2=50 & The diagonal is a hypotenuse.\\
+c=\sqrt{50}\approx 7.1 \text{ cm} & $7.1^2=50.41$}{
+\begin{tikzpicture}[scale=.42,thick,navy,font=\small]\draw(0,0)rectangle(5,5);\draw[orange](0,0)--(5,5);\draw[thin](4.5,0)--(4.5,.5)--(5,.5);\node[below]at(2.5,0){5 cm};\node[right]at(5,2.5){5 cm};\node[orange]at(1.9,2.9){$c$};\end{tikzpicture}}
+\exfig{A 13-ft ladder leans on a wall. Its base is 5 ft from the wall. How high does it reach?}{
+5^2+h^2=13^2 & The ladder is the hypotenuse.\\
+h^2=169-25=144 & Subtract 25.\\
+h=12 \text{ ft} & Square root.}{\begin{tikzpicture}[thick,navy,font=\small]\draw (0,0)--(1.125,0)--(0,2.700)--cycle;\draw[thin] (.22,0)--(.22,.22)--(0,.22);\node[below] at (0.562,0) {5 ft};\node[left] at (0,1.350) {$h$};\node[above right,inner sep=2pt] at (0.562,1.350) {13 ft};\end{tikzpicture}}
+\exfig{A rectangle is 24 in tall and 32 in wide. Find its diagonal.}{
+c^2=24^2+32^2 & The legs are 24 and 32.\\
+c^2=576+1{,}024=1{,}600 & Square. Add.\\
+c=\sqrt{1{,}600}=40 \text{ in} & Square root.}{
+\begin{tikzpicture}[scale=.09,thick,navy,font=\small]\draw(0,0)rectangle(32,24);\draw[orange](0,0)--(32,24);\draw[thin](29.7,0)--(29.7,2.3)--(32,2.3);\node[below]at(16,0){32 in};\node[right]at(32,12){24 in};\node[orange]at(13,14){$c$};\end{tikzpicture}}
+
+\story{vol1/05-08}{Volume 1, entry 5.8}
+\begin{practice}
+\pr{Legs 6 and 8. Find the hypotenuse.}{10}
+\pr{Legs 8 and 15. Find the hypotenuse.}{17}
+\pr{Legs 20 ft and 21 ft. Find the hypotenuse.}{29 ft}
+\pr{Legs 2 and 3. Find the hypotenuse to the nearest tenth.}{$\sqrt{13}\approx 3.6$}
+\pr{Hypotenuse 5, leg 3. Find the other leg.}{4}
+\pr{Hypotenuse 26, leg 10. Find the other leg.}{24}
+\pr{Hypotenuse 15 m, leg 12 m. Find the other leg.}{9 m}
+\pr{Hypotenuse 41, leg 40. Find the other leg.}{9}
+\pr{Do 10, 24, 26 form a right triangle?}{Yes ($100+576=676$)}
+\pr{Do 4, 5, 6 form a right triangle?}{No ($16+25=41$, not 36)}
+\pr{Do 1.5, 2, 2.5 form a right triangle?}{Yes ($2.25+4=6.25$)}
+\pr{Find the diagonal of a square with side 3 cm, to the nearest tenth.}{$\sqrt{18}\approx 4.2$ cm}
+\pr{Find $x$.\par\centering\begin{tikzpicture}[thick,navy,font=\small]\draw (0,0)--(2.700,0)--(0,2.025)--cycle;\draw[thin] (.22,0)--(.22,.22)--(0,.22);\node[below] at (1.350,0) {8};\node[left] at (0,1.013) {6};\node[above right,inner sep=2pt] at (1.350,1.013) {$x$};\end{tikzpicture}}{10}
+\pr{Find $x$.\par\centering\begin{tikzpicture}[thick,navy,font=\small]\draw (0,0)--(2.700,0)--(0,1.125)--cycle;\draw[thin] (.22,0)--(.22,.22)--(0,.22);\node[below] at (1.350,0) {$x$};\node[left] at (0,0.562) {10};\node[above right,inner sep=2pt] at (1.350,0.562) {26};\end{tikzpicture}}{24}
+\end{practice}

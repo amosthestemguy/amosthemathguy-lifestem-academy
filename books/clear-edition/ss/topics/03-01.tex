@@ -1,0 +1,100 @@
+\chap{3}{Sets and Logic}
+\topic{3.1}{Sets and Venn Diagrams}
+
+\begin{definitions}
+\defn{Set}{``A collection of distinct objects, considered as an object in its own right.'' We write the members inside $\{\;\}$, each once.}{Archimedes Standards}
+\defn{Element}{``A member of a set.'' $3\in A$ means 3 is an element of $A$. $\;n(A)$ is the number of elements in $A$.}{Archimedes Standards}
+\defn{Empty set}{The set with no elements, $\{\;\}$ or $\emptyset$.}{}
+\defn{Universal set, $U$}{All the elements we are talking about in the problem.}{}
+\defn{Subset}{$A\subset B$ means every element of $A$ is also in $B$.}{}
+\end{definitions}
+
+\key{\textbf{Union} $A\cup B$: in $A$ or $B$ or both. \textbf{Intersection} $A\cap B$: in both. \textbf{Complement} $A'$: in $U$ but not in $A$.}
+
+\skill{List the elements of a set}
+\ex{List $A=\{x: x\text{ is a multiple of 3},\;0<x<15\}$ and find $n(A)$.}{
+A=\{3,6,9,12\} & Read ``$x$ such that $x$ is a multiple of 3 and is between 0 and 15''.\\
+n(A)=4 & Count the elements.\\
+6\in A,\quad 7\notin A & 6 is an element. 7 is not.}
+\ex{List $B=\{2x+1: x\in\{1,2,3,4\}\}$.}{
+2(1)+1=3,\quad 2(2)+1=5 & Put each number into the rule $2x+1$.\\
+2(3)+1=7,\quad 2(4)+1=9 & \\
+B=\{3,5,7,9\} & }
+\ex{How many elements has each set: $\emptyset$, $\{0\}$ and $\{\emptyset\}$?}{
+n(\emptyset)=0 & Nothing is inside.\\
+n(\{0\})=1 & It holds the number 0.\\
+n(\{\emptyset\})=1 & It holds one thing: the empty set.}
+
+\skill{Union, intersection and complement}
+\exfig{$U=\{1,2,\ldots,10\}$, $A=\{1,2,3,4,6\}$, $B=\{2,4,6,8,10\}$. Find $A\cup B$, $A\cap B$ and $A'$.}{
+A\cap B=\{2,4,6\} & In both. Fill the middle first.\\
+A\cup B= & In $A$ or $B$ or both, each once\\
+\;\{1,2,3,4,6,8,10\} & \\
+A'=\{5,7,8,9,10\} & In $U$ but outside $A$}{\begin{tikzpicture}[font=\small]\draw[side] (-2.3,-1.6) rectangle (2.3,1.75);\fill[tint] (-.62,0) circle (1.1);\fill[tint] (.62,0) circle (1.1);\draw[navy,thick] (-.62,0) circle (1.1) (.62,0) circle (1.1);\node[navy] at (-1.35,1.3) {$A$};\node[navy] at (1.35,1.3) {$B$};\node at (-0.95,0) {1\;\;3};\node at (0.0,0) {\shortstack{2\\4\\6}};\node at (0.95,0) {8\;\;10};\end{tikzpicture}\par\vspace{2pt}{\small Outside both: 5, 7, 9}}
+\ex{Use the same sets to find $(A\cup B)'$ and $A\cap B'$.}{
+(A\cup B)'=\{5,7,9\} & Outside both circles\\
+A\cap B'=\{1,3\} & In $A$ but not in $B$: ``$A$ only''}
+\ex{(JAMB style) $P=\{\text{prime numbers less than }12\}$ and $Q=\{\text{odd numbers less than }10\}$. Find $P\cap Q$.}{
+P=\{2,3,5,7,11\} & 1 is not prime.\\
+Q=\{1,3,5,7,9\} & \\
+P\cap Q=\{3,5,7\} & }
+
+\skill{Subsets}
+\key{A set with $n$ elements has $2^n$ subsets. Each element is either in or out: 2 choices, $n$ times.}
+\ex{List all the subsets of $\{p,q,r\}$.}{
+\emptyset & The empty set is a subset of every set.\\
+\{p\},\;\{q\},\;\{r\} & One element\\
+\{p,q\},\;\{p,r\},\;\{q,r\} & Two elements\\
+\{p,q,r\} & The set itself is a subset too.\\
+1+3+3+1=8=2^3 & Check with the rule.}
+\ex{A set has 32 subsets. How many elements has it?}{
+2^n=32=2^5 & \\
+n=5 & }
+
+\skill{Count with a Venn diagram}
+\key{$n(A\cup B)=n(A)+n(B)-n(A\cap B)$. The people in both are counted twice, so subtract them once.}
+\exfig{In a class of 50, 28 take Biology, 24 take Chemistry and 9 take both. How many take neither?}{
+9 & Both: fill the middle first.\\
+28-9=19 & Biology only\\
+24-9=15 & Chemistry only\\
+19+9+15=43 & In at least one\\
+50-43=7 & Neither: \textbf{7 students}}{\begin{tikzpicture}[font=\small]\draw[side] (-2.3,-1.6) rectangle (2.3,1.75);\fill[tint] (-.62,0) circle (1.1);\fill[tint] (.62,0) circle (1.1);\draw[navy,thick] (-.62,0) circle (1.1) (.62,0) circle (1.1);\node[navy] at (-1.35,1.3) {$B$};\node[navy] at (1.35,1.3) {$C$};\node at (-0.95,0) {19};\node at (0.0,0) {9};\node at (0.95,0) {15};\node at (1.95,-1.25) {7};\end{tikzpicture}}
+\ex{45 traders each speak Yoruba or Hausa or both. 30 speak Yoruba and 22 speak Hausa. How many speak both?}{
+45=30+22-x & Let $x$ speak both. Use the formula.\\
+45=52-x & \\
+x=7 & 7 traders}
+\exfig{(WAEC style) Of 70 traders, those who sell rice only are three times those who sell rice and beans. 18 sell beans only and 8 sell neither. How many sell rice?}{
+3x+x+18+8=70 & Let $x$ sell both. Add the four regions.\\
+4x=44 & \\
+x=11 & Both\\
+3x+x=44 & Rice only and both\\
+\text{44 traders sell rice} & }{\begin{tikzpicture}[font=\small]\draw[side] (-2.3,-1.6) rectangle (2.3,1.75);\fill[tint] (-.62,0) circle (1.1);\fill[tint] (.62,0) circle (1.1);\draw[navy,thick] (-.62,0) circle (1.1) (.62,0) circle (1.1);\node[navy] at (-1.35,1.3) {Rice};\node[navy] at (1.35,1.3) {Beans};\node at (-0.95,0) {$3x$};\node at (0.0,0) {$x$};\node at (0.95,0) {18};\node at (1.95,-1.25) {8};\end{tikzpicture}}
+\ex{(NECO style) $n(U)=60$, $n(A')=22$, $n(B)=30$ and $n(A\cap B)=13$. Find $n(A\cup B)$.}{
+n(A)=60-22=38 & Everything not in $A'$\\
+n(A\cup B)=38+30-13=55 & }
+
+\world{London, England}{magnifying-glass-tilted-left}{A library computer finds 120 books about space and 85 about robots. 30 of these books are about both. How many does it show for the search ``space AND robots''? For ``space OR robots''? For ``space NOT robots''?}{AND is the intersection: 30 books. OR is the union: $120+85-30=175$ books. NOT means space only: $120-30=90$ books.}
+\storynote{Georg Cantor, working in Halle, Germany, began the theory of sets in the 1870s. He showed that some infinite sets are bigger than others. In 1880 John Venn of Cambridge, England, published the circle diagrams that carry his name.}{Every database search uses sets. AND, OR and NOT are intersection, union and complement.}
+
+\begin{practice}
+\pr{List $\{x:x\text{ is a factor of }18\}$.}{$\{1,2,3,6,9,18\}$}
+\pr{List $\{3x-2:x\in\{1,2,3,4\}\}$.}{$\{1,4,7,10\}$}
+\pr{True or false: $\{2\}\subset\{1,2,3\}$ and $2\in\{1,2,3\}$.}{Both are true}
+\textbf{For Problems 4 to 8:} $U=\{1,2,\ldots,9\}$, $A=\{2,3,5,7\}$, $B=\{1,3,5,9\}$.\par
+\pr{Find $A\cap B$.}{$\{3,5\}$}
+\pr{Find $A\cup B$.}{$\{1,2,3,5,7,9\}$}
+\pr{Find $A'$.}{$\{1,4,6,8,9\}$}
+\pr{Find $(A\cup B)'$.}{$\{4,6,8\}$}
+\pr{Find $A\cap B'$.}{$\{2,7\}$}
+\pr{List all the subsets of $\{a,b\}$.}{$\emptyset,\{a\},\{b\},\{a,b\}$}
+\pr{How many subsets has a set with 6 elements?}{64}
+\pr{A set has 128 subsets. How many elements has it?}{7}
+\pr{$n(A)=15$, $n(B)=11$ and $n(A\cap B)=6$. Find $n(A\cup B)$.}{20}
+\pr{$n(A)=18$, $n(B)=12$ and $n(A\cup B)=24$. Find $n(A\cap B)$.}{6}
+\pr{In a class of 40, 25 play football, 18 play volleyball and 8 play both. How many play neither?}{5}
+\pr{Of 36 students, 20 play football, 19 play volleyball and 4 play neither. How many play both?}{7}
+\pr{(WAEC style) Of 80 people, 45 read newspaper $P$, 38 read newspaper $Q$ and 12 read neither. How many read $P$ only?}{30}
+\pr{(JAMB style) $n(U)=50$, $n(A')=20$, $n(B)=24$ and $n(A\cap B)=10$. Find $n(A\cup B)$.}{44}
+\pr{(NECO style) In a village of 90 families, the number that grow yams only is twice the number that grow yams and cassava. 27 grow cassava only and 3 grow neither. How many families grow yams?}{60}
+\pr{What is $A\cap B$ if $A\subset B$? What is $A\cup B$?}{$A\cap B=A$ and $A\cup B=B$}
+\end{practice}

@@ -1,0 +1,25 @@
+% Reading and writing topics: examples in words, passages. Safe to input many times.
+\ifx\acw\undefined\newdimen\acw\newdimen\aca\newbox\acbox\fi
+% \bx{problem}{words & why \\ words & why}: the same look as \ex, with words on the left
+\providecommand{\bx}{}\renewcommand{\bx}[2]{\par\vspace{\exgap}\noindent\begin{minipage}{\linewidth}\exhead{#1}\vspace{1pt}%
+  \renewcommand{\arraystretch}{\rowstr}\hspace*{1.4em}\begin{tabular}{@{}>{\raggedright\arraybackslash\ignorespaces}p{.52\linewidth}@{\hspace{12pt}}>{\leavevmode\small\color{side}\raggedright\arraybackslash\ignorespaces}p{.39\linewidth}@{}}#2\end{tabular}\end{minipage}\par}
+% choices: one row, two rows or four rows, whichever fits
+\renewcommand{\opts}[4]{\par\vspace{2pt}\acw=0pt
+  \setbox\acbox\hbox{#1}\ifdim\wd\acbox>\acw\acw=\wd\acbox\fi\setbox\acbox\hbox{#2}\ifdim\wd\acbox>\acw\acw=\wd\acbox\fi
+  \setbox\acbox\hbox{#3}\ifdim\wd\acbox>\acw\acw=\wd\acbox\fi\setbox\acbox\hbox{#4}\ifdim\wd\acbox>\acw\acw=\wd\acbox\fi
+  \advance\acw2.4em\aca=\dimexpr\linewidth-1.9em\relax
+  \ifdim4\acw<\aca\hspace*{1.9em}\aco{.25}{A}{#1}\aco{.25}{B}{#2}\aco{.25}{C}{#3}\aco{.24}{D}{#4}%
+  \else\ifdim2\acw<\aca\hspace*{1.9em}\aco{.5}{A}{#1}\aco{.49}{B}{#2}\par\vspace{2pt}\hspace*{1.9em}\aco{.5}{C}{#3}\aco{.49}{D}{#4}%
+  \else\acl{A}{#1}\acl{B}{#2}\acl{C}{#3}\acl{D}{#4}\fi\fi\par}
+\providecommand{\aco}{}\renewcommand{\aco}[3]{\makebox[#1\aca][l]{\makebox[1.4em][l]{\textsf{#2}}#3}}
+\providecommand{\acl}{}\renewcommand{\acl}[2]{\par\hangindent=3.3em\hangafter=1\hspace*{1.9em}\makebox[1.4em][l]{\textsf{#1}}#2\par}
+% \psg{who, what or which questions}{text}: a passage. \sn{3}: the number of a sentence
+\providecommand{\psg}{}\renewcommand{\psg}[2]{\room{1.7in}\par\vspace{8pt}{\color{navy}\hrule height .8pt}\nobreak\vspace{4pt}{\small\sffamily\color{side}\raggedright #1\par}\nobreak\vspace{2pt}{\setlength{\parskip}{4pt}\raggedright #2\par}\vspace{3pt}{\color{navy}\hrule height .4pt}\vspace{4pt}}
+\providecommand{\sn}{}\renewcommand{\sn}[1]{{\footnotesize\sffamily\color{side}(#1)}~}
+% \sho{text}: a sentence shown again under a question
+\providecommand{\sho}{}\renewcommand{\sho}[1]{\par\vspace{3pt}\hangindent=1.9em\hangafter=0{\itshape #1}\par\vspace{1pt}\hangindent=1.9em\hangafter=0\relax}
+\providecommand{\asis}{}\renewcommand{\asis}{(as it is now)}
+\providecommand{\un}{}\renewcommand{\un}[1]{\underline{\smash{#1}}}
+\providecommand{\sout}{}\renewcommand{\sout}[1]{{\color{side!60}[#1]}}
+% \prompt{passage}{assignment}: an essay task
+\providecommand{\prompt}{}\renewcommand{\prompt}[2]{\par\vspace{5pt}\noindent\begin{minipage}{\linewidth}\begin{tcolorbox}[enhanced,colback=white,colframe=navy,sharp corners,boxrule=.7pt,left=10pt,right=10pt,top=5pt,bottom=6pt,before skip=0pt,after skip=0pt]\raggedright{\sffamily\bfseries\footnotesize\color{navy}PASSAGE}\par #1\par\vspace{5pt}{\sffamily\bfseries\footnotesize\color{orange}ASSIGNMENT}\par #2\end{tcolorbox}\end{minipage}\par\vspace{4pt}}

@@ -1,0 +1,94 @@
+\input{vol3/geotools}
+\topic{67}{Prove Triangles Congruent by SAS and HL}
+
+\begin{definitions}
+\defn{Included angle}{The angle between two sides. $\angle A$ is included between $\qs{AB}$ and $\qs{AC}$.}{}
+\defn{SAS (Side-Angle-Side)}{If two sides and the included angle of one triangle are congruent to two sides and the included angle of another triangle, then the triangles are congruent.}{Euclid, \emph{Elements}, Book I, Prop.~4}
+\defn{Hypotenuse and legs}{In a right triangle, the hypotenuse is the side opposite the right angle. The other two sides are the legs.}{}
+\defn{HL (Hypotenuse-Leg)}{If the hypotenuse and one leg of a right triangle are congruent to the hypotenuse and one leg of another right triangle, then the triangles are congruent.}{}
+\end{definitions}
+
+\key{For SAS the angle must be \textbf{between} the two sides. HL works only for \textbf{right} triangles. SSA does not prove triangles congruent.}
+
+\skill{Name the test}
+\exfig{Which test proves the triangles congruent?}{
+\qs{AB}\cong\qs{DE},\ \qs{AC}\cong\qs{DF} & Two pairs of sides.\\
+\angle A\cong\angle D & The angle is between them.\\
+\text{SAS} & $\qt{ABC}\cong\qt{DEF}$}{\begin{tikzpicture}[qpic]\qtri{2.2}{50}{65}{A}{B}{C}\qarc{B}{A}{C}\path[qt1](A)--(B);\path[qt2](A)--(C);
+\begin{scope}[shift={(3.2,0)}]\qtri{2.2}{50}{65}{D}{E}{F}\qarc{E}{D}{F}\path[qt1](D)--(E);\path[qt2](D)--(F);\end{scope}\end{tikzpicture}}
+\exfig{Which test proves the triangles congruent?}{
+\angle C,\ \angle F\text{ are right angles} & Right triangles.\\
+\qs{AB}\cong\qs{DE} & Hypotenuse.\\
+\qs{BC}\cong\qs{EF} & One leg.\\
+\text{HL} & $\qt{ABC}\cong\qt{DEF}$}{\begin{tikzpicture}[qpic]
+\coordinate(C)at(0,0);\coordinate(B)at(2.1,0);\coordinate(A)at(0,1.5);\draw[navy](A)--(B)--(C)--cycle;\qright{A}{C}{B}\path[qt1](A)--(B);\path[qt2](B)--(C);\node[above]at(A){$A$};\node[below]at(B){$B$};\node[below]at(C){$C$};
+\begin{scope}[shift={(3.1,0)}]\coordinate(F)at(0,0);\coordinate(E)at(2.1,0);\coordinate(D)at(0,1.5);\draw[navy](D)--(E)--(F)--cycle;\qright{D}{F}{E}\path[qt1](D)--(E);\path[qt2](E)--(F);\node[above]at(D){$D$};\node[below]at(E){$E$};\node[below]at(F){$F$};\end{scope}\end{tikzpicture}}
+\exfig{Which test proves $\qt{AEB}\cong\qt{DEC}$?}{
+\qs{AE}\cong\qs{DE},\ \qs{BE}\cong\qs{CE} & Two pairs of sides.\\
+\angle AEB\cong\angle DEC & Vertical angles, between the sides.\\
+\text{SAS} & }{\qcross{\path[qt1](A)--(E);\path[qt1](E)--(D);\path[qt2](B)--(E);\path[qt2](E)--(C);}}
+\exfig{$\angle A$, $\qs{AB}$ and $\qs{BC}$ match in two triangles. Are the triangles congruent?}{
+\text{SSA} & $\angle A$ is not between $\qs{AB}$ and $\qs{BC}$.\\
+\text{Not always} & The picture shows two different triangles, $\qt{ABC_1}$ and $\qt{ABC_2}$, with the same three parts.}{\begin{tikzpicture}[qpic,scale=1.15]\coordinate(A)at(0,0);\coordinate(B)at(35:3);\coordinate(X)at(1.437,0);\coordinate(Y)at(3.478,0);\draw[navy](A)--(B)--(Y)--cycle;\draw[orange](B)--(X);\path[qt1](B)--(X);\path[qt1](B)--(Y);\qarc{Y}{A}{B}
+\node[below]at(A){$A$};\node[above]at(B){$B$};\node[below]at(X){$C_1$};\node[below]at(Y){$C_2$};\end{tikzpicture}}
+\ex{$AB=DE=5$, $AC=DF=7$, $\qm A=(4x+5)^\circ$, $\qm D=(2x+35)^\circ$. Use SAS to find $x$.}{
+4x+5=2x+35 & The included angles are equal.\\
+2x=30,\quad x=15 & Subtract $2x$ and 5. Divide by 2.\\
+4(15)+5=65 & Check: $2(15)+35=65$.}
+\ex{$\angle A\cong\angle D$, $\qs{AC}\cong\qs{DF}$, $\qs{BC}\cong\qs{EF}$. A student writes ``SAS.'' What is wrong?}{
+\text{sides }\qs{AC}\text{ and }\qs{BC}\text{ meet at }C & The angle between them is $\angle C$.\\
+\angle A\text{ is not between them} & This is SSA. It is not a proof.}
+
+\skill{Right triangles}
+\ex{Two right triangles each have hypotenuse 13 and one leg 5. Are they congruent? Find the other leg.}{
+\text{congruent} & HL: hypotenuse and leg match.\\
+5^2+b^2=13^2 & Pythagorean Theorem\\
+b^2=169-25=144 & Subtract 25.\\
+b=12 & Square root.}
+\ex{Two right triangles each have hypotenuse 17 and one leg 8. Are they congruent? Find the other leg.}{
+\text{congruent} & HL\\
+b=\sqrt{17^2-8^2}=\sqrt{225}=15 & Pythagorean Theorem}
+\ex{Two right triangles each have a leg of 7. The hypotenuses are $3x+1$ and $5x-15$. Find $x$ so that they are congruent by HL.}{
+3x+1=5x-15 & The hypotenuses must be equal.\\
+16=2x,\quad x=8 & Each hypotenuse is $3(8)+1=25$.}
+\ex{Two 15-foot ladders each touch a wall 12 feet up. How far from the wall is each one?}{
+\text{congruent} & HL: hypotenuse 15, leg 12.\\
+b^2=15^2-12^2=225-144=81 & Pythagorean Theorem\\
+b=9\text{ feet} & Square root. It is the same for both.}
+
+\skill{Prove it}
+\exfig{Given: $\qs{AD}$ and $\qs{BC}$ bisect each other at $E$. Prove: $\qt{AEB}\cong\qt{DEC}$.}{\qhead
+1.\ \qs{AD},\ \qs{BC}\text{ bisect at }E & Given\\
+2.\ \qs{AE}\cong\qs{DE} & Definition of bisect (S)\\
+3.\ \angle AEB\cong\angle DEC & Vertical angles (A)\\
+4.\ \qs{BE}\cong\qs{CE} & Definition of bisect (S)\\
+5.\ \qt{AEB}\cong\qt{DEC} & SAS}{\qcross{\path[qt1](A)--(E);\path[qt1](E)--(D);\path[qt2](B)--(E);\path[qt2](E)--(C);}}
+\exfig{Given: $\qs{AB}\cong\qs{AC}$, $\qs{AD}$ bisects $\angle BAC$. Prove: $\qt{ABD}\cong\qt{ACD}$.}{\qhead
+1.\ \qs{AB}\cong\qs{AC} & Given (S)\\
+2.\ \qs{AD}\text{ bisects }\angle BAC & Given\\
+3.\ \angle BAD\cong\angle CAD & Definition of bisect (A)\\
+4.\ \qs{AD}\cong\qs{AD} & Reflexive property (S)\\
+5.\ \qt{ABD}\cong\qt{ACD} & SAS}{\qiso{\path[qt1](A)--(B);\path[qt1](A)--(C);\qarc[1]{B}{A}{D}\qgeo{D}{A}{C}\draw[orange]($(A)+(\qS:.4)$)arc[start angle=\qS,delta angle=\qD,radius=.4];}}
+\exfig{Given: $\qs{AB}\cong\qs{AC}$, $\qs{AD}\perp\qs{BC}$. Prove: $\qt{ABD}\cong\qt{ACD}$.}{\qhead
+1.\ \qs{AD}\perp\qs{BC} & Given\\
+2.\ \angle ADB,\ \angle ADC\text{ are }90^\circ & Definition of perpendicular\\
+3.\ \qs{AB}\cong\qs{AC} & Given (H)\\
+4.\ \qs{AD}\cong\qs{AD} & Reflexive property (L)\\
+5.\ \qt{ABD}\cong\qt{ACD} & HL}{\qiso{\path[qt1](A)--(B);\path[qt1](A)--(C);\qright{A}{D}{C}}}
+
+\story{vol3/11-067}{Volume 3, entry 67}
+\begin{practice}
+\pr{In $\qt{PQR}$, which angle is included between $\qs{PQ}$ and $\qs{QR}$?}{$\angle Q$}
+\pr{$\qs{AB}\cong\qs{DE}$, $\angle B\cong\angle E$, $\qs{BC}\cong\qs{EF}$. Name the test.}{SAS}
+\pr{$\qs{AB}\cong\qs{DE}$, $\angle A\cong\angle D$, $\qs{BC}\cong\qs{EF}$. Are the triangles always congruent?}{No; this is SSA.}
+\pr{$\angle A$ and $\angle D$ are right angles, $\qs{BC}\cong\qs{EF}$, $\qs{AB}\cong\qs{DE}$. Name the test.}{HL}
+\pr{Can HL be used for triangles with no right angle?}{No}
+\pr{Two right triangles each have hypotenuse 10 and one leg 6. Are they congruent? Find the other leg.}{Yes, by HL; 8}
+\pr{Two right triangles each have hypotenuse 25 and one leg 7. Find the other leg.}{24}
+\pr{Two right triangles each have a leg of 9. The hypotenuses are $4x-1$ and $2x+7$. Find $x$ so that they are congruent.}{$x=4$}
+\pr{$\qt{ABC}$ and $\qt{DEF}$: $AB=DE=6$, $AC=DF=8$, $\qm A=(5x)^\circ$, $\qm D=(3x+24)^\circ$. Find $x$ so that they are congruent by SAS.}{$x=12$}
+\pr{Given: $\qs{PQ}\cong\qs{PS}$, $\qs{PR}$ bisects $\angle QPS$. Prove: $\qt{PQR}\cong\qt{PSR}$.}{(1)~$\qs{PQ}\cong\qs{PS}$ (Given) (2)~$\qs{PR}$ bisects $\angle QPS$ (Given) (3)~$\angle QPR\cong\angle SPR$ (Definition of bisect) (4)~$\qs{PR}\cong\qs{PR}$ (Reflexive) (5)~$\qt{PQR}\cong\qt{PSR}$ (SAS)}
+\pr{Given: $M$ is the midpoint of $\qs{XY}$, $\qs{ZM}\perp\qs{XY}$. Prove: $\qt{XMZ}\cong\qt{YMZ}$.}{(1)~$M$ is the midpoint of $\qs{XY}$, $\qs{ZM}\perp\qs{XY}$ (Given) (2)~$\qs{XM}\cong\qs{YM}$ (Definition of midpoint) (3)~$\angle XMZ\cong\angle YMZ$ (Right angles are congruent) (4)~$\qs{ZM}\cong\qs{ZM}$ (Reflexive) (5)~$\qt{XMZ}\cong\qt{YMZ}$ (SAS)}
+\pr{Given: $\angle B$ and $\angle D$ are right angles, $\qs{AB}\cong\qs{CD}$. $\qs{AC}$ is a side of both $\qt{ABC}$ and $\qt{CDA}$. Prove: $\qt{ABC}\cong\qt{CDA}$.}{(1)~$\angle B$, $\angle D$ are right angles (Given) (2)~$\qs{AC}\cong\qs{CA}$ (Reflexive, hypotenuse) (3)~$\qs{AB}\cong\qs{CD}$ (Given, leg) (4)~$\qt{ABC}\cong\qt{CDA}$ (HL)}
+\end{practice}
+\qend

@@ -1,0 +1,95 @@
+\topic{4.2}{Remainder and Factor Theorems}
+
+\begin{definitions}
+\defn{Polynomial}{``A sum of algebraic terms having variables, coefficients, exponents, and/or constants.'' The powers are whole numbers, as in $x^3-4x+6$.}{Archimedes Standards}
+\defn{$f(x)$ notation}{A name for an expression in $x$. $f(2)$ means its value when $x=2$.}{}
+\defn{Remainder theorem}{``If a polynomial $f(x)$ is divided by $x-c$, the remainder is $f(c)$.''}{Archimedes Standards}
+\defn{Factor theorem}{``A theorem that states that a polynomial $f(x)$ has a factor $x-c$ if and only if $f(c)=0$.''}{Archimedes Standards}
+\end{definitions}
+
+\key{Put the divisor equal to 0 and solve. Put that value of $x$ into $f(x)$. The result is the remainder. If it is 0, the divisor is a factor.}
+
+\skill{Find a remainder}
+\ex{Find the remainder when $f(x)=x^3+2x^2-5x+1$ is divided by $x-2$.}{
+x-2=0,\quad x=2 & Put the divisor equal to 0.\\
+f(2)=2^3+2(2)^2-5(2)+1 & Put 2 for every $x$.\\
+=8+8-10+1=7 & The remainder is 7.}
+\ex{Find the remainder when $f(x)=x^3-4x+6$ is divided by $x+1$.}{
+x+1=0,\quad x=-1 & The sign changes: use $-1$, not 1.\\
+f(-1)=(-1)^3-4(-1)+6 & Keep the negative number in brackets.\\
+=-1+4+6=9 & }
+\ex{Find the remainder when $f(x)=4x^3-2x^2+6x-5$ is divided by $2x-1$.}{
+2x-1=0,\quad x=\tfrac12 & \\
+\rule[-12pt]{0pt}{30pt}f\left(\tfrac12\right)=\dfrac48-\dfrac24+\dfrac62-5 & $4\times\frac18$, \; $2\times\frac14$, \; $6\times\frac12$\\
+=-2 & A remainder can be negative.}
+
+\skill{Find an unknown number}
+\ex{$x^3+kx^2-4x+3$ leaves remainder 5 when divided by $x-1$. Find $k$.}{
+1+k-4+3=5 & Write $f(1)=5$.\\
+k=5 & }
+\ex{$x-3$ is a factor of $x^3-kx-6$. Find $k$.}{
+27-3k-6=0 & A factor leaves remainder 0, so $f(3)=0$.\\
+k=7 & }
+\ex{(WAEC style) $x-1$ and $x+2$ are factors of $x^3+ax^2+bx-6$. Find $a$ and $b$.}{
+1+a+b-6=0 & $f(1)=0$, so $a+b=5$.\\
+-8+4a-2b-6=0 & $f(-2)=0$, so $2a-b=7$.\\
+3a=12,\quad a=4 & Add the two equations.\\
+b=1 & From $a+b=5$}
+
+\skill{Divide and factorise}
+\ex{Show that $x-3$ is a factor of $x^3-2x^2-5x+6$.}{
+f(3)=27-18-15+6 & Put $x=3$.\\
+=0 & The remainder is 0, so $x-3$ is a factor.}
+\exfig{Divide $x^3-2x^2-5x+6$ by $x-3$.}{
+x^3\div x=x^2 & Divide the first terms.\\
+x^2(x-3)=x^3-3x^2 & Multiply, then subtract. $x^2$ is left.\\
+x^2\div x=x & Bring down $-5x$. Repeat.\\
+-2x\div x=-2 & Repeat again.\\
+x^2+x-2 & The remainder is 0.}{$\renewcommand{\arraystretch}{1.15}\begin{array}{r@{\;}r@{\;}r@{\;}r@{\;}r}&&x^2&+\,x&-\,2\\\cline{2-5}x-3\;\big)&x^3&-\,2x^2&-\,5x&+\,6\\&x^3&-\,3x^2&&\\\cline{2-3}&&x^2&-\,5x&\\&&x^2&-\,3x&\\\cline{3-4}&&&-\,2x&+\,6\\&&&-\,2x&+\,6\\\cline{4-5}&&&&0\end{array}$}
+\exfig{Factorise $x^3-2x^2-5x+6$ and solve $x^3-2x^2-5x+6=0$.}{
+(x-3)(x^2+x-2) & From the last example\\
+=(x-3)(x-1)(x+2) & Factorise the quadratic.\\
+x=3,\;1\text{ or }{-}2 & Each bracket can be 0. The graph crosses the $x$-axis there.}{\begin{tikzpicture}\begin{axis}[ctc,width=5.6cm,height=4.9cm,xmin=-3.2,xmax=4.4,ymin=-9,ymax=11,xtick={-3,...,4},ytick={-8,-4,4,8}]
+\addplot[domain=-2.7:3.7]{x^3-2*x^2-5*x+6};\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates{(-2,0)(1,0)(3,0)};\end{axis}\end{tikzpicture}}
+\key{To find a first factor, try the numbers that divide the last term: $\pm1,\pm2,\pm3,\ldots$ Stop when $f(c)=0$.}
+\ex{Factorise $x^3-3x^2-6x+8$.}{
+f(1)=1-3-6+8=0 & Try 1 first. $x-1$ is a factor.\\
+(x-1)(x^2-2x-8) & Divide by $x-1$.\\
+=(x-1)(x-4)(x+2) & }
+\ex{(NECO style) Solve $2x^3+3x^2-11x-6=0$.}{
+f(2)=16+12-22-6=0 & 1 and $-1$ do not work. $x-2$ is a factor.\\
+(x-2)(2x^2+7x+3)=0 & Divide by $x-2$.\\
+(x-2)(2x+1)(x+3)=0 & \\
+x=2,\;-\tfrac12\text{ or }{-}3 & }
+\ex{(JAMB style) Find the quotient and the remainder when $2x^3-x^2+4$ is divided by $x-1$.}{
+2x^3-x^2+0x+4 & Write $0x$ for the missing term.\\
+(x-1)(2x^2+x+1)+5 & Quotient $2x^2+x+1$, remainder 5\\
+f(1)=2-1+4=5 & The remainder theorem agrees.}
+\ex{Find the remainder when $f(x)=x^3+1$ is divided by $(x-1)(x+2)$.}{
+f(x)=(x-1)(x+2)Q+ax+b & The divisor is quadratic, so the remainder is $ax+b$.\\
+a+b=2 & $x=1$ makes the first part 0. $f(1)=2$\\
+-2a+b=-7 & $f(-2)=-8+1=-7$\\
+a=3,\quad b=-1 & The remainder is $3x-1$.}
+
+\world{Shenzhen, China}{package}{A factory makes boxes in many sizes. The volume is $x^3+6x^2+11x+6$ cm$^3$ and the height is $(x+1)$ cm. Find the length and the width in terms of $x$. Find the volume when $x=10$.}{Divide by $x+1$: $x^2+5x+6=(x+2)(x+3)$. The length is $(x+3)$ cm and the width is $(x+2)$ cm. When $x=10$: $11\times 12\times 13=1{,}716$ cm$^3$.}
+\story{vol3/01-005}{Volume 3, entry 5}
+
+\begin{practice}
+\pr{$f(x)=x^3-2x+5$. Find $f(-2)$.}{1}
+\pr{Find the remainder when $x^3-3x^2+4x-7$ is divided by $x-3$.}{5}
+\pr{Find the remainder when $2x^3+x^2-5$ is divided by $x+2$.}{$-17$}
+\pr{Find the remainder when $6x^2-x+4$ is divided by $3x-2$.}{6}
+\pr{Is $x+3$ a factor of $x^3+2x^2-5x-6$?}{Yes: $f(-3)=0$}
+\pr{Is $x-2$ a factor of $x^3+x-8$?}{No: $f(2)=2$}
+\pr{$x-2$ is a factor of $x^3+kx-10$. Find $k$.}{$k=1$}
+\pr{$x^3-x^2+kx+4$ leaves remainder 10 when divided by $x-2$. Find $k$.}{$k=1$}
+\pr{Divide $x^3+4x^2+x-6$ by $x-1$.}{$x^2+5x+6$}
+\pr{Factorise $x^3+2x^2-5x-6$.}{$(x+3)(x+1)(x-2)$}
+\pr{Factorise $x^3-x^2-4x+4$.}{$(x-1)(x-2)(x+2)$}
+\pr{Solve $x^3-6x^2+5x+12=0$.}{$x=-1$, $3$ or $4$}
+\pr{(WAEC style) $x-1$ and $x-2$ are factors of $x^3+ax^2+bx-4$. Find $a$ and $b$.}{$a=-5$, $b=8$}
+\pr{Use Problem 13. Factorise the expression completely.}{$(x-1)(x-2)^2$}
+\pr{(NECO style) Solve $2x^3-3x^2-3x+2=0$.}{$x=-1$, $2$ or $\frac12$}
+\pr{(JAMB style) $x^2+px+6$ has the same remainder when divided by $x-1$ as when divided by $x-4$. Find $p$.}{$p=-5$}
+\pr{Find the remainder when $x^3-2$ is divided by $(x-1)(x-2)$.}{$7x-8$}
+\end{practice}

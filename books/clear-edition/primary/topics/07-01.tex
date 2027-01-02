@@ -1,0 +1,82 @@
+\chap{7}{Percent}
+\topic{7.1}{What Percent Means; Fractions, Decimals and Percents}
+% picture helpers for this part of the book
+\providecommand{\fl}{\lineskiplimit=2pt\lineskip=4pt\relax}
+\providecommand{\ffsq}[2][.22]{\begin{tikzpicture}[x=#1cm,y=#1cm,baseline=(current bounding box.center)]\pgfmathtruncatemacro{\q}{div(#2,10)}\pgfmathtruncatemacro{\r}{mod(#2,10)}\ifnum\q>0\fill[sun] (0,0) rectangle (\q,10);\fi\ifnum\r>0\fill[sun] (\q,10) rectangle ({\q+1},{10-\r});\fi\draw[navy!50,very thin,step=1] (0,0) grid (10,10);\foreach \i in {0,...,10}\draw[navy,thin] (\i,0)--(\i,10);\draw[navy,thick] (0,0) rectangle (10,10);\end{tikzpicture}}
+
+\cpa{Draw a big square of 100 small squares on squared paper. Color 35 of them. How many out of 100 did you color?}{\ffsq[.3]{35}\par\vspace{4pt}35 out of 100}{{\Large 35\%}\par\vspace{7pt}$=\dfrac{35}{100}$\par\vspace{7pt}$=0.35$}
+
+\begin{definitions}
+\defn{Percent}{Out of 100. The sign is \%. ``A part of a hundred (\%).''}{Archimedes Standards}
+\plain{100\% is the whole. 50\% is a half.}
+\end{definitions}
+
+\key{Percent means out of 100: write it over 100. To change a fraction or a decimal to a percent, multiply by 100.}
+
+\skill{Out of 100}
+\exfig{What percent is shaded?}{
+\text{4 full columns} & 40 squares\\
+\text{and 7 squares} & 47 squares in all\\
+47\% & 47 out of 100}{\ffsq[.27]{47}}
+\exfig{What percent is \emph{not} shaded?}{
+\text{80 squares shaded} & 8 full columns\\
+100-80=20 & The whole is 100\%.\\
+20\% & }{\ffsq[.27]{80}}
+
+\skill{Percent to decimal and fraction}
+\ex{Write 72\% as a decimal.}{
+\frac{72}{100}=0.72 & Percent means out of 100. Divide by 100.}
+\ex{Write 5\% as a decimal.}{
+\frac{5}{100}=0.05 & 5 hundredths. The 0 holds the tenths place.}
+\exfig{Write 25\% as a fraction in its simplest form.}{
+\frac{25}{100} & Write it over 100.\\[10pt]
+=\frac{1}{4} & Divide top and bottom by 25.}{\ffsq[.25]{25}}
+\ex{Write 35\% as a fraction in its simplest form.}{
+\frac{35}{100}=\frac{7}{20} & Divide top and bottom by 5.}
+
+\skill{Decimal and fraction to percent}
+\ex{Write 0.08 as a percent.}{
+0.08\times 100=8 & Multiply by 100.\\
+0.08=8\% & 8 hundredths are 8 out of 100.}
+\exfig{\fl Write $\dfrac{3}{5}$ as a percent.}{
+100\div 5=20 & One fifth of 100\% is 20\%.\\
+3\times 20=60 & Take 3 fifths.\\[6pt]
+\frac{3}{5}=60\% & }{\begin{tikzpicture}[font=\footnotesize]\fill[sun] (0,0) rectangle (3,.5);\draw[navy,thick] (0,0) rectangle (5,.5);\foreach \i in {1,...,4}\draw[navy] (\i,0)--(\i,.5);\foreach \i/\t in {0/0,1/20,2/40,3/60,4/80,5/100}\node[below] at (\i,0) {\t\%};\end{tikzpicture}}
+\ex{\fl Write $\dfrac{3}{8}$ as a decimal and as a percent.}{
+3.000\div 8=0.375 & Divide the top by the bottom.\\
+0.375\times 100=37.5 & Then multiply by 100: 37.5\%}
+
+\skill{One number as a percent of another}
+\exfig{12 of the 40 pupils in a class are absent. What percent is that?}{
+\frac{12}{40}=\frac{3}{10} & Write a fraction and simplify.\\[10pt]
+\frac{3}{10}\times 100=30 & Multiply by 100.\\[6pt]
+30\% & }{\begin{tikzpicture}[font=\footnotesize]\fill[rose!70] (0,0) rectangle (1.5,.55);\draw[navy,thick] (0,0) rectangle (5,.55);\draw[navy] (1.5,0)--(1.5,.55);\node at (.75,.27) {12};\node[above] at (2.5,.55) {40 pupils};\node[below] at (0,0) {0\%};\node[below] at (1.5,0) {30\%};\node[below] at (5,0) {100\%};\end{tikzpicture}}
+
+\skill{Three names for one number}
+\exfig{\fl Write in order, smallest first: $\dfrac{3}{5}$, 0.58, 62\%.}{
+\frac{3}{5}=0.60 & Change them all to decimals.\\[6pt]
+62\%=0.62 & \\[6pt]
+0.58,\ \frac{3}{5},\ 62\% & $0.58<0.60<0.62$}{\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick] (0,0)--(5,0);\foreach \i/\f/\d/\p in {0/0/0/0,1.25/\dfrac{1}{4}/0.25/25,2.5/\dfrac{1}{2}/0.5/50,3.75/\dfrac{3}{4}/0.75/75,5/1/1/100}{\draw[navy,thick] (\i,.1)--(\i,-.1);\node at (\i,.5) {$\f$};\node at (\i,-.35) {\d};\node at (\i,-.8) {\p\%};}\end{tikzpicture}}
+
+\sayit{Percent means out of a hundred.}
+\words{percent = per cent (UK, Nigeria, India).}
+\world{Cape Town, South Africa}{whale}{In one week a boat goes out 25 times to look for whales. The people see whales on 21 of the trips. On what percent of the trips do they see whales?}{\fl $\dfrac{21}{25}=\dfrac{84}{100}=84\%$}
+\helper{The usual mistakes are $0.5=5\%$ and $0.07=0.7\%$. Go back to the hundred square: 0.5 is 5 full columns, so it is 50 squares.}
+
+\begin{practice}
+\pr{\fl What percent is shaded?\par\vspace{6pt}\ffsq[.25]{63}}{63\%}
+\pr{\fl What percent is shaded?\par\vspace{6pt}\fbar[5]{7}{10}}{70\%}
+\pr{\fl What percent is shaded?\par\vspace{6pt}\fpie[.8]{3}{4}}{75\%}
+\pr{Write 45\% as a fraction in its simplest form.}{$\frac{9}{20}$}
+\pr{Write 9\% as a decimal.}{0.09}
+\pr{Write 65\% as a decimal.}{0.65}
+\pr{Write 0.6 as a percent.}{60\%}
+\pr{Write 0.07 as a percent.}{7\%}
+\pr{\fl Write $\dfrac{1}{2}$ as a percent.}{50\%}
+\pr{\fl Write $\dfrac{7}{20}$ as a percent.}{35\%}
+\pr{\fl Write $\dfrac{5}{8}$ as a decimal and as a percent.}{0.625, 62.5\%}
+\pr{Musa scores 18 out of 50. Write this as a percent.}{36\%}
+\pr{Write 150 g as a percent of 1 kg. (1 kg = 1,000 g)}{15\%}
+\pr{\fl Write in order, smallest first: $\dfrac{2}{5}$, 0.38, 45\%.}{0.38, $\frac{2}{5}$, 45\%}
+\pr{Ada scores 34 out of 40. Bola scores 42 out of 50. Who has the higher percent?}{Ada (85\%; Bola 84\%)}
+\end{practice}

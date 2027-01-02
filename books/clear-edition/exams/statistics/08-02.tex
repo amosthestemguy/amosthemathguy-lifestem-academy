@@ -1,0 +1,82 @@
+\input{exams/statistics/stat}
+\topic{8.2}{t-Distributions and Confidence Interval for a Mean}
+
+\begin{definitions}
+\defn{Standard error of the mean}{$SE=\dfrac{s}{\sqrt n}$. We use $s$, because $\sigma$ is not known.}{}
+\defn{$t$-distribution}{A symmetric curve with center 0 and more area in the tails than the normal curve. It has degrees of freedom.}{}
+\defn{Degrees of freedom}{For one sample: $df=n-1$. With more degrees of freedom, $t$ gets closer to $z$.}{}
+\defn{One-sample $t$-interval}{$\xb\pm t^*\dfrac{s}{\sqrt n}$}{}
+\end{definitions}
+
+\key{Proportions use $z$. Means use $t$. \textbf{Sample data condition}: the population is approximately normal, or $n\ge 30$, or (if $n<30$) the sample has no strong skewness and no outliers.}
+
+\plan{one-sample $t$-interval for a population mean $\mu$}{\textbf{Random}: a random sample. \textbf{10\%}: $n\le 0.10N$. \textbf{Sample data}: see the key idea; for $n<30$, draw a graph}{$\xb\pm t^*\dfrac{s}{\sqrt n}$ with $df=n-1$}{We are C\% confident that the interval from \_\_ to \_\_ captures the true mean \_\_ of all \_\_.}
+
+\skill{The t-distribution}
+\extfig{Compare the normal curve with the $t$-curve for $df=2$.}{
+Both are symmetric with center 0. & \\
+The $t$-curve is lower at the center and has more area in the tails. & $s$ varies from sample to sample, so there is more uncertainty.}{\begin{tikzpicture}\draw[side](-.1,0)--(4.90,0);\draw[side](0.000,0.05)--(0.000,-0.05) node[below=1pt,font=\scriptsize,black]{$-4$};\draw[side](1.200,0.05)--(1.200,-0.05) node[below=1pt,font=\scriptsize,black]{$-2$};\draw[side](2.400,0.05)--(2.400,-0.05) node[below=1pt,font=\scriptsize,black]{$0$};\draw[side](3.600,0.05)--(3.600,-0.05) node[below=1pt,font=\scriptsize,black]{$2$};\draw[side](4.800,0.05)--(4.800,-0.05) node[below=1pt,font=\scriptsize,black]{$4$};\draw[navy,thick] plot coordinates{(0.000,0.001)(0.060,0.001)(0.120,0.001)(0.180,0.002)(0.240,0.003)(0.300,0.004)(0.360,0.006)(0.420,0.009)(0.480,0.012)(0.540,0.016)(0.600,0.022)(0.660,0.030)(0.720,0.040)(0.780,0.052)(0.840,0.068)(0.900,0.088)(0.960,0.112)(1.020,0.142)(1.080,0.178)(1.140,0.221)(1.200,0.271)(1.260,0.329)(1.320,0.396)(1.380,0.471)(1.440,0.556)(1.500,0.649)(1.560,0.751)(1.620,0.859)(1.680,0.974)(1.740,1.092)(1.800,1.213)(1.860,1.334)(1.920,1.452)(1.980,1.565)(2.040,1.671)(2.100,1.765)(2.160,1.846)(2.220,1.912)(2.280,1.960)(2.340,1.990)(2.400,2.000)(2.460,1.990)(2.520,1.960)(2.580,1.912)(2.640,1.846)(2.700,1.765)(2.760,1.671)(2.820,1.565)(2.880,1.452)(2.940,1.334)(3.000,1.213)(3.060,1.092)(3.120,0.974)(3.180,0.859)(3.240,0.751)(3.300,0.649)(3.360,0.556)(3.420,0.471)(3.480,0.396)(3.540,0.329)(3.600,0.271)(3.660,0.221)(3.720,0.178)(3.780,0.142)(3.840,0.112)(3.900,0.088)(3.960,0.068)(4.020,0.052)(4.080,0.040)(4.140,0.030)(4.200,0.022)(4.260,0.016)(4.320,0.012)(4.380,0.009)(4.440,0.006)(4.500,0.004)(4.560,0.003)(4.620,0.002)(4.680,0.001)(4.740,0.001)(4.800,0.001)};\node[font=\scriptsize,navy] at (3.0,1.65) {$z$};\draw[orange,thick] plot coordinates{(0.000,0.066)(0.060,0.070)(0.120,0.075)(0.180,0.081)(0.240,0.087)(0.300,0.093)(0.360,0.100)(0.420,0.108)(0.480,0.117)(0.540,0.127)(0.600,0.137)(0.660,0.149)(0.720,0.162)(0.780,0.177)(0.840,0.193)(0.900,0.212)(0.960,0.232)(1.020,0.255)(1.080,0.280)(1.140,0.309)(1.200,0.341)(1.260,0.377)(1.320,0.418)(1.380,0.464)(1.440,0.515)(1.500,0.572)(1.560,0.636)(1.620,0.707)(1.680,0.786)(1.740,0.872)(1.800,0.965)(1.860,1.064)(1.920,1.169)(1.980,1.276)(2.040,1.383)(2.100,1.485)(2.160,1.579)(2.220,1.659)(2.280,1.721)(2.340,1.759)(2.400,1.772)(2.460,1.759)(2.520,1.721)(2.580,1.659)(2.640,1.579)(2.700,1.485)(2.760,1.383)(2.820,1.276)(2.880,1.169)(2.940,1.064)(3.000,0.965)(3.060,0.872)(3.120,0.786)(3.180,0.707)(3.240,0.636)(3.300,0.572)(3.360,0.515)(3.420,0.464)(3.480,0.418)(3.540,0.377)(3.600,0.341)(3.660,0.309)(3.720,0.280)(3.780,0.255)(3.840,0.232)(3.900,0.212)(3.960,0.193)(4.020,0.177)(4.080,0.162)(4.140,0.149)(4.200,0.137)(4.260,0.127)(4.320,0.117)(4.380,0.108)(4.440,0.100)(4.500,0.093)(4.560,0.087)(4.620,0.081)(4.680,0.075)(4.740,0.070)(4.800,0.066)};\node[font=\scriptsize,orange] at (4.1,.62) {$t$, $df=2$};\end{tikzpicture}}
+\extfig{Find $t^*$ for 95\% confidence and $n=12$.}{
+$df=12-1=11$ & \\
+Area in the right tail: 0.025 & 5\% outside, half on each side\\
+$t^*=2.201$ & Row 11, column .025}{{\footnotesize\begin{tabular}{|c|c|c|c|}\hline\rowcolor{tint}$df$&.05&.025&.01\\\hline 10&1.812&2.228&2.764\\\hline 11&1.796&\textbf{2.201}&2.718\\\hline 12&1.782&2.179&2.681\\\hline\end{tabular}}}
+\ext{For 95\% confidence, $t^*$ is 2.571 for $df=5$, 2.042 for $df=30$, and 1.962 for $df=1000$. What do you see?}{
+$t^*$ gets closer to $z^*=1.96$. & A larger sample gives a better $s$.}
+
+\skill{Check the sample data condition}
+\extfig{Is the condition met? (a)~$n=45$, skewed sample. (b)~$n=14$, the dotplot shown. (c)~$n=14$, one outlier.}{
+(a) Yes, because $45\ge 30$. & The central limit theorem\\
+(b) Yes & No strong skewness and no outliers\\
+(c) No & An outlier in a small sample changes $\xb$ and $s$ too much.}{\begin{tikzpicture}\draw[side](-.1,0)--(4.70,0);\draw[side](0.000,0.05)--(0.000,-0.05) node[below=1pt,font=\scriptsize,black]{$2$};\draw[side](0.920,0.05)--(0.920,-0.05) node[below=1pt,font=\scriptsize,black]{$4$};\draw[side](1.840,0.05)--(1.840,-0.05) node[below=1pt,font=\scriptsize,black]{$6$};\draw[side](2.760,0.05)--(2.760,-0.05) node[below=1pt,font=\scriptsize,black]{$8$};\draw[side](3.680,0.05)--(3.680,-0.05) node[below=1pt,font=\scriptsize,black]{$10$};\draw[side](4.600,0.05)--(4.600,-0.05) node[below=1pt,font=\scriptsize,black]{$12$};\node[font=\scriptsize,below] at (2.3,-0.42) {(b)};\fill[navy](0.920,0.115) circle(0.085);\fill[navy](1.380,0.115) circle(0.085);\fill[navy](1.380,0.298) circle(0.085);\fill[navy](1.840,0.115) circle(0.085);\fill[navy](1.840,0.298) circle(0.085);\fill[navy](1.840,0.480) circle(0.085);\fill[navy](2.300,0.115) circle(0.085);\fill[navy](2.300,0.298) circle(0.085);\fill[navy](2.300,0.480) circle(0.085);\fill[navy](2.300,0.663) circle(0.085);\fill[navy](2.760,0.115) circle(0.085);\fill[navy](2.760,0.298) circle(0.085);\fill[navy](3.220,0.115) circle(0.085);\fill[navy](3.680,0.115) circle(0.085);\end{tikzpicture}}
+
+\skill{Each step alone}
+\ext{A random sample of 36 of the 2,000 nurses in a county sleeps a mean of 7.2 hours with standard deviation 1.5 hours. Name the method and check the conditions for a 95\% interval.}{
+One-sample $t$-interval for $\mu$, the mean number of hours of sleep of all nurses in the county & Mean, one sample, $\sigma$ not known\\
+Random sample; $36\le 200$; $36\ge 30$ & Three conditions with numbers}
+\ext{Calculate and conclude.}{
+$df=35$, \; $t^*\approx 2.030$ & \\
+$7.2\pm 2.030\cdot\frac{1.5}{\sqrt{36}}=7.2\pm 0.51$ & $SE=0.25$\\
+$(6.69,\ 7.71)$ & \\
+We are 95\% confident that the interval from 6.69 to 7.71 hours captures the true mean number of hours of sleep of all nurses in the county. & Level, interval with unit, parameter}
+
+\skill{A full answer with data}
+\extfig{A random sample of 10 of the 300 buses in a city has these numbers of seats in use: 48, 52, 45, 60, 55, 50, 47, 58, 53, 52. Make a 90\% interval for the mean of all the buses.}{
+$n=10<30$ & Draw a graph of the data.\\
+No strong skewness, no outliers & Say what you see.}{\begin{tikzpicture}\draw[side](-.1,0)--(4.70,0);\draw[side](0.000,0.05)--(0.000,-0.05) node[below=1pt,font=\scriptsize,black]{$44$};\draw[side](1.022,0.05)--(1.022,-0.05) node[below=1pt,font=\scriptsize,black]{$48$};\draw[side](2.044,0.05)--(2.044,-0.05) node[below=1pt,font=\scriptsize,black]{$52$};\draw[side](3.067,0.05)--(3.067,-0.05) node[below=1pt,font=\scriptsize,black]{$56$};\draw[side](4.089,0.05)--(4.089,-0.05) node[below=1pt,font=\scriptsize,black]{$60$};\node[font=\scriptsize,below] at (2.3,-0.42) {Seats in use};\fill[navy](0.256,0.115) circle(0.085);\fill[navy](0.767,0.115) circle(0.085);\fill[navy](1.022,0.115) circle(0.085);\fill[navy](1.533,0.115) circle(0.085);\fill[navy](2.044,0.115) circle(0.085);\fill[navy](2.044,0.298) circle(0.085);\fill[navy](2.300,0.115) circle(0.085);\fill[navy](2.811,0.115) circle(0.085);\fill[navy](3.578,0.115) circle(0.085);\fill[navy](4.089,0.115) circle(0.085);\end{tikzpicture}}
+\four{One-sample $t$-interval for $\mu$, the mean number of seats in use on all 300 buses.}{Random: a random sample of 10 buses. 10\%: $10\le 0.10(300)=30$. Sample data: $n<30$, but the dotplot shows no strong skewness and no outliers.}{$\xb=52.0$, $s\approx 4.761$, $df=9$, $t^*=1.833$. \; $52.0\pm 1.833\cdot\frac{4.761}{\sqrt{10}}=52.0\pm 2.76$, or $(49.24,\ 54.76)$.}{We are 90\% confident that the interval from 49.24 to 54.76 captures the true mean number of seats in use on all the buses in the city.}
+\scoring{4}{\pt{1}{names the interval and defines $\mu$}\pt{1}{checks random and 10\%, and shows a graph with a comment on skewness and outliers}\pt{1}{correct interval with work}\pt{1}{interprets with the level, the mean, and the population}}
+
+\skill{Use the interval}
+\ext{The city says that the mean is 55. What does the interval in Example 7 show?}{
+55 is outside the interval, so 55 is not a likely value. & All the values are less than 55. There is convincing evidence (at the 90\% level) that the mean is less than 55.}
+\ext{A headline says ``90\% of the city's buses have from 49 to 55 seats in use.'' What is wrong?}{
+The interval is about the \textbf{mean} of all the buses, not about single buses. & Many buses may be outside the interval.}
+\ext{Which changes make the interval for a mean narrower: larger $n$, larger $s$, higher level?}{
+Only a larger $n$ & It makes $\frac{s}{\sqrt n}$ and $t^*$ smaller. Larger $s$ and a higher level make the interval wider.}
+
+\calc{$t^*$: \ky{2nd} \ky{VARS}, \ky{4:invT(}, then \ky{invT(0.975,11)}: area to the left, $df$. Interval: \ky{STAT}, \ky{TESTS}, \ky{8:TInterval}. Choose \ky{Stats} for $\xb$, $s$, $n$, or \ky{Data} for a list in \ky{L1}.}
+\world{Sea turtles, Costa Rica}{turtle}{A random sample of 40 of the thousands of turtles on a beach has a mean shell length of 31.4 cm with standard deviation 6.2 cm. Find a 95\% interval for the mean shell length of all the turtles.}{One-sample $t$-interval. Random; 40 is less than 10\% of thousands; $40\ge 30$. $df=39$, $t^*\approx 2.023$. $31.4\pm 2.023\cdot\frac{6.2}{\sqrt{40}}$ gives $(29.4,\ 33.4)$. We are 95\% confident that this interval captures the true mean shell length, in cm, of all the turtles on the beach.}
+\storynote{William Gosset worked for a company in Dublin and had to use very small samples. In 1908 he published the $t$-distribution. The company did not let its workers use their own names, so he signed the paper ``Student''.}{Scientists who can test only a few animals or patients use Student's $t$ every day.}
+
+\begin{practice}
+\pr{$s=12$ and $n=36$. Find the standard error of $\xb$.}{2}
+\pr{$n=20$. Find $df$ and $t^*$ for 95\% confidence.}{19; 2.093}
+\pr{$n=8$. Find $t^*$ for 90\% confidence.}{$df=7$; 1.895}
+\pr{$\xb=50$, $s=8$, $n=16$. Find a 95\% interval for $\mu$.}{$(45.74,\ 54.26)$}
+\pr{$\xb=120$, $s=18$, $n=36$. Find a 90\% interval for $\mu$.}{$(114.9,\ 125.1)$}
+\pr{$\xb=4.6$, $s=0.9$, $n=25$. Find a 99\% interval for $\mu$.}{$(4.10,\ 5.10)$}
+\pr{$n=12$ and the sample has a clear outlier. May we use the $t$-interval?}{No. The sample data condition is not met.}
+\pr{$n=70$ and the sample is skewed. May we use the $t$-interval (random sample, large population)?}{Yes. $70\ge 30$}
+\pr{A 95\% interval for $\mu$ is $(18.2,\ 21.8)$. Find $\xb$ and the margin of error.}{20; 1.8}
+\pr{In problem 9, is 22 a likely value for $\mu$?}{No. It is outside the interval.}
+\pr{Why do we use $t$ and not $z$ for a mean?}{We do not know $\sigma$. We use $s$, which varies from sample to sample.}
+\pr{A random sample of 25 homes uses a mean of 14 units of power with standard deviation 5. What is the 95\% interval for the mean of all the homes, if the conditions are met? \opts{$14\pm 2.064\cdot\frac{5}{25}$}{$14\pm 1.960\cdot\frac{5}{\sqrt{25}}$}{$14\pm 1.711\cdot\frac{5}{\sqrt{25}}$}{$14\pm 2.064\cdot\frac{5}{\sqrt{25}}$}}{D. $df=24$, right tail 0.025}
+\pr{Which statement about $t$-distributions is true? \optsl{They are skewed right.}{They do not depend on the sample size.}{They have more area in the tails than the standard normal curve.}{They have less area in the tails than the standard normal curve.}}{C. They get closer to normal as $df$ grows.}
+\pr{A 95\% interval for the mean age of all members of a club is $(34.1,\ 38.7)$. Which is the correct interpretation? \optsl{We are 95\% confident that the interval from 34.1 to 38.7 captures the true mean age of all members.}{95\% of the members are from 34.1 to 38.7 years old.}{The mean age of 95\% of samples is from 34.1 to 38.7.}{There is a 95\% probability that a member is from 34.1 to 38.7 years old.}}{A. The interval is about the population mean.}
+\pr{For which sample is it \emph{not} right to use a one-sample $t$-interval? All the samples are random and less than 10\% of the population. \optsl{$n=15$, symmetric data with no outliers}{$n=15$, strongly skewed data}{$n=8$, from a normal population}{$n=50$, skewed data}}{B. small sample with strong skewness}
+\pr{A 90\% interval and a 99\% interval are made from the same sample. Which is true? \optsl{The 90\% interval is wider.}{The 99\% interval is wider.}{They have the same width.}{They have different centers.}}{B. $t^*$ is larger for 99\%.}
+\pr{A margin of error is 2.4 with $n=50$. About which sample size gives a margin of 1.2, with the same $s$ and level? \opts{200}{100}{71}{25}}{A. Half the margin needs about 4 times the sample.}
+\pr{For $n=18$, what is $df$ for a one-sample $t$-interval? \opts{18}{16}{19}{17}}{D. $n-1$}
+\pr{A 95\% interval for the mean mass of a kind of bird is $(41.3,\ 44.9)$ g. A book says that the mean is 46 g. What does the interval show? \optsl{The book is right, because 46 is close to 44.9.}{The interval must be wrong, because it does not include 46.}{There is convincing evidence that the mean is not 46 g.}{There is convincing evidence that the mean is 43.1 g.}}{C. 46 is not a likely value.}
+\pr{A random sample of 8 of the 200 days in a school year has these numbers of absent students: 22, 25, 19, 28, 24, 26, 21, 23. Make and interpret a 95\% interval for the mean number of absent students per day. Show the four steps.}{\textbf{1.}~One-sample $t$-interval for $\mu$, the mean number of absent students per day for all 200 days. \textbf{2.}~Random sample; $8\le 20$; $n<30$, but a dotplot shows no strong skewness and no outliers. \textbf{3.}~$\xb=23.5$, $s\approx 2.878$, $df=7$, $t^*=2.365$; $(21.09,\ 25.91)$. \textbf{4.}~We are 95\% confident that the interval from 21.09 to 25.91 captures the true mean number of absent students per day for the school year.}
+\end{practice}

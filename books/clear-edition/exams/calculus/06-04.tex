@@ -1,0 +1,71 @@
+\input{exams/calculus/tools}\topic{6.4}{Properties of the Definite Integral}
+
+\begin{definitions}
+\defn{Properties of the integral}{Rules that let you split, reverse and combine integrals without computing them.}{}
+\end{definitions}
+
+\key{$\dint_a^af=0\qquad\dint_b^af=-\dint_a^bf\qquad\dint_a^bf+\dint_b^cf=\dint_a^cf$\\[3pt] $\dint_a^bk\,f=k\dint_a^bf\qquad\dint_a^b(f\pm g)=\dint_a^bf\pm\dint_a^bg$\quad There is \textbf{no} rule for the integral of a product.}
+
+\skill{Split, reverse, combine}
+\ex{$\dint_1^5f(x)\,dx=8$ and $\dint_1^3f(x)\,dx=3$. Find $\dint_3^5f(x)\,dx$.\tall}{
+\dint_1^3f+\dint_3^5f=\dint_1^5f & Two neighbor intervals make the whole interval. \\
+3+\dint_3^5f=8,\quad\dint_3^5f=5 & }
+\ex{For the same $f$, find $\dint_5^1f(x)\,dx$ and $\dint_2^2f(x)\,dx$.\tall}{
+\dint_5^1f=-8 & Changing the order of the limits changes the sign. \\
+\dint_2^2f=0 & No width, no area}
+\ex{$\dint_0^4f(x)\,dx=6$\tall{} and $\dint_0^4g(x)\,dx=-2$. Find $\dint_0^4\big(3f(x)-5g(x)+2\big)dx$.}{
+3(6)-5(-2)+2\cdot4 & The constant 2 gives a rectangle: height 2, width 4. \\
+=36 & }
+\ex{$\dint_0^7f=10$, $\dint_0^3f=4$, $\dint_5^7f=1$. Find $\dint_3^5f$.\tall}{
+4+\dint_3^5f+1=10,\quad\dint_3^5f=5 & }
+
+\skill{Symmetry}
+\exfig{Find $\dint_{-2}^2x^3\,dx$\tall{}, and use $\dint_0^2x^2\,dx=\dfrac83$ to find $\dint_{-2}^2x^2\,dx$.}{
+\dint_{-2}^2x^3\,dx=0 & Odd function: the two areas cancel. \\
+\dint_{-2}^2x^2\,dx=2\cdot\fr83=\fr{16}3 & Even function: twice the right half}{\gr[xtick={-2,2}]{-2.6}{2.6}{-9}{9}{\under{0:2}{x^3}\under[orange]{-2:0}{x^3}\addplot{x^3};}}
+
+\skill{Moving the graph}
+\ex{$\dint_0^4f(x)\,dx=6$. Find $\dint_3^7f(x-3)\,dx$.\tall}{
+\dint_3^7f(x-3)\,dx=6 & The graph and the limits both move 3 to the right. The area stays the same.}
+\ex{$f$ is even and $\dint_0^5f(x)\,dx=9$. Find $\dint_{-5}^5\big(f(x)+x\big)dx$.\tall}{
+2\cdot9+0=18 & $x$ is odd: its integral from $-5$ to 5 is 0.}
+
+\skill{Graphs with breaks}
+\exfig{Find $\dint_0^5f(x)\,dx$ for $f(x)=\begin{cases}x&x<2\\4&x\ge2\end{cases}$\Tall}{
+\dint_0^2x\,dx+\dint_2^54\,dx & Split at the jump. \\
+2+12=14 & A triangle and a rectangle. One jump does not harm the integral.}{\gr{-.6}{5.6}{-.9}{5}{\under{0:2}{x}\under{2:5}{4}\addplot[domain=0:2]{x};\addplot[domain=2:5.6]{4};\holec{(2,2)}\dotc{(2,4)}}}
+
+\skill{Comparing}
+\ex{$2\le f(x)\le5$ on $[1,4]$. Between which numbers is $\dint_1^4f(x)\,dx$?\tall}{
+2\cdot3\le\dint_1^4f(x)\,dx\le5\cdot3 & Smallest and largest rectangle, width 3 \\
+\text{between 6 and 15} & }
+\ex{(Exam style) $\dint_{-1}^6f=12$, $\dint_6^4f=3$. Find $\dint_{-1}^42f(x)\,dx$.\tall}{
+\dint_4^6f=-3 & Reverse the limits first. \\
+\dint_{-1}^4f=12-(-3)=15 &  \\
+2\cdot15=30 & }
+\world{Night and day}{sun}{A solar roof makes 31 kilowatt-hours from 6 a.m.\ to 6 p.m., and 19 of them after noon. The house uses a steady 2 kilowatts. What is $\dint_6^{12}\big(P(t)-2\big)dt$?}{Before noon the roof makes $31-19=12$ kilowatt-hours. The house uses $2\cdot6=12$. The integral is 0: what was made was used.}
+\storynote{Joseph Fourier of France first wrote the limits at the bottom and the top of the integral sign, about 1820.}{Banks and power companies split long times into parts, and add the parts, with these rules.}
+
+\begin{practice}
+\pr{\nofigure Problems 1 to 6: $\dint_0^6f=9$, $\dint_0^2f=4$, $\dint_0^6g=-3$.\\ Find $\dint_2^6f$.}{$5$}
+\pr{\nofigure Find $\dint_6^0f$.}{$-9$}
+\pr{\nofigure Find $\dint_0^6(f+g)$.}{$6$}
+\pr{\nofigure Find $\dint_0^6(2f-g)$.}{$21$}
+\pr{\nofigure Find $\dint_0^6(g+4)$.}{$21$}
+\pr{\nofigure Find $\dint_6^2f+\dint_0^2f$.}{$-1$}
+\pr{Find $\dint_{-4}^4(x^5+3)\,dx$.}{$24$}
+\pr{$f$ is odd, $\dint_0^3f=7$. Find $\dint_{-3}^3f$ and $\dint_{-3}^0f$.}{0 and $-7$}
+\pr{$\dint_1^5f(x)\,dx=8$. Find $\dint_{-1}^3f(x+2)\,dx$.}{$8$}
+\pr{Find $\dint_0^6f(x)\,dx$\Tall{} for $f(x)=\begin{cases}2&x<4\\x-4&x\ge4\end{cases}$}{$10$}
+\pr{$1\le f(x)\le3$ on $[0,5]$. Between which numbers is $\dint_0^5f$?}{$5$ and 15}
+\pr{$\dint_2^8f=20$ and $\dint_2^5f=3\dint_5^8f$. Find $\dint_5^8f$.}{$5$}
+\pr{$\dint_0^3\big(f(x)+2x\big)dx=17$. Find $\dint_0^3f(x)\,dx$.}{$8$}
+\pr{$\dint_1^4f=5$ and $\dint_4^9f=-2$. Then $\dint_1^9f$ is \opts{$7$}{$-3$}{$3$}{$-10$}}{C}
+\pr{$\dint_0^3f=4$. Then $\dint_0^3\big(f(x)+1\big)dx$ is \opts{$5$}{$7$}{$12$}{$4$}}{B}
+\pr{$\dint_a^bf=6$ and $\dint_a^bg=2$. Which value cannot be found? \opts{$\dint_a^b5f(x)\,dx$}{$\dint_b^ag(x)\,dx$}{$\dint_a^b(f(x)-g(x))\,dx$}{$\dint_a^bf(x)g(x)\,dx$}}{D}
+\pr{$f$ is even, $\dint_{-6}^6f=20$, $\dint_0^2f=3$. Then $\dint_2^6f$ is \opts{$7$}{$14$}{$10$}{$17$}}{A}
+\pr{$\dint_{-\pi}^{\pi}(\sin x+2)\,dx$ is \opts{$2\pi$}{$0$}{$4 \pi$}{$4$}}{C}
+\pr{$\dint_5^2f=7$ and $\dint_2^9f=1$. Then $\dint_5^9f$ is \opts{$-6$}{$6$}{$-8$}{$8$}}{D}
+\pr{$\dint_0^4f(x)\,dx=10$. Then $\dint_{-2}^{2}f(x+2)\,dx$ is \opts{$10$}{$8$}{$20$}{$12$}}{A}
+\pr{$f(x)\ge g(x)$ on $[a,b]$. Then \opts{$\dint_a^bf>\dint_a^bg+1$}{$\dint_a^bf\ge\dint_a^bg$}{$\dint_a^bf\ge0$}{$f'(x)\ge g'(x)$}}{B}
+\end{practice}

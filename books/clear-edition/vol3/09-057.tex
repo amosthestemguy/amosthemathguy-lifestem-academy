@@ -1,0 +1,99 @@
+\input{vol3/geo-08-09}%
+\topic{57}{Prove Angle Pair Relationships}
+
+\begin{definitions}
+\defn{Theorem}{``A mathematical statement that has been proven to be true.''}{Archimedes Standards}
+\end{definitions}
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|l|}\hline
+\rowcolor{tint}\textbf{Name}&\textbf{What it says}\\\hline
+Right Angles Congruence Theorem&All right angles are congruent.\\
+Linear Pair Postulate&If two angles are a linear pair, then they are supplementary.\\
+Congruent Supplements Theorem&Two angles supplementary to the same angle are congruent.\\
+Congruent Complements Theorem&Two angles complementary to the same angle are congruent.\\
+Vertical Angles Congruence Theorem&Vertical angles are congruent.\\\hline
+\end{tabular}\end{center}
+
+\skill{Prove the theorems}
+\key{Write what each word gives you as an equation. Then use algebra.}
+\exfig{Prove the Right Angles Congruence Theorem.\\ Given: $\angle 1$ and $\angle 2$ are right angles. \; Prove: $\angle 1\cong\angle 2$.}{\proofhead
+\st1 \ma 1=90\degree & Definition of right angle\\
+\st2 \ma 2=90\degree & Definition of right angle\\
+\st3 \ma 1=\ma 2 & Transitive Property\\
+\st4 \angle 1\cong\angle 2 & Definition of congruent angles}{\begin{tikzpicture}[gfig]\draw[<->](1.3,0)--(0,0)--(0,1.2);\draw[orange](.22,0)|-(0,.22);\node[black]at(.45,.42){1};\begin{scope}[xshift=2.7cm,yshift=.1cm,rotate=30]\draw[<->](1.3,0)--(0,0)--(0,1.2);\draw[orange](.22,0)|-(0,.22);\node[black]at(.45,.42){2};\end{scope}\end{tikzpicture}}
+\exfig{Prove the Congruent Supplements Theorem.\\ Given: $\angle 1$ and $\angle 2$ are supplementary. $\angle 3$ and $\angle 2$ are supplementary. \; Prove: $\angle 1\cong\angle 3$.}{\proofhead
+\st1 \ma 1+\ma 2=180\degree & Definition of supplementary\\
+\st2 \ma 3+\ma 2=180\degree & Definition of supplementary\\
+\st3 \ma 1+\ma 2=\ma 3+\ma 2 & Transitive Property\\
+\st4 \ma 1=\ma 3 & Subtraction Property\\
+\st5 \angle 1\cong\angle 3 & Definition of congruent angles}{\begin{tikzpicture}[gfig]\foreach \n/\s/\t in {1/0/50,2/2.2/130,3/3.5/50}{\begin{scope}[xshift=\s cm]\draw[<->](1,0)--(0,0)--(\t:1);\draw[orange](.25,0)arc(0:\t:.25);\node[black]at(\t/2:.55){\n};\end{scope}}\end{tikzpicture}}
+\exfig{Prove the Congruent Complements Theorem.\\ Given: $\angle 1$ and $\angle 2$ are complementary. $\angle 3$ and $\angle 2$ are complementary. \; Prove: $\angle 1\cong\angle 3$.}{\proofhead
+\st1 \ma 1+\ma 2=90\degree & Definition of complementary\\
+\st2 \ma 3+\ma 2=90\degree & Definition of complementary\\
+\st3 \ma 1+\ma 2=\ma 3+\ma 2 & Transitive Property\\
+\st4 \ma 1=\ma 3 & Subtraction Property\\
+\st5 \angle 1\cong\angle 3 & Definition of congruent angles}{\begin{tikzpicture}[gfig]\foreach \n/\s/\t in {1/0/35,2/1.7/55,3/3.2/35}{\begin{scope}[xshift=\s cm]\draw[<->](1.2,0)--(0,0)--(\t:1.2);\draw[orange](.35,0)arc(0:\t:.35);\node[black]at(\t/2:.7){\n};\end{scope}}\end{tikzpicture}}
+\exfig{Prove the Vertical Angles Congruence Theorem (Euclid, \emph{Elements}, Book I, Prop.~15).\\ Given: two lines cross. \; Prove: $\angle 1\cong\angle 3$.}{\proofhead
+\st1 \ma 1+\ma 2=180\degree & Linear Pair Postulate\\
+\st2 \ma 3+\ma 2=180\degree & Linear Pair Postulate\\
+\st3 \angle 1\cong\angle 3 & Congruent Supplements Theorem}{\gcross{60}{1}{2}{3}{4}}
+\exfig{Given: $\angle 1$ and $\angle 2$ are a linear pair, and $\angle 1\cong\angle 2$. \; Prove: the lines are perpendicular.}{\proofhead
+\st1 \ma 1+\ma 2=180\degree & Linear Pair Postulate\\
+\st2 \ma 1=\ma 2 & Given (congruent angles)\\
+\st3 2\,\ma 1=180\degree & Substitution\\
+\st4 \ma 1=90\degree & Division Property\\
+\st5 \text{lines are }\perp & Definition of perpendicular}{\begin{tikzpicture}[gfig]\draw[<->](-1.7,0)--(1.7,0);\draw[<->](0,-.8)--(0,1.4);\node[black]at(.5,.5){1};\node[black]at(-.5,.5){2};\draw[orange](0:.3)arc(0:90:.3);\draw[orange](90:.3)arc(90:180:.3);\end{tikzpicture}}
+
+\skill{Find the measures and name the theorem}
+\key{Vertical: set them equal. Linear pair: add to 180.}
+\exfig{Find $\ma 1$, $\ma 2$, and $\ma 3$. Name the reasons.}{
+\ma 2=64\degree & Vertical Angles Congruence Theorem\\
+\ma 1+64\degree=180\degree & Linear Pair Postulate\\
+\ma 1=116\degree & Subtract $64\degree$.\\
+\ma 3=116\degree & Vertical Angles Congruence Theorem}{\gcross{64}{64\degree}{1}{2}{3}}
+\ex{$\angle 1$ and $\angle 2$ are a linear pair. $\ma 1=(4x+20)\degree$ and $\ma 2=(2x+40)\degree$. Find both.}{
+(4x+20)+(2x+40)=180 & Linear Pair Postulate\\
+6x+60=180,\quad x=20 & Subtract 60. Divide by 6.\\
+\ma 1=100\degree,\quad \ma 2=80\degree & Check: $100+80=180$}
+\ex{$\angle 1$ and $\angle 2$ are a linear pair. $\ma 1=(3x+12)\degree$ and $\ma 2=(5x-4)\degree$. Find both.}{
+(3x+12)+(5x-4)=180 & Linear Pair Postulate\\
+8x+8=180,\quad x=21.5 & A decimal is fine.\\
+\ma 1=76.5\degree,\quad \ma 2=103.5\degree & Check: $76.5+103.5=180$}
+\ex{Two lines cross. One angle is $(2x+10)\degree$ and its vertical angle is $(4x-30)\degree$. Find all four angles.}{
+2x+10=4x-30 & Vertical Angles Congruence Theorem\\
+40=2x,\quad x=20 & \\
+2(20)+10=50 & Check: $4(20)-30=50$\\
+180-50=130 & Linear Pair Postulate\\
+50\degree,\;130\degree,\;50\degree,\;130\degree & }
+\ex{$\angle A$ and $\angle C$ are both complementary to $\angle B$. $\ma A=(4x+3)\degree$ and $\ma C=(6x-11)\degree$. Find all three.}{
+4x+3=6x-11 & Congruent Complements Theorem\\
+14=2x,\quad x=7 & \\
+\ma A=\ma C=31\degree & $4(7)+3=31$\\
+\ma B=90\degree-31\degree=59\degree & Definition of complementary}
+\ex{A linear pair measures $3x\degree$ and $(x+40)\degree$. A student writes $3x=x+40$. What is wrong?}{
+3x+(x+40)=180 & A linear pair adds to 180.\\
+4x=140,\quad x=35 & Subtract 40. Divide by 4.\\
+105\degree\text{ and }75\degree & Check: $105+75=180$}
+\ex{$\angle A$ and $\angle C$ are both supplementary to $\angle B$. $\ma B=128\degree$. Find $\ma A$ and $\ma C$.}{
+\ma A=180\degree-128\degree=52\degree & Definition of supplementary\\
+\ma C=52\degree & Congruent Supplements Theorem}
+\ex{Two streets cross. One corner is $83\degree$. Find the other three corners.}{
+83\degree & Vertical angle: equal\\
+180\degree-83\degree=97\degree,\quad 97\degree & Linear pair, then its vertical angle}
+
+\story{vol3/09-057}{Volume 3, entry 57}
+\begin{practice}
+\pr{Two angles supplementary to the same angle are \blank.}{congruent}
+\pr{Perpendicular lines form four angles of what measure?}{$90\degree$}
+\pr{$\angle 1$ and $\angle 2$ are a linear pair, and $\ma 1=x\degree$. Write $\ma 2$.}{$(180-x)\degree$}
+\pr{Two lines cross. One angle is $71\degree$. Find the other three.}{$109\degree$, $71\degree$, $109\degree$}
+\pr{$\angle P$ and $\angle R$ are both supplementary to $\angle S$. What follows? Name the theorem.}{$\angle P\cong\angle R$; Congruent Supplements Theorem}
+\pr{$\angle 1$ and $\angle 3$ are vertical. $\ma 1=(5x-12)\degree$ and $\ma 3=(3x+8)\degree$. Find both.}{$x=10$; both $38\degree$}
+\pr{A linear pair measures $(7x+5)\degree$ and $(3x+15)\degree$. Find both.}{$x=16$; $117\degree$ and $63\degree$}
+\pr{Two lines cross. One angle is $(3x+25)\degree$ and its vertical angle is $(5x-15)\degree$. Find all four.}{$x=20$; $85\degree$, $95\degree$, $85\degree$, $95\degree$}
+\pr{$\angle A$ and $\angle C$ are both supplementary to $\angle B$. $\ma A=(2x+30)\degree$ and $\ma C=(5x-15)\degree$. Find all three.}{$x=15$; $\ma A=\ma C=60\degree$, $\ma B=120\degree$}
+\pr{Use the picture. Two lines and a ray meet at a point. Prove: $\angle 1\cong\angle 4$.\prfig{\begin{tikzpicture}[gfig]\draw[<->](180:2)--(0:2);\draw[<->](42:1.9)--(222:1.6);\draw[->](0,0)--(84:1.6);\fill(0,0)circle(1.5pt);\node[black]at(21:1){1};\node[black]at(63:.9){2};\node[black]at(132:.8){3};\node[black]at(201:1){4};\end{tikzpicture}}}{(1)~$\angle 1$ and $\angle 4$ are vertical (diagram). (2)~$\angle 1\cong\angle 4$ (Vertical Angles Congruence Theorem).}
+\pr{Use the picture in Problem 10. Given: $\angle 1\cong\angle 2$. Prove: $\angle 2\cong\angle 4$.}{(1)~$\angle 1\cong\angle 2$ (Given). (2)~$\angle 2\cong\angle 1$ (Symmetric Property). (3)~$\angle 1\cong\angle 4$ (Vertical Angles Congruence Theorem). (4)~$\angle 2\cong\angle 4$ (Transitive Property).}
+\pr{Given: two lines cross and $\angle 1$ is a right angle. $\angle 2$ is next to $\angle 1$. Prove: $\angle 2$ is a right angle.\prfig{\gcross{90}{1}{2}{}{}}}{(1)~$\ma 1=90\degree$ (Definition of right angle). (2)~$\ma 1+\ma 2=180\degree$ (Linear Pair Postulate). (3)~$90\degree+\ma 2=180\degree$ (Substitution). (4)~$\ma 2=90\degree$ (Subtraction Property). (5)~$\angle 2$ is a right angle (Definition of right angle).}
+\pr{Given: $\angle 1$ and $\angle 2$ are supplementary, and $\angle 2\cong\angle 3$. Prove: $\angle 1$ and $\angle 3$ are supplementary.}{(1)~$\ma 1+\ma 2=180\degree$ (Definition of supplementary). (2)~$\ma 2=\ma 3$ (Given; definition of congruent angles). (3)~$\ma 1+\ma 3=180\degree$ (Substitution). (4)~$\angle 1$ and $\angle 3$ are supplementary (Definition of supplementary).}
+\end{practice}

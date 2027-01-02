@@ -1,0 +1,94 @@
+\input{exams/physicsc/pc}
+\topic{6.3}{Conservation of Angular Momentum}
+
+\begin{definitions}
+\defn{Conservation of angular momentum}{If the net external torque on a system is 0, its total angular momentum is constant.}{}
+\defn{Central force}{A force that always points at one fixed point. Its torque about that point is 0.}{}
+\end{definitions}
+
+\key{If $\sum\tau\inb{ext}=0$, then $I_1\omega_1=I_2\omega_2$. When a turning object pulls its mass inward, $I$ falls and $\omega$ grows. For a hit on a hinged object, use $L$ about the hinge: the hinge force has no torque there.}
+
+\skill{When $I$ changes}
+\ex{A skater turns at 2.0~rad/s with arms out ($I=4.5$ kg\,m\textsuperscript{2}). With the arms in, $I=1.5$ kg\,m\textsuperscript{2}. Find the new $\omega$ and the change in kinetic energy.}{
+\sum\tau\inb{ext}=0 & \dr The ice gives almost no torque.\\
+I_1\omega_1=I_2\omega_2 & \lw\\
+\omega_2=\frac{I_1\omega_1}{I_2} & \sv\\
+=\frac{9.0}{1.5}=6.0\un{rad/s} & \nm\\
+K:\ 9.0\un{J}\to27\un{J} & $K$ is \emph{not} conserved.\\
+18\un{J}\text{ from the muscles} & \ck The arms are pulled in against the outward motion: this takes work.}
+%! 6.0 ~ 6; 9.0 ~ 9; 27 ~ 27; 18 ~ 18
+\fx{A 40~kg child runs at 3.0~m/s and jumps on the edge of a platform at rest ($I=200$ kg\,m\textsuperscript{2}, $R=2.0$ m), along the edge. Find $\omega$.}{
+L_1=mvR=240 & The running child has $L$ about the center.\\
+L_2=(I+mR^2)\omega & Child and platform turn together.\\
+\omega=\frac{240}{200+160} & \\
+=0.67\un{rad/s} & \ck Less than $\frac vR=1.5$ rad/s}{\begin{tikzpicture}[scale=.85]\draw[bk](0,0)circle(1.2);\fill[navy](0,0)circle(.06);\draw[ld](0,0)--(1.2,0);\node[lb] at (.6,.2){$R$};\draw[bk](1.2,-1.5)circle(.15);\draw[vv](1.2,-1.3)--(1.2,-.35)node[lb,right]{$v$};\end{tikzpicture}}
+%! 240 ~ 240; 0.67 ~ 240/360
+\ex{The child then walks to the center. Find the new $\omega$.}{
+200\,\omega=240 & At the center the child has $mr^2=0$.\\
+\omega=1.2\un{rad/s} & Faster}
+%! 1.2 ~ 1.2
+\ex{A disk ($I_1$) turns at $\omega_0$. A second disk ($I_2$), at rest, is dropped onto it, and they turn together. Find $\omega$ and the part of $K$ that is lost.}{
+I_1\omega_0=(I_1+I_2)\omega & Friction between the disks is internal.\\
+\omega=\frac{I_1}{I_1+I_2}\omega_0 & Like two carts that stick\\
+\frac{K_2}{K_1}=\frac{I_1}{I_1+I_2} & From $K=\frac{L^2}{2I}$ with the same $L$\\
+\text{lost: }\frac{I_2}{I_1+I_2} & \ck $I_2=0$: nothing is lost.}
+
+\skill{Hits on a hinged rod}
+\fx{A bullet of mass $m$ and speed $v$ hits the end of a hanging rod (mass $M$, length $\ell$, hinged at the top) and stays in it. Find $\omega$ just after.}{
+L_1=mv\ell & About the hinge\\
+L_2=\left(\tfrac13M\ell^2+m\ell^2\right)\omega & Rod and bullet together\\
+\omega=\frac{mv}{\left(\frac13M+m\right)\ell} & \\
+M=0:\ \omega=\frac v\ell & \ck Linear momentum is not conserved: the hinge pushes too.}{\begin{tikzpicture}[scale=.85]\fill[pattern=north east lines,pattern color=side](-.6,2.5)rectangle(.6,2.65);\draw[ln](-.6,2.5)--(.6,2.5);\draw[bk](-.09,0)rectangle(.09,2.5);\draw[bk,fill=white](0,2.4)circle(.12);\draw[F](-1.5,.15)--(-.15,.15);\node[lb] at (-1,.42){$m,\ v$};\draw[dm](.45,.02)--(.45,2.4);\node[lb,right] at (.5,1.2){$\ell$};\end{tikzpicture}}
+\ex{For $m=0.010$ kg, $v=300$ m/s, $M=2.97$ kg and $\ell=1.0$ m, find $\omega$ and the height that the end of the rod rises.}{
+\omega=\frac{3.0}{0.990+0.010}=3.0\un{rad/s} & \nm $I=1.0$ kg\,m\textsuperscript{2}\\
+\tfrac12I\omega^2=\left(Mg\tfrac\ell2+mg\ell\right)(1-\cos\theta) & After the hit, energy is conserved.\\
+4.5=(14.85+0.10)(1-\cos\theta) & \\
+1-\cos\theta=0.30 & The end rises $\ell(1-\cos\theta)=0.30$ m.}
+%! 3.0 ~ 3; 0.30 ~ 4.5/14.95
+\ex{A 0.20~kg clay ball at 10~m/s hits a free 0.60~kg rod, 1.0~m long, at rest on ice, at its center. It sticks. Does the rod turn?}{
+L=0\text{ about the center} & The ball moves straight at the center of mass.\\
+\omega=0,\quad v=\frac{2.0}{0.80}=2.5\un{m/s} & It only moves on. A hit at the end would also make it turn.}
+%! 2.5 ~ 2.5
+
+\skill{Central forces}
+\fx{A puck on a smooth table is tied to a string that goes through a hole. It circles at $r_1=0.60$ m with 2.0~m/s. The string is pulled until $r_2=0.20$ m. Find $v_2$.}{
+mv_1r_1=mv_2r_2 & The string pulls toward the hole: no torque.\\
+v_2=2.0\left(\frac{0.60}{0.20}\right) & \\
+=6.0\un{m/s} & $K$ is 9 times as great. The hand did the work.}{\begin{tikzpicture}[scale=.9]\draw[ln,fill=tint](-1.7,-.6)--(1.3,-.6)--(2,.8)--(-1,.8)--cycle;\draw[ld,dashed](.1,.1)ellipse(1.1 and .45);\fill[navy](.1,.1)circle(.06);\draw[ln](.1,.1)--(1.15,.22);\draw[bk](1.18,.22)circle(.12);\draw[F](.1,-.6)--(.1,-1.5)node[lb,right]{pull};\node[lb] at (.6,.38){$r$};\end{tikzpicture}}
+%! 6.0 ~ 6
+\ex{A comet is $8.0\ten{10}$ m from the Sun at its closest, where it moves at $5.4\ten4$ m/s. Find its speed at its farthest point, $6.0\ten{11}$ m.}{
+r_1v_1=r_2v_2 & At both points $\V v$ makes $90^\circ$ with $\V r$.\\
+v_2=\frac{(8.0\ten{10})(5.4\ten4)}{6.0\ten{11}}=7200\un{m/s} & Slow when far}
+%! 7200 ~ 8e10*5.4e4/6e11
+\wx{(Exam style) A student holds a spinning wheel on a chair that can turn. The wheel's $\V L$ points up. The student turns the wheel over. What happens?}{
+The total $\V L$ of wheel, student and chair stays the same. & No external torque about the vertical axis\\
+The wheel changes from $+L$ to $-L$. & A change of $-2L$\\
+Student and chair get $+2L$. & They start to turn the way the wheel turned at first.}
+
+\world{Diving, Mexico}{person-swimming}{A diver leaves the board turning at 3.0~rad/s with $I=14$ kg\,m\textsuperscript{2}. In a tight tuck, $I=3.5$ kg\,m\textsuperscript{2}. How many turns can the diver make in 1.2~s?}{$\omega=\frac{14(3.0)}{3.5}=12$ rad/s. $\theta=14.4$ rad, which is 2.3 turns.}
+%! 12 ~ 12; 14.4 ~ 14.4; 2.3 ~ 14.4/(2*pi)
+\storynote{In 1851~L\'eon Foucault hung a 67~m pendulum in Paris to show the turning of the Earth. The next year he named and built the \emph{gyroscope}.}{Satellites turn themselves with inner wheels: when a wheel spins one way, the satellite turns the other way.}
+
+\begin{practice}
+\pr{$I$ falls from 6.0 to 2.0~kg\,m\textsuperscript{2}. The first $\omega$ is 1.5~rad/s. Find the new $\omega$.}{4.5~rad/s}
+\prx{Find the kinetic energy before and after.}{6.75~J and 20.25~J}
+\pr{A disk with $I=3.0$ kg\,m\textsuperscript{2} at 8.0~rad/s joins a disk with $I=1.0$ kg\,m\textsuperscript{2} at rest. Find $\omega$.}{6.0~rad/s}
+\prx{The same, but the second disk turns at 4.0~rad/s the other way. Find $\omega$.}{5.0~rad/s}
+\pr{A 30~kg child stands at the center of a turning platform ($I=120$ kg\,m\textsuperscript{2}, 2.0~rad/s) and walks 2.0~m out. Find $\omega$.}{1.0~rad/s}
+\pr{A puck circles at 0.50~m with 3.0~m/s. The string is pulled in to 0.30~m. Find the speed.}{5.0~m/s}
+\pr{A planet moves at 30~km/s at its closest, $1.0\ten{11}$ m. Find its speed at $1.5\ten{11}$ m, its farthest.}{20~km/s}
+\pr{A 0.10~kg ball at 12~m/s hits the end of a 1.8~kg hinged rod, 1.0~m long, and sticks. Find $\omega$.}{1.7~rad/s}
+\pr{A 50~kg child runs at 4.0~m/s along the edge of a platform at rest and jumps on ($R=1.5$ m, $I=187.5$ kg\,m\textsuperscript{2}). Find $\omega$.}{1.0~rad/s}
+\pr{A platform and a person are at rest, $I=100$ kg\,m\textsuperscript{2} for the platform. The 60~kg person starts to walk at 1.5~m/s (from the ground) at $r=2.0$ m. Find $\omega$ of the platform.}{1.8~rad/s, the other way}
+\pr{A star shrinks to $\frac{1}{10}$ of its radius with the same mass. By what factor does $\omega$ change?}{100}
+%! 4.5 ~ 4.5; 6.75 ~ 6.75; 20.25 ~ 20.25; 6.0 ~ 6; 5.0 ~ 5; 1.0 ~ 1; 5.0 ~ 5; 20 ~ 20; 1.7 ~ 1.2/.7; 1.0 ~ 300/300; 1.8 ~ 1.8
+\pr{Angular momentum of a system is conserved when \opts{the kinetic energy is constant}{the net external torque is 0}{$I$ is constant}{the net external force is 0}}{B}
+\pr{A skater pulls in the arms. Which is true? \opts{$L$ is constant and $K$ grows}{$L$ and $K$ grow}{$L$ and $K$ are constant}{$L$ grows and $K$ is constant}}{A}
+\pr{A bullet sticks in a hinged rod. Just before to just after, which is conserved? \opts{all three}{kinetic energy}{linear momentum}{$L$ about the hinge}}{D}
+\pr{The radius of a circling puck is pulled to half. The string tension becomes \opts{4 times as great}{16 times as great}{8 times as great}{2 times as great}}{C. $v$ doubles, and $T=\frac{mv^2}{r}$.}
+\pr{People walk from the poles of the Earth to the equator. The day becomes \opts{zero}{a tiny bit longer}{a tiny bit shorter}{exactly the same}}{B}
+\pr{Sand falls onto a turning disk and stays there. Then \opts{$L$ of disk and sand falls}{$\omega$ grows}{$\omega$ stays the same}{$\omega$ falls}}{D}
+\pr{A ball flies straight at the center of a platform at rest and stops there. The platform \opts{turns counterclockwise}{turns, but only for a moment}{does not turn}{turns clockwise}}{C}
+\pr{Two disks with $I$ and $2I$ turn at $\omega$ in opposite directions and then are joined. The final $\omega$ is \opts{$\frac\omega3$}{$\frac{2\omega}{3}$}{0}{$\omega$}}{A. $\frac{2I\omega-I\omega}{3I}$.}
+\pr{At the farthest point of an orbit, compared with the closest point, a planet has \opts{the same $L$ and less $K$}{less $L$ and less $K$}{the same $L$ and the same $K$}{more $L$ and less $K$}}{A}
+\end{practice}

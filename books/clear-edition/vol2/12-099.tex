@@ -1,0 +1,95 @@
+\topic{99}{Geometric Sequences}
+
+\begin{definitions}
+\defn{Geometric sequence}{``A sequence in which the ratio of any two successive terms is constant.''}{Archimedes Standards}
+\defn{Common ratio}{The number each term is multiplied by. We write $r$. Divide any term by the term before it: $r=\dfrac{a_2}{a_1}$.}{}
+\end{definitions}
+
+\key{$a_n=a_1r^{\,n-1}$. \; Start at $a_1$ and multiply by $r$ a total of $n-1$ times.}
+
+\begin{center}\begin{tikzpicture}[x=1.6cm,y=.62cm,font=\small]
+\foreach \v/\n in {3/1,6/2,12/3,24/4,48/5}{\node[navy] (t\n) at (\n,0) {\v};\node[side,font=\scriptsize] at (\n,-.75) {$a_\n$};}
+\foreach \a/\b in {1/2,2/3,3/4,4/5}{\draw[orange,thick,-Stealth] (t\a.north) to[bend left=40] node[above,font=\scriptsize]{$\times2$} (t\b.north);}
+\node[side,font=\small,anchor=west] at (5.6,0) {5 terms, 4 jumps: \; $48=3\cdot2^4$};
+\end{tikzpicture}\end{center}
+
+\skill{Common ratio}
+\ex{Is $3, 12, 48, 192, \ldots$ geometric? If so, find $r$.}{
+\frac{12}{3}=4 & Divide each term by the term before it.\\[8pt]
+\frac{48}{12}=4,\quad \frac{192}{48}=4 & The ratio is always 4.\\
+\text{yes},\ r=4 & Same ratio: geometric}
+\ex{Is $80, 40, 20, 10, \ldots$ geometric? If so, find $r$.}{
+\frac{40}{80}=\frac12,\quad\frac{20}{40}=\frac12,\quad\frac{10}{20}=\frac12 & Next term over the term before.\\[8pt]
+\text{yes},\ r=\frac12 & The terms shrink: $r$ is between 0 and 1.}
+\ex{Is $5, -10, 20, -40, \ldots$ geometric? If so, find $r$.}{
+\frac{-10}{5}=-2,\quad\frac{20}{-10}=-2,\quad\frac{-40}{20}=-2 & \\
+\text{yes},\ r=-2 & The signs alternate: $r$ is negative.}
+\ex{Is $3, 6, 9, 12, \ldots$ geometric?}{
+\frac63=2,\quad\frac96=\frac32\;\longrightarrow\;\text{no} & The ratios are not equal. It is arithmetic.}
+\ex{Is $27, 18, 12, 8, \ldots$ geometric? If so, find $r$.}{
+\frac{18}{27}=\frac23,\quad\frac{12}{18}=\frac23,\quad\frac{8}{12}=\frac23 & Write each ratio in lowest terms.\\[8pt]
+\text{yes},\ r=\frac23 & Same ratio every time.}
+
+\skill{Finding a term}
+\ex{Find $a_7$ for $3, 12, 48, \ldots$}{
+a_1=3,\quad r=4,\quad n=7 & List what we know.\\
+a_7=3\cdot 4^{7-1} & Use $a_n=a_1r^{\,n-1}$.\\
+a_7=3\cdot 4^6=3\cdot 4{,}096=12{,}288 & Power first, then multiply.}
+\ex{Find $a_8$ for $5, -10, 20, \ldots$}{
+a_8=5(-2)^7=5(-128)=-640 & Odd power of a negative is negative.}
+\ex{Find $a_6$ for $81, 27, 9, \ldots$}{
+a_6=81\left(\frac13\right)^5=\frac{81}{243}=\frac13 & $r=\frac{27}{81}=\frac13$}
+\ex{Find $a_5$ for $16, -24, 36, \ldots$}{
+r=\frac{-24}{16}=-\frac32 & Second term over the first.\\[8pt]
+a_5=16\left(-\frac32\right)^4=16\cdot\frac{81}{16}=81 & An even power is positive.}
+
+\skill{Writing the rule}
+\ex{Write a rule for $a_n$: \; $3, -6, 12, -24, \ldots$ Then find $a_8$.}{
+a_n=3(-2)^{n-1} & $a_1=3$, $r=\frac{-6}{3}=-2$\\
+a_8=3(-2)^7=-384 & $(-2)^7=-128$}
+\ex{In a geometric sequence $a_2=18$ and $a_5=486$. Find $r$, $a_1$ and the rule.}{
+r^3=\frac{486}{18}=27 & 3 jumps from $a_2$ to $a_5$.\\
+r=3 & Cube root of 27.\\
+a_1=\frac{18}{3}=6 & Go back 1 jump from $a_2$.\\
+a_n=6\cdot 3^{n-1} & Check: $6\cdot3^4=486$}
+\ex{In a geometric sequence $a_3=20$ and $a_5=5$. Find $r$ and $a_1$.}{
+r^2=\frac{5}{20}=\frac14 & 2 jumps from $a_3$ to $a_5$.\\[8pt]
+r=\frac12\;\text{ or }\;r=-\frac12 & A square root has two signs.\\[8pt]
+a_1=20\div\frac14=80 & $a_1=a_3\div r^2$, the same for both.}
+\ex{A student writes $a_n=5\cdot2^n$ for $5, 10, 20, \ldots$ What is wrong?}{
+5\cdot2^1=10 & $n=1$ must give 5, not 10.\\
+a_n=5\cdot2^{n-1} & Check: $5\cdot2^0=5$ and $5\cdot2^2=20$}
+
+\skill{Percent change}
+\ex{\$5,000 grows 4\% each year. Write a rule for the value after $n$ years. Find the value after 10 years.}{
+r=1+0.04=1.04 & Growth: add to 1.\\
+V_n=5{,}000(1.04)^n & After $n$ years we have multiplied $n$ times.\\
+V_{10}=5{,}000(1.04)^{10}\approx \$7{,}401.22 & Put in $n=10$.}
+\ex{An \$18,000 car loses 15\% of its value each year. Find its value after 4 years.}{
+V_4=18{,}000(0.85)^4\approx \$9{,}396.11 & $r=1-0.15=0.85$}
+\ex{A ball is dropped from 12 ft. Each bounce is $\frac34$ as high as the one before. How high is the 3rd bounce?}{
+12\left(\frac34\right)^3=12\cdot\frac{27}{64}=\frac{81}{16} & Multiply by $\frac34$ three times.\\[8pt]
+\frac{81}{16}\approx 5.06\text{ ft} & }
+\ex{A town of 8,000 people grows 3\% each year. Find the population after 5 years.}{
+8{,}000(1.03)^5\approx 9{,}274.19 & $r=1+0.03=1.03$\\
+\text{about 9,274 people} & Round to a whole person.}
+
+\story{vol2/12-099}{Volume 2, entry 99}
+\begin{practice}
+\pr{Find $r$: \; $2, 6, 18, \ldots$}{3}
+\pr{Find $r$: \; $48, 12, 3, \ldots$}{$\frac14$}
+\pr{Find $r$: \; $4, -12, 36, \ldots$}{$-3$}
+\pr{Is $7, 14, 21, 28, \ldots$ arithmetic, geometric or neither?}{arithmetic}
+\pr{$a_1=5$, $r=2$. Find $a_4$.}{40}
+\pr{$a_1=1$, $r=-2$. Find $a_5$.}{16}
+\pr{$a_n=4\cdot 3^{n-1}$. Find $a_3$.}{36}
+\pr{Find $a_6$ for $4, 12, 36, \ldots$}{972}
+\pr{Find $a_7$ for $64, 32, 16, \ldots$}{1}
+\pr{Find $a_5$ for $27, -18, 12, \ldots$}{$\frac{16}{3}$}
+\pr{Write a rule for $a_n$: \; $7, 35, 175, \ldots$}{$a_n=7\cdot5^{n-1}$}
+\pr{$a_2=12$ and $a_5=96$. Find $r$ and $a_1$.}{$r=2$, $a_1=6$}
+\pr{$a_3=16$ and $a_6=2$. Find $r$ and $a_1$.}{$r=\frac12$, $a_1=64$}
+\pr{$a_2=6$ and $a_4=54$. Find $r$ and $a_1$.}{$r=3$, $a_1=2$, or $r=-3$, $a_1=-2$}
+\pr{\$2,000 grows 5\% each year. Find its value after 8 years.}{\$2,954.91}
+\pr{A \$24,000 car loses 15\% of its value each year. Find its value after 5 years.}{\$10,648.93}
+\end{practice}

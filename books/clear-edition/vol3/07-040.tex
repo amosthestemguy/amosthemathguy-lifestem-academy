@@ -1,0 +1,88 @@
+\topic{40}{The Ellipse}
+
+\begin{definitions}
+\defn{Ellipse}{All points $P$ for which the distances to two fixed points add to the same number: $PF_1+PF_2=2a$.}{name from Apollonius of Perga, \emph{Conics}}
+\defn{Foci}{The two fixed points $F_1$ and $F_2$. One of them is a \textbf{focus}.}{}
+\defn{Major axis}{The longest line across the ellipse, through the foci. Its ends are the \textbf{vertices}. Its length is $2a$.}{}
+\defn{Minor axis}{The shortest line across the ellipse, through the center. Its ends are the \textbf{co-vertices}. Its length is $2b$.}{}
+\end{definitions}
+
+\key{$\dfrac{(x-h)^2}{a^2}+\dfrac{(y-k)^2}{b^2}=1$ (wide) \quad or \quad $\dfrac{(x-h)^2}{b^2}+\dfrac{(y-k)^2}{a^2}=1$ (tall). \; Center $(h,k)$.\\[3pt]
+$a^2$ is the \textbf{larger} denominator. The major axis goes in its direction. \; Foci: $c^2=a^2-b^2$.}
+
+\skill{Finding the parts from standard form}
+\exfig{Find the vertices, co-vertices and foci of $\dfrac{x^2}{25}+\dfrac{y^2}{9}=1$.}{
+a^2=25,\quad b^2=9 & $25>9$, under $x$: wide.\\
+a=5:\;(\pm5,0) & Vertices.\\
+b=3:\;(0,\pm3) & Co-vertices.\\
+c^2=25-9=16,\quad c=4 & $c^2=a^2-b^2$\\
+(\pm4,0) & Foci, on the major axis.}{\begin{tikzpicture}\begin{axis}[ctc,axis equal image,scale only axis,width=4.8cm,height=4.8cm,xmin=-6.4,xmax=6.4,ymin=-4.4,ymax=4.4,xtick distance=2,ytick distance=2,clip mode=individual,tick label style={font=\tiny}]\addplot[,domain=0:360,samples=140,variable=t]({0+5*cos(t)},{0+3*sin(t)});\addplot[only marks,mark=*,mark size=1.6pt,orange,mark options={fill=orange}] coordinates{(4,0)};\node[above left,font=\scriptsize,inner sep=2.5pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:4,0) {$F_2$};\addplot[only marks,mark=*,mark size=1.6pt,orange,mark options={fill=orange}] coordinates{(-4,0)};\node[above right,font=\scriptsize,inner sep=2.5pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:-4,0) {$F_1$};\end{axis}\end{tikzpicture}}
+\exfig{Find the vertices, co-vertices and foci of $\dfrac{x^2}{16}+\dfrac{y^2}{49}=1$.}{
+a^2=49,\quad b^2=16 & $49>16$, under $y$: tall.\\
+(0,\pm7) & Vertices: $a=7$, up and down.\\
+(\pm4,0) & Co-vertices: $b=4$.\\
+c^2=49-16=33 & $c^2=a^2-b^2$\\
+(0,\pm\sqrt{33}) & Foci. $\sqrt{33}\approx5.74$}{\begin{tikzpicture}\begin{axis}[ctc,axis equal image,scale only axis,width=3.9cm,height=3.9cm,xmin=-6.4,xmax=6.4,ymin=-8.4,ymax=8.4,xtick distance=2,ytick distance=2,clip mode=individual,tick label style={font=\tiny}]\addplot[,domain=0:360,samples=140,variable=t]({0+4*cos(t)},{0+7*sin(t)});\addplot[only marks,mark=*,mark size=1.6pt,orange,mark options={fill=orange}] coordinates{(0,5.7446)};\node[right=2pt,font=\scriptsize,inner sep=2.5pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:0,5.7446) {$F_1$};\addplot[only marks,mark=*,mark size=1.6pt,orange,mark options={fill=orange}] coordinates{(0,-5.7446)};\node[right=2pt,font=\scriptsize,inner sep=2.5pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:0,-5.7446) {$F_2$};\end{axis}\end{tikzpicture}}
+\exfig{Find the center, vertices and foci of $\dfrac{(x-2)^2}{9}+\dfrac{(y+1)^2}{25}=1$.}{
+\text{Center }(2,-1) & Change the signs.\\
+a=5,\quad b=3 & Tall.\\
+(2,-1\pm5):\;(2,4),\,(2,-6) & Vertices. Count from the center.\\
+c^2=25-9=16,\quad c=4 & \\
+(2,-1\pm4):\;(2,3),\,(2,-5) & Foci.}{\begin{tikzpicture}\begin{axis}[ctc,axis equal image,scale only axis,width=4cm,height=4cm,xmin=-3.4,xmax=6.4,ymin=-7.4,ymax=5.4,xtick distance=2,ytick distance=2,clip mode=individual,tick label style={font=\tiny}]\addplot[,domain=0:360,samples=140,variable=t]({2+3*cos(t)},{-1+5*sin(t)});\addplot[only marks,mark=*,mark size=1.6pt,orange,mark options={fill=orange}] coordinates{(2,-1)};\addplot[only marks,mark=*,mark size=1.6pt,orange,mark options={fill=orange}] coordinates{(2,3)};\node[right=2pt,font=\scriptsize,inner sep=2.5pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:2,3) {$F_1$};\addplot[only marks,mark=*,mark size=1.6pt,orange,mark options={fill=orange}] coordinates{(2,-5)};\node[right=2pt,font=\scriptsize,inner sep=2.5pt,fill=white,fill opacity=.75,text opacity=1] at (axis cs:2,-5) {$F_2$};\end{axis}\end{tikzpicture}}
+\ex{For the foci of $\dfrac{x^2}{100}+\dfrac{y^2}{36}=1$ a student writes $c^2=100+36$. What is wrong?}{
+c^2=100-36=64,\quad c=8 & \textbf{Subtract} for an ellipse.\\
+(\pm8,0) & The foci are inside the ellipse: $8<10$.}
+
+\skill{Writing the equation}
+\ex{Write the equation of the ellipse with center $(0,0)$, vertices $(0,\pm13)$ and foci $(0,\pm12)$.}{
+a=13,\quad c=12 & Vertices on the $y$-axis: tall.\\
+b^2=a^2-c^2=169-144=25 & From $c^2=a^2-b^2$.\\
+\dfrac{x^2}{25}+\dfrac{y^2}{169}=1 \rule[-11pt]{0pt}{28pt}& $a^2$ goes under $y$.}
+\ex{Write the equation of the ellipse with vertices $(\pm6,0)$ and foci $(\pm4,0)$.}{
+b^2=36-16=20 & $a=6$, \; $c=4$\\
+\dfrac{x^2}{36}+\dfrac{y^2}{20}=1 \rule[-11pt]{0pt}{28pt}& Wide: $a^2$ under $x$.}
+\ex{An ellipse has foci $(2,-3)$ and $(2,5)$. Its major axis is 10~units long. Write its equation.}{
+\text{Center }\left(2,\dfrac{-3+5}{2}\right)=(2,1),\quad c=4 \rule[-11pt]{0pt}{28pt}& Midpoint of the foci.\\
+2a=10,\quad a=5 & Half the major axis.\\
+b^2=25-16=9 & \\
+\dfrac{(x-2)^2}{9}+\dfrac{(y-1)^2}{25}=1 \rule[-11pt]{0pt}{28pt}& The foci are up and down: tall.}
+\ex{Write the equation of the ellipse with vertices $(\pm8,0)$ and co-vertices $(0,\pm3)$.}{
+\dfrac{x^2}{64}+\dfrac{y^2}{9}=1 \rule[-11pt]{0pt}{28pt}& $a=8$, \; $b=3$. Wide: $a^2$ under $x$.}
+
+\skill{General form: complete the square}
+\key{Group $x$ and $y$. Factor out the numbers in front of $x^2$ and $y^2$. Complete each square. Divide so the right side is 1.}
+\ex{Write $4x^2+9y^2-16x+18y-11=0$ in standard form. Find the center and foci.}{
+4(x^2-4x)+9(y^2+2y)=11 & Group, factor, move 11.\\
+4(x^2-4x+4)+9(y^2+2y+1)=11+16+9 & Really added $4\cdot4=16$ and $9\cdot1=9$.\\
+4(x-2)^2+9(y+1)^2=36 & Factor.\\
+\dfrac{(x-2)^2}{9}+\dfrac{(y+1)^2}{4}=1 \rule[-11pt]{0pt}{28pt}& Divide by 36. Center $(2,-1)$.\\
+c^2=9-4=5:\quad(2\pm\sqrt5,\,-1) & Foci.}
+\ex{Write $4x^2+9y^2-8x+36y+4=0$ in standard form.}{
+4(x^2-2x+1)+9(y^2+4y+4)=-4+4+36 & Added $4\cdot1$ and $9\cdot4$.\\
+4(x-1)^2+9(y+2)^2=36 & Factor. Then divide by 36.\\
+\dfrac{(x-1)^2}{9}+\dfrac{(y+2)^2}{4}=1 \rule[-11pt]{0pt}{28pt}& Center $(1,-2)$.}
+\ex{Write $9x^2+4y^2-36x+8y+4=0$ in standard form. Find the center and foci.}{
+9(x^2-4x+4)+4(y^2+2y+1)=-4+36+4 & Added $9\cdot4$ and $4\cdot1$.\\
+\dfrac{(x-2)^2}{4}+\dfrac{(y+1)^2}{9}=1 \rule[-11pt]{0pt}{28pt}& Divide by 36. Center $(2,-1)$, tall.\\
+c^2=9-4=5:\quad(2,\,-1\pm\sqrt5) & Foci.}
+\ex{Write $25x^2+4y^2=100$ in standard form.}{
+\dfrac{25x^2}{100}+\dfrac{4y^2}{100}=1 \rule[-11pt]{0pt}{28pt}& Divide every term by 100.\\
+\dfrac{x^2}{4}+\dfrac{y^2}{25}=1 \rule[-11pt]{0pt}{28pt}& Center $(0,0)$, tall.}
+
+\story{vol3/07-040}{Volume 3, entry 40}
+\begin{practice}
+\pr{Find the vertices and co-vertices: $\dfrac{x^2}{9}+\dfrac{y^2}{4}=1$}{$(\pm3,0)$; $(0,\pm2)$}
+\pr{Find the foci: $\dfrac{x^2}{9}+\dfrac{y^2}{4}=1$}{$(\pm\sqrt5,0)$}
+\pr{Find the vertices, co-vertices, foci and the length of each axis:\newline\rule[-11pt]{0pt}{28pt} $\dfrac{x^2}{25}+\dfrac{y^2}{16}=1$}{$(\pm5,0)$; $(0,\pm4)$; $(\pm3,0)$; 10 and 8}
+\pr{Find the vertices and foci: $\dfrac{x^2}{36}+\dfrac{y^2}{100}=1$}{$(0,\pm10)$; $(0,\pm8)$}
+\pr{Find the center. Is it wide or tall?\newline\rule[-11pt]{0pt}{28pt}$\dfrac{(x-1)^2}{4}+\dfrac{(y+2)^2}{9}=1$}{$(1,-2)$; tall}
+\pr{Find the center and foci:\newline\rule[-11pt]{0pt}{28pt} $\dfrac{(x+3)^2}{36}+\dfrac{(y-2)^2}{11}=1$}{$(-3,2)$; $(2,2)$ and $(-8,2)$}
+\pr{Write the equation: vertices $(\pm10,0)$, foci $(\pm6,0)$}{$\frac{x^2}{100}+\frac{y^2}{64}=1$}
+\pr{Write the equation: center $(0,0)$, vertex $(0,7)$, co-vertex $(2,0)$}{$\frac{x^2}{4}+\frac{y^2}{49}=1$}
+\pr{Write the equation: foci $(1,1)$ and $(7,1)$, major axis 10~units long}{$\frac{(x-4)^2}{25}+\frac{(y-1)^2}{16}=1$}
+\pr{Write in standard form: $x^2+4y^2=4$}{$\frac{x^2}{4}+y^2=1$}
+\pr{Write in standard form: $16x^2+25y^2=400$}{$\frac{x^2}{25}+\frac{y^2}{16}=1$}
+\pr{Write in standard form:\newline $x^2+4y^2-2x+16y+1=0$}{$\frac{(x-1)^2}{16}+\frac{(y+2)^2}{4}=1$}
+\pr{Write in standard form and find the center:\newline $9x^2+y^2+18x-4y+4=0$}{$(x+1)^2+\frac{(y-2)^2}{9}=1$; $(-1,2)$}
+\pr{Write the equation of this ellipse.\par\centering \begin{tikzpicture}\begin{axis}[ctc,axis equal image,scale only axis,width=4.3cm,height=4.3cm,xmin=-5.4,xmax=5.4,ymin=-3.4,ymax=3.4,xtick distance=2,ytick distance=1,clip mode=individual,tick label style={font=\tiny}]\addplot[,domain=0:360,samples=140,variable=t]({0+4*cos(t)},{0+2*sin(t)});\end{axis}\end{tikzpicture}}{$\frac{x^2}{16}+\frac{y^2}{4}=1$}
+\end{practice}

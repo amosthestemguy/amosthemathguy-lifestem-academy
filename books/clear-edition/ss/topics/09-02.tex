@@ -1,0 +1,131 @@
+\topic{9.2}{Circle Theorems}
+
+\begin{definitions}
+\defn{Chord}{A straight line that joins two points on a circle.}{}
+\defn{Angle at the centre, angle at the circumference}{Two angles whose arms go to the same two points $A$ and $B$. One has its vertex at the centre $O$. The other has its vertex on the circle.}{}
+\defn{Segment}{``A segment of a circle is the figure contained by a straight line and a circumference of a circle.''}{Euclid, \emph{Elements}, Book III, Def.~6}
+\plain{a piece of the circle cut off by a chord.}
+\defn{Cyclic quadrilateral}{A quadrilateral with all four corners on a circle.}{}
+\defn{Tangent}{A line that touches a circle at one point. ``A straight line is said to touch a circle which, meeting the circle and being produced, does not cut the circle.''}{Euclid, \emph{Elements}, Book III, Def.~2}
+\end{definitions}
+
+\key{The angle at the centre is \textbf{twice} the angle at the circumference on the same arc. The other theorems about angles in a circle come from this one. In an exam, write the reason next to each angle.}
+
+\skill{Angle at the centre and angle at the circumference}
+\exfig{$O$ is the centre and $\angle AOB=130^\circ$. Find $\angle ACB$.}{
+\angle AOB=2\times\angle ACB & Both stand on arc $AB$. The centre angle is twice the other.\\
+130^\circ=2\times\angle ACB & Put in 130.\\
+\angle ACB=65^\circ & Divide by 2.}{\begin{tikzpicture}[font=\small]
+\coordinate(O)at(0,0);\draw[navy,thick](O)circle[radius=1.9];\coordinate(A)at(205:1.9);\fill[navy](A)circle[radius=1.4pt];\node[navy] at (205:2.22){$A$};\coordinate(B)at(335:1.9);\fill[navy](B)circle[radius=1.4pt];\node[navy] at (335:2.22){$B$};\coordinate(C)at(105:1.9);\fill[navy](C)circle[radius=1.4pt];\node[navy] at (105:2.22){$C$};\draw[navy,thick](A)--(C)--(B)(A)--(O)--(B);\fill[navy](O)circle[radius=1.4pt];\node[above] at (O){$O$};\draw pic["$130^\circ$",draw=orange,thick,angle radius=8pt,angle eccentricity=2,font=\small]{angle=A--O--B};\draw pic["?",draw=orange,thick,angle radius=14pt,angle eccentricity=1.5,font=\small]{angle=A--C--B};\end{tikzpicture}}
+\exfig{$O$ is the centre and $\angle ACB=40^\circ$. Find $\angle AOB$.}{
+\angle AOB=2\times\angle ACB & Same arc $AB$\\
+=2\times 40^\circ & The centre angle is the larger one, so multiply.\\
+=80^\circ & }{\begin{tikzpicture}[font=\small]
+\coordinate(O)at(0,0);\draw[navy,thick](O)circle[radius=1.9];\coordinate(A)at(230:1.9);\fill[navy](A)circle[radius=1.4pt];\node[navy] at (230:2.22){$A$};\coordinate(B)at(310:1.9);\fill[navy](B)circle[radius=1.4pt];\node[navy] at (310:2.22){$B$};\coordinate(C)at(75:1.9);\fill[navy](C)circle[radius=1.4pt];\node[navy] at (75:2.22){$C$};\draw[navy,thick](A)--(C)--(B)(A)--(O)--(B);\fill[navy](O)circle[radius=1.4pt];\node[above] at (O){$O$};\draw pic["?",draw=orange,thick,angle radius=9pt,angle eccentricity=1.8,font=\small]{angle=A--O--B};\draw pic["$40^\circ$",draw=orange,thick,angle radius=15pt,angle eccentricity=2.1,font=\small]{angle=A--C--B};\end{tikzpicture}}
+\exfig{Why is the centre angle twice the other one?}{
+OA=OC=OB & All are radii, so there are two isosceles triangles.\\
+\angle AOD=x+x=2x & Exterior angle of triangle $AOC$\\
+\angle BOD=y+y=2y & Exterior angle of triangle $BOC$\\
+\angle AOB=2x+2y=2(x+y) & Twice $\angle ACB$}{\begin{tikzpicture}[font=\small]
+\coordinate(O)at(0,0);\draw[navy,thick](O)circle[radius=1.9];\coordinate(A)at(205:1.9);\fill[navy](A)circle[radius=1.4pt];\node[navy] at (205:2.22){$A$};\coordinate(B)at(325:1.9);\fill[navy](B)circle[radius=1.4pt];\node[navy] at (325:2.22){$B$};\coordinate(C)at(95:1.9);\fill[navy](C)circle[radius=1.4pt];\node[navy] at (95:2.22){$C$};\coordinate(D)at(275:1.9);\fill[navy](D)circle[radius=1.4pt];\node[navy] at (275:2.22){$D$};\draw[navy,thick](A)--(C)--(B)(A)--(O)--(B);\draw[navy,dashed](C)--(D);\fill[navy](O)circle[radius=1.4pt];\node[above right=1pt and 0pt] at (O){$O$};\draw pic["$x$",draw=orange,thick,angle radius=20pt,angle eccentricity=1.35,font=\small]{angle=A--C--O};\draw pic["$y$",draw=orange,thick,angle radius=20pt,angle eccentricity=1.35,font=\small]{angle=O--C--B};\node at ($(A)+(42.5:.82)$){$x$};\node at ($(B)+(132.5:1)$){$y$};\end{tikzpicture}}
+\exfig{$C$ is on the short arc $AB$ and $\angle ACB=110^\circ$. Find the reflex angle $AOB$ and the obtuse angle $AOB$.}{
+\text{Reflex}=2\times 110^\circ=220^\circ & $\angle ACB$ stands on the \textbf{long} arc $AB$, so its centre angle is reflex.\\
+\text{Obtuse}=360^\circ-220^\circ=140^\circ & Angles at a point}{\begin{tikzpicture}[font=\small]
+\coordinate(O)at(0,0);\draw[navy,thick](O)circle[radius=1.9];\coordinate(A)at(200:1.9);\fill[navy](A)circle[radius=1.4pt];\node[navy] at (200:2.22){$A$};\coordinate(B)at(340:1.9);\fill[navy](B)circle[radius=1.4pt];\node[navy] at (340:2.22){$B$};\coordinate(C)at(270:1.9);\fill[navy](C)circle[radius=1.4pt];\node[navy] at (270:2.22){$C$};\draw[navy,thick](A)--(C)--(B)(A)--(O)--(B);\fill[navy](O)circle[radius=1.4pt];\node[below] at (O){$O$};\draw pic["?",draw=orange,thick,angle radius=9pt,angle eccentricity=1.7,font=\small]{angle=B--O--A};\draw pic["$110^\circ$",draw=orange,thick,angle radius=9pt,angle eccentricity=1.9,font=\small]{angle=B--C--A};\end{tikzpicture}}
+
+\skill{Angle in a semicircle}
+\key{The angle in a semicircle is $90^\circ$. It is half of the $180^\circ$ at the centre.}
+\exfig{$AB$ is a diameter and $\angle BAC=35^\circ$. Find $\angle ABC$.}{
+\angle ACB=90^\circ & Angle in a semicircle\\
+35^\circ+90^\circ+\angle ABC=180^\circ & Angle sum of a triangle\\
+\angle ABC=55^\circ & Subtract 125.}{\begin{tikzpicture}[font=\small]
+\coordinate(O)at(0,0);\draw[navy,thick](O)circle[radius=1.9];\coordinate(A)at(180:1.9);\fill[navy](A)circle[radius=1.4pt];\node[navy] at (180:2.22){$A$};\coordinate(B)at(0:1.9);\fill[navy](B)circle[radius=1.4pt];\node[navy] at (0:2.22){$B$};\coordinate(C)at(70:1.9);\fill[navy](C)circle[radius=1.4pt];\node[navy] at (70:2.22){$C$};\draw[navy,thick](A)--(B)--(C)--cycle;\fill[navy](O)circle[radius=1.4pt];\node[below] at (O){$O$};\draw pic["$35^\circ$",draw=orange,thick,angle radius=16pt,angle eccentricity=1.95,font=\small]{angle=B--A--C};\draw pic["?",draw=orange,thick,angle radius=12pt,angle eccentricity=1.6,font=\small]{angle=C--B--A};\draw pic[draw=navy,angle radius=6pt]{right angle=A--C--B};\end{tikzpicture}}
+\exfig{$AB$ is a diameter, $O$ is the centre and $\angle BAC=28^\circ$. Find $\angle ABC$ and $\angle BOC$.}{
+\angle ACB=90^\circ & Angle in a semicircle\\
+\angle ABC=90^\circ-28^\circ=62^\circ & The other two angles add up to $90^\circ$.\\
+\angle BOC=2\times 28^\circ=56^\circ & Centre angle on arc $BC$}{\begin{tikzpicture}[font=\small]
+\coordinate(O)at(0,0);\draw[navy,thick](O)circle[radius=1.9];\coordinate(A)at(180:1.9);\fill[navy](A)circle[radius=1.4pt];\node[navy] at (180:2.22){$A$};\coordinate(B)at(0:1.9);\fill[navy](B)circle[radius=1.4pt];\node[navy] at (0:2.22){$B$};\coordinate(C)at(56:1.9);\fill[navy](C)circle[radius=1.4pt];\node[navy] at (56:2.22){$C$};\draw[navy,thick](A)--(B)--(C)--cycle;\draw[navy,thick](O)--(C);\fill[navy](O)circle[radius=1.4pt];\node[below] at (O){$O$};\draw pic["$28^\circ$",draw=orange,thick,angle radius=18pt,angle eccentricity=1.95,font=\small]{angle=B--A--C};\draw pic["?",draw=orange,thick,angle radius=10pt,angle eccentricity=1.7,font=\small]{angle=B--O--C};\end{tikzpicture}}
+
+\skill{Angles in the same segment}
+\key{Angles at the circumference on the same arc, on the same side of the chord, are equal.}
+\exfig{$\angle ADB=42^\circ$. Find $\angle ACB$.}{
+\angle ACB=\angle ADB & Both stand on arc $AB$, in the same segment.\\
+\angle ACB=42^\circ & Each is half of the same centre angle.}{\begin{tikzpicture}[font=\small]
+\coordinate(O)at(0,0);\draw[navy,thick](O)circle[radius=1.9];\coordinate(A)at(228:1.9);\fill[navy](A)circle[radius=1.4pt];\node[navy] at (228:2.22){$A$};\coordinate(B)at(312:1.9);\fill[navy](B)circle[radius=1.4pt];\node[navy] at (312:2.22){$B$};\coordinate(C)at(55:1.9);\fill[navy](C)circle[radius=1.4pt];\node[navy] at (55:2.22){$C$};\coordinate(D)at(130:1.9);\fill[navy](D)circle[radius=1.4pt];\node[navy] at (130:2.22){$D$};\draw[navy,thick](A)--(C)--(B)--(D)--cycle;\draw pic["$42^\circ$",draw=orange,thick,angle radius=16pt,angle eccentricity=2,font=\small]{angle=A--D--B};\draw pic["?",draw=orange,thick,angle radius=16pt,angle eccentricity=1.6,font=\small]{angle=A--C--B};\end{tikzpicture}}
+\exfig{Chords $AC$ and $BD$ cross at $X$. $\angle BAC=35^\circ$ and $\angle ACD=50^\circ$. Find $\angle BDC$ and $\angle CXD$.}{
+\angle BDC=\angle BAC=35^\circ & Same segment: both stand on arc $BC$.\\
+\angle CXD=180^\circ-35^\circ-50^\circ & Angle sum of triangle $CXD$\\
+=95^\circ & }{\begin{tikzpicture}[font=\small]
+\coordinate(O)at(0,0);\draw[navy,thick](O)circle[radius=1.9];\coordinate(B)at(235:1.9);\fill[navy](B)circle[radius=1.4pt];\node[navy] at (235:2.22){$B$};\coordinate(C)at(305:1.9);\fill[navy](C)circle[radius=1.4pt];\node[navy] at (305:2.22){$C$};\coordinate(D)at(35:1.9);\fill[navy](D)circle[radius=1.4pt];\node[navy] at (35:2.22){$D$};\coordinate(A)at(135:1.9);\fill[navy](A)circle[radius=1.4pt];\node[navy] at (135:2.22){$A$};\draw[navy,thick](B)--(A)--(C)--(D)--(B);\draw pic["$35^\circ$",draw=orange,thick,angle radius=16pt,angle eccentricity=2.25,font=\small]{angle=B--A--C};\draw pic["$50^\circ$",draw=orange,thick,angle radius=12pt,angle eccentricity=2.2,font=\small]{angle=D--C--A};\draw pic["?",draw=orange,thick,angle radius=16pt,angle eccentricity=1.4,font=\small]{angle=B--D--C};\coordinate(X)at(intersection of A--C and B--D);\node[above=2pt] at (X){$X$};\end{tikzpicture}}
+
+\skill{Cyclic quadrilaterals}
+\key{Opposite angles of a cyclic quadrilateral add up to $180^\circ$. So the angle outside at one corner equals the angle inside at the opposite corner.}
+\exfig{$PQRS$ is cyclic. $\angle P=70^\circ$, $\angle Q=2y$ and $\angle S=y+30^\circ$. Find $\angle R$ and $y$.}{
+\angle R=180^\circ-70^\circ=110^\circ & $P$ and $R$ are opposite.\\
+2y+y+30^\circ=180^\circ & $Q$ and $S$ are opposite too.\\
+3y=150^\circ & Subtract 30.\\
+y=50^\circ & Divide by 3.}{\begin{tikzpicture}[font=\small]
+\coordinate(O)at(0,0);\draw[navy,thick](O)circle[radius=1.9];\coordinate(P)at(200:1.9);\fill[navy](P)circle[radius=1.4pt];\node[navy] at (200:2.22){$P$};\coordinate(Q)at(300:1.9);\fill[navy](Q)circle[radius=1.4pt];\node[navy] at (300:2.22){$Q$};\coordinate(R)at(0:1.9);\fill[navy](R)circle[radius=1.4pt];\node[navy] at (0:2.22){$R$};\coordinate(S)at(80:1.9);\fill[navy](S)circle[radius=1.4pt];\node[navy] at (80:2.22){$S$};\draw[navy,thick](P)--(Q)--(R)--(S)--cycle;\draw pic["$70^\circ$",draw=orange,thick,angle radius=11pt,angle eccentricity=1.75,font=\small]{angle=Q--P--S};\draw pic["$2y$",draw=orange,thick,angle radius=8pt,angle eccentricity=1.9,font=\small]{angle=R--Q--P};\draw pic["",draw=orange,thick,angle radius=9pt,angle eccentricity=1,font=\small]{angle=P--S--R};\node at (82:.92){\footnotesize$y{+}30^\circ$};\draw pic["?",draw=orange,thick,angle radius=8pt,angle eccentricity=1.8,font=\small]{angle=S--R--Q};\end{tikzpicture}}
+\exfig{$ABCD$ is cyclic and $BC$ is produced to $E$. $\angle DCE=85^\circ$. Find $\angle BAD$.}{
+\angle BCD=180^\circ-85^\circ=95^\circ & Angles on a straight line\\
+\angle BAD=180^\circ-95^\circ=85^\circ & Opposite angles of a cyclic quadrilateral\\
+\angle BAD=\angle DCE & The outside angle equals the opposite inside angle.}{\begin{tikzpicture}[font=\small]
+\coordinate(O)at(0,0);\draw[navy,thick](O)circle[radius=1.9];\coordinate(A)at(140:1.9);\fill[navy](A)circle[radius=1.4pt];\node[navy] at (140:2.22){$A$};\coordinate(B)at(230:1.9);\fill[navy](B)circle[radius=1.4pt];\node[navy] at (230:2.22){$B$};\coordinate(D)at(40:1.9);\fill[navy](D)circle[radius=1.4pt];\node[navy] at (40:2.22){$D$};\coordinate(C)at(310:1.9);\fill[navy](C)circle[radius=1.4pt];\node[navy] at (302:2.22){$C$};\coordinate(E)at($(B)!1.6!(C)$);\draw[navy,thick](C)--(D)--(A)--(B)--(E);\node[navy,right] at (E){$E$};\draw pic["?",draw=orange,thick,angle radius=10pt,angle eccentricity=1.7,font=\small]{angle=B--A--D};\draw pic["",draw=orange,thick,angle radius=9pt,angle eccentricity=1,font=\small]{angle=E--C--D};\node at ($(C)+(17:.88)$){$85^\circ$};\end{tikzpicture}}
+\exfig{(WAEC style) $O$ is the centre, $ABCD$ is on the circle and the obtuse angle $BOD=140^\circ$. Find $\angle BAD$ and $\angle BCD$.}{
+\angle BAD=140^\circ\div 2=70^\circ & Half of the centre angle\\
+\angle BCD=180^\circ-70^\circ=110^\circ & Opposite angles of a cyclic quadrilateral}{\begin{tikzpicture}[font=\small]
+\coordinate(O)at(0,0);\draw[navy,thick](O)circle[radius=1.9];\coordinate(A)at(95:1.9);\fill[navy](A)circle[radius=1.4pt];\node[navy] at (95:2.22){$A$};\coordinate(B)at(200:1.9);\fill[navy](B)circle[radius=1.4pt];\node[navy] at (200:2.22){$B$};\coordinate(C)at(275:1.9);\fill[navy](C)circle[radius=1.4pt];\node[navy] at (275:2.22){$C$};\coordinate(D)at(340:1.9);\fill[navy](D)circle[radius=1.4pt];\node[navy] at (340:2.22){$D$};\draw[navy,thick](A)--(B)--(C)--(D)--cycle;\draw[navy,thick](B)--(O)--(D);\fill[navy](O)circle[radius=1.4pt];\node[above] at (O){$O$};\draw pic["$140^\circ$",draw=orange,thick,angle radius=8pt,angle eccentricity=2,font=\small]{angle=B--O--D};\end{tikzpicture}}
+
+\skill{Tangents}
+\key{\textbf{1.}~A tangent makes $90^\circ$ with the radius at the point where it touches. \textbf{2.}~Two tangents from the same point are equal. \textbf{3.}~The angle between a tangent and a chord equals the angle in the \emph{alternate} segment, on the other side of the chord.}
+\exfig{$PT$ is a tangent. $OT=5$ cm and $OP=13$ cm. Find $PT$.}{
+\angle OTP=90^\circ & Tangent and radius\\
+PT^2=13^2-5^2 & Pythagoras' theorem\\
+PT^2=169-25=144 & \\
+PT=12\text{ cm} & Take the square root.}{\begin{tikzpicture}[font=\small,scale=.3]
+\coordinate(O)at(0,0);\coordinate(P)at(13,0);\coordinate(T)at(67.38:5);\draw[navy,thick](O)circle[radius=5];\draw[navy,thick](O)--(P)--($(P)!1.15!(T)$)(O)--(T);\draw pic[draw=navy,angle radius=6pt]{right angle=O--T--P};
+\fill[navy](O) circle[radius=1.4pt] node[left,inner sep=3.5pt]{$O$};\fill[navy](P) circle[radius=1.4pt] node[below,inner sep=3.5pt]{$P$};\node[above=5pt] at (T){$T$};\node[left] at (67.38:2.7){5};\node[below] at (8.5,0){13};\end{tikzpicture}}
+\exfig{$PA$ and $PB$ are tangents and $\angle APB=50^\circ$. Find $\angle AOB$ and $\angle OAB$.}{
+\angle OAP=\angle OBP=90^\circ & Tangent and radius\\
+\angle AOB=360^\circ-230^\circ & The other three angles of $OAPB$ add up to $90+90+50=230$.\\
+=130^\circ & \\
+\angle OAB=50^\circ\div 2=25^\circ & $OA=OB$, so the other two angles share $180^\circ-130^\circ$.}{\begin{tikzpicture}[font=\small,scale=.72]
+\coordinate(O)at(0,0);\coordinate(A)at(65:1.9);\coordinate(B)at(-65:1.9);\coordinate(P)at(4.496,0);\draw[navy,thick](O)circle[radius=1.9];\draw[navy,thick]($(P)!1.12!(A)$)--(P)--($(P)!1.12!(B)$)(O)--(A)--(B)--(O);\draw pic[draw=navy,angle radius=6pt]{right angle=O--A--P};\draw pic[draw=navy,angle radius=6pt]{right angle=P--B--O};\draw pic["$50^\circ$",draw=orange,thick,angle radius=16pt,angle eccentricity=1.6,font=\small]{angle=A--P--B};\fill[navy](O) circle[radius=1.4pt] node[left,inner sep=3.5pt]{$O$};\fill[navy](P) circle[radius=1.4pt] node[right,inner sep=3.5pt]{$P$};\node[above=5pt] at (A){$A$};\node[below=5pt] at (B){$B$};\end{tikzpicture}}
+\exfig{$PTQ$ is a tangent and $\angle QTB=62^\circ$. Find $\angle TAB$.}{
+\angle TAB=\angle QTB & Angle in the alternate segment\\
+\angle TAB=62^\circ & }{\begin{tikzpicture}[font=\small]
+\coordinate(O)at(0,0);\draw[navy,thick](O)circle[radius=1.9];\coordinate(A)at(140:1.9);\fill[navy](A)circle[radius=1.4pt];\node[navy] at (140:2.22){$A$};\coordinate(B)at(34:1.9);\fill[navy](B)circle[radius=1.4pt];\node[navy] at (34:2.22){$B$};\coordinate(T)at(270:1.9);\fill[navy](T)circle[radius=1.4pt];\node[navy,below] at (T){$T$};\coordinate(Q)at(2.3,-1.9);\draw[navy,thick](-2.3,-1.9)node[below]{$P$}--(Q)node[below]{$Q$};\draw[navy,thick](A)--(B)--(T)--cycle;\draw pic["$62^\circ$",draw=orange,thick,angle radius=12pt,angle eccentricity=1.8,font=\small]{angle=Q--T--B};\draw pic["?",draw=orange,thick,angle radius=13pt,angle eccentricity=1.5,font=\small]{angle=T--A--B};\end{tikzpicture}}
+\exfig{(NECO style) $PTQ$ is a tangent at $T$. $\angle QTB=58^\circ$ and $\angle ABT=50^\circ$. Find $\angle ATB$ and $\angle PTA$.}{
+\angle TAB=58^\circ & Alternate segment\\
+\angle ATB=72^\circ & Angle sum of a triangle: $180-58-50$\\
+\angle PTA=\angle ABT=50^\circ & Alternate segment again. Check: $50+72+58=180$}{\begin{tikzpicture}[font=\small]
+\coordinate(O)at(0,0);\draw[navy,thick](O)circle[radius=1.9];\coordinate(A)at(170:1.9);\fill[navy](A)circle[radius=1.4pt];\node[navy] at (170:2.22){$A$};\coordinate(B)at(26:1.9);\fill[navy](B)circle[radius=1.4pt];\node[navy] at (26:2.22){$B$};\coordinate(T)at(270:1.9);\fill[navy](T)circle[radius=1.4pt];\node[navy,below] at (T){$T$};\coordinate(Q)at(2.3,-1.9);\draw[navy,thick](-2.3,-1.9)node[below]{$P$}--(Q)node[below]{$Q$};\draw[navy,thick](A)--(B)--(T)--cycle;\draw pic["$58^\circ$",draw=orange,thick,angle radius=12pt,angle eccentricity=1.8,font=\small]{angle=Q--T--B};\draw pic["$50^\circ$",draw=orange,thick,angle radius=12pt,angle eccentricity=1.8,font=\small]{angle=A--B--T};\end{tikzpicture}}
+
+\world{Accra, Ghana}{stadium}{A round stage has two lights at $A$ and $B$ on its edge. From the centre of the stage the angle between the lights is $96^\circ$. A dancer walks along the far edge of the stage. What is the angle between the lights for the dancer?}{The dancer is on the circle, on the same arc $AB$. The angle is $96^\circ\div 2=48^\circ$. It stays $48^\circ$ all along the far edge.}
+\story{vol3/17-108}{Volume 3, entry 108}
+
+\begin{practice}
+\textbf{$O$ is the centre of each circle.}\par
+\pr{The angle at the centre is $100^\circ$. Find the angle at the circumference on the same arc.}{$50^\circ$}
+\pr{The angle at the circumference is $37^\circ$. Find the angle at the centre on the same arc.}{$74^\circ$}
+\pr{$AB$ is a diameter and $C$ is on the circle. $\angle BAC=41^\circ$. Find $\angle ABC$.}{$49^\circ$}
+\pr{Two angles at the circumference stand on the same arc, on the same side. One is $53^\circ$. Find the other.}{$53^\circ$}
+\pr{One angle of a cyclic quadrilateral is $85^\circ$. Find the opposite angle.}{$95^\circ$}
+\pr{Opposite angles of a cyclic quadrilateral are $x$ and $2x$. Find them.}{$60^\circ$ and $120^\circ$}
+\pr{$PT$ is a tangent to a circle of radius 6 cm and $OP=10$ cm. Find $PT$.}{8 cm}
+\pr{$PT$ is a tangent, $PT=15$ cm and the radius is 8 cm. Find $OP$.}{17 cm}
+\pr{Find $x$.\par{\centering\begin{tikzpicture}[font=\small,scale=.85]
+\coordinate(O)at(0,0);\draw[navy,thick](O)circle[radius=1.9];\coordinate(A)at(215:1.9);\fill[navy](A)circle[radius=1.4pt];\node[navy] at (215:2.22){$A$};\coordinate(B)at(325:1.9);\fill[navy](B)circle[radius=1.4pt];\node[navy] at (325:2.22){$B$};\coordinate(C)at(80:1.9);\fill[navy](C)circle[radius=1.4pt];\node[navy] at (80:2.22){$C$};\draw[navy,thick](A)--(C)--(B)(A)--(O)--(B);\fill[navy](O)circle[radius=1.4pt];\node[above] at (O){$O$};\draw pic["$110^\circ$",draw=orange,thick,angle radius=8pt,angle eccentricity=1.9,font=\small]{angle=A--O--B};\draw pic["$x$",draw=orange,thick,angle radius=14pt,angle eccentricity=1.4,font=\small]{angle=A--C--B};\end{tikzpicture}\par}}{$55^\circ$}
+\pr{Find $x$ and $y$.\par{\centering\begin{tikzpicture}[font=\small,scale=.85]
+\coordinate(O)at(0,0);\draw[navy,thick](O)circle[radius=1.9];\coordinate(A)at(228:1.9);\fill[navy](A)circle[radius=1.4pt];\node[navy] at (228:2.22){$A$};\coordinate(B)at(306:1.9);\fill[navy](B)circle[radius=1.4pt];\node[navy] at (306:2.22){$B$};\coordinate(C)at(44:1.9);\fill[navy](C)circle[radius=1.4pt];\node[navy] at (44:2.22){$C$};\coordinate(D)at(142:1.9);\fill[navy](D)circle[radius=1.4pt];\node[navy] at (142:2.22){$D$};\draw[navy,thick](A)--(C)--(B)--(D)--cycle;\draw[navy,thick](D)--(C);\draw pic["$39^\circ$",draw=orange,thick,angle radius=16pt,angle eccentricity=2.05,font=\small]{angle=A--D--B};\draw pic["$x$",draw=orange,thick,angle radius=16pt,angle eccentricity=1.55,font=\small]{angle=A--C--B};\draw pic["$49^\circ$",draw=orange,thick,angle radius=12pt,angle eccentricity=2.1,font=\small]{angle=B--D--C};\draw pic["$y$",draw=orange,thick,angle radius=13pt,angle eccentricity=1.5,font=\small]{angle=C--B--D};\end{tikzpicture}\par}}{$x=39^\circ$, $y=49^\circ$}
+\pr{Find $a$ and $b$.\par{\centering\begin{tikzpicture}[font=\small,scale=.85]
+\coordinate(O)at(0,0);\draw[navy,thick](O)circle[radius=1.9];\coordinate(A)at(150:1.9);\fill[navy](A)circle[radius=1.4pt];\node[navy] at (150:2.22){$A$};\coordinate(B)at(236:1.9);\fill[navy](B)circle[radius=1.4pt];\node[navy] at (236:2.22){$B$};\coordinate(C)at(320:1.9);\fill[navy](C)circle[radius=1.4pt];\node[navy] at (320:2.22){$C$};\coordinate(D)at(34:1.9);\fill[navy](D)circle[radius=1.4pt];\node[navy] at (34:2.22){$D$};\draw[navy,thick](A)--(B)--(C)--(D)--cycle;\draw pic["$79^\circ$",draw=orange,thick,angle radius=10pt,angle eccentricity=1.8,font=\small]{angle=B--A--D};\draw pic["$95^\circ$",draw=orange,thick,angle radius=9pt,angle eccentricity=1.9,font=\small]{angle=C--B--A};\draw pic["$a$",draw=orange,thick,angle radius=9pt,angle eccentricity=1.6,font=\small]{angle=D--C--B};\draw pic["$b$",draw=orange,thick,angle radius=9pt,angle eccentricity=1.6,font=\small]{angle=A--D--C};\end{tikzpicture}\par}}{$a=101^\circ$, $b=85^\circ$}
+\pr{$PTQ$ is a tangent. Find $x$ and $y$.\par{\centering\begin{tikzpicture}[font=\small,scale=.85]
+\coordinate(O)at(0,0);\draw[navy,thick](O)circle[radius=1.9];\coordinate(A)at(150:1.9);\fill[navy](A)circle[radius=1.4pt];\node[navy] at (150:2.22){$A$};\coordinate(B)at(40:1.9);\fill[navy](B)circle[radius=1.4pt];\node[navy] at (40:2.22){$B$};\coordinate(T)at(270:1.9);\node[navy,below] at (T){$T$};\coordinate(Q)at(2.3,-1.9);\coordinate(P)at(-2.3,-1.9);\draw[navy,thick](P)node[below]{$P$}--(Q)node[below]{$Q$};\draw[navy,thick](A)--(B)--(T)--cycle;\draw pic["$65^\circ$",draw=orange,thick,angle radius=11pt,angle eccentricity=1.8,font=\small]{angle=Q--T--B};\draw pic["$x$",draw=orange,thick,angle radius=13pt,angle eccentricity=1.4,font=\small]{angle=T--A--B};\draw pic["$60^\circ$",draw=orange,thick,angle radius=11pt,angle eccentricity=1.8,font=\small]{angle=A--T--P};\draw pic["$y$",draw=orange,thick,angle radius=12pt,angle eccentricity=1.4,font=\small]{angle=A--B--T};\end{tikzpicture}\par}}{$x=65^\circ$, $y=60^\circ$}
+\pr{$C$ is on the short arc $AB$ and $\angle ACB=124^\circ$. Find the obtuse angle $AOB$.}{$112^\circ$}
+\pr{$PA$ and $PB$ are tangents and $\angle AOB=112^\circ$. Find $\angle APB$.}{$68^\circ$}
+\pr{(WAEC style) $AB$ is a diameter, $C$ is on the circle and $\angle ABC=57^\circ$. Find $\angle BAC$ and $\angle BOC$.}{$33^\circ$ and $66^\circ$}
+\pr{(NECO style) $ABCD$ is cyclic. $\angle A=3x$, $\angle C=2x+30^\circ$ and $\angle B=x+50^\circ$. Find $x$ and $\angle D$.}{$x=30^\circ$, $\angle D=100^\circ$}
+\pr{(JAMB style) A chord $AB$ subtends $72^\circ$ at the centre. Find $\angle OAB$.}{$54^\circ$}
+\pr{$ABCD$ is cyclic with $AB$ a diameter. $\angle BCD=118^\circ$. Find $\angle BAD$ and $\angle ABD$.}{$62^\circ$ and $28^\circ$}
+\end{practice}

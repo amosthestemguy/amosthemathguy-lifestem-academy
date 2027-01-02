@@ -1,0 +1,15 @@
+from _sat import *
+for s,a in [("Some birds cannot fly. (For example, However), the ostrich runs.",'For example'),("Wash the cup. (Then, Similarly) dry it.",'Then'),("He was late. (In fact, Instead), he came a day late.",'In fact'),("It is a nocturnal animal. (That is, Finally), it is active at night.",'That is'),("She cooked. (Meanwhile, Therefore), he set the table.",'Meanwhile')]:
+    G("Choose the words: ``"+s.replace('(','(\\emph{').replace(')','})')+"''",a)
+R(r"Old buildings can find new uses. \bl\ a power station on the river Thames in London is now a museum of modern art.",'t','For instance,',['Therefore,','However,','Previously,'],'one building of many')
+R(r"The potter shapes the clay and lets it dry for a week. \bl\ she fires it in a kiln.",'t','Next,',['In other words,','For example,','Likewise,'],'the next step')
+R(r"The sound of Krakatoa was very loud. \bl\ people heard it on an island 4,800 kilometers away.",'t','In fact,',['In contrast,','Afterward,','Instead,'],'the same point, stronger')
+R(r"Fresnel's lens was made of many rings of glass and not of one thick piece. \bl\ it did the work of a heavy lens with far less glass.",'t','In short,',['However,','Meanwhile,','For example,'],'it sums up the use of the rings')
+R(r"Hagia Sophia became a museum in 1935. \bl\ it had been a mosque for almost five centuries.",'t','Previously,',['Subsequently,','For instance,','In particular,'],'1453 to 1934 came before')
+R(r"Jane Goodall wrote about the chimpanzees as persons with characters of their own. \bl\ she gave them names in place of numbers.",'t','In particular,',['Nevertheless,','Previously,','By contrast,'],'one exact thing that she did')
+R(r"In July the workers on the east bank had reached solid rock. \bl\ those on the west bank were still digging through sand.",'t','Meanwhile,',['Therefore,','In other words,','To illustrate,'],'the same month, two places')
+R(r"Banneker was largely self-taught. \bl\ most of what he knew of the stars came from borrowed books and from his own nights of watching.",'t','That is,',['However,','Finally,','Similarly,'],'it explains \\emph{self-taught}')
+R(r"Alexander Fleming noticed the mold in 1928. Others found a way to keep the medicine stable in 1940 and tested it on patients. \bl\ in the last years of the war, factories made enough for everyone who needed it.",'t','Finally,',['For example,','In other words,','Previously,'],'the last step in time')
+R(r"Some languages have many words for one thing that matters in daily life. \bl\ the Sami, who herd reindeer, have hundreds of words about reindeer.",'t','To illustrate,',['In contrast,','Subsequently,','In sum,'],'one case')
+R(r"The report praises the school's music, its garden, its library and its long lunch hour. It finds fault only with the roof. \bl\ it is a very good report.",'t','Overall,',['Meanwhile,','For example,','Previously,'],'it sums up all the points')
+finish('exams/sat/15-02.tex',152)

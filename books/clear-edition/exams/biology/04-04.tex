@@ -1,0 +1,91 @@
+\input{exams/biology/bio}
+\topic{4.4}{Control of the Cell Cycle}
+
+\begin{definitions}
+\defn{Checkpoint}{A stopping place in the cell cycle where the cell checks that all is well.}{}
+\defn{Cyclin}{A protein whose level rises and falls during the cycle.}{}
+\defn{Cyclin-dependent kinase (CDK)}{An enzyme that works only when a cyclin is bound to it. It moves the cycle on.}{}
+\defn{Apoptosis}{The planned death of a cell.}{}
+\defn{Cancer}{A disease in which cells divide without control and can spread.}{}
+\end{definitions}
+
+\key{Cyclin joins CDK, and the pair pushes the cell past a checkpoint. If DNA is harmed, the cell stops, repairs, or dies. Cancer comes when these controls break.}
+
+\skill{Three checkpoints}
+\bfig[.42]{What does each checkpoint ask?}{
+$\text{G}_1$: Is the cell large enough? Is the DNA unharmed? Is there a signal to divide? & The main decision. If the answer is no, the cell may rest in \emph{$\text{G}_0$}.\\
+$\text{G}_2$: Is all the DNA copied well? & Before mitosis begins\\
+M: Is every chromosome held by the spindle? & In metaphase, before the chromatids separate}{\begin{tikzpicture}[scale=.95]
+\draw[line width=6pt,orange!35](0,0)circle(1.4);\draw[ar](75:1.85)arc(75:35:1.85);\foreach \a/\t/\s in {-55/{$\text{G}_1$ check}/right,170/{$\text{G}_2$ check}/left,118/{M check}/above}{\draw[line width=2.5pt,c4](\a:1.15)--(\a:1.65);\node[lb,\s] at (\a:1.72){\t};}
+\node[lb] at (20:.95){$\text{G}_1$};\node[lb] at (-120:.95){S};\node[lb] at (145:.95){$\text{G}_2$};\node[lb] at (100:.95){M};\end{tikzpicture}}
+\bx{A nerve cell in an adult almost never divides. Where in the cycle is it?}{
+In $\text{G}_0$ & It left the cycle at $\text{G}_1$. It lives and works but does not get ready to divide.}
+\bx{One chromosome is not yet held by the spindle. What should the cell do? What if it does not?}{
+Wait in metaphase. & The M checkpoint holds it.\\
+If it goes on, one new cell gets an extra chromosome and one gets too few. & }
+
+\skill{Cyclins}
+\bfig[.48]{The graph shows cyclin B, CDK 1 and their activity. What sets the time of mitosis?}{
+CDK level is flat. & The enzyme is always there.\\
+Cyclin rises, then drops sharply. & It is made slowly and destroyed fast.\\
+The pair is active at the cyclin peak. & Then mitosis begins.\\
+Cyclin is destroyed, and mitosis ends. & The clock is ready for the next round.}{\begin{tikzpicture}\begin{axis}[bio,width=7cm,height=4.7cm,xmin=0,xmax=50,ymin=0,ymax=11.5,xtick={12,22,36,46},xticklabels={$\text{G}_2$,M,$\text{G}_2$,M},ytick=\empty,xlabel={time},ylabel={amount}]\addplot[orange] coordinates{(0,1)(3,1.2)(8,3)(14,6.2)(19,8.6)(21,9)(23,8)(25,1.5)(27,1)(32,3)(38,6.2)(43,8.6)(45,9)(47,8)(49,1.5)};\addplot[c2,dashed] coordinates{(0,6.8)(50,6.8)};\addplot[c4,smooth,tension=.5] coordinates{(0,.2)(17,.3)(20,5)(22,7.8)(24,3)(25.5,.3)(41,.3)(44,5)(46,7.8)(48,3)(49.5,.3)};\node[lb,text=orange] at (axis cs:12,8.7){cyclin};\node[lb,text=c2] at (axis cs:32.5,7.7){CDK};\node[lb,text=c4] at (axis cs:33,1){activity};\end{axis}\end{tikzpicture}}
+\bx{A cell makes a cyclin that cannot be broken down. What happens?}{
+The CDK stays active. & Cyclin never drops.\\
+The cell cannot finish mitosis properly. & The signal to end does not come.}
+\bx{Growth factors are signals from other cells. Cells in a dish stop dividing without them. Which checkpoint is at work?}{
+$\text{G}_1$ & It listens for signals from outside.\\
+Normal cells also stop when they are crowded. & Cancer cells often ignore both.}
+
+\skill{Damaged DNA}
+\bfig[.44]{The protein p53 is made ready when DNA is harmed. Follow the choices.}{
+p53 turns on a gene that blocks CDK. & The cycle stops at $\text{G}_1$.\\
+Repair works: the cell goes on. & \\
+Repair fails: apoptosis. & The cell takes itself apart neatly. Its neighbors are safe.}{\begin{tikzpicture}[scale=.88]
+\node[bx](a) at (0,0){DNA harmed};\node[bx,fill=orange!25](b) at (0,-1.1){p53 active};\node[bx](c) at (0,-2.2){cycle stops};\node[bx,fill=c6!18](d) at (-1.6,-3.5){repaired:\\go on};\node[bx,fill=c4!18](e) at (1.6,-3.5){not repaired:\\apoptosis};\draw[ar](a)--(b);\draw[ar](b)--(c);\draw[ar](c)--(d);\draw[ar](c)--(e);\end{tikzpicture}}
+\bx{Apoptosis is not only for harmed cells. Give an example from a growing body.}{
+Fingers form when the cells between them die. & Hands begin as paddles.\\
+A tadpole's tail also goes this way. & }
+
+\skill{Cancer genes}
+\bx{A \emph{proto-oncogene} makes a protein that tells the cell to divide. A \emph{tumor suppressor gene} makes a protein that stops division. Compare them with a car.}{
+Proto-oncogene: the gas pedal & A mutation can make it stick on. Then it is an \emph{oncogene}. One bad copy can be enough.\\
+Tumor suppressor: the brake & A mutation can make it fail. Usually both copies must be lost. Example: p53}
+\bx{Ras is a protein that passes on a ``divide'' signal. A mutation keeps Ras on. What kind of gene is the changed one?}{
+An oncogene & It gives a signal with no ligand.\\
+The cell divides without being told. & }
+\bx{Why is cancer more common in older people?}{
+One mutation is not enough. Several must gather in one cell. & This takes time.\\
+Smoke and ultraviolet light add mutations. & So they raise the risk.}
+\bx{(Exam style) A lab adds a drug that blocks one CDK to growing cells.
+\dt{\begin{tabular}{@{}lccc@{}}\toprule &$\text{G}_1$&S&$\text{G}_2$/M\\\midrule no drug&50\%&30\%&20\%\\with drug&88\%&7\%&5\%\\\bottomrule\end{tabular}}Which CDK step does the drug block?}{
+Cells pile up in $\text{G}_1$: 50\% to 88\%. & Look for the number that rises.\\
+Few reach S. & \\
+The drug blocks the step from $\text{G}_1$ to S. & Cells past that step finished and went back to $\text{G}_1$.}
+
+\world{Sydney, Australia}{sun}{Australia has very strong sunlight. Ultraviolet light harms DNA in skin cells. Why does a sunburn peel?}{Many skin cells are too badly harmed to repair. They die by apoptosis, and the dead layer comes off. This removes cells that could become cancer.}
+\storynote{In the early 1980s Tim Hunt of England studied sea urchin eggs and saw a protein that rose and then vanished at each division. He named it cyclin. He shared the Nobel Prize in 2001 with Leland Hartwell and Paul Nurse.}{Some new cancer medicines block CDK enzymes.}
+
+\begin{practice}
+\pr{Name the three checkpoints.}{$\text{G}_1$, $\text{G}_2$ and M}
+\pr{What must bind to a CDK before it can work?}{a cyclin}
+\pr{Which level rises and falls: cyclin or CDK?}{cyclin}
+\pr{What is planned cell death called?}{apoptosis}
+\pr{What do we call the resting state of a cell that has left the cycle?}{$\text{G}_0$}
+\pr{Which protein stops the cycle when DNA is harmed?}{p53}
+\pr{Is p53 like a gas pedal or like a brake?}{a brake}
+\pr{What do we call a changed gene that keeps telling the cell to divide?}{an oncogene}
+\pr{At which checkpoint does the cell check that the spindle holds each chromosome?}{M checkpoint}
+\pr{In a lab, 88 of 100 cells are in $\text{G}_1$. A normal sample has 50. Is the drug stopping cells before or after S?}{before S}
+\pr{What does a CDK add to other proteins?}{a phosphate}
+\pr{Name two things that raise the risk of cancer by harming DNA.}{ultraviolet light and tobacco smoke}
+\pr{Mitosis ends properly when \opts{CDK is copied}{DNA is made}{cyclin is broken down}{cyclin is made}}{C}
+\pr{Both copies of the p53 gene are lost. The cell \opts{may divide with harmed DNA}{cannot make cyclin}{stops at once}{turns into a nerve cell}}{A}
+\pr{Which cell most likely has a broken $\text{G}_1$ checkpoint? \opts{one that dies when harmed}{one that divides without growth factors}{one that stops when crowded}{one that rests in $\text{G}_0$}}{B}
+\pr{Tumor suppressor genes usually need both copies to be lost because \opts{one copy is always silent}{they are on the X chromosome}{they code for DNA}{one good copy still makes the brake protein}}{D}
+\pr{A drug holds cells in metaphase. It probably acts on \opts{the spindle}{histone genes}{ribosomes}{DNA polymerase}}{A}
+\pr{A cell enters mitosis before its DNA is fully copied. Which checkpoint failed? \opts{M}{$\text{G}_2$}{$\text{G}_0$}{$\text{G}_1$}}{B}
+\pr{The activity of a cyclin--CDK pair is highest \opts{when CDK is destroyed}{at all times}{when cyclin is at its peak}{just after mitosis ends}}{C}
+\pr{Which would lower the chance that a tumor forms? \opts{more mutations}{loss of p53}{a Ras protein stuck on}{more apoptosis of harmed cells}}{D}
+\pr{Webbed feet of a duck form because, compared with a chicken foot, there is \opts{less apoptosis between the toes}{more $\text{G}_0$ in the bones}{no mitosis}{more apoptosis between the toes}}{A}
+\end{practice}

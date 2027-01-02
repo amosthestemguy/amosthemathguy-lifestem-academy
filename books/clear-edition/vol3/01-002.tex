@@ -1,0 +1,112 @@
+\topic{2}{Quadratic Functions}
+
+\begin{definitions}
+\defn{Quadratic function}{A function that can be written $f(x)=ax^2+bx+c$ with $a\neq 0$. This is the \textbf{standard form}. Its graph is a \textbf{parabola}.}{}
+\defn{Vertex}{``The highest or lowest point on a curve.''}{Archimedes Standards}
+\plain{a parabola has one vertex. It is the lowest point when the parabola opens up, and the highest point when it opens down.}
+\defn{Axis of symmetry}{The vertical line through the vertex. The parabola is the same on both sides of it.}{}
+\defn{Vertex form}{$f(x)=a(x-h)^2+k$. The vertex is $(h,k)$ and the axis is $x=h$.}{}
+\end{definitions}
+
+\key{Vertex form shows the vertex $(h,k)$. \; If $a>0$, the parabola opens up and $k$ is the minimum value. \; If $a<0$, it opens down and $k$ is the maximum value.}
+
+\skill{Read the vertex form}
+\exfig{For $f(x)=(x-2)^2-3$: find the vertex, axis, and maximum or minimum. Graph it.}{
+h=2,\; k=-3 & Match with $a(x-h)^2+k$.\\
+\text{vertex } (2,-3) & The point $(h,k)$.\\
+\text{axis } x=2 & The line $x=h$.\\
+a=1>0 & It opens up.\\
+\text{minimum } {-3} & The lowest value is $k$.\\
+f(0)=4-3=1 & $y$-intercept 1. By symmetry, $f(4)=1$.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.4cm,xmin=-2,xmax=6,ymin=-4,ymax=5]
+\draw[orange,dashed,thick] (axis cs:2,-4)--(axis cs:2,5);
+\addplot[domain=-1:5]{(x-2)^2-3};
+\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(2,-3)}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(0,1)}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(4,1)}; \node[below right=1pt,font=\scriptsize,black,fill=white,inner sep=1pt] at (axis cs:2,-3) {$(2,-3)$};\end{axis}\end{tikzpicture}}
+\exfig{For $f(x)=-(x+1)^2+4$: find the vertex, axis, and maximum or minimum. Graph it.}{
+x+1=x-(-1) & So $h=-1$.\\
+\text{vertex } (-1,4) & $k=4$\\
+\text{axis } x=-1 & $x=h$\\
+\text{maximum } 4 & $a=-1<0$: it opens down.\\
+f(0)=-1+4=3 & $y$-intercept 3.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=5.4cm,xmin=-5,xmax=3,ymin=-4,ymax=6]
+\draw[orange,dashed,thick] (axis cs:-1,-4)--(axis cs:-1,6);
+\addplot[domain=-4:2]{-(x+1)^2+4};
+\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(-1,4)}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(0,3)}; \addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates {(-2,3)}; \node[above left=1pt,font=\scriptsize,black,fill=white,inner sep=1pt] at (axis cs:-1,4) {$(-1,4)$};\end{axis}\end{tikzpicture}}
+\ex{For $f(x)=2(x-5)^2+1$, find the vertex, the axis, and the maximum or minimum.}{
+\text{vertex } (5,1),\quad \text{axis } x=5,\quad \text{minimum } 1 & $h=5$, $k=1$, $a=2>0$}
+\ex{A student says the vertex of $f(x)=(x+4)^2-1$ is $(4,-1)$. What is wrong?}{
+x+4=x-(-4) & The form is $x-h$, so $h=-4$.\\
+\text{vertex } (-4,-1) & The sign of $h$ changes. $k$ stays $-1$.}
+
+\skill{Change to vertex form: complete the square}
+\key{Factor $a$ out of the $x$ terms. Take half of the number with $x$ and square it. Add it and subtract it.}
+\ex{Write $f(x)=x^2-6x+5$ in vertex form.}{
+\tfrac12(-6)=-3,\quad (-3)^2=9 & Half of $-6$, then square.\\
+f(x)=(x^2-6x+9)-9+5 & Add 9 and subtract 9.\\
+=(x-3)^2-4 & Factor. $-9+5=-4$\\
+\text{vertex } (3,-4) & $h=3$, $k=-4$}
+\ex{Write $f(x)=2x^2-8x+3$ in vertex form.}{
+2(x^2-4x)+3 & Factor 2 out of the $x$ terms only.\\
+=2(x^2-4x+4-4)+3 & Half of $-4$ is $-2$. $(-2)^2=4$\\
+=2(x-2)^2-8+3 & $2\cdot(-4)=-8$ comes out.\\
+=2(x-2)^2-5 & Vertex $(2,-5)$}
+\ex{Write $f(x)=3x^2-12x+7$ in vertex form.}{
+3(x^2-4x+4-4)+7 & Factor out 3. Add and subtract 4.\\
+=3(x-2)^2-12+7=3(x-2)^2-5 & Vertex $(2,-5)$, minimum $-5$}
+\ex{Write $f(x)=-x^2+4x+1$ in vertex form.}{
+-(x^2-4x+4-4)+1 & Factor out $-1$.\\
+=-(x-2)^2+4+1=-(x-2)^2+5 & Vertex $(2,5)$, maximum 5}
+
+\skill{The vertex formula}
+\key{For $f(x)=ax^2+bx+c$, the vertex is at $\;x=-\dfrac{b}{2a}$. \; Put that $x$ into $f$ to get the $y$.}
+\ex{Find the vertex of $f(x)=x^2+6x+2$.}{
+\rule[-1.05em]{0pt}{2.8em}x=-\frac{b}{2a}=-\frac{6}{2(1)}=-3 & $a=1,\ b=6$\\
+f(-3)=9-18+2=-7 & Put $-3$ into $f$.\\
+\text{vertex } (-3,-7) & $a>0$: minimum $-7$}
+\ex{Find the vertex of $f(x)=-2x^2+8x-3$.}{
+\rule[-1.05em]{0pt}{2.8em}x=-\frac{8}{2(-2)}=2,\quad f(2)=-8+16-3=5 & $a=-2,\ b=8$\\
+\text{vertex } (2,5) & $a<0$: maximum 5}
+\ex{Find the vertex of $f(x)=x^2+5x+3$.}{
+\rule[-1.05em]{0pt}{2.8em}x=-\frac{5}{2},\quad f\!\left(-\tfrac52\right)=\frac{25}{4}-\frac{25}{2}+3=-\frac{13}{4} & Fractions work the same way.\\
+\text{vertex } \left(-\tfrac52,\,-\tfrac{13}{4}\right) & $a>0$: minimum $-\frac{13}{4}$}
+\ex{Find the zeros and the vertex of $f(x)=(x-3)(x+5)$.}{
+\text{zeros } 3 \text{ and } {-5} & Set each factor equal to 0.\\
+\rule[-1.05em]{0pt}{2.8em}x=\frac{3+(-5)}{2}=-1 & The axis is halfway between the zeros.\\
+f(-1)=(-4)(4)=-16 & Vertex $(-1,-16)$}
+\ex{$f(x)=x^2+bx+10$ has minimum value 1. Find both values of $b$.}{
+\rule[-1.05em]{0pt}{2.8em}x=-\frac b2:\quad \frac{b^2}{4}-\frac{b^2}{2}+10=1 & Put $-\frac b2$ into $f$.\\
+\rule[-1.05em]{0pt}{2.8em}\frac{b^2}{4}=9,\quad b^2=36,\quad b=\pm6 & Two parabolas, the same height.}
+
+\skill{Find the function from its vertex and a point}
+\ex{Vertex $(-1,4)$, passes through $(1,-4)$. Find $f(x)$.}{
+f(x)=a(x+1)^2+4 & Put the vertex into $a(x-h)^2+k$.\\
+-4=a(1+1)^2+4 & Put in the point: $x=1$, $f(x)=-4$.\\
+-8=4a,\quad a=-2 & Subtract 4. Divide by 4.\\
+f(x)=-2(x+1)^2+4 & Write the function.}
+\ex{Vertex $(3,-2)$, passes through $(5,6)$. Find $f(x)$.}{
+6=a(5-3)^2-2 & Vertex form with the point put in.\\
+8=4a,\quad a=2 & Add 2. Divide by 4.\\
+f(x)=2(x-3)^2-2 & Write the function.}
+\ex{Vertex $(0,5)$, passes through $(2,3)$. Find $f(x)$.}{
+\rule[-1.05em]{0pt}{2.8em}3=a(2-0)^2+5,\quad -2=4a,\quad a=-\frac12 & $h=0$, $k=5$\\
+\rule[-1.05em]{0pt}{2.8em}f(x)=-\frac12x^2+5 & $(x-0)^2=x^2$}
+
+\story{vol3/01-002}{Volume 3, entry 2}
+\begin{practice}
+\pr{\raggedright Find the vertex: \mbox{$f(x)=(x-4)^2+1$}}{$(4,1)$}
+\pr{\raggedright Find the vertex and the axis: \mbox{$f(x)=-2(x+3)^2-6$}}{$(-3,-6)$; $x=-3$}
+\pr{\raggedright Does \mbox{$f(x)=-3x^2+7$} have a maximum or a minimum? What is it?}{maximum 7}
+\pr{\raggedright Find the $y$-intercept: \mbox{$f(x)=2x^2-5$}}{$(0,-5)$}
+\pr{\raggedright Find the axis of symmetry: \mbox{$f(x)=x^2-8x$}}{$x=4$}
+\pr{\raggedright Find the zeros: \mbox{$f(x)=(x-1)(x+7)$}}{$1$ and $-7$}
+\pr{\raggedright Write in vertex form: \mbox{$f(x)=x^2+8x+3$}}{$(x+4)^2-13$}
+\pr{\raggedright Write in vertex form: \mbox{$f(x)=x^2-10x+30$}}{$(x-5)^2+5$}
+\pr{\raggedright Write in vertex form: \mbox{$f(x)=2x^2+12x+13$}}{$2(x+3)^2-5$}
+\pr{\raggedright Write in vertex form: \mbox{$f(x)=-x^2+6x-4$}}{$-(x-3)^2+5$}
+\pr{\raggedright Find the vertex: \mbox{$f(x)=4x^2-8x+9$}}{$(1,5)$}
+\pr{\raggedright Find the maximum value: \mbox{$f(x)=-3x^2+12x-2$}}{10, at $x=2$}
+\pr{\raggedright Find $f(x)$: vertex $(4,-2)$, passes through $(6,6)$}{$2(x-4)^2-2$}
+\pr{\raggedright Find $f(x)$: vertex $(-2,9)$, passes through $(1,0)$}{$-(x+2)^2+9$}
+\pr{\raggedright Find $f(x)$: vertex $(1,3)$, passes through $(3,4)$}{$\frac14(x-1)^2+3$}
+\pr{\raggedright \mbox{$f(x)=x^2+bx+7$} has minimum value 3. Find both values of $b$.}{$b=4$ or $b=-4$}
+\end{practice}

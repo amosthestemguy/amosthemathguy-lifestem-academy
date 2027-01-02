@@ -1,0 +1,77 @@
+\input{foundations/geo11}
+\topic{11.2}{Angles on a Line, at a Point and Vertically Opposite}
+
+\begin{definitions}
+\defn{Angles on a line}{Angles side by side that together make a straight line.}{}
+\defn{Angles at a point}{Angles that go all the way round one point.}{}
+\defn{Vertical angles}{Two angles across from each other where two straight lines cross.}{}
+\end{definitions}
+
+\key{Angles on a line add to $180°$. Angles at a point add to $360°$. Vertical angles are equal.}
+
+\words{Vertical angles = vertically opposite angles.}
+
+\skill{Angles on a line}
+\exfig{Find $x$.}{
+x+65=180 & Angles on a line add to $180°$.\\
+x=180-65 & Subtract 65 from both sides.\\
+x=115 & The angle is $115°$.}{\begin{tikzpicture}[g]\gfan{65/$65°$,180/$x°$}\end{tikzpicture}}
+\exfig{Find $x$.}{
+40+x+75=180 & Angles on a line.\\
+x+115=180 & Add the angles you know.\\
+x=65 & Subtract 115.}{\begin{tikzpicture}[g]\gfan{75/$75°$,140/$x°$,180/$40°$}\end{tikzpicture}}
+\exfig{Find both angles.}{
+2x+3x=180 & Angles on a line.\\
+5x=180,\quad x=36 & Divide by 5.\\
+2(36)=72°,\quad3(36)=108° & Check: $72+108=180$.}{\begin{tikzpicture}[g]\gfan{72/$2x°$,180/$3x°$}\end{tikzpicture}}
+\ex{Two angles are on a line. One is $40°$ more than the other. Find them.}{
+x+(x+40)=180 & Call them $x$ and $x+40$.\\
+2x=140,\quad x=70 & Subtract 40. Divide by 2.\\
+70°\text{ and }110° & Check: $70+110=180$.}
+
+\skill{Angles at a point}
+\exfig{Find $x$.}{
+120+95+80+x=360 & Angles at a point add to $360°$.\\
+295+x=360 & Add the angles you know.\\
+x=65 & Subtract 295.}{\begin{tikzpicture}[g]\gfan[1.5]{95/$95°$,215/$120°$,295/$80°$,360/$x°$}\end{tikzpicture}}
+\exfig{Find $x$.}{
+x+2x+3x+90=360 & Angles at a point.\\
+6x=270 & Add like terms. Subtract 90.\\
+x=45 & Divide by 6.}{\begin{tikzpicture}[g]\coordinate(O)at(0,0);\foreach \a in {0,90,135,225}\draw[navy](0,0)--(\a:1.4);\gsq{O}{0}\garc{O}{90}{135}{.3}{.95}{$x°$}\garc{O}{135}{225}{.3}{.62}{$2x°$}\garc{O}{225}{360}{.3}{.6}{$3x°$}\end{tikzpicture}}
+\exfig{Five equal angles meet at a point. Find the size of each.}{
+360\div5=72° & Share the full turn into 5.}{\begin{tikzpicture}[g]\coordinate(O)at(0,0);\foreach \a in {18,90,...,306}{\draw[navy](0,0)--(\a:1.4);\garc{O}{\a}{\a+72}{.25}{.85}{$72°$}}\end{tikzpicture}}
+
+\skill{Lines that cross}
+\exfig{Two straight lines cross. One angle is $70°$. Find $a$, $b$ and $c$.}{
+b=70° & Vertical to the $70°$ angle.\\
+a=180-70=110° & $a$ and $70°$ are on a line.\\
+c=110° & Vertical to $a$.}{\begin{tikzpicture}[g]\gcross{70}{$70°$}{$a$}{$b$}{$c$}\end{tikzpicture}}
+\exfig{Find $x$.}{
+3x=96 & Vertical angles are equal.\\
+x=32 & Divide by 3.}{\begin{tikzpicture}[g]\gcross{84}{}{$3x°$}{}{$96°$}\end{tikzpicture}}
+\exfig{Find $x$ and all four angles.}{
+3x+10=5x-30 & Vertical angles are equal.\\
+40=2x,\quad x=20 & Subtract $3x$. Add 30. Divide by 2.\\
+3(20)+10=70° & Check: $5(20)-30=70$.\\
+180-70=110° & The angles are $70°$, $110°$, $70°$, $110°$.}{\begin{tikzpicture}[g]\coordinate(O)at(0,0);\foreach \a in {35,145}\draw[navy](\a:1.6)--(180+\a:1.6);\garc{O}{-35}{35}{.3}{1.3}{$(3x+10)°$}\garc{O}{145}{215}{.3}{1.3}{$(5x-30)°$}\end{tikzpicture}}
+
+\world{Osaka, Japan}{ferris-wheel}{A Ferris wheel has 24 cars, spaced evenly in a circle. What is the angle at the center between two cars next to each other? Through what angle has the wheel turned when 6 more cars have passed the bottom?}{$360\div24=15°$ between two cars. Six cars later it has turned $6\times15=90°$, a quarter turn.}
+\storynote{Around 300 BC Euclid, a teacher in Alexandria, Egypt, proved that vertical angles are always equal. His reason fits in one line: each of them makes a straight line with the same angle in between.}{Open a pair of scissors. The blades open by the same angle as the handles.}
+
+\begin{practice}
+\pr{Two angles on a line are $110°$ and $x°$. Find $x$.}{$x=70$}
+\pr{Three angles on a line are $90°$, $50°$ and $x°$. Find $x$.}{$x=40$}
+\pr{Three angles at a point are $150°$, $100°$ and $x°$. Find $x$.}{$x=110$}
+\pr{Four angles at a point are $90°$, $90°$, $90°$ and $x°$. Find $x$.}{$x=90$}
+\pr{Two lines cross. One angle is $125°$. Find the other three.}{$55°$, $125°$, $55°$}
+\pr{Find $x$.\gp{\begin{tikzpicture}[g]\gfan[1.5]{48/$x°$,115/$67°$,180/$65°$}\end{tikzpicture}}}{$x=48$}
+\pr{Find $x$.\gp{\begin{tikzpicture}[g]\gfan[1.5]{145/$145°$,220/$75°$,360/$x°$}\end{tikzpicture}}}{$x=140$}
+\pr{Find $a$ and $b$.\gp{\begin{tikzpicture}[g]\gcross{42}{$42°$}{$a$}{$b$}{}\end{tikzpicture}}}{$a=138°$, $b=42°$}
+\pr{Three equal angles make a straight line. Find each one.}{$60°$}
+\pr{Three angles on a line are $x°$, $2x°$ and $3x°$. Find $x$.}{$x=30$}
+\pr{Four angles at a point are $x°$, $x°$, $2x°$ and $2x°$. Find $x$.}{$x=60$}
+\pr{Vertical angles are $(2x+15)°$ and $(4x-25)°$. Find $x$ and the angle.}{$x=20$; $55°$}
+\pr{Three angles on a line are $(x+20)°$, $2x°$ and $(3x-20)°$. Find $x$.}{$x=30$}
+\pr{A pizza is cut at its center. Three pieces have angles of $80°$, $95°$ and $70°$. Find the angle of the last piece.}{$115°$}
+\pr{Two roads cross. One angle between them is 3 times the angle next to it. Find both.}{$45°$ and $135°$}
+\end{practice}

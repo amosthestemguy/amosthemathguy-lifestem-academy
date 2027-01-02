@@ -1,0 +1,97 @@
+\input{exams/physicsc/pc}
+\topic{11.7}{Resistor-Capacitor Circuits}
+
+\begin{definitions}
+\defn{RC circuit}{A circuit in which a capacitor charges or empties through a resistor.}{}
+\defn{Time constant}{$\tau=RC$, in seconds: in this time the difference to the last value falls to $\frac1e$, about 37\%.}{}
+\defn{Steady state}{The state after a long time, when nothing changes any more.}{}
+\end{definitions}
+
+\key{At once an empty capacitor acts as a \emph{wire}; after a long time it acts as a \emph{gap}. Charging: $q=C\emf\left(1-e^{-t/RC}\right)$. Emptying: $q=Q_0e^{-t/RC}$. In both, $I=I_0e^{-t/RC}$.}
+
+\skill{Derive the equations}
+\fx{A capacitor with charge $Q_0$ empties through $R$. Derive $q(t)$.}{
+\frac qC-IR=0 & \dr \lw Loop rule\\
+I=-\frac{dq}{dt} & The charge falls while $I$ is positive.\\
+\frac{dq}{dt}=-\frac{q}{RC} & \sv\\
+\int_{Q_0}^{q}\frac{dq}{q}=-\int_0^t\frac{dt}{RC} & $q$ on one side, $t$ on the other\\
+q=Q_0e^{-t/RC} & \\
+t=0:\ Q_0;\quad t\to\infty:\ 0 & \ck}{\begin{circuitikz}[scale=.78,transform shape]\draw(0,0)to[C,l=$C$](0,2.4)to[short,i=$I$](2.6,2.4)to[R,l=$R$](2.6,0)to[short](0,0);\node[lb] at (.35,1.4){$+$};\node[lb] at (.35,1){$-$};\end{circuitikz}}
+\fx{An empty capacitor is charged by $\emf$ through $R$ from $t=0$. Derive $q(t)$ and $I(t)$.}{
+\emf-R\frac{dq}{dt}-\frac qC=0 & \dr \lw Loop rule, $I=+\frac{dq}{dt}$\\
+\frac{dq}{C\emf-q}=\frac{dt}{RC} & \sv\\
+-\ln\frac{C\emf-q}{C\emf}=\frac{t}{RC} & From 0 to $q$, from 0 to $t$\\
+q=C\emf\left(1-e^{-t/RC}\right) & \\
+I=\frac{dq}{dt}=\frac{\emf}{R}e^{-t/RC} & \\
+t=0:\ I=\frac{\emf}{R} & \ck As with a wire in place of $C$}{\begin{circuitikz}[scale=.78,transform shape]\draw(0,0)to[battery1,invert,l=$\emf$](0,2.6)to[nos,l=$S$](1.4,2.6)to[R,l=$R$](3.2,2.6)to[C,l=$C$](3.2,0)to[short](0,0);\end{circuitikz}}
+%! t,R,C,E=sp.symbols('t R C E',positive=True); q=C*E*(1-sp.exp(-t/(R*C))); assert sp.simplify(E-R*sp.diff(q,t)-q/C)==0
+
+\skill{Numbers and graphs}
+\fx{$\emf=10$~V, $R=2.0$~k$\Omega$, $C=50$~$\mu$F. Find $\tau$, the first current, and the voltage on $C$ at $t=0.10$~s.}{
+\tau=RC=0.10\un{s} & \lw\\
+I_0=\frac{10}{2000}=5.0\un{mA} & \nm\\
+V_C=10\left(1-e^{-1}\right)=6.3\un{V} & At $t=\tau$: 63\% of the last value\\
+V_R=3.7\un{V} & \ck $V_C+V_R=10$ V at each moment}{\gr[xmin=0,xmax=5.2,ymin=0,ymax=11.5,xtick={1,2,3,4,5},xticklabels={$\tau$,$2\tau$,$3\tau$,$4\tau$,$5\tau$},ytick={3.7,6.3,10}]{$t$}{V}{\addplot[navy,domain=0:5]{10*(1-exp(-x))};\addplot[orange,domain=0:5]{10*exp(-x)};\node[lb] at (axis cs:3,8.5){$V_C$};\node[lb] at (axis cs:3,1.6){$V_R$};}}
+%! 0.10 ~ .1; 5.0 ~ 5; 6.3 ~ 10*(1-exp(-1)); 3.7 ~ 10*exp(-1)
+\ex{When does that capacitor reach 5.0~V?}{
+\tfrac12=e^{-t/\tau} & \\
+t=\tau\ln2=0.069\un{s} & \ck Less than $\tau$, because 50\% is less than 63\%}
+%! 0.069 ~ .1*log(2)
+\ex{A capacitor empties from 12~V to 3.0~V in 4.0~s. Find $\tau$.}{
+\frac{3.0}{12}=e^{-4.0/\tau} & \\
+\tau=\frac{4.0}{\ln4}=2.9\un{s} & \ck Two halvings in 4.0~s}
+%! 2.9 ~ 4/log(4)
+
+\skill{At once and after a long time}
+\fx{The switch closes at $t=0$ with $C$ empty. Find the battery current at once and after a long time. Find the last charge on $C$.}{
+\text{at once: }C\text{ is a wire} & \dr Redraw it. $R_2$ has no voltage.\\
+I=\frac{\emf}{R_1}=\frac{12}{4.0}=3.0\un{A} & \\
+\text{after long: }C\text{ is a gap} & No current in its branch\\
+I=\frac{\emf}{R_1+R_2}=1.0\un{A} & \\
+V_C=IR_2=8.0\un{V} & $C$ is beside $R_2$.\\
+Q=CV_C=16\un{\mu C} & \ck Not $C\emf$!}{\begin{circuitikz}[scale=.76,transform shape]\draw(0,0)to[battery1,invert,l=12 V](0,2.6)to[R,l=$R_1$](2,2.6)to[R,l_=$R_2$](2,0)to[short](0,0);\draw(2,2.6)to[short](3.7,2.6)to[C,l=2.0 $\mu$F](3.7,0)to[short](2,0);\node[lb] at (1.85,-.45){$R_1=4.0$ $\Omega$, $R_2=8.0$ $\Omega$};\end{circuitikz}}
+%! 3.0 ~ 3; 1.0 ~ 1; 8.0 ~ 8; 16 ~ 16
+\ex{The battery is now taken away from that circuit. Find the time constant for emptying $C$.}{
+\tau=R_2C=16\un{\mu s} & Only $R_2$ gives a path.}
+%! 16 ~ 16
+
+\skill{Energy and experiment}
+\ex{Show that charging through any $R$ loses $\frac12C\emf^2$ as heat.}{
+\int_0^\infty\frac{\emf^2}{R}e^{-2t/RC}dt=\frac{\emf^2}{R}\cdot\frac{RC}{2} & $\int I^2R\,dt$\\
+=\tfrac12C\emf^2 & $R$ cancels. A small $R$ is only faster.}
+%! t,R,C,E=sp.symbols('t R C E',positive=True); assert sp.simplify(sp.integrate(E**2/R*sp.exp(-2*t/(R*C)),(t,0,sp.oo))-C*E**2/2)==0
+\wx{(Exam style) Students let a capacitor empty through 100~k$\Omega$ and read $V$ every 5~s. How do they find $C$ from a straight line?}{
+$\ln V=\ln V_0-\frac{t}{RC}$ & Take the logarithm.\\
+Plot $\ln V$ against $t$. & Slope $=-\frac{1}{RC}$\\
+$C=-\frac{1}{R\cdot\text{slope}}$ & The voltmeter must have much more than 100~k$\Omega$.}
+\ex{Their slope is $-0.050$~s\textsuperscript{$-1$}. Find $C$.}{
+C=\frac{1}{(1.0\ten5)(0.050)}=2.0\ten{-4}\un{F} & $\tau=20$ s}
+%! 2.0e-4 ~ 2e-4
+
+\world{A flash for photos}{stopwatch}{A flash has a 200~$\mu$F capacitor. It charges through 5.0~k$\Omega$. How long until it has 95\% of its last voltage?}{$\tau=1.0$ s. $e^{-t/\tau}=0.05$, so $t=3.0$ s.}
+%! 1.0 ~ 1; 3.0 ~ log(20)
+\storynote{The first pacemaker that was put fully inside a person was used in Sweden in 1958. Its pulses were timed by a capacitor that charges and empties.}{Many lights that flash, and wipers of cars that wait, use a resistor and a capacitor.}
+
+\begin{practice}
+\pr{Find $\tau$ for 1.0~M$\Omega$ and 3.0~$\mu$F.}{3.0~s}
+\pr{A capacitor with 60~$\mu$C empties with $\tau=2.0$~s. Find its charge at 2.0~s.}{22 $\mu$C}
+\pr{$\emf=6.0$~V, $R=300\ \Omega$, $C$ empty. Find the current at once.}{20~mA}
+\pr{An empty capacitor charges toward 9.0~V. Find its voltage at $t=2\tau$.}{7.8~V}
+\pr{After how many time constants does the current fall to 1.0\% of its first value?}{4.6}
+\pr{A capacitor falls from 8.0~V to 1.0~V in 6.0~s. Find $\tau$.}{2.9~s}
+\pr{A graph of $\ln V$ against $t$ has slope $-0.25$~s\textsuperscript{$-1$}. Find $\tau$.}{4.0~s}
+\pr{$R=50$~k$\Omega$, $C=40$~$\mu$F, $V_0=10$~V. Find the first current when it empties.}{0.20~mA}
+\pr{A 100~$\mu$F capacitor is charged by 20~V through a resistor. Find the heat in the resistor.}{20~mJ}
+\pr{An empty $C$ is in series with $R$ and $\emf$. What is the voltage on $R$ when $q=\frac14C\emf$?}{$\frac34\emf$}
+\pr{A resistor $R$ and an empty capacitor $C$ are in parallel, joined through another $R$ to $\emf$. Find the last charge on $C$.}{$\frac12C\emf$}
+%! 3.0 ~ 3; 22 ~ 60*exp(-1); 20 ~ 20; 7.8 ~ 9*(1-exp(-2)); 4.6 ~ log(100); 2.9 ~ 6/log(8); 4.0 ~ 4; 0.20 ~ .2; 20 ~ 20
+\pr{At the moment the switch closes, an empty capacitor acts like \opts{a battery}{a large resistor}{a gap}{a wire}}{D}
+\pr{After a long time in a circuit with a battery, the current through a capacitor is \opts{0}{growing}{$\frac{\emf}{R}$}{$\frac{\emf}{e}$}}{A}
+\pr{$R$ and $C$ are both doubled. $\tau$ becomes \opts{$\frac14$ as great}{the same}{4 times as great}{2 times as great}}{C}
+\pr{At $t=\tau$ a charging capacitor has about \opts{100\% of its last charge}{63\% of its last charge}{50\% of its last charge}{37\% of its last charge}}{B}
+\pr{A larger $R$ in a charging circuit makes the last charge \opts{smaller}{the same}{0}{greater}}{B. Only the time changes.}
+\pr{Which graph gives a straight line for a capacitor that empties? \opts{$\ln q$ against $t$}{$q$ against $t$}{$q^2$ against $t$}{$q$ against $\frac1t$}}{A}
+\pr{The slope of $q$ against $t$ at a moment is \opts{the voltage}{the capacitance}{the current}{the energy}}{C}
+\pr{A capacitor empties with time constant $\tau$. Its energy falls to $\frac1e$ after \opts{$\tau$}{$2\tau$}{$\tau^2$}{$\frac\tau2$}}{D. $U\propto q^2$.}
+\pr{Two equal capacitors in parallel, in place of one, make the time to charge \opts{twice as long}{the same}{half as long}{4 times as long}}{A}
+\end{practice}

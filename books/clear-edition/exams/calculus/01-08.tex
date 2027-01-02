@@ -1,0 +1,76 @@
+\input{exams/calculus/tools}\topic{1.8}{The Intermediate Value Theorem}
+
+\begin{definitions}
+\defn{Intermediate Value Theorem (IVT)}{If $f$ is continuous on $[a,b]$ and $k$ is a number between $f(a)$ and $f(b)$, then there is at least one $c$ between $a$ and $b$ with $f(c)=k$.}{}
+\defn{Closed interval $[a,b]$}{All the numbers from $a$ to $b$, with both ends.}{}
+\defn{Zero of $f$}{A number $c$ with $f(c)=0$.}{}
+\end{definitions}
+
+\key{A continuous graph cannot skip a height. To use the IVT, say two things: $f$ is \textbf{continuous} on $[a,b]$, and $k$ is \textbf{between} $f(a)$ and $f(b)$.}
+
+\skill{Show that a value is reached}
+\exfig{Show that $f(x)=x^3+x-1$ has a zero between 0 and 1.}{
+f\text{ is a polynomial} & So $f$ is continuous on $[0,1]$. Say this first. \\
+f(0)=-1,\quad f(1)=1 & Find the values at the two ends. \\
+-1<0<1 & 0 is between them. \\
+f(c)=0\text{ for some }c & By the IVT, with $0<c<1$.}{\gr{-.5}{1.6}{-1.9}{2.4}{\addplot{x^3+x-1};\dotc{(0,-1)(1,1)}\holec{(.682,0)}\lab[anchor=north west]{.68,0}{$c$}}}
+\ex{Show that $\cos x=x$ has a solution between 0 and $\dfrac\pi2$.\tall}{
+g(x)=\cos x-x & Move everything to one side. Now look for a zero of $g$. \\
+g\text{ is continuous} & A difference of continuous functions \\
+g(0)=1,\quad g\left(\fr\pi2\right)=-\fr\pi2 & The signs are different. \\
+g(c)=0\text{ for some }c & By the IVT. Then $\cos c=c$.}
+\ex{$f$ is continuous, $f(2)=5$ and $f(6)=-3$. Must $f(x)=1$ have a solution in $(2,6)$? Must $f(x)=7$?}{
+-3<1<5:\ \text{yes} & $f$ is continuous and 1 is between $f(6)$ and $f(2)$. \\
+7>5:\ \text{no} & 7 is not between them. $f$ may reach 7, or may not.}
+
+\skill{Use a table}
+\ex{$f$ is continuous. What is the least number of zeros of $f$ on $[0,8]$? \quad\tb{5}{x&0&2&4&6&8\\\hline f(x)&3&-1&-4&2&5}}{
+f(0)=3,\ f(2)=-1 & The sign changes: at least one zero in $(0,2)$. \\
+f(4)=-4,\ f(6)=2 & The sign changes: at least one zero in $(4,6)$. \\
+\text{at least }2 & There can be more between the points of the table.}
+\ex{For the same $f$, how many times at least does $f(x)=1$ on $[0,8]$?}{
+3\to-1,\quad -4\to2 & 1 is between the values two times. \\
+\text{at least }2 & }
+
+\skill{When the IVT does not apply}
+\exfig{$f(x)=\dfrac1x$, $f(-1)=-1$, $f(1)=1$. Why is there no $c$ with $f(c)=0$?\tall}{
+f(0)\text{ is not defined} & $f$ is not continuous on $[-1,1]$. \\
+\text{IVT does not apply} & The graph jumps over height 0.}{\gr{-2.4}{2.4}{-3.4}{3.4}{\addplot[domain=-2.4:-.2]{1/x};\addplot[domain=.2:2.4]{1/x};\dotc{(-1,-1)(1,1)}}}
+\ex{$f(x)=x^2$ on $[-2,1]$ has $f(-2)=4$, $f(1)=1$. Does the IVT promise a zero? Is there one?}{
+0\text{ is not between }1\text{ and }4 & The IVT promises nothing here. \\
+f(0)=0 & There is a zero anyway. The IVT never says ``no''.}
+
+\skill{Narrow it down}
+\ex{\calc Find the zero of $x^3+x-1$ to three decimal places.}{
+f(0.68)<0<f(0.69) & The sign changes, so the zero is between them. \\
+x\approx0.682 & Use the zero command of the calculator.}
+\ex{(Exam style) $f$ is continuous on $[1,4]$, $f(1)=k$, $f(4)=10$. For which $k$ must $f(x)=6$ have a solution in $(1,4)$?}{
+k<6<10 & 6 must be between $k$ and 10. \\
+k<6 & }
+\say{``$f$ is continuous on $[2,6]$. $f(6)=-3<1<5=f(2)$. By the Intermediate Value Theorem there is a $c$ in $(2,6)$ with $f(c)=1$.'' No point is given if ``continuous'' is missing.}
+\world{A mountain trail}{hiking-boot}{At 8 a.m. a hiker is at 900 feet. At noon the hiker is at 3400 feet. Was the hiker at exactly 2000 feet at some time?}{Height is a continuous function of time, because a hiker cannot jump. $900<2000<3400$, so by the IVT the answer is yes, at least once.}
+\storynote{Bernard Bolzano proved this theorem in 1817 with numbers and limits only. Before him, people thought a picture was enough.}{Computers find zeros by cutting an interval in half again and again and keeping the half with the sign change.}
+
+\begin{practice}
+\pr{Show that $x^3-4x+1$ has a zero between 0 and 1.}{polynomial, so continuous; $f(0)=1$, $f(1)=-2$; by the IVT}
+\pr{Show that $e^x=3$ has a solution between 1 and 2.}{$e^x$ is continuous; $e<3<e^2$; by the IVT}
+\pr{Show that $\ln x=2-x$ has a solution between 1 and 2.}{$g=\ln x+x-2$ is continuous; $g(1)=-1$, $g(2)=\ln2$; by the IVT}
+\pr{$f$ is continuous, $f(0)=4$, $f(3)=-2$. Must $f$ have a zero in $(0,3)$?}{yes}
+\pr{$f$ is continuous, $f(0)=4$, $f(3)=9$. Must $f$ have a zero in $(0,3)$?}{no; 0 is not between 4 and 9}
+\pr{$f$ is continuous, $f(1)=-6$, $f(5)=8$. For which $k$ does the IVT promise a $c$ in $(1,5)$ with $f(c)=k$?}{$-6<k<8$}
+\pr{$f$ is continuous. \tb{5}{x&1&3&5&7&9\\\hline f(x)&-2&4&1&-5&-1}\\ What is the least number of zeros on $[1,9]$?}{$2$}
+\pr{$f$ is continuous. \tb{5}{x&1&3&5&7&9\\\hline f(x)&-2&4&1&-5&-1}\\ At least how many times is $f(x)=2$?}{$2$}
+\pr{$f$ is continuous. \tb{5}{x&1&3&5&7&9\\\hline f(x)&-2&4&1&-5&-1}\\ At least how many times is $f(x)=-3$?}{$2$}
+\pr{$g(x)=\dfrac{x+1}{x-2}$, $g(0)=-\frac12$, $g(3)=4$. Why does the IVT not promise a zero in $(0,3)$?}{$g$ is not continuous at $x=2$}
+\pr{\calc Find the solution of $\cos x=x$ to three decimal places.}{$0.739$}
+\pr{\calc Find the solution of $e^x=4-x$ to three decimal places.}{$1.074$}
+\pr{The temperature is $41\,^\circ$F at 6 a.m. and $70\,^\circ$F at noon. Why was it $50\,^\circ$F at some time?}{Temperature is continuous and $41<50<70$, so the IVT applies.}
+\pr{\nofigure $f$ is continuous on $[2,5]$, $f(2)=-1$, $f(5)=6$. Which must be true? \optl{$f$ is increasing on $(2,5)$}{$f(c)=8$ for some $c$ in $(2,5)$}{$f$ has exactly one zero in $(2,5)$}{$f(c)=3$ for some $c$ in $(2,5)$}}{D}
+\pr{\nofigure Which condition does the IVT need? \optl{$f$ is continuous on $[a,b]$}{$f(a)<f(b)$}{$f(a)=f(b)$}{$f$ is increasing on $[a,b]$}}{A}
+\pr{$x^3-x-4=0$ has a solution between \opts{$2$ and 3}{$-1$ and 0}{$1$ and 2}{$0$ and 1}}{C}
+\pr{$f$ is continuous. \tb{4}{x&0&1&2&3\\\hline f(x)&2&-3&5&-1}\\ The least number of zeros on $[0,3]$ is \opts{$4$}{$3$}{$2$}{$1$}}{B}
+\pr{$f$ is continuous on $[0,4]$, $f(0)=1$, $f(4)=1$, $f(2)=k$. $f(x)=3$ must have at least 2 solutions if $k$ is \opts{$5$}{$1$}{$2$}{$0$}}{A. $1<3<5$ on both halves}
+\pr{\nofigure $f(-1)=-2$ and $f(1)=2$, but $f$ is never 0. Then \optl{the IVT is false}{$f$ is not continuous on $[-1,1]$}{$f$ is a line}{$f(0)$ is 1}}{B}
+\pr{$f$ is continuous on $[a,b]$ and has no zeros there. Then \opts{$f(a)=f(b)$}{$f(a)$ and $f(b)$ have opposite signs}{$f(a)$ and $f(b)$ have the same sign}{$f$ is constant}}{C}
+\pr{$h(x)=f(x)-x$, $f$ is continuous, $f(0)=2$ and $f(3)=1$. On $(0,3)$ the IVT gives \opts{nothing}{a $c$ with $f(c)=3$}{a $c$ with $f(c)=0$}{a $c$ with $f(c)=c$}}{D}
+\end{practice}

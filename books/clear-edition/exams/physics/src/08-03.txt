@@ -1,0 +1,91 @@
+T 8.3 | Flow and Continuity
+D Ideal fluid | A fluid that has the same density everywhere and flows smoothly, with no friction inside it.
+D Volume flow rate | The volume that passes a place each second, in m$^3$/s: $\frac Vt=Av$.
+D Continuity equation | What flows in must flow out: $A_1v_1=A_2v_2$.
+KEY $$\dfrac Vt=Av\qquad\qquad A_1v_1=A_2v_2$$ Where the pipe is narrow, the fluid is fast. This is conservation of mass for a fluid that cannot be squeezed.
+S Flow rate
+E Water moves at 2.0 [m/s] through a pipe with an area of 0.0030 [m^2]. Find the volume flow rate.
+ k A=0.0030 [m^2],\ v=2.0 [m/s] | In 1 s, a column of water 2.0 m long passes.
+ l \frac Vt=Av |
+ n \frac Vt=(0.0030)(2.0)=0.0060 [m^3/s] | 6.0 liters each second
+ c [m^2]\cdot [m/s]=[m^3/s] | Volume over time
+ P \begin{tikzpicture}[scale=.8]\fill[navy!8](0,0)rectangle(4,.9);\fill[navy!28](.4,0)rectangle(2.4,.9);\draw[thick,navy](0,0)--(4,0)(0,.9)--(4,.9);\draw[bk](2.4,.45)ellipse(.14 and .45);\draw[var](2.6,.45)--(3.5,.45)node[above]{\scriptsize $v$};\draw[dm](.4,-.3)--node[below]{\scriptsize $v\,t$}(2.4,-.3);\node[font=\scriptsize]at(2.4,1.12){$A$};\end{tikzpicture}
+= .003*2 = 0.0060
+E How long does that pipe take to fill a tank of 1.8 [m^3]?
+ s t=\frac{V}{Av} |
+ n t=\frac{1.8}{0.0060}=300 [s] | 5 minutes
+= 1.8/.006 = 300
+E How many kilograms of water leave the pipe each second?
+ l \frac mt=\rho Av | Density times volume
+ n \frac mt=(1000)(0.0060)=6.0 [kg/s] |
+= 6 = 6.0
+S Continuity
+E A pipe narrows from 0.0060 [m^2] to 0.0020 [m^2]. Water enters at 1.5 [m/s]. Find its speed in the narrow part.
+ k A_1=0.0060,\ v_1=1.5,\ A_2=0.0020 | The water cannot be squeezed or lost.
+ l A_1v_1=A_2v_2 |
+ s v_2=\frac{A_1}{A_2}v_1 | $\frac13$ of the area, 3 times the speed
+ n v_2=(3.0)(1.5)=4.5 [m/s] |
+ c 0.0090=0.0090 | The flow rate in m$^3$/s is the same in both parts.
+ P \begin{tikzpicture}[scale=.8]\fill[navy!14](0,-.75)--(1.6,-.75)--(2.2,-.25)--(4,-.25)--(4,.25)--(2.2,.25)--(1.6,.75)--(0,.75)--cycle;\draw[thick,navy](0,.75)--(1.6,.75)--(2.2,.25)--(4,.25)(0,-.75)--(1.6,-.75)--(2.2,-.25)--(4,-.25);\draw[var](.4,0)--(.9,0)node[above]{\scriptsize $v_1$};\draw[var](2.4,0)--(3.8,0);\node[font=\scriptsize]at(3.2,.48){$v_2$};\end{tikzpicture}
+= .006/.002*1.5 = 4.5 ; .006*1.5 = 0.0090
+E The \emph{diameter} of a hose is 3.0 [cm]. At the end it is 1.0 [cm]. Water moves at 0.80 [m/s] in the hose. Find the speed at the end.
+ k \frac{A_1}{A_2}=\left(\frac{3.0}{1.0}\right)^2=9.0 | Area depends on the diameter \emph{squared}. This is the most common trap.
+ n v_2=(9.0)(0.80)=7.2 [m/s] |
+= 9*.8 = 7.2
+E A pipe with $A=0.010$ [m^2] and $v=2.0$ [m/s] splits into two equal pipes with 0.0040 [m^2] each. Find the speed in each.
+ l A_1v_1=2A_2v_2 | The flow is shared by both.
+ n v_2=\frac{0.020}{0.0080}=2.5 [m/s] |
+= .02/.008 = 2.5
+E Water from a tap gets thinner as it falls. Explain. At one point $v=0.60$ [m/s], and 0.032 [m] lower $v=1.0$ [m/s]. Compare the areas.
+ t Gravity makes the water faster. | Then $A$ must get smaller, so that $Av$ stays the same.
+ n \frac{A_2}{A_1}=\frac{v_1}{v_2}=0.60 |
+ c v^2=0.36+2(10)(0.032)=1.0 | Free fall gives the same final speed.
+= .6/1 = 0.60 ; .36+.64 = 1.0
+S Read and explain
+E The graph shows the volume of water in a tank against time. Find the flow rate from 0 to 40 [s]. What happens later?
+ l \text{flow rate}=\text{slope} |
+ n \frac{0.20-0}{40}=0.0050 [m^3/s] |
+ t From 40 to 60 s the tap is closed. | The volume stays the same: slope 0.
+ P \mg[xmin=0,xmax=60,ymin=0,ymax=.25,xtick={0,20,40,60},ytick={0,.1,.2},yticklabels={0,0.10,0.20}]{time (s)}{volume (m$^3$)}{\pl{(0,0)(40,.2)(60,.2)}}
+= .2/40 = 0.0050
+E (Exam style) A student says, ``In the narrow part more water passes each second, because it moves faster.'' Correct the student.
+ t The same volume passes each second in both parts. | Faster, but through a smaller area
+ t If more left than entered, the pipe would become empty. | That is why $Av$ is constant.
+W The Nile near Aswan, Egypt | sailboat | A river 500 m wide and 8.0 m deep flows at 0.60 m/s. Farther on it is 200 m wide and 10 m deep. Find the flow rate and the new speed. | $Av=(4000)(0.60)=2400$ m$^3$/s. In the narrow part $A=2000$ m$^2$, so $v=1.2$ m/s, twice as fast.
+= 4000*.6 = 2400 ; 2400/2000 = 1.2
+H Benedetto Castelli, a student of Galileo, wrote in 1628 that a river's flow is its area times its speed. He worked on real problems of flooding in Italy. | Doctors use continuity to find how narrow a heart valve is from the speed of the blood.
+Q Water moves at 3.0 m/s in a pipe of 0.0050 m$^2$. Find the flow rate. | 0.015 m$^3$/s
+= .015 = 0.015
+Q How long does it take to fill a 3.0 m$^3$ tank at this rate? | 200 s
+= 3/.015 = 200
+Q A tap gives 0.12 m$^3$ in 60 s. Find the flow rate. | 0.0020 m$^3$/s
+= .12/60 = 0.0020
+Q The tap's opening is $4.0\times10^{-4}$ m$^2$. Find the water's speed. | 5.0 m/s
+= .002/4e-4 = 5.0
+Q $A_1=0.020$ m$^2$, $v_1=1.0$ m/s, $A_2=0.0050$ m$^2$. Find $v_2$. | 4.0 m/s
+= 4 = 4.0
+Q A pipe's radius doubles. The speed was 8.0 m/s. Find the new speed. | 2.0 m/s
+= 8/4 = 2.0
+Q Water moves at 2.0 m/s in a 6.0 cm wide round pipe. The pipe narrows to 2.0 cm. Find the new speed. | 18 m/s
+= 18 = 18
+Q What must the width of the narrow part be for the speed to be 8.0 m/s in problem 7? | 3.0 cm
+= 6/2 = 3.0
+Q A pipe with flow 0.030 m$^3$/s splits into 3 equal pipes of 0.0020 m$^2$ each. Find the speed in each. | 5.0 m/s
+= .01/.002 = 5.0
+Q Find the mass of water that passes each second in problem 9 (whole flow). | 30 kg
+= 30 = 30
+Q Blood moves at 0.30 m/s in a vessel. A part of it has only 40\% of the normal area. Find the speed there. | 0.75 m/s
+= .3/.4 = 0.75
+Q Two pipes bring 0.010 and 0.015 m$^3$/s into one pipe with area 0.0050 m$^2$. Find the speed in it. | 5.0 m/s
+= .025/.005 = 5.0
+Q Why do people put a thumb over part of a hose's opening? | The opening is smaller, so the water is faster and goes farther.
+Q In which units is $Av$? | m$^3$/s
+M A pipe's area falls to $\frac14$. The speed of the water becomes | 4 times as large | $\frac14$ as large | 2 times as large | 16 times as large |
+M A round pipe's diameter falls to $\frac12$. The speed of the water becomes | 4 times as large | 2 times as large | 8 times as large | $\frac14$ as large |
+M The equation $A_1v_1=A_2v_2$ comes from | conservation of mass | conservation of momentum | Newton's third law | Archimedes' principle |
+M In a full pipe with a wide and a narrow part, which is the same in both parts? | the volume that passes each second | the speed | the area | the kinetic energy of each kilogram |
+M A slow river enters a narrow canyon of the same depth. It must | flow faster | flow slower | keep the same speed | carry less water each second |
+M A hose fills a 0.020 m$^3$ bucket in 40 s. The hose has an area of $2.5\times10^{-4}$ m$^2$. The water's speed is | 2.0 m/s | 0.50 m/s | 5.0 m/s | 8.0 m/s | $\frac{0.020}{40}=5.0\times10^{-4}$ m$^3$/s
+= .02/40/2.5e-4 = 2.0
+M A pipe with area $A$ and speed $v$ splits into two pipes, each with area $A$. The speed in each is | $\frac v2$ | $v$ | $2v$ | $\frac v4$ |
+M A stream of water falls from a tap. Lower down, compared with the top, it is | faster and thinner | faster and wider | slower and thinner | the same |

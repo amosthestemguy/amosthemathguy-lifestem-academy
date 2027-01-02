@@ -1,0 +1,72 @@
+\input{exams/statistics/stat}
+\topic{8.5}{Confidence Interval for a Difference of Means}
+
+\begin{definitions}
+\defn{Standard error of $\xb_1-\xb_2$}{$SE=\sqrt{\dfrac{s_1^2}{n_1}+\dfrac{s_2^2}{n_2}}$}{}
+\defn{Two-sample $t$-interval}{$(\xb_1-\xb_2)\pm t^*\sqrt{\dfrac{s_1^2}{n_1}+\dfrac{s_2^2}{n_2}}$}{}
+\defn{Degrees of freedom}{A calculator finds $df$, and it is often not a whole number. It is between the smaller of $n_1-1$ and $n_2-1$, and $n_1+n_2-2$.}{}
+\end{definitions}
+
+\key{Two \textbf{independent} groups: use a two-sample method. Check the sample data condition for \textbf{each} group. If 0 is not in the interval, there is convincing evidence of a difference.}
+
+\plan{two-sample $t$-interval for a difference between population means; define $\mu_1$ and $\mu_2$}{\textbf{Random}: independent random samples or random assignment. \textbf{10\%}: each sample (not for an experiment). \textbf{Sample data}: each group is normal, or has $n\ge 30$, or shows no strong skewness and no outliers}{$(\xb_1-\xb_2)\pm t^*SE$ with $df$ from a calculator}{We are C\% confident that the interval from \_\_ to \_\_ captures the true difference in means (1 minus 2).}
+
+\skill{Each step alone}
+\ext{Random samples of adults in two large towns give the time to travel to work (minutes). Town 1: $n=40$, $\xb=31.5$, $s=8.2$. Town 2: $n=35$, $\xb=27.1$, $s=6.9$. Name the method and check the conditions.}{
+Two-sample $t$-interval for $\mu_1-\mu_2$, the difference in the mean travel times of all adults who work in Town 1 and in Town 2 & Two independent samples, means\\
+Independent random samples; 40 and 35 are less than 10\% of each large town; $40\ge 30$ and $35\ge 30$ & Check each sample.}
+\ext{Find the standard error.}{
+$\sqrt{\frac{8.2^2}{40}+\frac{6.9^2}{35}}\approx 1.744$ & Square each $s$, divide by its $n$, add, then take the root.}
+\ext{A calculator gives $df\approx 72.9$. Find $t^*$ for 95\% confidence and the interval.}{
+$t^*\approx 1.993$ & \ky{invT(0.975,72.9)}\\
+$(31.5-27.1)\pm 1.993(1.744)=4.4\pm 3.48$ & \\
+$(0.92,\ 7.88)$ minutes & }
+\ext{You have only a $t$-table. Which $df$ is safe to use for Example 1?}{
+The smaller of $40-1$ and $35-1$, which is 34 & It gives a slightly larger $t^*$ and a wider interval.}
+\ext{Interpret the interval.}{
+We are 95\% confident that the interval from 0.92 to 7.88 minutes captures the true difference in mean travel times (Town 1 minus Town 2). & Level, interval, unit, order, population means}
+
+\skill{A full answer with data}
+\extfig{Twenty tomato plants are assigned at random to new or usual plant food, 10 each. Heights (cm). New: 34, 38, 31, 40, 36, 35, 42, 37, 33, 39. Usual: 30, 33, 28, 35, 31, 27, 34, 32, 29, 36. Make a 90\% interval for the difference in mean heights.}{
+$n<30$ in each group: draw two graphs. & Say what each graph shows.\\
+The plants are not paired. & Two-sample method}{\begin{tikzpicture}\draw[side](-.1,0)--(4.70,0);\draw[side](0.000,0.05)--(0.000,-0.05) node[below=1pt,font=\scriptsize,black]{$26$};\draw[side](1.022,0.05)--(1.022,-0.05) node[below=1pt,font=\scriptsize,black]{$30$};\draw[side](2.044,0.05)--(2.044,-0.05) node[below=1pt,font=\scriptsize,black]{$34$};\draw[side](3.067,0.05)--(3.067,-0.05) node[below=1pt,font=\scriptsize,black]{$38$};\draw[side](4.089,0.05)--(4.089,-0.05) node[below=1pt,font=\scriptsize,black]{$42$};\node[font=\scriptsize,below] at (2.3,-0.42) {Height (cm)};\draw[navy,thick](1.278,1.02)--(2.044,1.02)(3.322,1.02)--(4.089,1.02)(1.278,0.92)--(1.278,1.12)(4.089,0.92)--(4.089,1.12);\draw[navy,thick,fill=tint](2.044,0.83) rectangle (3.322,1.21);\draw[orange,very thick](2.683,0.83)--(2.683,1.21);\node[font=\scriptsize,anchor=east] at (-.15,1.02) {New};\draw[navy,thick](0.256,0.40)--(0.767,0.40)(2.044,0.40)--(2.556,0.40)(0.256,0.30)--(0.256,0.50)(2.556,0.30)--(2.556,0.50);\draw[navy,thick,fill=tint](0.767,0.21) rectangle (2.044,0.59);\draw[orange,very thick](1.406,0.21)--(1.406,0.59);\node[font=\scriptsize,anchor=east] at (-.15,0.40) {Usual};\end{tikzpicture}}
+\four{Two-sample $t$-interval for $\mu_N-\mu_U$, the difference in mean heights of plants like these with new and with usual food.}{Random: the plants were assigned at random. 10\%: not needed for an experiment. Sample data: each group has 10 plants, but the boxplots show no strong skewness and no outliers.}{$\xb_N=36.5$, $s_N\approx 3.37$, $\xb_U=31.5$, $s_U\approx 3.03$, $df\approx 17.8$. \; $5.0\pm 1.735(1.434)$, or $(2.51,\ 7.49)$.}{We are 90\% confident that the interval from 2.51 to 7.49 cm captures the true difference in mean heights (new minus usual) for plants like these.}
+\scoring{4}{\pt{1}{names the interval and defines the parameter with the order}\pt{1}{checks random assignment and gives a graph and a comment for each group}\pt{1}{correct interval with $df$}\pt{1}{interprets with level, unit, order, and means}}
+
+\skill{Use the interval}
+\ext{Does Example 6 give convincing evidence that the new food makes plants taller on average?}{
+Yes. All the values in the interval are positive. & 0 is not a likely difference.\\
+We may say that the food caused it, for plants like these. & Random assignment}
+\ext{A 95\% interval for $\mu_1-\mu_2$ is $(-3.1,\ 1.4)$. What does it show?}{
+There is not convincing evidence of a difference in the means. & 0 is in the interval. This does not prove that the means are equal.}
+\ext{An interval for $\mu_1-\mu_2$ is $(2.0,\ 7.0)$. Find the interval for $\mu_2-\mu_1$.}{
+$(-7.0,\ -2.0)$ & Change the order: change both signs.}
+\ext{How can the margin of error be made smaller?}{
+Use larger samples, or use a lower confidence level. & Larger $n_1$ and $n_2$ give a smaller standard error.}
+
+\calc{\ky{STAT}, \ky{TESTS}, \ky{0:2-SampTInt}. Choose \ky{Stats} or \ky{Data}. Type $\xb_1$, $s_1$, $n_1$, $\xb_2$, $s_2$, $n_2$, the level, and \ky{Pooled: No}. The screen shows the interval and $df$. Write $df$ in your answer.}
+\world{Coffee farms, Ethiopia}{potted-plant}{Independent random samples: 50 of thousands of plants in the shade have a mean of 68.2 g of coffee cherries ($s=9.5$), and 45 of thousands in the sun have a mean of 61.7 g ($s=10.4$). Find a 95\% interval for the difference.}{Two-sample $t$-interval. Random; less than 10\%; 50 and 45 are at least 30. $df\approx 89.6$. The interval is $(2.42,\ 10.58)$. We are 95\% confident that it captures the true difference in mean mass (shade minus sun), in grams.}
+\storynote{In 1947 the British statistician B.~L.~Welch published the way to find $df$ for two groups with different standard deviations. The formula is long, so today technology does the work.}{Doctors report the difference between two mean results with a confidence interval.}
+
+\begin{practice}
+\pr{$s_1=6$, $n_1=36$, $s_2=8$, $n_2=64$. Find the standard error of $\xb_1-\xb_2$.}{$\sqrt{1+1}\approx 1.414$}
+\pr{$n_1=12$ and $n_2=20$. Between which two numbers is $df$?}{11 and 30}
+\pr{$\xb_1=50$, $s_1=8$, $n_1=40$; $\xb_2=45$, $s_2=6$, $n_2=40$. Find $SE$.}{$\sqrt{1.6+0.9}\approx 1.581$}
+\pr{In problem 3, use a calculator to find the 95\% interval.}{$(1.85,\ 8.15)$, $df\approx 72.3$}
+\pr{In problem 4, is there convincing evidence of a difference in the means?}{Yes. 0 is not in the interval.}
+\pr{$\xb_1=12.4$, $s_1=2.1$, $\xb_2=11.9$, $s_2=2.5$, $n_1=n_2=36$. Find the 90\% interval.}{$(-0.41,\ 1.41)$, $df\approx 68.0$}
+\pr{In problem 6, is there convincing evidence of a difference?}{No. 0 is in the interval.}
+\pr{An interval for $\mu_A-\mu_B$ is $(-9,\ -4)$. Which mean is larger?}{$\mu_B$, by about 4 to 9}
+\pr{An interval is $(3.2,\ 8.8)$. Find $\xb_1-\xb_2$ and the margin of error.}{6; 2.8}
+\pr{$n_1=45$ and $n_2=10$. For which group must you graph the data?}{group 2, because $10<30$}
+\pr{Eight people test two chairs, and each person uses both. May we use a two-sample $t$-interval?}{No. The data are paired. Use the differences.}
+\pr{What is the standard error for $s_1=10$, $n_1=25$, $s_2=9$, $n_2=27$? \opts{0.60}{7.00}{3.73}{2.65}}{D. $\sqrt{\frac{100}{25}+\frac{81}{27}}=\sqrt7$}
+\pr{Random samples of 40 cats and 40 dogs are weighed. A 95\% interval for $\mu_D-\mu_C$ is $(9.8,\ 14.1)$ kg. Which is the correct interpretation? \optsl{There is a 95\% probability that a dog is 9.8 to 14.1 kg heavier than a cat.}{95\% of dogs are 9.8 to 14.1 kg heavier than cats.}{We are 95\% confident that the interval captures the true difference in mean mass (dogs minus cats).}{95\% of samples have a difference from 9.8 to 14.1 kg.}}{C. The parameter is the difference in population means.}
+\pr{Which setting needs a two-sample $t$-interval? \optsl{the mean change in weight of 30 people after a program}{the mean battery life of two brands, from a random sample of each brand}{the difference in the proportions of two towns that own a car}{the mean battery life of one brand}}{B. Two independent samples, numerical data}
+\pr{Two groups have $n_1=15$ and $n_2=18$. Which $df$ is possible for the two-sample $t$-interval? \opts{28.6}{33}{12.4}{35.2}}{A. It is from 14 to 31.}
+\pr{A 99\% interval is made from the same data as a 95\% interval that does not include 0. Which is true? \optsl{The 99\% interval has a different center.}{The 99\% interval is narrower.}{The 99\% interval cannot include 0.}{The 99\% interval may include 0, because it is wider.}}{D. A wider interval can reach 0.}
+\pr{60 volunteers are assigned at random to two reading programs, 30 each. Which condition is \emph{not} needed? \optsl{The groups were made by random assignment.}{Each group is at most 10\% of its population.}{Each group is large enough, or has no strong skewness and no outliers.}{The two groups are independent.}}{B. No sampling without replacement from a population}
+\pr{In a two-sample setting, the graph of group 1 ($n=12$) shows two far outliers. Group 2 has $n=60$. Is the sample data condition met? \optsl{No, because group 1 is small and has outliers.}{Yes, because group 2 is large.}{Yes, because $12+60\ge 30$.}{No, because the sizes are different.}}{A. Each group must meet the condition.}
+\pr{Which change makes a two-sample $t$-interval wider? \optsl{larger samples}{smaller standard deviations}{a higher confidence level}{a smaller difference between the sample means}}{C. $t^*$ gets larger.}
+\pr{Independent random samples are taken from the 5,000 adults and the 3,000 teens who use a library. Time per visit (minutes): 48 adults, $\xb=24.6$, $s=5.1$; 52 teens, $\xb=21.9$, $s=4.4$. Make and interpret a 95\% interval for the difference in means. Show the four steps.}{\textbf{1.}~Two-sample $t$-interval for $\mu_A-\mu_T$, the difference in mean visit times of all adults and all teens who use the library. \textbf{2.}~Independent random samples; $48\le 500$, $52\le 300$; both are at least 30. \textbf{3.}~$2.7\pm t^*\sqrt{\frac{5.1^2}{48}+\frac{4.4^2}{52}}$, $df\approx 93.2$: $(0.80,\ 4.60)$. \textbf{4.}~We are 95\% confident that the interval from 0.80 to 4.60 minutes captures the true difference in mean visit times (adults minus teens).}
+\end{practice}

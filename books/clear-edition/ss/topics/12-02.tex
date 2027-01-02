@@ -1,0 +1,105 @@
+\input{ss/figs-11-13.tex}\topic{12.2}{Statistics: Measures of Dispersion}
+
+\begin{definitions}
+\defn{Dispersion}{How spread out the data are.}{}
+\defn{Range}{``The difference between the highest and lowest values in a data set.''}{Archimedes Standards}
+\defn{Mean deviation}{The average distance of the values from the mean. Every distance is positive.}{}
+\defn{Variance}{The average of the \textbf{squares} of the distances from the mean.}{}
+\defn{Standard deviation}{The square root of the variance. A small one means the values are close together.}{}
+\end{definitions}
+
+\key{Mean deviation $=\dfrac{\sum|x-\bar x|}{n}$ \qquad Variance $=\dfrac{\sum(x-\bar x)^2}{n}$\\[4pt]Standard deviation $=\sqrt{\text{variance}}$\\[4pt]
+With a frequency table, multiply by $f$ and divide by $\sum f$. ($\bar x$ is the mean.)}
+
+\exfig{These two lists have the same mean, 8. Which one is more spread out?\\List $A$: 6, 7, 8, 9, 10 \quad List $B$: 0, 4, 8, 12, 16}{
+\text{Range of }A=10-6=4 & Highest minus lowest\\
+\text{Range of }B=16-0=16 & \\
+B\text{ is more spread out} & The mean alone does not show this.}{\begin{tikzpicture}[x=.27cm,font=\scriptsize]\foreach\y/\n in{0/B,1/A}{\draw[-Stealth,side](-1,\y)--(18,\y);\node[left]at(-1.2,\y){$\n$};\foreach\x in{0,8,16}{\draw[side](\x,\y-.07)--(\x,\y+.07);\node[below]at(\x,\y-.05){\x};}}\foreach\x in{6,7,8,9,10}\fill[navy](\x,1.18)circle(2pt);\foreach\x in{0,4,8,12,16}\fill[orange](\x,.18)circle(2pt);\end{tikzpicture}}
+
+\skill{Mean deviation}
+\ex{Find the mean deviation of 3, 5, 8, 10, 14.}{
+\bar x=\fr{3+5+8+10+14}{5}=\fr{40}{5}=8 & First find the mean.\\
+5,\ 3,\ 0,\ 2,\ 6 & The distance of each value from 8. No minus signs.\\
+5+3+0+2+6=16 & Add the distances.\\
+\fr{16}{5}=3.2 & Divide by the number of values.}
+\ex{Find the mean deviation of 10, 12, 15, 19.}{
+\bar x=\fr{56}{4}=14 & Mean first\\
+4,\ 2,\ 1,\ 5 & Distances from 14\\
+\fr{4+2+1+5}{4}=\fr{12}{4}=3 & Average distance}
+\ex{Find the mean deviation of 1, 2, 3, 4 with frequencies 2, 3, 3, 2.}{
+\bar x=\fr{2+6+9+8}{10}=2.5 & $\sum fx\div\sum f$\\
+2(1.5)+3(0.5)+3(0.5)+2(1.5)=9 & Frequency $\times$ distance\\
+\fr{9}{10}=0.9 & Divide by $\sum f$.}
+
+\skill{Variance and standard deviation}
+\ex{Find the variance and standard deviation of 3, 5, 8, 10, 14.}{
+\bar x=8 & From Example 2\\
+\zcrow{\zctab{5}{$x$&3&5&8&10&14\\\hline$x-\bar x$&$-5$&$-3$&0&2&6\\\hline$(x-\bar x)^2$&25&9&0&4&36}}
+25+9+0+4+36=74 & Add the squares.\\
+\text{Variance}=\fr{74}{5}=14.8 & Divide by 5, the number of values.\\
+\text{Standard deviation}=\sqrt{14.8}\approx 3.85 & Take the square root.}
+\ex{Find the variance and standard deviation of 1, 4, 7, 10, 13.}{
+\bar x=\fr{35}{5}=7 & Mean first\\
+36+9+0+9+36=90 & Squares of $-6,-3,0,3,6$\\
+\text{Variance}=\fr{90}{5}=18 & \\
+\sqrt{18}\approx 4.24 & Standard deviation}
+\ex{Find the standard deviations of lists $A$ and $B$ in Example 1.}{
+A:\ \fr{4+1+0+1+4}{5}=2,\quad \sqrt2\approx 1.41 & Distances 2, 1, 0, 1, 2\\
+B:\ \fr{64+16+0+16+64}{5}=32,\quad \sqrt{32}\approx 5.66 & Distances 8, 4, 0, 4, 8. $B$ is 4 times as spread out.}
+\ex{Use $\text{variance}=\dfrac{\sum x^2}{n}-\bar x^{\,2}$ to find the variance of 2, 5, 6, 7.\rule[-9pt]{0pt}{24pt}}{
+\bar x=\fr{20}{4}=5 & This form gives the same answer. It is quicker when the mean is not a whole number.\\
+\fr{4+25+36+49}{4}=28.5 & The mean of the squares\\
+28.5-5^2=3.5 & Take away the square of the mean.}
+
+\skill{Frequency tables}
+\ex{Find the standard deviation.\\[3pt]\zctab{5}{$x$&1&2&3&4&5\\\hline$f$&2&5&6&5&2}}{
+\bar x=\fr{2+10+18+20+10}{20}=\fr{60}{20}=3 & $\sum fx\div\sum f$\\
+2(4)+5(1)+6(0)+5(1)+2(4)=26 & Each squared distance times its frequency\\
+\text{Variance}=\fr{26}{20}=1.3 & Divide by $\sum f=20$, not by 5.\\
+\sqrt{1.3}\approx 1.14 & }
+\ex{Find the mean and standard deviation of this grouped data.\\[3pt]\zctab{4}{Class&1--5&6--10&11--15&16--20\\\hline$f$&4&7&6&3}}{
+x:\ 3,\ 8,\ 13,\ 18 & Use the mid-values.\\
+\bar x=\fr{12+56+78+54}{20}=10 & \\
+4(49)+7(4)+6(9)+3(64)=470 & Distances $-7,-2,3,8$\\
+\sqrt{\fr{470}{20}}=\sqrt{23.5}\approx 4.85 & }
+\ex{(WAEC style) The table shows the number of books read by 10 students. Calculate, correct to 2 decimal places, the standard deviation.\\[3pt]\zctab{4}{Books $x$&2&4&6&8\\\hline$f$&3&4&2&1}}{
+\bar x=\fr{6+16+12+8}{10}=4.2 & Not a whole number, so use the second form.\\
+\fr{3(4)+4(16)+2(36)+1(64)}{10}=21.2 & Mean of the squares\\
+21.2-4.2^2=21.2-17.64=3.56 & Variance\\
+\sqrt{3.56}\approx 1.89 & }
+
+\skill{Changing every value}
+\key{Add the same number to every value: the spread does \textbf{not} change. Multiply every value by $k$ (positive): the standard deviation is multiplied by $k$ and the variance by $k^2$.}
+\ex{The standard deviation of some marks is 4. Find the new standard deviation if (a) 5 is added to every mark, (b) every mark is doubled.}{
+\text{(a) }4 & Every mark moves up by 5 and so does the mean. The distances stay the same.\\
+\text{(b) }2\times 4=8 & Every distance is doubled.}
+\ex{The variance of a set of numbers is 9. Every number is multiplied by 5 and then 2 is added. Find the new standard deviation.}{
+\sqrt9=3 & Old standard deviation\\
+3\times 5=15 & Multiply by 5. Adding 2 changes nothing.}
+\ex{The mean of 4, $x$, 9 and 11 is 8. Find $x$ and the variance.}{
+4+x+9+11=4\times 8=32,\quad x=8 & Total $=$ mean $\times$ number of values\\
+\fr{16+0+1+9}{4}=6.5 & Squares of $-4,0,1,3$}
+
+\world{Kingston, Jamaica}{person-running}{Two sprinters run five practice races of 100 m. Times in seconds: $P$: 12.0, 12.1, 12.2, 12.1, 12.1. $Q$: 11.7, 12.5, 12.0, 11.9, 12.4. Compare them.}{Both means are 12.1 s. The standard deviations are $\sqrt{0.004}\approx 0.06$ s for $P$ and $\sqrt{0.092}\approx 0.30$ s for $Q$. $P$ is steadier. $Q$ has the fastest single race.}
+\story{vol2/13-106}{Volume 2, entry 106}
+
+\begin{practice}
+\pr{Find the range of 3, 9, 4, 12, 7.}{9}
+\pr{Find the mean deviation of 1, 3, 5, 7.}{2}
+\pr{Find the mean deviation of 2, 4, 6, 8, 10.}{2.4}
+\pr{Find the mean deviation of 6, 9, 11, 14, 15.}{2.8}
+\pr{Find the variance of 1, 3, 5, 7.}{5}
+\pr{Find the standard deviation of 1, 3, 5, 7, to 2 decimal places.}{2.24}
+\pr{Find the variance of 4, 4, 4, 4.}{0}
+\pr{Find the standard deviation of 2, 2, 6, 6.}{2}
+\pr{Find the mean and standard deviation of 10, 20, 30, to 2 decimal places.}{20; 8.16}
+\pr{For a set of 10 numbers $\sum x=40$ and $\sum x^2=250$. Find the variance.}{9}
+\pr{Find the standard deviation of 0, 1, 2 with frequencies 2, 6, 2, to 2 decimal places.}{0.63}
+\pr{Find the mean and variance of 2, 3, 4, 5 with frequencies 1, 3, 3, 3.}{3.8; 0.96}
+\pr{Find the mean and standard deviation, to 2 decimal places:\\[3pt]{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{|l|c|c|c|c|}\hline Class&1--3&4--6&7--9&10--12\\\hline$f$&3&4&2&1\\\hline\end{tabular}}}{5.3; 2.83}
+\pr{The standard deviation of a set of numbers is 3. Every number is multiplied by 2 and then 10 is added. Find the new standard deviation.}{6}
+\pr{The variance of a set of numbers is 7. Every number is multiplied by 3. Find the new variance.}{63}
+\pr{The mean of five numbers is 6. Four of them are 4, 5, 7 and 8. Find the fifth number and the variance.}{6; 2}
+\pr{(WAEC style) The marks of 20 students are: mark 3, 2 students; mark 4, 5; mark 5, 6; mark 6, 5; mark 7, 2. Calculate (a) the mean, (b) the mean deviation, (c) the standard deviation, to 2 decimal places.}{(a) 5 (b) 0.9 (c) 1.14}
+\pr{(JAMB style) The variance of 5, 7, 9 is \opts{2}{$\frac{8}{3}$}{4}{8}}{B, $\frac{8}{3}$}
+\end{practice}

@@ -1,0 +1,89 @@
+\input{exams/physicsc/pc}
+\topic{9.1}{Electric Potential Energy}
+
+\begin{definitions}
+\defn{Electric potential energy}{$U_E$: energy stored in a system of charges because of their positions.}{}
+\defn{Work by the electric force}{$W=\displaystyle\int q\V E\cdot d\V r$. It does not depend on the path.}{}
+\defn{Zero of energy}{For point charges we say $U=0$ when they are endlessly far apart.}{}
+\end{definitions}
+
+\key{For two point charges $U=\dfrac{kq_1q_2}{r}$, \emph{with signs}. Equal signs give $U>0$; different signs give $U<0$. For several charges, add $U$ for every pair. The work of the electric force is $-\Delta U$.}
+
+\skill{Two charges}
+\fx{Show that the energy of two point charges is $\frac{kq_1q_2}{r}$.}{
+\Delta U=-\int_\infty^rF\,dr' & \dr Bring $q_2$ from far away. \lw $\Delta U=-W$\\
+=-\int_\infty^r\frac{kq_1q_2}{r'^2}\,dr' & \kn Coulomb's law\\
+=-kq_1q_2\left[-\frac{1}{r'}\right]_\infty^r & \\
+U=\frac{kq_1q_2}{r} & \sv\\
+r\to\infty:\ U=0 & \ck One $r$ below, not $r^2$}{\gr[xmin=0,xmax=4.2,ymin=-2.4,ymax=2.4,xtick=\empty,ytick={0},axis x line=middle,height=4.3cm]{}{$U$}{\addplot[navy,domain=.42:4]{1/x};\addplot[c4,domain=.42:4]{-1/x};\node[lb] at (axis cs:2.2,1.1){same signs};\node[lb] at (axis cs:2.3,-1.1){different signs};\node[lb] at (axis cs:4,.3){$r$};}}
+\ex{Charges of $+2.0$~$\mu$C and $-5.0$~$\mu$C are 0.30~m apart. Find $U$. How much work pulls them fully apart?}{
+U=\frac{(9.0\ten9)(2.0\ten{-6})(-5.0\ten{-6})}{0.30} & \nm Keep the signs.\\
+=-0.30\un{J} & Negative: they are held together.\\
+W=0-U=+0.30\un{J} & \ck You must add energy to part them.}
+%! -0.30 ~ -k*1e-11/.3; 0.30 ~ .3
+\ex{Two protons are $2.0\ten{-15}$~m apart. Find $U$ in joules and in electron volts (1~eV $=1.6\ten{-19}$ J).}{
+U=\frac{ke^2}{r}=1.15\ten{-13}\un{J} & \\
+=7.2\ten5\un{eV} & Divide by $1.6\ten{-19}$.}
+%! 1.15e-13 ~ k*qe**2/2e-15; 7.2e5 ~ k*qe/2e-15
+\ex{A charge $q=-3.0$~nC moves from 0.20~m to 0.10~m from a fixed $Q=+4.0$~nC. Find $\Delta U$ and the work of the electric force.}{
+\Delta U=kqQ\left(\frac{1}{0.10}-\frac{1}{0.20}\right) & \\
+=-5.4\ten{-7}\un{J} & It moved closer to the opposite charge.\\
+W=-\Delta U=+5.4\ten{-7}\un{J} & Force and motion agree.}
+%! -5.4e-7 ~ -k*12e-18*5; 5.4e-7 ~ k*12e-18*5
+
+\skill{Several charges}
+\fx{Three charges $+q$ sit at the corners of an equilateral triangle of side $s$. Find $U$ of the system.}{
+3\ \text{pairs} & \dr Mark each pair once.\\
+U=3\cdot\frac{kq^2}{s} & \lw Add over pairs. No vectors, only numbers.\\
+\text{one moves far away}:\ \frac{kq^2}{s} & What is left\\
+\text{energy set free}:\ \frac{2kq^2}{s} & \ck It leaves two pairs.}{\begin{tikzpicture}[scale=.9]\draw[ld](0,0)--(2.2,0)--(1.1,1.9)--cycle;\node[pls] at (0,0){$+$};\node[pls] at (2.2,0){$+$};\node[pls] at (1.1,1.9){$+$};\node[lb] at (1.1,-.25){$s$};\end{tikzpicture}}
+\ex{Charges $+q$, $-q$ and $+q$ are on a line with a distance $d$ between neighbors. Find $U$.}{
+-\frac{kq^2}{d}-\frac{kq^2}{d}+\frac{kq^2}{2d} & Two pairs of neighbors and one pair of ends\\
+U=-\frac{3kq^2}{2d} & }
+\ex{Four charges $+q$ are at the corners of a square of side $s$. How many pairs are there? Find $U$.}{
+\frac{4\cdot3}{2}=6 & 4 sides and 2 diagonals\\
+U=\frac{kq^2}{s}\left(4+\frac{2}{\sqrt2}\right)=5.4\,\frac{kq^2}{s} & A diagonal is $\sqrt2s$.}
+%! 5.4 ~ 4+sqrt(2)
+
+\skill{Uniform fields}
+\fx{A charge $+q$ moves a distance $d$ along a uniform field $E$. Find $\Delta U$. Compare with a stone that falls.}{
+W=qEd & \dr The force $qE$ is constant.\\
+\Delta U=-qEd & \lw Like $\Delta U=-mgd$ for a stone\\
+\text{across the field: }\Delta U=0 & Like walking on level ground\\
+-q:\ \Delta U=+qEd & \ck An electron ``falls'' the other way.}{\begin{tikzpicture}[scale=.85]\foreach\x in{0,.7,1.4,2.1}\draw[vv](\x,2)--(\x,0);\node[pls] at (1.05,1.6){$+$};\draw[F](1.05,1.3)--(1.05,.5);\node[lb] at (2.4,1.8){$\V E$};\draw[dm](-.35,1.6)--(-.35,.5);\node[lb] at (-.55,1.05){$d$};\end{tikzpicture}}
+\ex{An electron moves 2.0~cm against a field of 3000~N/C. Find $\Delta U$.}{
+\Delta U=-eEd=-9.6\ten{-18}\un{J} & Its force points against the field, so it loses potential energy.\\
+=-60\un{eV} & }
+%! -9.6e-18 ~ -qe*60; -60 ~ -60
+\wx{(Exam style) Is the total $U$ of two equal charges a property of one charge? Two students disagree.}{
+$U$ belongs to the \emph{pair}. & It comes from the force between them.\\
+If one charge is fixed, all of $U$ goes to the other. & The fixed one never moves.\\
+If both are free, they share it. & Momentum decides how: equal masses get equal parts.}
+
+\world{A nuclear power plant}{factory}{A uranium nucleus splits into parts with 46 protons each, $1.5\ten{-14}$~m apart. Estimate their electric energy.}{$U=\frac{k(46e)^2}{r}=3.3\ten{-11}$ J. This becomes the kinetic energy that heats the water.}
+%! 3.3e-11 ~~ k*(46*qe)**2/1.5e-14
+\storynote{In December 1938 Otto Hahn and Fritz Strassmann of Germany split uranium. Lise Meitner and Otto Frisch explained where the energy comes from: two charged parts push each other away.}{Chemists use the energy of pairs of charges to predict how salts and proteins hold together.}
+
+\begin{practice}
+\pr{Find $U$ of two charges of $+3.0$~$\mu$C that are 0.90~m apart.}{0.090~J}
+\pr{Find $U$ of an electron and a proton at $5.3\ten{-11}$~m, in eV.}{$-27$ eV}
+\pr{$U=-0.60$ J for two charges. The distance is doubled. Find $U$.}{$-0.30$ J}
+\pr{How much work brings two $+1.0$~$\mu$C charges from far away to 0.10~m?}{0.090~J}
+\pr{Charges $+q$, $+q$ and $-2q$ are at the corners of an equilateral triangle with side $s$. Find $U$.}{$-\frac{3kq^2}{s}$}
+\pr{A charge of $+2.0$~nC moves 0.30~m along a field of 500~N/C. Find $\Delta U$.}{$-3.0\ten{-7}$ J}
+\pr{A proton moves 0.10~m at a right angle to a field of 800~N/C. Find $\Delta U$.}{0}
+\pr{The electric force does $+4.0$~J of work on a charge. Find $\Delta U$.}{$-4.0$ J}
+\pr{How many pairs are there in a system of 5 charges?}{10}
+\pr{Two charges $+q$ are fixed at a distance $2a$. A third charge $+q$ comes from far away to the middle. Find the work needed.}{$\frac{2kq^2}{a}$}
+\pr{Change $3.2\ten{-17}$ J to electron volts.}{200~eV}
+%! 0.090 ~ k*9e-12/.9; -27 ~~ -k*qe/5.3e-11; -0.30 ~ -.3; 0.090 ~ .09; -3.0e-7 ~ -3e-7; -4.0 ~ -4; 10 ~ 10; 200 ~ 200
+\pr{Two charges with different signs are moved apart. Their potential energy \opts{falls}{becomes 0 at once}{grows}{stays the same}}{C. From more negative to less negative}
+\pr{The potential energy of two charges is positive. Then \opts{the charges have different signs}{the charges have the same sign}{the charges are at rest}{both charges are positive}}{B}
+\pr{The distance between two charges is halved. $F$ and $U$ become \opts{both 2 times as great}{2 times and 4 times as great}{both 4 times as great}{4 times and 2 times as great}}{D}
+\pr{A charge moves around a closed path in the field of a fixed charge. The work of the field is \opts{0}{negative}{$\frac{kqQ}{r}$}{positive}}{A}
+\pr{An electron and a proton are let go in a uniform field. Both \opts{move along the field}{lose potential energy}{keep their potential energy}{gain potential energy}}{B}
+\pr{A charge $-q$ is moved from $r$ to $3r$ from a fixed $+Q$. The work by an outside agent (rest to rest) is \opts{$\frac{kqQ}{3r}$}{$-\frac{2kqQ}{3r}$}{$\frac{kqQ}{2r}$}{$\frac{2kqQ}{3r}$}}{D. $-\frac{kqQ}{3r}+\frac{kqQ}{r}$.}
+\pr{To add the energies of several pairs of charges, you add \opts{numbers with signs}{squares}{only sizes}{vectors}}{A}
+\pr{A graph of $U$ against $r$ for two charges has slope $\frac{dU}{dr}$ equal to \opts{$F_r$}{$kq_1q_2$}{$-F_r$}{$\frac{U}{r^2}$}}{C}
+\pr{Three charges $+q$, $+q$, $-q$ are at equal distances $s$ from each other. The total energy is \opts{0}{$-\frac{kq^2}{s}$}{$\frac{3kq^2}{s}$}{$\frac{kq^2}{s}$}}{B. $1-1-1$.}
+\end{practice}

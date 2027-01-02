@@ -1,0 +1,77 @@
+\topic{}{Going Further: Further Mathematics}
+
+These pages go beyond the WAEC and NECO Mathematics syllabus. They are for students who also take Further Mathematics.
+
+\skill{Recurrence relations and sigma notation}
+\begin{definitions}
+\defn{Recurrence relation}{A rule that gives each term from the term (or terms) before it, such as $u_{n+1}=2u_n+1$.}{}
+\defn{Sigma notation}{$\displaystyle\sum_{r=1}^{n}u_r$ means $u_1+u_2+\cdots+u_n$. The sign $\Sigma$ means ``add''.}{}
+\end{definitions}
+\key{$\displaystyle\sum_{r=1}^{n}r=\frac{n(n+1)}{2}$ \quad $\displaystyle\sum_{r=1}^{n}r^2=\frac{n(n+1)(2n+1)}{6}$ \quad $\displaystyle\sum_{r=1}^{n}r^3=\left[\frac{n(n+1)}{2}\right]^2$. \ If $u_{n+1}=au_n+b$ with $-1<a<1$, the terms get closer to the limit $L=\dfrac{b}{1-a}$.}
+\ex{$u_1=3$ and $u_{n+1}=2u_n-1$. Find $u_2$, $u_3$ and $u_4$.}{
+u_2=2(3)-1=5 & Put $u_1$ into the rule.\\
+u_3=2(5)-1=9 & Put $u_2$ into the rule.\\
+u_4=2(9)-1=17 & }
+\ex{$u_{n+1}=0.6u_n+8$. Find the limit of the sequence.}{
+L=0.6L+8 & At the limit, the next term is the same.\\
+0.4L=8 & \\
+L=20 & There is a limit because 0.6 is between $-1$ and 1.}
+\ex{Find $\displaystyle\sum_{r=1}^{10}(3r^2+2r)$.}{
+\rule[-12pt]{0pt}{31pt}\sum r^2=\dfrac{10\times 11\times 21}{6}=385 & $n=10$\\
+\rule[-12pt]{0pt}{31pt}\sum r=\dfrac{10\times 11}{2}=55 & \\
+3(385)+2(55)=1{,}265 & Numbers that multiply can go in front.}
+
+\skill{Permutations and combinations}
+\begin{definitions}
+\defn{Factorial}{``The product of an integer and all the positive integers below it.''}{Archimedes Standards}
+\plain{$5!=5\times 4\times 3\times 2\times 1=120$, and $0!=1$.}
+\defn{Permutation}{``An arrangement of a group of objects in a particular order.''}{Archimedes Standards}
+\defn{Combination}{``The selection of a group of objects from a larger group without regard to order.''}{Archimedes Standards}
+\end{definitions}
+\key{Order matters: ${}^nP_r=\dfrac{n!}{(n-r)!}$. \ Order does not matter: ${}^nC_r=\dfrac{n!}{r!\,(n-r)!}$. \ Around a round table, $n$ people can sit in $(n-1)!$ ways.}
+\ex{In how many ways can 8 runners take 1st, 2nd and 3rd place?}{
+{}^8P_3=8\times 7\times 6 & Order matters: 1st is not 2nd.\\
+=336 & }
+\ex{In how many ways can 3 students be chosen from 8?}{
+\rule[-12pt]{0pt}{31pt}{}^8C_3=\dfrac{8\times 7\times 6}{3\times 2\times 1} & Order does not matter: divide by $3!$.\\
+=56 & }
+\ex{How many arrangements have the letters of BANANA?}{
+\rule[-12pt]{0pt}{31pt}\dfrac{6!}{3!\times 2!} & 6 letters: 3 As and 2 Ns are repeated.\\
+\rule[-12pt]{0pt}{31pt}=\dfrac{720}{12}=60 & }
+\ex{A committee of 3 women and 2 men is chosen from 6 women and 5 men. In how many ways?}{
+{}^6C_3=20 & Choose the women.\\
+{}^5C_2=10 & Choose the men.\\
+20\times 10=200 & Both choices are made, so multiply.}
+
+\skill{The binomial theorem}
+\key{$(a+b)^n=a^n+{}^nC_1a^{n-1}b+{}^nC_2a^{n-2}b^2+\cdots+b^n$. \ The term with $b^r$ is \ ${}^nC_r\,a^{n-r}b^r$. In every term the powers add up to $n$.}
+\exfig{Expand $(x+2)^4$.}{
+1,4,6,4,1 & Row 4 of Pascal's triangle\\
+x^4+4x^3(2)+6x^2(2)^2 & Powers of $x$ go down.\\
+{}+4x(2)^3+(2)^4 & Powers of 2 go up.\\
+=x^4+8x^3+24x^2 & \\
+{}+32x+16 & }{\begin{tikzpicture}[x=.62cm,y=.52cm,font=\small]\foreach \r [count=\n from 0] in {{1},{1,1},{1,2,1},{1,3,3,1}}{\foreach \v [count=\c from 0] in \r {\node at (\c-\n/2,-\n){\v};}}\foreach \v [count=\c from 0] in {1,4,6,4,1}{\node[text=orange] at (\c-2,-4){\textbf{\v}};}\end{tikzpicture}}
+\ex{Find the coefficient of $x^3$ in $(2+3x)^5$.}{
+{}^5C_3\times 2^2\times(3x)^3 & The term with $b^3$, where $b=3x$\\
+=10\times 4\times 27x^3 & Cube the 3 as well.\\
+\text{coefficient}=1{,}080 & }
+\ex{Use the binomial theorem to find $(1.01)^4$ to 4 decimal places.}{
+(1+0.01)^4 & $a=1$, $b=0.01$\\
+=1+4(0.01)+6(0.0001)+\cdots & The next term is $0.000004$, too small to matter.\\
+=1.0406 & }
+
+\begin{practice}
+\pr{$u_1=2$ and $u_{n+1}=3u_n+1$. Find $u_2$, $u_3$ and $u_4$.}{7, 22, 67}
+\pr{Find the limit of the sequence $u_{n+1}=0.75u_n+5$.}{20}
+\pr{Find $\displaystyle\sum_{r=1}^{12}r^2$.}{650}
+\pr{Find $\displaystyle\sum_{r=1}^{8}(4r-1)$.}{136}
+\pr{Find $^7P_3$ and $^7C_3$.}{210; 35}
+\pr{How many arrangements have the letters of LAGOS?}{120}
+\pr{How many arrangements have the letters of ABUJA?}{60}
+\pr{In how many ways can 6 people sit around a round table?}{120}
+\pr{A team of 2 teachers and 4 students is chosen from 5 teachers and 7 students. In how many ways?}{350}
+\pr{Expand $(1+x)^5$.}{$1+5x+10x^2+10x^3+5x^4+x^5$}
+\pr{Expand $(x-3)^3$.}{$x^3-9x^2+27x-27$}
+\pr{Find the coefficient of $x^2$ in $(3+2x)^4$.}{216}
+\pr{Use the binomial theorem to find $(1.02)^5$ to 3 decimal places.}{1.104}
+\end{practice}

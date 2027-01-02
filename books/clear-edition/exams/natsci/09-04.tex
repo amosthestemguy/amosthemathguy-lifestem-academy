@@ -1,0 +1,81 @@
+\input{exams/natsci/ns}
+\topic{9.4}{Einstein's Relativity}
+
+\begin{definitions}
+\defn{Frame of reference}{The place, at rest or moving, from which you measure.}{}
+\defn{Special relativity}{Einstein's 1905 theory of steady motion at very high speed.}{}
+\defn{Time dilation}{A moving clock runs slow, as seen by someone who does not move with it.}{}
+\defn{General relativity}{Einstein's 1915 theory of gravity: mass bends space and time.}{}
+\defn{Speed of light}{About 300,000 km each second in empty space. Its symbol is $c$.}{}
+\end{definitions}
+
+\key{The speed of light is the same for everyone. So time and length cannot be the same for everyone. At everyday speeds the difference is far too small to notice.}
+
+\skill{Motion depends on the viewer}
+\bx{You sit in a train that goes 80 km/h. Are you moving?}{
+Compared with your seat: no & One frame of reference\\
+Compared with the ground: yes, 80 km/h & Another frame. Both are right.}
+\bx{In that train you roll a ball forward at 5 km/h. How fast is it for a person on the ground?}{
+$80+5=85$ km/h & At low speed, just add.\\
+Backward: $80-5=75$ km/h & Galileo already knew this.}
+\bx{A spaceship at half the speed of light turns on its lamp. How fast is the light for the pilot? For you on Earth?}{
+Pilot: $c$ & The usual value\\
+You: also $c$, not $1.5c$ & Light does not follow the simple rule of adding.\\
+Many tests agree. & \emph{Michelson and Morley}, 1887, found no change in the speed of light.}
+\skill{What special relativity says}
+\bx{Name three effects at very high speed.}{
+A moving clock runs slow. & Time dilation\\
+A moving object is shorter along its motion. & \emph{Length contraction}\\
+It gets harder and harder to speed it up. & So nothing with mass can reach $c$.}
+\bfig[.42]{The graph shows how long 1 second on a ship lasts for a watcher on Earth. Read it.}{
+Up to half of $c$: hardly any change & About 1.15 s\\
+At 0.87 of $c$: about 2 s & The ship's clock runs at half the pace.\\
+Near $c$: it grows without limit & No ship has come near this. Tiny particles do.}{\begin{tikzpicture}\begin{axis}[ns,width=6.4cm,height=4.7cm,xmin=0,xmax=1.05,ymin=0,ymax=6.5,xlabel={Speed (part of $c$)},ylabel={Seconds},xtick={0,.5,.87,1},xticklabels={0,0.5,0.87,1},ytick={1,2,4,6},grid=both,grid style={rulec}]\addplot[navy,very thick,domain=0:.985,samples=120]{1/sqrt(1-x^2)};\end{axis}\end{tikzpicture}}
+\bx{One twin travels near the speed of light and comes back. The other stays at home. Who is older when they meet?}{
+The one at home & Less time passed on the ship.\\
+This is real, not a trick of seeing. & Very exact clocks flown in airplanes showed the effect in 1971.}
+\bx{What does $E=mc^2$ mean?}{
+Mass is a form of energy. & $c^2$ is a huge number.\\
+1 gram fully changed: $0.001\times(3\times 10^8)^2=9\times 10^{13}$ J & About what a large power station makes in one day\\
+We see it in the Sun and in nuclear power. & Only a small part of the mass changes there.}
+\skill{Gravity in a new way}
+\bfig[.4]{How does Einstein explain gravity?}{
+Mass bends space and time around it. & Like a ball on a stretched sheet. It is only a picture.\\
+Planets follow the bent paths. & No rope or pull is needed in this picture.\\
+Even light bends. & It has no mass, but it follows the bent space.}{\begin{tikzpicture}[scale=.8]\foreach\y in{-1.6,-.8,0,.8,1.6}\draw[side](-2.6,\y)--(-1.4,{\y*.92})..controls(-.6,{\y*.55})and(.6,{\y*.55})..(1.4,{\y*.92})--(2.6,\y);\foreach\x in{-2.4,-1.6,-.8,0,.8,1.6,2.4}\draw[side](\x,-1.6)..controls({\x*.62},-.5)and({\x*.62},.5)..(\x,1.6);\fill[sunyy](0,0)circle(.38);\draw[navy](0,0)circle(.38);\draw[ar,orange,thick](-2.6,.95)..controls(-.6,.8)and(.4,.7)..(2.6,.05);\node[lb]at(2.2,.75){light};\end{tikzpicture}}
+\bx{How was this tested in 1919?}{
+During a solar eclipse, stars near the Sun could be seen. & The Moon covered the bright Sun.\\
+They seemed to be in slightly different places. & Their light had bent near the Sun, as Einstein said.}
+\bx{Name three more tests.}{
+Mercury's orbit turns slowly. & Newton's law gave a slightly wrong number.\\
+Clocks run faster higher up. & Gravity is weaker there.\\
+\emph{Gravitational waves} were measured in 2015. & Two black holes had joined.}
+\bx{(Exam style) Is Newton's theory wrong?}{
+For slow speeds and weak gravity it gives almost the same numbers. & It is still used for bridges and most space flights.\\
+Relativity covers more cases. & A better theory keeps what worked in the old one.}
+
+\world{A phone map}{satellite}{The clocks on GPS satellites gain about 38 millionths of a second each day compared with clocks on the ground. Light goes 300 m in one millionth of a second. How large would the error be after one day?}{$38\times 300=11{,}400$ m, more than 11 km. So the system corrects for relativity, or your map would be useless.}
+\storynote{In 1905 Albert Einstein worked in a patent office in Bern, Switzerland. In that one year he published papers on light, on atoms, on relativity and on $E=mc^2$.}{Without relativity, satellite maps would fail.}
+
+\begin{practice}
+\pr{Who published special relativity in 1905?}{Albert Einstein}
+\pr{What is the speed of light in km each second?}{about 300,000 km/s}
+\pr{You walk at 4 km/h toward the front of a train that goes 60 km/h. Find your speed over the ground.}{64 km/h}
+\pr{Does a moving clock run fast or slow for a person at rest?}{slow}
+\pr{Which can reach the speed of light: light or a rocket?}{light}
+\pr{Which theory is about gravity: special or general relativity?}{general relativity}
+\pr{In $E=mc^2$, what does $c$ stand for?}{the speed of light}
+\pr{What bends space and time?}{mass (and energy)}
+\pr{What was seen in 1919 when starlight passed the Sun?}{It bent.}
+\pr{What waves were first measured directly in 2015?}{gravitational waves}
+\pr{Light takes about 500 s to come from the Sun. How far away is the Sun in km?}{about 150,000,000 km}
+\pr{Two people measure the speed of the same light beam. One is on a fast ship. They get \opts{a higher value on the ship}{zero on the ship}{a lower value on the ship}{the same value}}{D}
+\pr{We do not notice time dilation in a car because \opts{it works only for light}{gravity stops it}{the speed is tiny next to $c$}{cars have no clocks}}{C}
+\pr{A traveler returns from a trip near the speed of light. Compared with friends at home, the traveler is \opts{younger}{shorter for good}{older}{the same age}}{A}
+\pr{Nothing with mass can reach $c$ because \opts{light would stop}{the energy needed would have no limit}{space is too small}{fuel is heavy}}{B}
+\pr{According to general relativity, the Earth goes around the Sun because \opts{the Earth has a magnetic field}{the Sun bends space and time}{the Sun pulls with a string of matter}{light pushes the Earth}}{B}
+\pr{Which gives evidence for $E=mc^2$? \opts{a magnet pulls iron}{a ball bounces}{ice melts}{the Sun loses mass as it shines}}{D}
+\pr{The Michelson--Morley experiment showed that the speed of light \opts{does not depend on the Earth's motion}{depends on its color in empty space}{is zero in empty space}{is faster in summer}}{A}
+\pr{Newton's laws give good answers for \opts{particles near the speed of light}{light near the Sun}{cars and planes}{the space near a black hole}}{C}
+\pr{A clock on a mountain and one at the sea are compared very exactly. The mountain clock \opts{runs slightly slower}{runs slightly faster}{runs twice as fast}{stops}}{B}
+\end{practice}

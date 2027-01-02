@@ -1,0 +1,83 @@
+\providecommand{\fs}{\rule[-10pt]{0pt}{27pt}}
+\providecommand{\dotsp}[3]{\begin{tikzpicture}[x=#1,y=.24cm,font=\scriptsize]\draw[navy,-](0.4,0)--(10.6,0);\foreach \x in {1,...,10}{\draw[navy](\x,.15)--(\x,-.15)node[below]{\x};}#2\node[above]at(5.5,#3){};\end{tikzpicture}}
+\topic{10.7}{Standard Deviation: How Spread Out?}
+
+\begin{definitions}
+\defn{Spread}{How far apart the values of the data are.}{}
+\defn{Deviation}{A value minus the mean. It can be positive, negative or 0.}{}
+\defn{Standard deviation ($\sigma$)}{A number that tells how far the values usually are from the mean. A larger number means more spread.}{}
+\end{definitions}
+
+\key{Values close to the mean: small standard deviation. Values far from the mean: large standard deviation.\\
+All values equal: standard deviation 0. It is never negative.\\
+To compute: find each deviation, square it, take the mean of the squares, take the square root.}
+
+\skill{Compare by looking}
+\exfig{Both sets have mean 5. Which has the larger standard deviation?}{
+\text{A: }4,5,5,5,6 & All values are within 1 of the mean.\\
+\text{B: }1,3,5,7,9 & Values are up to 4 from the mean.\\
+\text{B} & B is more spread out.}{
+\dotsp{.5cm}{\foreach \x/\y in{4/1,5/1,5/2,5/3,6/1}{\fill[orange](\x,\y)circle(2pt);}\node at(1.2,2.6){A};}{3}\\[4pt]\dotsp{.5cm}{\foreach \x/\y in{1/1,3/1,5/1,7/1,9/1}{\fill[navy](\x,\y)circle(2pt);}\node at(1.2,2.9){B};}{3}}
+\ex{Which set has standard deviation 0? \; A: 2, 4, 6 \quad B: 7, 7, 7}{
+\text{B: every deviation is }7-7=0 & No value is away from the mean.\\
+\sigma=0 & A has spread, so its $\sigma$ is more than 0.}
+\ex{A: 10, 20, 30. \; B: 1010, 1020, 1030. Which has the larger standard deviation?}{
+\text{deviations: }-10,\;0,\;10\text{ in both} & The means are 20 and 1,020.\\
+\text{equal} & Size does not matter. Only the distance from the mean matters.}
+\ex{Two sets each have range 8. A: 1, 5, 5, 5, 9. \; B: 1, 1, 5, 9, 9. Which has the larger $\sigma$?}{
+\text{B} & More of B's values are far from the mean, 5.}
+
+\skill{Compute a small one}
+\ex{Find the standard deviation of 2, 4, 6, 8.}{
+\fs \text{mean}=\frac{2+4+6+8}{4}=5 & Step 1: the mean\\
+-3,\;-1,\;1,\;3 & Step 2: each value minus 5\\
+9,\;1,\;1,\;9 & Step 3: square each one. Now none is negative.\\
+\fs \frac{9+1+1+9}{4}=5 & Step 4: the mean of the squares\\
+\sigma=\sqrt5\approx2.24 & Step 5: the square root}
+\ex{Find the standard deviation of 3, 3, 5, 9, 10.}{
+\text{mean}=30\div5=6 & Add. Divide by 5.\\
+-3,\;-3,\;-1,\;3,\;4 & Deviations. They always add to 0.\\
+9+9+1+9+16=44 & Square and add.\\
+\sigma=\sqrt{44\div5}=\sqrt{8.8}\approx2.97 & Divide by 5. Take the square root.}
+\ex{Find the standard deviation of 4, 4, 10, 10.}{
+\text{mean }7;\quad\text{deviations }\pm3 & Every value is 3 from the mean.\\
+\sigma=3 & So the usual distance is 3.}
+
+\skill{Change every value}
+\ex{Scores have mean 70 and standard deviation 8. Every score goes up by 5. Find the new mean and $\sigma$.}{
+\text{mean}=70+5=75 & Every value moves, so the mean moves.\\
+\sigma=8 & The distances do not change.}
+\ex{Lengths have mean 12 in. and $\sigma=2$ in. Every length is doubled. Find the new mean and $\sigma$.}{
+\text{mean}=24\text{ in.} & Multiply by 2.\\
+\sigma=4\text{ in.} & The distances double too.}
+\ex{(Exam style) Brand A lasts 40 h on average with $\sigma=1$ h. Brand B lasts 40 h with $\sigma=6$ h. Which would you choose if you must be sure of 35 hours?}{
+\text{Brand A} & 35 is 5 standard deviations below A's mean, but less than 1 below B's. A is more reliable.}
+\ex{(Exam style) One value, 100, is added to the set 10, 11, 12, 13, 14. What happens to $\sigma$?}{
+\text{it goes up a lot} & 100 is far from the other values. It moves the mean and adds a large square.}
+
+\world{Two bus lines}{bus}{Line 1 is late by 4, 5, 5, 6 minutes. Line 2 is late by 0, 0, 10, 10 minutes. Both have mean 5. Which line is easier to plan for? Give both standard deviations.}{Line 1: $\sigma=\sqrt{\frac{1+0+0+1}{4}}\approx0.71$ min. Line 2: every deviation is 5, so $\sigma=5$ min. Line 1 is easier to plan for.}
+\storynote{Karl Pearson, in England, first used the name \emph{standard deviation} in the 1890s.}{Factories watch the standard deviation so that every bolt has almost the same size.}
+
+\begin{practice}
+\pr{Find the mean and $\sigma$ of 5, 5, 5, 5.}{mean 5, $\sigma=0$}
+\pr{Find $\sigma$ of 1, 9.}{4}
+\pr{Find $\sigma$ of 6, 6, 14, 14.}{4}
+\pr{Find $\sigma$ of 1, 3, 5, 7, 9 to 2 decimal places.}{2.83}
+\pr{Find $\sigma$ of 2, 2, 5, 7 to 2 decimal places.}{2.12}
+\pr{Find $\sigma$ of 0, 4, 4, 4, 8 to 2 decimal places.}{2.53}
+\pr{The deviations of four values are $-6$, 2, 1 and $d$. Find $d$.}{3}
+\pr{Which has the larger $\sigma$: 20, 21, 22 or 5, 15, 25?}{5, 15, 25}
+\pr{Prices have mean \$30 and $\sigma=\$4$. Each price goes up \$6. Find the new mean and $\sigma$.}{mean \$36, $\sigma=\$4$}
+\pr{Weights have mean 50 kg and $\sigma=3$ kg. Each one is multiplied by 10. Find the new mean and $\sigma$.}{mean 500 kg, $\sigma=30$ kg}
+\pr{The mean of the squared deviations is 49. Find $\sigma$.}{7}
+\pr{A set has $\sigma=0$ and one value is 12. What are the other values?}{all 12}
+\pr{Which set has the largest $\sigma$? \opts{1, 5, 5, 9}{4, 5, 5, 6}{5, 5, 5, 5}{1, 1, 9, 9}}{D}
+\pr{Standard deviation tells about \opts{the spread}{the middle}{the number of values}{the largest value}}{A}
+\pr{Which could \textbf{not} be a standard deviation? \opts{0}{$-2$}{0.5}{150}}{B}
+\pr{Two classes have mean 75. Class A has $\sigma=4$ and class B has $\sigma=12$. Then \opts{A is more spread out}{A has more students}{B is more spread out}{B has higher scores}}{C}
+\pr{10 is taken away from every value. Then $\sigma$ \opts{goes down 10}{goes up 10}{becomes 0}{stays the same}}{D}
+\pr{Which value makes $\sigma$ smallest when it joins 8, 10, 12? \opts{8}{10}{12}{20}}{B}
+\pr{Set A: 3, 4, 5. Set B: 103, 104, 105. Then \opts{$\sigma_A<\sigma_B$}{$\sigma_A>\sigma_B$}{$\sigma_A=\sigma_B$}{$\sigma_B=100$}}{C}
+\pr{The first step in finding $\sigma$ is to find the \opts{median}{square root}{mean}{range}}{C}
+\pr{Every value is multiplied by 3. Then $\sigma$ is \opts{3 times as large}{the same}{9 times as large}{3 more}}{A}
+\end{practice}

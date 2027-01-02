@@ -1,0 +1,80 @@
+\input{exams/calculus/tools}\topic{2.5}{The Power Rule and Sums}
+
+\begin{definitions}
+\defn{Power function}{A function $x^n$, where $n$ is a fixed number.}{}
+\defn{Constant multiple}{A fixed number times a function, such as $5x^3$.}{}
+\defn{Horizontal tangent}{A flat tangent line. Its slope is 0.}{}
+\end{definitions}
+
+\key{Power Rule: $\Ddx x^n=nx^{n-1}$ for every number $n$. Bring the exponent down in front. Then subtract 1 from the exponent. The derivative of a constant is 0. Differentiate a sum term by term.}
+
+\skill{Powers}
+\ex{Find $f'(x)$ for $f(x)=x^5$.}{
+n=5 & The exponent is 5. \\
+f'(x)=5x^{5-1}=5x^4 & Bring 5 down. Subtract 1 from the exponent.}
+\ex{Find $f'(x)$ for $f(x)=x$ and for $f(x)=9$.}{
+x^1:\ 1x^0=1 & A line with slope 1 \\
+9:\ 0 & A constant does not change, so its rate is 0.}
+\ex{Find the derivative of $\dfrac{1}{x^3}$.\tall}{
+\fr1{x^3}=x^{-3} & Write it as a power first. \\
+-3x^{-4}=-\fr{3}{x^4} & $-3-1=-4$}
+\ex{Find the derivative of $\sqrt x$ and of $\sqrt[3]{x^2}$.}{
+x^{1/2}:\ \fr12x^{-1/2}=\fr1{2\sqrt x} & $\frac12-1=-\frac12$ \\
+x^{2/3}:\ \fr23x^{-1/3}=\fr{2}{3\sqrt[3]x} & $\frac23-1=-\frac13$}
+
+\skill{Constants, sums and differences}
+\ex{Find $f'(x)$ for $f(x)=4x^3-7x^2+6x-10$.}{
+4\cdot3x^2 & A constant factor stays in front. \\
+-7\cdot2x+6-0 & One term at a time \\
+f'(x)=12x^2-14x+6 & }
+\ex{Find $\Dydx$ for $y=\dfrac{8}{x^2}+6\sqrt x$.\tall}{
+y=8x^{-2}+6x^{1/2} & Write powers. \\
+\Dydx=-16x^{-3}+3x^{-1/2} &  \\
+=-\fr{16}{x^3}+\fr{3}{\sqrt x} & }
+
+\skill{Rewrite first}
+\ex{Differentiate $f(x)=\dfrac{x^3+4x-5}{x}$.\tall}{
+f(x)=x^2+4-5x^{-1} & Divide each term by $x$. \\
+f'(x)=2x+\fr{5}{x^2} & }
+\ex{Differentiate $f(x)=(2x-3)(x+4)$.}{
+f(x)=2x^2+5x-12 & Expand. \\
+f'(x)=4x+5 & The product of the two derivatives, $2\cdot1$, is wrong.}
+
+\skill{Use the derivative}
+\exfig{Where does $f(x)=x^3-3x$ have horizontal tangent lines?}{
+f'(x)=3x^2-3 &  \\
+3x^2-3=0 & A horizontal tangent has slope 0. \\
+x=1\text{ or }x=-1 & $x^2=1$ \\
+(1,-2)\text{ and }(-1,2) & Find the heights with $f$, not with $f'$.}{\gr{-2.6}{2.6}{-3.9}{3.9}{\addplot{x^3-3*x};\addplot[orange,domain=0:2]{-2};\addplot[orange,domain=-2:0]{2};\dotc{(1,-2)(-1,2)}}}
+\ex{For which $x$ does $y=x^2-5x$ have slope 3?}{
+2x-5=3 & Set the derivative equal to 3. \\
+x=4 & }
+\ex{(Exam style) $f(x)=ax^2+bx$, $f(1)=5$ and $f'(1)=8$. Find $a$ and $b$.}{
+a+b=5,\quad 2a+b=8 & $f'(x)=2ax+b$ \\
+a=3,\ b=2 & Subtract the equations.}
+\world{Braking}{automobile}{At $v$ miles per hour, a car needs about $d=0.05v^2+1.1v$ feet to stop. How fast does the stopping distance grow at 60 miles per hour?}{$d'(v)=0.1v+1.1$, and $d'(60)=7.1$. At 60, each extra mile per hour adds about 7 feet.}
+\storynote{Bonaventura Cavalieri of Italy worked out the areas under $x^2$, $x^3$ and more powers in the 1630s. Newton saw in the 1660s that slopes and areas follow one pattern for all powers, even fractions.}{Every polynomial model in science is differentiated with this one rule.}
+
+\begin{practice}
+\pr{Differentiate $y=x^7$.}{$7x^6$}
+\pr{Differentiate $y=3x^4-2x+1$.}{$12x^3-2$}
+\pr{Differentiate $y=\dfrac{1}{x^2}$.}{$-\frac{2}{x^3}$}
+\pr{Differentiate $y=x^{3/2}$.}{$\frac32\sqrt x$}
+\pr{Differentiate $y=\dfrac{4}{\sqrt x}$.}{$-\frac{2}{x^{3/2}}$}
+\pr{Differentiate $y=\pi^3+2x$.}{$2$}
+\pr{Differentiate $y=\dfrac{x^2}{6}-\dfrac{6}{x}$.}{$\frac x3+\frac{6}{x^2}$}
+\pr{Differentiate $y=(x+3)^2$.}{$2x+6$}
+\pr{Differentiate $y=\dfrac{x^4-3x^2}{x^2}$.}{$2x$}
+\pr{Differentiate $y=\sqrt[4]{x^3}$.}{$\frac{3}{4x^{1/4}}$}
+\pr{$f(x)=2x^3-x^2$. Find $f'(-1)$.}{$8$}
+\pr{Where does $y=x^3-12x+1$ have horizontal tangent lines?}{$x=2$ and $x=-2$}
+\pr{For which $x$ does $y=x^2+3x$ have slope 11?}{$4$}
+\pr{$f(x)=5x^4-\dfrac{2}{x}$. Then $f'(x)$ is \opts{$20x^3-2$}{$20x^3-\dfrac{2}{x^2}$}{$20x^3+\dfrac{2}{x^2}$}{$5x^3+\dfrac{2}{x^2}$}}{C}
+\pr{$f(x)=x\sqrt x$. Then $f'(4)$ is \opts{$3$}{$\dfrac14$}{$6$}{$8$}}{A}
+\pr{$\Ddx\left(e^2\right)$ is \opts{$e^2$}{$0$}{$2e$}{$2e^2$}}{B. $e^2$ is a constant.}
+\pr{$f'(x)=6x^2$. Which could be $f(x)$? \opts{$6x^3$}{$3x^3+7$}{$12x$}{$2x^3+7$}}{D}
+\pr{The slope of $y=x^2-kx$ at $x=3$ is 10. Then $k$ is \opts{$4$}{$-10$}{$-4$}{$16$}}{C}
+\pr{$\lm h0\dfrac{(2+h)^6-64}{h}$ is \opts{$192$}{$32$}{$64$}{$384$}}{A. It is $f^{\prime}(2)$ for $x^6$.}
+\pr{At how many points does $y=x^4-2x^2$ have a horizontal tangent line? \opts{$1$}{$3$}{$2$}{$4$}}{B}
+\pr{$f(x)=ax^3$ and $f'(2)=f(2)+4$. Then $a$ is \opts{$2$}{$4$}{$\dfrac13$}{$1$}}{D}
+\end{practice}

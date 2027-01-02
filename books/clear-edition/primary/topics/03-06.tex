@@ -1,0 +1,65 @@
+\topic{3.6}{Long Division}
+
+\cpa{Use 7 bundles of ten and 2 sticks. Share 72 between 3 boxes. Share the tens first. Untie what is left.}{\blocks{0}{2}{4}\hspace{9pt}\blocks{0}{2}{4}\hspace{9pt}\blocks{0}{2}{4}\par\vspace{6pt}Each box gets 2 tens and 4 ones.}{${\renewcommand{\arraystretch}{1}\setlength{\arraycolsep}{3pt}\begin{array}[t]{@{}rcc@{}}&2&4\\\cline{2-3}3\,\big)&7&2\\-&6&\\\cline{2-2}&1&2\\-&1&2\\\cline{2-3}&&0\end{array}}$}
+
+\begin{definitions}
+\defn{Long division}{Dividing one digit at a time, from the left, and writing every step.}{}
+\defn{Bring down}{To write the next digit beside the remainder.}{}
+\end{definitions}
+
+\key{Divide, multiply, subtract, bring down. Then start again until there are no more digits.}
+
+\begin{center}\begin{tikzpicture}[font=\sffamily\small,every node/.style={draw=navy,thick,rounded corners=4pt,inner sep=6pt}]
+\node[fill=sky!50] (a) at (0,0) {1\enspace Divide $\div$};\node[fill=sun!50] (b) at (3.7,0) {2\enspace Multiply $\times$};\node[fill=rose!45] (c) at (7.5,0) {3\enspace Subtract $-$};\node[fill=leaf!45] (d) at (11.4,0) {4\enspace Bring down $\downarrow$};
+\draw[navy,thick,-{Stealth}] (a)--(b);\draw[navy,thick,-{Stealth}] (b)--(c);\draw[navy,thick,-{Stealth}] (c)--(d);\end{tikzpicture}\end{center}
+
+\skill{Two digits}
+\exfig{Find $72\div 3$.}{
+{\renewcommand{\arraystretch}{1}\setlength{\arraycolsep}{3pt}\begin{array}[t]{@{}rcc@{}}&2&4\\\cline{2-3}3\,\big)&7&2\\-&6&\\\cline{2-2}&1&2\\-&1&2\\\cline{2-3}&&0\end{array}} & 3 goes into 7 two times. Write 2 on top.\newline $2\times 3=6$. $7-6=1$\newline Bring down the 2. Now you have 12.\newline 3 goes into 12 four times.\newline $4\times 3=12$. $12-12=0$\newline Check: $24\times 3=72$}{\begin{tikzpicture}[font=\small]\node[draw=navy,fill=leaf!40,rounded corners=3pt] (a) at (0,0) {7 tens, 2 ones};\node[draw=navy,fill=leaf!40,rounded corners=3pt] (b) at (0,-1.25) {6 tens shared: 2 tens each};\node[draw=navy,fill=sun!40,rounded corners=3pt] (c) at (0,-2.5) {12 ones shared: 4 ones each};\draw[navy,thick,-{Stealth}] (a)--(b);\draw[navy,thick,-{Stealth}] (b)--(c);\end{tikzpicture}}
+\exfig{Find $96\div 4$.}{
+{\renewcommand{\arraystretch}{1}\setlength{\arraycolsep}{3pt}\begin{array}[t]{@{}rcc@{}}&2&4\\\cline{2-3}4\,\big)&9&6\\-&8&\\\cline{2-2}&1&6\\-&1&6\\\cline{2-3}&&0\end{array}} & 4 goes into 9 two times. $9-8=1$\newline Bring down the 6. Now you have 16.\newline 4 goes into 16 four times.\newline No remainder. The answer is 24.}{\begin{tikzpicture}[font=\small]\draw[navy,thick,fill=sky!60] (0.000,0.00) rectangle (1.200,0.60);\node at (0.600,0.30) {24};\draw[navy,thick,fill=sky!60] (1.200,0.00) rectangle (2.400,0.60);\node at (1.800,0.30) {24};\draw[navy,thick,fill=sky!60] (2.400,0.00) rectangle (3.600,0.60);\node at (3.000,0.30) {24};\draw[navy,thick,fill=sky!60] (3.600,0.00) rectangle (4.800,0.60);\node at (4.200,0.30) {24};\draw[navy,decorate,decoration={brace,amplitude=4pt}] (0,0.66)--(4.800,0.66) node[midway,above=4pt] {96};\end{tikzpicture}}
+\exfig{Find $87\div 5$.}{
+{\renewcommand{\arraystretch}{1}\setlength{\arraycolsep}{3pt}\begin{array}[t]{@{}rcc@{}}&1&7\rlap{\;\text{R }2}\\\cline{2-3}5\,\big)&8&7\\-&5&\\\cline{2-2}&3&7\\-&3&5\\\cline{2-3}&&2\end{array}} & 5 goes into 8 once. $8-5=3$\newline Bring down the 7. 5 goes into 37 seven times.\newline $37-35=2$. No more digits, so 2 is left.\newline 17 remainder 2}{\begin{tikzpicture}[font=\small]\draw[navy,thick,fill=sun!60] (0.000,0.00) rectangle (0.935,0.60);\node at (0.468,0.30) {17};\draw[navy,thick,fill=sun!60] (0.935,0.00) rectangle (1.870,0.60);\node at (1.403,0.30) {17};\draw[navy,thick,fill=sun!60] (1.870,0.00) rectangle (2.805,0.60);\node at (2.338,0.30) {17};\draw[navy,thick,fill=sun!60] (2.805,0.00) rectangle (3.740,0.60);\node at (3.272,0.30) {17};\draw[navy,thick,fill=sun!60] (3.740,0.00) rectangle (4.675,0.60);\node at (4.208,0.30) {17};\draw[navy,thick,fill=rose] (4.675,0.00) rectangle (4.785,0.60);\node at (4.730,0.30) {};\draw[navy,decorate,decoration={brace,amplitude=4pt}] (0,0.66)--(4.785,0.66) node[midway,above=4pt] {87};\end{tikzpicture}\par\vspace{3pt}{\small 5 shares of 17, and 2 left over}}
+
+\skill{Three digits}
+\ex{Find $952\div 8$.}{
+{\renewcommand{\arraystretch}{1}\setlength{\arraycolsep}{3pt}\begin{array}[t]{@{}rccc@{}}&1&1&9\\\cline{2-4}8\,\big)&9&5&2\\-&8&&\\\cline{2-2}&1&5&\\&-&8&\\\cline{2-3}&&7&2\\&-&7&2\\\cline{3-4}&&&0\end{array}} & 8 goes into 9 once. $9-8=1$\newline Bring down 5. 8 goes into 15 once. $15-8=7$\newline Bring down 2. 8 goes into 72 nine times.\newline The answer is 119.}
+\exfig{Find $245\div 7$.}{
+{\renewcommand{\arraystretch}{1}\setlength{\arraycolsep}{3pt}\begin{array}[t]{@{}rccc@{}}&&3&5\\\cline{2-4}7\,\big)&2&4&5\\-&2&1&\\\cline{2-3}&&3&5\\&-&3&5\\\cline{3-4}&&&0\end{array}} & 7 does not go into 2. Use 24.\newline 7 goes into 24 three times. Write 3 above the 4.\newline $24-21=3$. Bring down 5.\newline 7 goes into 35 five times.}{\begin{tikzpicture}[font=\small]\draw[navy,thick,fill=leaf!50] (0.000,0.00) rectangle (0.720,0.60);\node at (0.360,0.30) {35};\draw[navy,thick,fill=leaf!50] (0.720,0.00) rectangle (1.440,0.60);\node at (1.080,0.30) {35};\draw[navy,thick,fill=leaf!50] (1.440,0.00) rectangle (2.160,0.60);\node at (1.800,0.30) {35};\draw[navy,thick,fill=leaf!50] (2.160,0.00) rectangle (2.880,0.60);\node at (2.520,0.30) {35};\draw[navy,thick,fill=leaf!50] (2.880,0.00) rectangle (3.600,0.60);\node at (3.240,0.30) {35};\draw[navy,thick,fill=leaf!50] (3.600,0.00) rectangle (4.320,0.60);\node at (3.960,0.30) {35};\draw[navy,thick,fill=leaf!50] (4.320,0.00) rectangle (5.040,0.60);\node at (4.680,0.30) {35};\draw[navy,decorate,decoration={brace,amplitude=4pt}] (0,0.66)--(5.040,0.66) node[midway,above=4pt] {245};\end{tikzpicture}}
+\exfig{Find $816\div 8$.}{
+{\renewcommand{\arraystretch}{1}\setlength{\arraycolsep}{3pt}\begin{array}[t]{@{}rccc@{}}&1&0&2\\\cline{2-4}8\,\big)&8&1&6\\-&8&&\\\cline{2-2}&&1&6\\&-&1&6\\\cline{3-4}&&&0\end{array}} & 8 goes into 8 once. $8-8=0$\newline Bring down 1. 8 does not go into 1. Write 0 on top.\newline Bring down 6. 8 goes into 16 two times.\newline The answer is 102, not 12.}{\begin{tikzpicture}[x=1.35cm,y=.75cm,font=\small]\foreach \h/\a/\b/\k [count=\i] in {H/8/1/sky,T/1/0/leaf,O/6/2/sun}{\draw[navy,fill=\k!45] (\i,1) rectangle ++(1,.8);\node[font=\sffamily\scriptsize\bfseries] at (\i+.5,1.4) {\h};\draw[navy] (\i,0) rectangle ++(1,1);\node at (\i+.5,.5) {\a};\draw[navy] (\i,-1) rectangle ++(1,1);\node[font=\small\bfseries] at (\i+.5,-.5) {\b};}\node[left] at (1,.5) {in all};\node[left] at (1,-.5) {each};\end{tikzpicture}\par\vspace{3pt}{\small One ten cannot be shared by 8.}}
+
+\skill{Divide by a two-digit number}
+\exfig{Find $432\div 12$.}{
+{\renewcommand{\arraystretch}{1}\setlength{\arraycolsep}{3pt}\begin{array}[t]{@{}rccc@{}}&&3&6\\\cline{2-4}12\,\big)&4&3&2\\-&3&6&\\\cline{2-3}&&7&2\\&-&7&2\\\cline{3-4}&&&0\end{array}} & First list the twelves: 12, 24, 36, 48, 60, 72.\newline 12 does not go into 4. Use 43.\newline 12 goes into 43 three times. $43-36=7$\newline Bring down 2. 12 goes into 72 six times.}{\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,<->,>=Stealth] (-.3,0)--(5.300,0);\draw[navy,thick] (0.000,0.12)--(0.000,-0.12) node[below]{$0$};\draw[navy,thick] (0.833,0.12)--(0.833,-0.12) node[below]{$12$};\draw[navy,thick] (1.667,0.12)--(1.667,-0.12) node[below]{$24$};\draw[navy,thick] (2.500,0.12)--(2.500,-0.12) node[below]{$36$};\draw[navy,thick] (3.333,0.12)--(3.333,-0.12) node[below]{$48$};\draw[navy,thick] (4.167,0.12)--(4.167,-0.12) node[below]{$60$};\draw[navy,thick] (5.000,0.12)--(5.000,-0.12) node[below]{$72$};\draw[orange,thick,-{Stealth}] (0.000,.15) .. controls +(0,0.48) and +(0,0.48) .. (0.833,.15);\node[orange,above] at (0.417,0.49) {};\draw[orange,thick,-{Stealth}] (0.833,.15) .. controls +(0,0.48) and +(0,0.48) .. (1.667,.15);\node[orange,above] at (1.250,0.49) {};\draw[orange,thick,-{Stealth}] (1.667,.15) .. controls +(0,0.48) and +(0,0.48) .. (2.500,.15);\node[orange,above] at (2.083,0.49) {};\draw[orange,thick,-{Stealth}] (2.500,.15) .. controls +(0,0.48) and +(0,0.48) .. (3.333,.15);\node[orange,above] at (2.917,0.49) {};\draw[orange,thick,-{Stealth}] (3.333,.15) .. controls +(0,0.48) and +(0,0.48) .. (4.167,.15);\node[orange,above] at (3.750,0.49) {};\draw[orange,thick,-{Stealth}] (4.167,.15) .. controls +(0,0.48) and +(0,0.48) .. (5.000,.15);\node[orange,above] at (4.583,0.49) {};\end{tikzpicture}\par\vspace{4pt}{\small Six jumps of 12 make 72.}}
+\ex{Find $500\div 16$.}{
+{\renewcommand{\arraystretch}{1}\setlength{\arraycolsep}{3pt}\begin{array}[t]{@{}rccc@{}}&&3&1\rlap{\;\text{R }4}\\\cline{2-4}16\,\big)&5&0&0\\-&4&8&\\\cline{2-3}&&2&0\\&-&1&6\\\cline{3-4}&&&4\end{array}} & List: 16, 32, 48, 64.\newline 16 goes into 50 three times. $50-48=2$\newline Bring down 0. 16 goes into 20 once.\newline 31 remainder 4. Check: $31\times 16+4=500$}
+\ex{Find $2{,}875\div 25$.}{
+{\renewcommand{\arraystretch}{1}\setlength{\arraycolsep}{3pt}\begin{array}[t]{@{}rcccc@{}}&&1&1&5\\\cline{2-5}25\,\big)&2\rlap{,}&8&7&5\\-&2&5&&\\\cline{2-3}&&3&7&\\&-&2&5&\\\cline{3-4}&&1&2&5\\&-&1&2&5\\\cline{3-5}&&&&0\end{array}} & List: 25, 50, 75, 100, 125.\newline 25 into 28: once, 3 left.\newline 25 into 37: once, 12 left.\newline 25 into 125: five times, 0 left.}
+
+\skill{Word problems}
+\ex{A lorry carries 45 bags of cement. How many trips does it need for 1,000 bags?}{
+1{,}000\div 45=22\text{ remainder }10 & $22\times 45=990$\\
+22+1=23\text{ trips} & The last 10 bags need one more trip.}
+
+\sayit{Divide, multiply, subtract, bring down.}
+\words{lorry = truck (USA)}
+\world{Houston, USA}{astronaut}{An astronaut drinks from bags that hold 250 milliliters. How many bags hold 3,000 milliliters of water?}{$3{,}000\div 250=300\div 25=12$ bags. Check: $12\times 250=3{,}000$.}
+\helper{Let your child say the four words aloud at each step. The usual mistake is to forget the 0 in the middle: $816\div 8$ is 102. Check by multiplying back.}
+
+\begin{practice}
+\pr{Each share is the same. How much is one share?\par\vspace{3pt}\begin{tikzpicture}[font=\small]\draw[navy,thick,fill=sun!60] (0.000,0.00) rectangle (1.150,0.60);\node at (0.575,0.30) {?};\draw[navy,thick,fill=sun!60] (1.150,0.00) rectangle (2.300,0.60);\node at (1.725,0.30) {?};\draw[navy,thick,fill=sun!60] (2.300,0.00) rectangle (3.450,0.60);\node at (2.875,0.30) {?};\draw[navy,thick,fill=sun!60] (3.450,0.00) rectangle (4.600,0.60);\node at (4.025,0.30) {?};\draw[navy,thick,fill=sun!60] (4.600,0.00) rectangle (5.750,0.60);\node at (5.175,0.30) {?};\draw[navy,decorate,decoration={brace,amplitude=4pt}] (0,0.66)--(5.750,0.66) node[midway,above=4pt] {85};\end{tikzpicture}}{17}
+\pr{Each share is the same. How much is one share?\par\vspace{3pt}\begin{tikzpicture}[font=\small]\draw[navy,thick,fill=leaf!50] (0.000,0.00) rectangle (1.900,0.60);\node at (0.950,0.30) {?};\draw[navy,thick,fill=leaf!50] (1.900,0.00) rectangle (3.800,0.60);\node at (2.850,0.30) {?};\draw[navy,thick,fill=leaf!50] (3.800,0.00) rectangle (5.700,0.60);\node at (4.750,0.30) {?};\draw[navy,decorate,decoration={brace,amplitude=4pt}] (0,0.66)--(5.700,0.66) node[midway,above=4pt] {204};\end{tikzpicture}}{68}
+\pr{$96\div 6$}{16}
+\pr{$91\div 4$}{22 remainder 3}
+\pr{$864\div 6$}{144}
+\pr{$315\div 9$}{35}
+\pr{$618\div 6$}{103}
+\pr{$509\div 4$}{127 remainder 1}
+\pr{$936\div 13$}{72}
+\pr{$1{,}065\div 15$}{71}
+\pr{$700\div 24$}{29 remainder 4}
+\pr{364 eggs are packed in boxes of 12. How many full boxes? How many eggs are left?}{30 boxes, 4 eggs left}
+\pr{A school pays {\naira}168,000 for 35 desks. What does one desk cost?}{{\naira}4,800}
+\pr{A coach has 48 seats. How many coaches do 310 children need?}{7 coaches}
+\end{practice}

@@ -1,0 +1,90 @@
+\input{exams/biology/bio}
+\topic{5.4}{Beyond Mendel}
+
+\begin{definitions}
+\defn{Incomplete dominance}{The heterozygote is in between. Red and white give pink.}{}
+\defn{Codominance}{Both alleles show fully in the heterozygote.}{}
+\defn{Multiple alleles}{A gene that has more than two alleles in the population. Each person still has only two.}{}
+\defn{Polygenic trait}{A trait set by many genes, such as height or skin color.}{}
+\defn{Epistasis}{One gene hides or changes the effect of another gene.}{}
+\defn{Pleiotropy}{One gene affects many traits.}{}
+\end{definitions}
+
+\key{The alleles still separate as Mendel said. Only the link from genotype to phenotype changes. So make the same Punnett square, then read the phenotypes with care.}
+
+\skill{Incomplete dominance and codominance}
+\bfig[.3]{Red snapdragons ($RR$) and white ($WW$) give pink ($RW$). Cross two pink plants.}{
+$1\,RR:2\,RW:1\,WW$ & The usual square\\
+1 red : 2 pink : 1 white & Each genotype has its own look. The two ratios are the same.}{\punn{R}{W}{R}{W}{RR}{RW}{RW}{WW}}
+\bx{Cross a pink snapdragon with a white one.}{
+$RW\times WW$ & \\
+$\frac12\,RW$, $\frac12\,WW$ & Half pink, half white. No red}
+\bx{A red bull and a white cow have a \emph{roan} calf. It has red hairs and white hairs mixed. Which kind of dominance is this?}{
+Codominance & Both colors show fully. Each hair is red or white, not pink.}
+
+\skill{Blood types: three alleles}
+\bx{Learn the table.}{
+\begin{tabular}{@{}lll@{}}\textbf{Type}&\textbf{Genotype}&\textbf{Sugar on cells}\\A&$I^AI^A$ or $I^Ai$&A\\B&$I^BI^B$ or $I^Bi$&B\\AB&$I^AI^B$&A and B\\O&$ii$&none\end{tabular} & $I^A$ and $I^B$ are codominant. Both are dominant to $i$.}
+\bfig[.3]{A mother is type A ($I^Ai$) and a father is type B ($I^Bi$). Which types can their children have?}{
+$I^AI^B$: AB. \ $I^Ai$: A. & \\
+$I^Bi$: B. \ $ii$: O. & Each has a chance of $\frac14$.\\
+All four types & }{\punn{I^A}{i}{I^B}{i}{I^AI^B}{I^Bi}{I^Ai}{ii}}
+\bx{A mother is type O. Her child is type A. Which types can the father be?}{
+The child is $I^Ai$. & The mother gave $i$.\\
+The father gave $I^A$. & \\
+He is type A or AB. & Not B and not O}
+\bx{A type O person can give red cells to anyone. Why? Why can that person take only type O?}{
+Type O cells have no A or B sugar. & No one's antibodies attack them.\\
+Type O blood has antibodies against A and B. & They would attack other cells. The Rh factor must match too.}
+
+\skill{Many genes}
+\bfig[.44]{A graph of the heights of 500 adults looks like a bell. What does this tell you?}{
+Many small steps, no clear groups & Height is a polygenic trait.\\
+Most people are near the middle. & Few have nearly all ``tall'' or all ``short'' alleles.\\
+Food and health also matter. & Genes and environment work together.}{\begin{tikzpicture}\begin{axis}[bio,ybar,bar width=9pt,width=6.6cm,height=4.6cm,xmin=147,xmax=196,ymin=0,ymax=125,xtick={150,160,170,180,190},xlabel={height (cm)},ylabel={people}]\addplot[draw=navy,fill=orange!35] coordinates{(150,6)(155,24)(160,60)(165,98)(170,120)(175,96)(180,62)(185,26)(190,8)};\end{axis}\end{tikzpicture}}
+\bx{Three genes add to wheat color: $A$, $B$, $C$ each add one step of red. How many red steps can a plant have? Cross $AaBbCc\times AaBbCc$: find the chance of 6 steps.}{
+0 to 6 steps, so 7 colors & Six alleles in all\\
+$AABBCC$: $\frac14\cdot\frac14\cdot\frac14=\frac1{64}$ & The ends are rare. The middle is common.}
+\bfig[.4]{In Labrador dogs, $B$ gives black and $bb$ brown. But $ee$ keeps color out of the fur: yellow. Cross $BbEe\times BbEe$.}{
+Black ($B\_E\_$): 9 & \\
+Brown ($bbE\_$): 3 & \\
+Yellow ($\_\,\_ee$): $3+1=4$ & $ee$ hides the $B$ gene. This is epistasis.\\
+$9:3:4$ & A changed $9:3:3:1$}{\begin{tikzpicture}[node distance=.45cm,scale=.9]\node[bx](a){gene E:\\is color put in fur?};\node[bx,fill=c7!30,below left=.5cm and -.7cm of a](y){no ($ee$):\\yellow};\node[bx,below right=.5cm and -.7cm of a](b){yes ($E\_$):\\look at gene B};\node[bx,fill=navy,text=white,below left=.5cm and -.75cm of b](k){$B\_$: black};\node[bx,fill=c14!50,below right=.5cm and -.75cm of b](n){$bb$: brown};\draw[ar](a)--(y);\draw[ar](a)--(b);\draw[ar](b)--(k);\draw[ar](b)--(n);\end{tikzpicture}}
+
+\skill{Genes and the environment}
+\bx{Hydrangeas with the same genes have blue flowers in acid soil and pink flowers in basic soil. What does this show?}{
+The environment can change the phenotype. & The genotype stays the same.\\
+This is \emph{phenotypic plasticity}. & Acid soil lets the plant take in aluminum, which turns the flower blue.}
+\bx{Siamese cats have dark ears, feet and tail and a light body. Their color enzyme works only when it is cool. Explain.}{
+Ears, feet and tail are cooler. & The enzyme works there: dark fur.\\
+The body is warm. & The enzyme loses its shape: light fur.}
+\bx{(Exam style) The sickle cell allele changes hemoglobin. One gene affects blood, spleen, bones and energy. People with one copy are mostly healthy and resist malaria. Name two ideas here.}{
+Pleiotropy & One gene, many effects\\
+Heterozygote advantage & One copy helps where malaria is common. So the allele stays in the population.}
+
+\world{Maastricht, Netherlands}{drop-of-blood}{Suppose a hospital mixes up two babies. Baby 1 is type O. Baby 2 is type AB. Couple X: types O and A. Couple Y: types A and B. Who are the parents of each baby?}{Couple X cannot have an AB child, because the type O parent gives only $i$. So baby 2 belongs to couple Y, and baby 1 belongs to couple X.}
+\storynote{In 1900 and 1901 Karl Landsteiner of Austria mixed the blood of people who worked in his laboratory. Some mixtures clumped. He found types A, B and O. This made blood transfusion much safer.}{Hospitals test the type of every unit of blood before they give it.}
+
+\begin{practice}
+\pr{Cross two pink snapdragons ($RW$). What fraction of the young is pink?}{$\frac12$}
+\pr{Cross $RR\times RW$ snapdragons. What colors come, and in what ratio?}{1 red : 1 pink}
+\pr{What is the genotype of blood type O?}{$ii$}
+\pr{Which blood types can the children of an AB parent and an O parent have?}{A and B}
+\pr{Parents are $I^AI^B$ and $I^AI^B$. Find the chance of a type AB child.}{$\frac12$}
+\pr{Parents are $I^Ai$ and $I^Ai$. Find the chance of a type O child.}{$\frac14$}
+\pr{How many alleles of the ABO gene does one person have?}{two}
+\pr{Name two human traits that are polygenic.}{height and skin color}
+\pr{Cross $BbEe\times BbEe$ Labradors. What fraction is yellow?}{$\frac14$ (4 of 16)}
+\pr{A Labrador is $bbee$. What color is it?}{yellow}
+\pr{What do we call one gene affecting many traits?}{pleiotropy}
+\pr{A roan cow and a roan bull have a calf. Find the chance that it is roan.}{$\frac12$}
+\pr{Chickens with black feathers and chickens with white feathers have young with both black and white feathers. This is \opts{epistasis}{sex linkage}{codominance}{incomplete dominance}}{C}
+\pr{A type B father and a type A mother have a type O child. The parents are \opts{$ii$ and $ii$}{$I^Bi$ and $I^Ai$}{$I^Bi$ and $I^AI^A$}{$I^BI^B$ and $I^AI^A$}}{B}
+\pr{Which child cannot come from parents of types AB and B? \opts{type B}{type AB}{type A}{type O}}{D}
+\pr{A trait shows a bell-shaped curve in a population. It is most likely \opts{polygenic}{caused by one mutation}{set by one gene with two alleles}{on the Y chromosome}}{A}
+\pr{Identical twins grow up in different homes. One is 5 cm taller. The best explanation is \opts{a difference in environment}{crossing over}{codominance}{different alleles for height}}{A}
+\pr{A cross gives 90 black, 31 brown and 41 yellow dogs. The ratio is closest to \opts{$3:1$}{$9:3:3:1$}{$1:2:1$}{$9:3:4$}}{D}
+\pr{In incomplete dominance, the $\text{F}_2$ phenotype ratio is \opts{$1:1$}{$9:7$}{$1:2:1$}{$3:1$}}{C}
+\pr{Two plants of a line with the same genes grow at sea level and on a mountain. They differ in height. This shows \opts{epistasis}{phenotypic plasticity}{a new mutation}{independent assortment}}{B}
+\pr{Two people of type A have children of types A and O. The chance that the next child is type A is \opts{$\frac34$}{$1$}{$\frac12$}{$\frac14$}}{A. Both are $I^Ai$.}
+\end{practice}

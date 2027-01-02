@@ -1,0 +1,26 @@
+from _sat import *
+F=Rational
+zr=lambda e:FiniteSet(*[q for q in solve(e,x) if q.is_real])
+P("Find the zeros of $f(x)=(x-6)(x+7)$.","6 or $-7$",zr((x-6)*(x+7)))
+P("Find the zeros of $f(x)=x^3-9x$.","0 or 3 or $-3$",zr(x**3-9*x))
+P("Find the zeros of $f(x)=x^3-5x^2+6x$.","0 or 2 or 3",zr(x**3-5*x**2+6*x))
+P("Find the zeros of $f(x)=(3x+1)(x^2+1)$.","$-\\frac13$",F(-1,3) if zr((3*x+1)*(x**2+1))==FiniteSet(F(-1,3)) else 0)
+P("$f(-6)=0$. Name a factor of $f(x)$.","$x+6$",x+6)
+P("Find the remainder when $x^2+5x+1$ is divided by $x-2$.","15",rem(x**2+5*x+1,x-2,x))
+P("Find the $y$-intercept of $y=(x-1)(x+2)(x-3)$.","6",(-1)*2*(-3))
+M("Which has the zeros 4 and $-1$?","$(x-4)(x+1)$",["$(x+4)(x-1)$","$(x-4)(x-1)$","$(4x-1)(x+1)$"],(x-4)*(x+1),'the zero 4 gives $x-4$')
+M("The graph of a polynomial $p$ touches the $x$-axis at $x=3$ and crosses it at $x=-5$. Which could be $p(x)$?","$(x-3)^2(x+5)$",["$(x-3)(x+5)^2$","$(x+3)^2(x-5)$","$(x-3)(x+5)$"],True,'touches: squared factor')
+M("How many different zeros does $f(x)=x^2(x-1)(x+8)$ have?","3",["4","2","1"],len(zr(x**2*(x-1)*(x+8))),'0, 1 and $-8$')
+M("$x-4$ is a factor of $x^2+kx-12$. What is $k$?","$-1$",["1","$-4$","7"],solve(16+4*k-12,k)[0],'$16+4k-12=0$')
+M("$x$: $-2$, 0, 3, 5. $f(x)$: 0, $-6$, 4, 0. Which must be a factor of the polynomial $f(x)$?","$x-5$",["$x+6$","$x-2$","$x+5$"],True,'$f(5)=0$')
+M("A cubic has zeros $-1$, 2 and 4 only, and its $y$-intercept is $-16$. What is $a$ in $y=a(x+1)(x-2)(x-4)$?","$-2$",["2","$-16$","$-\\frac12$"],F(-16,8),'$-16=8a$')
+M("When $f(x)$ is divided by $x-5$ the remainder is 3. Which must be true?","$f(5)=3$",["$f(3)=5$","$f(-5)=3$","$f(5)=0$"],True,'the remainder is $f(5)$')
+M("Which is a factor of $x^3+x^2-4x-4$?","$x+1$",["$x-1$","$x+4$","$x-4$"],True,'$-1+1+4-4=0$')
+assert [ (x**3+x**2-4*x-4).subs(x,q)==0 for q in(-1,1,-4,4)]==[1,0,0,0]
+M("$f(x)=(x-2)(x-k)$ and $f(0)=14$. What is the other zero of $f$?","7",["$-7$","14","12"],F(14,2),'$2k=14$')
+M("For which values of $x$ is $(x-1)(x-6)<0$?","$1<x<6$",["$x<1$ or $x>6$","$x<6$","$-6<x<-1$"],True,'the parabola is below the axis between its zeros')
+M("$g(x)=f(x)+3$, and the graph of $f$ passes through $(2,-3)$. Which is true?","$g(2)=0$",["$g(-3)=0$","$g(5)=0$","$g(2)=-6$"],-3+3==0,'$g(2)=-3+3$')
+M("$x^3-7x^2+px=x(x-2)(x-5)$ for all $x$. What is $p$?","10",["$-10$","7","3"],expand(x*(x-2)*(x-5)).coeff(x),'$2\\cdot5$')
+M("The graph of $y=x^3-4x$ and the $x$-axis have how many points in common?","3",["1","2","4"],len(zr(x**3-4*x)),'$x(x-2)(x+2)$')
+assert len([q for q in Poly((x+1)*(x-2)**2-2,x).nroots() if abs(im(q))<1e-9])==3 and rem(x**3+4*x-1,x+2,x)==-17
+finish('exams/sat/06-06.tex',66)

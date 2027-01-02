@@ -1,0 +1,106 @@
+\topic{9.6}{Vectors in a Plane: Components and Magnitude}
+
+\begin{definitions}
+\defn{Scalar}{A quantity with size only, like mass or time.}{}
+\defn{Vector}{``A directed line segment with a magnitude and direction that is independent of the coordinate system.''}{Archimedes Standards}
+\plain{an arrow. It has a length and a direction, like a force or a journey.}
+\defn{Column vector}{$\begin{pmatrix}x\\y\end{pmatrix}$: $x$ units to the right and $y$ units up. $x$ and $y$ are the \emph{components}.}{}
+\defn{Magnitude}{The length of the vector. The magnitude of $\overrightarrow{AB}$ is written $|\overrightarrow{AB}|$.}{}
+\defn{Equal vectors}{Vectors with the same length and the same direction. Their components are equal.}{}
+\end{definitions}
+
+\key{$\overrightarrow{AB}=\begin{pmatrix}x_2-x_1\\y_2-y_1\end{pmatrix}$, \textbf{end minus start}. The magnitude of $\begin{pmatrix}x\\y\end{pmatrix}$ is $\sqrt{x^2+y^2}$.}
+
+\skill{Components}
+\exfig{Write $\overrightarrow{AB}$ and $\overrightarrow{CD}$ as column vectors.}{
+\rule[-17pt]{0pt}{41pt}\overrightarrow{AB}=\begin{pmatrix}3\\2\end{pmatrix} & From $A$ to $B$: 3 right and 2 up.\\
+\rule[-17pt]{0pt}{41pt}\overrightarrow{CD}=\begin{pmatrix}-4\\-1\end{pmatrix} & From $C$ to $D$: 4 left and 1 down. Left and down are negative.}{\begin{tikzpicture}[font=\small,scale=.62,every node/.append style={fill=white,fill opacity=.8,text opacity=1,inner sep=1pt,outer sep=2.5pt}]
+\draw[rulec,very thin](0,0) grid (6,5);\draw[-Stealth](0,0)--(6.6,0) node[right,font=\small,inner sep=2pt]{$x$};\draw[-Stealth](0,0)--(0,5.6) node[above,font=\small,inner sep=2pt]{$y$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (2,-.05){$2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (4,-.05){$4$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (6,-.05){$6$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,2){$2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,4){$4$};
+\draw[navy,thick,-Stealth](1,1)--(4,3);\draw[orange,thick,-Stealth](5,5)--(1,4);\draw[navy,dashed](1,1)--(4,1)--(4,3);\node[text=navy,left] at (1,1){$A$};\node[text=navy,right] at (4,3){$B$};\node[text=orange,right] at (5,5){$C$};\node[text=orange,below] at (1,4){$D$};\end{tikzpicture}}
+\exfig{$A$ is $(1,2)$ and $B$ is $(5,5)$. Find $\overrightarrow{AB}$.}{
+\rule[-17pt]{0pt}{41pt}\overrightarrow{AB}=\begin{pmatrix}5-1\\5-2\end{pmatrix} & End minus start: coordinates of $B$ minus coordinates of $A$.\\
+\rule[-17pt]{0pt}{41pt}=\begin{pmatrix}4\\3\end{pmatrix} & 4 right and 3 up}{\begin{tikzpicture}[font=\small,scale=.62,every node/.append style={fill=white,fill opacity=.8,text opacity=1,inner sep=1pt,outer sep=2.5pt}]
+\draw[rulec,very thin](0,0) grid (6,6);\draw[-Stealth](0,0)--(6.6,0) node[right,font=\small,inner sep=2pt]{$x$};\draw[-Stealth](0,0)--(0,6.6) node[above,font=\small,inner sep=2pt]{$y$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (2,-.05){$2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (4,-.05){$4$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (6,-.05){$6$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,2){$2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,4){$4$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,6){$6$};
+\draw[orange,dashed](1,2)--(5,2)--(5,5);\draw[navy,thick,-Stealth](1,2)--(5,5);\node[text=navy,left] at (1,2){$A$};\node[text=navy,above] at (5,5){$B$};\node[below] at (3,2){4};\node[right] at (5,3.5){3};\end{tikzpicture}}
+\ex{$P$ is $(3,5)$ and $Q$ is $(1,2)$. Find $\overrightarrow{PQ}$ and $\overrightarrow{QP}$.}{
+\rule[-17pt]{0pt}{41pt}\overrightarrow{PQ}=\begin{pmatrix}1-3\\2-5\end{pmatrix}=\begin{pmatrix}-2\\-3\end{pmatrix} & End is $Q$.\\
+\rule[-17pt]{0pt}{41pt}\overrightarrow{QP}=\begin{pmatrix}3-1\\5-2\end{pmatrix}=\begin{pmatrix}2\\3\end{pmatrix} & The opposite direction: every sign changes.}
+\ex{$\overrightarrow{AB}=\begin{pmatrix}6\\-1\end{pmatrix}$ and $A$ is $(2,3)$. Find $B$.}{
+B=(2+6,\ 3+(-1))=(8,2) & Start at $A$ and add the vector.}
+
+\skill{Magnitude}
+\exfig{Find the magnitude of $\begin{pmatrix}3\\4\end{pmatrix}$.}{
+\sqrt{3^2+4^2} & The components are the two legs of a right-angled triangle. Use Pythagoras' theorem.\\
+=\sqrt{9+16}=\sqrt{25} & Square, then add.\\
+=5\text{ units} & Take the square root.}{\begin{tikzpicture}[font=\small,scale=.65]
+\draw[orange,dashed](0,0)--(3,0)--(3,4);\draw[navy,thick,-Stealth](0,0)--(3,4);\draw(2.75,0)--(2.75,.25)--(3,.25);\node[below] at (1.5,0){3};\node[right] at (3,2){4};\node[above left] at (1.6,1.9){5};\end{tikzpicture}}
+\ex{Find the magnitude of $\begin{pmatrix}-5\\12\end{pmatrix}$.}{
+\sqrt{(-5)^2+12^2} & Put the components in the formula.\\
+=\sqrt{25+144}=\sqrt{169} & $(-5)^2=25$. A square is never negative.\\
+=13\text{ units} & A magnitude is never negative.}
+\ex{Find the magnitude of $\begin{pmatrix}2\\4\end{pmatrix}$.}{
+\sqrt{4+16}=\sqrt{20} & \\
+=2\sqrt5\approx 4.47\text{ units} & $\sqrt{20}=\sqrt4\times\sqrt5$}
+\ex{Use a vector to find the distance between $(1,1)$ and $(4,5)$.}{
+\rule[-17pt]{0pt}{41pt}\begin{pmatrix}4-1\\5-1\end{pmatrix}=\begin{pmatrix}3\\4\end{pmatrix} & Vector from the first point to the second\\
+\sqrt{9+16}=5\text{ units} & Its magnitude is the distance.}
+\ex{(WAEC style) The vector $\begin{pmatrix}x\\8\end{pmatrix}$ has magnitude 10. Find the values of $x$.}{
+x^2+64=100 & Square both sides of $\sqrt{x^2+8^2}=10$.\\
+x^2=36 & Subtract 64.\\
+x=6\text{ or }x=-6 & There are two such vectors.}
+
+\skill{Direction}
+\key{The vector $\begin{pmatrix}x\\y\end{pmatrix}$ makes an angle $\theta$ with the $x$-direction, where $\tan\theta=\dfrac{y}{x}$. Draw the vector to see which way it points.}
+\exfig{Find the angle that $\begin{pmatrix}4\\3\end{pmatrix}$ makes with the $x$-direction.}{
+\rule[-12pt]{0pt}{30pt}\tan\theta=\dfrac34=0.75 & Up over across\\
+\theta\approx 36.9^\circ & Inverse tangent}{\begin{tikzpicture}[font=\small,scale=.85]
+\coordinate(O)at(0,0);\coordinate(X)at(4.6,0);\coordinate(P)at(4,3);\draw[-Stealth](O)--(X)node[right]{$x$};\draw[orange,dashed](4,0)--(P);\draw[navy,thick,-Stealth](O)--(P);\draw pic["$\theta$",draw=orange,thick,angle radius=18pt,angle eccentricity=1.4,font=\small]{angle=X--O--P};\node[below] at (2,0){4};\node[right] at (4,1.5){3};\end{tikzpicture}}
+\exfig{Find the angle that $\begin{pmatrix}-3\\4\end{pmatrix}$ makes with the $x$-direction.}{
+\rule[-12pt]{0pt}{30pt}\tan\alpha=\dfrac43 & Use the sizes to find the angle $\alpha$ with the \emph{negative} $x$-direction.\\
+\alpha\approx 53.1^\circ & \\
+\theta=180^\circ-53.1^\circ=126.9^\circ & The vector points left and up.}{\begin{tikzpicture}[font=\small,scale=.68]
+\coordinate(O)at(0,0);\coordinate(X)at(2,0);\coordinate(N)at(-3,0);\coordinate(P)at(-3,4);\draw[-Stealth](-3.6,0)--(X)node[right]{$x$};\draw[orange,dashed](N)--(P);\draw[navy,thick,-Stealth](O)--(P);\draw pic["$\theta$",draw=orange,thick,angle radius=13pt,angle eccentricity=1.6,font=\small]{angle=X--O--P};\draw pic["$\alpha$",draw=orange,thick,angle radius=17pt,angle eccentricity=1.45,font=\small]{angle=P--O--N};\node[below] at (-1.5,0){3};\node[left] at (-3,2){4};\end{tikzpicture}}
+\exfig{(NECO style) A boat goes 5 km east and then 12 km north. How far is it from the start, and on what bearing?}{
+\sqrt{5^2+12^2}=13\text{ km} & Magnitude of $\begin{pmatrix}5\\12\end{pmatrix}$\\
+\rule[-12pt]{0pt}{30pt}\tan\beta=\dfrac5{12} & A bearing is measured from north.\\
+\beta\approx 22.6^\circ & \\
+\text{Bearing }023^\circ & Three figures, to the nearest degree}{\begin{tikzpicture}[font=\small,scale=.3]
+\coordinate(O)at(0,0);\coordinate(N)at(0,13);\coordinate(P)at(5,12);\draw[-Stealth](O)--(N)node[above]{N};\draw[orange,dashed](O)--(5,0)--(P);\draw[navy,thick,-Stealth](O)--(P);\draw pic["$\beta$",draw=orange,thick,angle radius=26pt,angle eccentricity=1.3,font=\small]{angle=P--O--N};\node[below] at (2.5,0){5};\node[right] at (5,6){12};\end{tikzpicture}}
+
+\skill{Equal vectors}
+\ex{$\begin{pmatrix}x\\3\end{pmatrix}=\begin{pmatrix}2\\y-1\end{pmatrix}$. Find $x$ and $y$.}{
+x=2 & The top components are equal.\\
+3=y-1 & The bottom components are equal.\\
+y=4 & Add 1.}
+\exfig{$ABCD$ is a parallelogram with $A(1,1)$, $B(5,2)$ and $C(7,5)$. Find $D$.}{
+\overrightarrow{AD}=\overrightarrow{BC} & Opposite sides of a parallelogram are equal vectors.\\
+\rule[-17pt]{0pt}{41pt}\overrightarrow{BC}=\begin{pmatrix}7-5\\5-2\end{pmatrix}=\begin{pmatrix}2\\3\end{pmatrix} & End minus start\\
+D=(1+2,\ 1+3)=(3,4) & Start at $A$ and add the vector.}{\begin{tikzpicture}[font=\small,scale=.55,every node/.append style={fill=white,fill opacity=.8,text opacity=1,inner sep=1pt,outer sep=2.5pt}]
+\draw[rulec,very thin](0,0) grid (8,6);\draw[-Stealth](0,0)--(8.6,0) node[right,font=\small,inner sep=2pt]{$x$};\draw[-Stealth](0,0)--(0,6.6) node[above,font=\small,inner sep=2pt]{$y$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (2,-.05){$2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (4,-.05){$4$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (6,-.05){$6$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (8,-.05){$8$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,2){$2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,4){$4$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,6){$6$};
+\draw[navy,thick](1,1)--(5,2)(7,5)--(3,4);\draw[orange,thick,-Stealth](1,1)--(3,4);\draw[orange,thick,-Stealth](5,2)--(7,5);\node[text=navy,left] at (1,1){$A$};\node[text=navy,right] at (5,2){$B$};\node[text=navy,right] at (7,5){$C$};\node[text=navy,above] at (3,4){$D$};\end{tikzpicture}}
+
+\world{Port Harcourt, Nigeria}{helicopter}{On a map with units in km, a helicopter base is at $(2,3)$ and an oil platform is at $(50,58)$. Find the vector from the base to the platform and the distance.}{$\begin{pmatrix}50-2\\58-3\end{pmatrix}=\begin{pmatrix}48\\55\end{pmatrix}$. Distance $=\sqrt{48^2+55^2}=\sqrt{2{,}304+3{,}025}=\sqrt{5{,}329}=73$ km.}
+\story{vol3/16-098}{Volume 3, entry 98}
+
+\begin{practice}
+\pr{Find the magnitude of $\begin{pmatrix}6\\8\end{pmatrix}$.}{10}
+\pr{Find the magnitude of $\begin{pmatrix}-8\\15\end{pmatrix}$.}{17}
+\pr{Find the magnitude of $\begin{pmatrix}-3\\-6\end{pmatrix}$ as a surd.}{$3\sqrt5$}
+\pr{Find the vector from $A(2,1)$ to $B(7,4)$.}{$\begin{pmatrix}5\\3\end{pmatrix}$}
+\pr{Find the vector from $P(4,-2)$ to $Q(-1,6)$.}{$\begin{pmatrix}-5\\8\end{pmatrix}$}
+\pr{$\overrightarrow{AB}=\begin{pmatrix}-3\\7\end{pmatrix}$ and $A$ is $(5,1)$. Find $B$.}{$(2,8)$}
+\pr{$\overrightarrow{AB}=\begin{pmatrix}4\\-2\end{pmatrix}$ and $B$ is $(3,3)$. Find $A$.}{$(-1,5)$}
+\pr{Write $\overrightarrow{PQ}$ and $\overrightarrow{RS}$ as column vectors.\par{\centering\begin{tikzpicture}[font=\small,scale=.5,every node/.append style={fill=white,fill opacity=.8,text opacity=1,inner sep=1pt,outer sep=2.5pt}]
+\draw[rulec,very thin](0,0) grid (7,5);\draw[-Stealth](0,0)--(7.6,0) node[right,font=\small,inner sep=2pt]{$x$};\draw[-Stealth](0,0)--(0,5.6) node[above,font=\small,inner sep=2pt]{$y$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (2,-.05){$2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (4,-.05){$4$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (6,-.05){$6$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,2){$2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,4){$4$};
+\draw[navy,thick,-Stealth](1,4)--(6,1);\draw[orange,thick,-Stealth](6,4)--(3,5);\node[text=navy,left] at (1,4){$P$};\node[text=navy,right] at (6,1){$Q$};\node[text=orange,right] at (6,4){$R$};\node[text=orange,left] at (3,5){$S$};\end{tikzpicture}\par}}{$\overrightarrow{PQ}=\begin{pmatrix}5\\-3\end{pmatrix}$, $\overrightarrow{RS}=\begin{pmatrix}-3\\1\end{pmatrix}$}
+\pr{Use a vector to find the distance between $(2,3)$ and $(7,15)$.}{13}
+\pr{$\begin{pmatrix}a\\5\end{pmatrix}=\begin{pmatrix}4\\b\end{pmatrix}$. Find $a$ and $b$.}{$a=4$, $b=5$}
+\pr{$\begin{pmatrix}2x\\y+3\end{pmatrix}=\begin{pmatrix}-6\\1\end{pmatrix}$. Find $x$ and $y$.}{$x=-3$, $y=-2$}
+\pr{Find the angle that $\begin{pmatrix}2\\2\end{pmatrix}$ makes with the $x$-direction.}{$45^\circ$}
+\pr{Find the angle that $\begin{pmatrix}5\\2\end{pmatrix}$ makes with the $x$-direction, to 1 decimal place.}{$21.8^\circ$}
+\pr{Find the angle that $\begin{pmatrix}-1\\\sqrt3\end{pmatrix}$ makes with the $x$-direction.}{$120^\circ$}
+\pr{(WAEC style) The vector $\begin{pmatrix}9\\y\end{pmatrix}$ has magnitude 15. Find the values of $y$.}{$y=12$ or $y=-12$}
+\pr{The vector $\begin{pmatrix}k\\k+1\end{pmatrix}$ has magnitude 5. Find the values of $k$.}{$k=3$ or $k=-4$}
+\pr{(NECO style) $PQRS$ is a parallelogram with $P(0,2)$, $Q(4,1)$ and $R(6,5)$. Find $S$.}{$(2,6)$}
+\pr{(JAMB style) A plane flies 60 km east and then 80 km north. Find its distance from the start and its bearing, to the nearest degree.}{100 km, $037^\circ$}
+\end{practice}

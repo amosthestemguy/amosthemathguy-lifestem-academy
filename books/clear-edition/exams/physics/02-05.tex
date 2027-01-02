@@ -1,0 +1,81 @@
+\input{exams/physics/phys}
+\topic{2.5}{Gravity}
+
+\begin{definitions}
+\defn{Newton's law of gravity}{Every two masses pull each other. The pull grows with each mass and falls with the square of the distance between their centers.}{}
+\defn{Gravitational field}{The gravitational force on each kilogram at a place. Its symbol is $g$ and its unit is N/kg, the same as m/s$^2$.}{}
+\defn{Apparent weight}{The size of the normal force on a person. It is what a scale reads.}{}
+\end{definitions}
+
+\key{$$F_g=\dfrac{Gm_1m_2}{r^2}\qquad g=\dfrac{GM}{r^2}\qquad G=6.67\times10^{-11}\ensuremath{\,\mathrm{N{\cdot}m^{2}/kg^{2}}}$$ $r$ is measured from center to center. At distance $2r$ the force is $\frac14$ as large.}
+
+\skill{Use the law of gravity}
+\phf[.34]{Two 50\ensuremath{\,\mathrm{kg}} students stand with their centers 1.0\ensuremath{\,\mathrm{m}} apart. Find the gravitational force between them.}{
+\leavevmode\phl{Known} & $\displaystyle m_1=m_2=50\ensuremath{\,\mathrm{kg}},\ r=1.0\ensuremath{\,\mathrm{m}}$ & Treat each one as a point. \\
+\leavevmode\phl{Law} & \pfs$\displaystyle F_g=\frac{Gm_1m_2}{r^2}$ & Multiply the masses. Divide by $r$ \emph{squared}. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle F_g=\frac{(6.67\times10^{-11})(50)(50)}{1.0^2}$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle F_g=1.7\times10^{-7}\ensuremath{\,\mathrm{N}}$ & Far too small to feel \\
+\leavevmode\phl{Check} & $G$ is tiny. & Gravity is only strong when one mass is very large.}{\begin{tikzpicture}[scale=.9]\fill[navy](0,0)circle(.2)(3.2,0)circle(.2);\draw[far](.25,0)--(1.1,0)node[above]{\scriptsize $F_g$};\draw[far](2.95,0)--(2.1,0)node[above]{\scriptsize $F_g$};\draw[dm](0,-.45)--node[below]{\scriptsize $r=1.0$ m}(3.2,-.45);\node[above,font=\scriptsize]at(0,.2){$m_1$};\node[above,font=\scriptsize]at(3.2,.2){$m_2$};\end{tikzpicture}}
+\phx{Find $g$ at the Earth's surface. The Earth has mass $5.97\times10^{24}$\ensuremath{\,\mathrm{kg}} and radius $6.37\times10^6$\ensuremath{\,\mathrm{m}}.}{
+\leavevmode\phl{Law} & \pfs$\displaystyle g=\frac{GM}{r^2}$ & The mass of the falling object cancels. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle g=\frac{(6.67\times10^{-11})(5.97\times10^{24})}{(6.37\times10^6)^2}$ & Square the radius: $4.06\times10^{13}$. \\
+\leavevmode\phl{Numbers} & $\displaystyle g=9.8\ensuremath{\,\mathrm{m/s^{2}}}$ & The number you already know}
+\phx{The gravitational force between two rocks is 36\ensuremath{\,\mathrm{N}}. The distance becomes 3 times as large. Find the new force.}{
+\leavevmode\phl{Law} & \pfs$\displaystyle F_g\propto\frac{1}{r^2}$ & $\propto$ means ``changes in step with.'' \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle F=\frac{36}{3^2}=4.0\ensuremath{\,\mathrm{N}}$ & 3 times the distance, $\frac19$ of the force}
+\bx{One mass is doubled and the distance is doubled. What happens to the force?}{
+\pfs$\displaystyle \frac{2}{2^2}=\frac12$ & Top: times 2. Bottom: times 4. \\
+The force becomes half as large. & }
+
+\skill{Weight and gravity on other worlds}
+\phx{A planet has twice the mass of the Earth and twice the radius. How large is $g$ there, compared with $g$ on the Earth?}{
+\leavevmode\phl{Law} & \pfs$\displaystyle g=\frac{GM}{R^2}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \frac{2}{2^2}=\frac12$ & Compare, without any big numbers. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle g=\frac12(9.8)=4.9\ensuremath{\,\mathrm{m/s^{2}}}$ &  \\
+\leavevmode\phl{Check} & larger planet, weaker pull & The surface is farther from the center.}
+\bx{How high above the Earth's surface is $g$ one fourth of its surface value?}{
+\pfs$\displaystyle \frac{1}{r^2}\text{ is }\tfrac14\text{ as large when }r=2R$ & $R$ is the Earth's radius. \\
+One Earth radius \emph{above} the surface & $r$ is measured from the center: $R+R=2R$.}
+\bx{A 70\ensuremath{\,\mathrm{kg}} astronaut goes from the Earth to the Moon, where $g=1.6$\ensuremath{\,\mathrm{m/s^{2}}}. Find the mass and the weight on the Moon.}{
+Mass: 70 kg & The amount of matter does not change. \\
+$\displaystyle F_g=(70)(1.6)=112\ensuremath{\,\mathrm{N}}$ & On the Earth it is $(70)(9.8)=686$ N.}
+\phx{The force on a 2.0\ensuremath{\,\mathrm{kg}} stone at a place is 7.4\ensuremath{\,\mathrm{N}}. What is the gravitational field there?}{
+\leavevmode\phl{Law} & \pfs$\displaystyle g=\frac{F_g}{m}$ & Force on each kilogram \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle g=\frac{7.4}{2.0}=3.7\ensuremath{\,\mathrm{N/kg}}$ & This is about the value on Mars.}
+
+\skill{Free fall in orbit}
+\phx{Astronauts float in a space station 400\ensuremath{\,\mathrm{km}} above the ground. Is there no gravity there?}{
+\leavevmode\phl{Law} & \pfs$\displaystyle g=\frac{GM}{(R+h)^2}$ & Use the distance from the center: $6.77\times10^6$ m. \\
+\leavevmode\phl{Numbers} & $\displaystyle g=8.7\ensuremath{\,\mathrm{m/s^{2}}}$ & About 89\% of the surface value \\
+ & They float because they and the station fall together. & The floor does not push, so the apparent weight is 0.}
+\bx{(Exam style) The Moon is pulled by the Earth. The Earth is pulled by the Moon. A student says the Earth pulls harder because it is larger. Is this true?}{
+No. The two pulls have the same size. & Third law. Also, $m_1m_2$ is the same in both orders. \\
+The Moon accelerates more. & It has less mass.}
+
+\world{A telescope in space}{telescope}{A planet far away has 8 times the mass of the Earth and 2 times the radius. How much would a 60 kg person weigh there? Use 9.8 m/s$^2$ for the Earth.}{$g=\frac{8}{2^2}(9.8)=2(9.8)=19.6$ m/s$^2$. Weight: $60\times19.6=1176$ N, twice the weight on the Earth.}
+\storynote{In 1798 Henry Cavendish of England measured the tiny pull between lead balls in his laboratory, with a rod that hung from a thin wire. From it people could work out the mass of the Earth.}{Satellites map small changes in $g$ to follow water under the ground and ice at the poles.}
+
+\begin{practice}
+\pr{What is the unit of gravitational field?}{N/kg, or m/s$^2$}
+\pr{The force between two masses is 80 N. The distance is doubled. Find the force.}{20 N}
+\pr{The force between two masses is 5 N. The distance is halved. Find the force.}{20 N}
+\pr{Both masses are tripled and the distance stays the same. How does the force change?}{9 times as large}
+\pr{Find the force between a $2.0\times10^3$ kg truck and a $3.0\times10^3$ kg truck, 10 m apart.}{$4.0\times10^{-6}$ N}
+\pr{Find $g$ on Mars: mass $6.4\times10^{23}$ kg, radius $3.4\times10^6$ m.}{3.7 m/s$^2$}
+\pr{How much does a 90 kg astronaut weigh on Mars?}{333 N}
+\pr{A planet has the same mass as the Earth and half the radius. Find $g$ there. Use 9.8 m/s$^2$ for the Earth.}{39.2 m/s$^2$}
+\pr{A planet has 3 times the Earth's mass and the same radius. Find $g$ there.}{29.4 m/s$^2$}
+\pr{A 5.0 kg rock weighs 40 N on a planet. Find $g$.}{8.0 m/s$^2$}
+\pr{How far from the Earth's center is $g$ equal to $\frac19$ of its surface value?}{3 Earth radii}
+\pr{A satellite of weight 900 N at the surface is moved to one Earth radius above the surface. Find the pull on it there.}{225 N}
+\pr{What does a scale read under a person inside a freely falling elevator? Why?}{0, because the person and the scale fall with the same acceleration}
+\pr{Why do we not feel the pull between ourselves and a house?}{The masses are too small, and $G$ is tiny.}
+\pr{The distance between two planets becomes 4 times as large. The force becomes \opts{16 times as large}{$\frac12$ as large}{$\frac1{16}$ as large}{$\frac14$ as large}}{C}
+\pr{A graph of gravitational force against distance $r$ from a planet's center (outside the planet) is \opts{a curve that falls quickly, then slowly}{a curve that rises}{a flat line}{a straight line that falls}}{A}
+\pr{To get a straight line through the origin, plot $F_g$ against \opts{$r^2$}{$\frac{1}{r^2}$}{$r$}{$\frac1r$}}{B}
+\pr{Planet P has mass $M$ and radius $R$. Planet Q has mass $4M$ and radius $2R$. The ratio $g_Q:g_P$ is \opts{$4:1$}{$2:1$}{$1:2$}{$1:1$}}{D. $\frac{4}{2^2}=1$}
+\pr{An astronaut in orbit floats because \opts{the astronaut and the station fall at the same rate}{the air holds the astronaut up}{the station pulls the astronaut up}{gravity is zero there}}{A}
+\pr{The Sun pulls the Earth with a force $F$. The Earth pulls the Sun with a force \opts{much greater than $F$}{equal to 0}{much less than $F$}{equal to $F$}}{D}
+\pr{A person's apparent weight is greater than $mg$ when the person \opts{falls freely}{speeds up downward in an elevator}{speeds up upward in an elevator}{rises at a steady speed}}{C}
+\pr{A rock is taken from the Earth to the Moon. Which one changes? \opts{its volume}{its weight}{its mass}{its density}}{B}
+\end{practice}

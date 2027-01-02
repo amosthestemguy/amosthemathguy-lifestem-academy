@@ -1,0 +1,80 @@
+\input{exams/chemistry/macros}
+\topic{6.1}{Heat and Calorimetry}
+
+\begin{definitions}
+\defn{System and surroundings}{The part we study, and everything around it.}{}
+\defn{Heat ($q$)}{Energy that moves because of a difference in temperature. It moves from hot to cold.}{}
+\defn{Exothermic}{Heat leaves the system: $q$ and $\Delta H$ are negative. The surroundings get warmer.}{}
+\defn{Endothermic}{Heat enters the system: $q$ and $\Delta H$ are positive. The surroundings get colder.}{}
+\defn{Specific heat ($c$)}{The heat that warms 1 g of a substance by 1 degree Celsius (or 1 K).}{}
+\defn{Enthalpy change ($\Delta H$)}{The heat of a process at constant pressure.}{}
+\end{definitions}
+
+\key{$q=mc\Delta T$, with $\Delta T=T\inb{final}-T\inb{start}$. \quad Water: $c=4.18$ J/(g$\cdot$\textdegree C).\\
+Heat lost by one part $=$ heat gained by the other: $q\inb{system}=-q\inb{surroundings}$.}
+
+\skill{Use $q=mc\Delta T$}
+\ex{How much heat warms 250. g of water from 20.0 to 80.0 degrees Celsius?}{
+\Delta T=80.0-20.0=60.0\un{\textdegree C} & Final minus start\\
+q=250.\cu{g}\times4.18\,\cf{\text{J}}{\cancel{\text{g}}\cdot\cancel{\text{\textdegree C}}}\times60.0\cu{\textdegree C} & Grams and degrees cancel.\\
+=62\,700\un{J}=62.7\un{kJ} & Positive: the water gains heat.}
+\ex{A 50.0 g piece of metal gives out 1170 J and cools from 100.0 to 48.0 degrees Celsius. Find its specific heat.}{
+\Delta T=48.0-100.0=-52.0\un{\textdegree C} & It cools, so $\Delta T$ is negative.\\
+c=\cf{q}{m\Delta T}=\cf{-1170\un{J}}{(50.0\un{g})(-52.0\un{\textdegree C})} & Heat leaves the metal, so $q$ is negative too.\\
+=0.450\un{J/(g}\cdot\text{\textdegree C)} & This is iron.}
+\ex{100. g of copper (0.39 J/(g$\cdot$\textdegree C)) at 90.0 degrees is put in 100. g of water at 20.0 degrees. Find the final temperature.}{
+m\inb{w}c\inb{w}(T-20.0)=-m\inb{Cu}c\inb{Cu}(T-90.0) & Heat gained by water $=$ heat lost by copper\\
+418(T-20.0)=39(90.0-T) & $100\times4.18=418$ and $100\times0.39=39$\\
+457T=8360+3510=11\,870 & Multiply out and collect $T$.\\
+T=26.0\un{\textdegree C} & Closer to the water, because water has the larger specific heat.}
+
+\skill{Exothermic or endothermic?}
+\exwfig{Decide from the diagram. Is heat given out or taken in?}{
+The products are lower. & Energy leaves the system.\\
+Exothermic, $\Delta H<0$ & Burning, freezing, and strong acid with strong base are like this.\\
+Turned around: endothermic & Melting, boiling, and photosynthesis are like this.}{\begin{tikzpicture}[font=\scriptsize]\draw[-Stealth] (0,0)--(0,2.7) node[midway,above,rotate=90]{enthalpy, $H$};\draw[very thick,navy] (.4,2.1)--(1.7,2.1) node[midway,above]{reactants};\draw[very thick,navy] (1.9,.6)--(3.2,.6) node[midway,below]{products};\draw[-Stealth,very thick,orange] (1.8,2.1)--(1.8,.65);\node[right,align=left] at (1.9,1.4){$\Delta H$ negative};\end{tikzpicture}}
+\exw{A bag of \ce{NH4NO3} is broken in water. It gets cold in your hand. Which way does the heat go?}{
+From your hand into the system & Endothermic, $\Delta H>0$. Your hand and the water are the surroundings. They lose heat, so they feel cold.}
+
+\skill{Find $\Delta H$ with a calorimeter}
+\exwfig{50.0 mL of 1.00 $M$ \ce{HCl} and 50.0 mL of 1.00 $M$ \ce{NaOH} are mixed in a foam cup. The temperature goes from 21.0 to 27.8 degrees. Find $\Delta H$ for 1 mol of water formed.}{
+$m=100.$ g & Use the total mass, with density 1.00 g/mL.\\
+$q=100.(4.18)(6.8)=2840$ J & The solution gains this heat.\\
+$n=0.0500(1.00)=0.0500$ mol & Moles of water formed\\
+$\Delta H=\cf{-2.84\un{kJ}}{0.0500\un{mol}}=-57$ kJ/mol & The minus sign: the reaction lost the heat.}{\begin{tikzpicture}[font=\scriptsize]\fill[navy!15] (-.68,.1)--(.68,.1)--(.8,1.3)--(-.8,1.3)--cycle;\draw[navy,very thick] (-.95,2)--(-.7,0)--(.7,0)--(.95,2);\draw[fill=tint,draw=navy,thick] (-1.05,2) rectangle (1.05,2.2);\draw[orange,very thick] (.3,3)--(.3,.4);\fill[orange] (.3,.4) circle(.08);\node[right] at (.35,2.8){thermometer};\node[left] at (-1,1){foam cup};\end{tikzpicture}}
+\ex{4.00 g of \ce{NH4NO3} (80.05 g/mol) dissolves in 100.0 g of water. The temperature falls by 2.90 degrees. Find $\Delta H$ for 1 mol.}{
+q=(104.0)(4.18)(-2.90)=-1260\un{J} & The mass of the whole solution. The solution loses heat.\\
+n=\cf{4.00}{80.05}=0.0500\un{mol} & \\
+\Delta H=+\cf{1.26\un{kJ}}{0.0500\un{mol}}=+25.2\un{kJ/mol} & Positive: endothermic}
+\exw{(Exam style) Some heat escapes from the cup in the acid and base example. Is the calculated value of $\Delta H$ too large or too small in size?}{
+Too small in size & Less heat stays, so $\Delta T$ and $q$ are too small. The accepted value is near $-56$ to $-57$ kJ/mol.}
+\exw{Enthalpy is a \emph{state function}. What does this mean?}{
+$\Delta H$ depends only on the start and the end, not on the path. & Like height on a mountain. Heat and work depend on the path.}
+
+\world{Coast and desert in Namibia}{desert}{At night 1 kg of sand and 1 kg of water each lose 20 kJ. Sand has $c=0.80$ and water 4.18 J/(g$\cdot$\textdegree C). How much does each cool?}{Sand: $\cf{20\,000}{1000\times0.80}=25$ degrees. Water: $\cf{20\,000}{1000\times4.18}=4.8$ degrees. The sea keeps the coast mild.}
+\storynote{In the 1840s James Joule showed with falling weights and turning paddles that work can warm water. Heat is energy that moves. The unit of energy has his name.}{Food labels come from calorimeters. One food Calorie is 4184 J.}
+
+\begin{practice}
+\pr{How much heat warms 100. g of water by 10.0 degrees Celsius?}{4180 J}
+\pr{How much heat warms 50.0 g of iron (0.450) from 25.0 to 75.0 degrees Celsius?}{1130 J}
+\pr{200. g of water gains 8360 J. By how much does its temperature rise?}{10.0 degrees Celsius}
+\pr{25.0 g of a metal takes in 225 J and warms by 10.0 degrees. Find $c$.}{0.900 J/(g$\cdot$\textdegree C)}
+\pr{100. g of water at 80.0 degrees is mixed with 100. g at 20.0 degrees. Find the final temperature.}{50.0 degrees Celsius}
+\pr{100. g of water at 80.0 degrees is mixed with 300. g at 20.0 degrees. Find the final temperature.}{35.0 degrees Celsius}
+\pr{0.0200 mol of a solid dissolves and warms 100. g of solution by 2.00 degrees. Find $\Delta H$ for 1 mol.}{$-41.8$ kJ/mol}
+\pr{Is melting ice exothermic or endothermic?}{endothermic}
+\pr{Is $\Delta H$ of burning wood positive or negative?}{negative}
+\pr{\ce{2H2 + O2 -> 2H2O} has $\Delta H=-572$ kJ. How much heat is given out when 1.00 mol of \ce{H2} burns?}{286 kJ}
+\pr{In problem 10, how much heat is given out by 8.06 g of \ce{H2}?}{1140 kJ}
+\pr{A 20.0 g piece of aluminum (0.900) at 100.0 degrees goes into 50.0 g of water at 20.0 degrees. Find the final temperature.}{26.3 degrees Celsius}
+\pr{Equal masses of water and iron get the same heat. Which warms more? \opts{iron}{water}{both the same}{neither}}{A: the smaller specific heat}
+\pr{In an endothermic reaction in a beaker, the beaker feels \opts{first hot, then cold}{hot}{the same}{cold}}{D}
+\pr{Heat moves between two objects until they have the same \opts{specific heat}{temperature}{heat}{mass}}{B}
+\pr{A foam cup is used as a calorimeter because it \opts{measures pressure}{reacts with acid}{lets little heat through}{is heavy}}{C}
+\pr{The volumes of both 1.0 $M$ acid and 1.0 $M$ base are doubled. The rise in temperature is \opts{the same}{4 times as large}{twice as large}{half as large}}{A: twice the heat warms twice the mass}
+\pr{In \ce{A -> B} with $\Delta H=+50$ kJ, the products have \optsl{less enthalpy than the reactants}{no enthalpy}{the same enthalpy}{more enthalpy than the reactants}}{D}
+\pr{Hot metal goes into cool water. Which is true if no heat escapes? \opts{$\Delta T\inb{metal}=-\Delta T\inb{water}$}{$q\inb{water}<0$}{$q\inb{metal}=-q\inb{water}$}{$q\inb{metal}=q\inb{water}$}}{C}
+\pr{A student forgets to count the mass of the dissolved solid. The size of the calculated $\Delta H$ is \opts{zero}{a little too small}{a little too large}{correct}}{B}
+\pr{Which is a state function? \opts{time}{work}{heat}{enthalpy}}{D}
+\pr{Which needs the most heat to warm by 10 degrees? \opts{50 g of water}{100 g of water}{100 g of copper}{100 g of iron}}{B}
+\end{practice}

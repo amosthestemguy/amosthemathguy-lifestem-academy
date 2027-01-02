@@ -1,0 +1,85 @@
+\input{exams/physics/phys}
+\topic{8.2}{Buoyancy}
+
+\begin{definitions}
+\defn{Buoyant force ($F_b$)}{The upward force of a fluid on an object in it.}{}
+\defn{Displaced fluid}{The fluid that the object pushes out of the way. Its volume is the volume of the object under the surface.}{}
+\defn{Archimedes' principle}{The buoyant force equals the weight of the displaced fluid.}{}
+\defn{Apparent weight}{What a scale shows for an object in a fluid: its weight minus the buoyant force.}{}
+\end{definitions}
+
+\key{$$F_b=\rho_{\text{fluid}}\,V_{\text{under}}\,g$$ Use the density of the \emph{fluid} and only the volume that is \emph{under} the surface. The pressure is greater at the bottom of the object than at the top. That is the reason for the force.}
+\gten
+
+\skill{Objects completely under the surface}
+\phf[.34]{A stone with a volume of 0.0020\ensuremath{\,\mathrm{m^{3}}} is held under water. Find the buoyant force on it.}{
+\leavevmode\phl{Known} & $\displaystyle V=0.0020\ensuremath{\,\mathrm{m^{3}}},\ \rho_w=1000\ensuremath{\,\mathrm{kg/m^{3}}}$ & You do not need the stone's mass. \\
+\leavevmode\phl{Law} & $\displaystyle F_b=\rho_wVg$ & The weight of 0.0020 m$^3$ of water \\
+\leavevmode\phl{Numbers} & $\displaystyle F_b=(1000)(0.0020)(10)=20\ensuremath{\,\mathrm{N}}$ & Up \\
+\leavevmode\phl{Check} & 2.0 kg of water weighs 20 N. & It agrees.}{\begin{tikzpicture}[scale=.8]\fill[navy!14](0,0)rectangle(3,2);\draw[thick,navy](0,2.4)--(0,0)--(3,0)--(3,2.4);\draw[navy](0,2)--(3,2);\draw[bk](1,.6)rectangle(2,1.4);\foreach\x in{1.15,1.5,1.85}{\draw[far](\x,.05)--(\x,.6);\draw[far](\x,1.72)--(\x,1.4);}\end{tikzpicture}}
+\phf[.34]{The stone weighs 54\ensuremath{\,\mathrm{N}} in air. What does a scale show when the stone hangs from it under water?}{
+\leavevmode\phl{Known} & $\displaystyle F_g=54\ensuremath{\,\mathrm{N}},\ F_b=20\ensuremath{\,\mathrm{N}}$ & Three forces: scale and water up, gravity down \\
+\leavevmode\phl{Law} & $\displaystyle F_s+F_b=F_g$ & At rest: up equals down. \\
+\leavevmode\phl{Numbers} & $\displaystyle F_s=54-20=34\ensuremath{\,\mathrm{N}}$ & The apparent weight}{\fbd{90/.7/F_s,270/1.3/F_g,60/.6/F_b}}
+\phx{A crown weighs 9.65\ensuremath{\,\mathrm{N}} in air and 9.10\ensuremath{\,\mathrm{N}} in water. Find its density. Is it pure gold (19\,300\ensuremath{\,\mathrm{kg/m^{3}}})?}{
+\leavevmode\phl{Numbers} & $\displaystyle F_b=9.65-9.10=0.55\ensuremath{\,\mathrm{N}}$ &  \\
+\leavevmode\phl{Law} & \pfs$\displaystyle \frac{\rho}{\rho_w}=\frac{F_g}{F_b}$ & Both have the same $V$ and $g$, so they cancel. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \rho=1000\times\frac{9.65}{0.55}=17\,500\ensuremath{\,\mathrm{kg/m^{3}}}$ & Less than gold. It is not pure.}
+\phx{A 0.50\ensuremath{\,\mathrm{kg}} ball with a volume of 0.0010\ensuremath{\,\mathrm{m^{3}}} is let go under water. Find its acceleration at first.}{
+\leavevmode\phl{Numbers} & $\displaystyle F_b=(1000)(0.0010)(10)=10\ensuremath{\,\mathrm{N}}$ & The weight is only 5.0 N. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle a=\frac{10-5.0}{0.50}=10\ensuremath{\,\mathrm{m/s^{2}}}$ & Up. (Real water pushes back as it moves, so it is less.)}
+
+\skill{Objects that float}
+\phf[.34]{A block of wood ($\rho=600$\ensuremath{\,\mathrm{kg/m^{3}}}) floats in water. What part of it is under the surface?}{
+\leavevmode\phl{Known} & $\displaystyle F_b=F_g$ & It floats at rest, so the forces balance. \\
+\leavevmode\phl{Law} & $\displaystyle \rho_wV_{\text{under}}\,g=\rho Vg$ &  \\
+\leavevmode\phl{Solve} & \pfs$\displaystyle \frac{V_{\text{under}}}{V}=\frac{\rho}{\rho_w}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \frac{600}{1000}=0.60$ & 60\% is under, 40\% is above. \\
+\leavevmode\phl{Check} & A denser block sinks lower. & At $\rho=1000$ kg/m$^3$ all of it would be under.}{\begin{tikzpicture}[scale=.8]\fill[navy!14](0,0)rectangle(3,1.6);\draw[thick,navy](0,2.4)--(0,0)--(3,0)--(3,2.4);\draw[navy](0,1.6)--(3,1.6);\draw[bk](1,.88)rectangle(2,2.08);\draw[dsh](1,1.6)--(2,1.6);\draw[dm](.8,.88)--node[left]{\scriptsize 0.60}(.8,1.6);\end{tikzpicture}}
+\phx{A flat boat has a mass of 200\ensuremath{\,\mathrm{kg}} and a bottom of 2.0\ensuremath{\,\mathrm{m^{2}}}. How deep does it sink in water? How deep with three 80\ensuremath{\,\mathrm{kg}} people?}{
+\leavevmode\phl{Law} & $\displaystyle \rho_wAd\,g=mg$ & It must displace its own mass of water. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle d=\frac{200}{(1000)(2.0)}=0.10\ensuremath{\,\mathrm{m}}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle d=\frac{440}{(1000)(2.0)}=0.22\ensuremath{\,\mathrm{m}}$ & $200+240=440$ kg}
+\phf[.34]{The wood block (0.60\ensuremath{\,\mathrm{kg}}, 0.0010\ensuremath{\,\mathrm{m^{3}}}) is held under water by a string to the bottom. Find the tension.}{
+\leavevmode\phl{Numbers} & $\displaystyle F_b=10\ensuremath{\,\mathrm{N}},\ F_g=6.0\ensuremath{\,\mathrm{N}}$ & All of it is under now. \\
+\leavevmode\phl{Law} & $\displaystyle F_b=F_g+F_T$ & The string pulls \emph{down}. \\
+\leavevmode\phl{Numbers} & $\displaystyle F_T=4.0\ensuremath{\,\mathrm{N}}$ & }{\begin{tikzpicture}[scale=.8]\fill[navy!14](0,0)rectangle(3,2.1);\draw[thick,navy](0,2.4)--(0,0)--(3,0)--(3,2.4);\draw[navy](0,2.1)--(3,2.1);\draw[bk](1,.9)rectangle(2,1.7);\draw[orange,thick](1.5,0)--(1.5,.9);\end{tikzpicture}}
+
+\skill{Ideas}
+\bx{A steel ball and an aluminum ball of equal \emph{volume} are under water. Compare the buoyant forces. Then compare them for equal \emph{mass}.}{
+Equal volume: equal forces & $F_b$ depends on the volume of the water pushed out. \\
+Equal mass: the aluminum ball has more. & It is less dense, so it is larger.}
+\bx{(Exam style) A steel ship floats, but a steel ball sinks. Explain.}{
+The ship is hollow. & It displaces much more water than the volume of its steel. \\
+It sinks until the displaced water weighs as much as the ship. & The ball cannot displace enough water.}
+\phx{Describe an experiment to find the density of an unknown liquid. You have a metal block of known volume $V$, a string and a force scale.}{
+ & Measure the block's weight in air and in the liquid. & $F_b=F_{\text{air}}-F_{\text{liquid}}$ \\
+\leavevmode\phl{Solve} & \pfs$\displaystyle \rho=\frac{F_b}{Vg}$ & Repeat with blocks of other volumes. The slope of $F_b$ against $V$ is $\rho g$.}
+
+\world{The sea near Greenland}{ship}{Ice has a density of 917 kg/m$^3$ and seawater 1025 kg/m$^3$. What part of an iceberg is under the water?}{$\frac{917}{1025}=0.895$. About 90\% is under the surface and only 10\% can be seen.}
+\storynote{Archimedes of Syracuse wrote ``On Floating Bodies'' about 250 BC. The well-known tale of the bath and the crown was told by a Roman writer about 200 years later.}{Submarines let water into tanks to go down and push it out with air to come up.}
+
+\begin{practice}
+\pr{Find the buoyant force on 0.0050 m$^3$ held under water.}{50 N}
+\pr{An object weighs 30 N in air and 18 N in water. Find $F_b$.}{12 N}
+\pr{Find the volume of the object in problem 2.}{$1.2\times10^{-3}$ m$^3$}
+\pr{Find the density of the object in problem 2.}{2500 kg/m$^3$}
+\pr{What part of a block with $\rho=250$ kg/m$^3$ is under water when it floats?}{$\frac14$}
+\pr{A 2.0 kg block floats. Find $F_b$.}{20 N}
+\pr{A block floats in water with 80\% under the surface. Find its density.}{800 kg/m$^3$}
+\pr{The block in problem 7 floats in salty water with $\rho=1200$ kg/m$^3$. What percent is under?}{67\%}
+\pr{A raft of 0.50 m$^3$ has mass 200 kg. How many kilograms can it carry before it goes under?}{300 kg}
+\pr{A helium balloon displaces 3.0 m$^3$ of air ($\rho=1.2$ kg/m$^3$). Find $F_b$.}{36 N}
+\pr{The balloon in problem 10 with its helium has mass 1.1 kg. What mass can it lift?}{2.5 kg}
+\pr{A 4.0 kg ball with volume 0.0010 m$^3$ sinks in water. Find its acceleration at first.}{7.5 m/s$^2$ down}
+\pr{An egg sinks in fresh water and floats in salty water. Why?}{Salty water is denser, so the same volume of it weighs more. The egg's density is between the two.}
+\pr{Does the buoyant force on a sinking stone change with depth?}{No. The volume and the density of the water stay the same.}
+\pr{A block floats at rest. The buoyant force is \opts{less than its weight}{equal to the block's weight}{equal to the weight of a block of water of the same size}{greater than its weight}}{B}
+\pr{An object is fully under water and sinks to a greater depth. The buoyant force \opts{stays the same}{grows}{shrinks}{becomes zero}}{A}
+\pr{Which density goes into $F_b=\rho Vg$? \opts{the sum of both}{the difference of both}{the density of the object}{the density of the fluid}}{D}
+\pr{Blocks of wood and iron of equal volume are put in water. The wood floats and the iron sinks. The larger buoyant force acts on \opts{the wood}{neither: they are equal}{the iron}{the one that floats}}{C. All of the iron is under water.}
+\pr{A boat with a stone in it floats in a small pool. The stone is thrown into the pool and sinks. The water level \opts{rises}{stays the same}{falls}{rises and then falls to the same level}}{C. In the boat it displaced its weight; on the bottom only its volume.}
+\pr{An object has 3 times the density of water. In water its apparent weight is \opts{equal to its weight}{$\frac23$ of its weight}{$\frac34$ of its weight}{$\frac13$ of its weight}}{B}
+\pr{A block floats in oil with $\frac34$ under the surface and in water with $\frac35$ under. The density of the oil is \opts{600 kg/m$^3$}{750 kg/m$^3$}{800 kg/m$^3$}{1250 kg/m$^3$}}{C. $\frac34\rho=\frac35(1000)$}
+\pr{The buoyant force exists because \opts{the water has no weight}{the object is lighter in water}{gravity is weaker under water}{the pressure is greater at the bottom of the object}}{D}
+\end{practice}

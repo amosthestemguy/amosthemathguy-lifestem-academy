@@ -1,0 +1,84 @@
+\input{exams/natsci/ns}
+\topic{5.2}{Natural Selection}
+
+\begin{definitions}
+\defn{Evolution}{A change in the inherited traits of a population over generations.}{}
+\defn{Population}{All the members of one species that live in one place.}{}
+\defn{Natural selection}{Individuals with helpful inherited traits leave more offspring, so the traits become common.}{}
+\defn{Adaptation}{An inherited trait that helps a living thing survive and reproduce in its place.}{}
+\defn{Fitness}{How many offspring an individual leaves that live to reproduce.}{}
+\end{definitions}
+
+\key{More are born than can live. They differ. Some differences help and are inherited. So the helpful traits spread. The \textbf{population} changes, not one individual.}
+
+\skill{The four steps}
+\bfig[.42]{Birds eat beetles on brown bark. Some beetles are green, some are brown. What happens over many years?}{
+Variation: green and brown & They differ, and color is inherited.\\
+Too many are born. Birds eat many. & A struggle to live\\
+Birds see the green ones more easily. & Brown ones live longer.\\
+Brown ones leave more young. Brown becomes common. & Natural selection}{\begin{tikzpicture}[scale=.75]\foreach\s/\t in{0/first,3.7/later}{\draw[navy,fill=rocky!45](\s,0)rectangle(\s+3,2.6);\node[lb]at(\s+1.5,-.35){\t};}\foreach\x/\y/\c in{.5/2.1/leafg,1.4/2.2/rocky!70!black,2.4/2/leafg,.7/1.2/rocky!70!black,1.8/1.3/leafg,2.6/1/leafg,.5/.4/leafg,1.6/.5/rocky!70!black,4.2/2.1/rocky!70!black,5.1/2.2/rocky!70!black,6.1/2/rocky!70!black,4.4/1.2/rocky!70!black,5.4/1.3/leafg,6.2/1/rocky!70!black,4.2/.4/rocky!70!black,5.3/.5/rocky!70!black}\draw[navy,fill=\c](\x,\y)ellipse(.24 and .16);\draw[ar](3.1,1.3)--(3.6,1.3);\end{tikzpicture}}
+\bx{How did giraffes come to have long necks? Compare Lamarck and Darwin.}{
+Lamarck: they stretched, and passed the longer neck on. & Wrong. Changes from use are not inherited.\\
+Darwin: some were born with longer necks. & Variation was already there.\\
+They got more food and left more young. & Selection works on inherited differences.}
+\bx{A man lifts weights and grows big muscles. Will his baby be born with big muscles?}{
+No. & Exercise does not change the DNA in his sperm.\\
+Only inherited traits can evolve. & \emph{Acquired} traits are not passed on.}
+\bx{Does ``survival of the fittest'' mean the strongest?}{
+Fitness counts offspring, not strength. & A weak, well-hidden mouse with 20 young is very fit.\\
+What is fit depends on the place. & White fur helps in snow and harms in a dark forest.}
+\skill{Patterns of selection}
+\bfig[.44]{Three things can happen to a trait. Read the graphs. Dashed is before, solid is after.}{
+Directional: one end wins. & The curve moves. Darker moths on dark bark\\
+Stabilizing: the middle wins. & The curve gets narrow. Human birth weight\\
+Disruptive: both ends win. & Two peaks. Small and large beaks, no middle seeds}{\begin{tikzpicture}[scale=.62]\foreach\s/\t in{0/directional,3.4/stabilizing,6.8/disruptive}{\begin{scope}[shift={(\s,0)}]\draw[ar](0,0)--(3,0);\draw[orange,dashed,thick,domain=.1:2.8,samples=50]plot(\x,{1.5*exp(-(\x-1.4)*(\x-1.4)/.28)});\node[lb]at(1.4,-.45){\t};\end{scope}}\draw[navy,very thick,domain=.6:2.95,samples=50]plot(\x,{1.5*exp(-(\x-2.05)*(\x-2.05)/.22)});\draw[navy,very thick,domain=3.9:5.7,samples=60]plot(\x,{2.2*exp(-(\x-4.8)*(\x-4.8)/.09)});\draw[navy,very thick,domain=6.9:9.7,samples=70]plot(\x,{1.4*exp(-(\x-7.5)*(\x-7.5)/.09)+1.4*exp(-(\x-8.9)*(\x-8.9)/.09)});\end{tikzpicture}}
+\bx{A peacock's huge tail makes it easy to catch. Why does it not disappear?}{
+Females choose males with large tails. & \emph{Sexual selection}\\
+These males leave more offspring. & The gain is larger than the cost.}
+\bx{People bred wolves into many kinds of dogs. Is this natural selection?}{
+People chose which ones had young. & \emph{Artificial selection}\\
+The rest works in the same way. & Darwin used pigeons as his example.}
+\skill{Other causes of change}
+\bx{Name four things, besides selection, that change the genes of a population.}{
+Mutation: new alleles & The first source of all variation\\
+Gene flow: individuals move in or out & They bring or take alleles.\\
+Genetic drift: chance & Strongest in small populations\\
+Mating that is not by chance & It changes how alleles pair.}
+\bx{A storm kills all but 8 of 1000 lizards, by chance. Later there are 1000 again, but they are much alike. Why?}{
+Few alleles were left. & A \emph{bottleneck}\\
+It was chance, not fitness. & Genetic drift\\
+Little variety means danger in a new disease. & Cheetahs show this problem.}
+\bx{One copy of the sickle cell allele protects against malaria. Two copies cause a serious disease. Why does the allele stay common where malaria is common?}{
+$AA$: no protection. $SS$: sickle cell disease & Both are at a disadvantage there.\\
+$AS$: protected and mostly healthy & The mixed type does best: \emph{heterozygote advantage}.\\
+Both alleles stay. & \emph{Balanced polymorphism}}
+\bx{(Exam style) In a population 9\% of plants are white ($aa$). Mating is by chance and nothing else acts. Find the frequency of $a$ and of $Aa$.}{
+$q^2=0.09$, so $q=0.3$ & $q$ is the frequency of $a$.\\
+$p=1-0.3=0.7$ & $p+q=1$\\
+$2pq=2(0.7)(0.3)=0.42$ & \emph{Hardy--Weinberg}: $p^2+2pq+q^2=1$. 42\% are $Aa$.}
+
+\world{A cotton field}{seedling}{A farmer sprays the same insect poison every year. In year 1 it kills 99\% of the pests. In year 10 it kills 40\%. What happened, and what could the farmer do?}{A few pests already had genes that let them survive. They had most of the young, so the genes spread. The farmer can change poisons, use less, and bring in insects that eat the pests.}
+\storynote{Charles Darwin sailed on the \emph{Beagle} from 1831 to 1836. He saw finches and tortoises that differed from island to island in the Gal\'apagos. Alfred Russel Wallace reached the same idea on his own. Their papers were read together in London in 1858.}{Doctors use the idea to plan how to slow drug resistance.}
+
+\begin{practice}
+\pr{Who wrote \emph{On the Origin of Species}?}{Charles Darwin}
+\pr{Does natural selection act on inherited or acquired traits?}{inherited traits}
+\pr{What evolves: an individual or a population?}{a population}
+\pr{What is the first source of new alleles?}{mutation}
+\pr{People breed cows that give more milk. Name the kind of selection.}{artificial selection}
+\pr{What is change in allele frequency by chance called?}{genetic drift}
+\pr{Babies of middle weight survive best. Name the kind of selection.}{stabilizing selection}
+\pr{In a population $q=0.4$. Find $p$.}{0.6}
+\pr{In a population $q^2=0.25$. Find $q$.}{0.5}
+\pr{Which scientist reached the idea of natural selection at the same time as Darwin?}{Alfred Russel Wallace}
+\pr{Why does a small population lose variety faster than a large one?}{Chance has a larger effect.}
+\pr{Which statement would Lamarck accept and Darwin's theory reject? \opts{Helpful inherited traits become common.}{Traits gained by use are passed to offspring.}{Individuals in a species differ.}{More young are born than survive.}}{B}
+\pr{The fittest animal in the evolutionary sense is the one that \opts{leaves the most offspring that reproduce}{is the largest}{lives the longest}{runs the fastest}}{A}
+\pr{In England dark moths became common when smoke blackened the trees, and rare again when the air was cleaned. This shows that \opts{dark moths are always fitter}{soot changed the moths' DNA}{fitness depends on the environment}{moths chose their color}}{C}
+\pr{Natural selection cannot work if \opts{many young are born}{predators are present}{food is short}{all individuals have the same genes}}{D}
+\pr{A few birds blown to a new island start a population with unusual allele frequencies. This is \opts{sexual selection}{artificial selection}{stabilizing selection}{the founder effect}}{D}
+\pr{In a Hardy--Weinberg population, $p=0.8$. The percent of heterozygotes is \opts{4\%}{16\%}{32\%}{64\%}}{C. $2(0.8)(0.2)=0.32$}
+\pr{Birds with small beaks eat small seeds, and birds with large beaks eat hard seeds. Birds with middle beaks starve. This selection is \opts{disruptive}{artificial}{directional}{stabilizing}}{A}
+\pr{Bacteria that resist a drug were present \opts{because they needed to resist}{only in healthy people}{before the drug was used, in small numbers}{only after the drug changed them}}{C}
+\pr{Pollen is carried by wind from one valley's flowers to another valley's flowers. This is \opts{mutation}{gene flow}{genetic drift}{a bottleneck}}{B}
+\end{practice}

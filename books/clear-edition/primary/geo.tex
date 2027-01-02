@@ -1,0 +1,51 @@
+% Picture helpers for chapters 13, 14 and 15 of the primary book. Every length is given in real units and drawn to scale: [cm on paper per unit].
+\ifdefined\geoloaded\expandafter\endinput\fi
+\gdef\geoloaded{}
+\tikzset{g/.style={line width=.8pt,navy,line join=round,font=\small,step=1},fold/.style={rose!65!black,dashed,line width=1pt},hid/.style={side!70,thin,dashed},hot/.style={rose!65!black,line width=1.1pt}}
+\newenvironment{pic}[1][]{\begin{tikzpicture}[g,#1]}{\end{tikzpicture}}
+\newcommand{\pp}[1]{\par\vspace{4pt}{\centering #1\par}}
+\newcommand{\cms}{\,\text{cm}^2}\newcommand{\cmc}{\,\text{cm}^3}\newcommand{\cm}{\,\text{cm}}\newcommand{\m}{\,\text{m}}\newcommand{\ms}{\,\text{m}^2}\newcommand{\mc}{\,\text{m}^3}
+% \rct[cm]{wide}{high}{bottom label}{right label}   \sqg[cm]{columns}{rows}{colour}
+\newcommand{\rct}[5][.5]{\begin{pic}[x=#1cm,y=#1cm]\draw[fill=sky!40] (0,0) rectangle (#2,#3);\node[below] at ({#2/2},0) {#4};\node[right] at (#2,{#3/2}) {#5};\end{pic}}
+\newcommand{\sqg}[4][.5]{\begin{pic}[x=#1cm,y=#1cm]\draw[fill=#4!45,step=1] (0,0) rectangle (#2,#3) (0,0) grid (#2,#3);\draw[line width=1.2pt] (0,0) rectangle (#2,#3);\end{pic}}
+% \Lshp[cm]{bottom W}{left H}{top t}{right r}{unit}{label of flat missing side}{label of upright missing side}
+\newcommand{\Lshp}[8][.4]{\begin{pic}[x=#1cm,y=#1cm]\draw[fill=sky!40] (0,0)--(#2,0)--(#2,#5)--(#4,#5)--(#4,#3)--(0,#3)--cycle;\node[below] at ({#2/2},0) {#2 #6};\node[left] at (0,{#3/2}) {#3 #6};\node[above] at ({#4/2},#3) {#4 #6};\node[right] at (#2,{#5/2}) {#5 #6};\node[above,rose!65!black] at ({(#2+#4)/2},#5) {#7};\node[right,rose!65!black] at (#4,{(#3+#5)/2+.3}) {#8};\end{pic}}
+% \regp[radius cm]{sides}{colour}: regular polygon with a flat bottom side, middle at (0,0)
+\newcommand{\regp}[3][.8]{\draw[fill=#3!45] ({270-180/#2}:#1) \foreach \i in {1,...,#2}{--({270-180/#2+360*\i/#2}:#1)}--cycle;}
+% \tri[cm]{base}{how far along the top corner is}{height}{base label}{height label}
+\newcommand{\tri}[6][.5]{\begin{pic}[x=#1cm,y=#1cm]\draw[fill=sun!45] (0,0)--(#2,0)--(#3,#4)--cycle;\pgfmathsetmacro{\q}{#3>#2?1:(#3<0?-1:0)}\ifdim\q pt=0pt\else\draw[hid] ({\q>0?#2:0},0)--(#3,0);\fi
+ \draw[fold] (#3,0)--(#3,#4);\pgfmathsetmacro{\s}{.22/#1}\pgfmathsetmacro{\z}{#3>=#2?-1:1}\draw[thin] ({#3+\z*\s},0)|-(#3,\s);\node[below] at ({#2/2},0) {#5};\pgfmathsetmacro{\y}{#4*.36}\ifdim #3pt<#2pt\node[right,inner sep=2pt] at (#3,\y) {#6};\else\node[right,inner sep=3pt] at (#3,{#4/2}) {#6};\fi\end{pic}}
+% \para[cm]{base}{height}{slide of the top}{base label}{height label}   \trap[cm]{bottom}{top}{height}{slide}{bottom label}{top label}{height label}
+\newcommand{\para}[6][.5]{\begin{pic}[x=#1cm,y=#1cm]\draw[fill=leaf!45] (0,0)--(#2,0)--(#2+#4,#3)--(#4,#3)--cycle;\draw[fold] (#4,0)--(#4,#3);\pgfmathsetmacro{\s}{.22/#1}\draw[thin] (#4+\s,0)|-(#4,\s);\node[below] at ({#2/2},0) {#5};\node[right] at (#4,{#3/2}) {#6};\end{pic}}
+\newcommand{\trap}[8][.5]{\begin{pic}[x=#1cm,y=#1cm]\draw[fill=rose!40] (0,0)--(#2,0)--(#5+#3,#4)--(#5,#4)--cycle;\draw[fold] (#5,0)--(#5,#4);\pgfmathsetmacro{\s}{.22/#1}\draw[thin] (#5+\s,0)|-(#5,\s);\node[below] at ({#2/2},0) {#6};\node[above] at ({#5+#3/2},#4) {#7};\node[right] at (#5,{#4/2}) {#8};\end{pic}}
+% \cuboid[cm]{long}{wide}{high}{three labels}   \ucube[colour]{x}{y back}{z up}   \cubes[cm]{long}{wide}{high}   \cyl[cm]{radius}{height}{radius label}{height label}
+\newcommand{\cuboid}[7][.5]{\begin{pic}[x=#1cm,y=#1cm]\coordinate (A) at (0,0);\coordinate (B) at (#2,0);\coordinate (C) at (#2,#4);\coordinate (D) at (0,#4);\foreach \n/\k in {A/E,B/F,C/G,D/H}\path (\n) ++({.5*#3},{.36*#3}) coordinate (\k);
+ \fill[sky!35] (A)--(B)--(C)--(D)--cycle;\fill[sky!12] (D)--(C)--(G)--(H)--cycle;\fill[sky!65] (B)--(F)--(G)--(C)--cycle;\draw[hid] (A)--(E)--(F) (E)--(H);\draw (A)--(B)--(C)--(D)--cycle (D)--(H)--(G)--(F)--(B) (C)--(G);
+ \node[below] at ($(A)!.5!(B)$) {#5};\node[below right,inner sep=2pt] at ($(B)!.5!(F)$) {#6};\node[left] at ($(A)!.5!(D)$) {#7};\end{pic}}
+\newcommand{\ucube}[4][sky]{\begin{scope}[shift={({#2+.5*#3},{#4+.36*#3})}]\filldraw[fill=#1!35] (0,0) rectangle (1,1);\filldraw[fill=#1!12] (0,1)--(.5,1.36)--(1.5,1.36)--(1,1)--cycle;\filldraw[fill=#1!65] (1,0)--(1.5,.36)--(1.5,1.36)--(1,1)--cycle;\end{scope}}
+\newcommand{\cubes}[4][.5]{\begin{pic}[x=#1cm,y=#1cm]\foreach \z in {1,...,#4}{\foreach \y in {#3,...,1}{\foreach \x in {1,...,#2}{\ucube{\x-1}{\y-1}{\z-1}}}}\end{pic}}
+\newcommand{\cyl}[5][.15]{\begin{pic}[x=#1cm,y=#1cm]\fill[sky!35] (-#2,#3)--(-#2,0) arc[start angle=180,end angle=360,x radius=#2,y radius=.28*#2]--(#2,#3)--cycle;\draw[hid] (#2,0) arc[start angle=0,end angle=180,x radius=#2,y radius=.28*#2];\draw (-#2,#3)--(-#2,0) arc[start angle=180,end angle=360,x radius=#2,y radius=.28*#2]--(#2,#3);\draw[fill=sky!12] (0,#3) ellipse[x radius=#2,y radius=.28*#2];\if\relax\detokenize{#4}\relax\else\draw[hot] (0,#3)--(#2,#3);\fill (0,#3) circle (1.3pt);\fi\node[above] at ({#2/2},{#3+.28*#2}) {#4};\node[right] at (#2,{#3/2}) {#5};\end{pic}}
+% \circr[radius cm]{colour}{label}: circle with its radius   \circd: with its diameter
+\newcommand{\circr}[3][1.25]{\begin{pic}\draw[fill=#2!40] (0,0) circle (#1);\draw[hot] (0,0)--(#1,0) node[midway,above,navy,font=\footnotesize] {#3};\fill (0,0) circle (1.6pt);\end{pic}}
+\newcommand{\circd}[3][1.25]{\begin{pic}\draw[fill=#2!40] (0,0) circle (#1);\draw[hot] (-#1,0)--(#1,0) node[midway,above,navy,font=\footnotesize] {#3};\fill (0,0) circle (1.6pt);\end{pic}}
+% \wedge*: \ang[arm cm]{degrees}{label}{colour}   \angat{from}{to}{radius}{label radius}{label}{colour}
+\newcommand{\angat}[6]{\fill[#6!55] (0,0)--(#1:#3) arc[start angle=#1,end angle=#2,radius=#3]--cycle;\draw[thin] (#1:#3) arc[start angle=#1,end angle=#2,radius=#3];\node at ({(#1+#2)/2}:#4) {#5};}
+\newcommand{\ang}[4][1.7]{\begin{pic}\pgfmathsetmacro{\q}{max(.95,.36/sin(min(90,#2/2)))}\angat{0}{#2}{.5}{\q}{#3}{#4}\draw[line width=1.2pt] (#2:#1)--(0,0)--(0:#1);\fill (0,0) circle (1.4pt);\end{pic}}
+\newcommand{\rmark}[2][.24]{\draw[thin,shift={#2}] (#1,0)|-(0,#1);}
+% \pieq[radius cm]{degrees/label/colour,...}: clockwise from the top
+\newcommand{\pieq}[2][1.6]{\begin{pic}\xdef\pa{90}\foreach \d/\t/\k in {#2}{\pgfmathsetmacro{\pb}{\pa-\d}\draw[fill=\k] (0,0)--(\pa:#1) arc[start angle=\pa,end angle=\pb,radius=#1]--cycle;\pgfmathsetmacro{\pf}{ifthenelse(\d<65,ifthenelse(\d<40,.8,.72),.56)}\node[align=center,font=\footnotesize,inner sep=0pt] at ({(\pa+\pb)/2}:{#1*\pf}) {\t};\xdef\pa{\pb}}\end{pic}}
+% \bars[cm per 1]{top of the scale}{scale step}{name/value/colour,...}{label of the scale}   \lineg[cm per 1]{low}{top}{step}{name/value,...}{label}   \blockd{name/how many/colour,...}
+\newcommand{\bpitch}{.95}
+\newcommand{\bars}[5][.3]{\begin{pic}[y=#1cm,font=\footnotesize]\foreach \n/\v/\k [count=\i] in {#4}{\xdef\bn{\i}}\foreach \v in {0,#3,...,#2}{\draw[rulec] (0,\v)--(\bn*\bpitch+.15,\v);\draw (0,\v)--(-.08,\v) node[left,inner sep=2pt] {\v};}\foreach \n/\v/\k [count=\i] in {#4}{\draw[fill=\k] ({(\i-1)*\bpitch+.2},0) rectangle ({\i*\bpitch-.05},\v);\node[below,inner sep=3pt] at ({(\i-.5)*\bpitch+.075},0) {\strut\n};}\draw (0,#2)--(0,0)--(\bn*\bpitch+.15,0);\node[rotate=90] at (-.82,{#2/2}) {#5};\end{pic}}
+\newcommand{\lineg}[6][.3]{\begin{pic}[y=#1cm,font=\footnotesize]\foreach \n/\v [count=\i] in {#5}{\xdef\bn{\i}}\foreach \v in {#2,\the\numexpr#2+#4\relax,...,#3}{\draw[rulec] (0,\v-#2)--(\bn*\bpitch,\v-#2);\draw (0,\v-#2)--(-.08,\v-#2) node[left,inner sep=2pt] {\v};}\draw (0,#3-#2)--(0,0)--(\bn*\bpitch,0);\foreach \n/\v [count=\i] in {#5}{\draw[rulec] ({(\i-.5)*\bpitch},0)--({(\i-.5)*\bpitch},#3-#2);\coordinate (P\i) at ({(\i-.5)*\bpitch},\v-#2);\node[below,inner sep=3pt] at ({(\i-.5)*\bpitch},0) {\strut\n};\ifnum\i>1\pgfmathtruncatemacro{\j}{\i-1}\draw[hot] (P\j)--(P\i);\fi}\foreach \i in {1,...,\bn}\fill (P\i) circle (1.8pt);\node[rotate=90] at (-.82,{(#3-#2)/2}) {#6};\end{pic}}
+\newcommand{\blockd}[1]{\begin{pic}[x=1cm,y=.42cm,font=\footnotesize]\foreach \n/\v/\k [count=\i] in {#1}{\xdef\bn{\i}\foreach \j in {1,...,\v}\draw[fill=\k] (\i-.8,\j-1) rectangle (\i-.2,\j);\node[below,inner sep=3pt] at (\i-.5,0) {\strut\n};}\draw (0,0)--(\bn,0);\end{pic}}
+% \tal{bundles of 5}{single strokes}
+\newcommand{\tal}[2]{\begin{tikzpicture}[baseline=1pt,line width=.9pt,line cap=round,navy]\ifnum#1>0 \foreach \b in{1,...,#1}{\foreach \i in{1,...,4}\draw(\b*.66+\i*.11,0)--+(0,.32);\draw(\b*.66+.03,.03)--+(.5,.26);}\fi\ifnum#2>0 \foreach \i in{1,...,#2}\draw(#1*.66+.66+\i*.11,0)--+(0,.32);\fi\end{tikzpicture}}
+% \cgrid[cm]{x from}{x to}{y from}{y to}: axes and numbered grid, inside a pic with x and y already set
+\newcommand{\cgrid}[4]{\draw[rulec,thin,step=1] (#1,#3) grid (#2,#4);\draw[-Stealth] (#1,0)--(#2+.7,0) node[right,inner sep=2pt] {$x$};\draw[-Stealth] (0,#3)--(0,#4+.7) node[above,inner sep=2pt] {$y$};\foreach \v in {#1,...,#2}{\ifnum\v=0\else\node[below,inner sep=.6pt,outer sep=2pt,fill=white,font=\scriptsize] at (\v,0) {$\v$};\fi}\foreach \v in {#3,...,#4}{\ifnum\v=0\else\node[left,inner sep=.6pt,outer sep=2pt,fill=white,font=\scriptsize] at (0,\v) {$\v$};\fi}\node[below left,inner sep=2.5pt,font=\scriptsize] at (0,0) {0};}
+% \prot[radius cm]{degrees}: protractor on an angle; the outside scale starts at the left, the inside scale at the right
+\newcommand{\prot}[2][2.6]{\draw[fill=sky!18] (#1,0) arc[start angle=0,end angle=180,radius=#1]--cycle;\foreach \a in {5,10,...,175}\draw[thin] (\a:#1)--(\a:{#1-.09});\foreach \a in {10,20,...,170}\draw[thin] (\a:#1)--(\a:{#1-.17});
+ \foreach \a in {0,30,...,180}{\node[font=\footnotesize\bfseries,inner sep=0pt] at (\a:{#1+.4}) {\a};\pgfmathtruncatemacro{\b}{180-\a}\pgfmathtruncatemacro{\q}{(abs(\a-#2)<14)||(\a==0)||(\a==180)}\ifnum\q=0 \node[font=\scriptsize,inner sep=0pt] at (\a:{#1-.38}) {\b};\fi}
+ \draw[line width=1.5pt,rose!65!black] (#2:#1)--(0,0)--(0:#1);\fill (0,0) circle (1.6pt);}
+% \rose[cm]: compass directions
+\newcommand{\compass}[1][1]{\foreach \a/\n in {90/N,45/NE,0/E,-45/SE,-90/S,-135/SW,180/W,135/NW}{\draw[thin] (0,0)--(\a:#1);\node[font=\footnotesize] at (\a:{#1+.28}) {\n};}\fill (0,0) circle (1.4pt);}

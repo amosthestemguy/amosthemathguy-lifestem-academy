@@ -1,0 +1,84 @@
+\input{exams/natsci/ns}
+\topic{10.2}{Solids, Liquids and Gases}
+
+\begin{definitions}
+\defn{Solid, liquid, gas}{A solid keeps its shape. A liquid keeps its volume. A gas fills any container.}{}
+\defn{Plasma}{A gas so hot that electrons leave their atoms. Stars are made of it.}{}
+\defn{Latent heat}{The heat that changes the state without changing the temperature.}{}
+\defn{Pressure}{Force divided by area. It is measured in pascals (Pa).}{}
+\defn{Density}{Mass divided by volume.}{}
+\end{definitions}
+
+\key{All matter is particles in motion. Heat makes them move faster and break free: solid $\to$ liquid $\to$ gas.}
+
+\skill{States and changes}
+\bfig[.44]{Compare the particles in the three states.}{
+Solid: close, in fixed places. They shake. & It keeps its shape.\\
+Liquid: close, but they slide past each other. & It flows.\\
+Gas: far apart and fast & It can be pressed together.}{\begin{tikzpicture}[scale=.75]\foreach\s/\t in{0/solid,2.6/liquid,5.2/gas}{\draw[navy](\s,0)rectangle(\s+2,2);\node[lb]at(\s+1,-.35){\t};}\foreach\i in{0,...,4}\foreach\j in{0,...,2}\fill[seab](.2+\i*.4,.2+\j*.4)circle(.19);\foreach\x/\y in{2.8/.2,3.2/.22,3.62/.2,4.05/.21,4.4/.25,2.95/.6,3.4/.62,3.8/.58,4.25/.64,2.8/.98,3.2/1.0,3.65/.97,4.08/1.03,4.4/.95}\fill[seab](\x,\y)circle(.19);\foreach\x/\y in{5.5/.4,6.5/.3,6.0/1.1,6.9/1.3,5.5/1.7,6.6/1.8}\fill[seab](\x,\y)circle(.19);\end{tikzpicture}}
+\bx{Name the change: ice to water, water to vapor, vapor to water, dry ice to gas.}{
+Melting. Evaporation or boiling. Condensation & Melting and boiling take in heat. Condensation gives it out.\\
+\emph{Sublimation}: solid straight to gas & Dry ice is frozen \ce{CO2}.}
+\bfig[.5]{The graph shows ice being heated steadily. Why are there flat parts?}{
+At 0 $^\circ$C ice melts. & The heat breaks the ice crystal. The temperature waits.\\
+At 100 $^\circ$C water boils. & This takes the most heat: the long flat part.\\
+1 g needs 334 J to melt and about 2260 J to boil away. & Latent heat. So steam burns badly.}{\scalebox{.88}{\figheat}}
+\bx{Why does sweat cool you?}{
+The fastest particles leave first. & Evaporation\\
+The rest are slower, so cooler. & It takes heat from your skin.}
+\skill{Gases}
+\bx{A gas at 1 atm fills 6 L. You press it to 3 atm at the same temperature. Find the new volume.}{
+$P_1V_1=P_2V_2$: $1\times 6=3\times V$ & \emph{Boyle's law}: more pressure, less space\\
+$V=2$ L & 3 times the pressure, one third of the volume}
+\bx{A balloon holds 3 L at 300 K. It is warmed to 400 K at the same pressure. Find the volume.}{
+\rule[-2.1ex]{0pt}{5.6ex}$\dfrac{V_1}{T_1}=\dfrac{V_2}{T_2}$: $\dfrac{3}{300}=\dfrac{V}{400}$ & \emph{Charles's law}. Use kelvins.\\
+$V=4$ L & Warmer gas takes more space.}
+\bx{Why should you never heat a closed spray can?}{
+Particles hit the walls harder and more often. & The pressure rises.\\
+The can may burst. & The volume cannot grow.}
+\skill{Pressure and floating}
+\bx{A box weighs 600 N. Its base is 2 m$^2$. On its small side the area is 0.5 m$^2$. Find both pressures.}{
+$600\div 2=300$ Pa & Force over area\\
+$600\div 0.5=1200$ Pa & Same weight, smaller area, more pressure. Snowshoes use a large area.}
+\bfig[.36]{Why do your ears hurt at the bottom of a pool?}{
+Pressure grows with depth. & More water is above you. The arrows grow.\\
+At one depth it pushes the same in all directions. & Down, up and sideways\\
+10 m of water adds about 1 atm. & The air above us also presses: 1 atm.}{\begin{tikzpicture}[scale=.8]\draw[navy,fill=seab!30](0,0)rectangle(3,2.8);\draw[navy,thick](0,3.1)--(0,0)--(3,0)--(3,3.1);\foreach\y/\l in{2.3/.25,1.6/.5,.9/.8,.25/1.1}{\draw[ar,orange,thick](1.4-\l*.0,\y)--(1.4-\l,\y);\draw[ar,orange,thick](1.6,\y)--(1.6+\l,\y);}\draw[ar](3.5,2.7)--(3.5,.1)node[midway,right,lb]{deeper};\end{tikzpicture}}
+\bx{A block has mass 60 g and volume 80 cm$^3$. Does it float in water (1 g/cm$^3$)?}{
+$60\div 80=0.75$ g/cm$^3$ & Density\\
+Less than 1: it floats, with 75\% under water. & It pushes away 60 g of water. \emph{Archimedes' principle}}
+\bx{Steel sinks. Why does a steel ship float?}{
+The ship is mostly air inside. & Its average density is below that of water.\\
+It pushes away water that weighs as much as the ship. & The water's push up holds it.}
+\bx{Why does ice float, and why does this matter for fish?}{
+Water expands when it freezes. & Ice is about 9\% larger.\\
+Ice stays on top and keeps the water below liquid. & Life goes on under the ice.}
+\bx{(Exam style) Water boils at about 90 $^\circ$C on a mountain 3000 m high. Why? What about cooking?}{
+Less air presses on the water. & Bubbles form more easily.\\
+Food cooks slower at 90 $^\circ$C. & A pressure cooker does the opposite.}
+
+\world{A car repair shop}{mechanic}{A mechanic presses a small piston of 5 cm$^2$ with 100 N. Oil passes the pressure on to a large piston of 500 cm$^2$. What force lifts the car?}{Pressure is the same everywhere in the oil. \emph{Pascal's principle}. The area is 100 times larger, so the force is $100\times 100=10{,}000$ N.}
+\storynote{In 1643 Evangelista Torricelli of Italy filled a tube with mercury and turned it over in a dish. The mercury fell to about 76 cm. He had made the first barometer: air pressure held the mercury up.}{Weather stations still give air pressure.}
+
+\begin{practice}
+\pr{Which state keeps its volume but not its shape?}{liquid}
+\pr{Name the change from gas to liquid.}{condensation}
+\pr{Name the change from solid straight to gas.}{sublimation}
+\pr{8 L of gas at 1 atm is pressed to 4 atm. Find the new volume.}{2 L}
+\pr{A force of 50 N acts on 0.1 m$^2$. Find the pressure.}{500 Pa}
+\pr{A stone has mass 90 g and volume 30 cm$^3$. Find its density.}{3 g/cm$^3$}
+\pr{Does oil of density 0.9 g/cm$^3$ float on water?}{yes}
+\pr{Does the temperature rise while ice melts?}{no}
+\pr{Is there more or less air pressure on a high mountain?}{less}
+\pr{What state of matter are stars made of?}{plasma}
+\pr{Warm gas in an open bag: does its density rise or fall?}{It falls.}
+\pr{A gas is easy to press together because \opts{it has no mass}{its particles are soft}{its particles stand still}{its particles are far apart}}{D}
+\pr{When water boils in an open pot, more heat makes it \opts{freeze later}{heavier}{boil away faster at the same temperature}{hotter than 100 $^\circ$C}}{C}
+\pr{A diver breathes out a bubble. As it rises, the bubble \opts{grows, because the pressure falls}{gets heavier}{stays the same}{shrinks, because the pressure falls}}{A}
+\pr{A hot-air balloon rises because the air inside is \opts{under a vacuum}{less dense than the air outside}{heavier than the air outside}{at a lower temperature}}{B}
+\pr{A sharp knife cuts better than a dull one because the force acts on \opts{more mass}{a smaller area}{a colder surface}{a larger area}}{B}
+\pr{The space between particles is largest in \opts{snow}{ice}{steam}{liquid water}}{C}
+\pr{An object floats with one fifth of its volume above water. Its density is \opts{0.2 g/cm$^3$}{0.8 g/cm$^3$}{1.2 g/cm$^3$}{5 g/cm$^3$}}{B}
+\pr{Drops form on the outside of a cold glass. They come from \opts{water vapor in the air}{dust}{melted glass}{the drink, through the glass}}{A}
+\pr{A gas in a closed steel tank is heated from 300 K to 600 K. Its pressure \opts{rises 300 times}{stays the same}{halves}{doubles}}{D}
+\end{practice}

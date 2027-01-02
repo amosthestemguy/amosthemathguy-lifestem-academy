@@ -1,0 +1,84 @@
+\input{foundations/geo11}
+\topic{11.8}{Constructions: Bisectors and Special Angles}
+
+\begin{definitions}
+\defn{Construction}{``The drawing of a geometric figure using only two instruments, a compass and a straightedge.'' A compass draws circles. A straightedge is a ruler used only to draw straight lines.}{Archimedes Standards}
+\defn{Arc}{A part of a circle.}{}
+\defn{Bisector}{A line that cuts something into two equal parts.}{}
+\end{definitions}
+
+\key{Keep the compass at the \textbf{same width} for each pair of arcs. The place where two arcs cross is the point you need. Leave all your arcs showing: they are your work.}
+
+\words{Compass = a pair of compasses.}
+
+\skill{Cut a line in half at 90°}
+\newcommand{\pa}[1]{\begin{tikzpicture}[g,scale=.4]\useasboundingbox(-.9,-4.1)rectangle(8.9,4.1);\coordinate(A)at(0,0);\coordinate(B)at(8,0);\draw[navy](A)--(B);\foreach \n in {A,B}\fill[navy](\n)circle(3pt);\node[below]at(A){$A$};\node[below]at(B){$B$};#1\end{tikzpicture}}%
+\newcommand{\paa}{\draw[cut](22:5)arc[start angle=22,end angle=52,radius=5](-22:5)arc[start angle=-22,end angle=-52,radius=5];}%
+\newcommand{\pab}{\draw[cut]($(B)+(158:5)$)arc[start angle=158,end angle=128,radius=5]($(B)+(-158:5)$)arc[start angle=-158,end angle=-128,radius=5];}%
+\exsteps{Draw a line $AB$ that is 8 cm long. Construct its perpendicular bisector.}{%
+\gs{.235}{1}{\pa{\draw[cut,-Stealth](A)--(36.87:5)node[midway,above left,inner sep=1pt]{5 cm};}}{Open the compass to more than half of $AB$, say 5 cm.}%
+\gs{.235}{2}{\pa{\paa}}{Center $A$: draw an arc above and an arc below.}%
+\gs{.235}{3}{\pa{\paa\pab\node[right,inner sep=9pt]at(4,3){$P$};\node[right,inner sep=9pt]at(4,-3){$Q$};}}{Center $B$, same width: cut both arcs at $P$ and $Q$.}%
+\gs{.235}{4}{\pa{\paa\pab\draw[navy,line width=1pt](4,-4)--(4,4);\coordinate(M)at(4,0);\gsq{M}{0}\node[below left,inner sep=2pt]at(M){$M$};\path[gt1](A)--(M);\path[gt1](M)--(B);}}{Draw $PQ$. $AM=MB=4$ cm and the angle at $M$ is $90°$.}}
+
+\skill{Cut an angle in half}
+\newcommand{\an}[1]{\begin{tikzpicture}[g,scale=1.25]\useasboundingbox(-.35,-.35)rectangle(2.35,2.1);\coordinate(B)at(0,0);\coordinate(P)at(70:1.1);\coordinate(Q)at(1.1,0);\draw[navy](70:2)--(B)--(2.2,0);\node[below left,inner sep=1pt]at(B){$B$};\node[left,inner sep=3pt]at(70:1.9){$A$};\node[below,inner sep=3pt]at(2.1,0){$C$};#1\end{tikzpicture}}%
+\newcommand{\ana}{\draw[cut](-8:1.1)arc[start angle=-8,end angle=78,radius=1.1];\node[left,inner sep=5pt]at(P){$P$};\node[below,inner sep=5pt]at(Q){$Q$};}%
+\newcommand{\anb}{\draw[cut]($(P)+(-24:1)$)arc[start angle=-24,end angle=14,radius=1];}%
+\newcommand{\anc}{\draw[cut]($(Q)+(54:1)$)arc[start angle=54,end angle=92,radius=1];}%
+\exsteps{Bisect angle $ABC$.}{%
+\gs{.235}{1}{\an{\ana}}{Center $B$: draw an arc that cuts the arms at $P$ and $Q$.}%
+\gs{.235}{2}{\an{\ana\anb}}{Center $P$: draw an arc between the arms.}%
+\gs{.235}{3}{\an{\ana\anb\anc\node[above,inner sep=9pt]at(35:1.68){$R$};}}{Center $Q$, same width: cut that arc at $R$.}%
+\gs{.235}{4}{\an{\ana\anb\anc\draw[navy,line width=1pt](B)--(35:2.35);\node[above,inner sep=9pt]at(35:1.68){$R$};}}{Draw $BR$. The two angles are equal.}}
+
+\skill{An angle of 60°, 120° and 30°}
+\newcommand{\sx}[1]{\begin{tikzpicture}[g]\useasboundingbox(-1.95,-.45)rectangle(2.2,2.1);\coordinate(A)at(0,0);\coordinate(P)at(1.5,0);\draw[navy](-1.8,0)--(2.1,0);\fill[navy](A)circle(1.3pt);\node[below]at(A){$A$};#1\end{tikzpicture}}%
+\exsteps{Construct an angle of $60°$ at the point $A$ on a line.}{%
+\gs{.31}{1}{\sx{\draw[cut](-10:1.5)arc[start angle=-10,end angle=85,radius=1.5];\node[below right,inner sep=3pt]at(P){$P$};}}{Center $A$: draw a big arc that cuts the line at $P$.}%
+\gs{.31}{2}{\sx{\draw[cut](-10:1.5)arc[start angle=-10,end angle=85,radius=1.5];\draw[cut]($(P)+(103:1.5)$)arc[start angle=103,end angle=137,radius=1.5];\node[below right,inner sep=3pt]at(P){$P$};\node[above,inner sep=6pt]at(60:1.5){$Q$};}}{Center $P$, \textbf{same width}: cut the arc at $Q$.}%
+\gs{.31}{3}{\sx{\draw[cut](-10:1.5)arc[start angle=-10,end angle=85,radius=1.5];\draw[cut]($(P)+(103:1.5)$)arc[start angle=103,end angle=137,radius=1.5];\draw[navy,line width=1pt](A)--(60:2.1);\draw[side,dashed](P)--(60:1.5);\garc{A}{0}{60}{.3}{.7}{$60°$}\node[below right,inner sep=3pt]at(P){$P$};\node[left,inner sep=11pt]at(60:1.5){$Q$};}}{Draw $AQ$. Triangle $APQ$ has 3 equal sides, so the angle is $60°$.}}
+
+\exsteps{Use the $60°$ construction to make $120°$ and $30°$.}{%
+\gs{.45}{a}{\sx{\draw[cut](-10:1.5)arc[start angle=-10,end angle=140,radius=1.5];\draw[cut]($(P)+(105:1.5)$)arc[start angle=105,end angle=135,radius=1.5]($(60:1.5)+(165:1.5)$)arc[start angle=165,end angle=195,radius=1.5];\draw[navy,line width=1pt](A)--(120:2.1);\garc{A}{0}{120}{.3}{.6}{$120°$}}}{$120°$: step the same width along the arc \textbf{twice}.}%
+\gs{.45}{b}{\sx{\draw[cut](-10:1.5)arc[start angle=-10,end angle=75,radius=1.5];\draw[cut]($(P)+(105:1.5)$)arc[start angle=105,end angle=135,radius=1.5];\draw[navy](A)--(60:2);\draw[cut]($(P)+(58:1)$)arc[start angle=58,end angle=94,radius=1]($(60:1.5)+(-34:1)$)arc[start angle=-34,end angle=2,radius=1];\draw[navy,line width=1pt](A)--(30:2.3);\garc{A}{0}{30}{.45}{1.05}{$30°$}}}{$30°$: make $60°$, then bisect it.}}
+
+\skill{An angle of 90° and 45°}
+\newcommand{\ny}[1]{\begin{tikzpicture}[g]\useasboundingbox(-1.75,-.5)rectangle(1.75,2.2);\coordinate(A)at(0,0);\coordinate(P)at(-1,0);\coordinate(Q)at(1,0);\draw[navy](-1.7,0)--(1.7,0);\fill[navy](A)circle(1.3pt);\node[below]at(A){$A$};\draw[cut](-14:1)arc[start angle=-14,end angle=14,radius=1](166:1)arc[start angle=166,end angle=194,radius=1];\node[below left,inner sep=3pt]at(P){$P$};\node[below right,inner sep=3pt]at(Q){$Q$};#1\end{tikzpicture}}%
+\newcommand{\nya}{\draw[cut]($(P)+(43:1.8)$)arc[start angle=43,end angle=70,radius=1.8]($(Q)+(137:1.8)$)arc[start angle=137,end angle=110,radius=1.8];\node[left,inner sep=12pt]at(0,1.5){$R$};}%
+\exsteps{Construct an angle of $90°$ at the point $A$ on a line. Then make $45°$.}{%
+\gs{.235}{1}{\ny{}}{Center $A$: cut the line at $P$ and $Q$.}%
+\gs{.235}{2}{\ny{\nya}}{Open wider. Centers $P$ and $Q$, same width: cross at $R$.}%
+\gs{.235}{3}{\ny{\nya\draw[navy,line width=1pt](A)--(0,2.1);\gsq{A}{0}}}{Draw $AR$. The angle is $90°$.}%
+\gs{.235}{4}{\ny{\draw[navy](A)--(0,2.1);\draw[cut](-4:.8)arc[start angle=-4,end angle=94,radius=.8]($(.8,0)+(75:1)$)arc[start angle=75,end angle=110,radius=1]($(0,.8)+(-20:1)$)arc[start angle=-20,end angle=15,radius=1];\draw[navy,line width=1pt](A)--(45:2.2);\node at(19:1.55){$45°$};}}{Bisect the $90°$ angle to get $45°$.}}
+
+\skill{Build other angles}
+\ex{How can you construct $75°$ and $135°$?}{
+75=60+15 & Make $60°$ and $90°$ at one point. Bisect the $30°$ between them.\\
+135=90+45 & Make $90°$. Bisect the right angle on its other side.}
+
+\skill{A circle through three corners}
+\exfig{A triangle has sides of 6 cm, 8 cm and 10 cm. Construct the circle through its three corners. Find its radius.}{
+\text{Bisect two sides at }90° & The bisectors meet at $O$.\\
+\text{Center }O\text{, through }A & It passes through $B$ and $C$ too.\\
+6^2+8^2=10^2 & A right triangle, so the 10 cm side is a diameter.\\
+10\div2=5\text{ cm} & The radius.}{\begin{tikzpicture}[g,scale=.34]\coordinate(A)at(0,0);\coordinate(B)at(8,0);\coordinate(C)at(0,6);\draw[side](4,3)circle(5);\draw[orange,dashed](4,-1)--(4,5)(-1.2,3)--(6,3);\draw[navy](A)--(B)--(C)--cycle;\fill[orange](4,3)circle(5pt);\node[above right,inner sep=3pt]at(4,3){$O$};\node[below left,inner sep=1pt]at(A){$A$};\node[below right,inner sep=1pt]at(B){$B$};\node[above left,inner sep=1pt]at(C){$C$};\node[left,inner sep=2pt,fill=white]at(-.2,1.6){6};\node[below,inner sep=2pt]at(2,0){8};\end{tikzpicture}}
+
+\world{Lagos, Nigeria}{goal-net}{A striker is taking a penalty kick. From the ball, the angle between the two goalposts is about $37°$. The goalkeeper stands on the bisector of that angle, so both sides are guarded equally. What is the angle on each side?}{The bisector cuts the angle in half: $37\div2=18.5°$ on each side.}
+\storynote{Euclid's book \emph{Elements}, about 300 BC, begins by showing how to construct an equilateral triangle. For 2,000 years people tried to cut \emph{any} angle into three equal parts with only a ruler and compass. In 1837 Pierre Wantzel of France proved that it cannot be done.}{Carpenters, architects and drawing programs on computers all use these same constructions.}
+
+\begin{practice}
+\pr{Draw a line 7 cm long. Construct its perpendicular bisector. How long is each half?}{3.5 cm}
+\pr{Draw an angle of $80°$ with a protractor. Bisect it with a compass. How big is each part?}{$40°$}
+\pr{Construct an angle of $60°$. Check it with a protractor.}{The angle measures $60°$.}
+\pr{Construct an angle of $60°$ and bisect it. How big is each part?}{$30°$}
+\pr{Construct an angle of $90°$. Check it with a protractor.}{The angle measures $90°$.}
+\pr{Construct an angle of $120°$. Which angle do you step along the arc twice?}{$60°$}
+\pr{Construct an equilateral triangle with sides of 6 cm. How big is each angle?}{$60°$}
+\pr{Bisect a $45°$ angle. How big is each part?}{$22.5°$}
+\pr{Construct $150°$. (Hint: $150=90+60$.)}{Make $90°$, then $60°$ beside it. It measures $150°$.}
+\pr{Construct $15°$. Which angle do you bisect?}{Bisect $30°$.}
+\pr{Draw any triangle. Bisect two of its sides at $90°$. Call the crossing point $O$. Draw the circle with center $O$ through one corner. What do you see?}{The circle passes through all three corners.}
+\pr{A right triangle has sides of 5 cm, 12 cm and 13 cm. What is the radius of the circle through its corners?}{6.5 cm}
+\pr{A path from the gate of a park splits a $64°$ corner into two equal angles. How big is each angle?}{$32°$}
+\end{practice}

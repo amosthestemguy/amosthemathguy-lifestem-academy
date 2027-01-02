@@ -1,0 +1,84 @@
+\input{exams/envsci/env}
+\topic{3.2}{Carrying Capacity}
+
+\begin{definitions}
+\defn{Population density}{The number of members of a species in each unit of area.}{}
+\defn{Carrying capacity ($K$)}{The largest population that an environment can support for a long time.}{}
+\defn{Overshoot}{A population rises above the carrying capacity.}{}
+\defn{Dieback}{A sharp fall in numbers after overshoot, because resources run out.}{}
+\defn{Limiting factor}{Anything that holds a population down, such as food, space or disease.}{}
+\end{definitions}
+
+\key{With plenty of resources, a population grows faster and faster (a J curve). As resources run short, growth slows and levels off near $K$ (an S curve). After overshoot, a dieback can follow.}
+
+\skill{Read the curves}
+\bfig[.42]{Which curve shows growth without limits? Which one levels off, and where?}{
+Dashed: exponential, a J shape & It climbs faster and faster. Resources seem endless.\\
+Solid: logistic, an S shape & It climbs, slows and levels off.\\
+It levels off at 500. & This is the carrying capacity, $K$. Births equal deaths there.}{\begin{tikzpicture}\begin{axis}[es,width=6cm,height=4.7cm,xlabel={year},ylabel={population},xmin=0,xmax=20,ymax=700]\addplot[c4,dashed,domain=0:13.6]{20*exp(.26*x)};\addplot[c2,domain=0:20]{500/(1+24*exp(-.45*x))};\draw[navy,densely dotted](axis cs:0,500)--(axis cs:20,500);\node[font=\scriptsize] at (axis cs:3,535){$K=500$};\end{axis}\end{tikzpicture}}
+\bfig[.42]{Deer were moved to an island. Read the story in the graph.}{
+Years 0--8: fast growth & There is much food and no wolf.\\
+Year 10: 2000 deer & This is above $K=1200$. It is overshoot.\\
+Years 10--14: dieback to 500 & The deer ate the plants faster than they grew.\\
+The new $K$ is lower. & Damaged land feeds fewer deer than before.}{\begin{tikzpicture}\begin{axis}[es,width=6cm,height=4.7cm,xlabel={year},ylabel={deer},xmin=0,xmax=20,ymax=2300]\addplot[c0,smooth]coordinates{(0,50)(4,250)(7,1000)(10,2000)(12,1200)(14,500)(17,420)(20,450)};\draw[navy,densely dotted](axis cs:0,1200)--(axis cs:20,1200);\node[font=\scriptsize] at (axis cs:2.6,1320){$K=1200$};\end{axis}\end{tikzpicture}}
+\bx{At what point on the S curve is growth fastest?}{
+In the middle, near half of $K$ & The curve is steepest there. There are many parents, and still enough food.\\
+Fishery managers aim near this point. & There the stock replaces the catch fastest.}
+
+\skill{Density and growth}
+\ex{A reserve of 40 km$^2$ holds 520 antelope. Find the density.}{
+\fs\text{density}=\dfrac{520}{40} & Number divided by area\\ =13\un{antelope/km}^2 & Each square kilometer holds 13 on average.}
+\ex{The land can support 18 antelope per km$^2$. Find $K$ for the reserve, and how many more can live there.}{
+18\times40=720 & Density times area\\ 720-520=200\un{more} & The herd is below $K$, so it can grow.}
+\ex{A herd of 400 has 60 births, 28 deaths, 5 arrivals and 13 that leave in one year. Find the new size and the percent growth.}{
+400+60-28+5-13=424 & Add births and arrivals. Subtract deaths and leavers.\\
+\fs\dfrac{424-400}{400}\times100=6\% & Change over starting size, times 100}
+\ex{Bacteria double every 20 minutes. Begin with 100. How many are there after 2 hours, if there is no limit?}{
+120\div20=6\un{doublings} & 2 hours is 120 minutes.\\
+100\times2^6=6400 & Double six times: 200, 400, 800, 1600, 3200, 6400. In real life food runs out.}
+
+\skill{What limits a population}
+\bx{Sort these limits: disease, a hurricane, food, a hard freeze, space, a forest fire.}{
+Depends on density: disease, food, space & They press harder when the population is crowded.\\
+Does not depend on density: hurricane, freeze, fire & They strike a small or a large population alike.}
+\bx{Why does disease spread faster in a crowded herd?}{
+Animals meet more often. & Each sick one passes it to more others.}
+\bx{A mouse population in a barn stops growing. The farmer had not set traps. Give two possible reasons.}{
+Food per mouse fell. & So mice have fewer young.\\ Nest places ran out, or owls came. & These are limiting factors.}
+\bx{(Exam style) A manager can feed deer in winter, or allow a hunt. The herd is above $K$. Compare the plans.}{
+Feeding: more deer live now & But the herd grows, and plants are damaged more. It costs money every year.\\
+Hunt: numbers fall to $K$ & Plants recover. Some people object, and it must be done safely.\\
+The hunt treats the cause. & Say which plan fits the goal, and why.}
+
+\fixes{A population is far above carrying capacity}{
+Move some animals to other land. & Catching and moving is costly. Some animals die.\\
+Bring back a predator. & It takes years, and nearby farmers may object.\\
+Use birth control darts, as with some wild horses. & Each female must be found and treated again.}
+\world{St.\ Matthew Island, Alaska}{deer}{In 1944 people left 29 reindeer on the island. By 1963 there were about 6000. After one hard winter, 42 were left. What percent died, and why?}{$(6000-42)\div6000\times100\approx99.3$\%. The herd had eaten the slow-growing lichens, its winter food. It had overshot the carrying capacity.}
+\storynote{In 1838 Pierre-Fran\c{c}ois Verhulst of Belgium wrote an equation for growth that levels off. He called the curve \emph{logistic}. It was found again in the United States in the 1920s.}{The same S curve is used today to plan fishing limits and to follow the spread of a new disease or a new product.}
+
+\begin{practice}
+\pr{What is the largest population that a place can support for a long time?}{its carrying capacity}
+\pr{Which letter shape is exponential growth?}{J}
+\pr{Which letter shape is logistic growth?}{S}
+\pr{What do we call a sharp fall after overshoot?}{dieback}
+\pr{A lake of 12 km$^2$ holds 9000 trout. Find the density.}{750 trout/km$^2$}
+\pr{Land supports 4.5 bison per km$^2$. Find $K$ for 300 km$^2$.}{1350 bison}
+\pr{A flock of 250 has 40 births, 22 deaths and 8 that leave. Find the new size.}{260}
+\pr{A herd grows from 250 to 260 in a year. Find the percent growth.}{4\%}
+\pr{Algae double every day. Begin with 30 cells. How many are there after 5 days?}{960 cells}
+\pr{Is a flood a density-dependent or a density-independent factor?}{density-independent}
+\pr{A pond has space for 80 turtles. It holds 95. What is this called?}{overshoot}
+\pr{Why can $K$ fall after overshoot?}{The population damaged the plants or soil, so the land feeds fewer animals.}
+\pr{At carrying capacity, the birth rate is about \opts{equal to the death rate}{half of the death rate}{double the death rate}{zero}}{A}
+\pr{Which factor depends on density? \opts{a volcanic eruption}{a disease passed by touch}{a drought}{an early frost}}{B}
+\pr{Growth on an S curve is fastest \opts{at the very start}{at the carrying capacity}{near half of the carrying capacity}{after overshoot}}{C}
+\pset{3}{A rabbit population was counted.\intab{lcccccc}{year&1&2&3&4&5&6\\\midrule rabbits&40&80&160&260&300&305}}
+\pr{Between which years was growth exponential, with a steady doubling? \opts{1 to 3}{3 to 5}{4 to 6}{5 to 6}}{A}
+\pr{The best estimate of the carrying capacity is \opts{40}{160}{305}{610}}{C}
+\pr{The percent growth from year 3 to year 4 was \opts{26\%}{38.5\%}{62.5\%}{100\%}}{C. $100\div160$}
+\pr{A disease strikes when the rabbits are most crowded. The disease is \opts{an abiotic factor}{a density-independent factor}{a sign of too few rabbits}{a density-dependent factor}}{D}
+\pr{A population of 1000 grows by 3\% in a year. Its size is then \opts{970}{1003}{1030}{1300}}{C}
+\pr{Which change would raise the carrying capacity for deer? \opts{a long drought}{more plants after good rain}{a second kind of grass eater arrives}{a new road through the forest}}{B}
+\pr{Which is the most likely result if deer stay above carrying capacity for years? \opts{Wolves turn into plant eaters.}{The land grows more plants to match.}{The deer stop eating.}{Plants are lost and later fewer deer can live there.}}{D}
+\end{practice}

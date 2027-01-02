@@ -1,0 +1,26 @@
+from _sat import *
+F=Rational
+def vx(e):h0=solve(diff(e,x),x)[0];return (h0,e.subs(x,h0))
+P("Find the vertex of $y=(x-6)^2+1$.","$(6,1)$",vx((x-6)**2+1))
+P("Find the vertex of $y=3(x+4)^2-7$.","$(-4,-7)$",vx(3*(x+4)**2-7))
+P("Find the zeros of $y=(x-9)(x+2)$.","9 or $-2$",FiniteSet(9,-2))
+P("Find the $y$-intercept of $y=2(x-1)(x-4)$.","8",2*(-1)*(-4))
+P("Find the $x$-value of the vertex of $y=x^2-14x+3$.","7",vx(x**2-14*x+3)[0])
+P("Find the minimum of $y=x^2-6x+13$.","4",vx(x**2-6*x+13)[1])
+P("Write $y=x^2+4x-1$ in vertex form.","$y=(x+2)^2-5$",x**2+4*x-1)
+P("The zeros of a parabola are $-3$ and 9. Find the $x$-value of its vertex.","3",F(6,2))
+M("$f(x)=x^2-6x-16$. Which form shows the zeros of $f$?","$(x-8)(x+2)$",["$(x-3)^2-25$","$x(x-6)-16$","$x^2-2(3x+8)$"],'hand, equal choices','only the factored form shows 8 and $-2$')
+M("What is the greatest value of $y=-2(x-5)^2+18$?","18",["5","$-32$","36"],vx(-2*(x-5)**2+18)[1],'at $x=5$')
+M("A parabola has zeros 2 and 8 and passes through $(0,-32)$. What is $a$ in $y=a(x-2)(x-8)$?","$-2$",["2","$-32$","$-\\frac12$"],F(-32,16),'$-32=16a$')
+M("A parabola has vertex $(1,4)$ and passes through $(3,-8)$. Which is its equation?","$y=-3(x-1)^2+4$",["$y=3(x-1)^2+4$","$y=-3(x+1)^2+4$","$y=-6(x-1)^2+4$"],-3*(x-1)**2+4 if -3*4+4==-8 else 0,'$-8=4a+4$')
+M("A ball has the height $h=-5t^2+30t$ meters after $t$ seconds. After how many seconds does it land?","6",["3","30","5"],max(solve(-5*x**2+30*x,x)),'$-5t(t-6)=0$')
+M("A ball has the height $h=-5t^2+30t$ meters after $t$ seconds. What is its greatest height in meters?","45",["30","90","25"],vx(-5*x**2+30*x)[1],'$t=3$')
+M("$y=x^2+bx+20$ has its vertex at $x=6$. What is $b$?","$-12$",["12","$-6$","3"],-12 if vx(x**2-12*x+20)[0]==6 else 0,'$-\\frac b2=6$')
+M("The graph of $y=(x-4)^2+k$ passes through $(1,2)$. What is the least value of $y$?","$-7$",["2","11","4"],2-9,'$2=9+k$')
+M("$f(x)=(x+1)(x-7)$. Two values of $x$ give $f(x)=-7$. One is 0. What is the other?","6",["$-7$","3","8"],[q for q in solve((x+1)*(x-7)+7,x) if q!=0][0],'the axis is $x=3$; 0 and 6 are equally far')
+M("$g(x)=x^2-2x-c$ has the least value $-10$. What is $c$?","9",["10","11","$-9$"],solve(vx(x**2-2*x-c)[1]+10,c)[0],'$1-2-c=-10$')
+M("At price $p$ dollars a club sells $60-2p$ tickets. Its income is $p(60-2p)$. Which price brings the most?","\\$15",["\\$30","\\$20","\\$450"],vx(x*(60-2*x))[0],'zeros 0 and 30')
+M("A parabola opens down and has zeros $-1$ and 5. Which could be its equation?","$y=-3(x+1)(x-5)$",["$y=3(x+1)(x-5)$","$y=-3(x-1)(x+5)$","$y=-3(x+1)(x+5)$"],True,'$a<0$; zeros at $x=-1$ and $x=5$')
+assert vx(2*(x-3)*(x+5))==(-1,-32) and vx(-5*x**2+20*x+25)==(2,45) and expand((x-4)**2+5)==x**2-8*x+21 and vx(5*(40-x)*(x-10))[0]==25
+assert expand((x-8)*(x+2)-(x-3)**2+25)==0 and expand((x-8)*(x+2)-x*(x-6)+16)==0 and expand((x-8)*(x+2)-x**2+2*(3*x+8))==0
+finish('exams/sat/06-03.tex',63)

@@ -1,0 +1,65 @@
+\input{exams/calculus/tools}\topic{9.7}{Area Inside a Polar Curve}
+
+\begin{definitions}
+\defn{Area inside a polar curve}{$A=\dfrac12\dint_\alpha^\beta r^2\,d\theta$\Tall}{Thin sectors: a sector has area $\frac12r^2\theta$}
+\end{definitions}
+
+\key{Find the limits first: the angles where the curve \textbf{starts and ends} the region. For one leaf or loop solve $r=0$. Do not go around twice.}
+
+\skill{One time around}
+\exfig{Find the area inside $r=1+\cos\theta$.}{
+A=\fr12\dint_0^{2\pi}(1+\cos\theta)^2\,d\theta & One time around: 0 to $2\pi$ \\
+1+2\cos\theta+\cos^2\theta & Square the bracket. \\
+\cos^2\theta=\fr{1+\cos2\theta}2 & The identity for $\cos^2$ \\
+A=\fr12\left(2\pi+0+\pi\right)=\fr{3\pi}2 & }{\gr[axis equal image,xtick={1,2},ytick={-1,1}]{-.8}{2.6}{-1.6}{1.6}{\psec{0:6.2832}{1+cos(\x)}\pol{0:6.2832}{1+cos(\x)}}}
+\ex{Find the area inside $r=6\sin\theta$ with an integral. Check it.}{
+\fr12\dint_0^\pi36\sin^2\theta\,d\theta & The circle is complete at $\pi$, not $2\pi$. \\
+=18\cdot\fr\pi2=9\pi & A circle with radius 3: $9\pi$}
+
+\skill{One leaf}
+\exfig{Find the area of one leaf of $r=\cos2\theta$.}{
+\cos2\theta=0:\ \theta=\pm\fr\pi4 & The leaf around the $x$-axis \\
+A=\fr12\dint_{-\pi/4}^{\pi/4}\cos^22\theta\,d\theta &  \\
+=\dint_0^{\pi/4}\fr{1+\cos4\theta}2\,d\theta=\fr\pi8 & Both halves are equal.}{\gr[axis equal image,xtick={-1,1},ytick={-1,1}]{-1.3}{1.4}{-1.3}{1.4}{\psec{-.7854:.7854}{cos(2*\x)}\pol{0:6.2832}{cos(2*\x)}}}
+
+\skill{Part of a curve}
+\exfig{Find the area between the spiral $r=\theta$, $0\le\theta\le\pi$, and the $x$-axis.}{
+A=\fr12\dint_0^\pi\theta^2\,d\theta &  \\
+=\fr{\pi^3}6 & }{\gr[axis equal image,xtick={-3,-1},ytick={1}]{-3.7}{1.2}{-.8}{2.4}{\psec{0:3.1416}{\x}\pol{0:3.1416}{\x}}}
+\exfig{Find the area of the inner loop of $r=1+2\cos\theta$.}{
+r=0:\ \theta=\fr{2\pi}3,\ \fr{4\pi}3 & The loop lies between these angles. \\
+A=\fr12\dint_{2\pi/3}^{4\pi/3}(1+2\cos\theta)^2\,d\theta &  \\
+=\pi-\fr{3\sqrt3}2\approx0.544 & }{\gr[axis equal image,xtick={1,3},ytick={-1,1}]{-.7}{3.5}{-2.1}{2.2}{\psec{2.0944:4.18879}{1+2*cos(\x)}\pol{0:6.2832}{1+2*cos(\x)}}}
+
+\skill{With a calculator}
+\ex{(Exam style) \calc $R$ is inside $r=3+\sin2\theta$ for $0\le\theta\le\frac\pi2$. The line $\theta=k$ cuts $R$ into two equal areas. Write an equation for $k$ and find $k$.}{
+\fr12\dint_0^{\pi/2}(3+\sin2\theta)^2d\theta\approx10.461 &  \\
+\fr12\dint_0^k(3+\sin2\theta)^2d\theta=5.2305 &  \\
+k=\fr\pi4\approx0.785 & The curve is symmetric around $\theta=\frac\pi4$.}
+\say{First write $\frac12\int r^2\,d\theta$ with your $r$ and your limits. A lost $\frac12$ or a lost square is the most frequent mistake.}
+\world{A lamp post}{light-bulb}{A lamp lights the ground inside $r=4+2\cos\theta$ meters. How large is the lit area?}{$\dfrac12\dint_0^{2\pi}(16+16\cos\theta+4\cos^2\theta)\,d\theta=\dfrac12(32\pi+4\pi)=18\pi\approx56.5$ square meters.}
+\storynote{Archimedes proved that the first turn of his spiral covers one third of the circle around it. The integral says the same: $\frac12\int_0^{2\pi}\theta^2\,d\theta=\frac13\pi(2\pi)^2$.}{Radio engineers find in this way how large an area an antenna reaches.}
+
+\begin{practice}
+\pr{Find the area inside $r=2+\cos\theta$.}{$\frac{9 \pi}{2}$}
+\pr{Find the area inside $r=3-3\sin\theta$.}{$\frac{27 \pi}{2}$}
+\pr{Find the area inside $r=8\cos\theta$.}{$16 \pi$}
+\pr{Find the area of one leaf of $r=2\sin2\theta$.}{$\frac{\pi}{2}$}
+\pr{Find the area of one leaf of $r=\cos3\theta$.}{$\frac{\pi}{12}$}
+\pr{Find the total area of all leaves of $r=\sin3\theta$.}{$\frac{\pi}{4}$}
+\pr{Find the area between $r=e^\theta$, $0\le\theta\le\pi$, and the $x$-axis.}{$- \frac{1}{4} + \frac{e^{2 \pi}}{4}$}
+\pr{Find the area of the part of $r=1+\sin\theta$ in quadrant I.}{$1 + \frac{3 \pi}{8}$}
+\pr{Find the area of the inner loop of $r=1-2\sin\theta$.}{$\pi - \frac{3 \sqrt{3}}{2}$}
+\pr{Find the area of the sector inside $r=4$ for $0\le\theta\le\frac\pi3$.}{$\frac{8 \pi}{3}$}
+\pr{\calc Find the area inside $r=2+\sin3\theta$ for $0\le\theta\le\frac\pi2$, to three decimal places.}{$4.201$}
+\pr{\calc Find the area inside $r=\theta+\cos\theta$ for $0\le\theta\le\pi$, to three decimal places.}{$3.953$}
+\pr{\calc Find the area inside $r=\sqrt{1+\sin\theta}+1$ for $0\le\theta\le\pi$, to three decimal places.}{$8.142$}
+\pr{The area inside $r=2+2\cos\theta$ is \opts{$\dfrac12\dint_0^{2\pi}(2+2\cos\theta)\,d\theta$}{$\dfrac12\dint_0^{2\pi}(2+2\cos\theta)^2\,d\theta$}{$\dfrac12\dint_0^{\pi}(2+2\cos\theta)^2\,d\theta$}{$\dint_0^{2\pi}(2+2\cos\theta)^2\,d\theta$}}{B}
+\pr{The limits for one leaf of $r=\sin4\theta$ can be \opts{$0\text{ and }2\pi$}{$0\text{ and }\dfrac\pi8$}{$0\text{ and }\dfrac\pi4$}{$0\text{ and }\dfrac\pi2$}}{C}
+\pr{The area inside $r=10\sin\theta$ is \opts{$25\pi$}{$100\pi$}{$10\pi$}{$50\pi$}}{A}
+\pr{The area inside $r^2=4\theta$, $0\le\theta\le3$, is \opts{$36$}{$18$}{$4.5$}{$9$}}{D}
+\pr{The area inside $r=a(1+\cos\theta)$ is $6\pi$, $a>0$. Then $a$ is \opts{$2$}{$3$}{$\sqrt2$}{$4$}}{A}
+\pr{\nofigure $\frac12\dint_0^{2\pi}(4\cos\theta)^2\,d\theta$\tall{} gives $8\pi$, but the circle has area $4\pi$. Why? \optl{The formula is only for roses.}{$\dfrac12$ should be $\dfrac14$.}{$r$ is never negative.}{The circle is drawn two times.}}{D}
+\pr{$\dint\cos^2\theta\,d\theta=$\tall{} \opts{$\sin^2\theta+C$}{$\dfrac\theta2+\dfrac{\sin2\theta}{4}+C$}{$\dfrac\theta2-\dfrac{\sin2\theta}{4}+C$}{$\dfrac{\cos^3\theta}{3}+C$}}{B}
+\pr{The region inside $r=f(\theta)$ grows from $\theta=0$. The rate of its area with respect to $\theta$ is \opts{$f'(\theta)$}{$\big(f(\theta)\big)^2$}{$\dfrac12\big(f(\theta)\big)^2$}{$f(\theta)$}}{C}
+\end{practice}

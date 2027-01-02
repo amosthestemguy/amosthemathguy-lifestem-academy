@@ -1,0 +1,93 @@
+\input{exams/precalculus/tools}
+\topic{1.4}{Piecewise Functions}
+
+\begin{definitions}
+\defn{Piecewise function}{A function with different rules on different parts of its domain.}{}
+\defn{Boundary}{The input where one rule stops and the next rule starts.}{}
+\defn{Closed dot, open dot}{A closed dot shows a point that is on the graph. An open dot shows a point that is left out.}{}
+\defn{Continuous}{The graph has no break: you can draw it without lifting your pencil.}{}
+\end{definitions}
+
+\key{First ask which condition the input satisfies. Then use only that rule.}
+
+\skill{Find outputs}
+\ex{$f(x)=\begin{cases}x+4,&x<1\\ x^2,&x\ge1\end{cases}$ \quad Find $f(-2)$ and $f(3)$.}{
+-2<1 & Check the condition first.\\
+f(-2)=-2+4=2 & So use the first rule, $x+4$.\\
+3\ge1 & Check the condition again.\\
+f(3)=3^2=9 & Use the second rule, $x^2$.}
+\ex{Use the same $f$. Find $f(1)$.}{
+1\ge1 & The boundary belongs to the rule with $\ge$.\\
+f(1)=1^2=1 & Do not use $x+4$ here. That rule needs $x<1$.}
+\ex{$g(x)=\begin{cases}2,&x\le0\\ 5-x,&0<x<4\\ \sqrt x,&x\ge4\end{cases}$ \quad Find $g(-7)$, $g(3)$ and $g(9)$.}{
+g(-7)=2 & First rule: always 2.\\
+g(3)=5-3=2 & Second rule: 3 is between 0 and 4.\\
+g(9)=\sqrt9=3 & Third rule.}
+
+\skill{Draw the graph}
+\exfig{Graph $f(x)=\begin{cases}x+4,&x<1\\ x^2,&x\ge1\end{cases}$}{
+x<1\text{: line }y=x+4 & Draw it only to the left of 1.\\
+\text{at }x=1\text{: }1+4=5 & Open dot at $(1,5)$: 1 is left out.\\
+x\ge1\text{: curve }y=x^2 & Draw it only from 1 to the right.\\
+\text{at }x=1\text{: }1 & Closed dot at $(1,1)$.\\
+\text{a jump at }x=1 & The pieces do not meet.}{\pgx[xmin=-4.6,xmax=3.4,ymin=-1.2,ymax=8,xtick={-4,-2,1,3},ytick={1,3,5,7}]{\addplot[domain=-4.4:1]{x+4};\addplot[domain=1:2.75]{x^2};\phole{(1,5)}\pdot{(1,1)}}}
+\exfig{Graph $h(x)=\begin{cases}-x,&x\le2\\ x-4,&x>2\end{cases}$ \ Is it continuous?}{
+\text{at }x=2\text{: }{-2} & Closed dot from the first rule.\\
+\text{at }x=2\text{: }2-4=-2 & The second piece starts at the same height.\\
+\text{no jump} & The first piece fills the point.\\
+\text{continuous} & The two ends meet at $(2,-2)$.}{\pgx[xmin=-3.4,xmax=6.4,ymin=-3.4,ymax=4,xtick={-2,2,4,6},ytick={-2,2}]{\addplot[domain=-3.2:2]{-x};\addplot[domain=2:6.2]{x-4};\pdot{(2,-2)}}}
+\ex{Find $c$ so that $f(x)=\begin{cases}3x-1,&x<2\\ x+c,&x\ge2\end{cases}$ is continuous.}{
+3(2)-1=5 & The height of the first piece at the boundary.\\
+2+c=5 & The second piece must have the same height.\\
+c=3 & Solve.}
+
+\skill{Write the rule}
+\exfig{Write the rule for this graph.}{
+\text{left piece: slope }1 & It passes through $(-2,0)$ and $(0,2)$.\\
+y=x+2 & For $x\le0$: closed dot at $(0,2)$.\\
+\text{right piece: }y=-1 & A flat line, for $x>0$: open dot.\\
+f(x)=\begin{cases}x+2,&x\le0\\-1,&x>0\end{cases} & Closed dot: $\le$. Open dot: $>$.}{\pgx[xmin=-4.4,xmax=4.4,ymin=-3,ymax=3.6,xtick={-4,-2,2,4},ytick={-2,2}]{\addplot[domain=-4.2:0]{x+2};\addplot[domain=0:4.1]{-1};\pdot{(0,2)}\phole{(0,-1)}}}
+\ex{Write $f(x)=|x-3|$ as a piecewise function.}{
+x-3\ge0\text{ when }x\ge3 & Then the bars change nothing.\\
+x-3<0\text{ when }x<3 & Then the bars change the sign: $-(x-3)=3-x$.\\
+f(x)=\begin{cases}x-3,&x\ge3\\3-x,&x<3\end{cases} & Two lines that meet at $(3,0)$.}
+\ex{A parking garage charges \$4 for the first 2 hours, then \$3 for each hour after that. Write the cost $C(t)$.}{
+0<t\le2\text{: }C=4 & A flat price.\\
+t>2\text{: }C=4+3(t-2) & Only the hours after 2 cost 3 dollars each.\\
+C(5)=4+3(3)=13 & Check: 3 extra hours.}
+
+\skill{Solve an equation}
+\ex{(Exam style) $f(x)=\begin{cases}2x+1,&x<0\\ x^2-3,&x\ge0\end{cases}$ \quad Solve $f(x)=-3$.}{
+2x+1=-3\ \longrightarrow\ x=-2 & First rule. $-2<0$: keep it.\\
+x^2-3=-3\ \longrightarrow\ x=0 & Second rule. $0\ge0$: keep it.\\
+x=-2\text{ or }x=0 & Always check each answer against its condition.}
+\ex{Use the same $f$. Solve $f(x)=6$.}{
+2x+1=6\ \longrightarrow\ x=2.5 & $2.5$ is not less than 0. Throw it out.\\
+x^2-3=6\ \longrightarrow\ x=\pm3 & Only $3\ge0$. Throw out $-3$.\\
+x=3 & }
+
+\world{A water bill}{water-wave}{A city charges \$2 per unit for the first 10 units of water and \$5 per unit after that. Find the bill for 8 units and for 14 units.}{8 units: $2(8)=16$ dollars. 14 units: $2(10)+5(4)=40$ dollars. The rule is $2x$ for $0\le x\le10$ and $20+5(x-10)$ for $x>10$.}
+\storynote{Oliver Heaviside of England used a function that is 0 before a moment and 1 after it. It describes a switch that is turned on. It is called the Heaviside step function.}{Income tax, phone plans and electric bills change their rate at a boundary. They are piecewise functions.}
+
+\begin{practice}
+\pr{Problems 1 to 5 use $f(x)=\begin{cases}5-x,&x<2\\ 3x-1,&x\ge2\end{cases}$\newline Find $f(-4)$.}{9}
+\pr{Find $f(2)$.}{5}
+\pr{Find $f(6)$.}{17}
+\pr{Is $f$ continuous at $x=2$?}{no: $5-2=3$ but $f(2)=5$}
+\pr{Solve $f(x)=8$.}{$x=-3$ or $x=3$}
+\pr{$g(x)=\begin{cases}x^2,&x\le3\\ 2x+c,&x>3\end{cases}$\newline Find $c$ so that $g$ is continuous.}{$c=3$}
+\pr{Write $|x+5|$ as a piecewise function.}{$x+5$ for $x\ge-5$; $-x-5$ for $x<-5$}
+\pr{Graph $y=\begin{cases}x,&x<0\\2,&x\ge0\end{cases}$\newline What is the range?}{line $y=x$ to an open dot at $(0,0)$; flat line $y=2$ from a closed dot at $(0,2)$; range: $y<0$ or $y=2$}
+\pr{Write the rule for this graph.\newline\pgx[width=5.2cm,height=4.6cm,xmin=-4.4,xmax=4.4,ymin=-2,ymax=4.4,xtick={-4,-2,2,4},ytick={2,4}]{\addplot[domain=-4.2:1]{3};\addplot[domain=1:4.1]{x-1};\phole{(1,3)}\pdot{(1,0)}}}{3 for $x<1$; $x-1$ for $x\ge1$}
+\pr{A shop sells pens for \$2 each. If you buy more than 10, every pen costs \$1.50. Find the cost of 10 pens and of 12 pens.}{\$20 and \$18}
+\pr{A taxi charges \$5 for the first mile and \$2 for each mile after that. Write the cost for $x$ miles, $x>1$.}{$C=5+2(x-1)=2x+3$}
+\pr{$h(x)=\begin{cases}-x^2,&x<0\\ \sqrt x,&x\ge0\end{cases}$\newline Find $h(-3)+h(16)$.}{$-5$}
+\pr{$f(x)=\begin{cases}x^2+1,&x<3\\ 7,&x=3\\ x-1,&x>3\end{cases}$\newline $f(3)=$ \opts{10}{9}{7}{2}}{C. The middle rule is the one for $x=3$.}
+\pr{An open dot at $(4,2)$ and a closed dot at $(4,-1)$ mean \opts{$f(4)=2$}{$f(4)=-1$}{$f(4)$ does not exist}{$f(4)=1$}}{B. The closed dot is on the graph.}
+\pr{$f(x)=\begin{cases}kx,&x<2\\ x+4,&x\ge2\end{cases}$ is continuous when $k=$ \opts{6}{4}{2}{3}}{D. $2k=2+4$}
+\pr{$f(x)=\frac{|x|}{x}$ for $x<0$ equals \opts{$-1$}{$-x$}{$x$}{1}}{A. $|x|=-x$ when $x<0$}
+\pr{$f(x)=\begin{cases}x+6,&x\le1\\ 4x,&x>1\end{cases}$\newline How many solutions has $f(x)=5$? \opts{none}{one}{three}{two}}{D. $x=-1$ and $x=\frac54$ both fit.}
+\pr{A gym costs \$30 for up to 10 visits and \$4 for each extra visit. The cost of $x$ visits, $x>10$, is \opts{$30+4(x-10)$}{$30+4(10-x)$}{$30+4x$}{$34x$}}{A. Only the visits after 10 cost 4 dollars each.}
+\pr{The range of $f(x)=\begin{cases}x^2,&x<0\\ -1,&x\ge0\end{cases}$ is \opts{all real numbers}{$y\ge-1$}{$y>0$ or $y=-1$}{$y\ge0$ or $y=-1$}}{C. 0 is not reached: $x=0$ uses the second rule.}
+\pr{$f(x)=\begin{cases}2x+3,&x<-1\\ x^2,&x\ge-1\end{cases}$\newline At $x=-1$ the graph is \optl{broken by a jump of 2}{continuous}{not defined}{broken by a jump of 1}}{B. $2(-1)+3=1$ and $(-1)^2=1$}
+\end{practice}

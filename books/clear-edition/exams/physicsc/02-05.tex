@@ -1,0 +1,87 @@
+\input{exams/physicsc/pc}
+\topic{2.5}{Gravity}
+
+\begin{definitions}
+\defn{Gravitational force}{The pull between any two masses.}{}
+\defn{Gravitational field}{$\V g$: the gravitational force on each kilogram at a point, in N/kg. It is the same as the acceleration of free fall there.}{}
+\defn{Shell theorem}{A uniform shell pulls an object outside it as if all the shell's mass were at its center. It gives no net pull on an object inside it.}{}
+\end{definitions}
+
+\key{$F=\dfrac{Gm_1m_2}{r^2}$, with $r$ measured from center to center, and $G=6.67\ten{-11}\un{N\,m^2/kg^2}$. The field of a planet is $g=\dfrac{GM}{r^2}$ outside. Inside, only the mass closer to the center than you counts.}
+
+\skill{The force between two masses}
+\fx{Find the pull between a 60~kg person and the Earth ($M=5.97\ten{24}$ kg, $R=6.37\ten{6}$ m).}{
+m,\ M,\ r=R & \kn The distance is to the \emph{center} of the Earth.\\
+F=\frac{GMm}{r^2} & \lw Newton's law of gravitation\\
+=\frac{6.67\ten{-11}(5.97\ten{24})(60)}{(6.37\ten6)^2} & \nm Square the distance.\\
+=589\un{N} & \\
+589/60=9.8\un{N/kg} & \ck This is $g$.}{\begin{tikzpicture}[scale=.9]\draw[bk](0,0)circle(1.15);\fill[navy](0,0)circle(.05);\fill[orange](0,1.22)circle(.09);\draw[dm](.25,0)--(.25,1.15);\node[lb,right] at (.27,.5){$R$};\draw[F](0,1.95)--(0,1.35);\node[lb,right] at (.05,1.75){$F$};\node[lb] at (0,-.5){Earth};\end{tikzpicture}}
+%! 589 ~ G*ME*60/RE**2; 9.8 ~ G*ME/RE**2
+\ex{Two masses pull each other with force $F$. The distance is made 3 times as great. Find the new force.}{
+F'=\frac{Gm_1m_2}{(3r)^2} & Put $3r$ in place of $r$.\\
+=\frac19\cdot\frac{Gm_1m_2}{r^2}=\frac F9 & Square the 3.\\
+r\to\infty:\ F\to0 & \ck}
+\ex{A satellite is at height $h=R$ above the ground. Compare $g$ there with $g$ at the ground.}{
+r=R+h=2R & From the center, not from the ground\\
+g'=\frac{GM}{(2R)^2}=\frac g4 & Not zero. Astronauts float because they are falling, not because gravity is gone.}
+\ex{Planet $X$ has twice the mass and twice the radius of the Earth. Find $g$ at its surface.}{
+g_X=\frac{G(2M)}{(2R)^2}=\frac{2}{4}g & Change each letter, then compare.\\
+=5\un{m/s^2} & }
+
+\skill{Add gravitational forces}
+\ex{Where between the Earth (mass $M$) and the Moon (mass $\frac{M}{81}$) is the net field zero? The centers are $D$ apart.}{
+\frac{GM}{x^2}=\frac{GM/81}{(D-x)^2} & The two fields are equal and opposite. $x$ is measured from the Earth.\\
+\frac{9}{x}=\frac{1}{D-x}\ \Rightarrow\ 9(D-x)=x & Take square roots.\\
+x=0.9D & \ck Closer to the Moon, the smaller mass}
+%! 0.9 ~ 9/10
+\ex{A uniform rod of mass $M$ and length $L$ lies on the $x$ axis from $x=d$ to $x=d+L$. Find its pull on a mass $m$ at $x=0$.}{
+dF=\frac{Gm\,dM}{x^2},\quad dM=\frac ML\,dx & A small piece, at distance $x$\\
+F=\frac{GmM}{L}\int_d^{d+L}\frac{dx}{x^2} & Add all the pieces.\\
+=\frac{GmM}{L}\left(\frac1d-\frac{1}{d+L}\right)=\frac{GmM}{d(d+L)} & \\
+d\gg L:\ F\to\frac{GmM}{d^2} & \ck From far away the rod is like a point.}
+
+\skill{Inside a planet}
+\fx{A planet has mass $M$, radius $R$ and uniform density. Find $g$ at a distance $r<R$ from its center.}{
+M\inb{in}=M\,\frac{\frac43\pi r^3}{\frac43\pi R^3}=M\frac{r^3}{R^3} & \lw Shell theorem: only the inner ball counts.\\
+g=\frac{GM\inb{in}}{r^2} & \\
+g=\frac{GM}{R^3}\,r & \sv A straight line in $r$\\
+r=0:\ g=0 & \ck At the center all pulls cancel.\\
+r=R:\ g=\frac{GM}{R^2} & It joins the outside formula.}{\gr[xmin=0,xmax=3.4,ymin=0,ymax=1.2,xtick={1,2,3},xticklabels={$R$,$2R$,$3R$},ytick={.25,1},yticklabels={$\frac{g_0}{4}$,$g_0$}]{$r$}{$g$}{\addplot[navy,domain=0:1]{x};\addplot[navy,domain=1:3.2]{1/x^2};}}
+\ex{A straight tunnel passes through the center of that planet. Show that the force on a ball in it is like the force of a spring.}{
+F=-\frac{GMm}{R^3}\,r & Toward the center, so it has a minus sign.\\
+F=-kr,\quad k=\frac{GMm}{R^3} & The same form as $F=-kx$. The ball will move back and forth.}
+\ex{A mass is inside an empty spherical shell, not at the center. Find the net gravitational force of the shell on it.}{
+F=0 & The near side pulls more strongly, but there is more mass on the far side. They cancel exactly.}
+\wx{(Exam style) A table gives $g$ at different distances $r$ from the center of a planet, all outside it. How can a graph give the mass $M$?}{
+$g=GM\cdot\frac{1}{r^2}$ & Match with $y=mx$.\\
+Plot $g$ against $\frac{1}{r^2}$. & A straight line through the origin\\
+Slope $=GM$, so $M=\frac{\text{slope}}{G}$. & Use $r$ from the center, not the height.}
+
+\world{The International Space Station}{satellite}{The station orbits 400~km above the ground. Find $g$ there.}{$r=6.37\ten6+0.40\ten6=6.77\ten6$ m. $g=\frac{GM}{r^2}=8.7$ m/s\textsuperscript{2}. This is still 89\% of $g$ on the ground.}
+%! 8.7 ~ G*ME/6.77e6**2; 89 ~~ 100*(6.37/6.77)**2
+\storynote{In 1798 Henry Cavendish of England measured the very small pull between lead balls with a twisting wire. His result gave the density of the Earth, and from it others found $G$.}{Small changes in $g$ help engineers find water, oil and caves underground.}
+
+\begin{practice}
+\pr{The distance between two masses is halved. How does the force change?}{4 times as great}
+\pr{Both masses are doubled. How does the force change?}{4 times as great}
+\pr{Find the pull between two 1000~kg cars whose centers are 2.0~m apart.}{$1.7\ten{-5}$ N}
+\pr{The Moon has $g=1.6$ m/s\textsuperscript{2}. Find the weight of a 75~kg astronaut there.}{120~N}
+\prx{Find the mass of the astronaut on the Moon.}{75~kg}
+\pr{At what distance from the Earth's center is $g$ one ninth of its value at the surface, in terms of $R$?}{$3R$}
+\pr{Mars has $M=6.4\ten{23}$ kg and $R=3.4\ten6$ m. Find $g$ at its surface.}{3.7~m/s\textsuperscript{2}}
+\pr{A uniform planet has $g=12$ N/kg at its surface. Find $g$ halfway to its center.}{6.0~N/kg}
+\pr{A planet has the density of the Earth and twice its radius. Find $g$ there.}{$2g$, about 20~m/s\textsuperscript{2}}
+\pr{Masses $4m$ and $m$ are 3.0~m apart. How far from $4m$ is the net field zero?}{2.0~m}
+\pr{A 2.0~kg ball feels 7.0~N of gravity at a point in space. Find the field there.}{3.5~N/kg}
+%! 1.7e-5 ~ G*1e6/4; 120 ~ 75*1.6; 3.7 ~ G*6.4e23/3.4e6**2; 6.0 ~ 12/2; 3.5 ~ 7/2
+\pr{The Earth pulls the Moon with force $F$. The Moon pulls the Earth with a force \opts{$\frac{F}{81}$}{$F$}{0}{$81F$}}{B. Third law.}
+\pr{Which graph is straight for points outside a planet? \opts{$g$ against $\frac{1}{r^2}$}{$g$ against $r$}{$g$ against $\frac1r$}{$g$ against $r^2$}}{A}
+\pr{A uniform planet is hollowed out by a tunnel to its center. As a ball falls from the surface to the center, the gravitational force on it \opts{increases}{stays the same}{increases, then decreases}{decreases evenly to 0}}{D. $F\propto r$ inside.}
+\pr{Astronauts float in an orbiting station because \opts{there is no gravity there}{the Moon's pull cancels the Earth's}{they and the station fall together}{the air pushes them up}}{C}
+\pr{A planet has half the Earth's mass and half its radius. Its surface field is \opts{$4g$}{$\frac g2$}{$g$}{$2g$}}{D. $\frac{1/2}{1/4}=2$.}
+\pr{At a height $h=2R$ above the Earth's surface, $g$ is \opts{$\frac{g_0}{3}$}{$\frac{g_0}{9}$}{$\frac{g_0}{4}$}{$\frac{g_0}{2}$}}{B. $r=3R$.}
+\pr{A planet's density depends on $r$ as $\rho=\rho_0\left(1-\frac rR\right)$. To find its mass, integrate \opts{$\int_0^R\rho\,\frac43\pi r^3\,dr$}{$\int_0^R\rho\,dr$}{$\int_0^R\rho\,4\pi r^2\,dr$}{$\int_0^R\rho\,2\pi r\,dr$}}{C. A thin shell has volume $4\pi r^2dr$.}
+\pr{For that planet, the mass is \opts{$\frac{\pi\rho_0R^3}{3}$}{$\frac{4\pi\rho_0R^3}{3}$}{$\frac{2\pi\rho_0R^3}{3}$}{$\pi\rho_0R^3$}}{A. $4\pi\rho_0\left(\frac{R^3}{3}-\frac{R^3}{4}\right)$.}
+%! r=sp.Symbol('r'); assert integrate((1-r)*4*sp.pi*r**2,(r,0,1))==sp.pi/3
+\pr{An object is inside a thin uniform shell of mass $M$, halfway to the edge. The shell's pull on it is \opts{0}{$\frac{GMm}{4R^2}$}{$\frac{GMm}{R^2}$}{$\frac{4GMm}{R^2}$}}{A. Shell theorem.}
+\end{practice}

@@ -1,0 +1,120 @@
+\providecommand{\gph}[2][]{\begin{tikzpicture}\begin{axis}[ctc,width=5.7cm,height=5.7cm,xmin=-6.5,xmax=6.5,ymin=-6.5,ymax=6.5,xtick={-6,-4,...,6},ytick={-6,-4,...,6},minor tick num=1,#1]#2\end{axis}\end{tikzpicture}}
+\providecommand{\pt}[1]{\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates {#1};}
+\providecommand{\opt}[1]{\addplot[only marks,mark=*,mark size=1.7pt,mark options={fill=white,draw=orange,thick}] coordinates {#1};}
+\chap{2A}{Functions}
+\topic{14}{The Rectangular Coordinate System and Graphs}
+
+\begin{definitions}
+\defn{Coordinate plane}{``A diagram for graphing two related pieces of information with two perpendicular number lines.''}{Archimedes Standards}
+\plain{the $x$-axis goes across, the $y$-axis goes up. They cross at the origin, $(0,0)$.}
+\defn{Ordered pair}{``A pair of numbers $(x, y)$ where the order is significant, often used to represent a point on a coordinate plane.''}{Archimedes Standards}
+\defn{Quadrants}{``The four regions of the coordinate plane, numbered counterclockwise starting from the top right.''}{Archimedes Standards}
+\defn{Graph of an equation}{All the points $(x,y)$ that make the equation true.}{}
+\defn{Intercepts}{The points where a graph crosses the $x$-axis ($x$-intercept) or the $y$-axis ($y$-intercept).}{}
+\end{definitions}
+
+\key{To plot $(x,y)$, start at the origin. Go across $x$, then up or down $y$. Right and up are positive. Left and down are negative.}
+
+\skill{Points and quadrants}
+\exfig{Plot $A(3,2)$, $B(-4,1)$, $C(-2,-5)$, $D(5,-3)$. Name each quadrant.}{
+A(3,2) & Right 3, up 2. Quadrant I.\\
+B(-4,1) & Left 4, up 1. Quadrant II.\\
+C(-2,-5) & Left 2, down 5. Quadrant III.\\
+D(5,-3) & Right 5, down 3. Quadrant IV.}{%
+\gph{\pt{(3,2) (-4,1) (-2,-5) (5,-3)}
+\node[font=\scriptsize,above] at (axis cs:3,2) {$A$};\node[font=\scriptsize,above] at (axis cs:-4,1) {$B$};\node[font=\scriptsize,left] at (axis cs:-2,-5) {$C$};\node[font=\scriptsize,below] at (axis cs:5,-3) {$D$};
+\node[font=\small,side] at (axis cs:5,5) {I};\node[font=\small,side] at (axis cs:-5,5) {II};\node[font=\small,side] at (axis cs:-5,-4) {III};\node[font=\small,side] at (axis cs:3,-5.2) {IV};}}
+\ex{Which quadrant contains $(-7,4)$?}{(-,+)\;\longrightarrow\;\text{Quadrant II} & Left and up.}
+\ex{Where is $(0,-4)$?}{x=0\;\longrightarrow\;\text{on the $y$-axis} & A point on an axis is in no quadrant.}
+
+\skill{Distance between two points}
+\key{Distance $d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$. \; It is the Pythagorean Theorem: across squared plus up squared.}
+\exfig{Find the distance between $(1,2)$ and $(4,6)$.}{
+x_2-x_1=4-1=3 & Across.\\
+y_2-y_1=6-2=4 & Up.\\
+d=\sqrt{3^2+4^2} & Use the formula.\\
+d=\sqrt{25}=5 & $9+16=25$}{%
+\gph[xmin=-1,xmax=7.5,ymin=-1,ymax=7.5,xtick={0,2,4,6},ytick={2,4,6}]{\addplot[navy,mark=none] coordinates {(1,2) (4,6)};\addplot[side,dashed] coordinates {(1,2) (4,2) (4,6)};\pt{(1,2) (4,6)}
+\node[font=\scriptsize,below] at (axis cs:2.5,2) {3};\node[font=\scriptsize,right] at (axis cs:4,4) {4};\node[font=\scriptsize,above left] at (axis cs:2.6,4) {5};}}
+\ex{Find the distance between $(-3,0)$ and $(2,0)$.}{
+d=\sqrt{(2-(-3))^2+(0-0)^2}=\sqrt{5^2}=5 & $2-(-3)=2+3=5$}
+\ex{Find the distance between $(-3,2)$ and $(5,-4)$.}{
+d=\sqrt{8^2+(-6)^2}=\sqrt{100}=10 & $5-(-3)=8$, \; $-4-2=-6$}
+\ex{Find the distance between $(-1,3)$ and $(3,5)$.}{
+d=\sqrt{4^2+2^2}=\sqrt{20}=2\sqrt5 & Simplify: $20=4\cdot 5$}
+\ex{A student says that the distance between $(2,1)$ and $(5,5)$ is $3+4=7$. What is wrong?}{
+5-2=3, \quad 5-1=4 & Across 3. Up 4. This part is right.\\
+d=\sqrt{3^2+4^2} & Square each one before you add.\\
+d=\sqrt{25}=5 & The straight path is shorter than 7.}
+\ex{Show that $(0,0)$, $(6,2)$, and $(4,8)$ form an isosceles triangle.}{
+\sqrt{6^2+2^2}=\sqrt{40}=2\sqrt{10} & $(0,0)$ to $(6,2)$\\
+\sqrt{(-2)^2+6^2}=\sqrt{40}=2\sqrt{10} & $(6,2)$ to $(4,8)$\\
+\sqrt{4^2+8^2}=\sqrt{80}=4\sqrt5 & $(0,0)$ to $(4,8)$\\
+\text{isosceles} & Two sides are equal.}
+
+\skill{Midpoint}
+\key{Midpoint $M=\left(\dfrac{x_1+x_2}{2},\,\dfrac{y_1+y_2}{2}\right)$. \; Average the $x$'s. Average the $y$'s.}
+\ex{Find the midpoint of $(0,0)$ and $(6,8)$.}{
+\rule{0pt}{21pt}\frac{0+6}{2}=3 & Average the $x$'s.\\[6pt]
+\frac{0+8}{2}=4 & Average the $y$'s.\\[6pt]
+M=(3,4) & Write the ordered pair.}
+\ex{Find the midpoint of $(-2,5)$ and $(4,1)$.}{
+\rule{0pt}{21pt}M=\left(\frac{-2+4}{2},\frac{5+1}{2}\right)=(1,3) & $\frac22=1$, \; $\frac62=3$}
+\ex{Find the midpoint of $(-7,-2)$ and $(3,-6)$.}{
+\rule{0pt}{21pt}M=\left(\frac{-7+3}{2},\frac{-2+(-6)}{2}\right)=(-2,-4) & $\frac{-4}{2}=-2$, \; $\frac{-8}{2}=-4$}
+\ex{One endpoint is $(1,4)$. The midpoint is $(5,1)$. Find the other endpoint.}{
+x:\;1\xrightarrow{+4}5\xrightarrow{+4}9 & The midpoint is half way. Go the same amount again.\\
+y:\;4\xrightarrow{-3}1\xrightarrow{-3}-2 & \\
+(9,-2) & Check: $\frac{1+9}{2}=5$, \; $\frac{4-2}{2}=1$}
+\ex{Find the midpoint of $(2,5)$ and $(7,1)$.}{
+\rule{0pt}{21pt}M=\left(\frac{2+7}{2},\frac{5+1}{2}\right)=\left(\frac92,3\right) & A coordinate may be a fraction.}
+
+\skill{Graph with a table of values}
+\key{Pick values of $x$. Find each $y$. Plot the points. Join them. A straight line needs 2 points and a third to check. A curve needs 5 or more.}
+\exfig{Graph $y=2x-3$.}{
+\begin{array}{c|c|c}x&2x-3&y\\\hline -1&-2-3&-5\\0&0-3&-3\\1&2-3&-1\\2&4-3&1\\3&6-3&3\end{array} & Put each $x$ into $2x-3$. Plot $(-1,-5)$, $(0,-3)$, $(1,-1)$, $(2,1)$, $(3,3)$. The points make a line.}{%
+\gph{\addplot[domain=-1.75:4.75] {2*x-3};\pt{(-1,-5) (0,-3) (1,-1) (2,1) (3,3)}}}
+\exfig{Graph $y=x^2-2$.}{
+\begin{array}{c|c|c}x&x^2-2&y\\\hline -2&4-2&2\\-1&1-2&-1\\0&0-2&-2\\1&1-2&-1\\2&4-2&2\end{array} & A square is never negative: $(-2)^2=4$. The points make a U shape.}{%
+\gph{\addplot[domain=-2.9:2.9] {x^2-2};\pt{(-2,2) (-1,-1) (0,-2) (1,-1) (2,2)}}}
+\exfig{Graph $y=|x|-1$.}{
+\begin{array}{c|c|c}x&|x|-1&y\\\hline -4&4-1&3\\-2&2-1&1\\0&0-1&-1\\2&2-1&1\\4&4-1&3\end{array} & $|-4|=4$. The points make a V shape.}{%
+\gph{\addplot[domain=-6.4:0] {-x-1};\addplot[domain=0:6.4] {x-1};\pt{(-4,3) (-2,1) (0,-1) (2,1) (4,3)}}}
+\exfig{Graph $y=4-x^2$.}{
+\begin{array}{c|c|c}x&4-x^2&y\\\hline -2&4-4&0\\-1&4-1&3\\0&4-0&4\\1&4-1&3\\2&4-4&0\end{array} & Square first. Then subtract from 4. The U shape opens down.}{%
+\gph{\addplot[domain=-3.2:3.2] {4-x^2};\pt{(-2,0) (-1,3) (0,4) (1,3) (2,0)}}}
+
+\skill{Intercepts}
+\key{$x$-intercept: put $y=0$ and solve for $x$. \quad $y$-intercept: put $x=0$ and solve for $y$.}
+\exfig{Find the intercepts of $3x+4y=12$.}{
+3x+4(0)=12 & $x$-intercept: $y=0$\\
+x=4\;\longrightarrow\;(4,0) & Divide by 3.\\
+3(0)+4y=12 & $y$-intercept: $x=0$\\
+y=3\;\longrightarrow\;(0,3) & Divide by 4.}{%
+\gph{\addplot[domain=-4.5:6.4] {3-0.75*x};\pt{(4,0) (0,3)}}}
+\ex{Find the intercepts of $y=2x-6$.}{
+0=2x-6\;\longrightarrow\;x=3\;\longrightarrow\;(3,0) & $y=0$\\
+y=2(0)-6=-6\;\longrightarrow\;(0,-6) & $x=0$}
+\ex{Find the intercepts of $y=x^2-9$.}{
+0=x^2-9\;\longrightarrow\;x=\pm3\;\longrightarrow\;(3,0),\,(-3,0) & $x^2=9$ has two answers.\\
+y=0^2-9=-9\;\longrightarrow\;(0,-9) & $x=0$}
+
+\story{vol2/02-014}{Volume 2, entry 14}
+\begin{practice}
+\pr{Which quadrant contains $(-3,-8)$?}{Quadrant III}
+\pr{Where is $(5,0)$?}{on the $x$-axis}
+\pr{Distance between $(0,0)$ and $(6,8)$}{10}
+\pr{Distance between $(2,3)$ and $(10,9)$}{10}
+\pr{Distance between $(-4,1)$ and $(1,13)$}{13}
+\pr{Distance between $(-2,1)$ and $(4,4)$}{$3\sqrt5$}
+\pr{Midpoint of $(2,3)$ and $(10,9)$}{$(6,6)$}
+\pr{Midpoint of $(7,-1)$ and $(-5,9)$}{$(1,4)$}
+\pr{Midpoint of $(3,4)$ and $(8,-1)$}{$\left(\frac{11}{2},\frac32\right)$}
+\pr{One endpoint is $(-2,3)$. The midpoint is $(1,-1)$. Find the other endpoint.}{$(4,-5)$}
+\pr{Make a table for $y=-2x+1$ with $x=-1,0,1,2$. Graph the line.}{$(-1,3),(0,1),(1,-1),(2,-3)$}
+\pr{Make a table for $y=x^2-1$ with $x=-2,-1,0,1,2$. Graph the curve.}{$(-2,3),(-1,0),(0,-1),(1,0),(2,3)$}
+\pr{Find the intercepts of $2x+5y=10$.}{$(5,0)$ and $(0,2)$}
+\pr{Find the intercepts of $y=3x+9$.}{$(-3,0)$ and $(0,9)$}
+\pr{Find the intercepts of $y=x^2-4$.}{$(2,0)$, $(-2,0)$ and $(0,-4)$}
+\pr{Show that $(0,0)$, $(4,3)$ and $(8,0)$ form an isosceles triangle.}{The sides are 5, 5 and 8. Two sides are equal.}
+\end{practice}

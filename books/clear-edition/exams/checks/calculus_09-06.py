@@ -1,0 +1,18 @@
+from _calc import *
+def ps(R_,a_):
+    X_=R_*cos(t);Y_=R_*sin(t);return simplify(D(Y_,t).subs(t,a_)/D(X_,t).subs(t,a_))
+E(ps(1+sin(t),0)==1,same(ps(3*cos(t),pi/3),1/sqrt(3)),same(D((1+sin(t))*sin(t),t),cos(t)*(1+2*sin(t))),near(rt((2+sin(3*x))*cos(x)-1,1.1),1.047),D((2+sin(3*t))*cos(t),t).subs(t,pi/6)*2==-3)
+def G_(s_,R_,a_,q_):P(r'$r=%s$. Find the slope at $\theta=%s$.'%(s_,q_),ps(R_,a_))
+P(r'$r=3+2\cos\theta$. Find $\dfrac{dr}{d\theta}$ at $\theta=\frac\pi6$.\tall',-1,D(3+2*cos(t),t).subs(t,pi/6));P(r'$r=\sin2\theta$. Find $\dfrac{dr}{d\theta}$ at $\theta=\frac\pi6$.\tall',1,D(sin(2*t),t).subs(t,pi/6));P(r'$r=\theta+\cos\theta$. Is the curve moving toward or away from the pole at $\theta=\pi$?','away from it',(pi-1>0) and 1>0);P(r'$r=1+2\cos\theta$. Is the curve moving toward or away from the pole at $\theta=\frac\pi2$?','toward it',-2<0)
+G_(r'1+\cos\theta',1+cos(t),pi/2,r'\frac\pi2');G_(r'2\sin\theta',2*sin(t),pi/6,r'\frac\pi6');G_(r'\theta',t,pi,r'\pi');G_(r'2-\sin\theta',2-sin(t),0,'0');G_(r'\cos2\theta',cos(2*t),pi/4,r'\frac\pi4')
+P(r'$r=4\cos\theta$. For which $\theta$ in $[0,\pi)$ is the tangent horizontal?',r'\frac\pi4,\ \frac{3\pi}{4}',same(D(4*cos(t)*sin(t),t),4*cos(2*t)))
+P(r'\calc $r=3+\cos2\theta$. For which $\theta$ in $\left[0,\frac\pi2\right]$ is $y=2$?',F(rt((3+cos(2*x))*sin(x)-2,.6),'',3));P(r'\calc $r=\theta+\sin\theta$. For which $\theta$ in $\left[0,\frac\pi2\right]$ is the curve farthest from the $y$-axis?',F(rt(D((x+sin(x))*cos(x),x),.9),'',3));P(r'$r=2+\sin\theta$ and $\dfrac{d\theta}{dt}=3$. Find $\dfrac{dy}{dt}$ at $\theta=\frac\pi6$.\tall',D((2+sin(t))*sin(t),t).subs(t,pi/6)*3)
+M(r'$r=f(\theta)$, $f(2)=3$, $f\,'+"'"+r'(2)=-1$. Near $\theta=2$ the curve','gets closer to the pole',['moves away from the pole','has slope $-1$','passes through the pole'],'hand')
+M(r'For $r=f(\theta)$, $\dfrac{dx}{d\theta}$ is\tall',r"f'(\theta)\cos\theta-f(\theta)\sin\theta",[r"f'(\theta)\cos\theta+f(\theta)\sin\theta",r"-f'(\theta)\sin\theta",r"f'(\theta)\sin\theta+f(\theta)\cos\theta"],'hand')
+M(r'The slope of $r=5$ at $\theta=\frac\pi4$ is',-1,['0','1','5'],ps(S(5),pi/4))
+M(r'$r=6\sin\theta$. The tangent is horizontal at $\theta=$',r'\frac\pi2',[r'\frac\pi4',r'\frac\pi3',r'\frac\pi6'],D(6*sin(t)**2,t).subs(t,pi/2)==0)
+M(r'$r=1+\cos\theta$. The distance from the pole falls fastest at $\theta=$',r'\frac\pi2',['0',r'\pi',r'\frac{3\pi}{2}'],'hand')
+M(r'On $r=2+\cos\theta$ the greatest $x$ is',3,['1','2','4'],3)
+M(r'$r=\theta^2$. At $\theta=\pi$ the slope is',r'\frac\pi2',[r'2\pi',r'\pi^2',r'\frac2\pi'],ps(t**2,pi))
+M(r'$r<0$ and $\dfrac{dr}{d\theta}>0$. The curve\tall','gets closer to the pole',['moves away from the pole','is at the pole','has a horizontal tangent'],'hand')
+finish('09-06')

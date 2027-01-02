@@ -1,0 +1,28 @@
+from _calc import *
+E(near(NI(sqrt(1+x**3),0,2),3.241),Int(x-1,(x,-1,4)).doit()==Q(5,2),limit(summation(k/n**2,(k,1,n)),n,oo)==Q(1,2),Q(3-4)==-1)
+S1=lambda s_,ans,f,a_,b_:P(r'Write $\dint_{%s}^{%s}%s\,dx$ as a limit of right sums.\Tall'%(a_,b_,s_),ans,lambda:True)
+def L(s_,ans,term,f,a_,b_):
+    v=float(sum(term(j,4000) for j in range(1,4001)));E(abs(v-float(NI(f,a_,b_)))<.02*(1+abs(v)))
+from math import sqrt as rq,exp as ex,sin as sn,log as lg
+def A(s_,ans,term,f,a_,b_):L(s_,ans,term,f,a_,b_);P(r'Write $\dint_{%s}^{%s}%s\,dx$ as a limit of right sums.\Tall'%(a_,b_,s_),'$'+ans+'$',True)
+A('x^3',r'\lm n\infty\sum\left(\frac{4k}{n}\right)^3\frac4n',lambda k,n:(4*k/n)**3*4/n,x**3,0,4)
+A('x^2',r'\lm n\infty\sum\left(2+\frac{3k}{n}\right)^2\frac3n',lambda k,n:(2+3*k/n)**2*3/n,x**2,2,5)
+A('e^x',r'\lm n\infty\sum e^{-1+2k/n}\,\frac2n',lambda k,n:ex(-1+2*k/n)*2/n,exp(x),-1,1)
+def B(s_,ans,term,f,a_,b_):L(s_,ans,term,f,a_,b_);P(r'Write as an integral: $\lm n\infty\displaystyle\sum_{k=1}^n%s$.\Tall'%s_,'$'+ans+'$',True)
+B(r'\left(\fr{3k}n\right)^2\fr3n',r'\int_0^3x^2\,dx',lambda k,n:(3*k/n)**2*3/n,x**2,0,3)
+B(r'\sin\left(\fr{\pi k}n\right)\fr\pi n',r'\int_0^\pi\sin x\,dx',lambda k,n:sn(3.14159265*k/n)*3.14159265/n,sin(x),0,pi)
+B(r'\sqrt{4+\fr{5k}n}\cdot\fr5n',r'\int_4^9\sqrt x\,dx',lambda k,n:rq(4+5*k/n)*5/n,sqrt(x),4,9)
+B(r'\fr1n\ln\left(1+\fr kn\right)',r'\int_1^2\ln x\,dx',lambda k,n:lg(1+k/n)/n,log(x),1,2)
+P(r'Find $\dint_{-3}^3\sqrt{9-x^2}\,dx$.',9*pi/2);P(r'Find $\dint_0^4(6-2x)\,dx$ from geometry.',8,Int(6-2*x,(x,0,4)).doit());P(r'Find $\dint_{-2}^3|x|\,dx$.',Q(13,2));P(r'Find $\dint_1^73\,dx$.',18)
+P(r'Use $\sum k=\frac{n(n+1)}2$ to find $\dint_0^22x\,dx$ from the definition.',4)
+P(r'\calc Find $\lm n\infty\displaystyle\sum_{k=1}^ne^{-(k/n)^2}\cdot\fr1n$ to three decimal places.\Tall',F(NI(exp(-x**2),0,1),'',3))
+I=lambda s_:r'\dint_{%s'%s_
+M(r'$\lm n\infty\displaystyle\sum_{k=1}^n\left(1+\fr{2k}n\right)^3\fr2n$ is',r'\dint_1^3x^3\,dx',[r'\dint_0^2x^3\,dx',r'\dint_1^2x^3\,dx',r'\dint_1^3(1+x)^3\,dx'],near(NI(x**3,1,3),20))
+M(r'In a right sum for $\dint_2^7f(x)\,dx$ with $n$ parts, $\Delta x$ and $x_k$ are',r'$\frac5n$ and $2+\frac{5k}n$',[r'$\frac7n$ and $\frac{7k}n$',r'$\frac5n$ and $\frac{5k}n$',r'$\frac2n$ and $7+\frac{2k}n$'],'hand')
+M(r'$\lm n\infty\displaystyle\sum_{k=1}^n\fr kn\cdot\fr1n$ is',Q(1,2),['0','1',r'\infty'],limit(summation(k/n**2,(k,1,n)),n,oo))
+M(r'$\dint_0^4f(x)\,dx$, where the graph of $f$ is a line from $(0,-2)$ to $(4,6)$, is',8,['10','16','4'],Int(2*x-2,(x,0,4)).doit())
+M(r'$\dint_{-1}^1\left(1+\sqrt{1-x^2}\right)dx$ is',2+pi/2,[r'\frac\pi2',r'2+\pi',r'1+\frac\pi2'],2+pi/2)
+M(r'$\lm n\infty\dfrac{3}{n}\displaystyle\sum_{k=1}^nf\left(\fr{3k}n\right)$ is',r'\dint_0^3f(x)\,dx',[r'\dint_0^1f(x)\,dx',r'3\dint_0^3f(x)\,dx',r'\dint_0^1f(3x)\,dx'],'hand')
+M(r'Which integral is equal to a limit with $\Delta x=\frac4n$ and $x_k=-1+\frac{4k}n$?',r'\dint_{-1}^3f(x)\,dx',[r'\dint_{-1}^4f(x)\,dx',r'\dint_0^4f(x)\,dx',r'\dint_1^5f(x)\,dx'],'hand')
+M(r'$\dint_a^bf(x)\,dx$ is negative. Then on $[a,b]$','more area is below the axis than above',['$f(x)<0$ for all $x$','$f$ is decreasing','$a<0$'],'hand')
+finish('06-03')

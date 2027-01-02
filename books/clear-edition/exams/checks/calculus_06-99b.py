@@ -1,0 +1,11 @@
+from _epb import *
+base('06',globals())
+T('6.11',r'$\dint x\cos2x\,dx=$\tall',r'\frac x2\sin2x+\frac14\cos2x+C',[r'\frac x2\sin2x-\frac14\cos2x+C',r'2x\sin2x+4\cos2x+C',r'\frac{x^2}{4}\sin2x+C'],AD(x*cos(2*x)));swap(7)
+T('6.11',r"$f(2)=5$, $f(0)=1$ and $\dint_0^2f(x)\,dx=7$. Then $\dint_0^2xf'(x)\,dx=$\tall",3,['10','17','-3'],2*5-7);swap(10)
+T('6.12',r'$\dint_2^4\dfrac{3}{x^2+x-2}\,dx=$\tall',r'\ln2',[r'\ln\frac12',r'3\ln2',r'\ln\frac{16}{3}'],J(3/(x**2+x-2),2,4));swap(11)
+T('6.12',r'$\dint\dfrac{7x+4}{(x+2)(x-3)}\,dx=$\tall',r'2\ln|x+2|+5\ln|x-3|+C',[r'5\ln|x+2|+2\ln|x-3|+C',r'7\ln|x^2-x-6|+C',r'-10\ln|x+2|+25\ln|x-3|+C'],AD((7*x+4)/((x+2)*(x-3))));swap(12)
+T('6.13',r'$\dint_1^\infty\dfrac{4}{x^3}\,dx=$\tall',2,['4','1','divergent'],J(4/x**3,1,oo));swap(14)
+T('6.13',r'Which integral diverges?',r'\dint_0^1\frac{dx}{x^{3/2}}',[r'\dint_0^1\frac{dx}{x^{1/2}}',r'\dint_1^\infty\frac{dx}{x^{3/2}}',r'\dint_0^\infty e^{-4x}\,dx'],J(x**-Q(3,2),0,1)==oo);swap(16)
+E(same(D(-x*exp(-2*x)/2-exp(-2*x)/4,x),x*exp(-2*x)),J(x*exp(-2*x),0,oo)==Q(1,4),same(J(2/(x**2-1),3,5),log(Q(4,3))))
+W(r"(a) Find $\dint x\,e^{-2x}\,dx$. (b) Find $\dint_0^\infty x\,e^{-2x}\,dx$. Use correct limit signs. (c) Find $\dint_3^5\dfrac{2}{x^2-1}\,dx$.\tall",r"(a) $u=x$, $dv=e^{-2x}dx$: 1 point; $-\frac x2e^{-2x}+\frac12\int e^{-2x}\,dx$: 1 point; $-\frac x2e^{-2x}-\frac14e^{-2x}+C$: 1 point. (b) $\lim_{b\to\infty}\int_0^bx\,e^{-2x}\,dx$: 1 point; $\lim_{b\to\infty}\left(-\frac{b}{2e^{2b}}-\frac{1}{4e^{2b}}+\frac14\right)$: 1 point; $=\frac14$, because $\frac{b}{e^{2b}}\to0$: 1 point. (c) $\frac{2}{x^2-1}=\frac{1}{x-1}-\frac{1}{x+1}$: 1 point; $\ln\left|\frac{x-1}{x+1}\right|$: 1 point; $\ln\frac23-\ln\frac12=\ln\frac43$: 1 point.",True);swapw(0)
+ep('06',K('No calculator for questions 1 to 18. Use a graphing calculator for 19 and 20.'),None,out='99b')

@@ -1,0 +1,102 @@
+\chap{2}{Linear Equations in 2 Variables}
+\topic{9}{Points and Lines}
+
+\begin{definitions}
+\defn{Coordinate plane}{``A diagram for graphing two related pieces of information with two perpendicular number lines.''}{Archimedes Standards}
+\plain{the $x$-axis goes across. The $y$-axis goes up. They cross at the origin, $(0,0)$.}
+\defn{Ordered pair}{``A pair of numbers $(x,y)$ where the order is significant \ldots''}{Archimedes Standards}
+\plain{$x$ first: right or left. $y$ second: up or down.}
+\defn{Quadrants}{``The four regions of the coordinate plane, numbered counterclockwise starting from the top right.''}{Archimedes Standards}
+\defn{$x$-intercept}{``The point(s) where the graph of an equation crosses the $x$-axis.''}{Archimedes Standards}
+\defn{$y$-intercept}{``The point(s) where the graph of an equation crosses the $y$-axis.''}{Archimedes Standards}
+\end{definitions}
+
+\key{A point is on a line when its $x$ and $y$ make the equation true. Two points are enough to draw a line.}
+
+\skill{Quadrants}
+\exfig{Name the quadrant or axis of $A(-3,4)$, $B(3,-2)$, and $C(0,5)$.}{
+A:\text{ Quadrant II} & Left 3, up 4.\\
+B:\text{ Quadrant IV} & Right 3, down 2.\\
+C:\text{ }y\text{-axis} & $x=0$. Up 5.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6cm,axis equal image,xmin=-6,xmax=6,ymin=-6,ymax=6,xtick={-5,-4,-3,-2,-1,0,1,2,3,4,5},xticklabels={{},$-4$,{},$-2$,{},{},{},$2$,{},$4$,{}},ytick={-5,-4,-3,-2,-1,0,1,2,3,4,5},yticklabels={{},$-4$,{},$-2$,{},{},{},$2$,{},$4$,{}}]\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(-3,4)(3,-2)(0,5)};\node[left,font=\scriptsize] at (axis cs:-3,4){$A$};\node[right,font=\scriptsize] at (axis cs:3,-2){$B$};\node[left,font=\scriptsize] at (axis cs:0,5){$C$};\node[side] at (axis cs:4,3.5){I};\node[side] at (axis cs:-5,1.8){II};\node[side] at (axis cs:-4,-3.5){III};\node[side] at (axis cs:4,-4){IV};\end{axis}\end{tikzpicture}}
+\ex{Name the quadrant of $(-5,-3)$.}{
+\text{Quadrant III} & Left and down. Both are negative.}
+\ex{Name the quadrant or axis of $(4,0)$.}{
+x\text{-axis} & $y=0$, so the point is on the $x$-axis.}
+\ex{A student plots $(-2,5)$ by going right 5 and down 2. What is wrong?}{
+\text{The order is mixed up.} & $x$ is first. $y$ is second.\\
+x=-2:\text{ left }2 & Across first.\\
+y=5:\text{ up }5 & Then up. The point is in Quadrant II.}
+
+\skill{Is the point on the line?}
+\ex{Is $(1,4)$ on $y=3x+1$?}{
+4=3(1)+1 & Put in $x=1$ and $y=4$.\\
+4=4 & True.\\
+\text{yes} & The point is on the line.}
+\ex{Is $(4,-1)$ on $3x+5y=7$?}{
+3(4)+5(-1)=12-5=7 & $7=7$ is true.\\
+\text{yes} & The point is on the line.}
+\ex{Is $(2,3)$ on $y=2x+1$?}{
+3=2(2)+1=5 & $3=5$ is false.\\
+\text{no} & }
+\ex{The point $(3,k)$ is on $4x-2y=6$. Find $k$.}{
+4(3)-2k=6 & Put in $x=3$ and $y=k$.\\
+-2k=-6 & Subtract 12.\\
+k=3 & Divide by $-2$.}
+\ex{Show that $(1,1)$, $(2,4)$, and $(4,10)$ are all on $y=3x-2$.}{
+3(1)-2=1 & Put in $x=1$. We get $y=1$.\\
+3(2)-2=4 & Put in $x=2$. We get $y=4$.\\
+3(4)-2=10 & Put in $x=4$. All 3 are on the line.}
+
+\skill{Intercepts}
+\key{$x$-intercept: put in $y=0$. \qquad $y$-intercept: put in $x=0$.}
+\ex{Find the intercepts of $2x+y=8$.}{
+2x+0=8, \quad x=4 & Put in $y=0$. The $x$-intercept is $(4,0)$.\\
+2(0)+y=8, \quad y=8 & Put in $x=0$. The $y$-intercept is $(0,8)$.}
+\ex{Find the intercepts of $x-2y=4$.}{
+x=4 \;\longrightarrow\; (4,0) & Put in $y=0$.\\
+-2y=4, \quad y=-2 \;\longrightarrow\; (0,-2) & Put in $x=0$.}
+\ex{Find the intercepts of $y=3x-6$.}{
+0=3x-6, \quad x=2 \;\longrightarrow\; (2,0) & Put in $y=0$.\\
+y=-6 \;\longrightarrow\; (0,-6) & Put in $x=0$.}
+\ex{Find the intercepts of $5x-2y=10$.}{
+5x=10, \quad x=2 \;\longrightarrow\; (2,0) & Put in $y=0$.\\
+-2y=10, \quad y=-5 \;\longrightarrow\; (0,-5) & Put in $x=0$. Keep the minus sign.}
+
+\skill{Graph a line}
+\exfig{Graph $2x+3y=12$ using intercepts.}{
+2x=12, \; x=6 & Put in $y=0$: $(6,0)$.\\
+3y=12, \; y=4 & Put in $x=0$: $(0,4)$.\\
+(6,0)\text{ and }(0,4) & Plot both points. Draw the line.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=5.3cm,height=5.3cm,axis equal image,xmin=-2,xmax=8,ymin=-2,ymax=8,xtick={-1,0,1,2,3,4,5,6,7},xticklabels={{},{},{},$2$,{},$4$,{},$6$,{}},ytick={-1,0,1,2,3,4,5,6,7},yticklabels={{},{},{},$2$,{},$4$,{},$6$,{}}]\addplot[domain=-1.7:7.7]{4-2*x/3};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(6,0)(0,4)};\node[above right,font=\scriptsize] at (axis cs:0,4){$(0,4)$};\node[right,font=\scriptsize] at (axis cs:5.6,1.3){$(6,0)$};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y=2x-1$ using a table.}{
+\begin{array}{c|c}x&y\\\hline 0&-1\\1&1\\2&3\end{array} & $2(0)-1=-1$\newline $2(1)-1=1$\newline $2(2)-1=3$\\
+\text{} & Plot the points. Draw the line.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6cm,axis equal image,xmin=-4,xmax=4,ymin=-4,ymax=4,xtick={-3,-2,-1,0,1,2,3},xticklabels={{},$-2$,{},{},{},$2$,{}},ytick={-3,-2,-1,0,1,2,3},yticklabels={{},$-2$,{},{},{},$2$,{}}]\addplot[domain=-1.4:2.4]{2*x-1};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(0,-1)(1,1)(2,3)};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y=\dfrac{1}{2}x-2$ using a table.}{
+\begin{array}{c|c}x&y\\\hline 0&-2\\2&-1\\4&0\end{array} & Use even numbers for $x$, so that $y$ is a whole number.\\
+(4,0)\text{ and }(0,-2) & These are the intercepts.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6cm,axis equal image,xmin=-2,xmax=6,ymin=-4,ymax=4,xtick={-1,0,1,2,3,4,5},xticklabels={{},{},{},$2$,{},$4$,{}},ytick={-3,-2,-1,0,1,2,3},yticklabels={{},$-2$,{},{},{},$2$,{}}]\addplot[domain=-1.7:5.7]{x/2-2};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(0,-2)(2,-1)(4,0)};\end{axis}\end{tikzpicture}}
+\exfig{Graph $x-y=3$ using intercepts.}{
+x=3 & Put in $y=0$: $(3,0)$.\\
+-y=3, \; y=-3 & Put in $x=0$: $(0,-3)$.\\
+(3,0)\text{ and }(0,-3) & Plot both points. Draw the line.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6cm,axis equal image,xmin=-3,xmax=5,ymin=-5,ymax=3,xtick={-2,-1,0,1,2,3,4},xticklabels={$-2$,{},{},{},$2$,{},$4$},ytick={-4,-3,-2,-1,0,1,2},yticklabels={$-4$,{},$-2$,{},{},{},$2$}]\addplot[domain=-1.7:4.7]{x-3};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(3,0)(0,-3)};\end{axis}\end{tikzpicture}}
+
+\story{vol2/02-009}{Volume 2, entry 9}
+\begin{practice}
+\pr{Name the quadrant of $(-5,3)$.}{Quadrant II}
+\pr{Name the quadrant of $(6,-2)$.}{Quadrant IV}
+\pr{Name the quadrant or axis of $(0,-7)$.}{$y$-axis}
+\pr{Is $(-1,4)$ on $y=-3x+1$?}{yes}
+\pr{Is $(5,2)$ on $x-3y=1$?}{no}
+\pr{Find $y$ when $x=2$ in $y=-3x+5$.}{$y=-1$}
+\pr{The point $(a,4)$ is on $y=2x-6$. Find $a$.}{$a=5$}
+\pr{Find the intercepts of $x-2y=8$.}{$(8,0)$ and $(0,-4)$}
+\pr{Find the intercepts of $3x+4y=24$.}{$(8,0)$ and $(0,6)$}
+\pr{Find the intercepts of $y=-2x+10$.}{$(5,0)$ and $(0,10)$}
+\pr{Graph $x+y=5$ using intercepts.}{line through $(5,0)$ and $(0,5)$}
+\pr{Graph $3x-2y=6$ using intercepts.}{line through $(2,0)$ and $(0,-3)$}
+\pr{Graph $y=-x+3$ using $x=0,1,2$.}{line through $(0,3)$, $(1,2)$, $(2,1)$}
+\pr{Three points are collinear when they are on the same line. Show that $(1,2)$, $(3,6)$, and $(5,10)$ are all on $y=2x$.}{$2=2(1)$, $6=2(3)$, $10=2(5)$}
+\end{practice}

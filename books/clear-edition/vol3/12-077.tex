@@ -1,0 +1,173 @@
+\topic{77}{Inequalities in Two Triangles and Indirect Proof}
+
+\begin{definitions}
+\defn{Included angle}{The angle between two named sides. $\angle B$ is included between \ensuremath{\overline{AB}} and \ensuremath{\overline{BC}}.}{}
+\defn{Proof}{``A logical argument that uses established facts (axioms, definitions, previously proven theorems) to demonstrate the truth of a theorem.''}{Archimedes Standards}
+\defn{Indirect proof (proof by contradiction)}{A proof that assumes the opposite of the statement and shows that this is impossible.}{}
+\end{definitions}
+
+\key{Two triangles have two pairs of equal sides.\\
+\textbf{Hinge Theorem.} The larger included angle is opposite the longer third side. {\footnotesize\color{side}(Euclid, Book I, Prop.~24)}\\
+\textbf{Converse.} The longer third side is opposite the larger included angle. {\footnotesize\color{side}(Euclid, Book I, Prop.~25)}}
+
+\begin{center}
+\begin{tikzpicture}
+\draw[thick,navy] (0,0)--(2.71,1.9)--(4.64,0)--cycle;
+\draw[thick,navy] (5.7,0)--(6.56,3.2)--(10.34,0)--cycle;
+\draw[orange] (0,0)++(0:0.6) arc(0:35:0.6);
+\node[font=\scriptsize,anchor=197.5,inner sep=1.5pt] at (0,0) [shift={(17.5:0.6)}] {$35^\circ$};
+\draw[orange] (5.7,0)++(0:0.4) arc(0:75:0.4);
+\node[font=\scriptsize,anchor=217.5,inner sep=1.5pt] at (5.7,0) [shift={(37.5:0.4)}] {$75^\circ$};
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (1.36,0.95) {$5$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (2.32,0) {$7$};
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (6.13,1.6) {$5$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (8.02,0) {$7$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (3.68,0.95) {$\text{shorter}$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (8.45,1.6) {$\text{longer}$};
+\node[font=\footnotesize,anchor=20,inner sep=2.5pt] at (0,0) {$A$};
+\node[font=\footnotesize,anchor=258.26,inner sep=2.5pt] at (2.71,1.9) {$B$};
+\node[font=\footnotesize,anchor=163.85,inner sep=2.5pt] at (4.64,0) {$C$};
+\node[font=\footnotesize,anchor=20,inner sep=2.5pt] at (5.7,0) {$D$};
+\node[font=\footnotesize,anchor=294.55,inner sep=2.5pt] at (6.56,3.2) {$E$};
+\node[font=\footnotesize,anchor=159.19,inner sep=2.5pt] at (10.34,0) {$F$};
+\end{tikzpicture}
+\end{center}
+
+\skill{Hinge Theorem}
+\exfig{Two triangles each have sides 9 and 12. The included angles are $55^\circ$ and $70^\circ$. Which triangle has the longer third side?}{
+9=9,\quad 12=12 & Two pairs of equal sides\\
+70^\circ>55^\circ & Compare the included angles.\\
+\text{the triangle with }70^\circ & Hinge Theorem}{
+\begin{tikzpicture}
+\draw[thick,navy] (0,0)--(1,1.42)--(2.31,0)--cycle;
+\draw[thick,navy] (3.09,0)--(3.68,1.63)--(5.4,0)--cycle;
+\draw[orange] (0,0)++(0:0.3) arc(0:55:0.3);
+\node[font=\scriptsize,anchor=207.5,inner sep=1.5pt] at (0,0) [shift={(27.5:0.3)}] {$55^\circ$};
+\draw[orange] (3.09,0)++(0:0.3) arc(0:70:0.3);
+\node[font=\scriptsize,anchor=215,inner sep=1.5pt] at (3.09,0) [shift={(35:0.3)}] {$70^\circ$};
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (0.5,0.71) {$9$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (1.16,0) {$12$};
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (3.38,0.82) {$9$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (4.24,0) {$12$};
+\end{tikzpicture}}
+\ex{$AB=DE$, $BC=EF$, $m\angle B=72^\circ$, $m\angle E=80^\circ$. Compare $AC$ and $DF$.}{
+72^\circ<80^\circ\;\longrightarrow\;AC<DF & Smaller angle, shorter third side}
+\ex{Ana and Ben each walk 2 km, turn, and walk 1 km more. The angle at Ana's turn is $120^\circ$. The angle at Ben's turn is $100^\circ$. Who is farther from the start?}{
+2=2,\quad 1=1 & Two pairs of equal sides\\
+120^\circ>100^\circ\;\longrightarrow\;\text{Ana} & Larger angle, longer third side}
+\exfig{$AB=CB=8$, $m\angle ABD=40^\circ$, $m\angle CBD=35^\circ$. Compare $AD$ and $CD$.}{
+AB=CB=8 & First pair\\
+BD=BD & Second pair: shared side\\
+40^\circ>35^\circ & Included angles\\
+AD>CD & Hinge Theorem}{
+\begin{tikzpicture}
+\draw[thick,navy] (0,1.79)--(2.39,3.8)--(4.3,1.79)--cycle;
+\draw[thick,navy] (0,1.79)--(2.56,0)--(4.3,1.79)--cycle;
+\draw[orange] (0,1.79)++(0:0.55) arc(0:40:0.55);
+\node[font=\scriptsize,anchor=200,inner sep=1.5pt] at (0,1.79) [shift={(20:0.55)}] {$40^\circ$};
+\draw[orange] (0,1.79)++(-35:0.65) arc(-35:0:0.65);
+\node[font=\scriptsize,anchor=162.5,inner sep=1.5pt] at (0,1.79) [shift={(-17.5:0.65)}] {$35^\circ$};
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (1.2,2.8) {$8$};
+\node[font=\footnotesize,anchor=north east,inner sep=1.5pt] at (1.28,0.9) {$8$};
+\node[font=\footnotesize,anchor=0,inner sep=2.5pt] at (0,1.79) {$B$};
+\node[font=\footnotesize,anchor=180,inner sep=2.5pt] at (4.3,1.79) {$D$};
+\node[font=\footnotesize,anchor=263.03,inner sep=2.5pt] at (2.39,3.8) {$A$};
+\node[font=\footnotesize,anchor=102.93,inner sep=2.5pt] at (2.56,0) {$C$};
+\end{tikzpicture}}
+
+\skill{Converse of the Hinge Theorem}
+\ex{Two triangles have two pairs of equal sides. The third sides are 9 and 11. Which included angle is larger?}{
+11>9\;\longrightarrow\;\text{the angle opposite }11 & Longer third side, larger angle}
+\exfig{Compare $m\angle B$ and $m\angle E$.}{
+7=7,\quad 10=10 & Two pairs of equal sides\\
+12>9 & Compare the third sides.\\
+m\angle B>m\angle E & $\angle B$ is opposite 12. $\angle E$ is opposite 9.}{
+\begin{tikzpicture}
+\draw[thick,navy] (0.05,1.52)--(0,0)--(2.17,0)--cycle;
+\draw[thick,navy] (3.77,1.33)--(3.03,0)--(5.2,0)--cycle;
+\node[font=\footnotesize,anchor=east,inner sep=2.5pt] at (0.03,0.76) {$7$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (1.08,0) {$10$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (1.11,0.76) {$12$};
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (3.4,0.66) {$7$};
+\node[font=\footnotesize,anchor=north,inner sep=2.5pt] at (4.12,0) {$10$};
+\node[font=\footnotesize,anchor=south west,inner sep=1.5pt] at (4.49,0.66) {$9$};
+\node[font=\footnotesize,anchor=304.18,inner sep=2.5pt] at (0.05,1.52) {$A$};
+\node[font=\footnotesize,anchor=70,inner sep=2.5pt] at (0,0) {$B$};
+\node[font=\footnotesize,anchor=110,inner sep=2.5pt] at (2.17,0) {$C$};
+\node[font=\footnotesize,anchor=284.65,inner sep=2.5pt] at (3.77,1.33) {$D$};
+\node[font=\footnotesize,anchor=70,inner sep=2.5pt] at (3.03,0) {$E$};
+\node[font=\footnotesize,anchor=110,inner sep=2.5pt] at (5.2,0) {$F$};
+\end{tikzpicture}}
+\ex{One triangle has sides 6, 8, 11. Another has sides 6, 9, 12. A student uses the Converse to compare the angles opposite 11 and 12. What is wrong?}{
+6=6,\quad 8\neq9 & Only one pair of sides is equal.\\
+\text{It does not apply.} & You need two pairs of equal sides.}
+\ex{Two triangles have two pairs of equal sides. The included angles are $(3x+5)^\circ$ and $65^\circ$. The first triangle has the longer third side. Find the possible values of $x$.}{
+3x+5>65\;\longrightarrow\;x>20 & Longer third side, larger angle\\
+3x+5<180\;\longrightarrow\;x<\tfrac{175}{3} & An angle of a triangle is less than $180^\circ$.\\
+20<x<\tfrac{175}{3} & }
+\ex{Two triangles have two pairs of equal sides. The included angles are $(2x+15)^\circ$ and $55^\circ$. The first triangle has the longer third side. Find the possible values of $x$.}{
+2x+15>55\;\longrightarrow\;x>20 & \\
+2x+15<180\;\longrightarrow\;x<82.5 & \\
+20<x<82.5 & }
+
+\skill{Indirect proof}
+\key{\textbf{1.} Assume the opposite of what you want to prove. \textbf{2.} Reason until you reach something impossible. \textbf{3.} The assumption is false, so the statement is true.}
+\ex{Write the first step of an indirect proof of each statement.}{
+\text{Lines }m\text{ and }n\text{ are parallel.} & Assume $m$ and $n$ are not parallel.\\
+\sqrt2\text{ is not rational.} & Assume $\sqrt2$ is rational.\\
+\text{A triangle has at most one obtuse angle.} & Assume a triangle has two or more obtuse angles.}
+\ex{\textbf{Prove indirectly:} if $2x+1\neq9$, then $x\neq4$.}{
+\text{Assume }x=4. & Assume the opposite.\\
+2(4)+1=9 & But the problem says $2x+1\neq9$. Impossible.\\
+x\neq4 & The assumption is false.}
+\ex{\textbf{Prove indirectly:} a triangle cannot have two right angles.}{
+\textbf{Statement} & \textbf{Reason}\\
+1.\ m\angle A=90^\circ\text{ and }m\angle B=90^\circ & Assume the opposite.\\
+2.\ m\angle A+m\angle B+m\angle C=180^\circ & The angles of a triangle add to $180^\circ$.\\
+3.\ 180^\circ+m\angle C=180^\circ,\text{ so }m\angle C=0^\circ & Substitute. Subtract $180^\circ$.\\
+4.\ \text{Impossible} & An angle of a triangle is greater than $0^\circ$.\\
+5.\ \text{A triangle cannot have two right angles.} & The assumption is false.}
+\ex{\textbf{Prove indirectly:} a triangle has at most one obtuse angle.}{
+\textbf{Statement} & \textbf{Reason}\\
+1.\ m\angle A>90^\circ\text{ and }m\angle B>90^\circ & Assume two angles are obtuse.\\
+2.\ m\angle A+m\angle B>180^\circ & Add.\\
+3.\ m\angle A+m\angle B<180^\circ & The three angles add to $180^\circ$ and $m\angle C>0^\circ$.\\
+4.\ \text{Impossible} & Steps 2 and 3 cannot both be true.\\
+5.\ \text{A triangle has at most one obtuse angle.} & The assumption is false.}
+\ex{In $\triangle ABC$, $AB=7$ and $BC=9$. \textbf{Prove indirectly:} $m\angle A\neq m\angle C$.}{
+\textbf{Statement} & \textbf{Reason}\\
+1.\ m\angle A=m\angle C & Assume the opposite.\\
+2.\ BC=AB & Sides opposite equal angles are equal.\\
+3.\ 9=7 & Substitute. This is impossible.\\
+4.\ m\angle A\neq m\angle C & The assumption is false.}
+
+\story{vol3/12-077}{Volume 3, entry 77}
+\begin{practice}
+\pr{Two triangles each have sides 5 and 7. The included angles are $40^\circ$ and $60^\circ$. Which has the longer third side?}{the one with $60^\circ$}
+\pr{$AB=DE$, $AC=DF$, $m\angle A=100^\circ$, $m\angle D=85^\circ$. Compare $BC$ and $EF$.}{$BC>EF$}
+\pr{Compare $BC$ and $CD$.\par\smallskip{\centering
+\begin{tikzpicture}
+\draw[thick,navy] (0,1.78)--(2.08,2.98)--(3.6,1.78)--cycle;
+\draw[thick,navy] (0,1.78)--(1.61,0)--(3.6,1.78)--cycle;
+\draw[orange] (0,1.78)++(0:0.6) arc(0:30:0.6);
+\node[font=\scriptsize,anchor=195,inner sep=1.5pt] at (0,1.78) [shift={(15:0.6)}] {$30^\circ$};
+\draw[orange] (0,1.78)++(-48:0.5) arc(-48:0:0.5);
+\node[font=\scriptsize,anchor=156,inner sep=1.5pt] at (0,1.78) [shift={(-24:0.5)}] {$48^\circ$};
+\node[font=\footnotesize,anchor=south east,inner sep=1.5pt] at (1.04,2.38) {$6$};
+\node[font=\footnotesize,anchor=north east,inner sep=1.5pt] at (0.8,0.89) {$6$};
+\node[font=\footnotesize,anchor=0,inner sep=2.5pt] at (0,1.78) {$A$};
+\node[font=\footnotesize,anchor=180,inner sep=2.5pt] at (3.6,1.78) {$C$};
+\node[font=\footnotesize,anchor=256.94,inner sep=2.5pt] at (2.08,2.98) {$B$};
+\node[font=\footnotesize,anchor=83.79,inner sep=2.5pt] at (1.61,0) {$D$};
+\end{tikzpicture}\par}}{$BC<CD$}
+\pr{$PQ=ST$, $QR=TU$, $PR=14$, $SU=17$. Compare $m\angle Q$ and $m\angle T$.}{$m\angle Q<m\angle T$}
+\pr{Two triangles have two pairs of equal sides. The third sides are 20 and 16. Which included angle is larger?}{the one opposite 20}
+\pr{Two triangles have two pairs of equal sides. The included angles are $(4x)^\circ$ and $60^\circ$. The first has the longer third side. Find the possible values of $x$.}{$15<x<45$}
+\pr{Two triangles have two pairs of equal sides. The included angles are $(5x-10)^\circ$ and $80^\circ$. The first has the longer third side. Find the possible values of $x$.}{$18<x<38$}
+\pr{Two triangles have two pairs of equal sides and included angles $50^\circ$ and $75^\circ$. The third sides are $x+3$ (opposite $50^\circ$) and $2x-4$ (opposite $75^\circ$). Find the values of $x$ that the Hinge Theorem requires.}{$x>7$}
+\pr{First step of an indirect proof: ``$n^2$ is odd.''}{Assume $n^2$ is not odd (it is even).}
+\pr{First step of an indirect proof: ``A triangle has at most one right angle.''}{Assume a triangle has two or more right angles.}
+\pr{First step of an indirect proof: ``$x>5$.''}{Assume $x\le 5$.}
+\pr{Prove indirectly: if $3x+4\neq 19$, then $x\neq 5$.}{Assume $x=5$. Then $3(5)+4=19$. This contradicts $3x+4\ne19$. So $x\ne5$.}
+\pr{Prove indirectly: a triangle cannot have three angles that are each less than $60^\circ$.}{Assume all three are less than $60^\circ$. Then their sum is less than $180^\circ$. The sum is $180^\circ$, so this is impossible.}
+\end{practice}

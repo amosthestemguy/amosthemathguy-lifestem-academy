@@ -1,0 +1,93 @@
+T 9.5 | PV Diagrams and Cycles
+D PV diagram | A graph of pressure (up) against volume (across). Each point is one state of the gas.
+D Isotherm | A curve on which $T$ is constant: $PV$ is the same at each point.
+D Cycle | A set of processes that brings the gas back to its first state.
+D Heat engine | A machine that takes heat from a hot place, turns a part into work and gives the rest to a cold place.
+KEY The area under a path on a PV diagram is the size of the work. Moving right, the gas does work ($W<0$). Moving left, work is done on it ($W>0$). In a full cycle $\Delta U=0$, and the area \emph{inside} the loop is the net work.
+S Work from the diagram
+E Find the work done on the gas along the path from A to B.
+ k P=4.0\times10^5 [Pa],\ \Delta V=0.0030 [m^3] | Read both axes, with their powers of 10.
+ l |W|=\text{area under the path} | A rectangle down to $P=0$
+ n |W|=(4.0\times10^5)(0.0030)=1200 [J] |
+ n W=-1200 [J] | The path goes right: the gas expands and does work.
+ c "$W=-P\,\Delta V$ | It gives the same answer.
+ P \begin{tikzpicture}\begin{axis}[phy,xmin=0,xmax=5,ymin=0,ymax=5,xtick={0,1,...,5},ytick={0,1,...,5},xlabel={$V$ ($10^{-3}$ m$^3$)},ylabel={$P$ ($10^5$ Pa)}]\addplot[draw=none,fill=navy!14]coordinates{(1,0)(1,4)(4,4)(4,0)}\closedcycle;\addplot[navy,very thick,-Stealth]coordinates{(1,4)(4,4)};\node[above,font=\scriptsize]at(axis cs:1,4){A};\node[above,font=\scriptsize]at(axis cs:4.2,4){B};\end{axis}\end{tikzpicture}
+= 4e5*.003 = 1200
+E The gas goes from A to B along a slanted line. Find the work done on it.
+ l |W|=\tfrac12(P_A+P_B)\,\Delta V | The area of a trapezoid: mean pressure times $\Delta V$
+ n |W|=\tfrac12(4.0+2.0)(10^5)(0.0020)=600 [J] |
+ n W=-600 [J] | To the right again
+ P \begin{tikzpicture}\begin{axis}[phy,height=4cm,xmin=0,xmax=4,ymin=0,ymax=5,xtick={0,1,...,4},ytick={0,1,...,5},xlabel={$V$ ($10^{-3}$ m$^3$)},ylabel={$P$ ($10^5$ Pa)}]\addplot[draw=none,fill=navy!14]coordinates{(1,0)(1,4)(3,2)(3,0)}\closedcycle;\addplot[navy,very thick,-Stealth]coordinates{(1,4)(3,2)};\node[above,font=\scriptsize]at(axis cs:1,4){A};\node[right,font=\scriptsize]at(axis cs:3,2.1){B};\end{axis}\end{tikzpicture}
+= 3e5*.002 = 600
+S Compare states
+E In the last example, compare the temperatures at A and B.
+ l T=\frac{PV}{nR} | Compare the products $PV$.
+ n P_AV_A=(4.0)(1.0)=4.0,\quad P_BV_B=(2.0)(3.0)=6.0 | Same units for both
+ t B is hotter, 1.5 times as hot in kelvins. | Points farther from the two axes are hotter.
+= 6/4 = 1.5
+E Draw an isotherm through the point $(1,4)$. Which other points lie on it?
+ t All points with $PV=4$: $(2,2)$ and $(4,1)$ | It is a curve, not a line.
+ P \mg[height=4cm,xmin=0,xmax=5,ymin=0,ymax=5,xtick={0,1,...,5},ytick={0,1,...,5}]{$V$}{$P$}{\fn{.85:5}{4/x}\dt{(1,4)(2,2)(4,1)}\fn[dashed,orange]{1.7:5}{8/x}\node[font=\scriptsize]at(axis cs:3.9,2.8){hotter};}
+E From one point a gas expands to twice the volume, once isothermally and once adiabatically. Which curve is steeper?
+ t The adiabatic curve | No heat enters, so the gas cools and its pressure falls more.
+ t It lies below the isotherm. | So the gas does less work.
+ P \mg[height=4cm,xmin=0,xmax=5,ymin=0,ymax=5,xtick={1,2,4},ytick={0,1,...,5}]{$V$}{$P$}{\fn{1:4.6}{4/x}\fn[dashed,orange]{1:4.6}{4/x^1.667}\node[font=\scriptsize]at(axis cs:3.5,1.8){isothermal};\node[font=\scriptsize]at(axis cs:2,.65){adiabatic};}
+S Cycles
+E A gas goes around the cycle A, B, C, D and back to A. Find the net work done by the gas.
+ k \text{sides: }3.0\times10^5 [Pa]\text{ and }0.0020 [m^3] | From 1 to 4 and from 1 to 3
+ l \text{net work}=\text{area inside the loop} |
+ n (3.0\times10^5)(0.0020)=600 [J] | Clockwise: the gas does net work. It is an engine.
+ c "top path 800 J out, bottom path 200 J in | $800-200=600$ J. The sides add no work.
+ P \begin{tikzpicture}\begin{axis}[phy,xmin=0,xmax=4,ymin=0,ymax=5,xtick={0,1,...,4},ytick={0,1,...,5},xlabel={$V$ ($10^{-3}$ m$^3$)},ylabel={$P$ ($10^5$ Pa)}]\addplot[draw=none,fill=navy!14]coordinates{(1,1)(1,4)(3,4)(3,1)}\closedcycle;\draw[navy,very thick,-Stealth](axis cs:1,4)--(axis cs:3,4);\draw[navy,very thick,-Stealth](axis cs:3,4)--(axis cs:3,1);\draw[navy,very thick,-Stealth](axis cs:3,1)--(axis cs:1,1);\draw[navy,very thick,-Stealth](axis cs:1,1)--(axis cs:1,4);\node[left,font=\scriptsize]at(axis cs:1,4.2){A};\node[right,font=\scriptsize]at(axis cs:3,4.2){B};\node[right,font=\scriptsize]at(axis cs:3,.8){C};\node[left,font=\scriptsize]at(axis cs:1,.8){D};\end{axis}\end{tikzpicture}
+= 3e5*.002 = 600 ; 4e5*.002 = 800 ; 1e5*.002 = 200
+E In this cycle, how much net heat enters the gas?
+ l \Delta U=0=Q+W | Back at A, the temperature is the same as at the start.
+ n Q=-W=+600 [J] | Net heat in equals net work out.
+= 600 = 600
+E The engine runs this cycle 20 times each second. Find its power.
+ n P=(600)(20)=12\,000 [W] | Joules in one cycle times cycles in one second
+= 600*20 = #12000
+E An engine takes in 2000 [J] of heat in each cycle and gives off 1400 [J]. Find the work and the efficiency.
+ n 2000-1400=600 [J] | Energy is conserved.
+ n \text{efficiency}=\frac{600}{2000}=0.30 | 30\%
+= 2000-1400 = 600 ; 600/2000 = 0.30
+E (Exam style) A cycle runs \emph{counterclockwise}. What does the machine do?
+ t Net work is done on the gas. | More area on the way left than on the way right
+ t It moves heat from cold to hot. | This is a refrigerator.
+W Nagoya, Japan | automobile | A car engine takes in $6.0\times10^4$ J of heat each second and has an efficiency of 35\%. Find its power and the heat it gives off each second. | $P=0.35(6.0\times10^4)=2.1\times10^4$ W, or 21 kW. It gives off $3.9\times10^4$ J each second through the hot gases and the radiator.
+= .35*6e4 = 2.1e4 ; .65*6e4 = 3.9e4
+H James Watt and John Southern drew the first PV diagrams in the 1790s. A pencil joined to a steam engine drew pressure against piston position. Watt kept the method secret for years. | Engineers still use such diagrams to find waste in engines.
+Q A gas expands from 0.002 to 0.006 m$^3$ at $5.0\times10^5$ Pa. Find the area under the path. | 2000 J
+= 5e5*.004 = 2000
+Q Find $W$ on the gas in problem 1. | $-2000$ J
+= -2000 = -2000
+Q A path is a straight line from $(1,1)$ to $(3,5)$ in units of $10^{-3}$ m$^3$ and $10^5$ Pa. Find the work done by the gas. | 600 J
+= 3e5*.002 = 600
+Q Which end of the path in problem 3 is hotter, and how many times as hot? | the end at $(3,5)$; 15 times
+= 15 = 15
+Q A path goes straight up on a PV diagram. Find $W$. | 0
+Q A clockwise loop is a rectangle, $2.0\times10^5$ Pa by 0.0050 m$^3$. Find the net work done by the gas in one cycle. | 1000 J
+= 1000 = 1000
+Q Find $\Delta U$ for one full cycle. | 0
+Q A triangle loop has corners $(1,1)$, $(1,3)$ and $(4,1)$ in units of $10^{-3}$ m$^3$ and $10^5$ Pa. Find its area in joules. | 300 J
+= .5*2e5*.003 = 300
+Q An engine takes in 800 J and does 200 J of work. Find its efficiency and the heat it gives off. | 25\%; 600 J
+= 200/8 = 25 ; 800-200 = 600
+Q An engine with an efficiency of 40\% gives off 900 J. Find the heat taken in. | 1500 J
+= 900/.6 = 1500
+Q A gas goes from $(2,3)$ to $(6,1)$ in the same units as in problem 8. Compare the temperatures. | equal: $PV=6$ at both points
+= 6 = 6
+Q An isothermal path starts at $P=6.0\times10^5$ Pa and $V=0.010$ m$^3$. Find $P$ at 0.030 m$^3$. | $2.0\times10^5$ Pa
+= 6e5/3 = 2.0e5
+Q A gas goes from A to B on two paths. Path 1 lies above path 2. On which does the gas take in more heat? | Path 1: the same $\Delta U$, but the gas does more work.
+Q Does an isothermal squeeze take heat in or give heat off? | It gives heat off: $\Delta U=0$ and $W>0$, so $Q<0$.
+M On a PV diagram, the work is the area | under the path | above the path | between the path and the $P$-axis | of the whole graph |
+M Around one full cycle, which is zero? | $\Delta U$ | $Q$ | $W$ | both $Q$ and $W$ |
+M A clockwise cycle has an area of 400 J. The net heat that enters is | 400 J | $-400$ J | 0 J | 800 J |
+= 400 = 400
+M Two points on a PV diagram are $(1,6)$ and $(3,2)$. They have | the same temperature | the same pressure | the same volume | different temperatures |
+M A gas expands from the same state to the same final volume in three ways. The gas does the most work at | constant pressure | constant temperature | no heat flow | all three equally |
+M A path goes left on a PV diagram at constant pressure. For the gas, | $W>0$ and $T$ falls | $W>0$ and $T$ rises | $W<0$ and $T$ falls | $W=0$ and $T$ falls |
+M An engine takes in 500 J and gives off 350 J. Its efficiency is | 30\% | 70\% | 43\% | 15\% |
+= 150/5 = 30
+M A gas goes straight up on a PV diagram from $P$ to $3P$. Its internal energy | is 3 times as large | is the same | is $\frac13$ as large | is 9 times as large |

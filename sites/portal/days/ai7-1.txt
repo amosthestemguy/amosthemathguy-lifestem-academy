@@ -1,0 +1,467 @@
+# Grade 7 to 8 AI and You, Term 1: What AI is. Edit this file, then run: python3 lessons.py ai7-1
+# The meaning of each letter is in GUIDE.md.
+== 1.1 A machine that follows rules
+B Welcome to AI and You. You will learn how artificial intelligence works and how to use it wisely. You need paper and a pencil, and no computer.
+L What a computer does | A computer takes something in, follows rules, and gives something out. We call these the input, the rules and the output. A calculator takes in 6 × 7, follows its rules and gives out 42.
+L Rules must be exact | Tell a friend, “Put the book away,” and your friend knows what you mean. A computer needs every step: which book, which shelf, and what to do if it is full.
+L If and then | Many rules begin with “if”. A cash machine in Lagos or Chicago checks: if the secret number is right, open the account; if it is wrong, ask again.
+L A very old word | A list of exact steps is an algorithm. The word comes from the name of al-Khwarizmi, a scholar who worked in Baghdad about 1,200 years ago. His books taught people to solve number problems step by step. The word algebra comes from the title of one of them.
+L Where AI comes in | In an ordinary program, a person writes the rules. In much of today's AI, the computer works out its own rules from examples. That is the big idea of this term.
+W input = what goes in
+W output = what comes out
+W algorithm = a list of exact steps for doing a task
+W program = an algorithm written so that a computer can follow it
+D Write exact steps for filling a cup with water. Give them to someone at home, who must do only what the words say. Fix the steps until they work.
+C MacTutor, University of St Andrews: al-Khwarizmi | https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/
+== 1.2 A true story: the countess and the engine
+B In 1833 a girl of 17 went to a party in London. There she met Charles Babbage, a mathematician who wanted to build machines that could calculate.
+L Ada | She was Ada Byron, later Ada Lovelace. Her mother had made sure that she studied mathematics. Two weeks after the party, she and her mother went to see part of one of Babbage's machines. She was fascinated.
+L A greater engine | Babbage went on to plan the Analytical Engine. It would store numbers and work on them. Cards with holes would tell it what to do. Weaving looms already used cards like these to make patterns in cloth.
+L Her notes | In 1843 Ada published a translation of an article about the engine and added long notes of her own. One note showed, step by step, how the engine could work out a hard list of numbers. Many people call her the first programmer, though historians debate how much was Babbage's work. She also found a serious mistake that he had made.
+L What she saw | She saw that numbers can stand for other things. Such an engine might even compose music, if the rules of music could be written for it. She also warned people not to expect too much.
+E From Ada Lovelace's notes, 1843 | The Analytical Engine has no pretensions whatever to originate any thing. It can do whatever we know how to order it to perform.
+L The lesson | Babbage never finished the engine. Yet people still learn from Ada's notes. You can understand a machine without owning one.
+W loom = a machine for weaving cloth
+W pretensions = claims
+W originate = to begin something new
+Q What did Ada say the engine could do, and what did she say it could not do? | It could do what people know how to order it to do. It could not begin something new by itself.
+C MacTutor, University of St Andrews: Ada Lovelace | https://mathshistory.st-andrews.ac.uk/Biographies/Lovelace/
+C Computer History Museum: Ada Lovelace | https://www.computerhistory.org/babbage/adalovelace/
+C Project Gutenberg: Sketch of the Analytical Engine, with the notes | https://www.gutenberg.org/ebooks/75107
+== 1.3 Both sides: sort by rules
+B Are exact rules a strength or a weakness? Hear both sides. Then become the computer.
+L One side | Rules are fair and steady. A good program gives the same answer at night as in the morning. It does not get tired, and it has no favorite student.
+L The other side | Rules cannot see what the writer forgot. A rule says “Lock the gate at 8:00.” One night a child is still inside. A watchman would see the child. The rule does not.
+D Cut 5 slips of paper. Write 5, 2, 4, 1 and 3 on them, one on each. Lay them in a row in that order.
+D Now obey this algorithm. Look at the first two slips. If the left number is larger, swap them. Move one place right and do the same, until you reach the end of the row. That is one pass.
+D Start again from the left. Keep making passes until a whole pass has no swaps. Then stop. Count your swaps.
+L What to expect | After pass 1 the row is 2, 4, 1, 3, 5. After pass 2 it is 2, 1, 3, 4, 5. After pass 3 it is in order. Pass 4 has no swaps, so you stop. You made 7 swaps in all.
+Q What would happen if the rule had no words about when to stop? | A computer would keep making passes for ever. A person must think of the ending.
+Q Who is responsible if a rule treats someone badly? | The people who wrote it and the people who use it. A rule cannot be sorry or put things right. People can.
+== 1.4 Write and solve: be the program
+B First write a rule of your own. Then follow some rules by hand.
+T Choose a job at home, such as washing plates or feeding chickens. Write an algorithm for it in 6 to 10 steps. Use “if” at least twice. Then tell in three sentences what your rules do not cover, and what a kind person would do then.
+P A program doubles a number and then adds 5. The input is 9. What is the output? | 23 | 9 × 2 = 18, and 18 + 5 = 23 | 9*2+5
+P Now the program adds 5 first and then doubles. The input is 9. What is the output? | 28 | 9 + 5 = 14, and 14 × 2 = 28 | (9+5)*2
+P The rule is: if the number is more than 50, subtract 20; if not, add 10. The input is 50. What is the output? | 60 | 50 is not more than 50, so 50 + 10 = 60 | 50+10
+P Start with 3. Double it, and do this 4 times in all. What do you get? | 48 | 3, 6, 12, 24, 48 | 3*2**4
+P You sort 5 slips as on Day 3. Each pass has 4 comparisons. How many comparisons are in 4 passes? | 16 | 4 × 4 = 16 | 4*4
+P Start with 100. Keep subtracting 15 until the number is below 30. Then stop. What is the number? | 25 | 100, 85, 70, 55, 40, 25 | 100-5*15
+P A shop's program takes 5% off any order of ₦20,000 or more. Ibrahim orders goods for ₦24,000. What does he pay? | ₦22,800 | 24,000 × 0.05 = 1,200, and 24,000 − 1,200 = 22,800 | 24000*.95
+P A program multiplies by 4 and then subtracts 6. The output is 38. What was the input? | 11 | 38 + 6 = 44, and 44 ÷ 4 = 11 | (38+6)/4
+== 1.5 Quiz and review: week 1
+B Give the meaning of input, output, algorithm and program. Then take the quiz.
+Z What is an algorithm? | A list of exact steps | Any kind of computer | A mistake in a program | A very large number | People can follow algorithms too.
+Z Whose name gave us the word algorithm? | Al-Khwarizmi | Babbage | Lovelace | Byron | He worked in Baghdad about 1,200 years ago.
+Z You type a word and the screen shows its meaning. What is the output? | The meaning | The word you typed | The keyboard | The electricity | Output is what comes out.
+Z Which rule is exact enough for a computer? | Stop after 10 minutes | Stop when it feels right | Stop after a while | Stop when it is nearly done | Only one gives a number to check.
+Z What was meant to tell the Analytical Engine what to do? | Cards with holes | A keyboard | Spoken commands | Electric light | Looms used cards of this kind.
+Z What did Ada Lovelace say about the engine? | It does what we know how to order | It will soon think for itself | It can work without any instructions | It is only good for weaving cloth | She warned people not to expect too much.
+Z A program adds 4 and then multiplies by 3. The input is 5. What is the output? | 27 | 19 | 12 | 60 | 5 + 4 = 9, and 9 × 3 = 27.
+Z Why did you stop sorting the slips? | A pass had no swaps | You had made 10 passes | The slips ran out | You could see the row and guessed | The rule told you when to stop.
+Z What is a weakness of exact rules? | They miss what the writer forgot | They get tired at night | They change from day to day | They have favorites | A person can notice what a rule does not.
+Z Review: in much of today's AI, where do the rules come from? | From examples | From al-Khwarizmi's books | From the user's keyboard | From cards with holes | This idea returns in week 5.
+== 2.1 From one question to today
+B The name AI was first used in 1955. The question behind it is older: can a machine do what we do with our minds?
+L A machine on paper | In 1936 a young English mathematician, Alan Turing, described a very simple machine. It could read, write and move along a tape, one small step at a time. He proved that one machine of this kind, given the right instructions, could do the work of all the others. That is why one phone can be a clock, a map and a calculator.
+L A name | In 1955 John McCarthy and three others planned a summer study of what they called artificial intelligence. It met in 1956 at Dartmouth College in the United States. They hoped for quick success, but it took much longer. Remember this when you hear big promises.
+L Two roads | Some people wrote rules for the machine by hand. Others wanted machines to learn from examples. For many years the first road led. Since about 2012, learning from examples has done most of the famous work.
+G Some steps along the way | Year ; What happened | 1936 ; Turing describes his machine | 1950 ; Turing asks if machines can think | 1956 ; The summer meeting on AI | 1966 ; Eliza, an early talking program | 1997 ; A computer beats the world chess champion | 2012 ; A program that learned from examples wins a big picture contest | 2022 ; Millions begin to chat with language models
+W artificial = made by people
+W artificial intelligence = machines doing tasks that seem to need a mind; AI for short
+D Draw a timeline from 1930 to this year on a long strip of paper. Use 1 cm for 5 years. Mark each step in the table, and the year you were born.
+C Wikipedia: the Dartmouth workshop | https://en.wikipedia.org/wiki/Dartmouth_workshop
+== 2.2 A true story: Turing's question
+B In 1950 Alan Turing asked, “Can machines think?” The words were too vague to answer, so he changed the question into a test.
+L The code breaker | Turing was born in London in 1912. In World War II he worked at Bletchley Park, a secret place where people broke enemy codes. He and Gordon Welchman developed a machine to help. They built on earlier work by Polish mathematicians.
+L The game | His test was a kind of game. A judge sits alone and sends written questions to two rooms. A person answers from one room and a machine from the other. Can the judge tell which is which?
+L What it tests | The game tests whether a machine can talk like a person. It does not show whether the machine understands, or feels, or knows that it exists. Turing listed many objections to his idea and tried to answer them fairly.
+L Today | By 2026, some programs can chat so well that people are often fooled for a while. That does not mean that somebody is there.
+L The lesson | When a question is too vague, make it clearer. And listen to those who disagree with you.
+W objection = a reason against an idea
+W Turing test = the game in which a judge tries to tell a machine from a person by its written answers
+Q Your friend says, “This program passed the test, so it is alive.” What would you say? | The test only shows that its answers seem human. Seeming is not the same as being.
+C MacTutor, University of St Andrews: Alan Turing | https://mathshistory.st-andrews.ac.uk/Biographies/Turing/
+C Stanford Encyclopedia of Philosophy: the Turing test | https://plato.stanford.edu/entries/turing-test/
+== 2.3 Both sides: does it understand?
+B In 1966 Joseph Weizenbaum, a professor in the United States, showed a program called Eliza. It answered typed words like a patient listener. Today you will be Eliza.
+L What surprised him | Eliza only followed rules about words. Weizenbaum wrote that even his own secretary, who had watched him build it, asked him to leave the room so that she could talk to it alone. It troubled him that people trusted a simple program so much.
+D Sit back to back with a partner. You are the machine. Your partner says one sentence at a time. You may answer only with this rule sheet.
+D Rule 1: if you hear “I feel ___”, say “Why do you feel ___?” Rule 2: if you hear “my ___”, say “Tell me more about your ___.” Rule 3: if you hear any question, say “Why do you ask?” Rule 4: for anything else, say “Please go on.”
+D Do ten sentences and change places. Then talk: when did it feel like real listening? When did it break?
+L One side | Some people say that if a machine always gives good answers, we may as well say that it understands. We cannot look inside another person's mind either.
+L The other side | Others say that following rules about words is not the same as knowing what they mean. You could answer “Why do you feel sad?” without caring at all.
+L What we believe | "So God created man in his own image" (Genesis 1:27). A person can love, choose, pray and answer to God. A machine is made by people and has no soul.
+Q You are sad late at night and a program offers to listen. What is the better first step? | Tell a parent or another adult whom you trust. They know you, can come to you and can pray with you.
+C History.com: the first chatbot and its maker | https://www.history.com/articles/ai-first-chatbot-eliza-artificial-intelligence-precursor-llms
+C TechXplore: the search for the secretary in the story | https://techxplore.com/news/2024-03-mysterious-secretary-chatbot-history.html
+== 2.4 Write and recall: can machines think?
+B Write first. Then test your memory.
+T Write one page with the title “Can machines think?” Explain Turing's game. Give the best reason on each side. Then say what you believe, and why. Use your time as Eliza as evidence.
+F In what year did Turing describe his simple machine that reads and writes on a tape? | 1936 | It was a machine on paper
+F What is the last name of the man who called for a summer study of artificial intelligence? | McCarthy / John McCarthy | The meeting was in 1956
+F At which college was the summer meeting of 1956? Type the name of the college. | Dartmouth / Dartmouth College | It is in the United States
+F At what secret place did Turing help to break codes? Type its two-word name. | Bletchley Park | Thousands of people worked there
+F What was the name of the talking program of 1966? | Eliza | It followed simple rules about words
+F In Turing's game, who must decide which room holds the machine? | the judge / judge / a judge | The judge sees only written answers
+F Which game did a computer win against the world champion in 1997? | chess | The champion was Garry Kasparov
+F Complete the verse with one word: "So God created man in his own ___" | image | It is Genesis 1:27
+== 2.5 Quiz and review: week 2
+B Point to each step on your timeline and tell its story in one sentence. Then take the quiz.
+Z What did Turing's machine of 1936 use? | A tape | Cards from a loom | A television | A chess board | It was an idea on paper.
+Z When was the name “artificial intelligence” first used? | 1955 | 1843 | 1912 | 2012 | It was in the plan for the summer meeting of 1956.
+Z What does Turing's game test? | Whether answers seem human | Whether a machine has feelings | How fast a machine can add | Whether a machine is alive | Seeming is not being.
+Z What does the judge see in the game? | Written answers | Two faces | The rules inside the machine | A list of scores | The judge may not see who is answering.
+Z How did Eliza make its answers? | By rules about words | By understanding each person | By asking Weizenbaum | By searching the internet | You did the same with your rule sheet.
+Z What troubled Weizenbaum? | People trusted a simple program too much | The program was far too slow to be useful | Nobody wanted to try it | It would not answer questions | He knew how little was inside.
+Z Whose earlier work helped Turing and Welchman? | Polish mathematicians | Looms in France | The people who met at Dartmouth College | Ada Lovelace's mother | They had already worked on the codes.
+Z What has done most of the famous work in AI since about 2012? | Learning from examples | Rules that people wrote by hand | Machines with tapes | Programs like Eliza | It is the second road.
+Z How should a Christian think about a clever machine? | It is a tool, and people bear God's image | It has a soul if it talks well | It is worth more than a person who cannot talk | It must be feared and hidden | Our worth comes from God.
+Z Review: a program doubles a number and then subtracts 3. The input is 8. What is the output? | 13 | 10 | 16 | 19 | 8 × 2 = 16, and 16 − 3 = 13.
+== 3.1 Facts written down
+B Last week you met machines that learn from examples. Where do the examples come from? They come from data.
+L What data is | Data is facts that someone has recorded so that they can be used: numbers, words, pictures or sounds. “It was hot” is a memory. “34 degrees at noon on 3 March in Kano” is data.
+L Rows and columns | We often put data in a table. Each row is one thing. Each column is one question asked about every thing. Measure the height and color of 10 plants, and you have 10 rows and 2 columns of answers.
+L Labels | A label is the answer that we attach to an example. A photo of a leaf is data. “Sick” or “healthy” is its label. If the labels are wrong, the machine learns wrong things.
+L Four questions to ask | 1. Who collected it? 2. When? 3. Who or what is missing? 4. Did people agree to give it?
+L Old data | Nigeria's last national census was in 2006. It counted about 140 million people. As of 2026 there has been no newer one, so later numbers are estimates. "Be thou diligent to know the state of thy flocks, and look well to thy herds" (Proverbs 27:23). Good care begins with good facts.
+W data = facts recorded so that they can be used
+W label = the answer attached to an example
+W census = an official count of all the people in a country
+C United States Census Bureau | https://www.census.gov/about/history.html
+C Wikipedia: the census in Nigeria | https://en.wikipedia.org/wiki/Census_in_Nigeria
+== 3.2 A true story: the count that took eight years
+B Every ten years the United States counts its people. The count of 1880 took about eight years to finish. The country was growing fast. Would the next count ever be finished?
+L A ticket on a train | Herman Hollerith had worked for the census. On a train he saw the conductor punch holes in a ticket to show what the traveler looked like, so that no one else could use it. Hollerith thought: a hole can store a fact.
+L One card for each person | He planned a stiff card for each person. A hole in one place meant one thing, and a hole in another place meant something else. Metal pins came down on it. Where there was a hole, a pin went through and closed an electric circuit, a path for electricity, and a dial moved forward by one.
+L The contest | The Census Bureau held a contest with real records from St. Louis. To copy the facts, the two other methods needed about 144 and 100 hours. Hollerith's needed about 72. To prepare them for counting, the others needed about 44 and 55 hours. His needed five and a half.
+L The result | For 1890, about 60 million cards were punched. The country had nearly 63 million people. The machines could even count such things as married farmers over 40.
+L The lesson | Data must be put into a form that a machine can read. Each hole answered one clear question. The machine counted, but people still chose the questions.
+C United States Census Bureau: the Hollerith machine | https://www.census.gov/about/history/bureau-history/census-innovations/technology/hollerith-machine.html
+C Computer History Museum: punched cards and the census | https://www.computerhistory.org/revolution/punched-cards/2/2
+C MIT Technology Review: Punching In | https://www.technologyreview.com/2020/08/18/1006227/punching-in/amp/
+== 3.3 Both sides: make your own data cards
+B Is it good to collect data about people? Talk about it. Then make data cards of your own.
+L One side | Data helps people. A clinic that records which children have had a vaccine can find the ones who were missed.
+L The other side | Data can harm people. A list of who is sick or poor can be stolen, sold or used to shame them. Collect only what you need, and tell people why.
+D Collect 12 small objects from your home, such as a spoon, a key, a cup and a leaf. Choose nothing sharp. Make one paper card for each. Write the name on the back.
+D On the front draw 4 boxes in a row. They mean: 1. Is it metal? 2. Is it longer than your hand? 3. Can it hold water? 4. Is it old? Fill in a box for yes. Leave it empty for no.
+D Turn the cards face up and mix them. Without looking at the names, pull out every card that is metal and can hold water. Turn them over. Were you right?
+D Ask someone else to fill in new cards for the same objects without seeing yours. Compare the two sets.
+L What to expect | You will probably agree about metal. You may not agree about “old”. How old is old? Change it to a question that can be measured, such as “Has it been here for more than 5 years?”
+Q A free game asks for your name, birthday, school and photo. What do you do? | Stop, and show a parent. The game does not need these to work.
+== 3.4 Write and solve: reading a table
+B Good questions make good data. Write some, then work with numbers.
+T Plan a small survey that could help your family, church or school. Write its purpose in one sentence. Write 4 clear questions, each with a fixed set of answers. Say who will be asked, who might be missed, and how you will keep the answers private. Ask a parent before you use it.
+P A table has 18 rows and 5 columns of answers. No answer is missing. How many answers does it hold? | 90 | 18 × 5 = 90 | 18*5
+P In that table, 9 answers are missing. What percent of the 90 are missing? | 10% | 9 ÷ 90 = 0.10 | 9/90*100
+P Of 50 students asked, 32 have a radio at home. What percent is that? | 64% | 32 ÷ 50 = 0.64 | 32/50*100
+P A school has 400 students. You asked 50 of them. What percent of the school did you ask? | 12.5% | 50 ÷ 400 = 0.125 | 50/400*100
+P Two people label 80 leaf photos. They disagree on 12. On what percent do they agree? | 85% | 80 − 12 = 68, and 68 ÷ 80 = 0.85 | 68/80*100
+P In the census contest, one method took 100 hours to copy the facts and 55 hours to count them. Another took 72 and 5.5. How many hours less did the second method take in all? | 77.5 | 100 + 55 = 155, 72 + 5.5 = 77.5, and 155 − 77.5 = 77.5 | 155-77.5
+P A machine clerk counts 7,000 cards a day. How many days would it take one clerk to count 420,000 cards? | 60 | 420,000 ÷ 7,000 = 60 | 420000/7000
+P Chiamaka pays 6 helpers ₦3,500 each to record prices in the market, and spends ₦2,400 on paper. What does the survey cost? | ₦23,400 | 6 × 3,500 = 21,000, and 21,000 + 2,400 = 23,400 | 6*3500+2400
+== 3.5 Quiz and review: week 3
+B Say the four questions that we ask about any data. Then take the quiz.
+Z Which of these is data? | 31 degrees at noon on Tuesday | A hot feeling | A wish for rain | A guess you did not write down | It is recorded and exact.
+Z In a table of 30 students, what is one row? | One student | One question | One answer for all | One school | Each column is a question.
+Z A photo is marked “ripe”. What is the word “ripe”? | A label | A row | An algorithm | A census | It is the answer attached to the example.
+Z What gave Hollerith his idea? | Holes in a train ticket | A pattern on the leaf of a tree | Ada Lovelace's notes | A game of chess | A hole can store a fact.
+Z What happened when a pin passed through a hole? | It closed a circuit | It tore the card | It rang the conductor's bell | It printed a name | Then a dial moved by one.
+Z Which survey question is clearest? | How many brothers do you have? | Do you have a big family? | Is your family normal? | Are there lots of people at home? | It asks for one exact number.
+Z You ask 20 people at a bus stop how they travel. Who is most likely to be missing? | People who own cars | People who take the bus | People who are waiting | People who answered | Ask who is missing.
+Z Two people label 50 photos and disagree on 5. On what percent do they agree? | 90% | 45% | 95% | 10% | 45 ÷ 50 = 0.90.
+Z What is the best rule about data on people? | Collect only what you need | Collect all you can, just in case | Share it with friends | Keep it secret that you collect it | People should know what is collected and why.
+Z Review: what did Weizenbaum's program follow? | Rules about words | Its feelings | Data from a census | A judge in another room | Eliza did not understand.
+== 4.1 What comes next?
+B Say what comes next: red, blue, red, blue, red. People and machines both find patterns, in different ways.
+L God's world has patterns | After the flood God promised, "While the earth remaineth, seedtime and harvest, and cold and heat, and summer and winter, and day and night shall not cease" (Genesis 8:22). Farmers plant because they trust that pattern.
+L Sure patterns | In 5, 8, 11, 14 each number is 3 more than the last. If the rule holds, the next is 17. Patterns like this have an exact rule.
+L Likely patterns | Dark clouds often bring rain, but not every time. Most patterns that AI uses are of this kind.
+L False patterns | You wore a green shirt, and your team won. You wore it again, and they won again. The shirt did not do it. With enough facts, some will match by chance. Ask, “Is there a reason?” and “Does it work on new cases?”
+L What a machine does | A machine finds patterns by counting and comparing numbers, far more of them than you could. It does not ask why a pattern is there. You can.
+W pattern = something that repeats or changes in a regular way
+W predict = to say what will probably come next
+Q A rooster crows and then the sun rises. Does the rooster cause the sunrise? | No. Two things can go together without one causing the other.
+D Find one sure pattern, one likely pattern and one false pattern at home or in your street. Write them down for Day 4.
+== 4.2 A true story: the man who counted letters
+B About 1,150 years ago in Baghdad, a scholar found a way to read secret messages without the key. His method was to count.
+L A hard puzzle | Suppose that every letter in a message is changed for another one: A becomes J, B becomes W, and so on. There are far too many ways to try them all.
+L Al-Kindi | Abu Yusuf al-Kindi was born in about 801. He wrote about mathematics, medicine, music and many other things. He noticed that in any language some letters are used much more than others.
+L The method | Take a long page of ordinary writing in the same language. Count each letter and put the letters in order, from most common to least. Then count the signs in the secret message. The most common sign probably stands for the most common letter. In English that is usually E.
+L Lost and found | His book about this is the oldest known one of its kind. It was lost to scholars for centuries, and found again in Istanbul in the late 1900s.
+L The lesson | He did not guess the secret. He measured something that the secret could not hide. Programs that work with language today also use patterns in huge amounts of text.
+W key = here, the rule that turns a secret message back into plain words
+W frequency = how often something happens
+Q Why does the method work better on a long message than on a short one? | In a short message the count may be unusual by chance. A long one is closer to the normal pattern.
+Q Count the letters in “see the tree”. Which is the most common? | E. It comes 5 times out of 10 letters.
+C Simon Singh: Arab Code Breakers | https://simonsingh.net/media/articles/maths-and-science/arab-code-breakers
+C MacTutor, University of St Andrews: al-Kindi | https://mathshistory.st-andrews.ac.uk/Biographies/Al-Kindi/
+== 4.3 Both sides: break a secret message
+B Can we trust a pattern? Break a code with al-Kindi's method, and then decide.
+D Here is the message: NHHS WKH VHHGV VDIH. ZH QHHG WKHP ZKHQ WKH UDLQV EHJLQ.
+D Copy it on paper with space under each line. Count each letter. Which one is the most common?
+D Suppose that this letter stands for E. How many places along the alphabet was E moved? Try the same move on every letter. Move back that many places to read the message.
+L What to expect | H comes 13 times out of 43 letters, and no other letter comes more than 4 times. So H is probably E. H is 3 places after E. Move every letter back 3 places: N becomes K, and S becomes P.
+D Now write your own message of at least 12 words. Move each letter by a number from 1 to 9. Give it to someone to break.
+L One side | Patterns are useful. A pattern that has worked in a thousand cases is worth more than a guess.
+L The other side | A pattern can fail when things change. A quiet road becomes busy when a school opens beside it. A pattern can also be unfair to a person. “Boys from that street do badly” tells you nothing about the boy in front of you.
+Q When should you trust a pattern? | When there is a good reason for it, it has worked on new cases, and nothing important has changed.
+Q What does the message say? | Keep the seeds safe. We need them when the rains begin.
+N These codes are for games. They are far too weak for real secrets.
+== 4.4 Write and solve: find the rule
+B Write about a pattern that fooled someone. Then find some rules.
+T Write one page about your three patterns from Day 1. For the sure one, give the rule. For the likely one, say what could break it. For the false one, describe a fair test that would show the truth.
+P What is the next number? 7, 13, 19, 25 | 31 | Add 6 each time: 25 + 6 = 31 | 25+6
+P What is the next number? 80, 40, 20, 10 | 5 | Halve each time: 10 ÷ 2 = 5 | 10/2
+P What is the next number? 1, 4, 9, 16, 25 | 36 | These are 1 × 1, 2 × 2, 3 × 3 and so on, and 6 × 6 = 36 | 6*6
+P What is the next number? 3, 4, 6, 9, 13 | 18 | Add 1, 2, 3, 4 and then 5: 13 + 5 = 18 | 13+5
+P In 5, 9, 13, 17 the rule is “add 4”. What is the 10th number? | 41 | From the 1st to the 10th there are 9 steps: 9 × 4 = 36, and 5 + 36 = 41 | 5+9*4
+P In a message of 200 letters, one letter comes 26 times. What percent is that? | 13% | 26 ÷ 200 = 0.13 | 26/200*100
+P On 24 of the last 30 cloudy mornings it rained. If the pattern holds, on how many of the next 10 cloudy mornings would you expect rain? | 8 | 24 ÷ 30 = 0.80, and 10 × 0.80 = 8 | 24/30*10
+P Bola sold bean cakes for ₦4,000 on Monday, ₦4,600 on Tuesday and ₦5,200 on Wednesday. If the pattern holds, how much will she sell on Friday? | ₦6,400 | It grows by 600 a day: 5,200 + 600 + 600 = 6,400 | 5200+2*600
+== 4.5 Quiz and review: week 4
+B Tell someone how al-Kindi could read a message without the key. Then take the quiz.
+Z What is the next number? 4, 9, 14, 19 | 24 | 23 | 29 | 28 | Add 5 each time.
+Z Which is a likely pattern and not a sure one? | Dark clouds bring rain | An even number ends in 0, 2, 4, 6 or 8 | Doubling 6 gives 12 | Three sides make a triangle | Sometimes the clouds pass by.
+Z What did al-Kindi count? | Letters | Soldiers | Stars | Holes in cards | Some letters are used more than others.
+Z In a long English message in code, what does the most common sign probably stand for? | E | Z | Q | X | E is usually the most common letter.
+Z Why is a short message harder to break by counting? | Its counts may be unusual | It has no letters | It uses a different alphabet | It has no key | A long message is closer to normal.
+Z You wore a green shirt twice, and your team won twice. What is the best conclusion? | It may be chance | The shirt helps the team | The team needs the shirt | Green is a strong color | Ask for a reason and test new cases.
+Z What can a person do with a pattern that a machine does not? | Ask why it is there | Count it | Compare it with others | Use it to predict | The machine finds the pattern but does not know the reason.
+Z When may a good pattern fail? | When things change | When it has been tested | When it has a reason | When it is written down | A quiet road can become a busy one.
+Z In 10, 17, 24, 31, what is the 6th number? | 45 | 38 | 42 | 52 | 31 + 7 = 38, and 38 + 7 = 45.
+Z Review: who should answer when a survey asks “What do students here want?” | Students of every kind | The football team | The ten best readers | People who left school long ago | Ask who is missing.
+== 5.1 Show it, do not tell it
+B How did you learn what a mango is? No one gave you a list of rules. You saw mangoes, tasted them and heard the name. Many AI systems also learn from examples.
+L When rules are too hard | Try to write exact rules for “This is a photo of a goat.” Four legs? A table has four legs. Horns? Some goats have none. The list never ends. It is easier to show many photos with the label “goat” or “not a goat”.
+L Training | The machine begins with numbers inside it that mean nothing. It looks at an example and makes a guess. If the guess is wrong, the numbers are changed a little, so that the next guess will be better. This happens again and again, often millions of times. We call it training. What comes out at the end is a model.
+L Testing | How do we know that it learned? We give it new examples that it has never seen. This is the test. A student who learned only last year's answers may fail this year's paper. So may a machine.
+L It learns what we show it | Suppose that all the goat photos were taken on grass, and all the others on sand. The machine may learn “grass” and not “goat”. The data teaches things that we did not mean to teach.
+W training = changing the numbers in a machine, example by example, so that its guesses improve
+W model = here, what the machine has after training, used to make new guesses
+W test = here, a check with examples that the machine has not seen
+Q Why must the test use new examples? | If the examples are old ones, the machine may only remember them. New ones show whether it learned.
+D Teach someone a made-up word, such as “blick”, with 6 examples and no explanation. Use it for things that are round and red, for example. Count how many examples they need.
+== 5.2 A true story: the machine that learned checkers
+B Arthur Samuel, an engineer from Kansas, asked a strange question. Could a machine learn to play a game better than the man who programmed it?
+L Why checkers? | Samuel was born in 1901. He chose checkers, also called draughts, because the rules are simple but good play is hard. It is also easy to see whether the machine is getting better: it wins more.
+L How it learned | The program looked some moves ahead and gave each position a score. The score depended on things such as how many pieces each side had. After many games it changed the weight that it gave to each of these things. It learned from books of good games. It also played thousands of games against itself.
+L A new name | In 1956 the program was shown on television. In 1959 Samuel wrote a famous paper about it. He is known for giving us the name machine learning.
+L The match | In 1962 the program won a game against Robert Nealey, a strong player. Later it lost games to other players, and some said that Nealey had been praised too highly.
+L The lesson | Samuel worked on his program for many years, one small improvement after another. The machine learned in the same way: try, check, change, try again. That is deliberate practice, and you can use it too.
+W machine learning = making a machine improve from examples or practice, in place of writing every rule by hand
+W weight = here, how much something counts in the score
+Q Was it honest to say only, “The computer beat a champion”? What was left out? | It later lost to others, and people disagreed about how strong Nealey was. A good report tells the whole story.
+C IEEE Computer Society, Computer Pioneers: Arthur Samuel | https://history.computer.org/pioneers/samuel.html
+C IBM: the games that helped AI evolve | https://www.ibm.com/history/early-games
+== 5.3 Both sides: grow a decision tree
+B Today you are the learning machine. You will look at 8 mangoes, find a rule, and test it.
+G Training mangoes (invented for practice) | Mango ; Color ; Feel ; Sweet? | 1 ; Yellow ; Soft ; Yes | 2 ; Yellow ; Soft ; Yes | 3 ; Yellow ; Hard ; No | 4 ; Green ; Hard ; No | 5 ; Green ; Hard ; No | 6 ; Yellow ; Soft ; Yes | 7 ; Green ; Hard ; No | 8 ; Yellow ; Hard ; No
+D Copy the table on slips, one for each mango. Sort them with the question “Is it yellow?” How many does the rule “yellow means sweet” get right?
+D Mix them, and sort with “Is it soft?” How many does “soft means sweet” get right? Keep the better question. Draw it as a tree: the question on top, a branch for yes, a branch for no, and the answer at the end of each branch.
+D Test your tree on four new mangoes. 9 is yellow, soft and sweet. 10 is green, soft and sweet. 11 is green, hard and not sweet. 12 is brown, soft and not sweet.
+L What to expect | “Yellow” gets 6 of the 8 right. “Soft” gets all 8. On the new mangoes “soft” gets 3 of 4. Mango 12 was spoiled, and there was no spoiled mango in the training set. Add a second question under “soft”: “Is it brown?” Now the tree gets all 12 right. But you have used all 12 to build it, so a fair test needs new mangoes.
+L One side | Some say that a machine learns much as we do. It sees examples, makes mistakes and improves.
+L The other side | Others say that the word “learn” hides a great difference. The machine sorts by color and feel, but it has never tasted a mango. It does not want to know anything. You can wonder, enjoy, and give thanks.
+Q Your tree was perfect on the 8 training mangoes. Why was that not enough? | New cases can be different from the examples. Only a test on new ones shows how good the rule is.
+== 5.4 Write and solve: how good is the model?
+B People often report one number for a model: its accuracy. That is the percent it gets right. Learn to look behind the number.
+T Write one page of advice to someone who is collecting photos to teach a machine the difference between ripe and unripe tomatoes. Which photos are needed? What could be forgotten? Who should make the labels? How should the model be tested?
+P A model is right on 34 of 40 new examples. What is its accuracy? | 85% | 34 ÷ 40 = 0.85 | 34/40*100
+P A model has an accuracy of 95% on 200 photos. How many does it get wrong? | 10 | 200 × 0.05 = 10 | 200*.05
+P You have 60 labeled photos. You keep 25% for the test. How many are left for training? | 45 | 60 × 0.25 = 15, and 60 − 15 = 45 | 60*.75
+P Model A gets 99% on its training photos and 70% on new photos. Model B gets 88% on both. How many more of 100 new photos should B get right? | 18 | 88 − 70 = 18 | 88-70
+P In 100 leaves, 5 are sick. A lazy model always says “healthy”. What is its accuracy? | 95% | It is right on the 95 healthy leaves: 95 ÷ 100 = 0.95 | 95
+P How many of the 5 sick leaves does that lazy model find? | 0 | It never says “sick” | 0
+P A model checks 1,000 fruits a day with an accuracy of 98%. How many mistakes would you expect in 5 days? | 100 | 1,000 × 0.02 = 20, and 20 × 5 = 100 | 1000*.02*5
+P Each wrong call costs Musa ₦150. The model makes 20 mistakes a day. What do 6 days of mistakes cost him? | ₦18,000 | 20 × 150 = 3,000, and 3,000 × 6 = 18,000 | 20*150*6
+== 5.5 Quiz and review: week 5
+B Draw your mango tree from memory. Then take the quiz.
+Z Why do we teach a machine “goat” with examples? | Exact rules are too hard to write | Machines cannot use rules | Goats have no pattern | It needs no data | The list of rules would never end.
+Z What happens in training after a wrong guess? | The numbers change a little | The machine is switched off | A person writes a new rule | The example is thrown away | Many small changes make a model.
+Z Why do we test with new examples? | To see if it really learned | To give it a little more training | To make the score higher | To save time | Old examples may only be remembered.
+Z All the goat photos showed grass. What may the model learn by mistake? | Grass | Horns | Milk | Sand | The data teaches things we did not mean.
+Z What did Arthur Samuel teach a computer to play? | Checkers | Chess | Football | The piano | Another name is draughts.
+Z How did Samuel's program get much of its practice? | It played against itself | It watched games on television | It asked Robert Nealey | It read letters in code | It played thousands of games.
+Z A model gets 27 of 30 right. What is its accuracy? | 90% | 27% | 97% | 81% | 27 ÷ 30 = 0.90.
+Z Why did the rule “soft means sweet” fail on mango 12? | No spoiled mango was in the training set | Mango 12 was hard | The rule had too many questions | The tree was drawn badly | New cases can be different.
+Z Of 100 leaves, 3 are sick. A model always says “healthy”. What is true? | Its accuracy is 97%, but it is useless | Its accuracy is 3% | It found all the sick leaves | It was tested too often | One number can hide a lot.
+Z Review: what is a label? | The answer attached to an example | A row of a table | A guess that is made by a machine | The name of a program | People usually make the labels.
+== 6.1 One word at a time
+B Finish this: “Thank you very ___.” You thought “much”. A language model does something like this, on a huge scale.
+L The one job | A language model is given some text. It works out which piece is likely to come next. It adds that piece and does the same again, until the answer is done. The pieces are called tokens. A token may be a whole word, part of a word or a mark such as a comma.
+L How it was trained | In training, the model takes in huge amounts of text from web pages, books and other writing. The next token is hidden, and the model guesses it. When the guess is poor, the numbers inside change a little. In the end it has caught patterns of grammar, facts, stories and even some reasoning. Then people train it further to be helpful.
+L What it can do | As of 2026, such models can explain, translate, summarize, write computer code and hold a conversation. Many tools also let them search the web or use a calculator.
+L Why it makes mistakes | The model is built to give a likely next token. Likely and true are often the same, but not always. If it has no good pattern to follow, it may still write something smooth and false. Its text may be old, or wrong, or thin on your town and your language.
+L What it is | It was trained on words about rain, and it has never been wet. It can write “I am sorry”, but it has not sinned and cannot repent. A person speaks because there is something to say. "Prove all things; hold fast that which is good" (1 Thessalonians 5:21).
+W language model = a program trained to predict the next piece of text
+W token = a small piece of text: a word, part of a word or a mark
+W prompt = the text that you give to a model
+Q A model names a book that does not exist. Did it lie? | Lying means trying to deceive. It wrote what seemed likely. But the answer is still false, so you must check it.
+== 6.2 A true story: 20,000 letters by hand
+B In January 1913 a Russian mathematician gave a talk about a famous poem. He had counted its letters.
+L The man | Andrey Markov was a professor in St. Petersburg, known for strong opinions and careful proofs. He was studying chains of events in which each step depends on the one before.
+L The poem | He took Eugene Onegin, a story in verse by Alexander Pushkin that Russians love. He copied the first 20,000 letters, without spaces or commas. He marked each letter as a vowel or a consonant and counted them by hand: 8,638 vowels and 11,362 consonants.
+L The pairs | Then he looked at neighbors. About 43 letters in every 100 were vowels. But right after a vowel, only about 13 in every 100 were vowels. So one letter tells you something about the next. The letters were linked, like a chain.
+L Shannon's page | In 1948 an American, Claude Shannon, used chains to make text. He opened a book, wrote down a word, turned to another page, looked for the same word and wrote down the word that followed it. Then he did the same with the new word. The result sounded a little like English, and it meant nothing.
+L The lesson | A language model of today is far larger, and it looks back over many pages in place of one word. But the question is the same: what is likely to come next?
+W vowel = a sound or letter such as a, e, i, o, u
+W consonant = a letter that is not a vowel
+W Markov chain = a chain of steps in which the next step depends on where you are now
+Q Shannon's text sounded like English. Why did it make no sense? | Each word fitted the one before it, but nobody had a thought to share.
+C Hayes, First Links in the Markov Chain, on the Middlebury College site | https://f24.middlebury.edu/MATH0315A/Markov.pdf
+C Claude Shannon, A Mathematical Theory of Communication, 1948 | https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf
+== 6.3 Both sides: the next-word game
+B Build a tiny language model from one Psalm. Its training text is Psalm 150.
+E Psalm 150 | Praise ye the LORD. Praise God in his sanctuary: praise him in the firmament of his power. | Praise him for his mighty acts: praise him according to his excellent greatness. | Praise him with the sound of the trumpet: praise him with the psaltery and harp. | Praise him with the timbrel and dance: praise him with stringed instruments and organs. | Praise him upon the loud cymbals: praise him upon the high sounding cymbals. | Let every thing that hath breath praise the LORD. Praise ye the LORD.
+D Find every “praise”. Write down the word after it and make tally marks. Do the same for “him”, “with” and “the”. This is your model.
+D Now let the model write. Start with “praise”. Take the most common next word. Look that word up and do the same again. Stop when you reach “LORD”.
+L What to expect | After “praise” comes “him” 9 times out of 13. After “him” comes “with” 4 times out of 9. After “with” comes “the” 3 times out of 4. After “the” comes “LORD” 3 times out of 10. So the model writes: “praise him with the LORD”.
+L Look closely | The line sounds like the Psalm, but the Psalm does not say it. Each step was likely, and the whole is still wrong. This is how a smooth mistake is born.
+L One side | These tools help many people. A student with few books can ask a question at any hour.
+L The other side | A smooth answer can stop us from checking, and even from thinking. The model does not answer for its words. You answer for yours.
+Q A friend shares a Bible verse from an AI tool. What do you do before you repeat it? | Open a Bible and read the verse in its place.
+W psaltery = an old instrument with strings
+W timbrel = a small hand drum like a tambourine
+W firmament = the sky
+C Project Gutenberg: the King James Bible | https://www.gutenberg.org/ebooks/10
+== 6.4 Write and solve: numbers in the chain
+B Explain it once in your own words. Then use your counts from the Psalm.
+T A grandparent asks, “How does that talking computer work?” Write one page in answer. Use the word “token”. Use your Psalm game as the example. Say one thing it does well, one reason it makes mistakes, and one thing that a person has and it does not.
+P After “with”, the word “the” comes 3 times and “stringed” once. What percent of the time does “the” come next? | 75% | 3 ÷ 4 = 0.75 | 3/4*100
+P After “the”, the word “LORD” comes 3 times out of 10. In how many of the 10 cases does another word come? | 7 | 10 − 3 = 7 | 10-3
+P After “the”, what percent of the time does “LORD” come next? | 30% | 3 ÷ 10 = 0.30 | 3/10*100
+P Markov counted 8,638 vowels in 20,000 letters. How many were consonants? | 11362 | 20,000 − 8,638 = 11,362 | 20000-8638
+P A tool cuts a text of 600 words into 800 tokens. How many tokens does it make from 1,500 words of the same kind? | 2000 | 800 ÷ 600 = 1.3333, or 4 tokens for 3 words, and 1,500 ÷ 3 × 4 = 2,000 | 1500/3*4
+P A model writes 40 tokens each second. How many seconds does it need for 1,000 tokens? | 25 | 1,000 ÷ 40 = 25 | 1000/40
+P You check 20 facts in an answer from an AI tool. 17 are true. What percent are false? | 15% | 20 − 17 = 3, and 3 ÷ 20 = 0.15 | 3/20*100
+P A phone plan costs ₦1,500 for a week. Amaka's family uses AI for one third of its data. What does that third cost in 4 weeks? | ₦2,000 | 1,500 ÷ 3 = 500, and 500 × 4 = 2,000 | 1500/3*4
+== 6.5 Quiz and review: week 6
+B Play the next-word game once more, with a new start word. Then take the quiz.
+Z What is the basic job of a language model? | To predict the next token | To store a copy of every web page | To find out what is true | To feel what you feel | It does this again and again.
+Z What is a token? | A small piece of text | A secret password | A kind of robot | A wrong answer | It may be a word or part of a word.
+Z Why can a language model write something false? | Likely words are not always true words | It enjoys fooling people | It cannot use grammar | It has never seen text | It follows patterns.
+Z What did Markov count? | Vowels and consonants | Rhymes at the ends of lines | Words with E | Readers of the poem | He used the first 20,000 letters.
+Z What did his pairs show? | One letter tells you about the next | All letters are equally common | Vowels always come in pairs | The poem was in code | The letters were linked like a chain.
+Z How did Shannon choose each new word? | He found what followed the last one in a book | He asked a friend | He chose the longest word | He used the first word on each page | It was a chain.
+Z In your model, “praise” is followed by “him” 9 times out of 13. What does the model write after “praise”? | him | ye | God | the | It takes the most common word.
+Z “Praise him with the LORD” came from the Psalm game. What does it show? | Smooth text may not be in the source | The Psalm has a mistake | The counting was wrong | Models never make sense | Each step was likely, but the whole was new.
+Z An AI tool gives you a date for your history report. What is the best next step? | Check it in a trusted source | Ask the tool if it is sure | Use it, since it sounds right | Leave the date out | The tool may repeat its mistake.
+Z Review: a model saw no spoiled mangoes in training. What is likely? | It will judge spoiled ones badly | It will refuse to answer | It will taste them | It will learn them by itself | It learns what we show it.
+== 7.1 Pictures and sounds are numbers
+B A computer works with numbers. So how can it show your face or play a song? People found ways to turn light and sound into numbers.
+L Pixels | A picture on a screen is a grid of tiny squares called pixels. In a black and white picture, each pixel can be one number: 0 for white and 1 for black.
+L Color | A color pixel usually has three numbers, for red, green and blue light. Each goes from 0 to 255. A bright red is 255, 0, 0. White is 255, 255, 255.
+L Sound | Sound is air that shakes. A microphone measures the shaking many times each second and writes a number each time. Music on a CD uses 44,100 numbers a second for each ear.
+L Learning to see and hear | Once pictures and sounds are numbers, a machine can look for patterns in them. It can learn which patterns go with the label “cat”, or which sounds go with the word “water”.
+L Making new ones | As of 2026, AI tools can also make pictures, voices and videos. Many picture tools start with a grid of random dots. They change the dots step by step until the grid fits the words you typed. The person in the picture may never have lived.
+W pixel = one small square of a picture on a screen
+D In Yoruba the height of the voice can change the word: ọkọ is a husband, ọkọ́ is a hoe and ọkọ̀ is a vehicle. Ask a Yoruba speaker to say all three, or say “Yes” in English as an answer, a question and a complaint. What must a machine listen for?
+== 7.2 A true story: the baby in the machine
+B In 1957 very few people had seen a computer. Russell Kirsch worked with one in Washington, D.C. He asked what would happen if computers could look at pictures.
+L The machine | The computer was called SEAC, and it belonged to the National Bureau of Standards. Kirsch and his team built a scanner for it. A photo was fixed to a drum. As the drum turned, a light sensor measured one small spot after another.
+L The photo | The picture was of his son Walden, who was three months old. It was 5 cm by 5 cm. The scan had 176 pixels on each side. Each pixel in one scan was only black or white. By putting several scans together, the team could also show some gray.
+L What grew from it | It was the first digital picture made with a scanner. Pictures from space and the camera in a phone use the same basic idea.
+L He kept improving | Square pixels make slanted lines look like stairs. In his later years Kirsch worked on pixels with other shapes. He died in 2020 at the age of 91.
+L The lesson | He used what he had: one photo of someone he loved, and one good question. Do not wait for perfect tools.
+W digital = stored as numbers
+W sensor = a part that measures something, such as light
+X How many pixels were in the scan? | The grid has 176 rows of 176 pixels | 176 × 176 | 30,976 pixels
+C National Institute of Standards and Technology: the first digital image | https://www.nist.gov/mathematics-statistics/first-digital-image
+C Wikipedia: Russell Kirsch | https://en.wikipedia.org/wiki/Russell_A._Kirsch
+== 7.3 Both sides: draw by numbers
+B Send a picture to someone with numbers alone. Then talk about pictures that are not what they seem.
+D Draw a grid of 8 by 8 squares. Do not show it to your partner, who draws an empty grid of the same size.
+D Read out these rows. 1 means fill the square. 0 means leave it empty. Row 1: 0 0 0 1 1 0 0 0. Row 2: 0 0 1 1 1 1 0 0. Row 3: 0 1 1 1 1 1 1 0. Row 4: 1 1 1 1 1 1 1 1.
+D Row 5: 0 1 1 1 1 1 1 0. Rows 6, 7 and 8 are all the same: 0 1 1 0 0 1 1 0. What is the picture?
+D Make your own picture on an 8 by 8 grid and send it by voice. Then draw the same thing on a grid of 4 by 4. What was lost?
+L What to expect | The picture is a house with a door. If one number was heard wrong, one square is wrong, and you can still see the house. On the 4 by 4 grid the door may vanish.
+L One side | It is good that machines can work with pictures and sound. They can read a page aloud for a blind person, or write down what a pastor says for someone who cannot hear.
+L The other side | If a picture is numbers, the numbers can be changed. A false photo or a copied voice can hurt a real person. "Thou shalt not bear false witness against thy neighbour" (Exodus 20:16) covers pictures too.
+Q A voice message sounds like your uncle and asks for money at once. What can your family do? | Do not send anything. Tell a parent, who can call the uncle on the number they already have. Agree on a family code word now.
+N Please help your student choose the family code word. Do not write it in a message or online.
+== 7.4 Write and solve: count the pixels
+B Write about truth in pictures. Then count.
+T Write one page with the title “Seeing is not always believing”. Explain how a picture becomes numbers. Tell how this helps people and how it can be misused. End with three questions that you will ask before you share a surprising picture.
+P How many pixels are in a grid of 8 rows and 8 columns? | 64 | 8 × 8 = 64 | 8*8
+P In the house of Day 3, the rows have 2, 4, 6, 8, 6, 4, 4 and 4 filled squares. How many are filled in all? | 38 | 2 + 4 + 6 + 8 + 6 + 4 + 4 + 4 = 38 | 2+4+6+8+6+4*3
+P How many squares of the house grid are empty? | 26 | 64 − 38 = 26 | 64-38
+P You double the grid to 16 rows and 16 columns. How many times as many pixels does it have as the 8 by 8 grid? | 4 | 16 × 16 = 256, and 256 ÷ 64 = 4 | 16*16/64
+P A color picture has 50 rows of 60 pixels, with 3 numbers for each pixel. How many numbers is that? | 9000 | 50 × 60 = 3,000, and 3,000 × 3 = 9,000 | 50*60*3
+P A microphone writes 8,000 numbers each second. How many does it write in 15 seconds? | 120000 | 8,000 × 15 = 120,000 | 8000*15
+P A video shows 30 pictures each second. How many pictures are in 2 minutes? | 3600 | 2 × 60 = 120 seconds, and 120 × 30 = 3,600 | 2*60*30
+P Tunde prints school photos at ₦250 each. He prints 48, but 6 come out spoiled and he cannot sell them. He sells the rest at ₦400 each. What is his profit? | ₦4,800 | 48 × 250 = 12,000, 42 × 400 = 16,800, and 16,800 − 12,000 = 4,800 | 42*400-48*250
+== 7.5 Quiz and review: week 7
+B Hang your best pixel picture on the wall. Then take the quiz.
+Z What is a pixel? | One small square of a picture | A tool for cleaning screens | A sound in a song | A kind of camera | A screen picture is a grid of them.
+Z Which three colors of light does a color pixel usually use? | Red, green and blue | Red, yellow and blue | Black, white and gray | Orange, green and purple | Each has a number from 0 to 255.
+Z How does a microphone help a computer to store sound? | It measures the shaking of the air | It takes a picture of the singer | It writes down the words | It makes the song louder | It does this many times each second.
+Z Who was in Kirsch's famous picture? | His baby son | The president | A farmer | Alan Turing | Walden was three months old.
+Z A grid has 20 rows of 30 pixels. How many pixels is that? | 600 | 50 | 100 | 6,000 | 20 × 30 = 600.
+Z You draw a picture again on a grid with fewer squares. What happens? | Small details are lost | It becomes clearer | Colors are added | Nothing changes | The door of the house may vanish.
+Z How do many AI picture tools begin, as of 2026? | With random dots | With a pencil drawing | With a photo of the user | With a blank page and a brush | The dots change step by step.
+Z A shocking photo of a classmate is going around. What is the best step? | Do not share it, and tell an adult | Share it and ask if it is true | Change it to make it funnier | Send it only to close friends | It may be false, and it can hurt either way.
+Z What does Exodus 20:16 teach us about pictures? | Do not deceive with them | Never take any | Only paint them by hand | Always make them brighter | A picture can bear false witness.
+Z Review: what is a prompt? | The text you give to a model | The answer that a model gives | A wrong answer | A piece of a picture | A clearer prompt often helps.
+== 8.1 AI around us, and the whole term
+B AI is at work in many places. Now you can ask how.
+L You may already meet it | A map picks the quickest road. A mail program puts junk letters aside. A phone changes speech into text. A shop suggests another thing to buy. Weather offices use computer models. In February 2025 the European weather center began daily use of one that learned from old weather records.
+L In the field | Cassava feeds many families in Africa. In a study published in 2020, a phone app looked at cassava leaves and named the disease or pest. It was right about 65% of the time. Trained researchers did better, at about 86%. Farmers in the study were right less often than the app. The tool can help, and an expert is still worth asking.
+L Not everything is AI | A light switch is not AI. Nor is a simple alarm clock. Some early AI, such as Eliza, ran on rules that people wrote. Today the word usually means a machine that learned from data. So ask, “Did it learn, or does it follow rules that a person wrote?”
+L Whose words? | English has far more text online than Hausa, Igbo or Yoruba. A study first published in 2023 and updated in 2025 found that language models did better in English than in African languages on most tasks. This can improve when people make good data in their own languages.
+G The term in eight lines | Week ; Big idea ; Person | 1 ; Machines follow exact rules ; Lovelace | 2 ; Seeming is not being ; Turing | 3 ; Data is recorded facts ; Hollerith | 4 ; Patterns are found by counting ; Al-Kindi | 5 ; Machines can learn from examples ; Samuel | 6 ; A language model predicts the next token ; Markov | 7 ; Pictures and sounds become numbers ; Kirsch | 8 ; People must check ; Johnson, tomorrow
+W cassava = a plant with thick roots that people eat
+W pest = an insect or animal that harms crops
+Q An advertisement says “AI toothbrush”. What two questions would you ask? | What does it learn, and from what data? Does that make it any better at cleaning teeth?
+D Walk through your home, and your street if a parent agrees. List 8 things that sort, suggest, listen or decide. Keep the list for Day 3.
+C Study of a cassava app, 2020, National Library of Medicine | https://pmc.ncbi.nlm.nih.gov/articles/PMC7775399/
+C European Centre for Medium-Range Weather Forecasts: AI forecasts, 2025 | https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ai-forecasts-become-operational
+C AfroBench: language models tested on African languages | https://arxiv.org/abs/2311.07978
+== 8.2 A true story: check the numbers
+B In 1962 John Glenn was getting ready to fly around the Earth. Electronic computers had worked out his path. Before he would go, he wanted a person to check them.
+L A gift for numbers | Katherine Johnson was born in West Virginia in 1918. At 13 she was already studying at a high school on a college campus. She finished college at 18 with highest honors, taught school, and in 1953 joined the group that later became NASA. At that time a “computer” was a person who calculates.
+L A closed door | She was a black woman when the law in Virginia kept black and white people apart. The black women at her work had been given a separate office. After about two weeks she was lent to a team of engineers who studied flight. They kept her.
+L Glenn's request | The new machines sometimes failed. Glenn asked the engineers to have her run the same numbers by hand. She remembered him saying that if she said they were good, he was ready to go. She worked through them on a desk calculator. The flight was a success.
+L A long life | She worked on flights to the Moon too, and retired in 1986. For about 50 years she sang in the choir of her Presbyterian church. She died in 2020, at the age of 101.
+L The lesson | She learned to use the machine, and she could check it. That is what this course hopes for you.
+Q Why could she check the computer? | She understood the mathematics herself. You cannot check what you do not understand.
+Q Glenn's life depended on the numbers. Which answers from a machine should always be checked by a person? | Any answer that could hurt someone: medicine, safety, money or a person's good name.
+C NASA: Katherine Johnson biography | https://www.nasa.gov/centers-and-facilities/langley/katherine-johnson-biography/
+C Wikipedia: Katherine Johnson | https://en.wikipedia.org/wiki/Katherine_Johnson
+== 8.3 Term project: a map of AI around me
+B Today you turn your list into a map. You need one large sheet of paper and a pencil.
+D Draw a line down the middle. Write “Follows rules that people wrote” on the left, “Learned from examples” on the right, and “Not sure” at the bottom. Place each thing from your list. A traffic light with a timer goes left. Speech into text goes right.
+D Choose 3 things from the right side. For each, write: What goes in? What comes out? What examples could it have learned from? Who might be missing from the data?
+D Beside each of the 3 draw two small boxes. In one write a good that it does. In the other write a problem, and what a student can do about it. Example: “The site keeps suggesting videos. I decide first how many I will watch.”
+L One side | AI can help people find a sick plant, a quicker road or a tumor on a scan.
+L The other side | It can be wrong, unfair or used to deceive. It also needs power. In 2024, data centers of all kinds used about 1.5% of the world's electricity, and AI is a growing part of that.
+Q Is AI good or bad? | It is a tool that people make and use. Ask what it does, for whom, and who answers for it.
+Q What can AI not do for you? | It cannot love your neighbor, tell the truth on your behalf, or grow your mind while you rest.
+N Please ask your student to explain the map. Grade 7 students should use AI tools only with a parent, on the parent's account.
+C Scientific American: data centers and electricity | https://www.scientificamerican.com/article/ai-will-drive-doubling-of-data-center-energy-demand-by-2030/
+== 8.4 Write and recall: ten from the term
+B Write first. Then answer ten questions without looking back.
+T Write one page with the title “What AI is, and what it is not”. Explain rules, data and learning from examples. Tell one true story from this term. Say why a person is worth more than any machine. End with one promise about how you will treat what a machine tells you.
+F What do we call a list of exact steps for doing a task? | algorithm / an algorithm / algorithms | The word comes from the name of al-Khwarizmi
+F What is the last name of the countess who wrote notes about the Analytical Engine? | Lovelace / Ada Lovelace | Her notes came out in 1843
+F What is the last name of the man who turned “Can machines think?” into a game with a judge? | Turing / Alan Turing | He asked it in 1950
+F Al-Kindi broke codes. Type the one thing he told people to count. | letters / the letters / letter / signs / the signs | The most common sign is probably the most common letter
+F What two-word name did Arthur Samuel make known for machines that improve from practice? | machine learning | His machine played checkers
+F Type the word for a small piece of text that a language model predicts. | token / a token / tokens | It may be a whole word or part of one
+F Type the word for one small square of a picture on a screen. | pixel / a pixel / pixels | The first scanned photo had 176 on each side
+F What do we call the answer that a person attaches to an example, such as “ripe”? | label / a label / the label | Wrong labels teach wrong things
+F What is the last name of the woman who checked the computer's numbers for John Glenn? | Johnson / Katherine Johnson | She worked for NASA
+F Complete the verse with one word: "hold fast that which is ___" | good | It is 1 Thessalonians 5:21
+== 8.5 Quiz: term test
+B Show your map to your family and tell them your promise. Then take the test.
+Z What is an input? | What goes into a machine | What comes out of it | The person who built it | A mistake in the steps | The rules turn it into output.
+Z Which one learned from examples? | A program that finds goats in photos | A light switch | An alarm clock that is set for 6:00 every day | A program that doubles a number | The others follow rules that people wrote.
+Z What does Turing's game not show? | That a machine understands | That a machine can answer in words | That a judge can be fooled | That talk can seem human | Seeming is not being.
+Z What did Hollerith use to store facts about people? | Holes in cards | Letters in code | Tiny squares of light | Notes on a loom | A machine could read the holes.
+Z You ask only people with phones about phones. What is wrong? | Some people are missing | There is too much data | The labels are too long | Nothing is wrong | Ask who is missing.
+Z A model gets 45 of 60 new examples right. What is its accuracy? | 75% | 45% | 85% | 15% | 45 ÷ 60 = 0.75.
+Z Why may a language model give a false answer in smooth words? | It predicts likely text | It always copies one web page | It wants to win | It can only do sums | Likely is not always true.
+Z A picture has 40 rows of 50 pixels. How many pixels is that? | 2,000 | 90 | 200 | 180 | 40 × 50 = 2,000.
+Z Why was Katherine Johnson able to check the computer? | She understood the mathematics | She had built the computer herself | She had a faster computer | She had flown before | You cannot check what you do not understand.
+Z Review: a sorting rule compares two slips at a time. What must it also say? | When to stop | Who wrote the slips | Why the numbers matter | What color the slips are | Without an ending, a computer goes on for ever.

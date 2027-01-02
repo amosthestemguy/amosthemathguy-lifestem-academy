@@ -1,0 +1,75 @@
+\input{primary/geo}
+\topic{14.4}{Position, Turns and Compass Directions}
+
+\providecommand{\hand}[2]{\begin{pic}\draw[fill=white,line width=1.2pt] (0,0) circle (1.05);\foreach \h in {12,3,6,9}\node[font=\footnotesize] at ({90-30*\h}:.82) {\h};\draw[thin,dashed] (0,0)--({90-30*#1}:.58);\draw[hot,-Stealth,line width=1.5pt] (0,0)--({90-30*#2}:.62);\fill (0,0) circle (1.6pt);\end{pic}}
+\cpa{Stand up. Face the door. Turn to your right until you face a side wall. That is a quarter turn clockwise.}{\begin{pic}\compass[1]\draw[hot,-Stealth,line width=1.4pt] (0,0)--(0:.98);\draw[hot,-Stealth] (90:.5) arc[start angle=90,end angle=6,radius=.5];\end{pic}}{face N\par\vspace{3pt}turn $90^\circ$ clockwise\par\vspace{7pt}{\Large face E}}
+
+\begin{definitions}
+\defn{Clockwise}{The way the hands of a clock turn. The other way is \textbf{counterclockwise}.}{}
+\defn{Quarter turn}{A turn of $90^\circ$. Four of them bring you back.}{}
+\defn{Compass directions}{North, East, South and West. Going clockwise: N, E, S, W.}{}
+\end{definitions}
+
+\key{Quarter turn $90^\circ$, half turn $180^\circ$, full turn $360^\circ$. From one compass point to the next (N to NE) is $45^\circ$.}
+
+\skill{Position words}
+\exfig{Which book is between the other two?}{
+\text{English is at one end.} & \\
+\text{Science is at the other end.} & \\
+\text{Math is between them.} & One book on each side}{\begin{pic}\draw[fill=sky!50] (0,0) rectangle (.75,2.3);\draw[fill=sun!55] (.75,0) rectangle (1.5,2.3);\draw[fill=leaf!55] (1.5,0) rectangle (2.25,2.3);\node[rotate=90] at (.375,1.15) {English};\node[rotate=90] at (1.125,1.15) {Math};\node[rotate=90] at (1.875,1.15) {Science};\draw[line width=1.6pt] (-.4,0)--(2.7,0);\end{pic}}
+\exfig{Where is the ball? Where is the bag?}{
+\text{ball: above the table} & Higher than the table\\
+\text{bag: below the table} & Lower than the table}{\begin{pic}\draw[fill=sun!50] (0,1) rectangle (3,1.18);\draw (.25,1)--(.25,0) (2.75,1)--(2.75,0);\draw[fill=rose!60] (1.5,1.65) circle (.24);\draw[fill=sky!60] (1.1,0) rectangle (1.9,.55);\draw (1.3,.55) arc[start angle=180,end angle=0,radius=.2];\node[right,font=\footnotesize] at (1.8,1.65) {ball};\node[font=\footnotesize] at (1.5,.27) {bag};\end{pic}}
+\exfig{A friend faces you and lifts the right hand. On which side of you is that hand?}{
+\text{on your left} & You face each other.\\
+ & So left and right swap.}{\begin{pic}\draw[fill=sky!50] (0,0) circle (.32);\node[font=\footnotesize] at (0,0) {you};\draw[-Stealth] (0,.36)--(0,.7);\draw[fill=sun!55] (0,2.1) circle (.42);\node[font=\scriptsize] at (0,2.1) {friend};\draw[-Stealth] (0,1.64)--(0,1.3);\node[font=\footnotesize] at (-1.05,0) {left};\node[font=\footnotesize] at (1.05,0) {right};\node[font=\footnotesize] at (-1.05,2) {right};\node[font=\footnotesize] at (1.05,2) {left};\end{pic}}
+
+\skill{Turns on a clock}
+\exfig{A clock hand points to 12. It makes a quarter turn clockwise. Where does it point?}{
+12\to3 & Quarter of the way round\\
+3 & }{\hand{12}{3}}
+\exfig{A hand points to 12. It makes a quarter turn counterclockwise.}{
+12\to9 & The other way round\\
+9 & }{\hand{12}{9}}
+
+\skill{Compass turns}
+\exfig{You face North. Make a half turn. Which way do you face?}{
+\text{N}\to\text{E}\to\text{S} & Two quarter turns\\
+\text{South} & A half turn faces the opposite way.}{\begin{pic}\compass[.95]\draw[hot,-Stealth] (90:.55) arc[start angle=90,end angle=-85,radius=.55];\draw[hot,-Stealth,line width=1.4pt] (0,0)--(-90:.93);\end{pic}}
+\exfig{You face North-East. Turn $135^\circ$ clockwise. Which way now?}{
+135=45+45+45 & Three small steps\\
+\text{NE}\to\text{E}\to\text{SE}\to\text{S} & Count the steps.\\
+\text{South} & }{\begin{pic}\compass[.95]\draw[hot,-Stealth] (45:.55) arc[start angle=45,end angle=-85,radius=.55];\draw[hot,-Stealth,line width=1.4pt] (0,0)--(-90:.93);\end{pic}}
+\ex{You face East. Make three quarter turns clockwise. Which way do you face?}{
+\text{E}\to\text{S}\to\text{W}\to\text{N} & One quarter at a time\\
+\text{North} & }
+
+\skill{Routes and maps}
+\exfig{Go forward 3 squares to the shop. Turn right. Go forward 2 to the well. How many squares?}{
+3+2=5\text{ squares} & Follow the arrows from home.}{\begin{pic}[x=.8cm,y=.8cm]\draw[rulec] (0,0) grid (4,4);\draw[hot,-Stealth,line width=1.6pt] (.5,.5)--(.5,3.5);\draw[hot,-Stealth,line width=1.6pt] (.5,3.5)--(2.5,3.5);\foreach \p in {(.5,.5),(.5,3.5),(2.5,3.5)}\fill \p circle (2pt);\node[right,font=\footnotesize] at (.5,.5) {home};\node[above right,font=\footnotesize,inner sep=2pt] at (.5,3.5) {shop};\node[right,font=\footnotesize] at (2.5,3.5) {well};\end{pic}}
+\exfig{Read the map. Where is the star? Where is the tree?}{
+\text{star: C2} & First along, then up\\
+\text{tree: A3} & Column A, row 3}{\begin{pic}[x=.75cm,y=.75cm]\draw (0,0) grid (4,3);\foreach \l [count=\i] in {A,B,C,D}\node[below] at (\i-.5,0) {\l};\foreach \i in {1,2,3}\node[left] at (0,\i-.5) {\i};\node[inner sep=0pt] at (2.5,1.5) {\icon[.5cm]{star}};\node[inner sep=0pt] at (.5,2.5) {\icon[.5cm]{evergreen-tree}};\end{pic}}
+
+\sayit{Never Eat Soggy Waffles: North, East, South, West, clockwise.}
+\words{counterclockwise = anticlockwise.}
+\world{Bergen, Norway}{ship}{A ship sails North. It turns $90^\circ$ clockwise, then $45^\circ$ clockwise. Which way does it sail now?}{North to East is $90^\circ$. East to South-East is $45^\circ$. The ship sails South-East.}
+\helper{Play ``robot'' outside. The child is the robot. Say, ``Forward 3, quarter turn right, forward 2.'' Then swap places. Turning mistakes show at once.}
+
+\begin{practice}
+\pr{A cat is under a table. Is the table above or below the cat?}{above}
+\pr{Ada stands between Bola and Chidi. Who is in the middle?}{Ada}
+\pr{In a line, Musa is in front of Ngozi. Who is behind?}{Ngozi}
+\pr{A hand points to 12. It makes a half turn. Where does it point?\pp{\begin{pic}\draw[fill=white,line width=1.2pt] (0,0) circle (1);\foreach \h in {12,3,6,9}\node[font=\footnotesize] at ({90-30*\h}:.78) {\h};\draw[hot,-Stealth,line width=1.5pt] (0,0)--(90:.56);\fill (0,0) circle (1.6pt);\end{pic}}}{6}
+\pr{A hand points to 3. It makes a quarter turn clockwise. Where does it point?}{6}
+\pr{You face North. Turn a quarter turn clockwise. Which way do you face?}{East}
+\pr{You face South. Turn $90^\circ$ counterclockwise. Which way do you face?}{East}
+\pr{You face West. Turn $180^\circ$. Which way do you face?}{East}
+\pr{How many degrees is it from N to SW, clockwise?}{$225^\circ$}
+\pr{A friend faces you and lifts the left hand. On which side of you is it?}{on your right}
+\pr{Where is the ball? Where is the house?\pp{\begin{pic}[x=.7cm,y=.7cm]\draw (0,0) grid (4,3);\foreach \l [count=\i] in {A,B,C,D}\node[below] at (\i-.5,0) {\l};\foreach \i in {1,2,3}\node[left] at (0,\i-.5) {\i};\node[inner sep=0pt] at (3.5,.5) {\icon[.45cm]{soccer-ball}};\node[inner sep=0pt] at (1.5,2.5) {\icon[.45cm]{house}};\end{pic}}}{ball D1; house B3}
+\pr{Forward 4, turn right, forward 2, turn right, forward 1. How many squares?}{7}
+\pr{You walk 3 blocks to the shop. Then you walk 2 blocks to school. You go home the same way. How many blocks altogether?}{10}
+\pr{Go forward 2, turn left. Do this 4 times. How many squares? Where are you?}{8 squares; back at the start}
+\pr{You face South-West. Turn $90^\circ$ clockwise, then $45^\circ$ clockwise. Which way do you face?}{North}
+\end{practice}

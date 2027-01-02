@@ -1,0 +1,117 @@
+\topic{32}{Graphing Linear Inequalities in Two Variables}
+
+\begin{definitions}
+\defn{Inequality}{``A mathematical sentence that relates two unequal expressions with the signs $>$, $<$, $\geq$, or $\leq$.''}{Archimedes Standards}
+\plain{with $\geq$ and $\leq$, the two sides may also be equal.}
+\defn{Boundary line}{The line we get when we change the inequality sign to $=$. It cuts the plane into two halves.}{}
+\defn{Half-plane}{All the points on one side of a line. The solutions of a linear inequality fill a half-plane.}{}
+\end{definitions}
+
+\key{\textbf{1.}~Graph the boundary line: \textbf{solid} for $\leq$ or $\geq$, \textbf{dashed} for $<$ or $>$. \textbf{2.}~Test a point that is not on the line. Use $(0,0)$ if you can. \textbf{3.}~True: shade the side with the test point. False: shade the other side.}
+
+\skill{Is the point a solution?}
+\ex{Is $(0,0)$ a solution of $y<x+3$?}{
+0<0+3 & Put $x=0$, $y=0$ into the inequality.\\
+0<3 \;\checkmark & True.\\
+\text{Yes} & $(0,0)$ is a solution.}
+\ex{Is $(-3,4)$ a solution of $3x-2y\ge -18$?}{
+3(-3)-2(4)=-17 & $-9-8=-17$\\
+-17\ge -18 \;\checkmark \;\longrightarrow\; \text{Yes} & True.}
+\ex{Is $(2,1)$ a solution of $y>\tfrac12x$?}{
+1>\tfrac12(2) \;\longrightarrow\; 1>1 & False. 1 is not greater than 1.\\
+\text{No} & $(2,1)$ is on a dashed line, so it does not count.}
+
+\skill{Graph the inequality}
+\exfig{Graph $y>2x-1$.}{
+y=2x-1 & Boundary: start at $(0,-1)$, up 2, right 1.\\
+\text{dashed} & The sign is $>$.\\
+0>2(0)-1 & Test $(0,0)$.\\
+0>-1 \;\checkmark & True.\\
+\text{shade above} & Shade the side with $(0,0)$.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.28] (-5,-5)--(-2,-5)--(3,5)--(-5,5)--cycle;\addplot[navy,dashed,very thick] coordinates{(-2,-5)(3,5)};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,0)} node[above left,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,0)$};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y\le -x+3$.}{
+y=-x+3 & Start at $(0,3)$, down 1, right 1.\\
+\text{solid} & The sign is $\leq$.\\
+0\le -0+3 & Test $(0,0)$.\\
+0\le 3 \;\checkmark & True.\\
+\text{shade below} & Shade the side with $(0,0)$.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.28] (-5,-5)--(5,-5)--(5,-2)--(-2,5)--(-5,5)--cycle;\addplot[navy,very thick] coordinates{(-2,5)(5,-2)};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,0)} node[below left,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,0)$};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y\ge \tfrac12x+1$.}{
+y=\tfrac12x+1 & Start at $(0,1)$, up 1, right 2.\\
+\text{solid} & The sign is $\geq$.\\
+0\ge 0+1 & Test $(0,0)$. False.\\
+\text{shade above} & Shade the side \textbf{without} $(0,0)$.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.28] (5,3.5)--(5,5)--(-5,5)--(-5,-1.5)--cycle;\addplot[navy,very thick] coordinates{(-5,-1.5)(5,3.5)};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,0)} node[below right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,0)$};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y<-x$.}{
+y=-x & The line goes through $(0,0)$.\\
+\text{dashed} & The sign is $<$.\\
+2<-1 & Test $(1,2)$, because $(0,0)$ is on the line. False.\\
+\text{shade below} & Shade the side without $(1,2)$.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.28] (-5,-5)--(5,-5)--(-5,5)--cycle;\addplot[navy,dashed,very thick] coordinates{(-5,5)(5,-5)};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(1,2)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(1,2)$};\end{axis}\end{tikzpicture}}
+
+\skill{Standard form: use the intercepts}
+\exfig{Graph $2x-3y\ge 6$.}{
+(3,0) & Put $y=0$: $2x=6$.\\
+(0,-2) & Put $x=0$: $-3y=6$.\\
+\text{solid} & The sign is $\geq$.\\
+0\ge 6 & Test $(0,0)$. False.\\
+\text{shade below} & Shade the side without $(0,0)$.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.28] (-4.5,-5)--(5,-5)--(5,1.3333)--cycle;\addplot[navy,very thick] coordinates{(-4.5,-5)(5,1.3333)};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(3,0)} node[above,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(3,0)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,-2)} node[below right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,-2)$};\end{axis}\end{tikzpicture}}
+\exfig{Graph $2x-y<4$.}{
+(2,0) & Put $y=0$: $2x=4$.\\
+(0,-4) & Put $x=0$: $-y=4$.\\
+\text{dashed} & The sign is $<$.\\
+0<4 \;\checkmark & Test $(0,0)$. True.\\
+\text{shade above} & Shade the side with $(0,0)$.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.28] (-5,-5)--(-0.5,-5)--(4.5,5)--(-5,5)--cycle;\addplot[navy,dashed,very thick] coordinates{(-0.5,-5)(4.5,5)};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(2,0)} node[below right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(2,0)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,-4)} node[right=6pt,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,-4)$};\end{axis}\end{tikzpicture}}
+\exfig{Graph $x+4y<4$.}{
+(4,0) & Put $y=0$: $x=4$.\\
+(0,1) & Put $x=0$: $4y=4$.\\
+\text{dashed} & The sign is $<$.\\
+0<4 \;\checkmark & Test $(0,0)$. True.\\
+\text{shade below} & Shade the side with $(0,0)$.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.28] (-5,-5)--(5,-5)--(5,-0.25)--(-5,2.25)--cycle;\addplot[navy,dashed,very thick] coordinates{(-5,2.25)(5,-0.25)};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(4,0)} node[below left,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(4,0)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,1)} node[above right,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,1)$};\end{axis}\end{tikzpicture}}
+
+\skill{Turn the sign when you divide by a negative}
+\exfig{Graph $-2y>4x-8$.}{
+y<-2x+4 & Divide by $-2$. Turn $>$ into $<$.\\
+\text{dashed} & Through $(0,4)$ and $(2,0)$.\\
+0>-8 \;\checkmark & Test $(0,0)$ in the \textbf{first} form. True.\\
+\text{shade below} & Shade the side with $(0,0)$.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.28] (-5,-5)--(4.5,-5)--(-0.5,5)--(-5,5)--cycle;\addplot[navy,dashed,very thick] coordinates{(-0.5,5)(4.5,-5)};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,0)} node[below left,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,0)$};\end{axis}\end{tikzpicture}}
+\exfig{Graph $x-y>2$.}{
+-y>-x+2 & Subtract $x$.\\
+y<x-2 & Divide by $-1$. Turn $>$ into $<$.\\
+\text{dashed} & Through $(0,-2)$ and $(2,0)$.\\
+0>2 & Test $(0,0)$ in the \textbf{first} form. False.\\
+\text{shade below} & Shade the side without $(0,0)$.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.28] (-3,-5)--(5,-5)--(5,3)--cycle;\addplot[navy,dashed,very thick] coordinates{(-3,-5)(5,3)};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,-2)} node[left,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,-2)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(2,0)} node[above left,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(2,0)$};\end{axis}\end{tikzpicture}}
+\exfig{To graph $-y<x+1$, a student writes $y<-x-1$. What is wrong?}{
+y>-x-1 & Divide by $-1$. The sign must turn.\\
+\text{dashed} & Through $(0,-1)$ and $(-1,0)$.\\
+0<1 \;\checkmark & Test $(0,0)$ in the first form. True.\\
+\text{shade above} & Shade the side with $(0,0)$.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.28] (4,-5)--(5,-5)--(5,5)--(-5,5)--(-5,4)--cycle;\addplot[navy,dashed,very thick] coordinates{(-5,4)(4,-5)};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(0,-1)} node[below left,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(0,-1)$};\addplot[only marks,mark=*,mark size=1.9pt,black,forget plot] coordinates{(-1,0)} node[below left,black,font=\scriptsize,inner sep=1pt,outer sep=2pt,fill=white,fill opacity=.75,text opacity=1]{$(-1,0)$};\end{axis}\end{tikzpicture}}
+
+\skill{Vertical and horizontal boundaries}
+\exfig{Graph $x<-2$.}{
+x=-2 & Vertical line, dashed.\\
+0<-2 & Test $(0,0)$. False.\\
+\text{shade left} & Smaller $x$ values are on the left.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.28] (-5,-5)--(-2,-5)--(-2,5)--(-5,5)--cycle;\addplot[navy,dashed,very thick] coordinates{(-2,-5)(-2,5)};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y\ge 1$.}{
+y=1 & Horizontal line, solid.\\
+0\ge 1 & Test $(0,0)$. False.\\
+\text{shade above} & Larger $y$ values are above.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.28] (5,1)--(5,5)--(-5,5)--(-5,1)--cycle;\addplot[navy,very thick] coordinates{(-5,1)(5,1)};\end{axis}\end{tikzpicture}}
+\exfig{Graph $x\le 3$.}{
+x=3 & Vertical line, solid.\\
+0\le 3 \;\checkmark & Test $(0,0)$. True.\\
+\text{shade left} & Smaller $x$ values are on the left.}{\begin{tikzpicture}\begin{axis}[ctc,scale only axis,width=4.7cm,height=4.7cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,legend style={at={(.5,-.04)},anchor=north,draw=none,fill=none,font=\scriptsize,legend columns=2,/tikz/every even column/.append style={column sep=6pt}}]\fill[navy,opacity=.28] (-5,-5)--(3,-5)--(3,5)--(-5,5)--cycle;\addplot[navy,very thick] coordinates{(3,-5)(3,5)};\end{axis}\end{tikzpicture}}
+
+\story{vol2/04-032}{Volume 2, entry 32}
+\begin{practice}\relpenalty=10000 \binoppenalty=10000
+\pr{Is $(0,0)$ a solution of $2x+y>6$?}{no}
+\pr{Is $(-1,4)$ a solution of $2x+y\le 1$?}{no}
+\pr{Is $(3,1)$ a solution of $x-4y<0$?}{yes}
+\pr{Graph $y<3x+2$.}{dashed line $y=3x+2$, shade below}
+\pr{Graph $y\ge x-2$.}{solid line $y=x-2$, shade above}
+\pr{Graph $y>-2x+1$.}{dashed line $y=-2x+1$, shade above}
+\pr{Graph $y\le \tfrac13x$.}{solid line $y=\tfrac13x$, shade below}
+\pr{Graph $x+y<4$.}{dashed line through $(4,0)$ and $(0,4)$, shade below}
+\pr{Graph $x-y\le 3$.}{solid line through $(3,0)$ and $(0,-3)$, shade above}
+\pr{Graph $3x+2y\ge 6$.}{solid line through $(2,0)$ and $(0,3)$, shade above}
+\pr{Graph $x-2y>4$.}{dashed line through $(4,0)$ and $(0,-2)$, shade below}
+\pr{Graph $-3y<6x-9$.}{dashed line $y=-2x+3$, shade above}
+\pr{Graph $y<3$.}{dashed line $y=3$, shade below}
+\pr{Graph $x\ge -1$.}{solid line $x=-1$, shade right}
+\pr{Find every integer $k$ so that $(k,2)$ is a solution of both $y<x+1$ and $x\le 5$.}{2, 3, 4, 5}
+\end{practice}

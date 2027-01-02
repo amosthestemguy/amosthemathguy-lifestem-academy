@@ -1,0 +1,47 @@
+\mission{How High Is Space?}{rocket}{Start at the bottom of the tallest building on Earth. Go up past the highest mountain, past the airliners, and into space. How high can numbers take you?}
+
+\begin{facts}
+\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}p{.66\linewidth}r@{\hspace{4pt}}l@{}}
+Burj Khalifa, Dubai (tallest building)&828&m\\
+Mount Everest, Nepal and China (highest mountain)&8,849&m\\
+An airliner in flight&about 11,000&m\\
+Karman line (the edge of space)&100&km\\
+International Space Station&about 400&km\\
+The Moon&about 384,400&km\\
+\end{tabular}\par\vspace{3pt}1 km = 1,000 m. The space station goes around Earth about 16 times a day.\end{facts}
+
+\begin{center}\begin{tikzpicture}[font=\small]
+% left: 0 to 12 km, 0.5 cm for 1 km
+\begin{scope}[y=.5cm]
+\fill[navy!6] (0,0) rectangle (5.6,12);
+\foreach \h in {0,2,...,12}{\draw[rulec] (0,\h)--(5.6,\h);\node[left] at (0,\h){\h};}
+\fill[navy!45] (1.6,0)--(3.5,8.849)--(5.4,0)--cycle;
+\fill[orange] (.75,0)--(.84,.828)--(.93,0)--cycle;
+\draw[thick,dashed,orange] (0,11)--(5.6,11);
+\node[above] at (.86,.85){828 m};\node[above] at (3.5,8.85){Everest 8,849 m};\node[above,fill=navy!6,inner sep=1.5pt] at (2.8,11.1){airliner 11 km};
+\draw[navy,thick] (0,0)--(0,12) (0,0)--(5.6,0);
+\node[below,align=center] at (2.8,-.15){\textbf{Zoomed in:} 0 to 12 km\\(Burj Khalifa in color)};
+\end{scope}
+% right: 0 to 400 km, 0.015 cm for 1 km
+\begin{scope}[shift={(8.2,0)},y=.015cm]
+\fill[navy!6] (0,0) rectangle (5.6,430);
+\foreach \h in {0,100,...,400}{\draw[rulec] (0,\h)--(5.6,\h);\node[left] at (0,\h){\h};}
+\fill[orange!45] (0,0) rectangle (5.6,12);
+\draw[thick,dashed,orange] (0,100)--(5.6,100);\draw[thick,navy] (0,400)--(5.6,400);
+\node[above] at (2.8,14){the whole left picture};\node[above] at (2.8,102){edge of space 100 km};\node[below] at (2.8,396){space station 400 km};
+\draw[navy,thick] (0,0)--(0,430) (0,0)--(5.6,0);
+\node[below,align=center] at (2.8,-5){\textbf{Zoomed out:} 0 to 400 km\\(the Moon would be 58 m above this page)};
+\end{scope}
+\end{tikzpicture}\end{center}
+
+\begin{practice}[1]
+\pr{Round the height of Mount Everest to the nearest thousand meters and to the nearest hundred meters.}{9,000 m; 8,800 m}
+\pr{How much higher is Mount Everest than the Burj Khalifa?}{8,021 m}
+\pr{An airliner flies $x$ meters above the top of Mount Everest: $x+8{,}849=11{,}000$. Find $x$.}{$x=2{,}151$ m}
+\pr{Imagine 10 Burj Khalifas, one on top of another. Is that higher than Mount Everest? What is the difference?}{no; 569 m lower}
+\pr{How many times as high as the edge of space is the space station? Write the height of the space station in meters, in digits and in words.}{4 times; 400,000 m, four hundred thousand meters}
+\pr{How many times does the space station go around Earth in one week? How many minutes does one trip take?}{112 times; 90 minutes}
+\pr{Write 400 as a product of primes. Is 400 a perfect square? If it is, find its square root.}{$400=2^4\times 5^2$; yes; $\sqrt{400}=20$}
+\pr{Two satellites pass over your school at the same time. One comes back every 90 minutes. The other comes back every 120 minutes. In how many hours will they next pass over together?}{6 hours (the LCM is 360 minutes)}
+\pr{Imagine a road to the Moon. A car drives 100 km every hour and never stops. How many hours does the trip take? Round the hours to the nearest ten. How many days is that?}{3,844 hours; about 3,840 hours, which is 160 days}
+\end{practice}

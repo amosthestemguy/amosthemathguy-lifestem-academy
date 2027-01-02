@@ -1,0 +1,84 @@
+\topic{7.2}{Percent of a Quantity}
+% picture helpers for this part of the book
+\providecommand{\fl}{\lineskiplimit=2pt\lineskip=4pt\relax}
+
+\cpa{Count out 20 beans. Put them in 10 equal groups. Each group is 10\%. Take 3 groups. How many beans is 30\%?}{\begin{tikzpicture}[font=\footnotesize]\foreach \i in {0,...,9}{\ifnum\i<3\def\k{sun}\else\def\k{white}\fi\draw[navy,fill=\k!50] (.5*\i,0) rectangle ++(.5,.95);\fill[leaf,draw=navy,thin] (.5*\i+.25,.27) circle (.13) (.5*\i+.25,.68) circle (.13);}\node[below] at (0,0) {0\%};\node[below] at (1.5,0) {30\%};\node[below] at (5,0) {100\%};\end{tikzpicture}}{10\% of 20 is 2.\par\vspace{7pt}{\large 30\% of 20 is 6.}}
+
+\begin{definitions}
+\defn{Percentage}{``A part of a hundred (\%).'' 15\% of an amount is 15 of its 100 equal parts.}{Archimedes Standards}
+\defn{Helpful percents}{50\% is a half. 25\% is a quarter. 10\% is a tenth. 1\% is a hundredth.}{}
+\end{definitions}
+
+\key{Write the percent over 100, then multiply by the quantity. Or find 10\% or 1\% first, and build from it.}
+
+\skill{Helpful percents}
+\exfig{Find 50\% of 86.}{
+50\%=\frac{1}{2} & 50 out of 100 is a half.\\[6pt]
+86\div 2=43 & Half of 86}{\barwhole{2.5/43/sun!70,2.5/43/white}{86 is 100\%}}
+\exfig{Find 25\% of 80.}{
+25\%=\frac{1}{4} & 25 out of 100 is a quarter.\\[6pt]
+80\div 4=20 & A quarter of 80}{\barwhole{1.25/20/sun!70,1.25/20/white,1.25/20/white,1.25/20/white}{80 is 100\%}}
+\ex{Find 10\% of 250. Find 1\% of 250.}{
+250\div 10=25 & 10\% is a tenth: divide by 10.\\
+250\div 100=2.5 & 1\% is a hundredth: divide by 100.}
+
+\skill{Build from 10\%}
+\exfig{Find 15\% of {\naira}8,000.}{
+10\%=800 & $8{,}000\div 10=800$\\
+5\%=400 & Half of 10\%\\
+800+400=1{,}200 & 15\% is {\naira}1,200.}{\begin{tikzpicture}[font=\footnotesize]\foreach \i in {0,...,9}\draw[navy,fill=white] (.53*\i,0) rectangle ++(.53,.6);\draw[navy,fill=sun!70] (0,0) rectangle (.53,.6);\draw[navy,fill=leaf!70] (.53,0) rectangle (.795,.6);\draw[navy,decorate,decoration={brace,amplitude=5pt}] (0,.7)--(5.3,.7) node[midway,above=5pt]{{\naira}8,000};\node[below] at (0,0) {0\%};\node[below] at (.82,0) {15\%};\node[below] at (5.3,0) {100\%};\end{tikzpicture}}
+
+\skill{Percent over 100}
+\ex{Find 35\% of 240 kg.}{
+\frac{35}{100}\times 240 & Write 35\% over 100. ``Of'' means multiply.\\[10pt]
+=\frac{7}{20}\times 240 & Simplify the fraction.\\[6pt]
+=7\times 12=84\text{ kg} & $240\div 20=12$}
+\ex{Find 8\% of {\naira}12,500.}{
+12{,}500\div 100=125 & 1\% is {\naira}125.\\
+8\times 125=1{,}000 & 8\% is {\naira}1,000.}
+\ex{\fl Find $12\dfrac{1}{2}\%$ of {\naira}4,800.}{
+12\frac{1}{2}\%=\frac{12.5}{100}=\frac{1}{8} & $8\times 12.5=100$\\[6pt]
+4{,}800\div 8=600 & {\naira}600}
+
+\skill{The other part}
+\exfig{A school has 600 pupils. 45\% are boys. How many are girls?}{
+100-45=55 & Boys and girls together are 100\%.\\
+600\div 100=6 & 1\% is 6 pupils.\\
+55\times 6=330 & 330 girls}{\barwhole{2.34/boys 45\%/sky!60,2.86/girls 55\%/rose!60}{600 pupils}}
+
+\skill{Find the whole}
+\exfig{20\% of a number is 50. What is the number?}{
+100\div 20=5 & 5 parts of 20\% make 100\%.\\
+5\times 50=250 & The number is 250.}{\begin{tikzpicture}[font=\footnotesize]\draw[navy,fill=sun!70] (0,0) rectangle (1,.6);\foreach \i in {0,...,4}\draw[navy,thick] (\i,0) rectangle ++(1,.6) node[midway]{50};\foreach \i/\t in {0/0,1/20,2/40,3/60,4/80,5/100}\node[below] at (\i,0) {\t\%};\end{tikzpicture}}
+\ex{12\% of a number is 54. What is the number?}{
+1\%=54\div 12=4.5 & Find 1\% first.\\
+100\%=4.5\times 100=450 & Then find 100\%.}
+
+\skill{Two steps}
+\exfig{Ade has {\naira}20,000. He spends 40\% on food. Then he spends 25\% of the rest on transport. How much is left?}{
+40\%\text{ of }20{,}000=8{,}000 & Food\\
+20{,}000-8{,}000=12{,}000 & The rest\\
+12{,}000\div 4=3{,}000 & Transport is a quarter of the rest.\\
+12{,}000-3{,}000=9{,}000 & {\naira}9,000 is left.}{\barwhole{2.16/food/rose!60,.81/bus/sun!70,2.43/left/sky!60}{{\naira}20,000}}
+
+\sayit{Ten percent is one tenth. One percent is one hundredth. I can build the rest.}
+\world{Quebec, Canada}{evergreen-tree}{Children plant 350 young trees. After one year, 92\% of the trees are alive. How many trees are alive?}{1\% is 3.5 trees. $92\times 3.5=322$ trees.}
+\helper{Estimate first. 15\% of {\naira}8,000 must be a little more than 10\%, which is {\naira}800. Children learn to trust an answer when it fits the estimate.}
+
+\begin{practice}
+\pr{\fl Find 30\% of 50. The bar helps.\par\vspace{6pt}\begin{tikzpicture}[font=\footnotesize]\foreach \i in {0,...,9}{\ifnum\i<3\def\k{sun!70}\else\def\k{white}\fi\draw[navy,fill=\k] (.5*\i,0) rectangle ++(.5,.55) node[midway]{5};}\node[below] at (0,0) {0\%};\node[below] at (1.5,0) {30\%};\node[below] at (5,0) {100\%};\end{tikzpicture}}{15}
+\pr{\fl 25\% of a number is 15. Find the number.\par\vspace{6pt}\barwhole{1.2/15/sun!70,1.2/?/white,1.2/?/white,1.2/?/white}{the number}}{60}
+\pr{Find 10\% of 370.}{37}
+\pr{Find 50\% of 128.}{64}
+\pr{Find 75\% of 360 m.}{270 m}
+\pr{Find 5\% of {\naira}3,000.}{{\naira}150}
+\pr{Find 40\% of 65.}{26}
+\pr{Find 60\% of 4.5 kg.}{2.7 kg}
+\pr{Find 2\% of 1,600.}{32}
+\pr{There are 50 pupils in a class. 30\% are absent. How many are present?}{35 pupils}
+\pr{30\% of a number is 45. Find the number.}{150}
+\pr{A phone costs {\naira}12,000 before tax. The tax is 7.5\%. How much is the tax?}{{\naira}900}
+\pr{Find 15\% of 2 hours. Give your answer in minutes.}{18 minutes}
+\pr{40\% of a number is 36. Find 70\% of the number.}{63}
+\pr{In a school, 65\% of the pupils walk to school. 20\% come by bus. The other 90 pupils come by car. How many pupils are in the school?}{600 pupils}
+\end{practice}

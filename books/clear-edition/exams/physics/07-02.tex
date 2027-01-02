@@ -1,0 +1,85 @@
+\input{exams/physics/phys}
+\topic{7.2}{Graphs of Oscillation}
+
+\begin{definitions}
+\defn{Equilibrium position}{The middle point, where the net force is zero. We call it $x=0$.}{}
+\defn{Sine or cosine curve}{The smooth wave shape that the graph of SHM has.}{}
+\defn{Frequency ($f$)}{The number of trips each second: $f=\frac1T$.}{}
+\end{definitions}
+
+\key{If the object starts at $x=+A$, then $$x=A\cos(2\pi ft)$$ If it starts at the middle and moves to the positive side, use $x=A\sin(2\pi ft)$. Put the calculator in \emph{radians}.}
+
+\skill{Read a position graph}
+\phf[.34]{The graph shows a block on a spring. Find the amplitude, the period and the frequency.}{
+\leavevmode\phl{Known} & highest point: $x=0.20$ m & From the middle to the top, not from bottom to top \\
+\leavevmode\phl{Numbers} & $\displaystyle A=0.20\ensuremath{\,\mathrm{m}}$ &  \\
+\leavevmode\phl{Known} & top at 0, next top at 2.0 s & One full trip \\
+\leavevmode\phl{Numbers} & $\displaystyle T=2.0\ensuremath{\,\mathrm{s}}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle f=\frac{1}{2.0}=0.50\ensuremath{\,\mathrm{Hz}}$ &  \\
+\leavevmode\phl{Check} & bottom at 1.0 s & Half of the period. It agrees.}{\mg[phm,height=4.2cm,xmin=0,xmax=4.2,ymin=-.25,ymax=.27,xtick={1,2,3,4},ytick={-.2,-.1,0,.1,.2},yticklabels={$-0.20$,,0,,0.20}]{time (s)}{$x$ (m)}{\fn{0:4}{.2*cos(180*x)}}}
+\bx{At which times is the block of that graph at rest? When is it fastest?}{
+At rest: 0, 1, 2, 3 and 4 s & The slope is zero at each top and each bottom. \\
+Fastest: 0.5, 1.5, 2.5 and 3.5 s & The slope is steepest where the curve crosses $x=0$.}
+\phx{Write the equation of the motion in the graph.}{
+\leavevmode\phl{Law} & $\displaystyle x=A\cos(2\pi ft)$ & It starts at the top, so use cosine. \\
+\leavevmode\phl{Numbers} & $\displaystyle x=0.20\cos(\pi t)$ & $2\pi(0.50)=\pi$ \\
+\leavevmode\phl{Check} & $\displaystyle x(1.0)=0.20\cos\pi=-0.20\ensuremath{\,\mathrm{m}}$ & At 1.0 s the graph shows the bottom.}
+
+\skill{Use the equation}
+\phx{A block moves with $x=0.10\cos(4\pi t)$ (meters, seconds). Find $A$, $f$ and $T$.}{
+\leavevmode\phl{Known} & Compare with $x=A\cos(2\pi ft)$. & Match the parts. \\
+\leavevmode\phl{Numbers} & $\displaystyle A=0.10\ensuremath{\,\mathrm{m}}$ & The number in front \\
+\leavevmode\phl{Numbers} & $\displaystyle 2\pi f=4\pi,\quad f=2.0\ensuremath{\,\mathrm{Hz}}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle T=\frac{1}{2.0}=0.50\ensuremath{\,\mathrm{s}}$ & }
+\phx{Where is that block at $t=0.10$\ensuremath{\,\mathrm{s}}?}{
+\leavevmode\phl{Numbers} & $\displaystyle x=0.10\cos(0.40\pi)=0.10\cos(1.257)$ & The angle is in radians. \\
+\leavevmode\phl{Numbers} & $\displaystyle x=0.10(0.309)=0.031\ensuremath{\,\mathrm{m}}$ &  \\
+\leavevmode\phl{Check} & 0.10 s is before a quarter trip (0.125 s) & So $x$ is still positive. Good.}
+\phx{A ball starts at the middle and moves up. $A=5.0$\ensuremath{\,\mathrm{cm}} and $T=0.80$\ensuremath{\,\mathrm{s}}. Write its equation.}{
+\leavevmode\phl{Numbers} & \pfs$\displaystyle f=\frac{1}{0.80}=1.25\ensuremath{\,\mathrm{Hz}}$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle x=5.0\sin(2.5\pi t)$ & It starts at 0, so use sine. $x$ is in cm.}
+
+\skill{Position, velocity and acceleration together}
+\pic{\begin{tikzpicture}\begin{axis}[phm,width=8.6cm,height=4cm,name=a,xmin=0,xmax=2.1,ymin=-1.3,ymax=1.35,xtick={.5,1,1.5,2},xticklabels={$\frac T2$,$T$,$\frac{3T}2$,$2T$},ytick=\empty,xlabel={$t$},ylabel={}]\addplot[navy,thick,domain=0:2,samples=90]{cos(360*x)};\addplot[orange,thick,dashed,domain=0:2,samples=90]{-.8*sin(360*x)};\addplot[side,thick,dotted,domain=0:2,samples=90]{-.6*cos(360*x)};\end{axis}\node[right,font=\scriptsize]at(7.4,2){\textcolor{navy}{solid: $x$}};\node[right,font=\scriptsize]at(7.4,1.4){\textcolor{orange}{dashed: $v$}};\node[right,font=\scriptsize]at(7.4,.8){\textcolor{side}{dotted: $a$}};\end{tikzpicture}}
+\bx{The picture shows $x$, $v$ and $a$ for a block that starts at $x=+A$. Fill in: what are $v$ and $a$ at $t=0$ and at $t=\frac T4$?}{
+At $t=0$: $v=0$, and $a$ is greatest and negative. & The spring pulls it back toward the middle. \\
+At $t=\frac T4$: $v$ is greatest and negative, and $a=0$. & It passes through the middle, moving in the negative direction.}
+\phx{Why are the graphs of $x$ and $a$ opposite in sign at every moment?}{
+\leavevmode\phl{Law} & \pfs$\displaystyle a=-\frac km\,x$ & The force always points back to the middle. \\
+ & When $x$ is positive, $a$ is negative. & This minus sign is what makes it oscillate.}
+
+\skill{Compare}
+\bfig[.36]{Two blocks start at $x=+A$. Block 2 has twice the frequency. Sketch both graphs for one period of block 1.}{
+Block 2 makes 2 full waves while block 1 makes 1. & The heights are the same. Only the width of a wave changes.}{\mg[phm,height=3.9cm,xmin=0,xmax=1.08,ymin=-1.3,ymax=1.35,xtick={.5,1},xticklabels={$\frac{T_1}2$,$T_1$},ytick={-1,1},yticklabels={$-A$,$A$}]{$t$}{$x$}{\fn{0:1}{cos(360*x)}\fn[dashed,orange]{0:1}{cos(720*x)}}}
+\bx{(Exam style) A motion sensor gives an $x$-$t$ graph of a cart on a spring. A student adds mass to the cart and starts it from the same place. How does the new graph differ?}{
+Same height & It starts from the same $A$, at rest. \\
+The waves are wider: a longer period. & $T=2\pi\sqrt{\frac mk}$ \\
+At $x=0$ the slope is less steep. & The heavier cart is slower for the same energy.}
+
+\world{The Bay of Fundy, Canada}{water-wave}{The water level at a harbor is close to $h=6.0\cos(2\pi t/12.4)$, with $h$ in meters from the mean level and $t$ in hours after high water. Find the level 3.0 hours after high water.}{$h=6.0\cos\left(\frac{2\pi(3.0)}{12.4}\right)=6.0\cos(1.52)=0.30$ m. After about a quarter of the period the water is near its mean level. It has fallen almost 6 m in 3 hours.}
+\storynote{Robert Hooke wrote down the law of springs in 1678, first as a puzzle of mixed letters: ``as the stretch, so the force.'' That law is the reason for the sine curve.}{Doctors read the height and the width of the waves on heart and breathing monitors.}
+
+\begin{practice}
+\pr{A graph has tops at $x=4.0$ cm and bottoms at $x=-4.0$ cm. Find $A$.}{4.0 cm}
+\pr{The tops are at 0.3 s, 0.9 s and 1.5 s. Find $T$.}{0.6 s}
+\pr{Find the frequency in problem 2, to 2 figures.}{1.7 Hz}
+\pr{$x=0.30\cos(6\pi t)$. Find $A$ and $f$ (SI units).}{0.30 m; 3.0 Hz}
+\pr{Find $T$ in problem 4, to 2 figures.}{0.33 s}
+\pr{Find $x$ in problem 4 at $t=\frac16$ s.}{$-0.30$ m}
+\pr{$x=0.050\sin(10t)$. Find the frequency, to 2 figures.}{1.6 Hz}
+\pr{A block starts at $x=+0.15$ m from rest with $T=2.0$ s. Write its equation.}{$x=0.15\cos(\pi t)$}
+\pr{Where is the block in problem 8 at $t=0.50$ s?}{$x=0$}
+\pr{Where is the block in problem 8 at $t=0.25$ s?}{0.11 m}
+\pr{In which direction does the block in problem 8 move at $t=0.25$ s?}{toward the middle, the negative direction}
+\pr{At what times in the first period is the block of problem 8 at $x=0$?}{0.50 s and 1.5 s}
+\pr{An object in SHM is at $x=-A$. Give the signs of $x$, $v$ and $a$.}{$x$ negative, $v=0$, $a$ positive}
+\pr{How much time passes from a top of the graph to the next bottom?}{half a period}
+\pr{On a position-time graph of SHM, the amplitude is the distance \opts{from a bottom to a top}{between two zeros}{from the middle to a top}{between two tops}}{C}
+\pr{A graph crosses $x=0$ at 0.2 s, 0.6 s and 1.0 s. The period is \opts{0.2 s}{0.4 s}{0.8 s}{1.0 s}}{C. It crosses twice in each period.}
+\pr{When an object in SHM passes $x=0$, \opts{its speed is zero and its acceleration is greatest}{its speed is greatest and its acceleration is zero}{both are zero}{both are greatest}}{B}
+\pr{$x=0.2\cos(8\pi t)$. The period is \opts{0.25 s}{0.5 s}{4 s}{8 s}}{A. $f=4$ Hz}
+\pr{The velocity-time graph of a block that starts at $x=+A$ from rest \opts{starts at 0 and first goes negative}{starts at 0 and first goes positive}{starts at its greatest value}{is a flat line}}{A}
+\pr{An object starts from the middle and moves in the positive direction. Which equation fits? \opts{$x=-A\cos(2\pi ft)$}{$x=A\cos(2\pi ft)$}{$x=-A\sin(2\pi ft)$}{$x=A\sin(2\pi ft)$}}{D}
+\pr{In one period, an object with amplitude $A$ has a displacement and a distance of \opts{$0$ and $2A$}{$2A$ and $4A$}{$4A$ and $4A$}{$0$ and $4A$}}{D}
+\pr{The slope of the position-time graph at a top is \opts{zero}{equal to $A$}{negative}{greatest}}{A}
+\end{practice}

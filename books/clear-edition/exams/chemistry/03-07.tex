@@ -1,0 +1,81 @@
+\input{exams/chemistry/macros}
+\topic{3.7}{Solubility}
+
+\begin{definitions}
+\defn{Solubility}{The most solute that dissolves in a given amount of solvent at one temperature.}{}
+\defn{Saturated}{A solution that holds as much solute as it can. Solid at the bottom and dissolved solute are in balance.}{}
+\defn{Unsaturated}{A solution that can still dissolve more.}{}
+\defn{Supersaturated}{A solution that holds more than the solubility for a while. A small crystal makes the extra come out.}{}
+\defn{Hydration}{Water molecules surround an ion or molecule and hold it in solution.}{}
+\end{definitions}
+
+\key{\textbf{Like dissolves like.} Polar and ionic substances dissolve in polar solvents. Nonpolar substances dissolve in nonpolar solvents.\\
+Name the forces in the solute, in the solvent and between them.}
+
+\skill{Like dissolves like}
+\exw{Does \ce{I2} dissolve better in water or in hexane, \ce{C6H14}?}{
+\ce{I2}: nonpolar, dispersion only & Name the forces in the solute.\\
+Hexane: nonpolar, dispersion only & The two mix well, because the forces are alike.\\
+Water: strong hydrogen bonds & \ce{I2} cannot replace the hydrogen bonds it would break.\\
+Better in hexane & }
+\exw{Methanol, \ce{CH3OH}, mixes with water in any amount. Octanol, \ce{C8H17OH}, hardly dissolves. Why?}{
+Both have an O--H group. & It forms hydrogen bonds with water.\\
+Octanol has a long nonpolar chain. & Most of the molecule is nonpolar, so it cannot hold on to water.}
+\exw{Which vitamin dissolves in body fat: one with many O--H groups, or one that is nearly all C and H?}{
+The one that is nearly all C and H & Fat is nonpolar. Vitamin A is like this. Vitamin C has many O--H groups and dissolves in water.}
+\exwfig{The picture shows an ion in water. Is the ion \ce{Na+} or \ce{Cl-}?}{
+The O ends point at the ion. & The O of water is $\delta-$.\\
+The ion is positive: \ce{Na+}. & Around \ce{Cl-}, the H ends would point in.}{\begin{tikzpicture}[font=\scriptsize]\draw[fill=navy!25,draw=navy] (0,0) circle(.33) node{ion};\foreach \a in {0,72,144,216,288} {\begin{scope}[rotate=\a]\draw[fill=orange!50,draw=orange] (.78,0) circle(.23);\draw[fill=white,draw=navy] (1.03,.2) circle(.14) (1.03,-.2) circle(.14);\end{scope}\node at (\a:.78){O};}\end{tikzpicture}}
+
+\skill{Read a solubility curve}
+\exwfig{How much \ce{KNO3} dissolves in 100 g of water at 40 degrees Celsius? Is 80 g in 100 g of water at 50 degrees saturated?}{
+At 40: about 64 g & Go up from 40 to the \ce{KNO3} curve, then left.\\
+At 50 the curve is at about 85 g. & 80 is below the curve.\\
+80 g: unsaturated & On the curve: saturated. Above it: some solid stays at the bottom, or it is supersaturated.}{\begin{tikzpicture}\begin{axis}[width=6.1cm,height=5.8cm,axis lines=left,xmin=0,xmax=88,ymin=0,ymax=155,xtick={20,40,60,80},ytick={0,20,...,140},grid=both,grid style={rulec},xlabel={temperature (\textdegree C)},ylabel={g per 100 g water},label style={font=\scriptsize},tick label style={font=\tiny}]\addplot[navy,thick,smooth] coordinates{(0,13)(10,21)(20,32)(30,46)(40,64)(50,85)(60,110)(70,138)};\addplot[orange,thick] coordinates{(0,35.7)(80,38)};\node[font=\scriptsize] at (axis cs:42,92){\ce{KNO3}};\node[font=\scriptsize] at (axis cs:70,46){\ce{NaCl}};\end{axis}\end{tikzpicture}}
+\ex{A saturated solution of \ce{KNO3} in 100 g of water is cooled from 60 to 20 degrees Celsius. What mass of solid comes out?}{
+\text{at 60: }110\un{g}\quad\text{at 20: }32\un{g} & Read the two values.\\
+110-32=78\un{g} & The rest cannot stay dissolved. This is how crystals are made pure.}
+\ex{How much \ce{KNO3} dissolves in 250 g of water at 20 degrees Celsius?}{
+250\cu{g water}\times\cf{32\un{g}}{100\cu{g water}}=80.\un{g} & The amount goes with the mass of water.}
+
+\skill{Temperature, pressure and rate}
+\exw{A gas dissolves in water. What happens to its solubility when the water is heated? When the pressure of the gas is raised?}{
+Heated: less dissolves & Gas particles gain energy and escape. Warm rivers hold less oxygen for fish.\\
+Higher pressure: more dissolves & More gas particles hit the surface (Henry's law, $C=kP$).}
+\ex{At 25 degrees Celsius, $k$ for \ce{CO2} is 0.034 mol/(L$\cdot$atm). Find the \ce{CO2} dissolved at 3.0 atm in a closed bottle.}{
+C=kP=0.034\cf{\text{mol}}{\text{L}\cdot\cancel{\text{atm}}}\times3.0\cu{atm} & Henry's law\\
+=0.10\un{mol/L} & When you open the bottle the pressure falls, and bubbles leave.}
+\exw{Name three ways to make sugar dissolve faster. Do they change how much can dissolve?}{
+Stir. Crush the sugar. Heat the water. & More contact between fresh water and sugar, or faster particles\\
+Only heat changes the amount. & Rate and solubility are different ideas.}
+\exw{(Exam style) \ce{NaCl} dissolves in water although its ions attract each other strongly. Explain.}{
+Water molecules surround each ion. & Many ion-dipole forces form.\\
+They pay back most of the energy needed to separate the ions. & The spreading out of the ions helps too.}
+
+\world{Fish farms in Vietnam}{fish}{Cold water at 1 atm of air holds about 11 mg of oxygen per liter at 10 degrees Celsius and 7.6 mg at 30. A pond of 50\,000 L warms from 10 to 30 degrees. How many grams of oxygen can leave?}{$11-7.6=3.4$ mg/L. Then $3.4\times50\,000=170\,000$ mg $=170$ g. Farmers use paddle wheels to stir air into warm ponds.}
+\storynote{William Henry, an English doctor and chemist, measured how pressure forces gases into water and published his law in 1803.}{The law matters to divers: nitrogen dissolves in the blood under pressure, so a diver must rise slowly.}
+
+\begin{practice}
+\pr{Does \ce{NaCl} dissolve better in water or in hexane?}{water}
+\pr{Does oil dissolve better in water or in gasoline? Why?}{In gasoline. Both are nonpolar.}
+\pr{Which dissolves better in water, \ce{NH3} or \ce{CH4}?}{\ce{NH3}}
+\pr{Use the curve: how much \ce{KNO3} dissolves in 100 g of water at 30 degrees Celsius?}{about 46 g}
+\pr{Use the curve: at which temperature do 110 g of \ce{KNO3} just dissolve in 100 g of water?}{60 degrees Celsius}
+\pr{A solution has 40 g of \ce{KNO3} in 100 g of water at 20 degrees and no solid. Name this kind of solution.}{supersaturated}
+\pr{A saturated solution of \ce{KNO3} in 200 g of water is cooled from 40 to 20 degrees Celsius. What mass of solid comes out?}{64 g}
+\pr{Which is better to separate from its hot solution by cooling, \ce{KNO3} or \ce{NaCl}? Why?}{\ce{KNO3}. Its solubility changes much with temperature.}
+\pr{The solubility of a gas is 0.020 $M$ at 2.0 atm. Find it at 5.0 atm.}{0.050 $M$}
+\pr{Why does warm soda go flat faster than cold soda?}{Gases are less soluble in warm water.}
+\pr{Which end of a water molecule points at \ce{Br-}?}{the H end ($\delta+$)}
+\pr{How can you tell if a clear solution is unsaturated, saturated or supersaturated with one crystal?}{Unsaturated: it dissolves. Saturated: it stays the same. Supersaturated: more crystals form.}
+\pr{Which dissolves best in \ce{CCl4}? \opts{\ce{NaBr}}{\ce{Br2}}{\ce{NH4Cl}}{\ce{H2O}}}{B: both are nonpolar}
+\pr{Which alcohol dissolves best in water? \opts{\ce{C6H13OH}}{\ce{C4H9OH}}{\ce{C8H17OH}}{\ce{CH3OH}}}{D: the shortest nonpolar chain}
+\pr{Which conditions dissolve the most \ce{O2} in water? \optsl{low temperature, high pressure}{low temperature, low pressure}{high temperature, high pressure}{high temperature, low pressure}}{A}
+\pr{Which force holds \ce{Mg^2+} in water? \opts{covalent bond}{dispersion only}{ion-dipole}{hydrogen bond}}{C}
+\pr{Crushing a solid makes it dissolve \opts{faster, but not more}{more, but not faster}{more slowly}{faster, and more}}{A}
+\pr{A solid sits at the bottom of its solution and its mass does not change. At the surface of the solid, \optsl{only crystallizing happens}{dissolving and crystallizing go on at equal rates}{only dissolving happens}{nothing happens}}{B}
+\pr{Soap has a long nonpolar tail and an ionic head. It lifts grease because \optsl{it breaks the bonds in grease}{both ends hold water}{the tail holds grease and the head holds water}{the head holds grease and the tail holds water}}{C}
+\pr{Pressure has almost no effect on the solubility of \opts{\ce{N2}}{\ce{O2}}{\ce{CO2}}{\ce{NaCl}}}{D: solids and liquids are hardly squeezed}
+\pr{Vitamin E has long chains of C and H and one O--H. It is stored in \opts{tears}{blood plasma water}{body fat}{bones only}}{C}
+\pr{A solution with 25 g of solute in 50 g of water is saturated. The solubility is \opts{50 g per 100 g water}{25 g per 100 g water}{75 g per 100 g water}{33 g per 100 g water}}{A}
+\end{practice}

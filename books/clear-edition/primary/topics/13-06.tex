@@ -1,0 +1,85 @@
+\input{primary/geo}
+\topic{13.6}{Circles: Parts and Circumference}
+
+\cpa{Find a round tin lid. Measure straight across the middle. Wrap a string once round the edge. How many ``acrosses'' fit along the string?}{\begin{pic}[x=.55cm,y=.55cm]\draw[fill=sky!40] (4.7,2.6) circle (1.5);\draw[hot] (3.2,2.6)--(6.2,2.6);\node[above] at (4.7,2.6) {$d$};\foreach \i in {0,1,2}\draw[hot,|-|] (3*\i,0)--+(3,0) node[midway,below,navy] {$d$};\draw[line width=2pt,sun] (0,.42)--(9.42,.42);\end{pic}\par the string is 3 and a bit}{$\text{string}\div d$\par\vspace{5pt}is about\par\vspace{5pt}{\Large$3.14$}}
+
+\begin{definitions}
+\defn{Circle}{A round shape. Every point on it is the same distance from the center.}{}
+\defn{Radius ($r$)}{The distance from the center to the edge.}{}
+\defn{Diameter ($d$)}{The distance across, through the center. ``A diameter of the circle is any straight line drawn through the center and terminated in both directions by the circumference of the circle.''}{Euclid, \emph{Elements}, Book I, Def.~17}
+\defn{Circumference ($C$)}{The distance once round the circle.}{}
+\end{definitions}
+
+\key{$d=2\times r$. $C=\pi\times d$. The number $\pi$ (say ``pie'') is about $3.14$ or $\frac{22}{7}$.}
+
+\skill{Radius and diameter}
+\exfig{The radius is 7 cm. Find the diameter.}{
+2\times7 & The diameter is two radii.\\
+=14\cm & }{\begin{pic}\draw[fill=sky!40] (0,0) circle (1.3);\draw[hot] (-1.3,0)--(0,0) node[midway,above,navy] {7 cm};\draw[hot] (0,0)--(1.3,0) node[midway,above,navy] {7 cm};\fill (0,0) circle (1.7pt);\end{pic}}
+\exfig{The diameter is 30 cm. Find the radius.}{
+30\div2 & The radius is half the way across.\\
+=15\cm & }{\circd{sun}{30 cm}}
+\exfig{Name the parts of the circle.}{
+\text{point O: center} & In the middle\\
+\text{line OA: radius} & Center to edge\\
+\text{line BC: diameter} & Edge to edge through O\\
+\text{the edge: circumference} & Once round}{\begin{pic}\draw[fill=leaf!35] (0,0) circle (1.3);\draw[hot] (180:1.3)--(0:1.3) (0,0)--(60:1.3);\fill (0,0) circle (1.7pt);\node[below] at (0,0) {O};\node[above right,inner sep=1pt] at (60:1.35) {A};\node[left] at (180:1.3) {B};\node[right] at (0:1.3) {C};\end{pic}}
+
+\skill{Circumference}
+\exfig{The radius is 7 cm. Find the circumference. Use $\pi=\frac{22}{7}$.}{
+d=2\times7=14 & First the diameter\\
+C=\tfrac{22}{7}\times14 & Pi times the diameter\\
+=22\times2 & $14\div7=2$\\
+=44\cm & }{\circr{sky}{7 cm}}
+\exfig{The diameter is 10 cm. Find the circumference. Use $\pi=3.14$.}{
+C=3.14\times10 & Pi times the diameter\\
+=31.4\cm & Move the digits one place.}{\circd{sun}{10 cm}}
+\ex{The diameter is 21 cm. Use $\pi=\frac{22}{7}$. Find the circumference.}{
+C=\tfrac{22}{7}\times21 & \\
+=22\times3=66\cm & $21\div7=3$}
+\ex{The radius is 5 m. Use $\pi=3.14$. Find the circumference.}{
+d=2\times5=10 & Double the radius first.\\
+C=3.14\times10=31.4\m & }
+
+\skill{Half a circle}
+\exfig{Find the perimeter of this semicircle. Use $\pi=\frac{22}{7}$.}{
+\tfrac{22}{7}\times14=44 & The whole circle\\
+44\div2=22 & The curved part is half.\\
+22+14=36\cm & Add the straight edge.}{\begin{pic}\draw[fill=rose!45] (-1.6,0) arc[start angle=180,end angle=0,radius=1.6]--cycle;\node[below] at (0,0) {14 cm};\end{pic}}
+
+\skill{Wheels}
+\exfig{A bicycle wheel is 70 cm across. How far does it roll in one turn? Use $\pi=\frac{22}{7}$.}{
+C=\tfrac{22}{7}\times70 & One turn rolls out one circumference.\\
+=22\times10=220\cm & $70\div7=10$\\
+=2.2\m & $100\cm=1\m$}{\begin{pic}[x=1.35cm,y=1.35cm]\draw[fill=sky!30,line width=2pt] (.5,.5) circle (.5);\foreach \a in {0,45,...,315}\draw[thin] (.5,.5)--+(\a:.5);\draw[dashed] (.5,0)--(3.64,0);\draw[|-Stealth] (.5,-.3)--(3.64,-.3) node[midway,below] {one turn};\draw[dashed] (3.64,.5) circle (.5);\end{pic}}
+\ex{That wheel rolls 1.1 km. How many turns does it make?}{
+1.1\text{ km}=1{,}100\m & Use the same unit.\\
+1{,}100\div2.2=500\text{ turns} & How many 2.2 m fit?}
+
+\skill{Work backward}
+\ex{The circumference is 132 cm. Use $\pi=\frac{22}{7}$. Find the radius.}{
+d=132\div\tfrac{22}{7} & Undo times pi.\\
+=132\times\tfrac{7}{22}=42 & $132\div22=6$, and $6\times7=42$\\
+r=42\div2=21\cm & Half the diameter}
+
+\sayit{Once round is three and a bit times across.}
+\words{center = centre.}
+\world{London, England}{ferris-wheel}{A big wheel is 120 m across. You ride once round. How far do you travel? Use $\pi=3.14$.}{$C=3.14\times120=376.8$ m.}
+\storynote{Archimedes lived in Syracuse, in Sicily, more than 2,200 years ago. He drew shapes with 96 sides inside and outside a circle. They told him that $\pi$ is a little less than $\frac{22}{7}$.}{Cars and bicycles count wheel turns to work out how far they have gone.}
+\helper{Measure three round things together: a cup, a plate, a pot. Divide round by across each time. Each answer should be close to 3.14.}
+
+\begin{practice}
+\pr{Find the diameter.\pp{\circr[1.1]{leaf}{9 cm}}}{18 cm}
+\pr{The diameter of a circle is 16 cm. Find its radius.}{8 cm}
+\pr{The radius of a circle is 7.5 cm. Find its diameter.}{15 cm}
+\pr{What is the name of the distance once round a circle?}{Circumference}
+\pr{The diameter is 28 cm. Find the circumference. Use $\pi=\frac{22}{7}$.}{88 cm}
+\pr{The diameter is 20 cm. Find the circumference. Use $\pi=3.14$.}{62.8 cm}
+\pr{The radius is 3.5 cm. Find the circumference. Use $\pi=\frac{22}{7}$.}{22 cm}
+\pr{The radius is 49 cm. Find the circumference. Use $\pi=\frac{22}{7}$.}{308 cm}
+\pr{Find the perimeter. Use $\pi=\frac{22}{7}$.\pp{\begin{pic}\draw[fill=sun!45] (-1.1,0) arc[start angle=180,end angle=0,radius=1.1]--cycle;\node[below] at (0,0) {28 cm};\end{pic}}}{72 cm}
+\pr{A round table is 2 m across. How long is a ribbon round its edge? Use $\pi=3.14$.}{6.28 m}
+\pr{The circumference is 88 cm. Find the radius. Use $\pi=\frac{22}{7}$.}{14 cm}
+\pr{A wheel has a diameter of 35 cm. How far does it roll in 10 turns? Use $\pi=\frac{22}{7}$. Answer in meters.}{11 m}
+\pr{A bicycle wheel is 70 cm across. How many turns does it make in 660 m? Use $\pi=\frac{22}{7}$.}{300 turns}
+\end{practice}

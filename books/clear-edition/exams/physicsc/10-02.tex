@@ -1,0 +1,90 @@
+\input{exams/physicsc/pc}
+\topic{10.2}{Sharing Charge Between Conductors}
+
+\begin{definitions}
+\defn{In contact}{Two conductors that touch, or are joined by a wire, are one conductor.}{}
+\defn{Charge sharing}{Charge moves until both conductors have the same potential.}{}
+\defn{Grounded}{Joined to the Earth, so that $V=0$.}{}
+\end{definitions}
+
+\key{Two rules solve every problem: total charge is conserved, and after contact $V_1=V_2$. For balls far apart, $\dfrac{q_1}{R_1}=\dfrac{q_2}{R_2}$: the larger ball gets more charge, but the smaller ball has the stronger field.}
+
+\skill{Balls joined by a wire}
+\fx{Ball 1 ($R_1=0.10$~m) has 9.0~nC. Ball 2 ($R_2=0.20$~m) is neutral. A long thin wire joins them. Find both charges.}{
+q_1+q_2=9.0\un{nC} & \dr Two balls, far apart. \lw Charge is conserved.\\
+\frac{kq_1}{R_1}=\frac{kq_2}{R_2} & \lw One conductor, one $V$\\
+q_2=2q_1 & \sv\\
+q_1=3.0\un{nC},\ q_2=6.0\un{nC} & \nm\\
+R_1=R_2:\ \text{equal parts} & \ck As in Lesson 1.3}{\begin{tikzpicture}[scale=.85]\draw[ln,fill=c4!20](0,0)circle(.45);\draw[ln,fill=c4!20](3,0)circle(.9);\draw[ln](.45,0)--(2.1,0);\node[lb] at (0,0){$q_1$};\node[lb] at (3,0){$q_2$};\node[lb] at (0,-.75){$R_1$};\node[lb] at (3,-1.2){$R_2$};\end{tikzpicture}}
+%! 3.0 ~ 3; 6.0 ~ 6
+\ex{Find the potential before and after. How much energy is lost?}{
+V_1=\frac{kQ}{R_1}=810\un{V}\to270\un{V} & Ball 2: $0\to270$~V\\
+U=\tfrac12QV & Energy of a charged ball (Lesson 3.3)\\
+U_1=3.6\un{\mu J},\quad U_2=1.2\un{\mu J} & \\
+\text{lost: }2.4\un{\mu J} & It heats the wire, or makes a spark.}
+%! 810 ~ 810; 270 ~ 270; 3.6 ~~ .5*9e-9*810*1e6; 1.2 ~ .5*9e-9*270*1e6; 2.4 ~ .5*9e-9*540*1e6
+\ex{Compare the fields at the surfaces after contact.}{
+E=\frac{kq}{R^2}=\frac VR & \\
+\frac{E_1}{E_2}=\frac{R_2}{R_1}=2 & The small ball has the stronger field.}
+\ex{Balls with $R$ and $3R$ have charges $+8q$ and $-4q$. They are joined. Find the last charges.}{
+\text{total: }+4q & Add with signs first.\\
+q_1:q_2=1:3 & In the ratio of the radii\\
+q_1=q,\ q_2=3q & }
+
+\skill{Shells inside shells}
+\fx{A metal ball ($a$, charge $+Q$) is at the center of a neutral metal shell (outer radius $b$). A wire joins them. Where does the charge go?}{
+\text{all to the outer surface} & \dr Joined, they are one conductor with a hollow.\\
+\text{no charge inside a conductor} & \lw Gauss: $E=0$ in the metal and in the hollow.\\
+V=\frac{kQ}{b} & Everywhere inside\\
+\text{ball: }0 & \ck It gives away \emph{all} its charge, not only a part.}{\begin{tikzpicture}[scale=.95]\draw[ln,fill=tint](0,0)circle(1.4);\draw[ln,fill=white](0,0)circle(1.15);\draw[ln,fill=c4!20](0,0)circle(.4);\draw[ln](.4,0)--(1.15,0);\node[lb] at (0,0){$a$};\foreach\a in{0,45,...,315}\node[lb] at (\a:1.55){$+$};\end{tikzpicture}}
+\fx{A ball ($a$, $+Q$) is inside a shell of radius $b$ with charge $-Q$ (no wire). Find the potential difference between them.}{
+a<r<b:\ E=\frac{kQ}{r^2} & Only the ball is inside.\\
+V_a-V_b=\int_a^b\frac{kQ}{r^2}dr & \\
+=kQ\left(\frac1a-\frac1b\right) & The charge of the shell does not matter here.}{\begin{tikzpicture}[scale=.95]\draw[c2,line width=2pt](0,0)circle(1.3);\draw[ln,fill=c4!20](0,0)circle(.45);\foreach\a in{0,60,...,300}\draw[vv](\a:.5)--(\a:1.22);\node[lb] at (0,0){$+Q$};\node[lb] at (1.55,.75){$-Q$};\end{tikzpicture}}
+
+\skill{Grounding}
+\fx{A metal ball of radius $R$ is grounded. A charge $+q$ is fixed at a distance $d$ from its center. Find the charge on the ball.}{
+V\inb{ball}=0 & \dr Grounded. \lw $V$ is a sum of numbers.\\
+\frac{kq}{d}+\frac{kq'}{R}=0 & At the center all of $q'$ is at the distance $R$.\\
+q'=-\frac{R}{d}\,q & \sv\\
+d\to\infty:\ q'=0 & \ck Far away it has no effect.}{\begin{tikzpicture}[scale=.9]\draw[ln,fill=c2!15](0,0)circle(.7);\node[pls] at (2.7,0){$+$};\draw[ld,dashed](0,0)--(2.5,0);\node[lb] at (1.7,.2){$d$};\draw[ld](0,0)--(120:.7);\node[lb] at (-.02,.35){$R$};\draw[ln](0,-.7)--(0,-1.2);\draw[ln](-.3,-1.2)--(.3,-1.2)(-.2,-1.3)--(.2,-1.3)(-.1,-1.4)--(.1,-1.4);\end{tikzpicture}}
+\ex{A ball with 6.0~nC touches the ground. How many electrons move, and in which direction?}{
+n=\frac{6.0\ten{-9}}{1.6\ten{-19}}=3.8\ten{10} & The ball becomes neutral.\\
+\text{from the ground to the ball} & Electrons, not positive charge, move.}
+%! 3.8e10 ~~ 6e-9/qe
+\wx{A small charged ball touches the \emph{inside} of a hollow metal can. How much charge does it keep?}{
+None. & The can and the ball are one conductor.\\
+All of it goes to the outside of the can. & \\
+Touch the \emph{outside}: it keeps a part. & Then both are on the outside.}
+\wx{(Exam style) Students join a charged ball ($R_1$, $Q$) to neutral balls of different radius $R_2$ and measure the charge $q_1$ left. How can they get a straight line?}{
+$q_1=Q\,\frac{R_1}{R_1+R_2}$ & From the two rules\\
+$\frac{1}{q_1}=\frac1Q+\frac{R_2}{QR_1}$ & Turn both sides over.\\
+Plot $\frac{1}{q_1}$ against $R_2$. & Intercept $\frac1Q$, slope $\frac{1}{QR_1}$}
+
+\world{A charge machine in a museum}{building-construction}{A moving belt brings charge to the inside of a large metal ball with a radius of 0.25~m. Its potential reaches 400~kV. Find the charge.}{$Q=\frac{VR}{k}=1.1\ten{-5}$ C. The belt gives all of its charge, because it touches the inside.}
+%! 1.1e-5 ~ 4e5*.25/k
+\storynote{Around 1930 Robert Van de Graaff of the United States built machines in which a belt carries charge to a hollow metal ball. They reached more than a million volts.}{Museums use small ones to make hair stand up. Scientists used large ones to speed up particles.}
+
+\begin{practice}
+\pr{Balls with radius $R$ and $4R$ share a charge of 10~nC. Find each charge.}{2~nC and 8~nC}
+\pr{Equal balls have $+7$~nC and $-1$~nC and touch. Find each charge.}{$+3$ nC}
+\pr{Balls with $R_1=2.0$~cm and $R_2=6.0$~cm are joined. The first has 1.0~nC now. Find the charge of the second.}{3.0~nC}
+\prx{Find the potential of both.}{450~V}
+\prx{Find the ratio $\frac{E_1}{E_2}$ at their surfaces.}{3}
+\pr{A ball of radius 0.30~m is at 600~V. A neutral ball of radius 0.10~m is joined to it. Find the new potential.}{450~V}
+\pr{A grounded ball ($R=0.10$~m) is 0.50~m from a charge of $+10$~nC. Find the charge on the ball.}{$-2.0$ nC}
+\pr{A ball with 5~nC touches the inside of a neutral can. Find the charge left on the ball.}{0}
+\pr{A ball ($a=0.10$~m, $+2.0$~nC) is in a shell of radius 0.30~m. Find the voltage between them.}{120~V}
+\pr{A ball with $+Q$ touches the outside of an equal neutral ball. What part of its energy is left in the two balls?}{$\frac12$}
+\pr{Two far balls are joined. Which quantity is the same for both: $q$, $\sigma$, $E$ or $V$?}{$V$}
+%! 2 ~ 2; 8 ~ 8; 3 ~ 3; 3.0 ~ 3; 450 ~ 450; 3 ~ 3; 450 ~ 450; -2.0 ~ -2; 0 ~ 0; 120 ~ 18*(10-10/3)
+\pr{Two charged conductors are joined by a wire. Charge moves until they have the same \opts{field at the surface}{potential}{charge density}{charge}}{B}
+\pr{A large and a small ball are joined and charged. The small ball has \opts{less charge but a stronger field}{less charge and a weaker field}{more charge and a stronger field}{the same charge and field}}{A}
+\pr{Two balls at 300~V and 300~V are joined. They have different sizes. The charge that moves is \opts{half of the total}{from small to large}{0}{from large to small}}{C. Same $V$ already.}
+\pr{When charge is shared, the electric energy \opts{grows}{becomes 0}{stays the same}{falls}}{D. Except when $V$ was equal at the start}
+\pr{A charged metal ball touches the inside of a neutral metal can and is taken out. The ball now has \opts{no charge}{all its charge}{half of its charge}{the opposite charge}}{A}
+\pr{A ball ($R$) at potential $V$ is joined to a far, neutral ball ($R$). The new potential is \opts{$2V$}{$\frac V2$}{$V$}{$\frac V4$}}{B}
+\pr{A grounded metal ball is near a charge $-q$. The ball has \opts{a negative charge}{no charge}{a positive charge}{a charge that is always $+q$}}{C}
+\pr{The ground can take a lot of charge and stay at $V=0$ because it is \opts{very cold}{made of iron}{an insulator}{very large}}{D. $V=\frac{kq}{R}$ with a huge $R$.}
+\pr{Charged balls with radii $R$ and $2R$ have equal $\sigma$. They are joined. Charge flows \opts{not at all}{from the large ball to the small one}{from the small ball to the large one}{to the wire only}}{B. $V=\frac{\sigma R}{\ez}$ is greater for the large ball.}
+\end{practice}

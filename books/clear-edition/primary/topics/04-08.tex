@@ -1,0 +1,91 @@
+\topic{4.8}{Square Roots and Cube Roots}
+
+\cpa{Take 16 counters. Put them in one full square. How many counters are along one side?}{\begin{tikzpicture}[x=0.42cm,y=0.42cm,font=\small]\fill[sun!60] (0,-0) rectangle (4,-4);\draw[navy,thin] (0,0) grid[step=1] (4,-4);\node[above] at (2.0,0) {4};\node[left] at (0,-2.0) {4};\end{tikzpicture}\par\vspace{4pt}16 in all, 4 along each side}{$4\times 4=16$\par\vspace{7pt}{\Large$\sqrt{16}=4$}}
+
+\begin{definitions}
+\defn{Square root}{``The square root of a number is the number that when multiplied by itself produces the original number.''}{Archimedes Standards}
+\plain{It is the side of the square. We write $\sqrt{16}=4$.}
+\defn{Cube root}{The side of the cube. $2\times 2\times 2=8$, so $\sqrt[3]{8}=2$.}{}
+\defn{Perfect square}{A number like 16 that has a whole number as its square root.}{}
+\end{definitions}
+
+\key{A root undoes a power. $5^2=25$, so $\sqrt{25}=5$. $5^3=125$, so $\sqrt[3]{125}=5$.}
+
+\begin{center}\renewcommand{\arraystretch}{1.25}\small\begin{tabular}{|l|*{12}{c|}}\hline
+\rowcolor{tint}\textbf{Number}&1&2&3&4&5&6&7&8&9&10&11&12\\\hline
+\textbf{Square}&1&4&9&16&25&36&49&64&81&100&121&144\\\hline
+\textbf{Cube}&1&8&27&64&125&216&343&512&729&1,000&1,331&1,728\\\hline\end{tabular}\end{center}
+
+\skill{Square roots}
+\exfig{Find $\sqrt{36}$.}{
+\square\times\square=36 & Which number times itself makes 36?\\
+6\times 6=36 & \\
+\sqrt{36}=6 & The square has side 6.}{\begin{tikzpicture}[x=0.32cm,y=0.32cm,font=\small]\fill[sky!55] (0,-0) rectangle (6,-6);\draw[navy,thin] (0,0) grid[step=1] (6,-6);\node[above] at (3.0,0) {6};\node[left] at (0,-3.0) {6};\end{tikzpicture}}
+\ex{Find $\sqrt{144}$.}{
+10\times 10=100 & Too small\\
+12\times 12=144 & \\
+\sqrt{144}=12 & }
+\exfig{A square garden has an area of 196 m$^2$. Find its side and the distance around it.}{
+\sqrt{196}=14 & $14\times 14=196$\\
+4\times 14=56 & A square has 4 equal sides.\\
+\text{14 m and 56 m} & }{\begin{tikzpicture}[font=\small]\draw[navy,thick,fill=leaf!45] (0,0) rectangle (1.9,1.9) node[midway] {196 m$^2$};\node[above] at (.95,1.9) {?};\node[right] at (1.9,.95) {?};\end{tikzpicture}}
+
+\skill{Use prime factors}
+\exfig{Find $\sqrt{324}$.}{
+324=2\times 2\times 3\times 3\times 3\times 3 & Write it as primes.\\
+=(2\times 3\times 3)\times(2\times 3\times 3) & Make two equal groups.\\
+\sqrt{324}=2\times 3\times 3=18 & Take one group.}{\begin{tikzpicture}[font=\small]\foreach \x in {0,2.6}{\draw[navy,rounded corners=5pt,fill=sun!30] (\x-.4,-.4) rectangle ++(2.2,.8);\foreach \p/\k in {0/2,.7/3,1.4/3}\node[draw=navy,circle,fill=white,inner sep=2pt] at (\x+\p,0) {\k};}\node at (.7,-.75) {18};\node at (3.3,-.75) {18};\end{tikzpicture}}
+\ex{Find the smallest number to multiply 72 by to make a perfect square.}{
+72=2\times 2\times 2\times 3\times 3 & Look for pairs.\\
+(2\times 2)\times(3\times 3)\times 2 & One 2 has no partner.\\
+72\times 2=144 & Give it a 2. $\sqrt{144}=12$}
+
+\skill{Cube roots}
+\exfig{Find $\sqrt[3]{27}$.}{
+\square\times\square\times\square=27 & Which number three times?\\
+3\times 3\times 3=27 & \\
+\sqrt[3]{27}=3 & The cube has side 3.}{\begin{tikzpicture}[x={(0.500cm,0cm)},y={(0.225cm,0.190cm)},z={(0cm,0.500cm)},line width=.3pt,draw=navy]\draw[fill=sky] (0,0,0)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (0,0,3)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (3,0,0)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\draw[fill=sky] (0,0,1)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (0,1,3)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (3,0,1)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\draw[fill=sky] (0,0,2)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (0,2,3)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (3,0,2)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\draw[fill=sky] (1,0,0)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (1,0,3)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (3,1,0)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\draw[fill=sky] (1,0,1)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (1,1,3)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (3,1,1)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\draw[fill=sky] (1,0,2)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (1,2,3)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (3,1,2)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\draw[fill=sky] (2,0,0)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (2,0,3)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (3,2,0)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\draw[fill=sky] (2,0,1)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (2,1,3)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (3,2,1)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\draw[fill=sky] (2,0,2)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (2,2,3)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (3,2,2)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\end{tikzpicture}}
+\ex{Find $\sqrt[3]{216}$.}{
+216=2\times 2\times 2\times 3\times 3\times 3 & Write it as primes.\\
+(2\times 3)\times(2\times 3)\times(2\times 3) & Make three equal groups.\\
+\sqrt[3]{216}=6 & Take one group.}
+\exfig{A cube tank holds 125 m$^3$ of water. How deep is it?}{
+\sqrt[3]{125} & All the sides are equal.\\
+5\times 5\times 5=125 & \\
+\text{5 m deep} & }{\begin{tikzpicture}[x={(1.5cm,0)},y={(.65cm,.5cm)},z={(0,1.5cm)},navy,font=\small]\draw[fill=sky!55] (0,0,0)--(1,0,0)--(1,0,1)--(0,0,1)--cycle;\draw[fill=sky!25] (0,0,1)--(1,0,1)--(1,1,1)--(0,1,1)--cycle;\draw[fill=sky!75] (1,0,0)--(1,1,0)--(1,1,1)--(1,0,1)--cycle;\node[left] at (0,0,.5) {?};\node at (.5,0,.5) {125 m$^3$};\end{tikzpicture}}
+
+\skill{Fractions and decimals}
+\exfig{Find $\left(\frac34\right)^2$. Then find $\sqrt{\frac{9}{16}}$.}{
+\frac34\times\frac34=\frac{9}{16} & Multiply the tops. Multiply the bottoms.\\
+\sqrt{\frac{9}{16}}=\frac{3}{4} & Root of the top, root of the bottom}{\begin{tikzpicture}[x=.55cm,y=.55cm,font=\small]\fill[rose!55] (0,0) rectangle (3,3);\draw[navy,step=1] (0,0) grid (4,4);\node[below] at (1.5,0) {$\frac34$};\node[left] at (0,1.5) {$\frac34$};\end{tikzpicture}}
+\ex{Find $\sqrt{0.49}$.}{
+0.49=\tfrac{49}{100} & 49 hundredths\\
+\tfrac{7}{10}=0.7 & $\sqrt{49}=7$ and $\sqrt{100}=10$\\
+0.7\times 0.7=0.49 & Check.}
+
+\skill{Find the missing number}
+\ex{Find $x$. (a) $x^2=81$ \; (b) $x^3=1{,}000$}{
+\text{(a) }x=\sqrt{81}=9 & $9\times 9=81$\\
+\text{(b) }x=\sqrt[3]{1{,}000}=10 & $10\times 10\times 10=1{,}000$}
+
+\sayit{Which number times itself makes it?}
+\words{root = side of the square, or side of the cube}
+\world{Baghdad, Iraq}{scroll}{Old clay tablets from this land show square roots. Some are more than 3,500 years old. A square tile floor uses 625 tiles. How many tiles are along one side?}{$625=5\times 5\times 5\times 5=25\times 25$. So $\sqrt{625}=25$ tiles.}
+\helper{The usual mistake is to halve: $\sqrt{16}=8$. Ask your child to draw the square. The root is the side of the square, not half of the squares.}
+
+\begin{practice}
+\pr{This square has 49 small squares. Find $\sqrt{49}$.\par\vspace{3pt}\begin{tikzpicture}[x=0.26cm,y=0.26cm,font=\small]\fill[sky!55] (0,-0) rectangle (7,-7);\draw[navy,thin] (0,0) grid[step=1] (7,-7);\end{tikzpicture}}{7}
+\pr{This cube has 64 small cubes. Find $\sqrt[3]{64}$.\par\vspace{3pt}\begin{tikzpicture}[x={(0.320cm,0cm)},y={(0.144cm,0.122cm)},z={(0cm,0.320cm)},line width=.3pt,draw=navy]\draw[fill=sky] (0,0,0)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (0,0,4)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (4,0,0)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\draw[fill=sky] (0,0,1)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (0,1,4)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (4,0,1)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\draw[fill=sky] (0,0,2)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (0,2,4)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (4,0,2)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\draw[fill=sky] (0,0,3)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (0,3,4)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (4,0,3)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\draw[fill=sky] (1,0,0)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (1,0,4)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (4,1,0)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\draw[fill=sky] (1,0,1)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (1,1,4)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (4,1,1)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\draw[fill=sky] (1,0,2)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (1,2,4)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (4,1,2)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\draw[fill=sky] (1,0,3)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (1,3,4)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (4,1,3)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\draw[fill=sky] (2,0,0)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (2,0,4)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (4,2,0)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\draw[fill=sky] (2,0,1)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (2,1,4)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (4,2,1)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\draw[fill=sky] (2,0,2)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (2,2,4)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (4,2,2)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\draw[fill=sky] (2,0,3)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (2,3,4)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (4,2,3)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\draw[fill=sky] (3,0,0)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (3,0,4)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (4,3,0)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\draw[fill=sky] (3,0,1)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (3,1,4)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (4,3,1)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\draw[fill=sky] (3,0,2)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (3,2,4)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (4,3,2)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\draw[fill=sky] (3,0,3)--++(1,0,0)--++(0,0,1)--++(-1,0,0)--cycle;\draw[fill=sun] (3,3,4)--++(1,0,0)--++(0,1,0)--++(-1,0,0)--cycle;\draw[fill=leaf] (4,3,3)--++(0,1,0)--++(0,0,1)--++(0,-1,0)--cycle;\end{tikzpicture}}{4}
+\pr{Find $\sqrt{81}$.}{9}
+\pr{Find $\sqrt{225}$.}{15}
+\pr{Find $\sqrt{400}$.}{20}
+\pr{Find $\sqrt{441}$.}{21}
+\pr{Find $\sqrt[3]{8}$.}{2}
+\pr{Find $\sqrt[3]{343}$.}{7}
+\pr{Find $\sqrt{\frac{16}{81}}$.}{$\frac{4}{9}$}
+\pr{Find $\sqrt{0.36}$.}{0.6}
+\pr{Find $x$ when $x^2=121$.}{11}
+\pr{A square field has an area of 900 m$^2$. How long is the fence around it?}{120 m}
+\pr{Find the smallest number to multiply 72 by to make a perfect cube.}{3}
+\pr{Find $\sqrt{64}+\sqrt[3]{64}$.}{12}
+\end{practice}

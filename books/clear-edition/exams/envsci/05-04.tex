@@ -1,0 +1,86 @@
+\input{exams/envsci/env}
+\topic{5.4}{Irrigation and Meat}
+
+\begin{definitions}
+\defn{Irrigation}{Bringing water to crops by people.}{}
+\defn{Waterlogging}{So much water sits in the soil that roots cannot get air.}{}
+\defn{Salinization}{Salt builds up in soil when irrigation water evaporates and leaves its salt.}{}
+\defn{Feedlot (CAFO)}{A place where many animals are kept close together and fed grain.}{}
+\defn{Overgrazing}{Animals eat plants faster than the plants grow back.}{}
+\end{definitions}
+
+\key{Farming uses about 70\% of the fresh water that people take. Water that reaches the \textbf{root} is used. Water that evaporates or runs off is lost. Ask how much of each liter the plant gets.}
+
+\skill{Four ways to water crops}
+\pic{\begin{tikzpicture}[scale=.84]
+\foreach \X in {0,4,8,12}{\fill[c14!40](\X,-.7)rectangle(\X+3.5,0);}
+\foreach \x in {.2,1.25,2.3}{\fill[c2!55](\x,0)--(\x+.12,-.3)--(\x+.5,-.3)--(\x+.62,0)--cycle;}\foreach \x in {1,2.1,3.2}\draw[c6,very thick](\x,0)--(\x,.55)(\x,.2)--(\x-.2,.5)(\x,.2)--(\x+.2,.5);
+\fill[c2!50](4,0)rectangle(7.5,.18);\foreach \x in {4.5,5.3,6.1,6.9}\draw[c6,very thick](\x,0)--(\x,.7)(\x,.25)--(\x-.2,.6)(\x,.25)--(\x+.2,.6);
+\draw[navy,very thick](8.2,1.6)--(11.4,1.6)(8.2,1.6)--(8.2,0)(11.4,1.6)--(11.4,0);\foreach \x in {8.8,9.6,10.4,11.1}{\foreach \d in {-.22,0,.22}\draw[c2,densely dotted,thick](\x,1.55)--(\x+\d,.65);}\foreach \x in {8.7,9.6,10.5}\draw[c6,very thick](\x,0)--(\x,.55)(\x,.2)--(\x-.2,.5)(\x,.2)--(\x+.2,.5);
+\draw[navy,very thick](12,.08)--(15.5,.08);\foreach \x in {12.6,13.7,14.8}{\draw[c6,very thick](\x,0)--(\x,.6)(\x,.25)--(\x-.2,.55)(\x,.25)--(\x+.2,.55);\fill[c2](\x+.12,-.12)circle(.07)(\x+.12,-.32)circle(.06);}
+\foreach \X/\n/\p in {1.75/Furrow/about 65\% reaches roots,5.75/Flood/about 80\%,9.75/Spray/75 to 95\%,13.75/Drip/95\% or more}\node[lb,anchor=north] at (\X,-.75){\textbf{\n}\\\p};\end{tikzpicture}}
+\bx{Match: \ (1)~ditches between rows \ (2)~the whole field under water \ (3)~pipes with small holes at each plant \ (4)~water thrown into the air}{
+(1) Furrow & Cheap. Much runs off or evaporates.\\
+(2) Flood & Used for rice. It can waterlog the soil.\\
+(3) Drip & Least loss. The pipes cost most and can clog.\\
+(4) Spray & Less loss than furrow. It needs a pump, so it uses energy.}
+\ex{A crop needs 6000 m$^3$ of water at the roots. How much must be pumped with furrow (65\%) and with drip (95\%)?}{
+6000\div0.65\approx9231\un{m}^3 & Need over the part that arrives\\
+6000\div0.95\approx6316\un{m}^3 & \\
+9231-6316=2915\un{m}^3 & Drip saves nearly a third.}
+\ex{Drip pipes cost \$1800 per hectare. They save 2915 m$^3$ of water a year at \$0.12 per m$^3$. How long do they take to pay for themselves?}{
+2915\times0.12\approx\$350 & Saving each year\\ 1800\div350\approx5.1\un{years} & Cost over saving. Higher yield can make it sooner.}
+
+\skill{Two dangers for the soil}
+\bfig[.4]{Salt in a field rose over the years. Barley stands salt better than beans. What should the farmer do?}{
+Year 12: beans lose half their yield & Read the dashed line at year 12.\\
+Barley still gives over 90\%. & Read the solid line.\\
+Now: plant barley. For the future: flush with fresh water, and drain. & Flushing uses water. The drain carries the salt away.}{\begin{tikzpicture}\begin{axis}[es,width=5.8cm,height=4.3cm,xlabel={years of irrigation},ylabel={yield (\%)},xmin=0,xmax=20,ymax=115,xtick={0,4,...,20}]\addplot[c6,smooth]coordinates{(0,100)(4,100)(8,98)(12,94)(16,86)(20,74)};\addplot[c4,dashed,smooth]coordinates{(0,100)(4,95)(8,76)(12,50)(16,25)(20,8)};\node[c6,font=\scriptsize] at (axis cs:17.6,95){barley};\node[c4,font=\scriptsize] at (axis cs:7.2,55){beans};\end{axis}\end{tikzpicture}}
+\bx{Roots rot in a field that is flooded each week. Name the problem and a fix.}{
+Waterlogging & Water fills the pores, so roots get no air.\\ Water less and add drains & }
+\ex{Irrigation water has 0.5 kg of salt in each m$^3$. A farmer puts 8000 m$^3$ on a hectare each year. How much salt is left behind if all the water evaporates or is used?}{
+8000\times0.5=4000\un{kg} & Plants take up water but leave most of the salt. That is 4 tons a year.}
+\bx{The Ogallala Aquifer lies under eight states of the central United States. Why is its level falling in many places?}{
+Farms pump more than rain returns. & Recharge there is very slow.\\ Wells must go deeper. & Pumping costs rise. Some land must go back to dry farming.}
+
+\skill{Meat}
+\bx{Compare feedlots and free-range grazing.}{
+Feedlot: little land, fast growth, lower price & Much manure in one place. Animals often need antibiotics. Grain must be grown.\\
+Free range: animals live outdoors and eat grass & It needs more land, and the meat costs more. Too many animals cause overgrazing.}
+\ex{Growing 1 kg of beef takes about 15{,}000 L of water, mostly rain on its feed. 1 kg of beans takes about 5000 L. A family changes 2 kg of beef a month to beans. How much water does this save in a year?}{
+15{,}000-5000=10{,}000\un{L} & Saved for each kg\\ 10{,}000\times2\times12=240{,}000\un{L} & Per kg, times kg in a month, times months}
+\bx{(Exam style) Dry grassland is turning to desert because of overgrazing. Explain the process and give one solution.}{
+Animals eat the grass to the roots. & Hooves press the soil, so rain runs off.\\ Bare soil blows away. & This is \emph{desertification}.\\ Rotate the herd between fields. & Each field rests and regrows. It needs fences or herders.}
+
+\fixes{Farms use too much water, and herds harm land and air}{
+Water at night, by drip, with a soil sensor. & Pipes and sensors cost money. Farmers need training.\\
+Turn manure into gas for cooking (biogas). & A tank must be built and filled each day.\\
+Eat somewhat less beef and more beans or chicken. & Habits and jobs change. Herding families depend on animals.}
+\world{Israel's Negev Desert}{bucket}{In the 1960s engineers there made drip pipes that let out water a drop at a time. Today Israel also cleans and reuses close to 90\% of its city wastewater, mostly on farms. Why is reuse useful in a desert?}{The same water works twice. The cost: treatment plants, a second set of pipes, and care that salt does not build up in the soil.}
+\storynote{Around 2400 BC, in Sumer (now Iraq), fields that were watered from rivers slowly became salty. Records suggest that farmers changed from wheat to barley, which stands more salt. In the end many fields failed.}{Farmers in California and Pakistan fight salt today with drains, better pipes and crops that stand salt.}
+
+\begin{practice}
+\pr{Which irrigation method loses the least water?}{drip}
+\pr{What do we call salt that builds up in irrigated soil?}{salinization}
+\pr{What do we call soil so wet that roots cannot get air?}{waterlogging}
+\pr{About what percent of the fresh water taken by people is used for farming?}{about 70\%}
+\pr{A pump sends 5000 m$^3$ to a field and 80\% reaches the roots. How much is that?}{4000 m$^3$}
+\pr{A crop needs 4500 m$^3$ at the roots. Spray delivers 90\%. How much must be pumped?}{5000 m$^3$}
+\pr{Drip cuts water use from 9000 to 6300 m$^3$. Find the percent saved.}{30\%}
+\pr{New pipes cost \$2400 and save \$400 a year. In how many years do they pay for themselves?}{6 years}
+\pr{A field gets 5000 m$^3$ of water with 0.4 kg of salt per m$^3$. How much salt is added?}{2000 kg}
+\pr{Name one benefit and one problem of feedlots.}{benefit: cheap meat from little land; problem: much manure (or antibiotic use)}
+\pr{How can overgrazing turn grassland into desert?}{Plants are eaten away, so soil dries, hardens and blows away.}
+\pr{Why does furrow irrigation lose more water than drip?}{Open water evaporates and runs off before roots can use it.}
+\pr{White crust forms on a watered field in a hot, dry land. The crust is \opts{snow}{nitrogen}{salt}{lime from the farmer}}{C}
+\pr{A drawback of drip irrigation is \opts{the high cost of pipes}{more salinization than flooding}{more weeds between rows}{large water loss}}{A}
+\pr{Which change saves the most water, if every farm now uses furrows? \opts{adding more ditches}{changing to drip}{watering at noon}{flooding the fields}}{B}
+\pr{Compared with free-range cattle, feedlot cattle \opts{make less manure for each area}{eat only grass}{never need medicine}{need less land for each animal}}{D}
+\pr{An aquifer drops 0.8 m a year. The wells reach 24 m below the present water level. How long until they are dry? \opts{3 years}{19 years}{24 years}{30 years}}{D. $24\div0.8$}
+\pset{3}{Water used to make 1 kg of food:\intab{lcccc}{food&beef&chicken&rice&potatoes\\\midrule liters&15{,}000&4300&2500&290}}
+\pr{A school changes 50 kg of beef to 50 kg of chicken. The water saved is about \opts{10{,}700 L}{215{,}000 L}{535{,}000 L}{750{,}000 L}}{C. $50\times10{,}700$}
+\pr{Which foods in the table are lowest in the food chain? \opts{beef only}{rice and potatoes}{chicken and rice}{beef and chicken}}{B}
+\pr{The large number for beef is mostly the water that \opts{grows the animal's feed}{cleans the shop}{cooks the meat}{the animal drinks}}{A}
+\pr{Which is the best way to stop overgrazing and still keep a herd? \opts{remove all fences and rules}{add more animals}{move the herd between fields}{plow the grassland}}{C}
+\pr{Biogas from manure helps the climate because \opts{manure stops making gas}{cows eat less}{it adds nitrate to streams}{methane is burned as fuel and does not escape}}{D}
+\end{practice}

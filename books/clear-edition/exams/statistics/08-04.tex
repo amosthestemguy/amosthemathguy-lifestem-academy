@@ -1,0 +1,77 @@
+\input{exams/statistics/stat}
+\topic{8.4}{Matched Pairs: The Mean Difference}
+
+\begin{definitions}
+\defn{Matched pairs data}{Two values that belong together: the same person before and after, or two units that were matched.}{}
+\defn{Difference}{One number for each pair, such as after minus before. Always say the order.}{}
+\defn{Mean difference $\mu_d$}{The mean of all the differences in the population. We use one-sample $t$ methods on the differences.}{}
+\end{definitions}
+
+\key{First subtract in each pair. Then you have \textbf{one} list. $n$ is the number of \textbf{pairs}, and $df=n-1$.}
+
+\skill{Paired or two samples?}
+\ext{Twelve runners run once with shoe A and once with shoe B. Paired or two independent samples?}{
+Paired & Each runner gives two values that belong together.}
+\ext{Twelve runners are given shoe A at random, and 12 other runners get shoe B. Paired or independent?}{
+Two independent groups & No value in group A belongs to a value in group B.}
+\ext{Researchers compare the ages of the two people in 40 married couples. Paired or independent?}{
+Paired & The two people in a couple belong together.}
+
+\skill{Find the differences}
+\ext{Ten volunteers walk each day for a month. The table shows the resting pulse (beats per minute). Find the differences, before minus after.}{
+Subtract for each person: $72-69=3$, $80-75=5$, $68-69=-1$, and so on. & Keep the order, and keep the negative sign.}
+\smallskip\noindent\hspace*{1.4em}{\footnotesize\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.15}\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|c|}\hline Person&$1$&$2$&$3$&$4$&$5$&$6$&$7$&$8$&$9$&$10$\\\hline Before&$72$&$80$&$68$&$75$&$85$&$78$&$70$&$82$&$77$&$74$\\\hline After&$69$&$75$&$69$&$70$&$80$&$76$&$69$&$76$&$74$&$72$\\\hline Difference&$3$&$5$&$-1$&$5$&$5$&$2$&$1$&$6$&$3$&$2$\\\hline\end{tabular}}\par
+\extfig{Find the mean and the standard deviation of the differences, and check the graph.}{
+$\xb_d=3.1$, \; $s_d\approx 2.183$ & Use the row of differences only.\\
+$n=10$ pairs & Not 20\\
+No strong skewness, no outliers & Graph the \textbf{differences}.}{\begin{tikzpicture}\draw[side](-.1,0)--(4.70,0);\draw[side](0.000,0.05)--(0.000,-0.05) node[below=1pt,font=\scriptsize,black]{$-2$};\draw[side](0.920,0.05)--(0.920,-0.05) node[below=1pt,font=\scriptsize,black]{$0$};\draw[side](1.840,0.05)--(1.840,-0.05) node[below=1pt,font=\scriptsize,black]{$2$};\draw[side](2.760,0.05)--(2.760,-0.05) node[below=1pt,font=\scriptsize,black]{$4$};\draw[side](3.680,0.05)--(3.680,-0.05) node[below=1pt,font=\scriptsize,black]{$6$};\draw[side](4.600,0.05)--(4.600,-0.05) node[below=1pt,font=\scriptsize,black]{$8$};\node[font=\scriptsize,below] at (2.3,-0.42) {Before minus after};\fill[navy](0.460,0.115) circle(0.085);\fill[navy](1.380,0.115) circle(0.085);\fill[navy](1.840,0.115) circle(0.085);\fill[navy](1.840,0.298) circle(0.085);\fill[navy](2.300,0.115) circle(0.085);\fill[navy](2.300,0.298) circle(0.085);\fill[navy](3.220,0.115) circle(0.085);\fill[navy](3.220,0.298) circle(0.085);\fill[navy](3.220,0.480) circle(0.085);\fill[navy](3.680,0.115) circle(0.085);\end{tikzpicture}}
+
+\skill{A test for the mean difference}
+\ext{Is there convincing evidence at $\alpha=0.05$ that the mean resting pulse goes down for people like these volunteers when they walk for a month?}{
+Before minus after is positive when the pulse goes down. & So $H_a\colon\mu_d>0$.}
+\four{One-sample $t$-test for a mean difference (matched pairs). $\mu_d=$ the mean difference (before minus after) in resting pulse for all people like these volunteers. $H_0\colon\mu_d=0$; $H_a\colon\mu_d>0$.}{Random: the volunteers are not a random sample, so we treat them as similar to a larger group and limit the conclusion to people like them. Independence: the people are different, and 10 is less than 10\% of such people. Sample data: only 10 pairs, but the dotplot of the differences shows no strong skewness and no outliers.}{$t=\dfrac{3.1-0}{2.183/\sqrt{10}}\approx 4.49$, \; $df=9$, \; $p$-value $\approx 0.0008$.}{Because $0.0008\le 0.05$, we reject $H_0$. There is convincing statistical evidence that the mean resting pulse is lower after a month of walking than before for people like these volunteers.}
+\scoring{6}{\pt{1}{names a one-sample $t$-test for a mean difference, or ``paired''}\pt{1}{correct hypotheses with $\mu_d$ and the order}\pt{1}{checks the conditions with a graph of the differences}\pt{1}{correct $t$, $df$, and $p$-value}\pt{1}{compares and decides}\pt{1}{concludes about the mean difference in context}}
+\ext{Does Example 6 prove that walking \emph{causes} the lower pulse?}{
+Not alone. There is no control group and no random order. & Something else may have changed during the month, such as the weather or the diet.}
+
+\skill{An interval for the mean difference}
+\ext{Find and interpret a 95\% interval for the data in Example 4.}{
+$t^*=2.262$; \; $3.1\pm 2.262\cdot\frac{2.183}{\sqrt{10}}$ gives $(1.54,\ 4.66)$ & One-sample $t$-interval for $\mu_d$\\
+We are 95\% confident that the interval from 1.54 to 4.66 captures the true mean difference (before minus after), in beats per minute, for people like these volunteers. & Say the order and the unit.}
+\ext{Does the interval show a difference?}{
+Yes. 0 is not in the interval, and all the values are positive. & The mean pulse is lower after the month.}
+
+\skill{Why pairs help}
+\ext{The standard deviations of the two rows are about 5.4 and 3.8, but $s_d$ is only 2.2. Why?}{
+People differ a lot from each other. The differences remove this variation. & Each person is compared with the same person.\\
+A smaller standard deviation gives a larger $t$ and more power. & }
+
+\calc{Put before in \ky{L1} and after in \ky{L2}. Move to the top of \ky{L3} and type \ky{L1-L2}, \ky{ENTER}. Then \ky{T-Test} or \ky{TInterval} with \ky{Data}, List: \ky{L3}. Do not use the two-sample test.}
+\world{Two thermometers, Finland}{thermometer}{A lab measures 36 random blocks of ice from a large lake with an old and a new thermometer. The mean difference (new minus old) is 1.8 units and $s_d=4.2$. Test at $\alpha=0.05$ whether there is a mean difference.}{Matched pairs: one-sample $t$-test, $H_0\colon\mu_d=0$, $H_a\colon\mu_d\ne 0$. Random; less than 10\%; $36\ge 30$ pairs. $t\approx 2.57$, $df=35$, $p$-value $\approx 0.015$. Reject $H_0$: there is convincing statistical evidence of a mean difference between the two thermometers for ice from this lake.}
+\storynote{Gosset's paper of 1908 has a famous example with paired data: 10 patients took two different sleep medicines, and the extra hours of sleep were compared for each patient.}{Doctors compare a new and an old test on the same patients to see if the results agree.}
+
+\begin{practice}
+\pr{Twenty homes record power use in June and in July. Paired or independent?}{paired}
+\pr{A sample of 20 homes in Town A and 20 homes in Town B record power use. Paired or independent?}{independent}
+\pr{15 pairs of twins are compared. What are $n$ and $df$?}{15; 14}
+\pr{Before: 8, 10, 7. After: 11, 12, 9. Find the differences, after minus before.}{3, 2, 2}
+\pr{In problem 4, find $\xb_d$.}{2.33}
+\pr{$\xb_d=2.4$, $s_d=6$, $n=25$ pairs. Find $t$.}{2.0}
+\pr{In problem 6, find the $p$-value for $H_a\colon\mu_d>0$.}{0.028}
+\pr{In problem 6, find a 95\% interval for $\mu_d$.}{$(-0.08,\ 4.88)$}
+\pr{Write $H_0$ for a test of a mean difference.}{$H_0\colon\mu_d=0$}
+\pr{With after minus before, a diet should lower weight. Is $H_a$ $\mu_d<0$ or $\mu_d>0$?}{$\mu_d<0$}
+\pr{For a matched pairs test with 9 pairs, what must be graphed?}{the 9 differences}
+\pr{Thirty students take a test with music and again without music, in a random order. Which method fits? \optsl{two-sample $t$-test for a difference of means}{one-sample $t$-test for a mean difference}{two-sample $z$-test for a difference of proportions}{chi-square test for homogeneity}}{B. Two scores for each student}
+\pr{18 pairs of plants give a mean difference of 1.5 cm with $s_d=3$ cm. What are $t$ and $df$? \opts{2.12 and 34}{0.50 and 17}{2.12 and 17}{3.00 and 35}}{C. $\frac{1.5}{3/\sqrt{18}}$; $18-1$}
+\pr{Differences are found as ``new minus old''. The new machine should be \emph{faster}, so its times should be shorter. Which $H_a$ is right? \opts{$\mu_d=0$}{$\mu_d\ne 0$}{$\mu_d>0$}{$\mu_d<0$}}{D. Shorter new times give negative differences.}
+\pr{Why is a matched pairs design often better than two independent groups? \optsl{It removes the variation between people, so a difference is easier to find.}{It needs no conditions.}{It uses more degrees of freedom.}{It makes the mean difference larger.}}{A. Less variability gives more power.}
+\pr{A 95\% interval for the mean difference (after minus before) in sleep is $(0.3,\ 1.1)$ hours. Which conclusion is right? \optsl{There is convincing evidence that the mean sleep is shorter after the program.}{There is not convincing evidence of a mean difference.}{There is convincing evidence that the mean sleep is longer after the program.}{Each person sleeps from 0.3 to 1.1 hours more.}}{C. All the values are positive.}
+\pr{Which are matched pairs data? \optsl{the number of boys and girls in 30 classes who like to read}{the reading speed of each student on paper and on a screen}{the reading speed of 30 students on paper and of 30 other students on a screen}{the reading speed of 60 students and the name of the school of each}}{B. Two speeds belong to each student.}
+\pr{A matched pairs test has 12 pairs. The dotplot of the differences has one far outlier. What should you say? \optsl{The sample data condition is not met.}{The condition is met, because pairs are always normal.}{The condition is met, because there are 24 values.}{Use a $z$-test in place of the $t$-test.}}{A. $12<30$ pairs, and there is an outlier.}
+\pr{In a matched pairs study, $s_1=15$, $s_2=16$, and $s_d=4$. What does the small $s_d$ show? \optsl{The study has only 4 pairs.}{The two means are equal.}{The values were measured wrong.}{The two values in a pair are close to each other compared with the variation between pairs.}}{D. The pairing removes the variation between units.}
+\pr{Eight workers from a large factory, chosen at random, do a task on the old machine and on the new machine in a random order. Times (minutes):
+
+\smallskip{\centering\setlength{\tabcolsep}{2.4pt}\scriptsize{\renewcommand{\arraystretch}{1.15}\begin{tabular}{|l|c|c|c|c|c|c|c|c|}\hline Old&$5.1$&$4.8$&$6.0$&$5.5$&$4.9$&$5.7$&$6.2$&$5.3$\\\hline New&$4.6$&$4.7$&$5.3$&$5.2$&$4.9$&$5.0$&$5.8$&$4.7$\\\hline\end{tabular}}\par}\smallskip
+Is there convincing statistical evidence at $\alpha=0.05$ that the mean time is less on the new machine? Show the four steps.}{\textbf{1.}~One-sample $t$-test for a mean difference; $\mu_d=$ the mean of old minus new for all workers in the factory; $H_0\colon\mu_d=0$, $H_a\colon\mu_d>0$. \textbf{2.}~Random sample and random order; 8 is less than 10\% of the workers; the differences 0.5, 0.1, 0.7, 0.3, 0, 0.7, 0.4, 0.6 show no strong skewness and no outliers. \textbf{3.}~$\xb_d\approx 0.413$, $s_d\approx 0.264$, $t\approx 4.42$, $df=7$, $p$-value $\approx 0.0015$. \textbf{4.}~$0.0015\le 0.05$, so reject $H_0$. There is convincing statistical evidence that the mean time for all workers in the factory is less on the new machine.}
+\end{practice}

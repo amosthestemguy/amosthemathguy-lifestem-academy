@@ -1,0 +1,92 @@
+\providecommand{\fs}{\rule[-10pt]{0pt}{27pt}}
+\topic{3.6}{Symmetry and Reflections of Graphs}
+
+\begin{definitions}
+\defn{Reflection}{A flip over a line. The line is a mirror. Each point and its image are the same distance from the mirror.}{}
+\defn{Line of symmetry}{A line that cuts a figure into two halves that are mirror images.}{}
+\defn{Symmetric about the $y$-axis}{For every point $(x,y)$ on the graph, $(-x,y)$ is on it too.}{}
+\defn{Symmetric about the origin}{For every point $(x,y)$ on the graph, $(-x,-y)$ is on it too. A half turn about $(0,0)$ gives the same graph.}{}
+\end{definitions}
+
+\key{Reflect over the $x$-axis: change the sign of $y$. \; Reflect over the $y$-axis: change the sign of $x$.\\
+\textbf{Test:} if $f(-x)=f(x)$, the graph is symmetric about the $y$-axis. If $f(-x)=-f(x)$, it is symmetric about the origin.}
+
+\skill{Reflect a point}
+\exfig{Reflect $A(3,2)$ over the $x$-axis, the $y$-axis and through the origin.}{
+x\text{-axis: }(3,-2) & Flip up and down. Only $y$ changes sign.\\
+y\text{-axis: }(-3,2) & Flip left and right. Only $x$ changes sign.\\
+\text{origin: }(-3,-2) & A half turn. Both signs change.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=5.6cm,height=4.8cm,xmin=-4.5,xmax=4.5,ymin=-3.5,ymax=3.5,xtick={-4,-2,2,4},ytick={-2,2},minor tick num=1]
+\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(3,2)};\addplot[only marks,mark=*,mark size=1.8pt,navy] coordinates{(3,-2)(-3,2)(-3,-2)};
+\addplot[side,dashed,thin] coordinates{(3,2)(3,-2)};\addplot[side,dashed,thin] coordinates{(3,2)(-3,2)};
+\node[font=\scriptsize,above] at (axis cs:3,2){$A$};\end{axis}\end{tikzpicture}}
+\ex{Reflect $(-5,4)$ over the $y$-axis.}{
+x=-5\;\longrightarrow\;x=5 & The $y$-axis is the mirror, so $x$ changes sign.\\
+(5,4) & The height, 4, stays the same.}
+\ex{Reflect $(0,-7)$ over the $x$-axis.}{
+(0,7) & $y$ changes sign. $0$ has no sign to change.}
+\ex{$B$ is reflected over the line $y=x$. $B$ is $(2,6)$. Where is the image?}{
+(6,2) & Over the line $y=x$, the two numbers change places.}
+
+\skill{Reflect a graph}
+\exfig{$f(x)=\sqrt{x}$. Write the rule for its reflection over each axis.}{
+x\text{-axis: }y=-\sqrt{x} & Change the sign of the output: $y=-f(x)$.\\
+y\text{-axis: }y=\sqrt{-x} & Change the sign of the input: $y=f(-x)$.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=5.8cm,height=4.6cm,xmin=-4.8,xmax=4.8,ymin=-2.8,ymax=2.8,xtick={-4,4},ytick={-2,2}]
+\addplot[domain=0:4.5,samples=120]{sqrt(x)};\addplot[orange,domain=0:4.5,samples=120]{-sqrt(x)};\addplot[side,dashed,domain=-4.5:0,samples=120]{sqrt(-x)};
+\node[font=\scriptsize] at (axis cs:3.2,1.2){$f$};\end{axis}\end{tikzpicture}}
+\ex{Reflect the line $y=2x+3$ over the $x$-axis.}{
+y=-(2x+3) & Change the sign of the whole output.\\
+y=-2x-3 & Both terms change sign.}
+\ex{Reflect the line $y=2x+3$ over the $y$-axis.}{
+y=2(-x)+3=-2x+3 & Put $-x$ in place of $x$. The 3 does not change.}
+
+\skill{Test for symmetry}
+\exfig{Is $f(x)=x^2-2$ symmetric about the $y$-axis, the origin, or neither?}{
+f(-x)=(-x)^2-2 & Put $-x$ in place of every $x$.\\
+=x^2-2 & $(-x)^2=x^2$\\
+f(-x)=f(x) & It is the same rule.\\
+y\text{-axis} & The left half is the mirror image of the right.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=5.4cm,height=4.6cm,xmin=-3.2,xmax=3.2,ymin=-2.8,ymax=4.8,xtick={-2,2},ytick={-2,2,4}]\addplot[domain=-2.55:2.55]{x^2-2};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(2,2)(-2,2)};\end{axis}\end{tikzpicture}}
+\exfig{Is $f(x)=x^3$ symmetric about the $y$-axis, the origin, or neither?}{
+f(-x)=(-x)^3=-x^3 & Three negative factors make a negative.\\
+f(-x)=-f(x) & Every output changes sign.\\
+\text{origin} & $(1,1)$ and $(-1,-1)$ are both on the graph.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=5.4cm,height=4.6cm,xmin=-2.4,xmax=2.4,ymin=-4.8,ymax=4.8,xtick={-2,-1,1,2},ytick={-4,4}]\addplot[domain=-1.65:1.65]{x^3};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(1,1)(-1,-1)};\end{axis}\end{tikzpicture}}
+\ex{Is $f(x)=x^2+x$ symmetric about the $y$-axis, the origin, or neither?}{
+f(-x)=x^2-x & Only one term changed sign.\\
+\text{neither} & It is not $f(x)$ and not $-f(x)$.}
+\ex{A table has $f(-2)=5$, $f(-1)=1$, $f(1)=1$, $f(2)=5$. Which symmetry does it show?}{
+f(-2)=f(2),\; f(-1)=f(1) & Opposite inputs give the same output.\\
+y\text{-axis} & }
+\ex{(Exam style) A graph is symmetric about the origin. $(4,-3)$ is on it. Which other point must be on it?}{
+(-4,3) & Change both signs.}
+\ex{(Exam style) What is the line of symmetry of $y=|x-3|$?}{
+x=3 & The graph of $y=|x|$ moved right 3. The mirror moved too.}
+
+\world{A butterfly garden}{leaf-fluttering-in-wind}{A designer draws the right wing of a butterfly on a grid. The body is the $y$-axis. The wing has corners $(1,0)$, $(6,5)$ and $(4,-3)$. Where are the corners of the left wing?}{Reflect over the $y$-axis: $(-1,0)$, $(-6,5)$ and $(-4,-3)$.}
+\storynote{The Alhambra, a palace in Granada, Spain, was built mostly in the 1200s and 1300s. Its walls are covered with tile patterns that use reflections and turns.}{Designers, chemists and animators use symmetry to build a whole shape from one part.}
+
+\begin{practice}
+\pr{Reflect $(4,-9)$ over the $x$-axis.}{$(4,9)$}
+\pr{Reflect $(-3,-8)$ over the $y$-axis.}{$(3,-8)$}
+\pr{Turn $(6,-1)$ a half turn about the origin.}{$(-6,1)$}
+\pr{Reflect $(7,-2)$ over the line $y=x$.}{$(-2,7)$}
+\pr{Reflect $y=x^2+1$ over the $x$-axis. Write the rule.}{$y=-x^2-1$}
+\pr{Reflect $y=4x-5$ over the $y$-axis. Write the rule.}{$y=-4x-5$}
+\pr{Is $f(x)=x^4+3$ symmetric about the $y$-axis, the origin, or neither?}{the $y$-axis}
+\pr{Is $f(x)=5x$ symmetric about the $y$-axis, the origin, or neither?}{the origin}
+\pr{Is $f(x)=2x+1$ symmetric about the $y$-axis, the origin, or neither?}{neither}
+\pr{Is $f(x)=\frac{1}{x}$ symmetric about the $y$-axis, the origin, or neither?}{the origin}
+\pr{What is the line of symmetry of $y=(x+4)^2$?}{$x=-4$}
+\pr{$f(-x)=f(x)$ for every $x$, and $f(5)=12$. Find $f(-5)$.}{12}
+\pr{Which function is symmetric about the $y$-axis? \opts{$y=x-6$}{$y=x^2-6$}{$y=x^3$}{$y=(x-6)^2$}}{B}
+\pr{Which function is symmetric about the origin? \opts{$y=x^3-x$}{$y=x^2$}{$y=|x|$}{$y=x^3+1$}}{A}
+\pr{$(2,9)$ is on $y=f(x)$. Which point is on $y=-f(x)$? \opts{$(-2,9)$}{$(-2,-9)$}{$(2,-9)$}{$(9,2)$}}{C}
+\pr{$(2,9)$ is on $y=f(x)$. Which point is on $y=f(-x)$? \opts{$(2,-9)$}{$(-2,9)$}{$(-2,-9)$}{$(9,2)$}}{B}
+\pr{How many lines of symmetry does a rectangle have if it is not a square? \opts{4}{1}{0}{2}}{D}
+\pr{How many lines of symmetry does an equilateral triangle have? \opts{3}{1}{6}{0}}{A}
+\pr{Which capital letter has a vertical line of symmetry? \opts{\textsf{B}}{\textsf{A}}{\textsf{F}}{\textsf{S}}}{B}
+\pr{$f(-x)=-f(x)$ for every $x$, and $f(3)=-8$. Then $f(-3)$ equals \opts{$-8$}{3}{$-3$}{8}}{D}
+\pr{The graph of $y=\sqrt{x}$ is reflected over the $x$-axis. The new rule is \opts{$y=\sqrt{-x}$}{$y=x^2$}{$y=-\sqrt{x}$}{$y=\sqrt{x}-1$}}{C}
+\end{practice}

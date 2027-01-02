@@ -1,0 +1,199 @@
+\chap[Precalculus]{4}{Periodic Functions}
+\topic{23}{Graphs of the Sine and Cosine Functions}
+
+\begin{definitions}
+\defn{Periodic function}{``A function that repeats its values at regular intervals or periods, satisfying the equation $f(x+p)=f(x)$ for some constant $p$.''}{Archimedes Standards}
+\plain{the graph is one piece, copied again and again. The constant $p$ is not 0.}
+\defn{Period}{The length of one full wave: the smallest positive $p$ with $f(x+p)=f(x)$.}{}
+\defn{Midline}{The horizontal line halfway between the maximum and the minimum.}{}
+\defn{Amplitude}{The distance from the midline to the maximum. It is never negative.}{}
+\defn{Phase shift}{How far the graph is moved left or right. Positive is right. Negative is left.}{}
+\end{definitions}
+
+\begin{center}
+\begin{minipage}{.48\linewidth}\centering $y=\sin x$\\ \begin{tikzpicture}\begin{axis}[ctc,trig format plots=rad,width=7.4cm,height=4.4cm,axis x line=bottom,axis y line=left,axis line style={-},
+ xmin=0,xmax=6.4403,ymin=-1.3,ymax=1.3,xtick={0,1.5708,3.1416,4.7124,6.2832},xticklabels={{$0$},{$\dfrac{\pi}{2}$},{$\pi$},{$\dfrac{3\pi}{2}$},{$2\pi$}},ytick={-1,0,1},
+ xlabel style={at={(axis description cs:1,0)},anchor=west},ylabel style={at={(axis description cs:0,1)},anchor=south},clip=false]
+\draw[black!70,line width=.6pt] (axis cs:0,0)--(axis cs:6.4403,0);
+\addplot[domain=0:6.2832] {sin(x)};
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0,0) (1.5708,1) (3.1416,0) (4.7124,-1) (6.2832,0)};
+\end{axis}\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}{.48\linewidth}\centering $y=\cos x$\\ \begin{tikzpicture}\begin{axis}[ctc,trig format plots=rad,width=7.4cm,height=4.4cm,axis x line=bottom,axis y line=left,axis line style={-},
+ xmin=0,xmax=6.4403,ymin=-1.3,ymax=1.3,xtick={0,1.5708,3.1416,4.7124,6.2832},xticklabels={{$0$},{$\dfrac{\pi}{2}$},{$\pi$},{$\dfrac{3\pi}{2}$},{$2\pi$}},ytick={-1,0,1},
+ xlabel style={at={(axis description cs:1,0)},anchor=west},ylabel style={at={(axis description cs:0,1)},anchor=south},clip=false]
+\draw[black!70,line width=.6pt] (axis cs:0,0)--(axis cs:6.4403,0);
+\addplot[domain=0:6.2832] {cos(x)};
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0,1) (1.5708,0) (3.1416,-1) (4.7124,0) (6.2832,1)};
+\end{axis}\end{tikzpicture}\end{minipage}
+\end{center}
+
+\key{For $y=a\sin(bx-c)+d$ and $y=a\cos(bx-c)+d$, with $b>0$:
+\begin{center}\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}l@{\hspace{2.2em}}l@{\hspace{2.2em}}l@{}}
+amplitude $=|a|$ & period $=\dfrac{2\pi}{b}$ & phase shift $=\dfrac{c}{b}$\\[6pt]
+midline: $y=d$ & maximum $=d+|a|$ & minimum $=d-|a|$
+\end{tabular}\end{center}}
+
+\skill{Amplitude and period}
+\ex{Find the amplitude and period of $y=3\sin 2x$.}{
+a=3,\quad b=2 & Match with $y=a\sin bx$.\\
+\text{amplitude}=|3|=3 & Amplitude is $|a|$.\\
+\rule{0pt}{17pt}\text{period}=\dfrac{2\pi}{2}=\pi & Period is $2\pi$ divided by $b$.}
+\ex{Find the amplitude and period of $y=4\cos 3x$.}{
+\rule{0pt}{17pt}\text{amplitude}=4,\quad \text{period}=\dfrac{2\pi}{3} & $a=4$, $b=3$}
+\ex{Find the amplitude and period of $y=5\sin\dfrac{x}{2}\rule[-11pt]{0pt}{22pt}$.}{
+\rule{0pt}{17pt}\text{amplitude}=5,\quad \text{period}=2\pi\div\dfrac{1}{2}=4\pi & $b=\dfrac{1}{2}$. A small $b$ makes a long wave.}
+\ex{Find the amplitude and period of $y=-2\cos \pi x$.}{
+\rule{0pt}{17pt}\text{amplitude}=|-2|=2,\quad \text{period}=\dfrac{2\pi}{\pi}=2 & The minus sign flips the graph. The amplitude stays positive.}
+\ex{A student says the period of $y=2\sin 4x$ is 4. What is wrong?}{
+\rule[-1.05em]{0pt}{2.8em}\text{period}=\frac{2\pi}{4}=\frac{\pi}{2} & $b=4$ is not the period. Divide $2\pi$ by it.}
+
+\skill{Graphing one period}
+\key{Find the amplitude and the period. Cut one period into \textbf{4 equal steps} and plot 5 points.
+\begin{center}\begin{tabular}{@{}ll@{}}
+\textbf{Sine:} & midline, max, midline, min, midline\\
+\textbf{Cosine:} & max, midline, min, midline, max
+\end{tabular}\end{center}
+If $a$ is negative, the max and the min trade places.}
+\exfig{Graph one period of $y=3\sin x$.}{
+\text{amplitude}=3 & $a=3$\\
+\text{period}=2\pi & $b=1$\\
+\rule{0pt}{17pt}\text{step}=\dfrac{2\pi}{4}=\dfrac{\pi}{2} & Period $\div\,4$\\[4pt]
+\rule{0pt}{17pt}(0,0),\ \left(\dfrac{\pi}{2},3\right),\ (\pi,0) & midline, max, midline\\[4pt]
+\rule{0pt}{17pt}\left(\dfrac{3\pi}{2},-3\right),\ (2\pi,0) & min, midline}{\begin{tikzpicture}\begin{axis}[ctc,trig format plots=rad,width=5.9cm,height=5cm,axis x line=bottom,axis y line=left,axis line style={-},
+ xmin=0,xmax=6.4403,ymin=-4,ymax=4,xtick={0,1.5708,3.1416,4.7124,6.2832},xticklabels={{$0$},{$\dfrac{\pi}{2}$},{$\pi$},{$\dfrac{3\pi}{2}$},{$2\pi$}},ytick={-3,0,3},
+ xlabel style={at={(axis description cs:1,0)},anchor=west},ylabel style={at={(axis description cs:0,1)},anchor=south},clip=false]
+\draw[black!70,line width=.6pt] (axis cs:0,0)--(axis cs:6.4403,0);
+\addplot[domain=0:6.2832] {3*sin(x)};
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0,0) (1.5708,3) (3.1416,0) (4.7124,-3) (6.2832,0)};
+\end{axis}\end{tikzpicture}}
+\exfig{Graph one period of $y=\sin 2x$.}{
+\text{amplitude}=1 & $a=1$\\
+\rule{0pt}{17pt}\text{period}=\dfrac{2\pi}{2}=\pi & $b=2$\\[4pt]
+\rule{0pt}{17pt}\text{step}=\dfrac{\pi}{4} & Period $\div\,4$\\[4pt]
+\rule{0pt}{17pt}(0,0),\ \left(\dfrac{\pi}{4},1\right),\ \left(\dfrac{\pi}{2},0\right) & midline, max, midline\\[4pt]
+\rule{0pt}{17pt}\left(\dfrac{3\pi}{4},-1\right),\ (\pi,0) & min, midline}{\begin{tikzpicture}\begin{axis}[ctc,trig format plots=rad,width=5.9cm,height=5cm,axis x line=bottom,axis y line=left,axis line style={-},
+ xmin=0,xmax=3.2358,ymin=-2,ymax=2,xtick={0,0.7854,1.5708,2.3562,3.1416},xticklabels={{$0$},{$\dfrac{\pi}{4}$},{$\dfrac{\pi}{2}$},{$\dfrac{3\pi}{4}$},{$\pi$}},ytick={-1,0,1},
+ xlabel style={at={(axis description cs:1,0)},anchor=west},ylabel style={at={(axis description cs:0,1)},anchor=south},clip=false]
+\draw[black!70,line width=.6pt] (axis cs:0,0)--(axis cs:3.2358,0);
+\addplot[domain=0:3.1416] {sin(2*x)};
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0,0) (0.7854,1) (1.5708,0) (2.3562,-1) (3.1416,0)};
+\end{axis}\end{tikzpicture}}
+\exfig{Graph one period of $y=2\cos\dfrac{x}{2}\rule[-11pt]{0pt}{22pt}$.}{
+\text{amplitude}=2 & $a=2$\\
+\rule{0pt}{17pt}\text{period}=4\pi,\ \text{step}=\pi & $2\pi\div\dfrac{1}{2}=4\pi$\\[4pt]
+(0,2),\ (\pi,0),\ (2\pi,-2) & Cosine starts at the max.\\
+(3\pi,0),\ (4\pi,2) & midline, max}{\begin{tikzpicture}\begin{axis}[ctc,trig format plots=rad,width=5.9cm,height=5cm,axis x line=bottom,axis y line=left,axis line style={-},
+ xmin=0,xmax=12.8805,ymin=-3,ymax=3,xtick={0,3.1416,6.2832,9.4248,12.5664},xticklabels={{$0$},{$\pi$},{$2\pi$},{$3\pi$},{$4\pi$}},ytick={-2,0,2},
+ xlabel style={at={(axis description cs:1,0)},anchor=west},ylabel style={at={(axis description cs:0,1)},anchor=south},clip=false]
+\draw[black!70,line width=.6pt] (axis cs:0,0)--(axis cs:12.8805,0);
+\addplot[domain=0:12.5664] {2*cos(x/2)};
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0,2) (3.1416,0) (6.2832,-2) (9.4248,0) (12.5664,2)};
+\end{axis}\end{tikzpicture}}
+\exfig{Graph one period of $y=-2\cos x+1$.}{
+\text{midline } y=1 & $d=1$\\
+\text{max}=3,\ \text{min}=-1 & $1+2$ and $1-2$\\
+\rule{0pt}{17pt}\text{period}=2\pi,\ \text{step}=\dfrac{\pi}{2} & $b=1$\\[4pt]
+\rule{0pt}{17pt}(0,-1),\ \left(\dfrac{\pi}{2},1\right),\ (\pi,3) & $a<0$: start at the min.\\[4pt]
+\rule{0pt}{17pt}\left(\dfrac{3\pi}{2},1\right),\ (2\pi,-1) & midline, min}{\begin{tikzpicture}\begin{axis}[ctc,trig format plots=rad,width=5.9cm,height=5cm,axis x line=bottom,axis y line=left,axis line style={-},
+ xmin=0,xmax=6.4403,ymin=-2,ymax=4,xtick={0,1.5708,3.1416,4.7124,6.2832},xticklabels={{$0$},{$\dfrac{\pi}{2}$},{$\pi$},{$\dfrac{3\pi}{2}$},{$2\pi$}},ytick={-1,0,1,3},
+ xlabel style={at={(axis description cs:1,0)},anchor=west},ylabel style={at={(axis description cs:0,1)},anchor=south},clip=false]
+\draw[black!70,line width=.6pt] (axis cs:0,0)--(axis cs:6.4403,0);
+\draw[orange,dashed,thick] (axis cs:0,1)--(axis cs:6.4403,1);
+\addplot[domain=0:6.2832] {-2*cos(x)+1};
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0,-1) (1.5708,1) (3.1416,3) (4.7124,1) (6.2832,-1)};
+\end{axis}\end{tikzpicture}}
+
+\skill{Phase shift, midline, and range}
+\ex{Give the amplitude, period, phase shift, midline, and range of $y=5\sin\left(2x-\dfrac{\pi}{2}\right)+1\rule[-11pt]{0pt}{22pt}$.}{
+\rule{0pt}{17pt}a=5,\quad b=2,\quad c=\dfrac{\pi}{2},\quad d=1 & Match with $y=a\sin(bx-c)+d$.\\[4pt]
+\rule{0pt}{17pt}\text{amplitude}=5,\quad \text{period}=\dfrac{2\pi}{2}=\pi & $|a|$ and $2\pi\div b$\\[4pt]
+\rule{0pt}{17pt}\text{phase shift}=\dfrac{\pi}{2}\div 2=\dfrac{\pi}{4}\text{ right} & Divide $c$ by $b$. Do not forget this.\\[4pt]
+\text{midline } y=1 & $d=1$\\
+\text{range}=[-4,\,6] & $1-5=-4$ and $1+5=6$}
+\exfig{Do the same for $y=-2\cos\left(x-\dfrac{\pi}{4}\right)+1\rule[-11pt]{0pt}{22pt}$.}{
+\text{amplitude}=2 & $|-2|=2$\\
+\text{period}=2\pi & $b=1$\\
+\rule{0pt}{17pt}\text{phase shift}=\dfrac{\pi}{4}\text{ right} & $c\div b=\dfrac{\pi}{4}\div 1$\\[4pt]
+\text{midline } y=1 & $d=1$\\
+\text{range}=[-1,3] & $1-2$ and $1+2$}{\begin{tikzpicture}\begin{axis}[ctc,trig format plots=rad,width=5.9cm,height=5cm,axis x line=bottom,axis y line=left,axis line style={-},
+ xmin=0,xmax=7.2257,ymin=-2,ymax=4,xtick={0.7854,2.3562,3.927,5.4978,7.0686},xticklabels={{$\dfrac{\pi}{4}$},{$\dfrac{3\pi}{4}$},{$\dfrac{5\pi}{4}$},{$\dfrac{7\pi}{4}$},{$\dfrac{9\pi}{4}$}},ytick={-1,1,3},
+ xlabel style={at={(axis description cs:1,0)},anchor=west},ylabel style={at={(axis description cs:0,1)},anchor=south},clip=false]
+\draw[black!70,line width=.6pt] (axis cs:0,0)--(axis cs:7.2257,0);
+\draw[orange,dashed,thick] (axis cs:0,1)--(axis cs:7.2257,1);
+\addplot[domain=0:7.2257] {-2*cos(x-pi/4)+1};
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0.7854,-1) (2.3562,1) (3.927,3) (5.4978,1) (7.0686,-1)};
+\end{axis}\end{tikzpicture}}
+\ex{Do the same for $y=4\sin(2x-\pi)$.}{
+\rule{0pt}{17pt}\text{amplitude}=4,\quad \text{period}=\pi,\quad \text{phase shift}=\dfrac{\pi}{2}\text{ right} & $\pi\div 2=\dfrac{\pi}{2}$\\[4pt]
+\text{midline } y=0,\quad \text{range}=[-4,\,4] & $d=0$}
+\ex{Do the same for $y=3\cos(\pi x+\pi)-4$.}{
+\rule{0pt}{17pt}\text{amplitude}=3,\quad \text{period}=\dfrac{2\pi}{\pi}=2 & $a=3$, $b=\pi$\\[4pt]
+\rule{0pt}{17pt}\text{phase shift}=\dfrac{-\pi}{\pi}=-1,\ \text{so 1 left} & $\pi x+\pi=\pi x-(-\pi)$, so $c=-\pi$\\[4pt]
+\text{midline } y=-4,\quad \text{range}=[-7,\,-1] & $-4-3$ and $-4+3$}
+\ex{Find the maximum and the minimum of $y=-4\cos 3x+1$.}{
+\text{maximum}=1+4=5,\quad \text{minimum}=1-4=-3 & $d=1$ and $|a|=4$. The 3 does not matter.}
+
+\skill{Writing the equation}
+\key{Work backward: \; $b=\dfrac{2\pi}{\text{period}}$, \quad $d=\dfrac{\text{max}+\text{min}}{2}$, \quad amplitude $=\dfrac{\text{max}-\text{min}}{2}$.}
+\ex{Write a sine function with amplitude 4, period $\pi$, and midline $y=-2$.}{
+a=4,\quad d=-2 & Amplitude gives $a$. Midline gives $d$.\\
+\rule{0pt}{17pt}b=\dfrac{2\pi}{\pi}=2 & $2\pi$ divided by the period\\[4pt]
+y=4\sin 2x-2 & Put the numbers in $y=a\sin bx+d$.}
+\ex{Write a cosine function with amplitude 3, period $4\pi$, and midline $y=-1$.}{
+\rule{0pt}{17pt}b=\dfrac{2\pi}{4\pi}=\dfrac{1}{2} & $a=3$, $d=-1$\\[4pt]
+\rule{0pt}{17pt}y=3\cos\dfrac{x}{2}-1 & Put $a$, $b$ and $d$ in.}
+\exfig{Write a sine function for the graph.}{
+\text{max}=5,\ \text{min}=-1 & Read the graph.\\
+\rule{0pt}{17pt}d=\dfrac{5+(-1)}{2}=2 & midline\\[4pt]
+\rule{0pt}{17pt}a=\dfrac{5-(-1)}{2}=3 & amplitude\\[4pt]
+\rule{0pt}{17pt}b=\dfrac{2\pi}{\pi}=2 & One wave ends at $\pi$.\\[4pt]
+y=3\sin 2x+2 & Starts on the midline and goes up: sine.}{\begin{tikzpicture}\begin{axis}[ctc,trig format plots=rad,width=5.9cm,height=5cm,axis x line=bottom,axis y line=left,axis line style={-},
+ xmin=0,xmax=3.2358,ymin=-2,ymax=6,xtick={0,0.7854,1.5708,2.3562,3.1416},xticklabels={{$0$},{$\dfrac{\pi}{4}$},{$\dfrac{\pi}{2}$},{$\dfrac{3\pi}{4}$},{$\pi$}},ytick={-1,2,5},
+ xlabel style={at={(axis description cs:1,0)},anchor=west},ylabel style={at={(axis description cs:0,1)},anchor=south},clip=false]
+\draw[black!70,line width=.6pt] (axis cs:0,0)--(axis cs:3.2358,0);
+\draw[orange,dashed,thick] (axis cs:0,2)--(axis cs:3.2358,2);
+\addplot[domain=0:3.1416] {3*sin(2*x)+2};
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0,2) (0.7854,5) (1.5708,2) (2.3562,-1) (3.1416,2)};
+\end{axis}\end{tikzpicture}}
+\ex{A cosine wave has a maximum of 11 at $x=2$. The next minimum is $-3$ at $x=8$. Write its equation.}{
+\rule{0pt}{17pt}d=\dfrac{11+(-3)}{2}=4,\quad a=\dfrac{11-(-3)}{2}=7 & midline and amplitude\\[4pt]
+\rule{0pt}{17pt}\text{period}=2(8-2)=12,\quad b=\dfrac{2\pi}{12}=\dfrac{\pi}{6} & From max to the next min is half a period.\\[4pt]
+\rule{0pt}{17pt}y=7\cos\left(\dfrac{\pi}{6}(x-2)\right)+4 & Cosine starts at its max. Move the max to $x=2$.}
+\ex{The sea is 9 m deep at high tide ($t=0$) and 3 m deep at low tide. High tides are 12 hours apart. Write a cosine function.}{
+\rule[-1.05em]{0pt}{2.8em}d=\frac{9+3}{2}=6,\quad a=\frac{9-3}{2}=3 & midline and amplitude\\
+\rule[-1.05em]{0pt}{2.8em}b=\frac{2\pi}{12}=\frac{\pi}{6} & The period is 12 hours.\\
+\rule[-1.05em]{0pt}{2.8em}y=3\cos\frac{\pi t}{6}+6 & Cosine starts at its max.}
+
+\story{vol3/04-023}{Volume 3, entry 23}
+\begin{practice}
+\pr{Amplitude and period: $y=4\sin x$}{amplitude 4; period $2\pi$}
+\pr{Amplitude and period: $y=\sin 3x$}{amplitude 1; period $\frac{2\pi}{3}$}
+\pr{Amplitude and period: $y=-6\cos\dfrac{x}{3}\rule[-11pt]{0pt}{22pt}$}{amplitude 6; period $6\pi$}
+\pr{Amplitude and period: $y=\dfrac{1}{2}\sin\dfrac{\pi x}{2}\rule[-11pt]{0pt}{22pt}$}{amplitude $\frac12$; period 4}
+\pr{Midline and range: $y=\cos x+2$}{$y=2$; $[1,3]$}
+\pr{Midline and range: $y=-5\sin x-1$}{$y=-1$; $[-6,4]$}
+\pr{Phase shift: $y=\sin\left(3x-\dfrac{\pi}{2}\right)\rule[-11pt]{0pt}{22pt}$}{$\frac{\pi}{6}$ right}
+\pr{Phase shift: $y=\cos(2x+\pi)$}{$\frac{\pi}{2}$ left}
+\pr{Graph one period: $y=2\sin x$. List the 5 points.}{$(0,0),(\frac{\pi}{2},2),(\pi,0),(\frac{3\pi}{2},-2),(2\pi,0)$}
+\pr{Graph one period: $y=3\cos 2x$. List the 5 points.}{$(0,3),(\frac{\pi}{4},0),(\frac{\pi}{2},-3),(\frac{3\pi}{4},0),(\pi,3)$}
+\pr{Graph one period: $y=-\sin x+2$. List the 5 points.}{$(0,2),(\frac{\pi}{2},1),(\pi,2),(\frac{3\pi}{2},3),(2\pi,2)$}
+\pr{Amplitude, period, phase shift, midline, and range: $y=3\sin(4x-\pi)-2$}{3; $\frac{\pi}{2}$; $\frac{\pi}{4}$ right; $y=-2$; $[-5,1]$}
+\pr{Write a sine function with amplitude 5, period $4\pi$, and midline $y=-2$.}{$y=5\sin\frac{x}{2}-2$}
+\pr{Write a cosine function with maximum 10 at $x=0$ and next minimum 2 at $x=3$.}{$y=4\cos\frac{\pi x}{3}+6$}
+\pr{Write a sine function for the graph.\par\medskip \begin{tikzpicture}\begin{axis}[ctc,trig format plots=rad,width=5.9cm,height=5cm,axis x line=bottom,axis y line=left,axis line style={-},
+ xmin=0,xmax=12.8805,ymin=-5,ymax=5,xtick={0,3.1416,6.2832,9.4248,12.5664},xticklabels={{$0$},{$\pi$},{$2\pi$},{$3\pi$},{$4\pi$}},ytick={-4,0,4},
+ xlabel style={at={(axis description cs:1,0)},anchor=west},ylabel style={at={(axis description cs:0,1)},anchor=south},clip=false]
+\draw[black!70,line width=.6pt] (axis cs:0,0)--(axis cs:12.8805,0);
+\addplot[domain=0:12.5664] {4*sin(x/2)};
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0,0) (3.1416,4) (6.2832,0) (9.4248,-4) (12.5664,0)};
+\end{axis}\end{tikzpicture}}{$y=4\sin\frac{x}{2}$}
+\pr{Write a cosine function for the graph.\par\medskip \begin{tikzpicture}\begin{axis}[ctc,trig format plots=rad,width=5.9cm,height=5cm,axis x line=bottom,axis y line=left,axis line style={-},
+ xmin=0,xmax=3.2358,ymin=-4,ymax=2,xtick={0,0.7854,1.5708,2.3562,3.1416},xticklabels={{$0$},{$\dfrac{\pi}{4}$},{$\dfrac{\pi}{2}$},{$\dfrac{3\pi}{4}$},{$\pi$}},ytick={-3,-1,1},
+ xlabel style={at={(axis description cs:1,0)},anchor=west},ylabel style={at={(axis description cs:0,1)},anchor=south},clip=false]
+\draw[black!70,line width=.6pt] (axis cs:0,0)--(axis cs:3.2358,0);
+\draw[orange,dashed,thick] (axis cs:0,-1)--(axis cs:3.2358,-1);
+\addplot[domain=0:3.1416] {2*cos(2*x)-1};
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0,1) (0.7854,-1) (1.5708,-3) (2.3562,-1) (3.1416,1)};
+\end{axis}\end{tikzpicture}}{$y=2\cos 2x-1$}
+\end{practice}

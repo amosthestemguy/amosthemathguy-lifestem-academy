@@ -1,0 +1,77 @@
+\input{exams/physics/phys}
+\topic{15.4}{The Bohr Atom and Spectra}
+
+\begin{definitions}
+\defn{Energy level}{One of the few energies that an electron in an atom may have.}{}
+\defn{Ground state}{The lowest level, $n=1$.}{}
+\defn{Ionization}{An electron leaves the atom. Its energy becomes 0 or more.}{}
+\defn{Emission spectrum}{Bright lines: electrons fall down and send out photons.}{}
+\defn{Absorption spectrum}{Dark lines: electrons take in photons and jump up.}{}
+\end{definitions}
+
+\key{$$E_n=-\dfrac{13.6\text{ eV}}{n^2}\ \text{(hydrogen)}\qquad hf=\dfrac{hc}\lambda=|E_{\text{high}}-E_{\text{low}}|$$ Down: a photon goes out. Up: a photon is taken in, and only if its energy fits \emph{exactly}. The electron's wave must close on itself: $2\pi r=n\lambda$.}
+
+\skill{Jumps between levels}
+\phf[.34]{An electron in hydrogen falls from $n=3$ to $n=2$. Find the energy and the wavelength of the photon.}{
+\leavevmode\phl{Known} & $\displaystyle E_3=-1.51\ensuremath{\,\mathrm{eV}},\ E_2=-3.40\ensuremath{\,\mathrm{eV}}$ & $\frac{13.6}{9}=1.51$, $\frac{13.6}{4}=3.40$ \\
+\leavevmode\phl{Law} & \pfs$\displaystyle \frac{hc}{\lambda}=E_{\text{high}}-E_{\text{low}}$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle E=-1.51-(-3.40)=1.89\ensuremath{\,\mathrm{eV}}$ & Careful: minus a negative number \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \lambda=\frac{1240}{1.89}=656\ensuremath{\,\mathrm{nm}}$ & Red light \\
+\leavevmode\phl{Check} & Fits the red line of hydrogen & Bohr's model was right for this atom.}{\begin{tikzpicture}[scale=.8]\foreach\y/\n/\e in{0/1/-13.6,2/2/-3.40,2.75/3/-1.51,3.1/4/{}}{\draw[navy,thick](0,\y)--(2.4,\y);}\node[left,font=\scriptsize]at(0,0){$n=1$};\node[left,font=\scriptsize]at(0,2){$n=2$};\node[left,font=\scriptsize]at(0,2.65){$n=3$};\node[left,font=\scriptsize]at(0,3.12){$n=4$};\node[right,font=\scriptsize]at(2.4,0){$-13.6$ eV};\node[right,font=\scriptsize]at(2.4,2){$-3.40$ eV};\node[right,font=\scriptsize]at(2.4,2.65){$-1.51$ eV};\draw[far](1.2,2.75)--(1.2,2);\end{tikzpicture}}
+\phx{Hydrogen in its ground state takes in a photon and jumps to $n=3$. Find the energy of the photon.}{
+\leavevmode\phl{Numbers} & $\displaystyle E=-1.51-(-13.6)=12.1\ensuremath{\,\mathrm{eV}}$ & Ultraviolet}
+\phx{How much energy frees the electron from the ground state? What happens with a photon of 15.0\ensuremath{\,\mathrm{eV}}?}{
+\leavevmode\phl{Numbers} & $\displaystyle 0-(-13.6)=13.6\ensuremath{\,\mathrm{eV}}$ & Ionization energy \\
+\leavevmode\phl{Numbers} & $\displaystyle K=15.0-13.6=1.4\ensuremath{\,\mathrm{eV}}$ & A larger photon also works here. The rest becomes motion.}
+\bx{An atom has levels at $-10.0$, $-6.0$, $-3.0$ and 0\ensuremath{\,\mathrm{eV}}. It is in the lowest level. Which photons can it take in: 3.0, 4.0, 5.0 or 7.0\ensuremath{\,\mathrm{eV}}?}{
+4.0 eV and 7.0 eV & To $-6.0$ and to $-3.0$ \\
+Not 3.0 or 5.0 eV & No level is there. The photon passes by.}
+
+\skill{Count the lines}
+\phf[.34]{An electron is in the third level of this atom. How many different photons can come out on the way to the lowest level?}{
+ & 3: from 3 to 2, from 2 to 1, and from 3 to 1 & It may go in steps or in one jump. \\
+\leavevmode\phl{Numbers} & $\displaystyle 3.0,\ 4.0\text{ and }7.0\ensuremath{\,\mathrm{eV}}$ & Two small jumps add up to the large one.}{\begin{tikzpicture}[scale=.8]\draw[navy,thick](0,0)--(3,0)(0,1.6)--(3,1.6)(0,2.8)--(3,2.8);\draw[far](.6,2.8)--(.6,1.6);\draw[far](1.2,1.6)--(1.2,0);\draw[far](2.2,2.8)--(2.2,0);\node[right,font=\scriptsize]at(3,0){$-10.0$ eV};\node[right,font=\scriptsize]at(3,1.6){$-6.0$ eV};\node[right,font=\scriptsize]at(3,2.8){$-3.0$ eV};\end{tikzpicture}}
+\phx{Which jump in the last example gives the longest wavelength?}{
+\leavevmode\phl{Numbers} & \pfs$\displaystyle 3.0\ensuremath{\,\mathrm{eV}}:\ \lambda=\frac{1240}{3.0}=413\ensuremath{\,\mathrm{nm}}$ & The smallest energy has the longest wavelength.}
+
+\skill{Why only some levels?}
+\phf[.34]{The electron in hydrogen acts like a wave around the nucleus. Draw the case $n=4$ and give the rule for the radius.}{
+\leavevmode\phl{Law} & $\displaystyle 2\pi r=n\lambda$ & A whole number of waves must fit, or the wave cancels itself. \\
+\leavevmode\phl{Law} & \pfs$\displaystyle \lambda=\frac{h}{mv}$ & So only some radii and energies are possible.}{\begin{tikzpicture}[scale=.8]\draw[dsh](0,0)circle(1.2);\draw[navy,very thick]plot[domain=0:360,samples=145]({(1.2+.2*sin(4*\x))*cos(\x)},{(1.2+.2*sin(4*\x))*sin(\x)});\fill[orange](0,0)circle(.1);\node[font=\scriptsize]at(0,-.35){$n=4$};\end{tikzpicture}}
+
+\skill{Spectra}
+\bx{A star's spectrum shows all colors with a few dark lines. What do the lines tell us?}{
+Which atoms are in the cooler gas around the star. & Atoms take out exactly the wavelengths that fit their levels.}
+\bx{Why are the dark lines of a gas at the same places as its bright lines?}{
+The levels are the same. & Up and down between two levels need the same energy.}
+\phx{(Exam style) White light goes through cool hydrogen in the ground state. No visible line is missing. Why not?}{
+\leavevmode\phl{Numbers} & $\displaystyle E_2-E_1=-3.40+13.6=10.2\ensuremath{\,\mathrm{eV}}$ & The smallest jump up from $n=1$ \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \lambda=\frac{1240}{10.2}=122\ensuremath{\,\mathrm{nm}}$ & Ultraviolet. Visible photons (up to 3.1 eV) are too weak.}
+
+\world{Antofagasta, Chile}{telescope}{A telescope there sees a line at 486 nm from a gas cloud. Is it hydrogen? Test the jump from $n=4$ to $n=2$.}{$E_4=-0.85$ eV. The photon has $3.40-0.85=2.55$ eV, and $\lambda=\frac{1240}{2.55}=486$ nm. It fits.}
+\storynote{Niels Bohr of Denmark published his model of the hydrogen atom in 1913. In 1925 Cecilia Payne showed from spectra that stars are mostly hydrogen and helium.}{Street lamps, lasers and tests for metals in water all use the lines of atoms.}
+
+\begin{practice}
+\pr{Find $E_4$ of hydrogen.}{$-0.85$ eV}
+\pr{Find the photon energy for the jump from $n=2$ to $n=1$ in hydrogen.}{10.2 eV}
+\pr{Find the wavelength in problem 2.}{122 nm}
+\pr{How much energy frees an electron from $n=2$ in hydrogen?}{3.40 eV}
+\pr{A photon of 5.0 eV hits hydrogen in $n=2$. Find the kinetic energy of the free electron.}{1.6 eV}
+\pr{Two levels are at $-5.5$ eV and $-3.0$ eV. Find the wavelength for a jump between them.}{496 nm}
+\pr{An atom sends out light of 620 nm. Find the energy between the two levels.}{2.0 eV}
+\pr{How many different lines are possible from the fourth level down to the first?}{6}
+\pr{An atom has levels at $-9.0$, $-5.0$ and $-2.0$ eV. Name all photon energies it can send out.}{3.0, 4.0 and 7.0 eV}
+\pr{Can the atom in problem 9, in its lowest level, take in a photon of 5.0 eV?}{No. No level is 5.0 eV higher.}
+\pr{Can the atom in problem 9, in its lowest level, take in a photon of 10.0 eV?}{Yes. The electron leaves with 1.0 eV.}
+\pr{A wave with $\lambda=3.3\times10^{-10}$ m fits once around the nucleus. Find the radius.}{$5.3\times10^{-11}$ m}
+\pr{Why does each element have its own spectrum?}{Each has its own energy levels.}
+\pr{Why are the energies of the levels negative?}{The electron is bound. Energy must be added to bring it to 0, where it is free.}
+\pr{An electron falls to a lower level. The atom \opts{takes in a photon}{gains energy}{sends out a photon}{gains an electron}}{C}
+\pr{Which jump in hydrogen gives the photon with the most energy? \opts{from 5 to 3}{from 2 to 1}{from 3 to 2}{from 5 to 2}}{B}
+\pr{The energy between two levels is doubled. The wavelength of the photon is \opts{the same}{4 times as long}{twice as long}{half as long}}{D}
+\pr{A photon with less energy than the ionization energy hits an atom. It is taken in \opts{only if it fits a jump between levels}{only if it is bright}{always}{never}}{A}
+\pr{A dark line in a star's spectrum is made when atoms \opts{take in photons}{cool to 0 K}{lose their nucleus}{send out photons}}{A}
+\pr{An atom has levels at $-8.0$ eV and $-5.0$ eV. A jump down gives a photon with \opts{3.0 eV}{5.0 eV}{8.0 eV}{13.0 eV}}{A}
+\pr{In the Bohr model with matter waves, the way around the orbit is \opts{always one wavelength}{a whole number of wavelengths}{any length}{half a wavelength}}{B}
+\pr{How many lines can atoms send out that start in the third level? \opts{1}{2}{3}{6}}{C}
+\end{practice}

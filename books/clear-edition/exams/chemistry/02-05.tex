@@ -1,0 +1,90 @@
+\input{exams/chemistry/macros}
+\topic{2.5}{Hybrid Orbitals, Sigma and Pi Bonds}
+
+\begin{definitions}
+\defn{Hybrid orbitals}{New orbitals, equal to each other, made by mixing s and p orbitals of one atom.}{}
+\defn{Sigma bond ($\sigma$)}{A bond with the shared electrons on the line between the two nuclei. Every single bond is a sigma bond.}{}
+\defn{Pi bond ($\pi$)}{A second or third bond. Two p orbitals overlap side by side, above and below the line between the nuclei.}{}
+\end{definitions}
+
+\key{Count the electron groups on the atom: \; 2 groups $\to$ $sp$, \; 3 groups $\to$ $sp^2$, \; 4 groups $\to$ $sp^3$.\\
+Single bond: $1\sigma$. Double bond: $1\sigma+1\pi$. Triple bond: $1\sigma+2\pi$.}
+
+\begin{center}\begin{tikzpicture}[font=\scriptsize\sffamily]
+\foreach \x in {0,1.6} \fill[navy] (\x,0) circle(.06);\draw[fill=navy!20,draw=navy] (.8,0) ellipse(.95 and .28);\fill[navy] (0,0) circle(.06) (1.6,0) circle(.06);\node at (.8,-1.05){sigma bond: on the line};
+\begin{scope}[shift={(5,0)}]\foreach \x in {0,1.3} {\draw[fill=orange!30,draw=orange] (\x,0) .. controls (\x-.5,.3) and (\x-.35,.75) .. (\x,.75) .. controls (\x+.35,.75) and (\x+.5,.3) .. (\x,0);\draw[fill=orange!30,draw=orange] (\x,0) .. controls (\x-.5,-.3) and (\x-.35,-.75) .. (\x,-.75) .. controls (\x+.35,-.75) and (\x+.5,-.3) .. (\x,0);\fill[navy] (\x,0) circle(.06);}\draw[dashed,navy] (.3,.55)--(1,.55) (.3,-.55)--(1,-.55);\node at (.65,-1.05){pi bond: above and below the line};\end{scope}
+\end{tikzpicture}\end{center}
+
+\skill{Find the hybridization}
+\exw{What is the hybridization of carbon in methane, \ce{CH4}?}{
+4 single bonds, 0 lone pairs & Count the electron groups.\\
+4 groups & Four groups need four equal orbitals.\\
+$sp^3$ & One s and three p mix: $1+3=4$ orbitals. The angles are $109.5\std$.}
+\exwfig{What is the hybridization of each carbon in ethene, \ce{C2H4}?}{
+2 single bonds and 1 double bond & A double bond counts as one group.\\
+3 groups & \\
+$sp^2$ & One s and two p mix. The angles are about $120\std$.\\
+1 p orbital is left on each C & These two make the pi bond.}{\begin{tikzpicture}\At{p}{0,0}{C}\At{q}{1.1,0}{C}\At{a}{-.6,.7}{H}\At{b}{-.6,-.7}{H}\At{c}{1.7,.7}{H}\At{d}{1.7,-.7}{H}\Bd{p}{q}\Bo{p}{a}\Bo{p}{b}\Bo{q}{c}\Bo{q}{d}\end{tikzpicture}}
+\exw{What is the hybridization of carbon in \ce{CO2} and in \ce{HCN}?}{
+\ce{CO2}: 2 double bonds, 2 groups, $sp$ & The angle is $180\std$.\\
+\ce{HCN}: 1 single, 1 triple, 2 groups, $sp$ & Two p orbitals are left on carbon. They make two pi bonds.}
+\exw{What is the hybridization of the center in \ce{NH3}, \ce{H2O} and \ce{BF3}?}{
+\ce{NH3}: 3 bonds and 1 lone pair, $sp^3$ & Lone pairs count too.\\
+\ce{H2O}: 2 bonds and 2 lone pairs, $sp^3$ & \\
+\ce{BF3}: 3 bonds and no lone pair, $sp^2$ & }
+
+\skill{Count sigma and pi bonds}
+\exw{How many sigma and pi bonds are in ethene, \ce{H2C=CH2}?}{
+4 C--H single bonds: $4\sigma$ & Each single bond is one sigma.\\
+1 C=C double bond: $1\sigma+1\pi$ & The first bond is sigma. The second is pi.\\
+$5\sigma$ and $1\pi$ & Add.}
+\exw{How many sigma and pi bonds are in ethyne, \ce{HC#CH}?}{
+2 C--H: $2\sigma$ & \\
+1 triple bond: $1\sigma+2\pi$ & \\
+$3\sigma$ and $2\pi$ & }
+\exwfig{How many sigma and pi bonds are in acetic acid, \ce{CH3COOH}?}{
+3 C--H, 1 C--C, 1 C--O, 1 O--H: $6\sigma$ & Six single bonds\\
+1 C=O: $1\sigma+1\pi$ & \\
+$7\sigma$ and $1\pi$ & }{\begin{tikzpicture}\At{m}{0,0}{C}\At{n}{1,0}{C}\At{a}{-.8,0}{H}\At{b}{0,.8}{H}\At{c}{0,-.8}{H}\At{o}{1.5,.8}{O}\At{p}{1.6,-.7}{O}\At{h}{2.4,-.7}{H}\Bo{m}{n}\Bo{m}{a}\Bo{m}{b}\Bo{m}{c}\Bd{n}{o}\Bo{n}{p}\Bo{p}{h}\Lp{o}{0}\Lp{o}{100}\Lp{p}{230}\Lp{p}{300}\end{tikzpicture}}
+\exw{In acetic acid, what are the hybridization and the angles at each carbon?}{
+\ce{CH3} carbon: 4 groups, $sp^3$, about $109.5\std$ & Four single bonds\\
+\ce{COOH} carbon: 3 groups, $sp^2$, about $120\std$ & One double bond and two single bonds}
+
+\skill{What pi bonds do}
+\exw{Why can the \ce{CH3} group in ethane turn freely, but not the ends of ethene?}{
+Ethane: only a sigma bond & Turning keeps the overlap on the line.\\
+Ethene: a sigma and a pi bond & Turning would break the side-by-side overlap. So the molecule stays flat.}
+\exw{Which is stronger: one sigma bond or one pi bond between two carbons? Use 348 and 614 kJ/mol.}{
+C--C is 348: one sigma & \\
+C=C is 614: $614-348=266$ for the pi part & A pi bond is weaker. Side-by-side overlap is smaller.}
+\exw{(Exam style) In the nitrate ion, \ce{NO3-}, the pi electrons are \emph{delocalized}. What does this mean?}{
+They are spread over all four atoms. & N is $sp^2$. Its one p orbital overlaps with the p orbitals of all three O atoms.\\
+All three N--O bonds are equal. & This is the picture behind resonance.}
+
+\world{Orange juice from Spain}{tangerine}{Many colored fruits hold molecules with long chains of C=C bonds. Lycopene, the red of tomatoes, has the formula \ce{C40H56} and 13 C=C bonds. How many pi bonds does it have?}{Each double bond has one pi bond. So 13 pi bonds. Eleven of them stand by turns with single bonds, and this lets the molecule absorb visible light.}
+\storynote{Linus Pauling introduced hybrid orbitals in 1931 to explain why methane has four equal bonds, although carbon has one s and three p orbitals in its outer shell.}{Graphene, nylon, medicines and the plastics in phones are designed from $sp^2$ and $sp^3$ carbon.}
+
+\begin{practice}
+\pr{Give the hybridization of C in \ce{CCl4}.}{$sp^3$}
+\pr{Give the hybridization of C in \ce{H2CO}.}{$sp^2$}
+\pr{Give the hybridization of N in \ce{NH4+}.}{$sp^3$}
+\pr{Give the hybridization of Be in \ce{BeCl2}.}{$sp$}
+\pr{Give the hybridization of S in \ce{SO2}.}{$sp^2$}
+\pr{Give the hybridization of C in \ce{CO3^2-}.}{$sp^2$}
+\pr{Count the sigma bonds in \ce{C2H6}.}{7}
+\pr{Count the sigma and pi bonds in \ce{N2}.}{$1\sigma$ and $2\pi$}
+\pr{Count the sigma and pi bonds in \ce{CO2}.}{$2\sigma$ and $2\pi$}
+\pr{Count the sigma and pi bonds in \ce{HCN}.}{$2\sigma$ and $2\pi$}
+\pr{Count the sigma and pi bonds in propene, \ce{CH3CH=CH2}.}{$8\sigma$ and $1\pi$}
+\pr{What are the angles around each carbon in \ce{C2H2}?}{$180\std$}
+\pr{A carbon is $sp^2$. How many unmixed p orbitals does it have?}{1}
+\pr{Which molecule has only sigma bonds? \opts{\ce{CH3OH}}{\ce{O2}}{\ce{CO}}{\ce{C2H4}}}{A}
+\pr{A triple bond is made of \opts{two sigma and one pi}{three pi}{one sigma and two pi}{three sigma}}{C}
+\pr{Which atom is $sp^3$? \opts{B in \ce{BF3}}{O in \ce{H2O}}{C in \ce{CO2}}{C in \ce{C2H4}}}{B}
+\pr{In a pi bond the electrons are \optsl{on one atom only}{on the line between the nuclei}{in the nucleus}{above and below the line between the nuclei}}{D}
+\pr{Which bond cannot turn freely? \opts{\ce{C=C}}{\ce{C-C}}{\ce{C-H}}{\ce{C-Cl}}}{A}
+\pr{A carbon with angles of $120\std$ is \opts{$sp$}{$sp^3$}{$sp^2$}{not hybridized}}{C}
+\pr{How many pi bonds are in \ce{CH2=CH-C#N}? \opts{4}{3}{2}{1}}{B: one in C=C and two in the triple bond}
+\pr{In \ce{CH3-C#CH} the hybridizations of the carbons, from left to right, are \opts{$sp^3,\ sp^3,\ sp$}{$sp^3,\ sp^2,\ sp$}{$sp^2,\ sp,\ sp$}{$sp^3,\ sp,\ sp$}}{D}
+\pr{A lone pair on the N of \ce{NH3} is in an orbital of type \opts{p}{$sp^2$}{s}{$sp^3$}}{D: four groups}
+\end{practice}

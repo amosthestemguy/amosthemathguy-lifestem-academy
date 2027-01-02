@@ -1,0 +1,81 @@
+\input{exams/chemistry/macros}
+\topic{9.2}{Gibbs Free Energy}
+
+\begin{definitions}
+\defn{Gibbs free energy change ($\Delta G$)}{$\Delta G=\Delta H-T\Delta S$. Its sign tells if a process can happen by itself.}{}
+\defn{Favorable}{$\Delta G<0$. The process can happen without outside work. Also called spontaneous.}{}
+\defn{Not favorable}{$\Delta G>0$. The reverse process is favorable.}{}
+\defn{Kinetic control}{A favorable reaction that is too slow to notice, because $E_a$ is high.}{}
+\end{definitions}
+
+\key{$\Delta G=\Delta H-T\Delta S$. \; Use kelvins. Change $\Delta S$ from J to kJ first (divide by 1000).\\
+At $\Delta G=0$ the system is at equilibrium, and $T=\dfrac{\Delta H}{\Delta S}$.}
+
+{\small\begin{center}\renewcommand{\arraystretch}{1.1}\begin{tabular}{|c|c|l|l|}\hline
+$\Delta H$&$\Delta S$&\textbf{Favorable}&\textbf{Example}\\\hline
+$-$&$+$&at every temperature&\ce{2H2O2 -> 2H2O + O2}\\
+$+$&$-$&at no temperature&\ce{3O2 -> 2O3}\\
+$-$&$-$&at low temperature&water freezes\\
+$+$&$+$&at high temperature&ice melts\\\hline\end{tabular}\end{center}}
+
+\skill{Use $\Delta G=\Delta H-T\Delta S$}
+\ex{$\Delta H=-92.2$ kJ and $\Delta S=-198.7$ J/K for \ce{N2 + 3H2 -> 2NH3}. Find $\Delta G$ at 298 K.}{
+\Delta S=-0.1987\un{kJ/K} & Change J to kJ: divide by 1000.\\
+\Delta G=-92.2-(298)(-0.1987) & \\
+=-92.2+59.2=-33.0\un{kJ} & Negative: favorable at 298 K}
+\ex{Find $\Delta G$ for the same reaction at 700. K, if $\Delta H$ and $\Delta S$ stay the same.}{
+\Delta G=-92.2+(700.)(0.1987) & \\
+=-92.2+139.1=+46.9\un{kJ} & Positive: not favorable. It was favorable only at low temperature.}
+\ex{At which temperature does $\Delta G$ change sign?}{
+T=\cf{\Delta H}{\Delta S}=\cf{-92.2\cu{kJ}}{-0.1987\cu{kJ}\text{/K}}=464\un{K} & Set $\Delta G=0$. Below 464 K the reaction is favorable.}
+\ex{For \ce{CaCO3 -> CaO + CO2}, $\Delta H=+178.3$ kJ and $\Delta S=+160.6$ J/K. Above which temperature is it favorable?}{
+T=\cf{178.3}{0.1606}=1110\un{K} & Both signs are $+$, so it is favorable \textbf{above} this temperature. Lime ovens are this hot.}
+
+\skill{Use standard free energies of formation}
+\ex{Find $\Delta G\std$ for \ce{CH4 + 2O2 -> CO2 + 2H2O(l)}. $\Delta G\std_f$: \ce{CH4} $-50.7$, \ce{CO2} $-394.4$, \ce{H2O(l)} $-237.1$ kJ/mol.}{
+\text{products: }{-394.4}+2(-237.1)=-868.6 & Elements have $\Delta G\std_f=0$, so \ce{O2} is 0.\\
+\text{reactants: }{-50.7} & \\
+\Delta G\std=-868.6+50.7=-817.9\un{kJ} & Products minus reactants, as for $\Delta H\std$}
+
+\skill{Read a graph of $\Delta G$ against $T$}
+\exwfig{(Exam style) Find the signs of $\Delta H$ and $\Delta S$ for line P. When is it favorable?}{
+$\Delta H>0$ & The line starts above 0: at $T=0$, $\Delta G=\Delta H$.\\
+$\Delta S>0$ & The slope is $-\Delta S$. It goes down.\\
+Favorable above 400 K & There $\Delta G<0$.\\
+Line Q is favorable below 400 K. & $\Delta H<0$, $\Delta S<0$}{\begin{tikzpicture}\begin{axis}[width=6.1cm,height=5cm,axis x line=middle,axis y line=left,xmin=0,xmax=780,ymin=-50,ymax=50,xtick={400},ytick={0},xlabel={$T$ (K)},ylabel={$\Delta G$ (kJ)},xlabel style={at={(ticklabel* cs:1)},anchor=north east,font=\scriptsize,yshift=-2pt},ylabel style={font=\scriptsize},tick label style={font=\scriptsize}]\addplot[navy,very thick,domain=0:740]{40-.1*x};\addplot[orange,very thick,domain=0:740]{-40+.1*x};\node[font=\scriptsize] at (axis cs:150,33){P};\node[font=\scriptsize] at (axis cs:150,-33){Q};\end{axis}\end{tikzpicture}}
+
+\skill{Favorable is not the same as fast}
+\exw{\ce{C(diamond) -> C(graphite)} has $\Delta G=-2.9$ kJ. Why do diamonds not turn into graphite?}{
+The activation energy is very high. & The reaction is favorable but far too slow. It is under kinetic control.}
+\exw{(Exam style) Paper and air sit on a desk for years. $\Delta G$ of burning is very negative. Would a catalyst change $\Delta G$?}{
+No & A catalyst lowers $E_a$ and changes only the rate. $\Delta G$ depends on the start and the end.}
+\exw{(Exam style) Dissolving \ce{NH4NO3} is endothermic, but it happens by itself. What must be true?}{
+$\Delta S>0$ and $T\Delta S>\Delta H$ & The ions spread out in the water. Entropy drives the change.}
+
+\world{Lime burners of Zanzibar}{fire}{People make lime from coral rock, \ce{CaCO3}, for walls. Their wood fire reaches 1200 K. Find $\Delta G$ with $\Delta H=178.3$ kJ and $\Delta S=0.1606$ kJ/K.}{$\Delta G=178.3-1200(0.1606)=178.3-192.7=-14.4$ kJ. It is favorable, but only in a very hot fire.}
+\storynote{Josiah Willard Gibbs worked quietly at Yale University and published his free energy in the 1870s. Few people in America could read his mathematics. James Clerk Maxwell in Britain saw how important it was.}{Cells, batteries and fuel plants are all planned with $\Delta G$, the most work that a reaction can do.}
+
+\begin{practice}
+\pr{$\Delta H=-50.0$ kJ, $\Delta S=+100.$ J/K. Find $\Delta G$ at 300. K.}{$-80.0$ kJ}
+\pr{$\Delta H=+30.0$ kJ, $\Delta S=+80.0$ J/K. Find $\Delta G$ at 298 K.}{$+6.2$ kJ}
+\pr{In problem 2, above which temperature is it favorable?}{375 K}
+\pr{$\Delta H=-572$ kJ, $\Delta S=-327$ J/K. Find $\Delta G$ at 298 K.}{$-475$ kJ}
+\pr{$\Delta H=+6.01$ kJ/mol and $\Delta S=+22.0$ J/(mol$\cdot$K) for melting ice. Find the melting temperature.}{273 K}
+\pr{$\Delta H<0$ and $\Delta S>0$. When is it favorable?}{at every temperature}
+\pr{$\Delta H>0$ and $\Delta S<0$. When is it favorable?}{at no temperature}
+\pr{Use $\Delta G\std_f$ of \ce{CO} $-137.2$ and \ce{CO2} $-394.4$ to find $\Delta G\std$ for \ce{2CO + O2 -> 2CO2}.}{$-514.4$ kJ}
+\pr{Use $\Delta G\std_f$ of \ce{NO2} 51.3 and \ce{N2O4} 99.8 to find $\Delta G\std$ for \ce{N2O4 -> 2NO2}.}{$+2.8$ kJ}
+\pr{A liquid has $\Delta H\inb{vap}=30.8$ kJ/mol and $\Delta S\inb{vap}=87.2$ J/(mol$\cdot$K). Estimate its boiling point in K.}{353 K}
+\pr{$\Delta G=-25$ kJ for \ce{X -> Y}. Find $\Delta G$ for \ce{Y -> X}.}{$+25$ kJ}
+\pr{What is $\Delta G$ for ice and water together at 273 K and 1 atm?}{0}
+\pr{Water freezes only below 273 K because \optsl{$\Delta H<0$ and $\Delta S>0$}{$\Delta H>0$ and $\Delta S<0$}{both are positive}{both $\Delta H$ and $\Delta S$ are negative}}{D}
+\pr{A reaction with $\Delta G<0$ \optsl{needs a catalyst}{can happen by itself, but may be slow}{is always exothermic}{is always fast}}{B}
+\pr{At equilibrium \opts{$\Delta H=0$}{$\Delta S=0$}{$\Delta G=0$}{$K=0$}}{C}
+\pr{The slope of a graph of $\Delta G$ against $T$ is \opts{$-\Delta S$}{$-\Delta H$}{$\Delta H$}{$\Delta S$}}{A}
+\pr{Steam condenses on a cold window. Which is right? \opts{$\Delta H>0$, $\Delta S>0$, $\Delta G<0$}{$\Delta H<0$, $\Delta S>0$, $\Delta G>0$}{$\Delta H<0$, $\Delta S<0$, $\Delta G<0$}{$\Delta H>0$, $\Delta S<0$, $\Delta G<0$}}{C}
+\pr{\ce{2H2 + O2 -> 2H2O} does not start at room temperature without a spark because \opts{$\Delta H>0$}{$E_a$ is high}{$\Delta G>0$}{$K$ is small}}{B}
+\pr{Which must be changed before you use $\Delta H$ in kJ, $\Delta S$ in J/K and $T$ in degrees Celsius? \opts{$\Delta S$ and $T$}{only $\Delta S$}{nothing}{only $T$}}{A}
+\pr{An endothermic reaction is favorable at 500 K. Then \opts{$\Delta S<0$}{$\Delta H<T\Delta S$ is false}{$\Delta S=0$}{$\Delta S>0$}}{D}
+\pr{$\Delta H=-100$ kJ, $\Delta S=-200$ J/K. $\Delta G=0$ at \opts{0.5 K}{200 K}{300 K}{500 K}}{D}
+\pr{When $T$ rises, $\Delta G$ of a reaction with $\Delta S<0$ \opts{becomes more negative}{stays the same}{becomes more positive}{is always 0}}{C}
+\end{practice}

@@ -1,0 +1,91 @@
+\input{exams/biology/bio}
+\topic{9.1}{Gametes, Fertilization and the Early Embryo}
+
+\begin{definitions}
+\defn{Gamete}{A sex cell with one set of chromosomes: an egg or a sperm.}{}
+\defn{Zygote}{The first cell of a new living thing, made when egg and sperm join.}{}
+\defn{Cleavage}{Quick cell divisions of the zygote. The embryo does not grow in size yet.}{}
+\defn{Blastula}{A hollow ball of cells. In mammals it is called a \emph{blastocyst}.}{}
+\defn{Gastrulation}{Cells move and form three layers: \emph{ectoderm}, \emph{mesoderm} and \emph{endoderm}.}{}
+\end{definitions}
+
+\key{Zygote $\to$ cleavage $\to$ blastula $\to$ gastrula with three layers $\to$ organs. Every part of the body comes from one of the three layers.}
+
+\skill{Making gametes}
+\bx{Compare how eggs and sperm are made.}{
+\begin{tabular}{@{}lll@{}}&\textbf{Sperm}&\textbf{Egg}\\organ&testis&ovary\\from one cell&4 sperm&1 egg\\size&tiny, swims&large, holds food\\number&millions a day&about 1 a month\end{tabular} & Both are made by meiosis, so both have 23 chromosomes. The other cells beside the egg are tiny \emph{polar bodies}.}
+\bx{Why does the egg keep nearly all of the cytoplasm?}{
+The embryo needs food, ribosomes and mitochondria at the start. & The polar bodies take only extra chromosomes.}
+\bx{Put these hormones in place: FSH, LH, estrogen, progesterone, testosterone.}{
+FSH and LH come from the pituitary gland. & They act on ovaries and testes.\\
+FSH: an egg ripens. LH: the egg is let go (\emph{ovulation}). & \\
+Estrogen and progesterone: from the ovary & They make the lining of the uterus ready.\\
+Testosterone: from the testis & }
+
+\skill{The monthly cycle}
+\bfig[.5]{Read the graph. On which day does ovulation happen? What sets it off?}{
+A sharp peak of LH near day 13 & Rising estrogen causes it (positive feedback).\\
+Ovulation about day 14 & \\
+Then progesterone rises. & It keeps the lining thick.\\
+No embryo: progesterone falls. & The lining is lost, and a new cycle begins.}{\begin{tikzpicture}\begin{axis}[bio,width=7cm,height=4.8cm,xmin=0,xmax=28,ymin=0,ymax=112,xlabel={day of cycle},ylabel={hormone level},xtick={0,7,14,21,28},ytick=\empty,clip=false]\addplot[very thick,c4,smooth,tension=.4]coordinates{(0,10)(6,11)(10,13)(12,30)(13,100)(14,40)(15.5,14)(20,10)(28,9)};\addplot[very thick,c2,smooth,tension=.5]coordinates{(0,6)(6,16)(10,40)(12,70)(14,36)(17,30)(21,44)(25,24)(28,7)};\addplot[very thick,c6,smooth,tension=.5]coordinates{(0,3)(8,3)(13,6)(17,46)(21,78)(24,52)(28,6)};\node[lb,anchor=west,text=c4] at (axis cs:13.5,101){LH};\node[lb,anchor=east,text=c2] at (axis cs:10,50){estrogen};\node[lb,anchor=west,text=c6!80!black] at (axis cs:20.3,90){progesterone};\end{axis}\end{tikzpicture}}
+
+\skill{Fertilization}
+\bx{Sperm reach an egg. How does the egg let in only one?}{
+Enzymes from the sperm open the egg's outer coat. & The \emph{acrosome} at its tip holds them.\\
+Sperm and egg membranes join. & Proteins must fit, so the species must match.\\
+The egg's coat hardens at once. & No second sperm can get in.}
+\bx{Where does fertilization happen in people? Where does the embryo grow?}{
+In the oviduct (fallopian tube) & Within about a day after ovulation\\
+In the uterus & It gets there after some days and settles in the lining.}
+\bx{Fish eggs are fertilized in water. A bird's or mammal's eggs are fertilized inside the body. Compare the numbers of eggs.}{
+Outside: thousands or millions of eggs & Most are lost or eaten.\\
+Inside: few eggs, more care & Land animals need this, because sperm must swim.}
+
+\skill{The early embryo}
+\pic{\begin{tikzpicture}[scale=.9]
+\draw[thick,navy,fill=orange!25](0,0)circle(.75);\draw[thick,navy,fill=c3!40](0,0)circle(.16);
+\begin{scope}[xshift=2.3cm]\draw[thick,navy,fill=orange!25](0,0)circle(.75);\foreach \a in {45,135,225,315}\draw[thick,navy,fill=orange!25](\a:.36)circle(.36);\end{scope}
+\begin{scope}[xshift=4.6cm]\foreach \x/\y in {0/0,.42/0,-.42/0,.21/.37,-.21/.37,.21/-.37,-.21/-.37,.55/.35,-.55/.35,.55/-.35,-.55/-.35,0/.62,0/-.62}\draw[thick,navy,fill=orange!25](\x,\y)circle(.22);\end{scope}
+\begin{scope}[xshift=6.9cm]\foreach \a in {0,24,...,336}\draw[thick,navy,fill=orange!25](\a:.66)circle(.14);\node[lb] at (0,0){hollow};\end{scope}
+\begin{scope}[xshift=9.9cm]\draw[line width=5pt,c2!60](-65:.85)arc(-65:245:.85);\draw[line width=4pt,c4!70](-62:.64)arc(-62:-20:.64)(200:.64)arc(200:242:.64);\draw[line width=5pt,c7!80](-.22,-.8)--(-.22,-.1)arc(180:0:.22)--(.22,-.8);\node[lb,right](a) at (1.3,.75){ectoderm};\draw[ld](a)--(.72,.55);\node[lb,right](b) at (1.3,.1){mesoderm};\draw[ld](b)--(.64,-.28);\node[lb,right](c) at (1.3,-.65){endoderm};\draw[ld](c)--(.26,-.5);\end{scope}
+\foreach \x/\t in {0/zygote,2.3/4 cells,4.6/morula,6.9/blastula,9.9/gastrula}\node[lb] at (\x,-1.2){\t};\foreach \x in {.9,3.2,5.55,7.8}\draw[ar](\x,0)--(\x+.5,0);\end{tikzpicture}}
+\bx{Learn what each layer becomes.}{
+Ectoderm (outside): skin, brain, nerves & Outside things, and the nervous system\\
+Mesoderm (middle): muscle, bone, blood, heart, kidneys & \\
+Endoderm (inside): lining of the gut and lungs, liver, pancreas & Inside linings}
+\bx{A zygote is 0.1 mm wide. After 5 cleavage divisions, how many cells are there? How large is the whole ball?}{
+$2^5=32$ cells & Each division doubles the number.\\
+Still about 0.1 mm & The cells get smaller. This raises surface-to-volume.}
+\bx{How does the brain begin?}{
+A strip of ectoderm folds into a tube. & The \emph{neural tube}\\
+Front: brain. Rest: spinal cord. & The rod under it, the \emph{notochord}, sends the signal. This is induction.\\
+Folic acid helps it close. & Mothers are told to take this vitamin early.}
+\bx{(Exam style) At the 2-cell stage of a sea urchin, a scientist parts the two cells. Each becomes a whole small larva. What does this show?}{
+Each cell still has all the instructions. & Its future was not yet fixed.\\
+Later cells turn on only some genes. & Then a parted cell cannot make a whole animal. Human identical twins begin in a similar way.}
+
+\world{Cape Town, South Africa}{fish}{Suppose a female hake lays 1{,}500{,}000 eggs in a season. If 2 of them live to be adults, what percent is this?}{$2\div1{,}500{,}000\approx0.00013\%$. Two are enough to replace the two parents.}
+\storynote{In 1827 Karl Ernst von Baer was the first to see the egg of a mammal, in a dog. He also described the layers of the early embryo in many animals. Before that time many people thought that a tiny complete body was folded up inside the egg or the sperm.}{Doctors use ultrasound to see an unborn child's heart beat at about six weeks.}
+
+\begin{practice}
+\pr{What is the first cell of a new living thing called?}{a zygote}
+\pr{How many chromosomes does a human sperm have?}{23}
+\pr{How many sperm come from one cell in meiosis?}{4}
+\pr{How many eggs come from one cell in meiosis?}{1}
+\pr{Which hormone peaks just before ovulation?}{LH}
+\pr{Which hormone keeps the lining of the uterus thick?}{progesterone}
+\pr{Where does fertilization happen in people?}{in the oviduct}
+\pr{What do we call the quick divisions of the zygote?}{cleavage}
+\pr{How many cells are there after 6 cleavage divisions?}{64}
+\pr{Which layer forms the brain?}{ectoderm}
+\pr{Which layer forms muscle and bone?}{mesoderm}
+\pr{Which layer forms the lining of the gut?}{endoderm}
+\pr{During cleavage the embryo's cells \opts{lose their DNA}{go through meiosis}{get larger}{get smaller}}{D}
+\pr{Which is the right order? \opts{gastrula, blastula, zygote}{zygote, blastula, gastrula}{zygote, gastrula, blastula}{blastula, zygote, gastrula}}{B}
+\pr{A drug stops the LH peak. The result is \opts{no ovulation}{two eggs at once}{no estrogen in life}{no meiosis in males}}{A}
+\pr{Damage to the mesoderm would harm most the \opts{lining of the lungs}{brain}{heart}{skin}}{C}
+\pr{Which cell gives the zygote its mitochondria? \opts{the uterus}{the egg}{the sperm}{both, in equal amounts}}{B}
+\pr{Two sperm enter one egg. The zygote would have \opts{three sets of chromosomes}{one set}{four sets}{two sets}}{A. $n+n+n$}
+\pr{Which best explains the great number of eggs laid by most fish? \opts{Fish cannot make sperm.}{Water makes eggs grow.}{Eggs are made by mitosis.}{Few young survive outside the parent.}}{D}
+\pr{Cells of the early embryo become different because they \opts{come from different zygotes}{have different numbers of chromosomes}{turn on different genes}{lose the genes they do not need}}{C}
+\end{practice}

@@ -1,0 +1,39 @@
+\topic{}{Word Problems}
+
+\key{To find \emph{when}: put the number in the formula, get the sine or cosine alone, and solve for the inside. Then solve for the time. There are usually \textbf{two} times in each period.}
+
+\ex{A ball is kicked over level ground at speed $v$ and angle $\theta$. It lands at a distance $R=\dfrac{v^2\sin2\theta}{g}\rule[-11pt]{0pt}{22pt}$. Use $v=20$ m/s and $g=9.8$ m/s$^2$. Find $R$ for $\theta=30^\circ$. Which angle sends the ball farthest?}{
+\rule{0pt}{17pt}R=\dfrac{20^2\sin(2\cdot30^\circ)}{9.8}=\dfrac{400\sin60^\circ}{9.8} & Double the angle inside the sine.\\[4pt]
+R\approx35.3\text{ m} & $\sin60^\circ\approx0.8660$\\
+\sin2\theta=1\;\longrightarrow\;2\theta=90^\circ & $R$ is largest when the sine is 1.\\
+\theta=45^\circ & Divide by 2.}
+\exfig{A rider on a Ferris wheel is at height $h=22-20\cos\dfrac{\pi t}{4}\rule[-11pt]{0pt}{22pt}$ meters after $t$ minutes. When is the rider 32 m high in the first turn, $0\leq t\leq8$?}{
+\rule{0pt}{17pt}22-20\cos\dfrac{\pi t}{4}=32 & Put 32 for $h$.\\[4pt]
+\rule{0pt}{17pt}\cos\dfrac{\pi t}{4}=-\dfrac{1}{2} & Subtract 22. Divide by $-20$.\\[4pt]
+\rule{0pt}{17pt}\dfrac{\pi t}{4}=\dfrac{2\pi}{3},\ \dfrac{4\pi}{3} & Solve for the inside.\\[4pt]
+\rule{0pt}{17pt}t=\dfrac{8}{3},\ \dfrac{16}{3} & Multiply by $\dfrac{4}{\pi}$.\\[4pt]
+t\approx2.7,\ 5.3\text{ min} & Once going up, once coming down.}{\begin{tikzpicture}\begin{axis}[ctc,trig format plots=rad,width=5.9cm,height=5cm,axis x line=bottom,axis y line=left,axis line style={-},
+ xmin=0,xmax=8,ymin=0,ymax=46,xtick={0,2,4,6,8},xticklabels={{$0$},{$2$},{$4$},{$6$},{$8$}},ytick={2,32,42},
+ xlabel={$t$},ylabel={$h$},xlabel style={at={(axis description cs:1,0)},anchor=west},ylabel style={at={(axis description cs:0,1)},anchor=south},clip=false]
+\draw[orange,dashed,thick] (axis cs:0,32)--(axis cs:8,32);
+\addplot[domain=0:8] {22-20*cos(pi*x/4)};
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(2.6667,32) (5.3333,32)};
+\end{axis}\end{tikzpicture}}
+\ex{Two notes play together: $y=\sin(880\pi t)+\sin(896\pi t)$. The notes are 440 and 448 waves per second. Write $y$ as a product. Find the pitch we hear.}{
+\rule{0pt}{17pt}\dfrac{880\pi+896\pi}{2}=888\pi,\qquad \dfrac{896\pi-880\pi}{2}=8\pi & Half the sum. Half the difference.\\[4pt]
+y=2\sin(888\pi t)\cos(8\pi t) & Sum to product\\
+\rule{0pt}{17pt}\dfrac{888\pi}{2\pi}=444\text{ waves per second} & The pitch is the average of the two notes.\\[4pt]
+448-440=8\text{ beats per second} & The slow cosine makes the sound get loud and soft.}
+
+\begin{practice}
+\pr{Use $R=\dfrac{v^2\sin2\theta}{9.8}\rule[-11pt]{0pt}{22pt}$. A ball is thrown at 28 m/s at an angle of $15^\circ$. How far does it go?}{40 m}
+\pr{Use $R=\dfrac{v^2\sin2\theta}{9.8}\rule[-11pt]{0pt}{22pt}$ with $v=28$ m/s. Find the two angles that send the ball $40\sqrt3$ m.}{$30^\circ$ and $60^\circ$}
+\pr{The depth of water at a dock is $D=6+3\cos\dfrac{\pi t}{6}\rule[-11pt]{0pt}{22pt}$ meters, $t$ hours after midnight. A ship needs 7.5 m. When is the water exactly 7.5 m deep in the first 12 hours?}{$t=2$ and $t=10$: 2 a.m. and 10 a.m.}
+\pr{A weight on a spring is at $y=10\cos\dfrac{\pi t}{2}\rule[-11pt]{0pt}{22pt}$ cm after $t$ seconds. When is $y=0$ in the first 4 seconds?}{$t=1$ s and $t=3$ s}
+\pr{A voltage is $V=170\sin(120\pi t)$, with $t$ in seconds. When does it first reach 85 volts?}{$t=\frac{1}{720}$ s}
+\pr{A Ferris wheel gives $h=18-15\cos\dfrac{\pi t}{30}\rule[-11pt]{0pt}{22pt}$ meters after $t$ seconds. When is the rider 25.5 m high in the first 60 seconds?}{$t=20$ s and $t=40$ s}
+\pr{A city has $L=12-2.4\cos\dfrac{2\pi t}{360}\rule[-11pt]{0pt}{22pt}$ hours of daylight on day $t$ of a 360-day model year. On which days are there 13.2 hours of daylight?}{day 120 and day 240}
+\pr{Light passes from air into glass. $\sin a=1.5\sin b$, where $a$ is the angle in air and $b$ is the angle in glass. If $a=30^\circ$, find $b$ to the nearest tenth of a degree.}{$19.5^\circ$}
+\pr{An isosceles triangle has two sides of 10 cm with an angle of $2\theta$ between them. Its area is $\dfrac{1}{2}(10)(10)\sin2\theta\rule[-11pt]{0pt}{22pt}$. If $\sin\theta=\dfrac{3}{5}\rule[-11pt]{0pt}{22pt}$ and $\theta$ is acute, find the area.}{48 cm$^2$}
+\pr{A signal is $y=6\sin\left(t+\dfrac{\pi}{3}\right)\rule[-11pt]{0pt}{22pt}$. Write it as $a\sin t+b\cos t$.}{$y=3\sin t+3\sqrt3\cos t$}
+\end{practice}

@@ -1,0 +1,91 @@
+\input{exams/physicsc/pc}
+\topic{9.3}{Potential and Field}
+
+\begin{definitions}
+\defn{Gradient}{How fast $V$ changes with distance: $E_x=-\dfrac{dV}{dx}$.}{}
+\defn{Path from $A$ to $B$}{$\Delta V=V_B-V_A=-\displaystyle\int_A^B\V E\cdot d\V r$; every path gives the same answer.}{}
+\defn{Contour map}{A map of lines, each with its own constant $V$, like height lines on a hiking map.}{}
+\end{definitions}
+
+\key{$\V E$ points ``downhill,'' from high $V$ to low $V$, at a right angle to the equipotentials. Slope of $V$ gives $E$; area under $E$ gives $\Delta V$. In a uniform field $\Delta V=-Ed$ along the field.}
+
+\skill{From $V$ to $E$}
+\fx{On the $x$ axis $V=20-5x^2$ (V, m). Find $E$ at $x=2.0$~m. Which way does it push a positive charge?}{
+E_x=-\frac{dV}{dx} & \dr Sketch $V$. The hill goes down to the right. \lw\\
+=-(-10x)=10x & \sv\\
+=+20\un{V/m} & \nm In the $+x$ direction\\
+\text{downhill} & A positive charge goes to lower $V$.\\
+x=0:\ E=0 & \ck The curve is flat at the top.}{\gr[xmin=0,xmax=2.6,ymin=-8,ymax=24,xtick={1,2},ytick={0,10,20}]{$x$ (m)}{$V$ (V)}{\addplot[navy,domain=0:2.3]{20-5*x^2};\addplot[orange,dashed,domain=1.45:2.35]{-20*(x-2)};}}
+%! 20 ~ 20
+\ex{For a ring, $V=\frac{kQ}{\sqrt{x^2+R^2}}$ on the axis. Find $E$.}{
+E_x=-kQ\cdot\left(-\frac12\right)\frac{2x}{(x^2+R^2)^{3/2}} & \lw Derivative with the chain rule\\
+=\frac{kQx}{(x^2+R^2)^{3/2}} & \ck The same as Lesson 1.5, but with less work.}
+\ex{$V=3x^2y-4z$ (V, m). Find $\V E$ at $(1,2,0)$.}{
+E_x=-6xy=-12 & Hold the other letters still.\\
+E_y=-3x^2=-3 & \\
+E_z=+4 & \\
+\V E=-12\ih-3\jh+4\kh\un{(V/m)} & }
+\fx{The graph shows $V$ against $x$. Find $E_x$ in each part.}{
+\text{0 to 2~m: }E=0 & Flat line\\
+\text{2 to 4~m: }-\frac{0-40}{2}=+20\un{V/m} & Minus the slope\\
+\text{4 to 5~m: }-\frac{10-0}{1}=-10\un{V/m} & Uphill to the right, so $E$ points left}{\gr[xmin=0,xmax=5.6,ymin=-5,ymax=50,xtick={2,4,5},ytick={0,10,40}]{$x$ (m)}{$V$ (V)}{\addplot[navy]coordinates{(0,40)(2,40)(4,0)(5,10)};}}
+%! 20 ~ 20; -10 ~ -10
+
+\skill{From $E$ to $V$}
+\fx{Two wide plates are 5.0~mm apart, with a voltage of 200~V. Find $E$. Find the voltage between a plate and a point 2.0~mm away from it.}{
+|\Delta V|=\int E\,dr=Ed & \dr $\V E$ is uniform between the plates. \lw\\
+E=\frac{200}{0.0050}=4.0\ten4\un{V/m} & \nm\\
+4.0\ten4(0.0020)=80\un{V} & \\
+2.0\text{ of }5.0\un{mm}:\ \frac25\text{ of }200\un V & \ck}{\begin{tikzpicture}[scale=.9]\draw[bk,fill=c4!25](0,0)rectangle(.15,2);\draw[bk,fill=c2!25](2.5,0)rectangle(2.65,2);\foreach\y in{.3,1,1.7}\draw[vv](.15,\y)--(2.5,\y);\foreach\x/\t in{.74/150,1.32/100,1.91/50}{\draw[c4,dashed](\x,-.05)--(\x,2.05);\node[lb] at (\x,-.25){\t};}\node[lb] at (0,-.25){200};\node[lb] at (2.65,-.25){0 V};\end{tikzpicture}}
+%! 4.0e4 ~ 4e4; 80 ~ 80
+\ex{A long wire has $\lambda$. Find the potential difference between $r=a$ and $r=b$.}{
+V_a-V_b=\int_a^b\frac{\lambda}{2\pi\ez r}\,dr & \lw Go outward, along the field.\\
+=\frac{\lambda}{2\pi\ez}\ln\frac ba & Higher near a positive wire}
+\ex{A solid ball ($Q$, $R$, uniform $\rho$) has $E=\frac{kQr}{R^3}$ inside. Find $V$ at its center.}{
+V(0)=V(R)+\int_0^RE\,dr & Climb from the surface to the center.\\
+=\frac{kQ}{R}+\frac{kQ}{R^3}\cdot\frac{R^2}{2} & \\
+=\frac{3kQ}{2R} & Half again as much as at the surface}
+\ex{A field is $E_x=6x$ (V/m). $V=10$ V at $x=0$. Find $V$ at $x=2.0$~m.}{
+V=10-\int_0^26x\,dx=10-12 & Area under $E$\\
+=-2.0\un{V} & }
+%! -2.0 ~ -2
+
+\skill{Contour maps}
+\fx{The map shows equipotentials. Find the size and the direction of $\V E$ near $P$. Where is $E$ greatest?}{
+\frac{|\Delta V|}{\Delta s}=\frac{20}{0.040}=500\un{V/m} & The lines beside $P$ are 40~V and 20~V, 4.0~cm apart.\\
+\text{direction: right} & At $90^\circ$ to the lines, to lower $V$\\
+\text{greatest on the left} & There the lines are closest together.}{\begin{tikzpicture}[scale=.95]\foreach\x/\v in{-.35/100,.2/80,.88/60,1.7/40,2.9/20}{\draw[c4,thick](\x,-1)to[bend left=12](\x,1);\node[lb] at (\x,1.2){\v};}\node[lb] at (3.4,1.2){V};\fill[navy](2.25,0)circle(2pt);\node[lb] at (2.25,.27){$P$};\draw[F](2.25,0)--(2.85,0);\draw[dm](1.72,-.6)--(2.92,-.6);\node[lb] at (2.32,-.82){4.0 cm};\end{tikzpicture}}
+%! 500 ~ 500
+\wx{(Exam style) Students have a tray of water, two metal bars, a 6~V battery and a voltmeter. Design an experiment to map the field.}{
+Put the bars in the water and join them to the battery. & A field forms between them.\\
+Hold one probe on a bar. Move the other. & Mark points with 1, 2, 3, 4 and 5~V on grid paper.\\
+Join the points with equal $V$. & These are the equipotentials.\\
+Draw $\V E$ at $90^\circ$ to them. & Size: $\frac{1\,\mathrm V}{\text{distance between lines}}$}
+
+\world{Hiking in Colorado}{hiking-boot}{Height lines on a map are 20~m apart in height. Two of them are 50~m apart on the ground. Compare this with 20~V lines that are 50~m apart.}{The slope is $\frac{20}{50}=0.40$. The field is 0.40~V/m. A stone rolls downhill; a positive charge moves to lower $V$.}
+%! 0.40 ~ .4; 0.40 ~ .4
+\storynote{In 1828 George Green, a miller in Nottingham, England, printed an essay on electricity and magnetism. He was one of the first to use the word potential in this way.}{Doctors map the voltages on the skin of the head to study the brain.}
+
+\begin{practice}
+\pr{$V=8x$ (V, m). Find $E_x$.}{$-8$ V/m}
+\pr{$V=\frac{12}{x}$ (V, m). Find $E_x$ at $x=2.0$~m.}{$+3.0$ V/m}
+\pr{Two plates 2.0~cm apart have 600~V between them. Find $E$.}{$3.0\ten4$ V/m}
+\pr{$E=250$~V/m, uniform. Find the voltage between two points 0.40~m apart along the field.}{100~V}
+\pr{Two points are 0.50~m apart. The line between them makes $60^\circ$ with a field of 200~V/m. Find the voltage.}{50~V}
+\pr{$V=x^2+2y^2$ (V, m). Find $\V E$ at $(3,1)$.}{$-6\ih-4\jh$ (V/m)}
+\pr{$E_x=4x^3$ (V/m). Find $V(0)-V(2)$, with $x$ in meters.}{16~V}
+\pr{Equipotentials for 30~V and 25~V are 1.0~cm apart. Find $E$.}{500~V/m}
+\pr{A wire has $\lambda=10$~nC/m. Find the voltage between $r=1.0$~cm and $r=10$~cm.}{414~V}
+\pr{$V$ falls from 50~V to 0 over 0.10~m at a constant rate. Find the force on $+2.0$~nC.}{$1.0\ten{-6}$ N}
+\pr{A ball has $V=\frac{kQ}{2R^3}\left(3R^2-r^2\right)$ inside. Find $E$.}{$\frac{kQr}{R^3}$}
+%! -8 ~ -8; 3.0 ~ 3; 3.0e4 ~ 3e4; 100 ~ 100; 50 ~ 50; 16 ~ 16; 500 ~ 500; 414 ~ 180*log(10); 1.0e-6 ~ 1e-6
+\pr{Where $V$ is constant in a region, $E$ there is \opts{greatest}{0}{constant but not 0}{negative}}{B}
+\pr{The angle between $\V E$ and an equipotential surface is \opts{different at each point}{$0^\circ$}{$90^\circ$}{$45^\circ$}}{C}
+\pr{Equipotentials are closest together where \opts{$V$ is highest}{$V$ is 0}{the field is weakest}{the field is strongest}}{D}
+\pr{On a graph of $E_x$ against $x$, the area from $a$ to $b$ equals \opts{$V_a-V_b$}{the charge}{$V_b-V_a$}{the work on an electron}}{A. $\Delta V=-\int E\,dx$.}
+\pr{An electron is let go. It moves toward \opts{constant $V$}{lower $V$}{$V=0$}{higher $V$}}{D}
+\pr{Along the $x$ axis $V=5-3x$. An electron at rest will be pushed \opts{at a right angle to $x$}{in the $-x$ direction}{in the $+x$ direction}{not at all}}{B. $E_x=+3$, and $q<0$.}
+\pr{The voltage between two plates stays the same. The plates are moved to twice the distance. $E$ between them \opts{halves}{becomes $\frac14$}{doubles}{stays the same}}{A}
+\pr{Which function gives a uniform field in the $+x$ direction? \opts{$V=4x$}{$V=4x^2$}{$V=-4x$}{$V=4$}}{C}
+\pr{The equipotentials around a point charge are \opts{planes}{straight lines away from it}{cylinders}{spheres}}{D}
+\end{practice}

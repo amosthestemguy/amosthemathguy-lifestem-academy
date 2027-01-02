@@ -1,0 +1,21 @@
+from _calc import *
+g=x**2*sin(x);f=log(x**2+1);E(Q(12-5,2)==Q(7,2),Q(165-220,5)==-11,near(D(g,x).subs(x,1.5),3.152),near(rt(D(f,x)-.5,.3),.268),near(rt(D(f,x)-.5,3.6),3.732),Q(9-5,2)==2,59-80==-21,near(D(2*sqrt(x/2),x).subs(x,2),.5))
+Tb=r'\tb{5}{x&0&2&3&5&8\\\hline f(x)&4&10&9&3&-6}\par '
+P(Tb+r"Estimate $f'(4)$.",Q(3-9,2));P(Tb+r"Estimate $f'(1)$.",Q(10-4,2));P(Tb+r"Estimate $f'(6)$.",Q(-6-3,3))
+P(r"$v(2)=30$, $v(2.5)=34$, with $v$ in feet per second and $t$ in seconds. Estimate $v'(2.2)$ with units.",F(Q(4,1)/Q(1,2),'feet per second per second'))
+P(r"$P(10)=250$ and $P(14)=230$, with $P$ in people and $t$ in years. Estimate $P'(12)$ with units.",F(-5,'people per year'))
+Gr=r'\gr{-3.4}{5.4}{-2.4}{4.4}{\addplot coordinates{(-3,-1)(-1,3)(2,3)(5,-2)};\dotc{(-3,-1)(-1,3)(2,3)(5,-2)}}'
+P('Problems 6 to 8 use this graph of $f$.\\par '+Gr+r"\par Find $f'(-2)$.",Q(4,2));P(r"Find $f'(0)$.",0);P(r"Find $f'(3)$.",-Q(5,3))
+P(r"The tangent line to $f$ at $x=4$ passes through $(4,7)$ and $(6,3)$. Find $f(4)$ and $f'(4)$.",'7 and $-2$',Q(3-7,2)==-2)
+nd=lambda q,f,a_:P(f"\\calc $f(x)={q}$. Find $f'({a_})$ to three decimal places.",F(N(D(f,x).subs(x,Rational(str(a_)))),'',3))
+nd(r'x^x',x**x,2);nd(r'e^{\sin x}',exp(sin(x)),1);nd(r'\dfrac{\ln x}{x^2+1}',log(x)/(x**2+1),0.5)
+P(r"\calc $f(x)=x^3-\cos x$. For which $x>0$ is $f'(x)=5$? Give three decimal places.",F(rt(3*x**2+sin(x)-5,1.2),'',3))
+M(r"\tb{4}{x&1&4&6&9\\\hline g(x)&5&2&8&11}\par The best estimate of $g'(5)$ is",3,['6','5','2'],Q(8-2,2))
+M(r"The graph of $f$ is highest at $x=3$, with a flat tangent line. Then $f'(3)$ is",0,['3','1','the height of the graph'],0)
+M(r"$f'(2)=-4$ and $f'(5)=1$. Which is true?",'The graph is steeper at $x=2$ than at $x=5$.',['$f(5)>f(2)$','The graph rises at $x=2$.','The graph is steeper at $x=5$ than at $x=2$.'],'hand')
+M(r"$A(t)$ is an area in square miles, $t$ in days. $A'(3)=0.5$ means that on day 3",'the area is growing at 0.5 square mile per day',['the area is 0.5 square mile','the area grew 0.5 square mile in 3 days','the area is half as big as before'],'hand')
+M(r"\tb{3}{x&2.9&3&3.1\\\hline f(x)&6.8&7&7.4}\par The best estimate of $f'(3)$ is",3,['2','4','0.6'],Q(6,10)/Q(2,10))
+M(r"$f$ is a line through $(1,2)$ and $(4,11)$. Then $f'(100)$ is",3,['300','9','100'],Q(9,3))
+M(r"\calc $f(x)=\sqrt{x^3+1}$. Then $f'(1.2)$ is about",F(D(sqrt(x**3+1),x).subs(x,1.2),'',3),[F(sqrt(1.2**3+1),'',3),F(1/(2*sqrt(1.2**3+1)),'',3),F(3*1.44,'',3)])
+M(r"$f'(1)\approx\dfrac{f(1.5)-f(0.5)}{k}$. Then $k$ is",1,['0.5','1.5','2'],1)
+finish('02-03')

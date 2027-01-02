@@ -1,0 +1,83 @@
+\input{exams/precalculus/tools}
+\topic{3.4}{Semi-Log Plots}
+
+\begin{definitions}
+\defn{Logarithmic scale}{A scale where equal steps \emph{multiply}: 1, 10, 100, 1000 are the same distance apart.}{}
+\defn{Semi-log plot}{A graph with a logarithmic scale on the $y$-axis and an ordinary scale on the $x$-axis.}{}
+\defn{Linearize}{Change the data so that its graph becomes a line.}{}
+\end{definitions}
+
+\key{If $y=ab^x$, then $\log y=\log a+(\log b)\,x$. So exponential data is a \textbf{straight line} on a semi-log plot. The slope is $\log b$ and the starting height is $\log a$.}
+
+\skill{Read a logarithmic scale}
+\exfig{Read the points on this semi-log plot. Then find $y$ as a function of $x$.}{
+(0,10),\ (1,100),\ (2,1000) & Read the numbers on the scale.\\
+\times10,\ \times10 & Equal steps in $x$ multiply $y$ by 10.\\
+y=10\cdot10^x & Start 10, ratio 10.\\
+\text{a straight line} & So the function is exponential.}{\pgx[height=5.2cm,axis lines=left,xmin=0,xmax=3.2,ymin=0,ymax=4.4,xtick={0,1,2,3},ytick={0,1,2,3,4},yticklabels={1,10,100,1000,10000}]{\addplot[domain=0:3]{1+x};\pdot{(0,1)(1,2)(2,3)(3,4)}}}
+\ex{On a scale of powers of 10, which number is halfway between 10 and 1000?}{
+\log10=1,\quad\log1000=3 & Heights on the scale.\\
+\text{halfway: }2\ \longrightarrow\ 10^2=100 & Not 505. The scale multiplies.}
+
+\skill{Make exponential data linear}
+\ex{Change the data with $\log$. \ \ptab{c|c|c|c}{x&0&1&2&3\\\hline y&5&50&500&5000}}{
+\log5\approx0.70 & Take $\log$ of each output.\\
+\log50\approx1.70 & \\
+2.70,\ 3.70 & \\
+\text{slope }1 & The changes are all 1: a line.\\
+\log y=0.70+x & So $y=10^{0.70}\cdot10^x\approx5\cdot10^x$.}
+\ex{Take $\log$ of both sides of $y=3\cdot2^x$. What is the slope?}{
+\log y=\log(3\cdot2^x) & Do the same to both sides.\\
+\log y=\log3+\log2^x & Product rule.\\
+\log y=\log3+x\log2 & Power rule.\\
+\text{slope }\log2\approx0.301 & Start $\log3\approx0.477$.}
+\ex{Do the same with $\ln$ for $y=20e^{-0.4x}$.}{
+\ln y=\ln20-0.4x & With base $e$ the slope is the number in the exponent.\\
+\text{slope }{-0.4} & Negative: decay.}
+
+\skill{Go back from the line to the function}
+\ex{A line on a semi-log plot has the rule $\log y=2+0.3x$. Find $y=ab^x$.}{
+y=10^{2+0.3x} & Undo $\log$ with a power of 10.\\
+y=10^2\cdot(10^{0.3})^x & Split the exponent.\\
+y\approx100(2.00)^x & $10^{0.3}\approx1.995$}
+\ex{A line has the rule $\ln y=1.5-0.2x$. Find $y=ab^x$.}{
+y=e^{1.5}\cdot(e^{-0.2})^x & Undo $\ln$ with a power of $e$.\\
+y\approx4.48(0.819)^x & $e^{1.5}\approx4.482$, $e^{-0.2}\approx0.819$}
+\ex{The points $(0,2)$ and $(4,5)$ are on the graph of $\log y$ against $x$. Find $y$ when $x=8$.}{
+\pfs m=\frac{5-2}{4-0}=0.75 & These heights are values of $\log y$.\\
+\log y=2+0.75(8)=8 & Put in $x=8$.\\
+y=10^8 & Undo the $\log$.}
+
+\skill{What the picture tells you}
+\ex{On a semi-log plot the data bends downward (concave down). Is the growth exponential?}{
+\text{no} & Exponential data would be a straight line.\\
+\text{the percent growth is falling} & Each step multiplies by a smaller number.}
+\ex{(Exam style) Two lines on one semi-log plot are parallel. What is the same in their functions $y=ab^x$?}{
+\text{slope}=\log b & Equal slopes mean equal $b$.\\
+\text{the growth factor }b & Only the starting amounts $a$ are different.}
+
+\world{The size of earthquakes}{mountain}{The magnitude $M$ of an earthquake goes up by 1 when the shaking in the ground is 10 times as large. How many times larger is the shaking of magnitude 7 than of magnitude 4?}{The difference is 3 steps. $10^3=1000$. The shaking is 1,000 times as large.}
+\storynote{Charles Richter and Beno Gutenberg made their earthquake scale in California in 1935. They used logarithms because the shaking of real earthquakes runs from very small to very large.}{Scientists draw the growth of bacteria on semi-log plots. A straight part shows steady exponential growth.}
+
+\begin{practice}
+\pr{Find $\log y$ for $y=1000$.}{3}
+\pr{A scale shows 1, 10, 100, 1000. Which number is halfway between 100 and 10,000?}{1000}
+\pr{$\log y=4$. Find $y$.}{10,000}
+\pr{Take $\log$ of both sides of $y=7\cdot5^x$.}{$\log y=\log7+x\log5$}
+\pr{Take $\ln$ of both sides of $y=9e^{0.6x}$.}{$\ln y=\ln9+0.6x$}
+\pr{$\log y=1+2x$. Write $y=ab^x$.}{$y=10\cdot100^x$}
+\pr{$\log y=3-x$. Write $y=ab^x$.}{$y=1000(0.1)^x$}
+\pr{$\ln y=2+0.5x$. Find $a$ and $b$ to 2 decimal places.}{$a\approx7.39$, $b\approx1.65$}
+\pr{The points $(0,1)$ and $(2,5)$ are on the graph of $\log y$ against $x$. Find $\log y$ as a function of $x$.}{$\log y=1+2x$}
+\pr{For the last problem, find $y$ when $x=1$.}{1000}
+\pr{$y=6\cdot4^x$. Find the slope of the graph of $\log y$ against $x$, to 3 decimal places.}{0.602}
+\pr{Outputs for $x=0,1,2$ are 8, 80, 800. What is the slope of $\log y$ against $x$?}{1}
+\pr{On a semi-log plot, which function is a straight line? \opts{$y=4\cdot3^x$}{$y=\log x$}{$y=4+3x$}{$y=4x^3$}}{A. Exponential becomes linear.}
+\pr{$\log y=0.5x+3$. Then $y=$ \opts{$3+10^{0.5x}$}{$3(0.5)^x$}{$1000(10^{0.5})^x$}{$1000(0.5)^x$}}{C. $10^{0.5x+3}$}
+\pr{The graph of $\ln y$ against $x$ has the slope $-0.1$. The quantity $y$ \optl{decreases in a straight line}{decays exponentially}{grows exponentially}{is always negative}}{B. $y=ae^{-0.1x}$}
+\pr{$y=ab^x$ and the line $\log y$ against $x$ starts at height 2. Then $a=$ \opts{2}{20}{$\log2$}{100}}{D. $\log a=2$}
+\pr{From 10 to 100 on a logarithmic scale is 2 cm. From 100 to 1000 is \opts{2 cm}{20 cm}{18 cm}{4 cm}}{A. Each factor of 10 has the same length.}
+\pr{A line on a semi-log plot goes from $y=20$ at $x=0$ to $y=2000$ at $x=4$. Over 1 unit, $y$ is multiplied by \opts{100}{25}{495}{$\sqrt{10}$}}{D. $b^4=100$}
+\pr{Two quantities have lines on one semi-log plot. Line 1 is steeper. Quantity 1 has \optl{the smaller percent growth}{the greater start}{the greater percent growth}{the same growth factor}}{C. Slope $=\log b$.}
+\pr{The data has $\log y$ values 1.2, 1.5, 1.8, 2.1 for $x=0,1,2,3$. The growth factor $b$ is about \opts{3}{2}{1.3}{0.3}}{B. $10^{0.3}\approx2$}
+\end{practice}

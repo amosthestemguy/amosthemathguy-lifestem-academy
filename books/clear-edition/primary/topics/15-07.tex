@@ -1,0 +1,82 @@
+\input{primary/geo}
+\topic{15.7}{Chance (Probability)}
+
+% \bag{colours}: balls in a bag, 4 to a row
+\newcommand{\bag}[2][4]{\begin{pic}\foreach \k [count=\i] in {#2}{\xdef\bn{\i}}\pgfmathtruncatemacro{\rows}{ceil(\bn/#1)}\draw[fill=sun!12,rounded corners=8pt] (-.35,-\rows*.52+.12) rectangle (#1*.52-.17,.4);\foreach \k [count=\i] in {#2}{\pgfmathtruncatemacro{\r}{(\i-1)/#1}\pgfmathtruncatemacro{\c}{mod(\i-1,#1)}\draw[fill=\k] (\c*.52,-\r*.52) circle (.2);}\end{pic}}
+\newcommand{\die}[2]{\begin{scope}[shift={(#1,0)}]\draw[fill=white,rounded corners=2pt] (0,0) rectangle (.72,.72);\foreach \p in {#2}\fill \p circle (1.7pt);\end{scope}}
+\cpa{Put 3 red balls and 1 blue ball in a bag. Do not look. Take one out. Which color do you think it will be?}{\bag{rose!80,rose!80,rose!80,sky!80}}{4 balls, 3 are red\par\vspace{7pt}{\Large$P(\text{red})=\frac34$}}
+
+\begin{definitions}
+\defn{Probability}{How likely something is. ``The likelihood or chance of an event occurring.''}{Archimedes Standards}
+\defn{Outcome}{One thing that can happen, like getting a 4 on a number cube.}{}
+\defn{Event}{The thing you are looking for, like getting an even number.}{}
+\end{definitions}
+
+\key{When every outcome is equally likely, $P(\text{event})=\dfrac{\text{ways you want}}{\text{all the ways}}$. It is always from 0 to 1.}
+
+\skill{Likely or not likely?}
+\exfig{Put these on the line: the sun rises tomorrow; a coin lands heads; a fish rides a bicycle.}{
+\text{fish: impossible} & 0\\
+\text{coin: an even chance} & $\frac12$\\
+\text{sun: certain} & 1}{\begin{pic}[x=4.6cm]\draw[line width=1.2pt] (0,0)--(1,0);\foreach \x/\l in {0/0,.25/\frac14,.5/\frac12,.75/\frac34,1/1}{\draw (\x,-.1)--(\x,.1);\node[below,inner sep=5pt] at (\x,0) {$\l$};}\foreach \x in {0,.5,1}\fill[rose!65!black] (\x,0) circle (2.4pt);\begin{scope}[font=\footnotesize]\node[above,inner sep=5pt] at (0.02,0) {fish};\node[above,inner sep=5pt] at (.5,0) {coin};\node[above,inner sep=5pt] at (.98,0) {sun};\end{scope}\end{pic}}
+
+\skill{Balls in a bag}
+\exfig{A bag has 5 red, 3 blue and 2 green balls. You take one without looking. Find $P(\text{blue})$.}{
+5+3+2=10 & All the balls\\
+\text{blue}=3 & The ones you want\\
+P(\text{blue})=\tfrac{3}{10} & Wanted over all}{\bag[5]{rose!80,rose!80,rose!80,rose!80,rose!80,sky!85,sky!85,sky!85,leaf!80,leaf!80}}
+\exfig{Use the same bag. Find $P(\text{green})$ and $P(\text{yellow})$.}{
+P(\text{green})=\tfrac{2}{10}=\tfrac15 & Make the fraction smaller.\\
+P(\text{yellow})=\tfrac{0}{10}=0 & No yellow balls: impossible}{\bag[5]{rose!80,rose!80,rose!80,rose!80,rose!80,sky!85,sky!85,sky!85,leaf!80,leaf!80}}
+
+\skill{A number cube}
+\exfig{Roll a number cube once. Find $P(4)$ and $P(\text{even})$.}{
+P(4)=\tfrac16 & One 4 out of six faces\\
+\text{even: }2,\ 4,\ 6 & Three faces\\
+P(\text{even})=\tfrac36=\tfrac12 & }{\begin{pic}\die{0}{(.36,.36)}\die{.88}{(.18,.18),(.54,.54)}\die{1.76}{(.18,.18),(.36,.36),(.54,.54)}\die{2.64}{(.18,.18),(.54,.54),(.18,.54),(.54,.18)}\die{3.52}{(.18,.18),(.54,.54),(.18,.54),(.54,.18),(.36,.36)}\die{4.4}{(.18,.18),(.54,.54),(.18,.54),(.54,.18),(.18,.36),(.54,.36)}\foreach \x in {.88,2.64,4.4}\draw[hot,rounded corners=3pt] (\x-.05,-.05) rectangle (\x+.77,.77);\end{pic}}
+\ex{Roll a number cube once. Find the chance of a number more than 4.}{
+5,\ 6 & Two faces are more than 4.\\
+\tfrac26=\tfrac13 & }
+
+\skill{Letters and number cards}
+\ex{A letter is picked from the word BANANA. Find $P(\text{A})$.}{
+\text{6 letters, 3 are A} & Count every letter.\\
+\tfrac36=\tfrac12 & }
+\exfig{Cards are numbered 1 to 20. Pick one. Find the chance of a multiple of 5.}{
+5,\ 10,\ 15,\ 20 & Count by fives.\\
+\tfrac{4}{20}=\tfrac15 & 4 out of 20 cards}{\begin{pic}[x=.55cm,y=.5cm,font=\footnotesize]\foreach \i in {1,...,20}{\pgfmathtruncatemacro{\c}{mod(\i-1,10)}\pgfmathtruncatemacro{\r}{(\i-1)/10}\pgfmathtruncatemacro{\q}{mod(\i,5)}\ifnum\q=0 \def\cc{sun!75}\else\def\cc{sky!20}\fi\draw[fill=\cc] (\c,-\r) rectangle +(1,1);\node at (\c+.5,-\r+.5) {\i};}\end{pic}}
+
+\skill{The chance that it does \emph{not} happen}
+\exfig{The chance of rain is $\frac{3}{8}$. What is the chance of no rain?}{
+1-\tfrac38 & It rains or it does not: 1 in all.\\
+=\tfrac88-\tfrac38=\tfrac58 & }{\begin{pic}[x=.62cm]\foreach \i in {0,1,2}\draw[fill=sky!65] (\i,0) rectangle (\i+1,.6);\foreach \i in {3,...,7}\draw[fill=sun!40] (\i,0) rectangle (\i+1,.6);\node[below] at (1.5,0) {rain};\node[below] at (5.5,0) {no rain};\end{pic}}
+
+\skill{Use the chance to find how many}
+\ex{A bag has 30 balls. $P(\text{blue})=\frac25$. How many are blue?}{
+\tfrac25\text{ of }30 & That fraction of all the balls\\
+30\div5\times2=12 & }
+\ex{You roll a number cube 60 times. About how many times do you expect a 3?}{
+\tfrac16\text{ of }60=10 & About 10. It may be a few more or less.}
+
+\sayit{What I want, over all there is.}
+\words{number cube = die (more than one: dice).}
+\world{Lima, Peru}{t-shirt}{A drawer has 6 black socks, 4 white and 2 red. You take one in the dark. What is the chance it is white? What is the chance it is not red?}{12 socks in all. White: $\frac{4}{12}=\frac13$. Not red: $\frac{10}{12}=\frac56$.}
+\storynote{In 1654 two men in France, Blaise Pascal and Pierre de Fermat, wrote letters to each other about chance. Their letters helped to start this part of mathematics.}{Weather reports use it every day: ``There is a 70\% chance of rain.''}
+\helper{Try it for real. Take a ball, write its color, put it back, 40 times. The results come close to the fraction, but they are seldom exact. That is what chance means.}
+
+\begin{practice}
+\pr{Impossible, certain, or in between? (a) A number cube shows 7. (b) Monday comes after Sunday. (c) A coin lands tails.}{(a) impossible (b) certain (c) in between}
+\pr{Find $P(\text{red})$ and $P(\text{blue})$.\pp{\bag{rose!80,rose!80,sky!85,sky!85,sky!85,sky!85,sky!85,rose!80}}}{red $\frac38$, blue $\frac58$}
+\pr{A bag has 4 red, 5 white and 3 black balls. Find $P(\text{white})$.}{$\frac{5}{12}$}
+\pr{Roll a number cube. Find $P(\text{odd})$.}{$\frac12$}
+\pr{Roll a number cube. Find $P(\text{less than }3)$.}{$\frac13$}
+\pr{Roll a number cube. Find $P(\text{prime number})$.}{$\frac12$}
+\pr{Pick a letter from SCHOOL. Find $P(\text{O})$.}{$\frac13$}
+\pr{Find the chance that the arrow stops on blue.\pp{\begin{pic}\foreach \i/\k in {0/sky!60,1/sun!60,2/sky!60,3/rose!50,4/leaf!50,5/sky!60}\draw[fill=\k] (0,0)--(60*\i:1.1) arc[start angle=60*\i,end angle=60*\i+60,radius=1.1]--cycle;\draw[-Stealth,line width=1.5pt] (0,0)--(95:.85);\fill (0,0) circle (2pt);\end{pic}}}{$\frac12$}
+\pr{Cards are numbered 1 to 30. Find the chance of a multiple of 6.}{$\frac16$}
+\pr{The chance of being late is $\frac{2}{9}$. Find the chance of not being late.}{$\frac79$}
+\pr{A bag has 24 balls. $P(\text{red})=\frac38$. How many are red?}{9}
+\pr{You toss a coin 80 times. About how many heads do you expect?}{about 40}
+\pr{A bag has 6 red balls and some blue. $P(\text{red})=\frac13$. How many are blue?}{12}
+\pr{A bag has 5 green and 7 yellow balls. How many green balls must you add to make $P(\text{green})=\frac12$?}{2}
+\end{practice}

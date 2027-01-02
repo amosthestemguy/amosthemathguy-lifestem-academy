@@ -1,0 +1,97 @@
+\input{exams/physicsc/pc}
+\topic{2.8}{Resistive Forces}
+
+\begin{definitions}
+\defn{Resistive force}{A force against the motion that depends on speed, such as air drag. The usual model is $\V F_r=-k\V v$.}{}
+\defn{Terminal velocity}{The constant velocity that a falling object reaches when drag balances gravity.}{}
+\defn{Time constant}{$\tau$: the time in which an exponential change covers 63 percent of its way.}{}
+\end{definitions}
+
+\key{Write $\sum F=m\dfrac{dv}{dt}$ with $F_r=-kv$. For the terminal velocity, set $\dfrac{dv}{dt}=0$. For $v(t)$, separate the variables and integrate. The answers contain $e^{-kt/m}$, and $\tau=\dfrac mk$.}
+
+\skill{Terminal velocity}
+\fx{A ball of mass 0.030~kg falls through oil with drag $kv$, where $k=0.15$ kg/s. Find its terminal velocity.}{
+m=0.030,\ k=0.15 & \kn \dr Gravity down, drag up\\
+mg-kv=m\frac{dv}{dt} & \lw Second law, down is $+$\\
+0=mg-kv_T & At terminal velocity, $\frac{dv}{dt}=0$.\\
+v_T=\frac{mg}{k} & \sv\\
+=\frac{0.30}{0.15}=2.0\un{m/s} & \nm\\
+k\to0:\ v_T\to\infty & \ck With no drag it never stops gaining speed.}{\fbd{90/1/$kv$,270/1.3/$mg$}\quad\begin{tikzpicture}\draw[vv](0,.4)--(0,-.6);\node[lb,right] at (.05,-.1){$v$};\end{tikzpicture}}
+%! 2.0 ~ .3/.15
+\ex{A skydiver of mass 80~kg has drag $bv^2$ with $b=0.32$ kg/m. Find the terminal velocity.}{
+mg=bv_T^2 & Same idea: balance the forces. The exam always tells you the model.\\
+v_T=\sqrt{\frac{mg}{b}}=\sqrt{\frac{800}{0.32}}=50\un{m/s} & }
+%! 50 ~ sqrt(800/.32)
+\ex{Find the acceleration of the oil ball when its speed is half of $v_T$.}{
+a=g-\frac{k}{m}v & Divide the second law by $m$.\\
+v=\frac{mg}{2k}\ \Rightarrow\ a=g-\frac g2=\frac g2 & \ck At $v=0$, $a=g$. At $v_T$, $a=0$.}
+
+\skill{Slowing down with drag only}
+\fx{A boat of mass $m$ has speed $v_0$ when its motor stops. The drag is $kv$. Find $v(t)$.}{
+-kv=m\frac{dv}{dt} & Drag is the only horizontal force.\\
+\frac{dv}{v}=-\frac km\,dt & Separate.\\
+\int_{v_0}^v\frac{dv}{v}=-\frac km\int_0^tdt & Limits: start and any time $t$\\
+\ln\frac{v}{v_0}=-\frac km t & \\
+v=v_0e^{-kt/m} & \ck At $t=0$, $v=v_0$. After a long time, $v\to0$.}{\gr[xmin=0,xmax=3.6,ymin=0,ymax=1.2,xtick={1,2,3},xticklabels={$\tau$,$2\tau$,$3\tau$},ytick={.37,1},yticklabels={$0.37v_0$,$v_0$},width=5.3cm]{$t$}{$v$}{\addplot[navy,domain=0:3.4]{exp(-x)};}}
+%! 0.37 ~ exp(-1)
+\ex{How far does that boat travel before it stops?}{
+x=\int_0^\infty v_0e^{-kt/m}dt & Distance is the integral of velocity.\\
+=\frac{mv_0}{k} & It takes forever to stop, but the distance is finite.}
+\ex{The boat has $m=200$ kg, $k=50$ kg/s and $v_0=8.0$ m/s. Find its speed after 4.0~s and the total distance.}{
+\tau=\frac mk=4.0\un{s} & \\
+v=8.0e^{-1}=2.9\un{m/s} & After one time constant, 37\% is left.\\
+x=\frac{200(8.0)}{50}=32\un{m} & }
+%! 2.9 ~ 8*exp(-1); 32 ~ 1600/50
+
+\skill{Falling with drag}
+\fx{A ball falls from rest with drag $kv$. Find $v(t)$.}{
+mg-kv=m\frac{dv}{dt} & Second law\\
+\frac{dv}{mg-kv}=\frac{dt}{m} & Separate.\\
+-\frac1k\ln\frac{mg-kv}{mg}=\frac tm & Integrate from 0 to $v$. The $-\frac1k$ comes from the inside.\\
+mg-kv=mg\,e^{-kt/m} & \\
+v=\frac{mg}{k}\left(1-e^{-kt/m}\right) & \ck $t\to\infty$ gives $v_T$. For small $t$ it is close to $gt$.}{\gr[xmin=0,xmax=4.4,ymin=0,ymax=1.3,xtick={1,2,3},xticklabels={$\tau$,$2\tau$,$3\tau$},ytick={.63,1},yticklabels={$0.63v_T$,$v_T$},width=5.3cm]{$t$}{$v$}{\addplot[navy,domain=0:4.2]{1-exp(-x)};\addplot[orange,dashed,thick,domain=0:4.2]{1};\addplot[side,dashed,thin,domain=0:1.2]{x};}}
+%! 0.63 ~ 1-exp(-1)
+\wx{Sketch $a$ against $t$ for that ball. Explain the shape.}{
+At $t=0$: $a=g$ & No speed, no drag\\
+$a=g\,e^{-kt/m}$ & Derivative of $v(t)$\\
+The curve falls toward 0. & As $v$ grows, drag grows and the net force shrinks.\\
+Area under the curve $=v_T$ & Area of $a$ is the change in $v$.}
+\wx{A ball is thrown straight up with air drag. Compare the acceleration on the way up, at the top and on the way down.}{
+Up: greater than $g$ & Drag and gravity both point down.\\
+Top: exactly $g$ & $v=0$, so there is no drag.\\
+Down: less than $g$ & Drag points up now.\\
+It lands more slowly than it left. & Drag took away energy.}
+\wx{(Exam style) Coffee filters fall at terminal velocity. A student stacks 1, 2, 3, 4 filters and measures $v_T$. How can a graph show whether drag is $kv$ or $bv^2$?}{
+If drag is $kv$: $v_T=\frac{g}{k}m$ & $v_T$ against $m$ is straight.\\
+If drag is $bv^2$: $v_T^2=\frac gb m$ & $v_T^2$ against $m$ is straight.\\
+Make both graphs. & The straighter one shows the better model.\\
+Drop them from high enough, and time only the lower part. & They need time to reach $v_T$.}
+
+\world{Raindrops over Seattle}{cloud-with-rain}{A small drop has $m=4.0\ten{-9}$ kg and $k=1.0\ten{-7}$ kg/s. Find its terminal velocity. How fast would it be after a 500~m fall without air?}{$v_T=\frac{mg}{k}=0.40$ m/s. Without air: $\sqrt{2(10)(500)}=100$ m/s. Drag makes rain safe.}
+%! 0.40 ~ 4e-8/1e-7; 100 ~ sqrt(10000)
+\storynote{In 1851 George Stokes of Cambridge found the drag on a small slow sphere in a liquid. It is proportional to the speed.}{Parachutes, car shapes and swimsuits are designed by changing the drag.}
+
+\begin{practice}
+\pr{A 0.20~kg ball has drag $kv$ with $k=0.50$ kg/s. Find $v_T$.}{4.0~m/s}
+\prx{Find the time constant for that ball.}{0.40~s}
+\prx{How fast is it 0.40~s after it is dropped?}{2.5~m/s}
+\prx{Find its acceleration when $v=1.0$ m/s.}{7.5~m/s\textsuperscript{2}}
+\pr{A 60~kg diver has drag $bv^2$ with $b=0.24$ kg/m. Find $v_T$.}{50~m/s}
+\pr{A 10~kg cart at 6.0~m/s has drag $kv$ only, with $k=2.0$ kg/s. Find $v$ after 5.0~s.}{2.2~m/s}
+\prx{How far does that cart go in all?}{30~m}
+\pr{Drag is $kv$. When $v=\frac34v_T$, find $a$ in terms of $g$.}{$\frac g4$}
+\pr{How many time constants does it take for a speed $v_0e^{-t/\tau}$ to fall to $\frac{v_0}{2}$?}{0.69}
+\pr{What is the unit of $k$ in $F=-kv$?}{kg/s (or N\,s/m)}
+\pr{A motor pushes a boat with a constant force of 300~N against drag $60v$. Find its greatest speed.}{5.0~m/s}
+%! 4.0 ~ 2/.5; 0.40 ~ .2/.5; 2.5 ~ 4*(1-exp(-1)); 7.5 ~ (2-.5)/.2; 50 ~ sqrt(600/.24); 2.2 ~ 6*exp(-1); 30 ~ 60/2; 0.69 ~ log(2); 5.0 ~ 300/60
+\pr{A falling object is at terminal velocity. Its acceleration is \opts{$g$}{0}{upward}{$\frac g2$}}{B}
+\pr{Two balls have the same size and shape, so the same $k$. Ball 2 has twice the mass. With drag $kv$, its terminal velocity is \opts{$\sqrt2$ times as great}{the same}{half as great}{twice as great}}{D. $v_T=\frac{mg}{k}$.}
+\pr{Right after release from rest, the acceleration of an object with drag is \opts{more than $g$}{less than $g$}{$g$}{0}}{C}
+\pr{Which equation describes a ball falling with drag $bv^2$ (down is $+$)? \opts{$m\frac{dv}{dt}=mg-bv^2$}{$m\frac{dv}{dt}=mg+bv^2$}{$m\frac{dv}{dt}=-bv^2$}{$mg=bv$}}{A}
+\pr{A cart slows by drag $kv$ only. A graph of $\ln v$ against $t$ is a line with slope \opts{$-\frac mk$}{$-\frac km$}{$\frac km$}{$-k$}}{B. $\ln v=\ln v_0-\frac kmt$.}
+\pr{For drag $kv$ only, a graph of $v$ against distance $x$ is \opts{a parabola}{a flat line}{an exponential curve}{a straight line down}}{D. $v\frac{dv}{dx}=-\frac kmv$, so $v=v_0-\frac kmx$.}
+\pr{A skydiver opens a parachute. Just after that, the acceleration is \opts{downward}{zero}{upward}{equal to $g$}}{C. Drag is suddenly greater than the weight.}
+\pr{After $3\tau$ a falling ball has reached about what part of $v_T$? \opts{37\%}{63\%}{86\%}{95\%}}{D. $1-e^{-3}=0.95$.}
+%! 0.95 ~ 1-exp(-3)
+\pr{A ball is thrown up at $v_0$ with air drag. Compared with the time up, the time down to the start is \opts{longer}{equal}{shorter}{zero}}{A. Its average speed on the way down is smaller.}
+\end{practice}

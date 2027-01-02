@@ -1,0 +1,71 @@
+\input{exams/calculus/tools}\topic{8.5}{Area with Respect to $y$ and Curves that Cross}
+
+\begin{definitions}
+\defn{Area with respect to $y$}{If $x=f(y)$ is to the right of $x=g(y)$: $A=\dint_c^d\big(f(y)-g(y)\big)dy$. Right minus left.}{}
+\end{definitions}
+
+\key{Use $dy$ when the left and right borders are simple, but top or bottom would need two formulas. If two curves cross inside the interval, split at the crossing: total area $=\dint_a^b|f(x)-g(x)|\,dx$.}
+
+\skill{Right minus left}
+\exfig{Find the area enclosed by $x=y^2$ and $x=y+2$.}{
+y^2=y+2:\ y=-1,\ 2 & The limits are $y$-values. \\
+\text{right: }x=y+2 & Test $y=0$: $2>0$. \\
+\dint_{-1}^2(y+2-y^2)\,dy & Flat strips with the width $dy$ \\
+=\fr92 & }{\gr[xtick={1,4},ytick={-1,2}]{-.7}{5}{-2.4}{2.9}{\addplot[draw=none,fill=orange!28,domain=-1:2,samples=80]({x^2},x)--cycle;\addplot[domain=-2.4:2.9,samples=80]({x^2},x);\addplot[orange]{x-2};\dotc{(1,-1)(4,2)}\addplot[side,very thick]coordinates{(1,1)(3,1)};}}
+\ex{Why is $dy$ better in Example 1?}{
+\text{with }dx & From $x=0$ to 1 the bottom is $-\sqrt x$, from 1 to 4 it is $x-2$: two integrals. \\
+\text{with }dy & One integral}
+\ex{Find the area between $y=\ln x$, the $y$-axis, $y=0$ and $y=2$.}{
+x=e^y & Solve for $x$. \\
+\dint_0^2e^y\,dy=e^2-1 & Right border $e^y$, left border 0}
+\ex{Find the area between $x=4-y^2$ and the $y$-axis.}{
+4-y^2=0:\ y=\pm2 &  \\
+\dint_{-2}^2(4-y^2)\,dy=\fr{32}3 & }
+
+\skill{Curves that cross}
+\exfig{Find the total area between $y=x^3$ and $y=x$.}{
+x^3=x:\ x=-1,0,1 & Three meeting points \\
+-1<x<0:\ x^3>x & Test $-\frac12$: $-\frac18>-\frac12$. \\
+0<x<1:\ x>x^3 &  \\
+\dint_{-1}^0(x^3-x)\,dx+\dint_0^1(x-x^3)\,dx &  \\
+=\fr14+\fr14=\fr12 & One single integral would give 0.}{\gr{-1.5}{1.5}{-1.6}{1.6}{\betw{-1:0}{x^3}{x}\betw{0:1}{x}{x^3}\addplot{x^3};\addplot[orange]{x};\dotc{(-1,-1)(0,0)(1,1)}}}
+\exfig{Find the area between $y=\sin x$ and $y=\cos x$ from 0 to $\pi$.}{
+x=\fr\pi4 & They cross where $\tan x=1$. \\
+\dint_0^{\pi/4}(\cos x-\sin x)\,dx & $=\sqrt2-1$ \\
+\dint_{\pi/4}^\pi(\sin x-\cos x)\,dx & $=1+\sqrt2$ \\
+2\sqrt2 & Add the two parts.}{\gr[xtick={.785,3.1416},xticklabels={$\frac\pi4$,$\pi$}]{-.5}{3.7}{-1.5}{1.6}{\betw{0:.785}{cos(x)}{sin(x)}\betw{.785:3.1416}{sin(x)}{cos(x)}\addplot{sin(x)};\addplot[orange]{cos(x)};}}
+
+\skill{With a calculator}
+\ex{\calc Find the total area enclosed by $y=x^3-3x$ and $y=\cos x$.}{
+x\approx-1.763,\ -0.327,\ 1.709 & Three intersections \\
+\dint_{-1.763}^{1.709}|x^3-3x-\cos x|\,dx & Enter the absolute value once. \\
+\approx4.832 & }
+\ex{(Exam style) Which integral gives the area between $x=y^2-2y$ and $x=y$?}{
+y^2-3y=0:\ y=0,\ 3 &  \\
+\dint_0^3\big(y-(y^2-2y)\big)dy=\dint_0^3(3y-y^2)\,dy & At $y=1$: $1>-1$, so $x=y$ is on the right.}
+\world{Cutting a leaf}{leaf-fluttering-in-wind}{The edges of a leaf are $y=x^2$ and $x=y^2$, in decimeters. Find its area.}{$\dint_0^1(\sqrt x-x^2)\,dx=\frac23-\frac13=\frac13$ square decimeter, with $dx$ or with $dy$: the leaf is symmetric.}
+\storynote{Bonaventura Cavalieri of Italy wrote in 1635 that two figures have the same area if all their flat strips have the same length.}{Machines that cut cloth and steel count area line by line, just like strips $dy$.}
+
+\begin{practice}
+\pr{Find the area enclosed by $x=y^2$ and $x=4$.}{$\frac{32}{3}$}
+\pr{Find the area enclosed by $x=y^2$ and $x=2y$.}{$\frac{4}{3}$}
+\pr{Find the area enclosed by $x=y^2-1$ and $x=3$.}{$\frac{32}{3}$}
+\pr{Find the area enclosed by $x=6y-y^2$ and the $y$-axis.}{$36$}
+\pr{Find the area enclosed by $x=y^2$ and $x=2-y^2$.}{$\frac{8}{3}$}
+\pr{Find the area enclosed by $x=y^2-4$ and $x=3y$.}{$\frac{125}{6}$}
+\pr{Find the area between $y=\sqrt x$, the $y$-axis and $y=3$.}{$9$}
+\pr{Find the area between $x=e^y$ and $x=y$ from $y=0$ to $y=1$.}{$e-\frac32$}
+\pr{Find the total area between $y=x^3$ and $y=4x$.}{$8$}
+\pr{Find the total area between $y=x^3-x$ and the $x$-axis.}{$\frac{1}{2}$}
+\pr{Find the total area between $y=\cos x$ and the $x$-axis from 0 to $\pi$.}{$2$}
+\pr{Find the total area between $y=x$ and $y=1$ from $x=0$ to $x=3$.}{$\frac{5}{2}$}
+\pr{\calc Find the area between $x=\cos y$ and $x=y^2$ to three decimal places.}{$1.095$}
+\pr{The area enclosed by $x=y^2$ and $x=9$ is \opts{$18$}{$36$}{$27$}{$9$}}{B}
+\pr{$f$ and $g$ cross at $c$, with $f>g$ on $(a,c)$ and $g>f$ on $(c,b)$. The total area is \opts{$\dint_a^b(f-g)\,dx$}{$\left|\dint_a^b(f-g)\,dx\right|$}{$\dint_a^c(f-g)\,dx+\dint_c^b(g-f)\,dx$}{$\dint_a^c(g-f)\,dx+\dint_c^b(f-g)\,dx$}}{C}
+\pr{The area between $x=y$ and $x=0$ from $y=0$ to $y=6$ is \opts{$18$}{$6$}{$36$}{$9$}}{A}
+\pr{The area bounded by $y=\ln x$, $x=0$, $y=0$ and $y=1$ is \opts{$1$}{$\ln1$}{$e$}{$e-1$}}{D}
+\pr{$\dint_0^2|x-1|\,dx$\tall{} is \opts{$1$}{$0$}{$\dfrac12$}{$2$}}{A}
+\pr{To find the area between $x=y^2$ and $x=y+6$ with one integral, the limits are \opts{$x=4$ and $x=9$}{$y=-2$ and $y=3$}{$y=0$ and $y=3$}{$x=0$ and $x=9$}}{B}
+\pr{The total area between $y=\sin x$ and the $x$-axis from 0 to $2\pi$ is \opts{$2$}{$0$}{$4$}{$2\pi$}}{C}
+\pr{The area between $x=2y$ and $x=y^2-3$ is \opts{$\dfrac{16}{3}$}{$32$}{$9$}{$\dfrac{32}{3}$}}{D}
+\end{practice}

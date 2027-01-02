@@ -1,0 +1,72 @@
+\topic{8.5}{Map Scales, Exchange Rates and Conversions}
+% picture helpers for this part of the book
+\providecommand{\fl}{\lineskiplimit=2pt\lineskip=4pt\relax}
+\providecommand{\ffdbs}[5][4.4]{\begin{tikzpicture}[x=#1cm,font=\footnotesize]\foreach \p/\t/\b in {#4}{\draw[navy!50,densely dotted] (\p/#2,0)--(\p/#2,-.8);\draw[navy,thick] (\p/#2,.1)--(\p/#2,-.1);\draw[navy,thick] (\p/#2,-.7)--(\p/#2,-.9);\node[above] at (\p/#2,.1) {\t};\node[below] at (\p/#2,-.9) {\b};}\draw[sky!80!navy,very thick] (0,0)--(1,0);\draw[sun!90!navy,very thick] (0,-.8)--(1,-.8);\node[anchor=east] at ([xshift=-.1cm]0,0) {#3};\node[anchor=east] at ([xshift=-.1cm]0,-.8) {#5};\end{tikzpicture}}
+
+\cpa{Draw a line of 3 cm. Pretend it is a road on a map. Each centimeter stands for 2 km. How long is the real road?}{\begin{tikzpicture}[font=\small]\draw[c4,line width=2.5pt] (0,0)--(3,0);\foreach \i in {0,...,3}\draw[navy,thick] (\i,.12)--(\i,-.12);\foreach \i in {0,1,2}{\node[above] at (\i+.5,.1) {1 cm};\node[below] at (\i+.5,-.1) {2 km};}\end{tikzpicture}\par\vspace{4pt}The road on the map}{1 cm is 2 km.\par\vspace{7pt}{\large$3\times 2=6$ km}}
+
+\begin{definitions}
+\defn{Map scale}{$1:50{,}000$ means 1 cm on the map is 50,000 cm on the ground.}{}
+\defn{Exchange rate}{How much of one country's money you get for 1 of another's. It changes every day.}{}
+\defn{Conversion}{``Changing a measurement from one unit to another equivalent unit (e.g., inches to centimeters, or feet to yards).''}{Archimedes Standards}
+\end{definitions}
+
+\key{Write what 1 is worth. Multiply to go one way. Divide to go back.}
+
+\skill{Map to ground}
+\exfig{A map has a scale of $1:50{,}000$. Two villages are 6 cm apart on the map. How far apart are they?}{
+6\times 50{,}000=300{,}000 & Real distance in cm\\
+300{,}000\div 100=3{,}000 & 100 cm = 1 m\\
+3{,}000\div 1{,}000=3 & 1,000 m = 1 km. They are 3 km apart.}{\begin{tikzpicture}[font=\footnotesize]\draw[c4,line width=2.5pt] (0,0)--(5.1,0);\foreach \i in {0,...,6}\draw[navy,thick] (.85*\i,.12)--(.85*\i,-.12);\foreach \i in {0,...,5}\node[above] at (.85*\i+.425,.1) {1 cm};\node[below] at (2.55,-.1) {1 cm is 500 m};\end{tikzpicture}}
+\exfig{A map has a scale of $1:200{,}000$. How many kilometers does 1 cm show? How many does 4.5 cm show?}{
+200{,}000\div 100{,}000=2 & 1 km = 100,000 cm. So 1 cm is 2 km.\\
+4.5\times 2=9 & 4.5 cm is 9 km.}{\begin{tikzpicture}[font=\footnotesize]\draw[c4,line width=2.5pt] (0,0)--(4.5,0);\foreach \i in {0,...,4}\draw[navy,thick] (\i,.12)--(\i,-.12);\draw[navy,thick] (4.5,.12)--(4.5,-.12);\foreach \i in {0,1,2,3}\node[below] at (\i+.5,-.05) {2 km};\node[below] at (4.3,-.05) {1 km};\end{tikzpicture}}
+
+\skill{Ground to map}
+\exfig{A road is 12 km long. How long is it on a map with scale $1:40{,}000$?}{
+12\text{ km}=1{,}200{,}000\text{ cm} & $12\times 100{,}000$\\
+1{,}200{,}000\div 40{,}000=30 & Divide by the scale: 30 cm}{\begin{tikzpicture}[font=\small]\node[draw=navy,thick,rounded corners=3pt,fill=sky!50,minimum width=1.5cm] (a) at (0,0) {map};\node[draw=navy,thick,rounded corners=3pt,fill=leaf!50,minimum width=1.5cm] (b) at (3.6,0) {ground};\draw[->,>=Stealth,thick,navy] (a.north east) to[bend left=25] node[above]{$\times$ scale} (b.north west);\draw[->,>=Stealth,thick,c4] (b.south west) to[bend left=25] node[below]{$\div$ scale} (a.south east);\end{tikzpicture}}
+
+\skill{Exchange rates}
+\exfig{Use 1 dollar = 1,500 naira for this problem. Change \$40 to naira.}{
+40\times 1{,}500=60{,}000 & Each dollar becomes {\naira}1,500. Multiply.\\
+\text{\naira}60{,}000 & }{\ffdbs[4.1]{40}{dollars}{0/0/0,10/10/{15,000},40/40/{60,000}}{naira}}
+\exfig{Use 1 dollar = 1,500 naira for this problem. Change {\naira}45,000 to dollars.}{
+45{,}000\div 1{,}500=30 & How many 1,500s are in 45,000?\\
+\text{\$}30 & Naira to dollars: divide.}{\ffdbs[4.1]{30}{dollars}{0/0/0,10/10/{15,000},30/30/{45,000}}{naira}}
+\ex{Use 1 dollar = 1,500 naira for this problem. A shop takes a charge of {\naira}3,000 from {\naira}93,000. It changes the rest to dollars. How many dollars is that?}{
+93{,}000-3{,}000=90{,}000 & Take off the charge first.\\
+90{,}000\div 1{,}500=60 & \$60}
+\ex{Use 1 pound = 2,000 naira for this problem. A book costs \pounds 12.50. What is that in naira?}{
+12.5\times 2{,}000=25{,}000 & {\naira}25,000}
+
+\skill{Miles, kilometers, inches and centimeters}
+\exfig{Change 25 miles to kilometers. Use 5 miles = 8 km.}{
+25\div 5=5 & There are 5 groups of 5 miles.\\
+5\times 8=40 & Each group is 8 km: 40 km}{\ffdbs{25}{miles}{0/0/0,5/5/8,10/10/16,15/15/24,20/20/32,25/25/40}{km}}
+\ex{Change 48 km to miles. Use 5 miles = 8 km.}{
+48\div 8=6 & There are 6 groups of 8 km.\\
+6\times 5=30 & Each group is 5 miles: 30 miles}
+\exfig{Change 10 inches to centimeters. 1 inch = 2.54 cm.}{
+10\times 2.54=25.4 & Multiply: 25.4 cm}{\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,fill=sun!30] (-.25,0) rectangle (4.25,.75);\foreach \i in {0,...,4}\draw[navy] (\i,.75)--(\i,.5) node[below]{\i};\node[left] at (-.25,.35) {cm};\draw[c4,line width=2.5pt] (0,1)--(2.54,1);\node[above] at (1.27,1) {1 inch};\end{tikzpicture}}
+
+\sayit{What is one worth? Times to go there. Divide to come back.}
+\world{Edinburgh, United Kingdom}{compass}{A walker uses a map with scale $1:25{,}000$. Two hills are 14 cm apart on the map. How far apart are they in kilometers?}{$14\times 25{,}000=350{,}000$ cm $=3{,}500$ m $=3.5$ km}
+\helper{Ask, ``Will the number get bigger or smaller?'' Dollars to naira gets bigger here. The usual mistake with maps is to stop at centimeters. Real rates change daily: the rates here are for practice.}
+
+\begin{practice}
+\pr{\fl Each box is 1 cm wide on a map. 1 cm shows 5 km. How far is it from A to B?\par\vspace{6pt}\begin{tikzpicture}[font=\footnotesize]\draw[navy!40,step=1] (0,0) grid (5,1);\draw[c4,line width=2pt] (0,.5)--(4,.5);\fill[navy] (0,.5) circle (.09) node[above right]{A} (4,.5) circle (.09) node[above left]{B};\end{tikzpicture}}{20 km}
+\pr{\fl Fill in the missing numbers.\par\vspace{6pt}\ffdbs[3.9]{20}{miles}{0/0/0,5/5/8,10/10/?,20/20/?}{km}}{16 and 32}
+\pr{A map scale is $1:100{,}000$. Find the real distance for 4 cm in km.}{4 km}
+\pr{A map scale is $1:25{,}000$. Find the real distance for 8 cm in km.}{2 km}
+\pr{A map scale is $1:200{,}000$. A real distance is 10 km. How long is it on the map?}{5 cm}
+\pr{Use 1 dollar = 1,500 naira. Change \$16 to naira.}{{\naira}24,000}
+\pr{Use 1 dollar = 1,500 naira. Change {\naira}120,000 to dollars.}{\$80}
+\pr{Use 1 dollar = 80 rupees. Change 2,000 rupees to dollars.}{\$25}
+\pr{Change 40 miles to km.}{64 km}
+\pr{Change 72 km to miles.}{45 miles}
+\pr{Change 12 inches to cm.}{30.48 cm}
+\pr{5 cm on a map shows 20 km. How many km do 8 cm show?}{32 km}
+\pr{Use 1 dollar = 1,500 naira. A shop changes {\naira}300,000 to dollars. It keeps 2\% of the dollars as its charge. How many dollars do you get?}{\$196}
+\pr{5 cm on a map shows 2 km. Write the scale as $1:n$.}{$1:40{,}000$}
+\end{practice}

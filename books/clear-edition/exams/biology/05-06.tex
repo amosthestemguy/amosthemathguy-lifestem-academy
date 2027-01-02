@@ -1,0 +1,89 @@
+\input{exams/biology/bio}
+\topic{5.6}{Linked Genes}
+
+\begin{definitions}
+\defn{Linked genes}{Genes near each other on the same chromosome. They tend to be passed on together.}{}
+\defn{Parental types}{Young with the same allele combinations as the parents.}{}
+\defn{Recombinants}{Young with new combinations, made by crossing over.}{}
+\defn{Recombination frequency}{Recombinants divided by all young, as a percent.}{}
+\defn{Map unit (centimorgan)}{A distance on a chromosome. 1 map unit means 1\% recombination.}{}
+\end{definitions}
+
+\key{Recombination frequency $=\dfrac{\text{recombinants}}{\text{total}}\times100\%$. \ Far apart: more crossing over. At 50\% the genes act as if they were on different chromosomes.}
+
+\skill{Linked or not?}
+\bfig[.44]{Genes $A$ and $B$ are on one chromosome. How can a gamete be $Ab$?}{
+The cell has $AB$ on one homolog and $ab$ on the other. & No crossing over: gametes $AB$ and $ab$ only\\
+A break between $A$ and $B$, then a trade & Crossing over in prophase I\\
+New: $Ab$ and $aB$ & These are the recombinants.}{\begin{tikzpicture}[scale=.85]
+\draw[line width=4pt,c2,line cap=round](0,1.4)--(0,-1.4);\draw[line width=4pt,c4,line cap=round](.7,1.4)--(.7,-1.4);\foreach \y/\a/\b in {.7/A/a,-.7/B/b}{\node[lb,left] at (-.12,\y){$\a$};\node[lb,right] at (.82,\y){$\b$};}\draw[thick,navy](.08,.12)--(.62,-.12)(.08,-.12)--(.62,.12);\draw[ar](1.4,0)--(2.2,0);
+\draw[line width=4pt,c2,line cap=round](3,1.4)--(3,0);\draw[line width=4pt,c4,line cap=round](3,0)--(3,-1.4);\draw[line width=4pt,c4,line cap=round](3.9,1.4)--(3.9,0);\draw[line width=4pt,c2,line cap=round](3.9,0)--(3.9,-1.4);\node[lb,left] at (2.88,.7){$A$};\node[lb,left] at (2.88,-.7){$b$};\node[lb,right] at (4.02,.7){$a$};\node[lb,right] at (4.02,-.7){$B$};\end{tikzpicture}}
+\bx{A test cross $AaBb\times aabb$ gives 1000 young. What do you expect if the genes are (a)~on different chromosomes, (b)~linked with no crossing over?}{
+(a) $250:250:250:250$ & Independent assortment, $1:1:1:1$\\
+(b) $500:0:0:500$ & Only the two parental types}
+
+\skill{Find the recombination frequency}
+\bx{In flies, gray body ($G$) and long wings ($L$) are dominant. A test cross $GgLl\times ggll$ gives:
+\dt{\begin{tabular}{@{}lr@{}}\toprule gray, long&412\\black, short&408\\gray, short&92\\black, long&88\\\bottomrule\end{tabular}}Find the map distance.}{
+Two big groups: 412 and 408 & These are the parental types.\\
+Two small groups: 92 and 88 & These are the recombinants.\\
+$92+88=180$ & Add the recombinants.\\
+Total: $412+408+92+88=1000$ & Add all four.\\
+$\dfrac{180}{1000}=18\%$ & \\
+18 map units & 1\% means 1 map unit.}
+\bx{Another cross gives 48, 45, 4 and 3 young. Find the distance.}{
+$4+3=7$; \ total 100 & The small groups are the recombinants.\\
+7 map units & Closer than before}
+\bx{A cross gives 130, 124, 121 and 125 young. Are the genes linked?}{
+All four are about equal. & \\
+Recombination: $\dfrac{121+124}{500}=49\%$, near 50\% & Any two of the groups give about 50\%.\\
+Not linked, or very far apart & }
+
+\skill{Predict from a map}
+\bx{Genes $D$ and $E$ are 10 map units apart. The parent has $DE$ on one homolog and $de$ on the other. Give the share of each gamete.}{
+Recombinants: 10\% in all & $De$ 5\%, $dE$ 5\%. Split equally.\\
+Parental: 90\% in all & $DE$ 45\%, $de$ 45\%}
+\bx{That parent is test-crossed and has 600 young. About how many are $De/de$?}{
+$0.05\times600=30$ & 5\%, not 10\%}
+
+\skill{Build a map}
+\bfig[.42]{Recombination: $A$--$B$ 5\%, $B$--$C$ 12\%, $A$--$C$ 17\%. Find the order.}{
+The largest distance is $A$--$C$. & These two are at the ends.\\
+$B$ is between them. & \\
+Check: $5+12=17$ & The parts add up.}{\begin{tikzpicture}[scale=.22]\draw[line width=4pt,c2,line cap=round](0,0)--(17,0);\foreach \x/\t in {0/A,5/B,17/C}{\draw[thick,navy](\x,-.8)--(\x,.8);\node[lb] at (\x,2){$\t$};}\draw[decorate,decoration={brace,mirror,amplitude=4pt},thick](0,-1.3)--(5,-1.3)node[midway,below=5pt,lb]{5};\draw[decorate,decoration={brace,mirror,amplitude=4pt},thick](5,-1.3)--(17,-1.3)node[midway,below=5pt,lb]{12};\end{tikzpicture}}
+\bx{Recombination: $P$--$Q$ 8\%, $P$--$R$ 3\%, $Q$--$R$ 11\%. Find the order.}{
+$Q$ and $R$ are at the ends. & 11 is the largest.\\
+$Q$--$P$--$R$ & $8+3=11$}
+\bx{Two genes on one chromosome show 50\% recombination in a test cross. How could you still learn that they are on the same chromosome?}{
+Use genes between them. & $A$ is linked to $M$, and $M$ is linked to $B$.\\
+Add up the short distances. & The sum can be more than 50 map units. The percent can never be.}
+\bx{(Exam style) True-breeding tall red plants are crossed with short white ones. The $\text{F}_1$ are all tall red. A test cross of the $\text{F}_1$ gives 198 tall red, 202 short white, 51 tall white, 49 short red. A student claims independent assortment. Is the claim supported?}{
+Expected: 125 of each & $500\div4$\\
+Parental types are far too many: 400 of 500. & \\
+The claim is not supported. The genes are linked. & Distance: $\dfrac{51+49}{500}=20\%$, so 20 map units}
+
+\world{Ames, Iowa}{farmer}{Suppose that in corn a gene for disease resistance is 2 map units from a gene that is simple to test in a seedling. A breeder picks seedlings by the test gene. How often will this choice be wrong?}{Crossing over separates the two genes in about 2\% of the gametes. So about 2 seedlings in 100 will be wrong.}
+\storynote{In 1911 Alfred Sturtevant was a student in Morgan's fly laboratory. He saw that crossing over could measure distance. He went home and made the first gene map in one night. It was published in 1913.}{Doctors use markers near a gene to follow a disease in a family.}
+
+\begin{practice}
+\pr{What do we call genes that are close together on one chromosome?}{linked genes}
+\pr{A cross gives 15 recombinants of 300 young. Find the recombination frequency.}{5\%}
+\pr{A cross gives 210, 200, 48 and 42 young. Find the map distance.}{18 map units}
+\pr{Two genes are 14 map units apart. What percent of gametes are recombinant?}{14\%}
+\pr{Two genes are 14 map units apart. What percent is each recombinant type?}{7\%}
+\pr{Two genes are 6 map units apart. What percent is each parental type?}{47\%}
+\pr{Genes are 20 map units apart. About how many of 400 test-cross young are recombinant?}{80}
+\pr{X--Y is 9\%, Y--Z is 4\% and X--Z is 13\%. Which gene is in the middle?}{Y}
+\pr{M--N is 7\%, N--O is 15\% and M--O is 8\%. Which gene is in the middle?}{M}
+\pr{What is the highest recombination frequency two genes can show?}{50\%}
+\pr{In which division does crossing over happen: meiosis I or II?}{meiosis I}
+\pr{What do we call young with new combinations of alleles?}{recombinants}
+\pr{A test cross gives 40\%, 40\%, 10\%, 10\%. The genes are \opts{linked, 20 map units apart}{linked, 40 map units apart}{on different chromosomes}{linked, 10 map units apart}}{A}
+\pr{Which pair of genes has crossing over between them most often? \opts{genes 2 map units apart}{genes 10 map units apart}{genes 25 map units apart}{genes 40 map units apart}}{D}
+\pr{A parent has $Ab$ on one homolog and $aB$ on the other. Which gametes are recombinant? \opts{$AB$ and $aB$}{$Ab$ and $ab$}{$AB$ and $ab$}{$Ab$ and $aB$}}{C. Compare with the parent's own homologs.}
+\pr{A test cross of a dihybrid gives $1:1:1:1$. The best conclusion is that the genes \opts{are the same gene}{assort independently}{are both recessive}{are very close together}}{B}
+\pr{The map distance from $A$ to $B$ is 30 and from $B$ to $C$ is 45. $B$ is in the middle. $A$ and $C$ show about \opts{0\% recombination}{15\% recombination}{50\% recombination}{75\% recombination}}{C. The percent never goes above 50.}
+\pr{Linkage goes against which of Mendel's ideas? \opts{segregation of alleles}{dominance}{independent assortment}{genes come in pairs}}{C}
+\pr{Of 1000 young, 460 and 440 are the parental types. The map distance is \opts{10}{45}{46}{90}}{A}
+\pr{Two genes are so close that crossing over between them is almost never seen. A test cross gives mostly \opts{two phenotypes}{one phenotype}{four equal phenotypes}{three phenotypes}}{A}
+\end{practice}

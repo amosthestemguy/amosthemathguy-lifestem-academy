@@ -1,0 +1,85 @@
+T 12.1 | Magnetic Fields
+D Magnetic field ($\vec B$) | The effect of magnets and moving charges in the space around them, in tesla (T).
+D Dipole | A magnet always has two poles, north and south. Cut it, and each piece has two poles again.
+D Magnetic domain | A small part of iron in which the atoms' fields point the same way.
+D Right-hand rule for a wire | Point the thumb along the current. The fingers curl in the direction of the field.
+KEY $$B=\dfrac{\mu_0I}{2\pi r}\text{ (long straight wire)}\qquad\mu_0=4\pi\times10^{-7}\text{ T}{\cdot}\text{m/A}$$ Outside a magnet, field lines go from north to south. They are closed loops. Around a wire the lines are circles.
+S Magnets
+E A small compass is placed above the middle of the magnet and to the right of it. Which way does its needle point?
+ t Right of the magnet: to the right | Lines leave the north pole.
+ t Above the middle: to the left | Outside, lines run from N back to S.
+ P \begin{tikzpicture}[scale=.8]\draw[bk](-1.2,-.25)rectangle(1.2,.25);\node[font=\scriptsize]at(-.9,0){S};\node[font=\scriptsize]at(.9,0){N};\begin{scope}[decoration={markings,mark=at position .5 with{\arrow{Stealth}}}]\foreach\s in{1,-1}{\draw[navy,postaction={decorate}](1.2,\s*.1)..controls(2.2,\s*.9)and(1,\s*1)..(0,\s*1)..controls(-1,\s*1)and(-2.2,\s*.9)..(-1.2,\s*.1);\draw[navy,postaction={decorate}](1.2,\s*.12)..controls(3,\s*1.7)and(1.4,\s*1.65)..(0,\s*1.65)..controls(-1.4,\s*1.65)and(-3,\s*1.7)..(-1.2,\s*.12);}\draw[navy,postaction={decorate}](1.2,0)--(2.4,0);\draw[navy,postaction={decorate}](-2.4,0)--(-1.2,0);\end{scope}\end{tikzpicture}
+E A bar magnet is cut in the middle. Do you get one north pole and one south pole?
+ t No. You get two magnets, each with N and S. | A single magnetic pole has never been found.
+E An iron nail is not a magnet, but it sticks to a magnet. Why?
+ t The domains in the nail turn. | Before, they pointed in all directions, and their fields canceled.
+ t The near end becomes the opposite pole. | It is like polarization with charges.
+S Field of a long wire
+E A long wire carries 5.0 [A]. Find the magnetic field 0.020 [m] from it.
+ k I=5.0 [A],\ r=0.020 [m] | $r$ is the shortest distance to the wire.
+ l B=\frac{\mu_0I}{2\pi r} |
+ s \frac{\mu_0}{2\pi}=2\times10^{-7} | A useful number: $\frac{4\pi}{2\pi}=2$
+ n B=\frac{(2\times10^{-7})(5.0)}{0.020}=5.0\times10^{-5} [T] | About as strong as the Earth's field
+ c "Twice as far: half the field | $\frac1r$, not $\frac1{r^2}$
+= mu0*5/(2*pi*.02) = 5.0e-5
+E The current in the picture comes out of the page. Give the direction of the field at A (above the wire) and at B (right of it).
+ t A: to the left | Right thumb out of the page: the fingers turn counterclockwise.
+ t B: up the page | The field is at $90^\circ$ to the line from the wire.
+ P \begin{tikzpicture}[scale=.8]\foreach\r in{.6,1.1,1.6}\draw[navy](0,0)circle(\r);\foreach\r in{.6,1.1,1.6}\draw[navy,-Stealth](45:\r)--++(135:.02);\draw[thick,orange](0,0)circle(.2);\fill[orange](0,0)circle(.06);\fill(0,1.1)circle(.06)node[above right,font=\scriptsize]{A};\fill(1.1,0)circle(.06)node[below right,font=\scriptsize]{B};\draw[far](0,1.1)--(-.8,1.1);\draw[far](1.1,0)--(1.1,.8);\end{tikzpicture}
+E Which current gives a field of $1.0\times10^{-4}$ [T] at 0.050 [m]?
+ s I=\frac{2\pi rB}{\mu_0} |
+ n I=\frac{(0.050)(1.0\times10^{-4})}{2\times10^{-7}}=25 [A] |
+= .05*1e-4/2e-7 = 25
+S Two wires
+E Two long wires, 0.10 [m] apart, carry 4.0 [A] each in the same direction. Find the field at the middle between them. And if one current is turned around?
+ n B_1=\frac{(2\times10^{-7})(4.0)}{0.050}=1.6\times10^{-5} [T] | From each wire
+ t Same direction: $B=0$ | Between the wires the two fields point in opposite directions.
+ n \text{opposite: }B=3.2\times10^{-5} [T] | Now both point the same way. Add.
+ P \begin{tikzpicture}[scale=.8]\foreach\x in{0,2.4}{\draw[thick,orange](\x,0)circle(.2);\fill[orange](\x,0)circle(.06);\draw[navy](\x,0)circle(1.2);}\draw[far](1.15,0)--(1.15,.8);\draw[far](1.25,0)--(1.25,-.8);\node[above,font=\scriptsize]at(1.15,.8){$B_1$};\node[below,font=\scriptsize]at(1.25,-.8){$B_2$};\end{tikzpicture}
+= 2e-7*4/.05 = 1.6e-5 ; 4*2e-7*2/.05 = 3.2e-5
+E Students measure the field of a wire at several distances. What should they plot to find $\mu_0$?
+ l B=\frac{\mu_0I}{2\pi}\cdot\frac1r |
+ t Plot $B$ against $\frac1r$. | A straight line. Slope $=\frac{\mu_0I}{2\pi}$
+ t The Earth's field is there too. | Measure it with the current off, and subtract it.
+S Other shapes
+E A wire is bent to a circle, and the current goes counterclockwise as you see it. Which way is the field in the middle?
+ t Out of the page, toward you | Each part of the wire gives a field out of the page inside the loop.
+ t A coil of many loops acts like a bar magnet. | The fields of the loops add.
+ P \begin{tikzpicture}[scale=.8]\draw[orange,very thick](0,0)circle(1);\draw[orange,very thick,-Stealth](1,-.1)--(1,.12);\node[right,font=\scriptsize]at(1.05,0){$I$};\bout{-.4,0,.4}{-.35,.05,.45}\end{tikzpicture}
+E (Exam style) The current in a wire is tripled, and the distance is changed from $r$ to $6r$. How does the field change?
+ m \frac{3}{6}=\frac12 | $B$ goes with $\frac Ir$. It becomes half as large.
+W A ship on the Pacific Ocean | compass | A compass is 0.030 m from a wire with 4.5 A. The level part of the Earth's field there is $3.0\times10^{-5}$ T, and the wire's field is at $90^\circ$ to it. How far does the needle turn? | $B=\frac{(2\times10^{-7})(4.5)}{0.030}=3.0\times10^{-5}$ T. The two fields are equal, so the needle turns by $45^\circ$. Keep wires far from a compass.
+= 2e-7*4.5/.03 = 3.0e-5 ; atand(1) = 45
+H In 1820 Hans Christian Oersted of Denmark saw a compass needle move when a current flowed in a wire near it. This showed that electricity and magnetism belong together. | Large coils in hospital MRI machines make fields of 1.5 T and more to look inside the body.
+Q Find $B$ at 0.10 m from a wire with 20 A. | $4.0\times10^{-5}$ T
+= 2e-7*20/.1 = 4.0e-5
+Q Find $B$ at 0.0050 m from a wire with 1.5 A. | $6.0\times10^{-5}$ T
+= 2e-7*1.5/.005 = 6.0e-5
+Q At what distance from a 10 A wire is $B=1.0\times10^{-5}$ T? | 0.20 m
+= 2e-7*10/1e-5 = 0.20
+Q Find the current that gives $3.0\times10^{-5}$ T at 0.040 m. | 6.0 A
+= 3e-5*.04/2e-7 = 6.0
+Q The field at $r$ is $B$. Find it at $4r$. | $\frac B4$
+Q A current goes up the page. Which way is the field to the right of the wire? | into the page
+Q A current goes up the page. Which way is the field to the left of the wire? | out of the page
+Q Two wires 0.20 m apart carry 5.0 A each in opposite directions. Find $B$ at the middle. | $2.0\times10^{-5}$ T
+= 2*2e-7*5/.1 = 2.0e-5
+Q Two wires 0.20 m apart carry 8.0 A and 3.0 A in the same direction. Find $B$ at the middle. | $1.0\times10^{-5}$ T
+= 2e-7*5/.1 = 1.0e-5
+Q A graph of $B$ against $\frac1r$ has a slope of $1.2\times10^{-6}$ T$\cdot$m. Find the current. | 6.0 A
+= 1.2e-6/2e-7 = 6.0
+Q Fields of $3.0\times10^{-5}$ T north and $4.0\times10^{-5}$ T east act at one place. Find the size of the total. | $5.0\times10^{-5}$ T
+= 5 = 5.0
+Q A loop has a clockwise current as you see it. Which way is the field in the middle? | into the page
+Q How can you make a magnet from an iron nail? | Put it in a strong field, or rub it with a magnet, so that its domains line up.
+Q Why can heat or a hard fall make a magnet weaker? | The domains turn to random directions.
+M The field lines of a bar magnet outside the magnet go | from N to S | from S to N | from both poles to infinity | in circles around the N pole |
+M A magnet is cut into 4 pieces. How many poles are there now? | 8 | 2 | 4 | 5 |
+= 2*4 = 8
+M A wire has a field $B$ at 2 cm. The field is $\frac B3$ at | 6 cm | 3.5 cm | 18 cm | 5 cm |
+= 2*3 = 6
+M The magnetic field of a long wire points | in circles around the wire | along the wire | straight away from the wire | toward the wire |
+M A current goes into the page. The field below the wire points | left | right | up | into the page |
+M Two parallel wires carry equal currents in the same direction. Exactly in the middle, the field is | zero | twice that of one wire | equal to that of one wire | along the wires |
+M Iron is pulled by both poles of a magnet because | its domains line up with the field | it has only south poles | it is charged | it is already a strong magnet |
+M Which makes a magnetic field? | a moving charge | a charge at rest | a neutral atom with no moving charge | a piece of glass at rest |

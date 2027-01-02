@@ -1,0 +1,81 @@
+\input{ss/figs-11-13.tex}\providecommand{\zcring}[2][.72]{\begin{tikzpicture}[scale=1,font=\footnotesize]\draw[side,fill=tint](0,0)circle(#1);\foreach\n[count=\i from 0]in{#2}{\coordinate(q)at(0,0);}\foreach\n[count=\i from 0,count=\t]in{#2}{\xdef\zct{\t}}\foreach\n[count=\i from 0]in{#2}\node at({90-360*\i/\zct}:#1+.24){\n};\end{tikzpicture}}
+\topic{12.6}{Circular Arrangements (Add-On)}
+
+\begin{definitions}
+\defn{Circular arrangement}{Objects placed round a circle. Only the neighbours matter: turning the whole circle does \textbf{not} make a new arrangement.}{}
+\defn{Permutation}{``An arrangement of a group of objects in a particular order.''}{Archimedes Standards}
+\end{definitions}
+
+\key{$n$ different objects round a circle: $(n-1)!$ ways.\\[2pt]
+If the circle can also be turned over (a necklace, a key ring): $\dfrac{(n-1)!}{2}$ ways, for 3 or more objects.}
+
+\skill{Round a table}
+\exfig{In how many ways can 3 people, $A$, $B$ and $C$, sit round a table?}{
+3!=6\text{ in a row} & $ABC$, $BCA$, $CAB$, $ACB$, $CBA$, $BAC$\\
+ABC=BCA=CAB & Round a table these are one arrangement: each is a turn of the others.\\
+\fr{3!}{3}=2!=2\text{ ways} & Every circle was counted 3 times.}{\zcring[.5]{$A$,$B$,$C$}\quad\zcring[.5]{$A$,$C$,$B$}}
+\exfig{In how many ways can 5 people sit round a table?}{
+\text{Fix one person} & This stops us counting turns of the same circle.\\
+4\times 3\times 2\times 1 & Fill the other 4 seats in order.\\
+(5-1)!=4!=24\text{ ways} & }{\zcring{{\color{orange}\textbf{fixed}},4,3,2,1}}
+\ex{In how many ways can 7 people sit round a table?}{
+(7-1)!=6!=720 & }
+\ex{In how many ways can 6 people sit at a round table if the seats are numbered 1 to 6?}{
+6!=720 & Now a turn \textbf{does} change things: each person gets a new number. Count it like a row.}
+
+\ex{8 people come to dinner. In how many ways can 5 of them be chosen and seated round a table for 5?}{
+{}^8C_5=56 & Choose the 5 people.\\
+(5-1)!=24 & Seat them.\\
+56\times 24=1344\text{ ways} & Choose \textbf{and} seat: multiply.}
+
+\skill{Necklaces and key rings}
+\exfig{In how many ways can 4 different keys go on a ring?}{
+(4-1)!=6 & Round a circle\\
+\fr{6}{2}=3\text{ ways} & Turn the ring over: clockwise $ABCD$ becomes $ADCB$. They are the same ring.}{\zcring[.5]{$A$,$B$,$C$,$D$}\quad\zcring[.5]{$A$,$D$,$C$,$B$}}
+\ex{In how many ways can 6 different beads be put on a necklace?}{
+(6-1)!=120 & Round a circle\\
+\fr{120}{2}=60\text{ ways} & A necklace can be turned over.}
+
+\skill{People who must sit together, or apart}
+\key{\textbf{Together:} treat them as one unit. Then multiply by the ways they can change places inside the unit. \textbf{Apart:} all $-$ together.}
+\exfig{6 people sit round a table. $A$ and $B$ must sit together. In how many ways can they sit?}{
+AB\text{ and 4 others}=5\text{ units} & Tie $A$ and $B$ together.\\
+(5-1)!=24 & 5 units round a circle\\
+2!=2 & $A$ and $B$ can change places.\\
+24\times 2=48\text{ ways} & }{\zcring{{\color{orange}\fbox{$AB$}},$C$,$D$,$E$,$F$}}
+\ex{6 people sit round a table. $A$ and $B$ must not sit together. In how many ways can they sit?}{
+5!=120 & All the ways\\
+120-48=72\text{ ways} & Take away the ways with $A$ and $B$ together.}
+\ex{7 people sit round a table. Three of them are sisters who want to sit together. In how many ways can they sit?}{
+\text{sisters}+4\text{ others}=5\text{ units} & \\
+4!\times 3!=24\times 6=144\text{ ways} & The sisters can be arranged in $3!$ ways inside the unit.}
+\exfig{4 boys and 4 girls sit round a table. Boys and girls must alternate. In how many ways can they sit?}{
+(4-1)!=6 & Seat the boys first, round the circle.\\
+4!=24 & The girls fill the 4 gaps. The boys are now fixed, so count the gaps like a row.\\
+6\times 24=144\text{ ways} & }{\zcring[.85]{$B$,G,$B$,G,$B$,G,$B$,G}}
+\ex{(JAMB style) 8 members of a committee sit round a table. The chairman and the secretary must sit together. In how many ways can they sit?}{
+7\text{ units},\quad (7-1)!=720 & Chairman and secretary are one unit.\\
+720\times 2!=1440 & They can change places.}
+
+\world{Geneva, Switzerland}{globe-showing-europe-africa}{Seven delegates meet at a round table. Two of them must not sit next to each other. How many seating plans are possible?}{All plans: $6!=720$. Plans with the two together: $5!\times 2!=240$. Plans with them apart: $720-240=480$.}
+\storynote{In 1865 the German chemist August Kekul\'e proposed that the six carbon atoms of benzene are joined in a ring. In a ring there is no first and no last atom. Chemists had to count the different ways to hang other atoms on it.}{Seating planners, puzzle makers and chemists all count arrangements in which a turn changes nothing.}
+
+\begin{practice}
+\pr{In how many ways can 4 people sit round a table?}{6}
+\pr{In how many ways can 6 people sit round a table?}{120}
+\pr{In how many ways can 8 people sit round a table?}{5040}
+\pr{In how many ways can 5 different beads be put on a necklace?}{12}
+\pr{In how many ways can 7 different keys go on a ring?}{360}
+\pr{In how many ways can 5 people sit in a row? Round a table?}{120; 24}
+\pr{In how many ways can 5 people sit round a table if the seats are numbered?}{120}
+\pr{5 people sit round a table with $A$ and $B$ together. In how many ways can they sit?}{12}
+\pr{5 people sit round a table with $A$ and $B$ apart. In how many ways can they sit?}{12}
+\pr{7 people sit round a table with two particular people together. In how many ways can they sit?}{240}
+\pr{8 people sit round a table with three particular people together. In how many ways can they sit?}{720}
+\pr{3 boys and 3 girls sit round a table, boys and girls alternating. In how many ways can they sit?}{12}
+\pr{5 men and 5 women sit round a table, men and women alternating. In how many ways can they sit?}{2880}
+\pr{Three married couples sit round a table. Each couple sits together. In how many ways can they sit?}{16}
+\pr{A number of people can sit round a table in 120 ways. How many people are there?}{6}
+\pr{(WAEC style) 9 students sit round a table. Find the number of ways if (a) there are no conditions, (b) two particular students sit together, (c) they do not sit together.}{(a) 40,320 (b) 10,080 (c) 30,240}
+\pr{(NECO style) Explain why the number of ways round a table is smaller than the number of ways in a row.}{Turning everyone round one seat gives the same circle. Each circle matches $n$ different rows, so $n!\div n=(n-1)!$.}
+\end{practice}

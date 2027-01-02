@@ -1,0 +1,113 @@
+T 1.3 | The Constant-Acceleration Equations
+D Constant acceleration | The velocity changes by the same amount in every second.
+D Initial | At the beginning. The small 0 in $v_0$ and $x_0$ means ``at time 0.''
+D Straighten a graph | Choose what to put on each axis so that the points lie on a straight line. Then the slope has a meaning.
+KEY When $a$ is constant, three equations join $x$, $v$, $a$ and $t$. $$v=v_0+at\qquad x=x_0+v_0t+\tfrac12at^2\qquad v^2=v_0^2+2a(x-x_0)$$ List what you know. Then choose the equation with only one unknown.
+S Use $v=v_0+at$ (no distance in the question)
+E A scooter moving at 3.0 [m/s] speeds up at 1.5 [m/s^2] for 4.0 [s]. Find its final velocity.
+ k v_0=3.0 [m/s],\ a=1.5 [m/s^2],\ t=4.0 [s] | List what you know with units.
+ l v=v_0+at | We want $v$. There is no $x$ in the question.
+ n v=3.0+(1.5)(4.0)=9.0 [m/s] | Multiply first, then add.
+ c 3.0+4\times1.5=9.0 | It gains 1.5 m/s in each of the 4 seconds.
+ P \begin{tikzpicture}[scale=.9]\grd{-.4}{4}{0}\blk{.3}{0}{.7}{.4}{}\blk{3.1}{0}{.7}{.4}{}\draw[var](.3,.65)--(.8,.65)node[above]{\scriptsize 3.0 m/s};\draw[var](2.7,.65)--(4,.65)node[above left]{\scriptsize $v=?$};\draw[far](1.2,.2)--(1.9,.2)node[above left]{\scriptsize $a$};\end{tikzpicture}
+= 3+1.5*4 = 9.0
+E A truck moving at 24 [m/s] brakes at $-4.0$ [m/s^2]. How long does it take to stop?
+ k v_0=24 [m/s],\ v=0,\ a=-4.0 [m/s^2] | ``Stop'' means $v=0$. Braking makes $a$ negative.
+ l v=v_0+at | No distance is given or asked.
+ s t=\frac{v-v_0}{a} | Subtract $v_0$. Divide by $a$.
+ n t=\frac{0-24}{-4.0}=6.0 [s] | Negative divided by negative is positive.
+ c 24-6(4.0)=0 | The speed falls to 0 in 6 s.
+= -24/-4 = 6.0
+S Use $x=x_0+v_0t+\tfrac12at^2$ (no final velocity)
+E A ball starts from rest and rolls down a ramp at 0.80 [m/s^2]. How far does it go in 5.0 [s]?
+ k v_0=0,\ a=0.80 [m/s^2],\ t=5.0 [s] | ``From rest'' means $v_0=0$.
+ l \Delta x=v_0t+\tfrac12at^2 | We want $\Delta x$. We do not know $v$.
+ n \Delta x=0+\tfrac12(0.80)(5.0)^2 | Square the time first: $5.0^2=25$.
+ n \Delta x=10 [m] | $0.40\times 25$
+ c "average speed $\frac{0+4.0}{2}=2.0$ m/s | $2.0\times5.0=10$ m. It agrees.
+= .5*.8*25 = 10
+E How far does a car go in 3.0 [s] if $v_0=10$ [m/s] and $a=2.0$ [m/s^2]?
+ l \Delta x=v_0t+\tfrac12at^2 | Now $v_0$ is not 0.
+ n \Delta x=(10)(3.0)+\tfrac12(2.0)(3.0)^2 | The first part is steady motion. The second part is the extra.
+ n \Delta x=30+9.0=39 [m] |
+= 10*3+.5*2*9 = 39
+E A cart starts from rest and goes 18 [m] at 4.0 [m/s^2]. How long does it take?
+ l \Delta x=\tfrac12at^2 | $v_0=0$, so the middle part is gone.
+ s t=\sqrt{\frac{2\Delta x}{a}} | Multiply by 2, divide by $a$, take the square root.
+ n t=\sqrt{\frac{2(18)}{4.0}}=\sqrt9=3.0 [s] |
+= sqrt(36/4) = 3.0
+S Use $v^2=v_0^2+2a\Delta x$ (no time)
+E A car moving at 20 [m/s] brakes at $-5.0$ [m/s^2]. How far does it go before it stops?
+ k v_0=20 [m/s],\ v=0,\ a=-5.0 [m/s^2] | No time is given or asked.
+ l v^2=v_0^2+2a\Delta x | The only equation without $t$
+ s \Delta x=\frac{v^2-v_0^2}{2a} | Solve with letters first.
+ n \Delta x=\frac{0-20^2}{2(-5.0)}=\frac{-400}{-10}=40 [m] | The two minus signs cancel.
+ c "stopping time 4 s, average speed 10 m/s | $4\times10=40$ m. It agrees.
+ P \begin{tikzpicture}[scale=.9]\grd{-.4}{4}{0}\blk{.2}{0}{.7}{.4}{}\blk{3.4}{0}{.7}{.4}{}\draw[var](.2,.65)--(1.4,.65)node[above left]{\scriptsize 20 m/s};\node[font=\scriptsize]at(3.4,.65){$v=0$};\draw[far](2.4,.25)--(1.5,.25);\node[font=\scriptsize]at(1.95,.5){$a$};\draw[dm](.2,-.35)--node[below]{\scriptsize $\Delta x=?$}(3.4,-.35);\end{tikzpicture}
+= -400/-10 = 40
+E The same car now begins at 40 [m/s]. How many times farther does it go?
+ m \Delta x=\frac{0-40^2}{2(-5.0)}=160 [m] | $160\div40=4$
+ t 4 times as far | $\Delta x$ depends on $v_0^2$. Twice the speed gives $2^2=4$ times the distance.
+= 1600/10 = 160 ; 160/40 = 4
+E A runway is 900 [m] long. A plane starts from rest and must reach 60 [m/s]. Find the least acceleration.
+ l v^2=v_0^2+2a\Delta x |
+ s a=\frac{v^2-v_0^2}{2\Delta x} | Divide both sides by $2\Delta x$.
+ n a=\frac{60^2-0}{2(900)}=2.0 [m/s^2] |
+= 3600/1800 = 2.0
+S An experiment: straighten the graph
+E Design an experiment to find the acceleration of a cart that rolls from rest down a ramp.
+ t Change: the distance $\Delta x$ | Mark 5 distances with tape: 0.40 m to 2.00 m.
+ t Measure: the time $t$ | Use a stopwatch or a motion sensor.
+ t Keep the same: ramp angle, cart, start from rest | Then only $\Delta x$ can change $t$.
+ t Repeat each distance 3 times and take the mean. | This makes the effect of small timing errors less.
+E The measured times are in the table. Which graph makes a straight line? Use it to find $a$.
+ l \Delta x=\tfrac12a\,t^2 | Compare with $y=mx$.
+ s y=\Delta x,\ x=t^2,\ m=\tfrac12a | So plot $\Delta x$ against $t^2$, not against $t$.
+ n \text{slope}=\frac{2.00-0.40}{5.00-1.00}=0.40 | Use two points on the best line, far apart.
+ n a=2(0.40)=0.80 [m/s^2] | The slope is half of $a$.
+ c [m/s^2] | The slope has the units of acceleration.
+ P (.40) {\scriptsize\begin{tabular}{|c|c|c|}\hline $t$ (s)&$\Delta x$ (m)&$t^2$ (s$^2$)\\\hline 1.00&0.40&1.00\\1.41&0.80&1.99\\1.73&1.20&2.99\\2.00&1.60&4.00\\2.24&2.00&5.02\\\hline\end{tabular}}\\[4pt]\mg[width=5.4cm,height=4cm,xmin=0,xmax=6,ymin=0,ymax=2.4,xtick={0,...,6},ytick={0,.4,...,2.4}]{$t^2$ (s$^2$)}{$\Delta x$ (m)}{\fn{0:5.6}{.4*x}\dt{(1,.4)(1.99,.8)(2.99,1.2)(4,1.6)(5.02,2)}}
+= (2-.4)/4 = 0.40 ; 2*.4 = 0.80 ; 1.41**2 = 1.99 ; 1.73**2 = 2.99 ; 2.24**2 = 5.02
+W The Autobahn, Germany | automobile | A driver sees traffic ahead while moving at 50 m/s. It takes 0.80 s to press the brake. Then the car slows at 8.0 m/s$^2$. How far does the car go in all? | Before braking: $50\times0.80=40$ m. Braking: $\frac{50^2}{2(8.0)}=156$ m. Total: about 196 m, nearly two soccer fields.
+= 50*.8 = 40 ; 2500/16 = 156 ; 40+2500/16 = 196
+H About 1604 Galileo let balls roll down a grooved board and timed them by the weight of water that flowed from a tank. He found that distance grows with the square of the time. | Road engineers use the same square rule to choose speed limits and the length of exit lanes.
+Q $v_0=4$ m/s, $a=3$ m/s$^2$, $t=5$ s. Find $v$. | 19 m/s
+= 4+15 = 19
+Q $v_0=0$, $a=6.0$ m/s$^2$, $t=4.0$ s. Find $\Delta x$. | 48 m
+= .5*6*16 = 48
+Q $v_0=12$ m/s, $v=0$, $a=-3.0$ m/s$^2$. Find $\Delta x$. | 24 m
+= 144/6 = 24
+Q $v_0=5$ m/s, $a=2$ m/s$^2$, $t=6$ s. Find $\Delta x$. | 66 m
+= 30+36 = 66
+Q A train speeds up from 10 m/s to 30 m/s in 50 s. Find its acceleration. | 0.40 m/s$^2$
+= 20/50 = 0.40
+Q How far does the train in problem 5 go in that time? | 1000 m
+= 20*50 = 1000
+Q A sled starts from rest and reaches 8.0 m/s in 16 m. Find its acceleration. | 2.0 m/s$^2$
+= 64/32 = 2.0
+Q A cart starts from rest and goes 50 m at 4.0 m/s$^2$. How long does it take? | 5.0 s
+= sqrt(25) = 5.0
+Q A puck slows from 9.0 m/s to 3.0 m/s in 12 m. Find its acceleration. | $-3.0$ m/s$^2$
+= (9-81)/24 = -3.0
+Q A jet lands at 80 m/s and slows at 5.0 m/s$^2$. How long must the runway be? | 640 m
+= 6400/10 = 640
+Q A car moving at 15 m/s speeds up at 2.0 m/s$^2$ over 64 m. Find its final speed, to 1 decimal place. | 21.9 m/s
+= sqrt(225+256) = 21.9
+Q A bike goes at a steady 6.0 m/s for 10 s, then slows to rest in 4.0 s. Find the total distance. | 72 m
+= 60+12 = 72
+Q In an experiment a graph of $v^2$ against $\Delta x$ is a straight line with slope 5.0 m/s$^2$. Find the acceleration. | 2.5 m/s$^2$, because the slope is $2a$
+= 5/2 = 2.5
+Q A graph of $\Delta x$ against $t^2$ for a cart from rest has slope 1.2 m/s$^2$. How far does the cart go in 3.0 s? | 10.8 m
+= 1.2*9 = 10.8
+Q Two students time a cart. One uses a stopwatch once. The other takes the mean of five tries. Whose result is better, and why? | the second: taking a mean makes the effect of random timing errors less
+M A car starts from rest with constant acceleration. In time $t$ it goes a distance $d$. In time $2t$ it goes | $4d$ | $2d$ | $3d$ | $8d$ | $d$ depends on $t^2$.
+M A car can stop in 25 m from 20 m/s. With the same brakes, from 30 m/s it stops in about | 56 m | 38 m | 25 m | 75 m | $25\times(1.5)^2$
+= 25*2.25 = 56
+M An object has $v_0=8$ m/s and $a=-2$ m/s$^2$. Its displacement in the first 6 s is | 12 m | 16 m | 20 m | 84 m | It turns back at 4 s. $48-36=12$
+= 48-36 = 12
+M Which list has enough facts to find the stopping distance? | $v_0$ and $a$ | $v_0$ only | $a$ only | $a$ and the color of the car | $v=0$ is also known.
+M A cart starts from rest and has speed $v$ after a distance $d$. Its speed after a distance $4d$ is | $2v$ | $4v$ | $\sqrt2\,v$ | $16v$ | $v^2$ depends on $d$.
+M A student wants a straight line from $\Delta x=\frac12at^2$. She should plot | $\Delta x$ against $t^2$ | $\Delta x$ against $t$ | $\Delta x^2$ against $t$ | $\Delta x$ against $\frac1t$ |
+M In the experiment above, which thing must be kept the same in every trial? | the angle of the ramp | the distance | the time | the final speed | A new angle gives a new acceleration.
+M A bus speeds up evenly from 6 m/s to 14 m/s in 5 s. Its displacement is | 50 m | 40 m | 70 m | 30 m | mean speed $10$ m/s for 5 s
+= 10*5 = 50

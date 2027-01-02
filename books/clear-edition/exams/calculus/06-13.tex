@@ -1,0 +1,65 @@
+\input{exams/calculus/tools}\topic{6.13}{Improper Integrals}
+
+\begin{definitions}
+\defn{Improper integral}{An integral with a limit $\infty$ or $-\infty$, or with a function that has a vertical asymptote in the interval.}{}
+\defn{Converges}{The limit is a number. That number is the value of the integral.}{}
+\defn{Diverges}{The limit does not exist or is infinite.}{}
+\end{definitions}
+
+\key{Never put $\infty$ in for $x$. Write a letter, integrate, then take the limit: $\dint_a^\infty f(x)\,dx=\lm b\infty\dint_a^bf(x)\,dx$.}
+
+\skill{A limit at infinity}
+\exfig{Find $\dint_1^\infty\dfrac{dx}{x^2}$.\tall}{
+\lm b\infty\dint_1^b\fr{dx}{x^2} & Put a letter in place of $\infty$. \\
+=\lm b\infty\left(-\fr1b+1\right) & Integrate and put in the limits. \\
+=1 & The region has no end, but its area is 1.}{\gr{-.5}{6.5}{-.3}{1.6}{\under{1:6.5}{1/x^2}\addplot[domain=.7:6.5]{1/x^2};}}
+\exfig{Find $\dint_1^\infty\dfrac{dx}{x}$.\tall}{
+\lm b\infty\ln x\Bigv _1^b &  \\
+=\lm b\infty\ln b=\infty &  \\
+\text{diverges} & The two graphs look alike, but this area has no end.}{\gr{-.5}{6.5}{-.3}{1.6}{\under{1:6.5}{1/x}\addplot[domain=.55:6.5]{1/x};}}
+\ex{For which $p$ does $\dint_1^\infty\dfrac{dx}{x^p}$ converge?\tall}{
+p\ne1:\ \lm b\infty\fr{b^{1-p}-1}{1-p} & $b^{1-p}\to0$ only for $1-p<0$. \\
+p>1 & The value is $\frac1{p-1}$. For $p\le1$ it diverges.}
+\ex{Find $\dint_0^\infty xe^{-x}\,dx$.\tall}{
+\lm b\infty\big(-xe^{-x}-e^{-x}\big)\Bigv _0^b & Integration by parts \\
+=\lm b\infty\left(-\fr b{e^b}-\fr1{e^b}+1\right) & $\frac b{e^b}\to0$ by L'Hospital's Rule \\
+=1 & }
+\ex{Find $\dint_{-\infty}^\infty\dfrac{dx}{1+x^2}$.\tall}{
+\dint_{-\infty}^0+\dint_0^\infty & Split it. Both parts must converge. \\
+=\fr\pi2+\fr\pi2=\pi & $\arctan b\to\frac\pi2$}
+
+\skill{A vertical asymptote}
+\exfig{Find $\dint_0^4\dfrac{dx}{\sqrt x}$.\tall}{
+\lm a{0^+}\dint_a^4x^{-1/2}\,dx & The function is not defined at 0. \\
+=\lm a{0^+}\big(4-2\sqrt a\big)=4 & }{\gr{-.5}{4.7}{-.5}{3.6}{\under{0.08:4}{1/sqrt(x)}\addplot[domain=.07:4.7,samples=200]{1/sqrt(x)};}}
+\ex{(Exam style) What is wrong? $\dint_{-1}^1\dfrac{dx}{x^2}=-\dfrac1x\Big|_{-1}^1=-2$.\tall}{
+x=0\text{ is an asymptote} & The Fundamental Theorem does not apply. \\
+\lm a{0^+}\dint_a^1\fr{dx}{x^2}=\lm a{0^+}\left(\fr1a-1\right)=\infty &  \\
+\text{diverges} & An area above the axis cannot be negative.}
+\say{A point is given for the limit sign. Write $\lm b\infty$ in every line until you take the limit. ``$\frac1\infty=0$'' loses a point.}
+\world{Leaving the Earth}{rocket}{To lift 1 kg from the surface to very far away takes $W=\dint_R^\infty\dfrac{gR^2}{x^2}\,dx$ joules. Find $W$.\tall}{$W=\lm b\infty gR^2\left(\dfrac1R-\dfrac1b\right)=gR$. With $g\approx9.8$ and $R\approx6.4\cdot10^6$ m: about $6.3\cdot10^7$ joules.}
+\storynote{Evangelista Torricelli showed about 1641 that a solid without an end can have a finite volume. It is one of the first improper integrals.}{Statistics uses the area under the bell curve from $-\infty$ to $\infty$.}
+
+\begin{practice}
+\pr{Find $\dint_{1}^{\infty}\dfrac{1}{x^3}\,dx$\tall{}, or show that it diverges.}{$\frac{1}{2}$}
+\pr{Find $\dint_{0}^{\infty}e^{-2x}\,dx$\tall{}, or show that it diverges.}{$\frac{1}{2}$}
+\pr{Find $\dint_{1}^{\infty}\dfrac{1}{\sqrt x}\,dx$\tall{}, or show that it diverges.}{diverges}
+\pr{Find $\dint_{0}^{\infty}\dfrac{1}{x^2+4}\,dx$\tall{}, or show that it diverges.}{$\frac{\pi}{4}$}
+\pr{Find $\dint_{0}^{\infty}\dfrac{x}{x^2+1}\,dx$\tall{}, or show that it diverges.}{diverges}
+\pr{Find $\dint_{0}^{\infty}xe^{-x^2}\,dx$\tall{}, or show that it diverges.}{$\frac{1}{2}$}
+\pr{Find $\dint_{e}^{\infty}\dfrac{1}{x(\ln x)^2}\,dx$\tall{}, or show that it diverges.}{$1$}
+\pr{Find $\dint_{-\infty}^{1}e^{x}\,dx$\tall{}, or show that it diverges.}{$e$}
+\pr{Find $\dint_{0}^{8}\dfrac{1}{\sqrt[3]{x}}\,dx$\tall{}, or show that it diverges.}{$6$}
+\pr{Find $\dint_{0}^{1}\dfrac1x\,dx$\tall{}, or show that it diverges.}{diverges}
+\pr{Find $\dint_{0}^{3}\dfrac{1}{\sqrt{9-x^2}}\,dx$\tall{}, or show that it diverges.}{$\frac{\pi}{2}$}
+\pr{Find $\dint_{0}^{1}\ln x\,dx$\tall{}, or show that it diverges.}{$-1$}
+\pr{The region under $y=\dfrac1x$\tall{} for $x\ge1$ turns around the $x$-axis. Find the volume.}{$\pi$}
+\pr{$\dint_2^\infty\dfrac{dx}{x^2}=$\tall{} \opts{$1$}{$\dfrac{1}{2}$}{diverges}{$2$}}{B}
+\pr{Which integral converges? \opts{$\dint_1^\infty x^{-1}\,dx$}{$\dint_1^\infty x^{-0.9}\,dx$}{$\dint_1^\infty\sqrt x\,dx$}{$\dint_1^\infty x^{-1.1}\,dx$}}{D}
+\pr{$\dint_0^\infty e^{-x/3}\,dx=$\tall{} \opts{$3$}{$\dfrac13$}{$-3$}{$1$}}{A}
+\pr{Which integral is improper? \opts{$\dint_0^2\dfrac{dx}{x^2+1}$}{$\dint_0^2\dfrac{dx}{x+1}$}{$\dint_0^2\dfrac{dx}{x-1}$}{$\dint_2^3\dfrac{dx}{x-1}$}}{C}
+\pr{$\dint_0^1\dfrac{dx}{x^p}$\tall{} converges for \opts{$p<1$}{$p=1$}{$p>1$}{$p=2$}}{A}
+\pr{The right first step for $\dint_3^\infty f(x)\,dx$\tall{} is \opts{$F(\infty)-F(3)$}{$\lm{x}{\infty}f(x)$}{$\lm{b}{\infty}\dint_3^bf(x)\,dx$}{$\lm{b}{3}\dint_b^\infty f(x)\,dx$}}{C}
+\pr{$\dint_1^\infty\dfrac{k}{x^4}\,dx=1$\tall{}. Then $k$ is \opts{$1$}{$3$}{$4$}{$\dfrac13$}}{B}
+\pr{$\dint_0^3\dfrac{dx}{(x-3)^2}$\tall{} is \opts{$0$}{$\dfrac13$}{$-\dfrac13$}{divergent}}{D}
+\end{practice}

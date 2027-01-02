@@ -1,0 +1,82 @@
+\topic{6.2}{Decimal Place Value; Adding and Subtracting}
+% picture helpers for this part of the book
+\providecommand{\fl}{\lineskiplimit=2pt\lineskip=4pt\relax}
+\providecommand{\ffpv}[4][1.42]{\begin{tikzpicture}\foreach \h [count=\i from 0] in {#2}{\draw[navy,fill=orange!15] ({\i*#1},0) rectangle ++(#1,.5) node[midway,font=\sffamily\tiny\bfseries]{\h};}\foreach \d [count=\i from 0] in {#3}{\draw[navy] ({\i*#1},-.75) rectangle ++(#1,.75) node[midway,font=\large]{\d};}\fill[c4] ({#4*#1},-.55) circle (.09);\end{tikzpicture}}
+\providecommand{\ffsq}[2][.22]{\begin{tikzpicture}[x=#1cm,y=#1cm,baseline=(current bounding box.center)]\pgfmathtruncatemacro{\q}{div(#2,10)}\pgfmathtruncatemacro{\r}{mod(#2,10)}\ifnum\q>0\fill[sun] (0,0) rectangle (\q,10);\fi\ifnum\r>0\fill[sun] (\q,10) rectangle ({\q+1},{10-\r});\fi\draw[navy!50,very thin,step=1] (0,0) grid (10,10);\foreach \i in {0,...,10}\draw[navy,thin] (\i,0)--(\i,10);\draw[navy,thick] (0,0) rectangle (10,10);\end{tikzpicture}}
+
+\cpa{Get squared paper. Mark a big square of 100 small squares. Color 2 columns and 5 small squares. Then color 1 column and 3 small squares more.}{\begin{tikzpicture}[x=.3cm,y=.3cm]\fill[sun] (0,0) rectangle (2,10);\fill[sun] (2,10) rectangle (3,5);\fill[leaf] (3,0) rectangle (4,10);\fill[leaf] (2,5) rectangle (3,2);\draw[navy!50,very thin,step=1] (0,0) grid (10,10);\draw[navy,thick] (0,0) rectangle (10,10);\end{tikzpicture}\par\vspace{4pt}25 hundredths and 13 hundredths}{{\large$\begin{array}{r}0.25\\+\;0.13\\\hline 0.38\end{array}$}}
+
+\begin{definitions}
+\defn{Decimal places}{The places after the point: tenths, hundredths, thousandths. 3.468 has 3 decimal places.}{}
+\defn{Thousandth}{One whole cut into 1,000 equal parts gives thousandths. $\frac{1}{1{,}000}=0.001$.}{}
+\end{definitions}
+
+\key{Write the points one under the other. Fill empty places with 0. Then add or subtract as you do for whole numbers.}
+
+\skill{Place value}
+\exfig{What is the 6 worth in 3.468?}{
+\text{first place: 4} & Tenths: 0.4\\
+\text{second place: 6} & Hundredths\\[6pt]
+\frac{6}{100}=0.06 & The 6 is worth 6 hundredths.}{\ffpv{Ones,Tenths,Hundredths,Thousandths}{3,4,6,8}{1}}
+\exfig{What is the 5 worth in 7.205?}{
+\text{third place} & The 5 is in the thousandths place.\\[6pt]
+\frac{5}{1{,}000}=0.005 & 5 thousandths}{\ffpv{Ones,Tenths,Hundredths,Thousandths}{7,2,0,5}{1}}
+\exfig{Which is greater, 0.7 or 0.69?}{
+0.7=0.70 & Write the same number of decimal places.\\
+70>69 & 70 hundredths and 69 hundredths\\
+0.7>0.69 & Longer does not mean bigger.}{\ffsq[.24]{70}\enspace\ffsq[.24]{69}}
+\ex{Write in order, smallest first: 0.35, 0.4, 0.05.}{
+0.35,\ 0.40,\ 0.05 & Give each one 2 decimal places.\\
+0.05,\ 0.35,\ 0.4 & 5, 35, 40 hundredths}
+
+\skill{Adding}
+\exfig{$3.4+2.5$}{
+4+5=9 & Tenths first: 9 tenths\\
+3+2=5 & Then the ones\\
+5.9 & The point goes straight down.}{{\large$\begin{array}{r}3.4\\+\;2.5\\\hline 5.9\end{array}$}}
+\exfig{$3.47+12.8$}{
+12.8=12.80 & Fill the empty place with 0.\\
+7+0=7 & Hundredths\\
+4+8=12 & 12 tenths: write 2, carry 1.\\
+3+2+1=6 & Ones. Then 1 ten: 16.27}{{\large$\begin{array}{r@{\hspace{4pt}}c@{\hspace{5pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{5pt}}c}&&{\scriptstyle\color{c4}1}&&&\\&&3&.&4&7\\+\;&1&2&.&8&0\\\hline&1&6&.&2&7\end{array}$}}
+\exfig{Emeka runs 2.35 km on Monday and 1.8 km on Tuesday. How far does he run?}{
+2.35+1.80 & Write 1.8 as 1.80.\\
+=4.15\text{ km} & $3+8=11$ tenths: write 1, carry 1.}{\barwhole{2.94/2.35 km/sky!60,2.25/1.8 km/sun!70}{?}}
+
+\skill{Subtracting}
+\exfig{$8.5-2.36$}{
+8.5=8.50 & Fill the empty place with 0.\\
+10-6=4 & 0 is too small. Borrow 1 tenth.\\
+4-3=1 & 4 tenths are left on top.\\
+8-2=6 & Ones: the answer is 6.14}{{\large$\begin{array}{r@{\hspace{4pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{5pt}}c}&&&{\scriptstyle\color{c4}4}&{\scriptstyle\color{c4}10}\\&8&.&\cancel{5}&\cancel{0}\\-\;&2&.&3&6\\\hline&6&.&1&4\end{array}$}}
+\exfig{$10.5-3.78$}{
+10.50-3.78 & Fill with 0.\\
+10-8=2 & Hundredths: borrow from the 5.\\
+14-7=7 & Tenths: borrow again.\\
+9-3=6 & Ones: the answer is 6.72}{{\large$\begin{array}{r@{\hspace{4pt}}c@{\hspace{2pt}}c@{\hspace{2pt}}c@{\hspace{5pt}}c}&{\scriptstyle\color{c4}9}&&{\scriptstyle\color{c4}14}&{\scriptstyle\color{c4}10}\\&\cancel{10}&.&\cancel{5}&\cancel{0}\\-\;&3&.&7&8\\\hline&6&.&7&2\end{array}$}}
+\ex{$12-4.75$}{
+12.00-4.75 & A whole number has its point at the end.\\
+=7.25 & Check: $7.25+4.75=12.00$}
+\ex{What must you add to 6.4 to make 10?}{
+10.0-6.4=3.6 & Subtract to find what is missing.}
+
+\sayit{Point under point. Tenths under tenths. Hundredths under hundredths.}
+\world{Mumbai, India}{cricket-game}{Two boys throw a cricket ball. Ravi throws it 31.6 m. Arjun throws it 28.75 m. How much further is Ravi's throw?}{$31.60-28.75=2.85$ m}
+\helper{The usual mistake is to line up the last digits. Use squared paper: one digit in each square, and the point in its own column.}
+
+\begin{practice}
+\pr{\fl What is the 9 worth in this number?\par\vspace{6pt}\ffpv{Ones,Tenths,Hundredths}{0,4,9}{1}}{9 hundredths, 0.09}
+\pr{\fl Which square shows more? Write both decimals.\par\vspace{6pt}\ffsq[.25]{28}\qquad\ffsq[.25]{30}}{The second: $0.3>0.28$}
+\pr{What is the 3 worth in 12.307?}{3 tenths, 0.3}
+\pr{Write in order, smallest first: 0.7, 0.07, 0.69.}{0.07, 0.69, 0.7}
+\pr{$4.6+2.3$}{6.9}
+\pr{$5.72+3.4$}{9.12}
+\pr{$0.86+0.47$}{1.33}
+\pr{$9.8-3.5$}{6.3}
+\pr{$7.4-2.18$}{5.22}
+\pr{$15-6.35$}{8.65}
+\pr{$12.03-7.486$}{4.544}
+\pr{What must you add to 8.65 to make 10?}{1.35}
+\pr{A bag of rice has a mass of 1.25 kg. A bag of beans has a mass of 0.8 kg. Find the total mass.}{2.05 kg}
+\pr{A plank is 3 m long. Ade cuts off 0.85 m, and then 1.2 m. How much is left?}{0.95 m}
+\end{practice}

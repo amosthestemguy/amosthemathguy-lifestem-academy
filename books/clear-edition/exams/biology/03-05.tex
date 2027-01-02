@@ -1,0 +1,101 @@
+\input{exams/biology/bio}
+\topic{3.5}{Cellular Respiration}
+
+\begin{definitions}
+\defn{Cellular respiration}{The breaking down of sugar with oxygen to make ATP.}{}
+\defn{Aerobic}{Using oxygen. \emph{Anaerobic} means without oxygen.}{}
+\defn{Glycolysis}{The splitting of one glucose into two pyruvate molecules, in the cytosol.}{}
+\defn{Krebs cycle (citric acid cycle)}{The cycle that finishes breaking the fuel down to \ce{CO2}, in the matrix of the mitochondrion.}{}
+\defn{Electron transport chain}{Proteins in the inner membrane that pass electrons along and pump \ce{H+}.}{}
+\defn{Oxidation}{Loss of electrons. \emph{Reduction} is gain of electrons.}{}
+\end{definitions}
+
+\key{\ce{C6H12O6 + 6O2 -> 6CO2 + 6H2O} $+$ ATP. \ Take electrons from sugar, carry them on NADH and \ce{FADH2}, and use them to pump \ce{H+}. The \ce{H+} flows back and makes most of the ATP.}
+
+\skill{The four stages}
+\bx{Name the place, the input and the output of each stage.
+\pic{\begin{tikzpicture}[scale=1]
+\draw[line width=1.3pt,c4,fill=c4!7,rounded corners=22pt](3.1,-1.15)rectangle(13.6,1.35);\node[lb,text=c4] at (8.4,1.12){mitochondrion};
+\node[bx,text width=1.9cm](g) at (1.2,0){\textbf{Glycolysis}\\cytosol};\node[bx,text width=2cm](p) at (4.7,0){\textbf{Pyruvate}\\\textbf{oxidation}\\matrix};\node[bx,text width=2cm](k) at (8,0){\textbf{Krebs cycle}\\matrix};\node[bx,text width=2.5cm,fill=orange!25](e) at (11.7,0){\textbf{Electron}\\\textbf{transport}\\inner membrane};
+\draw[ar](g)--(p);\draw[ar](p)--(k);\draw[ar](k)--(e);\node[lb] at (1.2,1.6){glucose};\draw[ar](1.2,1.4)--(g);\foreach \n/\t in {g/2 ATP,k/2 ATP,e/about 26--28 ATP}{\draw[ar](\n)--++(0,-1.55)node[lb,below]{\t};}
+\draw[ar](p)--++(0,-1.55)node[lb,below]{2 \ce{CO2}};\node[lb,text=side] at (9.6,-1.72){and 4 \ce{CO2}};\node[lb] at (2.72,.3){\tiny pyruvate};\node[lb] at (6.35,.28){acetyl};\node[lb] at (6.35,-.25){CoA};\node[lb] at (9.77,.45){NADH\\\ce{FADH2}};\node[lb] at (12.6,1.65){\ce{O2} in, \ce{H2O} out};\end{tikzpicture}}}{
+Glycolysis: 1 glucose $\to$ 2 pyruvate & 2 ATP net and 2 NADH. No oxygen needed.\\
+Pyruvate oxidation: 2 pyruvate $\to$ 2 acetyl CoA & 2 \ce{CO2} leave. 2 NADH form.\\
+Krebs cycle: two turns for each glucose & 4 \ce{CO2}, 6 NADH, 2 \ce{FADH2}, 2 ATP\\
+Electron transport: NADH and \ce{FADH2} give up electrons. & Most of the ATP is made here.}
+\bx{Glucose has 6 carbons. Show where each carbon goes.}{
+Glucose, 6 carbons $\to$ 2 pyruvate, 3 each & $2\times3=6$. No carbon is lost yet.\\
+2 acetyl groups, 2 each, and 2 \ce{CO2} & $4+2=6$\\
+Krebs cycle: 4 more \ce{CO2} & All 6 carbons are now \ce{CO2}. You breathe them out.}
+\bx{In respiration, which molecule is oxidized and which is reduced?}{
+Glucose is oxidized to \ce{CO2}. & It loses electrons (with \ce{H}).\\
+Oxygen is reduced to water. & It gains electrons.}
+
+\skill{Glycolysis}
+\bx{Glycolysis uses 2 ATP and makes 4 ATP. What is the net gain?}{
+$4-2=2$ ATP & Net means after paying the cost.\\
+Also 2 NADH & They still hold energy.}
+\bx{Nearly all living things carry out glycolysis, in the cytosol and without oxygen. What do scientists infer?}{
+It is very old and was passed down from shared ancestors. & It needs no organelle and no \ce{O2}, which was missing from the early air.}
+
+\skill{Electron transport and chemiosmosis}
+\bx{Follow the electrons and the \ce{H+}.
+\pic{\begin{tikzpicture}[xscale=1.45,yscale=.95]
+\fill[c4!18](0,-.35)rectangle(6.4,.35);\draw[thick,c4](0,.35)--(6.4,.35)(0,-.35)--(6.4,-.35);
+\foreach \x in {.8,2.2,3.6}{\node[draw=navy,fill=white,thick,rounded corners=2pt,minimum height=.95cm,minimum width=.9cm] at (\x,0){};\draw[ar](\x,-.25)--(\x,1.1);\node[lb] at (\x,1.28){\ce{H+}};}
+\node[draw=orange,fill=orange!25,thick,rounded corners=2pt,minimum height=1.15cm,minimum width=1.2cm] at (5.4,0){};\draw[ar](5.4,1.1)--(5.4,-1.05);\node[lb] at (5.4,1.28){\ce{H+}};\node[lb,right] at (5.85,.62){ATP synthase};\node[lb] at (5.4,-1.25){\ce{ADP + P_i -> ATP}};
+\draw[thick,c4,-Stealth](1.15,.05)--(1.85,.05);\draw[thick,c4,-Stealth](2.55,.05)--(3.25,.05);\draw[ar,c4](.45,-1.05)--(.62,-.5);\node[lb] at (.4,-1.25){NADH};\draw[ar,c4](3.75,-.5)--(4,-1.05);\node[lb] at (3.55,-1.25){\ce{O2 -> H2O}};
+\node[lb,text=side,left] at (0,.95){between the membranes};\node[lb,text=side,left] at (0,-.95){matrix};\end{tikzpicture}}}{
+1. NADH gives electrons to the chain. & It becomes \ce{NAD+} and goes back to work.\\
+2. The electrons lose energy step by step. & The proteins use it to pump \ce{H+} out of the matrix.\\
+3. Oxygen takes the used electrons. & It is the \emph{final electron acceptor}. It becomes water.\\
+4. \ce{H+} flows back through ATP synthase. & The flow turns it, and ATP is made.}
+\bx{What happens if there is no oxygen?}{
+The electrons have nowhere to go. & The chain backs up.\\
+No \ce{H+} is pumped. ATP synthase stops. & The gradient runs down.\\
+NADH cannot turn back into \ce{NAD+}. & So the Krebs cycle stops too.}
+\bx{Cyanide blocks the last protein of the chain. Why does a person die quickly, though the blood is full of oxygen?}{
+Oxygen cannot take the electrons. & The last step is blocked.\\
+Cells make very little ATP. & The brain and heart need much of it.}
+\bx{A chemical lets \ce{H+} leak across the inner membrane. ATP falls, but the cell uses \emph{more} oxygen. Explain.}{
+Electrons still flow to oxygen. & The chain works fast, for there is no \ce{H+} pile-up against it.\\
+\ce{H+} goes around ATP synthase. & Little ATP is made.\\
+The energy comes out as heat. & Brown fat in newborns and hibernating animals does this to stay warm.}
+
+\skill{Compare and count}
+\bx{Compare chloroplasts and mitochondria.}{
+\begin{tabular}{@{}lll@{}}&\textbf{Chloroplast}&\textbf{Mitochondrion}\\energy from&light&food\\\ce{H+} pumped to&the sac&space between\\ATP made in&stroma&matrix\\\ce{O2}&given off&used\end{tabular} & The space between is the one between its two membranes. Both use an electron chain, an \ce{H+} gradient and ATP synthase.}
+\bx{About how much ATP does one glucose give, with and without oxygen?}{
+With oxygen: about 30 to 32 & $2+2+(26\text{ to }28)$. Older books say 36 to 38.\\
+Glycolysis alone: 2 & Oxygen gives about 15 times as much.}
+\bx{(Exam style) A culture of cells is given glucose with radioactive carbon. Soon the \ce{CO2} is radioactive. The water is not. Why?}{
+The carbon of glucose becomes \ce{CO2}. & In pyruvate oxidation and the Krebs cycle\\
+Water forms from oxygen gas and \ce{H+}. & It contains no carbon.}
+
+\world{Everest, Nepal}{mountain}{Suppose a climber's body uses 3.0 liters of \ce{O2} a minute at the start of a hard climb. For every 1 liter of \ce{O2}, the body releases about 5 Calories from food. How many Calories in 20 minutes?}{$3.0\times5=15$ Calories a minute. \ $15\times20=300$ Calories.}
+\storynote{Hans Krebs left Germany for England in 1933. In 1937 he worked out the cycle that bears his name. He shared the Nobel Prize in 1953 with Fritz Lipmann.}{Doctors measure the oxygen a runner uses to learn how fit the heart and muscles are.}
+
+\begin{practice}
+\pr{Where in the cell does glycolysis take place?}{in the cytosol}
+\pr{Where does the Krebs cycle take place?}{in the matrix of the mitochondrion}
+\pr{How many pyruvate come from one glucose?}{2}
+\pr{What is the net ATP from glycolysis for one glucose?}{2}
+\pr{What is the final electron acceptor?}{oxygen}
+\pr{What does oxygen become at the end of the chain?}{water}
+\pr{How many \ce{CO2} come from one glucose in all?}{6}
+\pr{Name two carriers that bring electrons to the chain.}{NADH and \ce{FADH2}}
+\pr{Which enzyme makes ATP as \ce{H+} flows through it?}{ATP synthase}
+\pr{In respiration, is glucose oxidized or reduced?}{oxidized}
+\pr{How many turns of the Krebs cycle follow one glucose?}{2}
+\pr{How many net ATP does glycolysis make from 5 glucose?}{10}
+\pr{Most of the ATP in aerobic respiration is made by \opts{glycolysis}{the Krebs cycle}{pyruvate oxidation}{\ce{H+} flowing through ATP synthase}}{D}
+\pr{In the mitochondrion, \ce{H+} is most concentrated \opts{in the matrix}{in the cytosol}{between the two membranes}{in the nucleus}}{C}
+\pr{Which stage does not need a mitochondrion? \opts{the Krebs cycle}{glycolysis}{pyruvate oxidation}{electron transport}}{B}
+\pr{The \ce{CO2} you breathe out comes from \opts{pyruvate oxidation and the Krebs cycle}{glycolysis}{the oxygen you breathed in}{ATP synthase}}{A}
+\pr{A poison stops NADH from giving up its electrons. Which happens first? \opts{glucose is made}{more water forms}{\ce{H+} pumping falls}{more \ce{O2} is used}}{C}
+\pr{Both chloroplasts and mitochondria \opts{split water with light}{give off \ce{O2}}{take in \ce{CO2}}{use an \ce{H+} gradient to make ATP}}{D}
+\pr{A newborn animal's brown fat makes heat because its mitochondria \opts{have no membrane}{let \ce{H+} pass without making ATP}{carry out photosynthesis}{use no oxygen}}{B}
+\pr{A muscle cell has more mitochondria than a skin cell because it \opts{uses more ATP}{has more DNA}{needs less oxygen}{makes more chlorophyll}}{A}
+\pr{Without oxygen the Krebs cycle stops because the cell runs short of \opts{\ce{CO2}}{glucose}{\ce{NAD+}}{NADH}}{C}
+\pr{\ce{H+} is pumped, but ATP synthase is blocked. The \ce{H+} difference across the inner membrane will \opts{grow larger}{turn into glucose}{reverse}{disappear at once}}{A}
+\end{practice}

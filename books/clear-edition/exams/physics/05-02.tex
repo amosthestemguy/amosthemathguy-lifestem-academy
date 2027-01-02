@@ -1,0 +1,84 @@
+\input{exams/physics/phys}
+\topic{5.2}{Torque}
+
+\begin{definitions}
+\defn{Torque ($\tau$)}{How strongly a force turns an object about an axis, in N$\cdot$m.}{}
+\defn{Axis (pivot)}{The line or point about which an object turns.}{}
+\defn{Lever arm ($r_\perp$)}{The shortest distance from the axis to the line along which the force acts.}{}
+\end{definitions}
+
+\key{$$\tau=rF\sin\theta=r_\perp F$$ $r$ is the distance from the axis to the place where the force acts. $\theta$ is the angle between $r$ and $F$. Turning counterclockwise is positive; clockwise is negative.}
+\gten
+
+\skill{One force}
+\phf[.34]{A person pushes with 40\ensuremath{\,\mathrm{N}} at the end of a 0.25\ensuremath{\,\mathrm{m}} wrench, at a right angle to it. Find the torque.}{
+\leavevmode\phl{Known} & $\displaystyle r=0.25\ensuremath{\,\mathrm{m}},\ F=40\ensuremath{\,\mathrm{N}},\ \theta=90^\circ$ & Measure $r$ from the nut. \\
+\leavevmode\phl{Law} & $\displaystyle \tau=rF\sin\theta$ & $\sin90^\circ=1$: a right angle gives the most turning. \\
+\leavevmode\phl{Numbers} & $\displaystyle \tau=(0.25)(40)(1)=10\ensuremath{\,\mathrm{N{\cdot}m}}$ &  \\
+\leavevmode\phl{Check} & half the wrench, 5 N$\cdot$m & A longer wrench turns more easily.}{\begin{tikzpicture}[scale=.95]\draw[bk](-.1,-.13)rectangle(3,.13);\draw[bk,fill=white](0,0)circle(.3);\fill(0,0)circle(1.4pt);\draw[far](2.9,.9)--(2.9,.13);\node[above,font=\scriptsize]at(2.9,.9){40 N};\draw[dm](0,-.5)--node[below]{\scriptsize $r=0.25$ m}(2.9,-.5);\end{tikzpicture}}
+\phf[.34]{The same 40\ensuremath{\,\mathrm{N}} push now makes a $30^\circ$ angle with the wrench. Find the torque.}{
+\leavevmode\phl{Known} & $\displaystyle \theta=30^\circ$ & The angle between $r$ and $F$ \\
+\leavevmode\phl{Law} & $\displaystyle \tau=rF\sin\theta$ & Only the part of $F$ across the wrench turns it. \\
+\leavevmode\phl{Numbers} & $\displaystyle \tau=(0.25)(40)(0.50)=5.0\ensuremath{\,\mathrm{N{\cdot}m}}$ & Half as much \\
+\leavevmode\phl{Check} & $\theta=0^\circ$ gives $\tau=0$ & A push along the wrench, toward the nut, does not turn it.}{\begin{tikzpicture}[scale=.95]\draw[bk](-.1,-.13)rectangle(3,.13);\draw[bk,fill=white](0,0)circle(.3);\fill(0,0)circle(1.4pt);\draw[far](4.06,.67)--(2.9,0);\node[above,font=\scriptsize]at(3.7,.7){40 N};\draw[dsh](2.9,0)--(4.2,0);\draw(3.6,0)arc(0:30:.7);\node[font=\scriptsize]at(4.0,.2){$30^\circ$};\end{tikzpicture}}
+\phx{Use the lever arm to find the same torque.}{
+\leavevmode\phl{Law} & $\displaystyle r_\perp=r\sin\theta$ & Draw the line of the force. Drop a right angle to it from the axis. \\
+\leavevmode\phl{Numbers} & $\displaystyle r_\perp=(0.25)(0.50)=0.125\ensuremath{\,\mathrm{m}}$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle \tau=(0.125)(40)=5.0\ensuremath{\,\mathrm{N{\cdot}m}}$ & The two ways always agree.}
+\bx{Where should you push to open a heavy door?}{
+Far from the hinge, at a right angle & Largest $r$ and $\sin90^\circ=1$ \\
+A push on the hinge does nothing. & $r=0$, so $\tau=0$ for any force.}
+
+\skill{Add torques}
+\phf[.34]{Forces act on a rod with its axis at the left end: 10\ensuremath{\,\mathrm{N}} up at 0.60\ensuremath{\,\mathrm{m}} and 15\ensuremath{\,\mathrm{N}} down at 0.20\ensuremath{\,\mathrm{m}}. Find the net torque.}{
+\leavevmode\phl{Known} & up on the right: $+$ & Picture which way each one would turn the rod. \\
+\leavevmode\phl{Known} & down on the right: $-$ & Up here turns it counterclockwise. Down turns it clockwise. \\
+\leavevmode\phl{Law} & $\displaystyle \sum\tau=r_1F_1-r_2F_2$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle \sum\tau=(0.60)(10)-(0.20)(15)$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle \sum\tau=6.0-3.0=+3.0\ensuremath{\,\mathrm{N{\cdot}m}}$ & Counterclockwise \\
+\leavevmode\phl{Check} & $\displaystyle 15>10$ & The larger force does not win. It acts closer to the axis.}{\begin{tikzpicture}[scale=.95]\draw[bk](0,-.07)rectangle(3.6,.07);\fill[navy](0,0)circle(.1);\draw[far](3.3,.07)--(3.3,.95)node[right]{\scriptsize 10 N};\draw[far](1.1,-.07)--(1.1,-1.2)node[right]{\scriptsize 15 N};\draw[dm](0,.35)--node[above]{\scriptsize 0.60 m}(3.25,.35);\draw[dm](0,-.45)--node[below]{\scriptsize 0.20 m}(1.05,-.45);\end{tikzpicture}}
+\phx{A 30\ensuremath{\,\mathrm{kg}} child sits 2.0\ensuremath{\,\mathrm{m}} left of the axis of a seesaw. A 40\ensuremath{\,\mathrm{kg}} child sits 1.0\ensuremath{\,\mathrm{m}} right of it. Find the net torque.}{
+\leavevmode\phl{Numbers} & $\displaystyle \tau_{\text{left}}=+(2.0)(300)=+600\ensuremath{\,\mathrm{N{\cdot}m}}$ & Down on the left turns it counterclockwise. \\
+\leavevmode\phl{Numbers} & $\displaystyle \tau_{\text{right}}=-(1.0)(400)=-400\ensuremath{\,\mathrm{N{\cdot}m}}$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle \sum\tau=+200\ensuremath{\,\mathrm{N{\cdot}m}}$ & The left side goes down.}
+\phx{A 2.0\ensuremath{\,\mathrm{m}} even rod of mass 3.0\ensuremath{\,\mathrm{kg}} is held at one end, level. Find the torque of its weight about that end.}{
+\leavevmode\phl{Known} & $\displaystyle r=1.0\ensuremath{\,\mathrm{m}}$ & The weight acts at the center of mass: the middle. \\
+\leavevmode\phl{Numbers} & $\displaystyle \tau=(1.0)(30)=30\ensuremath{\,\mathrm{N{\cdot}m}}$ & }
+\phx{A 0.80\ensuremath{\,\mathrm{m}} pendulum with a 0.50\ensuremath{\,\mathrm{kg}} ball hangs at $25^\circ$ from the vertical. Find the torque of gravity about the top.}{
+\leavevmode\phl{Law} & $\displaystyle \tau=rF\sin\theta$ & $\theta=25^\circ$ is the angle between the string and the weight. \\
+\leavevmode\phl{Numbers} & $\displaystyle \tau=(0.80)(5.0)\sin25^\circ=1.7\ensuremath{\,\mathrm{N{\cdot}m}}$ & It turns the ball back toward the lowest point.}
+
+\skill{Ideas}
+\bx{A force passes straight through the axis. Which way can it turn the object?}{
+It cannot turn it. & The lever arm is 0.}
+\bfig[.36]{(Exam style) Two equal and opposite forces act on the two ends of a rod. The net force is zero. Can the rod start to turn?}{
+Yes. & Zero net force does not mean zero net torque. \\
+Both forces turn it the same way. & The center of mass stays at rest while the rod spins.}{\begin{tikzpicture}[scale=.95]\draw[bk](-1.5,-.07)rectangle(1.5,.07);\fill[orange](0,0)circle(.07);\draw[far](1.4,.07)--(1.4,.85)node[right]{\scriptsize $F$};\draw[far](-1.4,-.07)--(-1.4,-.85)node[left]{\scriptsize $F$};\draw[-Stealth,side](.35,.3)arc(40:140:.45);\end{tikzpicture}}
+
+\world{A garage in Germany}{wrench}{A wheel nut must be tightened to 120 N$\cdot$m. The wrench is 0.40 m long. What force is needed at its end, at a right angle? What if the hand slips to the middle of the wrench?}{$F=\frac{120}{0.40}=300$ N. At 0.20 m the force must be 600 N, twice as large.}
+\storynote{Archimedes proved the rule of the lever about 250 BC. A later writer says he claimed that with a place to stand he could move the Earth.}{Doctors use the same idea to find the pull of muscles, which attach close to a joint and must pull very hard.}
+
+\begin{practice}
+\pr{A 50 N force acts at a right angle, 0.30 m from the axis. Find $\tau$.}{15 N$\cdot$m}
+\pr{A torque of 24 N$\cdot$m comes from a 60 N force at a right angle. Find $r$.}{0.40 m}
+\pr{A 20 N force acts 0.50 m from the axis at $60^\circ$ to $r$. Find $\tau$.}{8.7 N$\cdot$m}
+\pr{Find the lever arm in problem 3.}{0.43 m}
+\pr{A door is 0.90 m wide. You push at a right angle with 30 N at the edge. Find $\tau$.}{27 N$\cdot$m}
+\pr{You push the same door 0.30 m from the hinge. What force gives the same torque?}{90 N}
+\pr{A 4.0 kg sign hangs from the end of a level 0.50 m pole. Find the torque of the sign about the wall.}{20 N$\cdot$m}
+\pr{The pole in problem 7 has mass 2.0 kg. Find the torque of the pole's weight about the wall.}{5.0 N$\cdot$m}
+\pr{Torques of $+12$, $-7$ and $-9$ N$\cdot$m act on a wheel. Find the net torque and the direction.}{$-4$ N$\cdot$m, clockwise}
+\pr{A 25 kg child sits 1.6 m from the axis of a seesaw. Find the size of the torque.}{400 N$\cdot$m}
+\pr{Where must a 40 kg child sit to balance the child in problem 10?}{1.0 m from the axis, on the other side}
+\pr{A string pulls with 6.0 N on the rim of a pulley of radius 0.050 m. Find the torque.}{0.30 N$\cdot$m}
+\pr{Two strings pull the same pulley (radius 0.050 m) opposite ways with 6.0 N and 10 N. Find the net torque.}{0.20 N$\cdot$m, the way of the 10 N string}
+\pr{Why is a door handle placed far from the hinges?}{A large $r$ gives a large torque for a small force.}
+\pr{A force $F$ acts at the end of a rod of length $L$ and gives a torque $\tau$. The same force at the same angle at $\frac L2$ gives \opts{$\frac\tau4$}{$\frac\tau2$}{$\tau$}{$2\tau$}}{B}
+\pr{For which angle between $r$ and $F$ is the torque greatest? \opts{$0^\circ$}{$45^\circ$}{$90^\circ$}{$180^\circ$}}{C}
+\pr{A bolt will not turn. Which change does \emph{not} help? \opts{push toward the bolt, along the wrench}{push harder}{use a longer wrench}{push at a right angle}}{A}
+\pr{The unit N$\cdot$m of torque is not called a joule because \opts{torque is measured in newtons}{torque has no direction}{torque is not energy}{a joule is larger}}{C}
+\pr{A meter stick turns about its 50 cm mark. A 2 N weight hangs at 20 cm. Where must a 3 N weight hang to give zero net torque? \opts{30 cm}{60 cm}{70 cm}{80 cm}}{C. $2(30)=3(20)$}
+\pr{A 10 N force acts on a wheel along a line that passes 0.20 m from the axis. The torque is \opts{0.020 N$\cdot$m}{2.0 N$\cdot$m}{10 N$\cdot$m}{50 N$\cdot$m}}{B. This distance is the lever arm.}
+\pr{A pendulum swings. The torque of gravity about the top is zero when the string is \opts{at $45^\circ$}{at its largest angle}{level}{vertical}}{D}
+\pr{A net torque acts on a wheel but the net force on it is zero. The wheel \opts{moves along a line and does not turn}{turns at a steady rate}{does not change in any way}{changes its rate of turning, and its center does not accelerate}}{D}
+\end{practice}

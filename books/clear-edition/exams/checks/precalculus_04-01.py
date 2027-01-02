@@ -1,0 +1,4 @@
+# Answers of exams/precalculus/04-01.tex, computed from the problems. Idea answers (words, pictures, reading) were solved again by hand.
+from pc import *
+eq(R(18,2),9);h_=-15*cos(pi*t/4)+17;assert h_.subs(t,0)==2 and h_.subs(t,4)==32;near(h_.subs(t,3).evalf(),27.6,.06);near(h_.subs(t,R(8,3)),24.5);D=4*cos(pi/6*(t-3))+5;assert [D.subs(t,v) for v in(3,9,15,21)]==[9,1,9,1];eq(expand_trig(D-(4*sin(pi*t/6)+5)),0)
+near(3*math.cos(2*math.pi/365*(-93))+12.2,12.1,.06);h_=-10*cos(pi*t/20)+12;assert h_.subs(t,10)==12 and h_.subs(t,0)==2;D=3*cos(pi/6*(t-2))+5;assert D.subs(t,2)==8 and D.subs(t,8)==2;assert (-3*cos(2*t)+4).subs(t,0)==1 and (4*cos(pi*t/3)+6).subs(t,3)==2 and (5*sin(pi*t/2)).subs(t,1)==5;eq(2*pi/(pi/12),24);eq(2*pi/(pi/15),30);eq(R(60,90),R(2,3));eq(4*pi/(2*pi),2);assert (8*sin(pi*t/12)+70).subs(t,6)==78

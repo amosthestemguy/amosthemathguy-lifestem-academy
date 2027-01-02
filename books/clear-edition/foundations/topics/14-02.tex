@@ -1,0 +1,95 @@
+\topic{14.2}{Bar Charts and Two-Way Tables}
+\pgfplotsset{bars/.style={ybar,axis lines=left,axis line style={navy},ymajorgrids,grid style={rulec},ymin=0,xtick=data,tick label style={font=\scriptsize},label style={font=\scriptsize},xticklabel style={font=\scriptsize},x tick style={draw=none}}}
+
+\begin{definitions}
+\defn{Bar chart}{A chart that shows each frequency as the height of a bar. All the bars have the same width, with gaps between them.}{}
+\defn{Block diagram}{A chart with one block for each item, stacked in columns.}{}
+\defn{Two-way table}{A table that sorts data by two things at once, such as girls or boys, and walk or bus.}{}
+\end{definitions}
+
+\key{Read the \textbf{scale} first: find what one step is worth. Then look straight across from the top of the bar to the scale.\\
+``How many more'' and ``how many fewer'' mean subtract. ``Altogether'' means add.}
+
+\skill{Reading a bar chart}
+\begin{center}\begin{tikzpicture}\begin{axis}[bars,bar width=24pt,width=9cm,height=5.4cm,ymax=13.5,ytick={0,2,...,12},symbolic x coords={Rice,Yam,Beans,Garri},enlarge x limits=.2,ylabel={Number of students},title={\small Favorite food of a class}]\addplot[fill=side,draw=navy]coordinates{(Rice,12)(Yam,8)(Beans,6)(Garri,10)};\end{axis}\end{tikzpicture}\end{center}
+\ex{How many students chose yam?}{
+8\text{ students} & Each step is 2. The top of the Yam bar is level with 8.}
+\ex{How many students are in the class?}{
+12+8+6+10=36 & Add all the bars.\\
+36\text{ students} & Every student is in one bar.}
+\ex{How many more students chose rice than beans?}{
+12-6=6\text{ students} & ``How many more'' means subtract.}
+\ex{What fraction of the class chose garri?}{
+\rule{0pt}{20pt}\frac{10}{36}=\frac{5}{18} & Garri over the total. Simplify.}
+\ex{On another chart the scale is marked 40, 50, 60. A bar ends halfway between 40 and 50. What does it show?}{
+\rule{0pt}{20pt}\frac{40+50}{2}=45 & Halfway between the two marks}
+
+\skill{Drawing bar charts and block diagrams}
+\exfig{A shop sold these loaves: Mon 15, Tue 20, Wed 10, Thu 25, Fri 30. Draw a bar chart. Use 1 cm for 5 loaves.}{
+\text{Mon: }15\div 5=3\text{ cm} & Loaves divided by 5\\
+\text{Tue: }20\div 5=4\text{ cm} & 20 loaves\\
+\text{Wed: }10\div 5=2\text{ cm} & 10 loaves\\
+\text{Thu: }25\div 5=5\text{ cm} & 25 loaves\\
+\text{Fri: }30\div 5=6\text{ cm} & Equal widths, equal gaps}{
+\begin{tikzpicture}[x=1cm,y=1cm]\foreach \y/\l in{0/0,1/5,2/10,3/15,4/20,5/25,6/30}{\draw[rulec](0,\y)--(4.7,\y);\node[left,font=\scriptsize]at(0,\y){\l};}
+\foreach \x/\h/\d in{.2/3/Mon,1.1/4/Tue,2/2/Wed,2.9/5/Thu,3.8/6/Fri}{\draw[fill=side,draw=navy](\x,0)rectangle+(.65,\h);\node[below,font=\scriptsize]at(\x+.325,0){\d};}
+\draw[navy](0,6.2)--(0,0)--(4.7,0);\node[rotate=90,font=\scriptsize]at(-.75,3){Loaves sold};\end{tikzpicture}}
+\ex{The scale is 1 cm for 10 eggs. How tall is the bar for 45 eggs?}{
+45\div 10=4.5\text{ cm} & Eggs divided by 10}
+\exfig{How many more blue blocks than green? How many blocks altogether?}{
+6-3=3\text{ more} & Blue 6, green 3\\
+4+6+3=13\text{ blocks} & Add the columns.}{
+\begin{tikzpicture}[x=.95cm,y=.36cm]\foreach \x/\n/\c in{0/4/c4,1.4/6/c2,2.8/3/c11}\foreach \i in{1,...,\n}\draw[fill=\c!65,draw=\c](\x,\i-1)rectangle+(.8,1);
+\draw[navy](-.3,0)--(3.9,0);\foreach \x/\l in{.4/Red,1.8/Blue,3.2/Green}\node[below,font=\scriptsize]at(\x,0){\l};\end{tikzpicture}}
+
+\skill{Two-way tables}
+\key{Add \textbf{across} a row for the row total. Add \textbf{down} a column for the column total. The last corner is everyone, and it comes out the same both ways.}
+\ex{How many students walk? How many are girls? How many are there altogether?\par\smallskip{\centering\renewcommand{\arraystretch}{1.2}\begin{tabular}{|l|c|c|c|}\hline\rowcolor{tint}&\textbf{Boys}&\textbf{Girls}&\textbf{Total}\\\hline Walk&8&6&\\\hline Bus&5&7&\\\hline\textbf{Total}&&&\\\hline\end{tabular}\par}}{
+8+6=14\text{ walk} & Across the Walk row\\
+6+7=13\text{ girls} & Down the Girls column\\
+8+6+5+7=26\text{ students} & Everyone}
+\ex{Find the missing numbers $a$, $b$ and $c$.\par\smallskip{\centering\renewcommand{\arraystretch}{1.2}\begin{tabular}{|l|c|c|c|}\hline\rowcolor{tint}&\textbf{Boys}&\textbf{Girls}&\textbf{Total}\\\hline Walk&12&$a$&21\\\hline Bus&$b$&10&$c$\\\hline\textbf{Total}&20&19&39\\\hline\end{tabular}\par}}{
+a=21-12=9 & Walk row: total minus boys\\
+b=20-12=8 & Boys column: total minus walkers\\
+c=39-21=18 & Total column\\
+8+10=18 & Check with the Bus row.}
+\ex{Use the table in Example 10. What percent of the boys walk?}{
+\rule{0pt}{20pt}\frac{12}{20}=\frac{60}{100}=60\% & 12 of the 20 boys. Use the Boys column only.}
+
+\skill{The same data in a pie chart}
+\exfig{How 40 students come to school: bus 20, walk 10, car 6, bicycle 4. Find each angle for a pie chart.}{
+\text{Bus: }\tfrac{20}{40}\times 360\degree=180\degree & Fraction of the total, times $360\degree$\\
+\text{Walk: }\tfrac{10}{40}\times 360\degree=90\degree & 10 students out of 40\\
+\text{Car: }\tfrac{6}{40}\times 360\degree=54\degree & 6 students out of 40\\
+\text{Bicycle: }\tfrac{4}{40}\times 360\degree=36\degree & The sum is $360\degree$.}{
+\begin{tikzpicture}[font=\scriptsize]\foreach \a/\b/\c/\l/\m in{0/180/c2/Bus/90,180/270/c11/Walk/225,270/324/c7/Car/297,324/360/c4/Bicycle/342}{\draw[fill=\c!35,draw=white,line width=1pt](0,0)--(\a:1.75)arc(\a:\b:1.75)--cycle;}
+\node at(90:.95){Bus};\node at(225:1.05){Walk};\node at(297:1.2){Car};\node[right]at(342:1.78){Bicycle};\end{tikzpicture}}
+
+\words{bar chart = bar graph.}
+
+\world{Manila, Philippines}{syringe}{A health worker vaccinates 200 children in two days. On Saturday 65 boys and 50 girls come. On Sunday 48 boys come. Make a two-way table. How many girls come on Sunday? How many girls come altogether?}{Saturday: $65+50=115$. Sunday: $200-115=85$. Girls on Sunday: $85-48=37$. Girls altogether: $50+37=87$.}
+\storynote{In 1786 William Playfair of Scotland printed the first bar chart in a book. It showed how much Scotland traded with other countries. He wrote that five minutes with his charts could teach as much as whole days with a table of numbers.}{Newspapers, weather reports, sports programs and hospitals all show data with bars.}
+
+\begin{practice}
+{\small\sffamily\color{side}Use this chart for Problems 1 to 5.\par}
+\begin{center}\begin{tikzpicture}\begin{axis}[bars,bar width=13pt,width=7.8cm,height=4.9cm,ymax=17,ytick={0,5,10,15},minor y tick num=4,yminorgrids,minor grid style={rulec!45},symbolic x coords={Apr,May,Jun,Jul},enlarge x limits=.2,title={\scriptsize Rainy days in one year}]\addplot[fill=side,draw=navy]coordinates{(Apr,8)(May,12)(Jun,15)(Jul,13)};\end{axis}\end{tikzpicture}\end{center}
+\pr{How many rainy days were in May?}{12}
+\pr{Which month had the most rainy days?}{June}
+\pr{How many more rainy days were in June than in April?}{7}
+\pr{How many rainy days were in the four months?}{48}
+\pr{What fraction of the rainy days were in April?}{$\frac16$}
+\pr{A bar chart has a scale of 1 cm for 5 loaves. How tall is the bar for 35 loaves?}{7 cm}
+\pr{Each small step on a scale is 2 students. A bar is 7 small steps tall. What does it show?}{14 students}
+\pr{The columns of a block diagram are 5, 2 and 7 blocks high. How many blocks are there?}{14}
+\pr{A frequency table has a total of 50. The frequencies are 12, 9, $x$ and 15. Find $x$.}{14}
+\end{practice}
+\begin{center}\renewcommand{\arraystretch}{1.2}\begin{tabular}{|l|c|c|}\hline\rowcolor{tint}\textbf{Favorite fruit}&\textbf{Boys}&\textbf{Girls}\\\hline Mango&7&9\\\hline Orange&4&6\\\hline Banana&5&3\\\hline\end{tabular}\quad\small\sffamily\color{side} Use this table for Problems 10 to 13.\end{center}
+\begin{multicols}{2}\raggedcolumns
+\pr{How many students like oranges best?}{10}
+\pr{How many girls are there? How many students are there altogether?}{18 girls; 34 students}
+\pr{What fraction of the girls like mangoes best?}{$\frac12$}
+\pr{What percent of the boys like oranges best?}{25\%}
+\pr{April had 60 mm of rain. May had twice as much. June had 30 mm more than May. July had as much as April and May together. Find the total.}{510 mm}
+\pr{A clinic saw 35, 42, 28, 50 and 45 children from Monday to Friday. What percent of the week's children came on Thursday?}{25\%}
+\pr{In a pie chart of 60 students, what is the angle for the 15 who like soccer?}{$90\degree$}
+\end{multicols}

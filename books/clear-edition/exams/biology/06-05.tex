@@ -1,0 +1,90 @@
+\input{exams/biology/bio}
+\topic{6.5}{Gene Regulation}
+
+\begin{definitions}
+\defn{Structural gene}{A gene that codes for an enzyme or a protein that does the cell's work.}{}
+\defn{Regulatory gene}{A gene whose product controls other genes.}{}
+\defn{Operon}{In bacteria, a group of genes with one promoter and one switch.}{}
+\defn{Operator}{The switch: a piece of DNA where a repressor can sit.}{}
+\defn{Repressor}{A protein that blocks transcription.}{}
+\defn{Transcription factor}{A protein that binds DNA and helps to turn a gene on or off.}{}
+\end{definitions}
+
+\key{Every body cell has nearly the same DNA. Cells differ because they turn on different genes. A cell saves energy when it makes a protein only when the protein is needed.}
+
+\skill{The lac operon: off until needed}
+\bfig[.52]{\emph{E.\ coli} needs three enzymes to use lactose (milk sugar). There is no lactose. What happens?}{
+The regulatory gene makes a repressor. & It is always made.\\
+The repressor sits on the operator. & RNA polymerase cannot pass.\\
+No mRNA, no enzymes & Nothing is wasted.}{\begin{tikzpicture}[scale=.86]
+\foreach \a/\b/\c/\t in {0/.95/c3!30/$I$,1.25/2.35/c7!40/promoter,2.35/3.4/c4!30/operator,3.4/4.05/orange!30/$Z$,4.05/4.7/orange!30/$Y$,4.7/5.35/orange!30/$A$}{\draw[thick,navy,fill=\c](\a,0)rectangle(\b,.42);\node[font=\tiny] at ({(\a+\b)/2},.21){\t};}\draw[thick,navy](.95,.21)--(1.25,.21);
+\draw[thick,c4,fill=c4!55](2.4,.45)--(2.4,.95)arc(180:0:.37)--(3.14,.45)--cycle;\node[lb] at (2.8,1.65){repressor};\draw[thick,c3,fill=c3!25](1.55,.75)ellipse(.45 and .27);\node[font=\tiny] at (1.55,.75){RNA pol};\draw[thick,c4](2.1,.62)--(2.3,.92)(2.3,.62)--(2.1,.92);\draw[ar](.45,-.08)..controls(.5,-.8)and(2.0,-.9)..(2.55,-.12);\node[lb] at (4.25,-.3){structural genes};\node[lb] at (.35,.75){regulatory\\gene};\end{tikzpicture}}
+\bfig[.52]{Now lactose is added. What changes?}{
+A form of lactose (allolactose) binds the repressor. & The \emph{inducer}\\
+The repressor changes shape and falls off. & The switch is open.\\
+RNA polymerase makes mRNA. & Three enzymes are made. Lactose is used.\\
+Lactose runs out: off again & Negative feedback}{\begin{tikzpicture}[scale=.86]
+\foreach \a/\b/\c/\t in {0/.95/c3!30/$I$,1.25/2.35/c7!40/promoter,2.35/3.4/c4!30/operator,3.4/4.05/orange!30/$Z$,4.05/4.7/orange!30/$Y$,4.7/5.35/orange!30/$A$}{\draw[thick,navy,fill=\c](\a,0)rectangle(\b,.42);\node[font=\tiny] at ({(\a+\b)/2},.21){\t};}\draw[thick,navy](.95,.21)--(1.25,.21);
+\draw[thick,c4,fill=c4!55](.6,1.2)--(.6,1.6)arc(180:0:.37)--(1.34,1.2)--cycle;\fill[c6](.97,1.23)circle(.13);\node[lb] at (2.3,1.55){repressor off};\draw[thick,c3,fill=c3!25](3.55,.75)ellipse(.45 and .27);\node[font=\tiny] at (3.55,.75){RNA pol};\draw[ar](4.1,.75)--(4.9,.75);\draw[line width=1.8pt,orange](3.3,-.55)--(5.3,-.55);\node[lb] at (4.3,-.85){mRNA};\node[lb] at (.35,.95){lactose};\end{tikzpicture}}
+\bx{\emph{E.\ coli} prefers glucose. Both sugars are present. Is the lac operon fully on?}{
+No, only a little. & The repressor is off, but one more thing is missing.\\
+When glucose is low, cyclic AMP is high. & With the protein CAP it helps RNA polymerase attach.\\
+Fully on: lactose yes, glucose no & }
+
+\skill{The trp operon: on until there is enough}
+\bx{\emph{E.\ coli} makes the amino acid tryptophan with 5 enzymes. When is the operon off?}{
+Little tryptophan: on & The repressor alone does not fit the operator.\\
+Much tryptophan: off & Tryptophan binds the repressor. Now it fits and blocks.}
+\bx{Compare the two operons.}{
+\begin{tabular}{@{}lll@{}}&\textbf{lac}&\textbf{trp}\\kind&inducible&repressible\\usual state&off&on\\the small molecule&turns it on&turns it off\\job&breaks down&builds\end{tabular} & Both use a repressor, so both are \emph{negative control}.}
+\bx{A mutant has a broken regulatory gene $I$, so there is no repressor. Describe the lac enzymes.}{
+Made all the time, with or without lactose & Nothing can block the operator. This is called \emph{constitutive}.\\
+Energy is wasted. & }
+
+\skill{Eukaryotes: many controls}
+\bx{List the places where a eukaryotic cell can control a gene.}{
+1. How tightly DNA is wound & Acetyl groups on histones loosen it: on. Methyl groups on DNA: off.\\
+2. Starting transcription & Transcription factors bind enhancers and the promoter.\\
+3. Splicing & Different exons\\
+4. The life of the mRNA & Small RNAs (microRNA) can destroy or block it.\\
+5. The protein itself & A phosphate, or quick breakdown}
+\bx{A liver cell and an eye cell have the same gene for albumin. Only the liver makes it. Why?}{
+Only the liver has the right transcription factors. & They bind the enhancer of the albumin gene.\\
+Same DNA, different proteins & This is how cells specialize (differentiate).}
+\bx{In an early embryo, one end of the egg holds more of a certain mRNA. After it divides, the cells differ. Why?}{
+Different cells get different amounts. & These molecules are \emph{cytoplasmic determinants}.\\
+They turn on different genes. & Signals from neighbor cells do this too. It is called \emph{induction}.}
+\bx{Mice with the same genes can have yellow or brown coats. More methyl groups on one gene go with brown. What is this kind of change called?}{
+Epigenetic & The base order is the same. Only the marks on the DNA are different.\\
+Some marks are passed on when cells divide. & }
+\bx{(Exam style) A table shows lac mRNA in \emph{E.\ coli}.
+\dt{\begin{tabular}{@{}lcc@{}}\toprule sugars in the dish&normal&mutant\\\midrule glucose only&1&1\\lactose only&100&1\\both&5&1\\\bottomrule\end{tabular}}The mutant's repressor cannot bind allolactose. Explain the mutant.}{
+The repressor never leaves the operator. & The inducer cannot change its shape.\\
+Always off, even with lactose & 1 in every row}
+
+\world{Costa Rica}{potted-plant}{Honeybee queens and workers have the same genes. A larva fed only royal jelly becomes a queen. How can food do this?}{Food changes which genes are turned on, partly by changing methyl marks on DNA. The genes are the same, but different ones are used.}
+\storynote{In 1961 Fran\c{c}ois Jacob and Jacques Monod of France published the idea of the operon, from their work on lactose in \emph{E.\ coli}. They shared the Nobel Prize in 1965 with Andr\'e Lwoff.}{Factories use the lac switch to make bacteria produce a medicine only after they have grown.}
+
+\begin{practice}
+\pr{What do we call a group of bacterial genes with one promoter?}{an operon}
+\pr{Where does a repressor bind?}{the operator}
+\pr{Is the lac operon usually on or off when there is no lactose?}{off}
+\pr{Is the trp operon usually on or off when there is little tryptophan?}{on}
+\pr{Which molecule removes the lac repressor?}{allolactose (from lactose)}
+\pr{Is the lac operon inducible or repressible?}{inducible}
+\pr{Do methyl groups on DNA usually turn genes on or off?}{off}
+\pr{Do acetyl groups on histones usually turn genes on or off?}{on}
+\pr{What do we call the way cells become different kinds of cells?}{differentiation}
+\pr{Name the proteins that bind DNA to start transcription in eukaryotes.}{transcription factors}
+\pr{A gene codes for a repressor. Is it structural or regulatory?}{regulatory}
+\pr{What can a microRNA do to an mRNA?}{block it or cause its breakdown}
+\pr{The lac operon is most active when \opts{lactose is present and glucose is absent}{both sugars are absent}{both sugars are present}{glucose is present and lactose is absent}}{A}
+\pr{The operator of the lac operon is deleted. The enzymes will be made \opts{only without any sugar}{never}{even without lactose}{only with tryptophan}}{C. The repressor has no place to sit.}
+\pr{Why do nerve cells and muscle cells of one person differ? \opts{They have different numbers of chromosomes.}{They use different genes.}{They have different genetic codes.}{They have different genes.}}{B}
+\pr{Tightly wound DNA is usually \opts{found only in bacteria}{transcribed quickly}{being replicated only}{not transcribed}}{D}
+\pr{In the trp operon, tryptophan acts by \opts{taking the repressor off}{helping the repressor bind the operator}{breaking down RNA polymerase}{joining the promoter}}{B}
+\pr{An enhancer is \opts{an enzyme that cuts RNA}{a stop codon}{a kind of ribosome}{DNA that raises transcription when proteins bind it}}{D}
+\pr{A bacterium saves energy with an operon because it \opts{never makes enzymes}{makes DNA without ATP}{makes the enzymes only when they are useful}{joins all its proteins}}{C}
+\pr{A change that can be passed to new cells but does not alter the base order is \opts{epigenetic}{a translocation}{a substitution}{a frameshift}}{A}
+\pr{A transcription factor that turns on muscle genes is put into a skin cell. The cell may \opts{gain new chromosomes}{change its genetic code}{begin to make muscle proteins}{lose its nucleus}}{C}
+\end{practice}

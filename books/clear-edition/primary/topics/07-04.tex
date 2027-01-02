@@ -1,0 +1,75 @@
+\topic{7.4}{Estimating, Percents over 100\% and Repeated Changes}
+% picture helpers for this part of the book
+\providecommand{\fl}{\lineskiplimit=2pt\lineskip=4pt\relax}
+
+\cpa{Lay 10 beans in a row. That is 100\%. Under it lay the same 10 beans and half as many again. How many are in the second row?}{\begin{tikzpicture}[x=.33cm,font=\footnotesize]\foreach \i in {0,...,9}{\fill[sky,draw=navy,thin] (\i,0) circle (.14cm);\fill[sky,draw=navy,thin] (\i,-.75) circle (.14cm);}\foreach \i in {10,...,14}\fill[leaf,draw=navy,thin] (\i,-.75) circle (.14cm);\node[anchor=west] at (10.2,0) {100\%};\node at (7,-1.15) {150\%};\end{tikzpicture}}{100\% of 10 is 10.\par\vspace{4pt}50\% of 10 is 5.\par\vspace{7pt}{\large 150\% of 10 is 15.}}
+
+\begin{definitions}
+\defn{Estimate}{Find a close answer quickly. Use friendly numbers: 10\%, 25\%, 50\%, 75\%.}{}
+\defn{Percent over 100\%}{More than the whole. 200\% is two times the whole.}{}
+\end{definitions}
+
+\key{When there are two changes, do the first one. Then take the second percent from the new amount.}
+
+\skill{Estimate the shaded part}
+\exfig{About what percent of the bar is shaded? Then find it exactly.}{
+\text{3 of 8 parts} & A little less than a half\\
+\text{about }40\% & This is the estimate.\\[6pt]
+\frac{3}{8}\times 100=37.5 & Exactly 37.5\%}{\begin{tikzpicture}[font=\footnotesize]\fill[sun] (0,0) rectangle (1.875,.55);\draw[navy,thick] (0,0) rectangle (5,.55);\foreach \i in {1,...,7}\draw[navy] (.625*\i,0)--(.625*\i,.55);\foreach \i/\t in {0/0,1.25/25,2.5/50,3.75/75,5/100}{\draw[navy] (\i,-.05)--(\i,-.18);\node[below] at (\i,-.15) {\t\%};}\end{tikzpicture}}
+\exfig{About what percent of the glass is full?}{
+\text{A bit over a half} & 50\% is a half. 75\% is three quarters.\\
+\text{about }60\% & The mark is between them, nearer to 50\%.}{\begin{tikzpicture}[font=\footnotesize]\fill[sky!70] (0,0) rectangle (1.2,1.2);\draw[navy,very thick] (0,2)--(0,0)--(1.2,0)--(1.2,2);\foreach \y/\t in {0/0,.5/25,1/50,1.5/75,2/100}\draw[navy] (1.28,\y)--(1.42,\y) node[right]{\t\%};\end{tikzpicture}}
+
+\skill{Estimate a percent of a quantity}
+\ex{Estimate 49\% of 302.}{
+50\%\text{ of }300=150 & 49\% is about a half. 302 is about 300.}
+\ex{Estimate 26\% of 81.}{
+25\%\text{ of }80=20 & 26\% is about a quarter. 81 is about 80.}
+\ex{Estimate 19\% of {\naira}412.}{
+20\%\text{ of }400=80 & About {\naira}80. (Exactly {\naira}78.28)}
+
+\skill{Percents over 100\%}
+\exfig{Find 150\% of 40.}{
+100\%\text{ of }40=40 & The whole\\
+50\%\text{ of }40=20 & Half as much again\\
+40+20=60 & 150\% of 40 is 60.}{\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,fill=sky!60] (0,0) rectangle (3.4,.6) node[midway]{40};\draw[navy,thick,fill=leaf!70] (3.4,0) rectangle (5.1,.6) node[midway]{20};\foreach \i/\t in {0/0,3.4/100,5.1/150}\node[below] at (\i,0) {\t\%};\end{tikzpicture}}
+\exfig{Find 125\% of {\naira}8,000.}{
+125\%=1.25 & Divide by 100.\\
+1.25\times 8{,}000=10{,}000 & {\naira}10,000. It is more than the whole.}{\begin{tikzpicture}[font=\footnotesize]\foreach \i in {0,...,3}\draw[navy,thick,fill=sky!60] (\i,0) rectangle ++(1,.6) node[midway]{2,000};\draw[navy,thick,fill=leaf!70] (4,0) rectangle ++(1,.6) node[midway]{2,000};\foreach \i/\t in {0/0,4/100,5/125}\node[below] at (\i,0) {\t\%};\end{tikzpicture}}
+\ex{Write 1.35 as a percent. Write 240\% as a decimal.}{
+1.35\times 100=135\% & More than 1 whole is more than 100\%.\\
+240\div 100=2.4 & Percent to decimal: divide by 100.}
+
+\skill{One change after another}
+\exfig{A price is \$100. It goes up by 10\%. Then it goes down by 10\%. Find the last price.}{
+100+10=110 & 10\% of 100 is 10.\\
+110-11=99 & 10\% of 110 is 11.\\
+\text{\$}99 & It does not go back to \$100.}{\begin{tikzpicture}[font=\footnotesize,y=.022cm]\foreach \x/\v/\k in {0/100/sky!60,1.7/110/leaf!70,3.4/99/sun!70}{\draw[navy,thick,fill=\k] (\x,0) rectangle ++(1.1,\v);\node at (\x+.55,\v/2) {\$\v};}\draw[navy,dashed] (-.2,100)--(4.7,100);\node[below] at (.55,0) {start};\node[below] at (2.25,0) {up 10\%};\node[below] at (3.95,0) {down 10\%};\end{tikzpicture}}
+\exfig{A price of {\naira}20,000 goes up by 10\%. Then it goes down by 20\%. Find the last price.}{
+20{,}000+2{,}000=22{,}000 & First change: 10\% is {\naira}2,000.\\
+22{,}000\div 5=4{,}400 & Second change: 20\% of the new price\\
+22{,}000-4{,}400=17{,}600 & {\naira}17,600}{\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,fill=sky!60] (0,0) rectangle (4.6,.55) node[midway]{20,000};\draw[navy,thick,fill=leaf!70] (0,-.75) rectangle (5.06,-.2) node[midway]{22,000};\draw[navy,thick,fill=sun!70] (0,-1.5) rectangle (4.048,-.95) node[midway]{17,600};\end{tikzpicture}}
+\ex{A village has 8,000 people. The number falls by 5\% each year. How many people are there after 2 years?}{
+8{,}000-400=7{,}600 & Year 1: 5\% of 8,000 is 400.\\
+7{,}600-380=7{,}220 & Year 2: 5\% of 7,600 is 380.}
+
+\sayit{First change first. Then use the new amount.}
+\world{Oslo, Norway}{bicycle}{A bicycle shop sells 60 bicycles in April. In May it sells 150\% of that number. In June it sells 20\% fewer than in May. How many bicycles does it sell in June?}{May: $60+30=90$. June: 20\% of 90 is 18, and $90-18=72$ bicycles.}
+\helper{Ask, ``10\% of what?'' at every step. Up 10\% and down 10\% feels like it should cancel. The bars show why it does not.}
+
+\begin{practice}
+\pr{\fl Estimate the percent shaded. Then find it exactly.\par\vspace{6pt}\fbar[5]{7}{8}}{About 90\%; 87.5\%}
+\pr{\fl Find 125\% of 40. The bar helps.\par\vspace{6pt}\begin{tikzpicture}[font=\footnotesize]\foreach \i in {0,...,3}\draw[navy,thick,fill=sky!60] (\i,0) rectangle ++(1,.55) node[midway]{10};\draw[navy,thick,fill=leaf!70] (4,0) rectangle ++(1,.55) node[midway]{10};\foreach \i/\t in {0/0,4/100,5/125}\node[below] at (\i,0) {\t\%};\end{tikzpicture}}{50}
+\pr{Estimate 11\% of {\naira}5,980.}{About {\naira}600}
+\pr{Estimate 24\% of 201.}{About 50}
+\pr{Estimate 52\% of 79.}{About 40}
+\pr{Find 200\% of 35.}{70}
+\pr{Find 150\% of 60.}{90}
+\pr{Write 1.8 as a percent.}{180\%}
+\pr{Write 120\% as a decimal.}{1.2}
+\pr{Last year a farm had 500 bags of maize. This year it has 120\% of that. How many bags is that?}{600 bags}
+\pr{{\naira}1,000 goes up by 50\%. Then it goes down by 50\%. Find the last amount.}{{\naira}750}
+\pr{A salary of {\naira}50,000 goes up by 10\%. Then it goes up by 10\% again. Find the new salary.}{{\naira}60,500}
+\pr{A price goes up by 25\%. Then it goes down by 20\%. Start with \$100. Is it back where it started?}{Yes: 100, 125, 100}
+\pr{A shop puts a price of {\naira}4,000 up by 20\%. In a sale it takes 20\% off. Is the sale price more or less than {\naira}4,000? By how much?}{Less, by {\naira}160 ({\naira}3,840)}
+\end{practice}

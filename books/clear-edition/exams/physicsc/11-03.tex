@@ -1,0 +1,89 @@
+\input{exams/physicsc/pc}
+\topic{11.3}{Simple Circuits and Electric Power}
+
+\begin{definitions}
+\defn{Circuit}{A closed path for charge, with at least one source such as a battery.}{}
+\defn{Emf}{$\emf$, the energy that a source gives to each coulomb, in volts.}{}
+\defn{Electric power}{$P=\dfrac{dU}{dt}=I\Delta V$, the energy changed each second.}{}
+\end{definitions}
+
+\key{$P=IV$ is true for every part. For a resistor also $P=I^2R=\dfrac{V^2}{R}$. Same current: use $I^2R$. Same voltage: use $\dfrac{V^2}{R}$. Energy is $\displaystyle\int P\,dt$.}
+
+\skill{One battery, one resistor}
+\fx{A 9.0~V battery is joined to a 30~$\Omega$ resistor. Find the current, the power, and the energy in 5.0 minutes.}{
+I=\frac{\emf}{R} & \dr One closed path. \lw Ohm\\
+=0.30\un{A} & \nm\\
+P=IV=2.7\un{W} & \lw\\
+U=Pt=2.7(300)=810\un{J} & It becomes heat.\\
+R\to\infty:\ I=0 & \ck An open switch}{\begin{circuitikz}[scale=.8,transform shape]\draw(0,0)to[battery1,invert,l=9.0 V](0,2.3)to[short,i=$I$](2.7,2.3)to[R,l=30 $\Omega$](2.7,0)to[short](0,0);\end{circuitikz}}
+%! 0.30 ~ .3; 2.7 ~ 2.7; 810 ~ 810
+\fx{Draw $V$ around this circuit. Start at the negative side of the battery.}{
+\text{battery: up by }\emf & \dr Walk along the current.\\
+\text{wire: no change} & Its resistance is about 0.\\
+\text{resistor: down by }IR & \\
+\text{back at the start: }0 & \ck The same point has the same $V$.}{\begin{tikzpicture}[scale=.85]\draw[ld,-Stealth](0,0)--(4,0);\draw[ld,-Stealth](0,0)--(0,2.2);\node[lb] at (-.25,2.1){$V$};\draw[navy,thick](0,0)--(.3,0)--(.8,1.6)--(1.9,1.6)--(2.8,0)--(3.7,0);\node[lb] at (.4,-.25){battery};\node[lb] at (1.4,1.85){wire};\node[lb] at (2.3,-.25){resistor};\end{tikzpicture}}
+\ex{A lamp is marked 60~W, 120~V. Find its working current and resistance.}{
+I=\frac PV=0.50\un{A} & \lw\\
+R=\frac{V^2}{P}=240\un\oh & Hot. When it is cold, $R$ is much less.}
+%! 0.50 ~ .5; 240 ~ 240
+
+\skill{Choose the right power law}
+\ex{That lamp is joined to 60~V. Find its power, if $R$ stays the same.}{
+P=\frac{V^2}{R}\to\tfrac14P & Half the voltage also halves the current.\\
+=15\un{W} & }
+%! 15 ~ 15
+\ex{Two heaters for 120~V give 600~W and 1200~W. Which has the greater resistance?}{
+R=\frac{V^2}{P}:\ 24\un\oh\ \text{and}\ 12\un\oh & At the same voltage, less $R$ gives more power.}
+%! 24 ~ 24; 12 ~ 12
+\fx{A battery ($\emf$, inner resistance $r$) feeds a resistor $R$. For which $R$ is the power in $R$ the greatest?}{
+P=\left(\frac{\emf}{R+r}\right)^2R & \dr \lw $P=I^2R$\\
+\frac{dP}{dR}=\emf^2\,\frac{(R+r)-2R}{(R+r)^3} & Set the derivative to 0.\\
+R=r & \sv\\
+P\inb{max}=\frac{\emf^2}{4r} & \\
+R\to0,\ R\to\infty:\ P\to0 & \ck}{\gr[xmin=0,xmax=5.4,ymin=0,ymax=.31,xtick={1,2,3,4},xticklabels={$r$,$2r$,$3r$,$4r$},ytick={.25},yticklabels={$\frac{\mathcal{E}^2}{4r}$}]{$R$}{$P$}{\addplot[navy,domain=0:5,samples=80]{x/(1+x)^2};}}
+%! R,r=sp.symbols('R r',positive=True); P=R/(R+r)**2; assert sp.solve(sp.diff(P,R),R)==[r]; assert sp.simplify(P.subs(R,r)-1/(4*r))==0
+
+\skill{Power that changes}
+\ex{The current in a 10~$\Omega$ resistor is $I=2.0e^{-t/3.0}$ (A, s). Find all the heat from $t=0$ on.}{
+U=\int_0^\infty I^2R\,dt & \lw\\
+=40\int_0^\infty e^{-2t/3.0}dt & Squaring doubles the power of $e$.\\
+=60\un{J} & }
+%! 60 ~ 60
+\ex{$I=I_0\sin\omega t$ in $R$. Find the average power.}{
+P\inb{avg}=I_0^2R\cdot(\text{average of }\sin^2\omega t) & \\
+=\tfrac12I_0^2R & The average of $\sin^2$ is $\frac12$.}
+\wx{Why is electric energy sent at a very high voltage?}{
+Power sent: $P=IV$. High $V$ means small $I$. & The same power\\
+Loss in the line: $I^2R$. & 10 times the voltage makes the loss 100 times smaller.}
+\wx{(Exam style) A heater warms 0.20~kg of water. Students know $V$, $I$ and the time. How can they test $P=IV$?}{
+Measure the temperature $T$ every 30~s. Stir. & Water needs 4200~J for each kg and $^\circ$C.\\
+Plot $T$ against $t$. & Slope $=\frac{P}{mc}$\\
+Compare $mc\cdot\text{slope}$ with $IV$. & It will be smaller: some heat goes to the air and the cup.}
+
+\world{A kettle in Cape Town}{fire}{A 2.3~kW kettle works at 230~V. Find the current. How long does it need for 1.0~kg of water from 20 to 100~$^\circ$C?}{$I=\frac{2300}{230}=10$ A. $t=\frac{4200(1.0)(80)}{2300}=146$ s.}
+%! 10 ~ 10; 146 ~ 4200*80/2300
+\storynote{In the 1840s James Joule of England measured the heat of a current in a wire. He found that it grows with the square of the current.}{Fuses use this heat: a thin wire melts when the current is too great, before the house wires become hot.}
+
+\begin{practice}
+\pr{A 1.5~V cell gives 0.20~A. Find its power.}{0.30~W}
+\pr{Find the power in 8.0~$\Omega$ at 3.0~A.}{72~W}
+\pr{Find the power in 50~$\Omega$ at 10~V.}{2.0~W}
+\pr{A resistor of 100~$\Omega$ may take 0.25~W at most. Find its greatest current.}{50~mA}
+\pr{A 1500~W heater works 4.0~h. Find its energy in kWh and in J.}{6.0~kWh, $2.2\ten7$ J}
+\pr{A line with 5.0~$\Omega$ brings 100~kW at 10~kV. Find the loss in the line.}{500~W}
+\prx{Find the loss if the voltage is only 1.0~kV.}{50~kW}
+\pr{A battery with $\emf=12$~V has $r=0.50\ \Omega$. Find the greatest power it can give to a resistor.}{72~W}
+\pr{$I=3.0t$ (A, s) in 2.0~$\Omega$. Find the heat from 0 to 2.0~s.}{48~J}
+\pr{$I=4.0\sin\omega t$ (A) in 5.0~$\Omega$. Find the average power.}{40~W}
+\pr{A motor takes 5.0~A at 24~V and lifts 20~kg at 0.45~m/s. Find its efficiency.}{75\%}
+%! 0.30 ~ .3; 72 ~ 72; 2.0 ~ 2; 50 ~ 50; 6.0 ~ 6; 2.2e7 ~ 6*3.6e6; 500 ~ 500; 50 ~ 50; 72 ~ 144/2; 48 ~ 18*8/3; 40 ~ 40; 75 ~ 90/120*100
+\pr{The voltage on a resistor is tripled. Its power becomes \opts{$\frac13P$}{$6P$}{$9P$}{$3P$}}{C}
+\pr{The unit V\,A is the same as \opts{J}{$\Omega$}{C}{W}}{D}
+\pr{Two lamps are made for 120~V. The 100~W lamp has, compared with the 40~W lamp, \opts{less resistance}{less current}{more resistance}{the same resistance}}{A}
+\pr{Going through a resistor along the current, $V$ \opts{grows}{falls}{becomes 0}{stays the same}}{B}
+\pr{A wire heater is cut in half. One half is joined to the same voltage. Its power is, compared with the whole wire, \opts{the same}{4 times as great}{half as great}{2 times as great}}{D}
+\pr{The kilowatt-hour is a unit of \opts{power}{current}{energy}{charge}}{C}
+\pr{The greatest power goes from a battery ($r$) to a resistor $R$ when \opts{$R=2r$}{$R=r$}{$R=0$}{$R$ is very large}}{B}
+\pr{A current $I=I_0e^{-t/\tau}$ makes heat in $R$. The power falls to $\frac1e$ of its first value after \opts{$\frac\tau2$}{$\tau^2$}{$2\tau$}{$\tau$}}{A. $P\propto e^{-2t/\tau}$.}
+\pr{The same power is sent at 5 times the voltage. The loss in the line becomes \opts{the same}{$\frac15$}{5 times as great}{$\frac{1}{25}$}}{D}
+\end{practice}

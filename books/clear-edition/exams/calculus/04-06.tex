@@ -1,0 +1,76 @@
+\input{exams/calculus/tools}\topic{4.6}{L'Hospital's Rule}
+
+\begin{definitions}
+\defn{Indeterminate form}{$\dfrac00$ or $\dfrac{\infty}{\infty}$: the form does not tell the limit.}{}
+\defn{L'Hospital's Rule}{If $\dfrac{f(x)}{g(x)}$ has the form $\dfrac00$ or $\dfrac\infty\infty$ at $a$, then $\lm xa\dfrac{f(x)}{g(x)}=\lm xa\dfrac{f'(x)}{g'(x)}$, when the limit on the right exists or is infinite.}{}
+\end{definitions}
+
+\key{Check the form first. Then differentiate the top and the bottom \textbf{separately}. This is not the Quotient Rule. Check the form again. If it is still indeterminate, repeat.}
+
+\skill{The form $\frac00$}
+\exfig{Find $\lm x0\dfrac{\sin3x}{x}$.\tall}{
+\text{top}\to0,\ \text{bottom}\to0 & Show both limits. The form is $\frac00$, so the rule applies. \\
+\fr{(\sin3x)'}{(x)'}=\fr{3\cos3x}{1} & Differentiate top and bottom separately. \\
+\lm x0\fr{3\cos3x}{1}=3 & Put $x=0$.}{\gr[ytick={3}]{-2.4}{2.4}{-1.2}{3.7}{\addplot[samples=200]{sin(3*x)/x};\holec{(0,3)}}}
+\ex{Find $\lm x2\dfrac{x^3-8}{x^2-x-2}$.\tall}{
+\fr{8-8}{4-2-2}=\fr00 & The rule applies. \\
+\lm x2\fr{3x^2}{2x-1} & Top and bottom separately \\
+=\fr{12}{3}=4 & }
+\ex{Find $\lm x1\dfrac{\ln x}{x^2-1}$.\tall}{
+\fr00:\ \lm x1\fr{1/x}{2x}=\fr12 & }
+
+\skill{Use the rule twice}
+\ex{Find $\lm x0\dfrac{e^x-1-x}{x^2}$.\tall}{
+\fr00:\ \lm x0\fr{e^x-1}{2x} & First use. Put $x=0$ again: still $\frac00$. \\
+\lm x0\fr{e^x}{2}=\fr12 & Second use. Now it is a number: stop.}
+\ex{Find $\lm x0\dfrac{1-\cos4x}{x^2}$.\tall}{
+\fr00:\ \lm x0\fr{4\sin4x}{2x} & Still $\frac00$ \\
+\lm x0\fr{16\cos4x}{2}=8 & }
+
+\skill{The form $\frac\infty\infty$}
+\ex{Find $\lm x\infty\dfrac{x^2}{e^x}$.\tall}{
+\fr\infty\infty:\ \lm x\infty\fr{2x}{e^x} & Still $\frac\infty\infty$ \\
+\lm x\infty\fr{2}{e^x}=0 & $e^x$ beats every power.}
+\ex{Find $\lm x\infty\dfrac{\ln x}{\sqrt x}$.\tall}{
+\lm x\infty\fr{1/x}{1/(2\sqrt x)}=\lm x\infty\fr{2}{\sqrt x}=0 & Every power beats $\ln x$.}
+
+\skill{When the rule does not apply}
+\ex{Find $\lm x0\dfrac{x+3}{\cos x}$.\tall}{
+\fr{0+3}{1}=3 & The form is $\frac31$, not indeterminate. Put in the number. \\
+\text{(the rule would give }\tfrac{1}{0}\text{: wrong)} & Always check the form first.}
+
+\skill{With unknown functions}
+\ex{$f$ is differentiable, $f(2)=0$, $f'(2)=7$. Find $\lm x2\dfrac{f(x)}{x^2-4}$.\tall}{
+f(x)\to f(2)=0,\ x^2-4\to0 & $f$ is continuous because it is differentiable. Form $\frac00$. \\
+\lm x2\fr{f'(x)}{2x}=\fr74 & This needs $f'$ continuous at 2.}
+\ex{(Exam style) $g(1)=3$ and $g'(1)=-5$, with $g'$ continuous. Find $\lm x1\dfrac{x^2g(x)-3}{\ln x}$\tall{}.}{
+\text{top}\to3-3=0,\ \text{bottom}\to0 &  \\
+\lm x1\fr{2xg(x)+x^2g'(x)}{1/x} & Product Rule on the top \\
+=\fr{6-5}{1}=1 & }
+\say{``$\lm x2f(x)=0$ and $\lm x2(x^2-4)=0$, so L'Hospital's Rule applies.'' Write the two limits separately. Do not write ``$=\frac00$'': it is not a number.}
+\world{Loan payments}{bank}{The monthly payment for a loan of 1 dollar for $n$ months at monthly rate $r$ is $\dfrac{r}{1-(1+r)^{-n}}$. What happens when $r\to0$?}{The form is $\frac00$. Differentiate with respect to $r$: $\dfrac{1}{n(1+r)^{-n-1}}\to\dfrac1n$. With no interest you pay $\frac1n$ of the loan each month.}
+\storynote{The rule was found by Johann Bernoulli of Switzerland, who taught the Marquis de l'Hospital for pay. It was printed in l'Hospital's book in 1696.}{Programmers use the rule to know what value a formula should give where the computer sees $\frac00$.}
+
+\begin{practice}
+\pr{Find $\lm x{0}\dfrac{e^{2x}-1}{x}$.}{$2$}
+\pr{Find $\lm x{3}\dfrac{x^2-9}{x^3-27}$.}{$\frac{2}{9}$}
+\pr{Find $\lm x{0}\dfrac{\ln(1+5x)}{x}$.}{$5$}
+\pr{Find $\lm x{\pi}\dfrac{\sin x}{x-\pi}$.}{$-1$}
+\pr{Find $\lm x{0}\dfrac{x-\sin x}{x^3}$.}{$\frac{1}{6}$}
+\pr{Find $\lm x{0}\dfrac{1-\cos x}{x^2+x}$.}{$0$}
+\pr{Find $\lm x{0}\dfrac{\arctan x}{x}$.}{$1$}
+\pr{Find $\lm x{0}\dfrac{2^x-1}{x}$.}{$\ln(2 )$}
+\pr{Find $\lm x{\infty}\dfrac{3x^2+5}{e^x}$.}{$0$}
+\pr{Find $\lm x{\infty}\dfrac{\ln(x^2+1)}{x}$.}{$0$}
+\pr{Find $\lm x{\infty}\dfrac{e^x}{x+100}$.}{$\infty$}
+\pr{Find $\lm x{1}\dfrac{\sqrt x-1}{x^2-1}$.}{$\frac{1}{4}$}
+\pr{$f(0)=0$, $f'(0)=6$. Find $\lm x0\dfrac{f(x)}{\sin2x}$.}{$3$}
+\pr{$\lm x{0}\dfrac{e^x-1}{\sin2x}$ is \opts{$\dfrac{1}{2}$}{$1$}{$2$}{$0$}}{A}
+\pr{$\lm x{0}\dfrac{x^2+3}{x+1}$ is \opts{$1$}{$2$}{$3$}{$0$}}{C. The form is $\frac31$. The rule does not apply.}
+\pr{$\lm x{1}\dfrac{x\ln x}{x^2-1}$ is \opts{$2$}{$\dfrac{1}{2}$}{$0$}{$1$}}{B}
+\pr{$\lm x{\infty}\dfrac{x^4}{e^{2x}}$ is \opts{$\infty$}{$\dfrac32$}{$3$}{$0$}}{D}
+\pr{$\lm x{0}\dfrac{\tan x-x}{x^3}$ is \opts{$1$}{$\dfrac{1}{3}$}{$\dfrac16$}{$0$}}{B}
+\pr{$f(3)=0$, $g(3)=0$, $f'(3)=8$, $g'(3)=-2$, and the derivatives are continuous. Then $\lm x3\dfrac{f(x)}{g(x)}$ is \opts{$-4$}{not possible to find}{$4$}{$0$}}{A}
+\pr{For which limit does L'Hospital's Rule apply? \opts{$\lm x1\dfrac{x}{x+1}$}{$\lm x0\dfrac{e^x}{x+2}$}{$\lm x0\dfrac{\cos x}{x}$}{$\lm x0\dfrac{\sin x}{x^2+x}$}}{D}
+\pr{$\lm x0\dfrac{ax-\sin x}{x}=4$. Then $a$ is \opts{$3$}{$1$}{$5$}{$4$}}{C}
+\end{practice}

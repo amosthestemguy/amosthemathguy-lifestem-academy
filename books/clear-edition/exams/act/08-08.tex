@@ -1,0 +1,82 @@
+\input{exams/act/act.sty}
+\topic{8.8}{Sequences: Add Each Time or Multiply Each Time}
+\begin{definitions}
+\defn{Sequence}{A list of numbers in order. Each number is a \emph{term}.}{}
+\defn{Arithmetic sequence}{You add the same number each time. That number is the \emph{common difference}, $d$.}{}
+\defn{Geometric sequence}{You multiply by the same number each time. That number is the \emph{common ratio}, $r$.}{}
+\defn{Term number}{The place of a term: 1st, 2nd, \dots, $n$th.}{}
+\end{definitions}
+\key{Arithmetic: $a_n=a_1+(n-1)d$. \quad Geometric: $a_n=a_1\cdot r^{\,n-1}$. \quad It is $n-1$ because the first term needs no step.}
+
+\skill{Add each time}
+\ex{Find the 20th term of 5, 8, 11, 14, \dots}{
+d=3 & $8-5=3$ and $11-8=3$\\
+a_{20}=5+(20-1)(3) & From the 1st to the 20th there are 19 steps.\\
+=5+57=62 & }
+
+\ex{The 1st term is 40 and the common difference is $-6$. Find the 9th term.}{
+a_9=40+8(-6)=-8 & 8 steps down}
+
+\ex{The 3rd term is 13 and the 8th term is 38. Find $d$ and the 1st term.}{
+38-13=25\text{ in }8-3=5\text{ steps} & Count the steps between them.\\
+d=5 & \\
+a_1=13-2(5)=3 & Go back 2 steps from the 3rd.}
+
+\ex{Which term of 7, 11, 15, \dots{} is 99?}{
+7+(n-1)4=99 & Put 99 in place of $a_n$.\\
+n-1=23 \;\longrightarrow\; n=24 & }
+
+\skill{Multiply each time}
+\ex{Find the 6th term of 3, 6, 12, \dots}{
+r=2 & $6\div3=2$ and $12\div6=2$\\
+a_6=3\cdot 2^{5}=96 & 5 steps, so the power is 5.}
+
+\ex{Find the 5th term of 81, $-27$, 9, \dots}{
+\fs r=-\frac{27}{81}=-\frac13 & Divide a term by the one before it.\\
+a_5=81\left(-\tfrac13\right)^4=1 & An even power is positive.}
+
+\ex{The 2nd term is 10 and the 4th term is 40. All terms are positive. Find the 1st term.}{
+10\cdot r^2=40 \;\longrightarrow\; r=2 & 2 steps from the 2nd to the 4th\\
+\fs a_1=\frac{10}{2}=5 & }
+
+\skill{Sums}
+\key{Arithmetic sum: $S_n=\dfrac{n(a_1+a_n)}{2}$: the number of terms times the average of the first and last.}
+\ex{Find the sum of the first 20 terms of 5, 8, 11, \dots}{
+a_{20}=62 & From Example 1\\
+\fs S_{20}=\frac{20(5+62)}{2}=670 & }
+
+\ex{Find $2+4+8+\dots+256$.}{
+2(2^8-1)=510 & 8 terms. For a few terms you may add them one by one: each sum is the next term minus 2.}
+
+\skill{Written like the exam}
+\ex{A theater has 18 seats in row 1. Each row has 2 more seats than the row before. How many seats are in row 15?\par A~~30\quad B~~46\quad C~~48\quad D~~480}{
+a_1=18,\ d=2,\ n=15 & ``2 more each time'': arithmetic\\
+18+14(2)=46 & 14 steps. \textbf{B}. (C uses 15 steps. D is the total of all rows.)}
+
+\world{Folding paper}{scroll}{A sheet of paper is 0.1 mm thick. Each fold doubles the thickness. How thick is it after 10 folds, if you could do it?}{$0.1\times2^{10}=102.4$ mm, about 10 cm. Real paper is very hard to fold more than 7 or 8 times.}
+\storynote{The Rhind Papyrus of Egypt, copied about 1550 BC, has a problem about sharing 100 loaves among 5 men in an arithmetic sequence.}{Savings with equal deposits grow by adding. Money with interest grows by multiplying.}
+\begin{practice}[2]
+\pr{Find the next term: 4, 11, 18, 25, \dots}{32}
+\pr{Find the next term: 5, 15, 45, \dots}{135}
+\pr{Find the 12th term of 9, 13, 17, \dots}{53}
+\pr{Find the 7th term of 2, 6, 18, \dots}{1{,}458}
+\pr{Find the 10th term of 50, 43, 36, \dots}{$-13$}
+\pr{Find the common ratio: 48, 36, 27, \dots}{$\frac34$}
+\pr{Arithmetic or geometric? $1,\ 4,\ 9,\ 16$}{Neither}
+\pr{Find the sum of the first 10 terms of 3, 7, 11, \dots}{210}
+\pr{Find $1+2+3+\dots+60$.}{1{,}830}
+\pr{The 1st term is 6 and the 5th is 26. The sequence is arithmetic. Find $d$.}{5}
+\pr{$a_1=3$ and $a_n=2a_{n-1}+1$. Find $a_4$.}{31}
+\pr{Which term of 2, 5, 8, \dots{} is 62?}{The 21st}
+\pr{What is the 50th term of 7, 10, 13, \dots?\rule[-5pt]{0pt}{0pt} \opts{154}{157}{147}{150}}{A: 49 steps of 3}
+\pr{The first term of a geometric sequence is 5 and the third is 45. If all terms are positive, what is the fourth?\rule[-5pt]{0pt}{0pt} \opts{85}{405}{135}{65}}{C: $r^2=9$, $r=3$}
+\pr{Which formula gives the $n$th term of 12, 9, 6, 3, \dots?\rule[-5pt]{0pt}{0pt} \opts{$12-3n$}{$15-3n$}{$12n-3$}{$9+3n$}}{B: $n=1$ must give 12.}
+\pr{You save \$10 in week 1, \$15 in week 2, \$20 in week 3, and so on. How much have you saved in all after 12 weeks?\rule[-5pt]{0pt}{0pt} \opts{\$600}{\$390}{\$65}{\$450}}{D: Week 12: \$65. Sum $\frac{12(10+65)}{2}$}
+\pr{A ball drops 16 feet. Each bounce is half as high as the drop before it. How high is the 4th bounce?\rule[-5pt]{0pt}{0pt} \opts{4 feet}{2 feet}{1 foot}{0.5 foot}}{C: 8, 4, 2, 1}
+\pr{In an arithmetic sequence, $a_4=20$ and $a_{10}=2$. What is $a_7$?\rule[-5pt]{0pt}{0pt} \opts{11}{$-3$}{14}{9}}{A: It is halfway between them.}
+\pr{What is the sum of the first 5 terms of 4, 12, 36, \dots?\rule[-5pt]{0pt}{0pt} \opts{324}{484}{976}{160}}{B: $4+12+36+108+324$}
+\pr{The numbers 6, $x$, 24 are part of a geometric sequence of positive numbers. What is $x$?\rule[-5pt]{0pt}{0pt} \opts{18}{15}{12}{9}}{C: $x^2=6\cdot24=144$}
+\pr{How many terms are in 15, 22, 29, \dots, 141?\rule[-5pt]{0pt}{0pt} \opts{126}{19}{20}{18}}{B: $\frac{141-15}{7}+1$}
+\pr{$a_1=100$. Each term is 10\% less than the term before. Which is closest to $a_4$?\rule[-5pt]{0pt}{0pt} \opts{81}{70}{65.6}{72.9}}{D: $100(0.9)^3$}
+\end{practice}
+

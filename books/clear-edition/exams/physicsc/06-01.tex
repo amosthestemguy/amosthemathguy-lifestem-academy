@@ -1,0 +1,88 @@
+\input{exams/physicsc/pc}
+\topic{6.1}{Rotational Kinetic Energy and Work by a Torque}
+
+\begin{definitions}
+\defn{Rotational kinetic energy}{$K\inb{rot}=\frac12I\omega^2$: the kinetic energy of all the parts of an object that turns.}{}
+\defn{Work by a torque}{$W=\displaystyle\int\tau\,d\theta$, the area under a graph of torque against angle.}{}
+\defn{Power of a torque}{$P=\tau\omega$.}{}
+\end{definitions}
+
+\key{An object that turns about a fixed axis has $K=\frac12I\omega^2$. The work of a net torque changes it: $\displaystyle W=\int\tau\,d\theta=\Delta K\inb{rot}$. In an energy equation, add $\frac12I\omega^2$ for every object that turns.}
+
+\skill{Energy of rotation}
+\ex{Derive $K=\frac12I\omega^2$ for a rigid body.}{
+K=\sum\tfrac12m_iv_i^2 & \dr Many small masses, each at its own distance $r_i$\\
+v_i=r_i\omega & Every part has the same $\omega$.\\
+K=\tfrac12\left(\sum m_ir_i^2\right)\omega^2=\tfrac12I\omega^2 & The sum in brackets is $I$.}
+\ex{A flywheel is a 200~kg disk of radius 0.50~m that turns at 300~rad/s. Find its kinetic energy.}{
+I=\tfrac12MR^2=25\un{kg\,m^2} & \kn\\
+K=\tfrac12I\omega^2 & \lw\\
+=\tfrac12(25)(9.0\ten4)=1.1\ten6\un{J} & \nm Enough to lift 1000~kg by about 110~m\\
+\omega\to2\omega:\ K\to4K & \ck}
+%! 25 ~ 25; 1.1e6 ~ 12.5*9e4; 110 ~~ 1.1e6/1e4
+\ex{An airplane wing part in a test turns at 40~rad/s with $K=1600$ J. Find $I$.}{
+I=\frac{2K}{\omega^2}=2.0\un{kg\,m^2} & }
+%! 2.0 ~ 3200/1600
+
+\skill{Work by a torque}
+\ex{A constant 12~N\,m torque turns a wheel ($I=3.0$ kg\,m\textsuperscript{2}) from rest through 5.0 turns. Find $\omega$.}{
+\Delta\theta=5.0(2\pi)=31.4\un{rad} & Radians, not turns\\
+W=\tau\Delta\theta=377\un{J} & \\
+\tfrac12I\omega^2=377 & \\
+\omega=15.9\un{rad/s} & \ck $\alpha=4.0$: $\omega=\sqrt{2(4.0)(31.4)}$ gives the same.}
+%! 31.4 ~ 10*pi; 377 ~ 120*pi; 15.9 ~ sqrt(80*pi)
+\ex{A spring door gives a torque $\tau=20-8\theta$ (N\,m). Find its work from $\theta=0$ to $1.5$ rad, and $\omega$ at the end. The door has $I=6.0$ kg\,m\textsuperscript{2} and starts from rest.}{
+W=\int_0^{1.5}(20-8\theta)\,d\theta & The torque changes, so integrate.\\
+=30-9.0=21\un{J} & \\
+\omega=\sqrt{\frac{2(21)}{6.0}}=2.6\un{rad/s} & }
+%! 21 ~ 30-9; 2.6 ~ sqrt(7)
+\ex{A drill turns at 150~rad/s and gives 4.0~N\,m. Find its power.}{
+P=\tau\omega=600\un{W} & From $dW=\tau\,d\theta$, divided by $dt$}
+%! 600 ~ 600
+
+\skill{Conservation of energy with rotation}
+\fx{A 2.0~kg block hangs from a string on a 4.0~kg disk. It falls 1.5~m from rest. Find its speed.}{
+mgh=\tfrac12mv^2+\tfrac12I\omega^2 & \dr Block and disk both gain kinetic energy.\\
+\tfrac12I\omega^2=\tfrac14Mv^2 & $I=\frac12MR^2$ and $\omega=\frac vR$: $R$ cancels.\\
+30=1.0v^2+1.0v^2 & \nm\\
+v=3.9\un{m/s} & \ck Free fall would give 5.5 m/s.}{\begin{tikzpicture}[scale=.85]\draw[bk](0,0)circle(.75);\fill[navy](0,0)circle(.06);\draw[ln](.75,0)--(.75,-1.1);\draw[bk](.45,-1.55)rectangle(1.05,-1.1);\draw[bk,dashed](.45,-2.7)rectangle(1.05,-2.25);\draw[dm](1.35,-1.55)--(1.35,-2.7);\node[lb,right] at (1.4,-2.1){$h$};\draw[vv](-.35,.95)arc(110:30:.95)node[lb,right]{$\omega$};\end{tikzpicture}}
+%! 3.9 ~ sqrt(15); 5.5 ~ sqrt(30)
+\fx{A uniform rod of length $L$, hinged at one end, falls from level. Find $\omega$ and the speed of its free end at the lowest point.}{
+Mg\tfrac L2=\tfrac12\left(\tfrac13ML^2\right)\omega^2 & The center of mass drops $\frac L2$.\\
+\omega=\sqrt{\frac{3g}{L}} & \\
+v\inb{end}=L\omega=\sqrt{3gL} & \ck A ball on a light string would have $\sqrt{2gL}$.}{\begin{tikzpicture}[scale=.9]\draw[bk,dashed](0,-.08)rectangle(2.4,.08);\draw[bk](-.08,-2.4)rectangle(.08,0);\draw[bk,fill=white](0,0)circle(.14);\draw[ld,dashed](2.3,-.25)arc(-6:-84:2.3);\fill[orange](1.2,0)circle(.06)(0,-1.2)circle(.06);\draw[dm](.55,0)--(.55,-1.2);\node[lb,right] at (.6,-.65){$\frac L2$};\draw[vv](.08,-2.35)--(-.9,-2.35)node[lb,above]{$v$};\end{tikzpicture}}
+\ex{Can you find that $\omega$ with $\omega^2=2\alpha\Delta\theta$ and $\alpha=\frac{3g}{2L}$ from Lesson 5.5?}{
+\text{no} & $\alpha$ changes as the rod falls: $\alpha=\frac{3g}{2L}\cos\phi$.\\
+\int_0^{\pi/2}\frac{3g}{2L}\cos\phi\,d\phi=\frac{3g}{2L} & With the integral, $\frac12\omega^2=\frac{3g}{2L}$: the same answer as energy.}
+\wx{(Exam style) Two disks have the same mass. One is twice as wide. The same constant force pulls a string off the edge of each, through the same length $s$. Which has more kinetic energy at the end?}{
+They are equal. & Work is $Fs$ for both.\\
+The wide disk turns more slowly. & Its $I$ is 4 times as great.\\
+$\tau\Delta\theta=(FR)\frac sR=Fs$ & The radius cancels in the work.}
+
+\world{Power plant, Germany}{factory}{A flywheel stores 2.0 million J at 400~rad/s. It slows to 200~rad/s to feed the grid. How much energy does it give?}{$K\propto\omega^2$, so $\frac14$ stays. It gives $\frac34(2.0)=1.5$ million J.}
+%! 1.5 ~ 1.5
+\storynote{Potters have used heavy wheels as energy stores for thousands of years: a kick starts the wheel, and it turns for a long time.}{Some buses and racing cars have stored braking energy in flywheels.}
+
+\begin{practice}
+\pr{$I=4.0$ kg\,m\textsuperscript{2} and $\omega=5.0$ rad/s. Find $K$.}{50~J}
+\pr{A 2.0~kg hoop of radius 0.50~m turns at 6.0~rad/s about its center. Find $K$.}{9.0~J}
+\pr{A torque of 8.0~N\,m acts through 3.0~rad. Find the work.}{24~J}
+\pr{A wheel has $K=100$ J and $I=2.0$ kg\,m\textsuperscript{2}. Find $\omega$.}{10~rad/s}
+\pr{$\tau=6\theta$ (N\,m). Find the work from 0 to 2.0~rad.}{12~J}
+\pr{A motor gives 30~N\,m at 100~rad/s. Find its power.}{3000~W}
+\pr{A brake stops a wheel ($I=5.0$ kg\,m\textsuperscript{2}, 20~rad/s) in 50~rad. Find the average torque.}{20~N\,m}
+\pr{A 1.0~kg block falls 2.0~m from rest on a string from a 2.0~kg disk. Find its speed.}{4.5~m/s}
+\pr{A rod 1.2~m long, hinged at one end, falls from level. Find $\omega$ at the bottom.}{5.0~rad/s}
+\prx{Find $\omega$ if that rod falls from straight up (almost at rest) to straight down.}{7.1~rad/s}
+\pr{Masses of 3.0~kg and 1.0~kg hang over a 4.0~kg disk pulley. After 1.2~m from rest, find the speed.}{2.8~m/s}
+%! 50 ~ 50; 9.0 ~ .5*.5*36; 24 ~ 24; 10 ~ 10; 12 ~ 12; 3000 ~ 3000; 20 ~ 20; 4.5 ~ sqrt(20); 5.0 ~ 5; 7.1 ~ sqrt(50); 2.8 ~ sqrt(2*20*1.2/6)
+\pr{A wheel's $\omega$ triples. Its kinetic energy is \opts{3 times as great}{27 times as great}{6 times as great}{9 times as great}}{D}
+\pr{The area under a graph of torque against angle is \opts{power}{angular momentum}{work}{impulse}}{C}
+\pr{A hoop and a disk ($M$, $R$ the same) have the same $\omega$. The ratio of $K$, hoop to disk, is \opts{$2:1$}{$4:1$}{$1:1$}{$1:2$}}{A}
+\pr{A block falls on a string from a disk pulley with $M=2m$. The part of the total kinetic energy in the disk is \opts{$\frac14$}{$\frac12$}{$\frac23$}{$\frac13$}}{B. $\frac14Mv^2=\frac12mv^2$.}
+\pr{The unit of $\tau\omega$ is \opts{N}{kg\,m/s}{W}{J}}{C}
+\pr{Two wheels get the same work from rest. Wheel $A$ has 4 times the $I$ of $B$. The ratio $\omega_A:\omega_B$ is \opts{$1:2$}{$2:1$}{$1:1$}{$1:4$}}{A. $\omega=\sqrt{2W/I}$.}
+\pr{A wheel turns at constant $\omega$. The net work on it is \opts{negative}{$\frac12I\omega^2$}{$\tau\theta$}{0}}{D}
+\pr{A rod hinged at one end swings down. $\omega$ at the bottom depends on \opts{$M$, $L$ and $g$}{$L$ and $g$ only}{$M$ and $g$ only}{$M$ and $L$ only}}{B}
+\pr{A constant net torque acts on a wheel at rest. $K$ grows as \opts{$t^3$}{$t^2$}{$t$}{$\sqrt t$}}{B. $\omega\propto t$.}
+\end{practice}

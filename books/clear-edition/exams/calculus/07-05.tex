@@ -1,0 +1,70 @@
+\input{exams/calculus/tools}\topic{7.5}{Exponential Growth and Decay}
+
+\begin{definitions}
+\defn{Exponential growth}{$\dfrac{dy}{dt}=ky$ with $k>0$: the rate is proportional to the amount.}{}
+\defn{Exponential decay}{The same equation with $k<0$.}{}
+\defn{Doubling time, half-life}{The time in which the amount doubles, or falls to one half.}{}
+\end{definitions}
+
+\key{If $\dfrac{dy}{dt}=ky$, then $y=y_0e^{kt}$, where $y_0$ is the amount at $t=0$. Doubling time: $\dfrac{\ln2}k$. Half-life: $\dfrac{\ln2}{|k|}$.}
+
+\skill{Where the formula comes from}
+\ex{Show that $\dfrac{dy}{dt}=ky$ gives $y=y_0e^{kt}$.\tall}{
+\fr1y\,dy=k\,dt & Put all $y$ on one side and all $t$ on the other. \\
+\ln|y|=kt+C & Integrate both sides. \\
+y=Ae^{kt} & $A=\pm e^C$ \\
+y(0)=A=y_0 & So the constant is the starting amount.}
+\exfig{$\dfrac{dy}{dt}=0.5y$ and $y(0)=2$. Find $y$ and $y(3)$.\tall}{
+y=2e^{0.5t} & $k=0.5$ and $y_0=2$: read them from the problem. \\
+y(3)=2e^{1.5}\approx8.96 & }{\gr[xlabel={$t$}]{-1.4}{4.4}{-1.6}{12}{\addplot{2*exp(.5*x)};\addplot[orange]{2*exp(-.5*x)};\dotc{(0,2)}\lab[anchor=west]{.3,7.6}{$k=0.5$}\lab[orange,anchor=south]{3.1,.8}{$k=-0.5$}}}
+
+\skill{Find $k$ from two amounts}
+\ex{A colony of bacteria grows at a rate proportional to its size. It has 300 cells at $t=0$ and 1200 cells at $t=4$ hours. Find $k$ and the size at $t=6$.}{
+1200=300e^{4k} & $y=300e^{kt}$ \\
+4=e^{4k},\ k=\fr{\ln4}4 & Divide by 300. Then take $\ln$. \\
+y(6)=300e^{6\ln4/4}=300\cdot4^{1.5}=2400 & Keep $k$ exact until the end.}
+\ex{When does the colony reach 9600 cells?}{
+300e^{kt}=9600,\ kt=\ln32 &  \\
+t=\fr{4\ln32}{\ln4}=10\text{ hours} & $\ln32=5\ln2$, $\ln4=2\ln2$}
+
+\skill{Half-life}
+\ex{A medicine has a half-life of 6 hours in the blood. Find $k$. \calc When is 20\% left?}{
+\fr12=e^{6k},\ k=-\fr{\ln2}6 &  \\
+0.2=e^{kt} &  \\
+t=\fr{\ln0.2}k\approx13.932\text{ hours} & }
+\ex{$\dfrac{dy}{dt}=-0.03y$, $t$ in years. Find the half-life.\tall}{
+\fr{\ln2}{0.03}\approx23.1\text{ years} & The starting amount does not matter.}
+
+\skill{The rate itself}
+\ex{$y$ grows by $\dfrac{dy}{dt}=0.2y$. How fast does $y$ grow when $y=50$? How does this rate change?\tall}{
+0.2\cdot50=10 & Put $y=50$ in the equation. No $t$ is needed. \\
+\fr{d^2y}{dt^2}=0.2\fr{dy}{dt}=0.04y>0 & The rate itself grows: concave up.}
+\ex{(Exam style) The number of trees in a sick forest falls at a rate proportional to the number. It falls from 5000 to 4000 in 3 years. How many are left after 9 years?}{
+\fr{4000}{5000}=0.8\text{ each 3 years} & Equal times give equal factors. \\
+5000(0.8)^3=2560 & 9 years = 3 times 3 years}
+\world{Dating a boat}{sailboat}{Carbon 14 has a half-life of about 5730 years. Wood of an old boat has 70\% of the carbon 14 of new wood. How old is it?}{$0.7=e^{kt}$ with $k=-\dfrac{\ln2}{5730}$. $t=\dfrac{5730\ln0.7}{-\ln2}\approx2950$ years.}
+\storynote{Ernest Rutherford, born in New Zealand, found around 1900 that a radioactive gas loses half of its strength in equal times. Willard Libby used this in the 1940s to date old wood and bone.}{Banks, hospitals and biologists use $y_0e^{kt}$ for interest, medicine and cells.}
+
+\begin{practice}
+\pr{$\dfrac{dy}{dt}=4y$\tall{}, $y(0)=3$. Find $y$.}{$y=3e^{4t}$}
+\pr{$\dfrac{dy}{dt}=-0.1y$\tall{}, $y(0)=80$. Find $y(10)$.}{$\frac{80}{e}$}
+\pr{$\dfrac{dy}{dt}=ky$\tall{}, $y(0)=10$, $y(2)=30$. Find $k$.}{$\frac{\ln3}{2}$}
+\pr{\nofigure For the last problem, find $y(6)$.}{$270$}
+\pr{$\dfrac{dy}{dt}=0.07y$\tall{}. Find the doubling time to one decimal place.}{$9.9$}
+\pr{A town grows at a rate proportional to its size, from 8000 to 10,000 people in 5 years. How many people after 10 years?}{$12,500$}
+\pr{A substance loses one third of its mass in 4 days. How much of 81 g is left after 16 days?}{$16$ g}
+\pr{The half-life is 8 days. What part is left after 24 days?}{$\frac{1}{8}$}
+\pr{\calc The half-life is 12 hours. When is 10\% left? Give one decimal place.}{$39.9$ hours}
+\pr{$\dfrac{dy}{dt}=0.3y$\tall{}. How fast does $y$ grow when $y=200$?}{$60$}
+\pr{Money grows by $\dfrac{dM}{dt}=0.05M$\tall{}, $M(0)=1000$ dollars. When is it 2000 dollars?}{$20\ln2$}
+\pr{$y=6e^{-2t}$. Write its differential equation.}{$\frac{dy}{dt}=-2y$}
+\pr{$f'(t)=5f(t)$ and $f(1)=2$. Find $f(t)$.}{$2e^{5(t-1)}$}
+\pr{$\dfrac{dy}{dt}=2y$\tall{} and $y(0)=5$. Then $y(1)$ is \opts{$10$}{$5+e^2$}{$2e^5$}{$5e^2$}}{D}
+\pr{The half-life for $k=-0.2$ is \opts{$2.5$}{$5\ln2$}{$\dfrac{5}{\ln2}$}{$\dfrac{\ln2}{5}$}}{B}
+\pr{A population triples every 10 years. Then $k$ is \opts{$\dfrac{\ln3}{10}$}{$\dfrac{3}{10}\ln10$}{$0.3$}{$10\ln3$}}{A}
+\pr{\nofigure Which statement means exponential growth? \optl{The rate of change is proportional to time.}{The rate of change is constant.}{The rate of change is proportional to the amount.}{The amount is proportional to time.}}{C}
+\pr{A sample falls from 64 g to 16 g in 10 days. Its half-life is \opts{$5$ days}{$2.5$ days}{$4$ days}{$20$ days}}{A}
+\pr{$\dfrac{dy}{dt}=ky$\tall{}, $y(0)=100$, $y(3)=50$. Then $y(9)$ is \opts{$-50$}{$\dfrac{25}{2}$}{$0$}{$25$}}{B}
+\pr{\calc $\dfrac{dP}{dt}=0.04P$\tall{} and $P(0)=700$. Then $P(12)$ is about \opts{$1{,}121$}{$1{,}036$}{$1{,}044$}{$1{,}131$}}{D}
+\pr{$y=y_0e^{kt}$ doubles in 4 hours. In 12 hours it is multiplied by \opts{$3$}{$4$}{$8$}{$6$}}{C}
+\end{practice}

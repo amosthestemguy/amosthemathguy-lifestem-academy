@@ -1,0 +1,80 @@
+\topic{8.6}{Speed, Distance and Time}
+% picture helpers for this part of the book
+\providecommand{\fl}{\lineskiplimit=2pt\lineskip=4pt\relax}
+\providecommand{\ffdbs}[5][4.4]{\begin{tikzpicture}[x=#1cm,font=\footnotesize]\foreach \p/\t/\b in {#4}{\draw[navy!50,densely dotted] (\p/#2,0)--(\p/#2,-.8);\draw[navy,thick] (\p/#2,.1)--(\p/#2,-.1);\draw[navy,thick] (\p/#2,-.7)--(\p/#2,-.9);\node[above] at (\p/#2,.1) {\t};\node[below] at (\p/#2,-.9) {\b};}\draw[sky!80!navy,very thick] (0,0)--(1,0);\draw[sun!90!navy,very thick] (0,-.8)--(1,-.8);\node[anchor=east] at ([xshift=-.1cm]0,0) {#3};\node[anchor=east] at ([xshift=-.1cm]0,-.8) {#5};\end{tikzpicture}}
+
+\cpa{Mark 10 meters on the ground. Walk it. A friend counts the seconds. How many meters did you walk in 1 second?}{\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick] (0,0)--(5,0);\foreach \i in {0,...,5}\draw[navy,thick] (\i,.1)--(\i,-.1);\foreach \i in {0,...,4}{\draw[c4,thick,->,>=Stealth] (\i+.05,.2) to[bend left=45] (\i+.95,.2);\node at (\i+.5,.7) {1 s};}\foreach \i/\m in {0/0,1/2,2/4,3/6,4/8,5/10}\node[below] at (\i,-.05) {\m\ m};\end{tikzpicture}}{10 m in 5 s\par\vspace{7pt}{\large$10\div 5=2$}\par\vspace{7pt}2 meters each second}
+
+\begin{definitions}
+\defn{Speed}{How far something goes in 1 hour or in 1 second.}{}
+\defn{Rate}{``A ratio of two quantities with different units.''}{Archimedes Standards}
+\plain{km/h says ``kilometers per hour''. m/s says ``meters per second''.}
+\end{definitions}
+
+\key{Speed = distance $\div$ time. Distance = speed $\times$ time. Time = distance $\div$ speed.}
+
+\begin{center}\begin{tikzpicture}[font=\footnotesize]\foreach \x/\c/\t in {0/D/$D=S\times T$,3.6/S/$S=D\div T$,7.2/T/$T=D\div S$}{\begin{scope}[xshift=\x cm]\draw[navy,thick,fill=sky!25] (0,0)--(2.4,0)--(1.2,1.7)--cycle;\draw[navy,thick] (.53,.75)--(1.87,.75) (1.2,.75)--(1.2,0);\node at (1.2,1.08) {D};\node at (.75,.33) {S};\node at (1.65,.33) {T};\if\c D\fill[sun] (1.2,1.06) circle (.21);\fi\if\c S\fill[sun] (.75,.33) circle (.21);\fi\if\c T\fill[sun] (1.65,.33) circle (.21);\fi\node[below] at (1.2,-.05) {\t};\end{scope}}\end{tikzpicture}\par\vspace{2pt}{\small Cover the one you want. The other two show what to do.}\end{center}
+
+\skill{Find the speed}
+\exfig{A car goes 150 km in 3 hours. Find its speed.}{
+S=D\div T & We want speed.\\
+150\div 3=50 & Share the distance by the hours.\\
+50\text{ km/h} & 50 km in each hour}{\begin{tikzpicture}[font=\footnotesize]\foreach \i in {0,1,2}\draw[navy,thick,fill=sky!60] (1.6*\i,0) rectangle ++(1.6,.5) node[midway]{50 km};\foreach \i in {0,...,3}\node[below] at (1.6*\i,0) {\i\ h};\draw[navy,decorate,decoration={brace,amplitude=5pt}] (0,.6)--(4.8,.6) node[midway,above=5pt]{150 km};\end{tikzpicture}}
+\exfig{A girl runs 100 m in 20 seconds. Find her speed.}{
+100\div 20=5 & Distance $\div$ time\\
+5\text{ m/s} & 5 meters in each second}{\emo[.8cm]{person-running}{1}{1}\par\vspace{2pt}\ffdbs[4.1]{20}{seconds}{0/0/0,5/5/25,10/10/50,15/15/75,20/20/100}{meters}}
+
+\skill{Find the distance}
+\exfig{A train goes at 75 km/h for 4 hours. How far does it go?}{
+D=S\times T & We want distance.\\
+75\times 4=300 & 75 km, four times: 300 km}{\begin{tikzpicture}[font=\footnotesize]\foreach \i in {0,...,3}\draw[navy,thick,fill=leaf!60] (1.25*\i,0) rectangle ++(1.25,.5) node[midway]{75 km};\foreach \i in {0,...,4}\node[below] at (1.25*\i,0) {\i\ h};\end{tikzpicture}}
+\exfig{\fl A bus goes at 60 km/h for $2\dfrac{1}{2}$ hours. How far does it go?}{
+2\frac{1}{2}=2.5 & Write the time as a decimal.\\[6pt]
+60\times 2.5=150 & 150 km}{\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,fill=leaf!60] (0,0) rectangle (1.8,.5) node[midway]{60 km};\draw[navy,thick,fill=leaf!60] (1.8,0) rectangle (3.6,.5) node[midway]{60 km};\draw[navy,thick,fill=leaf!60] (3.6,0) rectangle (4.5,.5) node[midway]{30 km};\node[below] at (0,0) {0 h};\node[below] at (1.8,0) {1 h};\node[below] at (3.6,0) {2 h};\node[below] at (4.5,0) {2.5 h};\end{tikzpicture}}
+
+\skill{Find the time}
+\exfig{How long does it take to go 240 km at 80 km/h?}{
+T=D\div S & We want time.\\
+240\div 80=3 & How many 80s are in 240? 3 hours}{\begin{tikzpicture}[font=\footnotesize]\foreach \i in {0,1,2}\draw[navy,thick,fill=sun!70] (1.6*\i,0) rectangle ++(1.6,.5) node[midway]{80 km};\draw[navy,decorate,decoration={brace,amplitude=5pt}] (0,.6)--(4.8,.6) node[midway,above=5pt]{240 km};\end{tikzpicture}}
+\ex{How long does it take to go 45 km at 30 km/h?}{
+45\div 30=1.5 & 1.5 hours is 1 hour and half an hour.\\
+\text{1 h 30 min} & Half an hour is 30 minutes.}
+
+\skill{Hours and minutes}
+\exfig{A cyclist rides 27 km in 1 hour 30 minutes. Find the speed.}{
+\text{1 h 30 min}=1.5\text{ h} & 30 minutes is half an hour. Not 1.30.\\
+27\div 1.5=270\div 15 & Multiply both by 10.\\
+=18\text{ km/h} & }{\begin{tikzpicture}[font=\footnotesize]\foreach \x/\a/\t/\d in {0/90/15 min/0.25 h,1.75/180/30 min/0.5 h,3.5/270/45 min/0.75 h}{\begin{scope}[xshift=\x cm]\fill[sun] (0,0)--(90:.6) arc (90:90-\a:.6)--cycle;\draw[navy,thick] (0,0) circle (.6);\foreach \k in {0,30,...,330}\draw[navy] (\k:.52)--(\k:.6);\node[below] at (0,-.6) {\t};\node[below] at (0,-.95) {\d};\end{scope}}\end{tikzpicture}}
+\ex{A car goes 60 km in 45 minutes. Find its speed in km/h.}{
+45\text{ min}=\frac{3}{4}\text{ h} & $\frac{45}{60}=\frac{3}{4}$\\[10pt]
+60\div\frac{3}{4}=60\times\frac{4}{3}=80 & 80 km/h}
+\ex{A boy walks at 4 km/h for 15 minutes. How far does he walk?}{
+15\text{ min}=\frac{1}{4}\text{ h} & $\frac{15}{60}=\frac{1}{4}$\\[10pt]
+4\times\frac{1}{4}=1 & 1 km}
+
+\skill{Clock times}
+\exfig{A bus leaves at 8:30 and arrives at 11:00. It goes 200 km. Find its speed.}{
+\text{8:30 to 11:00}=2.5\text{ h} & Find the time first.\\
+200\div 2.5=2{,}000\div 25 & Multiply both by 10.\\
+=80\text{ km/h} & }{\clock[.9]{8}{30}\quad\clock[.9]{11}{0}}
+
+\sayit{Speed is how far in one hour. More hours, more distance.}
+\storynote{Galileo Galilei of Italy timed balls as they rolled down slopes. That was about the year 1600.}{Drivers, pilots and runners work with speed every day.}
+\world{Shanghai, China}{bullet-train}{A fast train runs at 300 km/h. How far does it go in 20 minutes?}{\fl 20 minutes is $\dfrac{1}{3}$ of an hour. $300\times\dfrac{1}{3}=100$ km.}
+\helper{The usual mistake is to write 1 h 30 min as 1.30 h. Show half a clock face: 30 minutes is half of 60, so it is 0.5 h.}
+
+\begin{practice}
+\pr{\fl Each box is 1 hour. Find the speed.\par\vspace{6pt}\begin{tikzpicture}[font=\footnotesize]\foreach \i in {0,...,3}\draw[navy,thick,fill=sky!60] (1.15*\i,0) rectangle ++(1.15,.5) node[midway]{?};\draw[navy,decorate,decoration={brace,amplitude=5pt}] (0,.6)--(4.6,.6) node[midway,above=5pt]{260 km};\end{tikzpicture}}{65 km/h}
+\pr{\fl A truck leaves at the first time and arrives at the second. It goes at 50 km/h. How far does it go?\par\vspace{6pt}\clock[.85]{9}{0}\quad\clock[.85]{12}{0}}{3 h; 150 km}
+\pr{A car goes 180 km in 2 hours. Find its speed.}{90 km/h}
+\pr{A boy runs 60 m in 12 seconds. Find his speed.}{5 m/s}
+\pr{A truck goes at 40 km/h for 3 hours. How far does it go?}{120 km}
+\pr{\fl A plane flies at 800 km/h for $1\dfrac{1}{2}$ hours. How far does it fly?}{1,200 km}
+\pr{How long does it take to go 180 km at 60 km/h?}{3 hours}
+\pr{How long does it take to go 75 km at 50 km/h? Give hours and minutes.}{1 h 30 min}
+\pr{A woman walks 9 km in 2 h 15 min. Find her speed.}{4 km/h}
+\pr{A car goes 90 km in 45 minutes. Find its speed in km/h.}{120 km/h}
+\pr{A bus leaves at 7:15 and arrives at 10:45. It goes 245 km. Find its speed.}{70 km/h}
+\pr{Two towns are 210 km apart. A car leaves at 9:00 and goes at 60 km/h. When does it arrive?}{12:30}
+\pr{A snail moves 3 m in 1 hour. How many centimeters does it move in 1 minute?}{5 cm}
+\end{practice}

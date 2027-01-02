@@ -1,0 +1,91 @@
+\input{exams/chemistry/macros}
+\topic{2.4}{Shapes and Polarity of Molecules}
+
+\begin{definitions}
+\defn{VSEPR}{Valence shell electron pair repulsion. Groups of electrons around an atom push each other as far apart as they can.}{}
+\defn{Electron group}{One lone pair, or one bond. A double or triple bond counts as one group.}{}
+\defn{Molecular shape}{The arrangement of the \textbf{atoms}. Lone pairs push, but they are not part of the name.}{}
+\defn{Dipole}{A separation of slightly positive and slightly negative charge.}{}
+\end{definitions}
+
+\key{Count the electron groups on the center. The number gives the angles. The lone pairs decide the name.\\
+A molecule is polar if its bond dipoles do not cancel.}
+
+{\small\begin{center}\renewcommand{\arraystretch}{1.1}\begin{tabular}{|c|c|l|l|l|}\hline
+\textbf{Groups} & \textbf{Lone pairs} & \textbf{Shape} & \textbf{Angles} & \textbf{Example}\\\hline
+2 & 0 & linear & $180\std$ & \ce{CO2}, \ce{BeCl2}\\\hline
+3 & 0 & trigonal planar & $120\std$ & \ce{BF3}, \ce{CO3^2-}\\
+3 & 1 & bent & a little less than $120\std$ & \ce{SO2}, \ce{O3}\\\hline
+4 & 0 & tetrahedral & $109.5\std$ & \ce{CH4}, \ce{NH4+}\\
+4 & 1 & trigonal pyramidal & about $107\std$ & \ce{NH3}, \ce{PCl3}\\
+4 & 2 & bent & about $104.5\std$ & \ce{H2O}, \ce{OF2}\\\hline
+5 & 0, then 1 & trigonal bipyramidal, then seesaw & $90\std$ and $120\std$ & \ce{PCl5}, then \ce{SF4}\\
+5 & 2, then 3 & T-shaped, then linear & $90\std$, then $180\std$ & \ce{ClF3}, then \ce{XeF2}\\\hline
+6 & 0 & octahedral & $90\std$ & \ce{SF6}\\
+6 & 1, then 2 & square pyramidal, then square planar & $90\std$ & \ce{BrF5}, then \ce{XeF4}\\\hline\end{tabular}\end{center}}
+
+\skill{Find the shape}
+\exwfig{Find the shape and the bond angle of methane, \ce{CH4}.}{
+4 bonds, 0 lone pairs & Draw the Lewis structure first: 8 electrons.\\
+4 electron groups & They point to the corners of a tetrahedron.\\
+Tetrahedral, $109.5\std$ & No lone pairs, so the shape has the same name.}{\begin{tikzpicture}\At{C}{0,0}{C}\At{a}{0,1}{H}\At{b}{-.95,-.3}{H}\At{c}{.35,-.95}{H}\At{d}{1,-.2}{H}\Bo{C}{a}\Bo{C}{b}\fill[navy] ($(C)!.2!(c)$)--($(C)!.82!(c)+(-.08,-.02)$)--($(C)!.82!(c)+(.08,.05)$)--cycle;\draw[navy,thick,dash pattern=on 1.3pt off 1.3pt] (C)--(d);\node[font=\scriptsize] at (0,-1.6){solid wedge: toward you};\end{tikzpicture}}
+\exwfig{Find the shapes and angles of ammonia, \ce{NH3}, and water, \ce{H2O}.}{
+\ce{NH3}: 3 bonds, 1 lone pair & 4 groups, as in methane\\
+Trigonal pyramidal, about $107\std$ & A lone pair pushes harder than a bond, so the angle is less than 109.5.\\
+\ce{H2O}: 2 bonds, 2 lone pairs & Also 4 groups\\
+Bent, about $104.5\std$ & Two lone pairs push harder still.}{\begin{tikzpicture}\At{N}{0,0}{N}\At{a}{-.9,-.4}{H}\At{b}{.1,-.95}{H}\At{c}{.95,-.35}{H}\Bo{N}{a}\fill[navy] ($(N)!.2!(b)$)--($(N)!.8!(b)+(-.08,0)$)--($(N)!.8!(b)+(.08,0)$)--cycle;\draw[navy,thick,dash pattern=on 1.3pt off 1.3pt] (N)--(c);\Lp{N}{90}\begin{scope}[shift={(2.6,-.1)}]\At{O}{0,0}{O}\At{p}{232:1}{H}\At{q}{-52:1}{H}\Bo{O}{p}\Bo{O}{q}\Lp{O}{50}\Lp{O}{130}\draw[orange] (232:.5) arc(232:308:.5);\node[font=\scriptsize] at (0,-.68){$104.5\std$};\end{scope}\end{tikzpicture}}
+\exw{Find the shape of \ce{SO2}.}{
+18 electrons: O=S--O with 1 lone pair on S & Sulfur has 3 groups: a double bond, a single bond, a lone pair.\\
+Bent, a little less than $120\std$ & 3 groups give $120\std$. The lone pair squeezes the bonds.}
+\exw{Find the shapes of \ce{XeF4} and \ce{ClF3}.}{
+\ce{XeF4}: 4 bonds, 2 lone pairs, 6 groups & $8+4(7)=36$ electrons\\
+Square planar & The lone pairs sit on opposite sides.\\
+\ce{ClF3}: 3 bonds, 2 lone pairs, 5 groups & $4(7)=28$ electrons\\
+T-shaped & }
+
+\skill{Is the molecule polar?}
+\exwfig{\ce{CO2} and \ce{H2O} both have polar bonds. Which molecule is polar?}{
+\ce{CO2}: linear & The two pulls are equal and opposite. They cancel.\\
+Nonpolar & \\
+\ce{H2O}: bent & The two pulls both point up toward O. They add.\\
+Polar & The O end is $\delta-$.}{\begin{tikzpicture}\At{C}{0,0}{C}\At{a}{-1,0}{O}\At{b}{1,0}{O}\Bd{C}{a}\Bd{C}{b}\draw[-Stealth,orange,thick] (-.2,.35)--(-1,.35);\draw[-Stealth,orange,thick] (.2,.35)--(1,.35);\begin{scope}[shift={(0,-1.5)}]\At{O}{0,0}{O}\At{p}{232:.95}{H}\At{q}{-52:.95}{H}\Bo{O}{p}\Bo{O}{q}\draw[-Stealth,orange,thick] (-.85,-.6)--(-.4,0);\draw[-Stealth,orange,thick] (.85,-.6)--(.4,0);\draw[-Stealth,navy,very thick] (1.5,-.7)--(1.5,.1) node[right,midway,font=\scriptsize]{sum};\end{scope}\end{tikzpicture}}
+\exw{Is \ce{CCl4} polar? Is \ce{CHCl3} polar?}{
+\ce{CCl4}: tetrahedral, 4 equal bonds & The pulls cancel: nonpolar.\\
+\ce{CHCl3}: tetrahedral, bonds not all equal & The three Cl pull one way: polar.}
+\exw{Is \ce{BF3} polar? Is \ce{NF3} polar?}{
+\ce{BF3}: trigonal planar, no lone pair & Three equal pulls at $120\std$ cancel: nonpolar.\\
+\ce{NF3}: trigonal pyramidal & A lone pair on the center: the pulls do not cancel. Polar.}
+\exw{(Exam style) \ce{PF5} is nonpolar and \ce{SF4} is polar. Explain.}{
+\ce{PF5}: 5 bonds, no lone pair & Trigonal bipyramidal. Every pull has its balance.\\
+\ce{SF4}: 4 bonds, 1 lone pair & Seesaw. The lone pair breaks the balance.}
+\exw{(Exam style) Two compounds have the formula \ce{C2H2Cl2} with a C=C bond. In one, both Cl are on the same side. In the other, they are on opposite sides. Which is polar?}{
+Same side (cis): polar & Both Cl pull the same way.\\
+Opposite sides (trans): nonpolar & The pulls cancel.}
+
+\world{Kitchens everywhere}{cooking}{A microwave oven turns polar molecules back and forth, and this warms food. Would it heat pure liquid \ce{CCl4} or water faster?}{Water. It is bent and polar, so the waves can turn it. \ce{CCl4} is nonpolar. Its bond dipoles cancel.}
+\storynote{In 1940 Nevil Sidgwick and Herbert Powell in Britain noted that electron pairs fix the shape of a molecule. In 1957 Ronald Gillespie and Ronald Nyholm turned the idea into VSEPR.}{A medicine works when its shape fits a protein in the body, as a key fits a lock.}
+
+\begin{practice}
+\pr{Name the shape of \ce{BeCl2}.}{linear}
+\pr{Name the shape of \ce{BF3}.}{trigonal planar}
+\pr{Name the shape of \ce{PCl3}.}{trigonal pyramidal}
+\pr{Name the shape of \ce{H2S}.}{bent}
+\pr{Name the shape of \ce{NO3-}.}{trigonal planar}
+\pr{Name the shape of \ce{NO2-}.}{bent}
+\pr{Name the shape of \ce{SO4^2-}.}{tetrahedral}
+\pr{Name the shape of \ce{H3O+}.}{trigonal pyramidal}
+\pr{Name the shape of \ce{BrF5}.}{square pyramidal}
+\pr{Name the shape of \ce{XeF2}.}{linear}
+\pr{What are the bond angles in \ce{SF6}?}{$90\std$ (and $180\std$)}
+\pr{Is \ce{SO3} (trigonal planar) polar?}{no}
+\pr{Is \ce{SO2} polar?}{yes}
+\pr{Which molecule is polar? \opts{\ce{BCl3}}{\ce{CO2}}{\ce{NH3}}{\ce{CH4}}}{C}
+\pr{Which molecule has polar bonds but is nonpolar? \opts{\ce{HF}}{\ce{CF4}}{\ce{Cl2}}{\ce{OF2}}}{B}
+\pr{Which has the smallest bond angle? \opts{\ce{CH4}}{\ce{BF3}}{\ce{NH3}}{\ce{H2O}}}{D: two lone pairs}
+\pr{A molecule \ce{AX3} has a T shape. How many lone pairs are on A? \opts{3}{2}{1}{0}}{B}
+\pr{Which pair has the same shape? \opts{\ce{NH3} and \ce{H3O+}}{\ce{CO2} and \ce{SO2}}{\ce{CH4} and \ce{SF4}}{\ce{BF3} and \ce{NF3}}}{A: both trigonal pyramidal}
+\pr{The angle in \ce{CH4} is larger than in \ce{NH3} because \optsl{methane has more electrons}{carbon is larger than nitrogen}{ammonia is ionic}{the lone pair on N pushes the bonds closer}}{D}
+\pr{What is the H--C--H angle in \ce{H2C=CH2}, about? \opts{$90\std$}{$109.5\std$}{$120\std$}{$180\std$}}{C: three groups on each C}
+\pr{Which is square planar? \opts{\ce{XeF4}}{\ce{SF4}}{\ce{NH4+}}{\ce{CF4}}}{A}
+\pr{Which molecule has the largest dipole? \opts{\ce{CH3F}}{\ce{CF4}}{\ce{C2H6}}{\ce{CH4}}}{A: only one bond pulls strongly}
+\end{practice}

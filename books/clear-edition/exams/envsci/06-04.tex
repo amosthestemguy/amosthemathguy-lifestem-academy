@@ -1,0 +1,82 @@
+\input{exams/envsci/env}
+\topic{6.4}{Sun, Wind and Water Power}
+
+\begin{definitions}
+\defn{Photovoltaic (PV) cell}{A cell that turns sunlight directly into electricity.}{}
+\defn{Passive solar heating}{Warming a building with sunlight by its design, without machines.}{}
+\defn{Active solar heating}{Warming water or air with sunlight and moving it with pumps or fans.}{}
+\defn{Hydroelectric power}{Electricity from moving water.}{}
+\defn{Capacity factor}{The energy a plant really makes, divided by what it would make at full power all the time.}{}
+\end{definitions}
+
+\key{Sun, wind and water give no \ce{CO2} while they run. Sun and wind \textbf{come and go}, so they need storage, long lines or other plants to help. Each still changes some land or water.}
+
+\skill{Sun}
+\bfig[.46]{How does this house stay warm in winter and cool in summer with no machine?}{
+Large windows face south (in the north). & The low winter Sun shines deep into the room.\\
+A dark stone floor takes in heat. & It gives the heat back at night.\\
+The roof hangs over the window. & The high summer Sun is blocked.}{\begin{tikzpicture}[scale=.85]\draw[navy,thick,fill=c14!12](0,0)rectangle(3.4,2);\draw[navy,line width=2.5pt](-.4,2.8)--(3.4,2.8)--(4.5,2.05);\draw[navy,thick](0,2)--(0,2.8)(3.4,2)--(3.4,2.4);\draw[c2,line width=2.5pt](3.4,.3)--(3.4,1.8);\fill[black!60](0,-.2)rectangle(3.4,0);\draw[c0,thick,-Stealth](6,3.9)--(4.35,2.25);\draw[c7,thick,-Stealth](6.3,1.9)--(1.3,.1);\node[lb] at (6.1,4.15){high summer Sun};\node[lb] at (5.8,1.05){low winter Sun};\node[lb] at (1.7,-.5){dark stone floor};\end{tikzpicture}}
+\ex{A panel of 1.6 m$^2$ gets 5 kWh of sunlight on each m$^2$ a day. Its efficiency is 20\%. Find the energy it makes in a day.}{
+1.6\times5=8\un{kWh} & Sunlight on the panel\\ 8\times0.20=1.6\un{kWh} & The useful part}
+\ex{A family uses 24 kWh a day. How many of these panels does it need?}{
+24\div1.6=15\un{panels} & Add a battery or stay on the grid for the night.}
+\ex{The panels cost \$9000 and save \$1200 a year. Find the payback time.}{
+9000\div1200=7.5\un{years} & Cost over saving. Panels last 25 years or more.}
+
+\skill{Wind}
+\bfig[.3]{How does a wind turbine make power? Give two problems.}{
+Wind turns the blades. The shaft turns a generator. & Gears inside make it turn faster.\\
+Twice the wind speed gives eight times the power. & Power grows with the cube of speed: $2^3=8$. So the site matters most.\\
+Problem: some birds and bats are hit. & Keep turbines off migration paths. Slow them on bat nights.\\
+Problem: no wind, no power & Spread farms over a large area. Farmers can still plant under them.}{\begin{tikzpicture}[scale=.72]\draw[navy,line width=3pt](0,0)--(0,3.2);\foreach \a in {90,210,330}\draw[c2,line width=3pt](0,3.2)--++(\a:1.4);\fill[navy](0,3.2)circle(.16);\draw[navy,thick,fill=side!30](.1,3.05)rectangle(.95,3.35);\foreach \y in {2.2,3.2,4.1}\draw[ar,c2](-2.4,\y)--(-1.5,\y);\node[lb] at (-2,1.8){wind};\node[lb,anchor=west] at (1,3.2){generator};\fill[c6!50](-2.4,-.15)rectangle(2.4,0);\end{tikzpicture}}
+\ex{A 3 MW turbine has a capacity factor of 35\%. Find the energy it makes in a year of 8760 hours.}{
+3\times8760=26{,}280\un{MWh} & At full power all year\\ 26{,}280\times0.35=9198\un{MWh} & Real output\\ 9198\div10.5=876\un{homes} & If a home uses 10.5 MWh a year}
+
+\skill{Water}
+\bfig[.5]{Give the gains and the harms of a dam.}{
+Water falls through a pipe and turns a turbine. & Higher dams give more energy.\\
+Gains: steady power, water for farms, less flooding & The lake is a store of energy.\\
+Harms: land and towns are flooded & Rotting plants under warm lakes make methane.\\
+Fish cannot pass, and mud stays behind. & Fish ladders help some fish. Deltas downstream shrink.}{\begin{tikzpicture}[scale=.82]\fill[c2!45](0,0)rectangle(2.6,2.6);\fill[black!30](2.5,-.4)--(2.6,3)--(3,3)--(4.4,-.4)--cycle;\fill[c14!40](0,-.8)rectangle(6.6,-.4);\fill[c14!40](0,-.4)rectangle(2.5,0);\fill[c2!45](4.4,-.4)rectangle(6.6,0);\draw[c2!70!black,line width=4pt](2.5,1.2)--(3.9,.05);\draw[navy,thick,fill=c7!40](4,0)circle(.25);\draw[navy,thick,fill=c6!30](3.65,.6)rectangle(4.75,1.05);\draw[navy,very thick](4,.25)--(4,.6);\node[font=\tiny] at (4.2,.82){generator};\draw[ar](4.75,.85)--(5.7,.85);\node[lb] at (6.1,1.15){power};\node[lb] at (1.2,1.5){lake};\node[lb,anchor=west] at (4.35,-.62){turbine, river};\end{tikzpicture}}
+\bx{Name two other ways to use moving water.}{
+Run of river: no large lake & Less harm, but less power in dry months\\
+Tides & The Moon and the Sun move the sea. Few coasts have high enough tides.}
+\bfig[.44]{The graph shows need and solar power over a day. When is there a gap?}{
+Midday: more sun than need & Store it: batteries, or pump water up to a lake.\\
+18:00--22:00: high need, no sun & Use the store, wind or gas.\\
+Another way: move some use to noon & Charge cars and heat water when the Sun shines.}{\begin{tikzpicture}\begin{axis}[es,width=6.1cm,height=4.3cm,xlabel={hour of the day},ylabel={power (GW)},xmin=0,xmax=24,ymax=48,xtick={0,6,12,18,24}]\addplot[navy,smooth]coordinates{(0,21)(4,19)(8,26)(12,28)(16,30)(19,38)(22,29)(24,22)};\addplot[c7,dashed,smooth]coordinates{(0,0)(5.5,0)(7,6)(9,24)(12,39)(15,28)(17.5,6)(19,0)(24,0)};\node[font=\tiny,navy] at (axis cs:20.7,41){need};\node[font=\tiny,c7] at (axis cs:7.1,33){solar};\end{axis}\end{tikzpicture}}
+\bx{(Exam style) An island uses diesel for power. Propose one renewable source, one problem and one answer to the problem.}{
+Solar panels & Fuel no longer comes by ship.\\ Problem: no power at night & \\ Answer: batteries & They cost much and must be recycled after 10 to 15 years.}
+
+\fixes{Sun and wind do not match our needs hour by hour}{
+Pump water up at noon and let it fall at night. & About 20 to 25\% of the energy is lost. It needs two lakes.\\
+Build long power lines between regions. & People may not want lines near their homes.\\
+Pay users to move their use to noon. & It needs smart meters. Not everyone can shift.}
+\world{Morocco}{sun}{Near Ouarzazate thousands of mirrors follow the Sun. They heat salt until it melts. Hot salt can make steam for hours after sunset. Why store heat and not electricity?}{When the plant was built, heat in salt was cheaper to keep than power in batteries. But the plant costs more than solar panels do, needs water for cleaning in a dry land, and must be repaired by experts.}
+\storynote{In 1954 Daryl Chapin, Calvin Fuller and Gerald Pearson at Bell Labs in New Jersey showed the first useful silicon solar cell. It turned about 6\% of sunlight into power. In 1958 a small satellite, Vanguard 1, used such cells.}{Common panels today reach more than 20\%. Their price has fallen by about nine tenths since 2010.}
+
+\begin{practice}
+\pr{Which device turns sunlight directly into electricity?}{a photovoltaic (PV) cell}
+\pr{A window that lets in low winter Sun to warm a floor: is it active or passive solar?}{passive}
+\pr{What turns the turbine in a dam?}{falling water}
+\pr{Name one problem of wind turbines for wildlife.}{They can kill birds and bats.}
+\pr{A panel gets 10 kWh of sunlight and is 18\% efficient. How much electricity does it make?}{1.8 kWh}
+\pr{A home needs 30 kWh a day. One panel gives 1.5 kWh. How many panels are needed?}{20}
+\pr{Panels cost \$8400 and save \$1050 a year. Find the payback time.}{8 years}
+\pr{A 2 MW turbine has a capacity factor of 40\%. How many MWh does it make in 24 hours?}{19.2 MWh}
+\pr{The wind gets 3 times as fast. How many times the power is there?}{27}
+\pr{Give one way to store solar energy for the night.}{batteries, pumped water, or molten salt}
+\pr{Why do deltas shrink after a dam is built upstream?}{Mud stays behind the dam and does not reach the delta.}
+\pr{Name one way to help salmon pass a dam.}{a fish ladder}
+\pr{Which source works on demand best, both day and night? \opts{solar panels}{passive solar}{wind}{hydroelectric with a lake}}{D}
+\pr{A house in Chile (Southern Hemisphere) should have its large windows face \opts{east}{south}{north}{down}}{C}
+\pr{Which is a harm of a new tropical dam? \opts{ozone loss}{methane from rotting plants under the lake}{acid mine drainage}{less water for farms near the lake}}{B}
+\pr{A wind farm has 50 turbines of 4 MW with a capacity factor of 30\%. Its average power is \opts{15 MW}{60 MW}{120 MW}{200 MW}}{B. $50\times4\times0.30$}
+\pset{3}{Two sites for solar panels:\intab{lcc}{site&desert&cloudy coast\\\midrule sunlight (kWh/m$^2$ a day)&7&3\\ distance to city (km)&300&10}}
+\pr{100 m$^2$ of panels with 20\% efficiency make how much in a day at the desert site? \opts{60 kWh}{140 kWh}{700 kWh}{1400 kWh}}{B}
+\pr{How many times as much energy does the desert site make? \opts{about 2.3}{about 1.4}{about 30}{about 4}}{A}
+\pr{A real drawback of the desert site is \opts{long power lines}{high tides}{high rainfall}{too little sunlight}}{A}
+\pr{Making solar panels harms the environment mostly through \opts{\ce{CO2} given off as they run}{noise}{mining and factory chemicals}{thermal pollution of rivers}}{C}
+\pr{Water is pumped up to a lake with 500 MWh and gives back 390 MWh. The efficiency is \opts{22\%}{39\%}{78\%}{110\%}}{C}
+\pr{The best way to keep the lights on in a grid with much wind power is \opts{build all turbines in one valley}{turn off all other sources at once}{use the turbines only by day}{join wind farms over a wide region and add storage}}{D}
+\end{practice}

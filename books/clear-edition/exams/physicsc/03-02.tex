@@ -1,0 +1,92 @@
+\input{exams/physicsc/pc}
+\topic{3.2}{Work by a Changing Force}
+
+\begin{definitions}
+\defn{Work integral}{$\displaystyle W=\int\V F\cdot d\V r$: the sum of the work over many tiny steps.}{}
+\defn{Force-position graph}{A graph of the force along the path against position. The area under it is the work.}{}
+\defn{Work-energy theorem}{The net work on an object equals the change in its kinetic energy.}{}
+\end{definitions}
+
+\key{If the force changes with position, $\displaystyle W=\int_{x_1}^{x_2}F(x)\,dx$, the area under the $F$--$x$ graph. Area below the axis is negative work. Then $W\inb{net}=\frac12mv^2-\frac12mv_0^2$. This holds for every kind of force.}
+
+\skill{Integrate a force}
+\ex{A force $F=6x^2+4$ (N, m) moves a 2.0~kg cart from $x=0$ to $x=2.0$ m. The cart starts from rest. Find its final speed.}{
+F(x)=6x^2+4 & \kn The force changes, so $W=Fd$ fails.\\
+W=\int_0^2(6x^2+4)\,dx & \lw\\
+=\left[2x^3+4x\right]_0^2=24\un{J} & \nm $16+8$\\
+\tfrac12mv^2=24 & Work-energy theorem\\
+v=\sqrt{24}=4.9\un{m/s} & $\frac12(2.0)=1$\\
+4(2)<24<28(2) & \ck Between the smallest and the largest force times the distance}
+%! 24 ~ quad(lambda x:6*x*x+4,[0,2]); 4.9 ~ sqrt(24); assert 6*4+4==28
+\fx{Find the work needed to stretch a spring from its relaxed length by $x$.}{
+F\inb{you}=kx & You pull as hard as the spring pulls back.\\
+W=\int_0^xkx'\,dx'=\tfrac12kx^2 & The force starts at 0 and grows.\\
+\text{area}=\tfrac12(x)(kx)=\tfrac12kx^2 & \ck The triangle gives the same.\\
+W\inb{spring}=-\tfrac12kx^2 & The spring pulls the other way.}{\gr[xmin=0,xmax=1.2,ymin=0,ymax=1.25,xtick={1},xticklabels={$x$},ytick={1},yticklabels={$kx$},height=4cm]{stretch}{$F$}{\addplot[draw=none,fill=orange!25]coordinates{(0,0)(1,1)(1,0)}\closedcycle;\addplot[navy,domain=0:1.15]{x};}}
+\ex{A spring has $k=300$ N/m. Find the work needed to stretch it from 0.10~m to 0.20~m.}{
+W=\tfrac12k(x_2^2-x_1^2) & Not $\frac12k(x_2-x_1)^2$\\
+=150(0.040-0.010)=4.5\un{J} & The first 0.10~m needs only 1.5~J.}
+%! 4.5 ~ 150*.03; 1.5 ~ 150*.01
+\ex{A force $F=\dfrac{A}{x^2}$ with $A=12\un{N\,m^2}$ pushes a particle from $x=2.0$ m to very far away. Find the work.}{
+W=\int_2^\infty\frac{12}{x^2}dx=\left[-\frac{12}{x}\right]_2^\infty & \\
+=\frac{12}{2.0}=6.0\un{J} & The distance is infinite, but the work is finite.}
+%! 6.0 ~ integrate(12/symbols('x')**2,(symbols('x'),2,sp.oo))
+
+\skill{Read a force graph}
+\fx{The graph shows the net force on a 3.0~kg cart. Its speed at $x=0$ is 2.0~m/s. Find its speed at $x=4$ m and at $x=6$ m.}{
+0\text{ to }4:\ \tfrac12(2)(9)+2(9)=27\un{J} & Triangle and rectangle\\
+K_4=\tfrac12(3)(2.0)^2+27=33\un{J} & Add the work to the first $K$.\\
+v_4=\sqrt{\tfrac{2(33)}{3}}=4.7\un{m/s} & \\
+4\text{ to }6:\ -\tfrac12(2)(6)=-6\un{J} & Below the axis: negative\\
+K_6=27\un{J},\ v_6=4.2\un{m/s} & It slows down but still moves forward.}{\gr[xmin=0,xmax=7,ymin=-8,ymax=11.5,xtick={2,4,6},ytick={-6,0,9},axis x line=middle]{}{$F$ (N)}{\addplot[draw=none,fill=orange!25]coordinates{(0,0)(2,9)(4,9)(4,0)}\closedcycle;\addplot[draw=none,fill=c2!20]coordinates{(4,0)(6,-6)(6,0)}\closedcycle;\addplot[navy]coordinates{(0,0)(2,9)(4,9)};\addplot[navy]coordinates{(4,0)(6,-6)};\node[lb] at (axis cs:6.4,2){$x$ (m)};}}
+%! 27 ~ 9+18; 33 ~ 6+27; 4.7 ~ sqrt(22); 4.2 ~ sqrt(18)
+\wx{On that graph, where is the cart fastest?}{
+At $x=4$ m & Work is positive until there and negative after it.\\
+The speed is greatest where $F$ changes from $+$ to $-$. & Not where $F$ is greatest}
+
+\skill{Paths in two dimensions}
+\ex{A force $\V F=2x\,\ih+3\,\jh$ (N) acts along a path from $(0,0)$ to $(3,2)$ (m). Find the work.}{
+W=\int F_x\,dx+\int F_y\,dy & $\V F\cdot d\V r=F_xdx+F_ydy$\\
+=\int_0^32x\,dx+\int_0^23\,dy=9+6=15\un{J} & Each integral has its own limits.}
+%! 15 ~ 9+6
+\ex{A force $\V F=2y\,\ih$ (N) acts. Find the work from $(0,0)$ to $(1,1)$ along two paths: right then up, and up then right.}{
+\text{right then up: }y=0\text{ on the way right},\ W=0 & Moving up, $\V F$ makes $90^\circ$ with the path.\\
+\text{up then right: }y=1,\ W=\int_0^12\,dx=2\un{J} & \\
+\text{different work} & The work of this force depends on the path. Such a force has no potential energy.}
+\ex{(Exam style) A block of mass $m$ hits a spring (constant $k$) at speed $v_0$ on a floor with friction $\mu_k$. Write an equation for the greatest compression $X$.}{
+-\int_0^Xkx\,dx-\mu_kmgX=0-\tfrac12mv_0^2 & Spring work plus friction work equals $\Delta K$.\\
+\tfrac12kX^2+\mu_kmgX-\tfrac12mv_0^2=0 & A quadratic equation for $X$\\
+\mu_k=0:\ X=v_0\sqrt{\frac mk} & \ck}
+\wx{Design an experiment to test the work-energy theorem with a cart and a spring launcher.}{
+Measure $k$ first: hang masses, plot $mg$ against stretch. & Slope is $k$.\\
+Press the spring by $x$, release the cart, measure $v$ with a light gate. & Change $x$. Keep the cart the same.\\
+Plot $v^2$ against $x^2$. & $\frac12kx^2=\frac12mv^2$\\
+The slope should be $\frac km$. & Compare with the measured $k$ and $m$.}
+
+\world{Archery, South Korea}{sports-medal}{The force of a bow rises about evenly from 0 to 180~N as the string is pulled back 0.50~m. All the work goes into a 0.020~kg arrow. Find its speed.}{$W=\frac12(180)(0.50)=45$ J. $v=\sqrt{\frac{2(45)}{0.020}}=67$ m/s. A real arrow is a little slower.}
+%! 45 ~ .5*180*.5; 67 ~ sqrt(4500)
+\storynote{Gaspard-Gustave de Coriolis of France used the word \emph{work} in its physics sense and put the $\frac12$ into $\frac12mv^2$ in 1829.}{Engineers measure the area under force graphs to rate springs, bows and car bumpers.}
+
+\begin{practice}
+\pr{Find the work of $F=5x$ (N) from $x=0$ to 4.0~m.}{40~J}
+\pr{Find the work of $F=3x^2$ from $x=1$ to 2~m.}{7~J}
+\pr{Find the work of $F=8-2x$ from $x=0$ to 4~m.}{16~J}
+\pr{How much work stretches a spring ($k=500$ N/m) by 0.20~m from rest length?}{10~J}
+\prx{How much more work stretches it from 0.20~m to 0.30~m?}{12.5~J}
+\pr{A 1.0~kg cart at rest feels $F=4x$ from $x=0$ to 3.0~m. Find its final speed.}{6.0~m/s}
+\pr{$\V F=y\,\ih+2\,\jh$. Find the work along the straight line $y=3$ from $x=0$ to $x=4$.}{12~J}
+\pr{A 0.50~kg ball at 8.0~m/s hits a spring ($k=200$ N/m). Find the greatest compression.}{0.40~m}
+\pr{$F=\frac{20}{x}$ (N). Find the work from $x=1.0$ to 3.0~m.}{22~J}
+\pr{A net force of 10~N acts from 0 to 3~m, then $-4$ N from 3 to 5~m. Find the net work.}{22~J}
+\pr{$F=F_0\sin\frac{\pi x}{L}$. Find the work from 0 to $L$.}{$\frac{2F_0L}{\pi}$}
+%! x=sp.Symbol('x'); 40 ~ 2.5*16; 7 ~ 8-1; 16 ~ 32-16; 10 ~ 250*.04; 12.5 ~ 250*.05; 6.0 ~ sqrt(36); 12 ~ 3*4; 0.40 ~ 8*sqrt(.5/200); 22 ~~ 20*log(3); 22 ~ 30-8; assert simplify(integrate(sp.sin(sp.pi*x),(x,0,1))-2/sp.pi)==0
+\pr{The work done by a force is the area under a graph of the force against \opts{velocity}{position}{time}{mass}}{B}
+\pr{Stretching a spring by $d$ takes work $W$. Stretching it from $d$ to $2d$ takes \opts{$3W$}{$W$}{$4W$}{$2W$}}{A. $4W-W$.}
+\pr{A force $F=bx^3$ acts from 0 to $X$. The work is \opts{$bX^4$}{$\frac{bX^3}{3}$}{$\frac{bX^4}{4}$}{$3bX^2$}}{C}
+\pr{The work of a force along a closed path is not 0. This force \opts{is a spring force}{must be gravity}{is always zero}{has no potential energy}}{D}
+\pr{The same work $W$ is done on two springs, $k$ and $4k$. The stretch of the stiffer one is \opts{twice as great}{half as great}{one fourth as great}{the same}}{B. $x=\sqrt{2W/k}$.}
+\pr{A particle at rest is moved by $F=6-2x$ (N) from $x=0$. It is fastest at \opts{$x=3$ m}{$x=0$}{$x=1.5$ m}{$x=6$ m}}{A. Where $F=0$.}
+\pr{Where does that particle stop? \opts{$x=12$ m}{never}{$x=3$ m}{$x=6$ m}}{D. $6x-x^2=0$.}
+\pr{A bumper has $F=kx+cx^3$. The energy it takes in when pressed by $X$ is \opts{$k+3cX^2$}{$kX^2+cX^4$}{$\frac{kX^2}{2}+\frac{cX^4}{4}$}{$\frac{kX}{2}+\frac{cX^3}{4}$}}{C}
+\pr{A satellite is lifted from $r=R$ to $r=2R$. The work against gravity is \opts{$\frac{GMm}{2R}$}{$mgR$}{$\frac{GMm}{4R}$}{$\frac{GMm}{R}$}}{A. $\int_R^{2R}\frac{GMm}{r^2}dr$.}
+\end{practice}

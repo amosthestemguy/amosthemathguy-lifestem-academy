@@ -1,0 +1,92 @@
+\input{exams/chemistry/macros}
+\topic{1.2}{Isotopes and Mass Spectra}
+
+\begin{definitions}
+\defn{Atomic number ($Z$)}{The number of protons in the nucleus. It decides which element the atom is.}{}
+\defn{Mass number ($A$)}{Protons plus neutrons.}{}
+\defn{Isotopes}{Atoms of one element with different numbers of neutrons.}{}
+\defn{Mass spectrum}{A graph with one peak for each isotope. The place of the peak is the mass. The height is the abundance (how common it is).}{}
+\defn{Average atomic mass}{The mean mass of the atoms of an element, weighted by abundance.}{}
+\end{definitions}
+
+\key{Average atomic mass $=\;$(mass$_1\times$ fraction$_1)+($mass$_2\times$ fraction$_2)+\cdots$\\
+The average lies closest to the most common isotope.}
+
+\skill{Protons, neutrons and electrons}
+\exwfig{How many protons, neutrons and electrons are in one neutral atom of \ce{^{14}_{6}C}?}{
+Protons: 6 & The lower number is $Z$, the protons.\\
+Neutrons: $14-6=8$ & The upper number is $A$. Take the protons away.\\
+Electrons: 6 & A neutral atom has as many electrons as protons.}{\begin{tikzpicture}[scale=.8,font=\scriptsize]
+\draw[side,thick] (0,0) circle(1) (0,0) circle(1.75);\foreach \a in {60,240} \fill[navy] (\a:1) circle(.09);\foreach \a in {20,110,200,290} \fill[navy] (\a:1.75) circle(.09);
+\foreach \x/\y in {-.2/.15,.12/.25,.28/-.05,.02/-.25,-.28/-.12,.02/.02} \draw[fill=orange] (\x,\y) circle(.13);\foreach \x/\y in {-.05/.36,.3/.14,.22/-.24,-.16/-.32,-.38/.05,-.13/-.06,.16/.08,.05/-.1} \draw[fill=tint] (\x,\y) circle(.13);
+\node[anchor=north] at (0,-1.85){6 p, 8 n, 6 e\textsuperscript{--}};\end{tikzpicture}}
+\ex{How many protons, neutrons and electrons are in the ion \ce{^{37}_{17}Cl-}?}{
+\text{protons}=17 & $Z=17$ for every chlorine atom and ion.\\
+\text{neutrons}=37-17=20 & $A-Z$\\
+\text{electrons}=17+1=18 & The charge $1-$ means one extra electron.}
+\ex{Write the symbol of an ion with 12 protons, 13 neutrons and 10 electrons.}{
+A=12+13=25 & 12 protons: magnesium, \ce{Mg}\\
+\text{charge}=12-10=2+ & Two more protons than electrons\\
+\ce{^{25}_{12}Mg^2+} & }
+
+\skill{Average atomic mass}
+\ex{Chlorine is 75.77\% \ce{^{35}Cl} (34.97 amu) and 24.23\% \ce{^{37}Cl} (36.97 amu). Find its average atomic mass.}{
+34.97\times0.7577=26.50 & Change 75.77\% to the decimal 0.7577. Multiply by the mass.\\
+36.97\times0.2423=8.96 & Do the same for the other isotope.\\
+26.50+8.96=35.46\un{amu} & Add. With no rounding on the way, the sum is 35.45, the value on the periodic table.}
+\ex{Copper is 69.15\% \ce{^{63}Cu} (62.93 amu) and 30.85\% \ce{^{65}Cu} (64.93 amu). Find its average atomic mass.}{
+62.93(0.6915)+64.93(0.3085) & Mass times fraction, for each isotope\\
+=43.52+20.03=63.55\un{amu} & Closer to 63, because \ce{^{63}Cu} is more common.}
+\ex{Boron has two isotopes: 10.01 amu and 11.01 amu. Its average mass is 10.81 amu. Find the percent of each.}{
+10.01x+11.01(1-x)=10.81 & Let $x$ be the fraction of the light isotope. The rest is $1-x$.\\
+11.01-1.00x=10.81 & Multiply out and collect.\\
+x=0.20 & 20\% has mass 10.01 amu, and 80\% has mass 11.01 amu.}
+
+\skill{Read a mass spectrum}
+\exwfig{Which element gives this mass spectrum?}{
+Peaks at 24, 25 and 26 & Three peaks mean three isotopes.\\
+Heights 79, 10 and 11 & The heights are percents. They add up to 100.\\
+$24(0.79)+25(0.10)$\newline$+26(0.11)=24.3$ & Find the weighted average.\\
+Magnesium, \ce{Mg} & Look for 24.3 on the periodic table.}{\begin{tikzpicture}\begin{axis}[width=5.6cm,height=5cm,ybar,bar width=5pt,ymin=0,ymax=100,xmin=23,xmax=27,xtick={24,25,26},xlabel={mass (amu)},ylabel={abundance (\%)},label style={font=\scriptsize},tick label style={font=\scriptsize},nodes near coords,every node near coord/.style={font=\scriptsize,text=black},axis lines=left]\addplot[fill=navy,draw=navy] coordinates{(24,79)(25,10)(26,11)};\end{axis}\end{tikzpicture}}
+\exwfig{A sample of an element gives this spectrum. Is its average mass above or below 70?}{
+Peaks at 69 and 71 & Halfway between them is 70.\\
+The 69 peak is taller. & More atoms have mass 69.\\
+Below 70 & $69(0.60)+71(0.40)=69.8$.\newline The element is gallium.}{\begin{tikzpicture}\begin{axis}[width=5.6cm,height=4.6cm,ybar,bar width=5pt,ymin=0,ymax=75,xmin=68,xmax=72,xtick={69,70,71},xlabel={mass (amu)},ylabel={abundance (\%)},label style={font=\scriptsize},tick label style={font=\scriptsize},nodes near coords,every node near coord/.style={font=\scriptsize,text=black},axis lines=left]\addplot[fill=navy,draw=navy] coordinates{(69,60)(71,40)};\end{axis}\end{tikzpicture}}
+\exw{Chlorine gas, \ce{Cl2}, goes into a mass spectrometer. Peaks appear at 70, 72 and 74. Why are there three?}{
+$35+35=70$ & A molecule holds two atoms. Each can be either isotope.\\
+$35+37=72$ & One of each\\
+$37+37=74$ & Two heavy atoms. This peak is the smallest, because \ce{^{37}Cl} is less common.}
+\exw{(Exam style) \ce{^{12}C} and \ce{^{13}C} react with oxygen in the same way. Why?}{
+Both have 6 protons and 6 electrons. & Chemical reactions depend on electrons.\\
+They differ only in neutrons. & Neutrons change the mass, not the chemistry.}
+\exw{(Exam style) A student says bromine's atomic mass, 79.90, shows that most bromine atoms have mass 80. The spectrum has two almost equal peaks, at 79 and 81. Is the student right?}{
+No. No peak stands at 80. & No bromine atom in the sample has mass 80.\\
+79.90 is the average of two isotopes. & An average does not have to be a real value.}
+
+\world{A hospital in Kenya}{hospital}{Patients breathe a gas with \ce{^{13}C} in some stomach tests. A mass spectrometer then measures \ce{^{13}CO2} in the breath. What is the mass number of \ce{^{13}CO2} if both oxygen atoms are \ce{^{16}O}? How is it different from ordinary \ce{^{12}CO2}?}{$13+16+16=45$. Ordinary \ce{^{12}CO2} is $12+16+16=44$. The machine sees two separate peaks.}
+\storynote{In 1913 Frederick Soddy of Britain gave isotopes their name, from Greek words for ``same place'', because they share one place on the periodic table. About 1919 Francis Aston built a mass spectrograph and separated the isotopes of neon.}{Mass spectrometers test athletes, check water for poisons and find out what new medicines are made of.}
+
+\begin{practice}
+\pr{How many neutrons are in \ce{^{23}_{11}Na}?}{12}
+\pr{How many electrons are in \ce{^{40}_{20}Ca^2+}?}{18}
+\pr{Give the protons, neutrons and electrons in \ce{^{32}_{16}S^2-}.}{16 p, 16 n, 18 e$^-$}
+\pr{An atom has 26 protons and 30 neutrons. Write its symbol.}{\ce{^{56}_{26}Fe}}
+\pr{Lithium is 7.6\% \ce{^{6}Li} (6.02 amu) and 92.4\% \ce{^{7}Li} (7.02 amu). Find its average atomic mass.}{6.94 amu}
+\pr{Bromine is 50.7\% 78.92 amu and 49.3\% 80.92 amu. Find its average atomic mass.}{79.91 amu}
+\pr{An element has 3 isotopes: 28 amu (92\%), 29 amu (5\%) and 30 amu (3\%). Find its average mass. Which element is it?}{28.1 amu, silicon}
+\pr{Rubidium has isotopes of 84.91 amu and 86.91 amu. Its average is 85.47 amu. Find the percent of the lighter isotope.}{72\%}
+\pr{Why does the peak for \ce{^{37}Cl^{37}Cl} have the smallest height in the spectrum of \ce{Cl2}?}{\ce{^{37}Cl} is the less common isotope, so two of them together are rare.}
+\pr{Bromine is about half \ce{^{79}Br} and half \ce{^{81}Br}. At which masses does \ce{Br2} give peaks?}{158, 160, 162}
+\pr{An element has peaks at 10 (20\%) and 11 (80\%). Find its average mass and name it.}{10.8 amu, boron}
+\pr{An ion has 35 protons, 44 neutrons and 36 electrons. Write its symbol.}{\ce{^{79}_{35}Br-}}
+\pr{What do all atoms of one element have in common? \optsl{mass number}{number of neutrons}{number of protons plus neutrons}{number of protons}}{D}
+\pr{Two isotopes of one element differ in \opts{electrons}{neutrons}{chemical properties}{protons}}{B}
+\pr{Silver has isotopes \ce{^{107}Ag} and \ce{^{109}Ag}. Its average mass is 107.87. Which statement is right? \optsl{They are exactly equal.}{\ce{^{109}Ag} is more common.}{\ce{^{107}Ag} is a little more common.}{Most atoms have mass 108.}}{C: the average is below 108, the halfway point}
+\pr{Which pair are isotopes? \opts{\ce{^{16}_{8}O} and \ce{^{18}_{8}O}}{\ce{Na} and \ce{Na+}}{\ce{^{14}_{6}C} and \ce{^{14}_{7}N}}{\ce{O2} and \ce{O3}}}{A: the same $Z$, different $A$}
+\pr{In a mass spectrum the height of a peak shows \opts{the number of protons}{the mass of the isotope}{the charge of the nucleus}{how common the isotope is}}{D}
+\pr{How many neutrons are in \ce{^{131}_{53}I-}? \opts{53}{54}{78}{131}}{C: $131-53$}
+\pr{Which particle has the same number of electrons as \ce{Ar}? \opts{\ce{F-}}{\ce{K+}}{\ce{Na+}}{\ce{Cl}}}{B: $19-1=18$}
+\pr{An element has isotopes of mass 50 (25\%) and 54 (75\%). Its average mass is \opts{54.0}{53.0}{52.0}{51.0}}{B: $12.5+40.5$}
+\pr{A sample of an element shows one peak only, at 27. What does this tell you? \optsl{All its atoms have 14 neutrons, if it is aluminum.}{It has no electrons.}{It has 27 neutrons.}{It has 27 protons.}}{A: aluminum has 13 protons, and $27-13=14$}
+\pr{A star's magnesium is 60\% \ce{^{24}Mg}, 20\% \ce{^{25}Mg} and 20\% \ce{^{26}Mg}. Compared with 24.31, its average atomic mass is \opts{the same}{greater, 25.0}{greater, 24.6}{less, 24.0}}{C: $14.4+5.0+5.2=24.6$}
+\end{practice}

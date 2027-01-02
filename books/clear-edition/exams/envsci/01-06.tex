@@ -1,0 +1,83 @@
+\input{exams/envsci/env}
+\topic{1.6}{Primary Productivity}
+
+\begin{definitions}
+\defn{Producer}{A living thing that makes its own food, such as a plant or alga.}{}
+\defn{Gross primary productivity (GPP)}{All the energy that producers capture by photosynthesis, for each area and time.}{}
+\defn{Respiration (R)}{The energy that producers use for their own life.}{}
+\defn{Net primary productivity (NPP)}{The energy left in the producers after respiration. It is food for everything else.}{}
+\end{definitions}
+
+\key{$\text{NPP}=\text{GPP}-R$. Think of pay: GPP is all the pay, $R$ is what you must spend to live, and NPP is what is left. The unit is energy per area per time, such as kcal/m$^2$/yr.}
+
+\skill{Find NPP, GPP or R}
+\ex{A field captures 9000 kcal/m$^2$/yr. Its plants use 3500 kcal/m$^2$/yr. Find the NPP.}{
+\text{NPP}=\text{GPP}-R & Write the formula first.\\
+=9000-3500 & GPP is what is captured. $R$ is what the plants use.\\
+=5500\un{kcal/m}^2\text{/yr} & Keep the unit. Each term has the same unit.}
+\ex{A forest has an NPP of 7200 kcal/m$^2$/yr. Its trees use 12{,}800 kcal/m$^2$/yr. Find the GPP.}{
+\text{GPP}=\text{NPP}+R & Add $R$ to both sides of $\text{NPP}=\text{GPP}-R$.\\
+=7200+12{,}800 & Put in the numbers.\\
+=20{,}000\un{kcal/m}^2\text{/yr} & GPP must be the largest of the three.}
+\ex{GPP is 6.0 kg C/m$^2$/yr and NPP is 2.4 kg C/m$^2$/yr. Find $R$.}{
+R=\text{GPP}-\text{NPP} & \\ =6.0-2.4=3.6\un{kg C/m}^2\text{/yr} & Productivity can also be given in kilograms of carbon.}
+\ex{What percent of the GPP in that example is lost to respiration?}{
+\fs\dfrac{3.6}{6.0}\times100=60\% & Part over whole, times 100}
+
+\skill{Light and dark bottles}
+\bfig[.4]{Water with algae is put in two bottles. One is clear and one is dark. Both start with 8.0 mg/L of oxygen. After one day, the clear bottle has 11.0 and the dark bottle has 6.5. What does each tell us?}{
+Dark bottle: only respiration & There is no light, so oxygen is only used.\\
+$8.0-6.5=1.5$ mg/L used & This is $R$.\\
+Clear bottle: both processes & Oxygen is made and used.\\
+$11.0-8.0=3.0$ mg/L gained & This is NPP.}{\begin{tikzpicture}[scale=.8]\foreach \x/\c/\t/\v in {0/c2!15/clear/11.0,2.6/black!55/dark/6.5}{\draw[thick,fill=\c,rounded corners=3pt](\x,0)--(\x,1.9)--(\x+.4,2.3)--(\x+.4,2.8)--(\x+1,2.8)--(\x+1,2.3)--(\x+1.4,1.9)--(\x+1.4,0)--cycle;\node[lb,fill=white,rounded corners=1pt] at (\x+.7,.9){\v\\mg/L};\node[lb] at (\x+.7,-.3){\t};}\foreach \i in {0,1,2,3}\fill[c6](.3+.27*\i,1.55)circle(.06)(2.9+.27*\i,1.55)circle(.06);\node[lb] at (2,3.3){start: 8.0 mg/L};\end{tikzpicture}}
+\ex{Use the same bottles. Find the GPP for the day.}{
+\text{GPP}=\text{NPP}+R & \\ =3.0+1.5=4.5\un{mg/L per day} & It is also clear bottle minus dark bottle: $11.0-6.5=4.5$.}
+
+\skill{Compare ecosystems}
+\bfig[.42]{The graph shows typical NPP. Which land and water types make the most food in each square meter?}{
+Top: wetlands and rainforest & Their bars are near 9000. They are warm and wet.\\
+Lowest: desert and open ocean & The desert lacks water. The open ocean lacks nutrients.\\
+Water, warmth, light and nutrients decide. & The one in shortest supply sets the limit.}{\begin{tikzpicture}\begin{axis}[xbar,width=5.2cm,height=5cm,xmin=0,xmax=10500,xtick={0,5000,10000},scaled x ticks=false,/pgf/number format/1000 sep={{,}},ymin=.4,ymax=6.8,ytick={1,...,6},yticklabels={desert,open ocean,grassland,temp.\ forest,rainforest,wetland},ticklabel style={font=\tiny},xlabel={NPP (kcal/m$^2$/yr)},label style={font=\tiny},bar width=6pt,axis lines=left]\addplot[fill=c6!60,draw=c6]coordinates{(200,1)(1000,2)(2500,3)(6000,4)(9000,5)(9000,6)};\end{axis}\end{tikzpicture}}
+\bx{The open ocean has low NPP in each square meter. Why is its total so large?}{
+Its area is huge. & Total = NPP for each m$^2$ $\times$ area.\\ A small number times a very large area is large. & }
+\ex{A marsh of 5000 m$^2$ has an NPP of 9000 kcal/m$^2$/yr. How much energy does it store in a year?}{
+9000\,\dfrac{\text{kcal}}{\cu{m$^2$}\text{ yr}}\times5000\cu{m$^2$} & Multiply by the area. The m$^2$ cancels.\\
+=4.5\ten{7}\un{kcal/yr} & That is 45 million kcal in a year.}
+\ex{Sunlight brings 1{,}700{,}000 kcal/m$^2$/yr to a field. Its GPP is 17{,}000 kcal/m$^2$/yr. What percent of the sunlight is captured?}{
+\fs\dfrac{17{,}000}{1{,}700{,}000}\times100 & Captured over arriving\\ =1\% & Most light is reflected, passes by, or becomes heat. Plants capture about 1\%.}
+\bx{(Exam style) The dark bottle and clear bottle test is done at 1 m and at 20 m deep in a lake. Predict the NPP at each depth, with a reason.}{
+1 m: high NPP & Light is strong, so photosynthesis is faster than respiration.\\
+20 m: zero or below zero & There is little light, but respiration goes on.}
+
+\fixes{A farm soil grows less food each year}{
+Add compost and manure to bring nutrients back. & Moving it takes fuel and work. Too much can wash into streams.\\
+Water at the right time. & It needs pipes, and water that others may need too.\\
+Mix crops, or plant trees in the fields. & Machines work better in a field with one crop.}
+\world{Kelp farm, coast of Maine, United States}{seedling}{Suppose a kelp farm grows 12 kg of kelp on each meter of rope. It has 800 m of rope. How much kelp does it grow? Kelp needs no fertilizer. Why is that useful?}{$12\times800=9600$ kg. The kelp takes nutrients and \ce{CO2} from the sea, so it feeds people and helps keep the water clean. Its price is still low, and storms can break the ropes.}
+\storynote{In 1927 two scientists from Norway, Gaarder and Gran, hung clear and dark bottles of sea water in a fjord near Oslo. They measured oxygen to find how fast algae make food. The method is still taught.}{Satellites now measure the green light from land and sea to map productivity over the whole Earth.}
+
+\begin{practice}
+\pr{GPP is 8000 and respiration is 3000 kcal/m$^2$/yr. Find NPP.}{5000 kcal/m$^2$/yr}
+\pr{NPP is 4500 and respiration is 5500 kcal/m$^2$/yr. Find GPP.}{10{,}000 kcal/m$^2$/yr}
+\pr{GPP is 24{,}000 and NPP is 9600 kcal/m$^2$/yr. Find respiration.}{14{,}400 kcal/m$^2$/yr}
+\pr{GPP is 24{,}000 and NPP is 9600. What percent of GPP becomes NPP?}{40\%}
+\pr{GPP is 5.0 and $R$ is 3.5 kg C/m$^2$/yr. Find NPP.}{1.5 kg C/m$^2$/yr}
+\pr{Which is always largest: GPP, NPP or respiration?}{GPP}
+\pr{Which process goes on in a dark bottle of pond water?}{respiration only}
+\pr{A lake test starts at 9.0 mg/L of oxygen. The dark bottle ends at 7.2 mg/L. Find $R$.}{1.8 mg/L}
+\pr{A lake test starts at 9.0 mg/L. The clear bottle ends at 12.4 mg/L and the dark one at 7.2 mg/L. Find GPP.}{5.2 mg/L}
+\pr{A field of 200 m$^2$ has an NPP of 2500 kcal/m$^2$/yr. Find the energy stored in a year.}{500{,}000 kcal}
+\pr{Plants capture 1.5\% of 1{,}200{,}000 kcal/m$^2$/yr of sunlight. Find the GPP.}{18{,}000 kcal/m$^2$/yr}
+\pr{Why is NPP, not GPP, the food for animals?}{The producers have already used the rest in respiration.}
+\pr{Which equation is correct? \opts{$\text{NPP}=\text{GPP}-R$}{$R=\text{NPP}-\text{GPP}$}{$\text{NPP}=\text{GPP}+R$}{$\text{GPP}=\text{NPP}-R$}}{A}
+\pr{Which ecosystem has the highest NPP for each square meter? \opts{desert}{swamp or marsh}{open ocean}{tundra}}{B}
+\pr{A desert has low NPP mainly because it lacks \opts{warmth in every season}{light}{water}{\ce{CO2}}}{C}
+\pr{A forest has a GPP of 16{,}000 and an NPP of 6000 kcal/m$^2$/yr. Its trees use \opts{2.7}{6000}{10{,}000}{22{,}000}}{C. $16{,}000-6000=10{,}000$ kcal/m$^2$/yr}
+\pset{3}{Bottles of pond water start with 7.0 mg/L of oxygen. After one day:\par\vspace{2pt}{\small\begin{tabular}{lcc}\toprule depth&clear bottle&dark bottle\\\midrule 1 m&10.5&5.5\\ 5 m&7.4&5.6\\ 10 m&5.7&5.7\\\bottomrule\end{tabular}}}
+\pr{The GPP at 1 m, in mg/L for the day, is \opts{1.5}{3.5}{5.0}{10.5}}{C. $10.5-5.5=5.0$}
+\pr{The NPP at 5 m, in mg/L for the day, is \opts{0.4}{1.4}{1.8}{7.4}}{A. $7.4-7.0=0.4$}
+\pr{At 10 m the two bottles match. This shows that \opts{the bottles leak}{oxygen is made at 10 m}{there is no respiration at 10 m}{there is no photosynthesis at 10 m}}{D}
+\pr{A cloud of ash blocks sunlight for a season. What happens to GPP and to the food for animals? \opts{GPP falls, food rises.}{Both fall.}{Both rise.}{GPP rises, food falls.}}{B}
+\pr{Which unit can measure NPP? \opts{kcal/m$^2$/yr}{m$^2$/yr}{mg}{kcal}}{A}
+\pr{Fertilizer is added to a patch of open ocean and algae grow. This shows that growth there was limited by \opts{salt}{space}{water}{nutrients}}{D}
+\end{practice}

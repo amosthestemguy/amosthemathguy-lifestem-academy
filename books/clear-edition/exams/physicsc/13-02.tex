@@ -1,0 +1,90 @@
+\input{exams/physicsc/pc}
+\topic{13.2}{Faraday's Law and Lenz's Law}
+
+\begin{definitions}
+\defn{Induced emf}{A voltage around a loop that appears when the flux through it changes.}{}
+\defn{Faraday's law}{$\emf=-N\dfrac{d\Phi_B}{dt}$ for a coil with $N$ turns.}{}
+\defn{Lenz's law}{The induced current makes a field that works against the \emph{change} of the flux.}{}
+\end{definitions}
+
+\key{No change, no emf. For the size: write $\Phi_B(t)$, then take the derivative. For the direction: (1) Which way does $\V B$ go? (2) Does the flux grow or fall? (3) The new field goes against a growth and helps when it falls. (4) Right hand gives $I$.}
+
+\skill{Size of the emf}
+\fx{A coil has 50 turns and $A=0.020$~m\textsuperscript{2} at $90^\circ$ to $B=0.10t^2$ (T, s). Find the emf at $t=3.0$~s, and the current if $R=2.0$~$\Omega$.}{
+\Phi_B=BA=0.0020t^2 & \dr One turn\\
+|\emf|=N\left|\frac{d\Phi_B}{dt}\right| & \lw\\
+=50(0.0040t)=0.20t & \sv\\
+=0.60\un{V} & \nm At $t=3.0$ s\\
+I=\frac{|\emf|}{R}=0.30\un{A} & \\
+t=0:\ \emf=0 & \ck $B$ does not change at that moment.}{\begin{tikzpicture}[scale=.85]\draw[navy,line width=1.6pt](0,0)circle(1.05);\foreach\p in{(0,0),(.5,.4),(-.5,.4),(.5,-.4),(-.5,-.4),(1.3,.8),(-1.3,.8),(1.3,-.8),(-1.3,-.8)}\node[lb] at \p{$\times$};\node[lb] at (0,1.3){$B$ grows};\end{tikzpicture}}
+%! 0.60 ~ .6; 0.30 ~ .3
+\fx{The graph shows the flux through one loop. Find the emf in each part.}{
+\text{0 to 2~s: }-\frac{6.0}{2.0}=-3.0\un{mV} & Minus the slope\\
+\text{2 to 5~s: }0 & Much flux, but no change\\
+\text{5 to 6~s: }-\frac{-6.0}{1.0}=+6.0\un{mV} & Steeper, and the other sign\\
+\text{area under }\emf:\ 0 & \ck The flux comes back to 0.}{\gr[xmin=0,xmax=6.9,ymin=0,ymax=8,xtick={2,5,6},ytick={0,6}]{$t$ (s)}{$\Phi_B$ (mWb)}{\addplot[navy]coordinates{(0,0)(2,6)(5,6)(6,0)};}}
+%! -3.0 ~ -3; 6.0 ~ 6
+\ex{A coil of $N$ turns turns with $\omega$ in a uniform field. Find the emf.}{
+\Phi_B=BA\cos\omega t & \\
+\emf=NBA\omega\sin\omega t & \lw Chain rule\\
+\emf\inb{max}=NBA\omega & When the plane is \emph{along} $\V B$: the flux is 0, but it changes fastest. This is a generator.}
+\ex{How much charge flows in a coil ($N$, $R$) when the flux goes from $\Phi_1$ to $\Phi_2$?}{
+q=\int I\,dt=\frac NR\int\left|\frac{d\Phi_B}{dt}\right|dt & \\
+=\frac{N|\Phi_2-\Phi_1|}{R} & It does not matter how fast.}
+
+\skill{Direction: Lenz's law}
+\fx{The N pole of a magnet moves toward a ring. Which way does the current go, seen from the magnet?}{
+\text{flux through the ring grows} & \dr Field of the magnet: away from N, to the right\\
+\text{new field: to the left} & \lw It works against the growth.\\
+\text{counterclockwise} & Thumb to the left, toward the magnet\\
+\text{the ring pushes the magnet back} & \ck You must do work. This is the energy of the current.}{\begin{tikzpicture}[scale=.85]\draw[bk,fill=c2!25](-2.3,-.25)rectangle(-1.5,.25);\draw[bk,fill=c4!30](-1.5,-.25)rectangle(-.7,.25);\node[lb] at (-1.9,0){S};\node[lb] at (-1.1,0){N};\draw[F](-1.9,.5)--(-1,.5)node[lb,above]{$\V v$};\draw[navy,line width=1.8pt](1,0)ellipse(.35 and 1);\draw[vv](.45,-.45)--(-.35,-.45);\node[lb] at (0,-.75){new $\V B$};\end{tikzpicture}}
+\ex{$\V B$ goes into the page through a loop and falls. Which way is the current?}{
+\text{the loop makes a field into the page} & It helps the field that falls.\\
+\text{clockwise} & Right hand: thumb into the page}
+\ex{A loop lies beside a long wire. The current in the wire goes up the page and grows. The loop is to the right. Which way is its current?}{
+\text{field there: into the page, growing} & Right hand on the wire\\
+\text{new field: out of the page} & \\
+\text{counterclockwise} & }
+
+\skill{Fields that change with position and time}
+\fx{A rectangle ($a$, $b$, near side at $c$) is beside a wire with $I=I_0\sin\omega t$. Find the emf.}{
+\Phi_B=\frac{\mu_0Ib}{2\pi}\ln\frac{c+a}{c} & \dr Lesson 6.1\\
+|\emf|=\frac{\mu_0b}{2\pi}\ln\frac{c+a}{c}\left|\frac{dI}{dt}\right| & \lw Only $I$ depends on $t$.\\
+=\frac{\mu_0b\,\omega I_0}{2\pi}\ln\frac{c+a}{c}\,|\cos\omega t| & \sv\\
+\omega\to0:\ 0 & \ck A steady current makes no emf.}{\begin{tikzpicture}[scale=.85]\draw[navy,line width=1.6pt](0,-1)--(0,1.2);\draw[vv](-.2,.4)--(-.2,1.1)node[lb,left]{$I(t)$};\draw[navy,line width=1.6pt](.8,-.7)rectangle(2.6,.7);\draw[dm](0,-.9)--(.8,-.9);\node[lb] at (.4,-1.12){$c$};\draw[dm](.8,-.9)--(2.6,-.9);\node[lb] at (1.7,-1.12){$a$};\node[lb] at (2.8,0){$b$};\end{tikzpicture}}
+\ex{A long solenoid (radius $a$) has a growing field $B(t)$. Find the electric field in a circle of radius $r>a$ around it.}{
+\oint\V E\cdot d\V\ell=-\frac{d\Phi_B}{dt} & Faraday's law with $\V E$\\
+E(2\pi r)=\pi a^2\left|\frac{dB}{dt}\right| & \\
+E=\frac{a^2}{2r}\left|\frac{dB}{dt}\right| & This $\V E$ goes in circles. It is there even without a wire.}
+\wx{(Exam style) Students drop a magnet through a coil and record the emf against time. Describe and explain the graph.}{
+Two peaks with opposite signs & The flux first grows, then falls.\\
+The second peak is higher and shorter. & The magnet is faster then.\\
+The areas are equal. & $\int\emf\,dt=N\,\Delta\Phi_B$, the same size in and out}
+
+\world{A bicycle light in Copenhagen}{bicycle}{A small generator has 200 turns, $A=4.0$~cm\textsuperscript{2} and $B=0.10$~T. It turns 40 times each second. Find the greatest emf.}{$\emf=NBA\omega=200(0.10)(4.0\ten{-4})(2\pi\cdot40)=2.0$ V.}
+%! 2.0 ~ 200*.1*4e-4*80*pi
+\storynote{In 1831 Michael Faraday in London found that a \emph{changing} magnetic field makes a current. Joseph Henry in the United States found the effect at about the same time. Heinrich Lenz gave the rule for the direction in 1834.}{Almost every power station uses this law: steam, water or wind turns the coils or magnets.}
+
+\begin{practice}
+\pr{The flux through a loop falls from 0.80 to 0.20~Wb in 0.30~s at a constant rate. Find the size of the emf.}{2.0~V}
+\pr{$\Phi_B=4t^3-t$ (mWb, s) in one loop. Find $|\emf|$ at $t=1.0$~s.}{11~mV}
+\pr{A coil with 100 turns and $A=0.010$~m\textsuperscript{2} feels $\frac{dB}{dt}=0.50$~T/s. Find $|\emf|$.}{0.50~V}
+\pr{A generator has $N=100$, $A=0.050$~m\textsuperscript{2}, $B=0.20$~T and $\omega=120$~s\textsuperscript{$-1$}. Find $\emf\inb{max}$.}{120~V}
+\pr{$B=B_0e^{-t/\tau}$ at $90^\circ$ to a loop with $A$. Find $|\emf|$.}{$\frac{B_0A}{\tau}e^{-t/\tau}$}
+\pr{A coil with 20 turns and 5.0~$\Omega$ is pulled out of a flux of 3.0~mWb. How much charge flows?}{12~mC}
+\pr{$\V B$ is out of the page through a loop and grows. Which way is the current?}{clockwise}
+\pr{The S pole of a magnet moves away from a ring. Does the ring pull or push the magnet?}{it pulls}
+\pr{A solenoid with $a=3.0$~cm has $\frac{dB}{dt}=0.20$~T/s. Find $|\emf|$ in a loop with $r=10$~cm around it.}{0.57~mV}
+\pr{Find $E$ at $r<a$ in a long solenoid with $\frac{dB}{dt}$.}{$\frac r2\left|\frac{dB}{dt}\right|$}
+\pr{A loop moves in a uniform field, without turning, and stays all in the field. Find the emf.}{0}
+%! 2.0 ~ 2; 11 ~ 11; 0.50 ~ .5; 120 ~ 120; 12 ~ 12; 0.57 ~ pi*9e-4*.2*1000
+\pr{An emf is induced in a loop when the flux through it \opts{is constant}{is 0}{changes}{is large}}{C}
+\pr{The minus sign in Faraday's law is about \opts{the direction (Lenz's law)}{a loss of energy}{negative charge}{the size of the emf}}{A}
+\pr{A magnet falls through a metal tube. It falls \opts{as in the air}{upward}{faster than in the air}{slower than in the air}}{D. Currents in the tube push against it.}
+\pr{A graph of $\Phi_B$ against $t$ is a straight line that goes up. The emf is \opts{falling}{constant}{growing}{0}}{B}
+\pr{A coil turns in a field. The emf is greatest when the flux is \opts{half of the greatest}{negative}{0}{greatest}}{C}
+\pr{A ring is cut, so that it has a small gap. A magnet moves toward it. The ring has \opts{an emf but no current}{a current but no emf}{neither}{both}}{A}
+\pr{Lenz's law follows from the conservation of \opts{charge}{momentum}{mass}{energy}}{D}
+\pr{The unit Wb/s is the same as \opts{$\Omega$}{V}{A}{T}}{B}
+\pr{A generator turns twice as fast. The greatest emf is \opts{the same}{2 times as great}{half as great}{4 times as great}}{B}
+\end{practice}

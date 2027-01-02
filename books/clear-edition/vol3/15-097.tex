@@ -1,0 +1,151 @@
+\topic{97}{Identify Special Quadrilaterals}
+
+\begin{definitions}
+\defn{Most specific name}{The name that tells the most about the figure. A square is also a rectangle, a rhombus and a parallelogram. Its most specific name is \textbf{square}.}{}
+\end{definitions}
+
+\key{Each figure has every property of the figures above it.
+\begin{center}\begin{tikzpicture}[font=\sffamily\small,b/.style={draw=navy,fill=tint,rounded corners=2pt,inner sep=4pt},>=Stealth]
+\node[b](q) at (0,0){quadrilateral};
+\node[b](k) at (-4.6,-1.15){kite};\node[b](p) at (0,-1.15){parallelogram};\node[b](t) at (4.6,-1.15){trapezoid};
+\node[b](r) at (-1.7,-2.3){rhombus};\node[b](c) at (1.7,-2.3){rectangle};\node[b](i) at (4.6,-2.3){isosceles trapezoid};
+\node[b](s) at (0,-3.45){square};
+\draw[navy](q)--(k)(q)--(p)(q)--(t)(p)--(r)(p)--(c)(t)--(i)(r)--(s)(c)--(s);
+\end{tikzpicture}\end{center}}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|c|l|}\hline
+\rowcolor{tint}\textbf{Figure}&\multicolumn{3}{c|}{\cellcolor{tint}\textbf{The diagonals\ldots}}&\textbf{The sides}\\
+\rowcolor{tint}&cut in half&are equal&are perpendicular&\\\hline
+parallelogram&yes&&&2 pairs parallel\\\hline
+rectangle&yes&yes&&2 pairs parallel, 4 right angles\\\hline
+rhombus&yes&&yes&4 equal sides\\\hline
+square&yes&yes&yes&4 equal sides, 4 right angles\\\hline
+kite&only one&&yes&2 pairs of equal neighbors\\\hline
+isosceles trapezoid&no&yes&&exactly 1 pair parallel, legs equal\\\hline
+\end{tabular}\\[3pt]
+A blank box means ``not always.''\end{center}
+
+\skill{True or false?}
+\ex{Every square is a rhombus.}{
+\text{True.} & A square has 4 equal sides.}
+\ex{Every rectangle is a square.}{
+\text{False.} & A 3 by 5 rectangle does not have 4 equal sides.}
+\ex{Every rhombus is a parallelogram.}{
+\text{True.} & Its opposite sides are parallel.}
+\ex{Every trapezoid is a parallelogram.}{
+\text{False.} & A trapezoid has exactly one pair of parallel sides.}
+\ex{A student writes: ``Equal diagonals, so it must be a rectangle.'' What is wrong?}{
+\text{Isosceles trapezoid} & It has equal diagonals too.\\
+\text{Not enough clues} & The diagonals must also cut each other in half.}
+\ex{The diagonals of every rhombus are equal.}{
+\text{False.} & They are equal only when the rhombus is a square.}
+
+\skill{Name the figure from its parts}
+\exfig{The diagonals cut each other in half and are equal.}{
+\text{in half} \to \text{parallelogram} & First clue.\\
+\text{equal} \to \text{rectangle} & Second clue.\\
+\text{\textbf{Rectangle}} & Most specific name.}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(3.5,0)--(3.5,2.1)--(0,2.1)--cycle;
+\draw[navy,semithick] (0,0)--(3.5,2.1);
+\draw[navy,semithick] (3.5,0)--(0,2.1);
+\draw[orange,semithick] (0.824,0.611)--(0.926,0.439);
+\draw[orange,semithick] (2.574,1.661)--(2.676,1.489);
+\draw[orange,semithick] (2.574,0.439)--(2.676,0.611);
+\draw[orange,semithick] (0.824,1.489)--(0.926,1.661);
+\end{tikzpicture}}
+\exfig{The diagonals cut each other in half, are equal, and are perpendicular.}{
+\text{in half} \to \text{parallelogram} & Use one clue at a time.\\
+\text{equal} \to \text{rectangle} & The second clue\\
+\text{perpendicular} \to \text{rhombus} & The third clue\\
+\text{\textbf{Square}} & Rectangle and rhombus.}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(2.2,0)--(2.2,2.2)--(0,2.2)--cycle;
+\draw[navy,semithick] (0,0)--(2.2,2.2);
+\draw[navy,semithick] (2.2,0)--(0,2.2);
+\draw[navy,thin] (1.241,0.959)--(1.383,1.1)--(1.241,1.241);
+\draw[orange,semithick] (0.479,0.621)--(0.621,0.479);
+\draw[orange,semithick] (1.579,1.721)--(1.721,1.579);
+\draw[orange,semithick] (1.579,0.479)--(1.721,0.621);
+\draw[orange,semithick] (0.479,1.579)--(0.621,1.721);
+\end{tikzpicture}}
+\exfig{All four sides are equal. The diagonals are not equal.}{
+\text{4 equal sides} \to \text{rhombus} & \\
+\text{diagonals not equal} & Not a square.\\
+\text{\textbf{Rhombus}} & }{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (1.65,0)--(3.3,1.031)--(1.65,2.062)--(0,1.031)--cycle;
+\draw[navy,semithick] (1.65,0)--(1.65,2.062);
+\draw[navy,semithick] (3.3,1.031)--(0,1.031);
+\draw[orange,semithick] (2.422,0.6)--(2.528,0.431);
+\draw[orange,semithick] (2.422,1.462)--(2.528,1.632);
+\draw[orange,semithick] (0.878,1.462)--(0.772,1.632);
+\draw[orange,semithick] (0.878,0.6)--(0.772,0.431);
+\end{tikzpicture}}
+\exfig{Exactly one pair of sides is parallel. The other two sides are equal.}{
+\text{one pair parallel} \to \text{trapezoid} & \\
+\text{legs equal} \to \text{isosceles} & \\
+\text{\textbf{Isosceles trapezoid}} & }{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (0,0)--(3.8,0)--(3.056,1.596)--(0.744,1.596)--cycle;
+\draw[orange,semithick] (3.337,0.756)--(3.519,0.84);
+\draw[orange,semithick] (0.281,0.84)--(0.463,0.756);
+\draw[side,semithick,-{Stealth[length=5pt]}] (1.368,0)--(1.458,0);
+\draw[side,semithick,-{Stealth[length=5pt]}] (1.576,1.596)--(1.666,1.596);
+\end{tikzpicture}}
+\exfig{The diagonals meet at $M$ at right angles. $PM=MR=6$, $QM=4$, $MS=9$.}{
+PM=MR & $\overline{PR}$ is cut in half.\\
+QM\neq MS & $\overline{QS}$ is not.\\
+\text{\textbf{Kite}} & Perpendicular, and only one is cut in half.}{\begin{tikzpicture}[line join=round,font=\small,baseline=(current bounding box.center)]
+\draw[navy,thick,fill=tint] (1.067,3.2)--(0,1.6)--(1.067,0)--(3.467,1.6)--cycle;
+\draw[navy,semithick] (1.067,3.2)--(1.067,0);
+\draw[navy,semithick] (0,1.6)--(3.467,1.6);
+\draw[navy,thin] (1.267,1.6)--(1.267,1.8)--(1.067,1.8);
+\node[anchor=east,inner sep=3pt] at (1.067,2.4) {$6$};
+\node[anchor=east,inner sep=3pt] at (1.067,0.8) {$6$};
+\node[anchor=north,inner sep=3pt] at (0.533,1.6) {$4$};
+\node[anchor=north,inner sep=3pt] at (2.267,1.6) {$9$};
+\node[anchor=282,inner sep=2.5pt] at (1.067,3.2) {$P$};
+\node[anchor=0,inner sep=2.5pt] at (0,1.6) {$Q$};
+\node[anchor=78,inner sep=2.5pt] at (1.067,0) {$R$};
+\node[anchor=180,inner sep=2.5pt] at (3.467,1.6) {$S$};
+\end{tikzpicture}}
+
+\skill{Name the figure on a grid}
+\key{\textbf{1.} Slopes: how many pairs of parallel sides? \; \textbf{2.} Sides: which are equal? \; \textbf{3.} Diagonals or slopes: are there right angles?}
+\exfig{$A(1,1)$, $B(5,1)$, $C(6,4)$, $D(2,4)$}{
+\text{slopes } AB,\,DC:\ 0,\ 0 & Parallel.\\
+\text{slopes } BC,\,AD:\ 3,\ 3 & Parallel.\\
+AB=4,\quad BC=\sqrt{10} & Not equal: not a rhombus.\\
+0\cdot 3\neq -1 & Not perpendicular: no right angles.\\
+\text{\textbf{Parallelogram}} & It has no other special name.}{\begin{tikzpicture}[baseline=(current bounding box.center)]\begin{axis}[ctc,axis equal image,width=5.8cm,height=5.8cm,xmin=0,xmax=8,ymin=0,ymax=6,xtick={1,2,3,4,5,6,7},ytick={1,2,3,4,5},clip=false]\draw[navy,thick,fill=navy,fill opacity=.08,draw opacity=1] (axis cs:1,1)--(axis cs:5,1)--(axis cs:6,4)--(axis cs:2,4)--cycle;\fill[navy] (axis cs:1,1) circle(1.6pt) node[anchor=31,inner sep=3pt,font=\small,text=navy]{$A$};\fill[navy] (axis cs:5,1) circle(1.6pt) node[anchor=135,inner sep=3pt,font=\small,text=navy]{$B$};\fill[navy] (axis cs:6,4) circle(1.6pt) node[anchor=211,inner sep=3pt,font=\small,text=navy]{$C$};\fill[navy] (axis cs:2,4) circle(1.6pt) node[anchor=315,inner sep=3pt,font=\small,text=navy]{$D$};\end{axis}\end{tikzpicture}}
+\ex{$A(0,1)$, $B(2,0)$, $C(4,4)$, $D(2,5)$}{
+\text{slopes } AB,\,DC:\ -\tfrac12,\ -\tfrac12;\quad BC,\,AD:\ 2,\ 2 & Two pairs of parallel sides.\\
+-\tfrac12\cdot2=-1 & Perpendicular: 4 right angles.\\
+AB=\sqrt5,\quad BC=\sqrt{20} & Not equal: not a square.\\
+\text{\textbf{Rectangle}} & Most specific name.}
+\exfig{$A(0,0)$, $B(7,0)$, $C(5,4)$, $D(2,4)$}{
+\text{slopes } AB,\,DC:\ 0,\ 0 & Parallel.\\
+\text{slopes } BC,\,AD:\ -2,\ 2 & Not parallel.\\
+BC=\sqrt{2^2+4^2}=\sqrt{20} & Now the legs\\
+AD=\sqrt{2^2+4^2}=\sqrt{20} & Equal legs.\\
+\text{\textbf{Isosceles trapezoid}} & One pair of parallel sides, equal legs}{\begin{tikzpicture}[baseline=(current bounding box.center)]\begin{axis}[ctc,axis equal image,width=5.8cm,height=5.8cm,xmin=0,xmax=8,ymin=0,ymax=6,xtick={1,2,3,4,5,6,7},ytick={1,2,3,4,5},clip=false]\draw[navy,thick,fill=navy,fill opacity=.08,draw opacity=1] (axis cs:0,0)--(axis cs:7,0)--(axis cs:5,4)--(axis cs:2,4)--cycle;\fill[navy] (axis cs:0,0) circle(1.6pt) node[anchor=20,inner sep=3pt,font=\small,text=navy]{$A$};\fill[navy] (axis cs:7,0) circle(1.6pt) node[anchor=240,inner sep=3pt,font=\small,text=navy]{$B$};\fill[navy] (axis cs:5,4) circle(1.6pt) node[anchor=233,inner sep=3pt,font=\small,text=navy]{$C$};\fill[navy] (axis cs:2,4) circle(1.6pt) node[anchor=307,inner sep=3pt,font=\small,text=navy]{$D$};\end{axis}\end{tikzpicture}}
+\exfig{$A(3,0)$, $B(5,4)$, $C(3,6)$, $D(1,4)$}{
+AB=AD=\sqrt{2^2+4^2}=\sqrt{20} & Next to each other: equal.\\
+CB=CD=\sqrt{2^2+2^2}=\sqrt8 & Next to each other: equal.\\
+\text{\textbf{Kite}} & Opposite sides are not equal.}{\begin{tikzpicture}[baseline=(current bounding box.center)]\begin{axis}[ctc,axis equal image,width=5.8cm,height=5.8cm,xmin=0,xmax=7,ymin=0,ymax=8,xtick={1,2,3,4,5,6},ytick={1,2,3,4,5,6,7},clip=false]\draw[navy,thick,fill=navy,fill opacity=.08,draw opacity=1] (axis cs:3,0)--(axis cs:5,4)--(axis cs:3,6)--(axis cs:1,4)--cycle;\fill[navy] (axis cs:3,0) circle(1.6pt) node[anchor=200,inner sep=3pt,font=\small,text=navy]{$A$};\fill[navy] (axis cs:5,4) circle(1.6pt) node[anchor=194,inner sep=3pt,font=\small,text=navy]{$B$};\fill[navy] (axis cs:3,6) circle(1.6pt) node[anchor=270,inner sep=3pt,font=\small,text=navy]{$C$};\fill[navy] (axis cs:1,4) circle(1.6pt) node[anchor=346,inner sep=3pt,font=\small,text=navy]{$D$};\end{axis}\end{tikzpicture}}
+
+\story{vol3/15-097}{Volume 3, entry 97}
+\begin{practice}
+\pr{True or false: every square is a rectangle.}{true}
+\pr{True or false: every parallelogram is a rectangle.}{false}
+\pr{True or false: every rhombus is a square.}{false}
+\pr{True or false: every rectangle is a parallelogram.}{true}
+\pr{Name it: exactly one pair of parallel sides.}{trapezoid}
+\pr{Name it: two pairs of equal sides next to each other, and opposite sides are not equal.}{kite}
+\pr{Name it: the diagonals cut each other in half. They are not equal and not perpendicular.}{parallelogram}
+\pr{Name it: a parallelogram with one right angle.}{rectangle}
+\pr{Name it: sides $9, 9, 9, 9$ and angles $110^\circ, 70^\circ, 110^\circ, 70^\circ$.}{rhombus}
+\pr{Name it: a parallelogram with equal diagonals and with $AB=8$, $BC=5$.}{rectangle}
+\pr{Name it: $(0,0)$, $(4,0)$, $(4,4)$, $(0,4)$}{square}
+\pr{Name it: $(0,0)$, $(6,0)$, $(4,3)$, $(1,3)$}{trapezoid (legs $\sqrt{13}$ and $\sqrt{10}$, not isosceles)}
+\pr{Name it: $(0,0)$, $(5,0)$, $(8,4)$, $(3,4)$}{rhombus (sides 5; diagonals $\sqrt{80}$ and $\sqrt{20}$)}
+\pr{True or false, with a reason: a quadrilateral with perpendicular diagonals must be a rhombus.}{false; a kite also has perpendicular diagonals}
+\end{practice}

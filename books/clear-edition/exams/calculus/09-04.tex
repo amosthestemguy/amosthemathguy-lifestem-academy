@@ -1,0 +1,65 @@
+\input{exams/calculus/tools}\topic{9.4}{Motion in the Plane}
+
+\begin{definitions}
+\defn{Velocity and acceleration vectors}{$\mathbf v(t)=\langle x'(t),y'(t)\rangle$ and $\mathbf a(t)=\langle x''(t),y''(t)\rangle$ for a position $\langle x(t),y(t)\rangle$.}{}
+\defn{Speed}{The length of the velocity vector: $\sqrt{(x'(t))^2+(y'(t))^2}$. It is a number, not a vector.}{}
+\defn{Distance traveled}{$\dint_a^b\sqrt{(x'(t))^2+(y'(t))^2}\,dt$, the integral of the speed}{}
+\end{definitions}
+
+\key{\textbf{Position} at $t=b$: start plus $\dint_a^bx'(t)\,dt$ and $\dint_a^by'(t)\,dt$. \textbf{Distance}: the integral of the speed. These are different questions.}
+
+\skill{Velocity, speed, acceleration}
+\ex{A particle has position $\langle t^2,\,t^3-3t\rangle$. Find the velocity, speed and acceleration at $t=2$.}{
+\mathbf v=\langle2t,\,3t^2-3\rangle & Differentiate each component. \\
+\mathbf v(2)=\langle4,9\rangle &  \\
+\text{speed}=\sqrt{16+81}=\sqrt{97} & The length of $\mathbf v(2)$ \\
+\mathbf a(2)=\langle2,12\rangle & $\mathbf a=\langle2,6t\rangle$}
+\ex{When is this particle moving left? When is it at rest?}{
+\text{left: }x'=2t<0,\ t<0 & Look at $x'$ only. \\
+\text{at rest: never} & Both $x'=0$ and $y'=0$ are needed. At $t=0$, $y'=-3$.}
+
+\skill{From velocity to position}
+\ex{$\mathbf v(t)=\langle3t^2,\,4\rangle$ and the position at $t=1$ is $(2,0)$. Find the position at $t=3$.}{
+x(3)=2+\dint_1^33t^2\,dt=28 & $2+27-1$ \\
+y(3)=0+\dint_1^34\,dt=8 & Position $(28,8)$}
+\exfig{\calc $x'(t)=\cos(t^2)$, $y'(t)=e^{-t}$, and the position at $t=0$ is $(1,2)$. Find the position at $t=2$.}{
+x(2)=1+\dint_0^2\cos(t^2)\,dt & Store $x'$ and $y'$ in the calculator. \\
+\approx1.461 &  \\
+y(2)=2+\dint_0^2e^{-t}\,dt\approx2.865 & }{\gr[xtick={1,2},ytick={2,3}]{.6}{2.5}{1.7}{3.2}{\addplot[orange,thick,smooth]coordinates{(1,2)(1.2,2.181)(1.399,2.33)(1.592,2.451)(1.768,2.551)(1.905,2.632)(1.974,2.699)(1.95,2.753)(1.827,2.798)(1.635,2.835)(1.461,2.865)};\dotc{(1,2)(1.461,2.865)}}}
+
+\skill{Distance traveled}
+\ex{\calc Find the total distance of the particle in Example 4 for $0\le t\le2$.}{
+\dint_0^2\sqrt{\cos^2(t^2)+e^{-2t}}\,dt\approx1.774 & Integral of the speed}
+\ex{Find the distance for $\langle3\cos2t,\,3\sin2t\rangle$, $0\le t\le\pi$.}{
+\mathbf v=\langle-6\sin2t,\,6\cos2t\rangle & Speed 6 at every moment \\
+\dint_0^\pi6\,dt=6\pi & One time around the circle with radius 3}
+\ex{(Exam style) \calc For Example 4, find the slope of the path and the speed at $t=1$.}{
+\Dydx=\fr{y'(1)}{x'(1)}=\fr{e^{-1}}{\cos1}\approx0.681 &  \\
+\sqrt{\cos^21+e^{-2}}\approx0.654 & }
+\say{Write what you put into the calculator: ``$x(2)=1+\dint_0^2x'(t)\,dt\approx1.461$''. The start value is a point of its own.}
+\world{A ball}{soccer-ball}{A ball has $\mathbf v(t)=\langle12,\,9-9.8t\rangle$ m/s. Find its speed when it leaves the foot and at the top.}{At $t=0$: $\sqrt{144+81}=15$ m/s. At the top $y'=0$: speed 12 m/s.}
+\storynote{Galileo showed that the path of a thrown ball is a parabola. He printed it in 1638: the motion to the side and the fall are two separate motions.}{Phones find your speed from two or three components.}
+
+\begin{practice}
+\pr{Position $\langle t^3,\,t^2\rangle$. Find the velocity at $t=1$.}{$\langle3,\,2\rangle$}
+\pr{Position $\langle t^3,\,t^2\rangle$. Find the speed at $t=1$.}{$\sqrt{13}$}
+\pr{Position $\langle t^3,\,t^2\rangle$. Find the acceleration at $t=1$.}{$\langle6,\,2\rangle$}
+\pr{Position $\langle\sin t,\,2\cos t\rangle$. Find the speed at $t=\frac\pi2$.}{$2$}
+\pr{Position $\langle t^2-4t,\,t^3-12t\rangle$. When is the particle at rest?}{$t=2$}
+\pr{$\mathbf v(t)=\langle2t,\,6t^2\rangle$, position $(1,1)$ at $t=0$. Find the position at $t=2$.}{$(5,17)$}
+\pr{$\mathbf a(t)=\langle0,\,-10\rangle$, $\mathbf v(0)=\langle5,20\rangle$. Find $\mathbf v(t)$.}{$\langle5,\,20-10t\rangle$}
+\pr{Find the distance traveled by $\langle5\cos t,\,5\sin t\rangle$ for $0\le t\le2$.}{$10$}
+\pr{$\mathbf v(t)=\langle2t,\,2t^2\rangle$. Find the distance for $0\le t\le\sqrt8$.}{$\frac{52}{3}$}
+\pr{\calc $x'(t)=\sqrt{1+t^3}$, $y'(t)=\sin(t^2)$, position $(0,3)$ at $t=0$. Find the position at $t=2$, to three decimal places.}{$(3.241,\ 3.805)$}
+\pr{\calc $x'(t)=\sqrt{1+t^3}$, $y'(t)=\sin(t^2)$, position $(0,3)$ at $t=0$. Find the speed at $t=1$.}{$1.646$}
+\pr{\calc $x'(t)=\sqrt{1+t^3}$, $y'(t)=\sin(t^2)$, position $(0,3)$ at $t=0$. Find the distance traveled for $0\le t\le2$.}{$3.446$}
+\pr{\calc $x'(t)=\sqrt{1+t^3}$, $y'(t)=\sin(t^2)$, position $(0,3)$ at $t=0$. For which $t$ in $(0,2)$ is the tangent of the path horizontal?}{$1.772$}
+\pr{Position $\langle4t,\,t^2-6t\rangle$. The speed at $t=3$ is \opts{$4$}{$5$}{$0$}{$12$}}{A}
+\pr{$x'(2)=-3$ and $y'(2)=5$. At $t=2$ the particle moves \opts{right and down}{left and up}{right and up}{left and down}}{B}
+\pr{The distance traveled for $a\le t\le b$ is \opts{$\sqrt{(x(b)-x(a))^2+(y(b)-y(a))^2}$}{$\dint_a^b(x'+y')\,dt$}{$\dint_a^b\sqrt{x^2+y^2}\,dt$}{$\dint_a^b\sqrt{(x')^2+(y')^2}\,dt$}}{D}
+\pr{$\mathbf v(t)=\langle e^t,\,2t\rangle$, position $(3,1)$ at $t=0$. The position at $t=1$ is \opts{$(e-1,\,1)$}{$(e+3,\,2)$}{$(e+2,\,2)$}{$(e,\,2)$}}{C}
+\pr{\calc $\mathbf v(t)=\langle\ln(t+1),\,\cos t\rangle$. The distance for $0\le t\le3$ is about \opts{$2.545$}{$2.686$}{$2.549$}{$3.383$}}{D}
+\pr{The speed of $\langle t,\,\ln t\rangle$ at $t=2$ is \opts{$\dfrac32$}{$\dfrac12$}{$\dfrac{\sqrt5}{2}$}{$\dfrac54$}}{C}
+\pr{\nofigure A particle has constant speed. Its acceleration \optl{has the direction of the velocity}{can be different from zero, for example on a circle}{is always zero}{is constant}}{B}
+\pr{Position $\langle t^2-2t,\,t^3-3t^2\rangle$. At $t=2$ the velocity is \opts{$\langle2,\,0\rangle$}{$\langle0,\,-4\rangle$}{$\langle0,\,2\rangle$}{$\langle2,\,6\rangle$}}{A}
+\end{practice}

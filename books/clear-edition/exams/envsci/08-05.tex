@@ -1,0 +1,88 @@
+\input{exams/envsci/env}
+\topic{8.5}{Sewage Treatment}
+
+\begin{definitions}
+\defn{Sewage}{Used water from toilets, sinks, showers and washing.}{}
+\defn{Primary treatment}{Screens and settling remove solids. It is a physical step.}{}
+\defn{Secondary treatment}{Bacteria eat the waste in tanks with air. It is a biological step.}{}
+\defn{Tertiary treatment}{A last step that removes nitrate, phosphate and other matter.}{}
+\defn{Sludge}{The thick solid matter that settles out of sewage.}{}
+\end{definitions}
+
+\key{Remember three verbs: \textbf{settle, eat, polish}. Then kill the germs. A plant does in hours what a river does in days.}
+
+\skill{Through the plant}
+\pic{\begin{tikzpicture}[scale=.87,every node/.style={font=\scriptsize,align=center}]
+\draw[c14,line width=2.4pt,-Stealth](-1.1,1)--(0,1);\node at (-.75,1.45){sewage};
+\draw[navy,thick,fill=c14!25](0,.3)rectangle(1.7,1.7);\foreach \x in {.55,.7,.85,1,1.15}\draw[navy](\x,.3)--(\x,1.7);\node at (.85,2.05){screen};
+\draw[ar](1.7,1)--(2.3,1);\draw[navy,thick,fill=c14!35](2.3,1.7)--(2.3,.6)--(3.3,0)--(4.3,.6)--(4.3,1.7)--cycle;\fill[c14!80!black](2.8,.3)--(3.3,0)--(3.8,.3)--cycle;\node at (3.3,2.05){settling tank};
+\draw[ar](4.3,1)--(4.9,1);\draw[navy,thick,fill=c6!30](4.9,.3)rectangle(7.5,1.7);\foreach \x/\y in {5.2/.5,5.6/.8,6/.5,6.4/.9,6.8/.6,7.2/.9,5.4/1.2,6.2/1.3,7/1.35}\draw[c2,thick](\x,\y)circle(.09);\draw[ar,c2](6.2,-.35)--(6.2,.28);\node at (6.75,-.2){air};\node at (6.2,2.05){bacteria tank};
+\draw[ar](7.5,1)--(8.1,1);\draw[navy,thick,fill=c2!25](8.1,1.7)--(8.1,.6)--(9.1,0)--(10.1,.6)--(10.1,1.7)--cycle;\fill[c14!80!black](8.7,.24)--(9.1,0)--(9.5,.24)--cycle;\node at (9.1,2.05){settling tank};
+\draw[ar](10.1,1)--(10.7,1);\draw[navy,thick,fill=c7!25](10.7,.3)rectangle(12.5,1.7);\node at (11.6,1){take out\\N and P};\draw[ar](12.5,1)--(13.1,1);\draw[navy,thick,fill=c13!15](13.1,.3)rectangle(14.7,1.7);\node at (13.9,1){UV light\\or chlorine};\draw[c2,line width=2.4pt,-Stealth](14.7,1)--(15.8,1);\node at (15.4,1.4){river};
+\draw[navy,decorate,decoration={brace,amplitude=4pt}](0,2.4)--(4.3,2.4);\node[navy] at (2.15,2.8){\textbf{primary}: physical};\draw[navy,decorate,decoration={brace,amplitude=4pt}](4.9,2.4)--(10.1,2.4);\node[navy] at (7.5,2.8){\textbf{secondary}: biological};\draw[navy,decorate,decoration={brace,amplitude=4pt}](10.7,2.4)--(12.5,2.4);\node[navy] at (11.6,2.8){\textbf{tertiary}};\draw[navy,decorate,decoration={brace,amplitude=4pt}](13.1,2.4)--(14.7,2.4);\node[navy] at (13.95,2.8){\textbf{disinfect}};
+\draw[ar,c14](3.3,0)--(3.3,-.95);\draw[ar,c14](9.1,0)--(9.1,-1.2)--(5.1,-1.2);\draw[navy,thick,fill=c14!30](1.7,-1.6)rectangle(5.1,-.95);\node at (3.4,-1.28){sludge tank, no air};\draw[ar](1.7,-1.28)--(.9,-1.28);\node[anchor=east] at (.85,-1.28){methane fuel,\\fertilizer};\end{tikzpicture}}
+\bx{Name what happens in each step and what is taken out.}{
+Primary: a screen stops rags; heavy matter settles. & About 60\% of the solids and 30\% of the oxygen-using waste\\
+Secondary: air bubbles feed bacteria, which eat waste. & About 85 to 90\% of the waste in all is gone.\\
+Tertiary: nitrate and phosphate are removed. & Many plants do not have this step.\\
+Disinfection: UV light, ozone or chlorine & It kills most of the germs.}
+\bx{Why is air blown into the bacteria tank?}{
+These bacteria need oxygen. & Without air, others take over, which make bad smells and work slowly.}
+\bx{What becomes of the sludge?}{
+Bacteria without air break it down. & This gives methane, which can run the plant.\\
+The rest is dried. & Use it on fields if it has no metals. If not, bury or burn it.}
+\bx{Which step stops algal blooms downstream?}{
+Tertiary & It removes nitrate and phosphate. Primary and secondary leave most of them.}
+
+\skill{Follow the numbers}
+\bfig[.42]{The bars show oxygen-using waste (BOD) after each step. Find the percent removed by each step.}{
+Primary: $(250-175)\div250=30\%$ & Change over what entered this step\\
+Secondary: $(175-25)\div175\approx86\%$ & Change over 175\\
+In all: $(250-5)\div250=98\%$ & After tertiary, 5 is left.}{\begin{tikzpicture}\begin{axis}[esb,width=6cm,height=4.4cm,ylabel={BOD (mg/L)},ymax=300,xtick={1,2,3,4},xticklabels={raw,primary,second-\\ary,tertiary},xticklabel style={align=center,font=\tiny},xmin=.4,xmax=4.6,bar width=14pt]\addplot[fill=c14!55,draw=c14]coordinates{(1,250)(2,175)(3,25)(4,5)};\end{axis}\end{tikzpicture}}
+\ex{Sewage has 200 mg/L of solids. Primary takes out 60\%. Secondary takes out 80\% of what is left. How much is left?}{
+200\times0.40=80\un{mg/L} & After primary, 40\% is left.\\ 80\times0.20=16\un{mg/L} & After secondary, 20\% of that}
+\ex{A town of 25{,}000 people makes 300 L of sewage each a day. The plant can treat 9000 m$^3$ a day. Is it large enough?}{
+25{,}000\times300=7{,}500{,}000\un{L} & \\ 7{,}500{,}000\div1000=7500\un{m}^3 & 1 m$^3$ is 1000 L.\\ 7500<9000 & Yes. It has room for 5000 more people.}
+
+\skill{When the plant fails, or there is none}
+\bx{In heavy rain, old city plants send raw sewage into the river. Why?}{
+One pipe carries both sewage and street water. & This is a combined sewer.\\ The rain is more than the plant can take. & It overflows.\\ Build separate pipes or large tanks; add rain gardens & Pipes cost billions; gardens cost less, but need many places.}
+\bx{How can a village without sewers treat waste?}{
+Septic tank: solids settle, and water drains into soil & It must be emptied every few years and be far from wells.\\
+Dry toilet: waste becomes compost & It uses no water. It needs care and time.\\
+Pond with reeds: plants and bacteria clean the water & It needs land and warm weather.}
+\bx{(Exam style) A plant with primary and secondary treatment sends water to a lake. The lake turns green. Explain why and propose a change.}{
+Nitrate and phosphate are still in the water. & They feed algae.\\ Add tertiary treatment & For example, add a salt that makes phosphate settle.\\ It costs more, so bills rise. & }
+
+\fixes{Raw sewage reaches rivers}{
+Build plants with all steps. & A large plant costs hundreds of millions of dollars.\\
+Use ponds and wetlands for small towns. & They need much more land.\\
+Clean used water again for parks and farms. & Pipes must be separate. Some people dislike the idea.}
+\world{Kolkata, India}{fish}{East of the city, sewage flows into large, shallow ponds. Sun, algae and bacteria clean it. Fish eat the algae, and the water then goes to rice and vegetable fields. What must be watched?}{The ponds clean a large part of the city's sewage at low cost and give thousands of tons of fish a year. Factory waste with metals must be kept out, and the ponds must be saved from builders.}
+\storynote{In the hot summer of 1858 the River Thames in London smelled so bad that Parliament could not work. It was called the Great Stink. Joseph Bazalgette then built 132 km of main sewers. He made the pipes wider than was needed, so they still work.}{London has now added a 25 km tunnel under the river to catch overflow in storms. Cholera, which came from dirty water, has gone from the city.}
+
+\begin{practice}
+\pr{Which step removes solids by settling: primary, secondary or tertiary?}{primary}
+\pr{Which step uses bacteria and air?}{secondary}
+\pr{Which step removes nitrate and phosphate?}{tertiary}
+\pr{Name two ways to kill germs in the last step.}{UV light and chlorine (or ozone)}
+\pr{What do we call the thick solid matter from sewage?}{sludge}
+\pr{Solids fall from 240 to 96 mg/L. Find the percent removed.}{60\%}
+\pr{BOD is 300 mg/L. A plant removes 90\%. How much is left?}{30 mg/L}
+\pr{A town of 8000 people makes 250 L each a day. How many m$^3$ is that a day?}{2000 m$^3$}
+\pr{Primary removes 50\% and secondary 80\% of the rest. What percent is left?}{10\%}
+\pr{Which fuel gas comes from sludge kept without air?}{methane}
+\pr{Why do some cities spill sewage in storms?}{Rain and sewage share one pipe, and it overflows.}
+\pr{Why must a septic tank be far from a well?}{Germs and nitrate can seep into the well water.}
+\pr{Which is the correct order? \opts{bacteria, screen, disinfect, settle}{settle, disinfect, screen, bacteria}{screen, settle, bacteria, disinfect}{disinfect, bacteria, screen, settle}}{C}
+\pr{Air is blown into the secondary tank to \opts{kill all bacteria}{remove rags}{cool the water}{give bacteria oxygen}}{D}
+\pr{A gain of UV light over chlorine is that UV \opts{works in muddy water best}{leaves no chemical in the river}{needs no power}{takes out phosphate}}{B}
+\pr{Sludge with much lead should NOT be \opts{spread on farm fields}{buried in a lined landfill}{dried}{tested}}{A}
+\pset{3}{Water at one plant (mg/L):\intab{lcccc}{&in&primary&secondary&tertiary\\\midrule solids&300&120&18&3\\ phosphate&10&9&7&0.5}}
+\pr{Primary treatment removes what percent of the solids? \opts{18\%}{40\%}{60\%}{94\%}}{C}
+\pr{Which step removes the most phosphate? \opts{none}{primary}{tertiary}{secondary}}{C}
+\pr{If the plant has no tertiary step, the lake below it may get \opts{less nitrate}{more lead}{acid rain}{algal blooms}}{D}
+\pr{Medicines pass through most plants. This is because \opts{the usual steps were not made to remove them}{they are gases}{they are large solids}{they settle in primary}}{A}
+\pr{The best low-cost choice for a small, warm village with much land is \opts{sending sewage to the river}{ponds with reeds}{a large UV plant}{burning the sewage}}{B}
+\pr{A plant removes 85\% of a waste flow of 4000 kg a day. How much enters the river each day? \opts{60 kg}{600 kg}{850 kg}{3400 kg}}{B}
+\end{practice}

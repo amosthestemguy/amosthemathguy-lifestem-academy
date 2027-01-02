@@ -1,0 +1,79 @@
+\input{exams/physics/phys}
+\topic{14.2}{Superposition and Standing Waves}
+
+\begin{definitions}
+\defn{Superposition}{When waves meet, add their heights at each point, with signs. Then each wave goes on unchanged.}{}
+\defn{Constructive interference}{Crest meets crest: a larger wave.}{}
+\defn{Destructive interference}{Crest meets low point: a smaller wave, or none.}{}
+\defn{Standing wave}{A pattern that stays in place, made by two equal waves that move in opposite directions.}{}
+\defn{Node and antinode}{A point that never moves, and a point that moves the most.}{}
+\end{definitions}
+
+\key{$$\text{two fixed or two open ends: }f_n=\dfrac{nv}{2L}\ (n=1,2,3,\dots)\qquad\text{one end closed: }f_n=\dfrac{nv}{4L}\ (n=1,3,5,\dots)$$ From one node to the next is $\frac\lambda2$. A pulse that meets a fixed end comes back upside down. At a free end it comes back upright.}
+
+\skill{Pulses that meet}
+\phf[.34]{A pulse of height $+3.0$\ensuremath{\,\mathrm{cm}} and a pulse of height $-1.0$\ensuremath{\,\mathrm{cm}} meet. Find the height when they are at the same place. What happens after?}{
+\leavevmode\phl{Law} & $\displaystyle y=y_1+y_2$ & Add with signs. \\
+\leavevmode\phl{Numbers} & $\displaystyle y=3.0-1.0=+2.0\ensuremath{\,\mathrm{cm}}$ &  \\
+ & After: each goes on as before & They pass through each other.}{\begin{tikzpicture}[scale=.75]\foreach\y in{0,-1.7}\draw[side](0,\y)--(5,\y);\draw[navy,very thick]plot[domain=0:5,samples=80](\x,{.9*exp(-14*(\x-1)^2)-.3*exp(-14*(\x-4)^2)});\draw[-Stealth](1.4,.6)--(2,.6);\draw[-Stealth](3.6,-.4)--(3,-.4);\draw[navy,very thick]plot[domain=0:5,samples=80](\x,{-1.7+.6*exp(-14*(\x-2.5)^2)});\node[right,font=\scriptsize]at(5,0){before};\node[right,font=\scriptsize]at(5,-1.7){together};\end{tikzpicture}}
+\phx{Two waves of the same frequency have amplitudes of 5.0\ensuremath{\,\mathrm{cm}} and 2.0\ensuremath{\,\mathrm{cm}}. Find the largest and smallest amplitude they can make together.}{
+\leavevmode\phl{Numbers} & $\displaystyle \text{largest: }5.0+2.0=7.0\ensuremath{\,\mathrm{cm}}$ & In step \\
+\leavevmode\phl{Numbers} & $\displaystyle \text{smallest: }5.0-2.0=3.0\ensuremath{\,\mathrm{cm}}$ & Half a wavelength out of step}
+
+\skill{At a boundary}
+\bfig[.36]{A pulse on a thin rope reaches a thick, heavy rope. Describe what happens.}{
+A part goes on into the heavy rope, upright and slower. & Same tension, larger mass per meter \\
+A part comes back upside down. & The heavy rope acts a little like a fixed end. \\
+From heavy to light: the part that comes back is upright. & A little like a free end}{\begin{tikzpicture}[scale=.75]\draw[navy,thick]plot[domain=0:2.5,samples=60](\x,{.8*exp(-14*(\x-1)^2)});\draw[navy,line width=2.4pt](2.5,0)--(5,0);\draw[-Stealth](1.4,.6)--(2,.6);\draw[navy,thick]plot[domain=0:2.5,samples=60](\x,{-1.6-.4*exp(-14*(\x-1)^2)});\draw[navy,line width=2.4pt]plot[domain=2.5:5,samples=60](\x,{-1.6+.45*exp(-24*(\x-3.4)^2)});\draw[-Stealth](.6,-1.85)--(0,-1.85);\draw[-Stealth](3.8,-1.25)--(4.3,-1.25);\end{tikzpicture}}
+
+\skill{Strings with two fixed ends}
+\phf[.34]{A guitar string is 0.65\ensuremath{\,\mathrm{m}} long. Waves move on it at 143\ensuremath{\,\mathrm{m/s}}. Find the first three frequencies.}{
+\leavevmode\phl{Known} & Both ends are nodes. & The ends are fixed. \\
+\leavevmode\phl{Law} & \pfs$\displaystyle f_n=\frac{nv}{2L}$ & $L=\frac\lambda2$ for $n=1$ \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle f_1=\frac{143}{2(0.65)}=110\ensuremath{\,\mathrm{Hz}}$ & The lowest note \\
+\leavevmode\phl{Numbers} & $\displaystyle f_2=220\ensuremath{\,\mathrm{Hz}},\ f_3=330\ensuremath{\,\mathrm{Hz}}$ & 2 and 3 times the first}{\begin{tikzpicture}[scale=.8]\foreach\n/\y in{1/0,2/-1.3,3/-2.6}{\draw[navy,thick]plot[domain=0:4,samples=60](\x,{\y+.4*sin(45*\n*\x)});\draw[dsh]plot[domain=0:4,samples=60](\x,{\y-.4*sin(45*\n*\x)});\fill(0,\y)circle(.06)(4,\y)circle(.06);\node[right,font=\scriptsize]at(4.1,\y){$n=\n$};}\end{tikzpicture}}
+\phx{A 1.2\ensuremath{\,\mathrm{m}} string shows a standing wave with 3 loops at 60\ensuremath{\,\mathrm{Hz}}. Find the wavelength and the wave speed.}{
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \lambda=\frac{2L}{3}=0.80\ensuremath{\,\mathrm{m}}$ & Each loop is half a wavelength: 0.40 m. \\
+\leavevmode\phl{Numbers} & $\displaystyle v=f\lambda=(60)(0.80)=48\ensuremath{\,\mathrm{m/s}}$ & }
+\bx{A finger shortens a string to $\frac23$ of its length. How does the first frequency change?}{
+\pfs$\displaystyle f_1=\frac{v}{2L}\to\frac32f_1$ & The speed is the same. A shorter string gives a higher note.}
+
+\skill{Pipes}
+\phf[.34]{A pipe is 0.50\ensuremath{\,\mathrm{m}} long. Sound moves at 340\ensuremath{\,\mathrm{m/s}}. Find the first two frequencies when both ends are open, and when one end is closed.}{
+\leavevmode\phl{Law} & \pfs$\displaystyle \text{open: }f_n=\frac{nv}{2L}$ & Open ends are antinodes of motion. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle f_1=\frac{340}{1.0}=340\ensuremath{\,\mathrm{Hz}},\ f_2=680\ensuremath{\,\mathrm{Hz}}$ &  \\
+\leavevmode\phl{Law} & \pfs$\displaystyle \text{closed: }f_n=\frac{nv}{4L},\ n\text{ odd}$ & The closed end is a node. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle f_1=\frac{340}{2.0}=170\ensuremath{\,\mathrm{Hz}},\ f_3=510\ensuremath{\,\mathrm{Hz}}$ & No $n=2$ here}{\begin{tikzpicture}[scale=.8]\draw[thick](0,.45)--(4,.45)(0,-.45)--(4,-.45);\draw[navy]plot[domain=0:4,samples=60](\x,{.38*cos(45*\x)});\draw[dsh]plot[domain=0:4,samples=60](\x,{-.38*cos(45*\x)});\draw[thick](0,-1.05)--(4,-1.05)--(4,-1.95)--(0,-1.95);\draw[navy]plot[domain=0:4,samples=60](\x,{-1.5+.38*cos(22.5*\x)});\draw[dsh]plot[domain=0:4,samples=60](\x,{-1.5-.38*cos(22.5*\x)});\node[right,font=\scriptsize]at(4.1,0){open};\node[right,font=\scriptsize]at(4.1,-1.5){closed};\end{tikzpicture}}
+\phx{Students hold a 512\ensuremath{\,\mathrm{Hz}} tuning fork over a tube with water. The sound is loud when the air column is 0.160\ensuremath{\,\mathrm{m}} and again at 0.492\ensuremath{\,\mathrm{m}}. Find the speed of sound.}{
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \frac\lambda2=0.492-0.160=0.332\ensuremath{\,\mathrm{m}}$ & From one loud place to the next is half a wavelength. \\
+\leavevmode\phl{Numbers} & $\displaystyle v=(512)(0.664)=340\ensuremath{\,\mathrm{m/s}}$ & The difference removes the error at the open end.}
+\bx{(Exam style) In a standing wave, some points never move. Where did the energy go?}{
+It is still in the wave. & The points between the nodes move more. Energy is conserved.}
+
+\world{Lagos, Nigeria}{long-drum}{A drum maker tests a string with $L=0.80$ m, a mass per meter of 0.0020 kg/m and a tension of 80 N. Find its first frequency.}{$v=\sqrt{\frac{80}{0.0020}}=200$ m/s, so $f_1=\frac{200}{1.6}=125$ Hz.}
+\storynote{The followers of Pythagoras in ancient Greece knew that strings with lengths in the ratio 2 to 1 sound good together.}{Engineers test how bridges and buildings swing, so that wind or steps do not build a large standing wave.}
+
+\begin{practice}
+\pr{Pulses of $+4.0$ cm and $+2.5$ cm meet. Find the height at the same place.}{6.5 cm}
+\pr{Pulses of $+3.0$ cm and $-3.0$ cm meet. Find the height at the same place.}{0}
+\pr{A pulse meets a fixed wall. How does it come back?}{upside down}
+\pr{A string of 0.50 m has $v=200$ m/s. Find $f_1$.}{200 Hz}
+\pr{Find $f_4$ of the string in problem 4.}{800 Hz}
+\pr{A string of 1.5 m shows 5 loops. Find $\lambda$.}{0.60 m}
+\pr{The nodes of a standing wave are 0.25 m apart, and $f=80$ Hz. Find $v$.}{40 m/s}
+\pr{An open pipe has $f_1=170$ Hz with $v=340$ m/s. Find its length.}{1.0 m}
+\pr{A pipe closed at one end is 0.85 m long, $v=340$ m/s. Find $f_1$ and the next frequency.}{100 Hz and 300 Hz}
+\pr{A string has $f_1=100$ Hz. The tension is made 4 times as large. Find the new $f_1$.}{200 Hz}
+\pr{A string has frequencies of 150, 200 and 250 Hz next to each other. Find $f_1$.}{50 Hz}
+\pr{A pipe has frequencies of 150, 250 and 350 Hz next to each other. Is one end closed? Find $f_1$.}{Yes, because they are odd multiples of 50 Hz; $f_1=50$ Hz.}
+\pr{How many nodes does a string with $n=4$ have, with the ends?}{5}
+\pr{Two waves cancel at one point. Do they cancel later, after they pass?}{No. Each wave goes on unchanged.}
+\pr{The distance between two nodes that are neighbors is 0.30 m. The wavelength is \opts{0.15 m}{0.30 m}{0.60 m}{1.2 m}}{C}
+\pr{A pipe closed at one end has $f_1=200$ Hz. Its next frequency is \opts{300 Hz}{400 Hz}{600 Hz}{800 Hz}}{C}
+\pr{Two waves of amplitude $A$ meet exactly out of step. The result has an amplitude of \opts{0}{$\frac A2$}{$2A$}{$A$}}{A}
+\pr{A string with both ends fixed vibrates in 2 loops. Its length is \opts{$\frac\lambda2$}{$\frac\lambda4$}{$2\lambda$}{$\lambda$}}{D}
+\pr{A pulse goes from a heavy rope to a light rope. The part that comes back is \opts{upside down}{missing}{upright}{faster than before}}{C}
+\pr{An open pipe and a pipe closed at one end have the same length. The first frequency of the open pipe is \opts{half as high}{2 times as high}{the same}{4 times as high}}{B}
+\pr{A string is made half as long with the same tension. Its first frequency \opts{is 4 times as large}{is half as large}{doubles}{stays the same}}{C}
+\pr{When two pulses have passed through each other, they \opts{move back}{have joined into one}{are both smaller}{have the same shapes as before}}{D}
+\end{practice}

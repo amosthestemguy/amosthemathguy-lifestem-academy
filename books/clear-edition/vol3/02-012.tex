@@ -1,0 +1,119 @@
+\topic{12}{Graphs of Exponential Functions}
+
+\begin{definitions}
+\defn{Horizontal asymptote}{A horizontal line $y=k$ that a graph gets closer and closer to as $x$ goes far to the left or far to the right.}{}
+\defn{Domain}{``The set of inputs accepted by a function.''}{Archimedes Standards}
+\defn{Range}{``The set of outputs produced by a function.''}{Archimedes Standards}
+\defn{$y$-intercept}{The point where a graph crosses the $y$-axis. To find it, put $x=0$.}{}
+\end{definitions}
+
+\key{For $y=a\,b^{x-h}+k$: \; the horizontal asymptote is $y=k$. The domain is all real numbers.\\
+The range is $y>k$ if $a>0$, and $y<k$ if $a<0$.}
+
+\skill{Graphing $y=b^x$}
+\exfig{Graph $y=2^x$.}{
+2^{-1}=\tfrac12 & Make a table of points.\\
+2^0=1 & $y$-intercept $(0,1)$\\
+2^1=2,\;\; 2^2=4 & It doubles each step.\\
+\text{asymptote } y=0 & To the left it gets close to 0.\\
+\text{range } y>0 & Always above the $x$-axis.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=5.9cm,xmin=-4,xmax=4,ymin=-1,ymax=9,xtick={-4,-2,...,4},ytick={2,4,...,8}]
+\addplot[domain=-4:3.1]{2^x};\addplot[orange,dashed,domain=-4:4]{0};\addplot[only marks,mark size=1.5pt]coordinates{(-1,.5)(0,1)(1,2)(2,4)(3,8)};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y=\left(\dfrac12\right)^x$.}{
+(-2,4),\;(-1,2) & $\left(\frac12\right)^{-2}=2^2=4$\\
+(0,1),\;(1,\tfrac12) & $y$-intercept $(0,1)$\\
+\text{asymptote } y=0 & Now on the right side.\\
+\text{range } y>0 & It is $y=2^x$ reflected over the $y$-axis.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=5.9cm,xmin=-4,xmax=4,ymin=-1,ymax=9,xtick={-4,-2,...,4},ytick={2,4,...,8}]
+\addplot[domain=-3.1:4]{2^(-x)};\addplot[orange,dashed,domain=-4:4]{0};\addplot[only marks,mark size=1.5pt]coordinates{(-3,8)(-2,4)(-1,2)(0,1)(1,.5)};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y=3^x$.}{
+(-1,\tfrac13),\;(0,1) & $y$-intercept $(0,1)$\\
+(1,3),\;(2,9) & It triples each step.\\
+\text{asymptote } y=0 & \\
+\text{range } y>0 & A larger base rises faster.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=5.9cm,xmin=-4,xmax=4,ymin=-1,ymax=10,xtick={-4,-2,...,4},ytick={2,4,...,8}]
+\addplot[domain=-4:2.05]{3^x};\addplot[orange,dashed,domain=-4:4]{0};\addplot[only marks,mark size=1.5pt]coordinates{(-1,.3333)(0,1)(1,3)(2,9)};\end{axis}\end{tikzpicture}}
+
+\skill{Graphing with transformations}
+\key{$x-h$: shift right $h$. \; $x+h$: shift left $h$. \; $+k$: shift up $k$. \; $-k$: shift down $k$. \; A minus sign in front of the power: reflect over the $x$-axis.}
+\exfig{Graph $y=2^x-3$.}{
+\text{shift down 3} & $-3$ is outside the exponent.\\
+\text{asymptote } y=-3 & It moves down 3 too.\\
+2^0-3=-2 & $y$-intercept $(0,-2)$\\
+\text{domain: all reals} & Any $x$ works.\\
+\text{range } y>-3 & Above the asymptote.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=5.9cm,xmin=-4,xmax=4,ymin=-5,ymax=6,xtick={-4,-2,...,4},ytick={-4,-2,...,4}]
+\addplot[domain=-4:3.1]{2^x-3};\addplot[orange,dashed,domain=-4:4]{-3};\addplot[only marks,mark size=1.5pt]coordinates{(0,-2)(1,-1)(2,1)(3,5)};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y=2^{x-3}$.}{
+\text{shift right 3} & $-3$ is in the exponent.\\
+\text{asymptote } y=0 & A left or right shift does not move it.\\
+2^{0-3}=\tfrac18 & $y$-intercept $\left(0,\frac18\right)$\\
+\text{range } y>0 & $(0,1)$ moved to $(3,1)$.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=5.9cm,xmin=-2,xmax=7,ymin=-1,ymax=9,xtick={-2,2,4,6},ytick={2,4,...,8}]
+\addplot[domain=-2:6.1]{2^(x-3)};\addplot[orange,dashed,domain=-2:7]{0};\addplot[only marks,mark size=1.5pt]coordinates{(3,1)(4,2)(5,4)(6,8)};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y=-2^x$.}{
+\text{reflect over the $x$-axis} & Minus sign in front.\\
+\text{asymptote } y=0 & \\
+-2^0=-1 & $y$-intercept $(0,-1)$\\
+\text{range } y<0 & Now below the asymptote.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=5.9cm,xmin=-4,xmax=4,ymin=-9,ymax=1.5,xtick={-4,-2,...,4},ytick={-8,-6,...,-2},xticklabel style={above}]
+\addplot[domain=-4:3.1]{-2^x};\addplot[orange,dashed,domain=-4:4]{0};\addplot[only marks,mark size=1.5pt]coordinates{(0,-1)(1,-2)(2,-4)(3,-8)};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y=-\left(\dfrac12\right)^{x+1}+4$.}{
+\text{left 1, reflect, up 4} & Read $+1$, then $-$, then $+4$.\\
+\text{asymptote } y=4 & \\
+-\tfrac12+4=\tfrac72 & $y$-intercept $\left(0,\frac72\right)$\\
+\text{range } y<4 & Below the asymptote.}{
+\begin{tikzpicture}\begin{axis}[ctc,width=5.9cm,xmin=-5,xmax=5,ymin=-5,ymax=6,xtick={-4,-2,...,4},ytick={-4,-2,...,4}]
+\addplot[domain=-4.15:5]{-2^(-x-1)+4};\addplot[orange,dashed,domain=-5:5]{4};\addplot[only marks,mark size=1.5pt]coordinates{(-4,-4)(-3,0)(-2,2)(-1,3)(0,3.5)};\end{axis}\end{tikzpicture}}
+\ex{A student says the asymptote of $y=2^{x-4}$ is $y=-4$. What is wrong?}{
+\text{asymptote } y=0 & The $-4$ is in the exponent: shift right 4.\\
+y=2^x-4 \text{ has asymptote } y=-4 & Only a number added outside moves it.}
+
+\skill{Reading the features from the equation}
+\ex{Find the asymptote, range and $y$-intercept of $y=2^x+3$.}{
+\text{asymptote } y=3 & $k=3$\\
+\text{range } y>3 & $a=1$ is positive.\\
+2^0+3=4 \;\longrightarrow\; (0,4) & Put $x=0$.}
+\ex{Find the asymptote, range and $y$-intercept of $y=-2^{x+1}+5$.}{
+\text{asymptote } y=5 \qquad \text{range } y<5 & $k=5$, and the front is negative.\\
+-2^{0+1}+5=-2+5=3 \;\longrightarrow\; (0,3) & Put $x=0$.}
+\ex{Find the asymptote, range and $y$-intercept of $y=2\cdot 3^x-4$.}{
+\text{asymptote } y=-4 \qquad \text{range } y>-4 & $k=-4$, $a=2$\\
+2\cdot 3^0-4=-2 \;\longrightarrow\; (0,-2) & Put $x=0$.}
+\ex{Find the asymptote, range and $y$-intercept of $y=5-3^x$.}{
+y=-3^x+5 & Write the power first.\\
+\text{asymptote } y=5 \qquad \text{range } y<5 & $k=5$, and the front is negative.\\
+5-3^0=4 \;\longrightarrow\; (0,4) & Put $x=0$.}
+
+\skill{Writing the equation}
+\ex{Shift $y=3^x$ right 2 and down 1. Write the equation and find the $y$-intercept.}{
+y=3^{x-2}-1 & Right 2: $x-2$. Down 1: $-1$.\\
+3^{-2}-1=\frac19-1=-\frac89 & Put $x=0$. The $y$-intercept is $\left(0,-\frac89\right)$.}
+\ex{The graph of $y=b^x$ passes through $(2,49)$. Find $b$. Then find $y$ when $x=-1$.}{
+b^2=49 \;\longrightarrow\; b=7 & The base is positive.\\
+y=7^{-1}=\frac17 & A negative exponent: one over}
+\ex{$y=ab^x+2$ has $y$-intercept $(0,5)$ and passes through $(1,8)$. Find $a$ and $b$.}{
+a\cdot 1+2=5 \;\longrightarrow\; a=3 & Use $(0,5)$ first.\\
+3b+2=8 \;\longrightarrow\; b=2 & Use $(1,8)$.\\
+y=3\cdot 2^x+2 & }
+\ex{Reflect $y=2^x$ over the $x$-axis, then shift up 6. Write the equation.}{
+y=-2^x \;\longrightarrow\; y=-2^x+6 & Minus sign in front. Then add 6.\\
+-2^0+6=5 & The $y$-intercept is $(0,5)$.}
+
+\story{vol3/02-012}{Volume 3, entry 12}
+\begin{practice}
+\pr{Find the horizontal asymptote of $y=2^x-4$.}{$y=-4$}
+\pr{Find the $y$-intercept of $y=4\cdot 3^x$.}{$(0,4)$}
+\pr{Find the domain and range of $y=5^x-4$.}{all real numbers; $y>-4$}
+\pr{Describe the shift from $y=2^x$ to $y=2^{x+6}$.}{left 6}
+\pr{Asymptote, range, $y$-intercept: $y=2^{x-3}-5$}{$y=-5$; $y>-5$; $\left(0,-\frac{39}{8}\right)$}
+\pr{Asymptote, range, $y$-intercept: $y=-3^x+2$}{$y=2$; $y<2$; $(0,1)$}
+\pr{Asymptote, range, $y$-intercept: $y=4\left(\frac12\right)^x+1$}{$y=1$; $y>1$; $(0,5)$}
+\pr{Graph $y=2^x-1$.}{asymptote $y=-1$; points $(0,0)$, $(1,1)$, $(2,3)$; rises}
+\pr{Graph $y=3^{x+1}$.}{asymptote $y=0$; points $(-1,1)$, $(0,3)$, $(1,9)$; rises}
+\pr{Graph $y=-2^x+4$.}{asymptote $y=4$; points $(0,3)$, $(1,2)$, $(2,0)$; falls}
+\pr{Shift $y=5^x$ left 1 and up 2. Write the equation.}{$y=5^{x+1}+2$}
+\pr{Reflect $y=4^x$ over the $x$-axis, then shift up 3. Write the equation.}{$y=-4^x+3$}
+\pr{$y=b^x$ passes through $(3,125)$. Find $b$.}{$b=5$}
+\pr{$y=ab^x+1$ passes through $(0,3)$ and $(1,9)$. Find $a$ and $b$.}{$a=2$, $b=4$}
+\end{practice}

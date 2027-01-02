@@ -1,0 +1,92 @@
+\input{exams/envsci/env}
+\topic{2.3}{Islands of Life}
+
+\begin{definitions}
+\defn{Island biogeography}{The study of how the size and distance of islands decide the number of species on them.}{}
+\defn{Immigration}{New arrivals come to a place.}{}
+\defn{Habitat island}{A piece of habitat with a different kind of land all around it, such as a wood among fields.}{}
+\defn{Edge effect}{Conditions at the edge of a habitat differ from those deep inside. The edge is lighter, drier and windier.}{}
+\end{definitions}
+
+\key{\textbf{Large and near} islands have the most species. \textbf{Small and far} islands have the fewest. Species number settles where arrivals equal losses.}
+
+\skill{Size and distance}
+\bfig[.42]{Which island should have the most species? Which should have the fewest?}{
+A is large and near. & Many species reach it. It has much room and many habitats.\\
+D is small and far. & Few species reach it. Its small populations die out more often.\\
+Most: A. Fewest: D. & Check size first, then distance.}{\begin{tikzpicture}[scale=.82]\fill[c2!15](0,-2)rectangle(6.6,2);\fill[c14!30](0,-2)--(1,-2)..controls(1.3,-.5)and(.7,.6)..(1.1,2)--(0,2)--cycle;\node[lb,rotate=90] at (.45,0){mainland};\fill[c6!45](2.2,.9)ellipse(.75 and .6)node[lb,black]{A};\fill[c6!45](1.8,-1)ellipse(.25 and .2)node[lb,black]{B};\fill[c6!45](5.4,.9)ellipse(.75 and .6)node[lb,black]{C};\fill[c6!45](5.6,-1)ellipse(.25 and .2)node[lb,black]{D};\end{tikzpicture}}
+\bx{Island B is small and near. Island C is large and far. Compare them.}{
+B gets many arrivals but loses many species. & Near means quick to reach. Small means small populations.\\
+C gets few arrivals but loses few species. & Far means hard to reach. Large means room.\\
+Their numbers can be close. & You need data to decide between them.}
+\bx{Which living things reach a far island first?}{
+Birds, bats, insects, light seeds & They fly, or the wind carries them.\\
+Seeds that float, like the coconut & The sea carries them.\\
+Large land mammals rarely come. & Many islands had no native large hunters.}
+\bfig[.42]{On the graph, arrivals fall and losses rise as an island fills. How many species will it hold?}{
+Arrivals fall. & More of the possible species are there already.\\
+Losses rise. & More species share the same resources.\\
+The lines cross at 40 species. & There, arrivals equal losses. The number stays about the same, but the kinds can change.}{\begin{tikzpicture}\begin{axis}[es,width=5.8cm,height=4.4cm,xlabel={number of species},ylabel={species per year},xmin=0,xmax=100,ymax=10,xtick={0,20,...,100}]\addplot[c2,domain=0:90,smooth]{9*exp(-x/40)};\addplot[c4,domain=0:90,smooth]{9*exp(-1)*(x/40)^1.3};\draw[dashed](axis cs:40,0)--(axis cs:40,3.31);\node[c2,font=\scriptsize] at (axis cs:22,7.5){arrivals};\node[c4,font=\scriptsize] at (axis cs:66,8.4){losses};\end{axis}\end{tikzpicture}}
+\ex{A common pattern: when an island is 10 times as large, it has about 2 times as many species. An island of 100 km$^2$ has 30 species. Predict the number for 1000 km$^2$ and for 10{,}000 km$^2$.}{
+100\times10=1000\un{km}^2 & One step of 10 times\\
+30\times2=60\un{species} & One doubling\\
+60\times2=120\un{species} & 10{,}000 km$^2$ is one more step of 10 times.}
+
+\skill{Island species and new arrivals}
+\bx{Many island birds cannot fly. Why? Why are they in danger now?}{
+There were no hunters on the ground. & Flying costs energy, and they did not need it.\\
+Ships brought rats, cats and pigs. & These eat eggs and birds that have no defense.}
+\bx{Island species are often specialists. Why is this a risk?}{
+They eat few foods or live in one habitat. & They adapted to one place over a long time.\\
+A generalist from outside can outcompete them. & A generalist eats many foods and lives in many places.}
+
+\skill{Habitat islands on land}
+\bx{A road and farms cut one forest of 100 hectares into four pieces of 20 hectares. What is lost besides area?}{
+80 hectares remain. & 20 hectares are gone.\\
+There is more edge. & Edge is light, dry and open to hunters. Deep-forest species lose more than area.\\
+Groups are cut off. & Fewer mates reach each other, so genetic variety falls.}
+\ex{Compare the edge. One square is 1000 m on a side. Four squares are 500 m on a side. Both plans have the same area. Find the total edge of each.}{
+4\times1000=4000\un{m} & Perimeter of one large square\\
+4\times(4\times500)=8000\un{m} & Four squares, four sides each\\
+8000\div4000=2 & Same area, twice the edge}
+\bfig[.42]{Which park plan is better for deep-forest animals?}{
+Plan 1: one large block & More inside, less edge\\
+Plan 2: many small blocks & Better with paths of habitat between them. These are \emph{corridors}.\\
+If only small blocks are left, add corridors. & Animals can move, find mates and refill empty blocks.}{\begin{tikzpicture}[scale=.8]\fill[c6!45](0,0)rectangle(2,2);\node[lb] at (1,-.35){Plan 1};\foreach \x/\y in {3/0,4.2/0,3/1.2,4.2/1.2}\fill[c6!45](\x,\y)rectangle(\x+.8,\y+.8);\fill[c6!45](3.8,.3)rectangle(4.2,.45)(3.8,1.5)rectangle(4.2,1.65)(3.3,.8)rectangle(3.45,1.2)(4.5,.8)rectangle(4.65,1.2);\node[lb] at (4,-.35){Plan 2 with corridors};\end{tikzpicture}}
+\bx{(Exam style) An island bird lives only in one forest. A hotel needs half of the forest. Predict the effect and give one step that lowers the harm.}{
+Fewer birds can live there. & Half the area holds a smaller population.\\
+Small groups die out more often. & One storm could kill them all.\\
+Build the hotel on land that is already cleared. & The hotel may be farther from the beach and earn less.}
+
+\fixes{Ships bring rats to islands with rare birds}{
+Trap or poison the rats, as on South Georgia. & It is costly. Some native birds can also be poisoned, so the work is timed with care.\\
+Check cargo and boats before they land. & Trips take longer. The checks must go on for ever.\\
+Move some birds to an island with no rats. & Few birds can be moved. They may not settle.}
+\world{Banff, Canada}{national-park}{A busy highway cut the park in two. People built bridges and tunnels with grass and trees for bears, elk and wolves. Why does it help, and what does it cost?}{Animals cross to find food and mates, so the two sides are joined again. Crashes with large animals fell by more than 80\%. The bridges and fences cost millions of dollars.}
+\storynote{In the 1960s Robert MacArthur and Edward Wilson of the United States wrote the theory of island biogeography. Wilson and Daniel Simberloff then tested it. They removed all insects from tiny mangrove islands in Florida and watched them return. Near islands filled faster.}{Park planners use the theory to choose the size, shape and spacing of parks.}
+
+\begin{practice}
+\pr{Which has more species: a large island or a small island at the same distance?}{the large island}
+\pr{Which gets more new species each year: a near island or a far island of the same size?}{the near island}
+\pr{What is happening when arrivals equal losses?}{The number of species stays about the same.}
+\pr{What do we call a strip of habitat that joins two blocks?}{a corridor}
+\pr{What do we call the change in conditions at the border of a habitat?}{the edge effect}
+\pr{An island of 10 km$^2$ has 15 species. Species double for each tenfold rise in area. Predict the number for 1000 km$^2$.}{60 species}
+\pr{A square park is 800 m on a side. Find its edge length.}{3200 m}
+\pr{Four square parks are each 400 m on a side. Find the total edge length.}{6400 m}
+\pr{Why do small islands lose species more often?}{Their populations are small and have few resources.}
+\pr{Why did many island birds lose the power of flight?}{There were no ground hunters, and flying costs energy.}
+\pr{Name two animals that ships often bring to islands by accident or on purpose.}{rats, cats (or pigs, goats, mice)}
+\pr{Name one benefit and one cost of a wildlife bridge.}{benefit: animals mate and move safely; cost: it is expensive to build}
+\pr{Which island should have the fewest species? \opts{500 km$^2$, 20 km from land}{5 km$^2$, 20 km from land}{5 km$^2$, 800 km from land}{500 km$^2$, 800 km from land}}{C}
+\pr{A city park with streets on all sides is like an island because \opts{it has no plants}{many species cannot cross the streets}{it has sea around it}{it gets larger each year}}{B}
+\pr{Which living thing would most likely be first on a new volcanic island far at sea? \opts{deer}{wolves}{oak trees}{ferns, whose spores blow in the wind}}{D}
+\pset{2}{\intab{lccc}{island&area (km$^2$)&distance (km)&species\\\midrule W&900&50&84\\ X&900&600&41\\ Y&12&50&23\\ Z&12&600&9}}
+\pr{Which pair shows the effect of distance alone? \opts{W and X}{W and Z}{X and Y}{W and Y}}{A. They have equal area.}
+\pr{A rat-free island like Z gets rats. Its birds are most at risk because they are \opts{many and spread out}{few and cut off}{able to fly far}{generalists}}{B}
+\pr{On an island, the species number is 60. Each year 3 species arrive and 5 are lost. The number will \opts{fall}{stay the same}{double}{rise}}{A}
+\pr{Which park shape has the most inside area for deep-forest birds, if the total area is the same? \opts{ten small squares}{two thin strips}{one circle}{a long, thin strip}}{C}
+\pr{A corridor joins two forests. One possible harm is that \opts{genetic variety falls to zero}{the forests get smaller at once}{animals can no longer mate}{disease or fire can spread along it}}{D}
+\pr{A forest is cut into small pieces. Which group usually gains? \opts{large hunters}{edge species such as deer}{rare orchids of the shade}{deep-forest birds}}{B}
+\pr{The best reason that an island specialist loses to a new generalist is that the specialist \opts{has more young}{is always larger}{uses only a few resources}{can live anywhere}}{C}
+\end{practice}

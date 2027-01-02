@@ -1,0 +1,82 @@
+\input{exams/biology/bio}
+\topic{10.2}{Selection, Drift and Gene Flow}
+
+\begin{definitions}
+\defn{Gene pool}{All the alleles in a population.}{}
+\defn{Genetic drift}{A change in allele frequencies by chance. It is strong in small populations.}{}
+\defn{Bottleneck effect}{Drift after a population becomes very small for a time.}{}
+\defn{Founder effect}{Drift when a few individuals start a new population.}{}
+\defn{Gene flow}{Alleles move between populations when individuals or pollen move.}{}
+\end{definitions}
+
+\key{Five things change a gene pool: mutation, selection, drift, gene flow and mating that is not random. Only selection leads to adaptation. Drift is chance.}
+
+\skill{Three patterns of selection}
+\pic{\begin{tikzpicture}[scale=.95,declare function={g(\xa,\xb,\xc)=exp(-(\xa-\xb)*(\xa-\xb)/(2*\xc*\xc));}]
+\foreach \o/\t in {0/directional,4.4/stabilizing,8.8/disruptive}{\draw[->,navy](\o,0)--(\o+3.8,0);\draw[navy](\o,0)--(\o,1.8);\node[lb] at (\o+1.8,2.15){\textbf{\t}};\node[lb] at (\o+1.8,-.25){size of the trait};}
+\foreach \o in {0,4.4,8.8}\draw[dashed,thick,navy,domain=0:3.6,samples=50]plot({\o+\x},{1.3*g(\x,1.8,.6)});
+\draw[very thick,orange,domain=0:3.6,samples=50]plot({\x},{1.3*g(\x,2.6,.5)});\draw[very thick,orange,domain=0:3.6,samples=60]plot({4.4+\x},{1.75*g(\x,1.8,.33)});\draw[very thick,orange,domain=0:3.6,samples=60]plot({8.8+\x},{1.15*g(\x,.8,.38)+1.15*g(\x,2.8,.38)});\end{tikzpicture}}
+\bx{Before is dashed and after is solid. Match: babies of middle weight live best; elephants with small tusks survive hunting; birds with small beaks and birds with large beaks do well, but not those between.}{
+Babies: stabilizing & The middle wins. The range gets narrow.\\
+Elephants: directional & The whole curve moves one way.\\
+Birds: disruptive & Both ends win. The middle is low.}
+\bx{A graph of shell color goes from one peak in the middle to two peaks, light and dark. Which kind of selection is this? Give a cause.}{
+Disruptive & \\
+Light shells hide on sand, dark on rock. & Middle colors are seen on both.}
+\bx{What is \emph{sexual selection}?}{
+Selection for traits that win mates & Example: the peacock's tail\\
+It can go against survival. & The tail is heavy, but its owner has more young.}
+
+\skill{Chance: genetic drift}
+\bx{A pond has 10 fish, and one carries allele $b$. A bird eats that fish. Another pond has 10{,}000 fish and 1000 carry $b$. A bird eats one. Compare.}{
+Small pond: $b$ is gone & By chance, not because $b$ is bad\\
+Large pond: almost no change & 1 of 10{,}000\\
+Drift is strongest in small populations. & }
+\bx{Tell which effect it is: (a)~hunting left about 20 northern elephant seals, and today there are more than 100{,}000 with little variation; (b)~a few families start a village on an island, and a rare allele is common there now.}{
+(a) Bottleneck & Numbers came back. Variety did not.\\
+(b) Founder effect & The founders' alleles were not a fair sample.}
+\bfig[.48]{The graph follows allele $A$ in four groups that began at 0.5. Two groups had 10 members and two had 1000. Which lines are the small groups?}{
+The lines that jump: 1 and 2 & Chance is strong.\\
+One reached 1.0 and one reached 0. & 1.0: $A$ is \emph{fixed}. 0: $A$ is lost.\\
+Lines 3 and 4 stay near 0.5. & Large groups drift slowly.}{\begin{tikzpicture}\begin{axis}[bio,width=6.8cm,height=5cm,xmin=0,xmax=21,ymin=0,ymax=1.08,xlabel={generation},ylabel={frequency of $A$},xtick={0,5,10,15,20},ytick={0,.5,1},clip=false]\addplot[thick,c4]coordinates{(0,.5)(1,.6)(2,.55)(3,.7)(4,.65)(5,.75)(6,.7)(7,.85)(8,.8)(9,.9)(10,.85)(11,.95)(12,1)(20,1)};\addplot[thick,c2]coordinates{(0,.5)(1,.45)(2,.55)(3,.4)(4,.45)(5,.3)(6,.35)(7,.25)(8,.35)(9,.2)(10,.25)(11,.15)(12,.2)(13,.1)(14,.05)(15,.1)(16,0)(20,0)};\addplot[thick,navy]coordinates{(0,.5)(2,.51)(4,.5)(6,.52)(8,.53)(10,.52)(12,.54)(14,.53)(16,.55)(18,.54)(20,.55)};\addplot[thick,orange]coordinates{(0,.5)(2,.49)(4,.5)(6,.48)(8,.47)(10,.48)(12,.46)(14,.47)(16,.45)(18,.46)(20,.45)};\node[lb,anchor=west] at (axis cs:20.3,1){1};\node[lb,anchor=west] at (axis cs:20.3,0.04){2};\node[lb,anchor=west] at (axis cs:20.3,0.57){3};\node[lb,anchor=west] at (axis cs:20.3,0.43){4};\end{axis}\end{tikzpicture}}
+
+\skill{Gene flow and mating}
+\bx{Two lakes have the frog allele $g$ at 0.2 and 0.8. A canal joins them and many frogs cross. What happens?}{
+Both move toward each other. & Gene flow makes populations more alike.\\
+If the canal closes, they can become different again. & }
+\bx{On an island $A$ is 0.9. Then 100 newcomers with $A$ at 0.3 join 400 islanders. Find the new frequency.}{
+Islanders: $400\times2\times0.9=720$ copies of $A$ & Two alleles each\\
+Newcomers: $100\times2\times0.3=60$ & \\
+$\dfrac{720+60}{1000}=0.78$ & 500 people have 1000 alleles.}
+\bx{Many plants pollinate themselves. What does this do to genotypes?}{
+More homozygotes, fewer heterozygotes & Mating is not random.\\
+Allele frequencies stay the same by this alone. & But harmful recessive traits show more often.}
+\bx{(Exam style) The Florida panther fell to about 25 animals, and many had weak hearts. In 1995 eight females from Texas were added. The number then rose above 100. Name the problem and the remedy.}{
+Bottleneck, then drift and mating among relatives & Harmful alleles became common.\\
+Gene flow brought new alleles. & More variation, healthier young}
+
+\world{Pingelap, Micronesia}{palm-tree}{A storm in about 1775 left some 20 people alive on this small island. One carried an allele for complete color blindness. Today up to 10\% of the islanders have the trait. In the rest of the world it is 1 in 30{,}000. Which effect is this?}{A bottleneck. By chance the carrier was among the few survivors, so the allele became common.}
+\storynote{In the 1920s and 1930s Ronald Fisher and J.\,B.\,S. Haldane in Britain and Sewall Wright in the United States joined Mendel's genetics with natural selection by mathematics. Wright worked out how much chance matters in small groups.}{Zoos keep family records of rare animals and choose pairs that are least related.}
+
+\begin{practice}
+\pr{What do we call all the alleles in a population?}{the gene pool}
+\pr{Is genetic drift stronger in small or large populations?}{small}
+\pr{A fire kills all but 12 deer at random. Which effect is this?}{the bottleneck effect}
+\pr{Six birds start a new colony on an island. Which effect is this?}{the founder effect}
+\pr{Pollen blows from one field to the next. What is this called?}{gene flow}
+\pr{The middle size does best. Name the kind of selection.}{stabilizing}
+\pr{Both ends do better than the middle. Name the kind of selection.}{disruptive}
+\pr{Mean horn length gets shorter each generation. Name the kind of selection.}{directional}
+\pr{How many alleles of one gene do 250 diploid animals carry in all?}{500}
+\pr{A group of 50 has 30 copies of allele $a$. Find its frequency.}{0.3}
+\pr{300 animals with $A$ at 0.6 join 100 with $A$ at 0.2. Find the new frequency.}{0.5}
+\pr{An allele reaches a frequency of 1.0. What do we call it?}{fixed}
+\pr{Which process makes two populations more alike? \opts{gene flow}{mutation}{genetic drift}{disruptive selection}}{A}
+\pr{Which is the best example of genetic drift? \opts{Farmers save the largest seeds.}{A flood kills half the ants at random.}{Bright males get more mates.}{Fast deer escape wolves.}}{B}
+\pr{After a bottleneck the numbers rise again. The variation \opts{was never lost}{returns at once}{stays low for a long time}{becomes higher than before}}{C}
+\pr{Human birth weight has long been held near the middle by \opts{gene flow}{directional selection}{disruptive selection}{stabilizing selection}}{D}
+\pr{Which can add a completely new allele to a species? \opts{selection}{mutation}{drift}{mating among relatives}}{B}
+\pr{Drug-resistant bacteria grow more common each year. This is \opts{the founder effect}{stabilizing selection}{directional selection}{gene flow between species of animals}}{C}
+\pr{Why do harmful recessive diseases show more often in small closed groups? \opts{Relatives often share the same allele.}{Mutations happen more often there.}{Gene flow is high there.}{Dominant alleles are lost first.}}{A}
+\pr{An allele that is slightly harmful becomes common in a group of 15 animals. The best explanation is \opts{stabilizing selection}{sexual selection}{a high rate of gene flow}{genetic drift}}{D}
+\end{practice}

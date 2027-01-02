@@ -1,0 +1,95 @@
+\input{ss/figs-11-13.tex}\chap{13}{Calculus}
+\topic{13.1}{Limits and the Gradient of a Curve}
+
+\begin{definitions}
+\defn{Limit}{The number that $f(x)$ gets as close as we like to when $x$ gets close to $a$ (but is not equal to $a$). We write $\displaystyle\lim_{x\to a}f(x)$.}{}
+\defn{Chord}{A straight line that joins two points of a curve.}{}
+\defn{Tangent}{A line that touches a curve at a point and has the same direction as the curve there.}{}
+\defn{Derivative}{``The derivative often represents the slope of a tangent line or the instantaneous rate of change of a function.''}{Archimedes Standards}
+\plain{the gradient of the curve at a point. We write $\frac{dy}{dx}$ or $f'(x)$.}
+\end{definitions}
+
+\key{Take two points of the curve, $h$ apart. Find the gradient of the chord. Then let $h$ shrink to 0:
+$\quad\dfrac{dy}{dx}=\displaystyle\lim_{h\to 0}\dfrac{f(x+h)-f(x)}{h}$.}
+
+\skill{What a limit is}
+\ex{What number does $\dfrac{x^2-9}{x-3}$ get close to when $x$ gets close to 3?\rule[-9pt]{0pt}{24pt}}{
+\zcrow{\zctab{6}{$x$&2.9&2.99&2.999&3.001&3.01&3.1\\\hline value&5.9&5.99&5.999&6.001&6.01&6.1}}
+\text{At }x=3:\ \fr{0}{0} & This has no meaning. So we go near 3, not to 3.\\
+\lim_{x\to 3}\fr{x^2-9}{x-3}=6 & From both sides the values close in on 6.}
+\ex{Find $\displaystyle\lim_{x\to 3}\dfrac{x^2-9}{x-3}$ by algebra.\rule[-11pt]{0pt}{26pt}}{
+\fr{x^2-9}{x-3}=\fr{(x-3)(x+3)}{x-3}=x+3 & Factorise and cancel. This is allowed because $x$ is not equal to 3.\\
+3+3=6 & Now put $x=3$.}
+\ex{Find $\displaystyle\lim_{x\to 2}(3x^2+1)$.}{
+3(2)^2+1=13 & Nothing goes wrong at $x=2$, so put it in directly.}
+\ex{Find $\displaystyle\lim_{x\to 1}\dfrac{x^2+4x-5}{x-1}$.\rule[-11pt]{0pt}{26pt}}{
+\fr{(x-1)(x+5)}{x-1}=x+5 & Factorise and cancel.\\
+1+5=6 & Put $x=1$.}
+\ex{Find $\displaystyle\lim_{h\to 0}\dfrac{6h+h^2}{h}$.\rule[-11pt]{0pt}{26pt}}{
+\fr{h(6+h)}{h}=6+h & Take out $h$ and cancel.\\
+\lim_{h\to 0}(6+h)=6 & $h$ shrinks to 0.}
+
+\skill{From chord to tangent}
+\exfig{Find the gradients of the chords of $y=x^2$ from $P(1,1)$ to the points where $x=3$, $x=2$, $x=1.5$ and $x=1.1$.}{
+\fr{9-1}{3-1}=4 & Gradient $=\frac{\text{change in }y}{\text{change in }x}$\\
+\fr{4-1}{2-1}=3 & The second point moves closer to $P$.\\
+\fr{2.25-1}{1.5-1}=2.5 & \\
+\fr{1.21-1}{1.1-1}=2.1 & The gradients close in on 2. That is the gradient of the tangent at $P$.}{\zcg[6cm]{-.6}{3.5}{-1.3}{10}{1,2,3}{1,4,9}{\addplot[domain=-.6:3.12]{x^2};\addplot[side,semithick,domain=1:3,samples=2]{4*x-3};\addplot[side,semithick,domain=1:2,samples=2]{3*x-2};\addplot[side,semithick,domain=1:1.5,samples=2]{2.5*x-1.5};\addplot[zca,very thick,domain=.1:3.1,samples=2]{2*x-1};\zcdot{1,1}\fill[navy](axis cs:3,9)circle(1.5pt)(axis cs:2,4)circle(1.5pt)(axis cs:1.5,2.25)circle(1.5pt);\node[zca,font=\scriptsize,anchor=north west]at(axis cs:2.2,3.4){tangent};\node[font=\scriptsize,anchor=south east]at(axis cs:1.02,1){$P$};}}
+\ex{Find the gradient of $y=x^2$ at $x=1$ with an exact limit.}{
+\text{Points }(1,1),\ (1+h,(1+h)^2) & Two points, $h$ apart\\
+\fr{(1+h)^2-1}{h}=\fr{2h+h^2}{h}=2+h & Gradient of the chord. $(1+h)^2=1+2h+h^2$\\
+\lim_{h\to 0}(2+h)=2 & Gradient of the tangent}
+
+\skill{Differentiating from first principles}
+\key{Four steps: write $f(x+h)$; subtract $f(x)$; divide by $h$; let $h\to 0$.}
+\exfig{Differentiate $y=x^2$ from first principles.}{
+f(x+h)=x^2+2xh+h^2 & A square of side $x+h$, cut into 4 parts\\
+2xh+h^2 & Subtract $x^2$: the strips and the corner are left.\\
+\fr{2xh+h^2}{h}=2x+h & Divide by $h$.\\
+\dydx=2x & Let $h\to 0$.}{\begin{tikzpicture}[font=\scriptsize,scale=.95]\filldraw[fill=tint,draw=navy](0,0)rectangle(1.7,1.7);\filldraw[fill=orange!20,draw=navy](1.7,0)rectangle(2.15,1.7);\filldraw[fill=orange!20,draw=navy](0,1.7)rectangle(1.7,2.15);\filldraw[fill=orange!50,draw=navy](1.7,1.7)rectangle(2.15,2.15);\node at(.85,.85){$x^2$};\node at(.85,1.925){$xh$};\node[rotate=90]at(1.925,.85){$xh$};\node[below]at(.85,0){$x$};\node[below]at(1.925,0){$h$};\node[left]at(0,.85){$x$};\node[left]at(0,1.925){$h$};\node[anchor=west]at(2.15,1.95){$h^2$};\end{tikzpicture}}
+\ex{Differentiate $y=5x$ from first principles.}{
+5(x+h)-5x=5h & $f(x+h)-f(x)$\\
+\fr{5h}{h}=5,\quad\dydx=5 & A straight line has the same gradient everywhere.}
+\ex{Differentiate $y=3x^2-4x$ from first principles.}{
+3(x+h)^2-4(x+h) & Write $f(x+h)$.\\
+=3x^2+6xh+3h^2-4x-4h & Expand.\\
+6xh+3h^2-4h & Subtract $3x^2-4x$.\\
+6x+3h-4 & Divide by $h$.\\
+\dydx=6x-4 & Let $h\to 0$.}
+\ex{Differentiate $y=x^3$ from first principles.}{
+(x+h)^3=x^3+3x^2h+3xh^2+h^3 & Expand.\\
+3x^2h+3xh^2+h^3 & Subtract $x^3$.\\
+3x^2+3xh+h^2 & Divide by $h$.\\
+\dydx=3x^2 & Let $h\to 0$: the last two terms vanish.}
+\ex{(WAEC style) Differentiate $y=2x^2+5$ from first principles. Hence find the gradient of the curve at $x=3$.}{
+2(x+h)^2+5-(2x^2+5) & $f(x+h)-f(x)$\\
+=4xh+2h^2 & The 5 cancels: a constant does not change the gradient.\\
+\fr{4xh+2h^2}{h}=4x+2h & \\
+\dydx=4x & Let $h\to 0$.\\
+4\times 3=12 & Gradient at $x=3$}
+
+\world{Berlin, Germany}{bicycle}{A cyclist's distance from the start is $s=t^2$ metres after $t$ seconds. A speedometer shows the speed at one moment. What does it show at $t=5$?}{Average speed from 5 s to $5+h$ s: $\frac{(5+h)^2-25}{h}=10+h$ m/s. Let $h\to 0$: the speedometer shows 10 m/s. It is the gradient of the distance--time curve.}
+\storynote{In the 1660s and 1670s Isaac Newton in England and Gottfried Leibniz in Germany each found general rules for the gradient of a curve. They worked separately. Clear definitions of a limit came much later, from Cauchy and Weierstrass in the 1800s.}{A phone finds how fast its position is changing by comparing positions a very short time apart.}
+\words{Gradient is called \emph{slope} in American books.}
+
+\begin{practice}
+\pr{Find $\displaystyle\lim_{x\to 4}(2x+3)$.}{11}
+\pr{Find $\displaystyle\lim_{x\to 5}\dfrac{x^2-25}{x-5}$.}{10}
+\pr{Find $\displaystyle\lim_{x\to 2}\dfrac{x^2+x-6}{x-2}$.}{5}
+\pr{Find $\displaystyle\lim_{h\to 0}\dfrac{8h-3h^2}{h}$.}{8}
+\pr{Find $\displaystyle\lim_{x\to 0}\dfrac{x^2+7x}{x}$.}{7}
+\pr{Find $\displaystyle\lim_{x\to -1}\dfrac{x^2-1}{x+1}$.}{$-2$}
+\pr{Find the gradient of the chord of $y=x^2$ from $x=2$ to $x=5$.}{7}
+\pr{Find the gradient of the chord of $y=x^2$ from $x=2$ to $x=2.1$.}{4.1}
+\pr{Find the gradient of the chord of $y=x^2$ from $x=2$ to $x=2+h$. What does it become when $h\to 0$?}{$4+h$; 4}
+\zch{\textbf{Differentiate from first principles.}}
+\pr{$y=7x$}{7}
+\pr{$y=4x^2$}{$8x$}
+\pr{$y=x^2+3x$}{$2x+3$}
+\pr{$y=x^2-6x+1$}{$2x-6$}
+\pr{$y=5-x^2$}{$-2x$}
+\pr{$y=2x^3$}{$6x^2$}
+\pr{(WAEC style) Differentiate $y=3x^2+2x$ from first principles and find the gradient at $x=2$.}{$6x+2$; 14}
+\pr{(JAMB style) $\displaystyle\lim_{x\to 3}\dfrac{x^2-5x+6}{x-3}$ is \opts{0}{1}{3}{5}}{B, 1}
+\pr{Differentiate $y=\dfrac1x$ from first principles.}{$-\frac{1}{x^2}$}
+\end{practice}

@@ -1,0 +1,77 @@
+\input{exams/physics/phys}
+\topic{9.6}{Entropy and the Second Law}
+
+\begin{definitions}
+\defn{Entropy ($S$)}{A measure of how spread out the energy and the particles of a system are. More ways to arrange them means more entropy.}{}
+\defn{Second law of thermodynamics}{The total entropy of an isolated system never falls. In real processes it rises.}{}
+\defn{Reversible}{A perfect process that could run backward. The total entropy stays the same.}{}
+\defn{Irreversible}{A real process that does not run backward by itself, such as mixing.}{}
+\end{definitions}
+
+\key{Energy spreads out. Heat goes from hot to cold by itself, never from cold to hot. One part of a system can lose entropy only if another part gains at least as much. On this exam you explain entropy in words; you do not calculate it.}
+
+\skill{Which way does it go?}
+\bfig[.36]{A hot block touches a cold block in an insulated box. What happens to the entropy of each block and of both together?}{
+Hot block: its entropy falls. & It loses energy, and its particles move less. \\
+Cold block: its entropy rises more. & The same energy makes a bigger difference in a cold object. \\
+Together: the entropy rises. & This is why heat goes from hot to cold.}{\begin{tikzpicture}[scale=.8]\fill[orange!60](0,0)rectangle(1.4,1.2);\fill[navy!20](1.4,0)rectangle(2.8,1.2);\draw[navy](0,0)rectangle(1.4,1.2)(1.4,0)rectangle(2.8,1.2);\node[font=\scriptsize]at(.7,.95){hot};\node[font=\scriptsize]at(2.1,.95){cold};\draw[far](.7,.45)--(2.1,.45)node[midway,below]{\scriptsize $Q$};\end{tikzpicture}}
+\bx{Would the first law allow heat to go from the cold block to the hot block?}{
+Yes. & Energy would still be conserved. \\
+The second law does not allow it. & The total entropy would fall. So we never see it happen by itself.}
+\bfig[.36]{Gas fills one half of a box. A wall is removed. Does the entropy change? Does the internal energy change?}{
+The gas fills the box, and the entropy rises. & Each molecule has twice as many places to be. \\
+$\Delta U=0$ if the box is insulated and rigid. & $Q=0$ and $W=0$. The temperature stays the same (ideal gas).}{\begin{tikzpicture}[scale=.75]\draw[thick,navy](0,0)rectangle(2.4,1.3)(3.2,0)rectangle(5.6,1.3);\draw[navy](1.2,0)--(1.2,1.3);\foreach\x/\y in{.2/.3,.5/.9,.8/.4,1/1.05,.3/.65,.75/.75}\fill[orange](\x,\y)circle(.06);\foreach\x/\y in{3.4/.4,3.9/1,4.4/.3,4.8/.9,5.3/.4,5/.6}\fill[orange](\x,\y)circle(.06);\draw[-Stealth,side](2.55,.65)--(3.05,.65);\end{tikzpicture}}
+
+\skill{Count the ways}
+\phx{Four molecules are in a box. In how many ways can all four be in the left half? In how many ways can two be on each side?}{
+\leavevmode\phl{Numbers} & $\displaystyle \text{all left: }1\text{ way out of }2^4=16$ & Each molecule can be left or right. \\
+\leavevmode\phl{Numbers} & $\displaystyle \text{two and two: }6\text{ ways out of }16$ & Choose which two are on the left: 6 pairs. \\
+ & Even spreading is more likely. & With $10^{23}$ molecules, ``all left'' never happens.}
+\phx{For 10 molecules, find the chance that all are in the left half.}{
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \frac{1}{2^{10}}=\frac{1}{1024}$ & About 1 in 1000. The more molecules, the smaller the chance.}
+
+\skill{When entropy falls somewhere}
+\bx{Water freezes in a freezer. Its entropy falls. Is the second law broken?}{
+No. The water is not an isolated system. & It gives heat to the freezer. \\
+The freezer gives still more heat to the kitchen. & The entropy of the kitchen rises by more.}
+\bx{A plant builds order from air and water. How is this allowed?}{
+The plant takes in sunlight and gives off heat. & The entropy of the Sun and the surroundings rises by more than the plant's falls.}
+
+\skill{Engines}
+\bx{Why can no engine turn all its heat into work?}{
+Work out with no waste heat would make the entropy fall. & The hot place loses entropy. Something must gain at least as much. \\
+So some heat must go to a cold place. & An efficiency of 100\% is not possible.}
+\bx{In a reversible cycle, what is the total change in entropy of the gas and of everything outside?}{
+Gas: 0 & It returns to its first state. Entropy depends only on the state. \\
+Everything outside: 0 & Only for a perfect, reversible cycle. For a real engine it is more than 0.}
+\bx{(Exam style) A cup of hot tea cools in a room. Use both laws to describe it.}{
+First law: the energy the tea loses, the room gains. & Energy is conserved. \\
+Second law: the total entropy rises. & The room gains more entropy than the tea loses, so tea never warms up by itself.}
+
+\world{Kinshasa, DR Congo}{hut}{A person leaves the refrigerator door open to cool the kitchen. The refrigerator takes 300 J from inside in each second and uses 100 J of electric energy. What happens to the kitchen?}{It gives $300+100=400$ J of heat to the kitchen from its back and takes only 300 J. The kitchen gets warmer, by 100 J each second.}
+\storynote{Rudolf Clausius of Germany made the word \emph{entropy} in 1865. In Vienna, Ludwig Boltzmann joined it to the number of ways to arrange the molecules. His formula is written on his gravestone.}{Engineers use entropy to find where a power station wastes energy.}
+
+\begin{practice}
+\pr{Ice melts on a warm table. Does the entropy of the ice rise or fall?}{It rises.}
+\pr{A drop of ink spreads in water. Does the total entropy rise or fall?}{It rises.}
+\pr{A gas is squeezed slowly at constant temperature. Does the entropy of the gas rise or fall?}{It falls. Heat leaves the gas.}
+\pr{Why is the second law not broken in problem 3?}{The place that takes in the heat gains at least as much entropy.}
+\pr{In how many of the 8 arrangements of 3 molecules are all three on the left?}{1}
+\pr{In how many of the 8 arrangements are 2 on the left and 1 on the right?}{3}
+\pr{For 5 molecules, find the chance that all are on the left.}{$\frac1{32}$}
+\pr{Can a machine take in 100 J of heat and give 100 J of work, again and again, with no other change?}{No. It would break the second law.}
+\pr{Can a machine take in 100 J of heat and give 120 J of work in a cycle? Which law says so?}{No. The first law: energy would be made from nothing.}
+\pr{Two gases at the same temperature mix. No heat enters. Does the entropy rise?}{Yes. The particles are spread over more space.}
+\pr{A film shows a broken cup that jumps together again. How do you know that it runs backward?}{The total entropy would fall, which does not happen by itself.}
+\pr{What is $\Delta S$ of an engine's gas in one full cycle?}{0: entropy depends only on the state}
+\pr{In which state of water is the entropy of 1 kg greatest: ice, water or steam?}{steam}
+\pr{A hot metal block at 90 $^\circ$C is put into cold water. When does the total entropy stop rising?}{when both have the same temperature}
+\pr{The second law says that the total entropy of an isolated system \opts{never falls}{always falls}{never rises}{is always zero}}{A}
+\pr{Heat goes from a cold room to a warm room. This \opts{breaks the first law}{happens by itself}{is impossible in every case}{needs work from outside}}{D}
+\pr{Which has the greatest entropy? \opts{the same substance as a liquid}{the same substance as a crystal}{a gas that fills a large hot room}{the same gas in a small cold box}}{C}
+\pr{Water in a freezer turns to ice. The entropy of the water falls, and the entropy of everything else \opts{falls too}{rises by more}{rises by less}{stays the same}}{B}
+\pr{A process is reversible. The total entropy \opts{stays the same}{falls}{becomes zero}{rises}}{A}
+\pr{An insulated box has gas on one side and nothing on the other. The wall breaks. Which is true? \opts{Entropy and temperature both rise.}{Entropy rises and temperature falls to 0.}{Entropy stays the same, because $Q=0$.}{Entropy rises and temperature stays the same.}}{D}
+\pr{Why can no engine have an efficiency of 100\%? \opts{Gases have no internal energy.}{Some heat must go to a colder place.}{Friction makes energy disappear.}{Heat cannot do work.}}{B}
+\pr{Why does a gas never gather in one half of a room by itself? \opts{The molecules push each other apart with strong forces.}{The molecules are too heavy.}{There are far more ways to be spread out.}{Energy would not be conserved.}}{C}
+\end{practice}

@@ -1,0 +1,87 @@
+\input{exams/biology/bio}
+\topic{14.1}{Experiments, Graphs and Error Bars}
+
+\begin{definitions}
+\defn{Independent variable}{The one thing you change. The \emph{dependent variable} is what you measure.}{}
+\defn{Control group}{A group that is treated the same, but without the thing you test.}{}
+\defn{Null hypothesis}{The statement that the thing you test has no effect.}{}
+\defn{Standard deviation ($s$)}{How far the values spread around the mean.}{}
+\defn{Standard error (SE)}{How far the sample mean may lie from the true mean: $\text{SE}=\dfrac{s}{\sqrt n}$.}{}
+\end{definitions}
+
+\key{Change one thing. Keep the rest the same. Repeat. \ Error bars of $\pm2\,$SE show about 95\% confidence. If the bars of two groups do not overlap, the means are likely to be different.}
+
+\skill{Plan an experiment}
+\bx{Does salt slow the growth of bean plants? Plan a test.}{
+Independent variable: salt in the water (0, 1, 2, 4 g/L) & What you change\\
+Dependent variable: height after 14 days & What you measure\\
+Control: 0 g/L & It shows normal growth.\\
+Keep the same: light, soil, water, kind of bean & \emph{Controlled variables}\\
+20 plants in each group & Repeats lower the effect of chance.}
+\bx{A student gives fertilizer to 10 plants at a window and none to 10 plants in a dark corner. The first group grows more. What is wrong?}{
+Two things changed: fertilizer and light. & We cannot tell which one did it.\\
+Fix: put all plants in the same light. & }
+\bx{Write a null and an alternative hypothesis for the salt test.}{
+Null: salt has no effect on mean height. & ``No difference''\\
+Alternative: plants with more salt are shorter. & A good hypothesis can be shown to be wrong.}
+
+\skill{Mean, spread and error}
+\bx{Five leaves have 4, 6, 7, 8 and 10 spots. Find the mean and the standard deviation.}{
+Mean: $\dfrac{35}5=7$ & \\
+Squares of the differences: $9+1+0+1+9=20$ & $4-7=-3$, $6-7=-1$, and so on\\
+$s=\sqrt{\dfrac{20}{5-1}}=\sqrt5\approx2.24$ & Divide by $n-1$. Take the root.}
+\bx{Find the SE and the range of $\pm2\,$SE.}{
+$\text{SE}=\dfrac{2.24}{\sqrt5}=1.0$ & \\
+$7\pm2.0$: from 5.0 to 9.0 & About 95\% sure that the true mean is here}
+\bx{$s=6$. Find SE for $n=9$ and for $n=36$.}{
+$\dfrac6{\sqrt9}=2$; \quad $\dfrac6{\sqrt{36}}=1$ & Four times the sample gives half the error.}
+
+\skill{Draw and read graphs}
+\bfig[.48]{The table gives mean height (cm) and SE. Make the graph. Which groups differ?
+\dt{\begin{tabular}{@{}lcccc@{}}\toprule salt (g/L)&0&1&2&4\\\midrule mean&24&23&17&9\\SE&1.0&1.2&1.1&0.9\\\bottomrule\end{tabular}}}{
+Bars: mean $\pm2\,$SE & Independent variable across, dependent up, units on both, even steps\\
+0 and 1: 22 to 26 and 20.6 to 25.4 & They overlap: no clear difference.\\
+1 and 2: 20.6 to 25.4 and 14.8 to 19.2 & No overlap: likely a real difference}{\begin{tikzpicture}\begin{axis}[bio,width=6.8cm,height=5cm,xmin=-.2,xmax=4.5,ymin=0,ymax=30,xlabel={salt (g/L)},ylabel={height (cm)},xtick={0,1,2,3,4},ytick={0,10,20,30}]\addplot[thick,orange,mark=*,mark size=1.6pt,error bars/.cd,y dir=both,y explicit]coordinates{(0,24)+-(0,2)(1,23)+-(0,2.4)(2,17)+-(0,2.2)(4,9)+-(0,1.8)};\end{axis}\end{tikzpicture}}
+\bx{Line, bar or scatter? (a)~heart rate of one person over time, (b)~mean mass of 4 breeds of hen, (c)~arm length and height of 50 people, (d)~how many people have each of many heights.}{
+(a) Line & Points joined in time order\\
+(b) Bar & Groups\\
+(c) Scatter & Two measurements of each person\\
+(d) Histogram & Bars that touch}
+\bx{A graph goes from $(10,\,4)$ to $(30,\,14)$: minutes and mL of \ce{O2}. Find the rate.}{
+$\dfrac{14-4}{30-10}=0.5$ mL per minute & Change up divided by change across}
+
+\skill{Conclusions}
+\bx{Towns with more storks have more babies. Do storks bring babies?}{
+No. Correlation is not cause. & \\
+Larger towns have more roofs for nests and more people. & A third thing causes both.}
+\bx{(Exam style) Seeds sprouted in light: 41, 45, 43 of 50. In the dark: 22, 18, 20 of 50. Give the means and percents. State a claim, evidence and reasoning.}{
+Means: 43 and 20; \ 86\% and 40\% & $43\div50$, $20\div50$\\
+Claim: these seeds need light to sprout well. & \\
+Evidence: 86\% sprouted in light, 40\% in the dark. & Give numbers.\\
+Reasoning: light changes phytochrome, which starts growth. & Say \emph{why}, with biology.}
+
+\world{Ibadan, Nigeria}{sheaf-of-rice}{Suppose two kinds of cassava are tested on 25 plots each. Kind 1: mean 21 tonnes per hectare, $s=5$. Kind 2: mean 26, $s=5$. Is kind 2 better?}{$\text{SE}=5\div\sqrt{25}=1$. Kind 1: 19 to 23. Kind 2: 24 to 28. The bars do not overlap, so kind 2 is likely to be better.}
+\storynote{In 1747 James Lind, a Scottish ship's doctor, gave 12 sailors with scurvy six different treatments, two men for each. The two who got oranges and lemons were well in about a week. It was one of the first controlled trials.}{Every new medicine must pass a test with a control group.}
+
+\begin{practice}
+\pr{You test how heat changes the rate of an enzyme. Which is the independent variable?}{heat (temperature)}
+\pr{You test how heat changes the rate of an enzyme. Which is the dependent variable?}{the rate}
+\pr{What do we call the group that does not get the treatment?}{the control group}
+\pr{Find the mean of 12, 15, 18.}{15}
+\pr{Find the standard deviation of 12, 15, 18.}{3}
+\pr{$s=8$ and $n=16$. Find SE.}{2}
+\pr{A mean is 30 and SE is 1.5. Give the range for $\pm2\,$SE.}{27 to 33}
+\pr{$s=10$. How large must $n$ be for an SE of 1?}{100}
+\pr{A line passes (2, 5) and (8, 23). Find the rate.}{3 per unit}
+\pr{On which axis does the independent variable go?}{the $x$-axis (across)}
+\pr{A count goes from 40 to 52. Find the percent change.}{30\%}
+\pr{36 of 48 seeds sprout. What percent is this?}{75\%}
+\pr{Which null hypothesis fits a test of caffeine on heart rate? \opts{Caffeine raises heart rate.}{Caffeine lowers heart rate.}{Heart rate changes caffeine.}{Caffeine does not change heart rate.}}{D}
+\pr{Two means are 14 and 20. Their $\pm2\,$SE bars are $\pm1$ and $\pm2$. The means are \opts{proved to be the same}{surely equal}{likely different}{not comparable}}{C}
+\pr{A control in a test of a new pill would be \opts{no measurement}{the same pill shape with no drug in it}{a double dose}{a different disease}}{B}
+\pr{Making the sample larger most directly \opts{lowers the standard error}{removes the need for a control}{raises the mean}{changes the hypothesis}}{A}
+\pr{Which graph fits the mean mass of three kinds of mouse best? \opts{scatter plot}{histogram}{line graph}{bar graph}}{D}
+\pr{A group of 5 plants gives a surprising result. The best next step is to \opts{repeat it with more plants}{publish it}{change the data}{drop the control}}{A}
+\pr{Ice cream sales and sunburn rise together. The best explanation is \opts{ice cream burns skin}{sunburn makes people hungry}{hot weather raises both}{chance only}}{C}
+\pr{A solution without enzyme is kept beside the test tube with enzyme. Its use is to show that \opts{the enzyme is pure}{the change needs the enzyme}{heat has no effect}{the enzyme is a protein}}{B}
+\end{practice}

@@ -1,0 +1,76 @@
+\input{exams/physics/phys}
+\topic{15.1}{Photons and Hot Objects}
+
+\begin{definitions}
+\defn{Photon}{A small packet of light energy. It has no mass and always moves at $c$ in empty space.}{}
+\defn{Planck's constant ($h$)}{$h=6.63\times10^{-34}$ J·s. It is the same for all light.}{}
+\defn{Electron volt (eV)}{The energy an electron gains in 1 V: $1\text{ eV}=1.60\times10^{-19}$ J.}{}
+\defn{Blackbody}{An object that takes in all light that falls on it. When hot, it shines with a spectrum that depends only on $T$.}{}
+\end{definitions}
+
+\key{$$E=hf=\dfrac{hc}\lambda\qquad hc=1240\text{ eV}\cdot\text{nm}\qquad\lambda_{\max}=\dfrac bT\qquad P=A\sigma T^4$$ $b=2.90\times10^{-3}$ m·K and $\sigma=5.67\times10^{-8}$ W/(m$^2\cdot$K$^4$). Always put $T$ in kelvins. A hotter object shines brighter, and its peak moves to shorter wavelengths.}
+
+\skill{Photons}
+\phx{Find the energy of one photon of green light with $\lambda=496$\ensuremath{\,\mathrm{nm}}, in electron volts and in joules.}{
+\leavevmode\phl{Known} & $\displaystyle \lambda=496\ensuremath{\,\mathrm{nm}}$ & Nanometers fit with $hc=1240$ eV·nm. \\
+\leavevmode\phl{Law} & \pfs$\displaystyle E=\frac{hc}{\lambda}$ & Short wavelength, large energy \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle E=\frac{1240}{496}=2.50\ensuremath{\,\mathrm{eV}}$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle E=(2.50)(1.60\times10^{-19})=4.00\times10^{-19}\ensuremath{\,\mathrm{J}}$ & A very small energy \\
+\leavevmode\phl{Check} & Visible photons: about 1.8 to 3.1 eV & $\frac{1240}{700}$ to $\frac{1240}{400}$}
+\phx{A green laser of 1.0\ensuremath{\,\mathrm{mW}} uses this light. How many photons leave it each second?}{
+\leavevmode\phl{Known} & $\displaystyle P=1.0\times10^{-3}\ensuremath{\,\mathrm{J/s}}$ & Power is energy each second. \\
+\leavevmode\phl{Law} & \pfs$\displaystyle N=\frac{P}{E}$ & Total energy divided by the energy of one photon \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle N=\frac{1.0\times10^{-3}}{4.00\times10^{-19}}=2.5\times10^{15}$ & So many that we see a steady beam}
+\bx{Photon A has a frequency 3 times that of photon B. Compare their energies and wavelengths.}{
+\pfs$\displaystyle E_A=3E_B,\qquad\lambda_A=\frac13\lambda_B$ & $E=hf$ and $\lambda=\frac cf$}
+\bx{A red lamp and a blue lamp both give 5\ensuremath{\,\mathrm{W}} of light. Which one sends out more photons each second?}{
+The red lamp & Each red photon has less energy, so more are needed for the same 5 J.}
+
+\skill{The color of hot objects}
+\phx{The surface of the Sun has $T=5800$\ensuremath{\,\mathrm{K}}. At which wavelength does it shine most strongly?}{
+\leavevmode\phl{Law} & \pfs$\displaystyle \lambda_{\max}=\frac bT$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \lambda_{\max}=\frac{2.90\times10^{-3}}{5800}=5.0\times10^{-7}\ensuremath{\,\mathrm{m}}$ & 500 nm: in the middle of visible light}
+\phx{A star shines most strongly at 290\ensuremath{\,\mathrm{nm}}. Find its surface temperature. Is it hotter than the Sun?}{
+\leavevmode\phl{Numbers} & \pfs$\displaystyle T=\frac{2.90\times10^{-3}}{2.90\times10^{-7}}=1.0\times10^4\ensuremath{\,\mathrm{K}}$ & Yes. Hot stars look blue-white, cool stars red.}
+\bfig[.36]{The curves show the light of an object at 4000 K and at 5000 K. Name two differences.}{
+The hotter curve is higher at every wavelength. & It gives more power of every color. \\
+Its peak is farther left. & 580 nm instead of 725 nm}{\mg[height=4.4cm,xmin=0,xmax=2150,ymin=0,ymax=.55,xtick={500,1000,1500,2000},xticklabels={500,1000,1500,2000},ytick=\empty]{wavelength (nm)}{brightness}{\addplot[navy,very thick,domain=120:2000,samples=100]{(500/x)^5*156/(exp(min(2480/x*1.16,60))-1)*.93};\addplot[orange,very thick,domain=120:2000,samples=100]{(500/x)^5*156/(exp(min(3100/x*1.16,60))-1)*.93};\node[navy,font=\scriptsize]at(axis cs:1100,.42){5000 K};\node[orange,font=\scriptsize]at(axis cs:1500,.18){4000 K};}}
+
+\skill{The power of hot objects}
+\phx{A piece of black iron has a surface of 0.020\ensuremath{\,\mathrm{m^{2}}} and a temperature of 1000\ensuremath{\,\mathrm{K}}. Find the power it sends out.}{
+\leavevmode\phl{Law} & $\displaystyle P=A\sigma T^4$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle P=(0.020)(5.67\times10^{-8})(1000)^4$ & $(10^3)^4=10^{12}$ \\
+\leavevmode\phl{Numbers} & $\displaystyle P=1.1\times10^3\ensuremath{\,\mathrm{W}}$ & }
+\phx{The temperature rises from 300\ensuremath{\,\mathrm{K}} to 600\ensuremath{\,\mathrm{K}}. By which factor does the power grow? What about a rise from $30^\circ$C to $60^\circ$C?}{
+\leavevmode\phl{Numbers} & $\displaystyle 2^4=16$ & $T$ is doubled. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \left(\frac{333}{303}\right)^4=1.46$ & Change to kelvins first: the factor is \emph{not} 16.}
+\bx{(Exam style) Before 1900, theory said that a hot object should give out more and more light at short wavelengths, without end. What did Planck change?}{
+Energy comes in packets of $hf$. & At short wavelengths one packet costs a lot of energy, so few are made. The curve falls, as it does in experiments.}
+
+\world{A hospital in Nairobi, Kenya}{hospital}{Skin has a temperature of about 306 K. At which wavelength does it shine most? Which kind of camera sees a fever?}{$\lambda_{\max}=\frac{2.90\times10^{-3}}{306}=9.5\times10^{-6}$ m. This is infrared, so an infrared camera sees which skin is warmer.}
+\storynote{In 1900 Max Planck of Germany explained the light of hot objects with energy packets. In 1905 Albert Einstein said that light itself comes in such packets.}{Astronomers read the temperature of a star from its color, without ever going there.}
+
+\begin{practice}
+\pr{Find the energy of a photon with $\lambda=620$ nm in eV.}{2.00 eV}
+\pr{Find the energy in joules of a photon with $f=5.0\times10^{14}$ Hz.}{$3.3\times10^{-19}$ J}
+\pr{A photon has 3.1 eV. Find its wavelength.}{400 nm}
+\pr{An X-ray photon has $\lambda=0.10$ nm. Find its energy in eV.}{$1.24\times10^4$ eV}
+\pr{Change 5.0 eV to joules.}{$8.0\times10^{-19}$ J}
+\pr{A lamp gives 3.2 W of light with photons of 2.0 eV. How many photons leave it each second?}{$1.0\times10^{19}$}
+\pr{A lamp wire has $T=2900$ K. Find its peak wavelength.}{$1.0\times10^{-6}$ m}
+\pr{Is the peak of the wire in problem 7 visible light?}{No. It is infrared, so much of the energy is lost as heat.}
+\pr{A star has its peak at 725 nm. Find $T$.}{4000 K}
+\pr{The temperature of a black object is made 3 times as high. By which factor does its power grow?}{81}
+\pr{A black plate of 0.50 m$^2$ has $T=400$ K. Find the power it sends out.}{726 W}
+\pr{Two stars have the same temperature. Star A has 4 times the surface of star B. Compare the powers.}{A sends out 4 times as much.}
+\pr{A star has twice the radius of the Sun and the same temperature. By which factor is its power larger?}{4, because the surface grows with $R^2$}
+\pr{Why does heated iron first glow red and later yellow-white?}{As $T$ rises, the peak moves to shorter wavelengths and more blue and green light is added.}
+\pr{A photon of violet light has, compared with a photon of red light, \opts{a higher speed}{less energy and a shorter wavelength}{more energy and a longer wavelength}{more energy and a shorter wavelength}}{D}
+\pr{The frequency of light is doubled. The energy of each photon is \opts{the same}{4 times as large}{2 times as large}{half as large}}{C}
+\pr{A lamp is made brighter without changing its color. It sends out \opts{more photons of the same energy}{faster photons}{the same number of photons with more energy}{fewer photons with more energy}}{A}
+\pr{A black object cools from 800 K to 400 K. Its power falls to \opts{$\frac12$}{$\frac1{16}$}{$\frac18$}{$\frac14$}}{B}
+\pr{A hotter object has its peak at \opts{the same wavelength}{a longer wavelength}{a lower frequency}{a shorter wavelength}}{D}
+\pr{Star X looks blue and star Y looks red. The surface of X is \opts{hotter}{nearer}{larger}{cooler}}{A}
+\pr{A photon has a wavelength of 310 nm. Its energy is \opts{0.25 eV}{2.0 eV}{3.1 eV}{4.0 eV}}{D}
+\pr{Which photon has the most energy? \opts{ultraviolet}{gamma ray}{radio}{X-ray}}{B}
+\end{practice}

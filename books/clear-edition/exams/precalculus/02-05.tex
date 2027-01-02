@@ -1,0 +1,88 @@
+\input{exams/precalculus/tools}
+\topic{2.5}{Choosing a Model and Its Assumptions}
+
+\begin{definitions}
+\defn{Model}{A function that describes a real situation closely enough to be useful.}{}
+\defn{Assumption}{Something we take as true so that the model works. For example: ``the speed stays the same.''}{}
+\defn{Domain restriction}{The inputs that make sense in the situation. For example: $t\ge0$ for time.}{}
+\defn{Range restriction}{The outputs that make sense. For example: a number of people is a whole number and is never negative.}{}
+\end{definitions}
+
+\key{Look at how the output changes over equal steps. Constant change: linear. Change that changes at a constant rate: quadratic. Multiplied by the same number: exponential. Then ask where the model stops making sense.}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.3}\begin{tabular}{|l|l|}\hline\rowcolor{tint}\textbf{What you see}&\textbf{Model to try}\\\hline
+The output changes by about the same amount each step&linear\\\hline
+One top or one bottom, the same on both sides; or an area&quadratic\\\hline
+Several turns or zeros; or a volume&cubic or a higher polynomial\\\hline
+The output is multiplied by about the same number each step&exponential\\\hline
+Two quantities with a constant product; or an amount per item&rational\\\hline
+Different rules for different inputs&piecewise\\\hline
+The pattern repeats&sine or cosine\\\hline\end{tabular}\end{center}
+
+\skill{Choose the type of function}
+\ex{A phone battery loses 8\% of a full charge each hour. Which model?}{
+100,\ 92,\ 84,\ 76 & Write the first values.\\
+-8,\ -8,\ -8 & Look at the changes. They are constant.\\
+\text{linear: }B(t)=100-8t & It loses 8 points each hour, always from the full charge.}
+\ex{A phone loses 8\% of its value each month. Which model?}{
+500,\ 460,\ 423.20 & Start at 500, for example.\\
+\times0.92,\ \times0.92 & Each month it is multiplied by 0.92.\\
+\text{exponential: }V=500(0.92)^t & 8\% of what is left, not of the start.}
+\ex{A rectangle has a perimeter of 40 m. Which model gives its area for a width $w$?}{
+A=w(20-w) & Length and width add to 20.\\
+A=20w-w^2 & \\
+\text{quadratic} & Area: two lengths multiplied.}
+\ex{A trip of 120 miles is driven at speed $v$. Which model gives the time?}{
+\pfs t=\frac{120}{v} & Speed $\times$ time is always 120.\\
+\text{rational} & Twice the speed takes half the time.}
+\exfig{Which model fits these points?}{
+\text{the points rise, then fall} & Not linear. Not exponential.\\
+\text{one top} & \\
+\text{quadratic},\ a<0 & The same shape on both sides.}{\pgx[height=4.7cm,xmin=-.5,xmax=8.8,ymin=-1,ymax=12,xtick={2,4,6,8},ytick={5,10}]{\pdot{(1,3.1)(2,6.2)(3,8.4)(4,9.1)(5,8.7)(6,6.4)(7,3.2)(8,-.1)}}}
+
+\skill{State the assumptions}
+\ex{``The bus goes 50 miles each hour, so in $t$ hours it goes $50t$ miles.'' What is assumed?}{
+\text{the speed stays 50} & No stops, no traffic.\\
+\text{the rate is constant} & This is what makes the model linear.}
+\ex{A town had 9,000 people in 2020 and 9,900 in 2025. Someone predicts 18,000 people in 2070. What is assumed?}{
+\pfs\frac{900}{5}=180\text{ each year} & $9000+180(50)=18{,}000$\\
+\text{the same growth for 50 years} & The model uses only 5 years of data. It may not hold for 50.}
+
+\skill{Restrict the domain and the range}
+\ex{A ball is thrown up. Its height is $h(t)=20t-5t^2$ meters. Give a domain and a range that make sense.}{
+h(t)=5t(4-t)=0 & It is on the ground at $t=0$ and $t=4$.\\
+\text{domain }0\le t\le4 & Before 0 and after 4 the model means nothing.\\
+h(2)=20,\ \ \text{range }0\le h\le20 & The top is halfway.}
+\ex{$N(x)$ is the number of buses needed for $x$ students. One bus holds 48. Find $N(100)$.}{
+100\div48=2.08\ldots & 2 buses are not enough.\\
+N=3 & Round \textbf{up}. The situation decides how to round.}
+\ex{(Exam style) A shop's profit is $P(x)=-2x^2+80x-600$ dollars for a price of $x$ dollars. For which prices does the shop not lose money?}{
+-2(x^2-40x+300)\ge0 & Take out $-2$.\\
+(x-10)(x-30)\le0 & Dividing by $-2$ turns the sign around.\\
+10\le x\le30 & The domain where profit is 0 or more.}
+
+\world{A growing child}{ladder}{A child was 90 cm tall at age 3 and 114 cm at age 7. A linear model gives $h=90+6(a-3)$. What does it predict for age 40? Why is it wrong?}{$90+6(37)=312$ cm. Nobody is that tall. The model assumes that the child grows 6 cm every year forever. A good domain is about $3\le a\le12$.}
+\storynote{The statistician George Box, born in England, is remembered for a short saying: all models are wrong, but some are useful.}{Weather services run several models at once and compare them before they give a forecast.}
+
+\begin{practice}
+\pr{A candle loses 2 cm each hour. Which type of model?}{linear}
+\pr{The number of cells doubles every hour. Which type of model?}{exponential}
+\pr{The volume of a cube with edge $x$. Which type of model?}{cubic}
+\pr{The cost of one ticket when a \$600 bus is shared by $x$ people. Which type of model?}{rational, $\frac{600}{x}$}
+\pr{The height of the sea through one week. Which type of model?}{sine or cosine: it repeats}
+\pr{A store gives 10\% off orders above \$50. Which type of model for the price paid?}{piecewise}
+\pr{$h(t)=48t-16t^2$ feet. Give a domain that makes sense.}{$0\le t\le3$}
+\pr{Find the range of $h$ in the last problem.}{$0\le h\le36$}
+\pr{A box holds 12 eggs. How many boxes are needed for 100 eggs?}{9}
+\pr{A pack of paper costs \$7. How many packs can you buy with \$50?}{7: round down}
+\pr{A tank holds 300 liters and drains 12 liters each minute. Write the model and its domain.}{$V=300-12t$, $0\le t\le25$}
+\pr{$P(x)=-x^2+50x-400$. For which $x$ is $P(x)\ge0$?}{$10\le x\le40$}
+\pr{The outputs for $x=0,1,2,3$ are 10.1, 14.9, 20.2, 25.0. The best model is \opts{linear}{quadratic}{exponential}{rational}}{A. The changes are all about 5.}
+\pr{The outputs for $x=0,1,2,3$ are 80, 40, 20, 10. The best model is \opts{quadratic}{exponential}{cubic}{linear}}{B. Each output is half the one before.}
+\pr{A linear model for the weight of a baby in the first 3 months is used for age 10 years. The main problem is that \optl{weight is not a number}{time cannot be positive}{the rate will not stay the same}{a line has no slope}}{C. Babies grow fast; children grow more slowly.}
+\pr{Which quantity needs a range of whole numbers only? \optl{the time of a race}{the height of a tree}{the mass of a stone}{the number of students in a class}}{D. You cannot have half a student.}
+\pr{$A(w)=w(30-w)$ is the area of a rectangle of width $w$. The domain is \opts{$w<30$}{$0<w<30$}{all real numbers}{$w>0$}}{B. Both sides must be positive.}
+\pr{The product of pressure and volume of a gas stays 60. A model for the pressure is \opts{$P=60V$}{$P=V+60$}{$P=60-V$}{$P=\frac{60}{V}$}}{D. Constant product: rational.}
+\pr{A quadratic model with $a<0$ gives the income of a shop for each price. The highest point shows \optl{the price with the greatest income}{the lowest price}{the price where income is 0}{the number of shops}}{A. The vertex is the maximum.}
+\pr{``The number of fish grows 5\% each year.'' Which is assumed? \optl{5 fish are added each year}{The number of fish is negative}{Food and space do not run out}{The number never changes}}{C. Exponential growth cannot last forever.}
+\end{practice}

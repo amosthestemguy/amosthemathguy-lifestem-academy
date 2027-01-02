@@ -1,0 +1,68 @@
+\input{exams/calculus/tools}\topic{8.9}{Turning Around Other Lines}
+
+\begin{definitions}
+\defn{Axis of rotation}{The line that the region turns around. It can be any horizontal line $y=k$ or vertical line $x=k$.}{}
+\end{definitions}
+
+\key{Each radius is a \textbf{distance to the axis}. Around $y=k$: if the region is above the axis, radius $=y-k$. If it is below, radius $=k-y$. Around $x=k$, do the same with $x$, and use $dy$.}
+
+\skill{Below or above the region}
+\exfig{The region between $y=x$ and $y=x^2$ turns around the line $y=-1$.}{
+R=x-(-1)=x+1 & Distance from $y=-1$ up to $y=x$ \\
+r=x^2-(-1)=x^2+1 & Distance from $y=-1$ up to $y=x^2$ \\
+V=\pi\dint_0^1(R^2-r^2)\,dx & $R^2-r^2=(x+1)^2-(x^2+1)^2$  \\
+=\pi\dint_0^1(2x-x^2-x^4)\,dx & $=\frac{7\pi}{15}$}{\gr[ytick={-1,1}]{-.5}{1.5}{-1.4}{1.5}{\betw{0:1}{x}{x^2}\addplot[domain=-.5:1.3]{x^2};\addplot[orange]{x};\addplot[dashed,side,thick]{-1};\draw[Stealth-Stealth](axis cs:.7,-1)--(axis cs:.7,.7);\draw[Stealth-Stealth,side](axis cs:.5,-1)--(axis cs:.5,.25);\lab[anchor=west]{.7,-.4}{$R$}\lab[side,anchor=east]{.5,-.4}{$r$}}}
+\exfig{The same region turns around the line $y=2$.}{
+R=2-x^2 & The axis is above. The far curve is now $y=x^2$. \\
+r=2-x &  \\
+V=\pi\dint_0^1(R^2-r^2)\,dx & $R^2-r^2=(2-x^2)^2-(2-x)^2$  \\
+=\pi\dint_0^1(4x-5x^2+x^4)\,dx & $=\frac{8\pi}{15}$}{\gr[ytick={1,2}]{-.5}{1.5}{-.5}{2.5}{\betw{0:1}{x}{x^2}\addplot[domain=-.5:1.4]{x^2};\addplot[orange]{x};\addplot[dashed,side,thick]{2};\draw[Stealth-Stealth](axis cs:.5,2)--(axis cs:.5,.25);\draw[Stealth-Stealth,side](axis cs:.7,2)--(axis cs:.7,.7);\lab[anchor=east]{.5,1.3}{$R$}\lab[side,anchor=west]{.7,1.4}{$r$}}}
+
+\skill{Discs around another line}
+\ex{The region between $y=\sqrt x$ and $y=2$, $x\ge0$, turns around the line $y=2$.}{
+r=2-\sqrt x & The region touches the axis: discs, no hole. \\
+V=\pi\dint_0^4(2-\sqrt x)^2\,dx=\pi\dint_0^4(4-4\sqrt x+x)\,dx &  \\
+=\pi\left(16-\fr{64}3+8\right)=\fr{8\pi}3 & }
+
+\skill{Around a vertical line}
+\exfig{The region under $y=x^2$ from 0 to 2 turns around the line $x=2$.}{
+r=2-\sqrt y & Horizontal distance from the curve $x=\sqrt y$ to the axis $x=2$ \\
+V=\pi\dint_0^4(2-\sqrt y)^2\,dy & The region touches the axis: discs with $dy$ \\
+=\fr{8\pi}3 & }{\gr[xtick={2},ytick={4}]{-.5}{2.9}{-.7}{5}{\under{0:2}{x^2}\addplot{x^2};\addplot[dashed,side,thick]coordinates{(2,-.7)(2,5)};\draw[Stealth-Stealth](axis cs:1.2,1.44)--(axis cs:2,1.44);\lab[anchor=south]{1.65,1.44}{$r$}}}
+\ex{The same region turns around the line $x=-1$. Set up the integral.}{
+R=2-(-1)=3 & From $x=-1$ to the far border $x=2$ \\
+r=\sqrt y+1 & From $x=-1$ to the curve \\
+V=\pi\dint_0^4\big(9-(\sqrt y+1)^2\big)dy & }
+
+\skill{With a calculator}
+\ex{(Exam style) \calc The region enclosed by $y=\cos x$ and $y=x^2$ turns around the line $y=2$. Find the volume.}{
+R=2-x^2,\ r=2-\cos x &  \\
+V=\pi\dint_{-A}^A\big((2-x^2)^2-(2-\cos x)^2\big)dx & $A\approx0.824$ \\
+\approx10.080 & }
+\say{Test your radii with one value of $x$. At $x=0.5$ in Example 2: $R=1.75$, $r=1.5$. Both are positive, and $R>r$. If not, change them before you go on.}
+\world{A bowl on a wheel}{bucket}{A machine turns the region between $y=\frac{x^2}4$ and $y=4$ around the line $y=4$ to make a wooden shape. Which integral gives its volume?}{They meet at $x=\pm4$. $r=4-\dfrac{x^2}4$, so $V=\pi\dint_{-4}^4\left(4-\dfrac{x^2}4\right)^2dx=\dfrac{1024\pi}{15}$.}
+\storynote{Pappus of Alexandria, about 300 AD, found that a solid of revolution has the volume (area of the region) times (the path of its center). Paul Guldin of Switzerland printed the same rule in the 1600s.}{With Pappus you can check Example 1: area $\frac16$, center at height $\frac25$, path $2\pi\cdot\frac75$. The product is $\frac{7\pi}{15}$.}
+
+\begin{practice}
+\pr{The region between $y=x^2$ and $y=1$ turns around the line $y=1$. Find the volume.}{$\frac{16 \pi}{15}$}
+\pr{The region between $y=x^2$ and $y=1$ turns around the line $y=-1$. Find the volume.}{$\frac{64 \pi}{15}$}
+\pr{The region under $y=x$ from 0 to 2 turns around the line $y=-1$. Find the volume.}{$\frac{20 \pi}{3}$}
+\pr{The region under $y=x$ from 0 to 2 turns around the line $y=3$. Find the volume.}{$\frac{28 \pi}{3}$}
+\pr{The region under $y=\sqrt x$ from 0 to 4 turns around the line $y=-2$. Find the volume.}{$\frac{88 \pi}{3}$}
+\pr{The region under $y=x$ from 0 to 2 turns around the line $x=2$. Find the volume.}{$\frac{8 \pi}{3}$}
+\pr{The region under $y=x$ from 0 to 2 turns around the line $x=-1$. Find the volume.}{$\frac{28 \pi}{3}$}
+\pr{The region between $x=y^2$ and $x=4$ turns around the line $x=4$. Find the volume.}{$\frac{512 \pi}{15}$}
+\pr{Set up only: the region under $y=e^x$ from 0 to 1 turns around $y=-3$.}{$\pi\dint_0^1\left((e^x+3)^2-9\right)dx$}
+\pr{Set up only: the region under $y=e^x$ from 0 to 1 turns around $y=5$.}{$\pi\dint_0^1\left(25-(5-e^x)^2\right)dx$}
+\pr{\calc The region enclosed by $y=\cos x$ and $y=x^2$ turns around $y=-1$. Find the volume to three decimal places.}{$10.556$}
+\pr{The distance from the axis $y=6$ to the curve $y=f(x)$, with $f(x)<6$, is what?}{$6-f(x)$}
+\pr{The region between $y=4$ and $y=1$ from 0 to 3 turns around $y=-2$. Find the volume.}{$81 \pi$}
+\pr{The region between $y=x^2$ and $y=4$ turns around $y=4$. The volume is \opts{$\pi\dint_0^4(4-x^2)^2\,dx$}{$\pi\dint_{-2}^2(16-x^4)\,dx$}{$\pi\dint_{-2}^2(4-x^2)^2\,dx$}{$\pi\dint_{-2}^2(x^2-4)\,dx$}}{C}
+\pr{The region under $y=f(x)$, $f\ge0$, turns around $y=-3$. $R$ and $r$ are \opts{$f(x)+3$ and 0}{$f(x)-3$ and 3}{$f(x)$ and 3}{$f(x)+3$ and 3}}{D}
+\pr{The region under $y=f(x)$, $0\le f(x)\le5$, turns around $y=5$. $R$ and $r$ are \opts{$5+f(x)$ and 5}{5 and $5-f(x)$}{$f(x)$ and 5}{$5-f(x)$ and 5}}{B}
+\pr{The region between $x=y^2$ and the $y$-axis, $0\le y\le1$, turns around $x=1$. The volume is \opts{$\pi\dint_0^1\left(1-(1-y^2)^2\right)dy$}{$\pi\dint_0^1y^4\,dy$}{$\pi\dint_0^1\left(1-(1+y^2)^2\right)dy$}{$\pi\dint_0^1(1-y^2)^2\,dy$}}{A}
+\pr{A square with corners $(0,0)$, $(1,0)$, $(1,1)$, $(0,1)$ turns around $y=-1$. The volume is \opts{$4\pi$}{$\pi$}{$3 \pi$}{$2\pi$}}{C}
+\pr{Two solids come from the region between $y=x$ and $y=x^2$: one around $y=-1$, one around $y=-3$. The larger volume belongs to \opts{$y=-3$}{$y=-1$}{both, they are equal}{more information is needed}}{A}
+\pr{To turn a region around the line $x=5$ with washers, integrate with respect to \opts{any variable}{$t$}{$x$}{$y$}}{D}
+\pr{The region between $y=2x$ and $y=x^2$ turns around $y=4$. At $x=1$ the washer has the area \opts{$3\pi$}{$5 \pi$}{$\pi$}{$13\pi$}}{B}
+\end{practice}

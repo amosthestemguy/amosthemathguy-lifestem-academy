@@ -1,0 +1,108 @@
+T 4.3 | Elastic and Inelastic Collisions
+D Elastic collision | A collision in which the total kinetic energy is the same before and after.
+D Inelastic collision | A collision in which some kinetic energy becomes other kinds of energy.
+D Perfectly inelastic collision | A collision in which the objects stick together. It loses the most kinetic energy.
+KEY Momentum is conserved in \emph{every} collision of an isolated system. Kinetic energy is conserved only when the collision is elastic. In an elastic collision along a line, the objects separate as fast as they came together: $$v_1-v_2=v_2'-v_1'$$
+G
+S Which kind is it?
+E A 2.0 [kg] cart at 6.0 [m/s] hits a 4.0 [kg] cart at rest. After, they move at $-2.0$ [m/s] and $+4.0$ [m/s]. What kind of collision is it?
+ k v_1'=-2.0 [m/s],\ v_2'=+4.0 [m/s] | The first cart bounced back.
+ l p=p' | Test momentum first.
+ n 12=-4.0+16=12 | $(2.0)(-2.0)+(4.0)(4.0)$. Conserved
+ l K=K'\,? | Then test kinetic energy.
+ n K=\tfrac12(2.0)(36)=36 [J] |
+ n K'=\tfrac12(2.0)(4.0)+\tfrac12(4.0)(16)=36 [J] | $4.0+32$
+ c 6.0-0=4.0-(-2.0) | They separate at 6.0 m/s, as fast as they met. Elastic.
+ P \begin{tikzpicture}[scale=.75]\grd{-.6}{4}{0}\blk{.2}{.1}{.6}{.5}{2.0}\blk{2.9}{.1}{.9}{.5}{4.0}\draw[var](.6,.35)--(1.9,.35)node[above]{\scriptsize $+6.0$};\begin{scope}[yshift=-1.7cm]\grd{-.6}{4}{0}\blk{1}{.1}{.6}{.5}{2.0}\blk{2.4}{.1}{.9}{.5}{4.0}\draw[var](.6,.35)--(-.1,.35)node[above]{\scriptsize $-2.0$};\draw[var](2.9,.35)--(3.8,.35)node[above]{\scriptsize $+4.0$};\end{scope}\end{tikzpicture}
+= -4+16 = 12 ; 36 = 36 ; 4+32 = 36
+E The same two carts stick together instead. How much kinetic energy is lost?
+ n v'=\frac{12}{6.0}=2.0 [m/s] | Momentum first
+ n K'=\tfrac12(6.0)(4.0)=12 [J] |
+ n K-K'=36-12=24 [J] | It becomes thermal energy, sound and bending.
+ c 0<K'<K | $K'$ is not zero. The momentum was not zero, so the pair must move.
+= 12/6 = 2.0 ; 3*4 = 12 ; 36-12 = 24
+E A 1.0 [kg] cart at 5.0 [m/s] hits a 1.0 [kg] cart at rest. After, they move at 1.0 [m/s] and 4.0 [m/s]. What kind is it?
+ n p:\ 5.0=1.0+4.0 | Conserved
+ n K:\ 12.5 [J]\ \text{and}\ 0.5+8.0=8.5 [J] | Inelastic: 4.0 J is lost.
+= 12.5 = 12.5 ; .5+8 = 8.5 ; 12.5-8.5 = 4.0
+S Elastic collisions along a line
+E A 3.0 [kg] cart at 4.0 [m/s] hits a 1.0 [kg] cart at rest. The collision is elastic. Find both final velocities.
+ k p=12 [kg·m/s],\ v_1-v_2=4.0 [m/s] | Two unknowns need two equations.
+ l 12=3.0v_1'+1.0v_2' | Momentum
+ l 4.0=v_2'-v_1' | They separate as fast as they met.
+ s v_2'=v_1'+4.0 | Put this into the first equation.
+ n 12=4.0v_1'+4.0,\quad v_1'=2.0 [m/s] |
+ n v_2'=6.0 [m/s] | The light cart leaves faster than the heavy one arrived.
+ c 24=6.0+18 | $K$ in joules: conserved.
+= 8/4 = 2.0 ; 2+4 = 6.0 ; .5*3*16 = 24 ; .5*3*4 = 6.0 ; .5*36 = 18
+E A ball hits an equal ball at rest, head on. The collision is elastic. What happens?
+ t The first ball stops. | The second ball leaves with the whole velocity.
+ t They trade velocities. | True for equal masses in every elastic head-on collision.
+E A light ball hits a very heavy block at rest, and the collision is elastic. What happens to the ball?
+ t It comes back at almost the same speed. | The block hardly moves. A ball on a wall is like this.
+S Two steps: collision, then energy
+E A 0.010 [kg] pellet hits a 0.99 [kg] block that hangs on strings and sticks in it. The block swings up 0.20 [m]. Find the pellet's speed.
+ k h=0.20 [m] | Two events. Work backward.
+ l \tfrac12Mv'^2=Mgh | \emph{After} the hit, energy is conserved.
+ n v'=\sqrt{2(10)(0.20)}=2.0 [m/s] | Speed just after the hit
+ l mv=(m+M)v' | \emph{During} the hit, momentum is conserved.
+ n v=\frac{(1.00)(2.0)}{0.010}=200 [m/s] |
+ c "Before: 200 J. Just after: 2.0 J. | 99\% of $K$ is lost. So never use energy for the hit itself.
+ P (.3) \begin{tikzpicture}[scale=.8]\fill[pattern=north east lines,pattern color=side](-.7,2.4)rectangle(1.4,2.55);\draw[thick,navy](-.7,2.4)--(1.4,2.4);\draw[navy](-.3,2.4)--(-.3,.5)(.3,2.4)--(.3,.5);\blk{0}{0}{.8}{.5}{}\fill[orange](-1.6,.25)circle(.06);\draw[var](-1.55,.25)--(-.75,.25);\begin{scope}[opacity=.45]\draw[navy](-.3,2.4)--(.65,.8)(.3,2.4)--(1.25,.8);\blk{.95}{.32}{.8}{.5}{}\end{scope}\draw[dsh](.4,0)--(2,0)(1.35,.32)--(2,.32);\draw[dm](1.8,-.12)--(1.8,.44)node[right]{\scriptsize $h$};\end{tikzpicture}
+= sqrt(4) = 2.0 ; 2/.01 = 200 ; .5*.01*4e4 = 200 ; .5*4 = 2.0
+E A 2.0 [kg] block at 6.0 [m/s] sticks to a 1.0 [kg] block at rest. They slide on a floor with $\mu_k=0.20$. How far do they go?
+ n v'=\frac{12}{3.0}=4.0 [m/s] | Momentum, for the hit
+ l d=\frac{v'^2}{2\mu_kg} | Energy or kinematics, for the slide
+ n d=\frac{16}{2(0.20)(10)}=4.0 [m] |
+= 12/3 = 4.0 ; 16/4 = 4.0
+S Two directions
+E Car 1 (1000 [kg]) goes east at 20 [m/s]. Car 2 (1000 [kg]) goes north at 15 [m/s]. They lock together. Find the velocity after.
+ k p_x=20\,000,\ p_y=15\,000 [kg·m/s] | Momentum is conserved in each direction by itself.
+ n v_x'=\frac{20\,000}{2000}=10 [m/s] |
+ n v_y'=\frac{15\,000}{2000}=7.5 [m/s] |
+ n v'=\sqrt{10^2+7.5^2}=12.5 [m/s] |
+ n \theta=\tan^{-1}\frac{7.5}{10}=37^\circ | North of east
+ P \begin{tikzpicture}[scale=.85]\draw[var](-1.6,0)--(-.2,0)node[below left]{\scriptsize $\vec p_1$};\draw[var](0,-1.3)--(0,-.2)node[below right]{\scriptsize $\vec p_2$};\draw[far](.1,.1)--(1.7,1.3)node[right]{\scriptsize $\vec p\,'$};\draw[dsh](.1,.1)--(1.8,.1);\draw(.8,.1)arc(0:37:.7);\node[font=\scriptsize]at(1.15,.35){$37^\circ$};\end{tikzpicture}
+= hypot(10,7.5) = 12.5 ; atand(.75) = 37 ; 15000/2000 = 7.5
+E (Exam style) A puck at rest is hit by an equal puck that moves east. After, puck 1 moves northeast. What can you say about puck 2?
+ t It has momentum toward the south. | Before, $p_y=0$. So the north part of puck 1 must be canceled.
+ t Its east momentum is the rest of the first puck's. | The $x$ parts must add to the starting momentum.
+W Sydney, Australia | rugby-football | A 100 kg player runs east at 6.0 m/s and holds on to a 80 kg player who runs west at 5.0 m/s. How fast do they move together, and how much kinetic energy is lost? | $v'=\frac{600-400}{180}=1.1$ m/s east. Before: $1800+1000=2800$ J. After: $\frac12(180)(1.11)^2=111$ J. About 2700 J goes into the bodies and pads. It can hurt.
+= 200/180 = 1.1 ; 1800+1000 = 2800 ; 90*(200/180)**2 = 111 ; 2800-111 = #2689
+H In 1742 Benjamin Robins of England described the swinging block that measures the speed of a shot. Before that, no one had a good way to measure something so fast. | Newton's cradle, the toy with five hanging steel balls, shows a chain of nearly elastic collisions.
+Q In which kind of collision is $K$ conserved? | elastic
+Q In which collisions of an isolated system is momentum conserved? | all of them
+Q A 2.0 kg cart at 3.0 m/s sticks to a 1.0 kg cart at rest. Find $v'$. | 2.0 m/s
+= 6/3 = 2.0
+Q How much kinetic energy is lost in problem 3? | 3.0 J
+= 9-6 = 3.0
+Q Two equal steel balls collide head on, elastically. Ball 1 had $+3$ m/s and ball 2 had $-1$ m/s. Find both final velocities. | $-1$ m/s and $+3$ m/s: they trade
+Q A 1.0 kg cart at 6.0 m/s hits a 2.0 kg cart at rest, elastically. Find both final velocities. | $-2.0$ m/s and $+4.0$ m/s
+= (1-2)/3*6 = -2.0 ; 2/3*6 = 4.0
+Q A 4.0 kg cart at 5.0 m/s hits a 1.0 kg cart at rest, elastically. Find both final velocities. | $+3.0$ m/s and $+8.0$ m/s
+= 3/5*5 = 3.0 ; 8/5*5 = 8.0
+Q A 1.0 kg cart at 8.0 m/s hits a 3.0 kg cart at rest. After, the 3.0 kg cart moves at 3.0 m/s. Find the velocity of the 1.0 kg cart. | $-1.0$ m/s
+= 8-9 = -1.0
+Q Is the collision in problem 8 elastic? Show it. | No: 32 J before, $0.5+13.5=14$ J after
+= 32 = 32 ; .5+13.5 = 14
+Q A 0.020 kg dart sticks in a 0.48 kg hanging block. The block rises 0.050 m. Find the dart's speed. | 25 m/s
+= sqrt(1)*.5/.02 = 25
+Q A 3.0 kg puck at 4.0 m/s east and a 2.0 kg puck at 6.0 m/s north stick together. Find $p_x$, $p_y$ and the speed after. | 12 and 12 kg$\cdot$m/s; 3.4 m/s
+= hypot(12,12)/5 = 3.4 ; 12 = 12
+Q In which direction do the pucks of problem 11 move? | northeast, at $45^\circ$
+= atand(1) = 45
+Q Two carts stick and stop dead. How much of the kinetic energy is lost? | all of it
+Q A ball dropped from 1.00 m bounces to 0.81 m. Find the ratio of its speed just after the bounce to its speed just before. | 0.90
+= sqrt(.81) = 0.90
+M In a perfectly inelastic collision between two objects | they move together after | both always stop | momentum is lost | kinetic energy is conserved |
+M A cart of mass $m$ and speed $v$ sticks to an equal cart at rest. The kinetic energy after, compared with before, is | $\frac12$ | $\frac14$ | $1$ | $0$ | $\frac12(2m)\left(\frac v2\right)^2=\frac14mv^2$
+= .25/.5 = #0.5
+M A cart at $+4$ m/s hits a cart at $-2$ m/s elastically. They separate at | 6 m/s | 2 m/s | 4 m/s | 8 m/s | $4-(-2)$
+= 4+2 = 6
+M To find the speed of a shot from a swinging block, a student uses only conservation of energy from before the hit to the top. The answer will be | too small, because energy is lost in the hit | too large, because energy is gained in the hit | correct | too large, because momentum is lost |
+M A ball hits an equal ball at rest and stops. The second ball leaves with the first ball's velocity. The collision is | elastic | perfectly inelastic | impossible | inelastic, but not perfectly |
+M Two pucks collide on smooth ice. Which must be true? | The total momentum before equals the total momentum after. | The total kinetic energy before equals the total after. | Each puck keeps its momentum. | The faster puck stops. |
+M A 2 kg cart at 3 m/s and a 3 kg cart at $-2$ m/s stick together. The final speed is | 0 m/s | 1 m/s | 2.4 m/s | 5 m/s |
+= 6-6 = 0
+M In the last question the kinetic energy that is lost is | 15 J | 0 J | 9 J | 6 J | $9+6$: all of it
+= 9+6 = 15

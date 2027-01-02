@@ -1,0 +1,121 @@
+T 13.3 Between the Points and Beyond Them
+D Interpolate: To estimate a value \emph{between} two measured points.
+D Extrapolate: To estimate a value \emph{beyond} the last measured point. We assume that the trend goes on.
+D Direct relationship: When one variable increases, the other increases.
+D Inverse relationship: When one variable increases, the other decreases.
+K Between points: the answer lies between the two neighbors. Beyond the points: follow the trend one more step, and remember that this is less sure.
+
+S Between two rows
+\begin{center}\small\sffamily\footnotesize Table 1: A spring with a load (invented data)\\[3pt]\normalfont\small\begin{tabular}{r|ccccc}\toprule Load (g)&0&100&200&300&400\\\midrule Length (cm)&12.0&14.5&17.0&19.5&22.0\\\bottomrule\end{tabular}\end{center}
+@w About how long is the spring with a load of 150 g?
+Neighbors: 14.5 and 17.0 || 150 is halfway from 100 to 200.
+$\frac{14.5+17.0}{2}=15.75$ || \textbf{About 15.8 cm}
+= (14.5+17)/2==15.75
+
+@w Which load gives a length of about 18 cm?
+18 is between 17.0 (200 g) and 19.5 (300 g). || Now the length is known.
+$\frac{1.0}{2.5}=0.4$ of the way || \textbf{About 240 g}
+= 200+100*(18-17)/2.5==240
+
+S Beyond the last row
+@w Predict the length for 500 g.
+Each 100 g adds 2.5 cm. || Is the step the same each time? Yes.
+$22.0+2.5=24.5$ || \textbf{24.5 cm}
+= 22+2.5==24.5
+
+@w Can we predict the length for 10,000 g in this way?
+The rule gives $12+0.025\cdot10{,}000=262$ cm. || More than twice the height of a door
+\textbf{No.} The spring would lose its shape or break first. || A trend is safe only near the data.
+= 12+.025*10000==262
+
+@w The number of cells in a dish was 50, 100, 200, 400 after 0, 1, 2 and 3 hours (invented data). Predict 4 hours.
+Differences: 50, 100, 200. || They are not equal.
+Each number is twice the one before. || Look for \emph{times} when \emph{plus} does not work.
+\textbf{800 cells} || 
+= 400*2==800
+
+S Direct or inverse
+@w For a trip of 120 km: speed 20, 40, 60 km/h; time 6, 3, 2 hours. What is the relationship?
+Speed up, time down || \textbf{Inverse}
+$20\cdot6=40\cdot3=60\cdot2=120$ || The product is always the same.
+= 20*6==40*3==60*2==120
+
+@w A new measure falls between two old ones but outside their values. What does it tell us?
+Example: 17.0 and 19.5 at the neighbors, but 25.0 between them || It does not fit the trend.
+\textbf{Perhaps a mistake. Measure again.} || Such a point is an \emph{outlier}.
+
+S Written like the exam
+@w If a load of 350 g had been tested, the length would most likely have been\par A~~less than 17.0 cm.\quad B~~between 17.0 cm and 19.5 cm.\quad C~~between 19.5 cm and 22.0 cm.\quad D~~greater than 22.0 cm.
+350 is between 300 and 400. || Neighbors: 19.5 and 22.0
+\textbf{C} || No calculation is needed. This kind of question is common.
+
+\world{A growth chart in a clinic}{seedling}{A child was 110 cm at age 5 and 116 cm at age 6. The parent asks: "How tall at 5 and a half?" And: "How tall at 30?" Which can you answer?}{About 113 cm at five and a half. Not at 30: children do not grow 6 cm each year for ever. The trend ends.}
+\storynote{In 1705 Edmond Halley saw that comets of 1531, 1607 and 1682 had nearly the same path, about 76 years apart. He predicted a return about 1758. The comet came, but Halley had died in 1742.}{Weather offices, banks and builders extrapolate every day, and they say how sure they are.}
+\begin{center}\begin{tikzpicture}\begin{axis}[sci,width=9cm,height=5cm,title={Figure 1: Salt that dissolves in 100 g of water (invented salts P and Q)},xlabel={temperature ($^\circ$C)},ylabel={mass of salt (g)},xmin=0,xmax=100,ymin=0,ymax=100,xtick={0,20,...,100},ytick={0,20,...,100},legend pos=north west]\addplot[navy,mark=*] coordinates{(0,10)(20,20)(40,34)(60,52)(80,74)};\addplot[orange,mark=square*,dashed] coordinates{(0,36)(20,37)(40,38)(60,39)(80,40)};\legend{salt P,salt Q}\end{axis}\end{tikzpicture}\end{center}
+P 2
+Q Table 1: predict the length for 250 g. => About 18.25 cm
+= abs((17+19.5)/2-18.25)<1e-9
+Q Table 1: which load gives 20.75 cm? => 350 g
+= 300+100*(20.75-19.5)/2.5
+Q Table 1: how much longer does the spring become for each gram? => 0.025 cm
+= 2.5/100
+Q Figure 1: about how much of salt Q dissolves at $100^\circ$C, if the trend goes on? => About 41 g
+= 40+1==41
+Q Figure 1: is the relationship for salt P direct or inverse? => Direct
+Q A lamp's light is 80, 40, 20 units at 1, 2, 3 m of colored water. Predict 4 m. => 10 units
+= 20/2==10
+?? Figure 1: about how much of salt P dissolves at $50^\circ$C?
+*43 g
+-34 g
+-52 g
+-60 g
+!Between 34 and 52
+= (34+52)/2
+?? Figure 1: at about which temperature do the two salts dissolve in equal amounts?
+*$45^\circ$C
+-$20^\circ$C
+-$60^\circ$C
+-$75^\circ$C
+!The lines cross a little after 40.
+= 40<40+20*4/17<50
+?? Figure 1: at $90^\circ$C, the mass of salt P that dissolves is most likely
+*greater than 74 g.
+-between 52 g and 74 g.
+-less than 40 g.
+-equal to that of salt Q.
+!It is beyond the last point of a line that rises.
+?? A plant was 6, 10 and 14 cm tall on days 2, 4 and 6. If the trend was the same before, how tall was it on day 0?
+*2 cm
+-0 cm
+-4 cm
+-6 cm
+!4 cm each 2 days: $6-4$
+= 6-4
+?? Pressure is 100, 50 and 25 units when the volume is 1, 2 and 4 L. What is the pressure at 5 L?
+*20 units
+-0 units
+-12.5 units
+-15 units
+!The product is always 100.
+= 100/5
+?? Which prediction from Figure 1 is least sure?
+*The mass of salt P at $200^\circ$C
+-The mass of salt P at $30^\circ$C
+-The mass of salt Q at $50^\circ$C
+-The mass of salt Q at $70^\circ$C
+!It is far beyond the data, and water boils near $100^\circ$C.
+?? A solution at $60^\circ$C holds 52 g of salt P in 100 g of water. It is cooled to $20^\circ$C. How much salt comes out as a solid?
+*32 g
+-20 g
+-52 g
+-72 g
+!Only 20 g can stay: $52-20$.
+= 52-20
+?? A runner's heart rate (beats per minute) was 90, 110 and 130 at 6, 8 and 10 km/h. What is the best estimate at 9 km/h?
+*120
+-115
+-125
+-140
+!Halfway between 110 and 130
+= (110+130)/2
+/P

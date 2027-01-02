@@ -1,0 +1,80 @@
+\topic{5.10}{Order of Operations with Fractions}
+% picture helpers for this part of the book
+\providecommand{\fl}{\lineskiplimit=2pt\lineskip=4pt\relax}
+\providecommand{\ffcf}[2]{\dfrac{\;#1\;\rule[-9pt]{0pt}{12pt}}{\rule{0pt}{16pt}#2}}
+
+\cpa{Get a cup of water. Pour half a cup into a jug. Then add half of another half cup. How full is the jug?}{\begin{tikzpicture}\fill[sun] (0,0) rectangle (2.4,.6);\fill[leaf] (2.4,0) rectangle (3.6,.6);\draw[navy,thick] (0,0) rectangle (4.8,.6);\foreach \i in {1,2,3}\draw[navy] (1.2*\i,0)--(1.2*\i,.6);\end{tikzpicture}\par\vspace{5pt}Yellow: a half.\par Green: half of a half.}{$\dfrac{1}{2}+\dfrac{1}{2}\times\dfrac{1}{2}$\par\vspace{5pt}$=\dfrac{1}{2}+\dfrac{1}{4}$\par\vspace{5pt}{\large$=\dfrac{3}{4}$}}
+
+\begin{definitions}
+\defn{Order of operations}{The rule that tells which step to do first. It is the same for whole numbers and for fractions.}{}
+\defn{Power}{$\left(\frac{1}{3}\right)^2$ means $\frac{1}{3}\times\frac{1}{3}$.}{}
+\defn{Fraction over a fraction}{A big fraction with a small fraction in its top or bottom. The long bar means divide.}{}
+\end{definitions}
+
+\key{First brackets. Then powers. Then $\times$ and $\div$ from left to right. Last, $+$ and $-$ from left to right.}
+\vspace{2pt}{\centering\begin{tikzpicture}[font=\sffamily\small\bfseries]\foreach \t/\k [count=\i from 0] in {Brackets/sun!60,Powers/leaf!60,{$\times$ and $\div$}/sky!60,{$+$ and $-$}/rose!60}{\node[draw=navy,fill=\k,rounded corners=3pt,minimum width=2.9cm,minimum height=.8cm] (n\i) at (4*\i,0) {\t};}\foreach \a/\b in {0/1,1/2,2/3}\draw[navy,very thick,-{Stealth}] (n\a)--(n\b);\end{tikzpicture}\par}
+
+\skill{Multiply before you add}
+\exfig{\fl $\dfrac{1}{2}+\dfrac{1}{3}\times\dfrac{3}{4}$}{
+\frac{1}{3}\times\frac{3}{4}=\frac{1}{4} & Multiply first. A third of 3 quarters is 1 quarter.\\[10pt]
+\frac{1}{2}+\frac{1}{4}=\frac{3}{4} & Then add.}{\begin{tikzpicture}\fill[sun] (0,0) rectangle (2.4,.6);\fill[leaf] (2.4,0) rectangle (3.6,.6);\draw[navy,thick] (0,0) rectangle (4.8,.6);\foreach \i in {1,2,3}\draw[navy] (1.2*\i,0)--(1.2*\i,.6);\end{tikzpicture}}
+\exfig{\fl $\dfrac{3}{4}-\dfrac{1}{2}\times\dfrac{1}{2}$}{
+\frac{1}{2}\times\frac{1}{2}=\frac{1}{4} & Multiply first.\\[10pt]
+\frac{3}{4}-\frac{1}{4}=\frac{2}{4}=\frac{1}{2} & Then subtract.}{\begin{tikzpicture}\fill[sun] (0,0) rectangle (3.6,.6);\draw[navy,thick] (0,0) rectangle (4.8,.6);\foreach \i in {1,2,3}\draw[navy] (1.2*\i,0)--(1.2*\i,.6);\draw[rose!80!black,very thick] (2.55,.1)--(3.45,.5);\end{tikzpicture}}
+\ex{\fl $\dfrac{5}{6}-\dfrac{1}{3}\div 2$}{
+\frac{1}{3}\div 2=\frac{1}{3}\times\frac{1}{2}=\frac{1}{6} & Divide first.\\[10pt]
+\frac{5}{6}-\frac{1}{6}=\frac{4}{6}=\frac{2}{3} & Then subtract.}
+
+\skill{Brackets first}
+\exfig{\fl $\left(\dfrac{1}{4}+\dfrac{1}{2}\right)\times\dfrac{2}{3}$}{
+\frac{1}{4}+\frac{2}{4}=\frac{3}{4} & Do the brackets first.\\[10pt]
+\frac{3}{4}\times\frac{2}{3}=\frac{1}{2} & Then multiply. Two thirds of 3 quarters is 2 quarters.}{\begin{tikzpicture}\fill[sun!60] (0,0) rectangle (3.6,.6);\fill[leaf] (0,0) rectangle (2.4,.6);\draw[navy,thick] (0,0) rectangle (4.8,.6);\foreach \i in {1,2,3}\draw[navy] (1.2*\i,0)--(1.2*\i,.6);\end{tikzpicture}}
+\ex{\fl $\dfrac{2}{3}$ of $\left(\dfrac{3}{4}+\dfrac{1}{8}\right)$}{
+\frac{6}{8}+\frac{1}{8}=\frac{7}{8} & Brackets first\\[10pt]
+\frac{2}{3}\times\frac{7}{8}=\frac{7}{12} & ``Of'' means multiply. $\frac{14}{24}=\frac{7}{12}$}
+
+\skill{Powers}
+\exfig{\fl $\left(\dfrac{1}{3}\right)^2+\dfrac{2}{9}$}{
+\left(\frac{1}{3}\right)^2=\frac{1}{3}\times\frac{1}{3}=\frac{1}{9} & The power comes first.\\[10pt]
+\frac{1}{9}+\frac{2}{9}=\frac{3}{9}=\frac{1}{3} & Then add.}{\begin{tikzpicture}\fill[leaf] (0,2) rectangle (1,3);\fill[sun] (1,2) rectangle (3,3);\draw[navy,thick] (0,0) grid (3,3);\end{tikzpicture}\par\vspace{3pt}1 ninth and 2 ninths}
+\ex{\fl $\left(\dfrac{2}{3}-\dfrac{1}{6}\right)^2\div\dfrac{1}{8}$}{
+\frac{4}{6}-\frac{1}{6}=\frac{3}{6}=\frac{1}{2} & Brackets\\[10pt]
+\left(\frac{1}{2}\right)^2=\frac{1}{4} & Power\\[10pt]
+\frac{1}{4}\div\frac{1}{8}=\frac{1}{4}\times 8=2 & Divide}
+
+\skill{A fraction over a fraction}
+\exfig{Simplify $\ffcf{\tfrac{3}{4}}{\tfrac{1}{8}}$.}{
+\frac{3}{4}\div\frac{1}{8} & The long bar means divide: top $\div$ bottom.\\[10pt]
+\frac{3}{4}\times\frac{8}{1}=6 & 6 eighths fit in 3 quarters.}{\fbar[4.8]{3}{4}\par\vspace{4pt}\fbar[4.8]{6}{8}}
+\ex{Simplify $\ffcf{\tfrac{1}{2}+\tfrac{1}{4}}{1-\tfrac{3}{8}}$.}{
+\frac{1}{2}+\frac{1}{4}=\frac{3}{4} & Work out the top.\\[10pt]
+1-\frac{3}{8}=\frac{5}{8} & Work out the bottom.\\[10pt]
+\frac{3}{4}\div\frac{5}{8}=\frac{3}{4}\times\frac{8}{5}=\frac{6}{5}=1\frac{1}{5} & Top $\div$ bottom}
+
+\skill{Word problem}
+\exfig{\fl Ama has $\dfrac{1}{2}$ kg of rice. She buys 3 bags of $\dfrac{3}{4}$ kg. How much rice does she have now?}{
+\frac{1}{2}+3\times\frac{3}{4} & Write it in one line.\\[10pt]
+3\times\frac{3}{4}=\frac{9}{4}=2\frac{1}{4} & Multiply first.\\[10pt]
+\frac{1}{2}+2\frac{1}{4}=2\frac{3}{4}\text{ kg} & Then add.}{\barwhole{.9/{$\frac{1}{2}$}/sun!70,1.35/{$\frac{3}{4}$}/sky!60,1.35/{$\frac{3}{4}$}/sky!60,1.35/{$\frac{3}{4}$}/sky!60}{all the rice}}
+
+\sayit{Brackets, powers, times and divide, plus and minus.}
+\words{BODMAS (Nigeria, UK, India) = PEMDAS (USA). Parentheses are brackets.}
+\world{Kyoto, Japan}{person-biking}{\fl Yuki rides $\dfrac{1}{2}$ km to a shop. Then she rides 4 laps of a park. Each lap is $\dfrac{5}{8}$ km. How far does she ride?}{\fl $\dfrac{1}{2}+4\times\dfrac{5}{8}=\dfrac{1}{2}+\dfrac{5}{2}=\dfrac{6}{2}=3$ km}
+\helper{Ask your child to underline the step that comes first, and to copy the rest unchanged. The usual mistake is to work from left to right without looking.}
+
+\begin{practice}
+\pr{\fl Which step comes first in $\dfrac{1}{5}+\dfrac{2}{5}\times\dfrac{1}{2}$? Find the answer.}{Multiply first; $\frac{2}{5}$}
+\pr{\fl Yellow is $\dfrac{1}{4}$. Green is half of a half. Write this in one line. Find the total.\par\vspace{6pt}\begin{tikzpicture}\fill[sun] (0,0) rectangle (1.2,.55);\fill[leaf] (1.2,0) rectangle (2.4,.55);\draw[navy,thick] (0,0) rectangle (4.8,.55);\foreach \i in {1,2,3}\draw[navy] (1.2*\i,0)--(1.2*\i,.55);\end{tikzpicture}}{$\frac{1}{4}+\frac{1}{2}\times\frac{1}{2}=\frac{1}{2}$}
+\pr{\fl $\dfrac{1}{4}+\dfrac{1}{2}\times\dfrac{1}{3}$}{$\frac{5}{12}$}
+\pr{\fl $\dfrac{7}{8}-\dfrac{1}{4}\times\dfrac{1}{2}$}{$\frac{3}{4}$}
+\pr{\fl $\left(\dfrac{1}{2}+\dfrac{1}{3}\right)\times\dfrac{3}{5}$}{$\frac{1}{2}$}
+\pr{\fl $\left(\dfrac{3}{4}-\dfrac{1}{2}\right)\div\dfrac{1}{2}$}{$\frac{1}{2}$}
+\pr{\fl $\left(\dfrac{1}{2}\right)^2+\dfrac{1}{4}$}{$\frac{1}{2}$}
+\pr{\fl $\left(\dfrac{3}{5}\right)^2\times\dfrac{25}{27}$}{$\frac{1}{3}$}
+\pr{\fl $\dfrac{3}{4}$ of $\left(\dfrac{1}{2}+\dfrac{1}{6}\right)$}{$\frac{1}{2}$}
+\pr{\fl The bars show $\dfrac{1}{2}$ and $\dfrac{1}{4}$. Simplify $\ffcf{\tfrac{1}{2}}{\tfrac{1}{4}}$.\par\vspace{6pt}\fbar[4.8]{1}{2}\par\vspace{4pt}\fbar[4.8]{1}{4}}{2}
+\pr{Simplify $\ffcf{\tfrac{5}{6}}{\tfrac{5}{12}}$.}{2}
+\pr{Simplify $\ffcf{2-\tfrac{1}{3}}{\tfrac{1}{2}+\tfrac{1}{3}}$.}{2}
+\pr{\fl A tailor has 5 m of cloth. She makes 4 bags. Each bag uses $\dfrac{2}{3}$ m. How much cloth is left?}{$2\frac{1}{3}$ m}
+\pr{\fl $\dfrac{1}{2}\times\left(1-\dfrac{3}{4}\right)\div\left(\dfrac{1}{2}\right)^3$}{1}
+\end{practice}

@@ -1,0 +1,93 @@
+\input{exams/precalculus/tools}
+\topic{4.5}{Graphs of the Inverse Trigonometric Functions}
+
+\begin{definitions}
+\defn{$\arcsin x$ or $\sin^{-1}x$}{The angle from $-\frac\pi2$ to $\frac\pi2$ whose sine is $x$.}{}
+\defn{$\arccos x$ or $\cos^{-1}x$}{The angle from $0$ to $\pi$ whose cosine is $x$.}{}
+\defn{$\arctan x$ or $\tan^{-1}x$}{The angle between $-\frac\pi2$ and $\frac\pi2$ whose tangent is $x$.}{}
+\end{definitions}
+
+\key{A wave repeats, so it has no inverse function. We keep only one part where every output appears once. Then we swap $x$ and $y$: domain and range trade places.}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.35}\begin{tabular}{|l|c|c|l|}\hline\rowcolor{tint}\textbf{Function}&\textbf{Domain}&\textbf{Range}&\textbf{Graph}\\\hline
+$y=\arcsin x$&$[-1,1]$&$\left[-\frac\pi2,\frac\pi2\right]$&increasing, through $(0,0)$\\\hline
+$y=\arccos x$&$[-1,1]$&$[0,\pi]$&decreasing, through $\left(0,\frac\pi2\right)$\\\hline
+$y=\arctan x$&all real numbers&$\left(-\frac\pi2,\frac\pi2\right)$&increasing, asymptotes $y=\pm\frac\pi2$\\\hline\end{tabular}\end{center}
+
+\skill{Draw the graphs}
+\exfig{Graph $y=\arcsin x$.}{
+\sin\left(-\tfrac\pi2\right)=-1 & So $\left(-1,-\frac\pi2\right)$ is on the graph of $\arcsin$.\\
+\sin0=0 & So $(0,0)$ is on it.\\
+\sin\tfrac\pi2=1 & So $\left(1,\frac\pi2\right)$ is on it.\\
+\text{domain }[-1,1] & The graph stops at both ends.}{\pgx[trig format plots=rad,xmin=-1.7,xmax=1.7,ymin=-2.1,ymax=2.2,xtick={-1,1},ytick={-1.5708,1.5708},yticklabels={$-\frac\pi2$,$\frac\pi2$}]{\addplot[domain=-1.5708:1.5708,variable=\t]({sin(t)},{t});\pdot{(-1,-1.5708)(0,0)(1,1.5708)}}}
+\exfig{Graph $y=\arccos x$.}{
+\cos0=1 & So $(1,0)$.\\
+\cos\tfrac\pi2=0 & So $\left(0,\frac\pi2\right)$.\\
+\cos\pi=-1 & So $(-1,\pi)$.\\
+\text{decreasing} & A larger cosine means a smaller angle.}{\pgx[trig format plots=rad,xmin=-1.7,xmax=1.7,ymin=-.7,ymax=3.7,xtick={-1,1},ytick={1.5708,3.1416},yticklabels={$\frac\pi2$,$\pi$}]{\addplot[domain=0:3.1416,variable=\t]({cos(t)},{t});\pdot{(1,0)(0,1.5708)(-1,3.1416)}}}
+\exfig{Graph $y=\arctan x$. Find its end behavior.}{
+\tan0=0,\ \tan\tfrac\pi4=1 & Points $(0,0)$ and $\left(1,\frac\pi4\right)$.\\
+\text{asymptotes }x=\pm\tfrac\pi2\text{ of }\tan & They become horizontal.\\
+\lim_{x\to\infty}\arctan x=\tfrac\pi2 & \\
+\lim_{x\to-\infty}\arctan x=-\tfrac\pi2 & }{\pgx[trig format plots=rad,xmin=-6.5,xmax=6.5,ymin=-2.2,ymax=2.3,xtick={-4,4},ytick={-1.5708,1.5708},yticklabels={$-\frac\pi2$,$\frac\pi2$}]{\addplot[domain=-1.41:1.41,variable=\t]({tan(t)},{t});\addplot[orange,dashed,domain=-6.3:6.3]{1.5708};\addplot[orange,dashed,domain=-6.3:6.3]{-1.5708};\pdot{(0,0)(1,.7854)}}}
+
+\skill{Domain and range after a change}
+\ex{Find the domain of $y=\arcsin(2x-3)$.}{
+-1\le2x-3\le1 & The input of $\arcsin$ must be from $-1$ to 1.\\
+2\le2x\le4 & Add 3 to every part.\\
+1\le x\le2 & Divide by 2.}
+\ex{Find the range of $y=2\arccos x-1$.}{
+0\le\arccos x\le\pi & Start with the range of $\arccos$.\\
+0\le2\arccos x\le2\pi & Multiply by 2.\\
+-1\le y\le2\pi-1 & Subtract 1.}
+\ex{Find the horizontal asymptotes of $y=4\arctan x+\pi$.}{
+4\cdot\tfrac\pi2+\pi=3\pi & Right end.\\
+4\cdot\left(-\tfrac\pi2\right)+\pi=-\pi & Left end.}
+
+\skill{Inverse functions with a shift or a stretch}
+\ex{Find the inverse of $f(x)=3\sin x+1$ for $-\frac\pi2\le x\le\frac\pi2$. Give its domain.}{
+x=3\sin y+1 & Swap $x$ and $y$.\\
+\pfs\frac{x-1}3=\sin y & Subtract 1. Divide by 3.\\
+\pfs f^{-1}(x)=\arcsin\frac{x-1}3 & \\
+-2\le x\le4 & The domain is the range of $f$.}
+\ex{A student says $\arcsin\left(\sin\frac{5\pi}6\right)=\frac{5\pi}6$. What is wrong?}{
+\sin\tfrac{5\pi}6=\tfrac12 & \\
+\arcsin\tfrac12=\tfrac\pi6 & The answer must be from $-\frac\pi2$ to $\frac\pi2$. $\frac{5\pi}6$ is outside.}
+\ex{(Exam style) How many solutions has $\arctan x=2$?}{
+2>\tfrac\pi2\approx1.571 & 2 is not in the range of $\arctan$.\\
+\text{none} & }
+
+\skill{Use one to find an angle}
+\ex{Solve $\arccos(x-1)=\frac{2\pi}3$.}{
+x-1=\cos\tfrac{2\pi}3=-\tfrac12 & Undo $\arccos$ with cosine.\\
+x=\tfrac12 & }
+\ex{A ramp rises 1 m over a distance of 12 m along the ground. Find its angle in degrees.}{
+\theta=\arctan\tfrac1{12} & Tangent is opposite over adjacent.\\
+\theta\approx4.76\degree & Degree mode.}
+
+\world{Looking up at a tower}{tokyo-tower}{You stand $x$ meters from a tower that is 60 m tall. The angle to the top is $\theta=\arctan\frac{60}x$. What happens to the angle when you walk toward the tower?}{When $x\to0^+$, $\frac{60}x\to\infty$, so $\theta\to\frac\pi2$. You look almost straight up. Far away, $\frac{60}x\to0$ and the angle goes to 0.}
+\storynote{The small $-1$ in $\sin^{-1}x$ was brought in by John Herschel of England in 1813. It means the inverse function. It does not mean $\frac1{\sin x}$.}{A robot arm uses inverse trigonometric functions to turn a target point into angles for its motors.}
+
+\begin{practice}
+\pr{Find the domain of $y=\arccos x$.}{$[-1,1]$}
+\pr{Find the range of $y=\arcsin x$.}{$\left[-\frac\pi2,\frac\pi2\right]$}
+\pr{Find $\arctan(-1)$.}{$-\frac\pi4$}
+\pr{Find $\arccos\left(-\frac12\right)$.}{$\frac{2\pi}3$}
+\pr{Find $\arcsin\left(\sin\frac{3\pi}4\right)$.}{$\frac\pi4$}
+\pr{Find $\arccos\left(\cos\frac{7\pi}6\right)$.}{$\frac{5\pi}6$}
+\pr{Find the domain of $y=\arcsin(x+4)$.}{$-5\le x\le-3$}
+\pr{Find the domain of $y=\arccos\frac x5$.}{$-5\le x\le5$}
+\pr{Find the range of $y=3\arcsin x$.}{$\left[-\frac{3\pi}2,\frac{3\pi}2\right]$}
+\pr{Find the horizontal asymptotes of $y=2\arctan x$.}{$y=\pi$ and $y=-\pi$}
+\pr{Find the inverse of $f(x)=2\cos x$ for $0\le x\le\pi$.}{$\arccos\frac x2$, $-2\le x\le2$}
+\pr{Find the inverse of $f(x)=\tan x-5$ for $-\frac\pi2<x<\frac\pi2$.}{$\arctan(x+5)$}
+\pr{Solve $\arcsin(3x)=\frac\pi6$.}{$x=\frac16$}
+\pr{The graph of $y=\arccos x$ is \optl{increasing on $[-1,1]$}{decreasing on $[-1,1]$}{a wave}{decreasing for all real $x$}}{B. From $(-1,\pi)$ to $(1,0)$.}
+\pr{$\displaystyle\lim_{x\to-\infty}\arctan x=$ \opts{0}{$-\infty$}{$\frac\pi2$}{$-\frac\pi2$}}{D. The left asymptote.}
+\pr{Which value does not exist? \opts{$\arcsin2$}{$\arccos(-1)$}{$\arcsin0$}{$\arctan2$}}{A. No sine is 2.}
+\pr{The range of $y=\arcsin x+\frac\pi2$ is \opts{$[-1,1]$}{$\left[-\frac\pi2,\frac\pi2\right]$}{$[0,\pi]$}{$\left[\frac\pi2,\pi\right]$}}{C. Add $\frac\pi2$ to both ends.}
+\pr{The domain of $f(x)=\arccos(3x)$ is \opts{$[-1,1]$}{$[-3,3]$}{$[0,\pi]$}{$\left[-\frac13,\frac13\right]$}}{D. $-1\le3x\le1$}
+\pr{To get an inverse, $\sin x$ is usually kept only on \opts{$\left[-\frac\pi2,\frac\pi2\right]$}{$[0,2\pi]$}{$[0,\pi]$}{$[-1,1]$}}{A. Here every output appears once.}
+\pr{$\cos(\arcsin x)$ for $0<x<1$ equals \opts{$\sqrt{1+x^2}$}{$\sqrt{1-x^2}$}{$\frac1x$}{$1-x$}}{B. A triangle with side $x$ and hypotenuse 1.}
+\pr{The graph of $y=\arcsin x$ comes from a part of $y=\sin x$ by \optl{reflecting in the $x$-axis}{turning it upside down}{reflecting in the line $y=x$}{moving it up}}{C. Swap $x$ and $y$.}
+\end{practice}

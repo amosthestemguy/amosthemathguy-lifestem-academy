@@ -1,0 +1,68 @@
+\topic{}{Word Problems}
+
+\key{Covering or wrapping: find surface area. Filling or holding: find volume.
+Leave out any face that is not covered.}
+
+\exfig{A water tank is a cylinder with radius 5 ft and height 12 ft. It has no lid. Paint covers the side and the bottom, outside only. Find the exact area to paint.}{
+S=\pi r^2+2\pi rh & One circle, not two.\\
+S=\pi(5)^2+2\pi(5)(12) & Radius 5. Height 12.\\
+S=25\pi+120\pi & Bottom, then side.\\
+S=145\pi\text{ ft}^2 & Add.}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\fill[tint] (-0.89,0) arc(180:360:0.89 and 0.232)--(0.89,2.137) arc(0:180:0.89 and 0.232)--cycle;
+\draw (-0.89,2.137)--(-0.89,0) arc(180:360:0.89 and 0.232)--(0.89,2.137);
+\draw[side!60,thin,dashed] (0.89,0) arc(0:180:0.89 and 0.232);
+\draw (0,2.137) ellipse(0.89 and 0.232);
+\fill (0,2.137) circle(1.4pt);
+\draw[orange] (0,2.137)--(0.89,2.137);
+\node[above,inner sep=2.5pt,orange] at (0.445,2.345) {5 ft};
+\node[inner sep=1pt] at (1.465,1.068) {12 ft};
+\end{tikzpicture}}
+\exfig{A pool is 25 ft long, 12 ft wide and 5 ft deep. One cubic foot holds about 7.5 gallons. About how many gallons fill the pool?}{
+V=(25)(12)(5) & Filling: volume of a box.\\
+V=1{,}500\text{ ft}^3 & Multiply.\\
+1{,}500(7.5)=11{,}250 & Gallons: multiply by 7.5.}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\fill[tint] (0,0.666)--(3.329,0.666)--(4,1.049)--(0.671,1.049)--cycle;
+\fill[tint] (0,0)--(3.329,0)--(3.329,0.666)--(0,0.666)--cycle;
+\fill[tint] (3.329,0)--(4,0.383)--(4,1.049)--(3.329,0.666)--cycle;
+\draw[side!60,thin,dashed] (4,0.383)--(0.671,0.383);
+\draw[side!60,thin,dashed] (0,0)--(0.671,0.383);
+\draw[side!60,thin,dashed] (0.671,0.383)--(0.671,1.049);
+\draw[] (0,0)--(3.329,0);
+\draw[] (3.329,0)--(4,0.383);
+\draw[] (0,0.666)--(3.329,0.666);
+\draw[] (3.329,0.666)--(4,1.049);
+\draw[] (4,1.049)--(0.671,1.049);
+\draw[] (0,0.666)--(0.671,1.049);
+\draw[] (3.329,0)--(3.329,0.666);
+\draw[] (0,0)--(0,0.666);
+\draw[] (4,0.383)--(4,1.049);
+\node[inner sep=1pt] at (1.664,-0.24) {25 ft};
+\node[inner sep=1pt] at (3.876,-0.178) {12 ft};
+\node[inner sep=1pt] at (-0.54,0.333) {5 ft};
+\end{tikzpicture}}
+\exfig{A cone with radius 6 cm and height 15 cm is full of water. The water is poured into a cylinder with radius 6 cm. How deep is the water?}{
+\rule[-11pt]{0pt}{28pt}V=\dfrac13\pi(6)^2(15)=180\pi & Water in the cone.\\
+180\pi=\pi(6)^2h & Same water in the cylinder.\\
+180\pi=36\pi h & Square first.\\
+h=5\text{ cm} & Divide by $36\pi$.}{\begin{tikzpicture}[line width=.8pt,navy,font=\small]
+\fill[tint] (0,0)--(0.922,2.293) arc(-5.97:185.97:0.927 and 0.241)--cycle;
+\draw (0,0)--(0.922,2.293) (0,0)--(-0.922,2.293) (0,2.318) ellipse(0.927 and 0.241);
+\fill (0,2.318) circle(1.4pt);
+\draw[orange] (0,2.318)--(0.927,2.318);
+\node[above,inner sep=2.5pt,orange] at (0.464,2.535) {6 cm};
+\draw[orange,dashed] (0,0)--(0,2.318);
+\node[left=0.947cm,orange] at (0,1.391) {15 cm};
+\end{tikzpicture}}
+
+\begin{practice}
+\pr{A gift box is 10 in by 8 in by 3 in. How much paper covers it exactly, with no overlap?}{$268\text{ in}^2$}
+\pr{A room is 5 m by 4 m and 3 m high. Paint covers the four walls and the ceiling. Find the area to paint.}{$74\text{ m}^2$}
+\pr{A tent is a cone with radius 7 ft and slant height 12 ft. It has no floor. Find the exact area of the cloth.}{$84\pi\text{ ft}^2$}
+\pr{A tank is a cylinder with diameter 2 m and height 3 m. One cubic meter holds 1,000 liters. Find the volume to the nearest liter.}{$9{,}425$ liters}
+\pr{Sand is in a cone-shaped pile. The diameter is 12 ft and the height is 5 ft. Find the exact volume.}{$60\pi\text{ ft}^3$}
+\pr{A square pyramid has base edge 230 m and height 147 m. Find its volume.}{$2{,}592{,}100\text{ m}^3$}
+\pr{A ball has diameter 10 in. Find the exact area of its surface.}{$100\pi\text{ in}^2$}
+\pr{A scoop of ice cream is a sphere with radius 3 cm. A cone has radius 3 cm and height 12 cm. The scoop melts into the empty cone. Does it fit?}{Yes. The scoop is $36\pi\text{ cm}^3$. The cone holds $36\pi\text{ cm}^3$.}
+\pr{A soccer ball has 32 faces and 90 edges. How many vertices does it have?}{60}
+\pr{A model ship has scale $1:48$. The model holds 0.5 L. How many liters does the real ship hold?}{$55{,}296$ L}
+\end{practice}

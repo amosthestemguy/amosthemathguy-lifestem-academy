@@ -1,0 +1,90 @@
+\input{vol3/geo-08-09}%
+\chap[Geometry]{2}{Reasoning and Proof}
+\topic{51}{Use Inductive Reasoning}
+
+\begin{definitions}
+\defn{Inductive reasoning}{Looking at examples, finding a pattern, and predicting what comes next.}{}
+\defn{Conjecture}{``A statement that is believed to be true based on observation or pattern, but has not yet been proven.''}{Archimedes Standards}
+\defn{Counterexample}{One example that shows a statement is false.}{}
+\end{definitions}
+
+\skill{Find the pattern}
+\key{Compare each term with the next one. Ask: what do I add? What do I multiply by? Then do it again.}
+\ex{Find the next two numbers: \; $3,\;6,\;12,\;24,\;\ldots$}{
+3\xrightarrow{\times 2}6\xrightarrow{\times 2}12\xrightarrow{\times 2}24 & Each number is doubled.\\
+24\times 2=48 & Do it again.\\
+48\times 2=96 & And again.\\
+48,\;96 & Write the two numbers.}
+\ex{Find the next number: \; $2,\;5,\;10,\;17,\;\ldots$}{
+2\xrightarrow{+3}5\xrightarrow{+5}10\xrightarrow{+7}17 & Add 3, 5, 7: the next odd number each time.\\
+17+9=26 & Next, add 9.}
+\ex{Find the next two numbers: \; $3,\;8,\;15,\;24,\;35,\;\ldots$}{
+3\xrightarrow{+5}8\xrightarrow{+7}15\xrightarrow{+9}24\xrightarrow{+11}35 & Add the next odd number.\\
+35+13=48,\quad 48+15=63 & }
+\ex{Find the next two numbers: \; $1,\;1,\;2,\;3,\;5,\;\ldots$}{
+1+1=2,\quad 1+2=3,\quad 2+3=5 & Each number is the sum of the two before it.\\
+3+5=8,\quad 5+8=13 & }
+\ex{Find the next two numbers: \; $3,\;7,\;15,\;31,\;\ldots$}{
+3\times 2+1=7,\quad 7\times 2+1=15 & Double, then add 1.\\
+31\times 2+1=63,\quad 63\times 2+1=127 & }
+\exfig{How many dots are in the 4th figure?}{
+1\cdot 2=2 & 1 row of 2\\
+2\cdot 3=6 & 2 rows of 3\\
+3\cdot 4=12 & 3 rows of 4\\
+4\cdot 5=20\text{ dots} & 4 rows of 5}{\begin{tikzpicture}[gfig]\foreach \n/\s in {1/0,2/1.2,3/2.7}{\foreach \r in {1,...,\n}{\foreach \c in {0,...,\n}{\fill(\s+.3*\c,.3*\r)circle(2pt);}}\node[below,black]at({\s+.15*\n},.2){\n};}\end{tikzpicture}}
+\ex{Find the next two numbers: \; $40,\;34,\;28,\;22,\;\ldots$}{
+40\xrightarrow{-6}34\xrightarrow{-6}28\xrightarrow{-6}22 & Subtract 6 each time.\\
+22-6=16,\quad 16-6=10 & Do it two more times.}
+
+\skill{Make a conjecture}
+\key{Try several examples. Say in words what is always true. A conjecture is a prediction, not a proof.}
+\ex{What is the sum of the first $n$ odd numbers?}{
+1=1=1^2 & 1 odd number\\
+1+3=4=2^2 & 2 odd numbers\\
+1+3+5=9=3^2 & 3 odd numbers\\
+1+3+5+7=16=4^2 & 4 odd numbers\\
+\text{Conjecture: the sum is }n^2. & The sum is the count, squared.}
+\ex{Make a conjecture about the sum of two odd numbers.}{
+3+5=8,\quad 7+9=16,\quad 11+3=14 & Try examples.\\
+\text{Conjecture: the sum is even.} & Every sum is even.}
+\ex{Make a conjecture about the product of two consecutive whole numbers.}{
+3\cdot 4=12,\quad 6\cdot 7=42,\quad 9\cdot 10=90 & Try examples.\\
+\text{Conjecture: the product is even.} & One of the two numbers is always even.}
+\ex{Fold a paper in half again and again. How many layers are there after $n$ folds?}{
+2,\;4,\;8,\;16 & Layers after 1, 2, 3, 4 folds\\
+\text{Conjecture: }2^n\text{ layers} & Each fold doubles the layers.}
+
+\skill{Find a counterexample}
+\key{One counterexample is enough to prove a statement false. Try 0, 1, 2, negative numbers, and fractions first.}
+\ex{Show that this is false: ``All prime numbers are odd.''}{
+2 & 2 is prime, and 2 is even.}
+\ex{Show that this is false: ``The sum of two numbers is always greater than each number.''}{
+-2+(-3)=-5 & $-5$ is less than $-2$ and less than $-3$.}
+\ex{Show that this is false: ``If $x^2>x$, then $x>1$.''}{
+x=-2:\quad (-2)^2=4 & $4>-2$, so the ``if'' part is true.\\
+-2<1 & The ``then'' part is false.}
+\ex{Show that this is false: ``If a number is divisible by 2 and by 4, then it is divisible by 8.''}{
+12\div 2=6,\quad 12\div 4=3 & 12 is divisible by 2 and by 4.\\
+12\div 8=1.5 & 12 is not divisible by 8.}
+\ex{A student tries $n=1,2,3$ and says $n^2+n+11$ is always prime. What is wrong?}{
+13,\;17,\;23 & These are prime. But 3 examples are not a proof.\\
+n=10:\; 100+10+11=121=11^2 & 121 is not prime. One counterexample is enough.}
+
+\story{vol3/09-051}{Volume 3, entry 51}
+\begin{practice}
+\pr{Next two: \; $5,\;10,\;20,\;40,\;\ldots$}{80, 160}
+\pr{Next two: \; $1,\;4,\;9,\;16,\;\ldots$}{25, 36}
+\pr{Next two: \; $50,\;43,\;36,\;29,\;\ldots$}{22, 15}
+\pr{Next two: \; $81,\;27,\;9,\;3,\;\ldots$}{$1,\ \frac13$}
+\pr{Next two: \; $2,\;6,\;12,\;20,\;30,\;\ldots$}{42, 56}
+\pr{Next two: \; $1,\;3,\;4,\;7,\;11,\;\ldots$}{18, 29}
+\pr{Next two: \; $4,\;9,\;19,\;39,\;\ldots$}{79, 159}
+\pr{How many squares are in the 5th figure?\prfig{\begin{tikzpicture}[gfig]\foreach \n/\s in {1/0,2/.9,3/2.1}{\foreach \r in {1,...,\n}{\foreach \c in {1,...,\r}{\draw[fill=tint](\s+.35*\c,-.35*\r)rectangle +(.35,.35);}}\node[below,black]at({\s+.35+.175*\n},-1.1){\n};}\end{tikzpicture}}}{15 \; ($1, 3, 6, 10, 15$)}
+\pr{Make a conjecture: the sum of two even numbers is \blank.}{even}
+\pr{Make a conjecture: the product of two odd numbers is \blank.}{odd}
+\pr{$2=1\cdot 2$, \; $2+4=2\cdot 3$, \; $2+4+6=3\cdot 4$. What is the sum of the first $n$ even numbers?}{$n(n+1)$}
+\pr{Find a counterexample: ``All numbers that end in 3 are prime.''}{33 (or 63, 93, \ldots)}
+\pr{Find a counterexample: ``The product of two numbers is always greater than each number.''}{$\frac12\cdot\frac12=\frac14$ (or $3\cdot 0=0$)}
+\pr{Find a counterexample: ``If $x^2=9$, then $x=3$.''}{$x=-3$}
+\pr{Find a counterexample: ``All quadrilaterals with four equal sides are squares.''}{a rhombus with angles $70\degree$, $110\degree$, $70\degree$, $110\degree$}
+\end{practice}

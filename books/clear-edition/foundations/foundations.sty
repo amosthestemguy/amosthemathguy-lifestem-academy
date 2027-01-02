@@ -1,0 +1,60 @@
+% One book, two editions. Loads the Clear Edition look, then adds: chapter colours and openers, pictures, Out in the World boxes.
+\ProvidesPackage{foundations}
+\RequirePackage{ctc}\geometry{letterpaper,inner=0.9in,outer=0.65in,top=0.76in,bottom=0.66in,headsep=13pt,footskip=22pt}
+\providecommand{\edition}{us}\newcommand{\ifng}[2]{\ifnum\pdfstrcmp{\edition}{ng}=0 #1\else #2\fi}
+\newcommand{\brandhead}{\ifng{NIGERIAN SCHOOL OF MATHEMATICS}{COUNTING TO CALCULUS}}
+\fancyhead[L]{\sffamily\scriptsize\color{navy}\textbf{\brandhead}}
+\usetikzlibrary{shapes.geometric,decorations.pathreplacing,fit,backgrounds}
+\newcommand{\N}{\textnaira}\DeclareTextCommandDefault{\textnaira}{\leavevmode{\setbox0\hbox{N}\dimen0=\wd0\advance\dimen0 .16em \kern.02em\hbox to\dimen0{\hss\rlap{\hbox to\dimen0{\hss\raise.40ex\hbox{\vrule width\dimen0 height.05em}\hss}}\rlap{\hbox to\dimen0{\hss\raise.86ex\hbox{\vrule width\dimen0 height.05em}\hss}}\hbox to\dimen0{\hss N\hss}\hss}\kern.09em}}
+\newcommand{\naira}{\ifmmode\text{\textnaira}\else\textnaira\fi}
+\newcommand{\pounds@}{\pounds}
+\newcommand{\icon}[2][1.2cm]{\includegraphics[width=#1]{foundations/icons/#2.pdf}}
+% ---- chapter colours: every heading in a chapter uses one accent colour ----
+\definecolor{c0}{HTML}{C8641C}\definecolor{c1}{HTML}{1F7A6D}\definecolor{c2}{HTML}{2C6FB3}\definecolor{c3}{HTML}{7A4FA3}\definecolor{c4}{HTML}{B8433A}
+\definecolor{c5}{HTML}{0F7C93}\definecolor{c6}{HTML}{4E7F2A}\definecolor{c7}{HTML}{B2690A}\definecolor{c8}{HTML}{3C5AA6}\definecolor{c9}{HTML}{9A3F72}
+\definecolor{c10}{HTML}{6A5ACD}\definecolor{c11}{HTML}{17805A}\definecolor{c12}{HTML}{B5512B}\definecolor{c13}{HTML}{2A6F97}\definecolor{c14}{HTML}{8A5A12}
+% ---- \opener{n}{icons, comma list}{big question}{place fact}{who uses this}: text for the chapter's first page ----
+\newcommand{\opener}[5]{\expandafter\gdef\csname op@#1\endcsname{\@opener{#2}{#3}{#4}{#5}}}
+\newcommand{\oprow}[2]{\par\vspace{15pt}{\sffamily\bfseries\color{orange}#1\par}\vspace{3pt}{\large #2\par}}
+\newcommand{\@opener}[4]{\oprow{The big question}{#2}\oprow{Around the world}{#3}\oprow{Who uses this}{#4}%
+  \par\vfill{\centering\@for\x:=#1\do{\hspace{12pt}\icon[2.1cm]{\x}\hspace{12pt}}\par}\vspace*{.5in}}
+\renewcommand{\chap}[3][]{\clearpage\colorlet{orange}{c#2}\gdef\chaplabel{Chapter #2}\renewcommand{\chapname}{\chaplabel: #3}\renewcommand{\topicname}{}%
+  \phantomsection\addcontentsline{toc}{section}{Chapter #2\quad #3}\immediate\write\ansfile{\unexpanded{\anschap}{\unexpanded{Chapter #2}}{\unexpanded{#3}}}%
+  \thispagestyle{empty}\begin{tikzpicture}[remember picture,overlay]\fill[c#2] (current page.north west) rectangle ([yshift=-3.5in]current page.north east);
+  \node[anchor=south west,white,align=left,text width=6.6in,font=\sffamily\bfseries] at ([xshift=.95in,yshift=-3.1in]current page.north west) {\Large Chapter #2\\[10pt]\fontsize{34}{40}\selectfont\spaceskip=.3em #3};\end{tikzpicture}\vspace*{2.55in}
+  \begingroup\raggedright\csname op@#2\endcsname\par\endgroup}
+% ---- a real problem outside the classroom: \world{Place or theme}{icon}{problem}{worked solution} ----
+\newcommand{\world}[4]{\par\vspace{8pt}\noindent\begin{minipage}{\linewidth}\begin{tcolorbox}[enhanced,colback=orange!6,colframe=orange!6,arc=4pt,boxrule=0pt,left=8pt,right=10pt,top=7pt,bottom=7pt,before skip=0pt,after skip=0pt]%
+  \begin{minipage}[c]{1.75cm}\icon[1.6cm]{#2}\end{minipage}\hspace{6pt}\begin{minipage}[c]{\dimexpr\linewidth-1.75cm-8pt}\raggedright\setlength{\parskip}{3pt}{\sffamily\bfseries\footnotesize\color{orange}OUT IN THE WORLD\enspace\textcolor{navy}{#1}\par}#3\par{\color{side}\textbf{Solution.} #4\par}\end{minipage}\end{tcolorbox}\end{minipage}\par}
+% ---- the same idea with another name in another country ----
+\newcommand{\words}[1]{\par\vspace{2pt}{\small\sffamily\color{side}\textbf{Same idea, other words:} #1\par}\vspace{2pt}}
+% ---- story note for topics with no Handbook entry ----
+\newcommand{\storynote}[2]{\par\vspace{8pt}\noindent\begin{minipage}{\linewidth}\begin{tcolorbox}[enhanced,colback=tint,colframe=tint,sharp corners,boxrule=0pt,borderline north={.8pt}{0pt}{navy},left=10pt,right=10pt,top=5pt,bottom=5pt,before skip=0pt,after skip=0pt]\small\setlength{\parskip}{3pt}{\sffamily\bfseries\footnotesize\color{navy}THE STORY}\enspace #1\par{\sffamily\bfseries\footnotesize\color{orange}USED TODAY}\enspace #2\par\end{tcolorbox}\end{minipage}\par}
+\renewcommand{\story}[2]{\IfFileExists{foundations/world/#1.tex}{\input{foundations/world/#1.tex}}{}\IfFileExists{history/#1.note.tex}{\renewcommand{\hbref}{#2}\input{history/#1.note.tex}}{}}
+% ---- mission page that ends a chapter ----
+\newcommand{\mission}[3]{\topic{}{Mission: #1}\noindent\begin{minipage}[c]{.16\linewidth}\icon[2.2cm]{#2}\end{minipage}\begin{minipage}[c]{.82\linewidth}\raggedright\large #3\end{minipage}\par\vspace{8pt}}
+\newenvironment{facts}{\begin{tcolorbox}[enhanced,colback=orange!6,colframe=orange!6,arc=4pt,boxrule=0pt]{\sffamily\bfseries\footnotesize\color{orange}FACTS YOU NEED\par}\vspace{3pt}}{\end{tcolorbox}}
+% ---- back of the book ----
+\newcommand{\backpart}[1]{\clearpage\colorlet{orange}{c0}\renewcommand{\chapname}{#1}\renewcommand{\topicname}{}\phantomsection\addcontentsline{toc}{section}{#1}{\sffamily\bfseries\Huge\color{navy}#1\par}\vspace{4pt}{\color{orange}\hrule height 2pt}\vspace{10pt}}
+\newcommand{\backsub}[1]{\clearpage\renewcommand{\topicname}{#1}\phantomsection\addcontentsline{toc}{subsection}{#1}{\sffamily\bfseries\LARGE\color{navy}#1\par}\vspace{3pt}{\color{navy}\hrule height 1.2pt}\vspace{8pt}}
+\newcommand{\sheet}[3]{\clearpage\renewcommand{\topicname}{Warm-up sheet #1}{\sffamily\bfseries\Large\color{navy}Sheet #1\quad\normalfont\sffamily\large\color{side}#2\par}\vspace{3pt}{\color{navy}\hrule height 1pt}\vspace{8pt}{\sffamily\small Date: \rule{1.3in}{.4pt}\hfill Time: \rule{1.1in}{.4pt}\hfill Score: \rule{.6in}{.4pt} / 30\par}\vspace{16pt}{\renewcommand{\arraystretch}{2.2}\noindent\begin{tabular}{@{}p{.32\linewidth}p{.32\linewidth}p{.32\linewidth}@{}}#3\end{tabular}}}
+\newcommand{\wq}[2]{{\sffamily\bfseries\scriptsize\color{side}\makebox[1.7em][l]{#1.}}{\large$#2=$}}
+\newcounter{rf}\newlength{\refroom}\setlength{\refroom}{9\baselineskip}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\newcommand{\refsec}[1]{\stepcounter{rf}\room{\refroom}\par\vspace{9pt}{\sffamily\bfseries\large\color{orange}\therf.\enspace #1\par}\nobreak\vspace{3pt}\nobreak}
+% ---- examinations: \q{topic}{question}{answer}; prints a topic list with the answers ----
+\newcounter{qn}\newwrite\qfile
+\newcommand{\startexam}[1]{\setcounter{qn}{0}\immediate\openout\qfile=\jobname.#1}
+\newcommand{\q}[3]{\refstepcounter{qn}\immediate\write\qfile{\unexpanded{\qa}{\theqn}{\unexpanded{#1}}{\unexpanded{#3}}}\par\vspace{6pt}\noindent\begin{minipage}{\linewidth}\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{\sffamily\bfseries\footnotesize\color{navy}\theqn.}\raggedright #2\end{minipage}\par}
+\newcommand{\opts}[4]{\par\vspace{2pt}\hspace*{1.9em}\begin{minipage}{\dimexpr\linewidth-1.9em}\raggedright\linespread{1.25}\selectfont\mbox{\textsf{A}~~#1}\quad\allowbreak\mbox{\textsf{B}~~#2}\quad\allowbreak\mbox{\textsf{C}~~#3}\quad\allowbreak\mbox{\textsf{D}~~#4}\end{minipage}}
+\newcommand{\qa}[3]{\par\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\sffamily\bfseries\footnotesize\color{navy}#1.}\raggedright #3\enspace{\footnotesize\color{orange}\sffamily#2}\par}
+\newcommand{\showanswers}[1]{\immediate\closeout\qfile\begin{multicols}{2}\small\setlength{\parskip}{3pt}\input{\jobname.#1}\end{multicols}}
+
+% ---- lessons named in tight.txt get closer lines so that they do not spill onto a nearly empty page
+\newcommand{\tight}{\linespread{1}\selectfont\renewcommand{\exgap}{2pt}\renewcommand{\rowstr}{1.1}\setlength{\parskip}{2.5pt}\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}}
+\newcommand{\untight}{\linespread{1.06}\selectfont\renewcommand{\exgap}{5pt}\renewcommand{\rowstr}{1.28}\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}}
+\newcommand{\lbfile}{}\newcommand{\lesson}[1]{\input{#1}\lookback{\lbfile}\clearpage\typeout{LASTPAGE #1 \the\ReadonlyShipoutCounter}}
+\newcommand{\tightlesson}[1]{\clearpage\tight\input{#1}\lookback{\lbfile}\clearpage\untight\typeout{LASTPAGE #1 \the\ReadonlyShipoutCounter}}
+
+% ---- pages named in tiny.txt: 10 pt type as well, when one or two problems spill over
+\newcommand{\tinylesson}[1]{\clearpage\begingroup\tight\small\renewcommand{\large}{\normalsize\small}\setlength{\columnsep}{16pt}\input{#1}\lookback{\lbfile}\clearpage\endgroup\untight\typeout{LASTPAGE #1 \the\ReadonlyShipoutCounter}}

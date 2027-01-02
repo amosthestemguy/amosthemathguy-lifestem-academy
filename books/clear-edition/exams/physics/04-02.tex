@@ -1,0 +1,91 @@
+\input{exams/physics/phys}
+\topic{4.2}{Conservation of Momentum}
+
+\begin{definitions}
+\defn{Collision}{A short event in which objects push on each other hard.}{}
+\defn{Isolated system}{A system with no net external force on it.}{}
+\defn{Explosion}{An event in which parts of a system push each other apart. The opposite of sticking together.}{}
+\end{definitions}
+
+\key{If the net external force on a system is zero, the total momentum stays the same: $$m_1v_1+m_2v_2=m_1v_1'+m_2v_2'$$ A small mark $'$ means ``after.'' Give every velocity a sign. The center of mass moves at a steady velocity, before and after.}
+
+\skill{Objects that stick together}
+\phf[.34]{A 3.0\ensuremath{\,\mathrm{kg}} cart at 4.0\ensuremath{\,\mathrm{m/s}} hits a 1.0\ensuremath{\,\mathrm{kg}} cart at rest. They stick. Find their final velocity.}{
+\leavevmode\phl{Known} & $\displaystyle m_1=3.0\ensuremath{\,\mathrm{kg}},\ v_1=4.0\ensuremath{\,\mathrm{m/s}}$ & The track is smooth, so no external force acts along it. \\
+\leavevmode\phl{Known} & $\displaystyle m_2=1.0\ensuremath{\,\mathrm{kg}},\ v_2=0$ &  \\
+\leavevmode\phl{Law} & $\displaystyle m_1v_1+m_2v_2=(m_1+m_2)v'$ & After sticking there is one object. \\
+\leavevmode\phl{Numbers} & $\displaystyle (3.0)(4.0)+0=(4.0)v'$ & Total momentum: 12 kg$\cdot$m/s \\
+\leavevmode\phl{Numbers} & $\displaystyle v'=3.0\ensuremath{\,\mathrm{m/s}}$ &  \\
+\leavevmode\phl{Check} & $\displaystyle 3.0<4.0$ & More mass now shares the same momentum, so it is slower.}{\begin{tikzpicture}[scale=.8]\node[font=\scriptsize\sffamily]at(-.6,.9){before};\grd{-.3}{3.8}{0}\blk{.4}{.1}{.9}{.5}{3.0}\blk{2.7}{.1}{.6}{.5}{1.0}\draw[var](.9,.35)--(1.9,.35)node[above]{\scriptsize 4.0};\begin{scope}[yshift=-1.7cm]\node[font=\scriptsize\sffamily]at(-.6,.9){after};\grd{-.3}{3.8}{0}\blk{1.4}{.1}{.9}{.5}{3.0}\blk{2.15}{.1}{.6}{.5}{1.0}\draw[var](2.5,.35)--(3.3,.35)node[above]{\scriptsize $v'$};\end{scope}\end{tikzpicture}}
+\phx{A 2.0\ensuremath{\,\mathrm{kg}} cart at $+5.0$\ensuremath{\,\mathrm{m/s}} meets a 3.0\ensuremath{\,\mathrm{kg}} cart at $-4.0$\ensuremath{\,\mathrm{m/s}}. They stick. Find the final velocity.}{
+\leavevmode\phl{Known} & $\displaystyle p_1=+10\ensuremath{\,\mathrm{kg{\cdot}m/s}},\ p_2=-12\ensuremath{\,\mathrm{kg{\cdot}m/s}}$ & They move toward each other, so the signs differ. \\
+\leavevmode\phl{Law} & $\displaystyle p_1+p_2=(m_1+m_2)v'$ & Add with signs. \\
+\leavevmode\phl{Numbers} & $\displaystyle 10-12=(5.0)v'$ & The total is $-2.0$ kg$\cdot$m/s. \\
+\leavevmode\phl{Numbers} & $\displaystyle v'=-0.40\ensuremath{\,\mathrm{m/s}}$ & They move the way the heavier cart was going. \\
+\leavevmode\phl{Check} & The second cart had more momentum. & So the pair goes its way. Good.}
+\phx{A 60\ensuremath{\,\mathrm{kg}} person runs at 5.0\ensuremath{\,\mathrm{m/s}} and jumps onto a 15\ensuremath{\,\mathrm{kg}} skateboard at rest. Find their speed.}{
+\leavevmode\phl{Numbers} & $\displaystyle (60)(5.0)=(75)v'$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle v'=4.0\ensuremath{\,\mathrm{m/s}}$ & }
+
+\skill{Objects that push apart}
+\phf[.34]{A 60\ensuremath{\,\mathrm{kg}} skater and a 40\ensuremath{\,\mathrm{kg}} skater stand still and push off. The 60\ensuremath{\,\mathrm{kg}} skater moves at $-2.0$\ensuremath{\,\mathrm{m/s}}. Find the other velocity.}{
+\leavevmode\phl{Known} & $\displaystyle p_{\text{before}}=0$ & Both are at rest. \\
+\leavevmode\phl{Law} & $\displaystyle 0=m_1v_1'+m_2v_2'$ & The two momenta must cancel. \\
+\leavevmode\phl{Solve} & \pfs$\displaystyle v_2'=-\frac{m_1v_1'}{m_2}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle v_2'=-\frac{(60)(-2.0)}{40}=+3.0\ensuremath{\,\mathrm{m/s}}$ & The lighter skater is faster. \\
+\leavevmode\phl{Check} & $\displaystyle -120+120=0$ & Total momentum is still 0.}{\begin{tikzpicture}[scale=.8]\grd{-1.8}{2.2}{0}\blk{-.4}{0}{.7}{.9}{60}\blk{.4}{0}{.55}{.8}{40}\draw[var](-.8,.45)--(-1.6,.45)node[above]{\scriptsize 2.0};\draw[var](.7,.4)--(1.9,.4)node[above]{\scriptsize ?};\end{tikzpicture}}
+\phx{A 4.0\ensuremath{\,\mathrm{kg}} shell moves at $+10$\ensuremath{\,\mathrm{m/s}} and breaks into two parts. A 1.0\ensuremath{\,\mathrm{kg}} part flies at $-20$\ensuremath{\,\mathrm{m/s}}. Find the velocity of the other part.}{
+\leavevmode\phl{Known} & $\displaystyle p=+40\ensuremath{\,\mathrm{kg{\cdot}m/s}}$ & Not zero this time \\
+\leavevmode\phl{Numbers} & $\displaystyle 40=(1.0)(-20)+(3.0)v'$ & The parts have 1.0 kg and 3.0 kg. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle v'=\frac{60}{3.0}=+20\ensuremath{\,\mathrm{m/s}}$ &  \\
+\leavevmode\phl{Check} & $\displaystyle -20+60=40$ & The total stays 40 kg$\cdot$m/s.}
+\phx{A 5.0\ensuremath{\,\mathrm{kg}} toy cannon at rest fires a 0.10\ensuremath{\,\mathrm{kg}} ball at 30\ensuremath{\,\mathrm{m/s}}. Find the cannon's speed.}{
+\leavevmode\phl{Numbers} & \pfs$\displaystyle v=\frac{(0.10)(30)}{5.0}=0.60\ensuremath{\,\mathrm{m/s}}$ & Backward. This is called \emph{recoil}.}
+
+\skill{When is momentum conserved?}
+\bx{A ball falls toward the ground. Is the momentum of the ball conserved?}{
+System: the ball. No. & Gravity is an external force, so $p$ grows. \\
+System: the ball and the Earth. Yes. & Now gravity is internal. The Earth moves up, too little to see.}
+\bx{Two cars crash on a road with friction. Why may we still use conservation of momentum?}{
+The crash is very short. & The forces between the cars are much larger than friction. \\
+Use it from just before to just after. & Later, friction slows both cars.}
+\phx{A cart at 3.0\ensuremath{\,\mathrm{m/s}} rolls under a box that is dropped straight down into it. The cart has 2.0\ensuremath{\,\mathrm{kg}} and the box 1.0\ensuremath{\,\mathrm{kg}}. Find the new speed.}{
+ & Along the track, no external force acts. & Momentum is conserved in this direction only. \\
+\leavevmode\phl{Numbers} & $\displaystyle (2.0)(3.0)=(3.0)v',\quad v'=2.0\ensuremath{\,\mathrm{m/s}}$ & The box brings no level momentum.}
+
+\skill{Follow the center of mass}
+\phx{A 1.0\ensuremath{\,\mathrm{kg}} cart at 6.0\ensuremath{\,\mathrm{m/s}} moves toward a 2.0\ensuremath{\,\mathrm{kg}} cart at rest. Find the velocity of the center of mass before and after they collide.}{
+\leavevmode\phl{Law} & \pfs$\displaystyle v_{\text{cm}}=\frac{m_1v_1+m_2v_2}{m_1+m_2}$ & Total momentum over total mass \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle v_{\text{cm}}=\frac{6.0}{3.0}=2.0\ensuremath{\,\mathrm{m/s}}$ & Before \emph{and} after, whether they stick or bounce}
+\bfig[.36]{(Exam style) The graph shows the momentum of cart 1 during a collision with cart 2. Cart 2 was at rest. What is the momentum of cart 2 after the collision?}{
+$\displaystyle \Delta p_1=2-8=-6\ensuremath{\,\mathrm{kg{\cdot}m/s}}$ & Read the graph before and after. \\
+$\displaystyle \Delta p_2=+6\ensuremath{\,\mathrm{kg{\cdot}m/s}}$ & What one loses, the other gains. \\
+Cart 2 has $+6$ kg$\cdot$m/s. & The total stays 8 at every moment, also \emph{during} the collision.}{\mg[height=4cm,xmin=0,xmax=6,ymin=0,ymax=10,xtick={0,...,6},ytick={0,2,...,10}]{time (s)}{momentum (kg$\cdot$m/s)}{\pl{(0,8)(3,8)(3.4,2)(6,2)}\node[font=\scriptsize]at(axis cs:1.2,6.9){cart 1};}}
+
+\world{Near an asteroid}{satellite}{In 2022 a NASA spacecraft of about 570 kg hit the small asteroid Dimorphos at about 6100 m/s. The asteroid's mass is about $4.3\times10^9$ kg. If the spacecraft only stuck to it, how much would the asteroid's speed change?}{$\Delta v=\frac{(570)(6100)}{4.3\times10^9}=8.1\times10^{-4}$ m/s, less than 1 mm/s. The real change was larger, because rock flew off backward.}
+\storynote{In 1668 and 1669 John Wallis, Christopher Wren and Christiaan Huygens each sent the Royal Society in London rules for collisions. Together they showed that momentum is conserved.}{Investigators use skid marks and conservation of momentum to find how fast cars were moving before a crash.}
+
+\begin{practice}
+\pr{A 2.0 kg cart at 6.0 m/s hits a 4.0 kg cart at rest and sticks. Find $v'$.}{2.0 m/s}
+\pr{A 5.0 kg cart at 4.0 m/s hits a 5.0 kg cart at rest and sticks. Find $v'$.}{2.0 m/s}
+\pr{A 1.0 kg clay ball at $+8.0$ m/s meets a 3.0 kg clay ball at $-4.0$ m/s. They stick. Find $v'$.}{$-1.0$ m/s}
+\pr{A 0.050 kg arrow at 40 m/s sticks in a 1.95 kg block at rest on smooth ice. Find the speed after.}{1.0 m/s}
+\pr{A 70 kg astronaut at rest throws a 2.0 kg tool at 7.0 m/s. Find the astronaut's speed.}{0.20 m/s, the other way}
+\pr{Two carts, 0.50 kg and 1.5 kg, are pushed apart by a spring from rest. The light one leaves at 6.0 m/s. Find the other speed.}{2.0 m/s}
+\pr{A 6.0 kg object at $+5.0$ m/s breaks in two. A 2.0 kg part goes on at $+9.0$ m/s. Find the velocity of the rest.}{$+3.0$ m/s}
+\pr{A 1500 kg car at 20 m/s hits a 2500 kg truck at rest. They lock together. Find their speed.}{7.5 m/s}
+\pr{A 3.0 kg cart at 2.0 m/s hits a cart at rest and sticks. Together they move at 0.50 m/s. Find the second mass.}{9.0 kg}
+\pr{A 40 kg child runs at 3.0 m/s and jumps on a 10 kg sled that moves the same way at 1.0 m/s. Find their speed.}{2.6 m/s}
+\pr{Sand falls straight down into a 10 kg cart that rolls freely at 5.0 m/s. After 2.5 kg has fallen in, how fast does it move?}{4.0 m/s}
+\pr{A 2.0 kg cart at 9.0 m/s moves toward a 1.0 kg cart at rest. Find the velocity of the center of mass.}{6.0 m/s}
+\pr{What is the velocity of the center of mass in problem 12 after the carts bounce apart?}{6.0 m/s: no external force acts}
+\pr{A person stands on smooth ice with a bag of balls. How can the person reach the shore?}{Throw the balls away from the shore. The person moves the other way.}
+\pr{Two carts move toward each other, stick and stop. Before the collision their momenta \opts{were equal in size and opposite}{depended only on their masses}{were both zero}{were equal in size and direction}}{A}
+\pr{A cart of mass $m$ at speed $v$ sticks to a cart of mass $2m$ at rest. The final speed is \opts{$v$}{$\frac v3$}{$\frac v2$}{$\frac{2v}3$}}{B}
+\pr{During a collision, cart 1 feels an impulse of $+5$ N$\cdot$s. Cart 2 feels \opts{an impulse that depends on its mass}{0 N$\cdot$s}{$-5$ N$\cdot$s}{$+5$ N$\cdot$s}}{C}
+\pr{A gun of mass $M$ at rest fires a shot of mass $m$ at speed $v$. The size of the gun's momentum is \opts{$0$}{$Mv$}{$(M+m)v$}{$mv$}}{D}
+\pr{For which system is momentum conserved as a stone falls? \opts{the stone and the Earth}{the stone only}{the Earth only}{no system}}{A}
+\pr{A 1 kg cart at $+6$ m/s hits a 2 kg cart at rest. After the hit the 1 kg cart moves at $-2$ m/s. The 2 kg cart moves at \opts{$+3$ m/s}{$+8$ m/s}{$+4$ m/s}{$+2$ m/s}}{C. $6=-2+2v$}
+\pr{Rain falls straight down into an open cart that rolls freely on a smooth track. The cart \opts{speeds up}{slows down}{keeps its speed}{stops at once}}{B}
+\pr{A boat of mass 100 kg is at rest. A 50 kg person walks at 2.0 m/s (seen from the shore) toward the front. The boat moves at \opts{2.0 m/s backward}{0 m/s}{1.0 m/s forward}{1.0 m/s backward}}{D}
+\end{practice}

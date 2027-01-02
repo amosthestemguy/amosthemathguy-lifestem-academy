@@ -1,0 +1,121 @@
+% \angpic{angle in degrees}{its label}{side of the x-axis nearest: 0, 180, 360}{reference label}
+\providecommand{\angpic}[4]{\begin{tikzpicture}[scale=1.25,font=\scriptsize]\draw[rulec](0,0)circle(1);
+\draw[-Stealth](-1.3,0)--(1.4,0)node[right]{$x$};\draw[-Stealth](0,-1.2)--(0,1.3)node[above]{$y$};
+\draw[side,line width=1.6pt](#3:.62)arc(#3:#1:.62);\node[side]at({(#1+#3)/2}:.84){#4};
+\draw[navy,thick,-Stealth](0,0)--(#1:1.3);\draw[orange,thick,-Stealth](.3,0)arc(0:#1:.3);\node[orange,fill=white,inner sep=.5pt]at({#1/2}:.53){#2};\end{tikzpicture}}
+\topic{20}{Unit Circle: Sine and Cosine Functions}
+
+\begin{definitions}
+\defn{Unit circle}{``The circle with center $(0,0)$ and radius 1\ldots''}{Archimedes Standards}
+\plain{its equation is $x^2+y^2=1$.}
+\defn{Cosine and sine}{Put $\theta$ in standard position. Its terminal side meets the unit circle at a point $(x,y)$. Then $\cos\theta=x$ and $\sin\theta=y$.}{}
+\end{definitions}
+
+\key{On the unit circle, every point is $(\cos\theta,\sin\theta)$. \; Cosine is across. Sine is up.}
+
+\begin{center}\begin{tikzpicture}[scale=3.5,font=\scriptsize]
+\draw[rulec](-1.35,0)--(1.35,0)(0,-1.3)--(0,1.3);\draw[navy,thick](0,0)circle(1);
+\foreach \a/\r/\x/\y in {30/\frac{\pi}{6}/\frac{\sqrt3}{2}/\frac12,45/\frac{\pi}{4}/\frac{\sqrt2}{2}/\frac{\sqrt2}{2},60/\frac{\pi}{3}/\frac12/\frac{\sqrt3}{2},120/\frac{2\pi}{3}/-\frac12/\frac{\sqrt3}{2},135/\frac{3\pi}{4}/-\frac{\sqrt2}{2}/\frac{\sqrt2}{2},150/\frac{5\pi}{6}/-\frac{\sqrt3}{2}/\frac12,210/\frac{7\pi}{6}/-\frac{\sqrt3}{2}/-\frac12,225/\frac{5\pi}{4}/-\frac{\sqrt2}{2}/-\frac{\sqrt2}{2},240/\frac{4\pi}{3}/-\frac12/-\frac{\sqrt3}{2},300/\frac{5\pi}{3}/\frac12/-\frac{\sqrt3}{2},315/\frac{7\pi}{4}/\frac{\sqrt2}{2}/-\frac{\sqrt2}{2},330/\frac{11\pi}{6}/\frac{\sqrt3}{2}/-\frac12}
+{\draw[rulec](0,0)--(\a:1);\fill[navy](\a:1)circle(.022);\node[fill=white,inner sep=.6pt,text=side]at(\a:.56){$\a\degree$};\node[fill=white,inner sep=.6pt,text=orange]at(\a:.82){$\r$};
+\ifcase\numexpr(\a-30)/15\relax\def\sd{west}\or\def\sd{south west}\or\def\sd{south west}\or\or\or\or\def\sd{south east}\or\def\sd{south east}\or\def\sd{east}\or\or\or\or\def\sd{east}\or\def\sd{north east}\or\def\sd{north east}\or\or\or\or\def\sd{north west}\or\def\sd{north west}\or\def\sd{west}\fi
+\node[anchor=\sd,inner sep=1pt]at(\a:1.035){$\left(\x,\y\right)$};}
+\foreach \a/\r/\p/\q in {0/0/{(1,0)}/right,90/\frac{\pi}{2}/{(0,1)}/above,180/\pi/{(-1,0)}/left,270/\frac{3\pi}{2}/{(0,-1)}/below}{\fill[navy](\a:1)circle(.022);\node[fill=white,inner sep=.6pt,text=side]at(\a:.56){$\a\degree$};\node[fill=white,inner sep=.6pt,text=orange]at(\a:.82){$\r$};\node[\q,fill=white,inner sep=1pt]at(\a:1.05){$\p$};}
+\end{tikzpicture}\end{center}
+
+\skill{Angles on the axes}
+\ex{Find $\sin\dfrac{\pi}{2}$.}{
+\frac{\pi}{2}=90\degree \;\longrightarrow\; \text{point } (0,1) & A quarter turn from $(1,0)$.\\[7pt]
+\sin\frac{\pi}{2}=1 & Sine is the $y$-coordinate.}
+\ex{Find $\sin 0$ and $\cos 0$.}{
+(1,0) \;\longrightarrow\; \sin 0=0,\quad \cos 0=1 & $\sin=y$, $\cos=x$}
+\ex{Find $\cos\pi$.}{
+(-1,0) \;\longrightarrow\; \cos\pi=-1 & Half a turn.}
+\ex{Find $\sin\dfrac{3\pi}{2}$.}{
+\rule[-1.05em]{0pt}{2.8em}(0,-1) \;\longrightarrow\; \sin\frac{3\pi}{2}=-1 & Three quarter turns.}
+
+\skill{Values to know}
+\begin{center}\renewcommand{\arraystretch}{1.9}\begin{tabular}{|>{\columncolor{tint}}c|*{5}{>{\centering\arraybackslash}p{.12\linewidth}|}}\hline
+\rowcolor{tint}$\theta$&$0\degree=0$&$30\degree=\frac{\pi}{6}$&$45\degree=\frac{\pi}{4}$&$60\degree=\frac{\pi}{3}$&$90\degree=\frac{\pi}{2}$\\\hline
+$\sin\theta$&$0$&$\dfrac12$&$\dfrac{\sqrt2}{2}$&$\dfrac{\sqrt3}{2}$&$1$\\\hline
+$\cos\theta$&$1$&$\dfrac{\sqrt3}{2}$&$\dfrac{\sqrt2}{2}$&$\dfrac12$&$0$\\\hline
+\end{tabular}\end{center}
+\ex{Find $\sin\dfrac{\pi}{6}$.}{
+\sin\frac{\pi}{6}=\sin 30\degree=\frac12 & Read the table.}
+\ex{Find $\cos\dfrac{\pi}{4}$.}{
+\cos\frac{\pi}{4}=\cos 45\degree=\frac{\sqrt2}{2} & $\frac{\pi}{4}$ is $45\degree$.}
+\ex{Find $\sin 60\degree$.}{
+\sin 60\degree=\frac{\sqrt3}{2} & }
+
+\skill{Any angle}
+\key{\textbf{1.} Find the quadrant. \; \textbf{2.} Find the reference angle. \; \textbf{3.} Use the table for the value. \; \textbf{4.} Use the quadrant for the sign.\\[2pt]
+Quadrant I: $\cos +$, $\sin +$ \quad II: $\cos -$, $\sin +$ \quad III: $\cos -$, $\sin -$ \quad IV: $\cos +$, $\sin -$}
+\exfig{Find $\sin\dfrac{2\pi}{3}$ and $\cos\dfrac{2\pi}{3}$.}{
+\text{Quadrant II} & $\frac{2\pi}{3}=120\degree$\\
+\pi-\tfrac{2\pi}{3}=\tfrac{\pi}{3} & Reference angle.\\
+\sin\tfrac{\pi}{3}=\tfrac{\sqrt3}{2},\;\cos\tfrac{\pi}{3}=\tfrac12 & Read the table.\\
+\sin\tfrac{2\pi}{3}=\tfrac{\sqrt3}{2} & Quadrant II: sine $+$.\\
+\cos\tfrac{2\pi}{3}=-\tfrac12 & Quadrant II: cosine $-$.}{\angpic{120}{$\frac{2\pi}{3}$}{180}{$\frac{\pi}{3}$}}
+\exfig{Find $\cos\dfrac{7\pi}{4}$.}{
+\text{Quadrant IV} & $315\degree$\\
+2\pi-\tfrac{7\pi}{4}=\tfrac{\pi}{4} & Reference angle.\\
+\cos\tfrac{7\pi}{4}=\tfrac{\sqrt2}{2} & Cosine $+$ in IV.}{\angpic{315}{$\frac{7\pi}{4}$}{360}{$\frac{\pi}{4}$}}
+\exfig{Find $\sin\left(-\dfrac{\pi}{6}\right)$.}{
+\text{Quadrant IV} & Negative: turn clockwise.\\
+\tfrac{\pi}{6} & Reference angle.\\
+\sin\left(-\tfrac{\pi}{6}\right)=-\tfrac12 & Sine $-$ in IV.}{\angpic{-30}{}{0}{$\frac{\pi}{6}$}}
+\exfig{Find $\sin 225\degree$ and $\cos 225\degree$.}{
+\text{Quadrant III} & \\
+225\degree-180\degree=45\degree & Reference angle.\\
+\sin 225\degree=-\tfrac{\sqrt2}{2} & Both $-$ in III.\\
+\cos 225\degree=-\tfrac{\sqrt2}{2} & }{\angpic{225}{$225\degree$}{180}{$45\degree$}}
+\ex{Find $\sin\dfrac{19\pi}{6}$ and $\cos\dfrac{19\pi}{6}$.}{
+\frac{19\pi}{6}-\frac{12\pi}{6}=\frac{7\pi}{6} & More than $2\pi$, so subtract a full turn.\\[7pt]
+\frac{7\pi}{6}-\pi=\frac{\pi}{6} & Quadrant III. Reference angle.\\[7pt]
+\sin\frac{19\pi}{6}=-\frac12,\quad \cos\frac{19\pi}{6}=-\frac{\sqrt3}{2} & Both $-$ in III.}
+\ex{A student writes $\cos 150\degree=\dfrac{\sqrt3}{2}$. What is wrong?}{
+180\degree-150\degree=30\degree & The reference angle is right.\\
+\cos 150\degree=-\tfrac{\sqrt3}{2} & Quadrant II: cosine is $-$.}
+\ex{Find $\cos 480\degree$.}{
+480\degree-360\degree=120\degree \;\longrightarrow\; -\tfrac12 & Subtract a full turn. Quadrant II.}
+
+\skill{The Pythagorean identity}
+\key{$\sin^2\theta+\cos^2\theta=1$. \; This is $x^2+y^2=1$. \; ($\sin^2\theta$ means $(\sin\theta)^2$.) \; The quadrant gives the sign.}
+\ex{$\sin\theta=-\dfrac35$ and $\theta$ is in Quadrant III. Find $\cos\theta$.}{
+\left(-\tfrac35\right)^2+\cos^2\theta=1 & Put in the sine.\\
+\cos^2\theta=1-\tfrac{9}{25}=\tfrac{16}{25} & Subtract $\frac{9}{25}$.\\
+\cos\theta=\pm\tfrac45 & Square root.\\
+\cos\theta=-\tfrac45 & Cosine is $-$ in Quadrant III.}
+\ex{$\cos\theta=\dfrac{7}{25}$ and $\theta$ is in Quadrant IV. Find $\sin\theta$.}{
+\sin^2\theta=1-\tfrac{49}{625}=\tfrac{576}{625} \;\longrightarrow\; \sin\theta=-\tfrac{24}{25} & Sine is $-$ in Quadrant IV.}
+\ex{$\cos\theta=-\dfrac{5}{13}$ and $\theta$ is in Quadrant II. Find $\sin\theta$.}{
+\sin^2\theta=1-\tfrac{25}{169}=\tfrac{144}{169} \;\longrightarrow\; \sin\theta=\tfrac{12}{13} & Sine is $+$ in Quadrant II.}
+
+\skill{Finding the angle}
+\ex{Solve $\cos\theta=-\dfrac{\sqrt2}{2}$ for $0\leq\theta<2\pi$.}{
+\text{reference angle } \tfrac{\pi}{4} & $\cos\frac{\pi}{4}=\frac{\sqrt2}{2}$\\
+\text{Quadrants II and III} & Cosine is $-$ there.\\
+\pi-\tfrac{\pi}{4}=\tfrac{3\pi}{4} \qquad \pi+\tfrac{\pi}{4}=\tfrac{5\pi}{4} & One angle in each quadrant.}
+\ex{Solve $\sin\theta=\dfrac12$ for $0\leq\theta<2\pi$.}{
+\theta=\tfrac{\pi}{6} \;\text{ or }\; \theta=\pi-\tfrac{\pi}{6}=\tfrac{5\pi}{6} & Reference angle $\frac{\pi}{6}$. Quadrants I and II.}
+\ex{Solve $\sin\theta=-\dfrac{\sqrt3}{2}$ for $0\leq\theta<2\pi$.}{
+\theta=\pi+\tfrac{\pi}{3}=\tfrac{4\pi}{3} \;\text{ or }\; \theta=2\pi-\tfrac{\pi}{3}=\tfrac{5\pi}{3} & Reference angle $\frac{\pi}{3}$. Quadrants III and IV.}
+
+\story{vol3/03-020}{Volume 3, entry 20}
+\begin{practice}
+\pr{Find $\sin\pi$.}{0}
+\pr{Find $\cos\frac{3\pi}{2}$.}{0}
+\pr{Find $\cos\frac{\pi}{6}$.}{$\frac{\sqrt3}{2}$}
+\pr{Find $\sin 45\degree$.}{$\frac{\sqrt2}{2}$}
+\pr{Find $\sin\frac{5\pi}{6}$ and $\cos\frac{5\pi}{6}$.}{$\frac12$; $-\frac{\sqrt3}{2}$}
+\pr{Find $\cos\frac{4\pi}{3}$.}{$-\frac12$}
+\pr{Find $\sin 315\degree$.}{$-\frac{\sqrt2}{2}$}
+\pr{Find $\sin 210\degree$ and $\cos 210\degree$.}{$-\frac12$; $-\frac{\sqrt3}{2}$}
+\pr{Find $\cos\left(-\frac{\pi}{3}\right)$.}{$\frac12$}
+\pr{Find $\sin\frac{9\pi}{4}$.}{$\frac{\sqrt2}{2}$}
+\pr{$\sin\theta=\frac45$, Quadrant II. Find $\cos\theta$.}{$-\frac35$}
+\pr{$\cos\theta=-\frac{8}{17}$, Quadrant III. Find $\sin\theta$.}{$-\frac{15}{17}$}
+\pr{$\sin\theta=\frac13$, Quadrant I. Find $\cos\theta$.}{$\frac{2\sqrt2}{3}$}
+\pr{Solve $\cos\theta=\frac12$ for $0\leq\theta<2\pi$.}{$\frac{\pi}{3}$, $\frac{5\pi}{3}$}
+\pr{Solve $\sin\theta=-\frac12$ for $0\leq\theta<2\pi$.}{$\frac{7\pi}{6}$, $\frac{11\pi}{6}$}
+\pr{Solve $\sin\theta=1$ for $0\leq\theta<2\pi$.}{$\frac{\pi}{2}$}
+\end{practice}

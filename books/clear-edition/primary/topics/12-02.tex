@@ -1,0 +1,82 @@
+\providecommand{\mqjug}[4]{\begin{tikzpicture}[font=\footnotesize]\pgfmathtruncatemacro{\n}{#1/#2}\fill[sky!70] (0,0) rectangle (1.5,{2*#3/#1});\draw[navy,thick] (-.08,2.15)--(0,2.05)--(0,0)--(1.5,0)--(1.5,2.15);\draw[navy,thick] (0,1.6) to[out=180,in=180,looseness=1.6] (0,.6);\foreach \i in {1,...,\n}{\pgfmathtruncatemacro{\t}{\i*#2}\draw[navy] (1.5,{2*\i*#2/#1})--++(-.28,0);\node[right] at (1.52,{2*\i*#2/#1}) {\t\,#4};}\end{tikzpicture}}
+\providecommand{\mqdial}[3]{\begin{tikzpicture}[font=\tiny]\draw[navy,thick,fill=white] (0,0) circle (1.3);\pgfmathtruncatemacro{\n}{#1/#2}\foreach \i in {1,...,\n}{\pgfmathtruncatemacro{\t}{mod(\i*#2,#1)}\draw[navy,thick] ({90-360*\i/\n}:1.3)--({90-360*\i/\n}:1.12);\node at ({90-360*\i/\n}:.9) {\t};}\foreach \i in {1,...,40}\draw[navy,very thin] ({9*\i}:1.3)--({9*\i}:1.21);\draw[orange,line width=1.6pt,-{Stealth}] (0,0)--({90-#3/#1*360}:.6);\fill[navy] (0,0) circle (.06);\node at (0,-.35) {\footnotesize g};\draw[navy,thick,fill=sky!50] (-.9,1.47)--(.9,1.47)--(.65,1.3)--(-.65,1.3)--cycle;\end{tikzpicture}}
+\providecommand{\mqnl}[5][.42]{\begin{tikzpicture}[font=\footnotesize]\pgfmathtruncatemacro{\n}{#3-(#2)}\draw[navy,thick,<->,>=Stealth] (-.35,0)--({\n*#1+.35},0);\foreach \i in {0,...,\n}{\pgfmathtruncatemacro{\v}{abs(#2+\i)}\pgfmathtruncatemacro{\w}{#2+\i}\draw[navy,thick] ({\i*#1},.1)--({\i*#1},-.1) node[below,font=\scriptsize,inner xsep=0pt]{\ifnum\w<0\scalebox{.6}[1]{$-$}\fi$\v$};}\foreach \p/\k in {#4}{\fill[\k] ({(\p-(#2))*#1},0) circle (.1);}\foreach \a/\b/\t in {#5}{\ifdim\a pt=\b pt\else\ifdim\a pt<\b pt\def\bd{left}\else\def\bd{right}\fi\draw[orange,thick,-{Stealth}] ({(\a-(#2))*#1},.14) to[bend \bd=45] node[midway,above] {\t} ({(\b-(#2))*#1},.14);\fi}\end{tikzpicture}}
+\providecommand{\mqthermt}[2]{\begin{tikzpicture}[font=\footnotesize]\fill[rose] (-.13,-.3) rectangle (.13,{#2*.1});\draw[navy,thick,fill=rose] (0,-.42) circle (.27);\fill[rose] (-.125,-.36) rectangle (.125,{#2*.1});\draw[navy,thick] (-.13,-.18)--(-.13,{#1*.1+.12}) arc(180:0:.13)--(.13,-.18);\pgfmathtruncatemacro{\n}{#1/2}\foreach \i in {0,...,\n}\draw[navy] (.13,\i*.2)--++(.12,0);\pgfmathtruncatemacro{\n}{#1/10}\foreach \i in {0,...,\n}{\pgfmathtruncatemacro{\t}{\i*10}\draw[navy,thick] (.13,\i)--++(.24,0) node[right] {\t};}\node[anchor=west] at (.28,{#1*.1+.45}) {$^\circ$C};\end{tikzpicture}}
+\providecommand{\mqscale}[4]{\begin{tikzpicture}[font=\footnotesize]\draw[navy,thick,fill=sun!60] (-.18,-1.25)--(.18,-1.25)--(0,0)--cycle;\draw[navy,very thick] (-1.6,{-#1})--(1.6,{#1});\foreach \x/\y/\l/\k in {-1.6/-#1/{#2}/sky,1.6/#1/{#3}/sun}{\draw[navy] (\x,\y)--(\x-.5,\y-.55) (\x,\y)--(\x+.5,\y-.55);\draw[navy,thick,fill=#4] (\x-.65,\y-.55)--(\x+.65,\y-.55)--(\x+.45,\y-.72)--(\x-.45,\y-.72)--cycle;\node[draw=navy,fill=\k!60,minimum height=.42cm,inner sep=2pt,anchor=south] at (\x,\y-.55) {\l};}\end{tikzpicture}}
+\topic{12.2}{Mass, Capacity and Temperature}
+
+\cpa{Fill a big 1-liter bottle with water. Use a small 250 mL cup. Pour, and count the cups. How many cups fill the bottle?}{\barunits[1.15]{4}{sky!60}{250}\par\vspace{4pt}4 cups make 1 liter}{$250\times 4=1{,}000$\par\vspace{7pt}1{,}000 mL = 1 L\par\vspace{7pt}$1{,}000\div 250=4$}
+
+\begin{definitions}
+\defn{Mass}{How heavy a thing is. We use grams (g), kilograms (kg) and tonnes (t).}{}
+\defn{Capacity}{``The amount a container can hold, usually measured in units of liquid volume like liters, gallons, or cups.''}{Archimedes Standards}
+\defn{Temperature}{How hot or cold a thing is. We use degrees Celsius (\ensuremath{^\circ}C).}{}
+\end{definitions}
+
+\key{$1\text{ kg}=1{,}000\text{ g}$, $1\text{ t}=1{,}000\text{ kg}$, $1\text{ L}=1{,}000\text{ mL}$. Big unit to small unit: multiply. Small unit to big unit: divide.}
+
+\skill{Mass: how heavy?}
+\exfig{Which is heavier, the book or the cup?}{
+\text{The book side goes down.} & The heavier side goes down.\\
+\text{The book is heavier.} & Level pans mean equal mass.}{\mqscale{-.35}{cup}{book}{navy!20}}
+\exfig{Read the scale.}{
+\text{0 to 1{,}000 g in tenths} & Each big mark is 100 g.\\
+3\times 100=300\text{ g} & The arrow is at the third mark.}{\mqdial{1000}{100}{300}}
+\exfig{Change 3 kg to grams.}{
+1\text{ kg}=1{,}000\text{ g} & Write the fact.\\
+3\times 1{,}000=3{,}000\text{ g} & Big to small: multiply.}{\barunits[1.6]{3}{sun!70}{1{,}000 g}\par\vspace{2pt}3 kg}
+\ex{Change 4{,}500 g to kilograms. Then change 2 t to kilograms.}{
+4{,}500\div 1{,}000=4.5\text{ kg} & Small to big: divide.\\
+2\times 1{,}000=2{,}000\text{ kg} & Big to small: multiply.}
+
+\skill{Capacity: how much does it hold?}
+\exfig{Three glasses are the same size. Which is full, half full and empty?}{
+\text{A: half full} & Water comes to the middle.\\
+\text{B: empty} & No water\\
+\text{C: full} & Water comes to the top.}{\begin{tikzpicture}[font=\small]\foreach \n/\h [count=\i from 0] in {A/.75,B/0,C/1.5}{\fill[sky!70] (\i*1.7,0) rectangle ++(1,\h);\draw[navy,thick] (\i*1.7,1.55)--(\i*1.7,0)--++(1,0)--++(0,1.55);\node[below] at (\i*1.7+.5,0) {\n};}\end{tikzpicture}}
+\exfig{How much water is in the jug?}{
+1{,}000\div 4=250 & 4 equal marks up to 1{,}000 mL\\
+3\times 250=750\text{ mL} & The water is at mark 3.}{\mqjug{1000}{250}{750}{mL}}
+\exfig{A bucket holds 2 L 350 mL. Write it in milliliters.}{
+2\times 1{,}000=2{,}000 & Change the liters first.\\
+2{,}000+350=2{,}350\text{ mL} & Add the extra milliliters.}{\barwhole{1.9/1{,}000/sky!60,1.9/1{,}000/sky!60,.9/350/sun!70}{2 L 350 mL}}
+
+\skill{Temperature}
+\exfig{Read the thermometer.}{
+10\div 5=2 & 5 spaces for each 10 degrees\\
+20+3\times 2=26 & 3 small marks above 20\\
+26\ensuremath{^\circ}\text{C} & A warm day}{\mqthermt{40}{26}}
+\exfig{It is 8\ensuremath{^\circ}C. The temperature falls 11 degrees. What is it now?}{
+8-11 & Falls means go down.\\
+=-3\ensuremath{^\circ}\text{C} & Below 0\ensuremath{^\circ}C water turns to ice.}{\mqnl[.37]{-4}{9}{8/sun,-3/sky}{8/-3/$-11$}}
+\ex{Water freezes at 0\ensuremath{^\circ}C and boils at 100\ensuremath{^\circ}C. Your body is about 37\ensuremath{^\circ}C. How much hotter is boiling water than your body?}{
+100-37=63\text{ degrees} & Hotter by how much? Take away.}
+
+\skill{Problems with measures}
+\ex{A mango is 300 g and a melon is 1.2 kg. Find the total mass in grams.}{
+1.2\text{ kg}=1{,}200\text{ g} & Use the same unit.\\
+1{,}200+300=1{,}500\text{ g} & Then add.}
+\ex{In a Lagos market a \emph{derica} is a tin used to measure rice. One derica of rice costs {\naira}900. Find the cost of 5, and the change from {\naira}5{,}000.}{
+5\times 900=4{,}500 & Cost of 5 tins\\
+5{,}000-4{,}500=500 & Change: {\naira}500}
+
+\sayit{Kilo means one thousand. 1 kilogram is one thousand grams.}
+\words{\emph{Liter} is spelled \emph{litre} in Nigeria, Britain and India. People often say \emph{weight} for mass. Market measures such as the cup, derica and mudu are not the same size everywhere.}
+\world{Chobe, Botswana}{elephant}{An elephant drinks 150 L of water in a day. How many 10 L buckets is that?}{$150\div 10=15$. The elephant drinks 15 buckets of water.}
+\helper{Let the child hold a 1 kg bag, then guess the mass of other things. Read the labels on food and bottles. Usual mistake: adding grams to kilograms before changing the unit.}
+
+\begin{practice}
+\pr{Read the scale.\par\vspace{3pt}\mqdial{1000}{100}{700}}{700 g}
+\pr{How much water?\par\vspace{3pt}\mqjug{500}{100}{300}{mL}}{300 mL}
+\pr{Which unit for a bus: g, kg or t?}{t}
+\pr{5 kg to g}{5{,}000 g}
+\pr{8{,}000 g to kg}{8 kg}
+\pr{3 L to mL}{3{,}000 mL}
+\pr{2{,}500 mL to L}{2.5 L}
+\pr{4 kg 60 g to g}{4{,}060 g}
+\pr{Which holds more: a 1.5 L bottle or a 1{,}250 mL bottle? By how much?}{1.5 L, by 250 mL}
+\pr{It is $-2$\ensuremath{^\circ}C. It gets 9 degrees warmer. What is the temperature?}{7\ensuremath{^\circ}C}
+\pr{A 2 L bottle fills cups of 200 mL. How many cups?}{10 cups}
+\pr{A mudu of beans costs {\naira}2{,}400. Find the cost of 3.}{{\naira}7{,}200}
+\pr{A box holds 12 tins. Each tin is 450 g. The empty box is 600 g. Find the total mass in kg.}{6 kg}
+\end{practice}

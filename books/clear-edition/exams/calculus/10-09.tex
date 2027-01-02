@@ -1,0 +1,61 @@
+\input{exams/calculus/tools}\topic{10.9}{The Lagrange Error Bound}
+
+\begin{definitions}
+\defn{Lagrange Error Bound}{If $\left|f^{(n+1)}(z)\right|\le M$ for all $z$ between $a$ and $x$, then $|f(x)-P_n(x)|\le\dfrac{M}{(n+1)!}|x-a|^{n+1}$.\Tall}{}
+\defn{$M$}{A number that the \textbf{next} derivative, number $n+1$, does not pass between $a$ and $x$}{}
+\end{definitions}
+
+\key{The bound looks like the next Taylor term, with $M$ in place of $f^{(n+1)}(a)$. For $\sin x$ and $\cos x$ use $M=1$.}
+
+\skill{Find $M$, then the bound}
+\exfig{$P_3(x)=x-\dfrac{x^3}6$ for $\sin x$. Give a bound for the error at $x=0.5$.\tall}{
+|f^{(4)}(z)|=|\sin z|\le1 & $n=3$, so the 4th derivative. $M=1$ \\
+\fr{1}{4!}(0.5)^4 &  \\
+\approx0.0026 & The true error is about 0.0003: smaller, as it must be.}{\gr[xtick={-3,-1,1,3},ytick={-1,1}]{-3.9}{4}{-1.9}{1.9}{\addplot{sin(x)};\addplot[orange]{x-x^3/6};\lab[orange]{2.3,-.7}{$P_3$}\lab{2.75,.95}{$\sin x$}}}
+\ex{$P_2$ for $e^x$ at 0 is used at $x=0.4$. You know $e^{0.4}<2$. Give an error bound.}{
+f'''(z)=e^z\le e^{0.4}<2 & $e^z$ is increasing: its greatest value is at the right end. \\
+\fr2{3!}(0.4)^3\approx0.0213 & }
+\ex{$P_1$ for $\sqrt x$ at 9 is used for $\sqrt{10}$. Give an error bound.}{
+f''(z)=-\fr14z^{-3/2} & Between 9 and 10, $|f''|$ is greatest at $z=9$. \\
+M=\fr14\cdot\fr1{27}=\fr1{108} &  \\
+\fr{1/108}{2!}\cdot1^2=\fr1{216} & }
+
+\skill{With a given bound}
+\ex{$\left|f^{(4)}(x)\right|\le12$ for $0\le x\le1$ and $P_3$ is at 0. Show that $|f(0.5)-P_3(0.5)|<0.04$.\tall}{
+\fr{12}{4!}(0.5)^4=\fr1{32} &  \\
+=0.03125<0.04 & }
+\ex{How large must $n$ be so that the bound for $\cos1$ with $P_n$ at 0 is less than 0.001?}{
+\fr1{(n+1)!}\cdot1^{n+1}<\fr1{1000} & $M=1$ \\
+(n+1)!>1000:\ n+1=7 & $6!=720$, $7!=5040$ \\
+n=6 & }
+\ex{(Exam style) $f(2)=5$, $f'(2)=-1$, $|f''(x)|\le3$ for all $x$. Can $f(2.1)$ be 4.95?}{
+P_1(2.1)=5-0.1=4.9 &  \\
+|f(2.1)-4.9|\le\fr32(0.1)^2=0.015 &  \\
+4.885\le f(2.1)\le4.915:\ \text{no} & }
+\say{Write what $M$ is and why: ``$|f^{(4)}(z)|=|\sin z|\le1$ for all $z$, so the error is at most $\frac{(0.5)^4}{4!}$.'' Use $\le$, not $=$.}
+\world{A pocket calculator}{mobile-phone}{A program uses $\sin x\approx x$ for $|x|\le0.1$. How large can the error be?}{$P_1=P_2=x$, so take $n=2$: error $\le\dfrac{(0.1)^3}{3!}\approx0.00017$.}
+\storynote{Joseph-Louis Lagrange gave a form of the error of a Taylor polynomial in his book of 1797. He wanted to build all of calculus on such series.}{Space missions need such bounds: a small error in an angle is a large error far away.}
+
+\begin{practice}
+\pr{$P_4$ for $\cos x$ at 0 is used at $x=1$. Give a bound with $M=1$.}{$\frac{1}{120}$}
+\pr{$P_2$ for $\sin x$ at 0 is used at $x=0.3$. Give a bound with $M=1$.}{$0.0045$}
+\pr{$|f'''(x)|\le6$ and $P_2$ is at 1. Give a bound for the error at $x=1.2$.}{$0.008$}
+\pr{$|f^{(5)}(x)|\le40$ and $P_4$ is at 0. Give a bound for the error at $x=1$.}{$\frac{1}{3}$}
+\pr{$|f''(x)|\le4$ and $P_1$ is at 3. Give a bound for the error at $x=2.5$.}{$\frac{1}{2}$}
+\pr{$P_3$ for $e^x$ at 0 is used at $x=1$. Use $e<3$. Give a bound.}{$\frac{1}{8}$}
+\pr{$P_2$ for $\ln x$ at 1 is used at $x=1.5$. Find the greatest $|f\,'''(z)|$ for $1\le z\le1.5$.}{$2$}
+\pr{\nofigure Use Problem 7 to give the error bound at $x=1.5$.}{$\frac{1}{24}$}
+\pr{$P_n$ for $\sin x$ at 0 is used at $x=1$. Which least $n$ makes the bound $\frac{1}{(n+1)!}$ less than 0.01?}{$4$}
+\pr{$f(0)=1$, $f'(0)=2$, $|f''(x)|\le10$. Between which numbers is $f(0.1)$?}{$1.15\text{ and }1.25$}
+\pr{$|f^{(n)}(x)|\le1$ for all $n$ and $x$. How large can the error of $P_5$ at 0 be for $x=2$?}{$\frac{4}{45}$}
+\pr{$P_1$ for $\sqrt x$ at 4 is used for $\sqrt5$. Give a bound.}{$\frac{1}{64}$}
+\pr{For $e^{-x}$ at 0 and $x>0$, which $M$ can you use for every derivative?}{$1$}
+\pr{For the error of $P_3$ you need a bound for the derivative number \opts{$2$}{$6$}{$4$}{$3$}}{C}
+\pr{$|f^{(4)}(x)|\le24$. The error of $P_3$ at 0 for $x=0.1$ is at most \opts{$0.024$}{$0.0024$}{$0.001$}{$0.0001$}}{D}
+\pr{$f'''(z)$ is increasing and positive on $[0,2]$. For $P_2$ at 0 and $x=2$ take $M=$ \opts{$f'''(2)$}{$f''(2)$}{$f'''(1)$}{$f'''(0)$}}{A}
+\pr{The Lagrange bound for $P_2$ of $\cos x$ at 0 and $x=0.6$, with $M=1$, is \opts{$0.216$}{$0.036$}{$0.0054$}{$0.18$}}{B}
+\pr{The bound says $|f(1)-P_4(1)|\le0.002$ and $P_4(1)=3$. Then $f(1)$ \opts{is 3}{is 3.002}{is greater than 3}{is between 2.998 and 3.002}}{D}
+\pr{$M=5$ and $n=1$. The bound at $x=a+h$ is \opts{$5h$}{$\dfrac52h^2$}{$5h^2$}{$\dfrac56h^3$}}{B}
+\pr{If you take a larger $n$ for $\sin2$ with $P_n$ at 0, the bound $\dfrac{2^{n+1}}{(n+1)!}$\tall{} \opts{grows without end}{stays the same}{goes to 0}{goes to 2}}{C}
+\pr{$f$ is a polynomial of degree 3. The error of its $P_3$ at any $a$ is \opts{$0$}{at most $f(a)$}{at most $\dfrac{1}{4!}$}{not known}}{A}
+\end{practice}

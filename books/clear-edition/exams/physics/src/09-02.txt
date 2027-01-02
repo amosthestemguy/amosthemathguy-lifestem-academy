@@ -1,0 +1,96 @@
+T 9.2 | The Ideal Gas Law
+D Mole (mol) | $6.02\times10^{23}$ molecules. This number is $N_A$.
+D Ideal gas law | $PV=nRT$: it joins the pressure, volume, amount and temperature of a gas.
+D Gas constant ($R$) | $8.31$ J/(mol$\cdot$K).
+D Closed amount | No gas enters or leaves, so $n$ stays the same.
+KEY $$PV=nRT=Nk_BT\qquad\qquad\dfrac{P_1V_1}{T_1}=\dfrac{P_2V_2}{T_2}$$ $n$ is the number of moles and $N$ is the number of molecules. Use Pa, m$^3$ and \emph{kelvins}. The second form is for a closed amount of gas.
+S One state
+E Find the volume of 1.0 mole of gas at $1.0\times10^5$ [Pa] and 273 [K].
+ k n=1.0 [mol],\ P=1.0\times10^5 [Pa],\ T=273 [K] | Check that $T$ is in kelvins.
+ l PV=nRT |
+ s V=\frac{nRT}{P} | Divide by $P$.
+ n V=\frac{(1.0)(8.31)(273)}{1.0\times10^5}=0.023 [m^3] | 23 liters
+ c "A box with 28 cm sides | About the size of a large backpack
+= 8.31*273/1e5 = 0.023 ; (8.31*273/1e5)**(1/3)*100 = 28
+E A tank of 0.050 [m^3] holds 8.0 moles of oxygen at 300 [K]. Find the pressure.
+ l P=\frac{nRT}{V} |
+ n P=\frac{(8.0)(8.31)(300)}{0.050}=4.0\times10^5 [Pa] | About 4 atmospheres
+= 8*8.31*300/.05 = 4.0e5
+E How many molecules are in 1.0 [cm^3] of air at $1.0\times10^5$ [Pa] and 300 [K]?
+ l N=\frac{PV}{k_BT} | $1.0$ cm$^3=1.0\times10^{-6}$ m$^3$
+ n N=\frac{(1.0\times10^5)(1.0\times10^{-6})}{(1.38\times10^{-23})(300)}=2.4\times10^{19} |
+= .1/(kB*300) = 2.4e19
+S Two states
+E A gas has a volume of 0.030 [m^3] at $1.0\times10^5$ [Pa]. It is squeezed slowly to 0.010 [m^3] at the same temperature. Find the new pressure.
+ k T_1=T_2,\ n_1=n_2 | They cancel.
+ l P_1V_1=P_2V_2 | What is left of the law
+ s P_2=P_1\frac{V_1}{V_2} |
+ n P_2=(1.0\times10^5)(3.0)=3.0\times10^5 [Pa] |
+ c "$\frac13$ of the space, 3 times the pressure | The molecules hit the walls 3 times as often.
+ P \begin{tikzpicture}[scale=.75]\foreach\x/\h in{0/2.1,2.4/.7}{\draw[thick,navy](\x,2.7)--(\x,0)--(\x+1.3,0)--(\x+1.3,2.7);\draw[bk](\x,\h)rectangle(\x+1.3,\h+.16);\draw[navy](\x+.65,\h+.16)--(\x+.65,\h+.7);}\foreach\x/\y in{.3/.4,.9/.9,.4/1.4,1/1.8,.7/.3,.25/1.9}\fill[orange](\x,\y)circle(.06);\foreach\x/\y in{2.6/.2,2.9/.5,3.2/.2,3.4/.5,2.65/.55,3.1/.35}\fill[orange](\x,\y)circle(.06);\end{tikzpicture}
+= 3 = 3.0
+E A closed can at 27 [°C] and $1.0\times10^5$ [Pa] is thrown into a fire and warms to 627 [°C]. Find the pressure.
+ k T_1=300 [K],\ T_2=900 [K],\ V_1=V_2 | Change to kelvins. This is the most common mistake.
+ l \frac{P_1}{T_1}=\frac{P_2}{T_2} |
+ n P_2=(1.0\times10^5)\frac{900}{300}=3.0\times10^5 [Pa] | It can burst. Never do this.
+= 900/300 = 3.0
+E An air bubble of 2.0 [cm^3] leaves the bottom of a lake, where $P=3.0\times10^5$ [Pa] and $T=280$ [K]. At the surface $P=1.0\times10^5$ [Pa] and $T=294$ [K]. Find its volume there.
+ l V_2=V_1\cdot\frac{P_1}{P_2}\cdot\frac{T_2}{T_1} | One step for pressure, one for temperature
+ n V_2=(2.0)(3.0)(1.05)=6.3 [cm^3] | Units of volume may stay cm$^3$ in a ratio.
+= 2*3*294/280 = 6.3 ; 294/280 = 1.05
+S Graphs and experiments
+E The graph shows $V$ against $T$ for a gas at constant pressure. What does the slope mean? Where does the line go when it is made longer?
+ l V=\left(\frac{nR}{P}\right)T | Slope $=\frac{nR}{P}$
+ t To $V=0$ at $T=0$ K | Real gases become liquid before that. Still, this is how absolute zero was found.
+ t A higher pressure gives a less steep line. | $P$ is on the bottom of the slope.
+ P \mg[height=4cm,xmin=0,xmax=450,ymin=0,ymax=.042,xtick={0,100,200,300,400},ytick={0,.01,.02,.03,.04},yticklabels={0,0.01,0.02,0.03,0.04},scaled y ticks=false]{temperature (K)}{volume (m$^3$)}{\pl{(200,.0166)(420,.0349)}\pl[dashed]{(0,0)(200,.0166)}}
+E For the same gas the line passes through (300 [K], 0.025 [m^3]). The pressure is $1.0\times10^5$ [Pa]. Find $n$.
+ n \text{slope}=\frac{0.025}{300}=8.3\times10^{-5} [m^3/K] | The line goes through the origin.
+ s n=\frac{P(\text{slope})}{R}=\frac{(1.0\times10^5)(8.3\times10^{-5})}{8.31}=1.0 [mol] |
+= .025/300 = 8.3e-5 ; 8.3/8.31 = 1.0
+E Students squeeze air in a closed syringe at a constant temperature and measure $P$ and $V$. What should they plot to get a straight line?
+ l P=nRT\cdot\frac1V |
+ t Plot $P$ against $\frac1V$. | $P$ against $V$ is a curve.
+ t The slope is $nRT$. | From it they can find $n$.
+E (Exam style) The volume and the kelvin temperature of a closed gas both double. What happens to the pressure and to the mean kinetic energy of a molecule?
+ t The pressure stays the same. | $P=\frac{nRT}{V}$: both parts double.
+ t The mean kinetic energy doubles. | It depends only on $T$.
+W Cappadocia, Turkey | sun | A hot-air balloon has a volume of 2800 m$^3$. It is open at the bottom, so its pressure stays at $1.0\times10^5$ Pa. The air warms from 290 K to 370 K. How many moles leave? | $n_1=\frac{PV}{RT_1}=1.16\times10^5$ mol. $n_2=\frac{PV}{RT_2}=9.11\times10^4$ mol. About $2.5\times10^4$ mol leave.
+= 2.8e8/(8.31*290) = 1.16e5 ; 2.8e8/(8.31*370) = 9.11e4 ; 2.8e8/8.31*(1/290-1/370) = 2.5e4
+H In 1662 Robert Boyle, born in Ireland, showed that $PV$ stays the same for air at one temperature. | Divers use the same law: a diver must breathe out on the way up, because the air in the lungs grows.
+Q Find the pressure of 2.0 mol in 0.040 m$^3$ at 300 K. | $1.2\times10^5$ Pa
+= 2*8.31*300/.04 = 1.2e5
+Q Find $n$ for a gas with $P=2.0\times10^5$ Pa, $V=0.050$ m$^3$, $T=400$ K. | 3.0 mol
+= 1e4/(8.31*400) = 3.0
+Q Find $T$ for 0.50 mol in 0.010 m$^3$ at $1.5\times10^5$ Pa. | 361 K
+= 1500/(.5*8.31) = 361
+Q How many molecules are in 3.0 mol? | $1.8\times10^{24}$
+= 3*NA = 1.8e24
+Q A gas at $1.2\times10^5$ Pa and 0.60 m$^3$ grows to 0.90 m$^3$ at the same $T$. Find $P$. | $8.0\times10^4$ Pa
+= 1.2e5*.6/.9 = 8.0e4
+Q A gas of 4.0 liters at 200 K is heated to 500 K at constant pressure. Find $V$. | 10 liters
+= 4*2.5 = 10
+Q A tire at 17 $^\circ$C has an absolute pressure of $2.9\times10^5$ Pa. It warms to 47 $^\circ$C with the same volume. Find $P$. | $3.2\times10^5$ Pa
+= 2.9e5*320/290 = 3.2e5
+Q $P$ is doubled and $T$ is tripled for a closed gas. How does $V$ change? | 1.5 times as large
+= 3/2 = 1.5
+Q A gas at $1.0\times10^5$ Pa, 0.020 m$^3$ and 300 K goes to $4.0\times10^5$ Pa and 0.010 m$^3$. Find $T$. | 600 K
+= 300*4*.5 = 600
+Q Half of the gas leaves a tank at a constant temperature. What happens to $P$? | It becomes half as large.
+= .5 = #0.5
+Q The slope of a $P$-$\frac1V$ graph is 2490 J. $T=300$ K. Find $n$. | 1.0 mol
+= 2490/(8.31*300) = 1.0
+Q A diver breathes in 5.0 liters of air at $2.0\times10^5$ Pa. Find its volume at $1.0\times10^5$ Pa. | 10 liters
+= 5*2 = 10
+Q Why does a bag of chips puff up in an airplane? | The pressure in the cabin is lower than on the ground, so the gas in the bag takes more space.
+Q When does a gas \emph{not} act like an ideal gas? | At very high pressure or very low temperature, when the molecules are close together.
+M A gas at constant volume is heated from 27 $^\circ$C to 54 $^\circ$C. Its pressure becomes | 1.09 times as large | 2 times as large | 27 times as large | the same | $\frac{327}{300}$
+= 327/300 = 1.09
+M The volume of a closed gas becomes $\frac14$ as large at constant temperature. The pressure becomes | 4 times as large | $\frac14$ as large | 2 times as large | 16 times as large |
+M Which graph is a straight line through the origin for a closed gas at constant temperature? | $P$ against $\frac1V$ | $P$ against $V$ | $PV$ against $P$ | $\frac1P$ against $\frac1V$ |
+M Two equal boxes at one temperature hold 1 mol of helium and 1 mol of oxygen. The pressures are | equal | greater for oxygen | greater for helium | zero for helium |
+M At constant pressure a gas goes from 300 K to 150 K. Its volume becomes | half as large | 2 times as large | the same | one fourth as large |
+M A tank has 6 mol of gas at 300 K. At the same pressure and volume at 450 K a tank holds | 4 mol | 9 mol | 6 mol | 3 mol | $nT$ stays the same.
+= 1800/450 = 4
+M In $PV=nRT$ the temperature must be in | kelvins | degrees Celsius | degrees Fahrenheit | any unit |
+M A closed gas has its pressure and its volume both doubled. Its kelvin temperature is | 4 times as large | 2 times as large | the same | 8 times as large |

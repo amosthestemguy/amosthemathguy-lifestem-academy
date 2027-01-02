@@ -1,0 +1,86 @@
+\input{exams/chemistry/macros}
+\topic{2.1}{Types of Bonds and Bond Energy}
+
+\begin{definitions}
+\defn{Ionic bond}{The attraction between a cation and an anion.}{}
+\defn{Covalent bond}{A pair of electrons that two atoms share.}{}
+\defn{Metallic bond}{The attraction between metal cations and a ``sea'' of valence electrons that move freely.}{}
+\defn{Polar bond}{A covalent bond in which one atom pulls the electrons more. That end is slightly negative ($\delta-$). The other end is slightly positive ($\delta+$).}{}
+\defn{Bond length}{The distance between two nuclei where the energy is lowest.}{}
+\defn{Bond energy}{The energy needed to break one mole of a bond in the gas state.}{}
+\end{definitions}
+
+\key{Compare electronegativities (EN). A large difference: ionic. A smaller difference: polar covalent. No difference: nonpolar covalent. Metal with metal: metallic.}
+
+{\small\begin{center}\begin{tabular}{*{12}{c}}\toprule \ce{H}&\ce{Li}&\ce{Na}&\ce{K}&\ce{Mg}&\ce{Al}&\ce{C}&\ce{N}&\ce{O}&\ce{F}&\ce{S}&\ce{Cl}\\\midrule 2.2&1.0&0.9&0.8&1.3&1.6&2.6&3.0&3.4&4.0&2.6&3.2\\\bottomrule\end{tabular}\quad electronegativity\end{center}}
+
+\skill{Name the kind of bond}
+\exw{What kind of bond joins \ce{Na} and \ce{Cl}? \ce{H} and \ce{Cl}? \ce{Cl} and \ce{Cl}?}{
+\ce{NaCl}: $3.2-0.9=2.3$, ionic & Metal and nonmetal, with a large difference. Chlorine takes the electron.\\
+\ce{HCl}: $3.2-2.2=1.0$, polar covalent & Two nonmetals. They share, but not equally.\\
+\ce{Cl2}: $3.2-3.2=0$, nonpolar covalent & The same atoms share equally.}
+\exw{Mark the partial charges on the bond \ce{C-O}. Which end is negative?}{
+C 2.6, O 3.4 & Oxygen pulls harder.\\
+$\overset{\delta+}{\text{C}}-\overset{\delta-}{\text{O}}$ & The more electronegative atom is $\delta-$.}
+\exw{Put these bonds in order of increasing polarity: \ce{C-H}, \ce{O-H}, \ce{N-H}, \ce{F-H}.}{
+0.4,\ \ 1.2,\ \ 0.8,\ \ 1.8 & Subtract the electronegativity of H, 2.2.\\
+\ce{C-H} $<$ \ce{N-H} $<$ \ce{O-H} $<$ \ce{F-H} & A larger difference is a more polar bond.}
+
+\skill{Properties show the bond}
+\exw{Solid X melts at 801 degrees Celsius. It does not conduct as a solid. It conducts when melted. What holds it together?}{
+Ionic bonds & The ions cannot move in the solid. They can move in the liquid, and moving charges carry current.}
+\exw{Solid Y conducts as a solid and bends without breaking. What holds it together?}{
+Metallic bonds & Free electrons carry current. Layers of cations can slide, and the electron sea still holds them.}
+\exw{Solid Z melts at 80 degrees Celsius. It never conducts. What kind of particles does it have?}{
+Molecules & No ions and no free electrons. Covalent bonds are inside each molecule. Weak forces between molecules let it melt easily.}
+
+\skill{Energy and distance}
+\exwfig{The graph shows the energy of two hydrogen atoms as they come together. Read the bond length and the bond energy.}{
+Lowest point at 74 pm & This distance is the bond length.\\
+Depth: $-436$ kJ/mol & The energy falls by 436 when the bond forms.\\
+Bond energy: 436 kJ/mol & The same energy is needed to break it.\\
+Closer than 74 pm: energy rises & The two nuclei push each other apart.}{\begin{tikzpicture}\begin{axis}[width=5.9cm,height=5.4cm,axis lines=left,axis x line=middle,xmin=0,xmax=330,ymin=-520,ymax=330,xtick={74,200,300},ytick={-436,0,200},xlabel={distance (pm)},ylabel={kJ/mol},label style={font=\scriptsize},tick label style={font=\scriptsize},x tick label style={anchor=south west,yshift=1pt},xlabel style={at={(axis cs:330,-75)},anchor=north east}]\addplot[navy,thick,domain=36:320,samples=90]{436*((1-exp(-0.0194*(x-74)))^2-1)};\draw[orange,dashed] (axis cs:74,0)--(axis cs:74,-436)--(axis cs:0,-436);\addplot[only marks,mark=*,mark size=1.6pt,orange] coordinates{(74,-436)};\end{axis}\end{tikzpicture}}
+\exw{Bond lengths: \ce{F2} 142 pm, \ce{Cl2} 199 pm, \ce{Br2} 228 pm. Explain the trend.}{
+More shells down the group & Larger atoms cannot come so close.\\
+Longer bonds & }
+\exw{Compare \ce{C-C}, \ce{C=C} and \ce{C#C}.}{
+Length: 154, 134, 120 pm & More shared pairs pull the nuclei closer.\\
+Energy: 348, 614, 839 kJ/mol & Shorter bonds between the same atoms are stronger.}
+
+\skill{Strength of ionic bonds}
+\exw{Which has the stronger attraction between its ions, \ce{NaF} or \ce{MgO}?}{
+\ce{NaF}: charges $1+$ and $1-$ & Coulomb's law: $F\propto\frac{q_1q_2}{r^2}$\\
+\ce{MgO}: charges $2+$ and $2-$ & $2\times2=4$ times as large on top\\
+\ce{MgO} & It melts near 2850 degrees Celsius. \ce{NaF} melts near 1000.}
+\exw{(Exam style) Which has the larger lattice energy, \ce{NaCl} or \ce{KBr}?}{
+All charges are 1. So compare the sizes. & Lattice energy is the energy needed to separate one mole of the solid into gas ions.\\
+\ce{Na+} and \ce{Cl-} are smaller. & A shorter distance gives a stronger attraction.\\
+\ce{NaCl} & 787 kJ/mol against 671 kJ/mol}
+
+\world{Power lines in Brazil}{light-bulb}{Power lines are made of aluminum. Use the electron sea to give two reasons why a metal is a good choice.}{Free electrons move along the wire, so it conducts well. The cations can slide without breaking the bonding, so the metal can be pulled into wire.}
+\storynote{In 1916 Gilbert N. Lewis of the United States proposed that two atoms can share a pair of electrons. Linus Pauling later made the electronegativity scale and won the Nobel Prize in Chemistry in 1954.}{Material scientists choose the kind of bond they need: ceramics for heat, metals for wires, polymers for bags.}
+
+\begin{practice}
+\pr{What kind of bond is in \ce{KF}?}{ionic}
+\pr{What kind of bond is in \ce{N2}?}{nonpolar covalent}
+\pr{What kind of bond is between \ce{S} and \ce{O}?}{polar covalent}
+\pr{What kind of bond holds a copper pipe together?}{metallic}
+\pr{Which atom is $\delta-$ in the bond \ce{N-O}?}{\ce{O}}
+\pr{Which is more polar, \ce{C-F} or \ce{C-Cl}?}{\ce{C-F}}
+\pr{Which bond is shorter, \ce{N=N} or \ce{N#N}?}{\ce{N\bond{3}N}}
+\pr{Which bond is stronger, \ce{C-O} or \ce{C=O}?}{\ce{C=O}}
+\pr{Which bond is longer, \ce{H-Cl} or \ce{H-I}?}{\ce{H-I}}
+\pr{Which has the larger lattice energy, \ce{LiF} or \ce{CsI}?}{\ce{LiF}}
+\pr{Which has the higher melting point, \ce{CaO} or \ce{KCl}? Why?}{\ce{CaO}. Its ions have larger charges.}
+\pr{Is energy released or absorbed when a bond forms?}{released}
+\pr{Why does solid \ce{NaCl} not conduct electricity?}{Its ions cannot move.}
+\pr{Which bond is the most polar? \opts{\ce{H-Br}}{\ce{H-I}}{\ce{H-Cl}}{\ce{H-F}}}{D}
+\pr{Which compound is ionic? \opts{\ce{CCl4}}{\ce{HCl}}{\ce{CaCl2}}{\ce{SCl2}}}{C}
+\pr{On a graph of energy against distance, the bond length is the distance at \opts{the lowest energy}{the highest energy}{zero distance}{zero energy}}{A}
+\pr{Curve A has a deeper and closer minimum than curve B. Compared with B, bond A is \opts{weaker and longer}{stronger and shorter}{weaker and shorter}{stronger and longer}}{B}
+\pr{Which solid conducts when melted but not when solid? \opts{\ce{Cu}}{\ce{MgCl2}}{\ce{I2}}{sugar}}{B}
+\pr{Which molecule has the strongest bond? \opts{\ce{N2}}{\ce{O2}}{\ce{F2}}{\ce{H2}}}{A: a triple bond, 941 kJ/mol}
+\pr{Which list is in order of increasing lattice energy? \opts{\ce{NaF}, \ce{KBr}, \ce{MgO}}{\ce{MgO}, \ce{NaF}, \ce{KBr}}{\ce{KBr}, \ce{MgO}, \ce{NaF}}{\ce{KBr}, \ce{NaF}, \ce{MgO}}}{D: larger charges first, then smaller ions}
+\pr{A metal bends but an ionic crystal breaks. When layers of ions slide, \optsl{the ions become atoms}{the bonds become covalent}{ions of the same charge meet and repel}{electrons leave the crystal}}{C}
+\pr{When two atoms are much closer than the bond length, the energy rises because \optsl{the electrons disappear}{the bond becomes ionic}{the atoms gain protons}{the nuclei repel each other}}{D}
+\end{practice}

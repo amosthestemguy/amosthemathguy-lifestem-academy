@@ -1,0 +1,100 @@
+\input{exams/physicsc/pc}
+\topic{11.4}{Series and Parallel Circuits}
+
+\begin{definitions}
+\defn{In series}{One after the other with no branch between them: the \emph{current} is the same.}{}
+\defn{In parallel}{Joined at both ends to the same two points: the \emph{voltage} is the same.}{}
+\defn{Equivalent resistance}{$R\inb{eq}$, the one resistor that would draw the same total current.}{}
+\end{definitions}
+
+\key{Resistors: series $R\inb{eq}=R_1+R_2+\cdots$; parallel $\dfrac{1}{R\inb{eq}}=\dfrac1{R_1}+\dfrac1{R_2}+\cdots$. Capacitors are the other way around: parallel $C\inb{eq}=C_1+C_2$; series $\dfrac1{C\inb{eq}}=\dfrac1{C_1}+\dfrac1{C_2}$.}
+
+\skill{Resistors}
+\fx{Resistors of 20~$\Omega$ and 40~$\Omega$ are in series on 12~V. Find the current and each voltage.}{
+R\inb{eq}=R_1+R_2=60\un\oh & \dr One path. \lw Same current\\
+I=\frac{12}{60}=0.20\un{A} & \nm\\
+V_1=IR_1=4.0\un{V} & \\
+V_2=IR_2=8.0\un{V} & The larger $R$ takes the larger part.\\
+4.0+8.0=12 & \ck}{\begin{circuitikz}[scale=.78,transform shape]\draw(0,0)to[battery1,invert,l=12 V](0,2.6)to[R,l=20 $\Omega$](2.8,2.6)to[R,l=40 $\Omega$](2.8,0)to[short](0,0);\end{circuitikz}}
+%! 60 ~ 60; 0.20 ~ .2; 4.0 ~ 4; 8.0 ~ 8
+\fx{The same resistors are in parallel on 12~V. Find each current and $R\inb{eq}$.}{
+I_1=\frac{12}{20}=0.60\un{A} & \dr Two paths. \lw Same voltage\\
+I_2=\frac{12}{40}=0.30\un{A} & \nm\\
+I=I_1+I_2=0.90\un{A} & Charge is conserved.\\
+R\inb{eq}=\frac{12}{0.90}=13\un\oh & \\
+\frac{R_1R_2}{R_1+R_2}=13\un\oh & \ck Less than the smaller resistor}{\begin{circuitikz}[scale=.78,transform shape]\draw(0,0)to[battery1,invert,l=12 V](0,2.4)to[short](2.1,2.4)to[R,l_=20 $\Omega$](2.1,0)to[short](0,0);\draw(2.1,2.4)to[short](3.6,2.4)to[R,l=40 $\Omega$](3.6,0)to[short](2.1,0);\end{circuitikz}}
+%! 0.60 ~ .6; 0.30 ~ .3; 0.90 ~ .9; 13 ~~ 12/.9; 13 ~~ 800/60
+\fx{Find $R\inb{eq}$ and the current in every resistor.}{
+6\parallel3:\ \frac{6\cdot3}{6+3}=2.0\un\oh & \dr Work from the inside to the outside.\\
+R\inb{eq}=4.0+2.0=6.0\un\oh & \\
+I=\frac{18}{6.0}=3.0\un{A} & All of it goes through 4.0~$\Omega$.\\
+V\inb{pair}=18-12=6.0\un{V} & Then go back outward.\\
+I_6=1.0\un{A},\ I_3=2.0\un{A} & \ck $1.0+2.0=3.0$}{\begin{circuitikz}[scale=.78,transform shape]\draw(0,0)to[battery1,invert,l=18 V](0,2.4)to[R,l=4.0 $\Omega$](2.2,2.4)to[R,l_=6.0 $\Omega$](2.2,0)to[short](0,0);\draw(2.2,2.4)to[short](3.7,2.4)to[R,l=3.0 $\Omega$](3.7,0)to[short](2.2,0);\end{circuitikz}}
+%! 2.0 ~ 2; 6.0 ~ 6; 3.0 ~ 3; 6.0 ~ 6; 1.0 ~ 1; 2.0 ~ 2
+\ex{Find the power in the 4.0~$\Omega$, 6.0~$\Omega$ and 3.0~$\Omega$ resistors. Check the sum.}{
+36\un{W},\ 6.0\un{W},\ 12\un{W} & $P=I^2R$\\
+\text{battery: }18(3.0)=54\un{W} & \ck Energy is conserved.}
+%! 36 ~ 36; 6.0 ~ 6; 12 ~ 12; 54 ~ 54
+
+\skill{Lamps and switches}
+\fx{Three equal lamps: $A$ is in series with the pair $B$ and $C$. Rank the brightness. Then $C$ is taken out. What happens to $A$ and $B$?}{
+I_A=2I_B=2I_C & Current splits equally.\\
+P_A=4P_B & \lw $P=I^2R$: $A>B=C$\\
+R\inb{eq}:\ 1.5R\to2R & Without $C$, one path less\\
+I_A\ \text{falls} & $A$ is less bright.\\
+I_B:\ \frac{V}{3R}\to\frac{V}{2R} & \ck $B$ is brighter, as bright as $A$ now.}{\begin{circuitikz}[scale=.78,transform shape]\draw(0,0)to[battery1,invert,l=$V$](0,2.4)to[lamp,l=$A$](2,2.4)to[lamp,l_=$B$](2,0)to[short](0,0);\draw(2,2.4)to[short](3.6,2.4)to[lamp,l=$C$](3.6,0)to[short](2,0);\end{circuitikz}}
+\ex{A wire without resistance is put across lamp $B$ in that circuit. What happens?}{
+R\inb{pair}=0 & All current takes the wire.\\
+B,C\text{ go dark} & $V=0$ across them\\
+A\text{ is brighter: }I=\frac VR & }
+
+\skill{Capacitors}
+\fx{A 3.0~$\mu$F and a 6.0~$\mu$F capacitor are in series on 12~V. Find each charge and each voltage.}{
+\frac1C=\frac13+\frac16 & \dr The middle part is alone: its net charge is 0. \lw So both have the same $Q$.\\
+C\inb{eq}=2.0\un{\mu F} & \nm Less than the smaller\\
+Q=C\inb{eq}V=24\un{\mu C} & On \emph{each} capacitor\\
+V_3=8.0\un{V},\ V_6=4.0\un{V} & $V=\frac QC$. \ck Sum 12 V}{\begin{circuitikz}[scale=.78,transform shape]\draw(0,0)to[battery1,invert,l=12 V](0,2.6)to[C,l=3.0 $\mu$F](2.8,2.6)to[C,l=6.0 $\mu$F](2.8,0)to[short](0,0);\end{circuitikz}}
+%! 2.0 ~ 2; 24 ~ 24; 8.0 ~ 8; 4.0 ~ 4
+\fx{A 4.0~$\mu$F capacitor at 100~V is taken off its battery and joined to an empty 6.0~$\mu$F one. Find the voltage and the energy lost.}{
+Q=400\un{\mu C} & \lw Charge stays the same.\\
+V=\frac{Q}{C_1+C_2}=40\un{V} & They have the same voltage now.\\
+U_1=\tfrac12(4.0)(100)^2=20\un{mJ} & \\
+U_2=\tfrac12(10)(40)^2=8.0\un{mJ} & \\
+\text{lost: }12\un{mJ} & Heat in the wires}{\begin{circuitikz}[scale=.78,transform shape]\draw(0,0)to[C,l=4.0 $\mu$F](0,2.2)to[nos](2.6,2.2)to[C,l=6.0 $\mu$F](2.6,0)to[short](0,0);\end{circuitikz}}
+%! 400 ~ 400; 40 ~ 40; 20 ~ 20; 8.0 ~ 8; 12 ~ 12
+
+\skill{Many resistors}
+\ex{Twelve equal resistors $R$ are in parallel. Find $R\inb{eq}$. Then for $n$ of them.}{
+\frac{1}{R\inb{eq}}=\frac{12}{R}\quad\Rightarrow\quad\frac{R}{12} & \\
+R\inb{eq}=\frac Rn & More paths, less resistance}
+\wx{(Exam style) A student puts $n$ equal lamps in parallel on a battery and measures the total current $I$. What graph should be straight? Why does it bend for many lamps?}{
+$I=\frac{nV}{R}$: plot $I$ against $n$. & Slope $\frac VR$\\
+With a real battery the voltage falls. & Inner resistance: Lesson 4.5}
+
+\world{A house in Canada}{house}{A 120~V circuit has a fuse for 15~A. An iron takes 1200~W and a toaster 900~W. May both be on? The sockets are in parallel.}{$\frac{1200}{120}+\frac{900}{120}=10+7.5=17.5$ A. No, the fuse opens the circuit.}
+%! 17.5 ~ 17.5
+\storynote{In the early 1880s Thomas Edison's company put lamps in parallel. Each lamp could be turned on and off without changing the others.}{In homes all sockets are in parallel, so each thing gets the full voltage.}
+
+\begin{practice}
+\pr{Find $R\inb{eq}$ of 10, 15 and 25~$\Omega$ in series.}{50~$\Omega$}
+\pr{Find $R\inb{eq}$ of 12~$\Omega$ and 6.0~$\Omega$ in parallel.}{4.0~$\Omega$}
+\pr{Three resistors of 30~$\Omega$ are in parallel on 5.0~V. Find the total current.}{0.50~A}
+\pr{Resistors of 100~$\Omega$ and 400~$\Omega$ are in series on 10~V. Find the voltage on 400~$\Omega$.}{8.0~V}
+\pr{A total of 6.0~A splits between 2.0~$\Omega$ and 4.0~$\Omega$ in parallel. Find the current in 2.0~$\Omega$.}{4.0~A}
+\pr{Find $R\inb{eq}$: 5.0~$\Omega$ in series with 20~$\Omega\parallel$ 20~$\Omega$.}{15~$\Omega$}
+\pr{Find $C\inb{eq}$ of 2.0, 3.0 and 5.0~$\mu$F in parallel.}{10 $\mu$F}
+\pr{Find $C\inb{eq}$ of two 8.0~$\mu$F capacitors in series.}{4.0 $\mu$F}
+\pr{2.0~$\mu$F and 8.0~$\mu$F are in series on 50~V. Find the charge on each.}{80 $\mu$C}
+\pr{A capacitor $C$ at voltage $V$ is joined to an empty capacitor $C$. What part of the energy is left?}{$\frac12$}
+\pr{How can you make 15~$\Omega$ from three 10~$\Omega$ resistors?}{two in parallel, in series with the third}
+%! 50 ~ 50; 4.0 ~ 4; 0.50 ~ .5; 8.0 ~ 8; 4.0 ~ 4; 15 ~ 15; 10 ~ 10; 4.0 ~ 4; 80 ~ 80
+\pr{In series, resistors always have the same \opts{resistance}{voltage}{power}{current}}{D}
+\pr{One more resistor is added in parallel to a circuit on an ideal battery. The total current \opts{stays the same}{grows}{becomes 0}{falls}}{B}
+\pr{Capacitors in series have the same \opts{voltage}{energy}{charge}{capacitance}}{C}
+\pr{Two equal lamps in series are joined to $V$. Then they are joined in parallel to $V$. The total power is now \opts{4 times as great}{half as great}{the same}{2 times as great}}{A. $\frac{V^2}{2R}$ and $\frac{2V^2}{R}$.}
+\pr{Resistors $R$ and $2R$ are in parallel. The power in $R$, compared with $2R$, is \opts{4 times as great}{2 times as great}{half as great}{the same}}{B}
+\pr{Resistors $R$ and $2R$ are in series. The power in $R$, compared with $2R$, is \opts{half as great}{2 times as great}{$\frac14$ as great}{the same}}{A}
+\pr{A 1~$\Omega$ and a 1000~$\Omega$ resistor are in parallel. $R\inb{eq}$ is \opts{1001~$\Omega$}{about 500~$\Omega$}{a little less than 1~$\Omega$}{a little more than 1~$\Omega$}}{C}
+\pr{Find $R\inb{eq}$ between the ends. \qp{\begin{circuitikz}[scale=.62,transform shape]\draw(0,0)to[R,l=$R$,o-](2,0)to[short](2,.8)to[R,l=$R$](4,.8)to[short](4,0)to[short,-o](4.6,0);\draw(2,0)to[short](2,-.8)to[R,l_=$R$](4,-.8)to[short](4,0);\end{circuitikz}} \opts{$\frac23R$}{$\frac52R$}{$3R$}{$\frac32R$}}{D}
+\pr{A switch in parallel with a lamp is closed. The lamp \opts{becomes brighter}{stays the same}{flashes on and off}{goes dark}}{D}
+\end{practice}

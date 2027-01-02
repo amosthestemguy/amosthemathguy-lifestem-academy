@@ -1,0 +1,107 @@
+\topic{1.14}{Squares, Cubes and Their Roots}
+
+\begin{definitions}
+\defn{Square}{A square number is ``equal multiplied by equal.'' \; $7^2=7\times 7=49$. Say ``7 squared.''}{Euclid, \emph{Elements}, Book VII, Def.~18}
+\defn{Cube}{A cube is ``equal multiplied by equal and again by equal.'' \; $4^3=4\times 4\times 4=64$. Say ``4 cubed.''}{Euclid, \emph{Elements}, Book VII, Def.~19}
+\defn{Square root ($\sqrt{\phantom{x}}$)}{It undoes the square. \; $\sqrt{49}=7$ because $7\times 7=49$.}{}
+\defn{Cube root ($\sqrt[3]{\phantom{x}}$)}{It undoes the cube. \; $\sqrt[3]{64}=4$ because $4\times 4\times 4=64$.}{}
+\end{definitions}
+
+\key{To find a root, ask: what number was multiplied by itself? Always check by multiplying. $\sqrt{64}$ is 8, \textbf{not} 32.}
+\words{perfect square = square number; perfect cube = cube number.}
+
+\begin{center}\begin{tikzpicture}[scale=.3]
+\foreach \n/\x in {1/0,2/2.6,3/6.2,4/10.8,5/16.4}{\fill[navy!15] (\x,0) rectangle ++(\n,\n);\foreach \i in {0,...,\n}{\draw[navy] (\x+\i,0)--++(0,\n) (\x,\i)--++(\n,0);}
+\node[below,font=\small] at (\x+\n/2,-.1){\pgfmathtruncatemacro{\q}{\n*\n}\q};}
+\end{tikzpicture}\hspace{1.2cm}\begin{tikzpicture}[scale=.36]
+\foreach \n/\x in {1/0,2/3,3/7.2}{\begin{scope}[shift={(\x,0)}]
+\fill[orange!22] (0,0) rectangle (\n,\n);\fill[orange!10] (0,\n)--++(.45*\n,.45*\n)--++(\n,0)--(\n,\n)--cycle;\fill[orange!42] (\n,0)--++(.45*\n,.45*\n)--++(0,\n)--(\n,\n)--cycle;
+\foreach \i in {0,...,\n}{\draw (\i,0)--(\i,\n)--++(.45*\n,.45*\n) (0,\i)--(\n,\i)--++(.45*\n,.45*\n);\draw (.45*\i,\n+.45*\i)--++(\n,0) (\n+.45*\i,.45*\i)--++(0,\n);}
+\node[below,font=\small] at (\n/2,-.1){\pgfmathtruncatemacro{\q}{\n*\n*\n}\q};\end{scope}}
+\end{tikzpicture}\end{center}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{4.6pt}\begin{tabular}{|c|*{12}{c|}}\hline
+\rowcolor{tint}$n$&1&2&3&4&5&6&7&8&9&10&11&12\\\hline
+$n^2$&1&4&9&16&25&36&49&64&81&100&121&144\\\hline
+$n^3$&1&8&27&64&125&216&343&512&729&1,000&1,331&1,728\\\hline
+\end{tabular}\end{center}
+
+\skill{Squares and cubes}
+\ex{Find $13^2$.}{
+13\times 13=169 & 13 times itself, not $13\times 2$}
+\ex{Find $5^3$.}{
+5\times 5=25 & Multiply two of them.\\
+25\times 5=125 & Multiply by the third.}
+
+\skill{Square roots}
+\ex{Find $\sqrt{144}$.}{
+12\times 12=144 & What times itself is 144?\\
+\sqrt{144}=12 & 12 is the square root.}
+\ex{Find $\sqrt{324}$ with prime factors.}{
+324=2\times 2\times 3\times 3\times 3\times 3 & Write it as a product of primes.\\
+=(2\times 3\times 3)\times(2\times 3\times 3) & Make two equal groups.\\
+\sqrt{324}=2\times 3\times 3=18 & The root is one group.\\
+18\times 18=324 & Check.}
+\ex{Find $\sqrt{1{,}764}$ with prime factors.}{
+1{,}764=2^2\times 3^2\times 7^2 & Use exponents.\\
+\sqrt{1{,}764}=2\times 3\times 7=42 & Halve every exponent.}
+\ex{A square field has an area of $196\text{ m}^2$. Find its side and the length of its fence.}{
+14\times 14=196,\text{ so }\sqrt{196}=14 & The side is 14 m.\\
+4\times 14=56 & 4 equal sides: 56 m of fence}
+
+\skill{Cube roots}
+\ex{Find $\sqrt[3]{216}$.}{
+6\times 6\times 6=216 & What number, used three times?\\
+\sqrt[3]{216}=6 & 6 is the cube root.}
+\ex{Which of these are squares, which are cubes, and which are prime: \; 8, 13, 25, 64?}{
+25=5^2,\quad 8=2^3 & 25 is a square. 8 is a cube.\\
+64=8^2=4^3 & 64 is both.\\
+13 & 13 is prime.}
+
+\skill{Finding the unknown}
+\ex{A length is $x$ and $x^2=49$. Find $x$.}{
+x=\sqrt{49}=7 & The root undoes the square.}
+\ex{Solve: \; $x^3=125$}{
+x=\sqrt[3]{125}=5 & The cube root undoes the cube.}
+
+\skill{Fractions and decimals}
+\ex{Find $\left(\frac{3}{4}\right)^2$ and $\sqrt{\frac{16}{81}}$.}{
+\rule{0pt}{20pt}\left(\dfrac34\right)^2=\dfrac{3\times 3}{4\times 4}=\dfrac{9}{16} & Square the top and the bottom.\\
+\rule{0pt}{20pt}\sqrt{\dfrac{16}{81}}=\dfrac{\sqrt{16}}{\sqrt{81}}=\dfrac49 & Root of the top over root of the bottom}
+\ex{Find $\sqrt{2\frac14}$.}{
+\rule{0pt}{20pt}2\tfrac14=\dfrac94 & Make one fraction: 2 wholes are 8 quarters.\\
+\rule{0pt}{20pt}\sqrt{\dfrac94}=\dfrac32=1\tfrac12 & $3\times 3=9$ and $2\times 2=4$}
+\ex{Find $0.3^2$ and $\sqrt{0.49}$.}{
+0.3\times 0.3=0.09 & $3\times 3=9$. Two decimal places.\\
+\rule{0pt}{20pt}\sqrt{0.49}=\sqrt{\dfrac{49}{100}}=\dfrac{7}{10}=0.7 & Write the decimal over 100 first.}
+
+\skill{Making a perfect square or cube}
+\ex{What is the smallest whole number to multiply 180 by to get a perfect square? Find the square root of the result.}{
+180=2^2\times 3^2\times 5 & A perfect square has only even exponents.\\
+180\times 5=900 & The 5 needs one more 5.\\
+\sqrt{900}=30 & Multiply by 5. The root is 30.}
+\ex{What is the smallest whole number to multiply 72 by to get a perfect cube?}{
+72=2^3\times 3^2 & In a cube, every exponent is a multiple of 3.\\
+72\times 3=216=6^3 & $3^2$ needs one more 3. Multiply by 3.}
+
+\world{Budapest, Hungary}{puzzle-piece}{Ern\H o Rubik of Budapest made his famous puzzle cube in 1974. It looks like a cube of small cubes, 3 long, 3 wide and 3 high. How many small cubes would fill it? How many colored squares are on one side? How many are on all 6 sides?}{Small cubes: $3^3=27$. One side: $3^2=9$ squares. All sides: $6\times 9=54$ squares.}
+\story{vol2/08-061}{Volume 2, entry 61}
+
+\begin{practice}[3]
+\pr{$9^2$}{81}
+\pr{$15^2$}{225}
+\pr{$3^3$}{27}
+\pr{$\sqrt{121}$}{11}
+\pr{$\sqrt{576}$ (use prime factors)}{24}
+\pr{$\sqrt[3]{27}$}{3}
+\pr{$\sqrt[3]{512}$}{8}
+\pr{$x^3=343$. Find $x$.}{7}
+\pr{$\left(\frac23\right)^2$}{$\frac49$}
+\pr{$\sqrt{\frac{25}{49}}$}{$\frac57$}
+\pr{$\sqrt{6\frac14}$}{$2\frac12$}
+\pr{$\sqrt{1.44}$}{1.2}
+\pr{$\sqrt{3^2+4^2}$}{5}
+\pr{What is the smallest number to multiply 252 by to get a perfect square?}{7}
+\pr{A tank is a cube. It holds $125\text{ m}^3$. How long is each edge?}{5 m}
+\pr{A square field has an area of $2{,}025\text{ m}^2$. A fence costs \$8 a meter. Find the cost of the fence.}{\$1,440}
+\end{practice}

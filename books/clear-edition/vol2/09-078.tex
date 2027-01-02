@@ -1,0 +1,145 @@
+\topic{78}{Graphs of Quadratics}
+
+\begin{definitions}
+\defn{Quadratic function}{``a polynomial function in which the highest power of the independent variable is 2 and whose graph is called a parabola.''}{Archimedes Standards}
+\plain{$y=ax^2+bx+c$ with $a\neq0$. Its graph is a U-shaped curve, the parabola.}
+\defn{Vertex}{``The highest or lowest point on a curve.''}{Archimedes Standards}
+\defn{Axis of symmetry}{The vertical line through the vertex. The two halves of the parabola are mirror images across it.}{}
+\defn{$x$-intercept}{``The point(s) where the graph of an equation crosses the $x$-axis.''}{Archimedes Standards}
+\plain{it can also touch the axis. There, $y=0$. At the $y$-intercept, $x=0$.}
+\end{definitions}
+
+\key{$a>0$ opens \textbf{up} (vertex is the minimum). \; $a<0$ opens \textbf{down} (vertex is the maximum).
+\begin{center}\renewcommand{\arraystretch}{1.3}\begin{tabular}{@{}l@{\hspace{2.5em}}l@{\hspace{2.5em}}l@{}}
+\textbf{Vertex form} & $y=a(x-h)^2+k$ & vertex $(h,k)$, axis $x=h$\\
+\textbf{General form} & $y=ax^2+bx+c$ & axis $x=-\frac{b}{2a}$. Put this $x$ in the equation to find $y$.
+\end{tabular}\end{center}}
+
+\skill{Read the vertex from vertex form}
+\ex{Find the vertex and axis of symmetry of $y=(x-2)^2+3$. Does it open up or down?}{
+y=1(x-2)^2+3 & Compare with $a(x-h)^2+k$.\\
+h=2,\quad k=3 & $x-2$ gives $h=+2$.\\
+\text{vertex }(2,3),\ \text{ axis } x=2 & $a=1$ is positive, so it opens up.\\
+\text{opens up} & $a=1$, positive.}
+\ex{Find the vertex and axis of symmetry of $y=-(x+1)^2+4$. Does it open up or down?}{
+\text{vertex }(-1,4),\ \text{ axis } x=-1 & $x+1=x-(-1)$, so $h=-1$.\\
+\text{opens down} & $a=-1$, negative.}
+\ex{Find the vertex and axis of symmetry of $y=2(x-3)^2-8$. Does it open up or down?}{
+\text{vertex }(3,-8),\ \text{ axis } x=3 & $h=3,\; k=-8$\\
+\text{opens up} & $a=2$, positive.}
+\ex{A student says the vertex of $y=(x+4)^2-3$ is $(4,-3)$. What is wrong?}{
+x+4=x-(-4),\ \text{ so } h=-4 & Change the sign inside the parentheses.\\
+\text{vertex }(-4,-3) & $k=-3$ keeps its sign.}
+
+\skill{Graph $y=ax^2+bx+c$}
+\exfig{Graph $y=x^2-4x+3$. Label the vertex, axis of symmetry, and intercepts.}{
+a=1,\ b=-4,\ c=3 & $a>0$: opens up.\\
+x=-\tfrac{-4}{2(1)}=2 & Axis: $x=-\frac{b}{2a}$\\
+y=2^2-4(2)+3 & Put $x=2$ in.\\
+y=-1 & Vertex $(2,-1)$.\\
+y\text{-intercept }(0,3) & Put $x=0$ in.\\
+(x-1)(x-3)=0 & Put $y=0$ in. Factor.\\
+x=1,\ x=3 & $(1,0)$ and $(3,0)$}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6cm,xmin=-1.5,xmax=5.5,ymin=-2.5,ymax=5.5,xtick={-1,...,5},ytick={-2,...,5}]
+\addplot[domain=-0.6:4.6]{x^2-4*x+3};\draw[orange,dashed,thick] (axis cs:2,-2.5)--(axis cs:2,5.3);
+\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates{(2,-1)(1,0)(3,0)(0,3)(4,3)};
+\node[font=\scriptsize,right] at (axis cs:2.1,-1.5){$(2,-1)$};\node[font=\scriptsize,right] at (axis cs:2,4.6){$x=2$};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y=-x^2-2x+3$. Label the vertex.}{
+x=-\tfrac{-2}{2(-1)}=-1 & Axis.\\
+y=-1+2+3=4 & Vertex $(-1,4)$.\\
+y\text{-intercept }(0,3) & $c=3$\\
+x^2+2x-3=0 & $y=0$. Multiply by $-1$.\\
+(x+3)(x-1)=0 & $(-3,0)$ and $(1,0)$\\
+\text{opens down} & $a=-1$}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6cm,xmin=-4.5,xmax=2.5,ymin=-2.5,ymax=5.5,xtick={-4,...,2},ytick={-2,...,5}]
+\addplot[domain=-3.4:1.4]{-x^2-2*x+3};\draw[orange,dashed,thick] (axis cs:-1,-2.4)--(axis cs:-1,5.4);
+\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates{(-1,4)(-3,0)(1,0)(0,3)(-2,3)};
+\node[font=\scriptsize,left] at (axis cs:-1.1,4.5){$(-1,4)$};\end{axis}\end{tikzpicture}}
+\exfig{Write $y=x^2+6x+5$ in vertex form. Then graph it.}{
+y=(x^2+6x+9)-9+5 & Complete the square.\\
+y=(x+3)^2-4 & Vertex $(-3,-4)$.\\
+(x+1)(x+5)=0 & $y=0$. Factor.\\
+x=-1,\ x=-5 & $x$-intercepts.\\
+y\text{-intercept }(0,5) & $c=5$}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6cm,xmin=-7,xmax=1.8,ymin=-5,ymax=6.5,xtick={-6,...,1},ytick={-4,-2,2,4,6},minor y tick num=1]
+\addplot[domain=-6.2:0.2]{x^2+6*x+5};
+\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates{(-3,-4)(-1,0)(-5,0)(0,5)(-6,5)};
+\node[font=\scriptsize,left] at (axis cs:-3.6,-4.3){$(-3,-4)$};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y=x^2-2x+3$. How many $x$-intercepts are there?}{
+x=-\tfrac{-2}{2}=1 & Axis.\\
+y=1-2+3=2 & Vertex $(1,2)$.\\
+b^2-4ac=4-12=-8 & Discriminant.\\
+\text{no }x\text{-intercepts} & Negative: it never meets the $x$-axis.\\
+y\text{-intercept }(0,3) & Mirror point: $(2,3)$}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6cm,xmin=-2.5,xmax=4.5,ymin=-1.5,ymax=6.5,xtick={-2,...,4},ytick={-1,...,6}]
+\addplot[domain=-1:3]{x^2-2*x+3};
+\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates{(1,2)(0,3)(2,3)(-1,6)(3,6)};
+\node[font=\scriptsize,below right] at (axis cs:0.9,1.9){$(1,2)$};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y=2x^2-4x$. Label the vertex.}{
+x=-\tfrac{-4}{2(2)}=1 & Axis.\\
+y=2-4=-2 & Vertex $(1,-2)$.\\
+2x(x-2)=0 & $y=0$. Factor.\\
+x=0,\ x=2 & $x$-intercepts.\\
+y\text{-intercept }(0,0) & $c=0$}{
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6cm,xmin=-2.5,xmax=4.5,ymin=-3.5,ymax=7,xtick={-2,...,4},ytick={-2,2,4,6},minor y tick num=1]
+\addplot[domain=-1.08:3.08]{2*x^2-4*x};
+\addplot[only marks,mark=*,mark size=1.7pt,orange] coordinates{(1,-2)(0,0)(2,0)(-1,6)(3,6)};
+\node[font=\scriptsize,below right] at (axis cs:1,-1.9){$(1,-2)$};\end{axis}\end{tikzpicture}}
+
+\skill{Maximum, minimum, and range}
+\ex{For $y=-2x^2+8x-5$, find the vertex, the maximum or minimum, and the range.}{
+\rule[-14pt]{0pt}{34pt}x=-\dfrac{8}{2(-2)}=2 & $x=-\frac{b}{2a}$\\
+y=-2(4)+8(2)-5=3 & Vertex $(2,3)$.\\
+\text{maximum }3 & $a=-2$: opens down.\\
+\text{range: } y\le 3 & In interval form: $(-\infty,3]$}
+\ex{For $y=2x^2-8x+1$, find the vertex, the maximum or minimum, and the range.}{
+\rule[-14pt]{0pt}{34pt}x=-\dfrac{-8}{2(2)}=2 & $x=-\frac{b}{2a}$\\
+y=2(4)-8(2)+1=-7 & Vertex $(2,-7)$.\\
+\text{minimum }{-7},\ \text{ range: } y\ge -7 & $a=2$: opens up. $[-7,\infty)$}
+\ex{A ball's height in meters after $t$ seconds is $h=-5t^2+20t+1$. Find its greatest height and when it happens.}{
+\rule[-14pt]{0pt}{34pt}t=-\dfrac{20}{2(-5)}=2 & Opens down, so the vertex is the highest point.\\
+h=-5(4)+20(2)+1=21 & Put $t=2$ in.\\
+\text{21 m, after 2 s} & }
+\ex{You have 20 m of fence for a rectangular garden. What is the greatest area?}{
+A=x(10-x)=-x^2+10x & The two sides add to 10.\\
+\rule[-14pt]{0pt}{34pt}x=-\dfrac{10}{2(-1)}=5 & Opens down. The vertex is the maximum.\\
+A=5(5)=25\text{ m}^2 & A 5 m by 5 m square.}
+
+\skill{Write the equation}
+\ex{Write the quadratic with $x$-intercepts $-2$ and 5 that passes through $(0,-20)$.}{
+y=a(x+2)(x-5) & Each intercept gives a factor.\\
+-20=a(2)(-5)=-10a & Put in $x=0$, $y=-20$.\\
+a=2 & Divide by $-10$.\\
+y=2(x+2)(x-5)=2x^2-6x-20 & Expand: $2(x^2-3x-10)$.}
+\ex{Write the quadratic with vertex $(2,5)$ that passes through $(0,1)$.}{
+y=a(x-2)^2+5 & Vertex form, $h=2$, $k=5$.\\
+1=4a+5,\ \text{ so } a=-1 & Put in $x=0$, $y=1$.\\
+y=-(x-2)^2+5 & Put in $a=-1$.}
+\ex{Write the quadratic with vertex $(1,-4)$ that passes through $(3,8)$.}{
+y=a(x-1)^2-4 & Vertex form.\\
+8=4a-4,\ \text{ so } a=3 & Put in $x=3$, $y=8$.\\
+y=3(x-1)^2-4 & }
+\ex{Write the quadratic with $x$-intercepts $-1$ and 4 that passes through $(1,12)$.}{
+y=a(x+1)(x-4) & Each intercept gives a factor.\\
+12=a(2)(-3),\ \text{ so } a=-2 & Put in $x=1$, $y=12$.\\
+y=-2(x+1)(x-4)=-2x^2+6x+8 & Expand: $-2(x^2-3x-4)$.}
+
+\story{vol2/09-078}{Volume 2, entry 78}
+\begin{practice}
+\pr{Vertex of $y=(x-4)^2-1$}{$(4,-1)$}
+\pr{Vertex of $y=-3(x+2)^2+7$. Does it open up or down?}{$(-2,7)$; down}
+\pr{Axis of symmetry of $y=x^2-6x$}{$x=3$}
+\pr{$y$-intercept of $y=x^2+4x-5$}{$(0,-5)$}
+\pr{$x$-intercepts of $y=(x-1)(x+4)$}{$(1,0)$ and $(-4,0)$}
+\pr{How many $x$-intercepts has $y=-3x^2+x-2$?}{none (discriminant $-23$)}
+\pr{Find the vertex and range of $y=x^2-6x+5$.}{$(3,-4)$; $y\ge-4$}
+\pr{Find the vertex and range of $y=-x^2+4x+1$.}{$(2,5)$; $y\le5$}
+\pr{Write $y=x^2+8x+12$ in vertex form. Find the $x$-intercepts.}{$y=(x+4)^2-4$; $(-6,0)$ and $(-2,0)$}
+\pr{A ball's height in feet is $h=-16t^2+64t+8$. Find its greatest height and when it happens.}{72 ft, after 2 s}
+\pr{Write the quadratic with $x$-intercepts $-2$ and 6 through $(0,-12)$.}{$y=(x+2)(x-6)$}
+\pr{Write the quadratic with vertex $(3,1)$ through $(5,9)$.}{$y=2(x-3)^2+1$}
+\pr{Graph $y=x^2-2x-3$. Label the vertex and intercepts.\par\smallskip
+\begin{tikzpicture}\begin{axis}[ctc,width=5.8cm,height=5.8cm,xmin=-5.5,xmax=5.5,ymin=-5.5,ymax=5.5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1]\end{axis}\end{tikzpicture}}{vertex $(1,-4)$; $x$-intercepts $(-1,0)$, $(3,0)$; $y$-intercept $(0,-3)$; opens up}
+\pr{Graph $y=-x^2+4$. Label the vertex and intercepts.\par\smallskip
+\begin{tikzpicture}\begin{axis}[ctc,width=5.8cm,height=5.8cm,xmin=-5.5,xmax=5.5,ymin=-5.5,ymax=5.5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1]\end{axis}\end{tikzpicture}}{vertex and $y$-intercept $(0,4)$; $x$-intercepts $(-2,0)$, $(2,0)$; opens down}
+\end{practice}

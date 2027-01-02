@@ -1,0 +1,90 @@
+\input{exams/biology/bio}
+\topic{3.3}{Enzyme Rates and the Environment}
+
+\begin{definitions}
+\defn{Reaction rate}{How much product forms, or how much substrate is used, in each unit of time.}{}
+\defn{Initial rate}{The rate at the very start, when there is plenty of substrate.}{}
+\defn{Optimum}{The temperature or pH at which an enzyme works fastest.}{}
+\defn{Saturated}{Every active site is busy. More substrate does not raise the rate.}{}
+\end{definitions}
+
+\key{Rate $=\dfrac{\text{change in amount}}{\text{change in time}}$. \ It is the slope of the graph. Heat, pH and salt change an enzyme's shape, so they change its rate.}
+
+\skill{Find a rate}
+\bfig[.44]{The graph shows oxygen made by catalase. Find the initial rate from 0 to 2 minutes.}{
+At 0 min: 0 mL. At 2 min: 24 mL. & Read two points on the straight part.\\
+$\dfrac{24-0}{2-0}=12$ & Change in amount over change in time\\
+12 mL per minute & Always give the units.}{\begin{tikzpicture}\begin{axis}[bio,width=6.4cm,height=5cm,xmin=0,xmax=10.6,ymin=0,ymax=56,xtick={0,2,...,10},ytick={0,12,24,36,48},grid=major,grid style={rulec},xlabel={time (min)},ylabel={oxygen (mL)}]\addplot[navy,smooth,mark=*,mark size=1.4pt] coordinates{(0,0)(2,24)(4,38)(6,45)(8,48)(10,48)};\end{axis}\end{tikzpicture}}
+\bx{Use the same graph. Find the rate from 4 to 6 minutes. Why is it lower?}{
+$\dfrac{45-38}{6-4}=\dfrac72=3.5$ mL/min & Use the points at 4 and 6.\\
+Substrate is running out. & Fewer molecules bump into active sites.\\
+After 8 min the rate is 0. & The line is flat. The substrate is gone.}
+\bx{A test tube goes from 0.80 to 0.35 mmol of substrate in 3 minutes. Find the rate of use.}{
+$\dfrac{0.80-0.35}{3}=0.15$ mmol/min & Substrate used: start minus end}
+
+\skill{Temperature}
+\bfig[.44]{Read the graph for a human enzyme. Explain the rise and the fall.}{
+Optimum: about 37$^\circ$C & The highest point. Body temperature\\
+From 0 to 37: rate rises & Molecules move faster and meet more often.\\
+Above 40: rate drops fast & The protein denatures. The active site loses its shape.}{\begin{tikzpicture}\begin{axis}[bio,width=6.4cm,height=4.8cm,xmin=0,xmax=64,ymin=0,ymax=112,xtick={0,10,...,60},ytick={0,50,100},xlabel={temperature ($^\circ$C)},ylabel={rate (\% of highest)}]\addplot[navy,smooth,tension=.6] coordinates{(0,8)(10,18)(20,38)(30,75)(37,100)(42,80)(48,28)(54,5)(60,0)};\draw[dotted,thick,side](axis cs:37,0)--(axis cs:37,100);\end{axis}\end{tikzpicture}}
+\bx{Enzyme samples are kept at 5$^\circ$C or 80$^\circ$C for an hour, then both are tested at 37$^\circ$C. Which one works?}{
+The 5$^\circ$C sample works. & Cold only slows it. The shape is not lost.\\
+The 80$^\circ$C sample does not. & It denatured. Cooling usually does not bring it back.}
+
+\skill{pH}
+\bfig[.44]{Pepsin works in the stomach. Trypsin works in the small intestine. Which line is which?}{
+A: optimum near pH 2 & The stomach is very acid. A is pepsin.\\
+B: optimum near pH 8 & The small intestine is slightly basic. B is trypsin.\\
+At pH 5 both are slow. & \ce{H+} changes the charges on R groups and so the shape.}{\begin{tikzpicture}\begin{axis}[bio,width=6.4cm,height=4.6cm,xmin=0,xmax=11.5,ymin=0,ymax=118,xtick={0,2,...,10},ytick={0,50,100},xlabel={pH},ylabel={rate (\% of highest)}]\addplot[navy,domain=0:6,samples=60]{100*exp(-((x-2)^2)/2)};\addplot[orange,domain=4:11.3,samples=60]{100*exp(-((x-8)^2)/2.2)};\node[lb] at (axis cs:2,108){A};\node[lb] at (axis cs:8,108){B};\end{axis}\end{tikzpicture}}
+\bx{A student stirs an enzyme into a very salty solution. The rate falls. Why?}{
+Ions pull on charged R groups. & Weak bonds inside the protein break.\\
+The shape changes. & The substrate no longer fits well.}
+
+\skill{How much substrate, how much enzyme}
+\bfig[.42]{Why does this graph level off?}{
+At first, more substrate gives a faster rate. & Many active sites are empty.\\
+Later, every site is busy. & The enzyme is saturated.\\
+The top rate is $V_{\max}$. & To go faster now, add more enzyme.}{\begin{tikzpicture}\begin{axis}[bio,width=6.2cm,height=4.6cm,xmin=0,xmax=21,ymin=0,ymax=12,xtick=\empty,ytick={10},yticklabels={$V_{\max}$},xlabel={substrate concentration},ylabel={rate}]\addplot[navy,domain=0:20,samples=80]{10*x/(1.2+x)};\addplot[dashed,side] coordinates{(0,10)(20,10)};\end{axis}\end{tikzpicture}}
+\bx{There is plenty of substrate. A student doubles the amount of enzyme. What happens to the initial rate?}{
+It doubles. & Twice as many active sites work at the same time.\\
+The final amount of product stays the same. & It depends on how much substrate there was.}
+
+\skill{Think like a scientist}
+\bx{A class wants to know how pH changes the rate of catalase. Name the independent variable, the dependent variable and three things to keep the same.}{
+Independent: pH & What you change\\
+Dependent: mL of oxygen per minute & What you measure\\
+Keep the same: temperature, amount of enzyme, amount of \ce{H2O2} & So that only pH can explain a difference}
+\bx{What is a good control for that test?}{
+The same tubes with boiled catalase & Boiling denatures the enzyme.\\
+Little or no oxygen should form. & This shows that the working enzyme makes the gas.}
+\bx{(Exam style) Results at 37$^\circ$C: \ pH 5: 4 mL/min, \ pH 7: 13 mL/min, \ pH 9: 7 mL/min. A student says, ``The optimum is exactly pH 7.'' Is this proved?}{
+Not fully. & Only three pH values were tested.\\
+The optimum lies somewhere between 5 and 9. & It could be 6.5 or 7.8.\\
+Test 6, 6.5, 7, 7.5 and 8 next. & Closer steps near the highest value}
+
+\world{Honolulu, USA}{pineapple}{Fresh pineapple holds an enzyme that cuts protein. Gelatin dessert, which is protein, will not set with fresh pineapple. It sets well with canned pineapple. Why?}{Canned fruit is heated. Heat denatures the enzyme, so it cannot cut the gelatin.}
+\storynote{In 1913 Leonor Michaelis of Germany and Maud Menten of Canada worked out an equation for how an enzyme's rate depends on its substrate. Menten was one of the first women in Canada to earn a doctor's degree in medicine.}{Many medicines work by slowing one enzyme. Makers measure its rate with and without the medicine.}
+
+\begin{practice}
+\pr{A reaction makes 30 mL of gas in 5 minutes. Find the rate.}{6 mL/min}
+\pr{Product goes from 12 to 40 mg between 2 and 6 minutes. Find the rate.}{7 mg/min}
+\pr{Substrate falls from 5.0 to 3.2 mmol in 4 minutes. Find the rate of use.}{0.45 mmol/min}
+\pr{On a graph of product against time, what does the slope show?}{the reaction rate}
+\pr{What happens to an enzyme at 90$^\circ$C?}{It denatures (loses its shape).}
+\pr{Does cold usually destroy an enzyme?}{no, it slows it}
+\pr{Name the enzyme of the stomach that works best near pH 2.}{pepsin}
+\pr{All active sites are busy. What word describes the enzyme?}{saturated}
+\pr{A test changes the temperature and measures the rate. Which is the dependent variable?}{the rate}
+\pr{Why does the rate fall late in a reaction in a closed tube?}{The substrate is being used up.}
+\pr{With plenty of substrate, the enzyme is tripled. What happens to the initial rate?}{It triples.}
+\pr{Oxygen reads 9 mL at 1 min and 21 mL at 4 min. Find the rate.}{4 mL/min}
+\pr{An enzyme from bacteria in a hot spring probably has an optimum near \opts{5$^\circ$C}{20$^\circ$C}{37$^\circ$C}{75$^\circ$C}}{D}
+\pr{A graph of rate against substrate has leveled off. To raise the rate, add \opts{substrate}{product}{enzyme}{an inhibitor}}{C}
+\pr{Between 0 and 30$^\circ$C the rate rises mainly because \opts{there is more enzyme}{the enzyme denatures}{$\Delta G$ rises}{molecules collide more often}}{D}
+\pr{Pepsin stops working when food moves into the small intestine because \opts{there is no protein left}{the pH rises}{the temperature falls}{there is no water}}{B}
+\pr{The best control to show that an enzyme causes a reaction is a tube with \opts{boiled enzyme}{twice the enzyme}{a different substrate}{no light}}{A}
+\pr{Which time gives the best measure of an enzyme's full speed? \opts{halfway through}{after the reaction stops}{the first moments}{near the end}}{C}
+\pr{In a test of pH, each tube was also at a different temperature. The main problem is that \opts{the rate has no units}{there was no enzyme}{pH cannot be measured}{two things changed at once}}{D}
+\pr{Tube 1 makes 20 mL in 4 min. Tube 2 makes 18 mL in 3 min. Which is faster? \opts{Tube 1, by 1 mL/min}{Tube 2, by 1 mL/min}{Tube 1, by 2 mL/min}{They are equal.}}{B. $18\div3=6$ and $20\div4=5$}
+\pr{Two tubes have the same substrate. Tube B has twice the enzyme. After a very long time tube B has \opts{the same amount of product}{no product}{half the product}{twice the product}}{A}
+\end{practice}

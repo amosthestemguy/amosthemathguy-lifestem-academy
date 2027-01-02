@@ -1,0 +1,91 @@
+\topic{5.9}{Decimal Places and Significant Figures}
+
+\begin{definitions}
+\defn{Decimal places (d.p.)}{The digits after the decimal point.}{}
+\defn{Significant figures (s.f.)}{The digits counted from the first digit that is \textbf{not zero}. Zeros in front do not count. Zeros between other digits do count.}{}
+\end{definitions}
+
+\begin{center}\begin{tikzpicture}[x=.95cm,y=.8cm]
+\foreach \d [count=\i] in {0,.,0,4,0,8}{\node[font=\Large] at (\i,0){\d};}
+\foreach \i/\t in {3/1st,4/2nd,5/3rd,6/4th}{\draw[side,-Stealth](\i,.8)--(\i,.35);\node[above,font=\small,side] at (\i,.78){\t};}
+\foreach \i/\t in {4/1st,5/2nd,6/3rd}{\draw[orange,-Stealth](\i,-.8)--(\i,-.35);\node[below,font=\small,orange] at (\i,-.78){\t};}
+\node[right,font=\small,side] at (6.7,1.05){decimal places: start at the point};\node[right,font=\small,orange] at (6.7,-1.05){significant figures: start at the 4};
+\end{tikzpicture}\end{center}
+
+\key{Count the digits you must keep. Look at the \textbf{next} digit. \textbf{5 or more: round up. 4 or less: leave it.} In a whole number, fill the dropped places with zeros so that the size stays the same.}
+
+\words{significant figures = significant digits.}
+
+\skill{Round to decimal places}
+\ex{Round 36.4849 to 2 decimal places.}{
+36.48|49 & Keep 2 digits after the point.\\
+36.48 & The next digit is 4. Leave the 8.}
+\ex{Round 4.276 to 1 decimal place.}{
+4.2|76 & The next digit is 7. Round up.\\
+4.3 & 2 tenths become 3 tenths.}
+\ex{Round 5.0496 to 3 decimal places.}{
+5.049|6 & The next digit is 6. Round up.\\
+5.050 & $49+1=50$. Keep the last 0: it shows 3 places.}
+
+\skill{Count significant figures}
+\ex{How many significant figures are in 0.0705?}{
+7,\;0,\;5 & Start at 7. The 0 between 7 and 5 counts.\\
+3 & 7, 0 and 5: three digits}
+\ex{How many significant figures are in 2,050.7?}{
+2,\;0,\;5,\;0,\;7 & Every zero is between other digits.\\
+5 & Five digits}
+
+\skill{Round to significant figures}
+\ex{Round 586,431 to 2 significant figures.}{
+58|6{,}431 & Keep 5 and 8.\\
+59 & The next digit is 6. Round up.\\
+590{,}000 & Fill with zeros. It is not 59.}
+\ex{Round 7,481 to 1 significant figure.}{
+7|{,}481 & The next digit is 4. Leave the 7.\\
+7{,}000 & Fill with zeros.}
+\ex{Round 0.004072 to 2 significant figures.}{
+0.0040|72 & Start at 4. Keep 4 and 0.\\
+0.0041 & The next digit is 7. Keep the front zeros.}
+\ex{Round 36.4849 to 3 significant figures.}{
+36.4|849 & Keep 3, 6 and 4.\\
+36.5 & The next digit is 8. Round up.}
+\ex{Round 29.97 to 3 significant figures.}{
+29.9|7 & The next digit is 7. Round up.\\
+30.0 & $29.9+0.1=30.0$. Keep the last 0.}
+
+\skill{Estimate an answer}
+\ex{Estimate $\dfrac{48.7\times 6.12}{0.52}$.}{
+48.7\approx 50,\quad 6.12\approx 6,\quad 0.52\approx 0.5 & Round each number to 1 s.f.\\
+\rule[-12pt]{0pt}{30pt}\dfrac{50\times 6}{0.5}=\dfrac{300}{0.5} & Multiply the top.\\
+\rule[-12pt]{0pt}{30pt}=\dfrac{3{,}000}{5}=600 & Multiply top and bottom by 10. Divide.}
+
+\skill{How far off can a rounded number be?}
+\exfig{A stick is 8.4 cm long, to 1 decimal place. What could its real length be?}{
+0.1\div 2=0.05 & Half of the unit used\\
+8.4-0.05=8.35 & The smallest it can be\\
+8.4+0.05=8.45 & It must be less than this.\\
+8.35\leq L<8.45 & Half of 0.1 is 0.05. Go down and up by it.}{%
+\begin{tikzpicture}[x=2cm,font=\scriptsize]\draw[navy,thick](-1.05,0)--(1.05,0);\foreach \x/\t in {-1/8.3,0/8.4,1/8.5}{\draw[navy,thick](\x,.14)--(\x,-.14);\node[below] at (\x,-.15){\t};}
+\draw[orange,line width=2.5pt](-.5,0)--(.5,0);\filldraw[orange](-.5,0)circle[radius=2.4pt];\filldraw[draw=orange,fill=white,thick](.5,0)circle[radius=2.4pt];\node[above] at (-.5,.1){8.35};\node[above] at (.5,.1){8.45};\end{tikzpicture}}
+
+\world{Cape Canaveral, USA}{rocket}{The Moon is about 384,400 km away. A spacecraft travels 5,120 km each hour. Round both numbers to 1 significant figure. About how many hours does the trip take?}{$384{,}400\approx 400{,}000$ and $5{,}120\approx 5{,}000$. Then $400{,}000\div 5{,}000=80$. The trip takes about 80 hours, which is a little more than 3 days.}
+\storynote{In the 1850s a survey team in India worked out the height of Mount Everest from far away. The story is told that their answer was exactly 29,000 feet. They feared people would think it was only a rounded number, so they printed 29,002 feet. A number can hide how exact it is.}{Scientists, nurses and engineers round an answer to match how exactly they can measure.}
+
+\begin{practice}
+\pr{Round 5.0981 to 2 decimal places.}{5.10}
+\pr{Round 0.6547 to 1 decimal place.}{0.7}
+\pr{Round 12.3456 to 3 decimal places.}{12.346}
+\pr{How many significant figures are in 0.00306?}{3}
+\pr{Round 4,362 to 1 significant figure.}{4,000}
+\pr{Round 27,548 to 3 significant figures.}{27,500}
+\pr{Round 0.0683 to 1 significant figure.}{0.07}
+\pr{Round 0.03852 to 2 significant figures.}{0.039}
+\pr{Round 3,998 to 2 significant figures.}{4,000}
+\pr{Round 0.9962 to 2 significant figures.}{1.0}
+\pr{Round 2.0349 to 3 significant figures.}{2.03}
+\pr{Estimate $39.2\times 21.4$.}{800}
+\pr{Estimate $\dfrac{612\times 0.48}{29.3}$.}{10}
+\pr{A stadium holds 59,872 people. Round this to 1 s.f. and to 2 s.f.}{60,000 and 60,000}
+\pr{A fish is 24 cm long, to the nearest centimeter. What is the smallest length it could have? What length must it be less than?}{23.5 cm; less than 24.5 cm}
+\pr{Nigeria covers 923,768 square km. Round this to 3 s.f. and to 1 s.f.}{924,000 and 900,000 square km}
+\end{practice}

@@ -1,0 +1,85 @@
+\input{exams/envsci/env}
+\topic{4.3}{Soil Texture and Fertility}
+
+\begin{definitions}
+\defn{Soil texture}{The percent of sand, silt and clay in a soil.}{}
+\defn{Porosity}{How much empty space a soil has between its grains.}{}
+\defn{Permeability}{How fast water moves down through a soil.}{}
+\defn{Water-holding capacity}{How much water a soil keeps after the rest has drained.}{}
+\defn{Loam}{A soil with a good mix of sand, silt and clay. It suits most crops.}{}
+\end{definitions}
+
+\key{Grain size decides everything. \textbf{Sand} is large: water runs through fast. \textbf{Clay} is tiny: water and nutrients stay. \textbf{Silt} is in between. The three percents add to 100.}
+
+\skill{Read the soil triangle}
+\pic{\soiltri[1.12]{\soilpt{20}{40}{P}\soilpt{30}{60}{Q}}}
+\bx{Point P: 40\% sand, 40\% silt, 20\% clay. Find its texture class.}{
+Clay 20: start at 20 on the left side and go straight across. & Clay lines are level.\\
+Sand 40: start at 40 on the bottom and go up to the left. & Sand lines lean to the left.\\
+The lines cross at P, in \textbf{loam}. & Two numbers are enough.\\
+Check with silt: $100-20-40=40$. & Start at 40 on the right side and go down to the left. You reach P.}
+\bx{A soil has 60\% sand and 30\% clay. Find the silt and the class.}{
+Silt: $100-60-30=10$\% & The three add to 100.\\
+Go across from clay 30. Go up to the left from sand 60. & They meet at Q.\\
+Sandy clay loam & Read the name of the area that holds Q.}
+\bx{A soil has 15\% clay and 65\% silt. Find the sand and the class.}{
+Sand: $100-15-65=20$\% & \\ Silt loam & Clay 15 across, silt 65 down to the left}
+
+\skill{Water in soil}
+\pic{\begin{tikzpicture}[scale=.9]\foreach \X/\n/\r/\s/\t in {0/sand/.24/.5/{large spaces\\water runs through fast},4.4/silt/.12/.25/{medium},8.8/clay/.055/.125/{tiny spaces\\water stays}}{\begin{scope}[shift={(\X,0)}]\clip(0,0)rectangle(2.5,1.5);\foreach \x in {0,\s,...,2.6}\foreach \y in {0,\s,...,1.6}\fill[c14!60](\x,\y)circle(\r);\end{scope}\draw(\X,0)rectangle(\X+2.5,1.5);\node[font=\sffamily\bfseries\scriptsize,navy] at (\X+1.25,1.75){\n};\node[lb,anchor=north] at (\X+1.25,-.05){\t};}\end{tikzpicture}}
+\ex{A tube holds 200 mL of dry sand. It takes 70 mL of water to fill all the spaces. Find the porosity.}{
+\fs\dfrac{70\un{mL}}{200\un{mL}}\times100 & Volume of spaces over volume of soil\\ =35\% & }
+\ex{100 mL of water is poured on each soil. 85 mL drains from the sand and 40 mL from the loam. How much does each hold?}{
+\text{sand: }100-85=15\un{mL} & Held = poured minus drained\\
+\text{loam: }100-40=60\un{mL} & The loam holds four times as much for the roots.}
+\bx{Clay has more total pore space than sand, but water moves through it slowly. How can both be true?}{
+Clay has a huge number of tiny pores. & Together they are a large space.\\
+Water sticks to the grains in tiny pores. & So clay has high porosity and low permeability.}
+\bfig[.42]{Water was poured through three soils. Which line is sand?}{
+The steepest line is sand. & It drained 80 mL in 2 minutes.\\
+The flattest is clay. & It drained 10 mL in 10 minutes.\\
+Best for most crops: loam & It drains, but keeps some water and air.}{\begin{tikzpicture}\begin{axis}[es,width=5.8cm,height=4.4cm,xlabel={minutes},ylabel={drained (mL)},xmin=0,xmax=10.5,ymax=100,xtick={0,2,...,10}]\addplot[c0,mark=*,mark size=1pt]coordinates{(0,0)(1,55)(2,80)(4,85)(10,85)};\addplot[c6,mark=square*,mark size=1pt]coordinates{(0,0)(2,18)(4,34)(6,48)(8,56)(10,60)};\addplot[c4,mark=triangle*,mark size=1.3pt]coordinates{(0,0)(2,1)(4,3)(6,5)(8,8)(10,10)};\end{axis}\end{tikzpicture}}
+
+\skill{Fertility}
+\bx{Name three nutrients in most fertilizers, and what soil pH does.}{
+N, P and K: nitrogen, phosphorus, potassium & A bag marked 10-20-10 gives percents in that order.\\
+Most crops like pH 6 to 7.5. & In acid soil, roots cannot take up some nutrients, and toxic aluminum can dissolve.\\
+Add lime to raise the pH. & Lime is ground limestone. It is a base.}
+\ex{A 25 kg bag is marked 12-8-10. How much nitrogen is in it?}{
+12\%=0.12 & The first number is N.\\ 25\un{kg}\times0.12=3.0\un{kg} & }
+\bx{(Exam style) A builder must choose land for a pond, and a farmer for carrots. One soil is clay, one is sandy loam. Choose and explain.}{
+Pond: clay & Low permeability keeps the water in.\\
+Carrots: sandy loam & Water drains, and the loose grains let roots grow straight.}
+
+\fixes{Poor or packed soil}{
+Add compost: it holds water in sand and opens up clay. & It takes many tons for each hectare, and much carrying.\\
+Add lime to acid soil. & It must be bought and spread again after some years.\\
+Keep heavy machines off wet fields. & Work may have to wait.}
+\world{Amazon forest, Brazil}{seedling}{Long ago, people of the Amazon mixed charcoal, bones and food waste into poor soil. The dark soil, \emph{terra preta}, is still rich today. Which properties did the charcoal improve?}{Charcoal has many tiny pores. It holds water and nutrients that rain would leach away. Farmers now test charcoal on fields. It works best in poor, acid soil, and making it takes wood and labor.}
+\storynote{In 1911 the American Franklin King published \emph{Farmers of Forty Centuries}. He had traveled in China, Korea and Japan to learn how fields there had stayed fertile for so long. Farmers returned nearly all waste to the soil.}{A soil test at a farm office costs little. It tells the farmer the texture, the pH and which nutrients to add.}
+
+\begin{practice}
+\pr{Which grain is largest: sand, silt or clay?}{sand}
+\pr{Which soil lets water through fastest?}{sand}
+\pr{Which soil holds nutrients best?}{clay}
+\pr{A soil has 45\% sand and 35\% silt. Find the percent of clay.}{20\%}
+\pr{A soil has 10\% clay, 65\% sand and 25\% silt. Use the triangle to name it.}{sandy loam}
+\pr{A soil has 50\% clay, 20\% sand and 30\% silt. Use the triangle to name it.}{clay}
+\pr{A soil has 90\% sand, 5\% silt and 5\% clay. Use the triangle to name it.}{sand}
+\pr{A 250 mL sample has 100 mL of spaces. Find its porosity.}{40\%}
+\pr{150 mL of water is poured on a soil, and 96 mL drains. How much does the soil hold?}{54 mL}
+\pr{A 50 kg bag is marked 15-10-5. How much phosphorus fertilizer, the second number, does it hold?}{5 kg}
+\pr{A soil has pH 4.8. What can a farmer add to raise it?}{lime (ground limestone)}
+\pr{Why does compost help sandy soil?}{It holds water and nutrients that would drain away.}
+\pr{Which soil has high porosity but low permeability? \opts{coarse gravel mixed with sand}{clay}{gravel}{sand}}{B}
+\pr{Water stands on a field for days after rain. The soil is most likely high in \opts{clay}{gravel}{sand}{air}}{A}
+\pr{A soil has 20\% sand, 70\% silt and 10\% clay. It is \opts{silty clay}{sandy loam}{clay loam}{silt loam}}{D}
+\pr{A soil has 33\% sand, 33\% silt and 34\% clay. It is \opts{sandy clay}{silt loam}{clay loam}{loam}}{C}
+\pset{3}{A class tested three soils.\intab{lccc}{soil&K&L&M\\\midrule time for 100 mL to drain (s)&30&240&1500\\ water held (mL)&12&55&70}}
+\pr{Which soil is most likely sand? \opts{all three}{K}{M}{L}}{B}
+\pr{Which is the dependent variable in the first row? \opts{size of the tube}{amount of water poured}{drainage time}{kind of soil}}{C}
+\pr{A gardener wants a soil that drains but keeps water for roots. The best choice is \opts{L}{no soil}{K}{M}}{A}
+\pr{Roots need air. After heavy trucks press the soil, plants grow poorly because \opts{clay turns into sand}{the pH becomes 7}{the soil gains humus}{pore spaces are crushed}}{D}
+\pr{A landfill needs a layer that stops water. The best soil is \opts{sand}{clay}{sandy loam}{loamy sand}}{B}
+\pr{A field at pH 5.0 gets plenty of fertilizer, but plants lack nutrients. The best reason is that \opts{low pH makes some nutrients hard to take up}{plants do not need nutrients}{pH 5.0 is too basic}{fertilizer kills all roots}}{A}
+\end{practice}

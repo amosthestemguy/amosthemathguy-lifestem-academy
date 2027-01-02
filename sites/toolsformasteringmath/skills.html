@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skill by Skill · Tools for Mastering Mathematics</title>
+<meta name="description" content="Free printable PDFs for every skill in Tools for Mastering Mathematics, in book order: 10 worked examples, a 10-problem practice worksheet with answer key, and the definition, history and application of each concept.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1230);--ink:light-dark(#0b1533,#eef2ff);--soft:light-dark(#4a5578,#b8c2e6);--navy:#0B2470;--royal:#1F45C8;--gold:#F5B70A;--orange:#F28C28;--card:light-dark(#ffffff,#111c45);--line:light-dark(#dfe5f5,#233066);--grid:light-dark(#eef2fb,#0e1838)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
+h3{font-size:17px;line-height:1.25}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:var(--soft);max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid transparent}
+.go{background:var(--orange);color:#fff}.go:hover{background:#d9741a}
+.ghost{border-color:currentColor}.ghost:hover{background:rgba(255,255,255,.1)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--navy);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{font-weight:800;text-decoration:none;font-size:17px;margin-right:auto}
+.brand b{color:var(--gold)}
+nav .links{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+nav .links a{text-decoration:none;opacity:.9;white-space:nowrap;flex-shrink:0}
+nav .links a:hover{opacity:1;text-decoration:underline}
+@media(max-width:600px){nav .wrap{gap:6px}nav .links{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:16px;padding-bottom:2px}}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:6}
+.hero{background-color:var(--navy);background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:28px 28px;color:#fff}
+.hero h1{font-size:clamp(34px,5vw,56px)}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:18px;opacity:.92;margin:14px 0 22px;max-width:56ch}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+
+.paper{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.how3{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:20px}
+.how3 div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px;font-size:15px}
+.how3 b{color:var(--gold);display:block}
+footer{background:var(--navy);color:#dfe6ff;font-size:15px}
+footer .wrap{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+footer b{color:#fff;display:block;margin-bottom:6px}
+footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{text-decoration:underline}
+
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+.tools input{flex:1 1 260px;min-height:48px;font:16px Archivo,sans-serif;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.tools select{min-height:48px;font:16px Archivo,sans-serif;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 18px;overflow:hidden}
+.lesson>h2{font-size:20px;margin:0;padding:14px 16px;background:var(--navy);color:#fff;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.lesson>h2 .ln{color:var(--gold)}
+.lesson>h2 .tag{margin-left:auto;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:rgba(255,255,255,.14);padding:3px 8px;border-radius:999px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(150px,190px));gap:10px;align-items:center;padding:10px 16px;border-top:1px solid var(--line)}
+.row.hd{background:var(--grid);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);padding-block:8px}
+.row .c{font-weight:600;line-height:1.3}
+.row .c small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.pdf{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 10px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;text-align:center;line-height:1.15;border:2px solid transparent}
+.pdf svg{flex:none}
+.p-ex{background:#1F45C8;color:#fff}.p-ex:hover{background:#17369e}
+.p-pr{background:var(--orange);color:#fff}.p-pr:hover{background:#d9741a}
+.p-no{border-color:var(--navy);color:var(--navy)}.p-no:hover{background:var(--grid)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .p-no{border-color:var(--gold);color:var(--gold)}}
+:root[data-theme=dark] .p-no{border-color:var(--gold);color:var(--gold)}
+.soon .pdf{opacity:.4;pointer-events:none}
+.soonnote{padding:10px 16px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+details.more>summary{cursor:pointer;padding:10px 16px;color:var(--soft);font-weight:600;border-top:1px solid var(--line)}
+@media(max-width:760px){.row{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.row .c{grid-column:1/-1}.row.hd{display:none}.pdf{font-size:13px;padding:8px 4px}}
+.hide{display:none!important}
+.empty{padding:20px;color:var(--soft)}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html">Tools for <b>Mastering Mathematics</b></a>
+  <div class="links"><a href="climb.html"><b style="color:var(--gold)">▲ The Climb</b></a><a href="guide.html">Guide</a><a href="index.html#tools">Daily tools</a><a href="skills.html" aria-current="page"><b style="color:var(--gold)">Skill by Skill</b></a><a href="extra-resources.html">Extra Resources</a><a href="index.html#thebook">The book</a><a href="amazon.html">Order on Amazon</a><a href="waitlist.html">Join the waitlist</a><a href="index.html#schools">For schools</a><a href="https://amosthemathguy.vercel.app/">AmosTheMathGuy</a></div>
+</div></nav>
+
+<header class="band hero"><div class="wrap">
+  <h1>Skill by Skill: <span>learn it, practise it, move on</span></h1>
+  <p>Every skill in <i>Tools for Mastering Mathematics</i>, in the same order as the book. For each one there are three free printable PDFs: ten worked examples, a ten-problem worksheet with an answer key, and a one-page note on the definition, history and real-world use of the idea.</p>
+  <div class="how3">
+    <div><b>1 · Examples</b>Study ten worked examples, from basic to exam-style.</div>
+    <div><b>2 · Worksheet</b>Print the ten problems, try them all, then mark with the answer key on page 2.</div>
+    <div><b>3 · Learn it</b>Read the definition, where the idea came from, and where it is used today.</div>
+  </div>
+  <p style="margin:16px 0 0;font-size:16px"><a href="guide.html" style="color:var(--gold);font-weight:700">New: the Families &amp; Teachers Guide</a>, a weekly routine, how to mark, and a 40-minute lesson plan.</p>
+</div></header>
+
+<section class="band paper"><div class="wrap">
+  <div class="tools">
+    <input id="q" type="search" placeholder="Find a skill, e.g. fractions, prime, percent" aria-label="Find a skill">
+    <select id="jump" aria-label="Jump to a lesson"></select>
+  </div>
+  <main id="list" aria-live="polite"><p>Loading…</p></main>
+  <p style="color:var(--soft);font-size:15px;margin-top:8px">Teachers and schools: every sheet is free to print and copy for your classes. For class sets of the textbook, write to Support@CountingToCalculus.org or WhatsApp +234 810 844 1317.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b>Tools for Mastering Mathematics</b>A Counting to Calculus® product line by Amos Tarfa. Published by the Learning Institute For Excellence.</div>
+  <div><b>Contact</b><span>Amos@AmosTheMathGuy.com</span><span style="display:block">Schools: Amos@learningforexcellence.com</span><span style="display:block">Books: Support@CountingToCalculus.org</span></div>
+  <div><b>Elsewhere</b><a href="index.html">Tools for Mastering Mathematics</a><a href="https://amosthemathguy.vercel.app/">AmosTheMathGuy.com</a><a href="https://countingtocalculus.org">CountingToCalculus.org</a><a href="https://www.youtube.com/@countingtocalculus">YouTube</a></div>
+</div></footer>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const pad=n=>String(n).padStart(2,"0");
+const ico='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>';
+const slug=s=>s.replace(/[^A-Za-z0-9]+/g," ").trim().replace(/ /g,"-");
+function btn(L,i,t,kind,cls,label){
+  const f=`sheets/L${pad(L.n)}/L${pad(L.n)}-S${pad(i)}-${kind}.pdf`;
+  const name=`TMM-Lesson${L.n}-Skill${i}-${slug(t)}-${kind}.pdf`;
+  return `<a class="pdf ${cls}" href="${f}" download="${name}" aria-label="${label} PDF: ${esc(t)}">${ico}${label}</a>`;
+}
+function render(IDX){
+  $("#jump").innerHTML='<option value="">Jump to a lesson…</option>'+IDX.map(l=>`<option value="L${pad(l.n)}">Lesson ${l.n} · ${esc(l.title)}${l.sheets?"":" (coming soon)"}</option>`).join("");
+  $("#list").innerHTML=IDX.map(L=>{
+    const rows=L.skills.map((t,k)=>`<div class="row sk" data-t="${esc((t+" "+L.title).toLowerCase())}"><div class="c">${esc(t)}<small>Lesson ${L.n} · Skill ${k+1}</small></div>${btn(L,k+1,t,"examples","p-ex","Examples")}${btn(L,k+1,t,"practice","p-pr","Worksheet")}${btn(L,k+1,t,"notes","p-no","Learn it")}</div>`).join("");
+    const hd='<div class="row hd"><span>Concept</span><span>10 worked examples</span><span>10 practice problems</span><span>Definition · History · Application</span></div>';
+    const tag=L.sheets?`${L.skills.length} skills`:(L.skills.length?"Coming soon":"Reading lesson");
+    const body=!L.skills.length?'<div class="soonnote">This is a reading lesson in the book, with no separate skills.</div>':
+      L.sheets?hd+rows:`<details class="more soon"><summary>Coming soon: ${L.skills.length} skills (preview the list)</summary>${rows}</details>`;
+    return `<section class="lesson" id="L${pad(L.n)}"><h2><span class="ln">Lesson ${L.n}</span> ${esc(L.title)}<span class="tag">${tag}</span></h2>${body}</section>`;
+  }).join("");
+}
+fetch("data/extra/index.json").then(r=>r.json()).then(d=>{
+  render(d.lessons);
+  $("#jump").onchange=e=>{if(e.target.value)location.hash=e.target.value};
+  $("#q").oninput=e=>{
+    const q=e.target.value.trim().toLowerCase();
+    document.querySelectorAll(".sk").forEach(r=>r.classList.toggle("hide",!!q&&!r.dataset.t.includes(q)));
+    document.querySelectorAll("details.more").forEach(x=>{if(q)x.open=true});
+    document.querySelectorAll(".lesson").forEach(s=>s.classList.toggle("hide",!!q&&!s.querySelector(".sk:not(.hide)")));
+  };
+  if(location.hash){const t=document.querySelector(location.hash);if(t)t.scrollIntoView()}
+}).catch(()=>{$("#list").innerHTML='<p class="empty">Could not load the skill list. Please refresh the page.</p>'});
+})();
+</script>
+</body>
+</html>

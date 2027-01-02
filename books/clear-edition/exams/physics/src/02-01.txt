@@ -1,0 +1,95 @@
+T 2.1 | Systems and Center of Mass
+D System | The object or group of objects you choose to study. Everything else is the surroundings.
+D Center of mass | The balance point of a system. The system moves as if all its mass were at this point.
+D Internal force | A force between two parts of the system.
+D External force | A force on the system from something outside it.
+KEY The center of mass is the mean position, with more weight given to larger masses: $$x_{\text{cm}}=\dfrac{m_1x_1+m_2x_2+\cdots}{m_1+m_2+\cdots}$$ Only external forces can change the motion of the center of mass.
+S Find the center of mass on a line
+E A 2.0 [kg] ball is at $x=0$ and a 6.0 [kg] ball is at $x=4.0$ [m]. Find the center of mass.
+ k m_1=2.0 [kg],\ x_1=0 | Give each mass its place.
+ k m_2=6.0 [kg],\ x_2=4.0 [m] |
+ l x_{\text{cm}}=\frac{m_1x_1+m_2x_2}{m_1+m_2} | Mass times place, added, then divided by the total mass
+ n x_{\text{cm}}=\frac{(2.0)(0)+(6.0)(4.0)}{2.0+6.0}=3.0 [m] | $24\div8.0$
+ c 0<3.0<4.0 | It is between the balls and nearer to the heavier one.
+ P \begin{tikzpicture}[scale=.85]\draw[thick,navy](0,0)--(4,0);\fill[c2](0,0)circle(.16);\fill[navy](4,0)circle(.27);\node[above,font=\scriptsize]at(0,.2){2.0 kg};\node[above,font=\scriptsize]at(4,.3){6.0 kg};\foreach \x in {0,...,4}\draw(\x,-.45)--(\x,-.55)node[below]{\scriptsize\x};\draw[side,-Stealth](-.3,-.5)--(4.6,-.5)node[below]{\scriptsize $x$ (m)};\fill[orange](3,-.02)--(2.82,-.4)--(3.18,-.4)--cycle;\node[orange,above,font=\scriptsize]at(3,.02){cm};\end{tikzpicture}
+= 24/8 = 3.0
+E Two 5.0 [kg] blocks are at $x=1.0$ [m] and $x=7.0$ [m]. Find the center of mass.
+ l x_{\text{cm}}=\frac{m_1x_1+m_2x_2}{m_1+m_2} |
+ n x_{\text{cm}}=\frac{(5.0)(1.0)+(5.0)(7.0)}{10.0}=4.0 [m] | $40\div10.0$
+ c \frac{1.0+7.0}{2}=4.0 | Equal masses balance at the middle.
+= 40/10 = 4.0
+E Masses of 1.0, 2.0 and 3.0 [kg] sit at $x=0$, 3.0 and 6.0 [m]. Find the center of mass.
+ n x_{\text{cm}}=\frac{0+(2.0)(3.0)+(3.0)(6.0)}{6.0}=4.0 [m] | One product for each mass. Divide by the total.
+= (6+18)/6 = 4.0
+E Where is the center of mass of an even 80 [cm] stick?
+ t At 40 cm, the middle | An even shape balances at its center of symmetry.
+= 80/2 = 40
+S Two directions
+E Three 1.0 [kg] balls are at $(0,0)$, $(6,0)$ and $(0,3)$, in meters. Find the center of mass.
+ l x_{\text{cm}}=\frac{\sum m x}{\sum m},\quad y_{\text{cm}}=\frac{\sum m y}{\sum m} | $\sum$ means ``add them all.'' Do $x$ and $y$ separately.
+ n x_{\text{cm}}=\frac{0+6+0}{3}=2.0 [m] | Only $x$-values
+ n y_{\text{cm}}=\frac{0+0+3}{3}=1.0 [m] | Only $y$-values
+ c "$(2.0,\ 1.0)$ is inside the triangle. | It is where a flat card of this shape would balance.
+ P \begin{tikzpicture}[scale=.55]\draw[side,-Stealth](-.4,0)--(6.9,0)node[below]{\scriptsize $x$};\draw[side,-Stealth](0,-.4)--(0,3.9)node[left]{\scriptsize $y$};\draw[thin,navy](0,0)--(6,0)--(0,3)--cycle;\foreach \p in {(0,0),(6,0),(0,3)}\fill[navy]\p circle(.18);\fill[orange](2,1)circle(.16)node[above right,font=\scriptsize]{cm};\node[below,font=\scriptsize]at(6,-.1){6};\node[left,font=\scriptsize]at(-.1,3){3};\end{tikzpicture}
+= 6/3 = 2.0 ; 3/3 = 1.0
+S Internal and external forces
+E Two skaters stand still on smooth ice and push each other away. What does the center of mass do?
+ t System: both skaters | The pushes are internal.
+ t External forces: gravity and the ice, which cancel | No net external force acts along the ice.
+ t The center of mass stays at rest. | Each skater moves, but the balance point does not.
+E Skater A (60 [kg]) and skater B (40 [kg]) stand together at $x=0$. After the push, A is at $x=-2.0$ [m]. Where is B?
+ k x_{\text{cm}}=0 | It stayed at rest at the start point.
+ l m_Ax_A+m_Bx_B=0 | Total mass times 0 is 0.
+ s x_B=-\frac{m_Ax_A}{m_B} |
+ n x_B=-\frac{(60)(-2.0)}{40}=+3.0 [m] | The lighter skater goes farther.
+ c 60(2.0)=40(3.0) | Mass times distance matches on both sides.
+ P \begin{tikzpicture}[scale=.7]\grd{-2.8}{3.8}{0}\blk{-2}{0}{.6}{.9}{A}\blk{3}{0}{.5}{.75}{B}\draw[var](-2.4,.45)--(-3,.45);\draw[var](3.35,.4)--(4.2,.4);\fill[orange](0,.1)circle(.09)node[above,font=\scriptsize]{cm};\foreach \x in {-2,0,3}\node[below,font=\scriptsize]at(\x,-.18){\x};\end{tikzpicture}
+= 60*2/40 = 3.0
+E A firework shell flies in a parabola and bursts. Air resistance is small. What is the path of its center of mass after the burst?
+ t The same parabola | The burst is an internal force.
+ t Gravity is still the only external force. | So the center of mass keeps falling as before, until a piece lands.
+E A person walks from one end of a floating boat to the other. What happens to the boat?
+ t The boat moves the other way. | The water pushes very little, so the center of mass stays in place.
+S Choose a good system
+E A truck pulls a trailer. To find the pull between them, which system is useful?
+ t The trailer alone | Then the pull is external, and it appears in the equation.
+ t Truck and trailer together | Then the pull is internal and drops out. Use this to find the acceleration.
+E (Exam style) A box slides on a cart that rolls on a smooth floor. The box rubs on the cart and slows down. Does friction change the motion of the center of mass of the box and cart?
+ t No. | Friction between the box and the cart is internal.
+ t The floor is smooth, so no external force acts along it. | The center of mass keeps its velocity.
+W Lagos, Nigeria | bus | A loaded bus must not tip over in a turn. Its body has mass 9000 kg with its center 1.0 m above the road. Bags of mass 1000 kg ride on the roof at 3.0 m. How high is the center of mass? | $y_{\text{cm}}=\frac{(9000)(1.0)+(1000)(3.0)}{10\,000}=1.2$ m. The roof load lifts the balance point, so the bus tips more easily.
+= (9000+3000)/10000 = 1.2
+H Archimedes, in Sicily about 250 BC, worked out balance points of many flat shapes. His book \emph{On the Equilibrium of Planes} still exists. | High jumpers bend over the bar so that their center of mass can pass near or under it.
+Q Masses of 3 kg at $x=0$ and 1 kg at $x=8$ m. Find the center of mass. | 2 m
+= 8/4 = 2
+Q Masses of 4 kg at $x=2$ m and 4 kg at $x=10$ m. Find the center of mass. | 6 m
+= 48/8 = 6
+Q Masses of 2 kg at $x=-3$ m and 1 kg at $x=6$ m. Find the center of mass. | 0
+Q Masses of 1, 1 and 2 kg at $x=0$, 4 and 8 m. Find the center of mass. | 5 m
+= (4+16)/4 = 5
+Q Two balls balance at 1.5 m from the 4.0 kg ball. The other ball is 3.0 m on the other side. Find its mass. | 2.0 kg
+= 4*1.5/3 = 2.0
+Q Equal masses are at $(0,0)$, $(4,0)$, $(4,4)$ and $(0,4)$. Where is the center of mass? | $(2,\,2)$
+= 8/4 = 2
+Q Masses of 1 kg at $(0,0)$ and 3 kg at $(4,8)$. Find the center of mass. | $(3,\,6)$
+= 12/4 = 3 ; 24/4 = 6
+Q A 50 kg child and a 75 kg adult hold a rope 5.0 m long on smooth ice and pull together. How far does the child move before they meet? | 3.0 m
+= 75*5/125 = 3.0
+Q Is the pull of the Earth on a ball internal or external if the system is the ball? | external
+Q Is it internal or external if the system is the ball and the Earth? | internal
+Q A gun on smooth ice fires a shot. System: gun and shot. What does the center of mass do? | It stays at rest.
+Q Why does a ring have its center of mass at a place where there is no material? | The mass is spread evenly around the center, so the mean place is the center.
+Q A 0.50 kg toy car sits at the end of an even 1.0 m board of mass 1.5 kg. How far from that end is the center of mass? | 0.375 m
+= 1.5*.5/2 = 0.375
+Q Two trucks of 2000 kg each move at 10 m/s and 20 m/s in the same direction. How fast does the center of mass move? | 15 m/s
+= (10+20)/2 = 15
+M A 1 kg ball and a 3 kg ball are 8 m apart. The center of mass is | 2 m from the 3 kg ball | 2 m from the 1 kg ball | 4 m from each ball | 6 m from the 3 kg ball | $\frac{1\times8}{4}=2$ m from the 3 kg ball
+= 8/4 = 2
+M Two carts at rest on a smooth track are pushed apart by a spring between them. The center of mass | stays at rest | moves toward the heavier cart | moves toward the lighter cart | moves away at a steady speed |
+M A shell bursts at the top of its path. Air resistance is small. Until a piece lands, the center of mass | keeps to the same parabola | falls straight down | stops | moves in a straight level line |
+M Which force is external to a system made of a book and the table under it? | the pull of the Earth on the book | the push of the table on the book | the push of the book on the table | friction between the book and the table |
+M A person of mass $M$ stands at the left end of a raft of mass $M$ and length $L$ on still water. The person walks to the right end. The raft moves | left by $\frac L2$ | right by $\frac L2$ | left by $L$ | not at all | Equal masses move equal distances, and these add to $L$.
+M A hammer has a heavy head and a light handle. Its center of mass is | near the head | at the middle of the handle | near the end of the handle | outside the hammer |
+M Sand is added to one end of an even board. The center of mass of board and sand | moves toward the sand | moves away from the sand | stays at the middle | moves off the board |
+M A 2 kg cart at 6 m/s follows a 4 kg cart at 3 m/s on a smooth track. The center of mass moves at | 4 m/s | 3 m/s | 4.5 m/s | 9 m/s | $\frac{12+12}{6}$
+= 24/6 = 4

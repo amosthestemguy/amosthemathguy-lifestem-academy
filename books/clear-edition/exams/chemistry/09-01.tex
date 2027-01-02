@@ -1,0 +1,77 @@
+\input{exams/chemistry/macros}
+\topic{9.1}{Entropy}
+
+\begin{definitions}
+\defn{Entropy ($S$)}{A measure of how many ways the particles and their energy can be spread out. More ways means higher entropy.}{}
+\defn{Second law}{In a process that can happen by itself, the total entropy of the system and the surroundings goes up.}{}
+\defn{Standard entropy ($S\std$)}{The entropy of 1 mol of a substance in its standard state, in J/(mol$\cdot$K). It is never 0 at room temperature, even for elements.}{}
+\end{definitions}
+
+\key{$S(\text{gas})\gg S(\text{liquid})>S(\text{solid})$. \quad More moles of gas: $\Delta S>0$. Fewer moles of gas: $\Delta S<0$.\\
+$\Delta S\std=\text{sum of }nS\std\text{(products)}-\text{sum of }nS\std\text{(reactants)}$}
+
+\begin{center}\begin{tikzpicture}[font=\scriptsize]\foreach \x/\n in {0/solid,3.6/liquid,7.2/gas} {\draw[navy,thick,fill=tint] (\x,0) rectangle +(2.1,1.6);\node at (\x+1.05,-.25){\n};}\foreach \i in {0,...,5}\foreach \j in {0,1,2} {\draw[navy,fill=orange!50] (.2+\i*.34,.18+\j*.34) circle(.17);}\ball{orange!50}{.17}{(3.8,.2),(4.16,.25),(4.55,.18),(4.95,.24),(5.33,.18),(3.95,.56),(4.36,.62),(4.78,.56),(5.2,.55),(3.82,.92),(4.6,.95),(5.02,.92),(5.45,.86)}\ball{orange!50}{.17}{(7.5,.35),(8.6,.3),(9,1.25),(8,.95),(7.45,1.35)}\draw[-Stealth] (2.3,.8)--(3.4,.8) node[midway,above]{$\Delta S>0$};\draw[-Stealth] (5.9,.8)--(7,.8) node[midway,above]{$\Delta S\gg0$};\end{tikzpicture}\end{center}
+
+\skill{Predict the sign}
+\exw{Predict the sign of $\Delta S$: (a) ice melts, (b) \ce{2H2(g) + O2(g) -> 2H2O(l)}, (c) \ce{CaCO3(s) -> CaO(s) + CO2(g)}.}{
+(a) positive & Molecules in a liquid can move in more ways than in a solid.\\
+(b) negative & 3 moles of gas become 0. Count the gases first.\\
+(c) positive & 0 moles of gas become 1.}
+\exw{(d) \ce{N2(g) + 3H2(g) -> 2NH3(g)}, (e) salt dissolves in water, (f) \ce{Ag+(aq) + Cl-(aq) -> AgCl(s)}.}{
+(d) negative & 4 moles of gas become 2.\\
+(e) positive & Ions leave the crystal and spread out.\\
+(f) negative & Free ions become a solid.}
+\exw{Which has more entropy: (a) 1 mol \ce{Ne} at 300 K or at 400 K, (b) 1 mol gas in 1 L or in 10 L, (c) \ce{CH4} or \ce{C3H8}?}{
+(a) 400 K & Energy is spread over more levels.\\
+(b) 10 L & More places for each particle\\
+(c) \ce{C3H8} & A larger molecule can vibrate and turn in more ways.}
+
+\skill{Calculate $\Delta S\std$}
+\ex{Find $\Delta S\std$ for \ce{N2 + 3H2 -> 2NH3}. $S\std$: \ce{N2} 191.6, \ce{H2} 130.7, \ce{NH3} 192.5 J/(mol$\cdot$K).}{
+\text{products: }2(192.5)=385.0 & \\
+\text{reactants: }191.6+3(130.7)=583.7 & Elements are \textbf{not} zero here.\\
+\Delta S\std=385.0-583.7=-198.7\un{J/K} & Negative, as we said in (d)}
+\ex{Find $\Delta S\std$ for \ce{CaCO3 -> CaO + CO2}. $S\std$: 92.9, 39.8, 213.7 J/(mol$\cdot$K).}{
+\Delta S\std=(39.8+213.7)-92.9 & \\
+=+160.6\un{J/K} & Positive: a gas forms.}
+\ex{Water boils at 373 K with $\Delta H\inb{vap}=40.7$ kJ/mol. Find $\Delta S$ for 1 mol.}{
+\Delta S=\cf{\Delta H}{T}=\cf{40\,700\un{J}}{373\un{K}} & For a phase change at its own temperature. Use joules.\\
+=+109\un{J/K} & }
+
+\skill{System and surroundings}
+\exw{Water freezes in a freezer although $\Delta S<0$. Does this break the second law?}{
+No & Freezing gives heat to the surroundings. Their entropy rises by more than the water's entropy falls.}
+\ex{A reaction gives out 60.0 kJ at 300. K and has $\Delta S\inb{sys}=-150.$ J/K. Find the total entropy change.}{
+\Delta S\inb{surr}=\cf{-\Delta H}{T}=\cf{60\,000\un{J}}{300.\un{K}}=+200.\un{J/K} & Heat given to the surroundings\\
+200.-150.=+50.\un{J/K} & Positive: it can happen by itself.}
+\exwfig{(Exam style) A valve between a full flask and an empty flask is opened. The gas spreads out. $\Delta H=0$. Why does it happen?}{
+Entropy goes up. & There are far more ways to place the particles in two flasks.\\
+It never goes back by itself. & It is possible, but far too unlikely.}{\begin{tikzpicture}\foreach \y in {1.7,0} {\draw[navy,thick] (0,\y) rectangle +(1.4,1.2);\draw[navy,thick] (2,\y) rectangle +(1.4,1.2);}\draw[orange,very thick] (1.7,2.1)--(1.7,2.5);\draw[navy] (1.4,2.2)--(2,2.2) (1.4,2.4)--(2,2.4) (1.4,.5)--(2,.5) (1.4,.7)--(2,.7);\ball{orange!60}{.09}{(.25,1.95),(.7,2.6),(1.15,2.1),(.4,2.4),(.9,2.2),(1.1,2.7)}\ball{orange!60}{.09}{(.3,.3),(1.05,.9),(.6,.6),(2.3,.9),(3.1,.7),(2.6,.3)}\end{tikzpicture}}
+
+\world{Smell of bread in a street in Cairo}{baguette-bread}{The smell of fresh bread spreads through the whole street and does not come back. Which idea explains it?}{The molecules have many more ways to be spread out than to be together. The entropy rises, so the change happens by itself.}
+\storynote{Rudolf Clausius named entropy in 1865. Ludwig Boltzmann connected it to the number of ways to arrange particles. His formula $S=k\log W$ is written on his grave in Vienna.}{Engineers use entropy to find the best possible work from an engine.}
+
+\begin{practice}
+\pr{Predict the sign of $\Delta S$: \ce{H2O(g) -> H2O(l)}.}{negative}
+\pr{Predict the sign of $\Delta S$: \ce{2H2O2(l) -> 2H2O(l) + O2(g)}.}{positive}
+\pr{Predict the sign of $\Delta S$: \ce{2SO2(g) + O2(g) -> 2SO3(g)}.}{negative}
+\pr{Predict the sign of $\Delta S$: solid \ce{I2} becomes a gas.}{positive}
+\pr{Which has the larger entropy, 1 mol of \ce{Br2(l)} or \ce{Br2(g)}?}{\ce{Br2(g)}}
+\pr{Find $\Delta S\std$ for \ce{2CO + O2 -> 2CO2}. $S\std$: 197.7, 205.2, 213.7 J/(mol$\cdot$K).}{$-173.2$ J/K}
+\pr{Find $\Delta S\std$ for \ce{N2O4 -> 2NO2}. $S\std$: 304.4, 240.1.}{$+175.8$ J/K}
+\pr{Find $\Delta S\std$ for \ce{CH4 + 2O2 -> CO2 + 2H2O(l)}. $S\std$: 186.3, 205.2, 213.7, 70.0.}{$-243.0$ J/K}
+\pr{Ice melts at 273 K, $\Delta H\inb{fus}=6.01$ kJ/mol. Find $\Delta S$ for 1 mol.}{$+22.0$ J/K}
+\pr{A liquid boils at 353 K with $\Delta H\inb{vap}=30.8$ kJ/mol. Find $\Delta S$ for 1 mol.}{$+87.3$ J/K}
+\pr{A process takes in 15.0 kJ at 300. K. Find $\Delta S$ of the surroundings.}{$-50.0$ J/K}
+\pr{In problem 11, $\Delta S\inb{sys}=+70.0$ J/K. Can it happen by itself?}{Yes. The total is $+20.0$ J/K.}
+\pr{Which has the largest increase in entropy? \optsl{\ce{H2(g) + Cl2(g) -> 2HCl(g)}}{\ce{H2O(l) -> H2O(s)}}{\ce{2NO2(g) -> N2O4(g)}}{\ce{C(s) + H2O(g) -> CO(g) + H2(g)}}}{D: one more mole of gas}
+\pr{Which 1 mol sample has the greatest $S\std$? \opts{\ce{Fe(s)}}{\ce{C4H10(g)}}{\ce{H2O(l)}}{\ce{CH4(g)}}}{B}
+\pr{For which reaction is $\Delta S$ close to zero? \optsl{\ce{NH3(g) + HCl(g) -> NH4Cl(s)}}{\ce{2H2O(l) -> 2H2(g) + O2(g)}}{\ce{H2(g) + I2(g) -> 2HI(g)}}{\ce{C(s) + CO2(g) -> 2CO(g)}}}{C: equal moles of gas}
+\pr{$\Delta S>0$ when a gas \optsl{expands into a larger volume}{is pressed into a smaller volume}{is cooled}{becomes a liquid}}{A}
+\pr{$\Delta S\std$ is computed with $S\std$ of \ce{O2} equal to \opts{0}{$-205.2$ J/(mol$\cdot$K)}{the same as $\Delta H\std_f$}{205.2 J/(mol$\cdot$K)}}{D: elements have entropy}
+\pr{An exothermic process makes the entropy of the surroundings \opts{stay the same}{rise}{become zero}{fall}}{B}
+\pr{On a heating curve the entropy of water rises most when it \opts{boils}{warms as ice}{melts}{warms as a liquid}}{A}
+\pr{Two gases are mixed at one temperature with no reaction. $\Delta S$ is \opts{negative}{zero}{positive}{equal to $\Delta H$}}{C}
+\pr{Which is true of a perfect crystal at 0 K? \optsl{Its entropy is the largest.}{It is a gas.}{Its entropy is 0.}{Its particles move fast.}}{C: only one arrangement}
+\pr{$\Delta S$ is negative for \optsl{\ce{NaCl(s) -> Na+(aq) + Cl-(aq)}}{\ce{CO2(s) -> CO2(g)}}{\ce{2NH3(g) -> N2(g) + 3H2(g)}}{\ce{Pb^2+(aq) + 2I-(aq) -> PbI2(s)}}}{D}
+\end{practice}

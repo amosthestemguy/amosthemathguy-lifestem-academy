@@ -1,0 +1,93 @@
+\input{ss/figs-11-13.tex}\topic{13.4}{Rates of Change: Velocity and Acceleration}
+
+\begin{definitions}
+\defn{Rate}{``A ratio of two quantities with different units.''}{Archimedes Standards}
+\plain{$\frac{dA}{dr}$ is the rate of change of $A$ with respect to $r$: how fast $A$ changes as $r$ changes.}
+\defn{Displacement ($s$)}{Distance from a fixed point in a given direction. It can be negative.}{}
+\defn{Velocity ($v$)}{The rate of change of displacement: speed with a direction.}{}
+\defn{Acceleration ($a$)}{The rate of change of velocity.}{}
+\end{definitions}
+
+\key{$v=\dfrac{ds}{dt}$ \qquad $a=\dfrac{dv}{dt}$ \qquad At rest means $v=0$. \quad Velocity is in m/s. Acceleration is in m/s$^2$.}
+
+\skill{Rates of change}
+\ex{A circle has area $A=\pi r^2$. Find the rate of change of $A$ with respect to $r$ when $r=5$ cm.}{
+\fr{dA}{dr}=2\pi r & $\pi$ is a constant.\\
+2\pi(5)=10\pi\text{ cm}^2\text{ per cm} & For a small increase in $r$, the area grows about $10\pi$ times as much.}
+\ex{The volume of a cube of side $x$ cm is $V=x^3$. Find the rate of change of $V$ with respect to $x$ when $x=4$.}{
+\fr{dV}{dx}=3x^2 & \\
+3(4)^2=48\text{ cm}^3\text{ per cm} & }
+\ex{A tank holds $V=200-12t+t^2$ litres after $t$ minutes ($0\leq t\leq 6$). How fast is it emptying at $t=2$?}{
+\fr{dV}{dt}=-12+2t & \\
+-12+4=-8 & Negative: the volume is going down.\\
+8\text{ litres per minute} & }
+
+\skill{Velocity and acceleration}
+\exfig{A particle moves so that $s=t^2+3t$ metres after $t$ seconds. Find its velocity at $t=2$.}{
+v=\fr{ds}{dt}=2t+3 & Differentiate $s$.\\
+2(2)+3=7\text{ m/s} & It is the gradient of the graph at $t=2$.}{\pgfplotsset{ctc/.append style={xlabel={},ylabel={}}}\zcg{-.4}{3.6}{-2}{20}{1,2,3}{10,18}{\addplot[domain=0:3.2]{x^2+3*x};\addplot[zca,domain=.9:3.2,samples=2]{7*x-4};\zcdot{2,10}\node[font=\scriptsize,anchor=west]at(axis cs:.1,18.3){$s$ (m)};\node[font=\scriptsize,anchor=south]at(axis cs:3.2,.3){$t$ (s)};}}
+\ex{$s=t^3-6t^2+9t$ metres. Find the velocity and the acceleration at $t=4$ s.}{
+v=3t^2-12t+9 & Differentiate $s$.\\
+v=48-48+9=9\text{ m/s} & Put $t=4$.\\
+a=\fr{dv}{dt}=6t-12 & Differentiate $v$.\\
+a=24-12=12\text{ m/s}^2 & }
+\ex{$s=2t^3-5t$ metres. Find the velocity and acceleration at the start.}{
+v=6t^2-5,\quad a=12t & The start is $t=0$.\\
+v=-5\text{ m/s},\quad a=0 & It begins by moving in the negative direction.}
+
+\skill{At rest}
+\ex{For $s=t^3-6t^2+9t$, when is the particle at rest?}{
+3t^2-12t+9=0 & At rest: $v=0$\\
+t^2-4t+3=(t-1)(t-3)=0 & Divide by 3 and factorise.\\
+t=1\text{ s and }t=3\text{ s} & It turns back at these times.}
+\ex{A car brakes. Its distance after $t$ seconds is $s=24t-2t^2$ metres. When does it stop, and how far does it travel?}{
+v=24-4t=0,\quad t=6\text{ s} & It stops when $v=0$.\\
+s=24(6)-2(36)=72\text{ m} & Distance at $t=6$}
+
+\ex{A particle's velocity is $v=t^2-6t+5$ m/s. Find its acceleration when it is first at rest.}{
+(t-1)(t-5)=0,\quad t=1\text{ or }5 & At rest: $v=0$. The first time is 1 s.\\
+a=2t-6=2-6=-4\text{ m/s}^2 & It is slowing down before it turns back.}
+
+\skill{Thrown upwards}
+\exfig{A ball is thrown up. Its height is $h=20t-5t^2$ metres after $t$ seconds. Find (a) its velocity at the start, (b) its greatest height, (c) its velocity when it lands.}{
+v=20-10t & Differentiate $h$.\\
+t=0:\ v=20\text{ m/s} & (a)\\
+20-10t=0,\ t=2 & (b) At the top $v=0$.\\
+h=40-20=20\text{ m} & \\
+5t(4-t)=0,\ t=4 & (c) It lands when $h=0$.\\
+v=20-40=-20\text{ m/s} & Downwards}{\pgfplotsset{ctc/.append style={xlabel={},ylabel={}}}\zcg[5cm]{-.5}{4.9}{-3}{25}{2,4}{20}{\addplot[domain=0:4]{20*x-5*x^2};\addplot[zca,domain=1:3,samples=2]{20};\zcdot{2,20}\node[zca,font=\scriptsize,anchor=south]at(axis cs:2.6,20.2){$v=0$};\node[font=\scriptsize,anchor=west]at(axis cs:.1,24){$h$ (m)};\node[font=\scriptsize,anchor=south]at(axis cs:4.55,.3){$t$ (s)};}}
+
+\skill{Money and other rates}
+\ex{A trader's profit from $x$ bags of rice is $P=60x-\dfrac{x^2}{2}$ thousand naira. Find the rate of change of profit when $x=40$ and when $x=70$.\rule[-9pt]{0pt}{24pt}}{
+\fr{dP}{dx}=60-x & \\
+x=40:\ 20 & About \naira20,000 more profit for one more bag\\
+x=70:\ -10 & Past 60 bags the profit falls.}
+\ex{(WAEC style) A particle moves in a straight line so that $s=t^3-3t^2-9t+5$ metres. Find (a) the time at which it is at rest, (b) its acceleration at that time, (c) the time at which its acceleration is zero.}{
+v=3t^2-6t-9=3(t-3)(t+1) & Differentiate and factorise.\\
+t=3\text{ s} & (a) Time cannot be $-1$.\\
+a=6t-6=12\text{ m/s}^2 & (b) at $t=3$\\
+6t-6=0,\quad t=1\text{ s} & (c)}
+
+\world{Cape Canaveral, USA}{rocket}{A model rocket's height is $h=6t^2-\frac{t^3}{3}$ metres for the first 12 seconds. When does it climb fastest, and how fast is that?}{$v=12t-t^2$ and $a=12-2t$. The velocity stops growing when $a=0$, at $t=6$ s. Then $v=72-36=36$ m/s.}
+\storynote{In the early 1600s Galileo rolled balls down sloping boards in Italy. He found that the distance grows as the square of the time. Newton's calculus then explained it: if $s$ goes with $t^2$, the velocity goes with $t$ and the acceleration is constant.}{Phones, cars and aeroplanes carry small sensors that measure acceleration many times each second.}
+
+\begin{practice}
+\pr{$A=\pi r^2$. Find $\frac{dA}{dr}$ when $r=3$ cm.}{$6\pi$ cm$^2$ per cm}
+\pr{The volume of a sphere is $V=\frac43\pi r^3$. Find $\frac{dV}{dr}$ when $r=2$ cm.}{$16\pi$ cm$^3$ per cm}
+\pr{A town has $P=5000+200t+10t^2$ people after $t$ years. How fast is it growing at $t=5$?}{300 people per year}
+\zch{\textbf{Problems 4 to 9:} $s$ is in metres and $t$ in seconds.}
+\pr{$s=4t^2$. Find $v$ at $t=3$.}{24 m/s}
+\pr{$s=t^2-8t$. Find $v$ at $t=1$.}{$-6$ m/s}
+\pr{$s=5t^2+2t$. Find $v$ and $a$ at $t=2$.}{22 m/s; 10 m/s$^2$}
+\pr{$s=t^3-2t^2$. Find $v$ and $a$ at $t=3$.}{15 m/s; 14 m/s$^2$}
+\pr{$s=t^2-10t+3$. When is the particle at rest?}{5 s}
+\pr{$s=t^3-9t^2+24t$. When is the particle at rest?}{2 s and 4 s}
+\pr{$v=3t^2-12t$ m/s. When is the acceleration zero?}{2 s}
+\pr{A ball's height is $h=30t-5t^2$ metres. Find its greatest height.}{45 m}
+\pr{Find the velocity of the ball in the last problem when it lands.}{$-30$ m/s}
+\pr{A bus brakes so that $s=18t-1.5t^2$ metres. How far does it travel before it stops?}{54 m}
+\pr{The profit from $x$ goats is $P=80x-2x^2$ thousand naira. Find the rate of change of profit when $x=15$.}{\naira20,000 per goat}
+\pr{$s=t^3+kt^2$ and $v=0$ at $t=4$. Find $k$.}{$-6$}
+\pr{(WAEC style) A particle moves so that $s=2t^3-15t^2+36t$ metres. Find (a) when it is at rest, (b) its acceleration at each of those times.}{(a) 2 s and 3 s (b) $-6$ m/s$^2$ and 6 m/s$^2$}
+\pr{(JAMB style) $s=t^3-t^2+6$ metres. The acceleration at $t=2$ s is \opts{8 m/s$^2$}{10 m/s$^2$}{12 m/s$^2$}{14 m/s$^2$}}{B, 10 m/s$^2$}
+\end{practice}

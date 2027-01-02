@@ -1,0 +1,112 @@
+\topic{9.4}{Transformations: Reflection and Translation}
+
+\begin{definitions}
+\defn{Transformation}{A rule that moves every point of a shape to a new place.}{}
+\defn{Object and image}{The object is the shape before the move. The image is the shape after it. The image of $A$ is written $A'$.}{}
+\defn{Reflection}{A flip over a mirror line. A point and its image are the same distance from the line, on opposite sides.}{}
+\defn{Translation}{A slide. Every point moves the same distance in the same direction.}{}
+\defn{Column vector}{$\begin{pmatrix}a\\b\end{pmatrix}$ means $a$ units to the right and $b$ units up. A negative number means left or down.}{}
+\end{definitions}
+
+\key{Reflection and translation keep the size and the shape. Only the position changes: the image is \textbf{congruent} to the object.}
+
+\skill{Reflection in the axes}
+\key{In the $x$-axis: $(x,y)\to(x,-y)$. In the $y$-axis: $(x,y)\to(-x,y)$.}
+\exfig{Reflect $A(3,2)$ in the $x$-axis and in the $y$-axis.}{
+(3,2)\to(3,-2) & In the $x$-axis the point moves straight down. Only $y$ changes sign.\\
+(3,2)\to(-3,2) & In the $y$-axis the point moves straight across. Only $x$ changes sign.}{\begin{tikzpicture}[font=\small,scale=.52,every node/.append style={fill=white,fill opacity=.8,text opacity=1,inner sep=1pt,outer sep=2.5pt}]
+\draw[rulec,very thin](-4,-3) grid (4,3);\draw[-Stealth](-4,0)--(4.6,0) node[right,font=\small,inner sep=2pt]{$x$};\draw[-Stealth](0,-3)--(0,3.6) node[above,font=\small,inner sep=2pt]{$y$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-4,-.05){$-4$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-2,-.05){$-2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (2,-.05){$2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (4,-.05){$4$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,-2){$-2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,2){$2$};
+\draw[orange,dashed](3,2)--(3,-2)(3,2)--(-3,2);\fill[navy](3,2)circle[radius=3pt]node[above right=0pt]{$A$};\fill[orange](3,-2)circle[radius=3pt]node[right]{$A_1$}(-3,2)circle[radius=3pt]node[above]{$A_2$};\end{tikzpicture}}
+\exfig{Triangle $ABC$ has $A(1,1)$, $B(4,1)$ and $C(2,3)$. Reflect it in the $y$-axis.}{
+(1,1)\to(-1,1) & Change the sign of each $x$.\\
+(4,1)\to(-4,1) & $y$ stays the same.\\
+(2,3)\to(-2,3) & Join the three images. The triangle is flipped.}{\begin{tikzpicture}[font=\small,scale=.52,every node/.append style={fill=white,fill opacity=.8,text opacity=1,inner sep=1pt,outer sep=2.5pt}]
+\draw[rulec,very thin](-5,0) grid (5,4);\draw[-Stealth](-5,0)--(5.6,0) node[right,font=\small,inner sep=2pt]{$x$};\draw[-Stealth](0,0)--(0,4.6) node[above,font=\small,inner sep=2pt]{$y$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-4,-.05){$-4$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-2,-.05){$-2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (2,-.05){$2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (4,-.05){$4$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,2){$2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,4){$4$};
+\draw[navy,thick,fill=navy,fill opacity=.12](1,1)--(4,1)--(2,3)--cycle;\draw[orange,thick,fill=orange,fill opacity=.15](-1,1)--(-4,1)--(-2,3)--cycle;
+\node[text=navy,left] at (1.05,1.15){$A$};\node[text=navy,right] at (4,1){$B$};\node[text=navy,above] at (2,3){$C$};\node[text=orange,right] at (-1.05,1.15){$A'$};\node[text=orange,left] at (-4,1){$B'$};\node[text=orange,above] at (-2,3){$C'$};\end{tikzpicture}}
+\ex{Reflect $(-4,5)$ in the $x$-axis.}{
+(-4,-5) & Only $y$ changes sign.}
+\ex{A point $P$ is reflected in the $y$-axis. Its image is $(6,-1)$. Find $P$.}{
+P=(-6,-1) & Reflect the image back in the same line.}
+
+\skill{Reflection in $y=x$ and $y=-x$}
+\key{In $y=x$: $(x,y)\to(y,x)$. In $y=-x$: $(x,y)\to(-y,-x)$.}
+\exfig{Triangle $PQR$ has $P(1,1)$, $Q(4,1)$ and $R(4,3)$. Reflect it in $y=x$.}{
+P(1,1)\to(1,1) & Swap the coordinates. $P$ is on the mirror line, so it does not move.\\
+Q(4,1)\to(1,4) & Swap 4 and 1.\\
+R(4,3)\to(3,4) & Swap 4 and 3.}{\begin{tikzpicture}[font=\small,scale=.68,every node/.append style={fill=white,fill opacity=.8,text opacity=1,inner sep=1pt,outer sep=2.5pt}]
+\draw[rulec,very thin](0,0) grid (5,5);\draw[-Stealth](0,0)--(5.6,0) node[right,font=\small,inner sep=2pt]{$x$};\draw[-Stealth](0,0)--(0,5.6) node[above,font=\small,inner sep=2pt]{$y$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (1,-.05){$1$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (2,-.05){$2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (3,-.05){$3$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (4,-.05){$4$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (5,-.05){$5$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,1){$1$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,2){$2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,3){$3$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,4){$4$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,5){$5$};
+\draw[navy,dashed](0,0)--(5,5)node[right,inner sep=2pt]{$y=x$};\draw[navy,thick,fill=navy,fill opacity=.12](1,1)--(4,1)--(4,3)--cycle;\draw[orange,thick,fill=orange,fill opacity=.15](1,1)--(1,4)--(3,4)--cycle;
+\node[text=navy,below] at (1.2,1){$P$};\node[text=navy,below right=-1pt] at (4,1){$Q$};\node[text=navy,right] at (4,3){$R$};\node[text=orange,above] at (1,4){$Q'$};\node[text=orange,above] at (3,4){$R'$};\end{tikzpicture}}
+\exfig{Reflect $(2,5)$ in the line $y=-x$.}{
+(2,5)\to(5,2) & Swap the coordinates.\\
+\to(-5,-2) & Then change both signs.}{\begin{tikzpicture}[font=\small,scale=.42,every node/.append style={fill=white,fill opacity=.8,text opacity=1,inner sep=1pt,outer sep=2.5pt}]
+\draw[rulec,very thin](-6,-4) grid (5,6);\draw[-Stealth](-6,0)--(5.6,0) node[right,font=\small,inner sep=2pt]{$x$};\draw[-Stealth](0,-4)--(0,6.6) node[above,font=\small,inner sep=2pt]{$y$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-6,-.05){$-6$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-4,-.05){$-4$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-2,-.05){$-2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (2,-.05){$2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (4,-.05){$4$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,-4){$-4$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,-2){$-2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,2){$2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,4){$4$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,6){$6$};
+\draw[navy,dashed](-6,6)--(4,-4);\node[text=navy,above] at (-4.2,6){$y=-x$};\draw[orange,dashed](2,5)--(-5,-2);\fill[navy](2,5)circle[radius=3.5pt]node[right]{$(2,5)$};\fill[orange](-5,-2)circle[radius=3.5pt]node[below]{$(-5,-2)$};\end{tikzpicture}}
+
+\skill{Reflection in $x=a$ and $y=b$}
+\exfig{Reflect $(3,4)$ in the line $x=1$.}{
+3-1=2 & The point is 2 units to the right of the mirror.\\
+1-2=-1 & The image is 2 units to the left of it.\\
+(-1,4) & $y$ does not change.}{\begin{tikzpicture}[font=\small,scale=.6,every node/.append style={fill=white,fill opacity=.8,text opacity=1,inner sep=1pt,outer sep=2.5pt}]
+\draw[rulec,very thin](-3,0) grid (5,5);\draw[-Stealth](-3,0)--(5.6,0) node[right,font=\small,inner sep=2pt]{$x$};\draw[-Stealth](0,0)--(0,5.6) node[above,font=\small,inner sep=2pt]{$y$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-2,-.05){$-2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (2,-.05){$2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (4,-.05){$4$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,2){$2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,4){$4$};
+\draw[navy,thick](1,-.3)--(1,5.2)node[above right=-2pt and 0pt]{$x=1$};\draw[orange,dashed](3,4)--(-1,4);\node[below] at (2,4){\footnotesize 2};\node[below] at (.35,4){\footnotesize 2};\fill[navy](3,4)circle[radius=2.6pt]node[right]{$(3,4)$};\fill[orange](-1,4)circle[radius=2.6pt]node[left]{$(-1,4)$};\end{tikzpicture}}
+\ex{Reflect $(5,-2)$ in the line $y=3$.}{
+3-(-2)=5 & The point is 5 units below the mirror.\\
+3+5=8 & The image is 5 units above it.\\
+(5,8) & $x$ does not change.}
+
+\skill{Translation}
+\key{Add the vector: the translation $\begin{pmatrix}a\\b\end{pmatrix}$ sends $(x,y)$ to $(x+a,\ y+b)$. To find the vector, take \textbf{image minus object}.}
+\exfig{Translate $A(2,5)$ by $\begin{pmatrix}3\\-4\end{pmatrix}$.}{
+(2+3,\ 5+(-4)) & Add 3 to $x$. Add $-4$ to $y$.\\
+=(5,1) & 3 to the right and 4 down}{\begin{tikzpicture}[font=\small,scale=.55,every node/.append style={fill=white,fill opacity=.8,text opacity=1,inner sep=1pt,outer sep=2.5pt}]
+\draw[rulec,very thin](0,0) grid (6,6);\draw[-Stealth](0,0)--(6.6,0) node[right,font=\small,inner sep=2pt]{$x$};\draw[-Stealth](0,0)--(0,6.6) node[above,font=\small,inner sep=2pt]{$y$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (2,-.05){$2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (4,-.05){$4$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (6,-.05){$6$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,2){$2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,4){$4$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,6){$6$};
+\draw[orange,thick,-Stealth](2,5)--(5,1);\draw[orange,dashed](2,5)--(5,5)--(5,1);\node[above] at (3.5,5){3};\node[right] at (5,3){4};\fill[navy](2,5)circle[radius=3pt]node[left]{$A$};\fill[orange](5,1)circle[radius=3pt]node[below right=-1pt]{$A'$};\end{tikzpicture}}
+\ex{A translation sends $(1,2)$ to $(6,-1)$. Find the vector. Then find the image of the origin.}{
+6-1=5 & Movement across: image minus object\\
+-1-2=-3 & Movement up: image minus object. Negative means down.\\
+\rule[-17pt]{0pt}{41pt}\begin{pmatrix}5\\-3\end{pmatrix} & The vector\\
+(0+5,\ 0-3)=(5,-3) & Every point moves by the same vector.}
+\ex{A translation by $\begin{pmatrix}-2\\7\end{pmatrix}$ sends $P$ to $(4,3)$. Find $P$.}{
+P=(4-(-2),\ 3-7) & Undo the move: subtract the vector.\\
+=(6,-4) & }
+
+\skill{Two transformations}
+\ex{$A(1,2)$ is reflected in the $x$-axis. The image is translated by $\begin{pmatrix}-3\\4\end{pmatrix}$. Find the final image.}{
+(1,2)\to(1,-2) & Do the first move.\\
+(1-3,\ -2+4)=(-2,2) & Do the second move on the \textbf{image}.}
+\exfig{(WAEC style) Triangle $ABC$ has $A(1,1)$, $B(3,1)$ and $C(3,4)$. It is translated by $\begin{pmatrix}-5\\0\end{pmatrix}$ to $A_1B_1C_1$. Then $A_1B_1C_1$ is reflected in the $x$-axis to $A_2B_2C_2$. Find the coordinates.}{
+A_1(-4,1),\ B_1(-2,1) & Subtract 5 from each $x$.\\
+C_1(-2,4) & \\
+A_2(-4,-1),\ B_2(-2,-1) & Change the sign of each $y$.\\
+C_2(-2,-4) & }{\begin{tikzpicture}[font=\footnotesize,scale=.5,every node/.append style={fill=white,fill opacity=.8,text opacity=1,inner sep=1pt,outer sep=2.5pt}]
+\draw[rulec,very thin](-5,-5) grid (4,5);\draw[-Stealth](-5,0)--(4.6,0) node[right,font=\small,inner sep=2pt]{$x$};\draw[-Stealth](0,-5)--(0,5.6) node[above,font=\small,inner sep=2pt]{$y$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-4,-.05){$-4$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-2,-.05){$-2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (2,-.05){$2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (4,-.05){$4$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,-4){$-4$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,-2){$-2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,2){$2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,4){$4$};
+\draw[navy,thick,fill=navy,fill opacity=.12](1,1)--(3,1)--(3,4)--cycle;\draw[orange,thick,fill=orange,fill opacity=.15](-4,1)--(-2,1)--(-2,4)--cycle;\draw[side,thick,fill=side,fill opacity=.15](-4,-1)--(-2,-1)--(-2,-4)--cycle;
+\node[text=navy,above left=-1pt] at (1.1,1){$A$};\node[text=navy,right] at (3,1){$B$};\node[text=navy,right] at (3,4){$C$};\node[text=orange,above] at (-4.2,1){$A_1$};\node[text=orange,right] at (-2,1.1){$B_1$};\node[text=orange,right] at (-2,4){$C_1$};\node[text=side,below] at (-4.2,-1){$A_2$};\node[text=side,right] at (-2,-1.1){$B_2$};\node[text=side,right] at (-2,-4){$C_2$};\end{tikzpicture}}
+
+\world{Osogbo, Nigeria}{artist-palette}{A cloth designer draws a leaf with its tip at $(4,3)$. The pattern is made by a reflection in the line $x=6$ and then a translation by $\begin{pmatrix}0\\10\end{pmatrix}$. Where is the new tip?}{The tip is 2 units left of $x=6$, so its image is 2 units right of it: $(8,3)$. Then the slide up gives $(8,13)$.}
+\story{vol3/16-100}{Volume 3, entry 100}
+
+\begin{practice}
+\pr{Reflect $(5,-2)$ in the $x$-axis.}{$(5,2)$}
+\pr{Reflect $(-4,3)$ in the $y$-axis.}{$(4,3)$}
+\pr{Reflect $(2,7)$ in the line $y=x$.}{$(7,2)$}
+\pr{Reflect $(3,-6)$ in the line $y=-x$.}{$(6,-3)$}
+\pr{Reflect $(6,1)$ in the line $x=2$.}{$(-2,1)$}
+\pr{Reflect $(4,-1)$ in the line $y=2$.}{$(4,5)$}
+\pr{Translate $(3,1)$ by $\begin{pmatrix}2\\5\end{pmatrix}$.}{$(5,6)$}
+\pr{Translate $(-1,4)$ by $\begin{pmatrix}3\\-6\end{pmatrix}$.}{$(2,-2)$}
+\pr{Find the vector of the translation that sends $(2,3)$ to $(7,1)$.}{$\begin{pmatrix}5\\-2\end{pmatrix}$}
+\pr{A translation sends $(4,-3)$ to $(1,2)$. Find the image of $(0,5)$.}{$(-3,10)$}
+\pr{A translation by $\begin{pmatrix}6\\-1\end{pmatrix}$ sends $P$ to $(2,2)$. Find $P$.}{$(-4,3)$}
+\pr{Triangle $ABC$ has $A(1,2)$, $B(5,2)$, $C(5,4)$. Reflect it in the $x$-axis.}{$A'(1,-2)$, $B'(5,-2)$, $C'(5,-4)$}
+\pr{Reflect the triangle in Problem 12 in the line $y=x$.}{$A'(2,1)$, $B'(2,5)$, $C'(4,5)$}
+\pr{$A$ is the point $(1,2)$. It is reflected in the $y$-axis, and the image is translated by $\begin{pmatrix}4\\-3\end{pmatrix}$. Find the final image.}{$(3,-1)$}
+\pr{Describe the single transformation that sends $(3,8)$ to $(3,-8)$ and $(5,1)$ to $(5,-1)$.}{Reflection in the $x$-axis}
+\pr{The dark shape is moved to the coloured shape. Describe the transformation.\par{\centering\begin{tikzpicture}[font=\small,scale=.45,every node/.append style={fill=white,fill opacity=.8,text opacity=1,inner sep=1pt,outer sep=2.5pt}]
+\draw[rulec,very thin](-5,-3) grid (5,4);\draw[-Stealth](-5,0)--(5.6,0) node[right,font=\small,inner sep=2pt]{$x$};\draw[-Stealth](0,-3)--(0,4.6) node[above,font=\small,inner sep=2pt]{$y$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-4,-.05){$-4$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-2,-.05){$-2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (2,-.05){$2$};\node[below,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (4,-.05){$4$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,-2){$-2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,2){$2$};\node[left,font=\scriptsize,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1] at (-.05,4){$4$};
+\draw[navy,thick,fill=navy,fill opacity=.12](1,1)--(3,1)--(3,2)--(2,2)--(2,4)--(1,4)--cycle;\draw[orange,thick,fill=orange,fill opacity=.15](-4,-2)--(-2,-2)--(-2,-1)--(-3,-1)--(-3,1)--(-4,1)--cycle;\end{tikzpicture}\par}}{Translation by $\begin{pmatrix}-5\\-3\end{pmatrix}$}
+\pr{(WAEC style) The image of $P$ under reflection in the line $y=3$ is $(4,8)$. Find $P$. Then find the image of $P$ under reflection in the line $x=-1$.}{$P(4,-2)$; $(-6,-2)$}
+\pr{(JAMB style) $(k,3)$ is reflected in the line $y=x$. The image is $(3,-7)$. Find $k$.}{$k=-7$}
+\end{practice}

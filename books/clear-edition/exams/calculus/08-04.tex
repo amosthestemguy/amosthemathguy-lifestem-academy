@@ -1,0 +1,70 @@
+\input{exams/calculus/tools}\topic{8.4}{The Area Between Two Curves}
+
+\begin{definitions}
+\defn{Area between two curves}{If $f(x)\ge g(x)$ on $[a,b]$: $A=\dint_a^b\big(f(x)-g(x)\big)dx$. Top minus bottom.}{Area}
+\end{definitions}
+
+\key{\textbf{1.}~Draw the curves. \textbf{2.}~Find where they meet: $f(x)=g(x)$. These are often the limits. \textbf{3.}~Decide which curve is on top. \textbf{4.}~Integrate top minus bottom. It does not matter if parts are below the $x$-axis.}
+
+\skill{Top minus bottom}
+\exfig{Find the area between $y=x^2+1$ and $y=x$ from $x=0$ to $x=2$.}{
+x^2+1>x & The parabola is on top on the whole interval. \\
+\dint_0^2(x^2+1-x)\,dx & Each thin strip has the height top minus bottom and the width $dx$. \\
+=\fr83+2-2=\fr83 & }{\gr{-.6}{2.7}{-.9}{5.6}{\betw{0:2}{x^2+1}{x}\addplot{x^2+1};\addplot[orange]{x};\addplot[side,very thick]coordinates{(1.4,1.4)(1.4,2.96)};}}
+\exfig{Find the area enclosed by $y=x$ and $y=x^2-2$.}{
+x^2-2=x:\ x=-1,\ 2 & They meet where the values are equal. \\
+\text{top: }y=x & Test $x=0$: $0>-2$. \\
+\dint_{-1}^2(x-x^2+2)\,dx &  \\
+=\left(\fr{x^2}2-\fr{x^3}3+2x\right)\Bigv _{-1}^2=\fr92 & }{\gr{-2.4}{2.9}{-2.9}{3.4}{\betw{-1:2}{x}{x^2-2}\addplot{x^2-2};\addplot[orange]{x};\dotc{(-1,-1)(2,2)}}}
+\ex{Find the area enclosed by $y=\sqrt x$ and $y=\dfrac x2$.\tall}{
+x=\fr{x^2}4:\ x=0,\ 4 & Square both sides. \\
+\dint_0^4\left(\sqrt x-\fr x2\right)dx=\fr{16}3-4=\fr43 & At $x=1$: $1>\frac12$.}
+
+\skill{With trig and exponential functions}
+\ex{Find the area between $y=e^x$ and $y=1-x$ from $x=0$ to $x=1$.}{
+\dint_0^1\big(e^x-(1-x)\big)dx & Put brackets around the bottom function. \\
+=e-1-1+\fr12=e-\fr32 & }
+\ex{Find the area between $y=2$ and $y=2\cos x$ from $x=0$ to $x=2\pi$.}{
+\dint_0^{2\pi}(2-2\cos x)\,dx=4\pi & $2\ge2\cos x$ always}
+
+\skill{With a calculator}
+\exfig{\calc Find the area enclosed by $y=\cos x$ and $y=x^2$.}{
+\cos x=x^2:\ x\approx\pm0.824 & Save the exact value as $A$ in the calculator. \\
+\dint_{-A}^A(\cos x-x^2)\,dx &  \\
+\approx1.095 & }{\gr{-1.6}{1.6}{-.5}{1.6}{\betw{-.824:.824}{cos(x)}{x^2}\addplot{cos(x)};\addplot[orange]{x^2};\dotc{(-.824,.679)(.824,.679)}}}
+
+\skill{Three curves}
+\exfig{Find the area of the region in the first quadrant under $y=\sqrt x$ and $y=6-x$.}{
+\sqrt x=6-x:\ x=4 & The top curve changes at $x=4$. \\
+\dint_0^4\sqrt x\,dx+\dint_4^6(6-x)\,dx & Two integrals \\
+=\fr{16}3+2=\fr{22}3 & }{\gr{-.8}{6.9}{-.7}{3.6}{\under{0:4}{sqrt(x)}\under{4:6}{6-x}\addplot[domain=0:6.9,samples=200]{sqrt(x)};\addplot[orange]{6-x};\dotc{(4,2)}}}
+\ex{(Exam style) The line $x=k$ cuts the region under $y=\dfrac1{x^2}$ from 1 to 3 into two equal areas. Find $k$.\tall}{
+\dint_1^3\fr{dx}{x^2}=1-\fr13=\fr23 &  \\
+\dint_1^k\fr{dx}{x^2}=1-\fr1k=\fr13 & Half of the area \\
+k=\fr32 & }
+\world{Income and cost}{bank}{A shop earns at the rate $E(t)=50+4t$ dollars per day and spends at $S(t)=30+2t$. What does the area between the graphs from day 0 to day 10 mean?}{$\dint_0^{10}(20+2t)\,dt=200+100=300$ dollars: the profit of the 10 days.}
+\storynote{Archimedes of Syracuse, in the 200s BC, found that the area between a parabola and a line is $\frac43$ of a triangle inside it. In Example 2 the triangle has the area $\frac{27}8$, and $\frac43\cdot\frac{27}8=\frac92$.}{Economists use areas between curves for income gaps, and engineers for wasted energy.}
+
+\begin{practice}
+\pr{Find the area enclosed by $y=4-x^2$ and $y=0$.}{$\frac{32}{3}$}
+\pr{Find the area enclosed by $y=x^2$ and $y=2x$.}{$\frac{4}{3}$}
+\pr{Find the area enclosed by $y=x^2$ and $y=8-x^2$.}{$\frac{64}{3}$}
+\pr{Find the area enclosed by $y=x^3$ and $y=\sqrt x$.}{$\frac{5}{12}$}
+\pr{Find the area enclosed by $y=x^2-4x$ and $y=x-4$.}{$\frac{9}{2}$}
+\pr{Find the area between $y=e^x$ and $y=x$ from $x=0$ to $x=2$.}{$-3 + e^{2}$}
+\pr{Find the area between $y=\dfrac1x$ and $y=-1$ from $x=1$ to $x=e$.}{$e$}
+\pr{Find the area between $y=\sin x$ and $y=-\sin x$ from $x=0$ to $x=\pi$.}{$4$}
+\pr{Find the area between $y=x^2+3$ and $y=2x$ from $x=0$ to $x=3$.}{$9$}
+\pr{Find the area of the region in the first quadrant under $y=x^2$ and $y=2-x$.}{$\frac{5}{6}$}
+\pr{\calc The region is in the first quadrant, between $y=e^{-x}$ and $y=\dfrac{x^2}2$. Find its area to three decimal places.}{$0.472$}
+\pr{\calc Find the area between $y=\sin x$ and $y=\dfrac x2$ for $x\ge0$, to three decimal places.}{$0.421$}
+\pr{The area between $y=kx$ and $y=x^2$ is $\dfrac{9}{2}$, with $k>0$. Find $k$.}{$3$}
+\pr{The area enclosed by $y=x^2$ and $y=9$ is \opts{$36$}{$27$}{$54$}{$18$}}{A}
+\pr{The area between $y=f(x)$ and $y=g(x)$ on $[a,b]$, with $g(x)\ge f(x)$, is \opts{$\dint_a^bg(x)\,dx$}{$\dint_a^b\big(g(x)-f(x)\big)dx$}{$\dint_a^b\big(f(x)+g(x)\big)dx$}{$\dint_a^b\big(f(x)-g(x)\big)dx$}}{B}
+\pr{The area enclosed by $y=x$ and $y=x^2$ is \opts{$\dfrac56$}{$\dfrac13$}{$\dfrac{1}{6}$}{$\dfrac12$}}{C}
+\pr{The curves $y=x^2-3$ and $y=2x$ meet at \opts{$x=\pm\sqrt3$}{$x=1$ and $x=-3$}{$x=0$ and $x=2$}{$x=-1$ and $x=3$}}{D}
+\pr{The area between $y=\sec^2x$ and $y=1$ from 0 to $\frac\pi4$ is \opts{$1+\dfrac\pi4$}{$1$}{$1-\dfrac\pi4$}{$\dfrac\pi4$}}{C}
+\pr{\calc The area between $y=3$ and $y=e^x$ for $x\ge0$ is about \opts{$2.000$}{$3.296$}{$0.901$}{$1.296$}}{D}
+\pr{$f(x)=g(x)+5$ for all $x$. The area between the graphs from 2 to 6 is \opts{$10$}{$20$}{$5$}{$30$}}{B}
+\pr{The area between $y=2x$ and $y=-x$ from 0 to 4 is \opts{$24$}{$12$}{$16$}{$8$}}{A}
+\end{practice}

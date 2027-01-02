@@ -1,0 +1,92 @@
+\input{exams/physicsc/pc}
+\topic{8.7}{Gauss's Law: Spheres}
+
+\begin{definitions}
+\defn{Gauss's law}{$\displaystyle\oint\V E\cdot d\V A=\frac{q\inb{in}}{\ez}$: the flux out of a closed surface depends only on the charge inside.}{}
+\defn{Gaussian surface}{A closed surface that you imagine, with the shape of the charge.}{}
+\defn{Volume charge density}{$\rho=\dfrac{dq}{dV}$, in C/m\textsuperscript{3}.}{}
+\end{definitions}
+
+\key{For a ball or a shell, choose a sphere through the point $P$. Symmetry makes $E$ the same all over it, so $E\cdot4\pi r^2=\dfrac{q\inb{in}}{\ez}$. The only work left is to find $q\inb{in}$.}
+
+\skill{Shells and points}
+\fx{A thin shell of radius $R$ has a uniform charge $Q$. Find $E$ inside and outside.}{
+\oint\V E\cdot d\V A=E\cdot4\pi r^2 & \dr A sphere of radius $r$ through $P$. \lw Gauss\\
+r>R:\ E\cdot4\pi r^2=\frac{Q}{\ez} & All the charge is inside.\\
+E=\frac{Q}{4\pi\ez r^2}=\frac{kQ}{r^2} & \sv Like a point charge at the center\\
+r<R:\ q\inb{in}=0,\ E=0 & No charge inside this sphere\\
+r\to\infty:\ 0 & \ck}{\begin{tikzpicture}[scale=.95]\draw[c4,line width=2pt](0,0)circle(.8);\draw[ln,dashed](0,0)circle(1.35);\draw[ld,-Stealth](0,0)--(25:1.35);\node[lb] at (.75,.62){$r$};\draw[ld,-Stealth](0,0)--(200:.8);\node[lb] at (-.35,.08){$R$};\draw[F](25:1.35)--(25:2.1)node[lb,right]{$\V E$};\node[lb] at (0,-1.6){Gaussian sphere};\end{tikzpicture}}
+\fx{A shell with $R=0.10$~m has $+6.0$~nC. A point charge of $-2.0$~nC sits at its center. Find $E$ at $r=0.050$~m and $r=0.20$~m.}{
+r=0.050:\ q\inb{in}=-2.0\un{nC} & Only the point charge\\
+E=\frac{k(2.0\ten{-9})}{(0.050)^2}=7200\un{N/C} & Inward\\
+r=0.20:\ q\inb{in}=+4.0\un{nC} & Add with signs.\\
+E=\frac{k(4.0\ten{-9})}{(0.20)^2}=900\un{N/C} & Outward}{\begin{tikzpicture}[scale=.95]\draw[c4,line width=2pt](0,0)circle(.9);\node[mns] at (0,0){$-$};\draw[ln,dashed](0,0)circle(.45);\draw[ln,dashed](0,0)circle(1.4);\node[lb] at (0,-1.62){two Gaussian spheres};\end{tikzpicture}}
+%! 7200 ~ 18/.0025; 900 ~ 36/.04
+
+\skill{A solid ball with uniform charge}
+\fx{A ball of radius $R$ has charge $Q$, spread evenly in its volume (an insulator). Find $E$ inside and outside.}{
+q\inb{in}=Q\,\frac{\frac43\pi r^3}{\frac43\pi R^3}=Q\frac{r^3}{R^3} & \dr For $r<R$. \kn Same density, so the charge goes with the volume.\\
+E\cdot4\pi r^2=\frac{Qr^3}{\ez R^3} & \lw\\
+E=\frac{kQ}{R^3}\,r & \sv Inside: grows with $r$\\
+r>R:\ E=\frac{kQ}{r^2} & Outside: like a point\\
+r=R:\ \text{both give }\frac{kQ}{R^2} & \ck The two parts meet.}{\gr[xmin=0,xmax=3.4,ymin=0,ymax=1.25,xtick={1,2,3},xticklabels={$R$,$2R$,$3R$},ytick={1},yticklabels={$\frac{kQ}{R^2}$}]{$r$}{$E$}{\addplot[navy,domain=0:1]{x};\addplot[navy,domain=1:3.2]{1/x^2};}}
+\ex{A ball with $R=0.20$~m has $\rho=3.0$~$\mu$C/m\textsuperscript{3}. Find $E$ at $r=0.10$~m.}{
+E\cdot4\pi r^2=\frac{\rho\cdot\frac43\pi r^3}{\ez} & \lw With $\rho$ directly\\
+E=\frac{\rho r}{3\ez} & \sv\\
+=\frac{(3.0\ten{-6})(0.10)}{3(8.85\ten{-12})}=1.1\ten4\un{N/C} & \nm $R$ is not needed: the shell outside $P$ gives no field.}
+%! 1.1e4 ~ 3e-7/(3*e0)
+\ex{In that ball, at which two distances is the field half of its greatest value?}{
+\text{inside: }r=\frac R2 & $E\propto r$\\
+\text{outside: }\frac{R^2}{r^2}=\frac12,\ r=\sqrt2R & }
+
+\skill{Charge that is not uniform}
+\ex{A ball of radius $R$ has $\rho=\rho_0\frac rR$. Find $E$ inside.}{
+q\inb{in}=\int_0^r\rho_0\frac{r'}{R}\,4\pi r'^2dr' & Shells from 0 to $r$. Name the variable $r'$.\\
+=\frac{\pi\rho_0r^4}{R} & \\
+E=\frac{q\inb{in}}{4\pi\ez r^2}=\frac{\rho_0r^2}{4\ez R} & \ck At $r=0$ it is 0.}
+\ex{For that ball, find $E$ outside.}{
+Q=\pi\rho_0R^3 & Put $r=R$: the total charge\\
+E=\frac{Q}{4\pi\ez r^2}=\frac{\rho_0R^3}{4\ez r^2} & \ck At $r=R$ it agrees with the inside.}
+\ex{Inside a ball the field is $E=br^3$, outward. Find $\rho(r)$.}{
+q\inb{in}=\ez\,br^3\cdot4\pi r^2=4\pi\ez br^5 & Gauss's law, read backward\\
+\rho=\frac{dq}{dV}=\frac{20\pi\ez br^4dr}{4\pi r^2dr} & A thin shell\\
+\rho=5\ez br^2 & }
+
+\skill{When does it help?}
+\fx{A thick shell has inner radius $a$ and outer radius $b$, with uniform $\rho$. Find $E$ for $a<r<b$.}{
+q\inb{in}=\rho\cdot\frac43\pi\left(r^3-a^3\right) & Only the part between $a$ and $r$\\
+E=\frac{\rho\left(r^3-a^3\right)}{3\ez r^2} & \\
+r=a:\ 0 & \ck No field in the hole\\
+a=0:\ \frac{\rho r}{3\ez} & \ck A solid ball}{\begin{tikzpicture}[scale=.95]\draw[ln,fill=c4!20](0,0)circle(1.4);\draw[ln,fill=white](0,0)circle(.6);\draw[ln,dashed](0,0)circle(1.02);\draw[ld,-Stealth](0,0)--(40:.6);\node[lb] at (.05,.3){$a$};\draw[ld,-Stealth](0,0)--(-15:1.02);\node[lb] at (.42,-.28){$r$};\draw[ld,-Stealth](0,0)--(150:1.4);\node[lb] at (-1,.38){$b$};\end{tikzpicture}}
+\wx{(Exam style) Gauss's law is true for a cube of charge. Why can it not give $E$ easily?}{
+The flux is still $\frac{q\inb{in}}{\ez}$. & The law is always true.\\
+$E$ is not the same all over any simple surface. & So $E$ does not come out of the integral.\\
+It helps for spheres, long cylinders and wide sheets. & For other shapes, add up pieces $dq$.}
+
+\world{The field of the Earth}{globe-showing-europe-africa}{In good weather the field at the ground is about 100~N/C, downward. Find the charge of the Earth ($R=6.37\ten6$~m).}{$q=-\ez E\,4\pi R^2=-4.5\ten5$ C. The minus sign comes from the field that points inward.}
+%! -4.5e5 ~ -e0*100*4*pi*RE**2
+\storynote{Newton proved the shell theorem for gravity in his \emph{Principia} of 1687. Gauss's law gives the same result for charge in two lines, because both forces fall as $\frac{1}{r^2}$.}{Physicists use Gauss's law to describe the charge inside an atomic nucleus.}
+
+\begin{practice}
+\pr{A shell of radius 0.20~m has 10~nC. Find $E$ at $r=0.30$~m.}{$1.0\ten3$ N/C}
+\prx{Find $E$ at $r=0.10$~m for that shell.}{0}
+\pr{A uniform ball ($R=0.40$~m) has 16~nC. Find $E$ at its surface.}{900~N/C}
+\prx{Find $E$ in that ball at $r=0.10$~m.}{225~N/C}
+\pr{At $r=0.50$~m, $E=360$ N/C points inward all around. Find the charge inside.}{$-10$~nC}
+\pr{A uniform ball has $E=600$ N/C at $r=\frac R3$. Find $E$ at the surface.}{1800~N/C}
+\pr{A point charge $+q$ is at the center of a shell with charge $-3q$. Find $E$ outside at distance $r$.}{$\frac{2kq}{r^2}$, inward}
+\pr{A ball has $\rho=Ar^2$. Find the charge inside a radius $r$.}{$\frac45\pi Ar^5$}
+\prx{Find $E$ inside that ball.}{$\frac{Ar^3}{5\ez}$}
+\pr{A ball has $\rho=\frac Cr$. Find $E$ inside.}{$\frac{C}{2\ez}$, a constant}
+\pr{A ball with uniform $\rho=6.0$~$\mu$C/m\textsuperscript{3} has a radius of 0.10~m. Find its charge.}{25~nC}
+%! 1.0e3 ~ 90/.09; 0 ~ 0; 900 ~ 144/.16; 225 ~ 225; -10 ~ -360*.25/9; 1800 ~ 1800; 25 ~~ 6e-6*4/3*pi*1e-3*1e9
+\pr{In Gauss's law, $\V E$ on the surface is the field of \opts{only the charges inside}{only positive charges}{only the charges outside}{all charges, inside and outside}}{D. The \emph{flux} depends only on the charges inside.}
+\pr{Inside a uniform ball of charge, $E$ is proportional to \opts{$r$}{$r^2$}{$\frac{1}{r^2}$}{$r^3$}}{A}
+\pr{A uniform ball has the field $E_0$ at its surface. At $r=2R$ the field is \opts{$\frac{E_0}{2}$}{$\frac{E_0}{4}$}{$2E_0$}{$\frac{E_0}{8}$}}{B}
+\pr{A thin shell has a uniform charge. A point charge $q$ is put inside, not at the center. The force of the shell on $q$ is \opts{toward the nearest wall}{away from the nearest wall}{0}{toward the center}}{C}
+\pr{Two balls with the same $Q$ have radii $R$ and $2R$. At $r=3R$ from the center the fields are in the ratio \opts{$4:1$}{$8:1$}{$1:1$}{$2:1$}}{C}
+\pr{A uniform ball has $Q$ and $R$. The charge inside $r=\frac R2$ is \opts{$\frac Q8$}{$\frac Q4$}{$\frac Q2$}{$\frac Q{16}$}}{A}
+\pr{A graph of $E$ against $\frac{1}{r^2}$ outside a charged ball is a line. Its slope is \opts{$k$}{$\frac{Q}{\ez}$}{$\frac{kQ}{R^3}$}{$kQ$}}{D}
+\pr{For $\rho=\rho_0\left(1-\frac rR\right)$, the field inside is greatest \opts{outside the ball}{between the center and the surface}{at the surface}{at the center}}{B. $E\propto\frac r3-\frac{r^2}{4R}$, greatest at $r=\frac23R$.}
+\pr{Which charge can Gauss's law solve in one step? \opts{a short rod}{two point charges}{a ball with $\rho=\rho(r)$}{a ring}}{C}
+\end{practice}

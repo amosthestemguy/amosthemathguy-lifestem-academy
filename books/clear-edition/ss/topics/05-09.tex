@@ -1,0 +1,117 @@
+\topic{5.9}{Linear Programming}
+
+\begin{definitions}
+\defn{Constraint}{A limit written as an inequality, such as $x+y\leq 100$.}{}
+\defn{Feasible region}{All the points that satisfy every constraint.}{}
+\defn{Vertex}{``A point where two or more lines, line segments, or edges meet (a corner).''}{Archimedes Standards}
+\defn{Objective function}{The quantity to make as large or as small as possible, such as the profit $P=3x+2y$.}{}
+\end{definitions}
+
+\key{\textbf{1.}~Write the constraints. \textbf{2.}~Draw the region and find every vertex. \textbf{3.}~Work out the objective function at each vertex. On a closed region, the greatest and least values are at vertices.}
+
+\skill{Turn words into inequalities}
+\ex{Write as inequalities: (a)~$x$ is at least 5, \ (b)~the total of $x$ and $y$ is not more than 30, \ (c)~$y$ is at most twice $x$.}{
+\text{(a) }x\geq 5 & ``At least'' means that number or more.\\
+\text{(b) }x+y\leq 30 & ``Not more than'' means that number or less.\\
+\text{(c) }y\leq 2x & ``At most'' means $\leq$. Twice $x$ is $2x$.}
+\ex{A baker makes $x$ white loaves and $y$ brown loaves a day: at most 100 loaves, at least 20 brown, and at least twice as many white as brown. Write three inequalities.}{
+x+y\leq 100 & At most 100 altogether\\
+y\geq 20 & At least 20 brown\\
+x\geq 2y & White is twice brown, or more.}
+\ex{A teacher has \naira 10,000. Pens cost \naira 200 and books cost \naira 500. She buys $x$ pens and $y$ books. Write an inequality.}{
+200x+500y\leq 10{,}000 & Cost of pens plus cost of books\\
+2x+5y\leq 100 & Divide every term by 100.}
+
+\skill{Find the vertices}
+\ex{Where do the lines $2x+3y=24$ and $x+y=9$ cross?}{
+2x+2y=18 & Double the second equation.\\
+y=24-18=6 & Subtract it from the first.\\
+x=9-6=3 & \\
+(3,6) & Check: $2(3)+3(6)=24$}
+\exfig{Find the vertices of the region $x\geq 0$, $y\geq 0$, $x+y\leq 6$, $x\leq 4$.}{
+(0,0) & The two axes meet.\\
+(4,0) & $x=4$ meets $y=0$.\\
+(4,2) & $x=4$ meets $x+y=6$: $y=2$.\\
+(0,6) & $x=0$ meets $x+y=6$.\\
+(6,0)\text{ is not a vertex} & It breaks $x\leq 4$.}{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6cm,axis equal image,xmin=-1,xmax=7.6,ymin=-1,ymax=7.6,xtick={2,4,6},ytick={2,4,6},minor tick num=1]
+\fill[orange,opacity=.25] (axis cs:0,0)--(axis cs:4,0)--(axis cs:4,2)--(axis cs:0,6)--cycle;\addplot[domain=-.8:6.8]{6-x};\addplot[mark=none] coordinates{(4,-.8)(4,7.2)};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(0,0)(4,0)(4,2)(0,6)};
+\node[font=\scriptsize,right] at (axis cs:4,2.3){$(4,2)$};\node[font=\scriptsize,right] at (axis cs:0,6.3){$(0,6)$};\end{axis}\end{tikzpicture}}
+
+\skill{Greatest and least values}
+\ex{Find the greatest value of $P=3x+2y$ in the region of Example 5.}{
+(0,0)\text{: }P=0 & Put each vertex into $P$.\\
+(4,0)\text{: }P=12+0=12 & \\
+(4,2)\text{: }P=12+4=16 & \\
+(0,6)\text{: }P=0+12=12 & \\
+\text{greatest }P=16\text{ at }(4,2) & Give the value and the point.}
+\ex{Find the greatest value of $P=x+3y$ in the same region.}{
+0,\quad 4,\quad 4+6=10,\quad 18 & In the same order as before\\
+\text{greatest }P=18\text{ at }(0,6) & A new $P$ can have a new best vertex.}
+\ex{A region has vertices $(1,5)$, $(2,2)$ and $(6,1)$. Find the least value of $C=4x+y$.}{
+(1,5)\text{: }4+5=9 & \\
+(2,2)\text{: }8+2=10 & \\
+(6,1)\text{: }24+1=25 & \\
+\text{least }C=9\text{ at }(1,5) & }
+
+\skill{Whole problems}
+\exfig{A tailor makes $x$ shirts and $y$ pairs of trousers. A shirt takes 2 hours, trousers take 3 hours, and she has 24 hours. She can make at most 9 items. The profit is \naira 500 on a shirt and \naira 800 on trousers. What gives the greatest profit?}{
+2x+3y\leq 24 & Hours\\
+x+y\leq 9 & Number of items\\
+x\geq 0,\ y\geq 0 & Never negative\\
+P=500x+800y & Profit in naira\\
+(0,0)\text{: }0 & \\
+(9,0)\text{: }4{,}500 & \\
+(3,6)\text{: }6{,}300 & Where the lines cross\\
+(0,8)\text{: }6{,}400 & The greatest\\
+\text{8 trousers, no shirts} & Profit \naira 6,400}{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6cm,axis equal image,xmin=-1.5,xmax=12.9,ymin=-1.5,ymax=10.9,xtick={3,6,9,12},ytick={2,4,6,8,10}]
+\fill[orange,opacity=.25] (axis cs:0,0)--(axis cs:9,0)--(axis cs:3,6)--(axis cs:0,8)--cycle;\addplot[domain=-1:10]{9-x};\addplot[domain=-1.4:12.6]{8-2*x/3};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(0,0)(9,0)(3,6)(0,8)};
+\node[font=\scriptsize,above right] at (axis cs:2.9,5.8){$(3,6)$};\end{axis}\end{tikzpicture}}
+\exfig{A school moves 300 students with $x$ big buses (50 seats, \naira 40,000) and $y$ small buses (25 seats, \naira 25,000). There are 5 big buses, and at most 8 drivers. Find the cheapest plan.}{
+50x+25y\geq 300 & Enough seats\\
+2x+y\geq 12 & Divide by 25.\\
+x+y\leq 8,\quad x\leq 5 & Drivers; big buses\\
+C=40x+25y & Thousands of naira\\
+(4,4)\text{: }160+100=260 & \\
+(5,2)\text{: }200+50=250 & The least\\
+(5,3)\text{: }200+75=275 & \\
+\text{5 big and 2 small} & Cost \naira 250,000}{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6cm,axis equal image,xmin=-1,xmax=8.9,ymin=-1,ymax=8.9,xtick={2,4,6,8},ytick={2,4,6,8},minor tick num=1]
+\fill[orange,opacity=.35] (axis cs:4,4)--(axis cs:5,2)--(axis cs:5,3)--cycle;\addplot[domain=1.7:6.4]{12-2*x};\addplot[domain=-.7:8.6]{8-x};\addplot[mark=none] coordinates{(5,-.8)(5,8.4)};\addplot[only marks,mark=*,mark size=1.6pt,orange] coordinates{(4,4)(5,2)(5,3)};\node[font=\scriptsize,left] at (axis cs:3.9,3.6){$(4,4)$};\node[font=\scriptsize,right] at (axis cs:5.1,1.7){$(5,2)$};\end{axis}\end{tikzpicture}}
+\exfig{A farmer has 10 hectares for $x$ hectares of maize and $y$ hectares of cassava. Planting costs \naira 40,000 and \naira 20,000 a hectare. He has \naira 280,000. The profit is \naira 60,000 and \naira 40,000 a hectare. How should he plant?}{
+x+y\leq 10 & Land\\
+2x+y\leq 14 & Money, divided by 20,000\\
+P=60x+40y & Thousands of naira\\
+(7,0)\text{: }420 & \\
+(4,6)\text{: }240+240=480 & The greatest\\
+(0,10)\text{: }400 & \\
+\text{4 ha maize, 6 ha cassava} & Profit \naira 480,000}{\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6.4cm,axis equal image,xmin=-1.4,xmax=11.6,ymin=-1.4,ymax=12.6,xtick={2,4,...,10},ytick={2,4,...,12}]
+\fill[orange,opacity=.25] (axis cs:0,0)--(axis cs:7,0)--(axis cs:4,6)--(axis cs:0,10)--cycle;\addplot[domain=-1:11]{10-x};\addplot[domain=1:7.5]{14-2*x};\addplot[only marks,mark=*,mark size=1.8pt,orange] coordinates{(0,0)(7,0)(4,6)(0,10)};\node[font=\scriptsize,right] at (axis cs:4.2,6.3){$(4,6)$};\end{axis}\end{tikzpicture}}
+\ex{(WAEC style) A trader buys $x$ bags of rice at \naira 50,000 and $y$ bags of beans at \naira 30,000. She has \naira 480,000 and room for 12 bags. The profit is \naira 5,000 on rice and \naira 4,000 on beans, for each bag. (a)~Write the constraints. (b)~Find the greatest profit.}{
+5x+3y\leq 48,\quad x+y\leq 12 & (a) Money, divided by 10,000; then room\\
+x\geq 0,\quad y\geq 0 & \\
+5x+3(12-x)=48,\quad x=6,\ y=6 & (b) Where the two lines cross\\
+(9.6,0)\text{: }5(9.6)=48 & $P=5x+4y$, in thousands of naira\\
+(6,6)\text{: }30+24=54 & The greatest\\
+(0,12)\text{: }4(12)=48 & \\
+\text{6 bags of each: \naira 54,000} & }
+
+\world{Kano, Nigeria}{airplane}{A small cargo plane carries $x$ large crates of 3 tonnes and $y$ small crates of 1 tonne. It can lift 15 tonnes and has space for 9 crates. A large crate earns \naira 500,000 and a small one \naira 200,000. What load earns the most?}{$3x+y\leq 15$ and $x+y\leq 9$. The lines cross at $(3,6)$. In hundred thousands of naira, $E=5x+2y$: at $(5,0)$, 25; at $(3,6)$, 27; at $(0,9)$, 18. Carry 3 large and 6 small crates: \naira 2,700,000.}
+\story{vol2/04-036}{Volume 2, entry 36}
+
+\begin{practice}
+\pr{Write an inequality: $x$ is at most 12.}{$x\leq 12$}
+\pr{Write an inequality: the total of $x$ and $y$ is at least 40.}{$x+y\geq 40$}
+\pr{Write an inequality: $y$ is at least three times $x$.}{$y\geq 3x$}
+\pr{Oranges cost \naira 100 each and mangoes \naira 250 each. A girl has \naira 2,000 for $x$ oranges and $y$ mangoes. Write an inequality in its shortest form.}{$2x+5y\leq 40$}
+\pr{Find the value of $P=2x+5y$ at the point $(3,4)$.}{26}
+\pr{Where do $x+y=7$ and $x+3y=15$ cross?}{$(3,4)$}
+\pr{Find the vertices of the region $x\geq 0$, $y\geq 0$, $x+y\leq 5$.}{$(0,0)$, $(5,0)$, $(0,5)$}
+\pr{Find the greatest value of $P=x+3y$ in the region of Problem 7.}{15, at $(0,5)$}
+\pr{Find the vertices of the region $x\geq 0$, $y\geq 0$, $x+y\leq 8$, $x\leq 5$.}{$(0,0)$, $(5,0)$, $(5,3)$, $(0,8)$}
+\pr{Find the greatest value of $P=5x+4y$ in the region of Problem 9.}{37, at $(5,3)$}
+\pr{A region has vertices $(2,6)$, $(3,1)$ and $(7,2)$. Find the least value of $C=x+5y$.}{8, at $(3,1)$}
+\pr{Find the greatest value of $P=2x+3y$ for $x\geq 0$, $y\geq 0$, $x+2y\leq 10$, $x+y\leq 7$.}{17, at $(4,3)$}
+\pr{Find the least value of $C=3x+2y$ for $x\geq 0$, $y\geq 0$, $x+y\geq 4$, $x+y\leq 6$.}{8, at $(0,4)$}
+\pr{A farmer has \naira 600,000 for $x$ goats at \naira 100,000 each and $y$ sheep at \naira 150,000 each. She has room for at most 5 animals. Write two inequalities. What is the greatest number of sheep she can buy?}{$2x+3y\leq 12$, $x+y\leq 5$; 4 sheep}
+\pr{(JAMB style) Find the greatest value of $4x+y$ subject to $x\geq 0$, $y\geq 0$, $x+y\leq 6$ and $x\leq 3$.}{15}
+\pr{(WAEC style) A carpenter makes $x$ chairs (2 hours each) and $y$ tables (4 hours each). She has 40 hours a week and wood for at most 14 items. The profit is \naira 3,000 on a chair and \naira 5,000 on a table. Find the greatest weekly profit and how to earn it.}{\naira 54,000: 8 chairs and 6 tables}
+\end{practice}

@@ -1,0 +1,105 @@
+\topic{3.4}{Binary Operations}
+
+\begin{definitions}
+\defn{Binary operation}{A rule that joins two members of a set to give one result. $+$ and $\times$ are binary operations. In exams a new one is written $\ast$ or $\circ$.}{}
+\defn{Closed}{``A set of numbers is closed under an operation if performing that operation on any number in the set produces another number in the set.''}{Archimedes Standards}
+\defn{Commutative}{$a\ast b=b\ast a$ for all $a$ and $b$. The order does not matter.}{}
+\defn{Associative}{$(a\ast b)\ast c=a\ast(b\ast c)$ for all $a$, $b$, $c$. The grouping does not matter.}{}
+\defn{Identity, $e$}{The member that changes nothing: $a\ast e=e\ast a=a$.}{}
+\defn{Inverse of $a$}{The member that takes $a$ back to the identity: $a\ast x=x\ast a=e$.}{}
+\end{definitions}
+
+\skill{Work out an operation}
+\key{The star means whatever the rule says. Put the \textbf{first} number for $a$ and the \textbf{second} number for $b$. Work out brackets first.}
+\ex{$a\ast b=3a-b+1$. Find $4\ast 2$.}{
+4\ast 2=3(4)-2+1 & Put $a=4$ and $b=2$ into the rule.\\
+=12-2+1 & \\
+=11 & }
+\ex{Use the same rule to find $(-2)\ast 5$.}{
+(-2)\ast 5=3(-2)-5+1 & Keep the negative number in brackets.\\
+=-6-5+1 & \\
+=-10 & }
+\ex{$a\ast b=ab+2$. Find $(2\ast 3)\ast 4$.}{
+2\ast 3=2(3)+2=8 & Brackets first\\
+8\ast 4=8(4)+2=34 & Then use the 8 as $a$.}
+\ex{(JAMB style) $a\ast b=2a+b$. Solve $x\ast 5=17$.}{
+2x+5=17 & Put $a=x$ and $b=5$.\\
+x=6 & Check: $2(6)+5=17$}
+
+\skill{Commutative? Associative?}
+\key{To show a property is \textbf{false}, one example is enough. To show it is \textbf{true}, use letters.}
+\ex{$a\ast b=2a+b$. Is $\ast$ commutative?}{
+1\ast 3=2(1)+3=5 & Try two numbers.\\
+3\ast 1=2(3)+1=7 & Swap them.\\
+5\ne 7 & Not commutative}
+\ex{$a\ast b=a+b+4$. Is $\ast$ commutative?}{
+b\ast a=b+a+4 & Swap the letters in the rule.\\
+=a+b+4=a\ast b & Addition can be done in any order. \textbf{Yes}.}
+\ex{$a\ast b=2a+b$. Is $\ast$ associative?}{
+(1\ast 2)\ast 3=4\ast 3=11 & $1\ast 2=2+2=4$ and $2(4)+3=11$\\
+1\ast(2\ast 3)=1\ast 7=9 & $2\ast 3=4+3=7$ and $2(1)+7=9$\\
+11\ne 9 & Not associative}
+\ex{(WAEC style) Show that $a\ast b=a+b-2$ is associative.}{
+(a\ast b)\ast c=(a+b-2)+c-2 & Put $a+b-2$ in the first place.\\
+=a+b+c-4 & \\
+a\ast(b\ast c)=a+(b+c-2)-2 & Put $b+c-2$ in the second place.\\
+=a+b+c-4 & The same, so $\ast$ is associative.}
+
+\skill{Closure}
+\ex{Is the set of odd numbers closed under (a) addition (b) multiplication?}{
+3+5=8 & (a) 8 is even, so it is outside the set. \textbf{Not closed}.\\
+(2m+1)(2n+1) & (b) Any two odd numbers\\
+=2(2mn+m+n)+1 & Twice a whole number, plus 1: odd. \textbf{Closed}.}
+
+\skill{Identity and inverse}
+\key{Identity: solve $a\ast e=a$ for $e$. The answer must be a number, with no $a$ in it. Inverse: then solve $a\ast x=e$ for $x$. If $\ast$ is commutative, one side is enough.}
+\ex{$a\ast b=a+b-4$. Find the identity.}{
+a+e-4=a & Write $a\ast e=a$ using the rule.\\
+e-4=0 & Subtract $a$ from both sides.\\
+e=4 & Check: $a+4-4=a$}
+\ex{Use the same rule. Find the inverse of 7.}{
+7+x-4=4 & Write $7\ast x=e$. The identity is 4.\\
+x=1 & Check: $7+1-4=4$}
+\ex{$a\ast b=a+b+ab$. Find the identity and the inverse of 3.}{
+a+e+ae=a & \\
+e(1+a)=0,\quad e=0 & This must hold for every $a$.\\
+3+x+3x=0 & Write $3\ast x=0$.\\
+\rule[-12pt]{0pt}{30pt}x=-\dfrac34 & }
+\ex{Use the same rule. Which number has no inverse?}{
+a+x+ax=0 & \\
+\rule[-12pt]{0pt}{30pt}x=\dfrac{-a}{1+a} & Make $x$ the subject.\\
+a=-1 & The bottom would be 0, so $-1$ has no inverse.}
+\ex{(NECO style) On the real numbers except 0, $a\ast b=\dfrac{ab}{3}$. Find the identity and the inverse of 6.}{
+\rule[-12pt]{0pt}{30pt}\dfrac{ae}{3}=a,\quad e=3 & \\
+\rule[-12pt]{0pt}{30pt}\dfrac{6x}{3}=3,\quad x=\dfrac32 & Set $6\ast x$ equal to the identity 3.}
+
+\skill{Read a table}
+\exfig{On $\{1,2,3,4\}$, $a\ast b$ is the remainder when $ab$ is divided by 5. Is $\ast$ closed and commutative? Find the identity and the inverse of 3.}{
+3\ast 4:\;12\text{ gives }2 & 12 divided by 5 leaves 2.\\
+\text{closed} & Every entry is 1, 2, 3 or 4.\\
+\text{commutative} & The table is the same on both sides of the diagonal.\\
+e=1 & Row 1 repeats the headings.\\
+3\ast 2=1 & Look along row 3 for the identity 1. The inverse of 3 is 2.}{\renewcommand{\arraystretch}{1.25}\begin{tabular}{c|cccc}$\ast$&1&2&3&4\\\hline 1&\textbf1&2&3&4\\2&2&\textbf4&1&3\\3&3&1&\textbf4&2\\4&4&3&2&\textbf1\end{tabular}}
+
+\world{Budapest, Hungary}{puzzle-piece}{The cube puzzle was invented in Budapest in 1974. One face makes 0, 1, 2 or 3 quarter turns. Four quarter turns bring it back. Let $a\ast b$ mean ``turn $a$, then turn $b$''. Find $3\ast 2$ and the inverse of 3.}{$3+2=5$ quarter turns is the same as 1, so $3\ast 2=1$. $3+1=4$ brings the face back, so the inverse of 3 is 1.}
+\storynote{In 1854 Arthur Cayley of England wrote down the idea of a set with an operation that obeys a few rules: closed, associative, with an identity and inverses. It is called a group.}{Groups describe the shapes of crystals and molecules. They are also used in the codes that protect bank cards.}
+
+\begin{practice}
+\pr{$a\ast b=2a+3b$. Find $5\ast 1$.}{13}
+\pr{Use the rule in Problem 1. Find $1\ast(-4)$.}{$-10$}
+\pr{$a\ast b=a^2-b$. Find $(-3)\ast 4$.}{5}
+\pr{$a\ast b=a+b-ab$. Find $6\ast(-1)$.}{11}
+\pr{$a\circ b=a+3b$. Find $2\circ(1\circ 2)$.}{23}
+\pr{$a\ast b=3a+b$. Solve $x\ast 4=19$.}{$x=5$}
+\pr{Is $a\ast b=a-b$ commutative? Use 5 and 2.}{No: $5-2=3$ but $2-5=-3$}
+\pr{Is $a\ast b=ab+1$ commutative?}{Yes: $ab+1=ba+1$}
+\pr{$a\ast b=\frac{a+b}{2}$. Work out $(2\ast 4)\ast 6$ and $2\ast(4\ast 6)$. Is $\ast$ associative?}{$\frac92$ and $\frac72$; no}
+\pr{Is the set $\{-1,0,1\}$ closed under addition? Under multiplication?}{Addition: no, $1+1=2$. Multiplication: yes}
+\pr{$a\ast b=a+b+6$. Find the identity.}{$-6$}
+\pr{$a\ast b=a+b-5$. Find the identity and the inverse of 8.}{$e=5$; inverse $2$}
+\pr{(JAMB style) $a\ast b=a+b-1$. Find the inverse of $-3$.}{5}
+\pr{(WAEC style) On the real numbers, $a\ast b=a+b+2ab$. Find the identity and the inverse of 1.}{$e=0$; inverse $-\frac13$}
+\pr{Use Problem 14. Which number has no inverse?}{$-\frac12$}
+\pr{(NECO style) On the real numbers except 0, $a\ast b=\frac{ab}{5}$. Find the identity and the inverse of 10.}{$e=5$; inverse $\frac52$}
+\pr{Use the table in the last example. Solve $2\ast x=3$.}{$x=4$}
+\end{practice}

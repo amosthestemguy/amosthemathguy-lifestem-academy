@@ -1,0 +1,21 @@
+from _calc import *
+f=lambda q:q*q+1
+E(sum(map(f,range(4)))==18,sum(map(f,range(1,5)))==34,2*(f(1)+f(3))==24,Q(1+4+10+20+17,2)==26,Int(x**2+1,(x,0,4)).doit()==Q(76,3),14+16.5+8+6==44.5,(53+36)/2==44.5,Q(193,2)+326+Q(375,2)==610,610/8==76.25,150*710==106500)
+P(r'Use a left sum with $n=3$ for $f(x)=x^2$ on $[0,3]$.',5);P(r'Use a right sum with $n=3$ for $f(x)=x^2$ on $[0,3]$.',14);P(r'Use a midpoint sum with $n=3$ for $f(x)=x^2$ on $[0,3]$.',Q(1,4)+Q(9,4)+Q(25,4));P(r'Use a trapezoidal sum with $n=3$ for $f(x)=x^2$ on $[0,3]$.',Q(19,2),Q(0+2+8+9,2))
+P(r'Use a right sum with $n=4$ for $f(x)=\dfrac1x$ on $[1,3]$.',Q(1,2)*(Q(2,3)+Q(1,2)+Q(2,5)+Q(1,3)))
+T1=r'\tb{5}{x&1&3&4&8&10\\\hline f(x)&2&5&9&7&4}'
+P(r'Problems 6 to 8 use the table.\par '+T1+r'\par Use a left sum with four parts.',2*2+5+4*9+2*7);P(r'Use a right sum with four parts.',2*5+9+4*7+2*4);P(r'Use a trapezoidal sum with four parts.',Q(59+55,2))
+P(r'$f$ is increasing and concave down. Is a left sum too high or too low? A trapezoidal sum?','both too low','hand')
+P(r'The left sum is 40 and the right sum is 52, with the same parts. Find the trapezoidal sum.',46)
+P(r'\calc Use a midpoint sum with $n=2$ for $f(x)=e^{-x^2}$ on $[0,1]$. Give three decimal places.',F((exp(-Q(1,16))+exp(-Q(9,16)))/2,'',3))
+P(r'\tb{4}{t&0&4&6&12\\\hline v(t)&20&26&30&24}\par $v$ is in feet per second. Estimate the distance from 0 to 12 s with a trapezoidal sum.',F(23*4+28*2+27*6,'feet'))
+P(r'For the last problem, estimate the acceleration at $t=5$.',F(Q(30-26,2),'ft/s$^2$') if 0 else '2 ft/s$^2$',Q(30-26,2)==2)
+M(r'A left sum with $n=2$ for $f(x)=8-x^2$ on $[0,2]$ is',15,['11','12','13'],8+7)
+M(r'$f$ is positive and decreasing. Which sum is surely too high?','left',['right','midpoint','trapezoidal'],'hand')
+M(r'\tb{4}{x&0&2&3&7\\\hline f(x)&5&4&6&1}\par The right sum with three parts is',2*4+6+4*1,['16','33','11'])
+M(r'A trapezoidal sum is exact for every','linear function',['parabola','increasing function','positive function'],'hand')
+M(r'The sum $\frac12\left(\sqrt1+\sqrt{1.5}+\sqrt2+\sqrt{2.5}\right)$ is a left sum for $\sqrt x$ on','$[1,3]$',['$[1,2.5]$','$[0,2]$','$[1,2]$'],4*.5==2)
+M(r"$f''(x)>0$ on $[0,4]$. A trapezoidal sum for $f$ is",'too high',['too low','exact','too low, then too high'],'hand')
+M(r'A midpoint sum with $n=2$ for $f(x)=x^3$ on $[0,4]$ is',2*(1+27),['64','28','72'])
+M(r'A left sum of $f$ on $[0,10]$ with $n=5$ uses $f$ at','0, 2, 4, 6, 8',['2, 4, 6, 8, 10','1, 3, 5, 7, 9','0, 1, 2, 3, 4'],'hand')
+finish('06-02')

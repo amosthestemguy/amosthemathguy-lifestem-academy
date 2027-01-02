@@ -1,0 +1,28 @@
+from _alg import *
+F=factorial
+assert F(6)==720==30*12*2 and F(3)+F(4)==30 and 2*F(5)==240 and F(10)==3628800 and F(9)/F(7)==72 and F(8)/F(5)/F(3)==56 and F(100)/F(98)==9900 and F(8)/F(4)==1680
+assert all(F(u+1)/F(u-1)==u*(u+1) and (F(u)+F(u+1))/F(u)==u+2 and F(u+2)/F(u)==u*u+3*u+2 for u in range(1,9)) and [u for u in range(2,30) if u*(u-1)==42]==[7] and F(10)-F(9)==9*F(9) and F(20)==2432902008176640000 and F(15)>10**12
+ok=lambda f,g,lo=2:all(simplify(f(u)-g(u))==0 for u in range(lo,12))
+P('Evaluate $4!$.','24',F(4))
+P('Evaluate $0!+1!+2!$.','4',1+1+2)
+P('Evaluate $5!-3!$.','114',F(5)-F(3))
+P('Evaluate $(6-2)!$.','24',F(4))
+P(r'Evaluate $\dfrac{12!}{10!}$.','132',F(12)/F(10))
+P(r'Evaluate $\dfrac{9!}{6!\,3!}$.','84',F(9)/F(6)/F(3))
+P(r'Evaluate $\dfrac{50!}{49!}$.','50',50)
+P(r'Evaluate $\dfrac{6!}{(6-4)!}$.','360',F(6)/F(2))
+P(r'Simplify $\dfrac{n!}{(n-1)!}$.','$n$',ok(lambda u:F(u)/F(u-1),lambda u:u))
+P(r'Simplify $\dfrac{(n+3)!}{(n+2)!}$.','$n+3$',ok(lambda u:F(u+3)/F(u+2),lambda u:u+3))
+P(r'Simplify $\dfrac{(n+1)!-n!}{n!}$.','$n$',ok(lambda u:(F(u+1)-F(u))/F(u),lambda u:u))
+P(r'Solve $\dfrac{n!}{(n-1)!}=15$.','$n=15$',15)
+P(r'Solve $\dfrac{(n+1)!}{(n-1)!}=56$.','$n=7$',[u for u in range(1,99) if u*(u+1)==56]==[7])
+P('How many zeros are at the end of $30!$?','7',(lambda s:len(s)-len(s.rstrip('0')))(str(F(30)))==7)
+M(r'Evaluate $\dfrac{10!}{8!\,2!}$.','45',['90','1','5'],F(10)/F(8)/F(2))
+M('Which is equal to $8!$?',r'$8\cdot7!$',[r'$4!\cdot2!$','$5!+3!$',r'$8\cdot7$'],F(8)==8*F(7) and F(8) not in(F(4)*2,F(5)+6,56))
+M(r'Simplify $\dfrac{n!}{(n-2)!}$.','$n^2-n$',['$2$','$n^2-2n$',r'$\frac{n}{n-2}$'],ok(lambda u:F(u)/F(u-2),lambda u:u*u-u))
+M('Which is equal to $7!+6!$?',r'$8\cdot6!$',['$13!$',r'$7\cdot6!$',r'$2\cdot7!$'],F(7)+F(6)==8*F(6) and F(6)!=0)
+M(r'Which is \emph{not} equal to 1?','$2!$',['$1!$','$0!$',r'$\frac{4!}{4!}$'],'hand, equal choices')
+M(r'$\dfrac{(2n)!}{(2n-1)!}$ equals','$2n$',['$2$','$n$','$2n-1$'],ok(lambda u:F(2*u)/F(2*u-1),lambda u:2*u))
+M(r'What is the greatest power of 2 that divides $6!$?','16',['8','32','64'],720%16==0 and 720%32!=0)
+M(r'If $\dfrac{n!}{3!\,(n-3)!}=20$, then $n$ is','6',['5','20','7'],[u for u in range(3,40) if binomial(u,3)==20]==[6])
+finish('exams/algebra/05-03.tex',16)

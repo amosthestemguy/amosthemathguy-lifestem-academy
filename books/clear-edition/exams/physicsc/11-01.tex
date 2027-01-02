@@ -1,0 +1,89 @@
+\input{exams/physicsc/pc}
+\topic{11.1}{Electric Current}
+
+\begin{definitions}
+\defn{Electric current}{$I=\dfrac{dq}{dt}$: the charge that passes a point each second. 1~ampere $=$ 1~C/s.}{}
+\defn{Conventional direction}{The direction in which positive charge would move; electrons in a wire go the other way.}{}
+\defn{Drift velocity}{$v_d$, the small average velocity of the charges along the wire.}{}
+\defn{Current density}{$J=\dfrac IA$, the current through each square meter.}{}
+\end{definitions}
+
+\key{$I=\dfrac{dq}{dt}$, so $q=\displaystyle\int I\,dt$. In a wire with $n$ free charges in each cubic meter, $I=nqv_dA$. The drift is slow, but the field that pushes appears everywhere in the wire almost at once.}
+
+\skill{Charge and current}
+\fx{The charge that has passed a point of a wire is $q=4t+3t^2$ (C, s). Find $I$ at $t=2.0$~s and the average current from 0 to 2.0~s.}{
+I=\frac{dq}{dt} & \dr Sketch $q$. The slope is $I$. \lw\\
+=4+6t & \sv\\
+=16\un{A} & \nm At $t=2.0$ s\\
+I\inb{avg}=\frac{\Delta q}{\Delta t}=\frac{20}{2.0}=10\un{A} & Slope of the line between the ends\\
+\frac{I(0)+I(2)}{2}=\frac{4+16}{2} & \ck $I$ grows evenly, so the mean is also 10.}{\gr[xmin=0,xmax=2.5,ymin=0,ymax=26,xtick={1,2},ytick={0,10,20}]{$t$ (s)}{$q$ (C)}{\addplot[navy,domain=0:2.2]{4*x+3*x^2};\addplot[orange,dashed]coordinates{(0,0)(2,20)};}}
+%! 16 ~ 16; 10 ~ 10
+\fx{The graph shows the current in a wire. How much charge passes in 6.0~s? How many electrons is this?}{
+q=\int I\,dt & Area under the graph\\
+=\tfrac12(2.0)(3.0)+(4.0)(3.0) & A triangle and a rectangle\\
+=15\un{C} & \\
+\frac{15}{1.6\ten{-19}}=9.4\ten{19} & Electrons}{\gr[xmin=0,xmax=6.8,ymin=0,ymax=4,xtick={2,4,6},ytick={0,3}]{$t$ (s)}{$I$ (A)}{\addplot[draw=none,fill=c4!20]coordinates{(0,0)(2,3)(6,3)(6,0)}\closedcycle;\addplot[navy]coordinates{(0,0)(2,3)(6.3,3)};}}
+%! 15 ~ 15; 9.4e19 ~ 15/qe
+\ex{A current falls as $I=I_0e^{-t/\tau}$. How much charge passes from $t=0$ on?}{
+q=\int_0^\infty I_0e^{-t/\tau}dt=I_0\tau & \ck The same as a constant $I_0$ for a time $\tau$}
+
+\skill{Inside the wire}
+\fx{A copper wire has $n=8.5\ten{28}$ m\textsuperscript{$-3$} and $A=1.0$~mm\textsuperscript{2}. It carries 5.0~A. Find the drift speed.}{
+N=n(Av_d\,\Delta t) & \dr All electrons in the length $v_d\,\Delta t$ pass in the time $\Delta t$.\\
+I=\frac{Ne}{\Delta t}=nev_dA & \lw\\
+v_d=\frac{I}{neA} & \sv \kn $A=1.0\ten{-6}$ m\textsuperscript{2}\\
+=3.7\ten{-4}\un{m/s} & \nm About 1.3~m each hour!\\
+A\to2A:\ v_d\to\tfrac12v_d & \ck More room, slower flow}{\begin{tikzpicture}[scale=.9]\draw[ln,fill=tint](0,-.5)rectangle(3.4,.5);\draw[ln,fill=c4!20](3.4,0)ellipse(.2 and .5);\foreach\x/\y in{.5/.2,1.1/-.2,1.7/.18,2.3/-.22,2.8/.15}{\node[mns,minimum size=7pt] at (\x,\y){};\draw[F](\x+.15,\y)--(\x+.5,\y);}\draw[dm](1.2,-.8)--(3.4,-.8);\node[lb] at (2.3,-1.05){$v_d\,\Delta t$};\node[lb] at (3.75,.35){$A$};\draw[vv](1.6,.85)--(.6,.85);\node[lb] at (1.8,.87){$I$};\end{tikzpicture}}
+%! 3.7e-4 ~ 5/(8.5e28*qe*1e-6); 1.3 ~ 3600*5/(8.5e28*qe*1e-6)
+\wx{The electrons are so slow. Why does the lamp light up at once?}{
+The wire is already full of free electrons. & Like water in a full hose\\
+The field travels almost with the speed of light. & It pushes all the electrons at nearly the same time.}
+\ex{A wire becomes thinner: its radius halves. Compare $I$, $J$ and $v_d$ in the thick and thin parts.}{
+I\ \text{same} & Charge does not pile up.\\
+A\to\tfrac14A,\quad J\to4J & \\
+v_d\to4v_d & $J=nqv_d$, and $n$ is the same.}
+
+\skill{Current that is not uniform}
+\fx{In a round wire (radius $R$) the current density grows from the center: $J=cr$. Find the total current.}{
+dI=J\,dA & \dr Cut the end into thin rings.\\
+dA=2\pi r\,dr & \lw Length times width of a ring\\
+I=\int_0^Rcr\,2\pi r\,dr & \sv\\
+=\tfrac23\pi cR^3 & \\
+=\tfrac23J\inb{max}\cdot\pi R^2 & \ck Less than if $J\inb{max}$ were everywhere}{\begin{tikzpicture}[scale=.9]\draw[ln,fill=tint](0,0)circle(1.3);\draw[c4,line width=3pt](0,0)circle(.8);\draw[ld](0,0)--(45:.8);\node[lb] at (.15,.38){$r$};\node[lb,right] at (.9,-.15){$dr$};\draw[ld](0,0)--(200:1.3);\node[lb] at (-.55,-.42){$R$};\end{tikzpicture}}
+\ex{Find $I$ if $J=J_0\left(1-\frac{r}{R}\right)$.}{
+I=\int_0^RJ_0\left(1-\frac rR\right)2\pi r\,dr & \\
+=2\pi J_0\left(\frac{R^2}{2}-\frac{R^2}{3}\right)=\tfrac13\pi R^2J_0 & \ck A third of a uniform $J_0$}
+\ex{In a gas tube $2.0\ten{18}$ electrons go left and $1.0\ten{18}$ ions with $+e$ go right each second. Find $I$.}{
+I=(2.0+1.0)\ten{18}e=0.48\un{A} & Both add: negative to the left is like positive to the right.}
+%! 0.48 ~ 3e18*qe
+\wx{(Exam style) A student says: ``A lamp uses up current, so less comes out.'' Correct this.}{
+The current is the same before and after the lamp. & Charge is conserved.\\
+The lamp uses \emph{energy}. & Each coulomb has less potential energy after the lamp.}
+
+\world{A phone battery in Lagos}{mobile-phone}{A battery is marked 4000~mAh. How much charge is this? How long can it give 0.50~A?}{$4.0\un{A}\times3600$ s $=1.4\ten4$ C. Time: $\frac{4.0}{0.50}=8.0$ hours.}
+%! 1.4e4 ~ 14400; 8.0 ~ 8
+\storynote{The ampere is named after André-Marie Ampère of France, who studied the forces between currents from 1820 on.}{Since 2019 the ampere is defined by the charge of one electron.}
+
+\begin{practice}
+\pr{In 2.0 minutes 36~C pass a point. Find the average current.}{0.30~A}
+\pr{$q=5t^2-2t$ (C, s). Find $I$ at $t=3.0$~s.}{28~A}
+\pr{$I=6t$ (A, s). How much charge passes from 0 to 4.0~s?}{48~C}
+\pr{A current falls evenly from 8.0~A to 0 in 5.0~s. Find the charge.}{20~C}
+\pr{Find the number of electrons that pass each second at 0.80~A.}{$5.0\ten{18}$}
+\pr{A wire with $A=2.0$~mm\textsuperscript{2} carries 10~A. Find $J$.}{$5.0\ten6$ A/m\textsuperscript{2}}
+\pr{Copper: $n=8.5\ten{28}$ m\textsuperscript{$-3$}, $J=5.0\ten6$~A/m\textsuperscript{2}. Find $v_d$.}{$3.7\ten{-4}$ m/s}
+\pr{$J=ar^2$ in a wire of radius $R$. Find $I$.}{$\frac12\pi aR^4$}
+\pr{$I=2.0e^{-t/3.0}$ (A, s). Find all the charge that passes from $t=0$ on.}{6.0~C}
+\pr{An electron in a ring makes $6.0\ten{15}$ turns each second. Find the average current.}{0.96~mA}
+\pr{Two wires of the same metal carry the same current. One has twice the radius. Find the ratio of its drift speed to the other.}{$\frac14$}
+%! 0.30 ~ .3; 28 ~ 28; 48 ~ 48; 20 ~ 20; 5.0e18 ~ .8/qe; 5.0e6 ~ 5e6; 3.7e-4 ~ 5e6/(8.5e28*qe); 6.0 ~ 6; 0.96 ~ 6e15*qe*1000
+\pr{The slope of a graph of $q$ against $t$ is \opts{the power}{the current}{the voltage}{the resistance}}{B}
+\pr{In a metal wire with the current to the right \opts{protons drift right}{electrons drift right}{electrons drift left}{nothing moves}}{C}
+\pr{The current in a wire is doubled. The drift speed \opts{doubles}{becomes 4 times as great}{halves}{stays the same}}{A}
+\pr{A wire has a thin part between two thick parts. In the thin part \opts{$I$ is smaller}{$v_d$ is smaller}{$I$ is greater}{$J$ is greater}}{D}
+\pr{The drift speed in a house wire is about that of \opts{a very slow snail}{light}{sound}{a car}}{A}
+\pr{Which has the unit A/m\textsuperscript{2}? \opts{$nqv_dA$}{$\frac{I}{nqA}$}{$\frac{dq}{dt}$}{$nqv_d$}}{D}
+\pr{The area under a graph of $I$ against $t$ is \opts{voltage}{charge}{energy}{power}}{B}
+\pr{For uniform $J$, the current inside the radius $\frac R2$ of a wire is what part of $I$? \opts{$\frac34$}{$\frac18$}{$\frac14$}{$\frac12$}}{C}
+\pr{Ions with $+e$ go right and as many ions with $-e$ go left at the same speed. The net current is \opts{0}{to the right, twice that of one kind}{to the left}{to the right, that of one kind only}}{B}
+\end{practice}

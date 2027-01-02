@@ -1,0 +1,112 @@
+\chap{10}{Exponential and Logarithmic Functions}
+\topic{79}{Exponential Functions and Their Graphs}
+
+\begin{definitions}
+\defn{Exponential function}{``A function with a variable in an exponent.''}{Archimedes Standards}
+\plain{$f(x)=ab^x$, where $a\neq 0$, $b>0$ and $b\neq 1$. The number $b$ is the base.}
+\defn{Growth and decay}{For $a>0$: if $b>1$, the graph rises (growth). If $0<b<1$, the graph falls (decay).}{}
+\defn{Asymptote}{A line that a graph gets closer and closer to. For $y=ab^x$ it is the $x$-axis, $y=0$.}{}
+\end{definitions}
+
+\key{Each step of 1 to the right multiplies $y$ by $b$. The $y$-intercept of $y=ab^x$ is $(0,a)$, because $b^0=1$.}
+
+\skill{Evaluating}
+\ex{For $f(x)=2^x$, find $f(3)$, $f(0)$ and $f(-2)$.}{
+f(3)=2^3=8 & Put 3 in the exponent.\\
+f(0)=2^0=1 & Any base to the power 0 is 1.\\
+f(-2)=2^{-2}=\frac{1}{2^2}=\frac14 & A negative exponent means a reciprocal.}
+\ex{For $f(x)=3\cdot 2^x$, find $f(0)$, $f(3)$ and $f(-1)$.}{
+f(0)=3\cdot 2^0=3\cdot 1=3 & Power first, then multiply by 3.\\
+f(3)=3\cdot 2^3=3\cdot 8=24 & Not $6^3$. The 3 is not part of the base.\\
+f(-1)=3\cdot 2^{-1}=3\cdot\frac12=\frac32 & $2^{-1}=\frac12$}
+\ex{For $f(x)=5^x$, find $f(-2)$.}{
+f(-2)=5^{-2}=\frac{1}{5^2}=\frac{1}{25} & Reciprocal, then square.}
+\ex{For $g(x)=5\left(\dfrac12\right)^x$, find $g(3)$ and $g(-2)$.}{
+g(3)=5\left(\frac12\right)^3=5\cdot\frac18=\frac58 & The base is $\frac12$, so $y$ shrinks.\\[8pt]
+g(-2)=5\left(\frac12\right)^{-2}=5\cdot 2^2=20 & Flip the base: $\left(\frac12\right)^{-2}=2^2$}
+\ex{For $f(x)=4^x$, find $f\left(\dfrac12\right)$ and $f\left(\dfrac32\right)$.}{
+f\left(\tfrac12\right)=4^{1/2}=\sqrt4=2 & The power $\frac12$ is a square root.\\
+f\left(\tfrac32\right)=4^{3/2}=\left(\sqrt4\right)^3=8 & Square root first, then cube.}
+
+\skill{Growth or decay}
+\ex{Is $y=4(1.5)^x$ growth or decay? Give the $y$-intercept.}{
+b=1.5>1\;\longrightarrow\;\text{growth} & Look at the base only.\\
+(0,4) & $a=4$}
+\ex{Is $y=7(0.4)^x$ growth or decay? Give the $y$-intercept.}{
+b=0.4<1\;\longrightarrow\;\text{decay},\quad (0,7) & The base is between 0 and 1.}
+\ex{Is $y=2\cdot 3^{-x}$ growth or decay?}{
+2\cdot 3^{-x}=2\left(\frac13\right)^x\;\longrightarrow\;\text{decay} & Write it with exponent $x$ first. $b=\frac13$}
+\ex{Which one is exponential: $y=x^3$, $y=3x$ or $y=3^x$?}{
+y=3^x & Only here is the variable in the exponent.}
+\ex{A student says $y=0.5(3)^x$ is decay, because $0.5<1$. What is wrong?}{
+b=3>1\;\longrightarrow\;\text{growth} & The base decides, not the number in front.\\
+(0,\,0.5) & $0.5$ is only the $y$-intercept.}
+
+\skill{Graphs}
+\exfig{Graph $y=2^x$. Give the asymptote, domain and range.}{
+\begin{array}{r|l}x&y\\\hline -2&\frac14\\[2pt] -1&\frac12\\[2pt] 0&1\\ 1&2\\ 2&4\\ 3&8\end{array} & Each $y$ is 2 times the one before.\\
+y=0 & Asymptote: the $x$-axis.\\
+\text{all real numbers} & Domain\\
+y>0 & Range}{%
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6.2cm,xmin=-4.5,xmax=4.5,ymin=-1.5,ymax=9,xtick={-4,-2,2,4},ytick={2,4,6,8}]
+\addplot[domain=-4.4:3.12]{2^x};\addplot[only marks,mark size=1.6pt] coordinates{(-2,.25)(-1,.5)(0,1)(1,2)(2,4)(3,8)};
+\addplot[orange,dashed,domain=-4.4:4.2]{0};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y=\left(\dfrac12\right)^x$.}{
+\begin{array}{r|l}x&y\\\hline -3&8\\ -2&4\\ -1&2\\ 0&1\\ 1&\frac12\\[2pt] 2&\frac14\end{array} & Each $y$ is half of the one before.\\
+y=0 & Asymptote\\
+\text{decay} & The mirror image of $y=2^x$ in the $y$-axis.}{%
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6.2cm,xmin=-4.5,xmax=4.5,ymin=-1.5,ymax=9,xtick={-4,-2,2,4},ytick={2,4,6,8}]
+\addplot[domain=-3.12:4.3]{0.5^x};\addplot[only marks,mark size=1.6pt] coordinates{(2,.25)(1,.5)(0,1)(-1,2)(-2,4)(-3,8)};
+\addplot[orange,dashed,domain=-4.4:4.2]{0};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y=2^x-3$. Give the asymptote and the $y$-intercept.}{
+\begin{array}{r|l}x&y\\\hline -1&-2\frac12\\[2pt] 0&-2\\ 1&-1\\ 2&1\\ 3&5\end{array} & Take 3 from each $y$ of $2^x$.\\
+y=-3 & The asymptote moves down 3 too.\\
+(0,-2) & $2^0-3=-2$}{%
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6.2cm,xmin=-4.5,xmax=4.5,ymin=-4.5,ymax=6,xtick={-4,-2,2,4},ytick={-4,-2,2,4}]
+\addplot[domain=-4.4:3.12]{2^x-3};\addplot[only marks,mark size=1.6pt] coordinates{(-1,-2.5)(0,-2)(1,-1)(2,1)(3,5)};
+\addplot[orange,dashed,domain=-4.4:4.2]{-3};\end{axis}\end{tikzpicture}}
+\exfig{Graph $y=3\cdot 2^x$. Give the $y$-intercept.}{
+\begin{array}{r|l}x&y\\\hline -2&\frac34\\[2pt] -1&\frac32\\[2pt] 0&3\\ 1&6\end{array} & Multiply each $y$ of $2^x$ by 3.\\
+(0,3) & $3\cdot 2^0=3$\\
+y=0 & The asymptote does not move.}{%
+\begin{tikzpicture}\begin{axis}[ctc,width=6cm,height=6.2cm,xmin=-4.5,xmax=4.5,ymin=-1.5,ymax=9,xtick={-4,-2,2,4},ytick={2,4,6,8}]
+\addplot[domain=-4.4:1.54]{3*2^x};\addplot[only marks,mark size=1.6pt] coordinates{(-2,.75)(-1,1.5)(0,3)(1,6)};
+\addplot[orange,dashed,domain=-4.4:4.2]{0};\end{axis}\end{tikzpicture}}
+
+\skill{Finding the rule}
+\ex{The graph of $y=ab^x$ passes through $(0,7)$ and $(3,189)$. Find $a$ and $b$.}{
+a=7 & The point $(0,7)$ is the $y$-intercept.\\
+7b^3=189 & Put in the point $(3,189)$.\\
+b^3=27 & Divide by 7.\\
+b=3,\quad y=7\cdot 3^x & Cube root of 27.}
+\ex{The graph of $y=ab^x$ passes through $(0,5)$ and $(2,45)$. Find $a$ and $b$.}{
+a=5,\quad 5b^2=45,\quad b^2=9 & Divide by 5.\\
+b=3,\quad y=5\cdot 3^x & Not $-3$: the base must be positive.}
+\ex{The graph of $y=b^x$ passes through $(3,125)$. Find $b$, then find $y$ when $x=-1$.}{
+b^3=125,\quad b=5 & Cube root of 125.\\
+5^{-1}=\frac15 & Reciprocal of 5.}
+\ex{The graph of $y=ab^x$ passes through $(1,10)$ and $(3,40)$. Find $a$ and $b$.}{
+ab=10,\quad ab^3=40 & Put in both points.\\
+b^2=4,\quad b=2 & Divide: $40\div10=4$. $b$ is positive.\\
+2a=10,\quad a=5 & Put $b=2$ in $ab=10$.\\
+y=5\cdot 2^x & Check: $5\cdot2^3=40$}
+
+\story{vol2/10-079}{Volume 2, entry 79}
+\begin{practice}
+\pr{$f(x)=2^x$. Find $f(5)$.}{32}
+\pr{$f(x)=3^x$. Find $f(-2)$.}{$\frac19$}
+\pr{$f(x)=4\cdot 3^x$. Find $f(0)$ and $f(2)$.}{4 and 36}
+\pr{$f(x)=6\cdot 2^x$. Find $f(-1)$.}{3}
+\pr{$g(x)=8\left(\dfrac12\right)^x$. Find $g(4)$ and $g(-1)$.}{$\frac12$ and 16}
+\pr{Growth or decay: $y=(0.4)^x$}{decay}
+\pr{Growth or decay: $y=5(1.08)^x$}{growth}
+\pr{Growth or decay: $y=6\cdot 4^{-x}$}{decay}
+\pr{Give the $y$-intercept of $y=7\cdot 2^x$.}{$(0,7)$}
+\pr{Give the asymptote of $y=2^x+5$.}{$y=5$}
+\pr{Make a table for $y=3^x$ with $x=-1,0,1,2$. Then graph it.}{$y=\frac13,1,3,9$; rises through $(0,1)$; asymptote $y=0$}
+\pr{Give the range and the $y$-intercept of $y=2^x-4$.}{$y>-4$; $(0,-3)$}
+\pr{$y=b^x$ passes through $(4,16)$. Find $b$.}{$b=2$}
+\pr{$y=ab^x$ passes through $(0,3)$ and $(2,48)$. Find $a$ and $b$.}{$a=3$, $b=4$}
+\pr{$y=ab^x$ passes through $(0,40)$ and $(3,5)$. Find $a$ and $b$.}{$a=40$, $b=\frac12$}
+\pr{$y=ab^x$ passes through $(1,6)$ and $(2,18)$. Find $a$ and $b$.}{$a=2$, $b=3$}
+\end{practice}

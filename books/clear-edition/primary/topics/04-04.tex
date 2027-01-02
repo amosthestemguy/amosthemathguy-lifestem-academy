@@ -1,0 +1,79 @@
+\topic{4.4}{Greatest Common Factor}
+
+\cpa{Cut a strip 12 squares long and a strip 18 squares long. Find one piece that fits both strips exactly. Make it as long as you can.}{\begin{tikzpicture}[x=.27cm,y=.42cm]\foreach \i in {0,6}\draw[navy,fill=sky!55] (\i,1.6) rectangle ++(6,1) node[midway] {6};\foreach \i in {0,6,12}\draw[navy,fill=sun!55] (\i,0) rectangle ++(6,1) node[midway] {6};\draw[step=1,navy!40,very thin] (0,0) grid (18,1);\node[font=\small,left] at (0,2.1) {12};\node[font=\small,left] at (0,.5) {18};\end{tikzpicture}}{12 is $2\times 6$.\par 18 is $3\times 6$.\par\vspace{6pt}The GCF of 12 and 18 is 6.}
+
+\begin{definitions}
+\defn{Common factor}{A number that is a factor of both numbers. 3 is a common factor of 12 and 18.}{}
+\defn{Greatest common factor (GCF)}{``The largest number that divides two or more numbers without leaving a remainder.''}{Archimedes Standards}
+\end{definitions}
+
+\key{List the factors of both numbers. Circle the ones they share. Take the biggest.}
+
+\skill{List the factors}
+\exfig{Find the GCF of 12 and 18.}{
+12:\ 1,\ 2,\ 3,\ 4,\ 6,\ 12 & List all the factors of 12.\\
+18:\ 1,\ 2,\ 3,\ 6,\ 9,\ 18 & List all the factors of 18.\\
+1,\ 2,\ 3,\ 6 & They share these. See the middle.\\
+\text{GCF}=6 & Take the biggest.}{\begin{tikzpicture}[every node/.style={align=center,font=\small}]\fill[sky,opacity=.4] (0,0) circle (1.25);\fill[sun,opacity=.4] (1.5,0) circle (1.25);\draw[navy,thick] (0,0) circle (1.25) (1.5,0) circle (1.25);\node at (-0.50,0) {4, 12};\node[font=\small\bfseries] at (0.75,0) {1, 2,\\3, 6};\node at (2.00,0) {9, 18};\node[above] at (-0.25,1.25) {12};\node[above] at (1.75,1.25) {18};\end{tikzpicture}}
+\exfig{Find the GCF of 20 and 30.}{
+20:\ 1,\ 2,\ 4,\ 5,\ 10,\ 20 & Factors of 20\\
+30:\ 1,\ 2,\ 3,\ 5,\ 6,\ 10,\ 15,\ 30 & Factors of 30\\
+\text{GCF}=10 & The biggest one in both lists}{\begin{tikzpicture}[every node/.style={align=center,font=\small}]\fill[sky,opacity=.4] (0,0) circle (1.25);\fill[sun,opacity=.4] (1.5,0) circle (1.25);\draw[navy,thick] (0,0) circle (1.25) (1.5,0) circle (1.25);\node at (-0.50,0) {4, 20};\node[font=\small\bfseries] at (0.75,0) {1, 2,\\5, 10};\node at (2.00,0) {3, 6,\\15, 30};\node[above] at (-0.25,1.25) {20};\node[above] at (1.75,1.25) {30};\end{tikzpicture}}
+\ex{Find the GCF of 8 and 15.}{
+8:\ 1,\ 2,\ 4,\ 8 & \\
+15:\ 1,\ 3,\ 5,\ 15 & They share only 1.\\
+\text{GCF}=1 & }
+\exfig{Find the GCF of 7 and 21.}{
+21=3\times 7 & 7 is a factor of 21.\\
+\text{GCF}=7 & When the small number divides the big one, it is the GCF.}{\begin{tikzpicture}[font=\small]\node[left] at (0,0.30) {7};\draw[navy,thick,fill=sky!60] (0.000,0.00) rectangle (1.250,0.60);\node at (0.625,0.30) {7};\node[left] at (0,-0.62) {21};\draw[navy,thick,fill=sun!60] (0.000,-0.92) rectangle (1.250,-0.32);\node at (0.625,-0.62) {7};\draw[navy,thick,fill=sun!60] (1.250,-0.92) rectangle (2.500,-0.32);\node at (1.875,-0.62) {7};\draw[navy,thick,fill=sun!60] (2.500,-0.92) rectangle (3.750,-0.32);\node at (3.125,-0.62) {7};\end{tikzpicture}}
+
+\skill{Use prime factors}
+\exfig{Find the GCF of 24 and 36.}{
+24=2\times 2\times 2\times 3 & Write each as primes.\\
+36=2\times 2\times 3\times 3 & \\
+2\times 2\times 3 & They share two 2s and one 3.\\
+\text{GCF}=12 & Multiply the shared primes.}{\begin{tikzpicture}[every node/.style={align=center,font=\small}]\fill[sky,opacity=.4] (0,0) circle (1.25);\fill[sun,opacity=.4] (1.5,0) circle (1.25);\draw[navy,thick] (0,0) circle (1.25) (1.5,0) circle (1.25);\node at (-0.50,0) {2};\node[font=\small\bfseries] at (0.75,0) {2, 2,\\3};\node at (2.00,0) {3};\node[above] at (-0.25,1.25) {24};\node[above] at (1.75,1.25) {36};\end{tikzpicture}}
+\exfig{Find the GCF of 60 and 84.}{
+60=2\times 2\times 3\times 5 & \\
+84=2\times 2\times 3\times 7 & \\
+2\times 2\times 3=12 & Leave out 5 and 7. Only one number has each.\\
+\text{GCF}=12 & }{\begin{tikzpicture}[every node/.style={align=center,font=\small}]\fill[sky,opacity=.4] (0,0) circle (1.25);\fill[sun,opacity=.4] (1.5,0) circle (1.25);\draw[navy,thick] (0,0) circle (1.25) (1.5,0) circle (1.25);\node at (-0.50,0) {5};\node[font=\small\bfseries] at (0.75,0) {2, 2,\\3};\node at (2.00,0) {7};\node[above] at (-0.25,1.25) {60};\node[above] at (1.75,1.25) {84};\end{tikzpicture}}
+\ex{Find the GCF of 18, 30 and 42.}{
+18=2\times 3\times 3 & \\
+30=2\times 3\times 5 & \\
+42=2\times 3\times 7 & \\
+2\times 3=6 & All three share one 2 and one 3.\\
+\text{GCF}=6 & }
+
+\skill{Use the GCF}
+\exfig{Write $\frac{36}{48}$ in simplest form.}{
+\text{GCF of 36 and 48}=12 & Find the biggest number that divides both.\\
+\frac{36\div 12}{48\div 12}=\frac{3}{4} & Divide the top and the bottom by 12.}{\begin{tikzpicture}[x=.42cm,y=.7cm]\draw[navy,fill=white] (0,1.3) rectangle (12,2.3);\foreach \i in {0,...,8}\draw[navy,fill=sky!60] (\i,1.3) rectangle ++(1,1);\foreach \i in {9,10,11}\draw[navy] (\i,1.3) rectangle ++(1,1);\foreach \i in {0,1,2}\draw[navy,fill=sun!60] (\i*3,0) rectangle ++(3,1);\draw[navy] (9,0) rectangle ++(3,1);\node[font=\small] at (6,2.75) {each small box is $\frac{4}{48}$};\node[font=\small] at (6,-.45) {each big box is $\frac14$};\end{tikzpicture}}
+\ex{Find the largest number that divides 50 and 74 and leaves 2 each time.}{
+50-2=48,\ 74-2=72 & Take away the leftover first.\\
+48=2\times 24,\ 72=3\times 24 & 24 divides both. 2 and 3 share only 1.\\
+\text{GCF}=24 & Check: $50=2\times 24+2$ and $74=3\times 24+2$}
+\ex{Check that 14 is the GCF of 28 and 42.}{
+28\div 14=2,\ 42\div 14=3 & 14 divides both.\\
+2\text{ and }3 & The answers share only 1. So 14 is the biggest.}
+
+\sayit{Share the factors. Take the greatest.}
+\words{GCF = HCF, highest common factor (Nigeria, Britain) = GCD}
+\storynote{Euclid wrote about this about 2,300 years ago. He took the small number away from the big one, again and again. For 18 and 12: $18-12=6$, then $12-6=6$. The two are equal, so 6 is the answer.}{Computers still use Euclid's idea.}
+\world{Nairobi, Kenya}{zebra}{A park has two fences. One is 48 m long and one is 64 m long. Workers cut both into equal pieces, as long as possible. How long is each piece? How many pieces?}{$48=2\times 2\times 2\times 2\times 3$ and $64=2\times 2\times 2\times 2\times 2\times 2$. The GCF is $2\times 2\times 2\times 2=16$. Each piece is 16 m. There are $3+4=7$ pieces.}
+\helper{A usual mistake is to stop at the first shared factor, such as 2. After dividing by a shared factor, ask, ``Do the two answers still share something?''}
+
+\begin{practice}
+\pr{Read the picture. What is the GCF of 16 and 24?\par\vspace{3pt}\begin{tikzpicture}[every node/.style={align=center,font=\small}]\fill[sky,opacity=.4] (0,0) circle (1.25);\fill[sun,opacity=.4] (1.5,0) circle (1.25);\draw[navy,thick] (0,0) circle (1.25) (1.5,0) circle (1.25);\node at (-0.50,0) {16};\node[font=\small\bfseries] at (0.75,0) {1, 2,\\4, 8};\node at (2.00,0) {3, 6,\\12, 24};\node[above] at (-0.25,1.25) {16};\node[above] at (1.75,1.25) {24};\end{tikzpicture}}{8}
+\pr{These are prime factors. Find the GCF.\par\vspace{3pt}\begin{tikzpicture}[every node/.style={align=center,font=\small}]\fill[sky,opacity=.4] (0,0) circle (1.25);\fill[sun,opacity=.4] (1.5,0) circle (1.25);\draw[navy,thick] (0,0) circle (1.25) (1.5,0) circle (1.25);\node at (-0.50,0) {2};\node[font=\small\bfseries] at (0.75,0) {3, 5};\node at (2.00,0) {7};\node[above] at (-0.25,1.25) {30};\node[above] at (1.75,1.25) {105};\end{tikzpicture}}{15}
+\pr{Find the GCF of 10 and 15.}{5}
+\pr{Find the GCF of 9 and 27.}{9}
+\pr{Find the GCF of 14 and 25.}{1}
+\pr{Find the GCF of 32 and 40.}{8}
+\pr{Find the GCF of 45 and 60.}{15}
+\pr{Find the GCF of 72 and 90.}{18}
+\pr{Find the GCF of 24, 40 and 56.}{8}
+\pr{Write $\frac{18}{24}$ in simplest form.}{$\frac{3}{4}$}
+\pr{Find the largest number that divides 45 and 66 and leaves 3 each time.}{21}
+\pr{The GCF of two numbers is 6. They add up to 30. Neither is 6. What are they?}{12 and 18}
+\end{practice}

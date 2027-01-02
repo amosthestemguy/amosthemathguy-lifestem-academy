@@ -1,0 +1,42 @@
+\topic{}{Word Problems}
+
+\key{Area and volume are products, so factoring an area or a volume gives the dimensions. To find a number, write an equation, get 0 on one side, factor, and keep only the solutions that fit.}
+
+\exfig{A rectangle has area $x^2+12x+35$ ft$^2$. Factor to find its dimensions. Then find them when $x=10$.}{
+x^2+12x+35 & Area is length times width.\\
+5\cdot 7=35,\;\; 5+7=12 & Multiply to 35. Add to 12.\\
+=(x+5)(x+7) & The dimensions.\\
+\text{15 ft by 17 ft} & Put in $x=10$.}{%
+\begin{tikzpicture}[scale=.17]
+\draw[navy,thick,fill=tint] (0,0) rectangle (17,15);\node[below] at (8.5,0) {$x+7$};\node[rotate=90,above] at (0,7.5) {$x+5$};
+\end{tikzpicture}}
+\exfig{The legs of a right triangle are $x$ m and $x+7$ m. The hypotenuse is 13 m. Find the legs.}{
+x^2+(x+7)^2=13^2 & Pythagorean theorem.\\
+2x^2+14x-120=0 & Multiply. Subtract 169.\\
+2(x^2+7x-60)=0 & GCF: 2\\
+2(x+12)(x-5)=0 & 12 and $-5$\\
+x=-12\text{ or }x=5 & Reject $-12$.\\
+\text{5 m and 12 m} & Check: $25+144=169$}{%
+\begin{tikzpicture}[scale=.3]
+\draw[navy,thick,fill=tint] (0,0)--(12,0)--(0,5)--cycle;\draw[navy] (.6,0)--(.6,.6)--(0,.6);
+\node[below] at (6,0) {$x+7$};\node[left] at (0,2.5) {$x$};\node[above right] at (5.6,2.5) {$13$};
+\end{tikzpicture}}
+\ex{A seller charges $x$ dollars for a jar. The revenue is $40x-2x^2$ dollars. Which prices give a revenue of \$150?}{
+40x-2x^2=150 & Set the revenue equal to 150.\\
+-2x^2+40x-150=0 & Subtract 150. Write in standard form.\\
+-2(x^2-20x+75)=0 & GCF: $-2$.\\
+-2(x-5)(x-15)=0 & Multiply to 75. Add to $-20$: $-5$ and $-15$.\\
+x=5\text{ or }x=15 & Both fit: \$5 or \$15.}
+
+\begin{practice}
+\pr{A rectangle has area $6x^2+9x$ cm$^2$ and width $3x$ cm. Find the length.}{$2x+3$ cm}
+\pr{A poster has area $8x^2+14x+3$ in.$^2$. Factor to find its dimensions.}{$2x+3$ in.\ by $4x+1$ in.}
+\pr{A square has area $9x^2+30x+25$ m$^2$. Find the length of a side.}{$3x+5$ m}
+\pr{A square metal plate has side $x$ cm. A square hole with side 3 cm is cut out. Write the area that is left in factored form. Find it when $x=11$.}{$(x-3)(x+3)$ cm$^2$; 112 cm$^2$}
+\pr{A box has volume $2x^3+6x^2+5x+15$ cm$^3$ and height $x+3$ cm. Find the area of the base.}{$2x^2+5$ cm$^2$}
+\pr{One leg of a right triangle is 2 ft longer than the other. The hypotenuse is 10 ft. Find the legs.}{6 ft and 8 ft}
+\pr{The sum of the squares of two consecutive positive integers is 85. Find them.}{6 and 7}
+\pr{Ana is 4 years older than Ben. The product of their ages is 96. How old is each one?}{Ben is 8 and Ana is 12.}
+\pr{A shop's profit is $P=-x^2+30x-200$ dollars when it sells $x$ shirts. For which numbers of shirts is the profit \$0?}{10 shirts or 20 shirts}
+\pr{A diver jumps from a platform. The diver's height is $h=-16t^2+16t+32$ feet after $t$ seconds. When does the diver reach the water ($h=0$)?}{2 seconds}
+\end{practice}

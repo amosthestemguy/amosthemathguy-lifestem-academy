@@ -1,0 +1,81 @@
+\input{exams/physics/phys}
+\topic{11.1}{Current, Resistance and Ohm's Law}
+
+\begin{definitions}
+\defn{Current ($I$)}{The charge that passes a point each second, in amperes (A). 1 A $=$ 1 C/s.}{}
+\defn{Conventional current}{The direction in which positive charge would move. In a wire, electrons move the other way.}{}
+\defn{Resistance ($R$)}{How hard it is for charge to pass, in ohms ($\Omega$). 1 $\Omega$ $=$ 1 V/A.}{}
+\defn{Resistivity ($\rho$)}{A number for the material, in $\Omega\cdot$m. Metals have a small one.}{}
+\defn{Ohmic}{$R$ stays the same when the voltage changes.}{}
+\end{definitions}
+
+\key{$$I=\dfrac{\Delta q}{\Delta t}\qquad I=\dfrac{\Delta V}{R}\qquad R=\dfrac{\rho\ell}{A}$$ The voltage pushes, the resistance holds back, the current flows. A long, thin wire has a large resistance.}
+
+\skill{Current}
+\phx{A charge of 30\ensuremath{\,\mathrm{C}} passes through a lamp in 1.0 minute. Find the current.}{
+\leavevmode\phl{Known} & $\displaystyle \Delta q=30\ensuremath{\,\mathrm{C}},\ \Delta t=60\ensuremath{\,\mathrm{s}}$ & Change minutes to seconds. \\
+\leavevmode\phl{Law} & \pfs$\displaystyle I=\frac{\Delta q}{\Delta t}$ & Charge each second \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle I=\frac{30}{60}=0.50\ensuremath{\,\mathrm{A}}$ &  \\
+\leavevmode\phl{Check} & Electrons each second: $\frac{0.50}{1.6\times10^{-19}}=3.1\times10^{18}$ & A huge number, even for a small lamp}
+\phx{A phone battery gives 2.0\ensuremath{\,\mathrm{A}} for 1.5 hours. How much charge moves?}{
+\leavevmode\phl{Solve} & $\displaystyle \Delta q=I\,\Delta t$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle \Delta q=(2.0)(5400)=1.08\times10^4\ensuremath{\,\mathrm{C}}$ & 1.5 h $=5400$ s}
+
+\skill{Ohm's law}
+\phf[.34]{A 9.0\ensuremath{\,\mathrm{V}} battery is joined to a 45\ensuremath{\,\mathrm{\mbox{$\Omega$}}} resistor. Find the current.}{
+\leavevmode\phl{Known} & $\displaystyle \Delta V=9.0\ensuremath{\,\mathrm{V}},\ R=45\ensuremath{\,\mathrm{\mbox{$\Omega$}}}$ & The voltage is \emph{across} the resistor. The current goes \emph{through} it. \\
+\leavevmode\phl{Law} & \pfs$\displaystyle I=\frac{\Delta V}{R}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle I=\frac{9.0}{45}=0.20\ensuremath{\,\mathrm{A}}$ & The same current leaves the resistor. It is not used up.}{\begin{circuitikz}[scale=.8]\draw(0,0)to[battery1,invert,l=9.0 V](0,2)--(2.6,2)to[R,l=$45\,\Omega$](2.6,0)--(0,0);\draw[far](.8,2.2)--(1.7,2.2)node[midway,above,font=\scriptsize]{$I$};\end{circuitikz}}
+\phx{A heater takes 8.0\ensuremath{\,\mathrm{A}} at 120\ensuremath{\,\mathrm{V}}. Find its resistance.}{
+\leavevmode\phl{Solve} & \pfs$\displaystyle R=\frac{\Delta V}{I}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle R=\frac{120}{8.0}=15\ensuremath{\,\mathrm{\mbox{$\Omega$}}}$ & }
+\phf[.34]{The graph shows $I$ against $\Delta V$ for two devices. Find $R$ of A. Is B ohmic?}{
+ & A: a straight line through the origin & A is ohmic. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle R_A=\frac{6.0}{0.30}=20\ensuremath{\,\mathrm{\mbox{$\Omega$}}}$ & The slope is $\frac1R$. \\
+ & B is not ohmic. & Its line bends. The lamp gets hot, and its resistance rises.}{\mg[height=4.2cm,xmin=0,xmax=7,ymin=0,ymax=.42,xtick={0,1,...,6},ytick={0,.1,.2,.3,.4},yticklabels={0,0.1,0.2,0.3,0.4}]{potential difference (V)}{current (A)}{\pl{(0,0)(6,.3)}\node[font=\scriptsize]at(axis cs:6.4,.3){A};\fn[dashed,orange]{0:6}{.4*(1-exp(-x/2.2))}\node[font=\scriptsize]at(axis cs:6.4,.38){B};}}
+
+\skill{The shape of a wire}
+\phx{Find the resistance of 10\ensuremath{\,\mathrm{m}} of copper wire with an area of $1.0\times10^{-6}$\ensuremath{\,\mathrm{m^{2}}}. For copper, $\rho=1.7\times10^{-8}$ $\Omega\cdot$m.}{
+\leavevmode\phl{Law} & \pfs$\displaystyle R=\frac{\rho\ell}{A}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle R=\frac{(1.7\times10^{-8})(10)}{1.0\times10^{-6}}=0.17\ensuremath{\,\mathrm{\mbox{$\Omega$}}}$ & Small. That is why wires in circuits are given $R=0$.}
+\bfig[.36]{A wire has resistance $R$. A second wire of the same metal has 3 times the length and 2 times the diameter. Find its resistance.}{
+Area: 4 times as large & $A=\pi r^2$: twice the diameter gives $2^2$. \\
+\pfs$\displaystyle R_2=\frac34R$ & 3 from the length, $\frac14$ from the area}{\begin{tikzpicture}[scale=.8]\draw[bk](0,1.2)rectangle(1.2,1.4);\draw[bk](0,0)rectangle(3.6,.4);\node[above,font=\scriptsize]at(.6,1.4){$\ell$, $d$};\node[above,font=\scriptsize]at(1.8,.4){$3\ell$, $2d$};\end{tikzpicture}}
+
+\skill{Experiments}
+\phx{Students measure the resistance of wires of one metal with $A=2.0\times10^{-7}$\ensuremath{\,\mathrm{m^{2}}}. The graph of $R$ against $\ell$ has a slope of 2.5\ensuremath{\,\mathrm{\mbox{$\Omega$}/m}}. Find the resistivity.}{
+\leavevmode\phl{Law} & \pfs$\displaystyle R=\left(\frac{\rho}{A}\right)\ell$ & Slope $=\frac\rho A$ \\
+\leavevmode\phl{Numbers} & $\displaystyle \rho=(2.5)(2.0\times10^{-7})=5.0\times10^{-7}\ \Omega{\cdot}\text{m}$ & }
+\bx{The line in this experiment does not start at 0. At $\ell=0$ it shows 0.30\ensuremath{\,\mathrm{\mbox{$\Omega$}}}. Why?}{
+The leads and contacts have resistance too. & The slope is still correct, because the extra part is the same each time.}
+\bx{(Exam style) The voltage on a resistor is doubled and its length is doubled. What happens to the current? Explain with letters.}{
+\pfs$\displaystyle I=\frac{\Delta V}{R}=\frac{\Delta V\,A}{\rho\ell}$ & Put one law into the other. \\
+The current stays the same. & $2$ on the top and $2$ on the bottom cancel.}
+
+\world{Any home}{light-bulb}{A hand lamp uses two cells that give 3.0 V together. A current of 0.25 A flows for 2.0 hours. Find the resistance of the lamp and the charge that moves.}{$R=\frac{3.0}{0.25}=12$ $\Omega$. $\Delta q=(0.25)(7200)=1800$ C.}
+\storynote{In 1827 Georg Ohm, a school teacher in Germany, published his law.}{A strain sensor on a bridge is a thin wire. When it gets longer, its resistance rises.}
+
+\begin{practice}
+\pr{12 C pass in 4.0 s. Find $I$.}{3.0 A}
+\pr{A current of 0.20 A flows for 5.0 minutes. Find the charge.}{60 C}
+\pr{How many electrons pass each second in a current of 0.80 A?}{$5.0\times10^{18}$}
+\pr{Find $I$ for 24 V across 60 $\Omega$.}{0.40 A}
+\pr{Find the voltage across 150 $\Omega$ with 0.020 A.}{3.0 V}
+\pr{A lamp has 0.50 A at 230 V. Find $R$.}{460 $\Omega$}
+\pr{Find $R$ of 5.0 m of a wire with $\rho=1.0\times10^{-6}$ $\Omega\cdot$m and $A=5.0\times10^{-7}$ m$^2$.}{10 $\Omega$}
+\pr{A wire of 12 $\Omega$ is cut into 3 equal parts. Find $R$ of one part.}{4.0 $\Omega$}
+\pr{A wire has $R=8.0$ $\Omega$. A wire of the same metal and length has twice the radius. Find its resistance.}{2.0 $\Omega$}
+\pr{A graph of $\Delta V$ (up) against $I$ (across) is a line through (0.40 A, 6.0 V). Find $R$.}{15 $\Omega$}
+\pr{A lamp has 0.10 A at 1.0 V and 0.25 A at 5.0 V. Find both resistances. Is it ohmic?}{10 $\Omega$ and 20 $\Omega$; no}
+\pr{A wire of length 2.0 m has $\Delta V=6.0$ V. Find the electric field inside.}{3.0 V/m}
+\pr{In which direction do the electrons in a wire move, compared with the current?}{the opposite direction}
+\pr{Is current used up in a lamp? Explain.}{No. The same charge leaves as enters. The lamp uses energy, not charge.}
+\pr{A current of 2.0 A for 30 s moves \opts{0.067 C}{15 C}{32 C}{60 C}}{D}
+\pr{The voltage across an ohmic resistor is tripled. Its resistance \opts{is 3 times as large}{stays the same}{is 9 times as large}{is $\frac13$ as large}}{B}
+\pr{Two copper wires have equal length. Wire 1 has 2 times the radius of wire 2. The resistance of wire 1 is \opts{$\frac12$ of wire 2's}{2 times wire 2's}{4 times wire 2's}{$\frac14$ of wire 2's}}{D}
+\pr{A wire is pulled to twice its length, and its volume stays the same. Its resistance becomes \opts{4 times as large}{half as large}{the same}{2 times as large}}{A. Twice as long and half the area}
+\pr{On a graph of current (up) against voltage (across), a steeper line means \opts{a larger resistance}{a larger voltage}{a smaller resistance}{a longer wire}}{C}
+\pr{Which quantity belongs to the material and not to the shape? \opts{resistance}{voltage}{resistivity}{current}}{C}
+\pr{To find $\rho$ from wires with different areas and equal length, plot $R$ against \opts{$\sqrt A$}{$A$}{$A^2$}{$\frac1A$}}{D}
+\pr{A 6.0 V battery sends 0.30 A through a resistor. A 10 V battery sends through it \opts{0.18 A}{0.30 A}{0.50 A}{2.0 A}}{C}
+\end{practice}

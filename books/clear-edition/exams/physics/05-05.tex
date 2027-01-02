@@ -1,0 +1,88 @@
+\input{exams/physics/phys}
+\topic{5.5}{Newton's Second Law for Rotation}
+
+\begin{definitions}
+\defn{Newton's second law for rotation}{The angular acceleration of an object is the net torque divided by its rotational inertia.}{}
+\defn{Light pulley}{A pulley with so little mass that its rotational inertia is taken as zero.}{}
+\defn{Pulley with mass}{A pulley that needs a net torque to turn faster. The tensions on its two sides are different.}{}
+\end{definitions}
+
+\key{$$\alpha=\dfrac{\sum\tau}{I}\qquad\text{like}\qquad a=\dfrac{\sum F}{m}$$ Torque takes the place of force, and $I$ takes the place of mass. When a string turns a wheel without slipping, $a=r\alpha$ joins the two laws.}
+\gten
+
+\skill{One turning object}
+\phx{A net torque of 6.0\ensuremath{\,\mathrm{N{\cdot}m}} acts on a wheel with $I=2.0$\ensuremath{\,\mathrm{kg{\cdot}m^{2}}}. Find its angular acceleration.}{
+\leavevmode\phl{Known} & $\displaystyle \sum\tau=6.0\ensuremath{\,\mathrm{N{\cdot}m}},\ I=2.0\ensuremath{\,\mathrm{kg{\cdot}m^{2}}}$ &  \\
+\leavevmode\phl{Law} & \pfs$\displaystyle \alpha=\frac{\sum\tau}{I}$ & More torque, more $\alpha$. More $I$, less $\alpha$. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \alpha=\frac{6.0}{2.0}=3.0\ensuremath{\,\mathrm{rad/s^{2}}}$ &  \\
+\leavevmode\phl{Check} & $\displaystyle 2.0\times3.0=6.0$ & It gives back the torque.}
+\phf[.34]{A string pulls with 10\ensuremath{\,\mathrm{N}} on the rim of a 5.0\ensuremath{\,\mathrm{kg}} disk of radius 0.20\ensuremath{\,\mathrm{m}} ($I=\frac12MR^2$). The disk turns about its fixed center. Find $\alpha$.}{
+\leavevmode\phl{Known} & $\displaystyle F=10\ensuremath{\,\mathrm{N}},\ M=5.0\ensuremath{\,\mathrm{kg}},\ R=0.20\ensuremath{\,\mathrm{m}}$ & The string is at a right angle to the radius. \\
+\leavevmode\phl{Law} & $\displaystyle FR=I\alpha$ & Torque on the left, $I\alpha$ on the right \\
+\leavevmode\phl{Numbers} & $\displaystyle I=\tfrac12(5.0)(0.040)=0.10\ensuremath{\,\mathrm{kg{\cdot}m^{2}}}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \alpha=\frac{(10)(0.20)}{0.10}=20\ensuremath{\,\mathrm{rad/s^{2}}}$ &  \\
+\leavevmode\phl{Check} & $\displaystyle a_t=R\alpha=4.0\ensuremath{\,\mathrm{m/s^{2}}}$ & The string speeds up at 4.0 m/s$^2$.}{\begin{tikzpicture}[scale=.85]\draw[bk](0,0)circle(1);\fill(0,0)circle(1.5pt);\draw[navy](0,0)--node[above]{\scriptsize $R$}(1,0);\draw[far](0,-1)--(1.7,-1)node[right]{\scriptsize 10 N};\draw[-Stealth,side](120:1.25)arc(120:200:1.25);\end{tikzpicture}}
+\phx{Friction gives a torque of $-0.50$\ensuremath{\,\mathrm{N{\cdot}m}} on a wheel with $I=0.25$\ensuremath{\,\mathrm{kg{\cdot}m^{2}}} that turns at 12\ensuremath{\,\mathrm{rad/s}}. How long does it take to stop?}{
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \alpha=\frac{-0.50}{0.25}=-2.0\ensuremath{\,\mathrm{rad/s^{2}}}$ & The second law \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle t=\frac{0-12}{-2.0}=6.0\ensuremath{\,\mathrm{s}}$ & Then kinematics: $\omega=\omega_0+\alpha t$}
+\phx{A door with $I=8.0$\ensuremath{\,\mathrm{kg{\cdot}m^{2}}} is pushed with 20\ensuremath{\,\mathrm{N}} at a right angle, 0.80\ensuremath{\,\mathrm{m}} from the hinge. Find $\alpha$.}{
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \alpha=\frac{(0.80)(20)}{8.0}=2.0\ensuremath{\,\mathrm{rad/s^{2}}}$ & }
+\phf[.34]{An even rod of length 1.5\ensuremath{\,\mathrm{m}} is hinged at one end and let go from level ($I=\frac13ML^2$). Find $\alpha$ at that moment.}{
+\leavevmode\phl{Law} & $\displaystyle Mg\,\tfrac L2=\tfrac13ML^2\,\alpha$ & The weight acts at the middle. \\
+\leavevmode\phl{Solve} & \pfs$\displaystyle \alpha=\frac{3g}{2L}$ & $M$ cancels. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \alpha=\frac{30}{3.0}=10\ensuremath{\,\mathrm{rad/s^{2}}}$ & Later the lever arm shrinks, so $\alpha$ shrinks.}{\begin{tikzpicture}[scale=.95]\fill[navy](0,0)circle(.1);\draw[bk](0,-.06)rectangle(3,.06);\draw[far](1.5,-.06)--(1.5,-.95)node[right]{\scriptsize $Mg$};\draw[dm](0,.35)--node[above]{\scriptsize $\frac L2$}(1.5,.35);\draw[-Stealth,side](3.1,-.1)arc(0:-22:3);\end{tikzpicture}}
+
+\skill{A pulley with mass}
+\phf[.32]{A 2.0\ensuremath{\,\mathrm{kg}} block hangs from a string around a 4.0\ensuremath{\,\mathrm{kg}} disk of radius 0.10\ensuremath{\,\mathrm{m}} ($I=\frac12MR^2$). Find the block's acceleration.}{
+\leavevmode\phl{Law} & $\displaystyle mg-F_T=ma$ & The block alone. Down is positive. \\
+\leavevmode\phl{Law} & $\displaystyle F_TR=I\alpha$ & The disk alone. Only the string turns it. \\
+\leavevmode\phl{Law} & $\displaystyle a=R\alpha$ & The string does not slip. This joins the two. \\
+\leavevmode\phl{Solve} & $\displaystyle F_T=\tfrac12Ma$ & From $F_TR=\frac12MR^2\cdot\frac aR$ \\
+\leavevmode\phl{Solve} & \pfs$\displaystyle a=\frac{mg}{m+\frac12M}$ & Put it in the first equation. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle a=\frac{20}{2.0+2.0}=5.0\ensuremath{\,\mathrm{m/s^{2}}}$ &  \\
+\leavevmode\phl{Numbers} & $\displaystyle F_T=\tfrac12(4.0)(5.0)=10\ensuremath{\,\mathrm{N}}$ &  \\
+\leavevmode\phl{Check} & $\displaystyle 10<20$ & The tension is less than the weight, so the block speeds up downward.}{\begin{tikzpicture}[scale=.85]\draw[bk](0,0)circle(.8);\fill(0,0)circle(1.5pt);\draw[orange,thick](.8,0)--(.8,-1.5);\blk{.8}{-2.1}{.7}{.6}{2.0}\draw[far](.8,0)--(.8,-.75)node[right]{\scriptsize $F_T$};\draw[far](.8,-2.1)--(.8,-2.8)node[right]{\scriptsize $mg$};\node[font=\scriptsize]at(-.25,.35){$M$};\draw[var](1.5,-1.5)--(1.5,-2.1)node[right]{\scriptsize $a$};\end{tikzpicture}}
+\phx{Blocks of 3.0\ensuremath{\,\mathrm{kg}} and 5.0\ensuremath{\,\mathrm{kg}} hang over a pulley with $I=0.020$\ensuremath{\,\mathrm{kg{\cdot}m^{2}}} and radius 0.10\ensuremath{\,\mathrm{m}}. Find $a$.}{
+\leavevmode\phl{Law} & \pfs$\displaystyle (m_2-m_1)g=\left(m_1+m_2+\frac{I}{R^2}\right)a$ & The pulley acts like extra mass $\frac I{R^2}$. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \frac{I}{R^2}=\frac{0.020}{0.010}=2.0\ensuremath{\,\mathrm{kg}}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle a=\frac{20}{10}=2.0\ensuremath{\,\mathrm{m/s^{2}}}$ & With a light pulley it would be 2.5 m/s$^2$.}
+\bx{Why are the two tensions in the last example not equal?}{
+The pulley speeds up, so it needs a net torque. & $(F_{T2}-F_{T1})R=I\alpha$ \\
+With $I=0$ the tensions would be equal. & That is the ``light pulley.''}
+
+\skill{An experiment}
+\bx{Design an experiment to find $I$ of a wheel. You have string, hanging masses, a ruler and a motion sensor.}{
+Wind the string on the wheel. Hang a mass $m$ and let it fall. & The string gives the torque $F_TR$. \\
+Measure $a$ with the sensor for 5 masses. Measure $R$. & Then $\alpha=\frac aR$ and $F_T=m(g-a)$. \\
+Plot torque $F_TR$ against $\alpha$. & $\tau=I\alpha$ is a straight line. The slope is $I$. \\
+Friction moves the line up. & It adds a constant torque, so the line does not pass through 0. The slope is still $I$.}
+\bx{(Exam style) The same force pulls a string on the rim of a hoop and of a solid disk with equal $M$ and $R$. Which one turns faster after 2\ensuremath{\,\mathrm{s}}?}{
+The disk & The torques are equal. The disk has the smaller $I$, so it has the larger $\alpha$.}
+
+\world{A village well in Ghana}{bucket}{A 6.0 kg bucket of water falls back into a well. It unwinds a rope from a drum with $I=0.30$ kg$\cdot$m$^2$ and radius 0.10 m. Find its acceleration.}{$a=\frac{mg}{m+I/R^2}=\frac{60}{6.0+30}=1.7$ m/s$^2$. The drum makes the bucket fall much more slowly than $g$.}
+\storynote{Euler wrote the law of turning in the 1750s. It has the same shape as Newton's law, so everything you know about force and mass can be used again.}{Robot arms and satellites use small motors and exact torques to point where they must.}
+
+\begin{practice}
+\pr{$\sum\tau=15$ N$\cdot$m and $I=3.0$ kg$\cdot$m$^2$. Find $\alpha$.}{5.0 rad/s$^2$}
+\pr{A wheel with $I=0.40$ kg$\cdot$m$^2$ must speed up at 25 rad/s$^2$. Find the torque.}{10 N$\cdot$m}
+\pr{A torque of 2.4 N$\cdot$m gives 8.0 rad/s$^2$. Find $I$.}{0.30 kg$\cdot$m$^2$}
+\pr{A 12 N force acts on the rim of a wheel with $R=0.25$ m and $I=0.15$ kg$\cdot$m$^2$. Find $\alpha$.}{20 rad/s$^2$}
+\pr{The wheel in problem 4 starts from rest. Find $\omega$ after 3.0 s.}{60 rad/s}
+\pr{How far does it turn in the 3.0 s?}{90 rad}
+\pr{A 2.0 kg disk with $R=0.30$ m gets a torque of 0.90 N$\cdot$m. ($I=\frac12MR^2$) Find $\alpha$.}{10 rad/s$^2$}
+\pr{Forces of 20 N and 14 N pull opposite ways on the rim of a pulley, $R=0.10$ m, $I=0.050$ kg$\cdot$m$^2$. Find $\alpha$.}{12 rad/s$^2$}
+\pr{A fan with $I=0.060$ kg$\cdot$m$^2$ slows from 40 rad/s to rest in 8.0 s. Find the friction torque.}{$-0.30$ N$\cdot$m}
+\pr{A 1.0 kg block hangs from a string around a 2.0 kg disk ($I=\frac12MR^2$). Find $a$.}{5.0 m/s$^2$}
+\pr{Find the tension in problem 10.}{5.0 N}
+\pr{A 3.0 kg block hangs from a hoop of mass 3.0 kg ($I=MR^2$). Find $a$.}{5.0 m/s$^2$}
+\pr{A light 1.0 m rod with a 2.0 kg ball at its end is hinged at the other end. It is let go from level. Find $\alpha$ at once.}{10 rad/s$^2$}
+\pr{A graph of torque against $\alpha$ is a line through $(0,\,0.20)$ and $(10,\,1.70)$. Find $I$ and the friction torque.}{0.15 kg$\cdot$m$^2$; 0.20 N$\cdot$m}
+\pr{The net torque on a disk is doubled, and its rotational inertia is doubled. Its angular acceleration is \opts{the same}{2 times as large}{4 times as large}{half as large}}{A}
+\pr{A string over a pulley with mass joins two blocks that speed up. The tensions are \opts{larger on the side of the rising block}{both zero}{equal}{larger on the side of the falling block}}{D}
+\pr{A net torque acts on a wheel at rest and stays constant. The graph of $\omega$ against $t$ is \opts{a straight line that falls}{a straight line through 0 with a slope}{a flat line}{a curve that bends up}}{B}
+\pr{The same force acts at a right angle on two doors at the handle. Door 2 has twice the $I$. Door 2's angular acceleration is \opts{one fourth as large}{2 times as large}{half as large}{the same}}{C}
+\pr{A rod hinged at one end falls from level. As it falls, its angular acceleration \opts{falls, because the lever arm of the weight shrinks}{stays the same}{rises, because it moves faster}{is always zero}}{A}
+\pr{A block hangs from a string on a real pulley and is let go. Its acceleration is \opts{more than $g$}{less than $g$}{equal to $g$}{zero}}{B}
+\pr{A 4 N force pulls the rim of a wheel with $R=0.5$ m, against a friction torque of 1 N$\cdot$m. $I=0.2$ kg$\cdot$m$^2$. Then $\alpha$ is \opts{5 rad/s$^2$}{10 rad/s$^2$}{15 rad/s$^2$}{20 rad/s$^2$}}{A. $\frac{2-1}{0.2}$}
+\pr{To make a pulley's effect on the blocks as small as possible, choose a pulley with \opts{a large rotational inertia}{a large mass at the rim}{a small mass}{a rough axle}}{C}
+\end{practice}

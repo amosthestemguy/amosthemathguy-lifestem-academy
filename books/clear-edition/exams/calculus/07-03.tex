@@ -1,0 +1,71 @@
+\input{exams/calculus/tools}\topic{7.3}{Separable Differential Equations}
+
+\begin{definitions}
+\defn{Separable equation}{An equation that can be written $g(y)\,dy=f(x)\,dx$: all $y$ on one side, all $x$ on the other.}{}
+\end{definitions}
+
+\key{\textbf{1.}~Separate by multiplying and dividing. \textbf{2.}~Integrate both sides. \textbf{3.}~Write $+C$ \emph{at once}, on the $x$ side. \textbf{4.}~Solve for $y$, if you can.}
+
+\skill{Separate and integrate}
+\ex{Solve $\Dydx=\dfrac{x}{y}$.\tall}{
+y\,dy=x\,dx & Multiply by $y$ and by $dx$. \\
+\fr{y^2}2=\fr{x^2}2+C & Integrate each side. One $C$ is enough. \\
+y^2=x^2+K,\ y=\pm\sqrt{x^2+K} & $K=2C$ is also any constant.}
+\ex{Solve $\Dydx=2xy$.\tall}{
+\fr1y\,dy=2x\,dx & Divide by $y$ ($y\ne0$). \\
+\ln|y|=x^2+C &  \\
+|y|=e^{x^2+C}=e^C\cdot e^{x^2} & Exponentials on both sides \\
+y=Ae^{x^2} & $A=\pm e^C$. Also $A=0$ works: $y=0$ is a solution.}
+\ex{Solve $\Dydx=y^2\cos x$.\tall}{
+y^{-2}\,dy=\cos x\,dx &  \\
+-\fr1y=\sin x+C &  \\
+y=\fr{-1}{\sin x+C} & And the constant solution $y=0$}
+\ex{Solve $\Dydx=e^{x-y}$.\tall}{
+e^y\,dy=e^x\,dx & $e^{x-y}=\frac{e^x}{e^y}$ \\
+e^y=e^x+C,\ y=\ln(e^x+C) & }
+
+\skill{Factor first}
+\ex{Solve $\Dydx=xy+3x$.\tall}{
+\Dydx=x(y+3) & A sum must become a product. \\
+\fr{dy}{y+3}=x\,dx &  \\
+\ln|y+3|=\fr{x^2}2+C &  \\
+y=Ae^{x^2/2}-3 & }
+\ex{Can $\Dydx=x+y$ be separated?\tall}{
+\text{no} & $x+y$ is not a product of a function of $x$ and a function of $y$.}
+
+\skill{With inverse trig functions}
+\ex{Solve $\Dydx=3x^2(1+y^2)$.\tall}{
+\fr{dy}{1+y^2}=3x^2\,dx &  \\
+\arctan y=x^3+C &  \\
+y=\tan(x^3+C) & $C$ stays inside the tangent.}
+\ex{(Exam style) A student writes: $\ln|y|=x^2$, $y=e^{x^2}+C$ for $\Dydx=2xy$. What is wrong?\tall}{
+\left(e^{x^2}+C\right)'=2xe^{x^2} & Check it. \\
+2xy=2xe^{x^2}+2xC & Not equal, unless $C=0$. \\
+\text{the }C\text{ came too late} & It must be added in the step where you integrate.}
+\say{Separate in the first line: $\dfrac1y\,dy=2x\,dx$. Without a correct separation, the whole solution gets 0 points. Then write both antiderivatives and $+C$.}
+\world{Rust on a ship}{ship}{A round spot of rust with radius $r$ mm grows by $\dfrac{dr}{dt}=\dfrac4r$ mm per month. Find $r(t)$ if $r(0)=1$.}{$r\,dr=4\,dt$, so $\dfrac{r^2}2=4t+C$, $C=\frac12$, and $r=\sqrt{8t+1}$. After 3 months, $r=5$ mm.}
+\storynote{Leibniz explained how to separate variables in a letter in 1691. Johann Bernoulli gave the method its name.}{The same three steps solve problems about medicine in the blood, cooling and falling.}
+
+\begin{practice}
+\pr{Solve $\Dydx=\dfrac{x^2}{y}$\tall{}.}{$y^2=\frac23x^3+K$}
+\pr{Solve $\Dydx=3y$\tall{}.}{$y=Ae^{3x}$}
+\pr{Solve $\Dydx=\dfrac yx$\tall{}.}{$y=Ax$}
+\pr{Solve $\Dydx=xy^2$\tall{}.}{$y=\frac{-2}{x^2+C}$}
+\pr{Solve $\Dydx=y\cos x$\tall{}.}{$y=Ae^{\sin x}$}
+\pr{Solve $\Dydx=\dfrac{1}{2y}$\tall{}.}{$y^2=x+C$}
+\pr{Solve $\Dydx=e^{-y}$\tall{}.}{$y=\ln(x+C)$}
+\pr{Solve $\Dydx=4-2y$\tall{}.}{$y=2+Ae^{-2x}$}
+\pr{Solve $\Dydx=2x\sqrt{1-y^2}$\tall{}.}{$\arcsin y=x^2+C$}
+\pr{Solve $\Dydx=\dfrac{y}{x+1}$\tall{}.}{$y=A(x+1)$}
+\pr{Solve $\Dydx=x^2y+x^2$\tall{}.}{$y=Ae^{x^3/3}-1$}
+\pr{Which can be separated: $\Dydx=x-y$\tall{}, $\Dydx=x^2y$?}{only $\Dydx=x^2y$}
+\pr{Separate $\Dydx=\dfrac{\ln x}{xy^3}$\tall{}. Do not integrate.}{$y^3\,dy=\frac{\ln x}{x}\,dx$}
+\pr{Separate $\Dydx=x\sqrt y$\tall{}. \opts{$dy=x\sqrt y\,dx$}{$\sqrt y\,dy=x\,dx$}{$y^{-1/2}\,dy=x\,dx$}{$y^{1/2}\,dy=\dfrac1x\,dx$}}{C}
+\pr{The general solution of $\Dydx=-\dfrac xy$\tall{} is \opts{$xy=C$}{$x^2-y^2=C$}{$y=-x+C$}{$x^2+y^2=C$}}{D}
+\pr{$\ln|y|=3x+C$ gives \opts{$y=Ax^3$}{$y=Ae^{3x}$}{$y=3Ae^x$}{$y=e^{3x}+A$}}{B}
+\pr{Which equation is \emph{not} separable? \opts{$\Dydx=x^2+y^2$}{$\Dydx=xy-x$}{$\Dydx=\dfrac{x+1}{y}$}{$\Dydx=x^2y^2$}}{A}
+\pr{The solutions of $\Dydx=5y$\tall{} are \opts{$y=5e^{Ax}$}{$y=Ae^{5x}$}{$y=e^{5x}+A$}{$y=\dfrac{5y^2}{2}+A$}}{B}
+\pr{$\Dydx=\dfrac{1}{y^2}$\tall{} gives \opts{$y^3=3x+C$}{$y^3=x+C$}{$y=3x^2+C$}{$\dfrac{1}{y}=x+C$}}{A}
+\pr{Solving $\Dydx=y-4$\tall{} gives \opts{$y=4x+A$}{$y=Ae^{x-4}$}{$y=4+Ae^{x}$}{$y=Ae^x-4$}}{C}
+\pr{$\Dydx=2x(y^2+1)$\tall{} gives \opts{$y=\arctan(x^2+C)$}{$\ln(y^2+1)=x^2+C$}{$y=\tan(x^2)+C$}{$y=\tan(x^2+C)$}}{D}
+\end{practice}

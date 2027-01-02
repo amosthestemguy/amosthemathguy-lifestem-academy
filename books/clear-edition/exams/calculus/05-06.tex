@@ -1,0 +1,72 @@
+\input{exams/calculus/tools}\topic{5.6}{The Graphs of $f$, $f'$ and $f''$}
+
+\begin{definitions}
+\defn{Graph of $f'$}{Its \emph{height} is the slope of $f$. Its \emph{slope} is $f''$.}{}
+\end{definitions}
+
+\key{Zeros of $f'$ that change sign are relative extrema of $f$. Relative extrema of $f'$ are points of inflection of $f$ and zeros of $f''$. Always ask first: which graph is this? $f$, $f'$ or $f''$?}
+
+\skill{Three graphs together}
+\exfig{The graphs show $f(x)=\frac{x^3}{3}-x$, $f'$ and $f''$. Compare them at $x=-1$, 0 and 1.}{
+x=-1:\ f'=0,\ f''<0 & $f$ has a relative maximum. $f'$ crosses from $+$ to $-$. \\
+x=0:\ f''=0 & $f$ has a point of inflection. $f'$ is lowest here. \\
+x=1:\ f'=0,\ f''>0 & $f$ has a relative minimum.}{\gr{-2.4}{2.4}{-2.4}{3.4}{\addplot{x^3/3-x};\addplot[orange]{x^2-1};\addplot[side]{2*x};\lab[anchor=west]{1.75,-.55}{}\lab{-2.05,-1.3}{$f$}\lab[orange]{-1.4,2.1}{$f'$}\lab[side]{.75,2.6}{$f''$}}}
+\ex{The degree of a polynomial $f$ is 4. What are the degrees of $f'$ and $f''$?}{
+3\text{ and }2 & Each derivative lowers the degree by 1. It helps to tell graphs apart.}
+
+\skill{From $f$ to $f'$}
+\exfig{The graph of $f$ is drawn. Describe the graph of $f'$.}{
+x<0:\ f'<0 & $f$ falls. \\
+x=0:\ f'=0 & A horizontal tangent \\
+0<x<2:\ f'>0 & $f$ rises. \\
+x=2:\ f'=0 & Another horizontal tangent \\
+x>2:\ f'<0 & $f$ falls again. \\
+x=1:\ f'\text{ is greatest} & $f$ is steepest here: its point of inflection.}{\gr[ytick={0,4}]{-1.3}{3.4}{-2.6}{5.4}{\addplot{3*x^2-x^3};\dotc{(0,0)(2,4)(1,2)}}}
+
+\skill{From $f'$ to $f$}
+\exfig{The graph shows $f'$ on $[0,8]$, made of line segments. Where does $f$ have a relative maximum? Where are its points of inflection?}{
+x=3:\ f'\ +\text{ to }- & Relative maximum of $f$ \\
+x=7:\ f'\ -\text{ to }+ & Relative minimum of $f$ \\
+x=1,\ x=5 & $f'$ changes from increasing to decreasing, or back: points of inflection}{\gr[xlabel={$x$},ylabel={$f'$},xtick={1,3,5,7},ytick={-2,2}]{-.6}{8.9}{-3.2}{3.2}{\addplot coordinates{(0,0)(1,2)(3,0)(5,-2)(7,0)(8,1)};\dotc{(1,2)(3,0)(5,-2)(7,0)}}}
+\ex{For the same $f$, is $f(3)$ greater than $f(7)$?}{
+\text{yes} & $f'<0$ on $(3,7)$, so $f$ falls all the way from 3 to 7.}
+\ex{For the same $f$, where is $f$ both decreasing and concave up?}{
+5<x<7 & $f'$ is negative and increasing there.}
+
+\skill{From $f''$}
+\exfig{The graph shows $f''$. Where does $f$ have a point of inflection?}{
+x=1 & $f''$ changes from $-$ to $+$. \\
+x=3 & No. $f''$ touches 0 but stays positive.}{\gr[ylabel={$f''$},xtick={1,3},ytick=\empty]{-.6}{4.4}{-3.4}{3.9}{\addplot[domain=-.6:4.4]{(x-1)*(x-3)^2/1.6};\dotc{(1,0)(3,0)}}}
+
+\skill{Exam work}
+\ex{(Exam style) $f'$ is the graph with segments above, and $f(0)=1$. Is $f$ increasing at a faster rate at $x=2$ or at $x=0.5$? Is $f''(2)$ positive?}{
+f'(2)=1,\ f'(0.5)=1 & The heights are equal, so the rates are equal. \\
+f''(2)=-1 & The slope of $f'$ is $\frac{0-2}{3-1}=-1$. Not positive.}
+\say{``$f$ has a relative maximum at $x=3$ because $f'$ changes from positive to negative at $x=3$.'' Never write ``the graph'' or ``it''. Say $f$, $f'$ or $f''$.}
+\world{Heart signals}{anatomical-heart}{A machine draws the voltage of a heartbeat. Its computer looks for the largest slope to find each beat. Which graph does it search?}{It searches the graph of the derivative for its highest point. There the voltage has a point of inflection and rises fastest.}
+\storynote{The words ``concave'' and ``convex'' come from Latin words for ``hollow'' and ``arched''.}{Speed screens, stock charts and weather maps often show a rate instead of an amount. To read them well, ask which one it is.}
+
+\room{9cm}
+\begin{practice}
+\pr{\nofigure Problems 1 to 6 use this graph of $f'$ on $[0,6]$.\\ \gr[ylabel={$f'$},xtick={1,2,4,6},ytick={-3,2}]{-.6}{6.9}{-4}{3.2}{\addplot coordinates{(0,2)(1,2)(2,0)(4,-3)(6,0)};\dotc{(0,2)(1,2)(2,0)(4,-3)(6,0)}}\\ Where is $f$ increasing?}{$0<x<2$}
+\pr{\nofigure Where does $f$ have a relative maximum? Why?}{$x=2$; $f'$ changes from positive to negative}
+\pr{\nofigure Find $f''(5)$.}{$\frac{3}{2}$}
+\pr{\nofigure Where is $f$ concave down?}{$1<x<4$}
+\pr{\nofigure Where does $f$ have a point of inflection?}{$x=4$}
+\pr{\nofigure Which is larger, $f(2)$ or $f(6)$?}{$f(2)$}
+\pr{$f'$ is a line that crosses the $x$-axis at 4 from below to above. What is $f$ at $x=4$?}{a relative minimum}
+\pr{$f'$ is a parabola that opens downward, with zeros at 1 and 5. Where does $f$ have a relative minimum? A point of inflection?}{relative minimum at $x=1$; point of inflection at $x=3$}
+\pr{$f''$ is positive on $(-\infty,2)$ and negative on $(2,\infty)$. Where is $f'$ greatest?}{at $x=2$}
+\pr{$f$ has a horizontal tangent at $x=1$ and does not change direction there. What does the graph of $f'$ do at $x=1$?}{touches the $x$-axis and does not cross it}
+\pr{$f(x)=e^x$. How do the graphs of $f$, $f'$ and $f''$ compare?}{all three are the same graph}
+\pr{$f$ is an even polynomial, such as $x^4-x^2$. What symmetry does $f'$ have?}{odd: symmetric about the origin}
+\pr{$f'(x)=|x|-2$. Where does $f$ have a relative maximum and a relative minimum?}{max at $x=-2$, min at $x=2$}
+\pr{\nofigure The graph of $f'$ has a relative maximum at $x=3$. The graph of $f$ has at $x=3$ \optl{a point of inflection}{a relative minimum}{a relative maximum}{a zero}}{A}
+\pr{\nofigure $f$ is a line with slope $-2$. The graph of $f'$ is \optl{a line with slope $-2$}{the $x$-axis}{the horizontal line $y=-2$}{the vertical line $x=-2$}}{C}
+\pr{The graph shows $f'$.\\ \gr[ylabel={$f'$},xtick={-1,2},ytick=\empty]{-2.9}{3.9}{-2.9}{3.2}{\addplot[domain=-2.9:3.9]{(x+1)*(x-2)/1.6};\dotc{(-1,0)(2,0)}}\\ $f$ is decreasing on \opts{$(-\infty,-1)$}{$(-1,2)$}{$(2,\infty)$}{$\left(-\infty,\dfrac12\right)$}}{B}
+\pr{\nofigure Suppose the graph in the last problem is $f''$. Then $f$ is concave down on \opts{$\left(\dfrac12,\infty\right)$}{$\left(-\infty,\dfrac12\right)$}{$(-\infty,-1)$}{$(-1,2)$}}{D}
+\pr{$f'$ is positive and decreasing on $(0,5)$. Which values are possible for $f(1)$, $f(2)$, $f(3)$? \opts{$8, 6, 2$}{$2, 4, 8$}{$2, 6, 8$}{$2, 6, 10$}}{C}
+\pr{\nofigure Three graphs are $A$, $B$, $C$. $A$ is 0 where $B$ has extrema. $C$ is 0 where $A$ has extrema. Then $f$, $f'$, $f''$ are \optl{first $B$, then $A$, then $C$}{first $C$, then $A$, then $B$}{first $B$, then $C$, then $A$}{first $A$, then $B$, then $C$}}{A}
+\pr{\nofigure $f'(x)>0$ for $x\ne2$ and $f'(2)=0$. At $x=2$, $f$ has \optl{a relative minimum}{a horizontal tangent and no extremum}{a relative maximum}{a cusp}}{B}
+\pr{$g'$ is the graph of $y=\sin x$ on $(0,2\pi)$. $g$ has a relative maximum at \opts{$x=\dfrac{3\pi}{2}$}{$x=\dfrac\pi2$}{no $x$}{$x=\pi$}}{D}
+\end{practice}

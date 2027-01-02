@@ -1,0 +1,95 @@
+\input{exams/biology/bio}
+\topic{6.1}{DNA and Replication}
+
+\begin{definitions}
+\defn{Double helix}{The shape of DNA: two strands twisted around each other.}{}
+\defn{Base pair}{A with T, and G with C, held by hydrogen bonds.}{}
+\defn{Antiparallel}{The two strands run in opposite directions, one $5'\to3'$ and the other $3'\to5'$.}{}
+\defn{Replication}{The copying of DNA.}{}
+\defn{Semiconservative}{Each new DNA has one old strand and one new strand.}{}
+\end{definitions}
+
+\key{A pairs with T. G pairs with C. Each strand is a pattern for the other. New DNA is built only from $5'$ to $3'$.}
+
+\skill{Structure}
+\bfig[.38]{Read this piece of DNA. How many hydrogen bonds hold it?}{
+Sides: sugar and phosphate & The backbone, held by covalent bonds\\
+Rungs: base pairs & Held by hydrogen bonds\\
+A--T has 2. G--C has 3. & Count the dotted lines.\\
+$2+3+2+3=10$ bonds & More G--C makes DNA harder to pull apart.\\
+The strands run opposite ways. & Compare the $5'$ and $3'$ labels.}{\begin{tikzpicture}[scale=.82]
+\draw[line width=3pt,c2](0,0)--(0,3.9);\draw[line width=3pt,c4](3,0)--(3,3.9);
+\foreach \y/\a/\b/\n in {3.4/A/T/2,2.45/G/C/3,1.5/T/A/2,.55/C/G/3}{\draw[thick,fill=c2!20](.05,\y-.2)rectangle(1.15,\y+.2);\draw[thick,fill=c4!20](1.85,\y-.2)rectangle(2.95,\y+.2);\node[font=\scriptsize] at (.6,\y){\a};\node[font=\scriptsize] at (2.4,\y){\b};\ifnum\n=2\foreach \d in {-.08,.08}\draw[densely dotted,thick](1.17,\y+\d)--(1.83,\y+\d);\else\foreach \d in {-.12,0,.12}\draw[densely dotted,thick](1.17,\y+\d)--(1.83,\y+\d);\fi}
+\node[lb] at (0,4.15){$5'$};\node[lb] at (0,-.25){$3'$};\node[lb] at (3,4.15){$3'$};\node[lb] at (3,-.25){$5'$};\end{tikzpicture}}
+\bx{One strand reads $5'$-ATGCCA-$3'$. Write the other strand.}{
+$3'$-TACGGT-$5'$ & Pair each base. The direction is opposite.\\
+From $5'$ to $3'$: $5'$-TGGCAT-$3'$ & The same strand, read the other way}
+\bx{A DNA sample is 30\% A. Find the percent of T, G and C.}{
+$T=A=30\%$ & A pairs with T. This is \emph{Chargaff's rule}.\\
+$G+C=100-60=40\%$ & What is left\\
+$G=C=20\%$ & Split equally.}
+\bx{Which bases are purines, and which are pyrimidines?}{
+Purines: A and G & Two rings\\
+Pyrimidines: C, T and U & One ring. A purine always pairs with a pyrimidine, so the rungs are equally wide.}
+
+\skill{Replication}
+\bfig[.46]{Follow the fork as it opens to the left.}{
+Helicase unzips the strands. & It breaks hydrogen bonds. Topoisomerase eases the twist ahead.\\
+Primase lays a short RNA primer. & DNA polymerase cannot start on its own.\\
+DNA polymerase adds bases at the $3'$ end. & \\
+Leading strand: one long piece, toward the fork & \\
+Lagging strand: short pieces, away from the fork & \emph{Okazaki fragments}. Ligase joins them.}{\begin{tikzpicture}[scale=.86]
+\draw[line width=2.4pt,c2](-.6,.16)--(1,.16)--(2.2,1.35)--(5,1.35);\draw[line width=2.4pt,c4](-.6,-.16)--(1,-.16)--(2.2,-1.35)--(5,-1.35);\foreach \x in {-.4,-.1,...,.9}\draw[side](\x,.12)--(\x,-.12);
+\draw[thick,navy,fill=c3!40](1.2,0)circle(.24);\node[lb](h) at (.35,1.1){helicase};\draw[ld](h)--(1.08,.22);
+\draw[line width=2.4pt,orange,-Stealth](5,1)--(2.05,1);\node[lb] at (3.6,.7){leading strand};\foreach \a/\b in {2.3/3.1,3.35/4.1,4.3/4.95}{\draw[line width=2.4pt,orange,-Stealth](\a,-1)--(\b,-1);\draw[line width=2.4pt,c0](\a,-1)--(\a+.16,-1);}\node[lb] at (3.6,-.62){lagging strand};
+\node[lb,right] at (5,1.35){$3'$};\node[lb,right] at (5,1){$5'$};\node[lb,right] at (5,-1.35){$5'$};\node[lb,right] at (5,-1){$3'$};\node[lb](p) at (2.6,-1.85){RNA primer};\draw[ld](p)--(2.36,-1.1);\end{tikzpicture}}
+\bx{Why must one strand be made in short pieces?}{
+DNA polymerase adds only to a $3'$ end. & \\
+The old strands run opposite ways. & On one side, building goes away from the fork.\\
+It must start again as the fork opens. & So the pieces are short.}
+\bx{Match each enzyme with its work: helicase, primase, DNA polymerase, ligase.}{
+Helicase: opens. Primase: starts. & \\
+DNA polymerase: builds and checks. & It takes out most wrong bases. This is proofreading.\\
+Ligase: joins. & It is the glue.}
+
+\skill{The Meselson--Stahl experiment}
+\bfig[.46]{Bacteria grew with heavy nitrogen (\ce{^{15}N}), then were moved to light nitrogen (\ce{^{14}N}). What do the bands show?}{
+Start: one heavy band & Both strands heavy\\
+After 1 round: one middle band & Each DNA has one old heavy strand and one new light strand.\\
+After 2 rounds: middle and light, half and half & Copying is semiconservative.}{\begin{tikzpicture}[scale=.8]
+\foreach \x/\t in {0/start,1.7/1 round,3.4/2 rounds}{\draw[thick,navy](\x,0)--(\x,2.2)(\x+.9,0)--(\x+.9,2.2)(\x,0)arc(180:360:.45);\node[lb] at (\x+.45,-.75){\t};}
+\draw[line width=4pt,c2](.05,.3)--(.85,.3);\draw[line width=4pt,c2](1.75,.95)--(2.55,.95);\draw[line width=3pt,c2](3.45,.95)--(4.25,.95);\draw[line width=3pt,c2](3.45,1.6)--(4.25,1.6);\node[lb,right] at (4.4,1.6){light};\node[lb,right] at (4.4,.95){middle};\node[lb,right] at (4.4,.3){heavy};\end{tikzpicture}}
+\bx{What share of the DNA would be in the light band after 3 rounds?}{
+1 DNA becomes 8 & $2^3=8$\\
+2 still hold an old strand: middle & The two first strands are never lost.\\
+6 are light: $\frac68=75\%$ & }
+\bx{(Exam style) \emph{E.\ coli} has 4.6 million base pairs in a loop. Two forks start at one place and each copies 1000 pairs a second. How long does it take?}{
+$2\times1000=2000$ pairs a second & Two forks work at once.\\
+$4{,}600{,}000\div2000=2300$ s & About 38 minutes}
+
+\world{Cambridge, England}{dna}{Each human cell holds about 2 meters of DNA. The nucleus is about 6 micrometers wide. How many times longer is the DNA than the nucleus is wide?}{$2\div0.000006\approx333{,}000$ times. The DNA fits because it is wound around histones and coiled again and again.}
+\storynote{In 1952 Rosalind Franklin and her student Raymond Gosling, in London, took a clear X-ray picture of DNA. In 1953 James Watson and Francis Crick used it, with other data, to build the double helix model. Franklin died in 1958. Watson, Crick and Maurice Wilkins won the Nobel Prize in 1962.}{Police and museums identify people from tiny amounts of DNA.}
+
+\begin{practice}
+\pr{Which base pairs with A in DNA?}{T}
+\pr{Which base pairs with G?}{C}
+\pr{How many hydrogen bonds join G and C?}{3}
+\pr{Write the strand that pairs with $5'$-GATTC-$3'$. Start from its $3'$ end.}{$3'$-CTAAG-$5'$}
+\pr{A DNA sample is 22\% G. What percent is A?}{28\%}
+\pr{A DNA sample is 18\% T. What percent is C?}{32\%}
+\pr{Which enzyme unzips the DNA?}{helicase}
+\pr{Which enzyme joins Okazaki fragments?}{ligase}
+\pr{To which end of a strand does DNA polymerase add bases?}{the $3'$ end}
+\pr{What short piece must be laid before DNA polymerase can begin?}{an RNA primer}
+\pr{After 4 rounds of copying, how many DNA molecules come from one?}{16}
+\pr{After 4 rounds, how many of the 16 molecules still hold an original strand?}{2}
+\pr{Which DNA is hardest to pull apart by heat? \opts{30\% G and C}{40\% G and C}{50\% G and C}{70\% G and C}}{D. G--C pairs have 3 hydrogen bonds.}
+\pr{A sample of nucleic acid has 25\% A, 35\% T, 20\% G and 20\% C. It is most likely \opts{single-stranded DNA}{double-stranded DNA}{RNA}{protein}}{A. It has T, but A and T are not equal.}
+\pr{Semiconservative copying means each new DNA has \opts{two old strands}{one old and one new strand}{two new strands}{short old and new pieces on both strands}}{B}
+\pr{A cell has no working ligase. Its new DNA will have \opts{U in place of T}{no leading strand}{no primers}{gaps between Okazaki fragments}}{D}
+\pr{Antiparallel means that the two strands \opts{are both $5'\to3'$ from left to right}{have the same bases}{run in opposite directions}{never touch}}{C}
+\pr{In the Meselson--Stahl test, one middle band after one round ruled out the idea that \opts{bases pair}{copying uses enzymes}{DNA holds nitrogen}{the old double strand stays whole}}{D. That idea predicts a heavy band and a light band.}
+\pr{Which bonds must helicase break? \opts{hydrogen bonds between bases}{ionic bonds}{covalent bonds between sugars and phosphates}{peptide bonds}}{A}
+\pr{Eukaryotic chromosomes are long. They are copied quickly because \opts{they are circles}{copying starts at many places}{they have no lagging strand}{they need no primers}}{B}
+\pr{Proofreading by DNA polymerase \opts{joins fragments}{makes RNA}{lowers the number of mutations}{opens the helix}}{C}
+\end{practice}

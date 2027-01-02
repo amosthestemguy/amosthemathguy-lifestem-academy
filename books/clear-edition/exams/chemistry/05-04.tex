@@ -1,0 +1,80 @@
+\input{exams/chemistry/macros}
+\topic{5.4}{Reaction Mechanisms}
+
+\begin{definitions}
+\defn{Elementary step}{One simple event, usually one collision between two particles.}{}
+\defn{Mechanism}{The list of elementary steps. Added together, they give the overall equation.}{}
+\defn{Intermediate}{A substance made in one step and used in a later step.}{}
+\defn{Rate-determining step}{The slowest step. The whole reaction cannot go faster than this step.}{}
+\defn{Molecularity}{The number of particles that react in one step: 1 (unimolecular) or 2 (bimolecular).}{}
+\end{definitions}
+
+\key{For an \textbf{elementary step only}, the coefficients are the orders: \ce{A + B ->} gives rate $=k[\ce{A}][\ce{B}]$.\\
+The rate law of the slow step must match the rate law from experiment.}
+
+\skill{Add the steps}
+\exw{Step 1: \ce{NO2 + NO2 -> NO3 + NO} (slow). Step 2: \ce{NO3 + CO -> NO2 + CO2} (fast). Find the overall equation and the intermediate.}{
+Cancel \ce{NO3} and one \ce{NO2}. & Write all reactants and all products. Cross out what is on both sides.\\
+\ce{NO2 + CO -> NO + CO2} & The overall equation\\
+Intermediate: \ce{NO3} & Made in step 1, then used in step 2}
+\exw{Step 1: \ce{Cl + O3 -> ClO + O2}. Step 2: \ce{ClO + O -> Cl + O2}. Which is the catalyst and which is the intermediate?}{
+Overall: \ce{O3 + O -> 2O2} & \\
+Catalyst: \ce{Cl} & It is there at the start, is used, and comes back.\\
+Intermediate: \ce{ClO} & It is made first and then used.}
+
+\skill{Write the rate law}
+\exw{Find the rate law for the \ce{NO2} and \ce{CO} mechanism above.}{
+The slow step is \ce{NO2 + NO2 ->}. & It decides the rate.\\
+rate $=k[\ce{NO2}]^2$ & Two \ce{NO2} collide. \ce{CO} is not in the rate law, because it reacts after the slow step.}
+\exw{The rate law from experiment is rate $=k[\ce{H2}][\ce{ICl}]$ for \ce{H2 + 2ICl -> 2HCl + I2}. Which mechanism fits?\par
+(P) one step: \ce{H2 + 2ICl -> 2HCl + I2}\par (Q) \ce{H2 + ICl -> HI + HCl} (slow), then \ce{HI + ICl -> HCl + I2} (fast)}{
+P gives $k[\ce{H2}][\ce{ICl}]^2$. & It does not match. Three particles also rarely meet at once.\\
+Q gives $k[\ce{H2}][\ce{ICl}]$. & It matches.\\
+Q adds up to the overall equation. & A good mechanism passes both tests. It is possible, but not proved.}
+
+\skill{A fast first step}
+\ex{Step 1: \ce{NO + O2 <=> NO3} (fast, both ways). Step 2: \ce{NO3 + NO -> 2NO2} (slow). Find the rate law.}{
+\text{rate}=k_2[\ce{NO3}][\ce{NO}] & From the slow step. But \ce{NO3} is an intermediate, so it must not stay.\\
+k_1[\ce{NO}][\ce{O2}]=k_{-1}[\ce{NO3}] & Step 1 is in balance: forward rate $=$ reverse rate.\\
+{}[\ce{NO3}]=\cf{k_1}{k_{-1}}[\ce{NO}][\ce{O2}] & Solve for the intermediate.\\
+\text{rate}=\cf{k_1k_2}{k_{-1}}[\ce{NO}]^2[\ce{O2}] & Put it in. All the constants together are $k$.}
+
+\skill{Energy profile with steps}
+\exwfig{How many steps are there? Which is slow? Where is the intermediate?}{
+2 steps & Each peak is a transition state.\\
+Step 1 is slow. & It has the larger barrier, measured from the valley or start before it.\\
+The intermediate is in the valley. & Between the two peaks\\
+Overall: exothermic & The products are lower than the reactants.}{\begin{tikzpicture}[font=\scriptsize,scale=.95]\draw[-Stealth] (0,0)--(0,4) node[midway,above,rotate=90]{potential energy};\draw[-Stealth] (0,0)--(5.1,0) node[midway,below]{reaction progress};\draw[very thick,navy] (.2,1.3)--(.6,1.3) .. controls (1.1,1.3) and (1.1,3.4) .. (1.6,3.4) .. controls (2.1,3.4) and (2.05,1.9) .. (2.5,1.9) .. controls (2.9,1.9) and (2.9,2.6) .. (3.25,2.6) .. controls (3.8,2.6) and (3.7,.6) .. (4.3,.6)--(4.9,.6);\node at (1.6,3.65){1};\node at (3.25,2.85){2};\node[orange] at (2.55,1.6){intermediate};\end{tikzpicture}}
+\exw{(Exam style) A student says that \ce{2A + B -> C} must have the rate law $k[\ce{A}]^2[\ce{B}]$. Is this right?}{
+No & Coefficients give orders only for an elementary step. The overall equation may have many steps, so we need an experiment.}
+\exw{(Exam style) The rate law is $k[\ce{(CH3)3CBr}]$ for \ce{(CH3)3CBr + OH- -> (CH3)3COH + Br-}. What does this say about the slow step?}{
+Only \ce{(CH3)3CBr} is in it. & Unimolecular: \ce{(CH3)3CBr -> (CH3)3C+ + Br-}. \\
+\ce{OH-} reacts in a later, fast step. & More \ce{OH-} does not make the reaction faster.}
+
+\world{A kitchen in Senegal}{cooking}{Three people make sandwiches in a line. One cuts bread for 4 sandwiches a minute. One fills 1 a minute. One wraps 6 a minute. How many leave each minute? Which chemistry idea is this?}{1 each minute. The slowest worker sets the speed: the rate-determining step. A faster wrapper does not help.}
+\storynote{In 1974 Mario Molina and Sherwood Rowland showed how Cl atoms from spray cans and refrigerators could destroy ozone again and again. Nations agreed in 1987 to stop using those gases. They won the Nobel Prize in Chemistry in 1995 with Paul Crutzen.}{Chemists who make medicines study mechanisms to speed up the slow step.}
+
+\begin{practice}
+\pr{What is the molecularity of \ce{O3 -> O2 + O}?}{1, unimolecular}
+\pr{Write the rate law of the elementary step \ce{NO + O3 -> NO2 + O2}.}{rate $=k[\ce{NO}][\ce{O3}]$}
+\pr{Step 1: \ce{H2O2 + I- -> H2O + IO-}. Step 2: \ce{H2O2 + IO- -> H2O + O2 + I-}. Write the overall equation.}{\ce{2H2O2 -> 2H2O + O2}}
+\pr{In problem 3, name the catalyst.}{\ce{I-}}
+\pr{In problem 3, name the intermediate.}{\ce{IO-}}
+\pr{In problem 3, step 1 is slow. Write the rate law.}{rate $=k[\ce{H2O2}][\ce{I-}]$}
+\pr{Step 1: \ce{A + A -> A2} (slow). Step 2: \ce{A2 + B -> A2B} (fast). Write the rate law.}{rate $=k[\ce{A}]^2$}
+\pr{Step 1: \ce{Br2 <=> 2Br} (fast). Step 2: \ce{Br + H2 -> HBr + H} (slow). Write the rate law with $[\ce{Br2}]$ and $[\ce{H2}]$.}{rate $=k[\ce{Br2}]^{1/2}[\ce{H2}]$}
+\pr{How many transition states has a mechanism with three steps?}{3}
+\pr{How many intermediates, at least, has the mechanism in problem 9?}{2}
+\pr{The rate law is $k[\ce{A}][\ce{B}]$. Can the slow step be \ce{A + B -> D}?}{yes}
+\pr{Why are steps with three particles rare?}{Three particles seldom meet at the same moment with the right direction and energy.}
+\pr{A substance is made in step 1 and used in step 2. It is \opts{a catalyst}{a transition state}{a reactant}{an intermediate}}{D}
+\pr{A substance is used in step 1 and made again in step 2. It is \opts{a transition state}{a catalyst}{an intermediate}{a product}}{B}
+\pr{The rate-determining step has \opts{the largest barrier}{the most products}{the smallest barrier}{the largest $k$}}{A}
+\pr{A mechanism is acceptable only if the steps add to the overall equation and \optsl{it has no intermediate}{it has one step}{it gives the rate law from experiment}{all steps are fast}}{C}
+\pr{For the elementary step \ce{2NO2 -> N2O4} the rate law is \opts{$k[\ce{NO2}]^2$}{$k[\ce{NO2}]^2[\ce{N2O4}]$}{$k[\ce{NO2}]$}{$k[\ce{N2O4}]$}}{A}
+\pr{A profile has two peaks. The second barrier is higher. Then \opts{step 1 is slow}{step 2 is slow}{both have the same rate}{there is no intermediate}}{B}
+\pr{An intermediate differs from a transition state because an intermediate \optsl{cannot be found}{has no mass}{is a real substance in an energy valley}{is at a peak}}{C}
+\pr{Making the fast step faster \optsl{stops the reaction}{doubles the overall rate}{changes $\Delta H$}{hardly changes the overall rate}}{D}
+\pr{Step 1: \ce{X + Y -> Z} (slow). Step 2: \ce{Z + X -> W} (fast). Which is true? \opts{rate $=k[\ce{X}][\ce{Y}]$}{rate $=k[\ce{W}]$}{rate $=k[\ce{Z}][\ce{X}]$}{rate $=k[\ce{X}]^2[\ce{Y}]$}}{A}
+\pr{Doubling a reactant that is not in the rate law makes the rate \opts{4 times as large}{stay the same}{zero}{double}}{B}
+\end{practice}

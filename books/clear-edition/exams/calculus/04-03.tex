@@ -1,0 +1,79 @@
+\input{exams/calculus/tools}\topic{4.3}{Related Rates: Areas and Volumes}
+
+\begin{definitions}
+\defn{Related rates}{Two or more quantities change with time and are tied by one equation. We know one rate and find another.}{}
+\defn{$\dfrac{dr}{dt}$}{How fast $r$ changes with time. It is negative when $r$ gets smaller.}{}
+\end{definitions}
+
+\key{\textbf{1.} Write an equation that is true at \emph{every} moment. \textbf{2.} Differentiate both sides with respect to $t$. \textbf{3.} Only then put in the numbers for \emph{one} moment. \textbf{4.} Give the units.}
+
+\skill{Circles and squares}
+\exfig{The radius of a circle grows at 3 cm/s. How fast does the area grow when $r=5$ cm?}{
+A=\pi r^2 & An equation true at every moment \\
+\fr{dA}{dt}=2\pi r\fr{dr}{dt} & Differentiate with respect to $t$. $r$ depends on $t$, so use the Chain Rule. \\
+=2\pi(5)(3) & Now put in $r=5$ and $\frac{dr}{dt}=3$. \\
+=30\pi\text{ cm}^2/\text{s} & Area per second}{\begin{tikzpicture}[font=\scriptsize,scale=.75]\filldraw[fill=orange!15,draw=orange,dashed](0,0)circle(2);\filldraw[fill=tint,draw=navy,thick](0,0)circle(1.5);\draw[navy,-Stealth](0,0)--node[above]{$r=5$}(1.5,0);\draw[orange,-Stealth](1.5,0)--(2.1,0);\node[orange,right]at(2,0){3 cm/s};\end{tikzpicture}}
+\ex{The area of a square shrinks at 12 cm$^2$/s. How fast does the side change when the side is 6 cm?}{
+A=s^2 &  \\
+\fr{dA}{dt}=2s\fr{ds}{dt} &  \\
+-12=2(6)\fr{ds}{dt} & Shrinks: the rate is negative. \\
+\fr{ds}{dt}=-1\text{ cm/s} & The side gets shorter by 1 cm each second.}
+\ex{The circumference of a circle grows at 4 in./s. How fast does the area grow when $r=3$ in.?}{
+C=2\pi r,\quad4=2\pi\fr{dr}{dt},\quad\fr{dr}{dt}=\fr2\pi & First find $\frac{dr}{dt}$. \\
+\fr{dA}{dt}=2\pi(3)\cdot\fr2\pi=12\text{ in.}^2/\text{s} & }
+
+\skill{Balls and cubes}
+\ex{Air goes into a ball at 100 cm$^3$/s. How fast does the radius grow when $r=5$ cm?}{
+V=\fr43\pi r^3 &  \\
+\fr{dV}{dt}=4\pi r^2\fr{dr}{dt} &  \\
+100=4\pi(25)\fr{dr}{dt} &  \\
+\fr{dr}{dt}=\fr1\pi\approx0.318\text{ cm/s} & }
+\ex{The edge of a cube grows at 2 cm/s. How fast do the volume and the surface area grow when the edge is 10 cm?}{
+\fr{dV}{dt}=3x^2\fr{dx}{dt}=600\text{ cm}^3/\text{s} & $V=x^3$ \\
+\fr{dS}{dt}=12x\fr{dx}{dt}=240\text{ cm}^2/\text{s} & $S=6x^2$}
+
+\skill{Two things change}
+\ex{A rectangle has length $x$ and width $y$. $x$ grows at 3 cm/s and $y$ shrinks at 2 cm/s. How does the area change when $x=8$, $y=5$?}{
+A=xy & Both change: Product Rule. \\
+\fr{dA}{dt}=\fr{dx}{dt}y+x\fr{dy}{dt} &  \\
+3\cdot5+8(-2)=-1\text{ cm}^2/\text{s} & The area is getting smaller.}
+\exfig{A cylinder has radius 4 ft. Water goes in at 24 ft$^3$/min. How fast does the depth rise?}{
+V=\pi(4)^2h=16\pi h & The radius of the water never changes, so use the number 4. \\
+24=16\pi\fr{dh}{dt} &  \\
+\fr{dh}{dt}=\fr{3}{2\pi}\text{ ft/min} & The same at every depth}{\begin{tikzpicture}[font=\scriptsize,scale=.8]\fill[side!25](-1.2,0)arc(180:360:1.2 and .3)--(1.2,1.4)arc(0:-180:1.2 and .3)--cycle;\fill[side!15](0,1.4)ellipse(1.2 and .3);\draw[navy](0,1.4)ellipse(1.2 and .3);\draw[navy,thick](0,2.6)ellipse(1.2 and .3);\draw[navy,thick](-1.2,0)arc(180:360:1.2 and .3)(-1.2,0)--(-1.2,2.6)(1.2,0)--(1.2,2.6);\draw[orange,Stealth-Stealth](1.45,0)--node[right]{$h$}(1.45,1.4);\draw[-Stealth](0,2.6)--node[above]{4}(1.2,2.6);\end{tikzpicture}}
+
+\skill{Exam work}
+\ex{A gas follows $PV=600$. The volume is 20 and grows at 4 per second. How fast does the pressure change?}{
+\fr{dP}{dt}V+P\fr{dV}{dt}=0 & Product Rule. The derivative of 600 is 0. \\
+20\fr{dP}{dt}+30\cdot4=0 & $P=\frac{600}{20}=30$ \\
+\fr{dP}{dt}=-6 & The pressure falls at 6 units per second.}
+\ex{(Exam style) A ball's volume shrinks at a rate equal to its surface area $S$. Show that the radius shrinks at a constant rate.}{
+\fr{dV}{dt}=-4\pi r^2 & $S=4\pi r^2$, and shrinking gives the minus sign. \\
+4\pi r^2\fr{dr}{dt}=-4\pi r^2 & $\frac{dV}{dt}=4\pi r^2\frac{dr}{dt}$ \\
+\fr{dr}{dt}=-1 & A constant}
+\say{Do not put $r=5$ in the equation before you differentiate. Then the radius would look like a constant, and its rate would be 0.}
+\world{An oil spill}{ship}{Oil spreads in a circle. The radius grows at 0.5 mile per day. How fast does the area grow when the spill is 8 miles wide?}{8 miles wide means $r=4$. $\dfrac{dA}{dt}=2\pi(4)(0.5)=4\pi\approx12.6$ square miles per day.}
+\storynote{Related-rate problems go back at least to 1836. William Ritchie, who taught in London, put them in his calculus textbook so that students could understand calculus through motion.}{Doctors follow the growth of a tumor, and firefighters the growth of a fire, in this way.}
+
+\begin{practice}
+\pr{The radius of a circle grows at 2 in./s. How fast does the area grow when $r=7$ in.?}{$28\pi$ in.$^2$/s}
+\pr{The side of a square grows at 5 cm/s. How fast does the area grow when the side is 8 cm?}{80 cm$^2$/s}
+\pr{The area of a circle grows at $18\pi$ cm$^2$/s. How fast does the radius grow when $r=3$ cm?}{$3$ cm/s}
+\pr{The radius of a ball grows at 0.5 cm/s. How fast does the volume grow when $r=6$ cm?}{$72\pi$ cm$^3$/s}
+\pr{A snowball melts at 8 cm$^3$/min. How fast does its radius change when $r=2$ cm?}{$-\frac{1}{2\pi}$ cm/min}
+\pr{The volume of a cube grows at 54 cm$^3$/s. How fast does the edge grow when the edge is 3 cm?}{$2$ cm/s}
+\pr{A rectangle: $x=10$, $y=4$, $\dfrac{dx}{dt}=-1$, $\dfrac{dy}{dt}=3$. Find $\dfrac{dA}{dt}$.}{$26$}
+\pr{A cylinder has radius 5 m. The depth of water falls at 0.2 m/h. How fast does the volume change?}{$-5\pi$ m$^3$/h}
+\pr{$PV=400$. $P=50$ and falls at 5 per minute. How fast does $V$ change?}{$\frac{4}{5}$}
+\pr{$y=x^3-2x$ and $\dfrac{dx}{dt}=4$. Find $\dfrac{dy}{dt}$ when $x=2$.}{$40$}
+\pr{$x^2+y^2=25$, $\dfrac{dx}{dt}=2$. Find $\dfrac{dy}{dt}$ at $(3,4)$.}{$- \frac{3}{2}$}
+\pr{The surface area of a ball grows at $16\pi$ cm$^2$/s. How fast does the radius grow when $r=2$ cm?}{$1$ cm/s}
+\pr{$A=\pi r^2$ and $\dfrac{dr}{dt}=3$. Then $\dfrac{dA}{dt}$ is \opts{$6\pi r$}{$2\pi r$}{$6\pi$}{$9\pi$}}{A}
+\pr{The side of an equilateral triangle, $A=\frac{\sqrt3}4s^2$, grows at 2 cm/s. When $s=10$ cm the area grows, in cm$^2$/s, at \opts{$20\sqrt3$}{$25\sqrt3$}{$5\sqrt3$}{$10\sqrt3$}}{D}
+\pr{The volume of a ball grows at $36\pi$ cm$^3$/s. When $r=3$ cm, the radius grows at \opts{$3$ cm/s}{$4$ cm/s}{$1$ cm/s}{$\dfrac13$ cm/s}}{C}
+\pr{The edges of a cube shrink at 1 cm/s. When the edge is 4 cm the volume changes at \opts{$-12$ cm$^3$/s}{$-48$ cm$^3$/s}{$48$ cm$^3$/s}{$-16$ cm$^3$/s}}{B}
+\pr{Both sides of a rectangle grow at 2 cm/s. When it is 5 cm by 7 cm, its perimeter grows at \opts{$24$ cm/s}{$4$ cm/s}{$8$ cm/s}{$2$ cm/s}}{C}
+\pr{$V=\frac43\pi r^3$. For which $r$ is $\dfrac{dV}{dt}$ equal to $\dfrac{dr}{dt}$? \opts{$\dfrac{1}{4\pi}$}{$\dfrac{1}{2\sqrt\pi}$}{$2\sqrt\pi$}{$1$}}{B. $4\pi r^2=1$}
+\pr{A circle has $\dfrac{dA}{dt}=\dfrac{dC}{dt}$, where $C$ is the circumference and the circle is growing. Then $r$ is \opts{$\pi$}{$\dfrac12$}{$2$}{$1$}}{D. $2\pi r=2\pi$}
+\pr{$xy=12$ and $\dfrac{dx}{dt}=3$. When $x=2$, $\dfrac{dy}{dt}$ is \opts{$-9$}{$-1$}{$9$}{$-6$}}{A}
+\end{practice}

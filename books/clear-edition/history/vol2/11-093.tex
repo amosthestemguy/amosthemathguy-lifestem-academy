@@ -1,0 +1,25 @@
+\entry{93}{The Inverse of a Matrix}
+\begin{hist}
+When Arthur Cayley wrote his algebra of matrices in 1858, he asked what division could mean. For numbers, dividing by 5 is multiplying by $\frac15$. For matrices, he gave the inverse $A^{-1}$, and he noted that some matrices have none. Those are the ones with determinant 0.
+
+In 1929 Lester Hill turned this into a cipher. Earlier hand ciphers mostly changed one or two letters at a time. Hill's method could mix a whole group of letters together. Here is a small example using his idea.
+
+Number the letters A = 0, B = 1, up to Z = 25. The word HI becomes 7 and 8. Choose the key $A=\begin{bmatrix}2&1\\1&1\end{bmatrix}$. Then
+\[\begin{bmatrix}2&1\\1&1\end{bmatrix}\begin{bmatrix}7\\8\end{bmatrix}=\begin{bmatrix}22\\15\end{bmatrix}.\]
+We send letters 22 and 15, which are W and P. The friend uses the inverse:
+\[\begin{bmatrix}1&-1\\-1&2\end{bmatrix}\begin{bmatrix}22\\15\end{bmatrix}=\begin{bmatrix}7\\8\end{bmatrix}.\]
+That is HI again. When an answer is bigger than 25 or negative, add or subtract 26 until it fits.
+
+Hill's cipher is not safe by itself today. A spy who has some matched plain and secret text can find the key by solving linear equations. But mixing blocks of letters with a matrix is still one step inside modern codes.
+\end{hist}
+\begin{people}
+\item[Lester S. Hill (about 1890--1961), United States] Mathematics teacher at Hunter College who brought matrices to secret writing.
+\item[Arthur Cayley (1821--1895), England] He described the inverse of a matrix in his 1858 memoir.
+\end{people}
+\begin{used}
+\item Secure web pages use the Advanced Encryption Standard. One of its steps multiplies a block of data by a fixed $4\times4$ matrix, and decoding uses the inverse matrix.
+\item Graphics: the matrix $\begin{bmatrix}2&0\\0&2\end{bmatrix}$ doubles a picture. Its inverse $\begin{bmatrix}0.5&0\\0&0.5\end{bmatrix}$ brings it back.
+\item A robot arm's computer uses inverse matrices to work backward from where the hand should be to how the joints should move.
+\end{used}
+\trythis{Write a four-letter word as two pairs of numbers. Scramble each pair with the key above and send it to a partner. Can your partner use the inverse to read your word?}
+\sources{L. S. Hill, ``Cryptography in an Algebraic Alphabet,'' \emph{American Mathematical Monthly} 36 (1929); C. Christensen, \emph{Hill Cipher} (Northern Kentucky University), \url{https://websites.nku.edu/~christensen/section\%2020\%20hill\%20cipher.pdf}; MacTutor, \emph{Matrices and determinants}, \url{https://mathshistory.st-andrews.ac.uk/HistTopics/Matrices_and_determinants/}.}

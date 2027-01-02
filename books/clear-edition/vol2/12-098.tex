@@ -1,0 +1,92 @@
+\topic{98}{Arithmetic Sequences}
+
+\begin{definitions}
+\defn{Arithmetic sequence}{``A sequence with a constant difference between any two successive terms.''}{Archimedes Standards}
+\defn{Common difference}{The number added each time. We write $d$. Subtract any term from the next term: $d=a_2-a_1$.}{}
+\end{definitions}
+
+\key{$a_n=a_1+(n-1)d$. \; Start at $a_1$ and add $d$ a total of $n-1$ times.}
+
+\begin{center}\begin{tikzpicture}[x=.62cm,y=.62cm,font=\small]
+\foreach \v/\n in {3/1,7/2,11/3,15/4,19/5}{\node[navy] (t\n) at (\v,0) {\v};\node[side,font=\scriptsize] at (\v,-.75) {$a_\n$};}
+\foreach \a/\b in {1/2,2/3,3/4,4/5}{\draw[orange,thick,-Stealth] (t\a.north) to[bend left=40] node[above,font=\scriptsize]{$+4$} (t\b.north);}
+\node[side,font=\small,anchor=west] at (20.4,0) {5 terms, 4 jumps: \; $19=3+4(4)$};
+\end{tikzpicture}\end{center}
+
+\skill{Common difference}
+\ex{Is $4, 9, 14, 19, \ldots$ arithmetic? If so, find $d$.}{
+9-4=5 & Subtract each term from the next.\\
+14-9=5,\quad 19-14=5 & The difference is always 5.\\
+\text{yes},\ d=5 & Same difference: arithmetic}
+\ex{Is $20, 16, 12, 8, \ldots$ arithmetic? If so, find $d$.}{
+16-20=-4,\quad 12-16=-4,\quad 8-12=-4 & Next term minus the term before.\\
+\text{yes},\ d=-4 & The terms go down, so $d$ is negative.}
+\ex{Is $1, 4, 9, 16, \ldots$ arithmetic?}{
+4-1=3,\quad 9-4=5\;\longrightarrow\;\text{no} & The differences are not equal.}
+\ex{Is $1.5,\, 2,\, 2.5,\, 3, \ldots$ arithmetic? If so, find $d$.}{
+2-1.5=0.5,\quad 2.5-2=0.5,\quad 3-2.5=0.5 & Decimals work the same way.\\
+\text{yes},\ d=0.5 & Same difference every time.}
+
+\skill{Finding a term}
+\ex{Find $a_{20}$ for $4, 9, 14, 19, \ldots$}{
+a_1=4,\quad d=5,\quad n=20 & List what we know.\\
+a_{20}=4+(20-1)(5) & Use $a_n=a_1+(n-1)d$.\\
+a_{20}=4+95=99 & $19\cdot5=95$}
+\ex{An arithmetic sequence has $a_1=7$ and $d=-3$. Find $a_{20}$.}{
+a_{20}=7+19(-3)=7-57=-50 & $n-1=19$}
+\ex{An arithmetic sequence has $a_1=2$ and $d=\dfrac12$. Find $a_{15}$.}{
+a_{15}=2+14\left(\frac12\right)=2+7=9 & $n-1=14$}
+\ex{For $a_1=6$ and $d=4$, a student writes $a_{10}=6+10(4)=46$. What is wrong?}{
+a_{10}=6+9(4)=42 & From $a_1$ to $a_{10}$ there are 9 jumps, not 10.}
+\ex{Row 1 of a theater has 20 seats. Each row has 3 more seats than the row before. How many seats are in row 12?}{
+a_1=20,\quad d=3,\quad n=12 & List what we know.\\
+a_{12}=20+11(3)=53\text{ seats} & 11 jumps from row 1 to row 12.}
+
+\skill{Writing the rule}
+\ex{Write a rule for $a_n$: \; $5, 12, 19, 26, \ldots$}{
+a_n=5+(n-1)(7) & $a_1=5$, $d=7$\\
+a_n=5+7n-7=7n-2 & Distribute. Combine like terms.}
+\ex{Is 96 a term of $5, 12, 19, 26, \ldots$? Which one?}{
+7n-2=96 & Use the rule. Set it equal to 96.\\
+7n=98,\quad n=14 & Yes. It is the 14th term.}
+\ex{Is 100 a term of $5, 12, 19, 26, \ldots$?}{
+7n-2=100,\quad n=\frac{102}{7}\;\longrightarrow\;\text{no} & $n$ must be a whole number.}
+\ex{In an arithmetic sequence $a_4=17$ and $a_{10}=41$. Find $d$, $a_1$ and the rule.}{
+d=\frac{41-17}{10-4}=\frac{24}{6}=4 & 6 jumps from $a_4$ to $a_{10}$.\\
+a_1=17-3(4)=5 & Go back 3 jumps from $a_4$.\\
+a_n=5+(n-1)(4)=4n+1 & Check: $4(10)+1=41$}
+
+\skill{Adding the terms}
+\key{$S_n=\dfrac{n(a_1+a_n)}{2}$. \; Euler's rule: ``Multiply the sum of the first and the last term by the number of terms, and half the product will be the sum of the whole progression.'' {\footnotesize\color{side}(Euler, \emph{Elements of Algebra}, Part I, Art.~417)}}
+\ex{Find $1+2+3+\cdots+10$.}{
+S_{10}=\frac{10(1+10)}{2} & 10 terms. First 1, last 10.\\[8pt]
+S_{10}=\frac{110}{2}=55 & Multiply, then divide by 2.}
+\ex{Find the sum of the first 30 terms of $5, 9, 13, \ldots$}{
+a_{30}=5+29(4)=121 & First find the last term.\\
+S_{30}=\frac{30(5+121)}{2}=1{,}890 & $15\cdot126=1{,}890$}
+\ex{Find the sum of the first 12 terms of $40, 37, 34, \ldots$}{
+a_{12}=40+11(-3)=7 & $d=-3$\\
+S_{12}=\frac{12(40+7)}{2}=282 & $6\cdot47=282$}
+\ex{Row 1 of a theater has 20 seats. Each row has 3 more than the row before. How many seats are in all 12 rows?}{
+a_{12}=20+11(3)=53 & The last row.\\
+S_{12}=\frac{12(20+53)}{2}=438\text{ seats} & $6\cdot73=438$}
+
+\story{vol2/12-098}{Volume 2, entry 98}
+\begin{practice}
+\pr{Find $d$: \; $6, 13, 20, 27, \ldots$}{7}
+\pr{Is $3, 6, 12, 24, \ldots$ arithmetic?}{no}
+\pr{$a_n=5n-2$. Find $d$.}{5}
+\pr{$a_1=2$, $d=3$. Find $a_{10}$.}{29}
+\pr{$a_1=20$, $d=-4$. Find $a_6$.}{0}
+\pr{Find $a_{25}$ for $100, 93, 86, \ldots$}{$-68$}
+\pr{Find $a_{21}$ for $1, \dfrac32, 2, \dfrac52, \ldots$}{11}
+\pr{Write a rule for $a_n$: \; $8, 11, 14, 17, \ldots$}{$a_n=3n+5$}
+\pr{Write a rule for $a_n$: \; $30, 24, 18, 12, \ldots$}{$a_n=36-6n$}
+\pr{Which term of $3, 7, 11, \ldots$ is 83?}{the 21st}
+\pr{Is 150 a term of $4, 13, 22, \ldots$?}{no}
+\pr{$a_5=19$ and $a_{12}=47$. Find $d$, $a_1$ and $a_{20}$.}{$d=4$, $a_1=3$, $a_{20}=79$}
+\pr{$a_5=3$ and $a_{12}=-18$. Find $d$, $a_1$ and the rule.}{$d=-3$, $a_1=15$, $a_n=18-3n$}
+\pr{Find $1+2+3+\cdots+100$.}{5,050}
+\pr{Find the sum of the first 20 terms of $4, 10, 16, \ldots$}{1,220}
+\pr{Find the sum of the first 15 terms of $50, 46, 42, \ldots$}{330}
+\end{practice}

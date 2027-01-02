@@ -1,0 +1,78 @@
+\input{exams/chemistry/macros}
+\topic{3.9}{Separating Mixtures and Chromatography}
+
+\begin{definitions}
+\defn{Filtration}{Separates a solid that did not dissolve from a liquid.}{}
+\defn{Distillation}{Separates liquids by boiling point. The liquid with weaker forces boils first. Its vapor is cooled and collected.}{}
+\defn{Chromatography}{Separates substances by how strongly they hold to a moving phase and to a phase that stays still.}{}
+\defn{Stationary phase}{The part that stays still, such as paper.}{}
+\defn{Mobile phase}{The solvent that moves and carries the substances.}{}
+\defn{Retention factor ($R_f$)}{Distance moved by the spot divided by distance moved by the solvent.}{}
+\end{definitions}
+
+\key{$R_f=\dfrac{\text{distance of the spot}}{\text{distance of the solvent front}}$, measured from the starting line. It is between 0 and 1.\\
+A substance that is like the solvent travels far. A substance that is like the paper stays behind.}
+
+\skill{Choose a method}
+\exw{How do you separate sand from salt water? Salt from salt water? Alcohol from water?}{
+Sand: filtration & Sand did not dissolve. The filter paper holds it.\\
+Salt: evaporation or distillation & Salt is dissolved, so it passes through a filter. Boil away the water.\\
+Alcohol: distillation & Boiling points 78 and 100 degrees Celsius. Alcohol comes off first.}
+\exwfig{Name the parts of this distillation. Why does water flow around the tube?}{
+Flask with the mixture, heated & The liquid with the lower boiling point turns to vapor first.\\
+Thermometer & It shows which liquid is boiling.\\
+Condenser & Cold water outside the tube cools the vapor back to liquid.\\
+Receiving flask & It collects the pure liquid, the \emph{distillate}.}{\begin{tikzpicture}[font=\scriptsize,scale=.82]\fill[navy!15] (0,.35) circle(.6);\fill[white] (-.7,.45) rectangle (.7,1);\draw[navy,thick] (.18,.92) arc(73:-253:.6)--(-.18,2.1)--(.18,2.1)--(.18,1.85)--(2.9,.85) (.18,.92)--(.18,1.6)--(2.8,.63);\draw[orange,thick] (0,2.5)--(0,1.7);\draw[navy] (.8,1.85)--(2.4,1.25)--(2.25,.6)--(.62,1.2)--cycle;\draw[-Stealth,side] (2.1,.25)--(2.15,.62);\draw[-Stealth,side] (.95,1.78)--(1.05,2.2);\fill[navy!15] (3,-.35) circle(.35);\draw[navy,thick] (2.88,.6)--(2.88,0) arc(110:430:.37)--(3.13,.6);\draw[orange,very thick] (-.15,-.65)--(0,-.35)--(.15,-.65);\node at (0,-.85){heat};\node at (1.9,2.05){condenser};\node at (0,2.7){thermometer};\node[side] at (2.1,.05){cold water in};\node at (3,-.95){distillate};\end{tikzpicture}}
+
+\skill{Paper and thin-layer chromatography}
+\exwfig{Find the $R_f$ of spots A and B.}{
+Solvent front: 8.0 cm & Measure from the pencil line where the spots started.\\
+A: $\dfrac{6.4}{8.0}=0.80$ & Distance of the spot over distance of the solvent. Centimeters cancel.\\
+B: $\dfrac{2.0}{8.0}=0.25$ & }{\begin{tikzpicture}[font=\scriptsize,y=.42cm]\draw[navy,thick,fill=white] (0,-1) rectangle (1.7,9);\draw[side] (0,0)--(1.7,0) node[right]{start};\draw[side,dashed] (0,8)--(1.7,8) node[right]{solvent front};\fill[orange] (.5,6.4) circle(.12);\fill[navy] (1.15,2) circle(.12);\node[above=2pt] at (.5,6.4){A};\node[above=2pt] at (1.15,2){B};\draw[<->] (-.35,0)--(-.35,8) node[midway,left]{8.0 cm};\draw[<->] (2.6,0)--(2.6,6.4) node[midway,right]{6.4};\end{tikzpicture}}
+\exw{Paper is polar. The solvent is nonpolar. Spot A moved farther than spot B. Which substance is more polar?}{
+B & It is held by the polar paper, so it stays behind.\\
+A is less polar. & It is more like the nonpolar solvent, so it travels with it.}
+\exw{The same two substances are run again with a polar solvent. What changes?}{
+B now moves farther. & A polar substance is attracted to a polar solvent. $R_f$ depends on both phases.}
+\exwfig{Ink X is run beside three pure dyes. Which dyes are in X?}{
+X has two spots. & At least two substances\\
+They are level with dyes 1 and 3. & The same $R_f$ on the same paper means that it may be the same dye.\\
+X contains dyes 1 and 3. & Dye 2 has no match.}{\begin{tikzpicture}[font=\scriptsize,y=.36cm]\draw[navy,thick,fill=white] (0,-1.6) rectangle (3.4,8.5);\draw[side] (0,0)--(3.4,0);\draw[side,dashed] (0,8)--(3.4,8);\foreach \x/\n in {.5/X,1.3/1,2.1/2,2.9/3} \node at (\x,-.8){\n};\foreach \x/\y in {.5/6,.5/2.5,1.3/2.5,2.1/4.3,2.9/6} \fill[orange] (\x,\y) circle(.11);\end{tikzpicture}}
+
+\skill{Column chromatography}
+\exwfig{A mixture goes into a column of polar silica. A nonpolar solvent is poured through. Which substance comes out first?}{
+The less polar one & It holds to the solvent more than to the silica.\\
+The more polar one stays longer. & Silica attracts it. Later a more polar solvent washes it out.}{\begin{tikzpicture}[font=\scriptsize]\fill[tint] (0,0) rectangle (.7,2.6);\fill[orange!60] (0,1.7) rectangle (.7,1.95);\fill[navy!60] (0,.6) rectangle (.7,.85);\draw[navy,thick] (0,3)--(0,0)--(.25,-.25)--(.25,-.6) (.7,3)--(.7,0)--(.45,-.25)--(.45,-.6);\node[right] at (.8,1.82){more polar};\node[right] at (.8,.72){less polar};\draw[-Stealth] (.35,-.65)--(.35,-.95);\end{tikzpicture}}
+\exw{(Exam style) A student draws the starting line with a pen and puts the paper in solvent that covers the line. Name two mistakes.}{
+The pen ink will run too. & Use pencil. Graphite does not dissolve.\\
+The spots will wash off into the solvent. & The line must be above the solvent.}
+\exw{(Exam style) Pentane (36 degrees Celsius) and octane (126) are distilled. Which comes off first? Explain.}{
+Pentane & Smaller molecules have weaker dispersion forces, so a higher vapor pressure and a lower boiling point.}
+
+\world{Oil refineries in Nigeria}{factory}{Crude oil is separated in a tall tower that is hot at the bottom and cooler at the top. Where does gasoline (small molecules) leave, and where does the thick material for roads leave?}{Gasoline has a low boiling point, so its vapor rises and leaves near the top. Large molecules have strong dispersion forces and high boiling points, so they leave at the bottom.}
+\storynote{In 1903 the botanist Mikhail Tsvet separated the green and yellow colors of leaves on a column of powder. He named the method chromatography, from Greek words for color and writing.}{Laboratories use it to test athletes, food and river water, and to make medicines pure.}
+
+\begin{practice}
+\pr{Which method separates iron filings from sand?}{a magnet}
+\pr{Which method separates chalk powder from water?}{filtration}
+\pr{Which method gives pure water from sea water?}{distillation}
+\pr{A spot moves 3.0 cm. The solvent moves 12.0 cm. Find $R_f$.}{0.25}
+\pr{A dye has $R_f=0.60$. The solvent moves 9.0 cm. How far does the dye move?}{5.4 cm}
+\pr{A dye moves 4.2 cm and has $R_f=0.70$. How far did the solvent move?}{6.0 cm}
+\pr{Can $R_f$ be 1.3? Why?}{No. A spot cannot move farther than the solvent.}
+\pr{Two spots have $R_f$ 0.31 and 0.33 and overlap. What can a student change to separate them?}{Use another solvent, or a longer paper.}
+\pr{On polar paper with a nonpolar solvent, spots have $R_f$ 0.15, 0.50 and 0.85. Which is the most polar?}{the one with 0.15}
+\pr{In a distillation of methanol (65 degrees Celsius) and water, what is the temperature while methanol comes over?}{about 65 degrees Celsius}
+\pr{Why does filtration not remove salt from salt water?}{The ions are far smaller than the holes in the paper.}
+\pr{Why must the chromatography jar have a lid?}{The solvent would evaporate and the front would not rise evenly.}
+\pr{Distillation separates liquids because they differ in \opts{density only}{boiling point}{electric charge}{color}}{B}
+\pr{In paper chromatography the mobile phase is \opts{the pencil line}{the spot}{the solvent}{the paper}}{C}
+\pr{A substance has $R_f$ near 0 on polar paper with hexane. It is \opts{nonpolar}{an element}{a gas}{polar}}{D: it stays on the polar paper}
+\pr{Which change makes a very polar dye move farther on paper? \opts{a more polar solvent}{a less polar solvent}{a thicker pencil line}{a smaller drop}}{A}
+\pr{One spot of ink gives four spots after it is run. The ink is \optsl{one pure compound}{a mixture of at least 4 substances}{an element}{exactly 4 elements}}{B}
+\pr{A liquid mixture boils between 60 and 85 degrees Celsius, not at one temperature. This shows that it is \opts{a gas}{a pure compound}{a mixture}{a pure element}}{C}
+\pr{Which mixture is easiest to separate by simple distillation? \optsl{liquids that boil at 56 and 118 degrees}{liquids that boil at 99 and 100 degrees}{liquids that boil at 78 and 82 degrees}{liquids that boil at 64 and 65 degrees}}{A}
+\pr{In a column of polar silica with a nonpolar solvent, which leaves first? \opts{\ce{C6H5OH}}{\ce{CH3COOH}}{\ce{C6H13OH}}{\ce{C10H22}}}{D: the only nonpolar one}
+\pr{During distillation the condenser changes \opts{liquid to solid}{a mixture to an element}{gas to liquid}{liquid to gas}}{C}
+\pr{Which force best explains why a sugar stays near the start on paper? \optsl{hydrogen bonds between sugar and paper}{dispersion between sugar and hexane}{gravity}{ionic bonds in sugar}}{A: paper is cellulose, with many O--H groups}
+\end{practice}

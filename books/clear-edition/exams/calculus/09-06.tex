@@ -1,0 +1,68 @@
+\input{exams/calculus/tools}\topic{9.6}{Slopes and Rates on Polar Curves}
+
+\begin{definitions}
+\defn{A polar curve with a parameter}{$x=f(\theta)\cos\theta$ and $y=f(\theta)\sin\theta$ for $r=f(\theta)$}{}
+\defn{Slope}{$\dydx=\dfrac{dy/d\theta}{dx/d\theta}$. This is \textbf{not} the same as $\dfrac{dr}{d\theta}$.}{}
+\end{definitions}
+
+\key{$\dfrac{dr}{d\theta}$ tells how the \textbf{distance from the pole} changes. $\dydx$ is the slope of the tangent line.}
+
+\skill{Rate of the distance}
+\ex{$r=2+\cos2\theta$. Find $r$ and $\dfrac{dr}{d\theta}$ at $\theta=\frac\pi4$. What do they mean?\tall}{
+r=2+\cos\fr\pi2=2 & The point is 2 units from the pole. \\
+\fr{dr}{d\theta}=-2\sin2\theta=-2 & $r>0$ and falling: the curve comes closer to the pole.}
+\ex{$r=1-2\sin\theta$. Does the curve move toward or away from the pole at $\theta=\frac\pi3$?}{
+r=1-\sqrt3<0 & Here $r$ is negative. \\
+\fr{dr}{d\theta}=-2\cos\fr\pi3=-1<0 & $r$ gets more negative, \\
+\text{away} & so the distance $|r|$ grows.}
+
+\skill{Slope of the tangent}
+\exfig{$r=1+\sin\theta$. Find the slope at $\theta=0$.}{
+x=(1+\sin\theta)\cos\theta & Write $x$ and $y$ first. \\
+y=(1+\sin\theta)\sin\theta &  \\
+x'=\cos^2\theta-(1+\sin\theta)\sin\theta & Product Rule. At 0: $x'=1$ \\
+y'=\cos\theta(1+2\sin\theta) & At 0: $y'=1$ \\
+\Dydx=\fr11=1 & }{\gr[axis equal image,xtick={-1,1},ytick={1,2}]{-1.8}{2.1}{-.9}{2.5}{\pol{0:6.2832}{1+sin(\x)}\addplot[orange,domain=.2:2]{x-1};\dotc{(1,0)}}}
+\ex{Where in $[0,2\pi)$ has $r=1+\sin\theta$ horizontal tangents, away from the pole?}{
+y'=\cos\theta(1+2\sin\theta)=0 & From Example 3 \\
+\theta=\fr\pi2,\ \fr{7\pi}6,\ \fr{11\pi}6 & At $\frac{3\pi}2$ the curve is at the pole, and $x'=0$ too.}
+\ex{$r=3\cos\theta$. Find the slope at $\theta=\frac\pi3$.}{
+x=3\cos^2\theta,\ x'=-3\sin2\theta &  \\
+y=3\cos\theta\sin\theta=\fr32\sin2\theta,\ y'=3\cos2\theta &  \\
+\Dydx=\fr{3\cdot(-\frac12)}{-3\cdot\frac{\sqrt3}2}=\fr1{\sqrt3} & }
+
+\skill{With a calculator}
+\ex{\calc $r=2+\sin3\theta$. For which $\theta$ in $\left[0,\frac\pi2\right]$ is $x=1$?}{
+(2+\sin3\theta)\cos\theta=1 & Write $x=r\cos\theta$ and solve. \\
+\theta\approx1.047 & Exactly $\frac\pi3$: $\sin\pi=0$ and $\cos\frac\pi3=\frac12$}
+\ex{(Exam style) \calc A particle moves on $r=2+\sin3\theta$ with $\dfrac{d\theta}{dt}=2$. Find $\dfrac{dx}{dt}$ at $\theta=\frac\pi6$.\tall}{
+\fr{dx}{dt}=\fr{dx}{d\theta}\cdot\fr{d\theta}{dt} & Chain Rule \\
+\fr{dx}{d\theta}=3\cos\fr\pi2\cos\fr\pi6-3\sin\fr\pi6=-\fr32 &  \\
+\fr{dx}{dt}=-3 & }
+\say{``Since $r\left(\frac\pi4\right)=2>0$ and $\frac{dr}{d\theta}=-2<0$, the curve gets closer to the pole.'' You need both signs.}
+\world{A garden sprinkler}{water-wave}{The water of a turning sprinkler reaches $r=5+\cos4\theta$ meters. Where is $r$ least, and how small is it?}{$\dfrac{dr}{d\theta}=-4\sin4\theta=0$. Least where $\cos4\theta=-1$, for example $\theta=\frac\pi4$: $r=4$ m.}
+\storynote{Jakob Bernoulli of Basel studied the spiral $r=e^{a\theta}$. It meets every line from the pole at the same angle. He asked for it on his gravestone.}{Engineers use such curves for the shape of moving machine parts.}
+
+\begin{practice}
+\pr{$r=3+2\cos\theta$. Find $\dfrac{dr}{d\theta}$\tall{} at $\theta=\frac\pi6$.}{$-1$}
+\pr{$r=\sin2\theta$. Find $\dfrac{dr}{d\theta}$\tall{} at $\theta=\frac\pi6$.}{$1$}
+\pr{$r=\theta+\cos\theta$. Is the curve moving toward or away from the pole at $\theta=\pi$?}{away from it}
+\pr{$r=1+2\cos\theta$. Is the curve moving toward or away from the pole at $\theta=\frac\pi2$?}{toward it}
+\pr{$r=1+\cos\theta$. Find the slope at $\theta=\frac\pi2$.}{$1$}
+\pr{$r=2\sin\theta$. Find the slope at $\theta=\frac\pi6$.}{$\sqrt{3}$}
+\pr{$r=\theta$. Find the slope at $\theta=\pi$.}{$\pi$}
+\pr{$r=2-\sin\theta$. Find the slope at $\theta=0$.}{$-2$}
+\pr{$r=\cos2\theta$. Find the slope at $\theta=\frac\pi4$.}{$1$}
+\pr{$r=4\cos\theta$. For which $\theta$ in $[0,\pi)$ is the tangent horizontal?}{$\frac\pi4,\ \frac{3\pi}{4}$}
+\pr{\calc $r=3+\cos2\theta$. For which $\theta$ in $\left[0,\frac\pi2\right]$ is $y=2$?}{$0.666$}
+\pr{\calc $r=\theta+\sin\theta$. For which $\theta$ in $\left[0,\frac\pi2\right]$ is the curve farthest from the $y$-axis?}{$0.823$}
+\pr{$r=2+\sin\theta$ and $\dfrac{d\theta}{dt}=3$\tall{}. Find $\dfrac{dy}{dt}$ at $\theta=\frac\pi6$.}{$\frac{9 \sqrt{3}}{2}$}
+\pr{\nofigure $r=f(\theta)$, $f(2)=3$, $f\,'(2)=-1$. Near $\theta=2$ the curve \optl{moves away from the pole}{passes through the pole}{has slope $-1$}{gets closer to the pole}}{D}
+\pr{For $r=f(\theta)$, $\dfrac{dx}{d\theta}$\tall{} is \opts{$f'(\theta)\cos\theta+f(\theta)\sin\theta$}{$f'(\theta)\sin\theta+f(\theta)\cos\theta$}{$f'(\theta)\cos\theta-f(\theta)\sin\theta$}{$-f'(\theta)\sin\theta$}}{C}
+\pr{The slope of $r=5$ at $\theta=\frac\pi4$ is \opts{$0$}{$-1$}{$5$}{$1$}}{B}
+\pr{$r=6\sin\theta$. The tangent is horizontal at $\theta=$ \opts{$\dfrac\pi2$}{$\dfrac\pi6$}{$\dfrac\pi3$}{$\dfrac\pi4$}}{A}
+\pr{$r=1+\cos\theta$. The distance from the pole falls fastest at $\theta=$ \opts{$\pi$}{$\dfrac{3\pi}{2}$}{$0$}{$\dfrac\pi2$}}{D}
+\pr{On $r=2+\cos\theta$ the greatest $x$ is \opts{$2$}{$3$}{$1$}{$4$}}{B}
+\pr{$r=\theta^2$. At $\theta=\pi$ the slope is \opts{$\pi^2$}{$2\pi$}{$\dfrac\pi2$}{$\dfrac2\pi$}}{C}
+\pr{\nofigure $r<0$ and $\dfrac{dr}{d\theta}>0$\tall{}. The curve \optl{gets closer to the pole}{moves away from the pole}{has a horizontal tangent}{is at the pole}}{A}
+\end{practice}

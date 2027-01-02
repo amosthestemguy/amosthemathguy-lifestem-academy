@@ -1,0 +1,115 @@
+\topic{100}{Perform Reflections}
+
+\begin{definitions}
+\defn{Reflection}{A transformation that flips a figure over a line. Each point and its image are the same distance from the line, on opposite sides.}{}
+\defn{Line of reflection}{The mirror line. It is the perpendicular bisector of the segment from each point to its image.}{}
+\end{definitions}
+
+\key{A reflection is an isometry: lengths and angles stay the same. Learn these four rules.}
+
+\begin{center}\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{10pt}
+\begin{tabular}{|c|l|l|}\hline
+\rowcolor{tint}\textbf{Reflect in}&\textbf{Rule}&\textbf{What to do}\\\hline
+$x$-axis&$(x,y)\to(x,-y)$&Change the sign of $y$.\\\hline
+$y$-axis&$(x,y)\to(-x,y)$&Change the sign of $x$.\\\hline
+$y=x$&$(x,y)\to(y,x)$&Switch the numbers.\\\hline
+$y=-x$&$(x,y)\to(-y,-x)$&Switch, then change both signs.\\\hline
+\end{tabular}\end{center}
+
+\Needspace{6.3cm}\skill{Reflect in the axes and in $y=\pm x$}
+\exfig{Reflect $P(5,2)$ in the $x$-axis.}{
+(x,y)\to(x,-y) & Rule for the $x$-axis.\\
+(5,2)\to(5,-2) & Keep $x$. Change the sign of $y$.\\
+P'(5,-2) & 2 above becomes 2 below.}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.575cm,y=0.575cm,xmin=-1,xmax=7,ymin=-4,ymax=4,xtick distance=1,ytick distance=1,tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[orange,very thick](-1,0)--(7,0);
+\draw[side,dashed](5,2)--(5,-2);
+\fill[navy](5,2) circle[radius=1.7pt];\node[font=\scriptsize,text=navy,inner sep=2.5pt,anchor=270] at (5,2) {$P(5,2)$};
+\fill[orange](5,-2) circle[radius=1.7pt];\node[font=\scriptsize,text=orange,inner sep=2.5pt,anchor=90] at (5,-2) {$P'(5,-2)$};
+\end{axis}\end{tikzpicture}}
+\ex{Reflect $(5,2)$ in the $y$-axis.}{
+(5,2)\to(-5,2) & Change the sign of $x$.}
+\exfig{Reflect $P(3,7)$ in the line $y=x$.}{
+(x,y)\to(y,x) & Rule for $y=x$.\\
+(3,7)\to(7,3) & Switch the numbers.}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.5cm,y=0.5cm,xmin=-1,xmax=9,ymin=-1,ymax=9,xtick distance=2,ytick distance=2,minor tick num=1,minor grid style={rulec!60},tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[orange,very thick](-1,-1)--(8.6,8.6) node[anchor=west,font=\scriptsize]{$y=x$};
+\draw[side,dashed](3,7)--(7,3);
+\fill[navy](3,7) circle[radius=1.7pt];\node[font=\scriptsize,text=navy,inner sep=2.5pt,anchor=340] at (3,7) {$(3,7)$};
+\fill[orange](7,3) circle[radius=1.7pt];\node[font=\scriptsize,text=orange,inner sep=2.5pt,anchor=120] at (7,3) {$(7,3)$};
+\end{axis}\end{tikzpicture}}
+\ex{Reflect $(2,6)$ in the line $y=-x$.}{
+(2,6)\to(-6,-2) & Switch, then change both signs.}
+\ex{A student reflects $(2,5)$ in the line $y=-x$ and gets $(-2,-5)$. What is wrong?}{
+(2,5)\to(-5,-2) & The student changed the signs but did not switch.}
+\ex{Reflect $(3,-5)$ in the $x$-axis, the $y$-axis, and the line $y=x$.}{
+x\text{-axis: }(3,5) & Change the sign of $y$.\\
+y\text{-axis: }(-3,-5) & Change the sign of $x$.\\
+y=x\text{: }(-5,3) & Switch.}
+\exfig{Reflect $A(1,3)$, $B(4,3)$, $C(4,7)$ in the $y$-axis.}{
+A(1,3)\to A'(-1,3) & Change each sign of $x$.\\
+B(4,3)\to B'(-4,3)\\
+C(4,7)\to C'(-4,7) & Same $y$ each time.}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.417cm,y=0.417cm,xmin=-6,xmax=6,ymin=-1,ymax=8,xtick distance=2,ytick distance=2,minor tick num=1,minor grid style={rulec!60},tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[orange,very thick](0,-1)--(0,8);
+\draw[thick,navy,fill=navy,fill opacity=.13](1,3)--(4,3)--(4,7)--cycle;\fill[navy](1,3) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=33.69] at (1,3) {$A$};\fill[navy](4,3) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=126.87] at (4,3) {$B$};\fill[navy](4,7) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=249.444] at (4,7) {$C$};
+\draw[thick,orange,fill=orange,fill opacity=.13](-1,3)--(-4,3)--(-4,7)--cycle;\fill[orange](-1,3) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=146.31] at (-1,3) {$A'$};\fill[orange](-4,3) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=53.13] at (-4,3) {$B'$};\fill[orange](-4,7) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=290.556] at (-4,7) {$C'$};
+\end{axis}\end{tikzpicture}}
+
+\Needspace{7.6cm}\skill{Reflect in $x=h$ or $y=k$}
+\key{Count the distance from the point to the line. Go the same distance past the line. As a formula: \; $x=h$ gives $(2h-x,\;y)$, and $y=k$ gives $(x,\;2k-y)$.}
+\exfig{Reflect $P(4,1)$ in the line $x=2$.}{
+4-2=2 & $P$ is 2 right of the line.\\
+2-2=0 & Go 2 left of the line.\\
+P'(0,1) & $y$ stays the same.}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.62cm,y=0.62cm,xmin=-2,xmax=6,ymin=-1,ymax=4,xtick distance=1,ytick distance=1,tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[orange,very thick](2,-1)--(2,4) node[anchor=west,font=\scriptsize]{$x=2$};
+\draw[side,dashed](4,1)--(0,1);
+\fill[navy](4,1) circle[radius=1.7pt];\node[font=\scriptsize,text=navy,inner sep=2.5pt,anchor=225] at (4,1) {$P$};
+\fill[orange](0,1) circle[radius=1.7pt];\node[font=\scriptsize,text=orange,inner sep=2.5pt,anchor=315] at (0,1) {$P'$};
+\node[font=\tiny,anchor=south] at (3,1) {2};\node[font=\tiny,anchor=south] at (1,1) {2};
+\end{axis}\end{tikzpicture}}
+\ex{Reflect $(6,-2)$ in the line $y=1$.}{
+1-(-2)=3 & The point is 3 below the line.\\
+(6,\;1+3)=(6,4) & Go 3 above the line.}
+\ex{Reflect $(-2,3)$ in the line $y=5$.}{
+5-3=2 & The point is 2 below the line.\\
+(-2,\;5+2)=(-2,7) & Go 2 above the line.}
+\ex{A mirror stands on the line $x=4$. A lamp is at $(1,2)$. Where does its image appear?}{
+4-1=3 & The lamp is 3 left of the mirror.\\
+(4+3,\;2)=(7,2) & Go 3 right of the mirror.}
+\exfig{Reflect $A(1,1)$, $B(4,2)$, $C(2,5)$ in the line $x=-1$.}{
+A(1,1)\to A'(-3,1) & 2 right becomes 2 left.\\
+B(4,2)\to B'(-6,2) & 5 right becomes 5 left.\\
+C(2,5)\to C'(-4,5) & 3 right becomes 3 left.}{\begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.417cm,y=0.417cm,xmin=-7,xmax=5,ymin=-1,ymax=6,xtick distance=2,ytick distance=2,minor tick num=1,minor grid style={rulec!60},tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[orange,very thick](-1,-1)--(-1,6) node[anchor=south,font=\scriptsize]{$x=-1$};
+\draw[thick,navy,fill=navy,fill opacity=.13](1,1)--(4,2)--(2,5)--cycle;\fill[navy](1,1) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=51.34] at (1,1) {$A$};\fill[navy](4,2) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=158.199] at (4,2) {$B$};\fill[navy](2,5) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=278.13] at (2,5) {$C$};
+\draw[thick,orange,fill=orange,fill opacity=.13](-3,1)--(-6,2)--(-4,5)--cycle;\fill[orange](-3,1) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=128.66] at (-3,1) {$A'$};\fill[orange](-6,2) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=21.801] at (-6,2) {$B'$};\fill[orange](-4,5) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=orange,inner sep=2.5pt,anchor=261.87] at (-4,5) {$C'$};
+\end{axis}\end{tikzpicture}}
+
+\skill{Find the line of reflection}
+\ex{The image of $(2,5)$ is $(2,-1)$. Find the line of reflection.}{
+\rule[-9pt]{0pt}{26pt}\dfrac{5+(-1)}{2}=2 & Same $x$, so the line is horizontal. Go halfway between the $y$ values.\\
+y=2 & The line is halfway between the points.}
+\ex{The image of $(-3,4)$ is $(7,4)$. Find the line of reflection.}{
+\rule[-9pt]{0pt}{26pt}\dfrac{-3+7}{2}=2 \;\longrightarrow\; x=2 & Same $y$, so the line is vertical.}
+\ex{The image of $(2,9)$ is $(9,2)$. Find the line of reflection.}{
+(x,y)\to(y,x)\;\longrightarrow\; y=x & The numbers switched.}
+
+\story{vol3/16-100}{Volume 3, entry 100}
+\begin{practice}
+\pr{\raggedright{}Reflect $(6,1)$ in the $x$-axis.}{$(6,-1)$}
+\pr{\raggedright{}Reflect $(-4,-7)$ in the $x$-axis.}{$(-4,7)$}
+\pr{\raggedright{}Reflect $(-4,-7)$ in the $y$-axis.}{$(4,-7)$}
+\pr{\raggedright{}Reflect $(8,-3)$ in the line $y=x$.}{$(-3,8)$}
+\pr{\raggedright{}Reflect $(3,7)$ in the line $y=-x$.}{$(-7,-3)$}
+\pr{\raggedright{}Reflect $(-5,1)$ in the line $y=-x$.}{$(-1,5)$}
+\pr{\raggedright{}Reflect $\triangle ABC$ in the $x$-axis. Give the image points.\par\smallskip{\centering \begin{tikzpicture}[line join=round]\begin{axis}[ctc,x=0.467cm,y=0.467cm,xmin=-4,xmax=5,ymin=-2,ymax=5,xtick distance=1,ytick distance=1,tick label style={font=\tiny,fill=white,inner sep=.6pt},xlabel style={font=\scriptsize},ylabel style={font=\scriptsize},clip=false]
+\draw[thick,navy,fill=navy,fill opacity=.13](-3,1)--(3,2)--(1,4)--cycle;\fill[navy](-3,1) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=21.801] at (-3,1) {$A$};\fill[navy](3,2) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=172.875] at (3,2) {$B$};\fill[navy](1,4) circle[radius=1.4pt];\node[font=\scriptsize\bfseries,text=navy,inner sep=2.5pt,anchor=248.199] at (1,4) {$C$};
+\end{axis}\end{tikzpicture}\par}}{$A'(-3,-1)$, $B'(3,-2)$, $C'(1,-4)$}
+\pr{\raggedright{}Reflect $A(2,0)$, $B(5,1)$, $C(3,4)$ in the line $y=x$.}{$A'(0,2)$, $B'(1,5)$, $C'(4,3)$}
+\pr{\raggedright{}Reflect $(5,3)$ in the line $x=1$.}{$(-3,3)$}
+\pr{\raggedright{}Reflect $(2,-4)$ in the line $y=-1$.}{$(2,2)$}
+\pr{\raggedright{}Reflect $(-6,5)$ in the line $x=-2$.}{$(2,5)$}
+\pr{\raggedright{}The image of $(1,8)$ is $(1,2)$. Find the line of reflection.}{$y=5$}
+\pr{\raggedright{}The image of $(-7,3)$ is $(-1,3)$. Find the line of reflection.}{$x=-4$}
+\pr{\raggedright{}The image of $(4,-6)$ is $(6,-4)$. Find the line of reflection.}{$y=-x$}
+\pr{\raggedright{}Reflect a figure in the $y$-axis. What single transformation moves it back?}{reflecting in the $y$-axis again}
+\pr{\raggedright{}$\angle A=52^\circ$. The angle is reflected in the line $y=3$. Find $m\angle A'$.}{$52^\circ$}
+\end{practice}

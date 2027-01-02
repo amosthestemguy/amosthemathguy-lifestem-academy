@@ -1,0 +1,94 @@
+\input{exams/precalculus/tools}
+\topic{2.6}{Building a Model}
+
+\begin{definitions}
+\defn{Parameter}{A number in a model that we find from the facts, such as $a$ in $y=ax^2$.}{}
+\defn{Constraint}{A rule the quantities must satisfy, such as ``the fence is 60 m long.''}{}
+\defn{Directly proportional}{$y=kx$. The quotient $\frac yx$ is constant.}{}
+\defn{Inversely proportional}{$y=\frac kx$. The product $xy$ is constant.}{}
+\end{definitions}
+
+\key{1. Name the quantities with letters and units. 2. Write the type of function with letters for the unknown numbers. 3. Put in the facts to find those numbers. 4. Give the domain. 5. Answer with units.}
+
+\skill{From points to a formula}
+\ex{A plumber charges \$110 for 2 hours and \$185 for 5 hours. The model is linear. Find it.}{
+\pfs m=\frac{185-110}{5-2}=25 & Rate: dollars per hour.\\
+C=110+25(t-2) & Start from the known point $(2,110)$.\\
+C=25t+60 & \$60 to come, then \$25 for each hour.}
+\ex{A quadratic model has its highest point at $(3,50)$ and passes through $(1,38)$. Find it.}{
+y=a(x-3)^2+50 & Vertex form: put in the vertex.\\
+38=a(1-3)^2+50 & Put in the other point.\\
+-12=4a & Subtract 50.\\
+a=-3 & Negative: the vertex is the top.\\
+y=-3(x-3)^2+50 & }
+\ex{Find the cubic with zeros 0, 4 and 10 that passes through $(2,64)$.}{
+y=ax(x-4)(x-10) & Factored form shows the zeros.\\
+64=a(2)(-2)(-8)=32a & Put in the point.\\
+a=2 & \\
+y=2x(x-4)(x-10) & }
+\ex{A quadratic passes through $(0,5)$, $(1,4)$ and $(2,7)$. Find it.}{
+c=5 & $x=0$ gives $c$.\\
+a+b=-1 & $x=1$: $a+b+5=4$.\\
+4a+2b=2 & $x=2$: $4a+2b+5=7$.\\
+2a=4\ \longrightarrow\ a=2,\ b=-3 & Subtract twice the first equation.\\
+y=2x^2-3x+5 & }
+
+\skill{From a picture to a formula}
+\exfig{A fence of 60 m makes three sides of a pen. A wall is the fourth side. Find the area for a width $x$. Find the largest area.}{
+\text{length}=60-2x & Two widths use $2x$ of the fence.\\
+A=x(60-2x) & Length times width.\\
+A=60x-2x^2,\ 0<x<30 & Both sides are positive.\\
+x=-\tfrac{60}{2(-2)}=15 & The top of the parabola.\\
+A=15(30)=450\text{ m}^2 & }{\begin{tikzpicture}[scale=.9]\fill[pattern=north east lines,pattern color=side](0,1.7)rectangle(3.4,1.95);\draw[navy,thick](0,1.7)--(3.4,1.7);\draw[orange,very thick](0.2,1.7)--(.2,0)--(3.2,0)--(3.2,1.7);\node[left] at (.2,.85){$x$};\node[right] at (3.2,.85){$x$};\node[below] at (1.7,0){$60-2x$};\node[above,font=\small] at (1.7,1.95){wall};\end{tikzpicture}}
+\exfig{Squares of side $x$ are cut from the corners of a 20 cm by 12 cm card. The sides are folded up to make an open box. Find the volume.}{
+\text{length }20-2x & A square is cut at each end.\\
+\text{width }12-2x & \\
+\text{height }x & The part that folds up.\\
+V=x(20-2x)(12-2x) & A cubic model.\\
+0<x<6 & The width $12-2x$ must be positive.\\
+V(2)=2(16)(8)=256\text{ cm}^3 & One value.}{\begin{tikzpicture}[scale=.17]\draw[navy,thick](0,0)rectangle(20,12);\foreach\x/\y in{0/0,17/0,0/9,17/9}\fill[orange!35,draw=orange](\x,\y)rectangle+(3,3);\draw[dashed,side](3,0)--(3,12)(17,0)--(17,12)(0,3)--(20,3)(0,9)--(20,9);\node[below] at (1.5,0){$x$};\node[below,font=\small] at (10,0){$20-2x$};\node[left] at (0,1.5){$x$};\node[rotate=90,above,font=\small] at (0,6){$12-2x$};\end{tikzpicture}}
+
+\skill{Proportional quantities}
+\ex{The force of a spring is directly proportional to its stretch. 12 newtons stretch it 3 cm. Find the force for 7 cm.}{
+F=kx,\quad 12=3k & Write the model. Put in the fact.\\
+k=4,\quad F=4(7)=28\text{ newtons} & }
+\ex{Light is inversely proportional to the square of the distance. At 2 m a lamp gives 90 units. Find the light at 6 m.}{
+\pfs L=\frac{k}{d^2},\quad 90=\frac k4 & Square the distance first.\\
+\pfs k=360,\quad L=\frac{360}{36}=10\text{ units} & 3 times as far: 9 times less light.}
+\ex{A tank holds 40 liters of water with 6 g of salt. Water with 2 g of salt per liter runs in at 5 liters per minute. Find the grams per liter after $t$ minutes.}{
+\text{salt}=6+10t & $5\times2=10$ g each minute.\\
+\text{water}=40+5t & 5 liters each minute.\\
+\pfs C(t)=\frac{6+10t}{40+5t} & A rational model.\\
+\lim_{t\to\infty}C(t)=\tfrac{10}{5}=2 & In the long run it is like the water that runs in.}
+
+\skill{Two rules in one model}
+\ex{(Exam style) A runner goes 8 mph for the first half hour and then 6 mph. Write the distance $d(t)$ in miles, $0\le t\le2$. Find $d(1.5)$.}{
+0\le t\le0.5\text{: }d=8t & At $t=0.5$ this gives 4 miles.\\
+0.5<t\le2\text{: }d=4+6(t-0.5) & Start from 4 miles. Count only the time after 0.5.\\
+d(1.5)=4+6(1)=10\text{ miles} & }
+
+\world{A school play}{ticket}{At \$8 a ticket, 200 people come. For each dollar more, 10 fewer people come. Which price brings the most money?}{For $x$ dollars more: income $=(8+x)(200-10x)$. The zeros are $x=-8$ and $x=20$. The top is halfway, at $x=6$. The price is 14 dollars. Then 140 people come and pay 1,960 dollars.}
+\storynote{Robert Hooke of England found the law of springs in the 1600s. The stretch is proportional to the force. A spring scale in a market still uses it.}{Engineers build a model first, test it on a computer, and only then build the bridge.}
+
+\begin{practice}
+\pr{A linear model passes through $(3,20)$ and $(7,8)$. Find it.}{$y=-3x+29$}
+\pr{A quadratic has the vertex $(2,-1)$ and passes through $(4,7)$. Find it.}{$y=2(x-2)^2-1$}
+\pr{A quadratic has the zeros $-1$ and 5 and passes through $(0,10)$. Find it.}{$y=-2(x+1)(x-5)$}
+\pr{A cubic has the zeros 1, 2, 3 and passes through $(0,-12)$. Find it.}{$y=2(x-1)(x-2)(x-3)$}
+\pr{A quadratic passes through $(0,1)$, $(1,6)$, $(2,15)$. Find it.}{$y=2x^2+3x+1$}
+\pr{A fence of 100 m goes around a rectangle of width $x$. Write its area. Find the largest area.}{$A=x(50-x)$; 625 m$^2$}
+\pr{Squares of side $x$ are cut from the corners of a 10 by 16 card and the sides are folded up. Write the volume and its domain.}{$V=x(10-2x)(16-2x)$, $0<x<5$}
+\pr{$y$ is directly proportional to $x$, and $y=15$ when $x=6$. Find $y$ when $x=10$.}{25}
+\pr{$y$ is inversely proportional to $x$, and $y=8$ when $x=3$. Find $y$ when $x=12$.}{2}
+\pr{$y$ is inversely proportional to $x^2$, and $y=5$ when $x=4$. Find $y$ when $x=2$.}{20}
+\pr{A tank has 30 liters of water and no salt. Water with 3 g of salt per liter runs in at 2 liters per minute. Write the grams per liter after $t$ minutes.}{$C=\frac{6t}{30+2t}$}
+\pr{A car goes 60 mph for 2 hours and then 40 mph. Write the distance for $t>2$.}{$d=120+40(t-2)$}
+\pr{A club has 50 members and gains 4 each month. After $m$ months it has \opts{$4+50m$}{$54m$}{$50+4m$}{$50\cdot4^m$}}{C. Constant change: linear.}
+\pr{A quadratic model with vertex $(5,20)$ passes through $(0,-5)$. Its leading coefficient is \opts{$-1$}{1}{$-5$}{$-\frac{1}{5}$}}{A. $-5=25a+20$}
+\pr{A rectangle has the area 48. Its perimeter for a width $x$ is \opts{$x+\frac{48}{x}$}{$2x+\frac{96}{x}$}{$2x+96$}{$48-2x$}}{B. The length is $\frac{48}{x}$.}
+\pr{$y$ is directly proportional to $x^2$. If $x$ is multiplied by 3, $y$ is multiplied by \opts{3}{6}{$\frac19$}{9}}{D. $3^2$}
+\pr{A box has a square base of side $x$ and height $10-x$. Its volume is \opts{$10-x^3$}{$x^3-10x^2$}{$10x^2-x^3$}{$10x-x^2$}}{C. $x^2(10-x)$}
+\pr{A wire 40 cm long is bent into a rectangle. Its largest area is \opts{96 cm$^2$}{200 cm$^2$}{400 cm$^2$}{100 cm$^2$}}{D. A square of side 10.}
+\pr{The cost is \$50 for a day plus \$0.20 for each mile. The average cost per mile for $x$ miles is \opts{$\frac{0.2}{x}+50$}{$\frac{50}{x}+0.2$}{$50.2$}{$50+0.2x$}}{B. $(50+0.2x)\div x$}
+\pr{A cubic has the zeros 0, 0 and 6 and $f(2)=-32$. Its rule is \opts{$2x^2(x-6)$}{$2x(x-6)^2$}{$-2x^2(x-6)$}{$x^2(x-6)$}}{A. $4a(-4)=-32$}
+\end{practice}

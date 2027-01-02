@@ -1,0 +1,39 @@
+\input{foundations/geo11}
+\mission{Design a Park}{triangular-ruler}{The city has an empty field, 100 m long and 60 m wide. You are the designer. Plan the park and check every measurement before the builders come.}
+
+\begin{facts}
+\textbf{Plan scale:} $1:1{,}000$, so 1 cm on the plan is 10 m in the park.\par
+\textbf{Full-size basketball court:} 28 m by 15 m. \quad \textbf{Gates:} $A$ and $B$, on the front edge.\par
+\textbf{Paths:} from each gate straight to the fountain $F$. Each path is 50 m long.
+\end{facts}
+
+\begin{center}\begin{tikzpicture}[g,x=1cm,y=1cm]
+\draw[navy,line width=1pt](0,0)rectangle(10,6);
+\coordinate(A)at(2,0);\coordinate(B)at(8,0);\coordinate(F)at(5,4);\coordinate(M)at(5,0);
+\draw[orange,line width=1.2pt](A)--(F)--(B);\draw[side,dashed](F)--(M);\gsq{M}{0}
+\filldraw[draw=navy,fill=orange!15](.6,3.9)rectangle(3.4,5.4);\draw[navy](2,3.9)--(2,5.4)(2,4.65)circle(.18);\node[below]at(2,3.9){court};
+\filldraw[draw=navy,fill=navy!12](8.5,4.5)circle(.8);\node at(8.5,4.5){pond};
+\filldraw[draw=navy,fill=orange!10](9.6,1.7)\foreach \a in {60,120,...,300}{--($(9,1.7)+(\a:.6)$)}--cycle;\node[above]at(9,2.25){sandbox};
+\fill[navy](F)circle(2pt);\node[above]at(F){fountain $F$};\node[below]at(A){gate $A$};\node[below]at(B){gate $B$};\node[below]at(M){$M$};
+\node[above left,inner sep=2pt]at(3.4,2.0){50 m};\node[above right,inner sep=2pt]at(6.6,2.0){50 m};
+\begin{scope}[shift={(.7,1.1)}]\draw[navy,-Stealth](0,-.4)--(0,.5);\node[above]at(0,.5){N};\end{scope}
+\end{tikzpicture}\end{center}
+
+\ex{How big is the basketball court on the plan?}{
+28\div10=2.8\text{ cm} & Real to plan: divide by the scale.\\
+15\div10=1.5\text{ cm} & Now measure the picture. It is true to scale.}
+\ex{An old tree in the field has a shadow of 9 m. At the same time a 2 m stick has a shadow of 1.5 m. How tall is the tree?}{
+9\div1.5=6 & Similar triangles: scale factor 6.\\
+2\times6=12\text{ m} & The tree is 6 times as tall as the stick.}
+
+\begin{practice}[1]
+\pr{Gates $A$ and $B$ are 6 cm apart on the plan. How far apart are they in the park?}{60 m}
+\pr{$M$ is halfway between the gates. Use triangle $AMF$ to find how far the fountain is from the front edge.}{40 m ($50^2-30^2=1{,}600$)}
+\pr{The angle at gate $A$, in triangle $ABF$, is $53°$. Find the angles at $B$ and $F$.}{$B=53°$, $F=74°$}
+\pr{Which test shows that $\triangle AMF\cong\triangle BMF$?}{SSS ($AM=BM$, $AF=BF$, $MF$ is shared). SAS and HL also work.}
+\pr{The sandbox is a regular hexagon with sides of 6 m. How big is each corner angle? How many meters of wood go round it?}{$120°$; 36 m}
+\pr{The ladder of the slide makes $60°$ with the ground. The slide makes $35°$ with the ground. What is the angle at the top?}{$85°$}
+\pr{The swing frame looks like the letter A. Its feet are 3 m apart. A bar joins the middles of the two legs. How long is the bar?}{1.5 m}
+\pr{The pond covers about 2 cm$^2$ on the plan. How many square meters does 1 cm$^2$ stand for? How big is the real pond?}{100 m$^2$; about 200 m$^2$}
+\pr{You build a model of the climbing frame. Every length is $\frac1{10}$ of the real one. The model needs 20 mL of paint. How much paint does the real frame need?}{2,000 mL, or 2 liters}
+\end{practice}

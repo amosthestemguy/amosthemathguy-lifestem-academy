@@ -1,0 +1,99 @@
+T 5.2 | Torque
+D Torque ($\tau$) | How strongly a force turns an object about an axis, in N$\cdot$m.
+D Axis (pivot) | The line or point about which an object turns.
+D Lever arm ($r_\perp$) | The shortest distance from the axis to the line along which the force acts.
+KEY $$\tau=rF\sin\theta=r_\perp F$$ $r$ is the distance from the axis to the place where the force acts. $\theta$ is the angle between $r$ and $F$. Turning counterclockwise is positive; clockwise is negative.
+G
+S One force
+E A person pushes with 40 [N] at the end of a 0.25 [m] wrench, at a right angle to it. Find the torque.
+ k r=0.25 [m],\ F=40 [N],\ \theta=90^\circ | Measure $r$ from the nut.
+ l \tau=rF\sin\theta | $\sin90^\circ=1$: a right angle gives the most turning.
+ n \tau=(0.25)(40)(1)=10 [N·m] |
+ c "half the wrench, 5 N$\cdot$m | A longer wrench turns more easily.
+ P \begin{tikzpicture}[scale=.95]\draw[bk](-.1,-.13)rectangle(3,.13);\draw[bk,fill=white](0,0)circle(.3);\fill(0,0)circle(1.4pt);\draw[far](2.9,.9)--(2.9,.13);\node[above,font=\scriptsize]at(2.9,.9){40 N};\draw[dm](0,-.5)--node[below]{\scriptsize $r=0.25$ m}(2.9,-.5);\end{tikzpicture}
+= .25*40 = 10
+E The same 40 [N] push now makes a $30^\circ$ angle with the wrench. Find the torque.
+ k \theta=30^\circ | The angle between $r$ and $F$
+ l \tau=rF\sin\theta | Only the part of $F$ across the wrench turns it.
+ n \tau=(0.25)(40)(0.50)=5.0 [N·m] | Half as much
+ c "$\theta=0^\circ$ gives $\tau=0$ | A push along the wrench, toward the nut, does not turn it.
+ P \begin{tikzpicture}[scale=.95]\draw[bk](-.1,-.13)rectangle(3,.13);\draw[bk,fill=white](0,0)circle(.3);\fill(0,0)circle(1.4pt);\draw[far](4.06,.67)--(2.9,0);\node[above,font=\scriptsize]at(3.7,.7){40 N};\draw[dsh](2.9,0)--(4.2,0);\draw(3.6,0)arc(0:30:.7);\node[font=\scriptsize]at(4.0,.2){$30^\circ$};\end{tikzpicture}
+= .25*40*.5 = 5.0
+E Use the lever arm to find the same torque.
+ l r_\perp=r\sin\theta | Draw the line of the force. Drop a right angle to it from the axis.
+ n r_\perp=(0.25)(0.50)=0.125 [m] |
+ n \tau=(0.125)(40)=5.0 [N·m] | The two ways always agree.
+= .25*.5 = 0.125 ; .125*40 = 5.0
+E Where should you push to open a heavy door?
+ t Far from the hinge, at a right angle | Largest $r$ and $\sin90^\circ=1$
+ t A push on the hinge does nothing. | $r=0$, so $\tau=0$ for any force.
+S Add torques
+E Forces act on a rod with its axis at the left end: 10 [N] up at 0.60 [m] and 15 [N] down at 0.20 [m]. Find the net torque.
+ k "up on the right: $+$ | Picture which way each one would turn the rod.
+ k "down on the right: $-$ | Up here turns it counterclockwise. Down turns it clockwise.
+ l \sum\tau=r_1F_1-r_2F_2 |
+ n \sum\tau=(0.60)(10)-(0.20)(15) |
+ n \sum\tau=6.0-3.0=+3.0 [N·m] | Counterclockwise
+ c 15>10 | The larger force does not win. It acts closer to the axis.
+ P \begin{tikzpicture}[scale=.95]\draw[bk](0,-.07)rectangle(3.6,.07);\fill[navy](0,0)circle(.1);\draw[far](3.3,.07)--(3.3,.95)node[right]{\scriptsize 10 N};\draw[far](1.1,-.07)--(1.1,-1.2)node[right]{\scriptsize 15 N};\draw[dm](0,.35)--node[above]{\scriptsize 0.60 m}(3.25,.35);\draw[dm](0,-.45)--node[below]{\scriptsize 0.20 m}(1.05,-.45);\end{tikzpicture}
+= .6*10-.2*15 = 3.0
+E A 30 [kg] child sits 2.0 [m] left of the axis of a seesaw. A 40 [kg] child sits 1.0 [m] right of it. Find the net torque.
+ n \tau_{\text{left}}=+(2.0)(300)=+600 [N·m] | Down on the left turns it counterclockwise.
+ n \tau_{\text{right}}=-(1.0)(400)=-400 [N·m] |
+ n \sum\tau=+200 [N·m] | The left side goes down.
+= 600-400 = 200
+E A 2.0 [m] even rod of mass 3.0 [kg] is held at one end, level. Find the torque of its weight about that end.
+ k r=1.0 [m] | The weight acts at the center of mass: the middle.
+ n \tau=(1.0)(30)=30 [N·m] |
+= 30 = 30
+E A 0.80 [m] pendulum with a 0.50 [kg] ball hangs at $25^\circ$ from the vertical. Find the torque of gravity about the top.
+ l \tau=rF\sin\theta | $\theta=25^\circ$ is the angle between the string and the weight.
+ n \tau=(0.80)(5.0)\sin25^\circ=1.7 [N·m] | It turns the ball back toward the lowest point.
+= .8*5*sind(25) = 1.7
+S Ideas
+E A force passes straight through the axis. Which way can it turn the object?
+ t It cannot turn it. | The lever arm is 0.
+E (Exam style) Two equal and opposite forces act on the two ends of a rod. The net force is zero. Can the rod start to turn?
+ t Yes. | Zero net force does not mean zero net torque.
+ t Both forces turn it the same way. | The center of mass stays at rest while the rod spins.
+ P \begin{tikzpicture}[scale=.95]\draw[bk](-1.5,-.07)rectangle(1.5,.07);\fill[orange](0,0)circle(.07);\draw[far](1.4,.07)--(1.4,.85)node[right]{\scriptsize $F$};\draw[far](-1.4,-.07)--(-1.4,-.85)node[left]{\scriptsize $F$};\draw[-Stealth,side](.35,.3)arc(40:140:.45);\end{tikzpicture}
+W A garage in Germany | wrench | A wheel nut must be tightened to 120 N$\cdot$m. The wrench is 0.40 m long. What force is needed at its end, at a right angle? What if the hand slips to the middle of the wrench? | $F=\frac{120}{0.40}=300$ N. At 0.20 m the force must be 600 N, twice as large.
+= 120/.4 = 300 ; 120/.2 = 600
+H Archimedes proved the rule of the lever about 250 BC. A later writer says he claimed that with a place to stand he could move the Earth. | Doctors use the same idea to find the pull of muscles, which attach close to a joint and must pull very hard.
+Q A 50 N force acts at a right angle, 0.30 m from the axis. Find $\tau$. | 15 N$\cdot$m
+= 15 = 15
+Q A torque of 24 N$\cdot$m comes from a 60 N force at a right angle. Find $r$. | 0.40 m
+= 24/60 = 0.40
+Q A 20 N force acts 0.50 m from the axis at $60^\circ$ to $r$. Find $\tau$. | 8.7 N$\cdot$m
+= 10*sind(60) = 8.7
+Q Find the lever arm in problem 3. | 0.43 m
+= .5*sind(60) = 0.43
+Q A door is 0.90 m wide. You push at a right angle with 30 N at the edge. Find $\tau$. | 27 N$\cdot$m
+= 27 = 27
+Q You push the same door 0.30 m from the hinge. What force gives the same torque? | 90 N
+= 27/.3 = 90
+Q A 4.0 kg sign hangs from the end of a level 0.50 m pole. Find the torque of the sign about the wall. | 20 N$\cdot$m
+= 40*.5 = 20
+Q The pole in problem 7 has mass 2.0 kg. Find the torque of the pole's weight about the wall. | 5.0 N$\cdot$m
+= 20*.25 = 5.0
+Q Torques of $+12$, $-7$ and $-9$ N$\cdot$m act on a wheel. Find the net torque and the direction. | $-4$ N$\cdot$m, clockwise
+= 12-16 = -4
+Q A 25 kg child sits 1.6 m from the axis of a seesaw. Find the size of the torque. | 400 N$\cdot$m
+= 250*1.6 = 400
+Q Where must a 40 kg child sit to balance the child in problem 10? | 1.0 m from the axis, on the other side
+= 400/400 = 1.0
+Q A string pulls with 6.0 N on the rim of a pulley of radius 0.050 m. Find the torque. | 0.30 N$\cdot$m
+= .3 = 0.30
+Q Two strings pull the same pulley (radius 0.050 m) opposite ways with 6.0 N and 10 N. Find the net torque. | 0.20 N$\cdot$m, the way of the 10 N string
+= .05*4 = 0.20
+Q Why is a door handle placed far from the hinges? | A large $r$ gives a large torque for a small force.
+M A force $F$ acts at the end of a rod of length $L$ and gives a torque $\tau$. The same force at the same angle at $\frac L2$ gives | $\frac\tau2$ | $\tau$ | $2\tau$ | $\frac\tau4$ |
+M For which angle between $r$ and $F$ is the torque greatest? | $90^\circ$ | $0^\circ$ | $45^\circ$ | $180^\circ$ |
+M A bolt will not turn. Which change does \emph{not} help? | push toward the bolt, along the wrench | use a longer wrench | push harder | push at a right angle |
+M The unit N$\cdot$m of torque is not called a joule because | torque is not energy | torque has no direction | a joule is larger | torque is measured in newtons |
+M A meter stick turns about its 50 cm mark. A 2 N weight hangs at 20 cm. Where must a 3 N weight hang to give zero net torque? | 70 cm | 80 cm | 30 cm | 60 cm | $2(30)=3(20)$
+= 50+2*30/3 = 70
+M A 10 N force acts on a wheel along a line that passes 0.20 m from the axis. The torque is | 2.0 N$\cdot$m | 50 N$\cdot$m | 0.020 N$\cdot$m | 10 N$\cdot$m | This distance is the lever arm.
+= 2 = 2.0
+M A pendulum swings. The torque of gravity about the top is zero when the string is | vertical | level | at $45^\circ$ | at its largest angle |
+M A net torque acts on a wheel but the net force on it is zero. The wheel | changes its rate of turning, and its center does not accelerate | does not change in any way | moves along a line and does not turn | turns at a steady rate |

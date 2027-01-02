@@ -1,0 +1,89 @@
+\input{exams/physicsc/pc}
+\topic{11.2}{Resistance, Resistivity, and Ohm's Law}
+
+\begin{definitions}
+\defn{Resistance}{$R=\dfrac{\Delta V}{I}$. Its unit is the ohm, 1~$\Omega$ $=$ 1~V/A.}{}
+\defn{Resistivity}{$\rho$, a property of the material: $\rho=\dfrac EJ$, in $\Omega\,$m.}{}
+\defn{Ohmic}{A part whose $R$ stays the same for all voltages; its $I$--$V$ graph is a straight line through 0.}{}
+\end{definitions}
+
+\key{$\Delta V=IR$. For a uniform wire, $R=\dfrac{\rho L}{A}$: long and thin means more resistance. If the area or $\rho$ changes along the way, add thin slices: $R=\displaystyle\int\frac{\rho\,dx}{A(x)}$. Inside the wire $E=\rho J$.}
+
+\skill{Wires}
+\fx{A copper wire ($\rho=1.7\ten{-8}$~$\Omega$\,m) is 20~m long and has a radius of 0.50~mm. Find $R$. Find the voltage along it at 3.0~A.}{
+R=\frac{\rho L}{A} & \dr Mark $L$ along the current, $A$ across it. \lw\\
+A=\pi r^2=7.9\ten{-7}\un{m^2} & \kn Change mm to m first.\\
+R=0.43\un\oh & \nm\\
+\Delta V=IR=1.3\un{V} & \lw Ohm\\
+r\to2r:\ R\to\tfrac14R & \ck The area is 4 times as great.}{\begin{tikzpicture}[scale=.9]\draw[ln,fill=c4!15](0,-.35)rectangle(3.2,.35);\draw[ln,fill=c4!30](3.2,0)ellipse(.15 and .35);\draw[ln](0,.35)arc(90:270:.15 and .35);\draw[vv](.5,0)--(1.5,0);\node[lb] at (1.7,0){$I$};\draw[dm](0,-.65)--(3.2,-.65);\node[lb] at (1.6,-.9){$L$};\node[lb] at (3.55,.3){$A$};\end{tikzpicture}}
+%! 7.9e-7 ~ pi*.25e-6; 0.43 ~ 1.7e-8*20/(pi*.25e-6); 1.3 ~ 3*1.7e-8*20/(pi*.25e-6)
+\fx{A wire has resistance $R$. It is pulled to twice its length. The volume stays the same. Find the new resistance.}{
+AL=\text{constant} & \dr Longer means thinner.\\
+A\to\tfrac12A,\quad L\to2L & \lw\\
+R'=\frac{\rho(2L)}{A/2}=4R & \sv\\
+L\to nL:\ R\to n^2R & \ck Both changes work together.}{\begin{tikzpicture}[scale=.9]\draw[ln,fill=c4!15](0,.6)rectangle(1.6,1.2);\draw[ln,fill=c4!15](0,-.15)rectangle(3.2,.15);\node[lb] at (.8,.9){$L,\ A$};\node[lb] at (1.6,-.42){$2L,\ \frac A2$};\end{tikzpicture}}
+\ex{Find the field in the copper wire of the first example at 3.0~A.}{
+E=\rho J=\frac{\rho I}{A}=0.065\un{V/m} & \ck $\frac{\Delta V}{L}=\frac{1.3}{20}$}
+%! 0.065 ~ 1.7e-8*3/(pi*.25e-6)
+
+\skill{Add thin slices}
+\fx{A cone-shaped rod (resistivity $\rho$, length $L$) has radius $a$ at one end and $2a$ at the other. Find $R$.}{
+r(x)=a\left(1+\frac xL\right) & \dr A thin disk at $x$ with thickness $dx$\\
+dR=\frac{\rho\,dx}{\pi r^2} & \lw The disks are in series: add.\\
+R=\frac{\rho}{\pi a^2}\int_0^L\frac{dx}{(1+x/L)^2} & \\
+=\frac{\rho L}{2\pi a^2} & \sv\\
+\tfrac{\rho L}{4\pi a^2}<R<\tfrac{\rho L}{\pi a^2} & \ck Between an all-thick and an all-thin rod}{\begin{tikzpicture}[scale=.9]\draw[ln,fill=c4!15](0,.4)--(3,.95)--(3,-.95)--(0,-.4)--cycle;\draw[ld,fill=c4!50](1.4,.66)rectangle(1.58,-.66);\node[lb] at (1.5,.9){$dx$};\node[lb] at (-.25,0){$a$};\node[lb] at (3.3,0){$2a$};\draw[dm](0,-1.2)--(3,-1.2);\node[lb] at (1.5,-1.42){$L$};\end{tikzpicture}}
+%! x,L=sp.symbols('x L',positive=True); assert sp.simplify(sp.integrate(1/(1+x/L)**2,(x,0,L))-L/2)==0
+\ex{Current flows outward through a thick tube (length $L$, radii $a$ and $b$). Find $R$.}{
+dR=\frac{\rho\,dr}{2\pi rL} & A thin shell: thickness $dr$, area $2\pi rL$\\
+R=\frac{\rho}{2\pi L}\ln\frac ba & }
+\ex{A rod has $\rho(x)=\rho_0\left(1+\frac{x}{L}\right)$ and a constant area $A$. Find $R$.}{
+R=\int_0^L\frac{\rho_0}{A}\left(1+\frac xL\right)dx=\frac{3\rho_0L}{2A} & \ck The average of $\rho_0$ and $2\rho_0$}
+
+\skill{Read an $I$--$V$ graph}
+\fx{The graph shows a resistor and a lamp. Find $R$ of the resistor. What happens to $R$ of the lamp?}{
+R=\frac{V}{I}=\frac{6.0}{0.30}=20\un\oh & Any point on the straight line\\
+\text{lamp at 2~V: }\frac{2.0}{0.20}=10\un\oh & \\
+\text{lamp at 6~V: }\frac{6.0}{0.36}=17\un\oh & It grows.\\
+\text{hot metal resists more} & The atoms move more. The lamp is not ohmic.}{\gr[xmin=0,xmax=7,ymin=0,ymax=.45,xtick={2,4,6},ytick={0,.1,.2,.3,.4}]{$V$ (V)}{$I$ (A)}{\addplot[navy,domain=0:6.5]{x/20};\addplot[orange,smooth]coordinates{(0,0)(1,.125)(2,.2)(3,.25)(4,.295)(5,.33)(6,.36)};\node[lb] at (axis cs:5.4,.17){resistor};\node[lb] at (axis cs:2.7,.33){lamp};}}
+%! 20 ~ 20; 10 ~ 10; 17 ~~ 6/.36
+\wx{(Exam style) Design an experiment to find $\rho$ of a metal wire with a battery, an ammeter, a voltmeter and a ruler.}{
+Change the length $L$ between two clips. & Five lengths or more\\
+Measure $V$ and $I$ each time. $R=\frac VI$. & Switch off between readings: a hot wire changes.\\
+Measure the diameter in several places. & $A=\pi r^2$\\
+Plot $R$ against $L$. & Slope $=\frac{\rho}{A}$, so $\rho=\text{slope}\cdot A$}
+\ex{In such an experiment the slope is 4.0~$\Omega$/m and the radius is 0.20~mm. Find $\rho$.}{
+\rho=4.0\cdot\pi(2.0\ten{-4})^2 & \\
+=5.0\ten{-7}\un{\oh\,m} & About 30 times as much as copper}
+%! 5.0e-7 ~ 4*pi*4e-8; 30 ~~ 4*pi*4e-8/1.7e-8
+\ex{A silicon diode carries 1.0~mA at 0.60~V and 20~mA at 0.70~V. Is it ohmic?}{
+600\un\oh\ \text{and}\ 35\un\oh & No. $\frac VI$ is not constant.}
+%! 600 ~ 600; 35 ~ 35
+
+\world{Power lines in Ethiopia}{construction-worker}{An aluminum line ($\rho=2.8\ten{-8}$~$\Omega$\,m) is 100~km long with an area of 400~mm\textsuperscript{2}. Find its resistance.}{$R=\frac{2.8\ten{-8}(1.0\ten5)}{4.0\ten{-4}}=7.0\ \Omega$. Aluminum is lighter than copper, so the towers can be lighter.}
+%! 7.0 ~ 7
+\storynote{Georg Ohm, a teacher in Cologne, published his law in 1827. At first few people in Germany took it seriously. In 1841 the Royal Society in London gave him a medal.}{Some materials have no resistance at all when they are very cold. Hospitals use such wires in MRI machines.}
+
+\begin{practice}
+\pr{A 12~V battery sends 0.40~A through a lamp. Find $R$.}{30~$\Omega$}
+\pr{Find the current in 220~$\Omega$ at 11~V.}{50~mA}
+\pr{A wire ($\rho=1.0\ten{-6}$~$\Omega$\,m) is 2.0~m long with $A=0.50$~mm\textsuperscript{2}. Find $R$.}{4.0~$\Omega$}
+\pr{A wire has 8.0~$\Omega$. Find $R$ of a wire of the same metal with half the length and twice the radius.}{1.0~$\Omega$}
+\pr{A wire with $R=5.0\ \Omega$ is pulled to 3 times its length. Find the new $R$.}{45~$\Omega$}
+\pr{Find $E$ in a wire with $\rho=2.0\ten{-8}$~$\Omega$\,m and $J=3.0\ten6$~A/m\textsuperscript{2}.}{0.060~V/m}
+\pr{A tube ($a$, $b=2a$, length $L$) carries current outward. Find $R$ with $\rho$.}{$\frac{\rho\ln2}{2\pi L}$}
+\pr{A rod has $A(x)=A_0\left(1+\frac{x}{L}\right)$. Find $R$.}{$\frac{\rho L\ln2}{A_0}$}
+\pr{A rod has $\rho=\rho_0\frac{x^2}{L^2}$ and constant $A$. Find $R$.}{$\frac{\rho_0L}{3A}$}
+\pr{A graph of $R$ against $L$ has slope 2.5~$\Omega$/m for a wire with $A=2.0\ten{-7}$~m\textsuperscript{2}. Find $\rho$.}{$5.0\ten{-7}$ $\Omega$\,m}
+\pr{Two wires of the same metal and mass: one is twice as long. Find the ratio of its $R$ to the other.}{4}
+%! 30 ~ 30; 50 ~ 50; 4.0 ~ 4; 1.0 ~ 1; 45 ~ 45; 0.060 ~ .06; 5.0e-7 ~ 5e-7; 4 ~ 4
+\pr{Resistivity depends on \opts{the length of the wire}{the area of the wire}{the voltage only}{the material and its temperature}}{D}
+\pr{A graph has $I$ on the vertical axis and $V$ on the horizontal axis. Its slope for a resistor is \opts{$\frac1R$}{the power}{the charge}{$R$}}{A}
+\pr{The radius of a wire is tripled. Its resistance becomes \opts{$3R$}{$9R$}{$\frac19R$}{$\frac13R$}}{C}
+\pr{A lamp's current grows less and less as $V$ grows. Its resistance \opts{falls}{grows}{stays the same}{is 0}}{B}
+\pr{A wire is cut into two equal parts. The resistance of each part is \opts{$\frac R2$}{$R$}{$2R$}{$\frac R4$}}{A}
+\pr{A cone-shaped rod carries a current. $E$ is greatest \opts{at the thick end}{in the middle}{nowhere: it is the same everywhere}{at the thin end}}{D. $E=\rho J$.}
+\pr{Which wire of the same metal has the least resistance? \opts{long and thin}{short and thin}{short and thick}{long and thick}}{C}
+\pr{The voltage on an ohmic resistor is doubled. The resistance \opts{halves}{stays the same}{becomes 4 times as great}{doubles}}{B}
+\pr{For a slice of a rod with area $A(x)$, $dR$ is \opts{$\frac{\rho A(x)}{dx}$}{$\frac{A(x)\,dx}{\rho}$}{$\frac{\rho\,dx}{A(x)}$}{$\rho A(x)\,dx$}}{C}
+\end{practice}

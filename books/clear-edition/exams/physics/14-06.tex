@@ -1,0 +1,84 @@
+\input{exams/physics/phys}
+\topic{14.6}{Thin Films}
+
+\begin{definitions}
+\defn{Thin film}{A very thin layer, such as a soap bubble or oil on water. Light reflects from its top and its bottom.}{}
+\defn{Half-wave change}{A wave that reflects from a material with a \emph{larger} $n$ is turned over, as if it moved $\frac\lambda2$ farther.}{}
+\defn{Wavelength in the film}{$\lambda_n=\frac{\lambda_0}{n}$, shorter than in air.}{}
+\end{definitions}
+
+\key{Compare the two reflected waves (light along the normal, film thickness $t$). $$\text{path difference: }2t\qquad\lambda_n=\dfrac{\lambda_0}{n}$$ \emph{One} of them is turned over: bright for $2t=\frac{\lambda_n}2,\frac{3\lambda_n}2,\dots$ and dark for $2t=0,\lambda_n,2\lambda_n,\dots$ \emph{Both or none} are turned over: bright for $2t=\lambda_n,2\lambda_n,\dots$ and dark for $2t=\frac{\lambda_n}2,\dots$}
+
+\skill{Count the turned waves}
+\phf[.34]{A soap film ($n=1.33$) is in air. Which of the two reflected waves is turned over? What about oil ($n=1.45$) on glass ($n=1.50$)?}{
+\leavevmode\phl{Known} & Rule: from small $n$ to large $n$: turned & From large to small: not turned \\
+ & Soap, top: air to soap, $1.00<1.33$: turned &  \\
+ & Soap, bottom: soap to air: not turned & So \emph{one} wave is turned. \\
+ & Oil on glass: both turned & $1.00<1.45$ and $1.45<1.50$}{\begin{tikzpicture}[scale=.8]\fill[navy!12](0,0)rectangle(3.6,1);\draw[navy](0,0)--(3.6,0)(0,1)--(3.6,1);\draw[orange,thick,-Stealth](.6,2)--(1.2,1);\draw[orange,thick,-Stealth](1.2,1)--(1.8,2);\draw[orange,thick,-Stealth](1.2,1)--(1.65,0);\draw[orange,thick](1.65,0)--(2.1,1);\draw[orange,thick,-Stealth](2.1,1)--(2.7,2);\node[font=\scriptsize]at(3.2,1.5){air};\node[font=\scriptsize]at(3.1,.5){film};\draw[dm](-.25,0)--node[left]{\scriptsize $t$}(-.25,1);\node[above,font=\scriptsize]at(1.8,2){1};\node[above,font=\scriptsize]at(2.7,2){2};\end{tikzpicture}}
+\bx{Why must we use the wavelength in the film?}{
+The extra path $2t$ is inside the film. & There the light is slower, so more waves fit in the same length.}
+
+\skill{Bright and dark}
+\phx{Find the smallest thickness of a soap film ($n=1.33$) in air that strongly reflects light of 532\ensuremath{\,\mathrm{nm}}.}{
+\leavevmode\phl{Known} & $\displaystyle \text{one wave is turned over}$ & Always count this first. \\
+\leavevmode\phl{Law} & \pfs$\displaystyle \lambda_n=\frac{\lambda_0}{n}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \lambda_n=\frac{532}{1.33}=400\ensuremath{\,\mathrm{nm}}$ &  \\
+\leavevmode\phl{Law} & \pfs$\displaystyle 2t=\frac{\lambda_n}2$ & The path adds the other half, so the waves are in step. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle t=\frac{\lambda_n}{4}=100\ensuremath{\,\mathrm{nm}}$ &  \\
+\leavevmode\phl{Check} & Other choices: 300 nm, 500 nm & Add $\frac{\lambda_n}2=200$ nm each time.}
+\phx{Which visible light does a soap film of 200\ensuremath{\,\mathrm{nm}} not reflect at all?}{
+\leavevmode\phl{Law} & $\displaystyle 2t=\lambda_n$ & One turned: dark when the path is a whole number of waves. \\
+\leavevmode\phl{Numbers} & $\displaystyle \lambda_n=400\ensuremath{\,\mathrm{nm}},\quad\lambda_0=(1.33)(400)=532\ensuremath{\,\mathrm{nm}}$ & Green is missing, so the film looks purple.}
+\bx{Just before it breaks, the top of a soap film becomes very thin and looks black. Why?}{
+$2t\approx0$ & No path difference is left. \\
+One wave is still turned over. & So all colors cancel.}
+
+\skill{Coatings}
+\phx{Glasses ($n=1.50$) get a coating with $n=1.38$ so that 550\ensuremath{\,\mathrm{nm}} light is not reflected. Find the smallest thickness.}{
+\leavevmode\phl{Known} & $\displaystyle \text{both waves are turned over}$ & $1.00<1.38<1.50$. The two changes cancel. \\
+\leavevmode\phl{Law} & \pfs$\displaystyle 2t=\frac{\lambda_n}2$ & Dark reflection needs half a wave from the path. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \lambda_n=\frac{550}{1.38}=399\ensuremath{\,\mathrm{nm}}$ &  \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle t=\frac{399}{4}=100\ensuremath{\,\mathrm{nm}}$ &  \\
+ & More light goes through the lens. & Energy is conserved: less reflected, more passes.}
+\bx{The same coating reflects a little violet and red. Why?}{
+It is right for only one wavelength. & For others the two waves do not cancel fully. The lens looks purple.}
+
+\skill{Oil and air}
+\phx{Oil ($n=1.45$) lies on water ($n=1.33$). It looks bright for 580\ensuremath{\,\mathrm{nm}}. Find the smallest thickness.}{
+\leavevmode\phl{Known} & $\displaystyle \text{one wave is turned over}$ & Top: $1.00<1.45$, turned. Bottom: $1.45>1.33$, not turned. \\
+\leavevmode\phl{Numbers} & \pfs$\displaystyle \lambda_n=\frac{580}{1.45}=400\ensuremath{\,\mathrm{nm}},\quad t=\frac{400}{4}=100\ensuremath{\,\mathrm{nm}}$ & }
+\bfig[.36]{Two flat glass plates touch at one end. A hair holds them apart at the other end, so there is a thin wedge of air. Is the line where they touch bright or dark?}{
+Dark & The path is 0, and one wave is turned over (at the lower plate, air to glass). \\
+Then bright and dark lines follow. & From one dark line to the next, the air gets thicker by $\frac\lambda2$.}{\begin{tikzpicture}[scale=.85]\draw[bk](0,-.35)rectangle(4.6,0);\draw[bk,rotate=9](0,.02)rectangle(4.6,.37);\fill[orange](4.35,.33)circle(.3);\node[font=\scriptsize]at(2.9,.2){air};\end{tikzpicture}}
+\phx{In this wedge, light of 600\ensuremath{\,\mathrm{nm}} gives 20 dark lines after the first. How thick is the hair?}{
+\leavevmode\phl{Numbers} & \pfs$\displaystyle t=20\cdot\frac{600}{2}=6000\ensuremath{\,\mathrm{nm}}$ & $n=1$ in air. $6.0\times10^{-6}$ m, a very thin fiber}
+\bx{(Exam style) A film in air looks bright for one color. It is put on a glass plate with a larger $n$ than the film. Does this color stay bright?}{
+No, it becomes dark. & Now both waves are turned over. The path is the same, so the result changes from adding to canceling.}
+
+\world{Cape Town, South Africa}{rainbow}{Oil on a wet street shows rings of color. Why are there rings and not one color?}{The oil gets thinner from the middle to the edge. At each thickness another wavelength is strongly reflected. Each color marks places with equal thickness.}
+\storynote{Robert Hooke and Isaac Newton studied the colored rings of thin films in the 1600s. Thomas Young explained them with waves in the early 1800s.}{Camera lenses have many thin layers so that almost no light is lost.}
+
+\begin{practice}
+\pr{Find the wavelength of 665 nm light in a soap film ($n=1.33$).}{500 nm}
+\pr{Find the smallest thickness of a soap film in air that is bright for the light in problem 1.}{125 nm}
+\pr{Find the next larger thickness that is bright in problem 2.}{375 nm}
+\pr{Find the smallest thickness (not zero) that is dark in problem 1.}{250 nm}
+\pr{A coating with $n=1.25$ on glass ($n=1.50$) must not reflect 500 nm. Find the smallest thickness.}{100 nm}
+\pr{The coating in problem 5 is 200 nm thick. Is 500 nm light reflected strongly or weakly?}{strongly: $2t=\lambda_n$ and both waves are turned over}
+\pr{Light goes from oil ($n=1.45$) to water ($n=1.33$). Is the reflected wave turned over?}{no}
+\pr{Light goes from water ($n=1.33$) to glass ($n=1.50$). Is the reflected wave turned over?}{yes}
+\pr{A 150 nm film with $n=1.40$ is in air. Which wavelength in air does it reflect most strongly (longest one)?}{840 nm}
+\pr{For the film in problem 9, find the next wavelength that is strongly reflected.}{280 nm}
+\pr{An air wedge has dark lines for 500 nm light. By how much does the air thickness grow from one dark line to the next?}{250 nm}
+\pr{An air wedge shows 40 dark lines after the first one with 600 nm light. Find the thickness at the end.}{$1.2\times10^{-5}$ m}
+\pr{Why does a thick window glass show no colors like a soap bubble?}{The path difference is very many wavelengths, so all colors are mixed, and the light waves no longer keep in step.}
+\pr{Why does the color of a soap bubble change with time?}{Its water flows down and dries, so its thickness changes.}
+\pr{A wave is turned over when it reflects from a material with \opts{a smaller $n$}{the same $n$}{a larger $n$}{any $n$}}{C}
+\pr{A film is in air on both sides. Its smallest thickness for a bright reflection is \opts{$\lambda_n$}{$\frac{\lambda_n}2$}{$\frac{\lambda_0}2$}{$\frac{\lambda_n}4$}}{D}
+\pr{A very thin soap film ($t$ close to 0) looks \opts{black}{green}{white}{red}}{A}
+\pr{A coating has an index between that of air and that of glass. Which waves are turned over? \opts{neither}{both}{only the second}{only the first}}{B}
+\pr{The extra path of the second wave in a film of thickness $t$ (along the normal) is \opts{$t$}{$4t$}{$\frac t2$}{$2t$}}{D}
+\pr{Light with 600 nm in air has in a film with $n=1.5$ a wavelength of \opts{300 nm}{400 nm}{600 nm}{900 nm}}{B}
+\pr{A coating stops the reflection of green light. The green light that is not reflected \opts{goes through into the glass}{turns into red light}{becomes heat in the coating}{is destroyed}}{A}
+\pr{A film of thickness $\frac{\lambda_n}{2}$ is in air. For this light, the reflection is \opts{red}{impossible to find}{dark}{bright}}{C}
+\end{practice}

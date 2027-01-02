@@ -1,0 +1,104 @@
+\input{vol3/geotools}
+\topic{61}{Find and Use Slopes of Lines}
+
+\begin{definitions}
+\defn{Slope}{``The constant rate of change for a line that is calculated by the vertical change of a line (rise) divided by its horizontal change (run).''}{Archimedes Standards}
+\defn{Negative reciprocal}{Flip the fraction and change the sign. The negative reciprocal of $\tfrac23$ is $-\tfrac32$. A number times its negative reciprocal is $-1$.}{}
+\end{definitions}
+
+\key{$m=\dfrac{\text{rise}}{\text{run}}=\dfrac{y_2-y_1}{x_2-x_1}$ \quad \textbf{Parallel lines:} equal slopes. \quad \textbf{Perpendicular lines:} $m_1\cdot m_2=-1$.}
+
+\skill{Find the slope}
+\exfig{Find the slope through $(-3,4)$ and $(5,-2)$.}{
+\qf m=\frac{y_2-y_1}{x_2-x_1} & Write the formula.\\
+\qf m=\frac{-2-4}{5-(-3)} & Substitute. Keep the same order on top and bottom.\\
+\qf m=\frac{-6}{8} & Subtract.\\
+\qf m=-\frac34 & Simplify. Negative: falls to the right.}{\begin{tikzpicture}\begin{axis}[qax,xmin=-5,xmax=6,ymin=-4,ymax=6]
+\addplot[domain=-5:6]{-.75*x+1.75};\qpt{-3}{4}{above right}{$(-3,4)$}\qpt{5}{-2}{below left}{$(5,-2)$}\end{axis}\end{tikzpicture}}
+\exfig{Find the slope through $(0,0)$ and $(2,6)$.}{
+\qf m=\frac{6-0}{2-0}=\frac62=3 & Positive: rises to the right.}{\begin{tikzpicture}\begin{axis}[qax,xmin=-3,xmax=6,ymin=-1,ymax=7]
+\addplot[domain=-.33:2.33]{3*x};\qpt{0}{0}{below right}{$(0,0)$}\qpt{2}{6}{right=3pt}{$(2,6)$}\end{axis}\end{tikzpicture}}
+\ex{Find the slope through $(1,4)$ and $(5,4)$.}{
+\qf m=\frac{4-4}{5-1}=\frac04=0 & A horizontal line has slope 0.}
+\ex{Find the slope through $(3,-2)$ and $(3,5)$.}{
+\qf m=\frac{5-(-2)}{3-3}=\frac70\ \longrightarrow\ \text{undefined} & We cannot divide by 0. A vertical line has no slope.}
+\ex{For $(2,1)$ and $(5,7)$ a student writes $m=\dfrac{5-2}{7-1}=\dfrac12$. What is wrong?}{
+\qf m=\frac{7-1}{5-2}=\frac63=2 & The $y$'s go on top. Rise over run.}
+\ex{A ramp goes up 2 ft over 24 ft of ground. Find its slope.}{
+\qf m=\frac{2}{24}=\frac1{12} & Rise 2, run 24. Simplify.}
+
+\skill{Parallel, perpendicular or neither?}
+\ex{A line has slope $-\dfrac23$. Find the slope of a parallel line and of a perpendicular line.}{
+\qf \text{parallel: } -\frac23 & Same slope.\\
+\qf \text{perpendicular: } \frac32 & Flip it. Change the sign. Check: $-\frac23\cdot\frac32=-1$.}
+\exfig{Line 1: $(1,2)$ and $(4,8)$. Line 2: $(-2,5)$ and $(2,3)$.}{
+\qf m_1=\frac{8-2}{4-1}=\frac63=2 & Slope of line 1.\\
+\qf m_2=\frac{3-5}{2-(-2)}=\frac{-2}{4}=-\frac12 & Slope of line 2.\\
+\qf 2\cdot\left(-\frac12\right)=-1 & Multiply the slopes.\\
+\text{perpendicular} & The product is $-1$.}{\begin{tikzpicture}\begin{axis}[qax,xmin=-4,xmax=6,ymin=-2,ymax=9]
+\addplot[domain=-1:4.5]{2*x};\addplot[domain=-4:6,orange]{-.5*x+4};\qpt{1}{2}{left=3pt}{$(1,2)$}\qpt{4}{8}{left=3pt}{$(4,8)$}\qpt{-2}{5}{above left}{$(-2,5)$}\qpt{2}{3}{above right}{$(2,3)$}\end{axis}\end{tikzpicture}}
+\ex{Line 1: $(-2,1)$ and $(2,9)$. Line 2: $(0,-3)$ and $(3,3)$.}{
+\qf m_1=\frac{9-1}{2-(-2)}=\frac84=2 \qquad m_2=\frac{3-(-3)}{3-0}=\frac63=2 & Find both slopes.\\
+\text{parallel} & The slopes are equal.}
+\ex{Line 1: $(0,1)$ and $(4,3)$. Line 2: $(0,4)$ and $(3,1)$.}{
+\qf m_1=\frac{3-1}{4-0}=\frac12 \qquad m_2=\frac{1-4}{3-0}=-1 & Find both slopes.\\
+\qf \frac12\neq-1,\qquad \frac12\cdot(-1)=-\frac12\neq-1 & Not equal. The product is not $-1$.\\
+\text{neither} &}
+\ex{Line 1: $(1,3)$ and $(5,3)$. Line 2: $(2,-1)$ and $(2,6)$.}{
+m_1=0 \qquad m_2\text{ undefined} & Line 1 is horizontal. Line 2 is vertical.\\
+\text{perpendicular} & Horizontal and vertical lines meet at $90^\circ$.}
+
+\skill{Find the missing coordinate}
+\ex{The line through $(2,k)$ and $(6,9)$ is parallel to a line with slope $\dfrac32$. Find $k$.}{
+\qf \frac{9-k}{6-2}=\frac32 & Parallel: the slopes are equal.\\
+9-k=4\cdot\frac32=6 & Multiply both sides by 4.\\
+k=3 & Check: $\frac{9-3}{4}=\frac64=\frac32$.}
+\ex{The line through $(k,2)$ and $(6,10)$ is parallel to the line through $(0,0)$ and $(2,4)$. Find $k$.}{
+\qf m=\frac{4-0}{2-0}=2 & Slope of the second line.\\
+\qf \frac{10-2}{6-k}=2 & Set the slopes equal.\\
+8=2(6-k),\quad 4=6-k,\quad k=2 & Multiply by $(6-k)$. Divide by 2.}
+\ex{The line through $(1,k)$ and $(4,8)$ is perpendicular to a line with slope $-\dfrac35$. Find $k$.}{
+\qf \frac{8-k}{4-1}=\frac53 & Perpendicular: use the negative reciprocal.\\
+8-k=5,\quad k=3 & Multiply both sides by 3.}
+\ex{The line through $(3,k)$ and $(7,2)$ has slope $-2$. Find $k$.}{
+\qf \frac{2-k}{7-3}=-2 & Put the points in the slope formula.\\
+2-k=-8,\quad k=10 & Multiply by 4. Subtract 2. Change signs.}
+
+\skill{Shapes on the coordinate plane}
+\exfig{Show that $A(1,1)$, $B(4,2)$, $C(3,5)$, $D(0,4)$ is a parallelogram.}{
+\qs{AB}:\ \tfrac{2-1}{4-1}=\tfrac13 & Find the slope of each side.\\
+\qs{DC}:\ \tfrac{5-4}{3-0}=\tfrac13 & Equal, so $\qs{AB}\parallel\qs{DC}$.\\
+\qs{BC}:\ \tfrac{5-2}{3-4}=-3 & Now the other pair of sides\\
+\qs{AD}:\ \tfrac{4-1}{0-1}=-3 & Equal, so $\qs{BC}\parallel\qs{AD}$.\\
+\text{parallelogram} & Both pairs of opposite sides are parallel.}{\begin{tikzpicture}\begin{axis}[qax,xmin=-1,xmax=6,ymin=-1,ymax=6]
+\addplot[sharp plot]coordinates{(1,1)(4,2)(3,5)(0,4)(1,1)};\qpt{1}{1}{below right}{$A$}\qpt{4}{2}{right}{$B$}\qpt{3}{5}{above}{$C$}\qpt{0}{4}{above left}{$D$}\end{axis}\end{tikzpicture}}
+\exfig{Show that $A(-2,-1)$, $B(2,1)$, $C(0,5)$ is a right triangle.}{
+\qs{AB}:\ \tfrac{1-(-1)}{2-(-2)}=\tfrac12 & Slope of $\qs{AB}$.\\
+\qs{BC}:\ \tfrac{5-1}{0-2}=-2 & Slope of $\qs{BC}$.\\
+\tfrac12\cdot(-2)=-1 & $\qs{AB}\perp\qs{BC}$, so $\angle B=90^\circ$.}{\begin{tikzpicture}\begin{axis}[qax,xmin=-4,xmax=4,ymin=-2,ymax=6]
+\addplot[sharp plot]coordinates{(-2,-1)(2,1)(0,5)(-2,-1)};\qpt{-2}{-1}{left}{$A$}\qpt{2}{1}{right}{$B$}\qpt{0}{5}{right=3pt}{$C$}\end{axis}\end{tikzpicture}}
+\exfig{Is $A(0,0)$, $B(5,0)$, $C(4,3)$, $D(1,3)$ a parallelogram?}{
+\qs{AB}:\ 0\qquad \qs{DC}:\ 0 & $\qs{AB}\parallel\qs{DC}$\\
+\qs{BC}:\ \tfrac{3-0}{4-5}=-3 &\\
+\qs{AD}:\ \tfrac{3-0}{1-0}=3 & Not equal. Not parallel.\\
+\text{No} & Only one pair is parallel. It is a trapezoid.}{\begin{tikzpicture}\begin{axis}[qax,xmin=-1,xmax=7,ymin=-1,ymax=5]
+\addplot[sharp plot]coordinates{(0,0)(5,0)(4,3)(1,3)(0,0)};\qpt{0}{0}{below left}{$A$}\qpt{5}{0}{above right}{$B$}\qpt{4}{3}{above}{$C$}\qpt{1}{3}{above}{$D$}\end{axis}\end{tikzpicture}}
+
+\story{vol3/10-061}{Volume 3, entry 61}
+\begin{practice}
+\pr{Find the slope through $(1,2)$ and $(5,10)$.}{$2$}
+\pr{Find the slope through $(-4,3)$ and $(2,-1)$.}{$-\frac23$}
+\pr{Find the slope through $(-1,6)$ and $(7,6)$.}{$0$}
+\pr{Find the slope through $(4,1)$ and $(4,9)$.}{undefined}
+\pr{A line has slope $\dfrac45$. Find the slope of a parallel line and of a perpendicular line.}{$\frac45$; $-\frac54$}
+\pr{A line has slope $-4$. Find the slope of a perpendicular line.}{$\frac14$}
+\pr{Parallel, perpendicular or neither?\\ Line 1: $(0,2)$ and $(3,8)$. Line 2: $(1,-1)$ and $(4,5)$.}{parallel}
+\pr{Parallel, perpendicular or neither?\\ Line 1: $(-2,1)$ and $(2,9)$. Line 2: $(0,5)$ and $(4,3)$.}{perpendicular}
+\pr{Parallel, perpendicular or neither?\\ Line 1: $(0,0)$ and $(4,3)$. Line 2: $(1,5)$ and $(4,9)$.}{neither}
+\pr{The line through $(1,k)$ and $(5,7)$ has slope $\dfrac34$. Find $k$.}{$k=4$}
+\pr{The line through $(k,1)$ and $(8,7)$ is parallel to a line with slope $3$. Find $k$.}{$k=6$}
+\pr{The line through $(0,k)$ and $(6,5)$ is perpendicular to a line with slope $-2$. Find $k$.}{$k=2$}
+\pr{Show that $A(0,0)$, $B(4,1)$, $C(5,4)$, $D(1,3)$ is a parallelogram.}{Slopes: $\qs{AB}$ and $\qs{DC}$ are $\frac14$; $\qs{BC}$ and $\qs{AD}$ are $3$. Opposite sides are parallel.}
+\pr{Is $P(0,1)$, $Q(4,3)$, $R(3,5)$ a right triangle?}{Yes; slope $\qs{PQ}=\frac12$, slope $\qs{QR}=-2$, product $-1$.}
+\end{practice}
+\qend

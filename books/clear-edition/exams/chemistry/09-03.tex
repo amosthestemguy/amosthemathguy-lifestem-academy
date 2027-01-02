@@ -1,0 +1,80 @@
+\input{exams/chemistry/macros}
+\topic{9.3}{Free Energy and Equilibrium}
+
+\begin{definitions}
+\defn{$\Delta G\std$}{The free energy change when all substances are in their standard states (1 atm, 1 $M$).}{}
+\defn{$\Delta G$}{The free energy change for the real amounts at this moment.}{}
+\defn{Coupled reactions}{A favorable reaction that drives one that is not favorable. They share a substance.}{}
+\end{definitions}
+
+\key{$\Delta G\std=-RT\ln K$ \qquad $K=e^{-\Delta G\std/RT}$ \qquad $\Delta G=\Delta G\std+RT\ln Q$ \qquad $R=8.314$ J/(mol$\cdot$K)\\
+$\Delta G\std<0$: $K>1$. \; $\Delta G\std=0$: $K=1$. \; $\Delta G\std>0$: $K<1$.}
+
+\skill{From $\Delta G\std$ to $K$ and back}
+\ex{$\Delta G\std=-33.0$ kJ/mol for \ce{N2 + 3H2 <=> 2NH3} at 298 K. Find $K$.}{
+\cf{-\Delta G\std}{RT}=\cf{33\,000\un{J/mol}}{(8.314\un{J/(mol}\cdot\text{K)})(298\un{K})} & $R$ has joules, so change kJ to J.\\
+=13.32 & All units cancel. The exponent is a pure number.\\
+K=e^{13.32}=6.1\ten{5} & Negative $\Delta G\std$, large $K$: mostly product}
+\ex{$K_a$ of \ce{CH3COOH} is $1.8\ten{-5}$ at 298 K. Find $\Delta G\std$.}{
+\Delta G\std=-RT\ln K=-(8.314)(298)\ln(1.8\ten{-5}) & \\
+=-(2478\un{J/mol})(-10.93)=+27\,100\un{J/mol} & \\
+=+27.1\un{kJ/mol} & Positive, because $K<1$}
+
+\skill{Real amounts}
+\ex{\ce{N2O4 <=> 2NO2} has $\Delta G\std=+2.8$ kJ/mol at 298 K. Find $\Delta G$ when $P_{\ce{N2O4}}=1.0$ atm and $P_{\ce{NO2}}=0.10$ atm.}{
+Q=\cf{(0.10)^2}{1.0}=0.010 & \\
+RT\ln Q=(2.478\un{kJ/mol})(-4.605)=-11.4\un{kJ/mol} & $RT=2478$ J/mol $=2.478$ kJ/mol\\
+\Delta G=2.8-11.4=-8.6\un{kJ/mol} & It goes forward now, although $\Delta G\std$ is positive.}
+\exwfig{How does free energy change as a reaction goes on?}{
+It falls to the lowest point. & There $\Delta G=0$ and $Q=K$: equilibrium.\\
+Left of it: $Q<K$, $\Delta G<0$ & The reaction goes forward.\\
+Right of it: $Q>K$, $\Delta G>0$ & The reaction goes in reverse.}{\begin{tikzpicture}[font=\scriptsize]\draw[-Stealth] (0,0)--(0,3) node[midway,above,rotate=90]{free energy, $G$};\draw[-Stealth] (0,0)--(4.4,0);\draw[very thick,navy,domain=.2:4,samples=50] plot (\x,{.6+.27*(\x-2.7)^2*(1-.12*(\x-2.7))});\fill[orange] (2.7,.6) circle(.08);\node[orange,below] at (2.7,.5){equilibrium};\node[below] at (.6,0){reactants};\node[below] at (3.9,0){products};\end{tikzpicture}}
+
+\skill{Estimate without a calculator}
+\exw{Match: $\Delta G\std=-100$, $-2$, $+2$, $+100$ kJ/mol with $K$ near $10^{17}$, 2, 0.4, $10^{-18}$ (at 298 K).}{
+In this order & Large negative: very large $K$. Large positive: tiny $K$.\\
+$|\Delta G\std|$ near $RT=2.5$ kJ: $K$ near 1 & Then both sides have large amounts.}
+
+\skill{Dissolving}
+\ex{Find $\Delta G\std$ for \ce{AgCl(s) <=> Ag+ + Cl-}, $K_{sp}=1.8\ten{-10}$, at 298 K.}{
+\Delta G\std=-(2.478)(\ln1.8\ten{-10})=-(2.478)(-22.44) & \\
+=+55.6\un{kJ/mol} & Not favorable at 1 $M$ ions, so \ce{AgCl} is nearly insoluble.}
+\exw{Name the three parts of the energy when a salt dissolves.}{
+Break the crystal: endothermic & The ions attract each other.\\
+Make room in the water: endothermic & Hydrogen bonds must break.\\
+Water surrounds the ions: exothermic & Ion-dipole forces form. The entropy change also counts for $\Delta G$.}
+
+\skill{Couple two reactions}
+\ex{(Exam style) \ce{Cu2S -> 2Cu + S} has $\Delta G\std=+86.2$ kJ. \ce{S + O2 -> SO2} has $\Delta G\std=-300.1$ kJ. Can copper be made if air is present?}{
+\ce{Cu2S + O2 -> 2Cu + SO2} & Add the two. S cancels: it is the shared substance.\\
+86.2-300.1=-213.9\un{kJ} & Negative: yes. The second reaction drives the first.}
+\exw{(Exam style) Cells make a bond with $\Delta G\std=+14$ kJ/mol. ATP reacts with water, $\Delta G\std=-30$ kJ/mol. How can the cell use this?}{
+$14-30=-16$ kJ/mol & Together they are favorable. An enzyme joins the two reactions through a shared substance with a phosphate group.}
+
+\world{A battery in a phone in Seoul}{mobile-phone}{A battery is dead when its reaction reaches equilibrium. What is $\Delta G$ then? What does charging do?}{$\Delta G=0$, so it can do no more work. Charging uses outside energy to push the reaction back, where $\Delta G$ of the forward reaction is negative again.}
+\storynote{Fritz Lipmann showed in 1941 how ATP carries free energy in all living cells. An adult's body makes and uses many kilograms of ATP every day, always the same molecules again and again.}{Metal makers couple reactions with carbon or oxygen to get metals from rocks.}
+
+\begin{practice}
+\pr{$\Delta G\std=-10.0$ kJ/mol at 298 K. Find $K$.}{57}
+\pr{$\Delta G\std=+10.0$ kJ/mol at 298 K. Find $K$.}{0.018}
+\pr{$K=1.0\ten{5}$ at 298 K. Find $\Delta G\std$.}{$-28.5$ kJ/mol}
+\pr{$K=1.0$. Find $\Delta G\std$.}{0}
+\pr{$K_a$ of \ce{HF} is $6.8\ten{-4}$ at 298 K. Find $\Delta G\std$.}{$+18.1$ kJ/mol}
+\pr{$\Delta G\std=-5.0$ kJ/mol, $Q=100$, $T=298$ K. Find $\Delta G$.}{$+6.4$ kJ/mol}
+\pr{In problem 6, which way does the reaction go?}{in reverse}
+\pr{$\Delta G\std=+20.0$ kJ/mol at 500. K. Find $K$.}{$8.1\ten{-3}$}
+\pr{\ce{A -> B}, $+25$ kJ/mol, is coupled to \ce{C -> D}, $-40$ kJ/mol. Find the total $\Delta G\std$.}{$-15$ kJ/mol}
+\pr{$K_{sp}$ of \ce{BaSO4} is $1.1\ten{-10}$. Find $\Delta G\std$ of dissolving at 298 K.}{$+56.8$ kJ/mol}
+\pr{For a reaction $K=4.0$ and $Q=4.0$. Find $\Delta G$.}{0}
+\pr{$\Delta H\std=-20.0$ kJ/mol, $\Delta S\std=+50.0$ J/(mol$\cdot$K). Find $K$ at 298 K.}{$1.3\ten{6}$}
+\pr{If $K>1$, then \opts{$\Delta G=0$ always}{$\Delta G\std>0$}{$\Delta G\std<0$}{$\Delta G\std=0$}}{C}
+\pr{If $Q<K$, then \opts{$\Delta G\std<0$}{$\Delta G=0$}{$\Delta G>0$}{$\Delta G<0$}}{D}
+\pr{Which value of $\Delta G\std$ goes with the smallest $K$? \opts{$+50$ kJ/mol}{$+5$ kJ/mol}{0}{$-50$ kJ/mol}}{A}
+\pr{A salt dissolves well and the water gets cold. So \opts{$\Delta H<0$ and $\Delta S<0$}{$\Delta H>0$ and $\Delta S>0$}{$\Delta H>0$ and $\Delta S<0$}{$\Delta H<0$ and $\Delta S>0$}}{B}
+\pr{In $\Delta G\std=-RT\ln K$ with $R=8.314$, $\Delta G\std$ comes out in \opts{J/mol}{atm}{kJ/mol}{K}}{A}
+\pr{Two reactions can be coupled when they \opts{are both favorable}{are both fast}{have the same $K$}{share a substance}}{D}
+\pr{At equilibrium in a real flask, usually \opts{neither is 0}{$\Delta G\std=0$ but $\Delta G\ne0$}{$\Delta G=0$ but $\Delta G\std\ne0$}{both are 0}}{C}
+\pr{Raising $T$ makes $K$ of an endothermic reaction \opts{equal to 1}{larger}{negative}{smaller}}{B}
+\pr{$K=10^{-20}$ for a reaction. This tells that at equilibrium there is \optsl{equal amounts}{almost no product}{almost no reactant}{no reaction at all in either direction}}{B}
+\pr{$Q$ is made 10 times larger at 298 K. $\Delta G$ rises by about \opts{57 kJ/mol}{10 kJ/mol}{5.7 kJ/mol}{2.5 kJ/mol}}{C: $2.478\times\ln10$}
+\end{practice}

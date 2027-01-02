@@ -1,0 +1,23 @@
+from _calc import *
+R=lambda *a_:Tuple(*[sympify(u) for u in a_])
+v_=lambda a_:r'\left\langle '+',\\ '.join(latex(simplify(u)) for u in a_)+r'\right\rangle'
+E(D(t*cos(t),t,2).subs(t,0)==0,Q(6,3)==2,near(2+log(4),2+Int(1/(t+1),(t,0,3)).doit()))
+r_=r'\mathbf r'
+def G_(s_,q_,val):P('$'+r_+'(t)='+s_+'$. Find $'+r_+q_+'$.','$'+v_(val)+'$',True)
+G_(r'\langle t^3,\,5t\rangle',"'(t)",(3*t**2,5));G_(r'\langle \sin2t,\,\ln t\rangle',"'(t)",(2*cos(2*t),1/t));G_(r'\langle t^2+1,\,e^{t}\rangle',"''(0)",(2,1));G_(r'\langle \sqrt t,\,t^2\rangle',"'(4)",(Q(1,4),8));G_(r'\langle te^t,\,\cos t\rangle',"'(0)",(1,0))
+P('$'+r_+r'(t)=\langle t^2,\,t^3-t\rangle$. Find the slope at $t=2$.',Q(11,4),D(t**3-t,t).subs(t,2)/4)
+P(r'Find the length of $\langle5,-12\rangle$.',13,sqrt(25+144));P(r'Find a vector of length 1 in the direction of $\langle-6,8\rangle$.',r'\left\langle-\frac35,\ \frac45\right\rangle','hand')
+def H_(s_,s0,ans):P('$'+r_+"'(t)="+s_+'$, $'+r_+'(0)='+s0+'$. Find $'+r_+'(t)$.',ans,'hand')
+H_(r'\langle2t,\,3\rangle',r'\langle1,4\rangle',r'\langle t^2+1,\ 3t+4\rangle');H_(r'\langle e^t,\,\sin t\rangle',r'\langle0,0\rangle',r'\langle e^t-1,\ 1-\cos t\rangle')
+P('$'+r_+r"''(t)=\langle6t,\,2\rangle$, $"+r_+r"'(0)=\langle1,0\rangle$, $"+r_+r'(0)=\langle0,3\rangle$. Find $'+r_+'(t)$.',r'\langle t^3+t,\ t^2+3\rangle','hand')
+P('$'+r_+r"'(t)=\langle3t^2,\,4t\rangle$, $"+r_+r'(1)=\langle0,0\rangle$. Find $'+r_+'(2)$.',r'\langle7,\ 6\rangle',(8-1,2*4-2)==(7,6))
+P(r'\calc $'+r_+r"'(t)=\langle\sin(t^2),\,\sqrt{1+t^3}\rangle$, $"+r_+r'(0)=\langle3,1\rangle$. Find $'+r_+'(2)$ to three decimal places.',r'\langle3.805,\ 4.241\rangle',near(NI(sin(x**2),0,2)+3,3.805) and near(NI(sqrt(1+x**3),0,2)+1,4.241))
+M('$'+r_+r'(t)=\langle\ln(t^2),\,t^{-1}\rangle$. Then $'+r_+"'(2)$ is",r'\langle1,\,-\frac14\rangle',[r'\langle\frac14,\,-\frac14\rangle',r'\langle1,\,\frac14\rangle',r'\langle\frac12,\,-\frac12\rangle'],(Q(2,2),-Q(1,4))==(1,-Q(1,4)))
+M('$'+r_+r"'(t)=\langle4t,\,2\rangle$ and $"+r_+r'(0)=\langle3,-1\rangle$. Then $'+r_+'(1)$ is',r'\langle5,\,1\rangle',[r'\langle2,\,2\rangle',r'\langle4,\,2\rangle',r'\langle7,\,1\rangle'],'hand')
+M(r'The length of $\langle2,-1\rangle$ is',r'\sqrt5',['1','3','5'],sqrt(5))
+M('$'+r_+r'(t)=\langle t^2-4t,\,t^3\rangle$. The tangent is vertical at $t=$',2,['0','4','3'],2)
+M('$'+r_+r'(t)=\langle\cos t,\,\sin t\rangle$. Then $'+r_+"''(t)$ equals",r'-\mathbf r(t)',[r'\mathbf r(t)',r"\mathbf r'(t)",r"-\mathbf r'(t)"],'hand')
+M(r'$\dint_0^1\langle2t,\,e^t\rangle\,dt=$\tall',r'\langle1,\,e-1\rangle',[r'\langle1,\,e\rangle',r'\langle2,\,e-1\rangle','e'],'hand')
+M('$'+r_+r"'(5)=\langle0,\,-3\rangle$. At $t=5$ the curve has",'a vertical tangent',['a horizontal tangent','slope $-3$','no tangent'],'hand')
+M(r'Which vector has the same direction as $\langle2,-3\rangle$?',r'\langle6,\,-9\rangle',[r'\langle-2,\,3\rangle',r'\langle3,\,-2\rangle',r'\langle4,\,-9\rangle'],'hand')
+finish('09-03')

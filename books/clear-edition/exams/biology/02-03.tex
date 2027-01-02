@@ -1,0 +1,91 @@
+\input{exams/biology/bio}
+\topic{2.3}{Cell Size and Surface Area}
+
+\begin{definitions}
+\defn{Surface area}{The total area of the outside of an object.}{}
+\defn{Volume}{The space inside an object.}{}
+\defn{Surface-to-volume ratio}{Surface area divided by volume. It tells how much outside there is for each unit of inside.}{}
+\end{definitions}
+
+\key{Food and waste cross the surface. The volume uses the food and makes the waste. As a cell grows, volume grows faster than surface, so the ratio falls. Small cells trade with their surroundings faster.}
+
+\skill{Cubes}
+\bfig[.4]{Find the surface-to-volume ratio of a cube with sides of 1 cm. Then do 2 cm.}{
+$SA=6s^2=6(1)^2=6$ & A cube has 6 square faces.\\
+$V=s^3=1$ & Length times width times height\\
+$\dfrac{SA}{V}=\dfrac{6}{1}=6$ & Units: per cm\\[5pt]
+$SA=6(2)^2=24$ & Now $s=2$. Surface is 4 times as big.\\
+$V=2^3=8$ & Volume is 8 times as big.\\
+$\dfrac{SA}{V}=\dfrac{24}{8}=3$ & The ratio is cut in half.}{\begin{tikzpicture}[scale=.8,line join=round]
+\foreach \x/\s in {0/.9,1.9/1.8}{\draw[thick,navy,fill=orange!20](\x,0)rectangle++(\s,\s);\draw[thick,navy,fill=orange!10](\x,\s)--++(.35*\s,.3*\s)--++(\s,0)--++(-.35*\s,-.3*\s)--cycle;\draw[thick,navy,fill=orange!35](\x+\s,0)--++(.35*\s,.3*\s)--++(0,\s)--++(-.35*\s,-.3*\s)--cycle;}
+\node[lb] at (.45,-.25){1 cm};\node[lb] at (2.8,-.25){2 cm};\node[lb] at (.5,-.75){ratio 6};\node[lb] at (2.9,-.75){ratio 3};\end{tikzpicture}}
+\bx{Find the ratio for a cube with sides of 5 $\mu$m.}{
+$SA=6(5)^2=150\ \mu\text{m}^2$ & Square the side first. Then times 6.\\
+$V=5^3=125\ \mu\text{m}^3$ & \\
+$\dfrac{150}{125}=1.2$ per $\mu$m & }
+\bx{See the pattern in the table.}{
+\begin{tabular}{@{}cccc@{}}side&$SA$&$V$&ratio\\\hline 1&6&1&6\\2&24&8&3\\3&54&27&2\\6&216&216&1\end{tabular} & For a cube, $\dfrac{6s^2}{s^3}=\dfrac{6}{s}$. Double the side: half the ratio.}
+
+\skill{Spheres and boxes}
+\bx{A round cell has a radius of 3 $\mu$m. Find its surface-to-volume ratio.}{
+$SA=4\pi r^2=4\pi(3)^2=113.1\ \mu\text{m}^2$ & Formula for a sphere\\
+$V=\frac43\pi r^3=\frac43\pi(3)^3=113.1\ \mu\text{m}^3$ & \\
+ratio $=1.0$ per $\mu$m & Shortcut for a sphere: $\dfrac3r=\dfrac33=1$}
+\bx{A second round cell has a radius of 6 $\mu$m. Which cell gets oxygen to its center faster?}{
+ratio $=\frac36=0.5$ per $\mu$m & Half the ratio of the small cell\\
+The small cell is faster. & It has more surface for each unit of volume. The center is also closer.}
+\bx{Two cells have the same volume, 64 $\mu\text{m}^3$. One is a cube, $4\times4\times4$. The other is flat, $16\times4\times1$. Compare.}{
+Cube: $SA=6(16)=96$, ratio $1.5$ & $96\div 64=1.5$\\
+Flat: $SA=2(16\cdot4+16\cdot1+4\cdot1)=168$ & Add the three kinds of faces. Double them.\\
+ratio $168\div 64=2.625$ & Flat shapes have more surface.}
+
+\skill{Shapes that raise the ratio}
+\bfig[.4]{Cells in the small intestine have many tiny fingers (microvilli). Why?}{
+Fingers add surface. & The volume hardly changes.\\
+More surface holds more transport proteins. & So food is taken in faster.\\
+Root hairs, gills and air sacs use the same idea. & Many small surfaces add up to a large one.}{\begin{tikzpicture}[scale=.8]
+\draw[thick,navy,fill=orange!15](0,0)--(0,1.6)\foreach \i in {0,...,6}{--++(0,.55)arc(180:0:.12)--++(0,-.55)--++(.1,0)}--(2.38,1.6)--(2.38,0)--cycle;\draw[thick,navy,fill=c3!18](1.2,.65)circle(.35);\node[lb] at (1.2,2.65){microvilli};\node[lb] at (1.2,-.25){cell of the intestine};\end{tikzpicture}}
+\bx{Why does an elephant have large thin ears?}{
+A large body has a low ratio. & It loses heat slowly.\\
+Thin ears add much surface and little volume. & Blood near the skin loses heat to the air.}
+\bx{Why must a mouse eat more food for each gram of its body than an elephant does?}{
+A mouse has a high ratio. & It loses heat fast through its skin.\\
+It must release more energy per gram. & So it uses more oxygen and food per gram. This is a high \emph{metabolic rate}.}
+
+\skill{Read an experiment}
+\bx{Agar cubes with a pink dye turn clear when acid soaks in. All stay in acid for 10 minutes. The acid moves in 0.5 cm from every side. What part of each cube turns clear: 1 cm, 2 cm, 3 cm?}{
+1 cm: all of it, 100\% & 0.5 cm from both sides meets in the middle.\\
+2 cm: pink center $1^3=1$ of 8 & $2-0.5-0.5=1$ cm is left pink.\\
+\quad clear part $\frac{7}{8}=87.5\%$ & \\
+3 cm: pink center $2^3=8$ of 27 & $3-1=2$ cm is left pink.\\
+\quad clear part $\frac{19}{27}=70.4\%$ & $27-8=19$}
+\bx{(Exam style) Use those results to explain why cells divide and do not keep growing.}{
+The same distance was covered in every cube. & Diffusion speed did not change.\\
+A smaller share of the large cube was reached. & Its surface-to-volume ratio is lower.\\
+A very large cell could not feed its center. & Two small cells have more surface than one large cell of the same volume.}
+
+\world{Nairobi, Kenya}{elephant}{Eight small cubes with 1 cm sides are put together to make one cube with 2 cm sides. How much surface is lost?}{Apart: $8\times 6=48\text{ cm}^2$. Together: $24\text{ cm}^2$. Half of the surface, $24\text{ cm}^2$, is lost.}
+\storynote{In 1638 Galileo of Italy wrote about size and strength. He showed that when an animal is made larger, its weight grows faster than the area of its bones. So a giant needs thicker bones, not only longer ones.}{Crushed ice cools a drink faster than one large block, because it has more surface.}
+
+\begin{practice}
+\pr{Find the surface area of a cube with sides of 4 cm.}{96 cm$^2$}
+\pr{Find the volume of a cube with sides of 4 cm.}{64 cm$^3$}
+\pr{Find the surface-to-volume ratio of a cube with sides of 4 cm.}{1.5 per cm}
+\pr{Find the surface-to-volume ratio of a cube with sides of 10 $\mu$m.}{0.6 per $\mu$m}
+\pr{A round cell has radius 2 $\mu$m. Find its surface-to-volume ratio.}{1.5 per $\mu$m}
+\pr{A round cell has radius 5 $\mu$m. Find its surface area to 1 decimal place.}{314.2 $\mu$m$^2$}
+\pr{Find the surface-to-volume ratio of a box 2 by 3 by 6 cm.}{2 per cm}
+\pr{The side of a cube is tripled. What happens to its surface-to-volume ratio?}{It is divided by 3.}
+\pr{The side of a cube is doubled. How many times larger is its volume?}{8 times}
+\pr{Which loses heat faster for each gram: a mouse or a horse?}{a mouse}
+\pr{Name two body parts that have a large surface for trade.}{air sacs in lungs, lining of the small intestine (or root hairs, gills)}
+\pr{Dye soaks 1 cm into each side of a 4 cm cube. What percent of the cube is reached?}{87.5\%}
+\pr{Which cube trades with its surroundings fastest for its volume? \opts{side 2 $\mu$m}{side 5 $\mu$m}{side 10 $\mu$m}{side 1 $\mu$m}}{D}
+\pr{As a cell grows with the same shape, its \opts{surface-to-volume ratio rises}{surface-to-volume ratio falls}{volume falls}{surface area falls}}{B}
+\pr{A cell has a surface area of 180 $\mu$m$^2$ and a volume of 120 $\mu$m$^3$. Its ratio is \opts{0.67}{1.5}{60}{300}}{B}
+\pr{Red blood cells are flat discs with a dent on each side. This shape helps because it \opts{keeps oxygen out}{makes the cell heavier}{gives more surface for oxygen to cross}{stores more DNA}}{C}
+\pr{Which change raises the surface-to-volume ratio of a cell? \opts{folding its membrane}{joining with another cell}{becoming a perfect ball}{growing larger}}{A}
+\pr{The cube with sides of 3 cm has a ratio of 2 per cm. A cube with sides of 6 cm has a ratio of \opts{1 per cm}{2 per cm}{4 per cm}{12 per cm}}{A}
+\pr{Four cells have the same volume. Which shape takes in food fastest? \opts{a cube}{a long thin thread}{a short thick rod}{a ball}}{B}
+\pr{A flatworm has no lungs or heart. It can live because \opts{its volume is large}{its surface-to-volume ratio is low}{its cells need no oxygen}{its flat body puts every cell near the surface}}{D}
+\end{practice}

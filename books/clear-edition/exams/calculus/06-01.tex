@@ -1,0 +1,67 @@
+\input{exams/calculus/tools}\topic{6.1}{Accumulated Change as Area}
+
+\begin{definitions}
+\defn{Accumulated change}{The total change of a quantity over an interval of time.}{}
+\defn{Signed area}{Area above the axis counts as positive. Area below the axis counts as negative.}{}
+\end{definitions}
+
+\key{If $r(t)$ is a rate of change, the signed area between the graph of $r$ and the $t$-axis is the change of the quantity. Its unit is (unit of $r$) times (unit of $t$).}
+
+\skill{A constant rate and a rate that changes evenly}
+\exfig{Water flows into a tank at 5 gallons per minute. How much goes in from $t=2$ to $t=6$ minutes?}{
+5\cdot(6-2)=20 & Rate times time \\
+\text{gallons} & $\frac{\text{gallons}}{\text{minute}}\cdot\text{minutes}=\text{gallons}$ \\
+\text{area}=20 & It is the area of the rectangle: height 5, width 4.}{\gr[xlabel={$t$},ylabel={$r$},xtick={2,6},ytick={5}]{-.6}{7.9}{-.9}{6.9}{\under{2:6}{5}\addplot[domain=0:7.9]{5};}}
+\exfig{The rate is $r(t)=2t$ gallons per minute. How much goes in from $t=0$ to $t=4$?}{
+\fr12\cdot4\cdot8=16 & The area is a triangle: base 4, height $r(4)=8$. \\
+16\text{ gallons} & }{\gr[xlabel={$t$},ylabel={$r$},xtick={4},ytick={8}]{-.6}{5}{-1.2}{10}{\under{0:4}{2*x}\addplot[domain=0:5]{2*x};}}
+\ex{The rate changes evenly from 6 to 10 liters per hour in 3 hours. How much goes in?}{
+\fr{6+10}{2}\cdot3=24\text{ liters} & Trapezoid: average of the parallel sides, times the width}
+
+\skill{Below the axis}
+\exfig{A car's velocity (m/s) is graphed. Find its change of position from $t=0$ to $t=6$.}{
+0\text{ to }4:\ \fr12\cdot4\cdot6=12 & Above the axis: moves forward \\
+4\text{ to }6:\ -\fr12\cdot2\cdot3=-3 & Below the axis: moves back \\
+12-3=9\text{ m} & Change of position: add the signed areas}{\gr[xlabel={$t$},ylabel={$v$},xtick={4,6},ytick={-3,6}]{-.6}{6.9}{-4.4}{7.4}{\under{0:4}{6-1.5*x}\under[orange]{4:6}{6-1.5*x}\addplot[domain=0:6]{6-1.5*x};}}
+\ex{What total distance does the same car travel?}{
+12+3=15\text{ m} & Distance: add the areas without signs}
+
+\skill{Amount at the end}
+\ex{A tank has 50 gallons at $t=0$. The net rate is the $v$ of Example 4, now in gallons per hour. How much is in the tank at $t=6$?}{
+50+9=59\text{ gallons} & Start + accumulated change}
+\ex{When is the amount in that tank greatest?}{
+t=4 & The rate changes from positive to negative there: $50+12=62$ gallons.}
+
+\skill{Other shapes}
+\exfig{Find the area under $y=\sqrt{9-x^2}$ from $-3$ to 3.}{
+x^2+y^2=9,\ y\ge0 & The top half of a circle with radius 3 \\
+\fr12\pi(3)^2=\fr{9\pi}{2} & }{\gr[axis equal image]{-3.6}{3.6}{-.9}{3.7}{\addplot[draw=none,fill=side!25,domain=0:3.1416,samples=80]({3*cos(x)},{3*sin(x)})--cycle;\addplot[domain=0:3.1416,samples=80]({3*cos(x)},{3*sin(x)});}}
+\ex{(Exam style) $r(t)$ is the rate at which people enter a hall, in people per hour. What does the area under $r$ from $t=1$ to $t=3$ mean?}{
+\text{people} & $\frac{\text{people}}{\text{hour}}\cdot\text{hours}$ \\
+\text{number who enter} & The number of people who enter from $t=1$ hour to $t=3$ hours. Not the number in the hall: others were there, or left.}
+\world{A phone battery}{battery}{A phone uses power at 300 milliwatts for 2 hours, then at 900 milliwatts for half an hour. How much energy does it use?}{$300\cdot2+900\cdot0.5=1050$ milliwatt-hours: the area of two rectangles.}
+\storynote{Around 1350 Nicole Oresme in Paris drew speed as height and time as width. He saw that the area shows the distance traveled.}{Your electric bill is an area: power times time, added up all month.}
+
+\room{8cm}\begin{practice}
+\pr{A pump works at 12 liters per minute from $t=3$ to $t=10$. How much does it move?}{$84$ liters}
+\pr{The rate is $r(t)=3t$ dollars per day. Find the change from $t=0$ to $t=6$.}{$54$ dollars}
+\pr{A rate changes evenly from 4 to 9 feet per second in 6 seconds. Find the change.}{$39$ feet}
+\pr{\nofigure Problems 4 to 8 use this graph of $v$ in m/s.\\ \gr[xlabel={$t$},ylabel={$v$},xtick={2,4,5,7},ytick={-2,4}]{-.6}{7.9}{-3}{5}{\addplot coordinates{(0,4)(2,4)(4,0)(5,-2)(7,-2)};\dotc{(0,4)(2,4)(4,0)(5,-2)(7,-2)}}\\ Find the change of position from 0 to 4 s.}{$12$ m}
+\pr{\nofigure Find the change of position from 4 to 7 s.}{$-5$ m}
+\pr{\nofigure Find the change of position from 0 to 7 s.}{$7$ m}
+\pr{\nofigure Find the total distance from 0 to 7 s.}{$17$ m}
+\pr{\nofigure The position at $t=0$ is 10 m. When is it greatest, and what is it?}{at $t=4$ s, 22 m}
+\pr{Find the area under $y=\sqrt{16-x^2}$ from 0 to 4.}{$4 \pi$}
+\pr{Find the area under $y=|x|$ from $-2$ to 3.}{$\frac{13}{2}$}
+\pr{Find the area under $y=2+\sqrt{1-x^2}$ from $-1$ to 1.}{$\frac{\pi}{2} + 4$}
+\pr{$f(t)$ is in miles per hour, $t$ in hours. What is the unit of the area under $f$?}{miles}
+\pr{$C(x)$ is a marginal cost in dollars per item. What does the area under it from 100 to 150 mean?}{the cost in dollars to go from 100 items to 150 items}
+\pr{The rate is 8 gallons per hour for 3 hours, then 2 gallons per hour for 5 hours. The change is \opts{$31$ gallons}{$10$ gallons}{$80$ gallons}{$34$ gallons}}{D}
+\pr{The signed area under $y=x$ from $-3$ to 5 is \opts{$8$}{$-8$}{$2$}{$17$}}{A}
+\pr{\nofigure $r(t)$ is a rate in liters per minute, and the area from 0 to 10 is 45. This means that \optl{the amount at $t=10$ is 45 liters}{the rate grows by 45}{the amount grows by 45 liters in 10 minutes}{the rate at $t=10$ is 45}}{C}
+\pr{A velocity graph is above the axis with area 20, then below with area 14. The total distance is \opts{$20$}{$34$}{$6$}{$-6$}}{B}
+\pr{The signed area under $y=\sin x$ from 0 to $2\pi$ is \opts{$2\pi$}{$4$}{$2$}{$0$}}{D}
+\pr{The area of a quarter of a circle with radius 6 is \opts{$36\pi$}{$3\pi$}{$9 \pi$}{$18\pi$}}{C}
+\pr{A tank has 30 liters at $t=0$. The net rate is $-2$ liters per minute for 6 minutes. The amount is then \opts{$28$ liters}{$18$ liters}{$-12$ liters}{$42$ liters}}{B}
+\pr{A rate $r(t)>0$ is decreasing. The amount is \opts{increasing}{negative}{constant}{decreasing}}{A}
+\end{practice}

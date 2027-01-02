@@ -1,0 +1,99 @@
+\providecommand{\pcg}[2][]{\begin{tikzpicture}\begin{axis}[ctc,width=5.8cm,height=5.8cm,xmin=-5.5,xmax=5.5,ymin=-5.5,ymax=5.5,xtick={-4,-2,2,4},ytick={-4,-2,2,4},minor tick num=1,#1]#2\end{axis}\end{tikzpicture}}
+\providecommand{\pfull}[1]{\addplot[only marks,mark=*,mark size=1.9pt,navy] coordinates {#1};}
+\providecommand{\popen}[1]{\addplot[only marks,mark=*,mark size=1.9pt,mark options={fill=white,draw=navy,thick}] coordinates {#1};}
+\topic{9.6}{Piecewise Functions}
+
+\begin{definitions}
+\defn{Piecewise function}{A function with different rules for different parts of its domain.}{}
+\defn{Condition}{The part after ``if''. It tells which $x$'s use that rule.}{}
+\defn{Boundary}{An $x$ where the rule changes. Only one piece includes it.}{}
+\defn{Step function}{A piecewise function whose pieces are all flat, like stairs.}{}
+\end{definitions}
+
+\key{Read the conditions first. Find the \textbf{one} condition that $x$ fits. Use only that rule. \; On a graph: a filled dot for $\leq$ or $\geq$, an open dot for $<$ or $>$.}
+
+\skill{Evaluate}
+\ex{$f(x)=\begin{cases}2x+1&\text{if }x<3\\x^2-4&\text{if }x\geq3\end{cases}$ \quad Find $f(-1)$, $f(3)$ and $f(5)$.}{
+-1<3:\quad f(-1)=2(-1)+1=-1 & $-1$ fits the first condition. Use the first rule.\\
+3\geq3:\quad f(3)=3^2-4=5 & 3 fits the second condition ($\geq$ includes 3).\\
+5\geq3:\quad f(5)=5^2-4=21 & Second rule again.}
+\ex{For the same $f$, a student writes $f(3)=2(3)+1=7$. What is wrong?}{
+3<3\ \text{ is false} & 3 does not fit the first condition.\\
+f(3)=5 & Use the second rule. A function has only one output.}
+\ex{$g(x)=\begin{cases}4&\text{if }x\leq-2\\|x|&\text{if }-2<x<2\\6-x&\text{if }x\geq2\end{cases}$ \quad Find $g(-2)+g(-1)+g(4)$.}{
+g(-2)=4 & $-2\leq-2$: first rule.\\
+g(-1)=|{-}1|=1 & Between $-2$ and 2: middle rule.\\
+g(4)=6-4=2 & $4\geq2$: last rule.\\
+4+1+2=7 & }
+
+\skill{Find the input}
+\ex{$f(x)=\begin{cases}x+6&\text{if }x<0\\3x&\text{if }x\geq0\end{cases}$ \quad Solve $f(x)=9$.}{
+x+6=9,\quad x=3 & First rule. But 3 is not less than 0. Throw it out.\\
+3x=9,\quad x=3 & Second rule. $3\geq0$ is true. Keep it.\\
+x=3 & Always check the condition.}
+\ex{For the same $f$, solve $f(x)=3$.}{
+x+6=3,\quad x=-3 & $-3<0$ is true. Keep it.\\
+3x=3,\quad x=1 & $1\geq0$ is true. Keep it.\\
+x=-3\text{ or }x=1 & }
+
+\skill{Graph}
+\exfig{Graph $f(x)=\begin{cases}x+3&\text{if }x<0\\-x+1&\text{if }x\geq0\end{cases}$ \quad Find the domain and range.}{
+(-3,0),\ (-1,2) & Points on $y=x+3$ with $x<0$.\\
+(0,3)\ \text{open dot} & Where the first piece stops. 0 is not in it.\\
+(0,1)\ \text{filled dot} & The second piece starts here.\\
+(1,0),\ (4,-3) & Points on $y=-x+1$ with $x\geq0$.\\
+\text{domain: all real} & Every $x$ fits one condition.\\
+\text{range: }y<3 & The heights go up to 3, but never reach 3.}{\pcg{\addplot[domain=-5.4:0]{x+3};\addplot[domain=0:5.4]{-x+1};\pfull{(0,1)}\popen{(0,3)}}}
+\exfig{Graph $f(x)=\begin{cases}x^2&\text{if }x\leq1\\2x-1&\text{if }x>1\end{cases}$}{
+(-2,4),\ (0,0),\ (1,1) & Left piece: part of the parabola.\\
+2(1)-1=1 & The right piece also starts at height 1.\\
+(2,3),\ (3,5) & Right piece: a line.\\
+\text{no gap at }x=1 & The filled dot covers the open dot.}{\pcg[ymin=-1.5,ymax=6.5,xmin=-3.8,xmax=4.2,ytick={2,4,6}]{\addplot[domain=-2.5:1]{x^2};\addplot[domain=1:3.7]{2*x-1};\pfull{(1,1)}}}
+
+\skill{Write the rule from a graph}
+\exfig{Write the rule for this graph.}{
+\text{flat at }3,\ x<-1 & Open dot at $(-1,3)$: use $<$.\\
+\text{line through }(-1,-2),(1,2) & Slope $\frac{2-(-2)}{1-(-1)}=2$.\\
+y=2x & $2(1)+b=2$ gives $b=0$.\\
+f(x)=\begin{cases}3&x<-1\\2x&x\geq-1\end{cases} & The filled dot is on the line: use $\geq$.}{\pcg{\addplot[domain=-5.4:-1]{3};\addplot[domain=-1:2.7]{2*x};\pfull{(-1,-2)}\popen{(-1,3)}\addplot[only marks,mark=*,mark size=1.6pt,orange] coordinates{(1,2)};}}
+\ex{Write $f(x)=|x-4|$ as a piecewise function.}{
+x-4\geq0\text{ when }x\geq4 & Inside is 0 or more: drop the bars.\\
+x-4<0\text{ when }x<4 & Inside is negative: change every sign.\\
+\rule[-15pt]{0pt}{38pt}f(x)=\begin{cases}4-x&\text{if }x<4\\x-4&\text{if }x\geq4\end{cases} & }
+
+\skill{Match the pieces, and use them}
+\ex{For what $k$ do the pieces of $f(x)=\begin{cases}kx+1&\text{if }x<2\\x^2+3&\text{if }x\geq2\end{cases}$ meet at $x=2$?}{
+2k+1 & Height of the first piece at $x=2$.\\
+2^2+3=7 & Height of the second piece at $x=2$.\\
+2k+1=7,\quad k=3 & Make them equal.}
+\ex{A park charges \$8 each for the first 10 people and \$5 for each person after that. Find the cost for 25 people. \; (A) \$125 \quad (B) \$155 \quad (C) \$200 \quad (D) \$75}{
+C(n)=\begin{cases}8n&n\leq10\\80+5(n-10)&n>10\end{cases} & The first 10 people always cost $8\cdot10=80$.\\
+C(25)=80+5(15)=155 & $25>10$: second rule. (B)}
+
+\world{Water bills}{water-wave}{A city charges \$2 for each unit of water up to 30 units, and \$3.50 for each unit above 30. Write the cost for $u$ units. Find the bill for 42 units.}{$C(u)=2u$ if $0\leq u\leq30$, and $C(u)=60+3.5(u-30)$ if $u>30$. \; $C(42)=60+3.5(12)=\$102$.}
+\storynote{In the 1700s mathematicians argued: can a curve that is made of several pieces be \emph{one} function? In 1837 Peter Dirichlet described a function as any rule that gives one $y$ for each $x$. The pieces were allowed.}{Income tax, phone plans and postage all change their rule at a boundary.}
+
+\begin{practice}
+\pr{Find $f(-2)$ and $f(1)$. \; $f(x)=\begin{cases}5-x&\text{if }x<1\\x^2+2&\text{if }x\geq1\end{cases}$}{7 and 3}
+\pr{For the $f$ in problem 1, find $f(0)+f(4)$.}{23}
+\pr{For the $f$ in problem 1, solve $f(x)=11$.}{$x=-6$ or $x=3$}
+\pr{For the $f$ in problem 1, solve $f(x)=2$.}{no solution}
+\pr{Find $g(0)$, $g(3)$, $g(4)$. \; $g(x)=\begin{cases}-3&\text{if }x\leq0\\2x&\text{if }0<x<4\\10&\text{if }x\geq4\end{cases}$}{$-3$, 6, 10}
+\pr{What is the range of the $g$ in problem 5?}{$y=-3$, $0<y<8$, or $y=10$}
+\pr{Write $|x+3|$ as a piecewise function.}{$-x-3$ if $x<-3$; \; $x+3$ if $x\geq-3$}
+\pr{Graph $f(x)=\begin{cases}2&\text{if }x<1\\x-1&\text{if }x\geq1\end{cases}$}{flat line at height 2 with an open dot at $(1,2)$; line from the filled dot $(1,0)$ through $(3,2)$}
+\pr{Graph $f(x)=\begin{cases}-x&\text{if }x\leq0\\x^2&\text{if }x>0\end{cases}$ Is there a gap?}{line through $(-2,2)$ to $(0,0)$, then half a parabola through $(2,4)$; no gap}
+\pr{Write the rule.\par\centerline{\scalebox{.86}{\pcg{\addplot[domain=-5.4:1]{x-1};\addplot[domain=1:5.4]{4};\popen{(1,4)}\pfull{(1,0)}\addplot[only marks,mark=*,mark size=1.6pt,orange] coordinates{(-1,-2)};}}}}{$x-1$ if $x\leq1$; \; 4 if $x>1$}
+\pr{For what $k$ do the pieces meet at $x=3$? \; $f(x)=\begin{cases}x+k&\text{if }x<3\\2x^2&\text{if }x\geq3\end{cases}$}{$k=15$}
+\pr{Parking costs \$4 for each of the first 3 hours and \$2 for each hour after that. Find the cost for 8 hours.}{\$22}
+\pr{For the parking in problem 12, how many hours cost \$30?}{12 hours}
+\pr{A worker earns \$18 an hour for up to 40 hours and \$27 an hour after that. Find the pay for 46 hours.}{\$882}
+\pr{Find $h(2)$. \quad $h(x)=\begin{cases}x^2-1&\text{if }x<2\\3x-1&\text{if }x\geq2\end{cases}$\rule[-11pt]{0pt}{0pt} \opts{5}{$-1$}{3}{8}}{A}
+\pr{For the $h$ in problem 15, find $h(h(0))$.\rule[-5pt]{0pt}{0pt} \opts{$-1$}{$-4$}{0}{2}}{C}
+\pr{For the $h$ in problem 15, how many solutions has $h(x)=8$?\rule[-5pt]{0pt}{0pt} \opts{1}{3}{0}{2}}{D: $x=-3$ and $x=3$}
+\pr{Which equals $\dfrac{|x|}{x}$ for $x\neq0$?\rule[-11pt]{0pt}{0pt} \opts{1 for every $x$}{1 if $x>0$; $-1$ if $x<0$}{$-1$ if $x>0$; 1 if $x<0$}{$x$ if $x>0$; $-x$ if $x<0$}}{B}
+\pr{What is the range of $f(x)=\begin{cases}x&\text{if }x<0\\5&\text{if }x\geq0\end{cases}$ ?\rule[-11pt]{0pt}{0pt} \opts{$y\leq5$}{$y<0$ or $y\geq5$}{all real numbers}{$y<0$ or $y=5$}}{D}
+\pr{A graph has an open dot at $(2,1)$ and a filled dot at $(2,-4)$. What is $f(2)$?\rule[-5pt]{0pt}{0pt} \opts{$-4$}{$-3$}{undefined}{1}}{A}
+\pr{For what $a$ do the pieces meet at $x=-1$? \; $f(x)=\begin{cases}ax+2&\text{if }x\leq-1\\x^2+4&\text{if }x>-1\end{cases}$\rule[-11pt]{0pt}{0pt} \opts{7}{$-3$}{3}{$-7$}}{B}
+\pr{A post office charges \$3 for up to 1 kg and \$2 more for each extra kilogram or part of one. What does 3.4 kg cost?\rule[-5pt]{0pt}{0pt} \opts{\$7}{\$11}{\$9}{\$7.80}}{C}
+\end{practice}

@@ -1,0 +1,112 @@
+T 2.9 | Circular Motion
+D Uniform circular motion | Motion in a circle at a steady speed. The velocity still changes, because its direction changes.
+D Centripetal acceleration | The acceleration toward the center of the circle. ``Centripetal'' means ``toward the center.''
+D Period ($T$) | The time for one full circle, in seconds.
+D Frequency ($f$) | The number of circles in one second, in hertz (Hz).
+KEY $$a_c=\dfrac{v^2}{r}\qquad \sum F_{\text{toward center}}=\dfrac{mv^2}{r}\qquad v=\dfrac{2\pi r}{T}\qquad T=\dfrac1f$$ ``Centripetal force'' is not a new force. It is the name of the \emph{net} force toward the center.
+G
+S Speed, period and acceleration
+E A toy plane flies in a circle of radius 2.0 [m]. It takes 4.0 [s] to go around once. Find its speed and its acceleration.
+ k r=2.0 [m],\ T=4.0 [s] | One circle is $2\pi r$ long.
+ l v=\frac{2\pi r}{T} | Distance over time
+ n v=\frac{2\pi(2.0)}{4.0}=3.14 [m/s] |
+ l a_c=\frac{v^2}{r} | It points to the center at every moment.
+ n a_c=\frac{3.14^2}{2.0}=4.9 [m/s^2] |
+ c [m^2/s^2] \div [m]=[m/s^2] | The units are right for an acceleration.
+ P \begin{tikzpicture}[scale=.8]\draw[side,dashed](0,0)circle(1.5);\fill(0,0)circle(1.3pt);\foreach \a in {20,140,260}{\fill[navy](\a:1.5)circle(.1);\draw[var](\a:1.5)--++({\a+90}:.9);\draw[far](\a:1.5)--(\a:.75);}\node[font=\scriptsize]at(2.15,.95){$v$};\node[font=\scriptsize]at(.95,.1){$a_c$};\end{tikzpicture}
+= 2*pi*2/4 = 3.14 ; pi**2/2 = 4.9
+E A wheel turns 5.0 times each second. A stone is stuck in it, 0.30 [m] from the center. Find its speed.
+ k f=5.0 [Hz],\ r=0.30 [m] | ``Times each second'' is frequency.
+ l T=\frac1f | Period and frequency are upside-down partners.
+ n T=\frac{1}{5.0}=0.20 [s] |
+ n v=\frac{2\pi(0.30)}{0.20}=9.4 [m/s] |
+ c "circle 1.88 m, five times | $5\times1.88=9.4$ m in 1 s
+= 1/5 = 0.20 ; 2*pi*.3/.2 = 9.4 ; 2*pi*.3 = 1.88
+E A car goes around the same curve at twice the speed. What happens to its acceleration?
+ m \frac{(2v)^2}{r}=4\,\frac{v^2}{r} | $v$ is squared, so it is 4 times as large.
+S Which force points to the center?
+E A 0.50 [kg] ball on a string moves in a level circle on a smooth table. $r=0.80$ [m] and $v=4.0$ [m/s]. Find the tension.
+ k m=0.50 [kg],\ r=0.80 [m],\ v=4.0 [m/s] | Weight and normal force balance.
+ l F_T=\frac{mv^2}{r} | Only the string pulls toward the center.
+ n F_T=\frac{(0.50)(4.0)^2}{0.80}=10 [N] |
+ c "If the string breaks | The ball leaves in a straight line, along $v$. It does not fly straight out.
+ P \begin{tikzpicture}[scale=.8]\draw[side,dashed](0,0)circle(1.4);\fill(0,0)circle(1.3pt);\draw[navy](0,0)--(1.4,0);\fill[navy](1.4,0)circle(.12);\draw[far](1.4,0)--(.6,0)node[above]{\scriptsize $F_T$};\draw[var](1.4,0)--(1.4,1.2)node[right]{\scriptsize $v$};\end{tikzpicture}
+= .5*16/.8 = 10
+E A car goes around a flat curve of radius 50 [m]. $\mu_s=0.80$. Find the greatest safe speed.
+ l \mu_smg=\frac{mv^2}{r} | Static friction points to the center. At the greatest speed it is at its greatest.
+ s v=\sqrt{\mu_sgr} | The mass cancels: trucks and cars have the same limit.
+ n v=\sqrt{(0.80)(10)(50)}=20 [m/s] |
+ c "72 km/h | Sensible for a tight curve on a dry road
+= sqrt(400) = 20
+E Which force plays this part: (a) the Moon around the Earth, (b) clothes in a spinning washing machine?
+ t (a) Gravity | It pulls the Moon toward the Earth.
+ t (b) The normal force from the wall | Water leaves through the holes, because nothing pushes it in.
+S Vertical circles
+E A 60 [kg] rider goes over the top of a hill at 5.0 [m/s]. The hill is part of a circle of radius 10 [m]. Find the normal force from the seat.
+ k F_g=600 [N]\text{ down},\ r=10 [m] | At the top, the center is \emph{below}, so down is positive.
+ l mg-F_N=\frac{mv^2}{r} | Forces toward the center minus forces away from it
+ n 600-F_N=\frac{(60)(25)}{10}=150 |
+ n F_N=450 [N] | Less than the weight: the rider feels light.
+ c "$v$ larger, $F_N$ smaller | At $v=\sqrt{gr}=10$ m/s the rider leaves the seat.
+ P \begin{tikzpicture}[scale=.8]\draw[thick,navy](200:0)++(-1.7,-.9) arc(150:30:1.963);\fill[navy](0,.18)circle(.12);\draw[far](0,.18)--(0,1)node[right]{\scriptsize $F_N$};\draw[far](.05,.18)--(.05,-1.1)node[right]{\scriptsize $F_g$};\draw[var](0,.18)--(1.2,.18)node[right]{\scriptsize $v$};\end{tikzpicture}
+= 60*25/10 = 150 ; 600-150 = 450 ; sqrt(100) = 10
+E The same rider goes through the \emph{bottom} of a dip with the same speed and radius. Find the normal force.
+ l F_N-mg=\frac{mv^2}{r} | At the bottom, the center is \emph{above}.
+ n F_N=600+150=750 [N] | The rider feels heavy.
+= 600+150 = 750
+E Water stays in a bucket that swings over your head in a circle of radius 0.90 [m]. Find the least speed at the top.
+ l mg=\frac{mv^2}{r} | At the least speed, gravity alone gives the centripetal force. $F_N=0$.
+ s v=\sqrt{gr} |
+ n v=\sqrt{(10)(0.90)}=3.0 [m/s] |
+= sqrt(9) = 3.0
+S Angles and orbits
+E A 0.20 [kg] ball on a string moves in a level circle, with the string at $30^\circ$ from the vertical. The circle's radius is 0.40 [m]. Find the speed.
+ l F_T\cos\theta=mg | Up and down balance.
+ l F_T\sin\theta=\frac{mv^2}{r} | The level part points to the center.
+ s \tan\theta=\frac{v^2}{gr} | Divide the second by the first.
+ n v=\sqrt{(10)(0.40)\tan30^\circ}=1.5 [m/s] | The mass cancels.
+ P (.32) \begin{tikzpicture}[scale=.95]\fill[pattern=north east lines,pattern color=side](-.5,2.2)rectangle(.5,2.34);\draw[thick,navy](-.5,2.2)--(.5,2.2);\draw[side,dashed](0,2.2)--(0,.5);\draw[side,dashed](0,.5)ellipse(.98 and .25);\draw[navy](0,2.2)--(.98,.5);\draw[far](.98,.5)--(.55,1.246)node[right]{\scriptsize $F_T$};\draw[far](.98,.5)--(.98,-.25)node[right]{\scriptsize $mg$};\fill[navy](.98,.5)circle(.1);\draw(0,1.6)arc(-90:-60:.6);\node[font=\scriptsize]at(.2,1.35){$30^\circ$};\end{tikzpicture}
+= sqrt(4*tand(30)) = 1.5
+E (Exam style) A coin sits on a turning plate. The plate turns faster and faster. The coin slides off. Explain, and say whether a coin nearer the center slides first.
+ t Friction must equal $\frac{mv^2}{r}=\frac{4\pi^2mr}{T^2}$. | Use $v=\frac{2\pi r}{T}$. All coins have the same $T$.
+ t When this is more than $\mu_smg$, the coin slides. | Friction has a greatest value.
+ t The coin farther out slides first. | At the same $T$, a larger $r$ needs a larger force.
+W London, England | ferris-wheel | A large wheel has a radius of 60 m and turns once in 30 minutes. Find a rider's speed and centripetal acceleration. Does a 70 kg rider feel lighter at the top? | $v=\frac{2\pi(60)}{1800}=0.21$ m/s. $a_c=\frac{0.21^2}{60}=7.3\times10^{-4}$ m/s$^2$. The change in $F_N$ is $70a_c=0.05$ N, far too small to feel.
+= 2*pi*60/1800 = 0.21 ; (2*pi*60/1800)**2/60 = 7.3e-4 ; 70*(2*pi*60/1800)**2/60 = 0.05
+H Christiaan Huygens of the Netherlands found the rule $a=\frac{v^2}{r}$ and published it in 1673, in a book about clocks. | Highway builders tilt the road on fast curves, so that part of the normal force points to the center.
+Q $v=6.0$ m/s and $r=3.0$ m. Find $a_c$. | 12 m/s$^2$
+= 36/3 = 12
+Q A 2.0 kg toy moves with $a_c=12$ m/s$^2$. Find the net force. | 24 N, toward the center
+= 24 = 24
+Q A fan turns 20 times in 5.0 s. Find $f$ and $T$. | 4.0 Hz; 0.25 s
+= 20/5 = 4.0 ; 1/4 = 0.25
+Q A child sits 1.5 m from the center of a ride with $T=6.0$ s. Find the child's speed. | 1.6 m/s
+= 2*pi*1.5/6 = 1.6
+Q A 1000 kg car goes around a 40 m curve at 10 m/s. Find the friction. | 2500 N
+= 1000*100/40 = 2500
+Q Find the least $\mu_s$ for the car in problem 5. | 0.25
+= 2500/10000 = 0.25
+Q A 0.30 kg ball on a 0.60 m string moves at 3.0 m/s in a level circle on a smooth table. Find the tension. | 4.5 N
+= .3*9/.6 = 4.5
+Q The string breaks at 18 N. Find the greatest speed of the ball in problem 7. | 6.0 m/s
+= sqrt(18*.6/.3) = 6.0
+Q A 50 kg rider passes the bottom of a circle of radius 8.0 m at 6.0 m/s. Find the normal force. | 725 N
+= 500+225 = 725
+Q The same rider passes the top of a hill of radius 8.0 m at 6.0 m/s. Find the normal force. | 275 N
+= 500-225 = 275
+Q At what speed does a car leave the road at the top of a round hill of radius 22.5 m? | 15 m/s
+= sqrt(225) = 15
+Q A 0.40 kg ball on a 1.0 m string swings in a vertical circle. At the top it moves at 5.0 m/s. Find the tension. | 6.0 N
+= .4*25-4 = 6.0
+Q A runner takes a curve of radius 25 m at 5.0 m/s. Find the centripetal acceleration. | 1.0 m/s$^2$
+= 25/25 = 1.0
+Q The runner in problem 13 runs at the same speed on a curve of radius 12.5 m. Find $a_c$. | 2.0 m/s$^2$
+= 25/12.5 = 2.0
+M A ball on a string moves in a circle at a steady speed. Its acceleration | points to the center | is zero | points along its velocity | points away from the center |
+M The string of a ball in a level circle breaks. Seen from above, the ball first moves | in a straight line along its velocity | straight out from the center | in toward the center | along the same circle |
+M The speed of a car on a curve is tripled. The friction needed is | 9 times as large | 3 times as large | 6 times as large | the same |
+M Which arrow does \emph{not} belong on a free-body diagram of a car on a flat curve? | centripetal force | gravity | normal force | static friction | Friction \emph{is} the centripetal force here.
+M Two children ride on a turning plate, one at $r$ and one at $2r$. The outer child's acceleration is | 2 times as large | 4 times as large | half as large | the same | $a_c=\frac{4\pi^2r}{T^2}$, with the same $T$
+M A roller coaster is upside down at the top of a loop at the least safe speed. At that moment | the normal force is zero | gravity is zero | the net force is zero | the normal force equals the weight |
+M A bucket on a rope moves in a vertical circle at a steady speed. The tension is greatest | at the bottom | at the top | halfway up | nowhere: it is the same all around |
+M A graph of $a_c$ against $v^2$ for a fixed circle is a straight line. Its slope is | $\frac1r$ | $r$ | $\frac mr$ | $r^2$ |

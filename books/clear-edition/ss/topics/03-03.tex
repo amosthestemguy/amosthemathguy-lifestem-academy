@@ -1,0 +1,101 @@
+\topic{3.3}{Logical Reasoning}
+
+\begin{definitions}
+\defn{Statement}{A sentence that is either true (T) or false (F). We name statements $p$, $q$, $r$.}{}
+\defn{Negation}{``Not $p$'', written $\neg p$. It is true when $p$ is false, and false when $p$ is true.}{}
+\defn{Implication}{``If $p$ then $q$'', written $p\Rightarrow q$.}{}
+\defn{Converse}{Swap the two parts of $p\Rightarrow q$. The converse is $q\Rightarrow p$.}{}
+\defn{Contrapositive}{``The contrapositive of a conditional statement `If p, then q' is `If not q, then not p.'\,''}{Archimedes Standards}
+\defn{Valid argument}{An argument whose conclusion \textbf{must} be true whenever its first statements are true.}{}
+\end{definitions}
+
+\skill{Statements and negations}
+\ex{Which are statements? (a) Abuja is the capital of Nigeria. (b) Close the door. (c) $4+5=10$.}{
+\text{(a) is a statement} & It is true.\\
+\text{(b) is not} & An order cannot be true or false.\\
+\text{(c) is a statement} & It is false. A false statement is still a statement.}
+\ex{Write the negation of (a) ``Kano is a city'' (b) $x>5$.}{
+\text{(a) Kano is not a city.} & The negation says the opposite. Here it is false.\\
+\text{(b) }x\le 5 & If $x$ is not more than 5, it is 5 or less. Do not forget the 5.}
+\key{The negation of ``all are'' is ``\textbf{some are not}''. The negation of ``some are'' is ``\textbf{none are}''.}
+\ex{Negate (a) ``All goats eat grass'' (b) ``Some buses are late''.}{
+\text{(a) Some goats do not eat grass.} & One goat that does not is enough.\\
+\text{(b) No buses are late.} & }
+\ex{(WAEC style) Negate ``No trader was absent''.}{
+\text{Some traders were absent.} & At least one was absent.}
+
+\skill{And, or}
+\key{``$p$ and $q$'', written $p\wedge q$, needs \textbf{both} true. ``$p$ or $q$'', written $p\vee q$, needs \textbf{at least one} true.}
+\ex{$p$: 7 is prime. $q$: 8 is prime. Find the truth value of $p\wedge q$, $p\vee q$ and $\neg q$.}{
+p\text{ is T},\quad q\text{ is F} & $8=2\times 4$, so 8 is not prime.\\
+p\wedge q\text{ is F} & ``And'' needs both.\\
+p\vee q\text{ is T} & ``Or'' needs only one.\\
+\neg q\text{ is T} & Turn F into T.}
+\ex{$p$: The shop is open. $q$: The light is on. Write $p\wedge\neg q$ in words.}{
+\text{The shop is open and the light is not on.} & }
+
+\skill{If \ldots{} then}
+\key{$p\Rightarrow q$ is false in one case only: $p$ is true but $q$ is false. That is a broken promise.}
+\exfig{Complete a truth table for $p\wedge q$, $p\vee q$ and $p\Rightarrow q$.}{
+\text{2 statements: 4 rows} & $2\times 2$ choices: TT, TF, FT, FF\\
+p\wedge q:\text{ T F F F} & T only when both are T\\
+p\vee q:\text{ T T T F} & F only when both are F\\
+p\Rightarrow q:\text{ T F T T} & F only in the row T, F}{\renewcommand{\arraystretch}{1.25}\small\begin{tabular}{cc|ccc}$p$&$q$&$p\wedge q$&$p\vee q$&$p\Rightarrow q$\\\hline T&T&T&T&T\\T&F&F&T&F\\F&T&F&T&T\\F&F&F&F&T\end{tabular}}
+\ex{(JAMB style) $p$ is true and $q$ is false. Find the truth value of $(p\vee q)\Rightarrow q$.}{
+p\vee q\text{ is T} & Do the brackets first.\\
+\text{T}\Rightarrow\text{F is F} & True, then false: the one false case.}
+
+\skill{Converse and contrapositive}
+\key{A statement and its contrapositive are always both true or both false. The converse may be different.}
+\ex{Write the converse and the contrapositive of ``If a number ends in 0, then it is divisible by 5''. Is each one true?}{
+\text{Converse:} & If a number is divisible by 5, then it ends in 0. \textbf{False}: 15 is divisible by 5.\\
+\text{Contrapositive:} & If a number is not divisible by 5, then it does not end in 0. \textbf{True}, like the original.}
+\ex{Do the same for ``If $x=4$ then $x^2=16$''.}{
+x^2=16\Rightarrow x=4 & Converse. \textbf{False}: $x$ could be $-4$.\\
+x^2\ne 16\Rightarrow x\ne 4 & Contrapositive. \textbf{True}.}
+
+\skill{Test an argument}
+\ex{Valid or not? ``If it rains, the match stops. It rained. So the match stopped.''}{
+p\Rightarrow q\text{ and }p & $p$: it rains. $\;q$: the match stops.\\
+\text{so }q:\text{ valid} & Rain is enough to stop the match, and it rained.}
+\ex{Valid or not? ``If it rains, the match stops. The match stopped. So it rained.''}{
+p\Rightarrow q\text{ and }q & \\
+\text{so }p:\text{ not valid} & This uses the converse. The lights may have failed.}
+\exfig{Valid or not? ``All nurses are trained. Musa is trained. So Musa is a nurse.''}{
+\text{Draw }N\text{ inside }T & Every nurse is trained.\\
+\text{Musa is inside }T & He may be in $N$ or outside $N$.\\
+\text{Not valid} & The first two statements can be true and the conclusion false.}{\begin{tikzpicture}[font=\small]\draw[navy,thick,fill=tint] (0,0) ellipse (2.1 and 1.2);\draw[navy,thick,fill=white] (-.75,-.1) circle (.75);\node at (-.75,-.1) {nurses};\node at (.65,.8) {trained};\fill[navy] (1.15,-.1) circle (1.6pt) node[below] {Musa?};\end{tikzpicture}}
+\ex{(NECO style) ``If it rains, the river rises. If the river rises, the bridge closes.'' The bridge is open. What follows?}{
+p\Rightarrow q\Rightarrow r & Join the two: if it rains, the bridge closes.\\
+\neg r\Rightarrow\neg p & Use the contrapositive.\\
+\text{It did not rain.} & The river did not rise either.}
+
+\skill{Who is telling the truth?}
+\ex{$A$ says, ``$B$ is lying.'' $B$ says, ``$A$ and $C$ are both lying.'' $C$ says, ``$A$ is lying.'' Who tells the truth?}{
+\text{Suppose }A\text{ lies.} & Then $B$ tells the truth, so $C$ lies.\\
+\text{But }C\text{ says ``}A\text{ is lying''} & That would be true. This is a contradiction.\\
+\text{So }A\text{ tells the truth.} & Then $B$ lies. $C$ lies too, because $A$ is not lying.}
+
+\world{Nagoya, Japan}{factory}{A metal press starts only if the left button is down AND the right button is down AND the guard is closed. This keeps both hands safe. How many rows has the truth table? In how many rows does the press start?}{Three statements, each T or F: $2\times 2\times 2=8$ rows. All three must be true, so it starts in 1 row and stays still in 7.}
+\story{vol3/09-052}{Volume 3, entry 52}
+
+\begin{practice}
+\pr{Is ``What time is it?'' a statement?}{No}
+\pr{Write the negation of ``The road is wet''.}{The road is not wet.}
+\pr{Write the negation of $x\ge 3$.}{$x<3$}
+\pr{Write the negation of ``Some students are lazy''.}{No students are lazy.}
+\pr{Write the negation of ``All mangoes are ripe''.}{Some mangoes are not ripe.}
+\pr{Is ``9 is odd and 9 is prime'' true or false?}{False}
+\pr{Is ``9 is odd or 9 is prime'' true or false?}{True}
+\pr{$p$: The bus is full. $q$: The bus is late. Write $\neg p\wedge q$ in words.}{The bus is not full and the bus is late.}
+\pr{When is $p\Rightarrow q$ false?}{When $p$ is true and $q$ is false}
+\pr{$p$ is false and $q$ is true. Find the truth value of $(p\wedge q)\Rightarrow p$.}{True}
+\pr{Give the last column of a truth table for $\neg p\vee q$. Take the rows in the order TT, TF, FT, FF.}{T, F, T, T}
+\pr{Write the converse of ``If a shape is a rectangle, then it has four sides''. Is it true?}{If a shape has four sides, then it is a rectangle. False}
+\pr{Write the contrapositive of the statement in Problem 12. Is it true?}{If a shape does not have four sides, then it is not a rectangle. True}
+\pr{(WAEC style) ``If the pump works, there is water.'' There is no water. What can you conclude?}{The pump does not work.}
+\pr{Valid or not? ``If the pump works, there is water. There is water. So the pump works.''}{Not valid}
+\pr{(NECO style) Valid or not? ``All cows eat grass. Animal $X$ does not eat grass. So $X$ is not a cow.''}{Valid}
+\pr{(JAMB style) $p\Rightarrow q$ is true and $q$ is false. What is the truth value of $p$?}{False}
+\pr{$P$ says, ``$Q$ is lying.'' $Q$ says, ``$R$ is lying.'' $R$ says, ``$P$ and $Q$ are both lying.'' Who tells the truth?}{$Q$ only}
+\end{practice}
